@@ -5,8 +5,9 @@
 <h1 align="center">DastLauncher</h1>
 
 <p align="center">
-  A list-first Android launcher you can drive with one thumb.<br>
-  Jetpack Compose · Material 3 Expressive · no internet permission.
+  <strong>Yet another minimal, list-based Android launcher.</strong><br>
+  Phones got bigger. Thumbs didn't.<br>
+  <sub>Jetpack Compose · Material 3 Expressive · zero internet permission</sub>
 </p>
 
 <p align="center">
@@ -24,38 +25,40 @@
 |---|---|---|
 | ![Dast Button quick pick](docs/screenshots/dast-button.png) | ![App sheet](docs/screenshots/app-sheet.png) | ![Theme presets](docs/screenshots/themes.png) |
 
-## Why
+## Wait, another one?
 
-- **One thumb.** Favourites sit where your thumb rests, and an alphabet rail on the edge reaches any app in one gesture. Left-handed? Mirror it.
-- **Search everything.** One field finds apps, shortcuts, contacts and settings, does sums and unit conversions, and Enter opens the best match.
-- **See without opening.** The newest notification shows under its app, and media controls and your next event sit on home.
-- **Private by construction.** No internet permission, no account, no analytics. Notification content never leaves memory.
-- **For everyone.** Every gesture has a tap alternative, and TalkBack, large text and right-to-left layouts are part of done.
+Fair question. There are great list launchers already. This one exists because I wanted one that is open source, speaks Material 3 Expressive, never asks for the internet, and sweats details nobody will notice until they are missing.
 
-## Features
+- **Built for lazy thumbs.** Favourites sit where your thumb already rests. Everything else is one slide down an A–Z rail that bends out of the way. Left-handed? Flip it.
+- **Search that does things.** One field for apps, contacts, shortcuts, settings, sums, unit conversions and time zones. Enter opens the best match.
+- **Less app-hopping.** The newest notification shows under its app, and media controls and your next event sit right on home.
+- **Offline out of stubbornness.** No `INTERNET` permission, no account, no analytics. Notification content never touches the disk.
+- **Usable by everyone.** Every gesture has a tap alternative. TalkBack, 200 % font scale and right-to-left layouts are part of done, not a follow-up.
 
-- **Home and alphabet rail.** One column of favourites, folders, suggestions and A–Z sections, with a wave-shaped rail that follows the thumb.
-- **Dast Button.** A thumb-side button with configurable tap and swipe actions and a long-press quick pick.
-- **Glance header.** Eight clock styles, next event, alarm, timer and battery, with configurable tap targets.
-- **Connected search.** Typo-tolerant ranking over apps, device settings, contacts, shortcuts, a calculator, a unit converter, time zones and slash commands.
-- **Notifications and media.** Previews under each app, inline replies and actions, a notification summary and digest, and a media card.
-- **Widgets.** Inline widgets with resizing, swipeable stacks, a clock replacement, full-screen widgets and widgets inside app popups.
-- **Themes.** Light, dark and black modes, wallpaper or custom accents, presets, twelve icon shapes, icon packs and bundled or custom fonts.
-- **Profiles and backup.** Work profile and Private Space support, and optional AES-256-GCM encrypted local backup.
+## What's in the box
 
-## Install
+- **Home and wave rail.** Favourites, folders, suggestions and A–Z sections in one column, with an edge rail that waves around your thumb.
+- **Dast Button.** A thumb-side button with your own tap and swipe actions, plus a long-press quick pick.
+- **Glance header.** Eight clock styles, your next event, the next alarm and the battery, each a tap away from its app.
+- **Search.** Typo-tolerant, across apps, device settings, contacts, shortcuts, a calculator, a unit converter, time zones and `/commands`.
+- **Notifications and media.** Previews and quick replies under each app, a summary and digest for the noisy ones, and a media card.
+- **Widgets, yes, even here.** Resizable inline widgets, swipeable stacks, a clock replacement, full-screen widgets and widgets inside app popups.
+- **Theming rabbit hole.** Light, dark and pure black, wallpaper or custom accents, presets, twelve icon shapes, icon packs and your own fonts.
+- **Grown-up stuff.** Work profile, Private Space and local backups encrypted with AES-256-GCM.
 
-There is no public release yet. To try it, build the debug APK:
+## Try it
+
+No release APK yet, so you are early. If you don't mind building from source:
 
 ```sh
 ./gradlew :app:installDebug
 ```
 
-Then pick DastLauncher as the home app when Android asks, or open its settings from the app drawer of your current launcher.
+Pick DastLauncher when Android asks for a home app, or open its settings from your current launcher's app drawer.
 
-## Build
+## Build it yourself
 
-You need the Android SDK (the platform named by `androidCompileSdk` in [`gradle/libs.versions.toml`](gradle/libs.versions.toml)) and JDK 17 or newer; Gradle downloads the JDK 21 toolchain itself. Point Gradle at the SDK with `ANDROID_HOME` or a git-ignored `local.properties`:
+You need the Android SDK (the platform named by `androidCompileSdk` in [`gradle/libs.versions.toml`](gradle/libs.versions.toml)) and JDK 17 or newer; Gradle fetches the JDK 21 toolchain on its own. Point Gradle at the SDK with `ANDROID_HOME` or a git-ignored `local.properties`:
 
 ```properties
 sdk.dir=/path/to/Android/Sdk
@@ -65,24 +68,24 @@ sdk.dir=/path/to/Android/Sdk
 |---|---|
 | `./gradlew check assembleDebug` | Unit and screenshot tests, detekt, Spotless and Lint, then the debug APK |
 | `./gradlew test` | Unit tests, including Robolectric and Compose UI tests |
-| `./gradlew spotlessApply` | Formats the code |
+| `./gradlew spotlessApply` | Fixes formatting, so CI stops complaining |
 | `./gradlew :app:installDebug` | Installs the debug build on a connected device |
 
-## Tech stack
+## Under the hood
 
-Kotlin · Jetpack Compose · Material 3 Expressive · Hilt · Room · DataStore · Navigation 3 · Coroutines and Flow · Coil 3. Android 10 (API 29) and newer. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the decisions and the module map.
+Kotlin · Jetpack Compose · Material 3 Expressive · Hilt · Room · DataStore · Navigation 3 · Coroutines · Coil 3. Android 10 and up. Why it is built the way it is lives in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Privacy, the short version
+
+The app cannot phone home: it does not have the permission. What it keeps on the device, and why, is in [docs/privacy.md](docs/privacy.md).
+
+## Standing on tall shoulders
+
+DastLauncher happily borrows good ideas from launchers I respect, especially Niagara Launcher, Kvaesitso, Pixel Launcher and ARK Launcher. It is not affiliated with any of them, and reused permissively licensed code is credited in [NOTICE](NOTICE).
 
 ## Contributing
 
-Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Security issues go through the [security policy](SECURITY.md), not public issues.
-
-## Privacy
-
-DastLauncher works fully offline. What it stores and why is described in [docs/privacy.md](docs/privacy.md).
-
-## Acknowledgements
-
-DastLauncher learns from the ideas of many launchers, among them Niagara Launcher, Kvaesitso, Pixel Launcher and ARK Launcher. It is not affiliated with any of them. Reused permissively licensed code is credited in [NOTICE](NOTICE).
+Pull requests, bug reports and "this feels weird on my phone" issues are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Security issues go privately through the [security policy](SECURITY.md).
 
 ## Licence
 

@@ -242,4 +242,5 @@
   <string name="glance_bluetooth_icon_gamepad">Herný ovládač</string>
   <string name="glance_bluetooth_icon_car">Auto</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
+  <string name="glance_summary_just_now">Práve teraz</string>
 </resources>

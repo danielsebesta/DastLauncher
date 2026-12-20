@@ -171,4 +171,5 @@
   <string name="glance_bluetooth_icon_gamepad">Gamepad</string>
   <string name="glance_bluetooth_icon_car">Auto</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
+  <string name="glance_summary_just_now">Gerade eben</string>
 </resources>

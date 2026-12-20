@@ -8,10 +8,12 @@ import android.icu.text.RelativeDateTimeFormatter.Direction
 import android.icu.text.RelativeDateTimeFormatter.RelativeUnit
 import android.icu.text.RelativeDateTimeFormatter.Style
 import android.icu.util.ULocale
+import dev.sebesta.dastlauncher.feature.glance.R
 import kotlin.math.max
 
 internal fun relativeTime(context: Context, postedAtMillis: Long, nowMillis: Long): String {
     val elapsedMillis = max(0L, nowMillis - postedAtMillis)
+    if (elapsedMillis < MINUTE_MILLIS) return context.getString(R.string.glance_summary_just_now)
     val (quantity, unit) = when {
         elapsedMillis < HOUR_MILLIS -> elapsedMillis / MINUTE_MILLIS to RelativeUnit.MINUTES
         elapsedMillis < DAY_MILLIS -> elapsedMillis / HOUR_MILLIS to RelativeUnit.HOURS

@@ -227,4 +227,5 @@
   <string name="glance_bluetooth_icon_gamepad">Játékvezérlő</string>
   <string name="glance_bluetooth_icon_car">Autó</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
+  <string name="glance_summary_just_now">Épp most</string>
 </resources>

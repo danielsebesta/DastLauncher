@@ -227,4 +227,5 @@
   <string name="glance_bluetooth_icon_gamepad">Oyun kumandası</string>
   <string name="glance_bluetooth_icon_car">Araba</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
+  <string name="glance_summary_just_now">Şimdi</string>
 </resources>

@@ -208,7 +208,8 @@ private fun CardText(notification: RowNotification, nowMillis: Long, modifier: M
     val endPad = if (notification.clearable) Modifier.padding(end = Sizes.MinTouchTarget) else Modifier
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
         Text(
-            text = relativeTime(notification.postedAtMillis, nowMillis),
+            text = relativeTime(notification.postedAtMillis, nowMillis)
+                ?: stringResource(R.string.apppopup_notification_just_now),
             modifier = endPad,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -365,12 +366,17 @@ private fun ReplyField(label: String, value: String, onValueChange: (String) -> 
     }
 }
 
-internal fun relativeTime(postedAtMillis: Long, nowMillis: Long): String = DateUtils.getRelativeTimeSpanString(
-    postedAtMillis.coerceAtMost(nowMillis),
-    nowMillis,
-    DateUtils.MINUTE_IN_MILLIS,
-    DateUtils.FORMAT_ABBREV_RELATIVE,
-).toString()
+internal fun relativeTime(postedAtMillis: Long, nowMillis: Long): String? =
+    if (nowMillis - postedAtMillis < DateUtils.MINUTE_IN_MILLIS) {
+        null
+    } else {
+        DateUtils.getRelativeTimeSpanString(
+            postedAtMillis,
+            nowMillis,
+            DateUtils.MINUTE_IN_MILLIS,
+            DateUtils.FORMAT_ABBREV_RELATIVE,
+        ).toString()
+    }
 
 @Preview
 @Composable

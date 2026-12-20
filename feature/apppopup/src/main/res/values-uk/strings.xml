@@ -120,4 +120,5 @@
     <item quantity="many">%1$d додатків</item>
     <item quantity="other">%1$d додатка</item>
   </plurals>
+  <string name="apppopup_notification_just_now">Щойно</string>
 </resources>

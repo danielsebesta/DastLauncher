@@ -18,11 +18,11 @@
 
 | Home | App list | Search |
 |---|---|---|
-| ![Home with clock, favourites and alphabet rail](docs/screenshots/home-portrait.png) | ![Alphabetical app list](docs/screenshots/home-list.png) | ![Search across apps, settings and tools](docs/screenshots/search.png) |
+| ![Home with the clock, the next event, the media card and favourites](fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png) | ![Scrubbing the alphabet rail through the app list](fastlane/metadata/android/en-US/images/phoneScreenshots/2_list.png) | ![Search across apps, settings and tools](fastlane/metadata/android/en-US/images/phoneScreenshots/3_search.png) |
 
 | Dast Button | App sheet | Themes |
 |---|---|---|
-| ![Dast Button quick pick](docs/screenshots/dast-button.png) | ![App sheet](docs/screenshots/app-sheet.png) | ![Theme presets](docs/screenshots/themes.png) |
+| ![Dast Button actions](fastlane/metadata/android/en-US/images/phoneScreenshots/4_dast_button.png) | ![App sheet](fastlane/metadata/android/en-US/images/phoneScreenshots/5_app_sheet.png) | ![Theme presets](fastlane/metadata/android/en-US/images/phoneScreenshots/6_themes.png) |
 
 ## What it does
 

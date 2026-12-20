@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.core.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,7 +46,7 @@ fun AppIcon(
         badge = badge,
     ) {
         if (themed && icon != null) {
-            ThemedGlyph(shape, size, icon)
+            ThemedGlyph(shape, icon)
         } else {
             icon?.invoke()
         }
@@ -55,10 +54,8 @@ fun AppIcon(
     }
 }
 
-private const val GLYPH_INSET_FRACTION = 0.14f
-
 @Composable
-private fun ThemedGlyph(shape: AppIconShape, size: Dp, icon: @Composable () -> Unit) {
+private fun ThemedGlyph(shape: AppIconShape, icon: @Composable () -> Unit) {
     val plateColour = MaterialTheme.colorScheme.secondaryContainer
     val glyphTint = MaterialTheme.colorScheme.onSecondaryContainer
     Box(
@@ -71,7 +68,6 @@ private fun ThemedGlyph(shape: AppIconShape, size: Dp, icon: @Composable () -> U
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(size * GLYPH_INSET_FRACTION)
                 .graphicsLayer { colorFilter = ColorFilter.tint(glyphTint) },
         ) {
             icon()

@@ -5,7 +5,7 @@ import kotlin.math.min
 import kotlin.math.sqrt
 
 internal object GlyphNormalizer {
-    const val TARGET_FRACTION = 0.60f
+    const val TARGET_FRACTION = 0.56f
 
     private const val ALPHA_THRESHOLD = 0.1f
     private const val COVERED_THRESHOLD = 0.5f

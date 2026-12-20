@@ -142,7 +142,8 @@ class IconPipelinePackTest {
         assertEquals(Color.RED, checkNotNull(pipeline.render(request(IconStyle.Colour))).bitmap.getPixel(0, 0))
 
         val glyph = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
-        assertEquals(Color.MAGENTA, glyph.bitmap.getPixel(0, 0))
+        assertEquals(Color.MAGENTA, glyph.bitmap.getPixel(glyph.bitmap.width / 2, glyph.bitmap.height / 2))
+        assertEquals(Color.TRANSPARENT, glyph.bitmap.getPixel(0, 0))
         assertEquals(AppIconKind.Monochrome, glyph.kind)
         assertEquals(AppIconKind.Monochrome, pipeline.kindOf(entry, IconStyle.Monochrome))
     }

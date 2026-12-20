@@ -92,10 +92,16 @@ internal object IconTweakRenderer {
         return DerivedGlyphExtractor.isUsable(alpha, working.width, working.height)
     }
 
-    fun tonalGlyphOf(colour: Bitmap): Bitmap? {
+    fun tonalGlyphOf(colour: Bitmap, safeZoneFraction: Float): Bitmap? {
         val working = workingBitmap(colour)
         val alpha = TonalGlyphExtractor.alpha(pixelsOf(working), working.width, working.height) ?: return null
-        return scaledGlyph(alpha, working.width, working.height, colour.width, colour.height)
+        val normalized = GlyphNormalizer.normalize(
+            alpha,
+            working.width,
+            working.height,
+            safeZoneFraction = safeZoneFraction,
+        )
+        return scaledGlyph(normalized, working.width, working.height, colour.width, colour.height)
     }
 
     fun glyphFromForeground(source: Bitmap): Bitmap? =

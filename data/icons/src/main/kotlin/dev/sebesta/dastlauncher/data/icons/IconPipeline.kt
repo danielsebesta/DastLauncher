@@ -227,9 +227,9 @@ internal class IconPipeline @Inject constructor(
             ?.let { derivedGlyph(it, conversion, shape) }
     }
 
-    private fun tonalGlyph(drawable: Drawable, sizePx: Int): RenderedIcon? =
+    private fun tonalGlyph(drawable: Drawable, sizePx: Int, shape: AppIconShape): RenderedIcon? =
         IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
-            ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap) }
+            ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap, shape.glyphSafeZoneFraction()) }
             ?.let { RenderedIcon(it, AppIconKind.Monochrome) }
 
     private fun categoryFallback(id: AppEntryId, request: IconRequest): RenderedIcon? {
@@ -294,7 +294,11 @@ internal class IconPipeline @Inject constructor(
         conversion: IconConversion,
     ): RenderedIcon? = when {
         resolved.themed && request.style == IconStyle.Monochrome -> {
-            val glyph = IconRenderer.renderPackGlyph(drawable, request.sizePx)
+            val glyph = IconRenderer.renderPackGlyph(
+                drawable,
+                request.sizePx,
+                request.appIconShape.glyphSafeZoneFraction(),
+            )
             RenderedIcon(
                 IconTweakRenderer.resizeGlyph(
                     glyph.bitmap,
@@ -447,7 +451,11 @@ internal class IconPipeline @Inject constructor(
                 (tweaks.deriveGlyph || converted)
             if (!wantsGlyph) {
                 return if (monochromeLayer && conversion.source == IconConversionSource.Automatic) {
-                    IconRenderer.render(drawable, request.mask, IconStyle.Monochrome, request.sizePx)
+                    IconRenderer.renderMonochrome(
+                        drawable,
+                        request.sizePx,
+                        request.appIconShape.glyphSafeZoneFraction(),
+                    )
                         ?.let { glyph ->
                             RenderedIcon(
                                 IconTweakRenderer.resizeGlyph(
@@ -465,7 +473,11 @@ internal class IconPipeline @Inject constructor(
             val glyph = when (conversion.source) {
                 IconConversionSource.MonochromeLayer, IconConversionSource.Automatic ->
                     if (monochromeLayer) {
-                        IconRenderer.render(drawable, request.mask, IconStyle.Monochrome, request.sizePx)
+                        IconRenderer.renderMonochrome(
+                            drawable,
+                            request.sizePx,
+                            request.appIconShape.glyphSafeZoneFraction(),
+                        )
                             ?.let { layer ->
                                 RenderedIcon(
                                     IconTweakRenderer.resizeGlyph(
@@ -487,7 +499,7 @@ internal class IconPipeline @Inject constructor(
                 IconConversionSource.ColourIcon -> null
             }
             return glyph?.takeIf { IconTweakRenderer.glyphIsUsable(it.bitmap) }
-                ?: tonalGlyph(drawable, request.sizePx)
+                ?: tonalGlyph(drawable, request.sizePx, request.appIconShape)
                 ?: categoryFallback(id, request)
                 ?: glyph
         }

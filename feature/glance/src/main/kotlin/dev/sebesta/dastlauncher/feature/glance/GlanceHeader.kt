@@ -67,10 +67,16 @@ fun GlanceHeader(
             onClick = { onEvent(GlanceEvent.SlotTapped) },
             onLongClick = onLongPress,
         )
-        if (state.slot == null && state.doNotDisturbOn) DoNotDisturbMoonRow()
+        if (state.slot == null && state.doNotDisturbOn) {
+            DoNotDisturbMoonRow(
+                onClick = { onEvent(GlanceEvent.DoNotDisturbTapped) },
+                onLongClick = onLongPress,
+            )
+        }
         BluetoothGlanceRow(
             device = state.bluetoothDevice,
-            onClick = { onEvent(GlanceEvent.BluetoothSheetOpened) },
+            onClick = { onEvent(GlanceEvent.BluetoothTapped) },
+            onChoose = { onEvent(GlanceEvent.BluetoothSheetOpened) },
             onLongClick = onLongPress,
         )
     }
@@ -217,10 +223,25 @@ private fun DoNotDisturbMoon(modifier: Modifier = Modifier) {
     )
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun DoNotDisturbMoonRow(modifier: Modifier = Modifier) {
+private fun DoNotDisturbMoonRow(
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val menuLabel = stringResource(R.string.glance_action_open_menu)
     Row(
-        modifier = modifier.padding(horizontal = Spacing.Small, vertical = Spacing.Small),
+        modifier = modifier
+            .combinedClickable(
+                onClickLabel = stringResource(R.string.glance_action_open_do_not_disturb),
+                role = Role.Button,
+                onClick = onClick,
+                onLongClick = onLongClick,
+            )
+            .semantics { customActions = menuActions(menuLabel, onLongClick) }
+            .padding(horizontal = Spacing.Small, vertical = Spacing.Small)
+            .defaultMinSize(minHeight = Sizes.MinTouchTarget),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DoNotDisturbMoon()

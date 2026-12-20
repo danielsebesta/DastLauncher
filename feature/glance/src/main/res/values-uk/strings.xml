@@ -207,4 +207,39 @@
     <item>двадцять друга</item>
     <item>двадцять третя</item>
   </string-array>
+  <string name="glance_action_open_bluetooth">Відкрити налаштування Bluetooth</string>
+  <string name="glance_action_open_do_not_disturb">Відкрити налаштування режиму «Не турбувати»</string>
+  <string name="glance_bluetooth_device">Пристрій Bluetooth</string>
+  <string name="glance_bluetooth_spoken">%1$s підключено</string>
+  <string name="glance_bluetooth_spoken_battery">%1$s підключено, заряд %2$d%%</string>
+  <string name="glance_bluetooth_action_choose">Вибрати пристрій Bluetooth</string>
+  <string name="glance_menu_bluetooth">Пристрій Bluetooth</string>
+  <string name="glance_menu_bluetooth_summary">Показувати підключений пристрій і його заряд</string>
+  <string name="glance_menu_bluetooth_choose">Вибрати пристрій</string>
+  <string name="glance_bluetooth_title">Пристрій Bluetooth</string>
+  <string name="glance_bluetooth_permission_needed">Дозвольте доступ до Bluetooth, щоб бачити тут підключені пристрої.</string>
+  <string name="glance_bluetooth_none_connected">Немає підключених пристроїв Bluetooth.</string>
+  <string name="glance_bluetooth_automatic">Автоматично</string>
+  <string name="glance_bluetooth_automatic_summary">Показувати перший підключений пристрій</string>
+  <string name="glance_bluetooth_battery_percent">Заряд %1$d%%</string>
+  <string name="glance_bluetooth_edit_title">Назва та значок</string>
+  <string name="glance_bluetooth_alias">Назва</string>
+  <string name="glance_bluetooth_alias_summary">Показується замість назви пристрою. Зберігається лише на цьому телефоні.</string>
+  <string name="glance_bluetooth_icon">Значок</string>
+  <string name="glance_bluetooth_icon_automatic">Автоматично</string>
+  <string name="glance_bluetooth_save">Зберегти</string>
+  <string name="glance_bluetooth_clear">Очистити</string>
+  <string name="glance_bluetooth_icon_earbuds">Навушники-вкладиші</string>
+  <string name="glance_bluetooth_icon_headphones">Навушники</string>
+  <string name="glance_bluetooth_icon_headset">Гарнітура</string>
+  <string name="glance_bluetooth_icon_speaker">Динамік</string>
+  <string name="glance_bluetooth_icon_watch">Годинник</string>
+  <string name="glance_bluetooth_icon_smartwatch">Смарт-годинник</string>
+  <string name="glance_bluetooth_icon_phone">Телефон</string>
+  <string name="glance_bluetooth_icon_computer">Комп’ютер</string>
+  <string name="glance_bluetooth_icon_keyboard">Клавіатура</string>
+  <string name="glance_bluetooth_icon_mouse">Миша</string>
+  <string name="glance_bluetooth_icon_gamepad">Геймпад</string>
+  <string name="glance_bluetooth_icon_car">Автомобіль</string>
+  <string name="glance_bluetooth_icon_generic">Bluetooth</string>
 </resources>

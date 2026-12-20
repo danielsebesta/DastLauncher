@@ -207,4 +207,39 @@
     <item>dvadsaťdve</item>
     <item>dvadsaťtri</item>
   </string-array>
+  <string name="glance_action_open_bluetooth">Otvoriť nastavenia Bluetooth</string>
+  <string name="glance_action_open_do_not_disturb">Otvoriť nastavenia režimu Nerušiť</string>
+  <string name="glance_bluetooth_device">Zariadenie Bluetooth</string>
+  <string name="glance_bluetooth_spoken">%1$s pripojené</string>
+  <string name="glance_bluetooth_spoken_battery">%1$s pripojené, batéria %2$d %%</string>
+  <string name="glance_bluetooth_action_choose">Vybrať zariadenie Bluetooth</string>
+  <string name="glance_menu_bluetooth">Zariadenie Bluetooth</string>
+  <string name="glance_menu_bluetooth_summary">Zobraziť pripojené zariadenie a jeho batériu</string>
+  <string name="glance_menu_bluetooth_choose">Vybrať zariadenie</string>
+  <string name="glance_bluetooth_title">Zariadenie Bluetooth</string>
+  <string name="glance_bluetooth_permission_needed">Povoľte prístup k Bluetooth, aby sa tu zobrazili pripojené zariadenia.</string>
+  <string name="glance_bluetooth_none_connected">Nie je pripojené žiadne zariadenie Bluetooth.</string>
+  <string name="glance_bluetooth_automatic">Automaticky</string>
+  <string name="glance_bluetooth_automatic_summary">Zobraziť prvé pripojené zariadenie</string>
+  <string name="glance_bluetooth_battery_percent">Batéria %1$d %%</string>
+  <string name="glance_bluetooth_edit_title">Názov a ikona</string>
+  <string name="glance_bluetooth_alias">Názov</string>
+  <string name="glance_bluetooth_alias_summary">Zobrazí sa namiesto názvu zariadenia. Zostáva len v tomto telefóne.</string>
+  <string name="glance_bluetooth_icon">Ikona</string>
+  <string name="glance_bluetooth_icon_automatic">Automaticky</string>
+  <string name="glance_bluetooth_save">Uložiť</string>
+  <string name="glance_bluetooth_clear">Vymazať</string>
+  <string name="glance_bluetooth_icon_earbuds">Slúchadlá do uší</string>
+  <string name="glance_bluetooth_icon_headphones">Slúchadlá</string>
+  <string name="glance_bluetooth_icon_headset">Náhlavná súprava</string>
+  <string name="glance_bluetooth_icon_speaker">Reproduktor</string>
+  <string name="glance_bluetooth_icon_watch">Hodinky</string>
+  <string name="glance_bluetooth_icon_smartwatch">Inteligentné hodinky</string>
+  <string name="glance_bluetooth_icon_phone">Telefón</string>
+  <string name="glance_bluetooth_icon_computer">Počítač</string>
+  <string name="glance_bluetooth_icon_keyboard">Klávesnica</string>
+  <string name="glance_bluetooth_icon_mouse">Myš</string>
+  <string name="glance_bluetooth_icon_gamepad">Herný ovládač</string>
+  <string name="glance_bluetooth_icon_car">Auto</string>
+  <string name="glance_bluetooth_icon_generic">Bluetooth</string>
 </resources>

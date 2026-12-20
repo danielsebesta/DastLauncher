@@ -1,10 +1,13 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import android.app.ActivityOptions
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.os.Bundle
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
@@ -14,7 +17,8 @@ internal class AndroidGlanceLauncher @Inject constructor(
 ) : GlanceLauncher {
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
 
-    override fun openTap(action: GlanceTapAction, nowMillis: Long) = start(intents.tap(action, nowMillis))
+    override fun openTap(action: GlanceTapAction, fallback: GlanceTapAction, nowMillis: Long) =
+        start(intents.tap(action, fallback, nowMillis))
 
     override fun openSlot(slot: GlanceSlot) {
         when (slot) {
@@ -25,30 +29,52 @@ internal class AndroidGlanceLauncher @Inject constructor(
         }
     }
 
+    override fun openBluetooth() = start(intents.bluetooth())
+
+    override fun openDoNotDisturb() = start(intents.doNotDisturb())
+
     private fun openAlarm() {
-        val show = alarmManager.nextAlarmClock?.showIntent
+        val show = alarmManager?.nextAlarmClock?.showIntent
         if (show != null && show.show()) return
         start(intents.alarm())
     }
 
     private fun start(candidates: List<Intent>) {
         for (intent in candidates) {
-            val started = try {
-                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                true
-            } catch (_: ActivityNotFoundException) {
-                false
-            } catch (_: SecurityException) {
-                false
-            }
-            if (started) return
+            if (intent.started()) return
         }
     }
 
+    private fun Intent.started(): Boolean = try {
+        context.startActivity(Intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
+    } catch (_: SecurityException) {
+        false
+    }
+
     private fun PendingIntent.show(): Boolean = try {
-        send()
+        send(context, 0, null, null, null, null, visibleSenderOptions())
         true
     } catch (_: PendingIntent.CanceledException) {
         false
+    } catch (_: SecurityException) {
+        false
+    }
+
+    @Suppress("DEPRECATION")
+    private fun visibleSenderOptions(): Bundle? = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA -> ActivityOptions.makeBasic()
+            .setPendingIntentBackgroundActivityStartMode(
+                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE,
+            )
+            .toBundle()
+
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> ActivityOptions.makeBasic()
+            .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+            .toBundle()
+
+        else -> null
     }
 }

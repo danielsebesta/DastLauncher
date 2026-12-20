@@ -81,12 +81,24 @@ class GlanceViewModel @Inject internal constructor(
 
     fun onEvent(event: GlanceEvent) {
         when (event) {
-            GlanceEvent.ClockTapped -> launcher.openTap(preferences.clockTapAction, clock.nowMillis())
-            GlanceEvent.DateTapped -> launcher.openTap(preferences.dateTapAction, clock.nowMillis())
+            GlanceEvent.ClockTapped ->
+                launcher.openTap(preferences.clockTapAction, GlanceTapAction.ClockDefault, clock.nowMillis())
+
+            GlanceEvent.DateTapped ->
+                launcher.openTap(preferences.dateTapAction, GlanceTapAction.DateDefault, clock.nowMillis())
+
             GlanceEvent.SlotTapped -> openSlot()
+
+            GlanceEvent.BluetoothTapped -> launcher.openBluetooth()
+
+            GlanceEvent.DoNotDisturbTapped -> launcher.openDoNotDisturb()
+
             GlanceEvent.MediaVisibilityToggled -> toggleMediaCard()
+
             GlanceEvent.HeaderLongPressed -> setMenuOpen(true)
+
             GlanceEvent.MenuDismissed -> setMenuOpen(false)
+
             else -> handleOtherEvent(event)
         }
     }

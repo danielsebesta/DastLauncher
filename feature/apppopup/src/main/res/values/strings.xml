@@ -116,4 +116,5 @@
     <item quantity="one">%1$d app</item>
     <item quantity="other">%1$d apps</item>
   </plurals>
+  <string name="apppopup_notification_just_now">Just now</string>
 </resources>

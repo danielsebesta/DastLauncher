@@ -120,4 +120,5 @@
   <item quantity="many">%1$d položky</item>
   <item quantity="other">%1$d položek</item>
 </plurals>
+  <string name="apppopup_notification_just_now">Právě teď</string>
 </resources>

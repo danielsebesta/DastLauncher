@@ -16,10 +16,15 @@ internal fun sheetBody(notification: IncomingNotification): String {
     val messages = content.messages.filter { it.text.isNotBlank() }
     return when {
         content.systemRedacted -> content.body.trim()
-        messages.isNotEmpty() -> messages.joinToString("\n") { it.rendered() }
+        messages.isNotEmpty() -> sheetConversation(content.title.trim(), messages)
         content.bigText.isNotBlank() -> content.bigText.trim()
         else -> content.body.trim()
     }
+}
+
+private fun sheetConversation(title: String, messages: List<ConversationLine>): String {
+    val senderIsTitle = title.isNotEmpty() && messages.all { it.sender.trim() == title }
+    return messages.joinToString("\n") { if (senderIsTitle) it.text.trim() else it.rendered() }
 }
 
 private fun homeBody(content: NotificationContent): String {

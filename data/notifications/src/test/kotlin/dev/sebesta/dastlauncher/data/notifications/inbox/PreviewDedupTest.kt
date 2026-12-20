@@ -25,6 +25,44 @@ class PreviewDedupTest {
     }
 
     @Test
+    fun theSheetDoesNotRepeatTheSenderShownAsTheTitle() {
+        val store = notificationStore()
+        store.post(
+            sampleNotification(
+                content = NotificationContent(
+                    title = "Alex",
+                    messages = listOf(
+                        ConversationLine(sender = "Alex", text = "Sent you the photos"),
+                        ConversationLine(sender = "Alex", text = "From Saturday"),
+                    ),
+                ),
+            ),
+        )
+
+        val entry = store.snapshot().sheets.single().primary.single()
+        assertEquals("Alex", entry.title)
+        assertEquals("Sent you the photos\nFrom Saturday", entry.body)
+    }
+
+    @Test
+    fun theSheetKeepsSendersInAConversationWithSeveralPeople() {
+        val store = notificationStore()
+        store.post(
+            sampleNotification(
+                content = NotificationContent(
+                    title = "Family",
+                    messages = listOf(
+                        ConversationLine(sender = "Alice", text = "On my way"),
+                        ConversationLine(sender = "Bob", text = "Me too"),
+                    ),
+                ),
+            ),
+        )
+
+        assertEquals("Alice: On my way\nBob: Me too", store.snapshot().sheets.single().primary.single().body)
+    }
+
+    @Test
     fun groupTitleStaysWhenTheSenderDiffers() {
         val store = notificationStore()
         store.post(

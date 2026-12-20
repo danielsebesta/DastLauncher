@@ -252,4 +252,5 @@
   <string name="glance_bluetooth_icon_gamepad">يد تحكم</string>
   <string name="glance_bluetooth_icon_car">سيارة</string>
   <string name="glance_bluetooth_icon_generic">بلوتوث</string>
+  <string name="glance_summary_just_now">الآن</string>
 </resources>

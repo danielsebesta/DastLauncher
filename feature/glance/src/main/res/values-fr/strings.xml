@@ -237,4 +237,5 @@
   <string name="glance_bluetooth_icon_gamepad">Manette</string>
   <string name="glance_bluetooth_icon_car">Voiture</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
+  <string name="glance_summary_just_now">À l\'instant</string>
 </resources>

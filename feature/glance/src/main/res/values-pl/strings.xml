@@ -242,4 +242,5 @@
   <string name="glance_bluetooth_icon_gamepad">Kontroler</string>
   <string name="glance_bluetooth_icon_car">Samochód</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
+  <string name="glance_summary_just_now">Przed chwilą</string>
 </resources>

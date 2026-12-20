@@ -120,4 +120,5 @@
     <item quantity="many">%1$d elementów</item>
     <item quantity="other">%1$d elementu</item>
 </plurals>
+  <string name="apppopup_notification_just_now">Przed chwilą</string>
 </resources>

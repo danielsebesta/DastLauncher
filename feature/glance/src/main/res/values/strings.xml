@@ -234,4 +234,5 @@
   <string name="glance_bluetooth_icon_gamepad">Gamepad</string>
   <string name="glance_bluetooth_icon_car">Car</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
+  <string name="glance_summary_just_now">Just now</string>
 </resources>

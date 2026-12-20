@@ -55,6 +55,7 @@ jobs:
             **/build/reports/lint-results*
             **/build/reports/detekt/**
             **/build/reports/spotless/**
+            **/build/outputs/roborazzi/**
           if-no-files-found: ignore
           retention-days: 7
 
@@ -96,6 +97,7 @@ jobs:
             **/build/reports/lint-results*
             **/build/reports/detekt/**
             **/build/reports/spotless/**
+            **/build/outputs/roborazzi/**
           if-no-files-found: ignore
           retention-days: 7
 
@@ -137,6 +139,7 @@ jobs:
             **/build/reports/lint-results*
             **/build/reports/detekt/**
             **/build/reports/spotless/**
+            **/build/outputs/roborazzi/**
           if-no-files-found: ignore
           retention-days: 7
 
@@ -178,6 +181,7 @@ jobs:
             **/build/reports/lint-results*
             **/build/reports/detekt/**
             **/build/reports/spotless/**
+            **/build/outputs/roborazzi/**
           if-no-files-found: ignore
           retention-days: 7
 
@@ -219,6 +223,7 @@ jobs:
             **/build/reports/lint-results*
             **/build/reports/detekt/**
             **/build/reports/spotless/**
+            **/build/outputs/roborazzi/**
           if-no-files-found: ignore
           retention-days: 7
 

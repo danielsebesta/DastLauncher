@@ -42,7 +42,7 @@ Useful commands:
 
 ## Screenshot tests
 
-Components and screens have golden screenshots under each module's `src/test/screenshots`. `./gradlew test` compares against them with no tolerance and fails on any difference; the diff images land in the module's `build/outputs/roborazzi`.
+Components and screens have golden screenshots under each module's `src/test/screenshots`. `./gradlew test` compares against them and fails on any pixel that differs by more than rasterization noise between Windows and Linux (`screenshotOptions()` in `core/testing`); the diff images land in the module's `build/outputs/roborazzi`, and CI uploads them when a test fails. The goldens rendered on Linux CI are canonical.
 
 After an intended visual change, run `./gradlew :<module>:recordRoborazziDebug`, open every changed PNG and look at it, then commit them. Never commit a blank or visibly broken render.
 

@@ -55,6 +55,24 @@ internal fun connectedButtonCorners(position: SegmentedPosition): TileCorners = 
     )
 }
 
+internal fun activeConnectedButtonCorners(resting: TileCorners, compact: Boolean): TileCorners {
+    if (compact) return TileCorners.all(CornerRadius.ConnectedButtonActive)
+    fun soften(corner: Dp): Dp =
+        if (corner >=
+            CornerRadius.SegmentedOuter
+        ) {
+            CornerRadius.SegmentedOuter
+        } else {
+            CornerRadius.ConnectedButtonActiveInner
+        }
+    return TileCorners(
+        topStart = soften(resting.topStart),
+        topEnd = soften(resting.topEnd),
+        bottomEnd = soften(resting.bottomEnd),
+        bottomStart = soften(resting.bottomStart),
+    )
+}
+
 fun connectedButtonShape(position: SegmentedPosition): RoundedCornerShape =
     connectedButtonCorners(position).toShape()
 

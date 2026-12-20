@@ -14,12 +14,15 @@ import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryScheduleArm
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import kotlin.math.roundToInt
 
@@ -78,7 +81,9 @@ class DastLauncherApplication : Application() {
     }
 
     override fun onTerminate() {
-        applicationScope.cancel()
+        runBlocking {
+            withTimeoutOrNull(TERMINATE_TIMEOUT_MS) { applicationScope.coroutineContext.job.cancelAndJoin() }
+        }
         super.onTerminate()
     }
 
@@ -92,5 +97,6 @@ class DastLauncherApplication : Application() {
 
     private companion object {
         const val TAG = "DastLauncher"
+        const val TERMINATE_TIMEOUT_MS = 5_000L
     }
 }

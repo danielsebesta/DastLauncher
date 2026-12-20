@@ -73,7 +73,7 @@ internal fun MediaCardSurface(
             bottomStart = MaterialTheme.shapes.extraSmall.bottomStart,
             bottomEnd = MaterialTheme.shapes.extraSmall.bottomEnd,
         ),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = DastTheme.wallpaperCardContainerColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
         Box(content = content)

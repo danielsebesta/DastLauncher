@@ -18,7 +18,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 
-private const val GLOW_ALPHA = 0.2f
+private const val GLOW_ALPHA = 0.28f
 
 @Composable
 internal fun MediaCoverGlow(art: ImageBitmap?, modifier: Modifier = Modifier) {

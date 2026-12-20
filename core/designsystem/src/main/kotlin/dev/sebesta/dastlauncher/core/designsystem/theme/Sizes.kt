@@ -25,6 +25,8 @@ object Sizes {
     val MediaCoverSize = 48.dp
 
     val MediaProgressHairline = 2.dp
+
+    val MediaCoverGlowBlur = 32.dp
     val ProfileBadge = 16.dp
     val UnreadMarker = 8.dp
     val LetterBubble = 80.dp

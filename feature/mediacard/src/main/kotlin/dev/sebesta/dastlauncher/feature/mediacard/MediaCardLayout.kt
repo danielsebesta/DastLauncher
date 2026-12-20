@@ -27,6 +27,7 @@ internal fun BoxScope.MediaCardLayout(
 ) {
     val openLabel = stringResource(R.string.media_card_open_session, state.sessionAppLabel)
     val actions = cardActions(state.transport, openLabel, onEvent)
+    if (state.showAlbumArt) MediaCoverGlow(art = snapshot.art, modifier = Modifier.matchParentSize())
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -61,9 +62,7 @@ internal fun BoxScope.MediaCardLayout(
             MediaProgressHairline(
                 progress = progress,
                 playing = state.transport.isPlaying,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(horizontal = Spacing.Large),
+                modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
     }

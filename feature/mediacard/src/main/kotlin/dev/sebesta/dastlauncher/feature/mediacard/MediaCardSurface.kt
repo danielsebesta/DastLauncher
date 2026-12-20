@@ -69,7 +69,10 @@ internal fun MediaCardSurface(
                     }
                 }
             },
-        shape = MaterialTheme.shapes.large,
+        shape = MaterialTheme.shapes.large.copy(
+            bottomStart = MaterialTheme.shapes.extraSmall.bottomStart,
+            bottomEnd = MaterialTheme.shapes.extraSmall.bottomEnd,
+        ),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {

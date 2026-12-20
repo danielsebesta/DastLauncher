@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -29,7 +30,11 @@ internal class ListScrim {
 
     var backProgress by mutableFloatStateOf(0f)
 
+    var opening by mutableStateOf(false)
+
     val visible: Float get() = scrimVisibleDuringBack(fraction.value, backProgress)
+
+    val listAlpha: Float get() = if (opening && backProgress == 0f) 1f else visible
 
     val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
 }
@@ -38,6 +43,7 @@ internal class ListScrim {
 internal fun rememberListScrim(open: Boolean, reducedMotion: Boolean): ListScrim {
     val scrim = remember { ListScrim() }
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    SideEffect { scrim.opening = open }
     LaunchedEffect(open, reducedMotion) {
         val target = if (open) 1f else 0f
         if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) {

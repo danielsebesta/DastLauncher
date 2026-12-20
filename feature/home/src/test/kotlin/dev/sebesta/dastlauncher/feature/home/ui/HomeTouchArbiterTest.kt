@@ -85,6 +85,7 @@ class HomeTouchArbiterTest {
         compose.waitForIdle()
 
         assertEquals(0, clicks)
+        assertEquals(ArbiterEffect.DragCancelled("row"), effects.last())
     }
 
     @Test

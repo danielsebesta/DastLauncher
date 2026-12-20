@@ -91,5 +91,5 @@ internal fun ArbiterState.Undecided.emptySpaceTapEffects(config: ArbiterConfig):
 internal fun ArbiterState.RowLongPress.upEffects(): List<ArbiterEffect> = when {
     !favourite -> emptyList()
     dragging -> listOf(ArbiterEffect.DragCommitted(key, offsetY))
-    else -> emptyList()
+    else -> listOf(ArbiterEffect.DragCancelled(key))
 }

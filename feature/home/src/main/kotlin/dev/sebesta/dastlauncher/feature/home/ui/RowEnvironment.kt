@@ -44,7 +44,9 @@ internal data class RowEnvironment(
 )
 
 internal fun RowEnvironment.rowInUse(layer: RowLayer, id: String): Boolean =
-    highlighted.value == RowRef(layer, id) || drag.draggedKey == id || swipe.isSwiped(id)
+    highlighted.value == RowRef(layer, id) ||
+        (layer == RowLayer.Favourites && drag.draggedKey == id) ||
+        swipe.isSwiped(id)
 
 @Immutable
 private data class RowEventHandlers(

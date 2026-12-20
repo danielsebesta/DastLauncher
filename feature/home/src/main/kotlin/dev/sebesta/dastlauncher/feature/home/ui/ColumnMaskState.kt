@@ -11,7 +11,7 @@ internal fun rememberColumnMask(scene: HomeScene): ColumnMask {
         ColumnMask(
             entry = { column.lastScrubbedEntry },
             othersAlpha = { 1f - column.mask.value * (1f - HomeTokens.SCRUB_DIMMED_ALPHA) },
-            listAlpha = { scrim.visible },
+            listAlpha = { scrim.listAlpha },
         )
     }
 }

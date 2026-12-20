@@ -48,7 +48,6 @@ internal object HomeTokens {
     const val LANDING_WINDOW_FRACTION = 0.15f
 
     const val ARRIVAL_SCALE_FROM = 0.94f
-    const val ARRIVAL_ALPHA_FROM = 0f
 
     const val SCRUB_DIMMED_ALPHA = 0.3f
     val BubbleGlyphSize = 24.dp

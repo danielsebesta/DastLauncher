@@ -10,25 +10,31 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/danielsebesta/DastLauncher/releases/latest"><img src="https://img.shields.io/github/v/release/danielsebesta/DastLauncher?label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Licence: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white" alt="Android 10+">
   <img src="https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose">
   <img src="https://img.shields.io/badge/status-pre--1.0-orange" alt="Status: pre-1.0">
 </p>
 
+<p align="center">
+  <a href="https://github.com/danielsebesta/DastLauncher/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="80" alt="Get it on GitHub"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="80" alt="Get it on Obtainium"></a>
+</p>
+
 | Home | App list | Search |
 |---|---|---|
-| ![Home with clock, favourites and alphabet rail](docs/screenshots/home-portrait.png) | ![Alphabetical app list](docs/screenshots/home-list.png) | ![Search across apps, settings and tools](docs/screenshots/search.png) |
+| ![Home with the clock, the next event, the media card and favourites](fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png) | ![Scrubbing the alphabet rail through the app list](fastlane/metadata/android/en-US/images/phoneScreenshots/2_list.png) | ![Search across apps, settings and tools](fastlane/metadata/android/en-US/images/phoneScreenshots/3_search.png) |
 
 | Dast Button | App sheet | Themes |
 |---|---|---|
-| ![Dast Button quick pick](docs/screenshots/dast-button.png) | ![App sheet](docs/screenshots/app-sheet.png) | ![Theme presets](docs/screenshots/themes.png) |
+| ![Dast Button actions](fastlane/metadata/android/en-US/images/phoneScreenshots/4_dast_button.png) | ![App sheet](fastlane/metadata/android/en-US/images/phoneScreenshots/5_app_sheet.png) | ![Theme presets](fastlane/metadata/android/en-US/images/phoneScreenshots/6_themes.png) |
 
 ## What it does
 
 - **One-handed home.** Favourites, folders, suggestions and an A–Z app list in one column, with an alphabet rail on the thumb side. Left-handed layout included.
 - **Dast Button.** A thumb-side button with your own tap and swipe actions and a long-press quick pick.
-- **Glance header.** Clock in eight styles, the next event, the next alarm and the battery. Each opens its app.
+- **Glance header.** Clock in nine styles, the next event, the next alarm and the battery. Each opens its app.
 - **Search.** Typo-tolerant search across apps, contacts, shortcuts and device settings, plus a calculator, unit converter, time zones and `/commands`.
 - **Notifications and media.** The newest notification and quick replies under each app, a summary for noisy apps, and a media card on home.
 - **Widgets.** Resizable inline widgets, stacks, a clock replacement and full-screen widgets.
@@ -39,13 +45,10 @@
 
 ## Install
 
-There is no release APK yet. Build and install from source:
+- **Obtainium** keeps DastLauncher up to date straight from GitHub Releases. With Obtainium installed, [add DastLauncher in one tap](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher), or add `https://github.com/danielsebesta/DastLauncher` as a new app.
+- **Manually:** download `DastLauncher-vX.Y.Z.apk` and `SHA256SUMS` from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) into the same folder, check the APK with `sha256sum -c SHA256SUMS`, then install it.
 
-```sh
-./gradlew :app:installDebug
-```
-
-Pick DastLauncher when Android asks for a home app, or open its settings from your current launcher's app drawer.
+Pick DastLauncher when Android asks for a home app, or open its settings from your current launcher's app drawer. Android 10 or newer.
 
 ## Build
 

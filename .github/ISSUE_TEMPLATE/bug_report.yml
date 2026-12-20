@@ -1,5 +1,5 @@
-name: Bug report
-description: Something does not work as it should
+name: Something broke
+description: It crashed, froze or did the wrong thing
 labels: [bug]
 body:
   - type: textarea

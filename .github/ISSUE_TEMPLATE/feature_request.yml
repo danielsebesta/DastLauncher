@@ -1,5 +1,5 @@
-name: Feature request
-description: Suggest an idea or an improvement
+name: I have an idea
+description: A feature, a tweak or a better way to do something
 labels: [enhancement]
 body:
   - type: textarea

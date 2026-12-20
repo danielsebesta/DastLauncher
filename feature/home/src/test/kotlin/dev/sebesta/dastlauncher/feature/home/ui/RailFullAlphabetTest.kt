@@ -4,9 +4,7 @@ import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
-import dev.sebesta.dastlauncher.feature.home.rail.RailThinning
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -15,7 +13,7 @@ class RailFullAlphabetTest {
         (('A'..'Z').map { it.toString() } + AppSection.OTHER).map { AppSection(it, emptyList()) }.toHomeSections(),
     )
 
-    private fun thinnedCount(widthDp: Float, heightDp: Float, fontScale: Float): Int {
+    private fun glyphFitsItsSlot(widthDp: Float, heightDp: Float, fontScale: Float): Boolean {
         val density = Density(DENSITY, fontScale)
         val metrics = with(density) {
             homeMetrics(
@@ -35,26 +33,23 @@ class RailFullAlphabetTest {
                 density = density,
             )
         }
-        val thinPitch = density.railThinPitch()
-        return fullAlphabet.indices.count {
-            RailThinning.isThinned(fullAlphabet, it, metrics.layout.geometry.pitch, thinPitch)
+        return density.railGlyphHeight() <= metrics.layout.geometry.pitch
+    }
+
+    @Test
+    fun everyLetterFitsItsSlotOnPhonesInPortraitAtEveryTextSize() {
+        listOf(1f, 1.15f, 1.3f, 2f).forEach { fontScale ->
+            assertTrue("360 x 780 dp at $fontScale", glyphFitsItsSlot(360f, 780f, fontScale))
+            assertTrue("393 x 852 dp at $fontScale", glyphFitsItsSlot(393f, 852f, fontScale))
         }
     }
 
     @Test
-    fun aCompactPhoneShowsEveryLetter() {
-        assertEquals(0, thinnedCount(widthDp = 360f, heightDp = 780f, fontScale = 1f))
-    }
-
-    @Test
-    fun aTypicalPhoneShowsEveryLetterUpToSlightlyLargerText() {
-        assertEquals(0, thinnedCount(widthDp = 393f, heightDp = 852f, fontScale = 1f))
-        assertEquals(0, thinnedCount(widthDp = 393f, heightDp = 852f, fontScale = 1.15f))
-    }
-
-    @Test
-    fun largeTextOnACompactPhoneStillThinsSoGlyphsNeverOverlap() {
-        assertTrue(thinnedCount(widthDp = 360f, heightDp = 780f, fontScale = 2f) > 0)
+    fun everyLetterFitsItsSlotInLandscapeAndSplitScreen() {
+        listOf(1f, 2f).forEach { fontScale ->
+            assertTrue("landscape at $fontScale", glyphFitsItsSlot(852f, 393f, fontScale))
+            assertTrue("split screen at $fontScale", glyphFitsItsSlot(393f, 400f, fontScale))
+        }
     }
 
     private companion object {

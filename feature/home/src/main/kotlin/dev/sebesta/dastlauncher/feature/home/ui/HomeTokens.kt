@@ -32,7 +32,6 @@ internal object HomeTokens {
     val MinPitch = 14.dp
 
     val MaxPitch = 30.dp
-    val ThinningPitch = 12.dp
     val GlyphEdgeInset = 24.dp
     val GlyphFontSize = 12.sp
     val StarGlyphSize = 12.dp
@@ -51,7 +50,6 @@ internal object HomeTokens {
 
     const val SCRUB_DIMMED_ALPHA = 0.3f
     val BubbleGlyphSize = 24.dp
-    val DotRadius = 2.dp
 
     val WaveBase = 80.dp
 
@@ -101,5 +99,5 @@ internal object HomeTokens {
     const val LIST_SCRIM_ALPHA = 0.96f
 
     const val ACTION_SWIPE_SHARE = 0.75f
-    const val MAX_GLYPH_FONT_SCALE = 1.3f
+    const val MAX_GLYPH_FONT_SCALE = 1.15f
 }

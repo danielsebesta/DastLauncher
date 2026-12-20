@@ -49,7 +49,6 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
-import dev.sebesta.dastlauncher.feature.home.rail.RailThinning
 import dev.sebesta.dastlauncher.feature.home.rail.RailWave
 import kotlin.math.max
 import kotlin.math.min
@@ -212,14 +211,13 @@ private fun DrawScope.drawRail(
         val isHighlighted = index == highlighted
         val alpha = visibility * if (isHighlighted) 1f else RailWave.opacity(weight)
         val center = Offset(RailWave.glyphX(baseX, shift, layout.thumbSide), centerY)
-        val thinned = RailThinning.isThinned(entries, index, geometry.pitch, paint.thinPitch)
         val glyphColor = if (isHighlighted) paint.accent else paint.color
         val text = if (entry.kind == RailEntryKind.Section) {
             if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
         } else {
             null
         }
-        drawEntry(entry, center, alpha, isHighlighted, glyphColor, paint, text, thinned)
+        drawEntry(entry, center, alpha, isHighlighted, glyphColor, paint, text)
     }
 }
 
@@ -231,23 +229,18 @@ private fun DrawScope.drawEntry(
     glyphColor: Color,
     paint: RailPaint,
     text: androidx.compose.ui.text.TextLayoutResult?,
-    thinned: Boolean,
 ) {
     when (entry.kind) {
         RailEntryKind.Section -> {
             checkNotNull(text)
-            if (thinned && !highlighted) {
-                drawCircle(paint.color, paint.dotRadius, center, alpha)
-            } else {
-                val topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f)
-                drawText(
-                    text,
-                    color = glyphColor,
-                    topLeft = topLeft,
-                    alpha = alpha,
-                    shadow = paint.glyphShadow(alpha),
-                )
-            }
+            val topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f)
+            drawText(
+                text,
+                color = glyphColor,
+                topLeft = topLeft,
+                alpha = alpha,
+                shadow = paint.glyphShadow(alpha),
+            )
         }
 
         else -> {

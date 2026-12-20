@@ -28,7 +28,7 @@
 
 - **One-handed home.** Favourites, folders, suggestions and an A–Z app list in one column, with an alphabet rail on the thumb side. Left-handed layout included.
 - **Dast Button.** A thumb-side button with your own tap and swipe actions and a long-press quick pick.
-- **Glance header.** Clock in eight styles, the next event, the next alarm and the battery. Each opens its app.
+- **Glance header.** Clock in nine styles, the next event, the next alarm and the battery. Each opens its app.
 - **Search.** Typo-tolerant search across apps, contacts, shortcuts and device settings, plus a calculator, unit converter, time zones and `/commands`.
 - **Notifications and media.** The newest notification and quick replies under each app, a summary for noisy apps, and a media card on home.
 - **Widgets.** Resizable inline widgets, stacks, a clock replacement and full-screen widgets.

@@ -33,7 +33,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
@@ -56,7 +55,12 @@ internal fun RowScope.ConnectedButtonTile(
         .fillMaxHeight()
         .heightIn(min = if (compact) Sizes.MinTouchTarget else Sizes.ConnectedButtonMinHeight)
         .semantics { role = kind.role() }
-    val shape = morphingShape(corners = corners, isSelected = isSelected, isPressed = { pressed.value })
+    val shape = morphingShape(
+        corners = corners,
+        compact = compact,
+        isSelected = isSelected,
+        isPressed = { pressed.value },
+    )
     val content: @Composable () -> Unit = {
         if (compact) {
             CompactTileContent(optionLabel = optionLabel, icon = icon)
@@ -169,9 +173,14 @@ private fun ConnectedButtonKind.role(): Role = when (this) {
 }
 
 @Composable
-private fun morphingShape(corners: TileCorners, isSelected: Boolean, isPressed: () -> Boolean): Shape {
+private fun morphingShape(
+    corners: TileCorners,
+    compact: Boolean,
+    isSelected: Boolean,
+    isPressed: () -> Boolean,
+): Shape {
     val spec = MaterialTheme.motionScheme.fastSpatialSpec<Dp>()
-    val target = if (isSelected || isPressed()) TileCorners.all(CornerRadius.ConnectedButtonActive) else corners
+    val target = if (isSelected || isPressed()) activeConnectedButtonCorners(corners, compact) else corners
     val topStart = animateDpAsState(target.topStart, spec, label = "topStart")
     val topEnd = animateDpAsState(target.topEnd, spec, label = "topEnd")
     val bottomEnd = animateDpAsState(target.bottomEnd, spec, label = "bottomEnd")

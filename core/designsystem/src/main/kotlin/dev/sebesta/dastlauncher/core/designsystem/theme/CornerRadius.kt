@@ -10,4 +10,6 @@ object CornerRadius {
     val SegmentedInner = 4.dp
 
     val ConnectedButtonActive = 32.dp
+
+    val ConnectedButtonActiveInner = 14.dp
 }

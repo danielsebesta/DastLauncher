@@ -18,7 +18,7 @@
   <string name="search_source_apps">Apps</string>
   <string name="search_source_tools">Rechner, Einheiten und Uhrzeit</string>
   <string name="search_source_shortcuts">Verknüpfungen</string>
-  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_settings">Einstellungen</string>
   <string name="search_source_contacts">Kontakte</string>
   <string name="search_source_calendar">Kalender</string>
   <string name="search_source_files">Dateien</string>

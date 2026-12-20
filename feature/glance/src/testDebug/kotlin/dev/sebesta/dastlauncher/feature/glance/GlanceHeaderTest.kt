@@ -1,18 +1,24 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import android.content.Context
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewData
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -184,6 +190,34 @@ internal class GlanceHeaderTest {
 
         compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on))
             .assertIsDisplayed()
+    }
+
+    @Test
+    fun tappingTheLoneMoonOpensDoNotDisturb() {
+        show(GlancePreviewData.idle.copy(doNotDisturbOn = true))
+
+        val moon = compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on))
+        moon.assertHeightIsAtLeast(Sizes.MinTouchTarget).performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.DoNotDisturbTapped), events)
+        assertEquals(
+            context.getString(R.string.glance_action_open_do_not_disturb),
+            moon.fetchSemanticsNode().config[SemanticsActions.OnClick].label,
+        )
+    }
+
+    @Test
+    fun aTapJustOutsideTheSlotStillOpensIt() {
+        show()
+
+        val slot = compose.onNodeWithText(context.getString(R.string.glance_slot_alarm, "07:00"))
+        val height = slot.fetchSemanticsNode().size.height.toFloat()
+        val touchTarget = with(compose.density) { Sizes.MinTouchTarget.toPx() }
+        assertTrue(height < touchTarget)
+        val reach = (touchTarget - height) / 2f
+        slot.performTouchInput { click(Offset(centerX, bottom + reach * 0.5f)) }
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.SlotTapped), events)
     }
 
     @Test

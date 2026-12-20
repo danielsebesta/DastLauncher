@@ -197,4 +197,39 @@
     <item>ventidue</item>
     <item>ventitré</item>
   </string-array>
+  <string name="glance_action_open_bluetooth">Apri impostazioni Bluetooth</string>
+  <string name="glance_action_open_do_not_disturb">Apri impostazioni Non disturbare</string>
+  <string name="glance_bluetooth_device">Dispositivo Bluetooth</string>
+  <string name="glance_bluetooth_spoken">%1$s connesso</string>
+  <string name="glance_bluetooth_spoken_battery">%1$s connesso, batteria al %2$d%%</string>
+  <string name="glance_bluetooth_action_choose">Scegli dispositivo Bluetooth</string>
+  <string name="glance_menu_bluetooth">Dispositivo Bluetooth</string>
+  <string name="glance_menu_bluetooth_summary">Mostra un dispositivo connesso e la sua batteria</string>
+  <string name="glance_menu_bluetooth_choose">Scegli dispositivo</string>
+  <string name="glance_bluetooth_title">Dispositivo Bluetooth</string>
+  <string name="glance_bluetooth_permission_needed">Consenti l\'accesso Bluetooth per vedere qui i dispositivi connessi.</string>
+  <string name="glance_bluetooth_none_connected">Nessun dispositivo Bluetooth connesso.</string>
+  <string name="glance_bluetooth_automatic">Automatico</string>
+  <string name="glance_bluetooth_automatic_summary">Mostra il primo dispositivo connesso</string>
+  <string name="glance_bluetooth_battery_percent">Batteria %1$d%%</string>
+  <string name="glance_bluetooth_edit_title">Nome e icona</string>
+  <string name="glance_bluetooth_alias">Nome</string>
+  <string name="glance_bluetooth_alias_summary">Mostrato al posto del nome del dispositivo. Resta su questo telefono.</string>
+  <string name="glance_bluetooth_icon">Icona</string>
+  <string name="glance_bluetooth_icon_automatic">Automatica</string>
+  <string name="glance_bluetooth_save">Salva</string>
+  <string name="glance_bluetooth_clear">Cancella</string>
+  <string name="glance_bluetooth_icon_earbuds">Auricolari</string>
+  <string name="glance_bluetooth_icon_headphones">Cuffie</string>
+  <string name="glance_bluetooth_icon_headset">Cuffie con microfono</string>
+  <string name="glance_bluetooth_icon_speaker">Altoparlante</string>
+  <string name="glance_bluetooth_icon_watch">Orologio</string>
+  <string name="glance_bluetooth_icon_smartwatch">Smartwatch</string>
+  <string name="glance_bluetooth_icon_phone">Telefono</string>
+  <string name="glance_bluetooth_icon_computer">Computer</string>
+  <string name="glance_bluetooth_icon_keyboard">Tastiera</string>
+  <string name="glance_bluetooth_icon_mouse">Mouse</string>
+  <string name="glance_bluetooth_icon_gamepad">Gamepad</string>
+  <string name="glance_bluetooth_icon_car">Auto</string>
+  <string name="glance_bluetooth_icon_generic">Bluetooth</string>
 </resources>

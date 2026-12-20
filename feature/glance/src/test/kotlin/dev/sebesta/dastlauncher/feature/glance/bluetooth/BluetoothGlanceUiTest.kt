@@ -1,17 +1,25 @@
 package dev.sebesta.dastlauncher.feature.glance.bluetooth
 
 import android.content.Context
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -22,7 +30,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
+import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureNodeImageWhenSettled
 import dev.sebesta.dastlauncher.feature.glance.R
 import org.junit.Assert.assertEquals
@@ -43,6 +53,16 @@ class BluetoothGlanceUiTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
 
+    private var hostView: View? = null
+
+    private fun show(content: @Composable () -> Unit) {
+        compose.setContent {
+            val view = LocalView.current
+            SideEffect { hostView = view }
+            content()
+        }
+    }
+
     private fun device(
         name: String = "Headphones",
         icon: BluetoothDeviceIcon = BluetoothDeviceIcon.Headphones,
@@ -58,12 +78,17 @@ class BluetoothGlanceUiTest {
         pinned = pinned,
     )
 
-    private fun showRow(device: BluetoothGlanceDevice?, fontScale: Float = 1f, onClick: () -> Unit = {}) {
-        compose.setContent {
+    private fun showRow(
+        device: BluetoothGlanceDevice?,
+        fontScale: Float = 1f,
+        onClick: () -> Unit = {},
+        onChoose: () -> Unit = {},
+    ) {
+        show {
             CompositionLocalProvider(LocalDensity provides Density(density = 2f, fontScale = fontScale)) {
                 DastLauncherTheme {
                     Box(Modifier.fillMaxWidth().background(Color(0xFF20242A))) {
-                        BluetoothGlanceRow(device = device, onClick = onClick, onLongClick = {})
+                        BluetoothGlanceRow(device = device, onClick = onClick, onChoose = onChoose, onLongClick = {})
                     }
                 }
             }
@@ -72,6 +97,14 @@ class BluetoothGlanceUiTest {
     }
 
     private fun assertCaptureNonBlank() {
+        awaitFirstFrame(
+            waitForIdle = {
+                compose.mainClock.advanceTimeByFrame()
+                compose.waitForIdle()
+            },
+            capture = { compose.onRoot().captureToImage().asAndroidBitmap() },
+            redraw = { compose.runOnUiThread { hostView?.rootView?.invalidate() } },
+        )
         val pixels = compose.onRoot()
             .captureNodeImageWhenSettled { compose.mainClock.advanceTimeByFrame() }
             .asImageBitmap()
@@ -102,6 +135,30 @@ class BluetoothGlanceUiTest {
     }
 
     @Test
+    fun rowOpensBluetoothAndOffersThePickerAsATalkBackAction() {
+        var chosen = 0
+        showRow(device(), onChoose = { chosen++ })
+
+        val node = compose.onNodeWithContentDescription("Headphones connected, battery at 80%").fetchSemanticsNode()
+        assertEquals(
+            context.getString(R.string.glance_action_open_bluetooth),
+            node.config[SemanticsActions.OnClick].label,
+        )
+        val choose = node.config[SemanticsActions.CustomActions]
+            .first { it.label == context.getString(R.string.glance_bluetooth_action_choose) }
+        compose.runOnUiThread { choose.action() }
+        assertEquals(1, chosen)
+    }
+
+    @Test
+    fun rowIsAtLeastATouchTargetTall() {
+        showRow(device())
+
+        compose.onNodeWithContentDescription("Headphones connected, battery at 80%")
+            .assertHeightIsAtLeast(Sizes.MinTouchTarget)
+    }
+
+    @Test
     fun unknownBatteryShowsNoPercent() {
         showRow(device(battery = null))
 
@@ -121,7 +178,7 @@ class BluetoothGlanceUiTest {
     @Test
     fun pickerOffersEveryIconAndPinsTheTappedDevice() {
         val events = mutableListOf<BluetoothPickerEvent>()
-        compose.setContent {
+        show {
             DastLauncherTheme {
                 BluetoothDeviceSheetContent(
                     devices = listOf(device(pinned = false)),
@@ -146,7 +203,7 @@ class BluetoothGlanceUiTest {
 
     @Test
     fun pickerExplainsMissingPermissionAndNoDevices() {
-        compose.setContent {
+        show {
             DastLauncherTheme {
                 BluetoothDeviceSheetContent(
                     devices = emptyList(),

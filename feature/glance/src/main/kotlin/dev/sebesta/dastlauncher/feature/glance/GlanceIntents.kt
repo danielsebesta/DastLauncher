@@ -1,19 +1,17 @@
 package dev.sebesta.dastlauncher.feature.glance
 
-import android.content.ComponentName
 import android.content.Intent
-import android.provider.AlarmClock
-import android.provider.CalendarContract
+import android.provider.Settings
 import javax.inject.Inject
 
 internal class GlanceIntents @Inject constructor() {
-    fun tap(action: GlanceTapAction, nowMillis: Long): List<Intent> = when (action) {
-        GlanceTapAction.OpenClockApp ->
-            candidates(alarms(), Intent(AlarmClock.ACTION_SHOW_TIMERS))
+    fun tap(action: GlanceTapAction, fallback: GlanceTapAction, nowMillis: Long): List<Intent> = when (action) {
+        GlanceTapAction.OpenClockApp -> listOf(showAlarmsIntent(), showTimersIntent())
 
-        GlanceTapAction.OpenCalendar -> candidates(atToday(nowMillis), calendarApp())
+        GlanceTapAction.OpenCalendar -> listOf(calendarAtIntent(nowMillis), calendarAppIntent())
 
-        is GlanceTapAction.OpenApp -> candidates(boundActivity(action), boundLauncher(action))
+        is GlanceTapAction.OpenApp ->
+            listOfNotNull(boundActivityIntent(action), boundLauncherIntent(action)) + defaultFor(fallback, nowMillis)
 
         GlanceTapAction.Nothing,
         GlanceTapAction.OpenSearch,
@@ -21,40 +19,32 @@ internal class GlanceIntents @Inject constructor() {
         -> emptyList()
     }
 
-    fun alarm(): List<Intent> = listOf(alarms())
+    fun alarm(): List<Intent> = listOf(showAlarmsIntent())
 
     fun event(event: GlanceSlot.CalendarEvent): List<Intent> =
-        candidates(eventIntent(event), calendarApp())
+        listOf(calendarEventIntent(event), calendarAtIntent(event.beginMillis), calendarAppIntent())
 
-    fun battery(): List<Intent> = listOf(Intent(Intent.ACTION_POWER_USAGE_SUMMARY))
-
-    private fun candidates(vararg intents: Intent?): List<Intent> = intents.filterNotNull()
-
-    private fun alarms() = Intent(AlarmClock.ACTION_SHOW_ALARMS)
-
-    private fun boundActivity(app: GlanceTapAction.OpenApp): Intent? = app.activityName?.let { activity ->
-        Intent(Intent.ACTION_MAIN).setComponent(ComponentName(app.packageName, activity))
-    }
-
-    private fun boundLauncher(app: GlanceTapAction.OpenApp): Intent =
-        Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(app.packageName)
-
-    private fun eventIntent(event: GlanceSlot.CalendarEvent): Intent {
-        val uri = CalendarContract.Events.CONTENT_URI.buildUpon().appendPath(event.eventId.toString()).build()
-        return Intent(Intent.ACTION_VIEW, uri)
-            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, event.beginMillis)
-            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, event.endMillis)
-            .putExtra(CalendarContract.EXTRA_EVENT_ID, event.eventId)
-    }
-
-    private fun atToday(millis: Long): Intent = Intent(
-        Intent.ACTION_VIEW,
-        CalendarContract.CONTENT_URI.buildUpon().appendPath(TIME_PATH).appendPath(millis.toString()).build(),
+    fun battery(): List<Intent> = listOf(
+        Intent(Intent.ACTION_POWER_USAGE_SUMMARY),
+        Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS),
+        Intent(Settings.ACTION_SETTINGS),
     )
 
-    private fun calendarApp() = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALENDAR)
+    fun bluetooth(): List<Intent> = listOf(
+        Intent(Settings.ACTION_BLUETOOTH_SETTINGS),
+        Intent(Settings.ACTION_SETTINGS),
+    )
+
+    fun doNotDisturb(): List<Intent> = listOf(
+        Intent(ZEN_MODE_SETTINGS),
+        Intent(Settings.ACTION_SOUND_SETTINGS),
+        Intent(Settings.ACTION_SETTINGS),
+    )
+
+    private fun defaultFor(fallback: GlanceTapAction, nowMillis: Long): List<Intent> =
+        if (fallback is GlanceTapAction.OpenApp) emptyList() else tap(fallback, fallback, nowMillis)
 
     private companion object {
-        const val TIME_PATH = "time"
+        const val ZEN_MODE_SETTINGS = "android.settings.ZEN_MODE_SETTINGS"
     }
 }

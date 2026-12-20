@@ -133,12 +133,15 @@ internal class FakeGlanceLauncher : GlanceLauncher {
 
     val taps = mutableListOf<GlanceTapAction>()
 
+    val fallbacks = mutableListOf<GlanceTapAction>()
+
     var tapAt: Long? = null
     var slotOpened: GlanceSlot? = null
 
-    override fun openTap(action: GlanceTapAction, nowMillis: Long) {
+    override fun openTap(action: GlanceTapAction, fallback: GlanceTapAction, nowMillis: Long) {
         opened += TAP
         taps += action
+        fallbacks += fallback
         tapAt = nowMillis
     }
 
@@ -147,9 +150,19 @@ internal class FakeGlanceLauncher : GlanceLauncher {
         slotOpened = slot
     }
 
+    override fun openBluetooth() {
+        opened += BLUETOOTH
+    }
+
+    override fun openDoNotDisturb() {
+        opened += DO_NOT_DISTURB
+    }
+
     companion object {
         const val TAP = "tap"
         const val SLOT = "slot"
+        const val BLUETOOTH = "bluetooth"
+        const val DO_NOT_DISTURB = "do not disturb"
     }
 }
 

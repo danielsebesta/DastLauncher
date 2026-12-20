@@ -20,16 +20,17 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 
 ### 2.2 Tap targets and quick settings
 
-4. **Clock tap:** launches the target chosen in `"Clock tap opens"` (default: system Clock app via `AlarmClock.ACTION_SHOW_ALARMS`).
-5. **Date tap:** launches the target chosen in `"Date tap opens"` (default: default Calendar app via `Intent.CATEGORY_APP_CALENDAR`).
+4. **Clock tap:** launches the target chosen in `"Clock tap opens"` (default: system Clock app via `AlarmClock.ACTION_SHOW_ALARMS`, then `AlarmClock.ACTION_SHOW_TIMERS`).
+5. **Date tap:** launches the target chosen in `"Date tap opens"` (default: today in the Calendar app via `CalendarContract.CONTENT_URI/time/<now>`, then any Calendar app via `Intent.makeMainSelectorActivity(ACTION_MAIN, CATEGORY_APP_CALENDAR)`).
 6. **Weather tap** (on the weather chip beside the date): opens the configured weather provider app.
 7. **Adaptive slot tap:** opens the item currently shown:
-   - **Next calendar event:** opens that occurrence in the Calendar app (`ACTION_VIEW` on `CalendarContract.Events.CONTENT_URI` with `EXTRA_EVENT_BEGIN_TIME` and `EXTRA_EVENT_END_TIME`).
-   - **Next alarm:** launches `AlarmClockInfo.showIntent` if non-null, otherwise `AlarmClock.ACTION_SHOW_ALARMS`.
-   - **Battery/charging:** opens `Intent.ACTION_POWER_USAGE_SUMMARY` (Settings > Battery).
+   - **Next calendar event:** opens that occurrence in the Calendar app (`ACTION_VIEW` on `CalendarContract.Events.CONTENT_URI` with `EXTRA_EVENT_BEGIN_TIME` and `EXTRA_EVENT_END_TIME`), then its day, then any Calendar app.
+   - **Next alarm:** launches `AlarmClockInfo.showIntent` if non-null, sent with the visible-sender background activity start mode (Android 14+), otherwise `AlarmClock.ACTION_SHOW_ALARMS`.
+   - **Battery/charging:** opens `Intent.ACTION_POWER_USAGE_SUMMARY` (Settings > Battery), then `Settings.ACTION_BATTERY_SAVER_SETTINGS`, then Settings.
+   - **Do Not Disturb moon** (alone, when no item holds the slot): opens `android.settings.ZEN_MODE_SETTINGS`, then sound settings, then Settings.
 8. **Timer tap** (when a running timer replaces the date, rule 12): fires the timer notification's `contentIntent` (fallback: `AlarmClock.ACTION_SHOW_TIMERS`).
 9. **Search button:** opens Search (`search.md`). It cannot be disabled if no home gesture is bound to `"Open search"` (`settings-backup-onboarding.md` rule 36).
-10. **Unavailable target:** if a rebound app or fallback screen cannot be resolved (`ActivityNotFoundException` or `CanceledException`), Home stays open and a snackbar says `"Can't open app"` with a `"Choose"` action that opens Settings > Home > Glance header.
+10. **Unavailable target:** every tap tries its targets in order and stops at the first one that starts. A rebound app that is gone falls back to the default target of that line; the user's choice stays saved, so reinstalling the app brings it back. If nothing resolves, Home stays open and nothing happens.
 11. **Long-press:** long-pressing empty header text (clock, date, or adaptive slot) opens a compact Glance quick-settings modal bottom sheet with switches for Next event, Alarm, Battery, Weather, and a `"More options"` row jumping to Settings > Home > Glance header. The sheet also has `"Move clock & favourites"` ([home-and-rail.md](home-and-rail.md) rule 3).
 
 ### 2.3 How the header adapts
@@ -69,7 +70,9 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 - **Line 4** under the adaptive slot shows one connected device: its icon, its name (the user's alias
   when set, otherwise the advertised name shortened), and the battery percent only when known. It
   collapses when the switch is off, nothing is connected, or the pinned device is not connected.
-  Tapping it, or the menu's "Choose device" row, opens the picker sheet; long-press opens the home menu.
+  Tapping it opens Bluetooth settings (`Settings.ACTION_BLUETOOTH_SETTINGS`, then Settings). The menu's
+  "Choose device" row, or the line's "Choose Bluetooth device" TalkBack action, opens the picker sheet;
+  long-press opens the home menu.
 - **Source:** broadcasts only, no polling. `ACTION_ACL_CONNECTED` / `ACTION_ACL_DISCONNECTED` track the
   connected set, the hidden battery broadcast
   (`android.bluetooth.device.action.BATTERY_LEVEL_CHANGED`, level extra
@@ -107,7 +110,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 | Calendar permission missing (Next event On) | Inline outlined card in Line 3 with `"Allow"` and `"Turn off"` | Grant `READ_CALENDAR` or tap `"Turn off"` |
 | Weather enabled, no supported app installed | Line 2 shows Date without weather; Settings row states `"No supported weather app installed"` | Install supported weather app or turn Weather off |
 | Weather enabled, data missing or stale (> 6 h) | Line 2 omits weather; Glance sheet notes `"Weather outdated"` | Open weather app to refresh |
-| Tap target app uninstalled | Snackbar `"Can't open app"` with `"Choose"` | Pick replacement app in Settings > Home |
+| Tap target app uninstalled | The tap opens the line's default target; the choice stays saved | Reinstall the app or pick another in Settings > Home |
 | Contrast below 4.5:1 on bright wallpaper | Adaptive translucent scrim behind header text | Automatic |
 
 ## 4. Settings
@@ -131,7 +134,7 @@ All settings live in **Settings > Home > Glance header** (with quick toggles in 
 ## 5. Accessibility
 
 - **TalkBack:** Clock, Date (or running timer), Weather chip, Adaptive slot, and Search button are separate focus stops in top-to-bottom, start-to-end reading order. When a running timer replaces the Date, its `liveRegion` announces only state changes (`"Timer started"`, `"Timer finished"`), never every second tick; focusing it reads the current remaining time. Each element announces its tap action (`"Double tap to open Clock"`).
-- **Switch Access:** Clock, Date, Adaptive slot, Search button, and the inline permission card's `"Allow"` and `"Turn off"` buttons are standard focusable stops (`>= 48 dp` touch target height). Glance settings are reachable via Settings > Home without long-pressing.
+- **Switch Access:** Clock, Date, Adaptive slot, the lone Do Not Disturb moon, the Bluetooth line, Search button, and the inline permission card's `"Allow"` and `"Turn off"` buttons are standard focusable stops (`>= 48 dp` touch target height). Glance settings are reachable via Settings > Home without long-pressing.
 - **Large text (200 %):** Clock scales up within a single-line cap (`maxLines = 1`, stepping down display size if needed so digits never wrap across lines). Date, weather, and Adaptive slot wrap cleanly up to 2 lines and push the column's top line down rather than clipping or overlapping.
 - **Reduced motion:** when animations are disabled in system settings, `MotionScheme.expressive()` transitions become an instant swap with zero spring motion.
 - **RTL:** header alignment mirrors (unless overridden by `Thumb side` rules on compact Home), icons and text mirror, and numeric clock/timer strings (`14:30`, `04:12`) keep LTR digit order.
@@ -159,7 +162,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 1. Fresh install on API 29 and API 37 shows Clock, Date, Search button, and (if charging or <= 20% or alarm <= 12h) the Adaptive slot, with zero runtime permission dialogs and zero inline permission cards.
 2. Turning system time forward or changing 12h/24h format updates the Clock within 1 second of `ACTION_TIME_TICK` / `ACTION_TIME_CHANGED`.
-3. Rebinding `"Clock tap opens"` and `"Date tap opens"` to custom apps launches those apps when tapped; uninstalling a bound app shows `"Can't open app"` with `"Choose"`.
+3. Rebinding `"Clock tap opens"` and `"Date tap opens"` to custom apps launches those apps when tapped; uninstalling a bound app makes the tap open the line's default target.
 4. Turning `"Next event"` On prompts the explanation sheet then `READ_CALENDAR`; granting displays an imminent calendar event (within 30 minutes) over an alarm due in 6 hours.
 5. Revoking `READ_CALENDAR` in system settings while `"Next event"` is On renders the inline outlined card in Line 3 (not a full-width top banner above the Clock) with `"Allow"` and `"Turn off"`; tapping `"Turn off"` removes the card immediately.
 6. With Notification Access active, starting a 5-minute countdown timer in the Clock app replaces Line 2's Date with the live countdown while Line 3 keeps showing the next event or alarm; cancelling the timer restores the Date.

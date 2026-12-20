@@ -9,6 +9,10 @@ sealed interface GlanceEvent {
 
     data object SlotTapped : GlanceEvent
 
+    data object BluetoothTapped : GlanceEvent
+
+    data object DoNotDisturbTapped : GlanceEvent
+
     data object MediaVisibilityToggled : GlanceEvent
 
     data object HeaderLongPressed : GlanceEvent

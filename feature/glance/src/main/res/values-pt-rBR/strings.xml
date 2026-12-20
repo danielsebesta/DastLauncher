@@ -197,4 +197,39 @@
     <item>vinte e duas</item>
     <item>vinte e três</item>
   </string-array>
+  <string name="glance_action_open_bluetooth">Abrir configurações do Bluetooth</string>
+  <string name="glance_action_open_do_not_disturb">Abrir configurações do Não perturbe</string>
+  <string name="glance_bluetooth_device">Dispositivo Bluetooth</string>
+  <string name="glance_bluetooth_spoken">%1$s conectado</string>
+  <string name="glance_bluetooth_spoken_battery">%1$s conectado, bateria em %2$d%%</string>
+  <string name="glance_bluetooth_action_choose">Escolher dispositivo Bluetooth</string>
+  <string name="glance_menu_bluetooth">Dispositivo Bluetooth</string>
+  <string name="glance_menu_bluetooth_summary">Mostrar um dispositivo conectado e a bateria dele</string>
+  <string name="glance_menu_bluetooth_choose">Escolher dispositivo</string>
+  <string name="glance_bluetooth_title">Dispositivo Bluetooth</string>
+  <string name="glance_bluetooth_permission_needed">Permita o acesso ao Bluetooth para ver os dispositivos conectados aqui.</string>
+  <string name="glance_bluetooth_none_connected">Nenhum dispositivo Bluetooth conectado.</string>
+  <string name="glance_bluetooth_automatic">Automático</string>
+  <string name="glance_bluetooth_automatic_summary">Mostrar o primeiro dispositivo conectado</string>
+  <string name="glance_bluetooth_battery_percent">Bateria %1$d%%</string>
+  <string name="glance_bluetooth_edit_title">Nome e ícone</string>
+  <string name="glance_bluetooth_alias">Nome</string>
+  <string name="glance_bluetooth_alias_summary">Aparece no lugar do nome do dispositivo. Fica neste celular.</string>
+  <string name="glance_bluetooth_icon">Ícone</string>
+  <string name="glance_bluetooth_icon_automatic">Automático</string>
+  <string name="glance_bluetooth_save">Salvar</string>
+  <string name="glance_bluetooth_clear">Limpar</string>
+  <string name="glance_bluetooth_icon_earbuds">Fones intra-auriculares</string>
+  <string name="glance_bluetooth_icon_headphones">Fones de ouvido</string>
+  <string name="glance_bluetooth_icon_headset">Headset</string>
+  <string name="glance_bluetooth_icon_speaker">Alto-falante</string>
+  <string name="glance_bluetooth_icon_watch">Relógio</string>
+  <string name="glance_bluetooth_icon_smartwatch">Smartwatch</string>
+  <string name="glance_bluetooth_icon_phone">Celular</string>
+  <string name="glance_bluetooth_icon_computer">Computador</string>
+  <string name="glance_bluetooth_icon_keyboard">Teclado</string>
+  <string name="glance_bluetooth_icon_mouse">Mouse</string>
+  <string name="glance_bluetooth_icon_gamepad">Controle</string>
+  <string name="glance_bluetooth_icon_car">Carro</string>
+  <string name="glance_bluetooth_icon_generic">Bluetooth</string>
 </resources>

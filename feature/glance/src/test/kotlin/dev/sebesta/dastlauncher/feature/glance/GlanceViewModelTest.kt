@@ -257,7 +257,29 @@ internal class GlanceViewModelTest {
         viewModel.onEvent(GlanceEvent.ClockTapped)
 
         assertEquals(listOf(GlanceTapAction.OpenApp("dev.example")), launcher.taps)
+        assertEquals(listOf(GlanceTapAction.ClockDefault), launcher.fallbacks)
         assertEquals(GlanceTapAction.OpenApp("dev.example"), viewModel.uiState.value.clockTapAction)
+    }
+
+    @Test
+    fun tappingTheDateFallsBackToTheCalendarDefault() {
+        viewModel().onEvent(GlanceEvent.DateTapped)
+
+        assertEquals(listOf(GlanceTapAction.DateDefault), launcher.fallbacks)
+    }
+
+    @Test
+    fun tappingTheBluetoothLineOpensTheBluetoothSettings() {
+        viewModel().onEvent(GlanceEvent.BluetoothTapped)
+
+        assertEquals(listOf(FakeGlanceLauncher.BLUETOOTH), launcher.opened)
+    }
+
+    @Test
+    fun tappingTheMoonOpensDoNotDisturb() {
+        viewModel().onEvent(GlanceEvent.DoNotDisturbTapped)
+
+        assertEquals(listOf(FakeGlanceLauncher.DO_NOT_DISTURB), launcher.opened)
     }
 
     @Test

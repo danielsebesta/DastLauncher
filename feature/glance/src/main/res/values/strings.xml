@@ -4,6 +4,8 @@
   <string name="glance_action_open_calendar">Open calendar</string>
   <string name="glance_action_open_alarm">Open alarm</string>
   <string name="glance_action_open_battery">Open battery settings</string>
+  <string name="glance_action_open_bluetooth">Open Bluetooth settings</string>
+  <string name="glance_action_open_do_not_disturb">Open Do Not Disturb settings</string>
   <string name="glance_action_open_event">Open event</string>
   <string name="glance_action_allow_calendar">Allow calendar access</string>
   <string name="glance_action_hide_media">Hide media controls</string>
@@ -198,38 +200,38 @@
     <item>twenty-three</item>
   </string-array>
   <string name="glance_date_with_battery" translatable="false">%1$s · %2$d%%</string>
-  <string name="glance_bluetooth_device" translatable="false">Bluetooth device</string>
+  <string name="glance_bluetooth_device">Bluetooth device</string>
   <string name="glance_bluetooth_with_battery" translatable="false">%1$s · %2$d%%</string>
-  <string name="glance_bluetooth_spoken" translatable="false">%1$s connected</string>
-  <string name="glance_bluetooth_spoken_battery" translatable="false">%1$s connected, battery at %2$d%%</string>
-  <string name="glance_bluetooth_action_choose" translatable="false">Choose Bluetooth device</string>
-  <string name="glance_menu_bluetooth" translatable="false">Bluetooth device</string>
-  <string name="glance_menu_bluetooth_summary" translatable="false">Show a connected device and its battery</string>
-  <string name="glance_menu_bluetooth_choose" translatable="false">Choose device</string>
-  <string name="glance_bluetooth_title" translatable="false">Bluetooth device</string>
-  <string name="glance_bluetooth_permission_needed" translatable="false">Allow Bluetooth access to see connected devices here.</string>
-  <string name="glance_bluetooth_none_connected" translatable="false">No Bluetooth device is connected.</string>
-  <string name="glance_bluetooth_automatic" translatable="false">Automatic</string>
-  <string name="glance_bluetooth_automatic_summary" translatable="false">Show the first connected device</string>
-  <string name="glance_bluetooth_battery_percent" translatable="false">Battery %1$d%%</string>
-  <string name="glance_bluetooth_edit_title" translatable="false">Name and icon</string>
-  <string name="glance_bluetooth_alias" translatable="false">Name</string>
-  <string name="glance_bluetooth_alias_summary" translatable="false">Shown instead of the device name. Kept on this phone.</string>
-  <string name="glance_bluetooth_icon" translatable="false">Icon</string>
-  <string name="glance_bluetooth_icon_automatic" translatable="false">Automatic</string>
-  <string name="glance_bluetooth_save" translatable="false">Save</string>
-  <string name="glance_bluetooth_clear" translatable="false">Clear</string>
-  <string name="glance_bluetooth_icon_earbuds" translatable="false">Earbuds</string>
-  <string name="glance_bluetooth_icon_headphones" translatable="false">Headphones</string>
-  <string name="glance_bluetooth_icon_headset" translatable="false">Headset</string>
-  <string name="glance_bluetooth_icon_speaker" translatable="false">Speaker</string>
-  <string name="glance_bluetooth_icon_watch" translatable="false">Watch</string>
-  <string name="glance_bluetooth_icon_smartwatch" translatable="false">Smartwatch</string>
-  <string name="glance_bluetooth_icon_phone" translatable="false">Phone</string>
-  <string name="glance_bluetooth_icon_computer" translatable="false">Computer</string>
-  <string name="glance_bluetooth_icon_keyboard" translatable="false">Keyboard</string>
-  <string name="glance_bluetooth_icon_mouse" translatable="false">Mouse</string>
-  <string name="glance_bluetooth_icon_gamepad" translatable="false">Gamepad</string>
-  <string name="glance_bluetooth_icon_car" translatable="false">Car</string>
-  <string name="glance_bluetooth_icon_generic" translatable="false">Bluetooth</string>
+  <string name="glance_bluetooth_spoken">%1$s connected</string>
+  <string name="glance_bluetooth_spoken_battery">%1$s connected, battery at %2$d%%</string>
+  <string name="glance_bluetooth_action_choose">Choose Bluetooth device</string>
+  <string name="glance_menu_bluetooth">Bluetooth device</string>
+  <string name="glance_menu_bluetooth_summary">Show a connected device and its battery</string>
+  <string name="glance_menu_bluetooth_choose">Choose device</string>
+  <string name="glance_bluetooth_title">Bluetooth device</string>
+  <string name="glance_bluetooth_permission_needed">Allow Bluetooth access to see connected devices here.</string>
+  <string name="glance_bluetooth_none_connected">No Bluetooth device is connected.</string>
+  <string name="glance_bluetooth_automatic">Automatic</string>
+  <string name="glance_bluetooth_automatic_summary">Show the first connected device</string>
+  <string name="glance_bluetooth_battery_percent">Battery %1$d%%</string>
+  <string name="glance_bluetooth_edit_title">Name and icon</string>
+  <string name="glance_bluetooth_alias">Name</string>
+  <string name="glance_bluetooth_alias_summary">Shown instead of the device name. Kept on this phone.</string>
+  <string name="glance_bluetooth_icon">Icon</string>
+  <string name="glance_bluetooth_icon_automatic">Automatic</string>
+  <string name="glance_bluetooth_save">Save</string>
+  <string name="glance_bluetooth_clear">Clear</string>
+  <string name="glance_bluetooth_icon_earbuds">Earbuds</string>
+  <string name="glance_bluetooth_icon_headphones">Headphones</string>
+  <string name="glance_bluetooth_icon_headset">Headset</string>
+  <string name="glance_bluetooth_icon_speaker">Speaker</string>
+  <string name="glance_bluetooth_icon_watch">Watch</string>
+  <string name="glance_bluetooth_icon_smartwatch">Smartwatch</string>
+  <string name="glance_bluetooth_icon_phone">Phone</string>
+  <string name="glance_bluetooth_icon_computer">Computer</string>
+  <string name="glance_bluetooth_icon_keyboard">Keyboard</string>
+  <string name="glance_bluetooth_icon_mouse">Mouse</string>
+  <string name="glance_bluetooth_icon_gamepad">Gamepad</string>
+  <string name="glance_bluetooth_icon_car">Car</string>
+  <string name="glance_bluetooth_icon_generic">Bluetooth</string>
 </resources>

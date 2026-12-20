@@ -192,4 +192,39 @@
     <item>huszonkét</item>
     <item>huszonhárom</item>
   </string-array>
+  <string name="glance_action_open_bluetooth">Bluetooth-beállítások megnyitása</string>
+  <string name="glance_action_open_do_not_disturb">Ne zavarjanak beállítások megnyitása</string>
+  <string name="glance_bluetooth_device">Bluetooth-eszköz</string>
+  <string name="glance_bluetooth_spoken">%1$s csatlakoztatva</string>
+  <string name="glance_bluetooth_spoken_battery">%1$s csatlakoztatva, akkumulátor: %2$d%%</string>
+  <string name="glance_bluetooth_action_choose">Bluetooth-eszköz kiválasztása</string>
+  <string name="glance_menu_bluetooth">Bluetooth-eszköz</string>
+  <string name="glance_menu_bluetooth_summary">Egy csatlakoztatott eszköz és az akkumulátora</string>
+  <string name="glance_menu_bluetooth_choose">Eszköz kiválasztása</string>
+  <string name="glance_bluetooth_title">Bluetooth-eszköz</string>
+  <string name="glance_bluetooth_permission_needed">Engedélyezd a Bluetooth-hozzáférést, hogy itt lásd a csatlakoztatott eszközöket.</string>
+  <string name="glance_bluetooth_none_connected">Nincs csatlakoztatott Bluetooth-eszköz.</string>
+  <string name="glance_bluetooth_automatic">Automatikus</string>
+  <string name="glance_bluetooth_automatic_summary">Az első csatlakoztatott eszköz megjelenítése</string>
+  <string name="glance_bluetooth_battery_percent">Akkumulátor: %1$d%%</string>
+  <string name="glance_bluetooth_edit_title">Név és ikon</string>
+  <string name="glance_bluetooth_alias">Név</string>
+  <string name="glance_bluetooth_alias_summary">Az eszköz neve helyett jelenik meg. Csak ezen a telefonon marad.</string>
+  <string name="glance_bluetooth_icon">Ikon</string>
+  <string name="glance_bluetooth_icon_automatic">Automatikus</string>
+  <string name="glance_bluetooth_save">Mentés</string>
+  <string name="glance_bluetooth_clear">Törlés</string>
+  <string name="glance_bluetooth_icon_earbuds">Fülhallgató</string>
+  <string name="glance_bluetooth_icon_headphones">Fejhallgató</string>
+  <string name="glance_bluetooth_icon_headset">Headset</string>
+  <string name="glance_bluetooth_icon_speaker">Hangszóró</string>
+  <string name="glance_bluetooth_icon_watch">Óra</string>
+  <string name="glance_bluetooth_icon_smartwatch">Okosóra</string>
+  <string name="glance_bluetooth_icon_phone">Telefon</string>
+  <string name="glance_bluetooth_icon_computer">Számítógép</string>
+  <string name="glance_bluetooth_icon_keyboard">Billentyűzet</string>
+  <string name="glance_bluetooth_icon_mouse">Egér</string>
+  <string name="glance_bluetooth_icon_gamepad">Játékvezérlő</string>
+  <string name="glance_bluetooth_icon_car">Autó</string>
+  <string name="glance_bluetooth_icon_generic">Bluetooth</string>
 </resources>

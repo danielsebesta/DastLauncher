@@ -72,7 +72,7 @@ class HomeLandscapeRailTest {
             val pitch = maxOf(strip.height / (entries.size + 1), HomeTokens.MinPitch.toPx())
             val centre = { index: Int -> strip.top + pitch * (index + 1) }
             val glyph = railGlyphHeight()
-            val thinPitch = HomeTokens.ThinningPitch.toPx()
+            val thinPitch = railThinPitch()
             val drawn = entries.indices.filter { !RailThinning.isThinned(entries, it, pitch, thinPitch) }
             drawn.zipWithNext().forEach { (upper, lower) ->
                 val gap = centre(lower) - centre(upper)

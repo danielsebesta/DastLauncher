@@ -207,3 +207,6 @@ internal fun Density.railGlyphHeight(): Float = maxOf(
     HomeTokens.StarGlyphSize.toPx(),
     HomeTokens.GearGlyphSize.toPx(),
 )
+
+internal fun Density.railThinPitch(): Float =
+    HomeTokens.ThinningPitch.toPx() * fontScale.coerceIn(1f, HomeTokens.MAX_GLYPH_FONT_SCALE)

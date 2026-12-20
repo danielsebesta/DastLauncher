@@ -59,8 +59,7 @@ internal fun rememberRailPaint(): RailPaint {
                 circleRadius = HomeTokens.SymbolsGlyphRadius.toPx(),
                 gearSize = HomeTokens.GearGlyphSize.toPx(),
                 dotRadius = HomeTokens.DotRadius.toPx(),
-                thinPitch = HomeTokens.ThinningPitch.toPx() *
-                    density.fontScale.coerceIn(1f, HomeTokens.MAX_GLYPH_FONT_SCALE),
+                thinPitch = railThinPitch(),
                 glyphShadowRadius = HomeTokens.GlyphShadowRadius.toPx(),
                 glyphShadowDy = HomeTokens.GlyphShadowDy.toPx(),
                 bubbleDiameter = Sizes.LetterBubbleCompact.toPx(),

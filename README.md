@@ -46,7 +46,7 @@
 ## Install
 
 - **Obtainium** keeps DastLauncher up to date straight from GitHub Releases. With Obtainium installed, [add DastLauncher in one tap](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher), or add `https://github.com/danielsebesta/DastLauncher` as a new app.
-- **Manually:** download `DastLauncher-vX.Y.Z.apk` from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) and install it. `SHA256SUMS` next to it lets you check the download: `sha256sum -c SHA256SUMS`.
+- **Manually:** download `DastLauncher-vX.Y.Z.apk` and `SHA256SUMS` from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) into the same folder, check the APK with `sha256sum -c SHA256SUMS`, then install it.
 
 Pick DastLauncher when Android asks for a home app, or open its settings from your current launcher's app drawer. Android 10 or newer.
 

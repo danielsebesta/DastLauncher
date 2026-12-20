@@ -19,6 +19,8 @@ internal sealed interface ArbiterEffect {
 
     data class SwipeCancelled(val key: String) : ArbiterEffect
 
+    data class EmptySpaceSwipePulled(val distance: Float) : ArbiterEffect
+
     data object EmptySpaceSwipeUpArmed : ArbiterEffect
 
     data object EmptySpaceSwipeUpCommitted : ArbiterEffect

@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.OverscrollEffect
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Box
@@ -22,6 +23,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +45,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.motion.rememberExpressiveOverscrollEffect
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideInHorizontally
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideOutHorizontally
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -111,6 +114,9 @@ internal fun HomeSurface(
     val environment = rowEnvironment(scene, onEvent)
     HomeSurfaceKeys(scene, onEvent)
     val arrival = rememberHomeArrival(scene.column.reducedMotion)
+    val pull = rememberExpressiveOverscrollEffect()
+    gestures.pull.effect = pull
+    gestures.pull.scope = rememberCoroutineScope()
 
     Box(
         modifier
@@ -122,15 +128,20 @@ internal fun HomeSurface(
                 longPressMillis = viewConfiguration.longPressTimeoutMillis,
                 classify = gestures::classify,
                 onEffect = gestures::handle,
-                onTouchEnd = { onEvent(HomeEvent.TouchEnded) },
+                onTouchEnd = {
+                    gestures.pull.release()
+                    onEvent(HomeEvent.TouchEnded)
+                },
                 onPointerTime = { gestures.eventTimeMs = it },
             ),
     ) {
         SurfaceShades(scene)
-        ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
-            ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection)
+        Box(Modifier.matchParentSize().pulledBy(pull)) {
+            ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
+                ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection, pull)
+            }
+            InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
         }
-        InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
         ScrimPanes(scene, atRest, onEvent)
     }
 }
@@ -188,6 +199,7 @@ private fun ColumnPane(
     widget: (@Composable (WidgetSlotState) -> Unit)?,
     setupCards: (@Composable () -> Unit)?,
     contentDirection: LayoutDirection,
+    pull: OverscrollEffect?,
 ) {
     val density = LocalDensity.current
     val state = scene.state
@@ -227,8 +239,12 @@ private fun ColumnPane(
                 direction = contentDirection,
             ),
             userScrollEnabled = !column.masked,
+            overscroll = pull,
             modifier = Modifier
-                .graphicsLayer { alpha = column.closeFade.alpha.value }
+                .graphicsLayer {
+                    alpha = column.closeFade.alpha.value
+                    translationY = column.closeFade.shift.value
+                }
                 .padding(top = with(density) { metrics.columnStart.toDp() })
                 .absolutePadding(
                     left = with(density) { metrics.leftInset.toDp() },

@@ -17,8 +17,10 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
+import dev.sebesta.dastlauncher.core.designsystem.motion.expressiveSpatialSpec
 import dev.sebesta.dastlauncher.feature.home.HomeSection
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.applist.AppListInput
@@ -50,7 +52,7 @@ internal class HomeColumnState(
 
     val closeFade = ListCloseFade(scope)
 
-    var closeFadeSpec: AnimationSpec<Float>? = null
+    var closeMotion: ListCloseMotion? = null
 
     private var position by mutableStateOf<ColumnPosition>(ColumnPosition.Free)
 
@@ -116,9 +118,9 @@ internal class HomeColumnState(
     }
 
     fun returnToRest(animated: Boolean = true) {
-        val spec = closeFadeSpec?.takeUnless { reducedMotion }
-        if (spec != null && animated && listOpen) {
-            closeFade.start(spec) { returnToRest(animated = false) }
+        val motion = closeMotion?.takeUnless { reducedMotion }
+        if (motion != null && animated && listOpen) {
+            closeFade.start(motion) { returnToRest(animated = false) }
             return
         }
         closeFade.cancel()
@@ -226,7 +228,12 @@ internal fun rememberHomeColumnState(
     column.maskWhileScrubbing = state.preferences.maskWhileScrubbing
 
     val effectsSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
-    column.closeFadeSpec = effectsSpec
+    val closeShift = with(LocalDensity.current) { HomeTokens.ListCloseShift.toPx() }
+    column.closeMotion = ListCloseMotion(
+        effects = effectsSpec,
+        spatial = expressiveSpatialSpec(),
+        distance = closeShift,
+    )
     LaunchedEffect(column.masked, reducedMotion) {
         when {
             column.masked -> column.mask.snapTo(1f)

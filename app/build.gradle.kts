@@ -6,6 +6,13 @@ plugins {
     id("dastlauncher.hilt")
 }
 
+val releaseKeystorePath = providers.environmentVariable("RELEASE_KEYSTORE_PATH").map { it.trim() }.orNull
+val releaseKeystorePassword = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").map { it.trim() }.orNull
+val releaseKeyAlias = providers.environmentVariable("RELEASE_KEY_ALIAS").map { it.trim() }.orNull
+val releaseKeyPassword = providers.environmentVariable("RELEASE_KEY_PASSWORD").map { it.trim() }.orNull
+val releaseSigningAvailable = listOf(releaseKeystorePath, releaseKeystorePassword, releaseKeyAlias, releaseKeyPassword)
+    .all { !it.isNullOrEmpty() }
+
 android {
     namespace = "dev.sebesta.dastlauncher"
 
@@ -13,6 +20,22 @@ android {
         applicationId = "dev.sebesta.dastlauncher"
         versionCode = 1
         versionName = "0.1.0"
+    }
+
+    signingConfigs {
+        if (releaseSigningAvailable) {
+            create("release") {
+                storeFile = file(releaseKeystorePath!!)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     buildTypes {
@@ -23,6 +46,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
 
         create("benchmark") {

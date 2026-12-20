@@ -6,7 +6,6 @@ import androidx.annotation.StringRes
 internal fun SettingsPage.title(): Int = when (this) {
     SettingsPage.Root -> R.string.settings_title
     SettingsPage.Appearance -> R.string.settings_section_appearance
-    SettingsPage.Themes -> R.string.settings_themes_title
     SettingsPage.IconPacks -> R.string.settings_icon_packs_title
     SettingsPage.Home -> R.string.settings_section_home
     SettingsPage.Modes -> R.string.settings_modes_title
@@ -19,6 +18,6 @@ internal fun SettingsPage.title(): Int = when (this) {
 }
 
 internal fun SettingsPage.path(): List<Int> = when (this) {
-    SettingsPage.Themes, SettingsPage.IconPacks -> listOf(SettingsPage.Appearance.title(), title())
+    SettingsPage.IconPacks -> listOf(SettingsPage.Appearance.title(), title())
     else -> listOf(title())
 }

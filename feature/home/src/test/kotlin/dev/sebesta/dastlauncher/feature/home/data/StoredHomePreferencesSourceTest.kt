@@ -7,7 +7,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
@@ -127,8 +126,6 @@ class StoredHomePreferencesSourceTest {
         override val gestures: Flow<GestureBindings> = flowOf(GestureBindings.Defaults)
 
         override suspend fun setTheme(theme: ThemeMode) = error("Not written in this test")
-
-        override suspend fun setAccent(accent: AccentSource) = error("Not written in this test")
 
         override suspend fun setPitchBlack(on: Boolean) = error("Not written in this test")
 

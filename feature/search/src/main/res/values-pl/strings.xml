@@ -131,8 +131,6 @@
   <string name="search_command_settings_desc">Otwórz ustawienia DastLaunchera</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Pokaż lub ukryj pasek alfabetu</string>
-  <string name="search_command_theme">/theme</string>
-  <string name="search_command_theme_desc">Przełącz na następny styl motywu</string>
   <string name="search_command_dialog_title">Uruchomić %1$s?</string>
   <string name="search_command_run">Uruchom</string>
   <string name="search_command_cancel">Anuluj</string>

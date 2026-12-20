@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
@@ -15,12 +14,9 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
-import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
-import dev.sebesta.dastlauncher.core.designsystem.theme.LocalWallpaperHint
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.feature.settings.R
@@ -84,22 +80,6 @@ private fun AppearanceThemeGroup(
                 enabled = enabled,
             )
         }
-        setting(SearchableSetting.AccentSource) {
-            SettingsValueRow(
-                title = stringResource(R.string.settings_accent_source_title),
-                value = stringResource(appearance.accent.kind().label),
-                onClick = { openDialog(AppearanceDialog.AccentSource) },
-                enabled = enabled,
-            )
-        }
-        if (appearance.accent != AccentSource.Wallpaper) {
-            val detail = if (appearance.accent is AccentSource.Preset) {
-                SearchableSetting.PresetAccent
-            } else {
-                SearchableSetting.CustomAccent
-            }
-            setting(detail) { AccentDetailRow(appearance.accent, enabled, openDialog) }
-        }
         setting(SearchableSetting.WallpaperDim) {
             SettingsSliderRow(
                 title = stringResource(R.string.settings_wallpaper_dim_title),
@@ -108,14 +88,6 @@ private fun AppearanceThemeGroup(
                 step = AppearanceSettings.HOME_DIM_STEP_PERCENT,
                 valueLabel = { stringResource(R.string.settings_wallpaper_dim_value, it) },
                 onValueChangeFinished = { onEvent(SettingsEvent.WallpaperDimChanged(it)) },
-                enabled = enabled,
-            )
-        }
-        setting(SearchableSetting.ThemePresets) {
-            SettingsNavigationRow(
-                title = stringResource(R.string.settings_themes_title),
-                summary = stringResource(R.string.settings_themes_summary),
-                onClick = { onEvent(SettingsEvent.PageOpened(SettingsPage.Themes)) },
                 enabled = enabled,
             )
         }
@@ -230,36 +202,7 @@ private fun SettingsCardGroupScope.iconTweakRows(
     }
 }
 
-private enum class AppearanceDialog { Theme, AccentSource, PresetAccent, CustomAccent, Font, FontSize, IconShape }
-
-@Composable
-private fun AccentDetailRow(
-    accent: AccentSource,
-    enabled: Boolean,
-    open: (AppearanceDialog) -> Unit,
-) {
-    when (accent) {
-        AccentSource.Wallpaper -> Unit
-
-        is AccentSource.Preset -> {
-            SettingsValueRow(
-                title = stringResource(R.string.settings_accent_preset_title),
-                value = stringResource((AccentPreset.named(accent.name) ?: AccentPreset.entries.first()).label()),
-                onClick = { open(AppearanceDialog.PresetAccent) },
-                enabled = enabled,
-            )
-        }
-
-        is AccentSource.Custom -> {
-            SettingsValueRow(
-                title = stringResource(R.string.settings_accent_custom_title),
-                value = "#" + AccentHex.format(accent.argb),
-                onClick = { open(AppearanceDialog.CustomAccent) },
-                enabled = enabled,
-            )
-        }
-    }
-}
+private enum class AppearanceDialog { Theme, Font, FontSize, IconShape }
 
 private fun themedIconsSummary(): Int =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -275,7 +218,6 @@ private fun AppearanceDialogs(
     onEvent: (SettingsEvent) -> Unit,
     onClose: () -> Unit,
 ) {
-    val wallpaperPrimary = LocalWallpaperHint.current.colors.firstOrNull()
     when (dialog) {
         null -> Unit
 
@@ -289,9 +231,6 @@ private fun AppearanceDialogs(
             },
             onDismiss = onClose,
         )
-
-        AppearanceDialog.AccentSource, AppearanceDialog.PresetAccent, AppearanceDialog.CustomAccent ->
-            AccentAppearanceDialogs(dialog, appearance, wallpaperPrimary, onEvent, onClose)
 
         AppearanceDialog.IconShape -> IconShapeDialog(
             selected = appearance.iconShape,
@@ -330,54 +269,6 @@ private fun AppearanceDialogs(
     }
 }
 
-@Composable
-private fun AccentAppearanceDialogs(
-    dialog: AppearanceDialog?,
-    appearance: AppearanceSettings,
-    wallpaperPrimary: Color?,
-    onEvent: (SettingsEvent) -> Unit,
-    onClose: () -> Unit,
-) {
-    when (dialog) {
-        AppearanceDialog.AccentSource -> SettingsChoiceDialog(
-            title = stringResource(R.string.settings_accent_source_title),
-            choices = AccentKind.entries.map { SettingsChoice(it, stringResource(it.label)) },
-            selected = appearance.accent.kind(),
-            onSelect = { kind ->
-                onClose()
-                if (kind != appearance.accent.kind()) {
-                    onEvent(SettingsEvent.AccentChanged(kind.firstAccent(wallpaperPrimary)))
-                }
-            },
-            onDismiss = onClose,
-        )
-
-        AppearanceDialog.PresetAccent -> SettingsChoiceDialog(
-            title = stringResource(R.string.settings_accent_preset_title),
-            choices = AccentPreset.entries.map { SettingsChoice(it, stringResource(it.label()), it.seed) },
-            selected = (appearance.accent as? AccentSource.Preset)?.let { AccentPreset.named(it.name) }
-                ?: AccentPreset.entries.first(),
-            onSelect = {
-                onClose()
-                onEvent(SettingsEvent.AccentChanged(AccentSource.Preset(it.name)))
-            },
-            onDismiss = onClose,
-        )
-
-        AppearanceDialog.CustomAccent -> CustomAccentPicker(
-            accent = appearance.accent,
-            wallpaperPrimary = wallpaperPrimary,
-            onSave = {
-                onClose()
-                onEvent(SettingsEvent.AccentChanged(AccentSource.Custom(it)))
-            },
-            onDismiss = onClose,
-        )
-
-        else -> Unit
-    }
-}
-
 @Preview(widthDp = 360, heightDp = 640)
 @Composable
 private fun AppearanceSettingsPagePreview() {
@@ -394,7 +285,6 @@ private fun AppearanceSettingsPageDarkPreview() {
             state = SettingsUiState(
                 appearance = AppearanceSettings(
                     theme = ThemeMode.PureBlack,
-                    accent = AccentSource.Preset("Teal"),
                     homeDimPercent = 30,
                     iconShape = AppIconShape.RoundedSquare,
                     font = LauncherFont.System,

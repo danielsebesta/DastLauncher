@@ -99,8 +99,6 @@
   <string name="search_command_settings_desc">Ouvrir les paramètres DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Afficher ou masquer l\'index alphabétique</string>
-  <string name="search_command_theme">/theme</string>
-  <string name="search_command_theme_desc">Passer au style de thème suivant</string>
   <string name="search_command_dialog_title">Exécuter %1$s\u00A0?</string>
   <string name="search_command_run">Exécuter</string>
   <string name="search_command_cancel">Annuler</string>

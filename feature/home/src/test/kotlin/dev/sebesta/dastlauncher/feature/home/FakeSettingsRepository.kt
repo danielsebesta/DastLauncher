@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
@@ -23,8 +22,6 @@ internal class FakeSettingsRepository : SettingsRepository {
     override val gestures: StateFlow<GestureBindings> = gesturesState
 
     override suspend fun setTheme(theme: ThemeMode) = Unit
-
-    override suspend fun setAccent(accent: AccentSource) = Unit
 
     override suspend fun setPitchBlack(on: Boolean) = Unit
 

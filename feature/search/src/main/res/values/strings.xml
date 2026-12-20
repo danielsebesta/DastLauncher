@@ -120,8 +120,6 @@
   <string name="search_command_settings_desc">Open DastLauncher settings</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Show or hide the alphabet rail</string>
-  <string name="search_command_theme">/theme</string>
-  <string name="search_command_theme_desc">Switch to the next theme style</string>
   <string name="search_command_dialog_title">Run %1$s?</string>
   <string name="search_command_run">Run</string>
   <string name="search_command_cancel">Cancel</string>

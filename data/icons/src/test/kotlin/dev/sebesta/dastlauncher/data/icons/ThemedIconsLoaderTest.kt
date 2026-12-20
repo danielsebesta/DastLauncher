@@ -8,7 +8,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -84,8 +83,6 @@ class ThemedIconsLoaderTest {
         override val gestures: Flow<GestureBindings> = MutableStateFlow(GestureBindings.Defaults)
 
         override suspend fun setTheme(theme: ThemeMode) = Unit
-
-        override suspend fun setAccent(accent: AccentSource) = Unit
 
         override suspend fun setPitchBlack(on: Boolean) = Unit
 

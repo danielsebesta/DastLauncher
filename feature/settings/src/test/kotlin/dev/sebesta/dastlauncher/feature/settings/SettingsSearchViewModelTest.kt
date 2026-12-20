@@ -35,7 +35,6 @@ class SettingsSearchViewModelTest {
     private val strings = FakeSettingsStrings(
         mapOf(
             R.string.settings_thumb_side_title to "Thumb side",
-            R.string.settings_accent_preset_title to "Preset accent",
             R.string.settings_private_space_title to "Private space",
             R.string.settings_private_space_hide_title to "Hide when locked",
             R.string.settings_search_synonyms_private_space to "soukromý prostor",
@@ -105,9 +104,9 @@ class SettingsSearchViewModelTest {
 
     @Test
     fun aRowThatIsNotShownYetPointsAtTheChoiceThatShowsIt() = withViewModel { viewModel ->
-        viewModel.onEvent(SettingsEvent.SearchResultOpened(SearchableSetting.PresetAccent))
+        viewModel.onEvent(SettingsEvent.SearchResultOpened(SearchableSetting.NotificationSummaryTimes))
 
-        assertEquals(SearchableSetting.AccentSource, settled().highlight)
+        assertEquals(SearchableSetting.NotificationSummary, settled().highlight)
     }
 
     @Test

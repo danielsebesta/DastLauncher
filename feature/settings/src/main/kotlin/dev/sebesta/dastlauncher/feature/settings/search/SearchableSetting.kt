@@ -26,44 +26,10 @@ enum class SearchableSetting(
         listOf(R.string.settings_pitch_black_summary),
         R.string.settings_search_synonyms_pitch_black,
     ),
-    AccentSource(
-        SettingsPage.Appearance,
-        R.string.settings_accent_source_title,
-        listOf(
-            R.string.settings_accent_source_wallpaper,
-            R.string.settings_accent_source_preset,
-            R.string.settings_accent_source_custom,
-        ),
-        R.string.settings_search_synonyms_accent,
-    ),
-    PresetAccent(
-        SettingsPage.Appearance,
-        R.string.settings_accent_preset_title,
-        synonyms = R.string.settings_search_synonyms_colour,
-    ),
-    CustomAccent(
-        SettingsPage.Appearance,
-        R.string.settings_accent_custom_title,
-        synonyms = R.string.settings_search_synonyms_custom_accent,
-    ),
     WallpaperDim(
         SettingsPage.Appearance,
         R.string.settings_wallpaper_dim_title,
         synonyms = R.string.settings_search_synonyms_wallpaper_dim,
-    ),
-    ThemePresets(
-        SettingsPage.Appearance,
-        R.string.settings_themes_title,
-        listOf(
-            R.string.settings_themes_summary,
-            R.string.settings_theme_preset_calm,
-            R.string.settings_theme_preset_midnight,
-            R.string.settings_theme_preset_paper,
-            R.string.settings_theme_preset_sunset,
-            R.string.settings_theme_preset_forest,
-            R.string.settings_theme_preset_mono,
-        ),
-        R.string.settings_search_synonyms_themes,
     ),
     Language(
         SettingsPage.Appearance,

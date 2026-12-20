@@ -38,7 +38,7 @@
 - **Search.** Typo-tolerant search across apps, contacts, shortcuts and device settings, plus a calculator, unit converter, time zones and `/commands`.
 - **Notifications and media.** The newest notification and quick replies under each app, a summary for noisy apps, and a media card on home.
 - **Widgets.** Resizable inline widgets, stacks, a clock replacement and full-screen widgets.
-- **Theming.** Light, dark and pure black, wallpaper or custom accents, presets, icon shapes, icon packs and custom fonts.
+- **Theming.** Colours from your wallpaper in light, dark or pure black, icon shapes, icon packs and custom fonts.
 - **Profiles and backup.** Work profile, Private Space and local backups encrypted with AES-256-GCM.
 - **Accessible.** Every gesture has a tap alternative. TalkBack, 200 % font scale and right-to-left layouts are supported.
 - **Offline.** No `INTERNET` permission, no account, no analytics. Notification content stays in memory.

@@ -135,13 +135,6 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
         ),
     ),
     FlagDef(SettingKey.BLACK_BACKGROUND, false),
-    ChoiceDef(
-        SettingKey.ACCENT_SOURCE,
-        SettingKey.ACCENT_WALLPAPER,
-        setOf(SettingKey.ACCENT_WALLPAPER, SettingKey.ACCENT_PRESET, SettingKey.ACCENT_CUSTOM),
-    ),
-    TextDef(SettingKey.PRESET_ACCENT, "first"),
-    TextDef(SettingKey.CUSTOM_ACCENT, ""),
     NumberDef(SettingKey.HOME_DIM_PERCENT, 0, 0..HOME_DIM_MAX),
     NumberDef(SettingKey.HOME_BLOCK_OFFSET_DP, 0, HOME_BLOCK_OFFSET_MIN..HOME_BLOCK_OFFSET_MAX),
     FlagDef(SettingKey.HIDE_STATUS_BAR, false),

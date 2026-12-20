@@ -66,7 +66,6 @@ internal class PreferencesSettingsRepository @Inject constructor(
     ) { preferences, launcher, font, stored ->
         launcher.copy(
             font = font,
-            accent = preferences.accent(),
             homeDimPercent = stored.homeDimPercent,
             themedIcons = preferences[StoredKeys.ThemedIcons] ?: false,
             iconTweaks = preferences.iconTweaks(),
@@ -131,24 +130,6 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setTheme(theme: ThemeMode) {
         launcherSettings.setThemeMode(theme)
-    }
-
-    override suspend fun setAccent(accent: AccentSource) {
-        dataStore.edit { preferences ->
-            when (accent) {
-                AccentSource.Wallpaper -> preferences[StoredKeys.AccentSource] = WALLPAPER
-
-                is AccentSource.Preset -> {
-                    preferences[StoredKeys.AccentSource] = PRESET
-                    preferences[StoredKeys.PresetAccent] = accent.name
-                }
-
-                is AccentSource.Custom -> {
-                    preferences[StoredKeys.AccentSource] = CUSTOM
-                    preferences[StoredKeys.CustomAccent] = accent.argb
-                }
-            }
-        }
     }
 
     override suspend fun setPitchBlack(on: Boolean) {

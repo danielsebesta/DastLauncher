@@ -106,7 +106,6 @@ internal fun plannedSettings(): BackupSettings = BackupSettings(
         SettingKey.HOME_BLOCK_OFFSET_DP to 24,
     ),
     texts = mapOf(
-        SettingKey.PRESET_ACCENT to "Teal",
         SettingKey.ICON_SHAPE to "circle",
         SettingKey.FONT to "system",
         SettingKey.CLOCK_TAP_PACKAGE to "com.example.cal",
@@ -114,7 +113,6 @@ internal fun plannedSettings(): BackupSettings = BackupSettings(
     ),
     choices = mapOf(
         SettingKey.THEME to SettingKey.THEME_LIGHT,
-        SettingKey.ACCENT_SOURCE to SettingKey.ACCENT_PRESET,
         SettingKey.THUMB_SIDE to SettingKey.THUMB_RIGHT,
         SettingKey.HOME_ROTATION to SettingKey.ROTATION_FOLLOW_SYSTEM,
         SettingKey.GESTURE_SWIPE_UP to SettingKey.OPEN_SEARCH,

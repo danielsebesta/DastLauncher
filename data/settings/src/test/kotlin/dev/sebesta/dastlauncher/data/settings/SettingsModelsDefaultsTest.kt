@@ -18,7 +18,6 @@ class SettingsModelsDefaultsTest {
         val appearance = AppearanceSettings()
 
         assertEquals(ThemeMode.System, appearance.theme)
-        assertEquals(AccentSource.Wallpaper, appearance.accent)
         assertEquals(25, appearance.homeDimPercent)
         assertEquals(AppIconShape.System, appearance.iconShape)
         assertEquals(LauncherFont.Allo, appearance.font)
@@ -71,34 +70,6 @@ class SettingsModelsDefaultsTest {
         assertFalse(IconTweaks(deriveGlyph = true).isNeutral)
         assertFalse(IconTweaks(contrastPercent = 10).isNeutral)
         assertFalse(IconTweaks(invert = true).isNeutral)
-    }
-
-    @Test
-    fun `every theme preset is a writable appearance inside the dim range and step`() {
-        assertEquals(6, ThemePreset.entries.size)
-        for (preset in ThemePreset.entries) {
-            val appearance = preset.appearance
-            assertTrue(preset.name, appearance.homeDimPercent in 0..AppearanceSettings.MAX_HOME_DIM_PERCENT)
-            assertEquals(
-                preset.name,
-                0,
-                appearance.homeDimPercent % AppearanceSettings.HOME_DIM_STEP_PERCENT,
-            )
-            assertTrue(preset.name, appearance.accent is AccentSource.Preset)
-        }
-        assertEquals(
-            ThemePreset.entries.size,
-            ThemePreset.entries.map { it.appearance }.distinct().size,
-        )
-    }
-
-    @Test
-    fun `midnight is the pitch black preset`() {
-        assertTrue(ThemePreset.Midnight.appearance.pitchBlack)
-        assertEquals(
-            listOf(ThemePreset.Midnight),
-            ThemePreset.entries.filter { it.appearance.pitchBlack },
-        )
     }
 
     @Test

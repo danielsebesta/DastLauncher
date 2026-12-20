@@ -23,7 +23,6 @@ interface SettingsRepository {
 
     suspend fun setAppearance(next: AppearanceSettings) {
         setTheme(next.theme)
-        setAccent(next.accent)
         setWallpaperDim(next.homeDimPercent)
         setIconShape(next.iconShape)
         setFont(next.font)
@@ -36,8 +35,6 @@ interface SettingsRepository {
     }
 
     suspend fun setSummarySchedule(schedule: SummarySchedule) = Unit
-
-    suspend fun setAccent(accent: AccentSource)
 
     suspend fun setPitchBlack(on: Boolean)
 

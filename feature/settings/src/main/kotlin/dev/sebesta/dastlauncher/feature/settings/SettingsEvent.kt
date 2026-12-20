@@ -9,12 +9,10 @@ import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
-import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
@@ -34,8 +32,6 @@ sealed interface SettingsEvent {
     data object Resumed : SettingsEvent
 
     data class ThemeSelected(val theme: ThemeMode) : SettingsEvent
-
-    data class AccentChanged(val accent: AccentSource) : SettingsEvent
 
     data class PitchBlackChanged(val on: Boolean) : SettingsEvent
 
@@ -58,10 +54,6 @@ sealed interface SettingsEvent {
     data object FontImportErrorDismissed : SettingsEvent
 
     data object FontPickerUnavailable : SettingsEvent
-
-    data class ThemePresetSelected(val preset: ThemePreset) : SettingsEvent
-
-    data object ThemeRevealFinished : SettingsEvent
 
     data class ThemedIconsChanged(val on: Boolean) : SettingsEvent
 

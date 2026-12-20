@@ -119,8 +119,6 @@
   <string name="search_command_settings_desc">DastLauncher-instellingen openen</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">De alfabetbalk tonen of verbergen</string>
-  <string name="search_command_theme">/theme</string>
-  <string name="search_command_theme_desc">Overschakelen naar de volgende themastijl</string>
   <string name="search_command_dialog_title">%1$s uitvoeren?</string>
   <string name="search_command_run">Uitvoeren</string>
   <string name="search_command_cancel">Annuleren</string>

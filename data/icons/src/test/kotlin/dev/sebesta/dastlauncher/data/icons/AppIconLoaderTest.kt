@@ -15,7 +15,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -140,13 +139,12 @@ class AppIconLoaderTest {
     }
 
     @Test
-    fun `theme and accent changes forget finished icons`() = runTest {
+    fun `theme changes forget finished icons`() = runTest {
         val settings = FakeLauncherSettingsStore()
         val appearance = FakeSettingsRepository()
         val themedLoader = platformLoader(platform, packPlatform, settings, appearance)
         val before = themedLoader.revision.value
         settings.setThemeMode(ThemeMode.Dark)
-        appearance.setAccent(AccentSource.Custom(0xFF112233.toInt()))
         assertTrue(themedLoader.revision.value > before)
     }
 
@@ -233,10 +231,6 @@ private class FakeSettingsRepository : SettingsRepository {
     override val gestures: Flow<GestureBindings> = MutableStateFlow(GestureBindings.Defaults)
 
     override suspend fun setTheme(theme: ThemeMode) = Unit
-
-    override suspend fun setAccent(accent: AccentSource) {
-        appearanceState.value = appearanceState.value.copy(accent = accent)
-    }
 
     override suspend fun setPitchBlack(on: Boolean) = Unit
 

@@ -11,8 +11,11 @@ internal fun trackEnterOffsetFraction(direction: TrackChangeDirection): Float =
 internal fun trackExitOffsetFraction(direction: TrackChangeDirection): Float =
     direction.travelSign * TRACK_SHIFT_FRACTION
 
-internal const val COVER_ENTER_SCALE = 0.86f
-internal const val COVER_EXIT_SCALE = 0.92f
+internal fun coverScale(entered: Float, left: Float): Float =
+    1f + (COVER_ENTER_SCALE - 1f) * (1f - entered) + (COVER_EXIT_SCALE - 1f) * left
+
+private const val COVER_ENTER_SCALE = 1.14f
+private const val COVER_EXIT_SCALE = 1.06f
 internal const val TEXT_ENTER_SCALE = 0.97f
 internal const val TEXT_EXIT_SCALE = 0.99f
 

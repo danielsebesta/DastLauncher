@@ -139,6 +139,7 @@ class DastNotificationListenerService : NotificationListenerService() {
         try {
             worker.execute {
                 try {
+                    Thread.sleep(RESYNC_COALESCE_MS)
                     do {
                         readActive()
                     } while (rebuilds.passDone())
@@ -178,3 +179,5 @@ class DastNotificationListenerService : NotificationListenerService() {
 internal fun List<StatusBarNotification>.mapActiveOrSkippingFailures(
     map: (StatusBarNotification) -> IncomingNotification,
 ): List<IncomingNotification> = mapNotNull { posted -> runCatching { map(posted) }.getOrNull() }
+
+private const val RESYNC_COALESCE_MS = 250L

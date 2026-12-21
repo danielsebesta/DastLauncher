@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.asImageBitmap
 import dev.sebesta.dastlauncher.feature.home.HomeMediaCard
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardProgress
@@ -11,12 +12,14 @@ import dev.sebesta.dastlauncher.feature.mediacard.MediaCardTransport
 internal fun HomeMediaCard.toCardState(): MediaCardState {
     val content = this.content
     val transport = content.transport
+    val artwork = content.artwork
+    val albumArt = remember(artwork) { artwork?.asImageBitmap() }
     return MediaCardState(
         motion = motion,
         title = content.title,
         artist = content.artist,
         showAlbumArt = true,
-        albumArt = content.artwork?.asImageBitmap(),
+        albumArt = albumArt,
         progress = MediaCardProgress(
             positionMs = content.positionMs,
             durationMs = content.durationMs,

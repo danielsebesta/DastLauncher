@@ -79,6 +79,7 @@ private fun GlanceResumeEffects(
         currentOnGlanceEvent(GlanceEvent.Resumed)
         currentOnSummaryEvent(NotificationSummaryEvent.Resumed)
     }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { currentOnGlanceEvent(GlanceEvent.Stopped) }
 }
 
 @Composable

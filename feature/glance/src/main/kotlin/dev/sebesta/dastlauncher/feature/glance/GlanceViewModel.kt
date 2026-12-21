@@ -45,10 +45,10 @@ class GlanceViewModel @Inject internal constructor(
 
     val uiState: StateFlow<GlanceUiState> = mutableState.asStateFlow()
 
+    private val clockWatch = GlanceClockWatch(viewModelScope, clock.changes) { mutableState.value = read() }
+
     init {
-        viewModelScope.launch {
-            clock.changes.collect { mutableState.value = read() }
-        }
+        clockWatch.start()
         viewModelScope.launch {
             doNotDisturb.doNotDisturbOn.collect { on ->
                 doNotDisturbOn = on
@@ -183,10 +183,13 @@ class GlanceViewModel @Inject internal constructor(
             }
 
             GlanceEvent.Resumed -> {
+                clockWatch.start()
                 calendarAccess.refresh()
                 if (bluetoothPreferences.enabled) bluetooth.start()
                 mutableState.value = read()
             }
+
+            GlanceEvent.Stopped -> clockWatch.stop()
 
             else -> Unit
         }

@@ -228,13 +228,7 @@ private fun RequestEffects(
     onOpenSearch: () -> Unit,
     onLockUnavailable: () -> Unit,
 ) {
-    val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
-    val currentOnLockUnavailable by rememberUpdatedState(onLockUnavailable)
-    LaunchedEffect(searchRequests) {
-        if (searchRequests > 0) currentOnOpenSearch()
-    }
     val screenLocker = remember { AndroidScreenLocker() }
-    LaunchedEffect(lockRequests) {
-        if (lockRequests > 0 && !screenLocker.lock()) currentOnLockUnavailable()
-    }
+    OncePerRequest(searchRequests, onOpenSearch)
+    OncePerRequest(lockRequests) { if (!screenLocker.lock()) onLockUnavailable() }
 }

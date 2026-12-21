@@ -171,6 +171,19 @@ class SearchViewModelSessionTest : SearchViewModelFixture() {
     }
 
     @Test
+    fun `a kept text is searched again when the same search reopens`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        viewModel.onEvent(SearchEvent.CloseRequested)
+        viewModel.onEvent(SearchEvent.CloseHandled)
+
+        viewModel.onEvent(SearchEvent.Opened(""))
+
+        assertEquals("ma", viewModel.state.text)
+        assertEquals(listOf("ma", "ma"), engine.started.filter { it == "ma" })
+    }
+
+    @Test
     fun `thirty seconds after closing, search opens empty`() = runTest {
         val viewModel = viewModel()
         viewModel.type("ma")

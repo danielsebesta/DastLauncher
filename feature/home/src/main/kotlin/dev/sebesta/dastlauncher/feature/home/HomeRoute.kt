@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
 import dev.sebesta.dastlauncher.data.homerole.rememberHomeRoleRequest
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryEvent
@@ -57,6 +58,7 @@ fun HomeRoute(
         renderAnnouncements = false,
     )
     LaunchedEffect(covered) { viewModel.onEvent(HomeEvent.SearchCoveredChanged(covered)) }
+    ScreenOffEffect { viewModel.onEvent(HomeEvent.ScreenTurnedOff) }
 
     val ready = uiState as? HomeUiState.Ready
     val currentOnOpenSearchForRequest by rememberUpdatedState(onOpenSearch)

@@ -16,6 +16,7 @@ internal class FolderCoordinator(
     private val launchShortcut: (HomeShortcut) -> Unit = {},
     private val openShortcutSheet: (HomeShortcut, Long) -> Unit = { _, _ -> },
     private val onDeleteFolder: ((Long) -> Unit)? = null,
+    private val onLaunchingMember: (AppEntry) -> Unit = {},
 ) {
     fun onEvent(event: HomeFolderEvent) {
         when (event) {
@@ -83,11 +84,10 @@ internal class FolderCoordinator(
             is AppPopupEvent.LaunchMember -> {
                 val shortcut = shortcutMember(event.memberId)
                 if (shortcut != null) {
-                    close()
                     launchShortcut(shortcut)
                 } else {
                     member(event.memberId)?.let { app ->
-                        close()
+                        onLaunchingMember(app)
                         launches.launch(app, bounds = null)
                     }
                 }

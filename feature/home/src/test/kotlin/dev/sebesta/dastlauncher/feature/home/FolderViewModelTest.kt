@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
+import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
@@ -25,6 +26,8 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
+import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
+import dev.sebesta.dastlauncher.feature.home.returning.RETURN_WINDOW_MILLIS
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -53,6 +56,7 @@ class FolderViewModelTest {
     private val folderSource = FakeHomeFolderSource(library)
     private val launcher = RecordingAppLauncher()
     private val homeRole = MutableStateFlow(true)
+    private var elapsed = 0L
 
     private val phone = app("Phone")
     private val maps = app("Maps")
@@ -95,6 +99,7 @@ class FolderViewModelTest {
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = FakeSettingsRepository(),
         derivationDispatcher = mainDispatcherRule.testDispatcher,
+        returnPolicy = LaunchReturnPolicy(ResumedApps.None, elapsedClock = { elapsed }, wallClock = { elapsed }),
     )
 
     private fun TestScope.started(): HomeViewModel = viewModel().also { viewModel ->
@@ -176,6 +181,37 @@ class FolderViewModelTest {
     }
 
     @Test
+    fun anAppOpenedFromAFolderLeavesItOpenForAQuickWayBack() = runTest {
+        val (viewModel, id) = withFolder(maps)
+        viewModel.onEvent(HomeEvent.Started)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.LaunchMember("${maps.id.packageName}/Main/0"))
+        assertEquals("Travel", viewModel.ready().folderSheet?.name)
+        viewModel.onEvent(HomeEvent.Stopped)
+        elapsed += RETURN_WINDOW_MILLIS - 1
+        viewModel.onEvent(HomeEvent.Started)
+        runCurrent()
+
+        assertEquals("Travel", viewModel.ready().folderSheet?.name)
+    }
+
+    @Test
+    fun aFolderClosesWhenTheWayBackTookTooLong() = runTest {
+        val (viewModel, id) = withFolder(maps)
+        viewModel.onEvent(HomeEvent.Started)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+        viewModel.sheetEvent(AppPopupEvent.LaunchMember("${maps.id.packageName}/Main/0"))
+        viewModel.onEvent(HomeEvent.Stopped)
+
+        elapsed += RETURN_WINDOW_MILLIS + 1
+        viewModel.onEvent(HomeEvent.Started)
+        runCurrent()
+
+        assertNull(viewModel.ready().folderSheet)
+    }
+
+    @Test
     fun renamingTrimsAndRefusesABlankName() = runTest {
         val (viewModel, id) = withFolder(maps)
         viewModel.onEvent(HomeFolderEvent.Opened(id))
@@ -241,14 +277,14 @@ class FolderViewModelTest {
     }
 
     @Test
-    fun tappingAMemberLaunchesItAndClosesTheSheet() = runTest {
+    fun tappingAMemberLaunchesItAndLeavesTheSheetUntilTheAppCoversHome() = runTest {
         val (viewModel, id) = withFolder(maps, music)
         viewModel.onEvent(HomeFolderEvent.Opened(id))
 
         viewModel.sheetEvent(AppPopupEvent.LaunchMember("${music.id.packageName}/Main/0"))
         runCurrent()
 
-        assertNull(viewModel.ready().folderSheet)
+        assertEquals("Travel", viewModel.ready().folderSheet?.name)
         assertEquals(listOf(music.id), launcher.launched.map { it.first })
     }
 

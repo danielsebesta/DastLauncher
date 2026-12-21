@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import android.os.PowerManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.foundation.lazy.LazyListState
@@ -17,6 +18,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
@@ -245,11 +247,13 @@ internal fun rememberHomeColumnState(
     LaunchedEffect(column) { snapshotFlow { column.atRest }.collect(column::onAtTopChanged) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val power = LocalContext.current.getSystemService(PowerManager::class.java)
     var servedRestRequests by rememberSaveable { mutableIntStateOf(state.restRequests) }
     LaunchedEffect(state.restRequests) {
         if (state.restRequests == servedRestRequests) return@LaunchedEffect
         servedRestRequests = state.restRequests
-        column.returnToRest(animated = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
+        val seen = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) && power?.isInteractive != false
+        column.returnToRest(animated = seen)
     }
     return column
 }

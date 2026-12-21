@@ -157,14 +157,15 @@ class SearchViewModelStateTest {
     }
 
     @Test
-    fun `a device settings row opens its page and closes search`() = runTest {
+    fun `a device settings row opens its page and leaves search once home stops`() = runTest {
         val row = SearchRow.SystemSetting("system-setting:wifi", "Wi-Fi", "Settings", null)
         val viewModel = viewModel()
 
         viewModel.onEvent(SearchEvent.SystemSettingClicked(row))
 
         assertEquals(listOf("system-setting:wifi"), systemSettingsOpener.opened)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test
@@ -215,12 +216,37 @@ class SearchViewModelStateTest {
         viewModel.close()
         viewModel.onEvent(SearchEvent.Opened(""))
         viewModel.onEvent(SearchEvent.SystemSettingClicked(WIFI))
-        viewModel.onEvent(SearchEvent.CloseHandled)
+        viewModel.leaveAfterOpening()
 
         viewModel.onEvent(SearchEvent.Opened(""))
 
         assertEquals("", viewModel.state.text)
         assertNull(viewModel.state.fieldText)
+    }
+
+    @Test
+    fun `opening a result keeps search on screen and its text until home stops`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.Opened(""))
+        viewModel.type("wifi")
+        viewModel.onEvent(SearchEvent.SystemSettingClicked(WIFI))
+
+        assertFalse(viewModel.state.closeRequested)
+        assertEquals("wifi", viewModel.state.text)
+
+        assertTrue(viewModel.leaveAfterOpening())
+        assertEquals("", viewModel.state.text)
+        assertFalse(viewModel.leaveAfterOpening())
+    }
+
+    @Test
+    fun `a stop without an opened result leaves search alone`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.Opened(""))
+        viewModel.type("wifi")
+
+        assertFalse(viewModel.leaveAfterOpening())
+        assertEquals("wifi", viewModel.state.text)
     }
 
     @Test

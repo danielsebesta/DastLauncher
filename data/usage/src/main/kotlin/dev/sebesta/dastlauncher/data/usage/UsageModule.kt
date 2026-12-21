@@ -25,6 +25,11 @@ internal object UsageModule {
 
     @Provides
     @Singleton
+    fun resumedApps(@ApplicationContext context: Context, reader: UsageStatsReader): ResumedApps =
+        AndroidResumedApps(context, reader)
+
+    @Provides
+    @Singleton
     fun resolveActivity(@ApplicationContext context: Context): (Intent) -> Boolean =
         { intent -> context.packageManager.resolveActivity(intent, 0) != null }
 

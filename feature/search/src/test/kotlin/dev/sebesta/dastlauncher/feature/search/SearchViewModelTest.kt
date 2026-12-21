@@ -153,7 +153,7 @@ class SearchViewModelTest : SearchViewModelFixture() {
     }
 
     @Test
-    fun `Enter launches the best match app in its own profile, records it and closes search`() = runTest {
+    fun `Enter launches the best match app in its own profile and records it`() = runTest {
         val viewModel = viewModel()
         viewModel.type("mai")
         val hit = appResult(workMail)
@@ -165,7 +165,8 @@ class SearchViewModelTest : SearchViewModelFixture() {
         assertEquals(WORK_SERIAL, launcher.started.single().profileSerial)
         assertEquals(listOf(workMail.id), index.launched)
         assertEquals(listOf(workMail.usageKey()!!), usage.opened)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
         assertEquals("", viewModel.state.text)
     }
 
@@ -246,7 +247,8 @@ class SearchViewModelTest : SearchViewModelFixture() {
             listOf<ActionChip>(ActionChip.Web("duckduckgo", duckDuckGo.name, "žluťoučký kůň", web.url)),
             chips.run,
         )
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test
@@ -395,7 +397,7 @@ class SearchViewModelTest : SearchViewModelFixture() {
     }
 
     @Test
-    fun `a contact row opens the contact, records the opening and closes search`() = runTest {
+    fun `a contact row opens the contact, records the opening and leaves search once home stops`() = runTest {
         val viewModel = viewModel()
         viewModel.type("petr")
         val hit = contactResult("Petr Novák", "777 123 456")
@@ -407,7 +409,8 @@ class SearchViewModelTest : SearchViewModelFixture() {
 
         assertEquals(listOf("content://com.android.contacts/contacts/lookup/petr/1"), contactOpener.opened)
         assertEquals(listOf(UsageKey(UsageKind.Contact, "petr")), usage.opened)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test
@@ -451,7 +454,8 @@ class SearchViewModelTest : SearchViewModelFixture() {
 
         assertEquals(listOf("0|com.example.mail|compose"), shortcutLauncher.started)
         assertEquals(listOf(UsageKey(UsageKind.Shortcut, "0|com.example.mail|compose")), usage.opened)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test
@@ -486,7 +490,8 @@ class SearchViewModelTest : SearchViewModelFixture() {
 
         assertEquals(1, launcherSettingsOpener.opened)
         assertEquals(listOf(UsageKey(UsageKind.Setting, row.id)), usage.opened)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
         assertTrue(launcher.started.isEmpty())
     }
 
@@ -502,7 +507,8 @@ class SearchViewModelTest : SearchViewModelFixture() {
 
         assertEquals(1, launcherSettingsOpener.opened)
         assertEquals(listOf(UsageKey(UsageKind.Setting, row.id)), usage.opened)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test

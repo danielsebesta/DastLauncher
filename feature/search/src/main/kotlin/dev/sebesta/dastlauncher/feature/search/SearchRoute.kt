@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 fun SearchRoute(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    onLeave: () -> Unit = onClose,
     initialText: String = "",
     onCommand: (SearchCommand) -> Unit = {},
     onOpenAppOptions: (AppEntryId) -> Unit = {},
@@ -39,6 +40,10 @@ fun SearchRoute(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(initialText) { viewModel.onEvent(SearchEvent.Opened(initialText)) }
     LeaveWithoutClose { viewModel.onEvent(SearchEvent.Left) }
+    val latestOnLeave by rememberUpdatedState(onLeave)
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (viewModel.leaveAfterOpening()) latestOnLeave()
+    }
     val reducedMotion = DastTheme.reducedMotion
     val backPreview = rememberBackPreview()
     BackPreviewHandler(backPreview) { viewModel.onEvent(SearchEvent.CloseRequested) }

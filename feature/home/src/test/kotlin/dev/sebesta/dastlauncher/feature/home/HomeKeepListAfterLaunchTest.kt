@@ -3,7 +3,10 @@ package dev.sebesta.dastlauncher.feature.home
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
+import dev.sebesta.dastlauncher.feature.home.returning.RETURN_WINDOW_MILLIS
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -16,33 +19,108 @@ class HomeKeepListAfterLaunchTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val maps = PreviewData.apps.first { it.label == "Maps" }
+    private var elapsed = 0L
+    private var resumed: List<String>? = null
 
-    private fun viewModel() = testHomeViewModel(FakeSettingsRepository())
+    private fun viewModel() = testHomeViewModel(
+        FakeSettingsRepository(),
+        returnPolicy = LaunchReturnPolicy(
+            resumedApps = ResumedApps { _, _ -> resumed },
+            elapsedClock = { elapsed },
+            wallClock = { elapsed },
+        ),
+    )
 
     private suspend fun ReceiveTurbine<HomeUiState>.awaitReady(): HomeUiState.Ready =
         awaitItem() as HomeUiState.Ready
 
+    private fun HomeViewModel.ready(): HomeUiState.Ready = uiState.value as HomeUiState.Ready
+
+    private fun HomeViewModel.launchFromTheOpenList() {
+        onEvent(HomeEvent.Started)
+        onEvent(HomeEvent.AppListOpenChanged(open = true))
+        onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
+        onEvent(HomeEvent.Stopped)
+    }
+
     @Test
-    fun anAppOpenedFromARowKeepsTheColumnWhereItWasForTheWayBack() = runTest {
+    fun backWithinTheWindowKeepsTheListWhereItWas() = runTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitReady()
-            viewModel.onEvent(HomeEvent.Started)
-            viewModel.onEvent(HomeEvent.AppListOpenChanged(open = true))
+            viewModel.launchFromTheOpenList()
+            elapsed += RETURN_WINDOW_MILLIS - 1
 
-            viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
-            viewModel.onEvent(HomeEvent.Stopped)
-            viewModel.onEvent(HomeEvent.HomePressed)
             viewModel.onEvent(HomeEvent.Started)
 
-            assertEquals(0, (viewModel.uiState.value as HomeUiState.Ready).restRequests)
+            assertEquals(0, viewModel.ready().restRequests)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
 
-            viewModel.onEvent(HomeEvent.TouchEnded)
+    @Test
+    fun backAfterTheWindowReturnsHomeToRest() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.launchFromTheOpenList()
+            elapsed += RETURN_WINDOW_MILLIS + 1
+
+            viewModel.onEvent(HomeEvent.Started)
+
+            while (awaitReady().restRequests < 1) Unit
+            assertEquals(1, viewModel.ready().restRequests)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun backAfterAnotherAppCameUpReturnsHomeToRest() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.launchFromTheOpenList()
+            elapsed += 2_000
+            resumed = listOf(maps.id.packageName, "com.example.chat")
+
+            viewModel.onEvent(HomeEvent.Started)
+
+            while (awaitReady().restRequests < 1) Unit
+            assertEquals(1, viewModel.ready().restRequests)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun theHomeButtonAlwaysReturnsHomeToRest() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.launchFromTheOpenList()
+            elapsed += 500
+
+            viewModel.onEvent(HomeEvent.Started)
             viewModel.onEvent(HomeEvent.HomePressed)
 
             while (awaitReady().restRequests < 1) Unit
-            Thread.sleep(SETTLE_CHECK_MS)
-            assertEquals(1, (viewModel.uiState.value as HomeUiState.Ready).restRequests)
+            assertEquals(1, viewModel.ready().restRequests)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun turningTheScreenOffWhileAwayReturnsHomeToRest() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.launchFromTheOpenList()
+
+            viewModel.onEvent(HomeEvent.ScreenTurnedOff)
+            elapsed += 500
+            viewModel.onEvent(HomeEvent.Started)
+
+            while (awaitReady().restRequests < 1) Unit
+            assertEquals(1, viewModel.ready().restRequests)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -52,19 +130,31 @@ class HomeKeepListAfterLaunchTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitReady()
-            viewModel.onEvent(HomeEvent.Started)
-            viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
-            viewModel.onEvent(HomeEvent.Stopped)
+            viewModel.launchFromTheOpenList()
             viewModel.onEvent(HomeEvent.Started)
 
             viewModel.onEvent(HomeEvent.Stopped)
 
             while (awaitReady().restRequests < 1) Unit
-            Thread.sleep(SETTLE_CHECK_MS)
-            assertEquals(1, (viewModel.uiState.value as HomeUiState.Ready).restRequests)
+            assertEquals(1, viewModel.ready().restRequests)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun anAppOpenedWhileSearchCoversHomeNeverKeepsTheList() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.onEvent(HomeEvent.Started)
+            viewModel.onEvent(HomeEvent.AppListOpenChanged(open = true))
+            viewModel.onEvent(HomeEvent.SearchCoveredChanged(covered = true))
+
+            viewModel.onEvent(HomeEvent.Stopped)
+
+            while (awaitReady().restRequests < 1) Unit
+            assertEquals(1, viewModel.ready().restRequests)
             cancelAndIgnoreRemainingEvents()
         }
     }
 }
-
-private const val SETTLE_CHECK_MS = 300L

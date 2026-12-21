@@ -13,8 +13,6 @@
   <a href="https://github.com/danielsebesta/DastLauncher/releases/latest"><img src="https://img.shields.io/github/v/release/danielsebesta/DastLauncher?label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Licence: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white" alt="Android 10+">
-  <img src="https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose">
-  <img src="https://img.shields.io/badge/status-pre--1.0-orange" alt="Status: pre-1.0">
 </p>
 
 <p align="center">
@@ -30,23 +28,38 @@
 |---|---|---|
 | ![Dast Button actions](fastlane/metadata/android/en-US/images/phoneScreenshots/4_dast_button.png) | ![App sheet](fastlane/metadata/android/en-US/images/phoneScreenshots/5_app_sheet.png) | ![Theme presets](fastlane/metadata/android/en-US/images/phoneScreenshots/6_themes.png) |
 
+## Why
+
+I wanted a fast, one-handed list launcher that feels native to Material 3 Expressive, works completely offline and doesn't lock the basics behind a paywall. I couldn't find one, so I wrote it, and it's the launcher on my own phone every day.
+
+It is still before 1.0: I'm smoothing rough edges and defaults still move, and now and then something breaks. Bug reports with a log, and ideas about how it feels to use, are very welcome.
+
 ## What it does
 
-- **One-handed home.** Favourites, folders, suggestions and an A–Z app list in one column, with an alphabet rail on the thumb side. Left-handed layout included.
-- **Dast Button.** A thumb-side button with your own tap and swipe actions and a long-press quick pick.
-- **Glance header.** Clock in nine styles, the next event, the next alarm and the battery. Each opens its app.
+- **One-handed home.** Favourites, folders and the whole A–Z app list in one column, with an alphabet rail on the thumb side and a Dast Button for your own tap and swipe actions. Left-handed layout included.
+- **Glance and notifications.** A clock in nine styles with the next event, alarm and battery; the newest notification and quick replies under each app; a media card on home.
 - **Search.** Typo-tolerant search across apps, contacts, shortcuts and device settings, plus a calculator, unit converter, time zones and `/commands`.
-- **Notifications and media.** The newest notification and quick replies under each app, a summary for noisy apps, and a media card on home.
 - **Widgets.** Resizable inline widgets, stacks, a clock replacement and full-screen widgets.
 - **Theming.** Light, dark and pure black, wallpaper or custom accents, presets, icon shapes, icon packs and custom fonts.
 - **Profiles and backup.** Work profile, Private Space and local backups encrypted with AES-256-GCM.
-- **Accessible.** Every gesture has a tap alternative. TalkBack, 200 % font scale and right-to-left layouts are supported.
-- **Offline.** No `INTERNET` permission, no account, no analytics. Notification content stays in memory.
+- **Accessible, in 15 languages.** Every gesture has a tap alternative, and TalkBack, 200 % text and right-to-left layouts are supported. Spot an awkward translation? See [Translations](CONTRIBUTING.md#translations).
+
+## What it doesn't do
+
+- No grid of icons and no pages of them: home is one list.
+- No internet permission, so no weather from an API, no feeds and nothing fetched in the background. Notification content stays in memory.
+- No account, no analytics, no ads and no paid tier.
 
 ## Install
 
 - **Obtainium** keeps DastLauncher up to date straight from GitHub Releases. With Obtainium installed, [add DastLauncher in one tap](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher), or add `https://github.com/danielsebesta/DastLauncher` as a new app.
 - **Manually:** download `DastLauncher-vX.Y.Z.apk` and `SHA256SUMS` from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) into the same folder, check the APK with `sha256sum -c SHA256SUMS`, then install it.
+
+Release APKs are signed with this certificate. Compare it with the output of `apksigner verify --print-certs DastLauncher-vX.Y.Z.apk`:
+
+```
+SHA-256: 9b09716513c6a5b1893cd80c769c30f1f2e9b383e9baeefcf8c96dbf6a738917
+```
 
 Pick DastLauncher when Android asks for a home app, or open its settings from your current launcher's app drawer. Android 10 or newer.
 
@@ -65,11 +78,7 @@ sdk.dir=/path/to/Android/Sdk
 | `./gradlew spotlessApply` | Formats Kotlin sources and Gradle scripts |
 | `./gradlew :app:installDebug` | Installs the debug build on a connected device |
 
-## Stack
-
-Kotlin · Jetpack Compose · Material 3 Expressive · Android 10+
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the rest.
+Built with Kotlin, Jetpack Compose and Material 3 Expressive; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the decisions and the module map.
 
 ## Privacy
 

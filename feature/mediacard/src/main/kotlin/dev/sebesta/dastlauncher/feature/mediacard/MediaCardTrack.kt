@@ -1,16 +1,11 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -19,10 +14,13 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -34,7 +32,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
 @Composable
@@ -50,11 +47,13 @@ internal fun TrackIdentity(
     val artistStyle = MaterialTheme.typography.bodyMedium
     val titleColor = LocalContentColor.current
     val artistColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val transition = rememberTrackTransition(direction, TEXT_ENTER_SCALE, TEXT_EXIT_SCALE)
+    val reducedMotion = DastTheme.reducedMotion
+    val effects = if (reducedMotion) snap() else MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = if (reducedMotion) snap() else MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     AnimatedContent(
         targetState = snapshot,
         contentKey = { it.key },
-        transitionSpec = { transition },
+        transitionSpec = { EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished },
         label = "mediaTrackText",
         modifier = modifier
             .fillMaxWidth()
@@ -66,8 +65,20 @@ internal fun TrackIdentity(
                 liveRegion = LiveRegionMode.Polite
             },
     ) { track ->
+        val shown = transition.animateFloat(transitionSpec = { effects }, label = "textShown") { state ->
+            if (state == EnterExitState.Visible) 1f else 0f
+        }
+        val entered = transition.animateFloat(transitionSpec = { spatial }, label = "textEntered") { state ->
+            if (state == EnterExitState.PreEnter) 0f else 1f
+        }
+        val left = transition.animateFloat(transitionSpec = { spatial }, label = "textLeft") { state ->
+            if (state == EnterExitState.PostExit) 1f else 0f
+        }
         Column(
-            modifier = Modifier.fillMaxWidth().clearAndSetSemantics { },
+            modifier = Modifier
+                .fillMaxWidth()
+                .trackTextMotion(shown, entered, left, direction)
+                .clearAndSetSemantics { },
         ) {
             TrackTextLine(text = track.title, style = titleStyle, color = titleColor)
             TrackTextLine(text = track.artist, style = artistStyle, color = artistColor)
@@ -82,42 +93,18 @@ internal data class TrackSnapshot(
     val art: ImageBitmap?,
 )
 
-@Composable
-private fun rememberTrackTransition(
+private fun Modifier.trackTextMotion(
+    shown: State<Float>,
+    entered: State<Float>,
+    left: State<Float>,
     direction: TrackChangeDirection,
-    enterScale: Float,
-    exitScale: Float,
-): ContentTransform {
-    if (DastTheme.reducedMotion) {
-        return EnterTransition.None togetherWith ExitTransition.None
-    }
-    return trackTransition(
-        direction = direction,
-        enterScale = enterScale,
-        exitScale = exitScale,
-        spatialSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-        spatialFloatSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-        effectsSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
-    )
-}
-
-private fun trackTransition(
-    direction: TrackChangeDirection,
-    enterScale: Float,
-    exitScale: Float,
-    spatialSpec: FiniteAnimationSpec<IntOffset>,
-    spatialFloatSpec: FiniteAnimationSpec<Float>,
-    effectsSpec: FiniteAnimationSpec<Float>,
-): ContentTransform {
-    val enter = slideInHorizontally(animationSpec = spatialSpec) { width ->
-        (width * trackEnterOffsetFraction(direction)).toInt()
-    } + fadeIn(animationSpec = effectsSpec) +
-        scaleIn(animationSpec = spatialFloatSpec, initialScale = enterScale)
-    val exit = slideOutHorizontally(animationSpec = spatialSpec) { width ->
-        (width * trackExitOffsetFraction(direction)).toInt()
-    } + fadeOut(animationSpec = effectsSpec) +
-        scaleOut(animationSpec = spatialFloatSpec, targetScale = exitScale)
-    return enter togetherWith exit
+): Modifier = graphicsLayer {
+    val scale = textScale(entered.value, left.value)
+    compositingStrategy = CompositingStrategy.ModulateAlpha
+    alpha = shown.value.coerceIn(0f, 1f)
+    scaleX = scale
+    scaleY = scale
+    translationX = size.width * trackOffsetFraction(direction, entered.value, left.value)
 }
 
 @Composable

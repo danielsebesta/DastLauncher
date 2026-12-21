@@ -71,22 +71,32 @@ internal fun NotificationsSettingsPage(
                 }
             }
         }
-        SummarySettingsGroup(state = state, onEvent = onEvent)
+        SummarySettingsGroup(
+            state = state,
+            onEvent = onEvent,
+            onAllowNotificationAccess = { showAccessExplanation = true },
+        )
     }
     if (showAccessExplanation) {
-        ExplanationSheet(onDismiss = { showAccessExplanation = false }) {
-            NotificationAccessExplanation(
-                onContinue = {
-                    showAccessExplanation = false
-                    context.startOrSettings(NotificationAccessPages.access(context))
-                },
-                onOpenAccess = { context.startOrSettings(NotificationAccessPages.access(context)) },
-                onOpenAppInfo = { context.startOrSettings(NotificationAccessPages.appInfo(context)) },
-                onNotNow = { showAccessExplanation = false },
-                outsideStore = state.notificationAccessOutsideStore,
-                accessGranted = state.notificationAccessGranted,
-            )
-        }
+        NotificationAccessSheet(state = state, onDismiss = { showAccessExplanation = false })
+    }
+}
+
+@Composable
+private fun NotificationAccessSheet(state: SettingsUiState, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    ExplanationSheet(onDismiss = onDismiss) {
+        NotificationAccessExplanation(
+            onContinue = {
+                onDismiss()
+                context.startOrSettings(NotificationAccessPages.access(context))
+            },
+            onOpenAccess = { context.startOrSettings(NotificationAccessPages.access(context)) },
+            onOpenAppInfo = { context.startOrSettings(NotificationAccessPages.appInfo(context)) },
+            onNotNow = onDismiss,
+            outsideStore = state.notificationAccessOutsideStore,
+            accessGranted = state.notificationAccessGranted,
+        )
     }
 }
 

@@ -23,6 +23,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessCard
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryTimesGroup
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.rememberSummaryNotificationPermission
@@ -36,12 +37,13 @@ import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 internal fun SummarySettingsGroup(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
+    onAllowNotificationAccess: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
     val schedule = state.summarySchedule
     var explaining by rememberSaveable { mutableStateOf(false) }
     var refused by rememberSaveable { mutableStateOf(false) }
+    var accessCardDismissed by rememberSaveable { mutableStateOf(false) }
     val permission = rememberSummaryNotificationPermission { result ->
         refused = !result
         if (result) onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)))
@@ -71,12 +73,12 @@ internal fun SummarySettingsGroup(
                 }
             }
             if (blocked) {
-                InlineBanner(
-                    message = stringResource(R.string.settings_summary_blocked_message),
-                    confirmLabel = stringResource(R.string.settings_summary_blocked_open),
-                    onConfirm = { context.openNotificationSettings() },
-                    dismissLabel = stringResource(R.string.settings_summary_blocked_dismiss),
-                    onDismiss = { refused = false },
+                SummaryBlockedBanner(onDismiss = { refused = false })
+            }
+            if (schedule.enabled && !state.notificationAccessGranted && !accessCardDismissed) {
+                NotificationAccessCard(
+                    onAllow = onAllowNotificationAccess,
+                    onNotNow = { accessCardDismissed = true },
                     modifier = Modifier.padding(horizontal = Spacing.Large),
                 )
             }
@@ -94,6 +96,19 @@ internal fun SummarySettingsGroup(
             onNotNow = { explaining = false },
         )
     }
+}
+
+@Composable
+private fun SummaryBlockedBanner(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    InlineBanner(
+        message = stringResource(R.string.settings_summary_blocked_message),
+        confirmLabel = stringResource(R.string.settings_summary_blocked_open),
+        onConfirm = { context.openNotificationSettings() },
+        dismissLabel = stringResource(R.string.settings_summary_blocked_dismiss),
+        onDismiss = onDismiss,
+        modifier = Modifier.padding(horizontal = Spacing.Large),
+    )
 }
 
 @Composable
@@ -151,11 +166,23 @@ private fun SummaryPermissionDialogPreview() {
 @Preview(widthDp = 360)
 @Composable
 private fun SummarySettingsGroupOffPreview() {
-    DastLauncherTheme { SummarySettingsGroup(state = SettingsPreviewData.notifications, onEvent = {}) }
+    DastLauncherTheme {
+        SummarySettingsGroup(
+            state = SettingsPreviewData.notifications,
+            onEvent = {},
+            onAllowNotificationAccess = {},
+        )
+    }
 }
 
 @Preview(widthDp = 360)
 @Composable
 private fun SummarySettingsGroupOnPreview() {
-    DastLauncherTheme { SummarySettingsGroup(state = SettingsPreviewData.notificationsSummaryOn, onEvent = {}) }
+    DastLauncherTheme {
+        SummarySettingsGroup(
+            state = SettingsPreviewData.notificationsSummaryOn,
+            onEvent = {},
+            onAllowNotificationAccess = {},
+        )
+    }
 }

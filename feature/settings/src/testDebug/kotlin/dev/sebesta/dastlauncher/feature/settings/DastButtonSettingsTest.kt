@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
-import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
@@ -59,14 +59,15 @@ internal class DastButtonSettingsTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun lockScreenCannotBePickedWhileItsServiceIsOff() {
+    fun lockScreenWhileItsServiceIsOffExplainsTheServiceInsteadOfPickingIt() {
         show(state.copy(lockServiceEnabled = false))
 
         composeRule.onNodeWithText("Tap").performScrollTo().performClick()
-        composeRule.onAllNodes(hasScrollAction()).onLast()
-            .performScrollToNode(hasText("Turn on Lock screen service in Gestures"))
+        pick("Lock screen")
+        composeRule.onNodeWithText("Allow DastLauncher to lock the screen?").assertIsDisplayed()
+        composeRule.onNodeWithText("Continue").performClick()
 
-        composeRule.onAllNodesWithText("Lock screen").onFirst().assertIsNotEnabled()
+        assertEquals(listOf<SettingsEvent>(SettingsEvent.OpenAccessibilitySettingsRequested), events)
     }
 
     @Test

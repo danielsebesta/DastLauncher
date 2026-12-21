@@ -40,4 +40,6 @@ interface AppIconLoader {
     fun invalidatePackage(packageName: String)
 
     fun invalidateProfile(profileSerial: Long)
+
+    fun trimMemory(level: Int) = Unit
 }

@@ -30,6 +30,7 @@ import kotlin.math.roundToInt
 internal class IconPackSource @Inject constructor(
     private val platform: IconPackPlatform,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
+    private val filterCache: AppFilterDiskCache? = null,
 ) : InstalledIconPackCatalog {
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
     private val lock = Any()
@@ -127,6 +128,7 @@ internal class IconPackSource @Inject constructor(
                 parsePack(pack)
             }
         }
+        filterCache?.keepOnly(installed.map { it.packageName }.toSet())
         synchronized(lock) {
             cache.clear()
             entries.forEach { entry -> cache[entry.catalog.packageName] = entry }
@@ -144,6 +146,7 @@ internal class IconPackSource @Inject constructor(
     }
 
     private fun parsePack(pack: InstalledIconPack): CachedPack {
+        filterCache?.read(pack.packageName, pack.stamp())?.let { stored -> return CachedPack(stored.stamp, stored) }
         var parsed: ParsedAppFilter? = null
         try {
             platform.appFilter(pack.packageName)?.use { opened -> parsed = AppFilterParser.parse(opened.parser) }
@@ -174,6 +177,7 @@ internal class IconPackSource @Inject constructor(
             themed = pack.themed,
             stamp = stamp,
         )
+        filterCache?.write(catalog)
         return CachedPack(stamp, catalog)
     }
 

@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import coil3.BitmapImage
 import coil3.ImageLoader
 import coil3.memory.MemoryCache
+import coil3.request.SuccessResult
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
@@ -61,7 +63,10 @@ internal class PlatformAppIconLoader @Inject constructor(
     private val currentShape = AtomicReference(AppIconShape.System)
     private val currentPalette = AtomicReference(IconGlyphTintPalette.Untinted)
     private val prefetchScope = CoroutineScope(SupervisorJob() + prefetchDispatcher)
-    private val prefetchQueue = LatestIconPrefetchQueue(prefetchScope, ::prefetch)
+    private val prefetchQueue = IconPrefetchQueue(prefetchScope, ::prefetch)
+    private val firstScreenIcons = FirstScreenIcons()
+    private val shapeKnown = AtomicBoolean(false)
+    private val paletteKnown = AtomicBoolean(false)
 
     override val revision: StateFlow<Int> = forgotten.asStateFlow()
 
@@ -76,6 +81,8 @@ internal class PlatformAppIconLoader @Inject constructor(
         scope.launch {
             settingsStore.iconShape.collect { key ->
                 currentShape.set(AppIconShape.fromKey(key))
+                shapeKnown.set(true)
+                releaseWarmupWhenShownStyleIsKnown()
             }
         }
         scope.launch {
@@ -126,6 +133,12 @@ internal class PlatformAppIconLoader @Inject constructor(
 
     internal fun updateGlyphTintPalette(palette: IconGlyphTintPalette) {
         currentPalette.set(palette)
+        paletteKnown.set(true)
+        releaseWarmupWhenShownStyleIsKnown()
+    }
+
+    private fun releaseWarmupWhenShownStyleIsKnown() {
+        if (shapeKnown.get() && paletteKnown.get()) prefetchQueue.releaseWarmup()
     }
 
     private fun forgetFinishedIcons() {
@@ -135,12 +148,14 @@ internal class PlatformAppIconLoader @Inject constructor(
     }
 
     private fun forgetEveryIcon() {
+        firstScreenIcons.clear()
         val next = revisionCounter.incrementAndGet()
         everyIconRevision.update { maxOf(it, next) }
         forgotten.update { maxOf(it, next) }
     }
 
     private fun forgetPackages(packageNames: Collection<String>) {
+        firstScreenIcons.forget { key -> packageNames.any { key.isKeyOfPackage(it) } }
         val next = revisionCounter.incrementAndGet()
         packageNames.forEach { packageRevisions.merge(it, next, ::maxOf) }
         forgotten.update { maxOf(it, next) }
@@ -176,7 +191,7 @@ internal class PlatformAppIconLoader @Inject constructor(
         val request = IconRequest(id, mask, style, sizePx, palette, shape)
         val cache = imageLoader.memoryCache ?: return null
         val key = MemoryCache.Key(request.cacheKey(), mapOf(REVISION_KEY to revisionOf(id.packageName).toString()))
-        return (cache[key]?.image as? BitmapImage)?.bitmap
+        return (cache[key]?.image as? BitmapImage)?.bitmap ?: firstScreenIcons[key]
     }
 
     override suspend fun profileBadge(profileSerial: Long): Bitmap? =
@@ -195,6 +210,10 @@ internal class PlatformAppIconLoader @Inject constructor(
         forgetEveryIcon()
     }
 
+    override fun trimMemory(level: Int) {
+        if (IconTrimPolicy.dropsFirstScreenIcons(level)) firstScreenIcons.clear()
+    }
+
     override suspend fun prefetch(ids: List<AppEntryId>, sizePx: Int) {
         prefetchAsShown(ids, sizePx, currentShape.get(), currentPalette.get())
     }
@@ -204,6 +223,7 @@ internal class PlatformAppIconLoader @Inject constructor(
         sizePx: Int,
         shape: AppIconShape,
         palette: IconGlyphTintPalette,
+        keepForFirstScreen: Boolean = false,
     ) {
         if (ids.isEmpty()) return
         val resolvedSize = sizePx.coerceIn(1, IconRequest.MAX_SIZE_PX)
@@ -211,9 +231,10 @@ internal class PlatformAppIconLoader @Inject constructor(
             val privateSerial = privateProfile.value
             val requestedStyle = if (themed.value) IconStyle.Monochrome else IconStyle.Colour
             val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
+            val kept = mutableMapOf<MemoryCache.Key, Bitmap>()
             for (id in ids.distinct()) {
                 ensureActive()
-                prefetchSingle(
+                val shown = prefetchSingle(
                     id,
                     privateSerial,
                     requestedStyle,
@@ -223,7 +244,9 @@ internal class PlatformAppIconLoader @Inject constructor(
                     palette,
                     revisionOf(id.packageName),
                 )
+                if (shown != null) kept[shown.first] = shown.second
             }
+            if (keepForFirstScreen) firstScreenIcons.replaceWith(kept)
         }
     }
 
@@ -237,9 +260,9 @@ internal class PlatformAppIconLoader @Inject constructor(
         mask: IconMask,
         palette: IconGlyphTintPalette,
         currentRevision: Int,
-    ) {
-        if (id.profileSerial == privateSerial || pipeline.isPrivateProfile(id.profileSerial)) return
-        val effectiveStyle = resolveStyleForPrefetch(id, requestedStyle, resolvedSize, shape) ?: return
+    ): Pair<MemoryCache.Key, Bitmap>? {
+        if (id.profileSerial == privateSerial || pipeline.isPrivateProfile(id.profileSerial)) return null
+        val effectiveStyle = resolveStyleForPrefetch(id, requestedStyle, resolvedSize, shape) ?: return null
         val iconRequest = IconRequest(
             id = id,
             mask = mask,
@@ -248,7 +271,13 @@ internal class PlatformAppIconLoader @Inject constructor(
             glyphTintPalette = palette,
             appIconShape = shape,
         )
-        if (isInMemoryCache(iconRequest, currentRevision)) return
+        val key = MemoryCache.Key(iconRequest.cacheKey(), mapOf(REVISION_KEY to currentRevision.toString()))
+        imageLoader.memoryCache?.get(key)?.let { cached ->
+            return (cached.image as? BitmapImage)?.bitmap?.let {
+                key to
+                    it
+            }
+        }
         val imageRequest = iconImageRequest(
             context = context,
             id = id,
@@ -262,11 +291,16 @@ internal class PlatformAppIconLoader @Inject constructor(
             .size(resolvedSize, resolvedSize)
             .fetcherCoroutineContext(prefetchDispatcher)
             .build()
-        imageLoader.execute(imageRequest)
+        val result = imageLoader.execute(imageRequest) as? SuccessResult ?: return null
+        return (result.image as? BitmapImage)?.bitmap?.let { key to it }
     }
 
     override fun requestPrefetch(ids: List<AppEntryId>, sizePx: Int) {
-        prefetchQueue.submit(ids, sizePx)
+        prefetchQueue.submitVisible(ids, sizePx)
+    }
+
+    override fun requestWarmup(ids: List<AppEntryId>, sizePx: Int) {
+        prefetchQueue.submitWarmup(ids, sizePx)
     }
 
     private fun resolveStyleForPrefetch(
@@ -282,11 +316,5 @@ internal class PlatformAppIconLoader @Inject constructor(
             if (fallbackKind != null) return IconStyle.Colour
         }
         return null
-    }
-
-    private fun isInMemoryCache(request: IconRequest, revision: Int): Boolean {
-        val cache = imageLoader.memoryCache ?: return false
-        val key = MemoryCache.Key(request.cacheKey(), mapOf(REVISION_KEY to revision.toString()))
-        return cache[key] != null
     }
 }

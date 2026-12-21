@@ -15,7 +15,7 @@ fun rememberIconsShown(ids: List<AppEntryId>, size: Dp): Boolean {
     val sizePx = with(LocalDensity.current) { size.roundToPx() }
     val palette = rememberShownGlyphPalette()
     val shown by produceState(initialValue = false, loader, ids, shape, sizePx, palette) {
-        loader.prefetchAsShown(ids, sizePx, shape, palette)
+        loader.prefetchAsShown(ids, sizePx, shape, palette, keepForFirstScreen = true)
         value = true
     }
     return shown

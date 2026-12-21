@@ -62,7 +62,7 @@ class DastLauncherApplication : Application() {
             val ids = withContext(Dispatchers.IO) { appIconCatalog.readWarmupIds(Int.MAX_VALUE) }
             if (ids.isNotEmpty()) {
                 val rowSizePx = (Sizes.HomeRowIcon.value * resources.displayMetrics.density).roundToInt()
-                appIconPreloader.prefetch(ids, rowSizePx)
+                appIconPreloader.requestWarmup(ids, rowSizePx)
             }
         }
         applicationScope.launch {
@@ -80,6 +80,11 @@ class DastLauncherApplication : Application() {
         }
     }
 
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (::appIconLoader.isInitialized) appIconLoader.trimMemory(level)
+    }
+
     override fun onTerminate() {
         runBlocking {
             withTimeoutOrNull(TERMINATE_TIMEOUT_MS) { applicationScope.coroutineContext.job.cancelAndJoin() }
@@ -91,7 +96,7 @@ class DastLauncherApplication : Application() {
         applicationScope.launch {
             val ids = withContext(Dispatchers.IO) { appIconCatalog.readWarmupIds(Int.MAX_VALUE) }
             val rowSizePx = (Sizes.HomeRowIcon.value * resources.displayMetrics.density).roundToInt()
-            appIconPreloader.requestPrefetch(ids, rowSizePx)
+            appIconPreloader.requestWarmup(ids, rowSizePx)
         }
     }
 

@@ -48,6 +48,8 @@ class HomeIconPrefetchTest {
                     requestedIds += ids
                     requestedSizes += sizePx
                 }
+
+                override fun requestWarmup(ids: List<AppEntryId>, sizePx: Int) = Unit
             }
 
             override fun setPrivateProfileSerial(serial: Long?) = Unit

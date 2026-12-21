@@ -10,7 +10,7 @@ internal data class ResultEntry(val order: Int, val item: ResultItem)
 
 internal fun SearchUiState.resultEntries(reverse: Boolean): List<ResultEntry> {
     var order = 0
-    val grouped = groups().flatMap { group ->
+    val grouped = groups().withoutRepeatedKeys().flatMap { group ->
         val entries = group.map { ResultEntry(order++, it) }
         val heading = entries.firstOrNull()?.takeIf { it.item.isHeading() }
         if (reverse && heading != null) entries.drop(1) + heading else entries
@@ -24,6 +24,11 @@ internal fun SearchUiState.resultEntries(reverse: Boolean): List<ResultEntry> {
         emptyList()
     }
     return grouped + filters.map { ResultEntry(order++, it) }
+}
+
+private fun List<List<ResultItem>>.withoutRepeatedKeys(): List<List<ResultItem>> {
+    val seen = HashSet<String>()
+    return map { group -> group.filter { seen.add(it.key) } }
 }
 
 private fun ResultItem.isHeading() = this is ResultItem.SourceHeading || this is ResultItem.SuggestionsHeading

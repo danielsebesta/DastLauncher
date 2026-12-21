@@ -40,7 +40,7 @@ internal class EntrySearchProvider(
     private fun indexOnce(list: List<SearchEntry>): List<IndexedEntry> {
         if (list !== indexedFrom) {
             val previous = indexed.associateBy { fingerprint(it.entry) }
-            indexed = list.filter { it.hidden != HiddenLevel.Never }.map { entry ->
+            indexed = list.filter { it.hidden != HiddenLevel.Never }.distinctBy { it.id }.map { entry ->
                 previous[fingerprint(entry)]?.let { IndexedEntry(entry, it) } ?: IndexedEntry(entry, normalizer)
             }
             indexedFrom = list

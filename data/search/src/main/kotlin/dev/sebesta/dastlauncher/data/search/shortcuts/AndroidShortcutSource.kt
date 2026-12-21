@@ -34,8 +34,6 @@ internal class AndroidShortcutSource @Inject constructor(
         } catch (_: IllegalArgumentException) {
             return emptyList()
         }
-        return shortcuts.orEmpty().map { shortcut ->
-            ShortcutRecord(shortcut.id, shortcut.shortLabel?.toString(), shortcut.longLabel?.toString())
-        }
+        return shortcuts.orEmpty().toShortcutRecords()
     }
 }

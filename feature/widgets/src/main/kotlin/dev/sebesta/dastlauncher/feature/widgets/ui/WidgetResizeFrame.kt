@@ -28,13 +28,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -43,6 +41,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
@@ -69,7 +69,7 @@ internal fun WidgetResizeFrame(
     var activeSign by remember { mutableIntStateOf(0) }
     var interactions by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current.density
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberDastHaptics()
     val increaseLabel = stringResource(R.string.widgets_resize_increase)
     val decreaseLabel = stringResource(R.string.widgets_resize_decrease)
 
@@ -84,7 +84,7 @@ internal fun WidgetResizeFrame(
 
     fun settle() {
         val snapped = WidgetHeightResize.snap(previewHeightDp, bounds)
-        if (snapped != previewHeightDp) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        if (snapped != previewHeightDp) haptics.perform(DastHaptic.Snap)
         previewHeightDp = snapped
         activeSign = 0
         interactions++

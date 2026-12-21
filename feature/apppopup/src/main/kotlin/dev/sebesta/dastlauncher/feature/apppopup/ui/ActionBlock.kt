@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -160,6 +161,7 @@ private fun ActionCell(
         modifier = modifier
             .widthIn(min = PopupMetrics.ActionMinWidth)
             .heightIn(min = Sizes.MinTouchTarget)
+            .clip(MaterialTheme.shapes.medium)
             .clickable(onClickLabel = item.label, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { role = Role.Button }
             .padding(Spacing.Small),
@@ -189,6 +191,7 @@ private fun ActionListRow(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
+            .clip(MaterialTheme.shapes.medium)
             .clickable(onClickLabel = item.label, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { role = Role.Button }
             .padding(horizontal = Spacing.Large, vertical = Spacing.Small),

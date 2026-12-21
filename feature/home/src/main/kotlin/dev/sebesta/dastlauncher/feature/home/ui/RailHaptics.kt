@@ -5,6 +5,7 @@ import android.view.HapticFeedbackConstants
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalView
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.home.rail.TickStrength
 
 internal fun interface RailHaptics {
@@ -14,7 +15,10 @@ internal fun interface RailHaptics {
 @Composable
 internal fun rememberRailHaptics(): RailHaptics {
     val view = LocalView.current
-    return remember(view) { RailHaptics { strength -> view.performHapticFeedback(constantFor(strength)) } }
+    val enabled = DastTheme.hapticsEnabled
+    return remember(view, enabled) {
+        RailHaptics { strength -> if (enabled) view.performHapticFeedback(constantFor(strength)) }
+    }
 }
 
 private fun constantFor(strength: TickStrength): Int = when {

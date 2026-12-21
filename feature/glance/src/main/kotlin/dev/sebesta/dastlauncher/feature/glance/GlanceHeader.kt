@@ -17,9 +17,11 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -95,7 +97,10 @@ internal fun Clock(
     Text(
         text = quietMarker(clock),
         modifier = modifier
+            .clip(MaterialTheme.shapes.medium)
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
                 onClickLabel = label,
                 role = Role.Button,
                 onClick = onClick,
@@ -124,7 +129,10 @@ internal fun Date(
     Text(
         text = date,
         modifier = modifier
+            .clip(MaterialTheme.shapes.medium)
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
                 onClickLabel = label,
                 role = Role.Button,
                 onClick = onClick,
@@ -184,7 +192,10 @@ internal fun SlotItem(
     val menuLabel = stringResource(R.string.glance_action_open_menu)
     Row(
         modifier = modifier
+            .clip(MaterialTheme.shapes.medium)
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
                 onClickLabel = slotActionLabel(slot),
                 role = Role.Button,
                 onClick = onClick,
@@ -233,7 +244,10 @@ private fun DoNotDisturbMoonRow(
     val menuLabel = stringResource(R.string.glance_action_open_menu)
     Row(
         modifier = modifier
+            .clip(MaterialTheme.shapes.medium)
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
                 onClickLabel = stringResource(R.string.glance_action_open_do_not_disturb),
                 role = Role.Button,
                 onClick = onClick,

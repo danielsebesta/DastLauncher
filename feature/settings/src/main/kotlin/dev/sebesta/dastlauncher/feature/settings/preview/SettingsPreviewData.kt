@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
@@ -22,14 +21,11 @@ internal object SettingsPreviewData {
         page = SettingsPage.Appearance,
         appearance = AppearanceSettings(
             theme = ThemeMode.PureBlack,
-            accent = AccentSource.Preset("Teal"),
             homeDimPercent = 30,
             iconShape = AppIconShape.Circle,
         ),
         isLoading = false,
     )
-
-    val themes = SettingsUiState(page = SettingsPage.Themes, isLoading = false)
 
     val iconPacks = SettingsUiState(
         page = SettingsPage.IconPacks,

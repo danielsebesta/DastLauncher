@@ -88,8 +88,6 @@
     <string name="search_command_settings_desc">DastLauncher ayarlarını aç</string>
     <string name="search_command_rail">/rail</string>
     <string name="search_command_rail_desc">Alfabe çubuğu veya gizle</string>
-    <string name="search_command_theme">/theme</string>
-    <string name="search_command_theme_desc">Sonraki tema stiline geç</string>
     <string name="search_command_dialog_title">Çalıştırılsın mı: %1$s</string>
     <string name="search_command_run">Çalıştır</string>
     <string name="search_command_cancel">İptal</string>

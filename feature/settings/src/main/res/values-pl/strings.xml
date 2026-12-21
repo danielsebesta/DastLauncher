@@ -16,44 +16,9 @@
   <string name="settings_theme_pure_black">Czysta czerń</string>
   <string name="settings_pitch_black_title">Czarne tło w ciemnym motywie</string>
   <string name="settings_pitch_black_summary">Czysta czerń w tle przy włączonym ciemnym motywie</string>
-  <string name="settings_accent_source_title">Źródło koloru akcentowego</string>
-  <string name="settings_accent_source_wallpaper">Kolory tapety</string>
-  <string name="settings_accent_source_preset">Preset</string>
-  <string name="settings_accent_source_custom">Własny</string>
-  <string name="settings_accent_preset_title">Preset koloru akcentowego</string>
-  <string name="settings_accent_preset_blue">Niebieski</string>
-  <string name="settings_accent_preset_teal">Turkusowy</string>
-  <string name="settings_accent_preset_green">Zielony</string>
-  <string name="settings_accent_preset_amber">Bursztynowy</string>
-  <string name="settings_accent_preset_orange">Pomarańczowy</string>
-  <string name="settings_accent_preset_red">Czerwony</string>
-  <string name="settings_accent_preset_rose">Różowy</string>
-  <string name="settings_accent_preset_violet">Fioletowy</string>
-  <string name="settings_accent_custom_title">Własny kolor akcentowy</string>
-  <string name="settings_accent_picker_presets">Presety</string>
-  <string name="settings_accent_wallpaper_colour">Kolor tapety %1$d</string>
-  <string name="settings_accent_hue">Odcień</string>
-  <string name="settings_accent_chroma">Nasycenie</string>
-  <string name="settings_accent_tone">Ton</string>
-  <string name="settings_accent_custom_hex_label">Kolor (6 znaków szesnastkowych)</string>
-  <string name="settings_accent_custom_hex_error">Podaj 6 znaków szesnastkowych, na przykład 1E88E5</string>
   <string name="settings_wallpaper_dim_title">Przyciemnienie tapety</string>
   <string name="settings_wallpaper_dim_value">%1$d%%</string>
-  <string name="settings_themes_title">Motywy</string>
-  <string name="settings_themes_summary">Zobacz podgląd i zastosuj gotowy wygląd</string>
   <string name="settings_themes_apply">Zastosuj</string>
-  <string name="settings_themes_apply_theme">Zastosuj %1$s</string>
-  <string name="settings_themes_applied">Zastosowano motyw: %1$s</string>
-  <string name="settings_theme_preset_calm">Spokojny</string>
-  <string name="settings_theme_preset_midnight">Północny</string>
-  <string name="settings_theme_preset_paper">Papierowy</string>
-  <string name="settings_theme_preset_sunset">Zachód słońca</string>
-  <string name="settings_theme_preset_forest">Leśny</string>
-  <string name="settings_theme_preset_mono">Mono</string>
-  <string name="settings_themes_preview_time">9:41</string>
-  <string name="settings_themes_preview_date">wtorek, 12 maja</string>
-  <string name="settings_themes_preview_apps">Wiadomości\nAparat\nMapy</string>
-  <string name="settings_themes_preview_rail">ABC</string>
   <string name="settings_system_font_title">Czcionka systemowa</string>
   <string name="settings_system_font_summary">Użyj czcionki systemowej zamiast dołączonej</string>
   <string name="settings_font_title">Czcionka</string>
@@ -176,7 +141,7 @@
   <string name="onboarding_picker_back">Wstecz</string>
   <string name="onboarding_picker_done">Gotowe</string>
   <string name="onboarding_setup_card_customisation_title">Dostosuj go</string>
-  <string name="onboarding_setup_card_customisation_message">Motyw, kolor akcentowy, przyciemnienie tapety i kształty ikon znajdziesz w Ustawieniach, w sekcji Wygląd.</string>
+  <string name="onboarding_setup_card_customisation_message">Motyw, przyciemnienie tapety i kształty ikon znajdziesz w Ustawieniach, w sekcji Wygląd.</string>
   <string name="onboarding_setup_card_features_title">Włącz funkcje</string>
   <string name="onboarding_setup_card_features_message">Źródła wyszukiwania, widgety, gesty i nagłówek Glance możesz dostroić w Ustawieniach, kiedy zechcesz.</string>
   <string name="onboarding_setup_card_accessibility_title">Usługa ułatwień dostępu</string>
@@ -379,11 +344,8 @@
 
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, tryb ciemny, tryb nocny, czysta czerń, czarne tło</string>
 
-  <string name="settings_search_synonyms_accent">color, colour, material you, dynamic colour, wallpaper colours, kolor, kolory, kolor dynamiczny, kolory tapety, akcent, kolor akcentowy</string>
 
-  <string name="settings_search_synonyms_colour">color, colour, kolor, barwa, kolory</string>
 
-  <string name="settings_search_synonyms_custom_accent">color, colour, hex, picker, kolor, barwa, wybór koloru, własny kolor, selektor koloru</string>
 
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, przyciemnić, przyciemnienie, jasność, tło, tapeta, ciemna tapeta</string>
 

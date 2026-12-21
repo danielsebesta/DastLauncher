@@ -18,7 +18,6 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -148,8 +147,6 @@ internal class FakeSettingsRepository : SettingsRepository {
     override val gestures: Flow<GestureBindings> get() = error(NOT_USED)
 
     override suspend fun setTheme(theme: ThemeMode) = error(NOT_USED)
-
-    override suspend fun setAccent(accent: AccentSource) = error(NOT_USED)
 
     override suspend fun setPitchBlack(on: Boolean) = error(NOT_USED)
 

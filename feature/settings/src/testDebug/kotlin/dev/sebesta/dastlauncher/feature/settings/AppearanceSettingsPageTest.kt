@@ -16,7 +16,6 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
@@ -25,6 +24,14 @@ import org.junit.Test
 import kotlin.math.abs
 
 internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
+    @Test
+    fun theAppearancePageOffersNoManualColoursOrThemes() {
+        show(SettingsPreviewData.appearance)
+
+        composeRule.onNodeWithText("Accent source").assertDoesNotExist()
+        composeRule.onNodeWithText("Themes").assertDoesNotExist()
+    }
+
     @Test
     fun theThemeRowAppliesTheChoiceItOffers() {
         show(SettingsPreviewData.appearance)
@@ -40,47 +47,6 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Pure black dark theme").performClick()
 
         assertEquals(SettingsEvent.PitchBlackChanged(on = false), events.single())
-    }
-
-    @Test
-    fun theAccentSourceRowOffersWallpaperPresetAndCustom() {
-        show(SettingsPreviewData.root.copy(page = SettingsPage.Appearance))
-        composeRule.onNodeWithText("Accent source").performClick()
-        composeRule.onNodeWithText("Preset").performClick()
-
-        assertEquals(SettingsEvent.AccentChanged(AccentSource.Preset("Blue")), events.single())
-    }
-
-    @Test
-    fun aPresetAccentOffersItsEightNamedSwatches() {
-        show(SettingsPreviewData.appearance)
-        composeRule.onNodeWithText("Preset accent").performClick()
-
-        composeRule.onNodeWithText("Violet").assertExists()
-        composeRule.onNodeWithText("Rose").performClick()
-
-        assertEquals(SettingsEvent.AccentChanged(AccentSource.Preset("Rose")), events.single())
-    }
-
-    @Test
-    fun aCustomAccentIsSavedFromSixHexDigits() {
-        show(SettingsPreviewData.appearance.copy(appearance = AppearanceSettings(accent = AccentSource.Custom(RED))))
-        composeRule.onNodeWithText("Custom accent").performClick()
-        composeRule.onNode(hasSetTextAction()).performTextReplacement("1E88E5")
-        composeRule.onNodeWithText("Save").performClick()
-
-        assertEquals(SettingsEvent.AccentChanged(AccentSource.Custom(0xFF1E88E5.toInt())), events.single())
-    }
-
-    @Test
-    fun aCustomAccentThatIsNotSixHexDigitsShowsAnErrorAndSavesNothing() {
-        show(SettingsPreviewData.appearance.copy(appearance = AppearanceSettings(accent = AccentSource.Custom(RED))))
-        composeRule.onNodeWithText("Custom accent").performClick()
-        composeRule.onNode(hasSetTextAction()).performTextReplacement("12345")
-        composeRule.onNodeWithText("Save").performClick()
-
-        composeRule.onNodeWithText("Enter 6 hex digits (e.g., 1E88E5)").assertIsDisplayed()
-        assertEquals(emptyList<SettingsEvent>(), events)
     }
 
     @Test
@@ -175,17 +141,6 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theCustomAccentPickerOffersTheHctSliders() {
-        show(SettingsPreviewData.appearance.copy(appearance = AppearanceSettings(accent = AccentSource.Custom(RED))))
-        composeRule.onNodeWithText("Custom accent").performClick()
-
-        composeRule.onNodeWithText("Presets").assertIsDisplayed()
-        composeRule.onNodeWithText("Hue").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Chroma").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Tone").performScrollTo().assertIsDisplayed()
-    }
-
-    @Test
     fun appearanceGroupsAndIconPackRowOpenThePicker() {
         show(SettingsPreviewData.appearance)
 
@@ -203,9 +158,5 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.appearance)
 
         composeRule.onNodeWithText("30%").assertIsDisplayed()
-    }
-
-    private companion object {
-        const val RED = 0xFFE53935.toInt()
     }
 }

@@ -29,8 +29,6 @@ import dev.sebesta.dastlauncher.feature.settings.ui.NotificationsSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.PrivacySettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
-import dev.sebesta.dastlauncher.feature.settings.ui.ThemePresetsPage
-import dev.sebesta.dastlauncher.feature.settings.ui.ThemeRevealHost
 
 @Composable
 internal fun SettingsSubPage(
@@ -43,42 +41,36 @@ internal fun SettingsSubPage(
     clockTapAction: GlanceTapAction,
     dateTapAction: GlanceTapAction,
 ) {
-    ThemeRevealHost(
-        request = if (state.page == SettingsPage.Themes) state.themeReveal else null,
-        onFinish = { onEvent(SettingsEvent.ThemeRevealFinished) },
-        modifier = Modifier.fillMaxSize(),
+    val scroll = key(state.page) { rememberDastTopAppBarScroll() }
+    Column(
+        Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+            )
+            .nestedScroll(scroll.nestedScrollConnection)
+            .graphicsLayer {
+                val progress = backProgress()
+                val scale = settingsBackScale(progress, reducedMotion)
+                scaleX = scale
+                scaleY = scale
+                alpha = settingsBackAlpha(progress, reducedMotion)
+            },
     ) {
-        val scroll = key(state.page) { rememberDastTopAppBarScroll() }
-        Column(
-            Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(
-                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
-                )
-                .nestedScroll(scroll.nestedScrollConnection)
-                .graphicsLayer {
-                    val progress = backProgress()
-                    val scale = settingsBackScale(progress, reducedMotion)
-                    scaleX = scale
-                    scaleY = scale
-                    alpha = settingsBackAlpha(progress, reducedMotion)
-                },
-        ) {
-            SettingsHeader(
-                title = stringResource(state.page.title()),
-                scroll = scroll,
-                onBack = { onEvent(SettingsEvent.PageClosed) },
-            )
-            SettingsSubPageBody(
-                state = state,
-                onEvent = onEvent,
-                onLoadIconPackPreview = onLoadIconPackPreview,
-                clockStyle = clockStyle,
-                clockTapAction = clockTapAction,
-                dateTapAction = dateTapAction,
-                modifier = Modifier.weight(1f),
-            )
-        }
+        SettingsHeader(
+            title = stringResource(state.page.title()),
+            scroll = scroll,
+            onBack = { onEvent(SettingsEvent.PageClosed) },
+        )
+        SettingsSubPageBody(
+            state = state,
+            onEvent = onEvent,
+            onLoadIconPackPreview = onLoadIconPackPreview,
+            clockStyle = clockStyle,
+            clockTapAction = clockTapAction,
+            dateTapAction = dateTapAction,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
@@ -96,8 +88,6 @@ private fun SettingsSubPageBody(
         SettingsPage.Root -> Unit
 
         SettingsPage.Appearance -> AppearanceSettingsPage(state, onEvent, modifier)
-
-        SettingsPage.Themes -> ThemePresetsPage(state, onEvent, modifier)
 
         SettingsPage.IconPacks -> IconPackPickerPage(
             state = state,

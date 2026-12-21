@@ -11,48 +11,6 @@ import java.time.Duration
 
 class StoredValuesDefaultsTest {
     @Test
-    fun `accent reads wallpaper preset and custom from the stored keys`() {
-        assertEquals(AccentSource.Wallpaper, mutablePreferencesOf().accent())
-        assertEquals(
-            AccentSource.Wallpaper,
-            mutablePreferencesOf(StoredKeys.AccentSource to WALLPAPER).accent(),
-        )
-        assertEquals(
-            AccentSource.Preset("Teal"),
-            mutablePreferencesOf(
-                StoredKeys.AccentSource to PRESET,
-                StoredKeys.PresetAccent to "Teal",
-            ).accent(),
-        )
-        assertEquals(
-            AccentSource.Custom(0xFF336699.toInt()),
-            mutablePreferencesOf(
-                StoredKeys.AccentSource to CUSTOM,
-                StoredKeys.CustomAccent to 0xFF336699.toInt(),
-            ).accent(),
-        )
-    }
-
-    @Test
-    fun `accent falls back to wallpaper when its payload is missing or unknown`() {
-        assertEquals(
-            AccentSource.Wallpaper,
-            mutablePreferencesOf(StoredKeys.AccentSource to PRESET).accent(),
-        )
-        assertEquals(
-            AccentSource.Wallpaper,
-            mutablePreferencesOf(StoredKeys.AccentSource to CUSTOM).accent(),
-        )
-        assertEquals(
-            AccentSource.Wallpaper,
-            mutablePreferencesOf(
-                StoredKeys.AccentSource to "from_a_newer_version",
-                StoredKeys.PresetAccent to "Teal",
-            ).accent(),
-        )
-    }
-
-    @Test
     fun `thumb side reads case-insensitively and defaults right`() {
         assertEquals(ThumbSide.Left, "left".toThumbSide())
         assertEquals(ThumbSide.Left, "Left".toThumbSide())
@@ -174,9 +132,6 @@ class StoredValuesDefaultsTest {
     @Test
     fun `stored key names are unique so no two settings share a slot`() {
         val names = listOf(
-            StoredKeys.AccentSource,
-            StoredKeys.PresetAccent,
-            StoredKeys.CustomAccent,
             StoredKeys.ThumbSide,
             StoredKeys.ShowLabels,
             StoredKeys.ShowRail,

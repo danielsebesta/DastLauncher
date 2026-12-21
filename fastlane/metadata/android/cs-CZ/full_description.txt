@@ -10,7 +10,7 @@ DastLauncher je launcher pro Android, který ovládáte jedním palcem: místo m
 
 <b>Soukromí konstrukcí.</b> Žádné oprávnění INTERNET, žádný účet, žádná analytika. Obsah notifikací zůstává v paměti a nikdy se nezapisuje na disk. Volitelná heslem šifrovaná (AES-256-GCM) lokální záloha: exportujete jeden soubor a necháte si ho u sebe.
 
-<b>Přizpůsobitelný.</b> Devět stylů hodin, světlé, tmavé a čistě černé téma, akcenty z tapety nebo předvolby, tvary ikon a balíčky ikon, fonty a nastavitelné tlačítko v rohu — u každého gesta existuje i klepnutí.
+<b>Přizpůsobitelný.</b> Devět stylů hodin, světlé, tmavé a čistě černé téma s barvami z tapety, tvary ikon a balíčky ikon, fonty a nastavitelné tlačítko v rohu — u každého gesta existuje i klepnutí.
 
 <b>Pro každého.</b> Pracovní profil, soukromý prostor Androidu, péče o TalkBack a velký text, 15 jazyků.
 

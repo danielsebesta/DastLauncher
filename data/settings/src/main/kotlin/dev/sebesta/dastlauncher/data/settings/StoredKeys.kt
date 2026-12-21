@@ -5,9 +5,6 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 
 internal object StoredKeys {
-    val AccentSource = stringPreferencesKey("accent_source")
-    val PresetAccent = stringPreferencesKey("preset_accent")
-    val CustomAccent = intPreferencesKey("custom_accent")
     val ThumbSide = stringPreferencesKey("thumb_side")
     val ShowLabels = booleanPreferencesKey("show_labels")
     val ShowRail = booleanPreferencesKey("rail_on_home")

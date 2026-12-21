@@ -7,11 +7,9 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
-import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
@@ -49,33 +47,6 @@ class SearchCommandsViewModelTest {
         assertEquals(listOf(false, true), settings.showRailWrites)
     }
 
-    @Test
-    fun nextThemeStyleAppliesThePresetAfterTheCurrentOne() = runTest {
-        settings.appearance.value = ThemePreset.Calm.appearance
-
-        viewModel.onCommand(SearchCommand.NextThemeStyle) {}
-
-        assertEquals(listOf(ThemePreset.Midnight.appearance), settings.appearanceWrites)
-    }
-
-    @Test
-    fun nextThemeStyleWrapsAroundTheCatalogue() = runTest {
-        settings.appearance.value = ThemePreset.Mono.appearance
-
-        viewModel.onCommand(SearchCommand.NextThemeStyle) {}
-
-        assertEquals(listOf(ThemePreset.Calm.appearance), settings.appearanceWrites)
-    }
-
-    @Test
-    fun nextThemeStyleStartsAtTheFirstPresetForACustomLook() = runTest {
-        settings.appearance.value = AppearanceSettings(theme = ThemeMode.Light)
-
-        viewModel.onCommand(SearchCommand.NextThemeStyle) {}
-
-        assertEquals(listOf(ThemePreset.Calm.appearance), settings.appearanceWrites)
-    }
-
     private class FakeSettingsRepository : SettingsRepository {
         override val appearance = MutableStateFlow(AppearanceSettings())
 
@@ -87,8 +58,6 @@ class SearchCommandsViewModelTest {
         val appearanceWrites = mutableListOf<AppearanceSettings>()
 
         override suspend fun setTheme(theme: ThemeMode) = Unit
-
-        override suspend fun setAccent(accent: AccentSource) = Unit
 
         override suspend fun setPitchBlack(on: Boolean) = Unit
 

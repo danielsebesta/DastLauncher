@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -42,8 +41,6 @@ class AppThemeViewModelTest {
         override val gestures: Flow<GestureBindings> = MutableStateFlow(GestureBindings.Defaults)
 
         override suspend fun setTheme(theme: ThemeMode) = error(NOT_USED)
-
-        override suspend fun setAccent(accent: AccentSource) = error(NOT_USED)
 
         override suspend fun setPitchBlack(on: Boolean) = error(NOT_USED)
 

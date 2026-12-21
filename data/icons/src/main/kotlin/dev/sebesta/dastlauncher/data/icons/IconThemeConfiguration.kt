@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.data.icons
 
 import android.content.res.Configuration
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 
 private const val APPEARANCE_HASH_SEED = 31
@@ -20,15 +19,10 @@ internal object IconThemeConfiguration {
     }
 
     fun appearanceKey(appearance: AppearanceSettings, wallpaperStamp: Int): Int {
-        val accentPart = when (val accent = appearance.accent) {
-            AccentSource.Wallpaper -> wallpaperStamp
-            is AccentSource.Custom -> accent.argb
-            is AccentSource.Preset -> accent.name.hashCode()
-        }
         val iconSourcePart = APPEARANCE_HASH_SEED * appearance.themedIcons.hashCode() +
             appearance.materialSymbolsDefault.hashCode() +
             appearance.unknownAppIconFallback.hashCode() +
             appearance.iconTweaks.hashCode()
-        return APPEARANCE_HASH_SEED * APPEARANCE_HASH_SEED * accentPart + iconSourcePart
+        return APPEARANCE_HASH_SEED * APPEARANCE_HASH_SEED * wallpaperStamp + iconSourcePart
     }
 }

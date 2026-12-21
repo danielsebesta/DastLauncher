@@ -8,7 +8,6 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSetting
 
 data class AppearanceSettings(
     val theme: ThemeMode = ThemeMode.System,
-    val accent: AccentSource = AccentSource.Wallpaper,
     val homeDimPercent: Int = StoredHomeSettings.DEFAULT_DIM_PERCENT,
     val iconShape: AppIconShape = AppIconShape.System,
     val font: LauncherFont = LauncherFont.Allo,

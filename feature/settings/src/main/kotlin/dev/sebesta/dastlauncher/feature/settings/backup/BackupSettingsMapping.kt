@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
-import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
@@ -10,7 +9,6 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.BackupTheme
 import dev.sebesta.dastlauncher.data.backup.SettingKey
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
@@ -22,7 +20,6 @@ import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
-import dev.sebesta.dastlauncher.feature.settings.ui.AccentHex
 
 @Suppress("TooManyFunctions")
 internal object BackupSettingsMapping {
@@ -62,7 +59,7 @@ internal object BackupSettingsMapping {
         }
         choices[SettingKey.FONT_SIZE] = appearance.fontSize.key
         choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK] = appearance.unknownAppIconFallback.storageKey
-        accentAndGestureEntries(appearance.accent, gestures, choices, texts)
+        gestureEntries(gestures, choices, texts)
         GlanceTapBackupMapping.entries(clockTapAction, dateTapAction, choices, texts)
         choices[SettingKey.GLANCE_CLOCK_STYLE] = GlanceClockStyleBackupMapping.toWire(clockStyle)
         choices[SettingKey.GLANCE_BATTERY] = GlanceBatteryBackupMapping.toWire(batteryMode)
@@ -109,22 +106,6 @@ internal object BackupSettingsMapping {
         else -> ThemeMode.System
     }
 
-    fun accentOf(settings: BackupSettings): AccentSource = when (settings.choices[SettingKey.ACCENT_SOURCE]) {
-        SettingKey.ACCENT_PRESET ->
-            AccentSource.Preset(
-                settings.texts[SettingKey.PRESET_ACCENT]?.takeIf { it.isNotBlank() }
-                    ?: AccentPreset.entries.first().name,
-            )
-
-        SettingKey.ACCENT_CUSTOM ->
-            settings.texts[SettingKey.CUSTOM_ACCENT]
-                ?.let { AccentHex.parse(it) }
-                ?.let { AccentSource.Custom(it) }
-                ?: AccentSource.Wallpaper
-
-        else -> AccentSource.Wallpaper
-    }
-
     fun gesturesOf(settings: BackupSettings): GestureBindings {
         val defaults = GestureBindings.Defaults
         return GestureBindings(
@@ -165,25 +146,11 @@ internal object BackupSettingsMapping {
 
     fun themedIconsOf(settings: BackupSettings): Boolean = settings.flags[SettingKey.THEMED_ICONS] ?: false
 
-    private fun accentAndGestureEntries(
-        accent: AccentSource,
+    private fun gestureEntries(
         gestures: GestureBindings,
         choices: MutableMap<String, String>,
         texts: MutableMap<String, String>,
     ) {
-        when (accent) {
-            AccentSource.Wallpaper -> choices[SettingKey.ACCENT_SOURCE] = SettingKey.ACCENT_WALLPAPER
-
-            is AccentSource.Preset -> {
-                choices[SettingKey.ACCENT_SOURCE] = SettingKey.ACCENT_PRESET
-                texts[SettingKey.PRESET_ACCENT] = accent.name
-            }
-
-            is AccentSource.Custom -> {
-                choices[SettingKey.ACCENT_SOURCE] = SettingKey.ACCENT_CUSTOM
-                texts[SettingKey.CUSTOM_ACCENT] = AccentHex.format(accent.argb)
-            }
-        }
         val wired = listOf(
             SettingKey.GESTURE_SWIPE_UP to gestures.swipeUp,
             SettingKey.GESTURE_SWIPE_DOWN to gestures.swipeDown,

@@ -99,8 +99,6 @@
   <string name="search_command_settings_desc">Abrir ajustes de DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Mostrar u ocultar la barra alfabética</string>
-  <string name="search_command_theme">/theme</string>
-  <string name="search_command_theme_desc">Cambiar al siguiente estilo de tema</string>
   <string name="search_command_dialog_title">¿Ejecutar %1$s?</string>
   <string name="search_command_run">Ejecutar</string>
   <string name="search_command_cancel">Cancelar</string>

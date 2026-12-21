@@ -37,5 +37,4 @@ data class SettingsUiState(
     val searchResults: List<SearchableSetting> = emptyList(),
     val highlight: SearchableSetting? = null,
     val fontImportError: FontImportResult.Rejection? = null,
-    val themeReveal: ThemeRevealRequest? = null,
 )

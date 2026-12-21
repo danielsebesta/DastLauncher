@@ -119,8 +119,6 @@
   <string name="search_command_settings_desc">DastLauncher-Einstellungen öffnen</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Buchstabenleiste ein- oder ausblenden</string>
-  <string name="search_command_theme">/theme</string>
-  <string name="search_command_theme_desc">Zum nächsten Design wechseln</string>
   <string name="search_command_dialog_title">%1$s ausführen?</string>
   <string name="search_command_run">Ausführen</string>
   <string name="search_command_cancel">Abbrechen</string>

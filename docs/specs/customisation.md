@@ -12,7 +12,7 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 
 ### 2.1 Where it lives, and live previews
 
-1. Every row of this spec sits in Settings > Appearance, in this order: sample pane, Theme, Black background in dark theme, Accent source, Preset accent or Custom accent (only the one for the chosen source), Wallpaper dim, Font, Clock style, List density, Icon packs, Themed icons, Icon shape. The rows "Show icons" and "Show labels" (home spec) and "Language" ([settings-backup-onboarding.md](settings-backup-onboarding.md)) follow them. Hand side is "Thumb side" in Settings > Home (rule 41).
+1. Every row of this spec sits in Settings > Appearance, in this order: sample pane, Theme, Black background in dark theme, Wallpaper dim, Font, Clock style, List density, Icon packs, Themed icons, Icon shape. The rows "Show icons" and "Show labels" (home spec) and "Language" ([settings-backup-onboarding.md](settings-backup-onboarding.md)) follow them. Hand side is "Thumb side" in Settings > Home (rule 41).
 2. The sample pane opens with Appearance, App list and rail, and **Home** (this spec adds Home to the two sections that [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 28 names, because thumb side changes the layout). It is made of the real home composables fed with fixed sample state, not of a second drawing. It holds: a glance header with the clock in the chosen style and today's date; three favourite rows (the user's first three favourites, or the first three launchable apps when there are none) drawn with the current icons, density and font; a short rail with the letter C selected; and a strip of surface with a search field, a switch and a filled button, so the surface roles show too.
 3. The pane redraws in the same frame as a control changes. A slider redraws while the thumb moves. Reduced motion means no transition, only the new state.
 4. The pane sits over the user's real wallpaper. The settings window leaves a transparent cut-out where the pane is, so the wallpaper shows through without any read permission (section 6). Touches on the pane do nothing. TalkBack reads one description, "Sample of home with your current settings", and not its parts.
@@ -27,14 +27,14 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 
 ### 2.3 Accent colour
 
-10. "Accent source" is a connected button group: Wallpaper (default), Preset, Custom. All three fill the same roles; no screen knows which one is active.
-11. **Wallpaper** on Android 12 and later (API 31+) uses the platform's dynamic colour scheme, so it follows whatever colours the system derived, including a basic colour the user picked in system wallpaper settings. The row says so. The accent container pairs (`primaryContainer`, `secondaryContainer`, `tertiaryContainer` and their `on*` roles) are rebuilt from the platform's tone 30 and tone 90 accent shades at standard and reduced contrast: from API 36 the platform scheme follows the 2025 colour spec, whose dark containers are bright mid tones with black content, which turns every plate and the Dast Button into a filled button. At medium and high contrast the platform's own containers stay. On API 29–30 there is no platform scheme: the seed is the wallpaper's primary colour, put through the same generator as presets. When the platform reports no wallpaper colours (some live wallpapers), the seed is the first preset.
-12. **Preset** shows a "Preset accent" list picker of eight swatches with names. The default is the first, Blue. Presets are seeds chosen in the design-system module; this spec fixes their hue only, in the HCT colour space: Blue 265, Teal 195, Green 145, Amber 85, Orange 50, Red 27, Rose 350, Violet 300, each at the same chroma and tone so they sit at one visual weight. Swatches carry names, so colour is never the only identifier.
-13. **Custom** shows a "Custom accent" row that opens the colour picker sheet ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 27): wallpaper colours, the presets, hue, chroma and tone sliders, and a hex field. The value is one opaque colour. Its first value is the wallpaper's primary colour, or the first preset when there is none. A hex value that is not six hex digits shows an inline error and is not saved. Changing a slider updates the sample pane live.
+10. **Choice:** colour always comes from the wallpaper; there is no accent setting, no preset catalogue and no Themes page (maintainer decision, 2026-12-20). Reason: a launcher with one Material 3 Expressive face that follows the wallpaper looks right with no setup, and static presets fought both the wallpaper and the expressive look. What stays to choose is the theme (rules 6–7), the icon shape and style, and the clock.
+11. **Wallpaper** on Android 12 and later (API 31+) uses the platform's dynamic colour scheme, so it follows whatever colours the system derived, including a basic colour the user picked in system wallpaper settings. The row says so. The accent container pairs (`primaryContainer`, `secondaryContainer`, `tertiaryContainer` and their `on*` roles) are rebuilt from the platform's tone 30 and tone 90 accent shades at standard and reduced contrast: from API 36 the platform scheme follows the 2025 colour spec, whose dark containers are bright mid tones with black content, which turns every plate and the Dast Button into a filled button. At medium and high contrast the platform's own containers stay. On API 29–30 there is no platform scheme: the seed is the wallpaper's primary colour, put through the seed generator. When the platform reports no wallpaper colours (some live wallpapers), the seed is one built-in default seed from the design-system module; nothing in the UI names it.
+12. Retired: preset accents. A backup or stored setting from 0.1.0 that names an accent source, a preset or a custom colour restores without an error; the accent keys are ignored and colour follows the wallpaper.
+13. Retired: custom accents and the colour picker sheet.
 14. One scheme style is used for every seed (the generator's default tonal style). There is no style picker. **Choice:** no style picker. Reason: nobody can tell what "vibrant" or "fidelity" will do before trying it, and the plan's rule is that no setting ships unless the change is felt.
 15. The `error` roles stay fixed under every source, as the Material colour-roles page says for dynamic colour.
 16. On Android 14 and later (API 34+) the system contrast setting (standard, medium, high) is honoured for seed schemes: the generator is given the matching contrast level. Whether the platform's dynamic palette follows the same setting is not documented (section 6), so it is not promised.
-17. Every generated scheme keeps each `on*` role at 4.5:1 or better against its own container, for every preset, light and dark, with and without the black switch, at every contrast level. A scheme that cannot is a bug, not a user problem.
+17. Every generated scheme keeps each `on*` role at 4.5:1 or better against its own container, for every seed, light and dark, with and without the black switch, at every contrast level. A scheme that cannot is a bug, not a user problem.
 18. Wallpaper colours are re-read when the wallpaper changes, and the accent follows within 2 s while DastLauncher is visible.
 
 ### 2.4 Icons
@@ -136,9 +136,6 @@ Defaults here win over the table in [settings-backup-onboarding.md](settings-bac
 |---|---|---|---|
 | Appearance | Theme | Button group: System, Light, Dark | System |
 | Appearance | Black background in dark theme | Switch | Off |
-| Appearance | Accent source | Button group: Wallpaper, Preset, Custom | Wallpaper |
-| Appearance | Preset accent (shown for Preset) | List picker with swatches | Blue |
-| Appearance | Custom accent (shown for Custom) | Colour picker sheet | Wallpaper's primary colour |
 | Appearance | Wallpaper dim | Slider, 0–80 %, step 5 | 25 % |
 | Appearance | Font | List picker | Roboto Flex |
 | Appearance | Clock style (new) | Grid of eight typographic samples (rules 32–35) | Default |
@@ -148,12 +145,12 @@ Defaults here win over the table in [settings-backup-onboarding.md](settings-bac
 
 "Reset this section" on Appearance returns every Appearance row to its default and leaves per-app icon choices alone, as [settings-backup-onboarding.md](settings-backup-onboarding.md) rules 41–42 say. The same action on Home resets Thumb side.
 
-Settings search finds the rows by their titles and these hidden synonyms: dark mode, night mode, amoled, pitch black, oled (Black background); colour, color, material you, dynamic, wallpaper colours (Accent); brightness, darken (Wallpaper dim); typeface, text, letters (Font); time, clock face, digits (Clock style); compact, spacing, rows, size (List density); left-handed, lefty, mirror, handedness (Thumb side); icon theme, monochrome (Themed icons). A search for "custom colour" opens Appearance and highlights Accent source.
+Settings search finds the rows by their titles and these hidden synonyms: dark mode, night mode, amoled, pitch black, oled (Black background); brightness, darken (Wallpaper dim); typeface, text, letters (Font); time, clock face, digits (Clock style); compact, spacing, rows, size (List density); left-handed, lefty, mirror, handedness (Thumb side); icon theme, monochrome (Themed icons). A search for "custom colour" opens Appearance and highlights Accent source.
 
 ## 5. Accessibility
 
-- **TalkBack.** Every row reads title, value and state. Colour swatches and presets have names, and the custom accent row reads its colour as a hex value and a nearest colour name. The Wallpaper dim slider reads its percentage and moves in steps with the standard increase and decrease actions. The sample pane is one described element (rule 4). The icon picker's cells read the drawable name, and its sections are headings. Changes to theme, font, density and thumb side are announced by the control's new value, not by describing the whole screen.
-- **Switch Access.** Every control works without dragging: the slider has increase and decrease, the colour picker has the hex field in place of the sliders, the icon pack list has "Move up" and "Move down" ([icon-packs.md](icon-packs.md)).
+- **TalkBack.** Every row reads title, value and state. The Wallpaper dim slider reads its percentage and moves in steps with the standard increase and decrease actions. The sample pane is one described element (rule 4). The icon picker's cells read the drawable name, and its sections are headings. Changes to theme, font, density and thumb side are announced by the control's new value, not by describing the whole screen.
+- **Switch Access.** Every control works without dragging: the slider has increase and decrease, the icon pack list has "Move up" and "Move down" ([icon-packs.md](icon-packs.md)).
 - **Large text.** Rows wrap. Button groups whose labels do not fit become list pickers. The sample pane becomes "Show sample" (rule 5). Density never reduces a row below what the text needs.
 - **Reduced motion.** The sample pane, theme changes, font changes and icon changes swap with no transition. The wallpaper text pair swaps instantly.
 - **RTL.** Settings follow the layout direction and are not mirrored by thumb side. Home keeps the thumb side physical (rule 44). Clock digits stay left to right.
@@ -185,22 +182,22 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 7. Data
 
-- **DataStore (settings):** theme, black switch, accent source, preset, custom accent colour, wallpaper dim, font, clock style, list density, thumb side. The icon rows are stored as [icon-packs.md](icon-packs.md) section 7 says.
+- **DataStore (settings):** theme, black switch, wallpaper dim, font, clock style, list density, thumb side. The icon rows are stored as [icon-packs.md](icon-packs.md) section 7 says.
 - **Room and private files:** per-app icon choices and picked images, owned by [icon-packs.md](icon-packs.md) and [app-index-and-profiles.md](app-index-and-profiles.md). Nothing about a Private Space entry is stored.
-- **Memory only:** the current wallpaper colours and the on-wallpaper pair, the generated scheme, the sample pane's state, the colour picker's unsaved slider position.
+- **Memory only:** the current wallpaper colours and the on-wallpaper pair, the generated scheme, the sample pane's state.
 - **Bundled resources:** the two font files, with their licences in `NOTICE`.
 - **Backup export:** every DataStore value above, by stable names. Not exported: the wallpaper, wallpaper colours, font files, generated schemes, picked images ([icon-packs.md](icon-packs.md) rule 65). On import an unknown font, style, density or source name falls back to its default and is listed in the report, and a custom accent that is not a valid colour becomes the first preset.
 
 ## 8. Acceptance criteria
 
 1. Opening Appearance, App list and rail, or Home shows the sample pane over the real wallpaper; a screenshot test confirms it contains a clock, three rows, a rail with C selected and a surface strip.
-2. Changing Theme, Accent source, Font, Clock style, List density, Icon shape or Thumb side redraws the pane in the same frame; a screenshot test of each change shows the new state with no intermediate frame.
+2. Changing Theme, Font, Clock style, List density, Icon shape or Thumb side redraws the pane in the same frame; a screenshot test of each change shows the new state with no intermediate frame.
 3. With the emulator's night mode switched on and off, "System" follows within 1 s; Light and Dark ignore it.
 4. With Dark and Black on, a screenshot has `surface` and `background` at pure black and a sheet visibly lighter; `onSurface` against `surface` is at least 4.5:1. With the effective theme light, the switch changes nothing.
 5. A unit test generates a scheme for every preset, for light, dark and black, at the three contrast levels, and checks every `on*` role against its container at 4.5:1 or better.
 6. On API 33 with Wallpaper selected, `primary` equals the platform dynamic colour; on API 29 it equals the generator's output for the fake wallpaper's primary colour; with a null wallpaper-colour answer on API 29 it equals the first preset.
 7. Changing the wallpaper on the emulator updates the accent within 2 s while home is visible.
-8. A custom accent of `#1E88E5` is saved, survives a restart and appears in an export; `#12345` and `zzzzzz` show an inline error and save nothing.
+8. A backup from 0.1.0 with `accent_source` set to `custom` restores without an error and the launcher keeps the wallpaper's colours.
 9. A table test of the on-wallpaper pair covers: a light wallpaper with the dark-text hint at 0 % dim gives dark text; the same wallpaper at 60 % dim gives light text; a dark wallpaper gives light text at every dim; a null colour gives light text and a fixed scrim; dimming never turns light text dark.
 10. At 80 % dim a screenshot pixel on bare wallpaper is 80 % darker than at 0 %; rows and widgets are not dimmed; a sheet's own scrim is unchanged.
 11. The three fonts render differently in a screenshot of the same sample; with a system font, a font scale of 2.0 and bold text on, no label in the sample is truncated; a glyph from a script the bundled fonts lack (for example Japanese) still draws.
@@ -210,10 +207,10 @@ Checked against developer.android.com on 2026-12-12.
 15. With Left selected, the rail strip and letter bubble are on the physical left, the favourites stay left-aligned (rows start after the strip), and "toward the thumb side" in a gesture test means leftward; with a right-to-left locale and Right selected, the rail is on the physical right.
 16. The icon picker opens from the edit sheet for a work entry, shows "Automatic", "App icon", "Pick an image" and one section per installed pack, and is absent for a Private Space entry. Choosing a drawable saves at once and Back in the edit sheet does not undo it; "Reset icon" returns the entry to Automatic.
 17. "Pick an image" with the fake picker copies the image to private storage, and a cancelled picker changes nothing; the manifest has no storage permission.
-18. Settings search for "amoled", "typeface", "clock face", "compact", "left-handed" and "custom colour" finds Black background, Font, Clock style, List density, Thumb side and Accent source.
+18. Settings search for "amoled", "typeface", "clock face", "compact", and "left-handed" finds Black background, Font, Clock style, List density and Thumb side.
 19. "Reset this section" on Appearance restores every default in section 4 and keeps per-app icon choices.
 20. An export contains the section 7 values and no wallpaper, font file, scheme or picked image; an import with an unknown font name falls back to Roboto Flex and lists it.
-21. With TalkBack on, every control in section 4 can be read and changed; with Switch Access, the slider and colour picker can be operated without dragging.
+21. With TalkBack on, every control in section 4 can be read and changed; with Switch Access, the slider can be operated without dragging.
 22. At font scale 2.0 the pane shows "Show sample", the Theme group is a list picker, and nothing is clipped; screenshot tests of Appearance pass in light, dark, black, 200 % font, RTL and Left thumb side.
 23. Screenshot tests with a mostly dark wallpaper that has a near-white patch behind the favourites, and the mirror case, show the text at 4.5:1 or better against the pixels behind it, measured in the test, with the hint reporting "no scrim needed" (rule 51).
 

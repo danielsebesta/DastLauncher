@@ -105,8 +105,6 @@
   <string name="search_command_settings_desc">فتح إعدادات DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">إظهار شريط الحروف أو إخفاؤه</string>
-  <string name="search_command_theme">/theme</string>
-  <string name="search_command_theme_desc">التبديل إلى نمط السمة التالي</string>
   <string name="search_command_dialog_title">تشغيل %1$s؟</string>
   <string name="search_command_run">تشغيل</string>
   <string name="search_command_cancel">إلغاء</string>

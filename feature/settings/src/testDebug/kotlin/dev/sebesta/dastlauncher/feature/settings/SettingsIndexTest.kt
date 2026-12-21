@@ -14,7 +14,6 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupPreviewData
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupScreen
@@ -51,14 +50,6 @@ internal class SettingsIndexTest {
 
     private val scenes = listOf(
         settingsScene(SettingsPreviewData.appearance),
-        settingsScene(
-            SettingsPreviewData.appearance.copy(appearance = AppearanceSettings(accent = AccentSource.Custom(0))),
-        ),
-        settingsScene(
-            SettingsPreviewData.themes,
-            others = setOf("Apply", "Calm", "Midnight", "Paper", "Sunset", "Forest", "Mono"),
-            straysAreExact = false,
-        ),
         settingsScene(
             SettingsPreviewData.iconPacks.copy(appearance = AppearanceSettings(materialSymbolsDefault = true)),
             others = setOf("Basic icons", "Themed icons"),

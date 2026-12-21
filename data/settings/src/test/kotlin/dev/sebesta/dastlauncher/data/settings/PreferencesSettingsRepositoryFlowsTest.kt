@@ -199,7 +199,6 @@ class PreferencesSettingsRepositoryFlowsTest {
         val repository = harness.repository
 
         repository.setTheme(ThemeMode.Dark)
-        repository.setAccent(AccentSource.Preset("Teal"))
         repository.setIconShape(AppIconShape.Circle)
         repository.setFont(LauncherFont.PlusJakartaSans)
         repository.setFontSize(FontSize.Large)
@@ -210,7 +209,6 @@ class PreferencesSettingsRepositoryFlowsTest {
 
         val appearance = repository.appearance.first()
         assertEquals(ThemeMode.Dark, appearance.theme)
-        assertEquals(AccentSource.Preset("Teal"), appearance.accent)
         assertEquals(AppIconShape.Circle, appearance.iconShape)
         assertEquals(LauncherFont.PlusJakartaSans, appearance.font)
         assertEquals(FontSize.Large, appearance.fontSize)

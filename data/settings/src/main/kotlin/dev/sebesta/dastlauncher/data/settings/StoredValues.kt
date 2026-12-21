@@ -5,16 +5,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 
-internal const val WALLPAPER = "wallpaper"
-internal const val PRESET = "preset"
-internal const val CUSTOM = "custom"
-
-internal fun Preferences.accent(): AccentSource = when (get(StoredKeys.AccentSource)) {
-    PRESET -> get(StoredKeys.PresetAccent)?.let { AccentSource.Preset(it) } ?: AccentSource.Wallpaper
-    CUSTOM -> get(StoredKeys.CustomAccent)?.let { AccentSource.Custom(it) } ?: AccentSource.Wallpaper
-    else -> AccentSource.Wallpaper
-}
-
 internal fun String?.toThumbSide(): ThumbSide =
     ThumbSide.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: ThumbSide.Right
 

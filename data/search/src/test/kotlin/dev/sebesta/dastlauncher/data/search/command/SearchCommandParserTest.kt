@@ -9,15 +9,13 @@ class SearchCommandParserTest {
     fun `a slash query naming a command parses`() {
         assertEquals(SearchCommand.OpenSettings, SearchCommandParser.parse("/settings"))
         assertEquals(SearchCommand.ToggleRail, SearchCommandParser.parse("/rail"))
-        assertEquals(SearchCommand.NextThemeStyle, SearchCommandParser.parse("/theme"))
-        assertEquals(SearchCommand.NextThemeStyle, SearchCommandParser.parse("/theme-style"))
     }
 
     @Test
     fun `aliases run the same command`() {
         assertEquals(SearchCommand.OpenSettings, SearchCommandParser.parse("/setting"))
         assertEquals(SearchCommand.OpenSettings, SearchCommandParser.parse("/preferences"))
-        assertEquals(SearchCommand.NextThemeStyle, SearchCommandParser.parse("/style"))
+        assertNull(SearchCommandParser.parse("/theme"))
     }
 
     @Test
@@ -25,7 +23,6 @@ class SearchCommandParserTest {
         assertEquals(SearchCommand.OpenSettings, SearchCommandParser.parse("/SETTINGS"))
         assertEquals(SearchCommand.OpenSettings, SearchCommandParser.parse("/set tings"))
         assertEquals(SearchCommand.OpenSettings, SearchCommandParser.parse("/ settings "))
-        assertEquals(SearchCommand.NextThemeStyle, SearchCommandParser.parse("/Theme Style"))
         assertEquals(SearchCommand.ToggleRail, SearchCommandParser.parse("  /rail  "))
     }
 
@@ -54,7 +51,7 @@ class SearchCommandParserTest {
     @Test
     fun `a partial name completes to the commands it could still become`() {
         assertEquals(
-            listOf(SearchCommand.OpenSettings, SearchCommand.NextThemeStyle),
+            listOf(SearchCommand.OpenSettings),
             SearchCommandParser.complete("/s"),
         )
         assertEquals(listOf(SearchCommand.ToggleRail), SearchCommandParser.complete("/RA"))

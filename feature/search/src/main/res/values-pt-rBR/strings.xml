@@ -90,8 +90,6 @@
   <string name="search_command_settings_desc">Abrir as configurações do DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Mostrar ou ocultar o índice alfabético</string>
-  <string name="search_command_theme">/theme</string>
-  <string name="search_command_theme_desc">Mudar para o próximo tema</string>
   <string name="search_command_dialog_title">Executar %1$s?</string>
   <string name="search_command_run">Executar</string>
   <string name="search_command_cancel">Cancelar</string>

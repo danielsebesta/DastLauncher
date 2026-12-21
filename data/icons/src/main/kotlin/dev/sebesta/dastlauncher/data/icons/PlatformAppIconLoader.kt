@@ -111,7 +111,7 @@ internal class PlatformAppIconLoader @Inject constructor(
                 val host = context.resources.configuration
                 val effective = IconThemeConfiguration.effective(host, mode)
                 hostConfiguration.update(effective)
-                IconThemeConfiguration.appearanceKey(appearance, accentStamp)
+                effective.uiMode to IconThemeConfiguration.appearanceKey(appearance, accentStamp)
             }.distinctUntilChanged().drop(1).collect { _ ->
                 packPlatform.forgetAll()
                 forgetFinishedIcons()

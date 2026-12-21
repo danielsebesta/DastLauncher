@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
@@ -35,10 +34,6 @@ class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setTheme(theme: ThemeMode) {
         appearanceState.value = appearanceState.value.copy(theme = theme)
-    }
-
-    override suspend fun setAccent(accent: AccentSource) {
-        appearanceState.value = appearanceState.value.copy(accent = accent)
     }
 
     override suspend fun setPitchBlack(on: Boolean) {

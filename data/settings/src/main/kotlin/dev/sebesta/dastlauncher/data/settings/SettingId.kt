@@ -3,9 +3,6 @@ package dev.sebesta.dastlauncher.data.settings
 enum class SettingId(val section: SettingSection) {
     Theme(SettingSection.Appearance),
     BlackBackground(SettingSection.Appearance),
-    AccentSource(SettingSection.Appearance),
-    PresetAccent(SettingSection.Appearance),
-    CustomAccent(SettingSection.Appearance),
     WallpaperDim(SettingSection.Appearance),
     Font(SettingSection.Appearance),
     ClockStyle(SettingSection.Appearance),

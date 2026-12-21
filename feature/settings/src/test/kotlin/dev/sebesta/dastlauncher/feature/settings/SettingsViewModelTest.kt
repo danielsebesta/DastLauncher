@@ -10,8 +10,6 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
-import dev.sebesta.dastlauncher.data.settings.AccentSource
-import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeCustomFontStore
@@ -147,12 +145,6 @@ class SettingsViewModelTest {
             viewModel.onEvent(SettingsEvent.PitchBlackChanged(on = true))
             assertEquals(true, awaitItem().appearance.pitchBlack)
 
-            viewModel.onEvent(SettingsEvent.AccentChanged(AccentSource.Preset("Teal")))
-            assertEquals(AccentSource.Preset("Teal"), awaitItem().appearance.accent)
-
-            viewModel.onEvent(SettingsEvent.AccentChanged(AccentSource.Custom(0xFF1E88E5.toInt())))
-            assertEquals(AccentSource.Custom(0xFF1E88E5.toInt()), awaitItem().appearance.accent)
-
             viewModel.onEvent(SettingsEvent.WallpaperDimChanged(percent = 40))
             assertEquals(40, awaitItem().appearance.homeDimPercent)
 
@@ -161,19 +153,6 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.FontSelected(LauncherFont.PlusJakartaSans))
             assertEquals(LauncherFont.PlusJakartaSans, awaitItem().appearance.font)
-        }
-    }
-
-    @Test
-    fun aThemePresetWritesTheWholeAppearance() = runTest {
-        val viewModel = viewModel()
-        viewModel.uiState.test {
-            awaitItem()
-
-            viewModel.onEvent(SettingsEvent.ThemePresetSelected(ThemePreset.Sunset))
-
-            var state = awaitItem()
-            while (state.appearance != ThemePreset.Sunset.appearance) state = awaitItem()
         }
     }
 

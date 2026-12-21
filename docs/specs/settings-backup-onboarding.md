@@ -67,7 +67,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 24. The settings root shows, from top: the search bar; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then eight sections.
 25. Sections and what they hold: **Appearance** (theme, accent, wallpaper dim, font, icons, language); **Home** (home screen app, thumb side, favourites, favourite names, glance header, search button, rail and its tick, hidden apps, widgets); **Search** (sources, Enter, web search, usage learning); **Notifications and media**; **Gestures** (actions, lock service); **Profiles and privacy** (work, Private Space, privacy statement); **Backup and reset**; **About** (version, app info, change default launcher, changelog, licence, source, troubleshooting).
 26. Every change takes effect immediately and is saved; there is no Save button. A value that fails to save reverts and a snackbar says so.
-27. Controls: a switch row for on/off (the whole row toggles); a slider with its value shown for ranges; a connected button group for two to four short exclusive choices; a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices; a colour picker sheet for colours (wallpaper colours, presets, and hue, chroma and tone sliders with a hex field; Material 3 has no colour picker); a reorderable list with drag handles and move actions for ordered choices; the app picker for app targets. Destructive actions are error-coloured text buttons with a confirmation dialog.
+27. Controls: a switch row for on/off (the whole row toggles); a slider with its value shown for ranges; a connected button group for two to four short exclusive choices; a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices; a reorderable list with drag handles and move actions for ordered choices; the app picker for app targets. Destructive actions are error-coloured text buttons with a confirmation dialog.
 28. Appearance and Home open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge.
 29. **Post-1.0** (PLAN section 3; 1.0 settings are one pane at every width). On windows 840 dp and wider, settings use list-detail: sections on the start side, the open section beside them; neither pane spans a hinge. Narrower windows show one pane at a time. Settings follow the layout direction and are not mirrored by thumb side, because they are read, not thumbed.
 30. Settings stay calm: standard motion only, no expressive shapes.
@@ -169,9 +169,6 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 |---|---|---|---|---|
 | Appearance | Theme | Button group: System, Light, Dark | System | customisation |
 | Appearance | Black background in dark theme | Switch | Off | customisation |
-| Appearance | Accent source | Button group: Wallpaper, Preset, Custom | Wallpaper | customisation |
-| Appearance | Preset accent | List picker with swatches | First preset | customisation |
-| Appearance | Custom accent | Colour picker | Wallpaper's main colour | customisation |
 | Appearance | Wallpaper dim | Slider, 0–80 % | 25 % | customisation |
 | Appearance | Font | List picker | Bundled font | customisation |
 | Appearance | Icon packs | Reorderable list | None (app icons) | customisation |
@@ -213,7 +210,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 ## 5. Accessibility
 
 - **TalkBack:** each row is one focus stop reading title, value and state; switches, sliders (value and unit), connected button groups (as a radio group) and list pickers use their standard roles. Colour swatches have names. Reordering has "Move up" and "Move down" actions. The search result count, refusals (rules 36–37) and import completion are announced politely. The import summary uses headings per section.
-- **Switch Access:** every action is reachable without dragging; reordering uses the move actions; the colour picker's hex field replaces the sliders.
+- **Switch Access:** every action is reachable without dragging; reordering uses the move actions.
 - **Large text:** at 200 % rows wrap instead of truncating; a connected button group whose labels do not fit becomes a list picker; the sample pane collapses into a "Show sample" button that opens it full screen; the welcome screen scrolls as one column when its actions fill more than half of the window, with the actions at the end, so the primary button is reachable by scrolling but not always on screen.
 - **Reduced motion:** the search-result highlight is a static tint; onboarding has no animation; sample panes update without transitions.
 - **RTL:** settings and onboarding follow the layout direction; thumb side stays physical (rule 39).

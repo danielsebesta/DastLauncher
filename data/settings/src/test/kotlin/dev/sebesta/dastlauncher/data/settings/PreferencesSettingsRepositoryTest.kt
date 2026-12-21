@@ -279,35 +279,15 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
-    fun aPresetAccentIsStoredByName() = runTest {
+    fun anAccentStoredByAnEarlierVersionIsIgnored() = runTest {
         val store = store()
         val repository = repository(store)
+        store.edit {
+            it[stringPreferencesKey("accent_source")] = "custom"
+            it[intPreferencesKey("custom_accent")] = 0xFF1E88E5.toInt()
+        }
 
-        repository.setAccent(AccentSource.Preset("Teal"))
-
-        assertEquals(AccentSource.Preset("Teal"), repository.appearance.first().accent)
-        assertEquals("preset", store.data.first()[stringPreferencesKey("accent_source")])
-        assertEquals("Teal", store.data.first()[stringPreferencesKey("preset_accent")])
-    }
-
-    @Test
-    fun aCustomAccentIsStoredAsOneColour() = runTest {
-        val store = store()
-        val repository = repository(store)
-
-        repository.setAccent(AccentSource.Custom(0xFF1E88E5.toInt()))
-
-        assertEquals(AccentSource.Custom(0xFF1E88E5.toInt()), repository.appearance.first().accent)
-        assertEquals(0xFF1E88E5.toInt(), store.data.first()[intPreferencesKey("custom_accent")])
-    }
-
-    @Test
-    fun anAccentWhoseColourIsMissingReadsAsTheWallpaper() = runTest {
-        val store = store()
-        val repository = repository(store)
-        store.edit { it[stringPreferencesKey("accent_source")] = "custom" }
-
-        assertEquals(AccentSource.Wallpaper, repository.appearance.first().accent)
+        assertEquals(AppearanceSettings(), repository.appearance.first())
     }
 
     @Test
@@ -414,7 +394,6 @@ class PreferencesSettingsRepositoryTest {
         val repository = repository(store)
         store.edit {
             it[stringPreferencesKey("thumb_side")] = "Middle"
-            it[stringPreferencesKey("accent_source")] = "gradient"
         }
 
         assertEquals(AppearanceSettings(), repository.appearance.first())

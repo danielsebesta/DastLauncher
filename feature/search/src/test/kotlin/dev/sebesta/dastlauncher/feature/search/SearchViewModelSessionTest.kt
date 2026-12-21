@@ -126,12 +126,13 @@ class SearchViewModelSessionTest : SearchViewModelFixture() {
     }
 
     @Test
-    fun `tapping the store row opens the store with the text and closes search`() = runTest {
+    fun `tapping the store row opens the store with the text and leaves search once home stops`() = runTest {
         val viewModel = viewModel()
         viewModel.type("maps")
         viewModel.onEvent(SearchEvent.StoreSearchClicked("maps"))
         assertEquals(listOf("maps"), store.opened)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test
@@ -211,7 +212,8 @@ class SearchViewModelSessionTest : SearchViewModelFixture() {
         assertEquals(listOf(maps.id), launcher.started)
         assertEquals(listOf(maps.usageKey()!!), usage.opened)
         assertEquals("Maps", viewModel.state.opening)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test
@@ -261,6 +263,7 @@ class SearchViewModelSessionTest : SearchViewModelFixture() {
         viewModel.enter()
 
         assertEquals(1, chips.run.size)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 }

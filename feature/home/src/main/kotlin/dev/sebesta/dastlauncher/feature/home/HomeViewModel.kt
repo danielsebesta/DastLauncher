@@ -66,6 +66,7 @@ import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.data.usage.ScreenTime
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
@@ -116,6 +117,9 @@ import dev.sebesta.dastlauncher.feature.home.popup.toHomeRowPopup
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RECENTLY_INSTALLED_MAX_SHOWN
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
+import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
+import dev.sebesta.dastlauncher.feature.home.returning.LaunchSurface
+import dev.sebesta.dastlauncher.feature.home.returning.ReturnDecision
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import dev.sebesta.dastlauncher.feature.home.suggestions.launchScores
 import dev.sebesta.dastlauncher.feature.home.suggestions.suggestedApps
@@ -183,6 +187,11 @@ class HomeViewModel @Inject internal constructor(
     private val undoAccessibility: UndoAccessibility = IdleUndoAccessibility,
     private val modesStore: ModesStore = IdleModesStore,
     private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
+    private val returnPolicy: LaunchReturnPolicy = LaunchReturnPolicy(
+        resumedApps = ResumedApps.None,
+        elapsedClock = ::monotonicMs,
+        wallClock = System::currentTimeMillis,
+    ),
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
@@ -254,10 +263,7 @@ class HomeViewModel @Inject internal constructor(
     private var appListOpen = false
     private var searchCovered = false
 
-    private var rowLaunchAtMs: Long? = null
-
     private var columnKeptForReturn = false
-    private var startedAtMs = 0L
 
     private val libraryWrites = LibraryController(library, viewModelScope)
 
@@ -728,8 +734,12 @@ class HomeViewModel @Inject internal constructor(
         openFolder = { local.value.folderSheet },
         show = { id -> local.update { it.copy(folderSheet = id) } },
         shortcutMember = { id -> lastShortcuts.values.firstOrNull { it.stableKey == id } },
-        launchShortcut = { shortcut -> launchShortcut(shortcut, bounds = null) },
+        launchShortcut = { shortcut -> launchShortcut(shortcut, bounds = null, surface = LaunchSurface.Folder) },
         onDeleteFolder = ::deleteFolderWithUndo,
+        onLaunchingMember = { app ->
+            rowPopups.close()
+            returnPolicy.onLaunched(app.id.packageName, LaunchSurface.Folder)
+        },
         openShortcutSheet = { shortcut, folderId ->
             local.update {
                 it.copy(
@@ -863,7 +873,7 @@ class HomeViewModel @Inject internal constructor(
                 sheet.close()
                 folders.close()
                 local.update { it.copy(shortcutSheet = null) }
-                rowLaunchAtMs = monotonicMs()
+                returnPolicy.onLaunched(event.app.id.packageName, launchSurface())
                 launches.launch(event.app, event.bounds)
             }
 
@@ -1027,11 +1037,11 @@ class HomeViewModel @Inject internal constructor(
     private fun onForegroundEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.Started -> {
             inForeground = true
-            startedAtMs = monotonicMs()
             modeTick.update { it + 1 }
             modeAnnouncements.onForeground()?.let(::announceMode)
             homePress.onUnsettled()
             start()
+            if (columnKeptForReturn) settleReturn()
             true
         }
 
@@ -1041,10 +1051,20 @@ class HomeViewModel @Inject internal constructor(
             inForeground = false
             homePress.onUnsettled()
             sheet.cancelOpening()
-            val keepColumn = rowLaunchAtMs?.let { monotonicMs() - it <= LAUNCH_STOP_WINDOW_MS } == true
-            rowLaunchAtMs = null
-            columnKeptForReturn = keepColumn
-            local.update { it.afterStop(returnToRest = !keepColumn) }
+            if (searchCovered) returnPolicy.onLaunched(packageName = null, surface = LaunchSurface.Search)
+            val keepPlace = returnPolicy.keepsPlaceWhileAway
+            columnKeptForReturn = keepPlace
+            local.update { it.afterStop(keepPlace = keepPlace) }
+            true
+        }
+
+        HomeEvent.ScreenTurnedOff -> {
+            returnPolicy.onScreenOff()
+            columnKeptForReturn = false
+            dismissPendingUndo()
+            rowPopups.close()
+            sheet.cancelOpening()
+            local.update { it.afterStop(keepPlace = false) }
             true
         }
 
@@ -1212,7 +1232,11 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    private fun launchShortcut(shortcut: HomeShortcut, bounds: SourceBounds?) {
+    private fun launchShortcut(
+        shortcut: HomeShortcut,
+        bounds: SourceBounds?,
+        surface: LaunchSurface = launchSurface(),
+    ) {
         if (shortcut.isProfilePaused) {
             showMessage(HomeMessage.ShortcutPaused(shortcut.label))
             return
@@ -1222,9 +1246,9 @@ class HomeViewModel @Inject internal constructor(
                 ShortcutStartResult.Started -> {
                     rowPopups.close()
                     sheet.close()
-                    folders.close()
+                    if (surface != LaunchSurface.Folder) folders.close()
                     local.update { it.copy(shortcutSheet = null) }
-                    rowLaunchAtMs = monotonicMs()
+                    returnPolicy.onLaunched(shortcut.key.packageName, surface)
                 }
 
                 is ShortcutStartResult.Disabled ->
@@ -1876,14 +1900,22 @@ class HomeViewModel @Inject internal constructor(
         val bounds: SourceBounds?,
     )
 
-    private fun onHomePressed() {
-        val returningToKeptColumn = columnKeptForReturn &&
-            (!inForeground || monotonicMs() - startedAtMs <= RETURN_PRESS_WINDOW_MS)
-        columnKeptForReturn = false
-        if (returningToKeptColumn) {
-            homePress.onUnsettled()
-            return
+    private fun launchSurface(): LaunchSurface =
+        if (appListOpen || !columnAtRest) LaunchSurface.AppList else LaunchSurface.Home
+
+    private fun settleReturn() {
+        viewModelScope.launch {
+            val decision = withContext(derivationDispatcher) { returnPolicy.onReturned() }
+            if (decision == ReturnDecision.Home && columnKeptForReturn) {
+                columnKeptForReturn = false
+                local.update { it.copy(folderSheet = null, restRequests = it.restRequests + 1) }
+            }
         }
+    }
+
+    private fun onHomePressed() {
+        returnPolicy.onHomePressed()
+        columnKeptForReturn = false
         val state = local.value
         val overlayOpen = state.coversHome || searchCovered || !columnAtRest || appListOpen
         val situation = when {
@@ -1975,9 +2007,10 @@ class HomeViewModel @Inject internal constructor(
                 breakerPause != null ||
                 modeSwitcherOpen
 
-        fun afterStop(returnToRest: Boolean = true) = LocalState(
+        fun afterStop(keepPlace: Boolean = false) = LocalState(
+            folderSheet = if (keepPlace) folderSheet else null,
             notHomeCardDismissed = notHomeCardDismissed,
-            restRequests = if (returnToRest) restRequests + 1 else restRequests,
+            restRequests = if (keepPlace) restRequests else restRequests + 1,
             searchRequests = searchRequests,
             popupFallbacks = popupFallbacks,
             lockRequests = lockRequests,
@@ -2020,10 +2053,6 @@ private fun runBoundHomeAction(
 }
 
 private const val NANOS_PER_MS = 1_000_000L
-
-private const val LAUNCH_STOP_WINDOW_MS = 5_000L
-
-private const val RETURN_PRESS_WINDOW_MS = 1_000L
 
 private fun monotonicMs(): Long = System.nanoTime() / NANOS_PER_MS
 

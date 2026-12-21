@@ -201,6 +201,8 @@ sealed interface HomeEvent {
 
     data object Stopped : HomeEvent
 
+    data object ScreenTurnedOff : HomeEvent
+
     data object RetryRequested : HomeEvent
 
     data object SetAsHomeRequested : HomeEvent

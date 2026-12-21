@@ -148,7 +148,8 @@ class SearchMenuViewModelTest {
         viewModel.onEvent(SearchEvent.PrivacyNoteConfirmed)
 
         assertEquals(1, chips.run.size)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
         assertNull(viewModel.state.privacyNote)
         assertTrue("duckduckgo" in privacy.acknowledged.value)
 
@@ -224,7 +225,8 @@ class SearchMenuViewModelTest {
         assertEquals("bang:yt", sent.engineId)
         assertEquals("YouTube", sent.engineName)
         assertEquals("https://www.youtube.com/results?search_query=cats", sent.url)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
         assertNull(viewModel.state.privacyNote)
         assertTrue("bang:yt" in privacy.acknowledged.value)
 

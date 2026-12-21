@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonDevice
 import dev.sebesta.dastlauncher.feature.home.dastbutton.IdleDastButtonDevice
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
@@ -25,6 +26,7 @@ import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
+import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -44,6 +46,11 @@ internal fun testHomeViewModel(
     dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
     derivationDispatcher: CoroutineDispatcher = Dispatchers.Main,
     library: FakeHomeLibrarySource = FakeHomeLibrarySource(),
+    returnPolicy: LaunchReturnPolicy = LaunchReturnPolicy(
+        resumedApps = ResumedApps.None,
+        elapsedClock = { System.nanoTime() / NANOS_PER_MILLI },
+        wallClock = System::currentTimeMillis,
+    ),
 ): HomeViewModel = HomeViewModel(
     appIndex = appIndex,
     library = library,
@@ -73,7 +80,10 @@ internal fun testHomeViewModel(
     railTeachStore = railTeachStore,
     dastButtonDevice = dastButtonDevice,
     derivationDispatcher = derivationDispatcher,
+    returnPolicy = returnPolicy,
 )
+
+private const val NANOS_PER_MILLI = 1_000_000L
 
 private object NoOpDismissals : RecentlyInstalledDismissalSource {
     override val dismissed: StateFlow<Set<RecentlyInstalledKey>> = MutableStateFlow(emptySet())

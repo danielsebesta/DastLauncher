@@ -86,6 +86,7 @@ class SearchViewModel @Inject internal constructor(
     private var typed = false
     private var composing = false
     private var autoLaunchedFor: String? = null
+    private var openedResult = false
 
     private val menuState = menu.state(viewModelScope)
 
@@ -94,7 +95,7 @@ class SearchViewModel @Inject internal constructor(
         privateSpaceOpener = privateSpaceOpener,
         usage = usage,
         scope = viewModelScope,
-        onOpened = { close(discardText = true) },
+        onOpened = { openedResult = true },
         onMessage = { message -> if (message != null) local.update { it.copy(message = message) } },
     )
 
@@ -135,13 +136,24 @@ class SearchViewModel @Inject internal constructor(
         if (onBannerEvent(event) || handOff.onEvent(event) || onCommandEvent(event)) return
         when (event) {
             is SearchEvent.Opened -> open(event.initialText)
+
             is SearchEvent.TextChanged -> changeText(event.text, event.composing)
-            SearchEvent.EnterPressed -> pressEnter()
+
+            SearchEvent.EnterPressed -> if (local.value.text.isNotBlank()) {
+                enterPending = true
+                actOnEnterIfDecided()
+            }
+
             SearchEvent.CloseRequested, SearchEvent.Left -> close(requestClose = event == SearchEvent.CloseRequested)
+
             SearchEvent.CloseHandled -> local.update { it.copy(closeRequested = false) }
+
             is SearchEvent.FilterSelected -> local.update { it.copy(selectedFilter = event.source) }
+
             SearchEvent.MessageShown -> local.update { it.copy(message = null) }
+
             is SearchEvent.Acted -> actor.onActed(event)
+
             else -> Unit
         }
     }
@@ -286,12 +298,6 @@ class SearchViewModel @Inject internal constructor(
         }
     }
 
-    private fun pressEnter() {
-        if (local.value.text.isBlank()) return
-        enterPending = true
-        actOnEnterIfDecided()
-    }
-
     private fun actOnEnterIfDecided() {
         val current = response.value ?: return
         if (!enterPending || current.text != local.value.text || !current.isBestMatchFinal) return
@@ -329,8 +335,15 @@ class SearchViewModel @Inject internal constructor(
         permission?.let { value -> local.update { state -> state.copy(permissionToAsk = value) } }
     }
 
-    private fun close(discardText: Boolean = false, requestClose: Boolean = true) {
-        if (!requestClose && !local.value.editedSinceOpened) return
+    internal fun leaveAfterOpening(): Boolean {
+        if (!openedResult) return false
+        openedResult = false
+        close(discardText = true, requestClose = false, force = true)
+        return true
+    }
+
+    private fun close(discardText: Boolean = false, requestClose: Boolean = true, force: Boolean = false) {
+        if (!requestClose && !force && !local.value.editedSinceOpened) return
         enterPending = false
         val text = if (discardText) "" else local.value.text
         memory.remember(text)

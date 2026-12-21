@@ -72,14 +72,15 @@ class HomeWithSearchTest {
     }
 
     @Composable
-    private fun SearchStandIn(initialText: String, onClose: () -> Unit) {
+    private fun SearchStandIn(initialText: String, onClose: (quietly: Boolean) -> Unit) {
         BackHandler {
             searchClosedByScreen++
-            onClose()
+            onClose(false)
         }
         Column {
             Text("Search screen")
             if (initialText.isNotEmpty()) Text("Opened with $initialText")
+            Button(onClick = { onClose(true) }) { Text("Leave quietly") }
         }
     }
 
@@ -151,6 +152,22 @@ class HomeWithSearchTest {
         pressHome()
 
         assertSearchClosed()
+    }
+
+    @Test
+    fun aQuietLeaveShowsHomeAtOnceWithoutTheFade() {
+        show()
+        composeRule.onNodeWithText("Ask for search").performClick()
+        composeRule.waitForIdle()
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithText("Leave quietly").performClick()
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.mainClock.advanceTimeByFrame()
+
+        composeRule.onNodeWithText("Search screen").assertDoesNotExist()
+        composeRule.onNodeWithText("Home screen").assertIsDisplayed()
+        composeRule.mainClock.autoAdvance = true
     }
 
     @Test

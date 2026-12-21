@@ -82,7 +82,7 @@ fun HomeRoute(
                         blurred = blurred,
                         scrimProgress = scrimProgress,
                         onCommand = { command -> searchCommands.onCommand(command, openSettings) },
-                        onAppOptions = homeSearchAppOptions(homeViewModel, onClose),
+                        onAppOptions = homeSearchAppOptions(homeViewModel) { onClose(false) },
                     )
                 },
             )
@@ -100,14 +100,15 @@ private fun rememberOpenSettings(): () -> Unit {
 @Composable
 private fun HomeSearchEntry(
     initialText: String,
-    onClose: () -> Unit,
+    onClose: (quietly: Boolean) -> Unit,
     blurred: Boolean,
     scrimProgress: () -> Float,
     onCommand: (SearchCommand) -> Unit,
     onAppOptions: (AppEntryId) -> Unit,
 ) {
     SearchRoute(
-        onClose = onClose,
+        onClose = { onClose(false) },
+        onLeave = { onClose(true) },
         initialText = initialText,
         onCommand = onCommand,
         onOpenAppOptions = onAppOptions,

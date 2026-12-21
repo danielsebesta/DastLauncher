@@ -160,7 +160,8 @@ class SearchViewModelPrivateSpaceTest {
         assertEquals(listOf(42L to false), index.profilePauses)
         assertEquals(0, privateSpaceSettings.opened)
         assertTrue(launcher.started.isEmpty() && usage.opened.isEmpty())
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test
@@ -177,7 +178,8 @@ class SearchViewModelPrivateSpaceTest {
 
         assertEquals(1, privateSpaceSettings.opened)
         assertTrue(index.profilePauses.isEmpty())
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test
@@ -191,7 +193,8 @@ class SearchViewModelPrivateSpaceTest {
         viewModel.enter()
 
         assertEquals(listOf(42L to false), index.profilePauses)
-        assertTrue(viewModel.state.closeRequested)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(viewModel.leaveAfterOpening())
     }
 
     @Test

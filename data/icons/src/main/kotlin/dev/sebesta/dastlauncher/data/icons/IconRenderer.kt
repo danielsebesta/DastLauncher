@@ -116,11 +116,18 @@ internal object IconRenderer {
 
             IconMask.None -> {
                 drawLayers(canvas, sizePx, icon.background)
-                val foreground = createBitmap(sizePx, sizePx)
-                drawLayers(Canvas(foreground), sizePx, icon.foreground)
-                val scale = AdaptiveForegroundFit.scale(alphaOf(foreground), sizePx, shape.innerDiameterFraction())
+                val overhang = (sizePx * AdaptiveIconDrawable.getExtraInsetFraction()).roundToInt()
+                val wholeLayer = createBitmap(sizePx + 2 * overhang, sizePx + 2 * overhang)
+                icon.foreground?.let { layer ->
+                    layer.setBounds(0, 0, wholeLayer.width, wholeLayer.height)
+                    layer.draw(Canvas(wholeLayer))
+                }
+                val visible = Bitmap.createBitmap(wholeLayer, overhang, overhang, sizePx, sizePx)
+                val scale = AdaptiveForegroundFit.scale(alphaOf(visible), sizePx, shape.innerDiameterFraction())
                 val pivot = sizePx / 2f
-                canvas.withScale(scale, scale, pivot, pivot) { drawBitmap(foreground, 0f, 0f, FILTERED) }
+                canvas.withScale(scale, scale, pivot, pivot) {
+                    drawBitmap(wholeLayer, -overhang.toFloat(), -overhang.toFloat(), FILTERED)
+                }
             }
         }
     }

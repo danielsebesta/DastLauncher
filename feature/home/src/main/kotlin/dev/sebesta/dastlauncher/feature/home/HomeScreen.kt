@@ -90,7 +90,7 @@ fun HomeScreen(
                 }
             },
             transitionSpec = {
-                if (initialState == HomePhase.Loading && targetState == HomePhase.Ready) {
+                if (initialState == HomePhase.Loading) {
                     EnterTransition.None togetherWith ExitTransition.None
                 } else {
                     spatialFadeIn(effects, spatial, initialScale = SPATIAL_PHASE_SCALE) togetherWith

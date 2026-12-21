@@ -10,7 +10,7 @@ private const val HIGH_NIBBLE_SHIFT = 4
 private const val LOW_NIBBLE_MASK = 0x0F
 private const val KEY_FIELD_SEPARATOR = '\u0000'
 private const val ICON_FILE_EXTENSION = ".icon"
-private const val PIPELINE_VERSION = "glyph-v4"
+private const val PIPELINE_VERSION = "glyph-v6"
 
 internal data class IconDiskCacheKey(
     val profileSerial: Long,

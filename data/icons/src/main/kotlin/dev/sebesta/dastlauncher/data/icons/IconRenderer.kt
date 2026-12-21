@@ -2,12 +2,16 @@ package dev.sebesta.dastlauncher.data.icons
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Matrix
+import android.graphics.Paint
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withClip
+import androidx.core.graphics.withScale
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.shape.innerDiameterFraction
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -31,9 +35,19 @@ internal object IconRenderer {
         val canvas = Canvas(bitmap)
         when (kind) {
             AppIconKind.Monochrome -> monochromeLayer(drawable)?.let { drawLayers(canvas, sizePx, it) }
-            AppIconKind.Legacy -> drawFitted(canvas, drawable, sizePx)
-            AppIconKind.Adaptive -> drawAdaptive(canvas, drawable as AdaptiveIconDrawable, mask, sizePx)
+
+            AppIconKind.Legacy -> drawLegacy(canvas, drawable, sizePx)
+
+            AppIconKind.Adaptive -> drawAdaptive(
+                canvas,
+                drawable as AdaptiveIconDrawable,
+                mask,
+                sizePx,
+                shape = appIconShape,
+            )
+
             AppIconKind.PackArt -> drawFitted(canvas, drawable, sizePx)
+
             AppIconKind.Symbol, AppIconKind.Monogram -> error("use BundledGlyphRenderer")
         }
         val output =
@@ -87,15 +101,50 @@ internal object IconRenderer {
             null
         }
 
-    private fun drawAdaptive(canvas: Canvas, icon: AdaptiveIconDrawable, mask: IconMask, sizePx: Int) {
+    private fun drawAdaptive(
+        canvas: Canvas,
+        icon: AdaptiveIconDrawable,
+        mask: IconMask,
+        sizePx: Int,
+        shape: AppIconShape,
+    ) {
         when (mask) {
             IconMask.System -> {
                 icon.setBounds(0, 0, sizePx, sizePx)
                 icon.draw(canvas)
             }
 
-            IconMask.None -> drawLayers(canvas, sizePx, icon.background, icon.foreground)
+            IconMask.None -> {
+                drawLayers(canvas, sizePx, icon.background)
+                val foreground = createBitmap(sizePx, sizePx)
+                drawLayers(Canvas(foreground), sizePx, icon.foreground)
+                val scale = AdaptiveForegroundFit.scale(alphaOf(foreground), sizePx, shape.innerDiameterFraction())
+                val pivot = sizePx / 2f
+                canvas.withScale(scale, scale, pivot, pivot) { drawBitmap(foreground, 0f, 0f, FILTERED) }
+            }
         }
+    }
+
+    private fun drawLegacy(canvas: Canvas, drawable: Drawable, sizePx: Int) {
+        val fitted = createBitmap(sizePx, sizePx)
+        drawFitted(Canvas(fitted), drawable, sizePx)
+        val fit = LegacyIconFit.of(alphaOf(fitted), sizePx, sizePx)
+        if (fit == LegacyIconFit.Unchanged) {
+            canvas.drawBitmap(fitted, 0f, 0f, null)
+            return
+        }
+        val centre = sizePx / 2f
+        val placement = Matrix().apply {
+            postTranslate(centre - fit.centreX, centre - fit.centreY)
+            postScale(fit.scale, fit.scale, centre, centre)
+        }
+        canvas.drawBitmap(fitted, placement, FILTERED)
+    }
+
+    private fun alphaOf(bitmap: Bitmap): FloatArray {
+        val pixels = IntArray(bitmap.width * bitmap.height)
+        bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+        return FloatArray(pixels.size) { ((pixels[it] ushr ALPHA_SHIFT) and ALPHA_MASK) / ALPHA_MAX }
     }
 
     private fun drawLayers(canvas: Canvas, sizePx: Int, vararg layers: Drawable?) {
@@ -124,3 +173,8 @@ internal object IconRenderer {
         drawable.draw(canvas)
     }
 }
+
+private val FILTERED = Paint(Paint.FILTER_BITMAP_FLAG)
+private const val ALPHA_SHIFT = 24
+private const val ALPHA_MASK = 0xFF
+private const val ALPHA_MAX = 255f

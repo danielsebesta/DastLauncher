@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.PixelFormat
@@ -71,12 +72,12 @@ class IconPipelinePackTest {
         platform.icons[entry] = { ColorDrawable(Color.RED) }
         usePacks("pack.high", "pack.low")
 
-        assertEquals(Color.BLUE, checkNotNull(pipeline.render(request())).bitmap.getPixel(0, 0))
+        assertEquals(Color.BLUE, checkNotNull(pipeline.render(request())).bitmap.centrePixel())
 
         packPlatform.drawables.remove("pack.low" to "low_icon")
         pipeline.forgetAllKinds()
         val rendered = checkNotNull(pipeline.render(request()))
-        assertEquals(Color.RED, rendered.bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, rendered.bitmap.centrePixel())
         assertEquals(AppIconKind.Legacy, rendered.kind)
     }
 
@@ -89,7 +90,7 @@ class IconPipelinePackTest {
 
         val rendered = checkNotNull(pipeline.render(request()))
 
-        assertEquals(Color.RED, rendered.bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, rendered.bitmap.centrePixel())
         assertEquals(AppIconKind.Legacy, rendered.kind)
     }
 
@@ -102,7 +103,7 @@ class IconPipelinePackTest {
 
         val rendered = checkNotNull(pipeline.render(request()))
 
-        assertEquals(Color.RED, rendered.bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, rendered.bitmap.centrePixel())
         assertEquals(AppIconKind.Legacy, rendered.kind)
     }
 
@@ -115,7 +116,7 @@ class IconPipelinePackTest {
 
         val rendered = checkNotNull(pipeline.render(request()))
 
-        assertEquals(Color.RED, rendered.bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, rendered.bitmap.centrePixel())
         assertEquals(AppIconKind.Legacy, rendered.kind)
     }
 
@@ -129,7 +130,7 @@ class IconPipelinePackTest {
         platform.icons[other] = { ColorDrawable(Color.YELLOW) }
 
         val rendered = checkNotNull(pipeline.render(IconRequest(other, IconMask.None, IconStyle.Colour, sizePx = 24)))
-        assertEquals(Color.YELLOW, rendered.bitmap.getPixel(0, 0))
+        assertEquals(Color.YELLOW, rendered.bitmap.centrePixel())
         assertEquals(AppIconKind.Legacy, pipeline.kindOf(other, IconStyle.Colour))
     }
 
@@ -139,7 +140,7 @@ class IconPipelinePackTest {
         platform.icons[entry] = { ColorDrawable(Color.RED) }
         usePacks("pack.themed")
 
-        assertEquals(Color.RED, checkNotNull(pipeline.render(request(IconStyle.Colour))).bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, checkNotNull(pipeline.render(request(IconStyle.Colour))).bitmap.centrePixel())
 
         val glyph = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
         assertEquals(Color.MAGENTA, glyph.bitmap.getPixel(glyph.bitmap.width / 2, glyph.bitmap.height / 2))
@@ -169,7 +170,7 @@ class IconPipelinePackTest {
 
         val rendered = checkNotNull(pipeline.render(request()))
 
-        assertEquals(Color.RED, rendered.bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, rendered.bitmap.centrePixel())
         assertEquals(AppIconKind.Legacy, rendered.kind)
     }
 
@@ -178,11 +179,11 @@ class IconPipelinePackTest {
         val plain = IconPipeline(platform)
         platform.icons[entry] = { ColorDrawable(Color.RED) }
 
-        assertEquals(Color.RED, checkNotNull(plain.render(request())).bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, checkNotNull(plain.render(request())).bitmap.centrePixel())
 
         val solid = checkNotNull(plain.render(request(IconStyle.Monochrome)))
         assertEquals(AppIconKind.Legacy, solid.kind)
-        assertEquals(Color.RED, solid.bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, solid.bitmap.centrePixel())
     }
 
     private class FailingDrawable(private val failure: Throwable) : Drawable() {
@@ -195,3 +196,5 @@ class IconPipelinePackTest {
         override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
     }
 }
+
+private fun Bitmap.centrePixel(): Int = getPixel(width / 2, height / 2)

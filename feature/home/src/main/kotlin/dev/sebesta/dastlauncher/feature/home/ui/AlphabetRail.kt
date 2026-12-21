@@ -66,7 +66,7 @@ internal fun AlphabetRail(
 ) {
     val density = LocalDensity.current
     val glyphs = rememberGlyphs(entries, layout.geometry.pitch)
-    val paint = rememberRailPaint()
+    val paint = rememberRailPaint(layout.geometry.pitch)
     val railName = stringResource(R.string.home_rail_name)
     val state = railState(entries, committedEntry)
     val actions = railActions(entries.lastIndex, committedEntry, onJump)

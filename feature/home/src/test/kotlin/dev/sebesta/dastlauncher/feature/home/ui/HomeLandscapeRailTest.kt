@@ -68,7 +68,7 @@ class HomeLandscapeRailTest {
         val strip = boundsOf(HomeTestTags.RAIL)
         val button = boundsOf(HomeTestTags.ACTION_BUTTON)
         with(density) {
-            val pitch = maxOf(strip.height / (entries.size + 1), HomeTokens.MinPitch.toPx())
+            val pitch = strip.height / (entries.size + 1)
             val centre = { index: Int -> strip.top + pitch * (index + 1) }
             val glyph = railGlyphHeight(pitch)
             entries.indices.zipWithNext().forEach { (upper, lower) ->

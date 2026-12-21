@@ -13,6 +13,7 @@ class RailLayoutTest {
         side: ThumbSide = ThumbSide.Right,
         leftInset: Float = 0f,
         rightInset: Float = 0f,
+        topLimit: Float = Float.NEGATIVE_INFINITY,
     ) = RailLayout.compute(
         windowWidth = 360f,
         railTop = railTop,
@@ -24,6 +25,7 @@ class RailLayoutTest {
         thumbSide = side,
         leftInset = leftInset,
         rightInset = rightInset,
+        topLimit = topLimit,
     )
 
     @Test
@@ -58,6 +60,14 @@ class RailLayoutTest {
         assertEquals(14f, layout.geometry.pitch, 0f)
         assertEquals(624f, layout.geometry.bottom, 0.001f)
         assertTrue(layout.geometry.top < 300f)
+    }
+
+    @Test
+    fun aFullRailInALandscapeWindowShrinksItsSlotsToStayBelowTheStatusBar() {
+        val layout = layout(28, railTop = 60f, columnBottom = 260f, topLimit = 28f)
+
+        assertEquals(28f, layout.geometry.top, 0.001f)
+        assertEquals(260f, layout.geometry.bottom, 0.001f)
     }
 
     @Test

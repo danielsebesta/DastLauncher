@@ -25,7 +25,6 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, termina a la mañana siguiente</string>
   <string name="settings_modes_nfc_bound">Etiqueta NFC</string>
-  <string name="settings_modes_pin">Usar ahora</string>
   <string name="settings_mode_name">Nombre</string>
   <string name="settings_mode_name_counter">%1$d de %2$d</string>
   <string name="settings_mode_favourites">Favoritos en este modo</string>
@@ -40,7 +39,6 @@
   <string name="settings_mode_schedule_none">Solo manual</string>
   <string name="settings_mode_schedule_start">Empieza</string>
   <string name="settings_mode_schedule_end">Termina</string>
-  <string name="settings_mode_schedule_clear">Quitar programación</string>
   <string name="settings_mode_nfc">Etiqueta NFC</string>
   <string name="settings_mode_nfc_bind">Vincular etiqueta…</string>
   <string name="settings_mode_nfc_waiting">Acerca una etiqueta al teléfono</string>
@@ -52,7 +50,6 @@
   <string name="settings_mode_delete_scheduled">%1$s tiene una programación o una etiqueta NFC. Eliminarlo quita ambas cosas.</string>
   <string name="settings_mode_save">Guardar</string>
   <string name="backup_section_modes">Modos</string>
-  <string name="settings_mode_schedule_add">Añadir programación</string>
   <string name="settings_search_synonyms_modes">modos, perfiles, modo trabajo, noche, fin de semana, concentración, rutinas</string>
   <string name="settings_search_synonyms_modes_automatic">automático, programación, nfc, desfijar, fijar, manual</string>
   <string name="settings_search_synonyms_mode_add">añadir modo, nuevo modo, crear modo</string>
@@ -68,4 +65,9 @@
     <item quantity="many">%1$d apps de modos aún no están instaladas. Siguen en sus modos.</item>
     <item quantity="other">%1$d apps de modos aún no están instaladas. Siguen en sus modos.</item>
   </plurals>
+  <string name="settings_modes_intro">Un modo da a la pantalla de inicio sus propios favoritos, apps ocultas y fondo. Se activa según un horario, con una etiqueta NFC o cuando lo eliges.</string>
+  <string name="settings_modes_group_current">Modo en uso</string>
+  <string name="settings_modes_group_list">Tus modos</string>
+  <string name="settings_mode_group_home">En la pantalla de inicio</string>
+  <string name="settings_mode_schedule_switch">Activar según horario</string>
 </resources>

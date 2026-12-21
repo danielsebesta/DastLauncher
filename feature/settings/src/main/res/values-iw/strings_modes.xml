@@ -19,7 +19,6 @@
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, מסתיים למחרת בבוקר</string>
     <string name="settings_modes_nfc_bound">תג NFC</string>
-    <string name="settings_modes_pin">שימוש עכשיו</string>
     <string name="settings_mode_name">שם</string>
     <string name="settings_mode_name_counter">%1$d מתוך %2$d</string>
     <string name="settings_mode_favourites">מועדפים במצב הזה</string>
@@ -34,7 +33,6 @@
     <string name="settings_mode_schedule_none">ידני בלבד</string>
     <string name="settings_mode_schedule_start">התחלה</string>
     <string name="settings_mode_schedule_end">סיום</string>
-    <string name="settings_mode_schedule_clear">הסרת לוח הזמנים</string>
     <string name="settings_mode_nfc">תג NFC</string>
     <string name="settings_mode_nfc_bind">שיוך תג…</string>
     <string name="settings_mode_nfc_waiting">מניחים תג על הטלפון</string>
@@ -52,7 +50,6 @@
     <string name="home_mode_editing_note">עורכים כעת את המועדפים. ל-%1$s רשימה משלו.</string>
     <string name="home_mode_switcher">מצב: %1$s</string>
     <string name="backup_section_modes">מצבים</string>
-    <string name="settings_mode_schedule_add">הוספת לוח זמנים</string>
     <string name="settings_search_synonyms_modes">מצבים, פרופילים, מצב עבודה, ערב, סוף שבוע, פוקוס, שגרות</string>
     <string name="settings_search_synonyms_modes_automatic">אוטומטי, לוח זמנים, nfc, ביטול הצמדה, הצמדה, ידני</string>
     <string name="settings_search_synonyms_mode_add">הוספת מצב, מצב חדש, יצירת מצב</string>
@@ -68,4 +65,9 @@
         <item quantity="two">שתי אפליקציות במצבים עדיין לא מותקנות. הן נשארות במצביהן.</item>
         <item quantity="other">%1$d אפליקציות במצבים עדיין לא מותקנות. הן נשארות במצביהן.</item>
     </plurals>
+    <string name="settings_modes_intro">מצב נותן למסך הבית מועדפים, אפליקציות מוסתרות וטפט משלו. הוא מופעל לפי לוח זמנים, לפי תג NFC או כשבוחרים בו.</string>
+    <string name="settings_modes_group_current">המצב הפעיל</string>
+    <string name="settings_modes_group_list">המצבים שלך</string>
+    <string name="settings_mode_group_home">במסך הבית</string>
+    <string name="settings_mode_schedule_switch">הפעלה לפי לוח זמנים</string>
 </resources>

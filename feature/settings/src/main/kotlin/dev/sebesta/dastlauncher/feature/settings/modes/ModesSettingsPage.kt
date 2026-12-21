@@ -74,6 +74,7 @@ internal fun ModesSettingsPage(
                 },
                 modifier = modifier,
                 highlight = shownHighlight,
+                canDelete = state.modes.any { it.id == current.id },
             )
         },
     )

@@ -25,7 +25,6 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, finisce la mattina dopo</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
-  <string name="settings_modes_pin">Usa ora</string>
   <string name="settings_mode_name">Nome</string>
   <string name="settings_mode_name_counter">%1$d di %2$d</string>
   <string name="settings_mode_favourites">Preferiti in questa modalità</string>
@@ -40,7 +39,6 @@
   <string name="settings_mode_schedule_none">Solo manuale</string>
   <string name="settings_mode_schedule_start">Inizio</string>
   <string name="settings_mode_schedule_end">Fine</string>
-  <string name="settings_mode_schedule_clear">Rimuovi pianificazione</string>
   <string name="settings_mode_nfc">Tag NFC</string>
   <string name="settings_mode_nfc_bind">Associa tag…</string>
   <string name="settings_mode_nfc_waiting">Avvicina un tag al telefono</string>
@@ -52,7 +50,6 @@
   <string name="settings_mode_delete_scheduled">%1$s ha una pianificazione o un tag NFC. Eliminandola, si rimuovono entrambi.</string>
   <string name="settings_mode_save">Salva</string>
   <string name="backup_section_modes">Modalità</string>
-  <string name="settings_mode_schedule_add">Aggiungi pianificazione</string>
   <string name="settings_search_synonyms_modes">modalità, profili, modalità lavoro, sera, fine settimana, concentrazione, routine</string>
   <string name="settings_search_synonyms_modes_automatic">automatica, pianificazione, nfc, rimuovi fissaggio, fissa, manuale</string>
   <string name="settings_search_synonyms_mode_add">aggiungi modalità, nuova modalità, crea modalità</string>
@@ -68,4 +65,9 @@
     <item quantity="many">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
     <item quantity="other">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
   </plurals>
+  <string name="settings_modes_intro">Una modalità dà alla schermata Home preferiti, app nascoste e sfondo propri. Si attiva in base a una pianificazione, con un tag NFC o quando la scegli.</string>
+  <string name="settings_modes_group_current">Modalità in uso</string>
+  <string name="settings_modes_group_list">Le tue modalità</string>
+  <string name="settings_mode_group_home">Nella Home</string>
+  <string name="settings_mode_schedule_switch">Attiva secondo pianificazione</string>
 </resources>

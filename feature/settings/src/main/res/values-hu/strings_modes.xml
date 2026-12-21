@@ -19,7 +19,6 @@
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, másnap reggel ér véget</string>
     <string name="settings_modes_nfc_bound">NFC-címke</string>
-    <string name="settings_modes_pin">Használat most</string>
     <string name="settings_mode_name">Név</string>
     <string name="settings_mode_name_counter">%1$d / %2$d</string>
     <string name="settings_mode_favourites">Kedvencek ebben a módban</string>
@@ -34,7 +33,6 @@
     <string name="settings_mode_schedule_none">Csak kézi</string>
     <string name="settings_mode_schedule_start">Kezdés</string>
     <string name="settings_mode_schedule_end">Vége</string>
-    <string name="settings_mode_schedule_clear">Ütemezés eltávolítása</string>
     <string name="settings_mode_nfc">NFC-címke</string>
     <string name="settings_mode_nfc_bind">Címke hozzárendelése…</string>
     <string name="settings_mode_nfc_waiting">Tartsa a címkét a telefonhoz</string>
@@ -52,7 +50,6 @@
     <string name="home_mode_editing_note">A kedvenceit szerkeszti. A(z) %1$s saját listát mutat.</string>
     <string name="home_mode_switcher">Mód: %1$s</string>
     <string name="backup_section_modes">Módok</string>
-    <string name="settings_mode_schedule_add">Ütemezés hozzáadása</string>
     <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, módok, profilok, munkahelyi mód, este, hétvége, fókusz, rutinok</string>
     <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatikus, ütemezés, nfc, rögzítés feloldása, rögzítés, kézi</string>
     <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode, mód hozzáadása, új mód, mód létrehozása</string>
@@ -67,4 +64,9 @@
         <item quantity="one">%1$d módban lévő alkalmazás még nincs telepítve. A módban marad.</item>
         <item quantity="other">%1$d módban lévő alkalmazás még nincs telepítve. A módokban maradnak.</item>
     </plurals>
+    <string name="settings_modes_intro">Egy mód saját kedvenceket, rejtett alkalmazásokat és háttérképet ad a kezdőképernyőnek. Ütemezés szerint, NFC-címkével vagy a választásodra kapcsol be.</string>
+    <string name="settings_modes_group_current">Használt mód</string>
+    <string name="settings_modes_group_list">Módjaid</string>
+    <string name="settings_mode_group_home">A kezdőképernyőn</string>
+    <string name="settings_mode_schedule_switch">Bekapcsolás ütemezés szerint</string>
 </resources>

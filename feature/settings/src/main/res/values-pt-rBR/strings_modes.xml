@@ -25,7 +25,6 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, termina na manhã seguinte</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
-  <string name="settings_modes_pin">Usar agora</string>
   <string name="settings_mode_name">Nome</string>
   <string name="settings_mode_name_counter">%1$d de %2$d</string>
   <string name="settings_mode_favourites">Favoritos neste modo</string>
@@ -40,7 +39,6 @@
   <string name="settings_mode_schedule_none">Somente manual</string>
   <string name="settings_mode_schedule_start">Início</string>
   <string name="settings_mode_schedule_end">Fim</string>
-  <string name="settings_mode_schedule_clear">Remover programação</string>
   <string name="settings_mode_nfc">Tag NFC</string>
   <string name="settings_mode_nfc_bind">Vincular tag…</string>
   <string name="settings_mode_nfc_waiting">Aproxime uma tag do celular</string>
@@ -52,7 +50,6 @@
   <string name="settings_mode_delete_scheduled">%1$s tem uma programação ou uma tag NFC. Excluí-lo remove as duas.</string>
   <string name="settings_mode_save">Salvar</string>
   <string name="backup_section_modes">Modos</string>
-  <string name="settings_mode_schedule_add">Adicionar programação</string>
   <string name="settings_search_synonyms_modes">modos, perfis, modo trabalho, noite, fim de semana, foco, rotinas</string>
   <string name="settings_search_synonyms_modes_automatic">automático, programação, nfc, desafixar, fixar, manual</string>
   <string name="settings_search_synonyms_mode_add">adicionar modo, novo modo, criar modo</string>
@@ -68,4 +65,9 @@
     <item quantity="many">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
     <item quantity="other">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
   </plurals>
+  <string name="settings_modes_intro">Um modo dá à tela inicial seus próprios favoritos, apps ocultos e plano de fundo. Ele é ativado por agenda, por tag NFC ou quando você o escolhe.</string>
+  <string name="settings_modes_group_current">Modo em uso</string>
+  <string name="settings_modes_group_list">Seus modos</string>
+  <string name="settings_mode_group_home">Na tela inicial</string>
+  <string name="settings_mode_schedule_switch">Ativar por agenda</string>
 </resources>

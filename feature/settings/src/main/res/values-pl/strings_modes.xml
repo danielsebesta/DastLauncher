@@ -19,7 +19,6 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, do następnego ranka</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
-  <string name="settings_modes_pin">Użyj teraz</string>
   <string name="settings_mode_name">Nazwa</string>
   <string name="settings_mode_name_counter">%1$d z %2$d</string>
   <string name="settings_mode_favourites">Ulubione w tym trybie</string>
@@ -34,7 +33,6 @@
   <string name="settings_mode_schedule_none">Tylko ręcznie</string>
   <string name="settings_mode_schedule_start">Początek</string>
   <string name="settings_mode_schedule_end">Koniec</string>
-  <string name="settings_mode_schedule_clear">Usuń harmonogram</string>
   <string name="settings_mode_nfc">Tag NFC</string>
   <string name="settings_mode_nfc_bind">Przypisz tag…</string>
   <string name="settings_mode_nfc_waiting">Przyłóż tag do telefonu</string>
@@ -52,7 +50,6 @@
   <string name="home_mode_editing_note">Edytujesz ulubione. Tryb %1$s ma własną listę.</string>
   <string name="home_mode_switcher">Tryb: %1$s</string>
   <string name="backup_section_modes">Tryby</string>
-  <string name="settings_mode_schedule_add">Dodaj harmonogram</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, tryby, profile, tryb służbowy, wieczór, skupienie, rutyny</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatycznie, harmonogram, odepnij, przypnij, ręcznie</string>
   <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode, dodaj tryb, nowy tryb, utwórz tryb</string>
@@ -69,4 +66,9 @@
     <item quantity="many">%1$d aplikacji w trybach nie jest jeszcze zainstalowanych. Zostają w trybach.</item>
     <item quantity="other">%1$d aplikacji w trybach nie jest jeszcze zainstalowanych. Zostają w trybach.</item>
   </plurals>
+  <string name="settings_modes_intro">Tryb daje ekranowi głównemu własne ulubione, ukryte aplikacje i tapetę. Włącza się według harmonogramu, tagiem NFC albo gdy go wybierzesz.</string>
+  <string name="settings_modes_group_current">Używany tryb</string>
+  <string name="settings_modes_group_list">Twoje tryby</string>
+  <string name="settings_mode_group_home">Na ekranie głównym</string>
+  <string name="settings_mode_schedule_switch">Włączaj według harmonogramu</string>
 </resources>

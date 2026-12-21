@@ -19,7 +19,6 @@
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, endet am nächsten Morgen</string>
     <string name="settings_modes_nfc_bound">NFC-Tag</string>
-    <string name="settings_modes_pin">Jetzt verwenden</string>
     <string name="settings_mode_name">Name</string>
     <string name="settings_mode_name_counter">%1$d von %2$d</string>
     <string name="settings_mode_favourites">Favoriten in diesem Modus</string>
@@ -34,7 +33,6 @@
     <string name="settings_mode_schedule_none">Nur manuell</string>
     <string name="settings_mode_schedule_start">Beginnt</string>
     <string name="settings_mode_schedule_end">Endet</string>
-    <string name="settings_mode_schedule_clear">Zeitplan entfernen</string>
     <string name="settings_mode_nfc">NFC-Tag</string>
     <string name="settings_mode_nfc_bind">Tag zuweisen…</string>
     <string name="settings_mode_nfc_waiting">Halte einen Tag an das Smartphone</string>
@@ -52,7 +50,6 @@
     <string name="home_mode_editing_note">Du bearbeitest deine Favoriten. %1$s zeigt eine eigene Liste.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="backup_section_modes">Modi</string>
-    <string name="settings_mode_schedule_add">Zeitplan hinzufügen</string>
     <string name="settings_search_synonyms_modes">modi, profile, arbeitsmodus, abend, wochenende, fokus, routinen, modes, profiles, work mode, evening, weekend, focus, routines</string>
     <string name="settings_search_synonyms_modes_automatic">automatisch, zeitplan, nfc, anheftung lösen, anheften, manuell, automatic, schedule, nfc, unpin, pin, manual</string>
     <string name="settings_search_synonyms_mode_add">modus hinzufügen, neuer modus, modus erstellen, add mode, new mode, create mode</string>
@@ -67,4 +64,9 @@
         <item quantity="one">%1$d App in einem Modus ist noch nicht installiert. Sie bleibt im Modus.</item>
         <item quantity="other">%1$d Apps in Modi sind noch nicht installiert. Sie bleiben in ihren Modi.</item>
     </plurals>
+    <string name="settings_modes_intro">Ein Modus gibt dem Startbildschirm eigene Favoriten, ausgeblendete Apps und ein eigenes Hintergrundbild. Er schaltet sich per Zeitplan, per NFC-Tag oder auf deine Wahl ein.</string>
+    <string name="settings_modes_group_current">Aktiver Modus</string>
+    <string name="settings_modes_group_list">Deine Modi</string>
+    <string name="settings_mode_group_home">Auf dem Startbildschirm</string>
+    <string name="settings_mode_schedule_switch">Nach Zeitplan einschalten</string>
 </resources>

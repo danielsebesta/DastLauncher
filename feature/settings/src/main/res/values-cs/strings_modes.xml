@@ -19,7 +19,6 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, do následujícího rána</string>
   <string name="settings_modes_nfc_bound">NFC štítek</string>
-  <string name="settings_modes_pin">Použít teď</string>
   <string name="settings_mode_name">Název</string>
   <string name="settings_mode_name_counter">%1$d z %2$d</string>
   <string name="settings_mode_favourites">Oblíbené v tomto režimu</string>
@@ -34,7 +33,6 @@
   <string name="settings_mode_schedule_none">Jen ručně</string>
   <string name="settings_mode_schedule_start">Začátek</string>
   <string name="settings_mode_schedule_end">Konec</string>
-  <string name="settings_mode_schedule_clear">Odebrat plán</string>
   <string name="settings_mode_nfc">NFC štítek</string>
   <string name="settings_mode_nfc_bind">Přiřadit štítek…</string>
   <string name="settings_mode_nfc_waiting">Přiložte štítek k telefonu</string>
@@ -52,7 +50,6 @@
   <string name="home_mode_editing_note">Upravujete oblíbené. Režim %1$s má vlastní seznam.</string>
   <string name="home_mode_switcher">Režim: %1$s</string>
   <string name="backup_section_modes">Režimy</string>
-  <string name="settings_mode_schedule_add">Přidat plán</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, režimy, profily, pracovní režim, večer, víkend, soustředění, rutiny</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automaticky, plán, odepnout, připnout, ručně</string>
   <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode, přidat režim, nový režim, vytvořit režim</string>
@@ -69,4 +66,9 @@
     <item quantity="many">%1$d aplikace v režimech zatím nejsou nainstalované. Zůstanou v režimech.</item>
     <item quantity="other">%1$d aplikací v režimech zatím není nainstalovaných. Zůstanou v režimech.</item>
   </plurals>
+  <string name="settings_modes_intro">Režim dá ploše vlastní oblíbené, skryté aplikace a tapetu. Zapne se podle plánu, NFC štítkem nebo když ho vyberete.</string>
+  <string name="settings_modes_group_current">Platný režim</string>
+  <string name="settings_modes_group_list">Vaše režimy</string>
+  <string name="settings_mode_group_home">Na ploše</string>
+  <string name="settings_mode_schedule_switch">Zapínat podle plánu</string>
 </resources>

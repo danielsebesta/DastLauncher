@@ -28,6 +28,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -51,6 +53,9 @@ internal class PlatformAppIconLoader @Inject constructor(
 ) : AppIconLoader,
     AppIconPreloader {
     private val forgotten = MutableStateFlow(0)
+    private val revisionCounter = AtomicInteger(0)
+    private val everyIconRevision = MutableStateFlow(0)
+    private val packageRevisions = ConcurrentHashMap<String, Int>()
     private val privateProfile = MutableStateFlow<Long?>(null)
     private val themed = MutableStateFlow(false)
     private val currentShape = AtomicReference(AppIconShape.System)
@@ -93,7 +98,7 @@ internal class PlatformAppIconLoader @Inject constructor(
                     pipeline.forgetEntry(id)
                     imageLoader.removeFromMemoryCache { it.isKeyOfEntry(id) }
                 }
-                forgotten.update { it + 1 }
+                forgetPackages(changed.map { it.packageName })
             }
         }
         scope.launch {
@@ -126,8 +131,23 @@ internal class PlatformAppIconLoader @Inject constructor(
     private fun forgetFinishedIcons() {
         pipeline.forgetAllKinds()
         imageLoader.memoryCache?.clear()
-        forgotten.update { value -> value + 1 }
+        forgetEveryIcon()
     }
+
+    private fun forgetEveryIcon() {
+        val next = revisionCounter.incrementAndGet()
+        everyIconRevision.update { maxOf(it, next) }
+        forgotten.update { maxOf(it, next) }
+    }
+
+    private fun forgetPackages(packageNames: Collection<String>) {
+        val next = revisionCounter.incrementAndGet()
+        packageNames.forEach { packageRevisions.merge(it, next, ::maxOf) }
+        forgotten.update { maxOf(it, next) }
+    }
+
+    override fun revisionOf(packageName: String): Int =
+        maxOf(everyIconRevision.value, packageRevisions[packageName] ?: 0)
 
     override fun setPrivateProfileSerial(serial: Long?) {
         privateProfile.value = serial
@@ -155,7 +175,7 @@ internal class PlatformAppIconLoader @Inject constructor(
         val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
         val request = IconRequest(id, mask, style, sizePx, palette, shape)
         val cache = imageLoader.memoryCache ?: return null
-        val key = MemoryCache.Key(request.cacheKey(), mapOf(REVISION_KEY to revision.value.toString()))
+        val key = MemoryCache.Key(request.cacheKey(), mapOf(REVISION_KEY to revisionOf(id.packageName).toString()))
         return (cache[key]?.image as? BitmapImage)?.bitmap
     }
 
@@ -166,28 +186,43 @@ internal class PlatformAppIconLoader @Inject constructor(
         pipeline.forgetPackage(packageName)
         imageLoader.removeFromMemoryCache { it.isKeyOfPackage(packageName) }
         packSource.invalidate(packageName)
-        forgotten.update { it + 1 }
+        forgetPackages(listOf(packageName))
     }
 
     override fun invalidateProfile(profileSerial: Long) {
         pipeline.forgetProfile(profileSerial)
         imageLoader.removeFromMemoryCache { it.isKeyOfProfile(profileSerial) }
-        forgotten.update { it + 1 }
+        forgetEveryIcon()
     }
 
     override suspend fun prefetch(ids: List<AppEntryId>, sizePx: Int) {
+        prefetchAsShown(ids, sizePx, currentShape.get(), currentPalette.get())
+    }
+
+    internal suspend fun prefetchAsShown(
+        ids: List<AppEntryId>,
+        sizePx: Int,
+        shape: AppIconShape,
+        palette: IconGlyphTintPalette,
+    ) {
         if (ids.isEmpty()) return
         val resolvedSize = sizePx.coerceIn(1, IconRequest.MAX_SIZE_PX)
         withContext(prefetchDispatcher) {
             val privateSerial = privateProfile.value
             val requestedStyle = if (themed.value) IconStyle.Monochrome else IconStyle.Colour
-            val shape = currentShape.get()
             val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
-            val palette = currentPalette.get()
-            val currentRevision = forgotten.value
             for (id in ids.distinct()) {
                 ensureActive()
-                prefetchSingle(id, privateSerial, requestedStyle, resolvedSize, shape, mask, palette, currentRevision)
+                prefetchSingle(
+                    id,
+                    privateSerial,
+                    requestedStyle,
+                    resolvedSize,
+                    shape,
+                    mask,
+                    palette,
+                    revisionOf(id.packageName),
+                )
             }
         }
     }

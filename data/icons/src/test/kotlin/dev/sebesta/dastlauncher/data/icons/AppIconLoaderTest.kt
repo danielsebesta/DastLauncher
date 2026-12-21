@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -26,6 +27,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -113,6 +116,49 @@ class AppIconLoaderTest {
 
         loader.invalidateProfile(profileSerial = 10)
         assertEquals(2, loader.revision.value)
+    }
+
+    @Test
+    fun `updating one package leaves the shown icons of every other package in memory`() = runTest {
+        val other = AppEntryId("com.example.maps", "com.example.maps.Main", 0)
+        listOf(personal, other).forEach { platform.icons[it] = { ColorDrawable(Color.RED) } }
+        loader.prefetchAsShown(listOf(personal, other), 48, AppIconShape.Circle, IconGlyphTintPalette.Untinted)
+
+        loader.invalidatePackage("com.example.mail")
+
+        assertEquals(0, loader.revisionOf("com.example.maps"))
+        assertTrue(loader.revisionOf("com.example.mail") > 0)
+        assertNotNull(
+            loader.cachedBitmap(other, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+        )
+        assertNull(
+            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+        )
+    }
+
+    @Test
+    fun `forgetting every icon raises the revision of every package`() = runTest {
+        loader.invalidatePackage("com.example.mail")
+        loader.invalidateProfile(profileSerial = 10)
+
+        assertEquals(loader.revision.value, loader.revisionOf("com.example.maps"))
+        assertEquals(loader.revision.value, loader.revisionOf("com.example.mail"))
+    }
+
+    @Test
+    fun `icons fetched as shown are in memory for the shape and palette they are shown in`() = runTest {
+        platform.icons[personal] = { ColorDrawable(Color.RED) }
+        val palette = IconGlyphTintPalette.fromCompose(
+            onPrimaryContainer = androidx.compose.ui.graphics.Color.Red,
+            onSecondaryContainer = androidx.compose.ui.graphics.Color.Green,
+            onTertiaryContainer = androidx.compose.ui.graphics.Color.Blue,
+            onSurfaceVariant = androidx.compose.ui.graphics.Color.Gray,
+        )
+
+        loader.prefetchAsShown(listOf(personal), 48, AppIconShape.Squircle, palette)
+
+        assertNotNull(loader.cachedBitmap(personal, 48, AppIconShape.Squircle, IconStyle.Colour, palette))
+        assertNull(loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, palette))
     }
 
     @Test

@@ -7,7 +7,9 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameReadyWhen
 import dev.sebesta.dastlauncher.data.icons.rememberAppIconPreloader
+import dev.sebesta.dastlauncher.data.icons.rememberIconsShown
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.HomeListRow
@@ -16,12 +18,15 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 
 private const val PREFETCH_PER_LETTER = 4
 private const val SCROLL_PREFETCH_LOOKAHEAD = 6
+private const val FIRST_SCREEN_ICONS = 12
 
 @Composable
 internal fun HomeIconPrefetchEffect(
     state: HomeUiState.Ready,
     column: HomeColumnState,
 ) {
+    val firstScreenIds = remember(state.favouriteItems, state.suggestedApps) { firstScreenIconIds(state) }
+    FirstFrameReadyWhen(rememberIconsShown(firstScreenIds, Sizes.HomeRowIcon))
     val preloader = rememberAppIconPreloader()
     val rowIconSizePx = with(LocalDensity.current) { Sizes.HomeRowIcon.roundToPx() }
     LaunchedEffect(
@@ -47,6 +52,11 @@ internal fun HomeIconPrefetchEffect(
             }
     }
 }
+
+internal fun firstScreenIconIds(state: HomeUiState.Ready): List<AppEntryId> = buildList {
+    state.favouriteItems.filterIsInstance<HomeFavourite.App>().forEach { add(it.entry.id) }
+    state.suggestedApps.forEach { add(it.id) }
+}.distinct().take(FIRST_SCREEN_ICONS)
 
 private fun collectInitialPrefetchIds(state: HomeUiState.Ready): List<AppEntryId> = buildList {
     state.favouriteItems.forEach { fav -> addFavouritePrefetchIds(fav) }

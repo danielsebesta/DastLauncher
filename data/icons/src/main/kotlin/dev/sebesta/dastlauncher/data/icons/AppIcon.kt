@@ -40,7 +40,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntryId
-import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
 
 @Composable
@@ -91,7 +90,8 @@ private fun LoadedAppIcon(
     badge: (@Composable () -> Unit)? = null,
     desaturated: Boolean = false,
 ) {
-    val revision by loader.revision.collectAsState()
+    val anyRevision by loader.revision.collectAsState()
+    val revision = remember(anyRevision, loader, id.packageName) { loader.revisionOf(id.packageName) }
     val themedIcons by loader.themedIcons.collectAsState()
     val requestedStyle = if (themedIcons) IconStyle.Monochrome else IconStyle.Colour
     val initialAnswer = remember(id, loader, revision, requestedStyle) {
@@ -101,7 +101,7 @@ private fun LoadedAppIcon(
         val cached = loader.cachedKindOf(id, requestedStyle)?.let { KindAnswer(it, requestedStyle) }
         value = cached ?: kindAnswer(loader, id, requestedStyle)
     }
-    val shown = remember(id, shape, size, requestedStyle) { ShownIconSlot() }
+    val shown = remember(id, size) { ShownIconSlot() }
     val kind = answer?.kind
     val stale = shown.icon
     when {
@@ -205,20 +205,16 @@ private fun IconImage(
     val sizePx = with(LocalDensity.current) { size.roundToPx().coerceIn(1, IconRequest.MAX_SIZE_PX) }
     val privateProfileSerial by loader.privateProfileSerial.collectAsState()
     val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
-    val scheme = MaterialTheme.colorScheme
-    val palette = remember(scheme) {
-        IconGlyphTintPalette.fromCompose(
-            onPrimaryContainer = scheme.onPrimaryContainer,
-            onSecondaryContainer = scheme.onSecondaryContainer,
-            onTertiaryContainer = scheme.onTertiaryContainer,
-            onSurfaceVariant = scheme.onSurfaceVariant,
-        )
-    }
+    val palette = rememberShownGlyphPalette()
     val request = remember(context, id, revision, privateProfileSerial, mask, style, palette, shape, sizePx) {
         iconImageRequest(context, id, revision, privateProfileSerial, mask, style, palette, shape)
             .newBuilder().size(sizePx, sizePx).build()
     }
-    val cachedBitmap = remember(request) { loader.cachedBitmap(id, sizePx, shape, style, palette)?.asImageBitmap() }
+    val cachedBitmap = remember(request) {
+        loader.cachedBitmap(id, sizePx, shape, style, palette)?.asImageBitmap()?.also {
+            IconLoadCounters.shownFromMemory()
+        }
+    }
     var loadPhase by remember(request) {
         mutableStateOf(if (cachedBitmap == null) IconLoadPhase.Loading else IconLoadPhase.LoadedFromMemory)
     }
@@ -249,10 +245,10 @@ private fun IconImage(
                 iconAlpha,
                 onSuccess = { dataSource, bitmap ->
                     bitmap?.let { onShow(ShownIcon(it, legacy, themed)) }
-                    loadPhase = if (dataSource == DataSource.MEMORY_CACHE || stale != null) {
-                        IconLoadPhase.LoadedFromMemory
-                    } else {
+                    loadPhase = if (dataSource == DataSource.MEMORY && stale == null) {
                         IconLoadPhase.LoadedFromAsync
+                    } else {
+                        IconLoadPhase.LoadedFromMemory
                     }
                 },
                 onError = { loadPhase = IconLoadPhase.Failed },

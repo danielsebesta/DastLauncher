@@ -5,6 +5,29 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-21
+
+### Added
+- Icons are evened out to the chosen icon shape, so a drawing neither touches the edge nor floats in a large margin.
+- Pressing a media button sends a soft wave of light across the player card. It stays off with reduced motion.
+- The next album cover opens over the old one as a growing circle, and the old cover stays until the new artwork has loaded.
+- Home can be pulled up and down even when everything fits on the screen, and it springs back.
+
+### Changed
+- The alphabet rail has larger letters, and its wave keeps ahead of the thumb.
+- App rows no longer carry the "New" and "Paused" tags. A paused app is recognised by its dimmed or desaturated icon, and TalkBack still says so.
+- Search follows the finger as it is pulled in.
+- Haptics follow the vibration setting everywhere, and every press ripple follows the shape of its element.
+
+### Fixed
+- Icons that draw their own plate inside the foreground layer, such as RapidRAW, show their logo at the right size.
+- Closing the app list no longer shows a bare frame before Home.
+
+### Performance
+- Icons on screen load before the rest, and those of the first screen survive ordinary memory trimming.
+- An icon pack is parsed once and read from a cache on later starts.
+- The clock does no work while Home is not visible, and the album glow is blurred from a small copy of the cover.
+
 ## [0.1.2] - 2026-12-21
 
 ### Added

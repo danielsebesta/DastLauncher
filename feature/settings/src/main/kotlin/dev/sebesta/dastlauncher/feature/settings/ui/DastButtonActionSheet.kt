@@ -96,7 +96,6 @@ internal fun DastButtonActionContent(
             DastButtonChoiceRow(
                 look = look,
                 selected = if (action == null) selected is DastButtonAction.OpenApp else action == selected,
-                enabled = !lockedOut,
                 description = stringResource(
                     if (lockedOut) R.string.settings_dast_action_lock_screen_off else look.description,
                 ),
@@ -110,7 +109,6 @@ internal fun DastButtonActionContent(
 private fun DastButtonChoiceRow(
     look: DastButtonActionLook,
     selected: Boolean,
-    enabled: Boolean,
     description: String,
     onClick: () -> Unit,
 ) {
@@ -118,10 +116,9 @@ private fun DastButtonChoiceRow(
         headlineContent = { Text(stringResource(look.title)) },
         supportingContent = { Text(description) },
         leadingContent = { Icon(imageVector = look.icon, contentDescription = null) },
-        trailingContent = { RadioButton(selected = selected, onClick = null, enabled = enabled) },
+        trailingContent = { RadioButton(selected = selected, onClick = null) },
         modifier = Modifier.selectable(
             selected = selected,
-            enabled = enabled,
             role = Role.RadioButton,
             onClick = onClick,
         ),

@@ -1,11 +1,17 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
@@ -64,10 +70,14 @@ internal fun SearchSettingsPage(
 
 private fun SettingsCardGroupScope.searchSourceRows(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
     setting(SearchableSetting.SearchContacts) {
+        val askContacts = rememberContactsPermissionRequest()
         SettingsSwitchRow(
             title = stringResource(R.string.settings_search_contacts_title),
             checked = state.searchContacts,
-            onCheckedChange = { onEvent(SettingsEvent.SearchContactsChanged(it)) },
+            onCheckedChange = { on ->
+                onEvent(SettingsEvent.SearchContactsChanged(on))
+                if (on) askContacts()
+            },
             enabled = !state.isLoading,
         )
     }
@@ -102,5 +112,18 @@ private fun WebEngine.displayName(): String =
 private fun SearchSettingsPagePreview() {
     DastLauncherTheme {
         SearchSettingsPage(state = SettingsUiState(isLoading = false), onEvent = {})
+    }
+}
+
+@Composable
+private fun rememberContactsPermissionRequest(): () -> Unit {
+    val context = LocalContext.current
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    return remember(context, request) {
+        {
+            val granted = context.checkSelfPermission(Manifest.permission.READ_CONTACTS) ==
+                PackageManager.PERMISSION_GRANTED
+            if (!granted) request.launch(Manifest.permission.READ_CONTACTS)
+        }
     }
 }

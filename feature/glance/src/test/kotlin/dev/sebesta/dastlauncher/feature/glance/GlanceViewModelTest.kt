@@ -306,6 +306,26 @@ internal class GlanceViewModelTest {
     }
 
     @Test
+    fun turningOnTheNextEventAsksForTheCalendarWhenItIsNotGranted() {
+        calendarAccess.grantedState = false
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.NextEventChanged(true))
+
+        assertTrue(viewModel.uiState.value.calendarPermissionToAsk)
+    }
+
+    @Test
+    fun turningOnTheNextEventAsksForNothingWhenTheCalendarIsGranted() {
+        calendarAccess.grantedState = true
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.NextEventChanged(true))
+
+        assertFalse(viewModel.uiState.value.calendarPermissionToAsk)
+    }
+
+    @Test
     fun tappingTheDateAsksForTheCalendarAtToday() {
         clock.moment = moment(2026, Calendar.DECEMBER, 12, 14, 30)
 

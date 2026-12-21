@@ -115,6 +115,9 @@ class GlanceViewModel @Inject internal constructor(
                 preferences.setNextEvent(event.enabled)
                 if (!event.enabled) calendarAccess.dismissPrompt()
             }
+            if (event.enabled && !calendarAccess.granted) {
+                mutableState.update { it.copy(calendarPermissionToAsk = true) }
+            }
             true
         }
 

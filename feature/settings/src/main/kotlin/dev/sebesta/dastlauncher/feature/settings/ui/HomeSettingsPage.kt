@@ -149,6 +149,7 @@ private fun DastButtonDialogs(
     onEvent: (SettingsEvent) -> Unit,
 ) {
     var pickingAppFor by rememberSaveable { mutableStateOf<DastButtonSlot?>(null) }
+    var explainingLock by rememberSaveable { mutableStateOf(false) }
     val button = state.home.dastButton
     fun choose(target: DastButtonSlot, action: DastButtonAction) {
         onEvent(SettingsEvent.DastButtonChanged(button.with(target, action)))
@@ -162,7 +163,12 @@ private fun DastButtonDialogs(
                 onChoosing(null)
                 when (choice) {
                     DastButtonChoice.App -> pickingAppFor = target
-                    is DastButtonChoice.Fixed -> choose(target, choice.action)
+
+                    is DastButtonChoice.Fixed -> if (choice.needsLockService(state.lockServiceEnabled)) {
+                        explainingLock = true
+                    } else {
+                        choose(target, choice.action)
+                    }
                 }
             },
             onDismiss = { onChoosing(null) },
@@ -182,6 +188,21 @@ private fun DastButtonDialogs(
             },
             onDismiss = { pickingAppFor = null },
         )
+    }
+    if (explainingLock) {
+        ExplanationSheet(onDismiss = { explainingLock = false }) {
+            ExplanationContent(
+                title = stringResource(R.string.settings_gesture_lock_disclosure_title),
+                body = stringResource(R.string.settings_gesture_lock_disclosure_body),
+                continueLabel = stringResource(R.string.settings_gesture_lock_disclosure_continue),
+                notNowLabel = stringResource(R.string.settings_gesture_lock_disclosure_not_now),
+                onContinue = {
+                    explainingLock = false
+                    onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
+                },
+                onNotNow = { explainingLock = false },
+            )
+        }
     }
 }
 
@@ -258,3 +279,6 @@ private fun HomeSettingsPageNotHomePreview() {
         )
     }
 }
+
+private fun DastButtonChoice.Fixed.needsLockService(lockServiceEnabled: Boolean): Boolean =
+    action == DastButtonAction.LockScreen && !lockServiceEnabled

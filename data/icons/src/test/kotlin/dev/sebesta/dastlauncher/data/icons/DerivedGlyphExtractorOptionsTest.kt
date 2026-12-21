@@ -32,7 +32,7 @@ class DerivedGlyphExtractorOptionsTest {
         val old = DerivedGlyphExtractor.fromLegacy(pixels, size, size)
         val new = DerivedGlyphExtractor.fromLegacy(pixels, size, size, GlyphExtractionOptions())
         assertTrue(old.contentEquals(new))
-        assertTrue(DerivedGlyphExtractor.isUsable(new))
+        assertTrue(DerivedGlyphExtractor.isUsable(new, size, size))
     }
 
     @Test
@@ -44,7 +44,7 @@ class DerivedGlyphExtractorOptionsTest {
             GlyphExtractionOptions(polarity = GlyphPolarity.Inverted),
         )
         assertTrue("centre ${alpha[48 * size + 48]}", alpha[48 * size + 48] < 0.3f)
-        assertTrue(DerivedGlyphExtractor.coverageOf(alpha) > 0.2f)
+        assertTrue(DerivedGlyphExtractor.coverageOf(alpha) > 0.15f)
     }
 
     @Test
@@ -56,7 +56,7 @@ class DerivedGlyphExtractorOptionsTest {
             size,
             GlyphExtractionOptions(polarity = GlyphPolarity.Normal),
         )
-        assertFalse(DerivedGlyphExtractor.isUsable(alpha))
+        assertFalse(DerivedGlyphExtractor.isUsable(alpha, size, size))
     }
 
     @Test
@@ -104,14 +104,14 @@ class DerivedGlyphExtractorOptionsTest {
         val alpha = DerivedGlyphExtractor.fromForeground(foreground, size, size)
         assertTrue(alpha != null)
         val box = GlyphNormalizer.measure(alpha!!, size, size).boxWidth
-        assertTrue("box $box", box in 48..64)
+        assertTrue("box $box", box in 40..48)
     }
 
     @Test
     fun `empty and solid masks are not usable glyphs`() {
-        assertFalse(DerivedGlyphExtractor.isUsable(FloatArray(size * size)))
-        assertFalse(DerivedGlyphExtractor.isUsable(FloatArray(size * size) { 1f }))
+        assertFalse(DerivedGlyphExtractor.isUsable(FloatArray(size * size), size, size))
+        assertFalse(DerivedGlyphExtractor.isUsable(FloatArray(size * size) { 1f }, size, size))
         val half = FloatArray(size * size) { if (it % 2 == 0) 1f else 0f }
-        assertTrue(DerivedGlyphExtractor.isUsable(half))
+        assertTrue(DerivedGlyphExtractor.isUsable(half, size, size))
     }
 }

@@ -11,7 +11,7 @@ object ThemedIconGlyph {
     @Suppress("ReturnCount")
     fun of(drawable: Drawable, sizePx: Int, shape: AppIconShape, tweaks: IconTweaks): Bitmap? {
         if (sizePx <= 0) return null
-        IconRenderer.render(drawable, IconMask.None, IconStyle.Monochrome, sizePx)?.let { monochrome ->
+        IconRenderer.renderMonochrome(drawable, sizePx, shape.glyphSafeZoneFraction())?.let { monochrome ->
             return monochrome.bitmap
         }
         if (!tweaks.deriveGlyph) return null
@@ -26,5 +26,7 @@ object ThemedIconGlyph {
         val composed = IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
             ?.let { IconTweakRenderer.glyphOf(it.bitmap, options) }
         return composed?.takeIf { IconTweakRenderer.glyphIsUsable(it) }
+            ?: IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+                ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap, shape.glyphSafeZoneFraction()) }
     }
 }

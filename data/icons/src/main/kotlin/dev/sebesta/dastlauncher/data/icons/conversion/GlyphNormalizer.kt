@@ -5,14 +5,16 @@ import kotlin.math.min
 import kotlin.math.sqrt
 
 internal object GlyphNormalizer {
-    const val TARGET_FRACTION = 0.60f
+    const val TARGET_FRACTION = 0.56f
 
     private const val ALPHA_THRESHOLD = 0.1f
     private const val COVERED_THRESHOLD = 0.5f
 
     private const val MAX_UPSCALE = 3f
-    private const val MIN_CORRECTION = 0.92f
-    private const val MAX_CORRECTION = 1.12f
+    private const val MIN_CORRECTION = 0.8f
+    private const val MAX_CORRECTION = 1.2f
+    private const val REFERENCE_FILL = 0.45f
+    private const val FILL_FLOOR = 0.05f
 
     data class Measure(
         val left: Int,
@@ -71,7 +73,7 @@ internal object GlyphNormalizer {
     ): Float {
         if (measure.isEmpty || tileSize <= 0) return 1f
         val boxSide = max(measure.boxWidth, measure.boxHeight).toFloat()
-        val correction = (MIN_CORRECTION + (MAX_CORRECTION - MIN_CORRECTION) * (1f - sqrt(measure.boxCoverage)))
+        val correction = sqrt(REFERENCE_FILL / max(measure.boxCoverage, FILL_FLOOR))
             .coerceIn(MIN_CORRECTION, MAX_CORRECTION)
         val handScale = glyphScalePercent.coerceIn(
             IconConversion.MIN_GLYPH_SCALE_PERCENT,

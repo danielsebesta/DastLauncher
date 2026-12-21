@@ -9,10 +9,10 @@ import androidx.core.graphics.createBitmap
 internal object BundledGlyphRenderer {
     private const val MIN_SCALE_PERCENT = 50
     private const val MAX_SCALE_PERCENT = 150
-    private const val SYMBOL_SCALE = 0.9f
-    private const val MONOGRAM_SCALE = 0.62f
-    private const val MONOGRAM_PAIR_SCALE = 0.5f
-    private const val RING_INSET_FRACTION = 0.22f
+    private const val SYMBOL_SCALE = 0.65f
+    private const val MONOGRAM_SCALE = 0.45f
+    private const val MONOGRAM_PAIR_SCALE = 0.36f
+    private const val RING_INSET_FRACTION = 0.30f
     private const val MATERIAL_SYMBOL_VARIATION = "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24"
 
     fun renderBundledSymbol(

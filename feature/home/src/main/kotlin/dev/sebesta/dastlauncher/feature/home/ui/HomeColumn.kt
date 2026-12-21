@@ -102,11 +102,13 @@ internal fun HomeColumn(
     ) {
         content.widget?.let { widget ->
             item(key = "widget", contentType = "widget") {
+                PinnedInList()
                 Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() }
             }
         }
         content.card?.let { card ->
             item(key = "card", contentType = "card") {
+                PinnedInList()
                 Box(
                     horizontalPaddingModifier
                         .animateItem(fadeInSpec = itemEffects, placementSpec = itemPlacement, fadeOutSpec = itemEffects)
@@ -180,6 +182,7 @@ private fun LazyListScope.favouriteItems(
             }
         },
     ) { index, favourite ->
+        PinnedInList()
         val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placementSpec) else Modifier
         Box(itemPadding) {
             when (favourite) {

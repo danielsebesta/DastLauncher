@@ -22,6 +22,7 @@ internal class AppIconFetcher(
             val cached = diskCache.read(diskKey, expectedPaletteHash = paletteHash)
             if (cached != null) {
                 pipeline.rememberKind(request.id, request.style, cached.kind)
+                IconLoadCounters.readFromDisk()
                 return ImageFetchResult(cached.bitmap.asImage(), isSampled = false, dataSource = DataSource.DISK)
             }
         }
@@ -29,7 +30,8 @@ internal class AppIconFetcher(
         if (diskCache != null && diskKey != null && !pipeline.isPrivateProfile(request.id.profileSerial)) {
             diskCache.write(diskKey, icon, paletteHash = paletteHash)
         }
-        return ImageFetchResult(icon.bitmap.asImage(), isSampled = false, dataSource = DataSource.DISK)
+        IconLoadCounters.rendered()
+        return ImageFetchResult(icon.bitmap.asImage(), isSampled = false, dataSource = DataSource.MEMORY)
     }
 
     class Factory(

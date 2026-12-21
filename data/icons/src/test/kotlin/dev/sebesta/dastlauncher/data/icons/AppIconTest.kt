@@ -5,6 +5,8 @@ import android.graphics.Bitmap
 import android.graphics.drawable.ColorDrawable
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PixelMap
@@ -18,6 +20,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.core.app.ApplicationProvider
 import coil3.ImageLoader
 import coil3.intercept.Interceptor
+import coil3.request.ErrorResult
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -63,6 +66,9 @@ class AppIconTest {
         var kind: AppIconKind? = AppIconKind.Adaptive,
     ) : AppIconLoader by delegate {
         override val revision = MutableStateFlow(0)
+
+        override fun revisionOf(packageName: String): Int = revision.value
+
         val asked = mutableListOf<AppEntryId>()
 
         override suspend fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? {
@@ -225,5 +231,67 @@ class AppIconTest {
         val pixels = compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
         assertEquals(Color.Red, pixels[pixels.width / 2, pixels.height / 2])
         assertTrue(!letterShown())
+    }
+
+    private class ShapeLoader(context: Application, private val shownIn: AppIconShape, failing: Boolean) :
+        ControlledLoader(PreviewAppIconLoader(context)) {
+        private val red = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).apply {
+            eraseColor(android.graphics.Color.RED)
+        }
+
+        override fun cachedKindOf(id: AppEntryId, style: IconStyle) = AppIconKind.Adaptive
+
+        override fun cachedBitmap(
+            id: AppEntryId,
+            sizePx: Int,
+            shape: AppIconShape,
+            style: IconStyle,
+            palette: dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette,
+        ) = red.takeIf { shape == shownIn }
+
+        override val imageLoader: ImageLoader = ImageLoader.Builder(context).components {
+            add(
+                Interceptor { chain ->
+                    if (failing) ErrorResult(null, chain.request, IllegalStateException()) else awaitCancellation()
+                },
+            )
+        }.build()
+    }
+
+    private fun showChangingShape(loader: AppIconLoader, shape: MutableState<AppIconShape>) {
+        compose.setContent {
+            DastLauncherTheme {
+                ProvideAppIconLoader(loader) {
+                    AppIcon(id = maps, label = "Maps", shape = shape.value, modifier = Modifier.testTag(ICON_TAG))
+                }
+            }
+        }
+    }
+
+    @Test
+    fun aShapeChangeKeepsThePictureUntilTheIconInTheNewShapeIsReady() {
+        val shape = mutableStateOf(AppIconShape.Circle)
+        showChangingShape(ShapeLoader(context, AppIconShape.Circle, failing = false), shape)
+        compose.waitForIdle()
+
+        shape.value = AppIconShape.Squircle
+        compose.waitForIdle()
+
+        val pixels = compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
+        assertEquals(Color.Red, pixels[pixels.width / 2, pixels.height / 2])
+        assertTrue(!letterShown())
+    }
+
+    @Test
+    fun anIconThatFailsInTheNewShapeShowsTheLetterAndNotTheOldPicture() {
+        val shape = mutableStateOf(AppIconShape.Circle)
+        showChangingShape(ShapeLoader(context, AppIconShape.Circle, failing = true), shape)
+        compose.waitForIdle()
+
+        shape.value = AppIconShape.Squircle
+        compose.waitUntil(timeoutMillis = LOAD_TIMEOUT_MILLIS) { letterShown() }
+
+        val pixels = compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
+        assertNotEquals(Color.Red, pixels[pixels.width / 2, pixels.height / 2])
     }
 }

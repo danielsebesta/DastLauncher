@@ -83,7 +83,7 @@ jobs:
           fi
 
       - name: App, home and core ui tests, debug APK and benchmark build
-        run: ./gradlew :app:testDebugUnitTest :feature:home:testDebugUnitTest :core:ui:testDebugUnitTest :app:assembleDebug :benchmark:assemble --stacktrace
+        run: ./gradlew :app:testDebugUnitTest :feature:home:testDebugUnitTest :core:ui:testDebugUnitTest :app:assembleDebug :app:compileReleaseKotlin :benchmark:assemble --stacktrace
         env:
           CI: "true"
 

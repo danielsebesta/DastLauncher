@@ -470,7 +470,7 @@ internal class IconPipeline @Inject constructor(
                             )
                         }
                 } else {
-                    IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
+                    IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx, request.appIconShape)
                 }
             }
             val glyph = when (conversion.source) {

@@ -79,11 +79,12 @@ class IconRendererTest {
     }
 
     @Test
-    fun `a legacy icon keeps all its artwork and its proportions`() {
+    fun `a legacy icon keeps all its artwork and its proportions, centred and weighed like a round icon`() {
         val icon = checkNotNull(IconRenderer.render(legacy(40, 20), IconMask.System, IconStyle.Colour, SIZE))
         assertEquals(AppIconKind.Legacy, icon.kind)
-        assertEquals(Color.GREEN, icon.bitmap.getPixel(0, SIZE / 2))
-        assertEquals(Color.GREEN, icon.bitmap.getPixel(SIZE - 1, SIZE / 2))
+        assertEquals(Color.GREEN, icon.bitmap.getPixel(SIZE / 10, SIZE / 2))
+        assertEquals(Color.GREEN, icon.bitmap.getPixel(SIZE * 9 / 10, SIZE / 2))
+        assertEquals(0, Color.alpha(icon.bitmap.getPixel(1, SIZE / 2)))
         assertEquals(0, Color.alpha(icon.bitmap.getPixel(SIZE / 2, 2)))
         assertEquals(0, Color.alpha(icon.bitmap.getPixel(SIZE / 2, SIZE - 3)))
     }
@@ -92,15 +93,15 @@ class IconRendererTest {
     fun `the mask does not cut a legacy icon`() {
         val none = checkNotNull(IconRenderer.render(legacy(20, 20), IconMask.None, IconStyle.Colour, SIZE))
         val system = checkNotNull(IconRenderer.render(legacy(20, 20), IconMask.System, IconStyle.Colour, SIZE))
-        assertEquals(Color.GREEN, none.bitmap.getPixel(0, 0))
-        assertEquals(Color.GREEN, system.bitmap.getPixel(0, 0))
+        assertEquals(Color.GREEN, none.bitmap.getPixel(SIZE / 10, SIZE / 10))
+        assertEquals(Color.GREEN, system.bitmap.getPixel(SIZE / 10, SIZE / 10))
     }
 
     @Test
-    fun `a drawable with no size is stretched over the square`() {
+    fun `a drawable with no size is stretched over the square before it is fitted`() {
         val icon = checkNotNull(IconRenderer.render(ColorDrawable(Color.CYAN), IconMask.None, IconStyle.Colour, SIZE))
-        assertEquals(Color.CYAN, icon.bitmap.getPixel(0, 0))
-        assertEquals(Color.CYAN, icon.bitmap.getPixel(SIZE - 1, SIZE - 1))
+        assertEquals(Color.CYAN, icon.bitmap.getPixel(SIZE / 10, SIZE / 10))
+        assertEquals(Color.CYAN, icon.bitmap.getPixel(SIZE * 9 / 10, SIZE * 9 / 10))
     }
 
     @Test

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -36,8 +37,8 @@ class IconPipelineTest {
         val workIcon = checkNotNull(pipeline.render(request(work)))
 
         assertEquals(listOf(personal, work), platform.loads)
-        assertEquals(Color.RED, personalIcon.bitmap.getPixel(0, 0))
-        assertEquals(Color.BLUE, workIcon.bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, personalIcon.bitmap.centrePixel())
+        assertEquals(Color.BLUE, workIcon.bitmap.centrePixel())
     }
 
     @Test
@@ -114,3 +115,5 @@ class IconPipelineTest {
         assertNotNull(first)
     }
 }
+
+private fun Bitmap.centrePixel(): Int = getPixel(width / 2, height / 2)

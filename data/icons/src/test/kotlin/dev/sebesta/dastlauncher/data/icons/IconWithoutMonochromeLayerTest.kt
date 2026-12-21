@@ -72,8 +72,8 @@ class IconWithoutMonochromeLayerTest {
         val rendered = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
 
         assertEquals(AppIconKind.Legacy, rendered.kind)
-        assertEquals(Color.GREEN, rendered.bitmap.getPixel(2, 12))
-        assertEquals(0, Color.alpha(rendered.bitmap.getPixel(18, 12)))
+        assertEquals(Color.GREEN, rendered.bitmap.getPixel(SIZE / 2, 12))
+        assertEquals(0, Color.alpha(rendered.bitmap.getPixel(2, 12)))
         assertEquals(AppIconKind.Legacy, pipeline.kindOf(entry, IconStyle.Monochrome))
     }
 
@@ -111,7 +111,7 @@ class IconWithoutMonochromeLayerTest {
         val colour = checkNotNull(pipeline.render(request(IconStyle.Colour)))
 
         assertEquals(AppIconKind.Legacy, colour.kind)
-        assertEquals(Color.GREEN, colour.bitmap.getPixel(2, 12))
+        assertEquals(Color.GREEN, colour.bitmap.getPixel(SIZE / 2, 12))
         assertEquals(AppIconKind.Legacy, pipeline.kindOf(entry, IconStyle.Colour))
     }
 

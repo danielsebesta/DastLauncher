@@ -40,6 +40,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.sp
 import dev.sebesta.dastlauncher.core.designsystem.focus.focusRing
 import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -51,7 +52,6 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.RailWave
 import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
 
 @Composable
@@ -65,7 +65,7 @@ internal fun AlphabetRail(
     restVisibility: () -> Float = { 1f },
 ) {
     val density = LocalDensity.current
-    val glyphs = rememberGlyphs(entries)
+    val glyphs = rememberGlyphs(entries, layout.geometry.pitch)
     val paint = rememberRailPaint()
     val railName = stringResource(R.string.home_rail_name)
     val state = railState(entries, committedEntry)
@@ -116,13 +116,16 @@ private class Glyphs(
 )
 
 @Composable
-private fun rememberGlyphs(entries: List<RailEntry>): Glyphs {
+private fun rememberGlyphs(entries: List<RailEntry>, pitch: Float): Glyphs {
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
-    val style = MaterialTheme.typography.labelLarge.copy(fontSize = HomeTokens.GlyphFontSize)
-    val cappedDensity = remember(density) {
-        Density(density.density, min(density.fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE))
-    }
+    val fontSize = with(density) { (railFontPx(pitch) / this.density).sp }
+    val style = MaterialTheme.typography.labelLarge.copy(
+        fontSize = fontSize,
+        lineHeight = fontSize,
+        fontWeight = FontWeight.Medium,
+    )
+    val cappedDensity = remember(density) { Density(density.density, 1f) }
     return remember(entries, style, cappedDensity) {
         val boldStyle = style.copy(fontWeight = FontWeight.Bold)
         Glyphs(
@@ -200,7 +203,7 @@ private fun DrawScope.drawRail(
     val strength = controller.strength.value
     val active = strength > 0f
     val highlighted = if (active) controller.selectedEntry.intValue else committedEntry
-    val frame = controller.frame(paint.bubbleDiameter)
+    val frame = controller.frame()
     val top = layout.strip.top
     val baseX = if (layout.thumbSide == ThumbSide.Right) size.width - paint.glyphInset else paint.glyphInset
 

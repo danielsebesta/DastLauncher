@@ -105,7 +105,7 @@ private fun RailLetterBubble(entry: RailEntry, controller: RailController, thumb
                 if (reveal <= 0f) return@graphicsLayer
                 val measured = controller.bubbleDiameter.floatValue
                 val diameter = if (measured > 0f) measured else fallbackDiameter
-                val placement = controller.frame(fallbackDiameter).bubble(
+                val placement = controller.frame().bubble(
                     index = controller.selectedEntry.intValue,
                     diameter = diameter,
                     minY = topBar,

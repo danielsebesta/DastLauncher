@@ -33,7 +33,8 @@ class RailFullAlphabetTest {
                 density = density,
             )
         }
-        return density.railGlyphHeight() <= metrics.layout.geometry.pitch
+        val pitch = metrics.layout.geometry.pitch
+        return density.railGlyphHeight(pitch) <= pitch
     }
 
     @Test

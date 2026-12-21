@@ -75,7 +75,7 @@ class HomeRailDodgeTest {
         val farX = if (thumbSide == ThumbSide.Right) window.left + 20f else window.right - 20f
         val dodged = moveAndMeasureBubble(Offset(farX, start.y))
         val movedPx = 40f * density
-        assertDodgedOpposite(thumbSide, pulled, dodged, movedPx)
+        assertDodgedPastTheFinger(thumbSide, pulled, dodged, farX)
 
         val hysteresisX = if (thumbSide == ThumbSide.Right) {
             window.right - HYSTERESIS_EDGE_DP * density
@@ -83,10 +83,7 @@ class HomeRailDodgeTest {
             window.left + HYSTERESIS_EDGE_DP * density
         }
         val held = moveAndMeasureBubble(Offset(hysteresisX, start.y))
-        assertTrue(
-            "bubble should stay dodged inside the hysteresis band: dodged $dodged held $held",
-            abs(held.center.x - dodged.center.x) < movedPx,
-        )
+        assertDodgedPastTheFinger(thumbSide, pulled, held, hysteresisX)
 
         compose.onRoot().performTouchInput { up() }
         compose.waitForIdle()
@@ -124,17 +121,13 @@ class HomeRailDodgeTest {
         }
     }
 
-    private fun assertDodgedOpposite(thumbSide: ThumbSide, pulled: Rect, dodged: Rect, movedPx: Float) {
+    private fun assertDodgedPastTheFinger(thumbSide: ThumbSide, pulled: Rect, dodged: Rect, fingerX: Float) {
         if (thumbSide == ThumbSide.Right) {
-            assertTrue(
-                "bubble should dodge right of pulled position: pulled $pulled dodged $dodged",
-                dodged.center.x >= pulled.center.x + movedPx,
-            )
+            assertTrue("bubble should dodge right: pulled $pulled dodged $dodged", dodged.center.x > pulled.center.x)
+            assertTrue("bubble should clear the finger at $fingerX: $dodged", dodged.left > fingerX)
         } else {
-            assertTrue(
-                "bubble should dodge left of pulled position: pulled $pulled dodged $dodged",
-                dodged.center.x <= pulled.center.x - movedPx,
-            )
+            assertTrue("bubble should dodge left: pulled $pulled dodged $dodged", dodged.center.x < pulled.center.x)
+            assertTrue("bubble should clear the finger at $fingerX: $dodged", dodged.right < fingerX)
         }
     }
 

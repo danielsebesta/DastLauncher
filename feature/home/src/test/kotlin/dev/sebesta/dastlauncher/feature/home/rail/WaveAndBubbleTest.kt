@@ -43,16 +43,16 @@ class WaveAndBubbleTest {
     fun aTouchAtTheEdgeTakesTheBaseDepth() {
         val layout = layout(ThumbSide.Right)
 
-        assertEquals(64f, shape.depth(layout, edgeDistance = 0f, bubbleDiameter = bubble), 0f)
-        assertEquals(64f, shape.depth(layout, edgeDistance = shape.restInset, bubbleDiameter = bubble), 0f)
+        assertEquals(64f, shape.depth(layout, edgeDistance = 0f), 0f)
+        assertEquals(64f, shape.depth(layout, edgeDistance = shape.restInset), 0f)
     }
 
     @Test
     fun theDepthFollowsTheFingerInwardOneToOne() {
         val layout = layout(ThumbSide.Right)
 
-        assertEquals(64f + 30f, shape.depth(layout, edgeDistance = 24f + 30f, bubbleDiameter = bubble), 0.001f)
-        assertEquals(64f + 60f, shape.depth(layout, edgeDistance = 24f + 60f, bubbleDiameter = bubble), 0.001f)
+        assertEquals(64f + 30f, shape.depth(layout, edgeDistance = 24f + 30f), 0.001f)
+        assertEquals(64f + 60f, shape.depth(layout, edgeDistance = 24f + 60f), 0.001f)
     }
 
     @Test
@@ -85,14 +85,14 @@ class WaveAndBubbleTest {
     }
 
     @Test
-    fun theDepthIsCappedSoTheBubbleFitsBesideThePeak() {
+    fun theWaveReachesTheFarEdgeAndTheBubbleStaysOnScreen() {
         val layout = layout(ThumbSide.Right)
-        val ceiling = 360f - 24f - 16f - bubble - 16f
+        val ceiling = 360f - 24f - 16f
 
-        assertEquals(ceiling, shape.depth(layout, edgeDistance = 10_000f, bubbleDiameter = bubble), 0f)
+        assertEquals(ceiling, shape.depth(layout, edgeDistance = 10_000f), 0f)
         ThumbSide.entries.forEach { side ->
             val sided = layout(side)
-            val depth = shape.depth(sided, edgeDistance = 10_000f, bubbleDiameter = bubble)
+            val depth = shape.depth(sided, edgeDistance = 10_000f)
             val placement = BubbleLayout.place(
                 letterY = sided.geometry.centerY(5),
                 letterOffset = depth,
@@ -107,11 +107,11 @@ class WaveAndBubbleTest {
     }
 
     @Test
-    fun aWindowNarrowerThanTheBubbleGivesNoDepthAndNoNaN() {
+    fun aNarrowWindowCapsTheDepthAtItsFarEdgeAndNeverGivesNaN() {
         val narrow = layout(ThumbSide.Right, windowWidth = 60f)
 
-        assertEquals(0f, shape.depth(narrow, edgeDistance = 30f, bubbleDiameter = bubble), 0f)
-        assertEquals(0f, RailWave.ceiling(Float.NaN, 24f, bubble, 16f, 16f), 0f)
+        assertEquals(60f - 24f - 16f, shape.depth(narrow, edgeDistance = 30f), 0f)
+        assertEquals(0f, RailWave.ceiling(Float.NaN, 24f, 16f), 0f)
         assertEquals(10f, RailWave.depth(Float.POSITIVE_INFINITY, 10f, 100f), 0f)
     }
 
@@ -203,7 +203,7 @@ class WaveAndBubbleTest {
             for (index in 0 until layout.geometry.count) {
                 val letterY = layout.geometry.centerY(index)
                 listOf(strip.left + 1f, (strip.left + strip.right) / 2, strip.right - 1f).forEach { x ->
-                    val depth = shape.depth(layout, layout.edgeDistance(x), bubble)
+                    val depth = shape.depth(layout, layout.edgeDistance(x))
                     val offset = RailWave.offset(0f, sigma, depth, strength = 1f)
                     val placement = BubbleLayout.place(letterY, offset, bubble, shape.gap, shape.restInset, layout)
                     val distance = hypot(placement.centerX - x, placement.centerY - letterY)
@@ -259,7 +259,7 @@ class WaveAndBubbleTest {
             listOf(layout(side), layout(side, count = 6)).forEach { layout ->
                 val geometry = layout.geometry
                 for (finger in 0 until geometry.count) {
-                    val frame = RailWaveFrame(layout, wide, geometry.centerY(finger), 30f, strength = 1f, bubble)
+                    val frame = RailWaveFrame(layout, wide, geometry.centerY(finger), 30f, strength = 1f)
                     for (index in 0 until geometry.count) {
                         val placement = frame.bubble(index, bubble, minY = 0f, maxY = 10_000f)
                         assertEquals(frame.glyphY(index), placement.centerY, 0.001f)
@@ -287,7 +287,7 @@ class WaveAndBubbleTest {
         val wide = WaveShape(base = 80f, restInset = 24f, gap = 12f, margin = 16f, glyphHalfWidth = 8f)
         val layout = layout(ThumbSide.Right)
 
-        assertEquals(360f - 24f - 8f - 12f - bubble - 16f, wide.depth(layout, 10_000f, bubble), 0.001f)
+        assertEquals(360f - 24f - 8f - 16f, wide.depth(layout, 10_000f), 0.001f)
     }
 
     @Test
@@ -302,17 +302,17 @@ class WaveAndBubbleTest {
         )
         val phone = layout(ThumbSide.Right, windowWidth = 360f)
         val widePhone = layout(ThumbSide.Right, windowWidth = 412f)
-        val ceiling = 360f - 24f - 6f - 8f - 48f - 16f
-        val restDepth = production.depth(phone, edgeDistance = 24f, bubbleDiameter = 48f)
-        val wideRestDepth = production.depth(widePhone, edgeDistance = 24f, bubbleDiameter = 48f)
-        val pulledDepth = production.depth(phone, edgeDistance = 24f + 80f, bubbleDiameter = 48f)
-        val extremeDepth = production.depth(phone, edgeDistance = 10_000f, bubbleDiameter = 48f)
+        val ceiling = 360f - 24f - 6f - 16f
+        val restDepth = production.depth(phone, edgeDistance = 24f)
+        val wideRestDepth = production.depth(widePhone, edgeDistance = 24f)
+        val pulledDepth = production.depth(phone, edgeDistance = 24f + 80f)
+        val extremeDepth = production.depth(phone, edgeDistance = 10_000f)
 
         assertEquals(360f * 0.27f, restDepth, 0.001f)
         assertEquals(412f * 0.27f, wideRestDepth, 0.001f)
         assertEquals(restDepth + 80f, pulledDepth, 0.001f)
         assertEquals(ceiling, extremeDepth, 0.001f)
-        assertEquals(ceiling, production.maxDepth(phone, bubbleDiameter = 48f), 0.001f)
+        assertEquals(ceiling, production.maxDepth(phone), 0.001f)
     }
 
     @Test
@@ -328,12 +328,12 @@ class WaveAndBubbleTest {
         val phone = layout(ThumbSide.Right, windowWidth = 360f)
         val fingerY = phone.geometry.centerY(13)
         val edgeFrame =
-            RailWaveFrame(phone, production, fingerY, edgeDistance = 24f, strength = 1f, bubbleDiameter = 48f)
+            RailWaveFrame(phone, production, fingerY, edgeDistance = 24f, strength = 1f)
         val deepFrame =
-            RailWaveFrame(phone, production, fingerY, edgeDistance = 300f, strength = 1f, bubbleDiameter = 48f)
+            RailWaveFrame(phone, production, fingerY, edgeDistance = 300f, strength = 1f)
 
-        assertEquals(0f, production.pullProgress(phone, edgeDistance = 24f, bubbleDiameter = 48f), 0.001f)
-        assertEquals(1f, production.pullProgress(phone, edgeDistance = 300f, bubbleDiameter = 48f), 0.001f)
+        assertEquals(0f, production.pullProgress(phone, edgeDistance = 24f), 0.001f)
+        assertEquals(1f, production.pullProgress(phone, edgeDistance = 300f), 0.001f)
         assertEquals(RailWave.SIGMA_SHARE, RailWave.sigmaShare(0f), 0f)
         assertEquals(RailWave.DEEP_SIGMA_SHARE, RailWave.sigmaShare(1f), 0f)
         assertTrue(deepFrame.glyphWeight(0) > edgeFrame.glyphWeight(0))
@@ -350,10 +350,10 @@ class WaveAndBubbleTest {
             baseShare = 0.27f,
         )
         val narrow = layout(ThumbSide.Right, windowWidth = 140f)
-        val ceiling = 140f - 24f - 6f - 8f - 48f - 16f
+        val ceiling = 140f - 24f - 6f - 16f
 
-        assertEquals(ceiling, production.depth(narrow, edgeDistance = 10_000f, bubbleDiameter = 48f), 0.001f)
-        assertEquals(ceiling, production.maxDepth(narrow, bubbleDiameter = 48f), 0.001f)
+        assertEquals(ceiling, production.depth(narrow, edgeDistance = 10_000f), 0.001f)
+        assertEquals(ceiling, production.maxDepth(narrow), 0.001f)
     }
 
     @Test
@@ -381,13 +381,13 @@ class WaveAndBubbleTest {
             val sided = layout(side)
             val index = 10
             val fingerY = sided.geometry.centerY(index)
-            val normal = RailWaveFrame(sided, production, fingerY, 10_000f, 1f, compactBubble).bubble(
+            val normal = RailWaveFrame(sided, production, fingerY, 10_000f, 1f).bubble(
                 index,
                 compactBubble,
                 0f,
                 10_000f,
             )
-            val dodged = RailWaveFrame(sided, production, fingerY, 10_000f, 1f, compactBubble, dodge = 1f).bubble(
+            val dodged = RailWaveFrame(sided, production, fingerY, 10_000f, 1f, dodge = 1f).bubble(
                 index,
                 compactBubble,
                 0f,
@@ -420,7 +420,7 @@ class WaveAndBubbleTest {
         val sided = layout(ThumbSide.Right)
         val index = 10
         val fingerY = sided.geometry.centerY(index)
-        val frame = RailWaveFrame(sided, production, fingerY, 10_000f, 1f, compactBubble, dodge = 1f)
+        val frame = RailWaveFrame(sided, production, fingerY, 10_000f, 1f, dodge = 1f)
         val placement = frame.bubble(index, compactBubble, 0f, 10_000f)
         val glyphEdge = 24f + frame.glyphOffset(index) - 6f
         val bubbleInnerEdge = sided.edgeDistance(placement.centerX) + compactBubble / 2

@@ -33,12 +33,9 @@ internal object RailWave {
     fun ceiling(
         safeWidth: Float,
         restInset: Float,
-        bubbleDiameter: Float,
-        gap: Float,
         margin: Float,
         glyphHalfWidth: Float = 0f,
-    ): Float = (safeWidth - restInset - glyphHalfWidth - gap - bubbleDiameter - margin).finiteOrZero()
-        .coerceAtLeast(0f)
+    ): Float = (safeWidth - restInset - glyphHalfWidth - margin).finiteOrZero().coerceAtLeast(0f)
 
     fun depth(base: Float, fingerTravel: Float, ceiling: Float): Float {
         val wanted = base.finiteOrZero().coerceAtLeast(0f) + fingerTravel.finiteOrZero().coerceAtLeast(0f)

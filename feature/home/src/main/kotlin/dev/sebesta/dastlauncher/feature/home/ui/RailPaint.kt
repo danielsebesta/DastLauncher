@@ -73,6 +73,7 @@ internal fun waveShape(density: Density, reducedEffects: Boolean): WaveShape = w
         margin = HomeTokens.WaveEdgeMargin.toPx(),
         share = waveShare(reducedEffects),
         baseShare = HomeTokens.WAVE_PEAK_SHARE,
+        fingerClearance = HomeTokens.BubbleFingerClearance.toPx(),
     )
 }
 

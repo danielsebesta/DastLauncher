@@ -70,7 +70,7 @@ class HomeLandscapeRailTest {
         with(density) {
             val pitch = maxOf(strip.height / (entries.size + 1), HomeTokens.MinPitch.toPx())
             val centre = { index: Int -> strip.top + pitch * (index + 1) }
-            val glyph = railGlyphHeight()
+            val glyph = railGlyphHeight(pitch)
             entries.indices.zipWithNext().forEach { (upper, lower) ->
                 val gap = centre(lower) - centre(upper)
                 assertTrue("glyphs $upper and $lower are $gap px apart, under the $glyph px they take", gap >= glyph)

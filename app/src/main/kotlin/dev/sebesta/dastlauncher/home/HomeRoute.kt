@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
+import dev.sebesta.dastlauncher.feature.widgets.HomeWidgets
 import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
 import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
 import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
@@ -39,24 +40,18 @@ fun HomeRoute(
             onAddAnother = {},
             onRemove = {},
         )
-        val popupWidgets = remember(widgets) {
-            PopupWidgets(
-                placements = widgets.popupWidgetKeys,
-                providerOwners = widgets.widgetProviderOwners,
-                openPicker = widgets.openPopupPicker,
-                slot = { owner -> widgets.PopupWidget(owner) },
-            )
-        }
+        val popupWidgets = rememberPopupWidgets(widgets)
         val fillingWidget = widgets.fillingWidget()
         CloseOnHomeButton(enabled = fillingWidget != null) { widgets.exitFillScreen() }
         Box(modifier.fillMaxSize()) {
             HomeWithSearch(
-                home = { onOpenSearch, covered, homeModifier ->
+                home = { onOpenSearch, covered, reveal, homeModifier ->
                     FeatureHomeRoute(
                         onOpenSearch = { onOpenSearch("") },
                         onOpenSettings = openSettings,
                         modifier = homeModifier,
                         covered = covered || fillingWidget != null,
+                        searchReveal = reveal,
                         header = {
                             val clockSlot = LocalGlanceHomeMenuHost.current.clockWidgetSlot
                             GlanceRoute(
@@ -75,12 +70,13 @@ fun HomeRoute(
                         },
                     )
                 },
-                search = { initialText, onClose, blurred, scrimProgress ->
+                search = { initialText, onClose, blurred, scrimProgress, peeking ->
                     HomeSearchEntry(
                         initialText = initialText,
                         onClose = onClose,
                         blurred = blurred,
                         scrimProgress = scrimProgress,
+                        peeking = peeking,
                         onCommand = { command -> searchCommands.onCommand(command, openSettings) },
                         onAppOptions = homeSearchAppOptions(homeViewModel) { onClose(false) },
                     )
@@ -89,6 +85,16 @@ fun HomeRoute(
             widgets.Messages(Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
         }
     }
+}
+
+@Composable
+private fun rememberPopupWidgets(widgets: HomeWidgets): PopupWidgets = remember(widgets) {
+    PopupWidgets(
+        placements = widgets.popupWidgetKeys,
+        providerOwners = widgets.widgetProviderOwners,
+        openPicker = widgets.openPopupPicker,
+        slot = { owner -> widgets.PopupWidget(owner) },
+    )
 }
 
 @Composable
@@ -103,6 +109,7 @@ private fun HomeSearchEntry(
     onClose: (quietly: Boolean) -> Unit,
     blurred: Boolean,
     scrimProgress: () -> Float,
+    peeking: Boolean,
     onCommand: (SearchCommand) -> Unit,
     onAppOptions: (AppEntryId) -> Unit,
 ) {
@@ -114,6 +121,7 @@ private fun HomeSearchEntry(
         onOpenAppOptions = onAppOptions,
         blurred = blurred,
         scrimProgress = scrimProgress,
+        peeking = peeking,
     )
 }
 

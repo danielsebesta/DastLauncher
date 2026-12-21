@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
@@ -75,6 +76,49 @@ class HomeGesturesTest {
 
         assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
         assertEquals(listOf(TickStrength.Boundary), ticks)
+    }
+
+    @Test
+    fun anUpwardPullDragsSearchInWithTheFingerAndLiftingEndsIt() {
+        val reveal = SearchReveal()
+        gestures.pull.searchReveal = reveal
+        gestures.pull.searchRevealSpan = 400f
+        gestures.classify(Offset(400f, 800f))
+
+        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(-100f))
+        assertTrue(reveal.dragging)
+        assertEquals(0.25f, reveal.progress, 0.001f)
+        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(-800f))
+        assertEquals(1f, reveal.progress, 0f)
+
+        gestures.pull.release()
+        assertFalse(reveal.dragging)
+        assertEquals(0f, reveal.progress, 0f)
+    }
+
+    @Test
+    fun anUpwardPullBoundToAnotherActionLeavesSearchAlone() {
+        val reveal = SearchReveal()
+        gestures.pull.searchReveal = reveal
+        gestures.pull.searchRevealSpan = 400f
+        gestures.swipeUpAction = GestureAction.Nothing
+        gestures.classify(Offset(400f, 800f))
+
+        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(-100f))
+
+        assertFalse(reveal.dragging)
+    }
+
+    @Test
+    fun aDownwardPullNeverDragsSearch() {
+        val reveal = SearchReveal()
+        gestures.pull.searchReveal = reveal
+        gestures.pull.searchRevealSpan = 400f
+        gestures.classify(Offset(400f, 800f))
+
+        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(120f))
+
+        assertFalse(reveal.dragging)
     }
 
     @Test

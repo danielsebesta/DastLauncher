@@ -199,7 +199,9 @@ internal class HomeGestures(
 
     private fun handleEmptySpaceSwipe(effect: ArbiterEffect): Boolean {
         when (effect) {
-            is ArbiterEffect.EmptySpaceSwipePulled -> if (!touchStartedInSystemRegion) pull.follow(effect.distance)
+            is ArbiterEffect.EmptySpaceSwipePulled -> if (!touchStartedInSystemRegion) {
+                pull.follow(effect.distance, revealSearch = swipeUpAction == GestureAction.OpenSearch)
+            }
 
             ArbiterEffect.EmptySpaceSwipeUpArmed -> if (!touchStartedInSystemRegion &&
                 swipeUpAction != GestureAction.Nothing

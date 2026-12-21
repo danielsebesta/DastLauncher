@@ -55,6 +55,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.input.onWheelScroll
+import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
@@ -73,6 +74,7 @@ internal fun HomeSurface(
     modifier: Modifier = Modifier,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
+    searchReveal: SearchReveal? = null,
     contentDirection: LayoutDirection = LayoutDirection.Ltr,
 ) {
     val viewConfiguration = LocalViewConfiguration.current
@@ -114,9 +116,11 @@ internal fun HomeSurface(
     val environment = rowEnvironment(scene, onEvent)
     HomeSurfaceKeys(scene, onEvent)
     val arrival = rememberHomeArrival(scene.column.reducedMotion)
-    val pull = rememberExpressiveOverscrollEffect()
+    val pull = rememberExpressiveOverscrollEffect(HomeTokens.PullLimit)
     gestures.pull.effect = pull
     gestures.pull.scope = rememberCoroutineScope()
+    gestures.pull.searchReveal = searchReveal.takeUnless { scene.column.reducedMotion }
+    gestures.pull.searchRevealSpan = with(LocalDensity.current) { HomeTokens.SearchRevealSpan.toPx() }
 
     Box(
         modifier

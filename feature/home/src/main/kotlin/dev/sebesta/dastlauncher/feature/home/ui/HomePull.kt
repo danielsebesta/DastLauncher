@@ -7,15 +7,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.unit.Velocity
+import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 internal class HomePull {
     var effect: OverscrollEffect? = null
     var scope: CoroutineScope? = null
+    var searchReveal: SearchReveal? = null
+    var searchRevealSpan: Float = 0f
     private var followed = 0f
 
-    fun follow(distance: Float) {
+    fun follow(distance: Float, revealSearch: Boolean = false) {
+        val reveal = searchReveal?.takeIf { revealSearch && searchRevealSpan > 0f }
+        if (reveal != null && distance < 0f) {
+            reveal.drag(-distance / searchRevealSpan)
+            return
+        }
         val pull = effect ?: return
         val delta = distance - followed
         followed = distance
@@ -23,6 +31,7 @@ internal class HomePull {
     }
 
     fun release() {
+        searchReveal?.end()
         followed = 0f
         val pull = effect ?: return
         if (!pull.isInProgress) return

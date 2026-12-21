@@ -23,6 +23,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameReadyWhen
 import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
+import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import dev.sebesta.dastlauncher.data.homerole.rememberHomeRoleRequest
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryEvent
@@ -43,6 +44,7 @@ fun HomeRoute(
     onAddWidget: (() -> Unit)? = null,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
+    searchReveal: SearchReveal? = null,
     popupWidgets: PopupWidgets? = null,
     summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
 ) {
@@ -80,6 +82,7 @@ fun HomeRoute(
         header = header,
         widget = widget,
         setupCards = setupCards,
+        searchReveal = searchReveal,
         popupWidgets = popupWidgets,
         loadIconPackPreview = viewModel::loadIconPackPreview,
         loadShortcutIcon = viewModel::loadShortcutIcon,

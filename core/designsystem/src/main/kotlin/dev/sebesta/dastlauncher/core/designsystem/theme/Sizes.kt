@@ -6,6 +6,11 @@ object Sizes {
     val MinTouchTarget = 48.dp
 
     val OverscrollPullLimit = 48.dp
+
+    val SearchRevealHomeLift = 88.dp
+
+    val SearchRevealRise = 64.dp
+
     val AppIcon = 40.dp
     val AppIconSmall = 32.dp
 

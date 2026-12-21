@@ -23,7 +23,6 @@ class MediaCardBuilderTest {
         state: MediaPlaybackState,
         title: String = "$packageName title",
         locallyHidden: Boolean = false,
-        hiddenTrack: MediaTrackIdentity? = null,
         pausedAt: Instant? = null,
     ): SessionState =
         SessionState(
@@ -38,11 +37,9 @@ class MediaCardBuilderTest {
             artist = "Artist",
             durationMs = 180_000,
             positionMs = 0,
-            seekable = true,
             artwork = null,
             pausedAt = pausedAt,
             locallyHidden = locallyHidden,
-            hiddenTrack = hiddenTrack,
         ).also { sessions[packageName] = it }
 
     private fun builder() = MediaCardBuilder(
@@ -69,105 +66,22 @@ class MediaCardBuilderTest {
     }
 
     @Test
-    fun `the switcher counts and indexes the qualifying sessions only`() {
-        session("a.app", MediaPlaybackState.Playing)
-        session("b.app", MediaPlaybackState.Paused, pausedAt = now)
-        session("c.app", MediaPlaybackState.Stopped)
-
-        val content = builder().build(MediaProfileAvailability())
-
-        assertEquals("a.app", content?.packageName)
-        assertEquals(0, content?.switcherIndex)
-        assertEquals(2, content?.switcherCount)
-    }
-
-    @Test
-    fun `stepping cycles through every qualifying session and wraps`() {
-        listOf("a.app", "b.app", "c.app").forEach { session(it, MediaPlaybackState.Playing) }
-        val builder = builder()
-        builder.build(MediaProfileAvailability())
-
-        val shown = mutableListOf(builder.visibleKey)
-        repeat(3) {
-            builder.step()
-            builder.build(MediaProfileAvailability())
-            shown += builder.visibleKey
-        }
-
-        assertEquals(listOf("a.app", "b.app", "c.app", "a.app"), shown)
-    }
-
-    @Test
-    fun `stepping does nothing with a single qualifying session`() {
-        session("only.app", MediaPlaybackState.Playing)
-        val builder = builder()
-        builder.build(MediaProfileAvailability())
-
-        builder.step()
-        val content = builder.build(MediaProfileAvailability())
-
-        assertEquals("only.app", content?.packageName)
-        assertEquals(1, content?.switcherCount)
-        assertNull(content?.switcherIndex)
-    }
-
-    @Test
-    fun `a stepped to session keeps the card over the playing session it passed`() {
-        session("playing.app", MediaPlaybackState.Playing)
+    fun `a hidden session hands the card to the next qualifying session`() {
+        session("hidden.app", MediaPlaybackState.Playing, locallyHidden = true)
         session("paused.app", MediaPlaybackState.Paused, pausedAt = now)
-        val builder = builder()
-        assertEquals("playing.app", builder.build(MediaProfileAvailability())?.packageName)
 
-        builder.step()
-        val stepped = builder.build(MediaProfileAvailability())
-
-        assertEquals("paused.app", stepped?.packageName)
-        assertFalse(stepped!!.transport.isPlaying)
-        assertTrue(stepped.transport.playPauseEnabled)
-        assertEquals(1, stepped.switcherIndex)
+        assertEquals("paused.app", builder().build(MediaProfileAvailability())?.packageName)
     }
 
     @Test
-    fun `the automatic choice retakes the card when the stepped to session stops qualifying`() {
+    fun `reset forgets the visible session`() {
         session("playing.app", MediaPlaybackState.Playing)
-        session("paused.app", MediaPlaybackState.Paused, pausedAt = now)
         val builder = builder()
         builder.build(MediaProfileAvailability())
-        builder.step()
-        assertEquals("paused.app", builder.build(MediaProfileAvailability())?.packageName)
-
-        session("paused.app", MediaPlaybackState.Paused, pausedAt = now.minus(MediaCardSelector.pausedVisibleDuration))
-
-        assertEquals("playing.app", builder.build(MediaProfileAvailability())?.packageName)
-    }
-
-    @Test
-    fun `the automatic choice retakes the card when the stepped to session is hidden`() {
-        session("playing.app", MediaPlaybackState.Playing)
-        session("paused.app", MediaPlaybackState.Paused, pausedAt = now)
-        val builder = builder()
-        builder.build(MediaProfileAvailability())
-        builder.step()
-        assertEquals("paused.app", builder.build(MediaProfileAvailability())?.packageName)
-
-        session("paused.app", MediaPlaybackState.Paused, pausedAt = now, locallyHidden = true, hiddenTrack = track)
-
-        assertEquals("playing.app", builder.build(MediaProfileAvailability())?.packageName)
-    }
-
-    @Test
-    fun `reset forgets the pin`() {
-        session("playing.app", MediaPlaybackState.Playing)
-        session("paused.app", MediaPlaybackState.Paused, pausedAt = now)
-        val builder = builder()
-        builder.build(MediaProfileAvailability())
-        builder.step()
-        assertEquals("paused.app", builder.build(MediaProfileAvailability())?.packageName)
 
         builder.reset()
 
         assertNull(builder.visibleKey)
-        assertEquals("playing.app", builder.build(MediaProfileAvailability())?.packageName)
     }
 
     private class FakeSessionController(
@@ -190,8 +104,6 @@ class MediaCardBuilderTest {
                 override fun skipToPrevious() = Unit
 
                 override fun stop() = Unit
-
-                override fun seekTo(positionMs: Long) = Unit
             }
 
         override fun sessionActivity(): PendingIntent? = null

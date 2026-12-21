@@ -27,7 +27,6 @@ class MediaCardSelectorTest {
         state: MediaPlaybackState,
         profileKind: ProfileKind = ProfileKind.Personal,
         locallyHidden: Boolean = false,
-        hiddenTrack: MediaTrackIdentity? = null,
         pausedAt: Instant? = null,
         transport: MediaTransportActions = fullTransport,
     ) = MediaSessionSnapshot(
@@ -40,7 +39,6 @@ class MediaCardSelectorTest {
         track = track,
         durationMs = 180_000,
         locallyHidden = locallyHidden,
-        hiddenTrack = hiddenTrack,
         pausedAt = pausedAt,
     )
 
@@ -97,7 +95,6 @@ class MediaCardSelectorTest {
                 listOrder = 0,
                 state = MediaPlaybackState.Playing,
                 locallyHidden = true,
-                hiddenTrack = track,
             )
         val other =
             session(
@@ -108,20 +105,6 @@ class MediaCardSelectorTest {
             )
         val result = select(hidden, other)
         assertEquals("other.app", result.visibleSession?.packageName)
-        assertEquals(1, result.switcherIndex)
-    }
-
-    @Test
-    fun `a hidden session returns when playback continues on a new track`() {
-        val hidden =
-            session(
-                "hidden.app",
-                listOrder = 0,
-                state = MediaPlaybackState.Playing,
-                locallyHidden = true,
-                hiddenTrack = MediaTrackIdentity(mediaId = "old", title = "Old", artist = "Artist"),
-            )
-        assertEquals("hidden.app", select(hidden).visibleSession?.packageName)
     }
 
     @Test
@@ -260,27 +243,6 @@ class MediaCardSelectorTest {
             )
         val availability = MediaProfileAvailability(workProfileAvailable = false)
         assertEquals("personal.app", select(work, personal, availability = availability).visibleSession?.packageName)
-    }
-
-    @Test
-    fun `switcher index is set when two or more sessions qualify`() {
-        val first = session("first.app", listOrder = 0, state = MediaPlaybackState.Playing)
-        val second =
-            session(
-                "second.app",
-                listOrder = 1,
-                state = MediaPlaybackState.Paused,
-                pausedAt = now,
-            )
-        val result = select(first, second)
-        assertEquals(0, result.switcherIndex)
-        assertEquals("first.app", result.visibleSession?.packageName)
-    }
-
-    @Test
-    fun `switcher index is null with a single qualifying session`() {
-        val only = session("only.app", listOrder = 0, state = MediaPlaybackState.Playing)
-        assertNull(select(only).switcherIndex)
     }
 
     @Test

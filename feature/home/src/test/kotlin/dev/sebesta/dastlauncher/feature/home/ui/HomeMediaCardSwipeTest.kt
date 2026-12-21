@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.test.swipeLeft
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -38,7 +38,7 @@ class HomeMediaCardSwipeTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Test
-    fun aSidewaysSwipeOnTheMediaCardSkipsTheTrack() {
+    fun aSidewaysSwipeOnTheMediaCardHidesIt() {
         val state = HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
             sections = PreviewData.homeSections,
@@ -50,10 +50,10 @@ class HomeMediaCardSwipeTest {
 
         compose.onNodeWithContentDescription(
             context.getString(MediaCardR.string.media_card_pause),
-        ).performTouchInput { swipeRight(startX = centerX, endX = centerX + Sizes.MediaSwipeThreshold.toPx() * 2) }
+        ).performTouchInput { swipeLeft(startX = centerX, endX = centerX - Sizes.HomeRowMinHeight.toPx() * 3) }
         compose.waitForIdle()
 
-        assertTrue(events.toString(), events.contains(HomeEvent.MediaCardAction(MediaCardEvent.Previous)))
+        assertTrue(events.toString(), events.contains(HomeEvent.MediaCardAction(MediaCardEvent.Dismiss)))
     }
 }
 
@@ -67,7 +67,6 @@ internal fun testMediaCard(title: String = "Song") = HomeMediaCard(
         artwork = null,
         positionMs = 0,
         durationMs = 1_000,
-        seekable = false,
         transport = MediaTransportButtons(
             previousEnabled = true,
             playPauseEnabled = true,
@@ -76,8 +75,6 @@ internal fun testMediaCard(title: String = "Song") = HomeMediaCard(
             stopIncluded = false,
             stopEnabled = false,
         ),
-        switcherIndex = null,
-        switcherCount = 1,
     ),
     motion = MediaCardMotion.Stable,
 )

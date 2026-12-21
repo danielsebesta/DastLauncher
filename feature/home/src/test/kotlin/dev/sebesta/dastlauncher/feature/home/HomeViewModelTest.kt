@@ -761,7 +761,7 @@ class HomeViewModelTest {
                 MediaCardEvent.Next to "next",
                 MediaCardEvent.Stop to "stop",
                 MediaCardEvent.OpenSession to "openSession",
-                MediaCardEvent.StepSession to "stepSession",
+                MediaCardEvent.Dismiss to "dismissCard",
             ).forEach { (event, command) ->
                 viewModel.onEvent(HomeEvent.MediaCardAction(event))
                 assertEquals(command, media.commands.last())
@@ -778,7 +778,6 @@ class HomeViewModelTest {
         artwork = null,
         positionMs = 0,
         durationMs = 1_000,
-        seekable = false,
         transport = MediaTransportButtons(
             previousEnabled = true,
             playPauseEnabled = true,
@@ -787,8 +786,6 @@ class HomeViewModelTest {
             stopIncluded = false,
             stopEnabled = false,
         ),
-        switcherIndex = null,
-        switcherCount = 1,
     )
 
     private suspend fun ReceiveTurbine<HomeUiState>.awaitReady(): HomeUiState.Ready =

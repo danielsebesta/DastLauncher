@@ -95,7 +95,6 @@
   <string name="home_recently_installed_title">Installate di recente</string>
   <string name="home_recently_installed_dismiss">Ignora</string>
   <string name="home_recently_installed_add_favourite">Aggiungi ai preferiti</string>
-  <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Ignora suggerimento</string>
   <string name="home_suggestions_heading">App suggerite</string>
   <string name="home_rail_teach_hint">Scorri lungo il bordo per andare a una lettera</string>

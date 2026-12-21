@@ -11,8 +11,5 @@ data class MediaCardContent(
     val artwork: Bitmap?,
     val positionMs: Long,
     val durationMs: Long,
-    val seekable: Boolean,
     val transport: MediaTransportButtons,
-    val switcherIndex: Int?,
-    val switcherCount: Int,
 )

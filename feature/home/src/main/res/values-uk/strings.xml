@@ -102,7 +102,6 @@
   <string name="home_recently_installed_title">Нещодавно встановлені</string>
   <string name="home_recently_installed_dismiss">Відхилити</string>
   <string name="home_recently_installed_add_favourite">Додати до обраного</string>
-  <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Відхилити рекомендацію</string>
   <string name="home_suggestions_heading">Рекомендовані додатки</string>
   <string name="home_rail_teach_hint">Проводьте пальцем уздовж краю, щоб переходити між літерами</string>

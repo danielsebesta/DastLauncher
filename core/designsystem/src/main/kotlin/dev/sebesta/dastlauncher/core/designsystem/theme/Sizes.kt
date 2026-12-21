@@ -22,16 +22,11 @@ object Sizes {
 
     val RowPlateInset = 12.dp
 
-    val MediaCoverSize = 56.dp
+    val MediaCoverSize = 48.dp
 
-    val MediaProgressHeight = 10.dp
+    val MediaProgressHairline = 2.dp
 
-    val MediaThumbWidth = 4.dp
-    val MediaThumbHeight = 20.dp
-
-    val MediaPlayButtonWidth = 72.dp
-
-    val MediaSwipeThreshold = 72.dp
+    val MediaCoverGlowBlur = 12.dp
     val ProfileBadge = 16.dp
     val UnreadMarker = 8.dp
     val LetterBubble = 80.dp

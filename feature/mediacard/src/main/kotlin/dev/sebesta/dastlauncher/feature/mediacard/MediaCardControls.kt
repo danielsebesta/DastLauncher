@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -11,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 
 @Composable
@@ -24,14 +22,6 @@ internal fun TransportRow(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (transport.showPrevious) {
-            TransportIconButton(
-                icon = R.drawable.mediacard_ic_skip_previous,
-                label = stringResource(R.string.media_card_previous),
-                enabled = transport.previousEnabled,
-                onClick = { onEvent(MediaCardEvent.Previous) },
-            )
-        }
         PlayPauseButton(transport = transport, onEvent = onEvent)
         if (transport.showNext) {
             TransportIconButton(
@@ -60,7 +50,7 @@ private fun PlayPauseButton(
     FilledIconButton(
         onClick = { onEvent(MediaCardEvent.PlayPause) },
         enabled = transport.playPauseEnabled,
-        modifier = Modifier.size(width = Sizes.MediaPlayButtonWidth, height = Sizes.MinTouchTarget),
+        modifier = Modifier.size(Sizes.MinTouchTarget),
     ) {
         Icon(
             painter = painterResource(

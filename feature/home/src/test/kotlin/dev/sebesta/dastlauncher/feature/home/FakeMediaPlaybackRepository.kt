@@ -27,10 +27,6 @@ internal class FakeMediaPlaybackRepository : MediaPlaybackRepository {
         commands += "next"
     }
 
-    override fun seekTo(positionMs: Long) {
-        commands += "seek $positionMs"
-    }
-
     override fun stop() {
         commands += "stop"
     }
@@ -49,9 +45,5 @@ internal class FakeMediaPlaybackRepository : MediaPlaybackRepository {
 
     override fun openSession() {
         commands += "openSession"
-    }
-
-    override fun stepSession() {
-        commands += "stepSession"
     }
 }

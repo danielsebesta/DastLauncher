@@ -10,61 +10,34 @@ internal class MediaCardBuilder(
     private val clock: () -> Instant,
     private val pausedDuration: () -> Duration? = { MediaCardSelector.pausedVisibleDuration },
 ) {
-    private var lastSelection = emptySelection()
-    private var pinnedKey: String? = null
-
     var visibleKey: String? = null
         private set
 
-    fun step() {
-        val keys =
-            lastSelection
-                .qualifyingKeys
-                .filter { key -> sessionOf(key)?.let { !it.isHidden() } == true }
-        if (keys.size < 2) return
-        val next = keys[(keys.indexOf(visibleKey) + 1) % keys.size]
-        pinnedKey = next.takeIf { it != visibleKey }
-    }
-
     fun build(availability: MediaProfileAvailability): MediaCardContent? {
-        val now = clock()
-        val all = snapshots()
         val selection =
             MediaCardSelector.select(
-                sessions = all,
-                now = now,
+                sessions = snapshots(),
+                now = clock(),
                 keepPausedPlayerBriefly = true,
                 profileAvailability = availability,
                 pausedDuration = pausedDuration(),
             )
-        lastSelection = selection
-        return cardContent(selection, all, now, availability)
+        return cardContent(selection)
     }
 
     fun reset() {
-        pinnedKey = null
         visibleKey = null
-        lastSelection = emptySelection()
     }
 
-    private fun cardContent(
-        selection: MediaCardSelection,
-        snapshots: List<MediaSessionSnapshot>,
-        now: Instant,
-        availability: MediaProfileAvailability,
-    ): MediaCardContent? {
-        val pinnedSelection = pinnedSelection(snapshots, selection.qualifyingKeys, now, availability)
-        val effective = pinnedSelection?.takeIf { it.visibleSession != null } ?: selection
-        val visible = effective.visibleSession
-        val transport = effective.transport
+    private fun cardContent(selection: MediaCardSelection): MediaCardContent? {
+        val visible = selection.visibleSession
+        val transport = selection.transport
         val state = visible?.let { sessionOf(it.key) }
         if (visible == null || transport == null || state == null) {
             visibleKey = null
             return null
         }
         visibleKey = visible.key
-        val qualifying = selection.qualifyingKeys
-        val index = qualifying.indexOf(visible.key).takeIf { it >= 0 && qualifying.size >= 2 }
         val label = appLabelOf(visible.packageName)
         return MediaCardContent(
             packageName = visible.packageName,
@@ -75,48 +48,7 @@ internal class MediaCardBuilder(
             artwork = state.artwork,
             positionMs = state.positionMs,
             durationMs = state.durationMs,
-            seekable = state.seekable,
             transport = transport,
-            switcherIndex = index,
-            switcherCount = qualifying.size,
         )
     }
-
-    private fun pinnedSelection(
-        snapshots: List<MediaSessionSnapshot>,
-        qualifying: List<String>,
-        now: Instant,
-        availability: MediaProfileAvailability,
-    ): MediaCardSelection? {
-        val key = pinnedKey ?: return null
-        val snapshot = snapshots.firstOrNull { it.key == key }
-        val state = sessionOf(key)
-        if (snapshot == null || state == null) {
-            pinnedKey = null
-            return null
-        }
-        if (key !in qualifying || state.isHidden()) {
-            pinnedKey = null
-            return null
-        }
-        return MediaCardSelector.select(
-            sessions = listOf(snapshot),
-            now = now,
-            keepPausedPlayerBriefly = true,
-            profileAvailability = availability,
-            pausedDuration = pausedDuration(),
-        )
-    }
-
-    private fun SessionState.isHidden(): Boolean {
-        if (!locallyHidden) return false
-        val playing =
-            playbackState == MediaPlaybackState.Playing ||
-                playbackState == MediaPlaybackState.Buffering
-        val resumedOnNewTrack = hiddenTrack != null && playing && track != hiddenTrack
-        return !resumedOnNewTrack
-    }
-
-    private fun emptySelection() =
-        MediaCardSelector.select(emptyList(), clock(), keepPausedPlayerBriefly = true)
 }

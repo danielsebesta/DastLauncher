@@ -165,28 +165,6 @@ class AndroidMediaPlaybackRepositoryTest {
     }
 
     @Test
-    fun steppingMovesTheCardBetweenQualifyingSessions() = runTest {
-        val first = playing("a.app", "First", key = "a")
-        val second = playing("b.app", "Second", key = "b")
-        gateway.controllers = listOf(first, second)
-        val repository = repository(backgroundScope)
-        repository.refresh()
-
-        assertEquals("First", repository.card.value?.title)
-        assertEquals(2, repository.card.value?.switcherCount)
-
-        repository.stepSession()
-        assertEquals("Second", repository.card.value?.title)
-        assertEquals("b.app", repository.card.value?.packageName)
-
-        val before = second.transport.calls.size
-        repository.previous()
-        repository.next()
-        repository.stop()
-        assertTrue(second.transport.calls.size > before)
-    }
-
-    @Test
     fun aSessionThatLeavesTheActiveSetHidesTheCard() = runTest {
         val controller = playing("music.app", "Song")
         gateway.controllers = listOf(controller)
@@ -217,7 +195,7 @@ class AndroidMediaPlaybackRepositoryTest {
     }
 
     @Test
-    fun dismissingPausesStopsAndHidesTheCard() = runTest {
+    fun dismissingPausesAndHidesTheCardUntilPlaybackResumes() = runTest {
         val controller = playing("music.app", "Song")
         gateway.controllers = listOf(controller)
         val repository = repository(backgroundScope)
@@ -225,7 +203,28 @@ class AndroidMediaPlaybackRepositoryTest {
 
         repository.dismissCard()
 
-        assertEquals(listOf("pause", "stop"), controller.transport.calls)
+        assertEquals(listOf("pause"), controller.transport.calls)
+        assertNull(repository.card.value)
+
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PAUSED))
+        assertNull(repository.card.value)
+
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
+        assertEquals("Song", repository.card.value?.title)
+    }
+
+    @Test
+    fun dismissingAPlayerThatCannotPauseStopsIt() = runTest {
+        val controller = playing("radio.app", "Stream").apply {
+            playback = playbackState(PlaybackState.STATE_PLAYING, PlaybackState.ACTION_STOP)
+        }
+        gateway.controllers = listOf(controller)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+
+        repository.dismissCard()
+
+        assertEquals(listOf("stop"), controller.transport.calls)
         assertNull(repository.card.value)
     }
 
@@ -244,7 +243,7 @@ class AndroidMediaPlaybackRepositoryTest {
         assertTrue(controller.callbacks.isEmpty())
     }
 
-    private fun playbackState(state: Int) =
+    private fun playbackState(state: Int, actions: Long = ALL_ACTIONS) =
         PlaybackState.Builder()
             .setState(
                 state,
@@ -252,14 +251,7 @@ class AndroidMediaPlaybackRepositoryTest {
                 1f,
                 System.nanoTime() / 1_000_000,
             )
-            .setActions(
-                PlaybackState.ACTION_PLAY_PAUSE or
-                    PlaybackState.ACTION_PLAY or
-                    PlaybackState.ACTION_PAUSE or
-                    PlaybackState.ACTION_SKIP_TO_NEXT or
-                    PlaybackState.ACTION_SKIP_TO_PREVIOUS or
-                    PlaybackState.ACTION_STOP,
-            )
+            .setActions(actions)
             .build()
 
     private fun mediaMetadata(title: String) =
@@ -351,10 +343,6 @@ class AndroidMediaPlaybackRepositoryTest {
         override fun stop() {
             calls += "stop"
         }
-
-        override fun seekTo(positionMs: Long) {
-            calls += "seek $positionMs"
-        }
     }
 
     private class FakeAppIndexRepository : AppIndexRepository {
@@ -369,5 +357,15 @@ class AndroidMediaPlaybackRepositoryTest {
         override fun markLaunched(id: AppEntryId) = Unit
 
         override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean) = ProfilePauseResult.Failed
+    }
+
+    private companion object {
+        const val ALL_ACTIONS =
+            PlaybackState.ACTION_PLAY_PAUSE or
+                PlaybackState.ACTION_PLAY or
+                PlaybackState.ACTION_PAUSE or
+                PlaybackState.ACTION_SKIP_TO_NEXT or
+                PlaybackState.ACTION_SKIP_TO_PREVIOUS or
+                PlaybackState.ACTION_STOP
     }
 }

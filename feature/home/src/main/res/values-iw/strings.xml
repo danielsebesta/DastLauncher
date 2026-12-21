@@ -95,7 +95,6 @@
   <string name="home_recently_installed_title">הותקנו לאחרונה</string>
   <string name="home_recently_installed_dismiss">הסתרה</string>
   <string name="home_recently_installed_add_favourite">הוספה למועדפים</string>
-  <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">התעלמות מההצעה</string>
   <string name="home_suggestions_heading">אפליקציות מוצעות</string>
   <string name="home_rail_teach_hint">החלקה לאורך הקצה לקפיצה לאות</string>

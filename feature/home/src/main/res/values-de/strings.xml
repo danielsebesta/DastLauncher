@@ -98,7 +98,6 @@
   <string name="home_recently_installed_title">Kürzlich installiert</string>
   <string name="home_recently_installed_dismiss">Schließen</string>
   <string name="home_recently_installed_add_favourite">Zu Favoriten hinzufügen</string>
-  <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Vorschlag schließen</string>
   <string name="home_suggestions_heading">Vorgeschlagene Apps</string>
   <string name="home_rail_teach_hint">Am Rand entlangwischen, um zwischen Buchstaben zu wechseln</string>

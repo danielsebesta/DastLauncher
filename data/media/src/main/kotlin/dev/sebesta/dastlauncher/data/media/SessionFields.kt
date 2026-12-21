@@ -47,9 +47,6 @@ internal object SessionFields {
         return (base + elapsed.coerceAtLeast(0L)).coerceAtLeast(0L)
     }
 
-    fun seekable(playback: PlaybackState?): Boolean =
-        playback != null && playback.actions has PlaybackState.ACTION_SEEK_TO
-
     fun titleOf(metadata: MediaMetadata?): String? =
         metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)
             ?: metadata?.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE)

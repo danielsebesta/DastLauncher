@@ -14,42 +14,16 @@ internal object MediaCardSelector {
         profileAvailability: MediaProfileAvailability = MediaProfileAvailability(),
         pausedDuration: Duration? = pausedVisibleDuration,
     ): MediaCardSelection {
-        val qualifying =
+        val active =
             sessions
                 .filter { it.isProfileAvailable(profileAvailability) }
                 .filter { it.isQualifying(now, keepPausedPlayerBriefly, pausedDuration) }
-                .sortedBy { it.listOrder }
-
-        val active = qualifying.sortedWith(sessionPriority).firstOrNull { session -> !session.hidesCard() }
-        val switcherIndex =
-            if (active != null && qualifying.size >= 2) {
-                qualifying.indexOf(active).takeIf { index -> index >= 0 }
-            } else {
-                null
-            }
-        return if (active == null) {
-            MediaCardSelection(
-                visibleSession = null,
-                transport = null,
-                switcherIndex = null,
-                qualifyingKeys = qualifying.map { it.key },
-            )
-        } else {
-            MediaCardSelection(
-                visibleSession = active,
-                transport = transportButtons(active),
-                switcherIndex = switcherIndex,
-                qualifyingKeys = qualifying.map { it.key },
-            )
-        }
-    }
-
-    private fun MediaSessionSnapshot.hidesCard(): Boolean {
-        val remembered = hiddenTrack
-        val playing =
-            playbackState == MediaPlaybackState.Playing || playbackState == MediaPlaybackState.Buffering
-        val resumedOnNewTrack = locallyHidden && remembered != null && playing && track != remembered
-        return locallyHidden && !resumedOnNewTrack
+                .filterNot { it.locallyHidden }
+                .minWithOrNull(sessionPriority)
+        return MediaCardSelection(
+            visibleSession = active,
+            transport = active?.let(::transportButtons),
+        )
     }
 
     private val sessionPriority =

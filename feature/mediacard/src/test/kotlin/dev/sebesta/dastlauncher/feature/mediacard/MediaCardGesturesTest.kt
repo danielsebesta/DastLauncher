@@ -1,34 +1,32 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MediaCardGesturesTest {
     @Test
-    fun `swipe left past the threshold skips to the next track`() {
-        assertEquals(MediaSwipeAction.Next, mediaSwipeAction(offsetPx = -120f, thresholdPx = 72f))
+    fun `a swipe past a third of the card dismisses it in either direction`() {
+        assertTrue(mediaSwipeDismisses(offsetPx = 36f, widthPx = 100f))
+        assertTrue(mediaSwipeDismisses(offsetPx = -36f, widthPx = 100f))
     }
 
     @Test
-    fun `swipe right past the threshold goes to the previous track`() {
-        assertEquals(MediaSwipeAction.Previous, mediaSwipeAction(offsetPx = 120f, thresholdPx = 72f))
+    fun `a shorter swipe springs back`() {
+        assertFalse(mediaSwipeDismisses(offsetPx = 34f, widthPx = 100f))
+        assertFalse(mediaSwipeDismisses(offsetPx = 0f, widthPx = 100f))
     }
 
     @Test
-    fun `swipe below the threshold does nothing`() {
-        assertEquals(MediaSwipeAction.None, mediaSwipeAction(offsetPx = -40f, thresholdPx = 72f))
-        assertEquals(MediaSwipeAction.None, mediaSwipeAction(offsetPx = 40f, thresholdPx = 72f))
+    fun `an unmeasured card never dismisses`() {
+        assertFalse(mediaSwipeDismisses(offsetPx = 500f, widthPx = 0f))
     }
 
     @Test
-    fun `cancelled swipe reported as zero does nothing`() {
-        assertEquals(MediaSwipeAction.None, mediaSwipeAction(offsetPx = 0f, thresholdPx = 72f))
-    }
-
-    @Test
-    fun `swipe progress is capped at the threshold`() {
-        assertTrue(mediaSwipeProgress(offsetPx = -200f, thresholdPx = 72f) == -1f)
-        assertTrue(mediaSwipeProgress(offsetPx = 36f, thresholdPx = 72f) == 0.5f)
+    fun `the card fades as it travels and is gone at its own width`() {
+        assertEquals(1f, mediaSwipeAlpha(offsetPx = 0f, widthPx = 100f), 0f)
+        assertEquals(0.5f, mediaSwipeAlpha(offsetPx = -50f, widthPx = 100f), 0.0001f)
+        assertEquals(0f, mediaSwipeAlpha(offsetPx = 150f, widthPx = 100f), 0f)
     }
 }

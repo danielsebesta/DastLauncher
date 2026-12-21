@@ -222,6 +222,9 @@ internal class IconPipeline @Inject constructor(
                     return RenderedIcon(glyph, AppIconKind.Monochrome)
                 }
             }
+            IconRenderer.renderForegroundLayer(drawable, sizePx)
+                ?.let { layer -> IconTweakRenderer.glyphFromPlatedForeground(layer, options) }
+                ?.let { glyph -> return RenderedIcon(glyph, AppIconKind.Monochrome) }
         }
         return IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
             ?.let { derivedGlyph(it, conversion, shape) }

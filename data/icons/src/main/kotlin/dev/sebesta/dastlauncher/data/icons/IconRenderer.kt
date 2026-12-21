@@ -58,6 +58,14 @@ internal object IconRenderer {
         return bitmap
     }
 
+    fun renderForegroundLayer(drawable: Drawable, sizePx: Int): Bitmap? {
+        val foreground = (drawable as? AdaptiveIconDrawable)?.foreground ?: return null
+        val bitmap = createBitmap(sizePx, sizePx)
+        foreground.setBounds(0, 0, sizePx, sizePx)
+        foreground.draw(Canvas(bitmap))
+        return bitmap
+    }
+
     fun renderPackGlyph(drawable: Drawable, sizePx: Int, safeZoneFraction: Float): RenderedIcon =
         RenderedIcon(
             GlyphCanvas.normalized(sizePx, safeZoneFraction) { canvas -> drawFitted(canvas, drawable, sizePx) },

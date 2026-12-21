@@ -145,7 +145,6 @@ internal data class SnapshotEntry(
         isSuspended = isSuspended,
         isArchived = isArchived,
         isProfilePaused = isProfilePaused,
-        isNew = false,
         isSystemApp = isSystemApp,
         isUpdatedSystemApp = isUpdatedSystemApp,
         isSelf = isSelf,

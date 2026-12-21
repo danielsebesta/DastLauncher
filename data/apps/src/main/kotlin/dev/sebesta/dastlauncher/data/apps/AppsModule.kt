@@ -49,18 +49,12 @@ internal interface AppsModule {
     fun appPlatform(platform: AndroidAppPlatform): AppPlatform
 
     @Binds
-    fun launchMarkStore(store: InMemoryLaunchMarkStore): LaunchMarkStore
-
-    @Binds
     fun privateSpaceActions(actions: AndroidPrivateSpaceActions): PrivateSpaceActions
 
     @Binds
     fun privateSpaceHidePreference(preference: DefaultPrivateSpaceHidePreference): PrivateSpaceHidePreference
 
     companion object {
-        @Provides
-        fun wallClock(): WallClock = WallClock(System::currentTimeMillis)
-
         @Provides
         @Singleton
         fun appCustomisation(library: LibraryStore): Flow<AppCustomisation> =

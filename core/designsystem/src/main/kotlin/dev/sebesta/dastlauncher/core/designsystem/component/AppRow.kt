@@ -48,6 +48,7 @@ fun AppRow(
     notificationCount: Int = 0,
     profileLabel: String? = null,
     statusTags: List<String> = emptyList(),
+    spokenStates: List<String> = emptyList(),
     dimmed: Boolean = false,
     suspended: Boolean = false,
     backdrop: Backdrop = Backdrop.Wallpaper,
@@ -60,7 +61,7 @@ fun AppRow(
     contentPadding: PaddingValues = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Small),
     active: Boolean = false,
 ) {
-    val states = listOfNotNull(profileLabel) + statusTags
+    val states = listOfNotNull(profileLabel) + spokenStates + statusTags
     val interactionSource = remember { MutableInteractionSource() }
     Row(
         modifier = modifier

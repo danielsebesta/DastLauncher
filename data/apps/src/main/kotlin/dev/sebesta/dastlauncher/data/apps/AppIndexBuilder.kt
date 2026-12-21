@@ -12,8 +12,6 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 
 internal class AppIndexBuilder(
     private val collation: LabelCollation,
-    private val marks: LaunchMarks,
-    private val now: Long,
     private val ownPackageName: String,
     private val supportsPrivateSpace: Boolean = false,
 ) {
@@ -82,9 +80,6 @@ internal class AppIndexBuilder(
             isArchived = activity.isArchived,
             loadingPercent = activity.loadingProgress.takeIf { it < 1f }?.let { (it * PERCENT).toInt() },
             isProfilePaused = profile.isQuietModeEnabled && !isPrivate,
-            isNew = !isPrivate &&
-                !isSelfEntry(activity) &&
-                isNew(activity.firstInstallTime, marks, marks.launchedInstallTimes[id], now),
             isSystemApp = activity.isSystemApp,
             isUpdatedSystemApp = activity.isUpdatedSystemApp,
             isSelf = isSelfEntry(activity),

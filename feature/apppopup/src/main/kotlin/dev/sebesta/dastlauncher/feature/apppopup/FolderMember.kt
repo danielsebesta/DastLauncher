@@ -14,7 +14,6 @@ data class FolderMember(
     val suspended: Boolean = false,
     val archived: Boolean = false,
     val hidden: Boolean = false,
-    val isNew: Boolean = false,
     val preview: String? = null,
 ) {
     enum class Kind { App, Shortcut }

@@ -21,7 +21,6 @@
   <string name="apppopup_tag_suspended">Призупинено системою</string>
   <string name="apppopup_tag_archived">Архівовано</string>
   <string name="apppopup_tag_hidden">Приховано</string>
-  <string name="apppopup_tag_new">Нове</string>
   <string name="apppopup_work_paused">Робочі додатки призупинено</string>
   <string name="apppopup_turn_on">Увімкнути</string>
   <string name="apppopup_app_paused">Цей додаток призупинено</string>

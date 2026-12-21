@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.apps
 
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import org.junit.Assert.assertEquals
@@ -18,11 +17,9 @@ class AppIndexBuilderPrivateSpaceTest {
     private val now = 10_000_000L
     private val collation = LabelCollation(listOf(Locale.forLanguageTag("cs")))
 
-    private fun builder(supportsPrivateSpace: Boolean = true, marks: LaunchMarks = LaunchMarks(firstRunAt = 0)) =
+    private fun builder(supportsPrivateSpace: Boolean = true) =
         AppIndexBuilder(
             collation = collation,
-            marks = marks,
-            now = now,
             ownPackageName = "example.launcher",
             supportsPrivateSpace = supportsPrivateSpace,
         )
@@ -138,7 +135,7 @@ class AppIndexBuilderPrivateSpaceTest {
     }
 
     @Test
-    fun `a private entry is never renamed hidden new or paused and keeps no install time`() {
+    fun `a private entry is never renamed hidden or paused and keeps no install time`() {
         val customisation = AppCustomisation(
             labels = mapOf(EntryKey("example.secret", "example.secret.Main", StoredProfileKind.Private) to "Renamed"),
             hidden = mapOf(
@@ -146,7 +143,7 @@ class AppIndexBuilderPrivateSpaceTest {
             ),
         )
 
-        val index = builder(marks = LaunchMarks(firstRunAt = now - 2000)).build(
+        val index = builder().build(
             profiles = listOf(personal, privateUnlocked),
             activities = activities(),
             isHomeApp = true,
@@ -156,7 +153,6 @@ class AppIndexBuilderPrivateSpaceTest {
         val entry = index.privateSpace?.entries?.single()
         assertEquals("Secret", entry?.label)
         assertEquals(HiddenLevel.Shown, entry?.hiddenLevel)
-        assertEquals(false, entry?.isNew)
         assertEquals(false, entry?.isProfilePaused)
         assertEquals(0L, entry?.firstInstallTimeMillis)
     }
@@ -259,12 +255,8 @@ class AppIndexBuilderPrivateSpaceTest {
     }
 
     @Test
-    fun `the launcher itself is marked self and never new while a fresh install is`() {
-        val marks = LaunchMarks(
-            firstRunAt = now - 2000,
-            launchedInstallTimes = mapOf(AppEntryId("example.beta", "example.beta.Main", 0) to now - 1000),
-        )
-        val index = builder(marks = marks).build(
+    fun `only the launcher itself is marked self`() {
+        val index = builder().build(
             profiles = listOf(personal),
             activities = mapOf(
                 0L to listOf(
@@ -278,9 +270,6 @@ class AppIndexBuilderPrivateSpaceTest {
 
         val self = index.entries.first { it.label == "Launcher" }
         assertTrue(self.isSelf)
-        assertFalse(self.isNew)
-        assertTrue(index.entries.first { it.label == "Alpha" }.isNew)
-        assertFalse(index.entries.first { it.label == "Beta" }.isNew)
         assertFalse(index.entries.first { it.label == "Alpha" }.isSelf)
     }
 

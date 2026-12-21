@@ -61,8 +61,6 @@ class SortingExamplesTest {
             val listed = rows.reversed().mapIndexed { i, row -> activity("app.$i", row.name) }
             val index = AppIndexBuilder(
                 LabelCollation(locales),
-                LaunchMarks(firstRunAt = 0),
-                now = 0,
                 ownPackageName = "dev.sebesta.dastlauncher",
             )
                 .build(listOf(personal), mapOf(personal.serial to listed), isHomeApp = true)

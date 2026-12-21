@@ -55,7 +55,6 @@
   <string name="home_profile_private">Privát</string>
   <string name="home_tag_paused">Szüneteltetve</string>
   <string name="home_tag_archived">Archiválva</string>
-  <string name="home_tag_new">Új</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Munkahelyi alkalmazások</string>
   <string name="home_work_apps_needs_home_app">Állítsa be a DastLaunchert kezdőképernyő-alkalmazásnak a munkahelyi alkalmazások szüneteltetéséhez.</string>

@@ -36,16 +36,6 @@ internal data class IndexState(
             activities = activities - serial,
         )
 
-    fun nextNewTagExpiry(marks: LaunchMarks, now: Long): Long? =
-        profiles.filter { it.kind != ProfileKind.Private }
-            .flatMap { profile ->
-                activitiesOf(profile.serial).filter { activity ->
-                    val id = AppEntryId(activity.packageName, activity.activityName, profile.serial)
-                    isNew(activity.firstInstallTime, marks, marks.launchedInstallTimes[id], now)
-                }
-            }
-            .minOfOrNull { it.firstInstallTime + NEW_TAG_DURATION_MS }
-
     override fun toString(): String =
         "IndexState(profiles=${profiles.map { "${it.kind}(${it.serial},${it.isQuietModeEnabled})" }}, " +
             "activityCounts=${activities.mapValues { it.value.size }})"

@@ -55,7 +55,6 @@
   <string name="home_profile_private">Privat</string>
   <string name="home_tag_paused">Pausiert</string>
   <string name="home_tag_archived">Archiviert</string>
-  <string name="home_tag_new">Neu</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Arbeits-Apps</string>
   <string name="home_work_apps_needs_home_app">Zum Pausieren von Arbeits-Apps muss DastLauncher als Startbildschirm festgelegt sein.</string>

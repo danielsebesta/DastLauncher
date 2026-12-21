@@ -11,7 +11,6 @@ data class AppEntry(
     val isArchived: Boolean = false,
     val loadingPercent: Int? = null,
     val isProfilePaused: Boolean = false,
-    val isNew: Boolean = false,
     val isSystemApp: Boolean = false,
     val isUpdatedSystemApp: Boolean = false,
     val isSelf: Boolean = false,
@@ -24,7 +23,7 @@ data class AppEntry(
         "AppEntry(profileKind=$profileKind, count=1)"
     } else {
         "AppEntry(profileKind=$profileKind, isSuspended=$isSuspended, isArchived=$isArchived, " +
-            "isProfilePaused=$isProfilePaused, isNew=$isNew, isSystemApp=$isSystemApp, " +
+            "isProfilePaused=$isProfilePaused, isSystemApp=$isSystemApp, " +
             "isUpdatedSystemApp=$isUpdatedSystemApp, isSelf=$isSelf)"
     }
 }

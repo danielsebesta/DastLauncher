@@ -21,7 +21,6 @@
   <string name="apppopup_tag_suspended">معلّق</string>
   <string name="apppopup_tag_archived">مؤرشف</string>
   <string name="apppopup_tag_hidden">مخفي</string>
-  <string name="apppopup_tag_new">جديد</string>
   <string name="apppopup_work_paused">تطبيقات العمل متوقفة مؤقتًا</string>
   <string name="apppopup_turn_on">تفعيل</string>
   <string name="apppopup_app_paused">هذا التطبيق متوقف مؤقتًا</string>

@@ -248,6 +248,5 @@ private fun folderMembers() = listOf(
         name = "Calendar",
         kind = FolderMember.Kind.App,
         profile = ProfileKind.Personal,
-        isNew = true,
     ),
 )

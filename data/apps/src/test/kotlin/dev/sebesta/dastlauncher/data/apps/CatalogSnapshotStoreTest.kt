@@ -87,7 +87,6 @@ class CatalogSnapshotStoreTest {
 
         assertEquals(false, restored.entries.first { it.label == "Alpha" }.isProfilePaused)
         assertEquals(true, restored.entries.first { it.label == "Beta" }.isProfilePaused)
-        assertTrue(restored.entries.none { it.isNew })
         assertEquals(listOf(ProfileKind.Personal, ProfileKind.Work), restored.profiles.map { it.kind })
         assertEquals(listOf(false, true), restored.profiles.map { it.isPaused })
     }

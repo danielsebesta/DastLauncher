@@ -32,8 +32,6 @@ import javax.inject.Singleton
 internal class PlatformAppIndexRepository(
     private val platform: AppPlatform,
     homeApp: Flow<Boolean>,
-    private val launchMarks: LaunchMarkStore,
-    private val clock: WallClock,
     private val iconLoader: AppIconLoader,
     private val customisations: Flow<AppCustomisation>,
     private val scope: CoroutineScope,
@@ -46,8 +44,6 @@ internal class PlatformAppIndexRepository(
     constructor(
         platform: AppPlatform,
         homeRole: HomeRoleRepository,
-        launchMarks: LaunchMarkStore,
-        clock: WallClock,
         iconLoader: AppIconLoader,
         customisation: Flow<AppCustomisation>,
         @AppsScope scope: CoroutineScope,
@@ -58,8 +54,6 @@ internal class PlatformAppIndexRepository(
     ) : this(
         platform,
         homeRole.isHomeApp,
-        launchMarks,
-        clock,
         iconLoader,
         customisation,
         scope,
@@ -110,12 +104,8 @@ internal class PlatformAppIndexRepository(
     private var cachedIndex: AppIndex? = null
     private var failedSnapshots = 0
     private var retry: Job? = null
-    private var newTagExpiry: Job? = null
 
     override val index: StateFlow<AppIndex> = state.asStateFlow()
-
-    override val firstRunAtMillis: Long
-        get() = launchMarks.marks.value.firstRunAt
 
     override val packageChanges: Flow<PackageChange> = changes
 
@@ -123,7 +113,6 @@ internal class PlatformAppIndexRepository(
         scope.launch { for (command in commands) handle(command) }
         scope.launch { platform.events().collect(::onPlatformEvent) }
         scope.launch { homeApp.distinctUntilChanged().collect { commands.send(Command.HomeApp(it)) } }
-        scope.launch { launchMarks.marks.collect { commands.send(Command.Publish) } }
         scope.launch { customisations.collect { commands.send(Command.Customisation(it)) } }
         scope.launch {
             hideWhenLocked.collect {
@@ -284,7 +273,6 @@ internal class PlatformAppIndexRepository(
     private suspend fun recordLaunch(id: AppEntryId) {
         val kind = known.profile(id.profileSerial)?.kind ?: return
         if (kind == ProfileKind.Private) return
-        known.activity(id)?.let { launchMarks.recordLaunch(id, it.firstInstallTime) }
         if (id.packageName == platform.ownPackageName) return
         launchHistoryKey(id, kind)?.let { launchHistory.recordLaunch(it) }
     }
@@ -331,8 +319,6 @@ internal class PlatformAppIndexRepository(
         } else {
             AppIndexBuilder(
                 collation,
-                launchMarks.marks.value,
-                clock.now(),
                 platform.ownPackageName,
                 platform.supportsPrivateSpace,
             ).build(known.profiles, known.activities, isHomeApp, customisation, hidePrivateWhenLocked)
@@ -345,7 +331,6 @@ internal class PlatformAppIndexRepository(
         privateUnlockedSerial = unlockedSerial
         iconLoader.setPrivateProfileSerial(index.privateSpace?.serial)
         state.value = index
-        scheduleNewTagExpiry()
         return index
     }
 
@@ -356,18 +341,6 @@ internal class PlatformAppIndexRepository(
         retry = scope.launch {
             delay(wait)
             requestSnapshot()
-        }
-    }
-
-    private fun scheduleNewTagExpiry() {
-        val now = clock.now()
-        val expiry = known.nextNewTagExpiry(launchMarks.marks.value, now)
-        newTagExpiry?.cancel()
-        newTagExpiry = expiry?.let {
-            scope.launch {
-                delay((it - now).coerceAtLeast(0))
-                commands.send(Command.Publish)
-            }
         }
     }
 

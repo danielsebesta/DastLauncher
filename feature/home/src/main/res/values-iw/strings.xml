@@ -52,7 +52,6 @@
   <string name="home_profile_private">פרטי</string>
   <string name="home_tag_paused">מושהה</string>
   <string name="home_tag_archived">בארכיון</string>
-  <string name="home_tag_new">חדש</string>
   <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">אפליקציות עבודה</string>
   <string name="home_work_apps_needs_home_app">יש להגדיר את DastLauncher כאפליקציית הבית כדי להשהות אפליקציות עבודה.</string>

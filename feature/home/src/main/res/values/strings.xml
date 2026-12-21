@@ -55,7 +55,6 @@
   <string name="home_profile_private">Private</string>
   <string name="home_tag_paused">Paused</string>
   <string name="home_tag_archived">Archived</string>
-  <string name="home_tag_new">New</string>
   <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">Work apps</string>
   <string name="home_work_apps_needs_home_app">Set DastLauncher as your home app to pause work apps.</string>

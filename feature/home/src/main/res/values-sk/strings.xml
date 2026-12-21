@@ -59,7 +59,6 @@
   <string name="home_profile_private">Súkromné</string>
   <string name="home_tag_paused">Pauza</string>
   <string name="home_tag_archived">Archivované</string>
-  <string name="home_tag_new">Nové</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Pracovné aplikácie</string>
   <string name="home_work_apps_needs_home_app">Pozastavenie pracovných aplikácií vyžaduje DastLauncher ako domovskú aplikáciu.</string>

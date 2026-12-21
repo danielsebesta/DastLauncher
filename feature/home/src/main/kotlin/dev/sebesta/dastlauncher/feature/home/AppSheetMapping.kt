@@ -42,7 +42,6 @@ internal fun AppEntry.toSheetContent(
     suspended = isSuspended,
     archived = isArchived,
     hidden = hiddenLevel != HiddenLevel.Shown,
-    isNew = isNew,
     isFavourite = isFavourite,
     canUninstall = canBeUninstalled,
     isHome = isHomeApp,

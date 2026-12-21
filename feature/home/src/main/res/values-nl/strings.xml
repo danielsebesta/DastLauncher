@@ -55,7 +55,6 @@
   <string name="home_profile_private">Privé</string>
   <string name="home_tag_paused">Gepauzeerd</string>
   <string name="home_tag_archived">Gearchiveerd</string>
-  <string name="home_tag_new">Nieuw</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Werkapps</string>
   <string name="home_work_apps_needs_home_app">Werkapps pauzeren werkt alleen als DastLauncher de startapp is.</string>

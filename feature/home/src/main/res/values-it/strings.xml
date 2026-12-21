@@ -52,7 +52,6 @@
   <string name="home_profile_private">Privato</string>
   <string name="home_tag_paused">In pausa</string>
   <string name="home_tag_archived">Archiviata</string>
-  <string name="home_tag_new">Nuova</string>
   <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">App di lavoro</string>
   <string name="home_work_apps_needs_home_app">Per mettere in pausa le app di lavoro, DastLauncher deve essere l’app Home.</string>

@@ -78,8 +78,6 @@ import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastLocal
 import dev.sebesta.dastlauncher.feature.home.dastbutton.IdleDastButtonDevice
 import dev.sebesta.dastlauncher.feature.home.dastbutton.resolveDastButton
-import dev.sebesta.dastlauncher.feature.home.data.DASTLAUNCHER_SECTION_RECENT_MAX
-import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -89,7 +87,6 @@ import dev.sebesta.dastlauncher.feature.home.data.LibraryUndoRestore
 import dev.sebesta.dastlauncher.feature.home.data.RAIL_TEACH_MAX_SHOWINGS
 import dev.sebesta.dastlauncher.feature.home.data.RailTeachStore
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
-import dev.sebesta.dastlauncher.feature.home.data.dastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.favouriteRemovedAction
 import dev.sebesta.dastlauncher.feature.home.data.favouriteRows
@@ -114,9 +111,6 @@ import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
 import dev.sebesta.dastlauncher.feature.home.popup.toHomeRowPopup
-import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RECENTLY_INSTALLED_MAX_SHOWN
-import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
-import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchSurface
 import dev.sebesta.dastlauncher.feature.home.returning.ReturnDecision
@@ -172,7 +166,6 @@ class HomeViewModel @Inject internal constructor(
     appShortcuts: AppShortcuts,
     private val rowPopupData: RowPopupData,
     private val shortcutPins: ShortcutPins? = null,
-    private val recentlyInstalledHolder: RecentlyInstalledHolder,
     private val mediaPlayback: MediaPlaybackRepository,
     private val suggestedAppsHolder: SuggestedAppsHolder,
     private val settings: SettingsRepository,
@@ -418,11 +411,6 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch {
             shortcutResolver.changes.collect { packageName ->
                 shortcutIconCache.keys.removeAll { it.key.packageName == packageName }
-            }
-        }
-        viewModelScope.launch {
-            recentlyInstalledHolder.dismissed.collect { dismissed ->
-                local.update { it.copy(dismissedRecentlyInstalled = dismissed) }
             }
         }
         viewModelScope.launch {
@@ -930,11 +918,6 @@ class HomeViewModel @Inject internal constructor(
 
         HomeEvent.NotHomeCardDismissed -> {
             local.update { it.copy(notHomeCardDismissed = true) }
-            true
-        }
-
-        is HomeEvent.RecentlyInstalledDismissed -> {
-            viewModelScope.launch { recentlyInstalledHolder.dismiss(event.app) }
             true
         }
 
@@ -1537,8 +1520,6 @@ class HomeViewModel @Inject internal constructor(
             notifications = if (notice.accessGranted) notice.notifications else emptyMap(),
             notificationAccessGranted = notice.accessGranted,
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
-            recentlyInstalled = stable.recentlyInstalled,
-            dastLauncherSection = stable.dastLauncherSection,
             optionsFor = openOptions(
                 index = index,
                 favourites = stable.favourites,
@@ -1612,11 +1593,10 @@ class HomeViewModel @Inject internal constructor(
         local: LocalState,
         mode: LauncherMode?,
     ): StableContent = synchronized(stableCacheLock) {
-        val firstRunAtMillis = appIndex.firstRunAtMillis
         stableCache?.takeIf {
-            it.matches(index, rows.library, rows.shortcuts, preferences, local, firstRunAtMillis, mode)
+            it.matches(index, rows.library, rows.shortcuts, preferences, local, mode)
         }
-            ?: deriveStableContent(index, rows, preferences, local, firstRunAtMillis, mode)
+            ?: deriveStableContent(index, rows, preferences, local, mode)
                 .also { stableCache = it }
     }
 
@@ -1625,7 +1605,6 @@ class HomeViewModel @Inject internal constructor(
         rows: ContentRows,
         preferences: HomePreferences,
         local: LocalState,
-        firstRunAtMillis: Long,
         mode: LauncherMode?,
     ): StableContent {
         val entries = index.entries
@@ -1639,7 +1618,6 @@ class HomeViewModel @Inject internal constructor(
             spliceModeFavourites(underlyingFavouriteItems, modeApps.map(HomeFavourite::App)) { it is HomeFavourite.App }
         }
         val hiddenExtra = modeHiddenExtra(entries, mode)
-        val recentApps = recentApps(entries, modeApps, local, firstRunAtMillis).withoutModeHidden(hiddenExtra)
         val suggestions = suggestionsOf(entries, favouriteItems, local, preferences).withoutModeHidden(hiddenExtra)
         return StableContent(
             index = index,
@@ -1650,8 +1628,6 @@ class HomeViewModel @Inject internal constructor(
             privateSpaceHideWhenLocked = preferences.privateSpaceHideWhenLocked,
             launchHistory = local.launchHistory,
             dismissedSuggestions = local.dismissedSuggestions,
-            dismissedRecentlyInstalled = local.dismissedRecentlyInstalled,
-            firstRunAtMillis = firstRunAtMillis,
             mode = mode,
             entries = entries,
             favouriteItems = favouriteItems,
@@ -1671,8 +1647,6 @@ class HomeViewModel @Inject internal constructor(
             ),
             suggestedApps = suggestions,
             suggestedIds = suggestions.mapTo(mutableSetOf()) { it.id },
-            recentlyInstalled = recentApps.take(RECENTLY_INSTALLED_MAX_SHOWN),
-            dastLauncherSection = dastLauncherSection(recentApps),
             workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
             privateSpace = index.privateSpace?.takeUnless { space ->
                 space.isLocked && space.hiddenWhenLocked(preferences.privateSpaceHideWhenLocked)
@@ -1689,8 +1663,6 @@ class HomeViewModel @Inject internal constructor(
         val privateSpaceHideWhenLocked: Boolean,
         val launchHistory: List<LaunchHistoryEntry>,
         val dismissedSuggestions: Set<AppKey>,
-        val dismissedRecentlyInstalled: Set<RecentlyInstalledKey>,
-        val firstRunAtMillis: Long,
         val mode: LauncherMode?,
         val entries: List<AppEntry>,
         val favouriteItems: List<HomeFavourite>,
@@ -1700,8 +1672,6 @@ class HomeViewModel @Inject internal constructor(
         val sections: List<HomeSection>,
         val suggestedApps: List<AppEntry>,
         val suggestedIds: Set<AppEntryId>,
-        val recentlyInstalled: List<AppEntry>,
-        val dastLauncherSection: DastLauncherSection,
         val workApps: WorkApps?,
         val privateSpace: PrivateSpace?,
     ) {
@@ -1711,7 +1681,6 @@ class HomeViewModel @Inject internal constructor(
             shortcuts: Map<ShortcutKey, HomeShortcut>,
             preferences: HomePreferences,
             local: LocalState,
-            firstRunAtMillis: Long,
             mode: LauncherMode?,
         ): Boolean = this.index === index &&
             this.library === library &&
@@ -1721,8 +1690,6 @@ class HomeViewModel @Inject internal constructor(
             privateSpaceHideWhenLocked == preferences.privateSpaceHideWhenLocked &&
             launchHistory === local.launchHistory &&
             dismissedSuggestions === local.dismissedSuggestions &&
-            dismissedRecentlyInstalled === local.dismissedRecentlyInstalled &&
-            this.firstRunAtMillis == firstRunAtMillis &&
             this.mode == mode
     }
 
@@ -1756,19 +1723,6 @@ class HomeViewModel @Inject internal constructor(
             )
         }
     }
-
-    private fun recentApps(
-        entries: List<AppEntry>,
-        favourites: List<AppEntry>,
-        local: LocalState,
-        firstRunAtMillis: Long,
-    ) = recentlyInstalledHolder.visibleApps(
-        entries = entries,
-        favouriteIds = favourites.map { it.id }.toSet(),
-        dismissedKeys = local.dismissedRecentlyInstalled,
-        firstRunAtMillis = firstRunAtMillis,
-        maxShown = DASTLAUNCHER_SECTION_RECENT_MAX,
-    )
 
     private fun dastButtonOf(
         entries: List<AppEntry>,
@@ -1984,7 +1938,6 @@ class HomeViewModel @Inject internal constructor(
         val searchRequests: Int = 0,
         val popupFallbacks: Int = 0,
         val lockRequests: Int = 0,
-        val dismissedRecentlyInstalled: Set<RecentlyInstalledKey> = emptySet(),
         val launchHistory: List<LaunchHistoryEntry> = emptyList(),
         val dismissedSuggestions: Set<AppKey> = emptySet(),
         val privateExpanded: Boolean = true,
@@ -2014,7 +1967,6 @@ class HomeViewModel @Inject internal constructor(
             searchRequests = searchRequests,
             popupFallbacks = popupFallbacks,
             lockRequests = lockRequests,
-            dismissedRecentlyInstalled = dismissedRecentlyInstalled,
             launchHistory = launchHistory,
             dismissedSuggestions = dismissedSuggestions,
             railTeachTimesShown = railTeachTimesShown,

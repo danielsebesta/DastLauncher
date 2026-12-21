@@ -13,7 +13,6 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
-import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import kotlin.time.Duration
 
@@ -34,8 +33,6 @@ sealed interface HomeUiState {
         val notifications: Map<NotificationAppKey, AppNotifications> = emptyMap(),
         val notificationAccessGranted: Boolean = true,
         val showNotHomeCard: Boolean = false,
-        val recentlyInstalled: List<AppEntry> = emptyList(),
-        val dastLauncherSection: DastLauncherSection = DastLauncherSection(emptyList()),
         val suggestedApps: List<AppEntry> = emptyList(),
         val optionsFor: AppOptions? = null,
         val shortcutSheet: ShortcutSheetState? = null,

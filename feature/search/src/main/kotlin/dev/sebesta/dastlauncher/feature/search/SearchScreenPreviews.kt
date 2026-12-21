@@ -26,6 +26,12 @@ private fun SearchScreenSuggestionsPreview() {
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable
+private fun SearchScreenRecentlyInstalledPreview() {
+    SearchPreviewTheme { SearchScreen(state = SearchPreviewData.recentlyInstalled, onEvent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
 private fun SearchScreenCalculationPreview() {
     SearchPreviewTheme { SearchScreen(state = SearchPreviewData.calculation, onEvent = {}) }
 }

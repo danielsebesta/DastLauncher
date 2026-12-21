@@ -34,12 +34,9 @@ import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
-import dev.sebesta.dastlauncher.feature.home.data.RecentlyInstalledDismissalSource
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
-import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
-import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardMotion
@@ -77,8 +74,6 @@ class HomeViewModelTest {
     private val homeRole = MutableStateFlow(true)
     private val notificationRows = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
     private val notificationAccess = RecordingNotificationAccess()
-    private val dismissals = FakeRecentlyInstalledDismissals()
-    private val recentlyInstalledHolder = RecentlyInstalledHolder(dismissals) { NOW }
     private val media = FakeMediaPlaybackRepository()
     private val gestureSettings = FakeSettingsRepository()
 
@@ -107,7 +102,6 @@ class HomeViewModelTest {
         usageBreakerRepository = usageBreaker,
         appShortcuts = shortcuts,
         rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
-        recentlyInstalledHolder = recentlyInstalledHolder,
         mediaPlayback = media,
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = gestureSettings,
@@ -793,33 +787,6 @@ class HomeViewModelTest {
 
     private fun HomeUiState.asReady(): HomeUiState.Ready = this as HomeUiState.Ready
 
-    @Test
-    fun aRecentlyInstalledAppShowsOnTheCardAndDismissingItHidesIt() = runTest {
-        val fresh = maps.copy(firstInstallTimeMillis = NOW - 1_000)
-        index.current.value = PreviewData.index.copy(
-            sections = listOf(AppSection("M", listOf(fresh))),
-        )
-        val viewModel = viewModel()
-        viewModel.uiState.test {
-            assertEquals(listOf(fresh), awaitReady().recentlyInstalled)
-
-            viewModel.onEvent(HomeEvent.RecentlyInstalledDismissed(fresh))
-            runCurrent()
-
-            assertTrue(awaitReady().recentlyInstalled.isEmpty())
-        }
-    }
-
-    private class FakeRecentlyInstalledDismissals : RecentlyInstalledDismissalSource {
-        private val stored = MutableStateFlow<Set<RecentlyInstalledKey>>(emptySet())
-
-        override val dismissed: StateFlow<Set<RecentlyInstalledKey>> = stored
-
-        override suspend fun dismiss(key: RecentlyInstalledKey) {
-            stored.value += key
-        }
-    }
-
     private class RecordingNotificationAccess : NotificationAccess {
         val grantedState = MutableStateFlow(true)
         var refreshCount = 0
@@ -838,7 +805,6 @@ class HomeViewModelTest {
 
     private companion object {
         const val RESUME_TIMEOUT_MILLIS = 10_000L
-        const val NOW = 1_700_000_000_000L
     }
 }
 

@@ -31,25 +31,31 @@ private fun List<List<ResultItem>>.withoutRepeatedKeys(): List<List<ResultItem>>
     return map { group -> group.filter { seen.add(it.key) } }
 }
 
-private fun ResultItem.isHeading() = this is ResultItem.SourceHeading || this is ResultItem.SuggestionsHeading
+private fun ResultItem.isHeading() = this is ResultItem.SourceHeading ||
+    this is ResultItem.SuggestionsHeading ||
+    this is ResultItem.RecentlyInstalledHeading
 
 private fun SearchUiState.groups(): List<List<ResultItem>> = when (val body = body) {
-    is SearchBody.Idle ->
-        if (body.suggestions.isEmpty()) {
-            listOf(listOf(ResultItem.Hint))
-        } else {
-            listOf(
-                listOf(ResultItem.SuggestionsHeading) + body.suggestions.map {
-                    ResultItem.Row(it, highlighted = false)
-                },
-            )
-        }
+    is SearchBody.Idle -> body.idleGroups()
 
     SearchBody.NoResults -> listOf(listOf(ResultItem.NoResults(text))) + storeGroup()
 
     is SearchBody.Results ->
         listOfNotNull(ResultItem.LoadingApps.takeIf { body.appsLoading }?.let(::listOf)) +
             body.blocks.map { block -> block.items(bestMatchKey, permissionBlocked) } + storeGroup()
+}
+
+private fun SearchBody.Idle.idleGroups(): List<List<ResultItem>> {
+    if (suggestions.isEmpty() && recentlyInstalled.isEmpty()) return listOf(listOf(ResultItem.Hint))
+    val recent = recentlyInstalled.takeIf { it.isNotEmpty() }?.let { rows ->
+        listOf(ResultItem.RecentlyInstalledHeading) + rows.map {
+            ResultItem.Row(it, highlighted = false, keyPrefix = "$RECENTLY_INSTALLED_KEY_PREFIX:")
+        }
+    }
+    val suggested = suggestions.takeIf { it.isNotEmpty() }?.let { rows ->
+        listOf(ResultItem.SuggestionsHeading) + rows.map { ResultItem.Row(it, highlighted = false) }
+    }
+    return listOfNotNull(recent, suggested)
 }
 
 private fun SearchBlock.items(bestMatchKey: String?, permissionBlocked: Boolean): List<ResultItem> = when (this) {

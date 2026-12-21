@@ -279,13 +279,12 @@ internal fun privateSpaceHeaderIndex(
     favouriteCount: Int,
     sections: List<HomeSection>,
     suggestionCount: Int = 0,
-    dastLauncherItems: Int = 0,
     hasWorkRow: Boolean = false,
 ): Int {
     val suggestionsHeading = if (suggestionCount > 0) 1 else 0
     val firstSection = leadingItems + favouritesItemCount(favouriteCount) + suggestionsHeading + suggestionCount + 1
     val sectionItems = sections.sumOf { 1 + it.rows.size }
-    return firstSection + sectionItems + dastLauncherItems + if (hasWorkRow) 1 else 0
+    return firstSection + sectionItems + if (hasWorkRow) 1 else 0
 }
 
 internal fun favouritesItemCount(favouriteCount: Int): Int = maxOf(favouriteCount, 1)

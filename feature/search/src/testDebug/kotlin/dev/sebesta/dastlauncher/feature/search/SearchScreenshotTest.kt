@@ -83,6 +83,7 @@ internal class SearchScreenshotTest(
     internal enum class ScreenState(val state: SearchUiState) {
         Empty(SearchPreviewData.empty),
         Suggestions(SearchPreviewData.suggestions),
+        RecentlyInstalled(SearchPreviewData.recentlyInstalled),
         Results(SearchPreviewData.results),
         ResultsFieldAtTop(SearchPreviewData.resultsFieldAtTop),
         Calculator(SearchPreviewData.calculation),

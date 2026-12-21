@@ -21,11 +21,8 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.IdleRailTeachStore
 import dev.sebesta.dastlauncher.feature.home.data.RailTeachStore
-import dev.sebesta.dastlauncher.feature.home.data.RecentlyInstalledDismissalSource
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
-import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
-import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import kotlinx.coroutines.CoroutineDispatcher
@@ -72,7 +69,6 @@ internal fun testHomeViewModel(
     usageBreakerRepository = FakeUsageBreakerRepository(),
     appShortcuts = FakeAppShortcuts(),
     rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
-    recentlyInstalledHolder = RecentlyInstalledHolder(NoOpDismissals) { 0L },
     mediaPlayback = FakeMediaPlaybackRepository(),
     suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
     settings = settings,
@@ -84,12 +80,6 @@ internal fun testHomeViewModel(
 )
 
 private const val NANOS_PER_MILLI = 1_000_000L
-
-private object NoOpDismissals : RecentlyInstalledDismissalSource {
-    override val dismissed: StateFlow<Set<RecentlyInstalledKey>> = MutableStateFlow(emptySet())
-
-    override suspend fun dismiss(key: RecentlyInstalledKey) = Unit
-}
 
 private object NoOpNotificationAccess : NotificationAccess {
     override val granted: Flow<Boolean> = flowOf(true)

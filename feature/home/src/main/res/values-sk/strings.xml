@@ -28,7 +28,6 @@
   <string name="home_menu_edit_favourites_summary">Zmeňte poradie šípkami</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Nastavenia</string>
-  <string name="home_dastlauncher_section">DastLauncher</string>
   <string name="home_app_action_open">Otvoriť</string>
   <string name="home_app_action_options">Možnosti aplikácie</string>
   <string name="home_app_action_row_popup">Oznámenia a skratky</string>
@@ -99,9 +98,6 @@
   <string name="home_dast_chooser_title">Čo robí tlačidlo</string>
   <string name="home_dast_chooser_current">Používa sa</string>
   <string name="home_dast_chooser_more">Ďalšie možnosti v Nastaveniach</string>
-  <string name="home_recently_installed_title">Nedávno nainštalované</string>
-  <string name="home_recently_installed_dismiss">Skryť</string>
-  <string name="home_recently_installed_add_favourite">Pridať k obľúbeným</string>
   <string name="home_suggestion_dismiss">Zamietnuť návrh</string>
   <string name="home_suggestions_heading">Navrhované aplikácie</string>
   <string name="home_rail_teach_hint">Potiahnutím po okraji preskakujete medzi písmenami</string>

@@ -28,7 +28,6 @@
   <string name="home_menu_edit_favourites_summary">Змінюйте порядок стрілками</string>
   <string name="home_menu_wallpaper">Шпалери</string>
   <string name="home_settings_row">Налаштування</string>
-  <string name="home_dastlauncher_section">DastLauncher</string>
   <string name="home_app_action_open">Відкрити</string>
   <string name="home_app_action_options">Параметри додатка</string>
   <string name="home_app_action_row_popup">Сповіщення й ярлики</string>
@@ -99,9 +98,6 @@
   <string name="home_dast_chooser_title">Що робить кнопка</string>
   <string name="home_dast_chooser_current">Використовується</string>
   <string name="home_dast_chooser_more">Більше варіантів у налаштуваннях</string>
-  <string name="home_recently_installed_title">Нещодавно встановлені</string>
-  <string name="home_recently_installed_dismiss">Відхилити</string>
-  <string name="home_recently_installed_add_favourite">Додати до обраного</string>
   <string name="home_suggestion_dismiss">Відхилити рекомендацію</string>
   <string name="home_suggestions_heading">Рекомендовані додатки</string>
   <string name="home_rail_teach_hint">Проводьте пальцем уздовж краю, щоб переходити між літерами</string>

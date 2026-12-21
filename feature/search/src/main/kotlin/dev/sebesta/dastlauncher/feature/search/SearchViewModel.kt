@@ -77,6 +77,7 @@ class SearchViewModel @Inject internal constructor(
     private val commandRequests = MutableSharedFlow<SearchCommand>(extraBufferCapacity = 1)
     internal val confirmedCommands: SharedFlow<SearchCommand> = commandRequests
     private val suggestedApps = SuggestedApps(usage)
+    private val recentlyInstalledApps = RecentlyInstalledApps()
 
     private val activeMode = MutableStateFlow<LauncherMode?>(null)
     private var enterPending = false
@@ -219,10 +220,20 @@ class SearchViewModel @Inject internal constructor(
         options: SearchMenuState,
     ): SearchUiState {
         if (local.text.isBlank()) {
-            val suggestions = if (options.suggestions) suggestedApps.from(index, activeMode.value) else emptyList()
+            val recent = if (options.suggestions) {
+                recentlyInstalledApps.from(index, activeMode.value).map { it.toRow() }
+            } else {
+                emptyList()
+            }
+            val recentIds = recent.mapTo(HashSet()) { it.appId }
+            val suggestions = if (options.suggestions) {
+                suggestedApps.from(index, activeMode.value).filterNot { it.appId in recentIds }
+            } else {
+                emptyList()
+            }
             return SearchUiState(
                 text = local.text,
-                body = SearchBody.Idle(suggestions),
+                body = SearchBody.Idle(suggestions, recent),
                 message = local.message,
                 fieldText = local.fieldText,
                 permissionToAsk = local.permissionToAsk,

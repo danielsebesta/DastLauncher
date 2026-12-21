@@ -28,7 +28,6 @@
   <string name="home_menu_edit_favourites_summary">Zmieniaj kolejność strzałkami</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Ustawienia</string>
-  <string name="home_dastlauncher_section">DastLauncher</string>
   <string name="home_app_action_open">Otwórz</string>
   <string name="home_app_action_options">Opcje aplikacji</string>
   <string name="home_app_action_row_popup">Powiadomienia i skróty</string>
@@ -99,9 +98,6 @@
   <string name="home_dast_chooser_title">Co robi przycisk</string>
   <string name="home_dast_chooser_current">W użyciu</string>
   <string name="home_dast_chooser_more">Więcej opcji w Ustawieniach</string>
-  <string name="home_recently_installed_title">Ostatnio zainstalowane</string>
-  <string name="home_recently_installed_dismiss">Odrzuć</string>
-  <string name="home_recently_installed_add_favourite">Dodaj do ulubionych</string>
   <string name="home_suggestion_dismiss">Odrzuć sugestię</string>
   <string name="home_suggestions_heading">Sugerowane aplikacje</string>
   <string name="home_rail_teach_hint">Przesuń palcem po krawędzi, żeby przeskakiwać między literami</string>

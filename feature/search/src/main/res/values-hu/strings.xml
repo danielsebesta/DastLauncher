@@ -7,6 +7,7 @@
   <string name="search_best_match">Legjobb találat. Megnyitáshoz nyomja meg az Entert.</string>
   <string name="search_hint_empty">Alkalmazások keresése, számolás vagy mértékegység-átváltás</string>
   <string name="search_suggestions_heading">Javasolt alkalmazások</string>
+  <string name="search_recently_installed_heading">Nemrég telepített</string>
   <string name="search_loading_apps">Alkalmazások betöltése</string>
   <string name="search_no_results">Nincs találat erre: „%1$s”</string>
   <string name="search_no_results_hint">Nyomja meg az Entert a webes kereséshez a böngészőben.</string>

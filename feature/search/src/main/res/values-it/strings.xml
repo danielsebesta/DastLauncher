@@ -7,6 +7,7 @@
   <string name="search_best_match">Migliore corrispondenza. Premi Invio per aprirla.</string>
   <string name="search_hint_empty">Cerca app, calcola o converti unità</string>
   <string name="search_suggestions_heading">App suggerite</string>
+  <string name="search_recently_installed_heading">Installate di recente</string>
   <string name="search_loading_apps">Caricamento delle app in corso</string>
   <string name="search_no_results">Nessun risultato per «%1$s»</string>
   <string name="search_no_results_hint">Premi Invio per cercare sul web nel browser.</string>

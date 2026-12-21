@@ -7,6 +7,7 @@
   <string name="search_best_match">Najlepšia zhoda. Otvoríte ju stlačením Enter.</string>
   <string name="search_hint_empty">Píšte a nájdete aplikáciu, vypočítate príklad alebo prevediete jednotky.</string>
   <string name="search_suggestions_heading">Navrhované aplikácie</string>
+  <string name="search_recently_installed_heading">Nedávno nainštalované</string>
   <string name="search_loading_apps">Načítavajú sa aplikácie</string>
   <string name="search_no_results">Žiadne výsledky pre „%1$s“</string>
   <string name="search_no_results_hint">Stlačením Enter vyhľadáte na webe. Text odošle vyhľadávaču váš prehliadač, nie DastLauncher.</string>

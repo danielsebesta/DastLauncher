@@ -29,11 +29,6 @@ internal interface HomeDataModule {
     fun homePreferencesSource(source: StoredHomePreferencesSource): HomePreferencesSource
 
     @Binds
-    fun recentlyInstalledDismissalSource(
-        source: DataStoreRecentlyInstalledDismissalSource,
-    ): RecentlyInstalledDismissalSource
-
-    @Binds
     fun suggestionDismissalSource(
         source: DataStoreSuggestionDismissalSource,
     ): SuggestionDismissalSource
@@ -48,12 +43,6 @@ internal interface HomeDataModule {
     fun undoAccessibility(accessibility: AndroidUndoAccessibility): UndoAccessibility
 
     companion object {
-        @Provides
-        @IntoSet
-        @Singleton
-        fun recentlyInstalledResettableStore(@ApplicationContext context: Context): ResettableStore =
-            ResettableStores.dataStore(RECENTLY_INSTALLED_STORE, context.recentlyInstalledStore)
-
         @Provides
         @IntoSet
         @Singleton

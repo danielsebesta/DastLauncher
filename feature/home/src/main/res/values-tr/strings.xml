@@ -28,7 +28,6 @@
     <string name="home_menu_edit_favourites_summary">Oklarla yeniden sırala</string>
     <string name="home_menu_wallpaper">Duvar kâğıdı</string>
     <string name="home_settings_row">Ayarlar</string>
-    <string name="home_dastlauncher_section">DastLauncher</string>
     <string name="home_app_action_open">Aç</string>
     <string name="home_app_action_options">Uygulama seçenekleri</string>
     <string name="home_app_action_row_popup">Bildirimler ve kısayollar</string>
@@ -91,9 +90,6 @@
     <string name="home_dast_chooser_title">Düğmenin işlevi</string>
     <string name="home_dast_chooser_current">Kullanılıyor</string>
     <string name="home_dast_chooser_more">Ayarlar’da daha fazlası</string>
-    <string name="home_recently_installed_title">Son yüklenenler</string>
-    <string name="home_recently_installed_dismiss">Kapat</string>
-    <string name="home_recently_installed_add_favourite">Favorilere ekle</string>
     <string name="home_suggestion_dismiss">Öneriyi kapat</string>
     <string name="home_suggestions_heading">Önerilen uygulamalar</string>
     <string name="home_rail_teach_hint">Harfe atlamak için kenar boyunca kaydırın</string>

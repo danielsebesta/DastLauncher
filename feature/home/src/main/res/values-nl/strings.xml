@@ -28,7 +28,6 @@
   <string name="home_menu_edit_favourites_summary">Herschik met de pijlen</string>
   <string name="home_menu_wallpaper">Achtergrond</string>
   <string name="home_settings_row">Instellingen</string>
-  <string name="home_dastlauncher_section">DastLauncher</string>
   <string name="home_app_action_open">Openen</string>
   <string name="home_app_action_options">App-opties</string>
   <string name="home_app_action_row_popup">Meldingen en snelkoppelingen</string>
@@ -95,9 +94,6 @@
   <string name="home_dast_chooser_title">Wat de knop doet</string>
   <string name="home_dast_chooser_current">In gebruik</string>
   <string name="home_dast_chooser_more">Meer opties in Instellingen</string>
-  <string name="home_recently_installed_title">Recent geïnstalleerd</string>
-  <string name="home_recently_installed_dismiss">Afwijzen</string>
-  <string name="home_recently_installed_add_favourite">Toevoegen aan favorieten</string>
   <string name="home_suggestion_dismiss">Suggestie afwijzen</string>
   <string name="home_suggestions_heading">Voorgestelde apps</string>
   <string name="home_rail_teach_hint">Schuif langs de rand om naar een letter te springen</string>

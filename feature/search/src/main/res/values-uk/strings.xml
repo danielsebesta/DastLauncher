@@ -7,6 +7,7 @@
   <string name="search_best_match">Найкращий збіг. Натисніть Enter, щоб відкрити.</string>
   <string name="search_hint_empty">Шукати додатки, обчислювати або конвертувати одиниці</string>
   <string name="search_suggestions_heading">Рекомендовані додатки</string>
+  <string name="search_recently_installed_heading">Нещодавно встановлені</string>
   <string name="search_loading_apps">Завантаження додатків</string>
   <string name="search_no_results">Немає результатів для «%1$s»</string>
   <string name="search_no_results_hint">Натисніть Enter, щоб шукати в інтернеті. Ваш браузер надсилає текст пошуковій системі, а не DastLauncher.</string>

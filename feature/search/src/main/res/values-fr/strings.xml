@@ -7,6 +7,7 @@
   <string name="search_best_match">Meilleur résultat. Appuyez sur Entrée pour l\'ouvrir.</string>
   <string name="search_hint_empty">Rechercher des applis, calculer ou convertir des unités</string>
   <string name="search_suggestions_heading">Applications suggérées</string>
+  <string name="search_recently_installed_heading">Installées récemment</string>
   <string name="search_loading_apps">Chargement des applis</string>
   <string name="search_no_results">Aucun résultat pour «\u00A0%1$s\u00A0»</string>
   <string name="search_no_results_hint">Appuyez sur Entrée pour rechercher sur le Web. Votre navigateur envoie le texte au moteur de recherche, pas DastLauncher.</string>

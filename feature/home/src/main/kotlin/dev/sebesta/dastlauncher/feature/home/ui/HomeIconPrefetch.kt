@@ -28,7 +28,6 @@ internal fun HomeIconPrefetchEffect(
         preloader,
         state.favouriteItems,
         state.suggestedApps,
-        state.recentlyInstalled,
         state.sections,
         rowIconSizePx,
     ) {
@@ -52,7 +51,6 @@ internal fun HomeIconPrefetchEffect(
 private fun collectInitialPrefetchIds(state: HomeUiState.Ready): List<AppEntryId> = buildList {
     state.favouriteItems.forEach { fav -> addFavouritePrefetchIds(fav) }
     state.suggestedApps.forEach { add(it.id) }
-    state.recentlyInstalled.forEach { add(it.id) }
     state.sections.forEach { section ->
         section.rows.filterIsInstance<HomeListRow.App>().take(PREFETCH_PER_LETTER).forEach { add(it.entry.id) }
     }

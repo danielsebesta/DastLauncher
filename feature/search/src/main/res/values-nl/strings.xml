@@ -7,6 +7,7 @@
   <string name="search_best_match">Beste resultaat. Druk op Enter om het te openen.</string>
   <string name="search_hint_empty">Typ om een app te vinden, te rekenen of eenheden om te rekenen.</string>
   <string name="search_suggestions_heading">Voorgestelde apps</string>
+  <string name="search_recently_installed_heading">Onlangs geïnstalleerd</string>
   <string name="search_loading_apps">Apps laden</string>
   <string name="search_no_results">Geen resultaten voor ‘%1$s’</string>
   <string name="search_no_results_hint">Druk op Enter om op internet te zoeken. Je browser stuurt de tekst naar de zoekmachine, niet DastLauncher.</string>

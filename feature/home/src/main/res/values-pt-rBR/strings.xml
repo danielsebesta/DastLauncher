@@ -28,7 +28,6 @@
   <string name="home_menu_edit_favourites_summary">Reordene com as setas</string>
   <string name="home_menu_wallpaper">Papel de parede</string>
   <string name="home_settings_row">Configurações</string>
-  <string name="home_dastlauncher_section">DastLauncher</string>
   <string name="home_app_action_open">Abrir</string>
   <string name="home_app_action_options">Opções do app</string>
   <string name="home_app_action_row_popup">Notificações e atalhos</string>
@@ -92,9 +91,6 @@
   <string name="home_dast_chooser_title">Ação do botão</string>
   <string name="home_dast_chooser_current">Em uso</string>
   <string name="home_dast_chooser_more">Mais opções em Configurações</string>
-  <string name="home_recently_installed_title">Instalados recentemente</string>
-  <string name="home_recently_installed_dismiss">Dispensar</string>
-  <string name="home_recently_installed_add_favourite">Adicionar aos favoritos</string>
   <string name="home_suggestion_dismiss">Dispensar sugestão</string>
   <string name="home_suggestions_heading">Apps sugeridos</string>
   <string name="home_rail_teach_hint">Deslize pela borda para ir a uma letra</string>

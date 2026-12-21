@@ -7,6 +7,7 @@
   <string name="search_best_match">Melhor resultado. Pressione Enter para abrir.</string>
   <string name="search_hint_empty">Pesquise apps, calcule ou converta unidades</string>
   <string name="search_suggestions_heading">Apps sugeridos</string>
+  <string name="search_recently_installed_heading">Instalados recentemente</string>
   <string name="search_loading_apps">Carregando apps</string>
   <string name="search_no_results">Nenhum resultado para “%1$s”</string>
   <string name="search_no_results_hint">Pressione Enter para pesquisar na web no navegador.</string>

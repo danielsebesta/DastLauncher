@@ -102,10 +102,6 @@ internal class HomeScreenshotTest(
             interact = { rule -> rule.jumpTo(entry = (PreviewData.sections.size + 1).toFloat()) },
         ),
 
-        DastLauncherSection(
-            ready().copy(dastLauncherSection = PreviewData.dastLauncherSection),
-            interact = { rule -> rule.jumpTo(entry = PreviewData.sections.size.toFloat()) },
-        ),
         Scrubbing(ready(), interact = { rule -> rule.touchRail() }),
 
         NotHomeCard(ready().copy(showNotHomeCard = true)),

@@ -24,9 +24,9 @@
 |---|---|---|
 | ![Home with the clock, the next event, the media card and favourites](fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png) | ![Scrubbing the alphabet rail through the app list](fastlane/metadata/android/en-US/images/phoneScreenshots/2_list.png) | ![Search across apps, settings and tools](fastlane/metadata/android/en-US/images/phoneScreenshots/3_search.png) |
 
-| Dast Button | App sheet | Themes |
+| Dast Button | App sheet | Icon shapes |
 |---|---|---|
-| ![Dast Button actions](fastlane/metadata/android/en-US/images/phoneScreenshots/4_dast_button.png) | ![App sheet](fastlane/metadata/android/en-US/images/phoneScreenshots/5_app_sheet.png) | ![Theme presets](fastlane/metadata/android/en-US/images/phoneScreenshots/6_themes.png) |
+| ![Dast Button actions](fastlane/metadata/android/en-US/images/phoneScreenshots/4_dast_button.png) | ![App sheet](fastlane/metadata/android/en-US/images/phoneScreenshots/5_app_sheet.png) | ![Themed icons in the Soft burst shape, coloured from the wallpaper](fastlane/metadata/android/en-US/images/phoneScreenshots/6_appearance.png) |
 
 ## Why
 

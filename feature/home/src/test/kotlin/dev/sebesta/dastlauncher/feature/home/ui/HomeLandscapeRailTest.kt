@@ -73,8 +73,7 @@ class HomeLandscapeRailTest {
             val glyph = railGlyphHeight()
             entries.indices.zipWithNext().forEach { (upper, lower) ->
                 val gap = centre(lower) - centre(upper)
-                val needed = (heightOf(entries[upper].kind, glyph) + heightOf(entries[lower].kind, glyph)) / 2
-                assertTrue("glyphs $upper and $lower are $gap px apart, under the $needed px they take", gap >= needed)
+                assertTrue("glyphs $upper and $lower are $gap px apart, under the $glyph px they take", gap >= glyph)
             }
             assertTrue("the gear is the last glyph", entries.last().kind == RailEntryKind.Settings)
             val lastGlyphBottom = centre(entries.lastIndex) + glyph / 2
@@ -85,9 +84,6 @@ class HomeLandscapeRailTest {
             )
         }
     }
-
-    private fun Density.heightOf(kind: RailEntryKind, tallest: Float): Float =
-        if (kind == RailEntryKind.Symbols) HomeTokens.SymbolsGlyphRadius.toPx() * 2 else tallest
 
     @Test
     fun theReferenceAlphabetKeepsTheYClearOfTheGearAndTheButton() {

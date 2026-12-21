@@ -149,12 +149,12 @@ class HomeScreenTest {
     }
 
     @Test
-    fun settingProgressMovesTheColumnSoTheSectionHeadingSitsOnTheTopLine() {
+    fun settingProgressMovesTheColumnSoTheSectionHeadingSitsOnTheSectionLandingLine() {
         show(ready())
 
         setRailProgress(3f)
 
-        assertEquals(topLine, headingTop("C"), 1f)
+        assertEquals(sectionLandingLine(), headingTop("C"), 1f)
     }
 
     @Test
@@ -264,13 +264,12 @@ class HomeScreenTest {
     @Test
     fun theHeaderAndTheFavouritesGoAwayWhileTheScrubbedSectionShows() {
         show(ready(), header = { Text("Header", Modifier.testTag("header")) })
-        val line = rowTop("Phone")
 
         setRailProgress(3f)
 
         assertTrue(compose.onAllNodesWithText("Phone").fetchSemanticsNodes().isEmpty() || rowTop("Phone") < 0f)
         compose.onNodeWithTag("header").assertIsNotDisplayed()
-        assertEquals(line, headingTop("C"), 1f)
+        assertEquals(sectionLandingLine(), headingTop("C"), 1f)
     }
 
     @Test
@@ -319,12 +318,17 @@ class HomeScreenTest {
 
         assertTrue(shown > 0)
         val section = PreviewData.sections[shown - 1].label
-        assertEquals(topLine, headingTop(section), 1f)
+        assertEquals(sectionLandingLine(), headingTop(section), 1f)
 
         compose.onRoot().performTouchInput { up() }
         compose.waitForIdle()
 
-        assertEquals(topLine, headingTop(section), 1f)
+        assertEquals(sectionLandingLine(), headingTop(section), 1f)
+    }
+
+    private fun sectionLandingLine(): Float {
+        val windowHeight = compose.onRoot().fetchSemanticsNode().boundsInRoot.height
+        return maxOf(topLine, windowHeight * HomeTokens.SCRUB_LANDING_WINDOW_FRACTION)
     }
 
     @Test

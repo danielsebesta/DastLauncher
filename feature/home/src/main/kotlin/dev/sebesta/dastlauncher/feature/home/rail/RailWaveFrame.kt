@@ -7,9 +7,11 @@ internal class RailWaveFrame(
     edgeDistance: Float,
     private val strength: Float,
     bubbleDiameter: Float,
+    private val dodge: Float = 0f,
 ) {
     private val geometry = layout.geometry
-    private val sigma = RailWave.sigma(geometry.bottom - geometry.top)
+    private val pullProgress = shape.pullProgress(layout, edgeDistance, bubbleDiameter)
+    private val sigma = RailWave.sigma(geometry.bottom - geometry.top, RailWave.sigmaShare(pullProgress))
     private val depth = shape.depth(layout, edgeDistance, bubbleDiameter)
 
     fun glyphY(index: Int): Float {
@@ -30,5 +32,6 @@ internal class RailWaveFrame(
         layout = layout,
         minY = minY,
         maxY = maxY,
+        dodge = dodge,
     )
 }

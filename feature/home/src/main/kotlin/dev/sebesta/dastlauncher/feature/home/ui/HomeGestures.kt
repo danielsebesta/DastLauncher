@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -405,6 +406,7 @@ internal fun rememberHomeGestures(
     onEvent: (HomeEvent) -> Unit,
 ): HomeGestures {
     val scope = rememberCoroutineScope()
+    val density = LocalDensity.current
     val haptics = rememberRailHaptics()
     val config = rememberRailConfig(metrics.layout, entries, state.preferences)
     val gestures = remember {
@@ -436,6 +438,7 @@ internal fun rememberHomeGestures(
     gestures.controller.reducedMotion = reducedMotion
     gestures.controller.motionSpec = railSpec
     gestures.controller.wave = rememberWaveShape()
+    gestures.controller.fallbackBubbleDiameter = with(density) { Sizes.LetterBubbleCompact.toPx() }
     gestures.thumbSide = state.preferences.thumbSide
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec

@@ -2,21 +2,32 @@ package dev.sebesta.dastlauncher.feature.home.rail
 
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlin.math.exp
+import kotlin.math.sqrt
 
 internal object RailWave {
-    const val SIGMA_SHARE = 0.40f
+    const val SIGMA_SHARE = 0.55f
+    const val DEEP_SIGMA_SHARE = 0.85f
+    const val TIP_RADIUS_SHARE = 0.16f
     const val REST_OPACITY = 0.5f
 
     const val SPREAD_PITCHES = 0.45f
 
     const val SPREAD_SIGMA_PITCHES = 1.5f
 
-    fun sigma(railHeight: Float): Float = SIGMA_SHARE * railHeight.finiteOrZero().coerceAtLeast(0f)
+    fun sigma(railHeight: Float, share: Float = SIGMA_SHARE): Float =
+        share.finiteOrZero().coerceAtLeast(0f) * railHeight.finiteOrZero().coerceAtLeast(0f)
+
+    fun sigmaShare(pullProgress: Float): Float =
+        SIGMA_SHARE + (DEEP_SIGMA_SHARE - SIGMA_SHARE) * pullProgress.finiteOrZero().coerceIn(0f, 1f)
 
     fun weight(distance: Float, sigma: Float): Float {
         if (!distance.isFinite()) return 0f
         if (!(sigma > 0f) || !sigma.isFinite()) return if (distance == 0f) 1f else 0f
-        return exp(-(distance * distance) / (2f * sigma * sigma))
+        val tipRadius = sigma * TIP_RADIUS_SHARE
+        val denominator = sigma - tipRadius
+        if (!(denominator > 0f)) return if (distance == 0f) 1f else 0f
+        val smoothed = sqrt(distance * distance + tipRadius * tipRadius)
+        return ((sigma - smoothed) / denominator).coerceIn(0f, 1f)
     }
 
     fun ceiling(

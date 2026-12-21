@@ -12,9 +12,14 @@ internal object BubbleLayout {
         layout: RailLayout,
         minY: Float = 0f,
         maxY: Float = Float.POSITIVE_INFINITY,
+        dodge: Float = 0f,
     ): BubblePlacement {
         val radius = diameter / 2f
-        val edgeDistance = (restInset + letterOffset.coerceAtLeast(0f) + gap + radius)
+        val offset = letterOffset.coerceAtLeast(0f)
+        val normal = restInset + offset + gap + radius
+        val dodged = restInset + offset - gap - radius
+        val progress = if (dodge.isFinite()) dodge.coerceIn(0f, 1f) else 0f
+        val edgeDistance = (normal + (dodged - normal) * progress)
             .coerceIn(radius, (layout.safeWidth - radius).coerceAtLeast(radius))
         val centerX = if (layout.thumbSide == ThumbSide.Right) {
             layout.safeRight - edgeDistance

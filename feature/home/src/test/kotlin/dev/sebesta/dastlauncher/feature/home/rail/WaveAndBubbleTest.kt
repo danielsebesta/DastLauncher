@@ -24,7 +24,7 @@ class WaveAndBubbleTest {
 
     @Test
     fun sigmaIsAShareOfTheRailHeight() {
-        assertEquals(0.40f * 400f, RailWave.sigma(400f), 0.001f)
+        assertEquals(0.55f * 400f, RailWave.sigma(400f), 0.001f)
         assertEquals(0f, RailWave.sigma(0f), 0f)
         assertEquals(0f, RailWave.sigma(-10f), 0f)
         assertEquals(0f, RailWave.sigma(Float.NaN), 0f)
@@ -67,10 +67,13 @@ class WaveAndBubbleTest {
             assertEquals(below, above, 0f)
             assertTrue(below < peak)
         }
-        val falling = listOf(0f, 40f, 80f, 160f, 320f, 640f).map { RailWave.offset(it, sigma, 100f, 1f) }
+        val falling = listOf(0f, 40f, 80f, 160f, 220f).map { RailWave.offset(it, sigma, 100f, 1f) }
         falling.zipWithNext().forEach { (near, far) -> assertTrue(far < near) }
-        assertEquals(100f * 0.60653f, RailWave.offset(sigma, sigma, 100f, 1f), 0.01f)
-        assertTrue(RailWave.offset(4 * sigma, sigma, 100f, 1f) < 0.1f)
+        assertEquals(0f, RailWave.offset(sigma, sigma, 100f, 1f), 0f)
+        assertEquals(0f, RailWave.offset(4 * sigma, sigma, 100f, 1f), 0f)
+        val slopeUpper = RailWave.offset(80f, sigma, 100f, 1f) - RailWave.offset(120f, sigma, 100f, 1f)
+        val slopeLower = RailWave.offset(120f, sigma, 100f, 1f) - RailWave.offset(160f, sigma, 100f, 1f)
+        assertEquals(slopeUpper, slopeLower, 3f)
     }
 
     @Test
@@ -285,5 +288,143 @@ class WaveAndBubbleTest {
         val layout = layout(ThumbSide.Right)
 
         assertEquals(360f - 24f - 8f - 12f - bubble - 16f, wide.depth(layout, 10_000f, bubble), 0.001f)
+    }
+
+    @Test
+    fun theProductionWaveStartsAtTheWidthShareAndFollowsTheFingerToTheCeiling() {
+        val production = WaveShape(
+            base = 0f,
+            restInset = 24f,
+            gap = 8f,
+            margin = 16f,
+            glyphHalfWidth = 6f,
+            baseShare = 0.27f,
+        )
+        val phone = layout(ThumbSide.Right, windowWidth = 360f)
+        val widePhone = layout(ThumbSide.Right, windowWidth = 412f)
+        val ceiling = 360f - 24f - 6f - 8f - 48f - 16f
+        val restDepth = production.depth(phone, edgeDistance = 24f, bubbleDiameter = 48f)
+        val wideRestDepth = production.depth(widePhone, edgeDistance = 24f, bubbleDiameter = 48f)
+        val pulledDepth = production.depth(phone, edgeDistance = 24f + 80f, bubbleDiameter = 48f)
+        val extremeDepth = production.depth(phone, edgeDistance = 10_000f, bubbleDiameter = 48f)
+
+        assertEquals(360f * 0.27f, restDepth, 0.001f)
+        assertEquals(412f * 0.27f, wideRestDepth, 0.001f)
+        assertEquals(restDepth + 80f, pulledDepth, 0.001f)
+        assertEquals(ceiling, extremeDepth, 0.001f)
+        assertEquals(ceiling, production.maxDepth(phone, bubbleDiameter = 48f), 0.001f)
+    }
+
+    @Test
+    fun theBellWidensSmoothlyAsTheFingerPullsDeeperLikeNiagara() {
+        val production = WaveShape(
+            base = 0f,
+            restInset = 24f,
+            gap = 8f,
+            margin = 16f,
+            glyphHalfWidth = 6f,
+            baseShare = 0.27f,
+        )
+        val phone = layout(ThumbSide.Right, windowWidth = 360f)
+        val fingerY = phone.geometry.centerY(13)
+        val edgeFrame =
+            RailWaveFrame(phone, production, fingerY, edgeDistance = 24f, strength = 1f, bubbleDiameter = 48f)
+        val deepFrame =
+            RailWaveFrame(phone, production, fingerY, edgeDistance = 300f, strength = 1f, bubbleDiameter = 48f)
+
+        assertEquals(0f, production.pullProgress(phone, edgeDistance = 24f, bubbleDiameter = 48f), 0.001f)
+        assertEquals(1f, production.pullProgress(phone, edgeDistance = 300f, bubbleDiameter = 48f), 0.001f)
+        assertEquals(RailWave.SIGMA_SHARE, RailWave.sigmaShare(0f), 0f)
+        assertEquals(RailWave.DEEP_SIGMA_SHARE, RailWave.sigmaShare(1f), 0f)
+        assertTrue(deepFrame.glyphWeight(0) > edgeFrame.glyphWeight(0))
+    }
+
+    @Test
+    fun aNarrowWindowCapsTheWaveBeforeTheFarSafeEdge() {
+        val production = WaveShape(
+            base = 0f,
+            restInset = 24f,
+            gap = 8f,
+            margin = 16f,
+            glyphHalfWidth = 6f,
+            baseShare = 0.27f,
+        )
+        val narrow = layout(ThumbSide.Right, windowWidth = 140f)
+        val ceiling = 140f - 24f - 6f - 8f - 48f - 16f
+
+        assertEquals(ceiling, production.depth(narrow, edgeDistance = 10_000f, bubbleDiameter = 48f), 0.001f)
+        assertEquals(ceiling, production.maxDepth(narrow, bubbleDiameter = 48f), 0.001f)
+    }
+
+    @Test
+    fun theEndsStayAnchoredCloserToTheEdgeWithTheNarrowerBell() {
+        val sigma = RailWave.sigma(400f)
+        val weightAtEnd = RailWave.weight(200f, sigma)
+
+        assertTrue(weightAtEnd < 0.1f)
+        assertEquals(weightAtEnd, RailWave.weight(-200f, sigma), 0f)
+        assertTrue(RailWave.weight(40f, sigma) > weightAtEnd)
+    }
+
+    @Test
+    fun theDodgedBubbleMovesToTheOppositeSideAndStaysInsideTheScreen() {
+        val production = WaveShape(
+            base = 0f,
+            restInset = 24f,
+            gap = 8f,
+            margin = 16f,
+            glyphHalfWidth = 6f,
+            baseShare = 0.27f,
+        )
+        val compactBubble = 48f
+        ThumbSide.entries.forEach { side ->
+            val sided = layout(side)
+            val index = 10
+            val fingerY = sided.geometry.centerY(index)
+            val normal = RailWaveFrame(sided, production, fingerY, 10_000f, 1f, compactBubble).bubble(
+                index,
+                compactBubble,
+                0f,
+                10_000f,
+            )
+            val dodged = RailWaveFrame(sided, production, fingerY, 10_000f, 1f, compactBubble, dodge = 1f).bubble(
+                index,
+                compactBubble,
+                0f,
+                10_000f,
+            )
+            val movedTowardThumb = if (side == ThumbSide.Right) {
+                dodged.centerX > normal.centerX
+            } else {
+                dodged.centerX < normal.centerX
+            }
+
+            assertTrue(movedTowardThumb)
+            assertTrue(dodged.centerX - compactBubble / 2 >= sided.safeLeft)
+            assertTrue(dodged.centerX + compactBubble / 2 <= sided.safeRight)
+            assertEquals(normal.centerY, dodged.centerY, 0f)
+        }
+    }
+
+    @Test
+    fun theDodgedBubbleSitsClearOfTheGlyphOnTheThumbSide() {
+        val production = WaveShape(
+            base = 0f,
+            restInset = 24f,
+            gap = 8f,
+            margin = 16f,
+            glyphHalfWidth = 6f,
+            baseShare = 0.27f,
+        )
+        val compactBubble = 48f
+        val sided = layout(ThumbSide.Right)
+        val index = 10
+        val fingerY = sided.geometry.centerY(index)
+        val frame = RailWaveFrame(sided, production, fingerY, 10_000f, 1f, compactBubble, dodge = 1f)
+        val placement = frame.bubble(index, compactBubble, 0f, 10_000f)
+        val glyphEdge = 24f + frame.glyphOffset(index) - 6f
+        val bubbleInnerEdge = sided.edgeDistance(placement.centerX) + compactBubble / 2
+
+        assertEquals(8f, glyphEdge - bubbleInnerEdge, 0.01f)
     }
 }

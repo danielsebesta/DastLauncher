@@ -162,6 +162,47 @@ class AppIconLoaderTest {
     }
 
     @Test
+    fun `the first screen's icons outlive a cleared memory cache until memory is critical`() = runTest {
+        platform.icons[personal] = { ColorDrawable(Color.RED) }
+        loader.prefetchAsShown(
+            listOf(personal),
+            48,
+            AppIconShape.Circle,
+            IconGlyphTintPalette.Untinted,
+            keepForFirstScreen = true,
+        )
+
+        checkNotNull(loader.imageLoader.memoryCache).clear()
+        assertNotNull(
+            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+        )
+
+        loader.trimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_COMPLETE)
+        assertNull(
+            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+        )
+    }
+
+    @Test
+    fun `updating an app forgets its kept first screen icon`() = runTest {
+        platform.icons[personal] = { ColorDrawable(Color.RED) }
+        loader.prefetchAsShown(
+            listOf(personal),
+            48,
+            AppIconShape.Circle,
+            IconGlyphTintPalette.Untinted,
+            keepForFirstScreen = true,
+        )
+
+        loader.invalidatePackage("com.example.mail")
+        checkNotNull(loader.imageLoader.memoryCache).clear()
+
+        assertNull(
+            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+        )
+    }
+
+    @Test
     fun `the monochrome style is a separate cache entry from the colour one`() = runTest {
         platform.icons[personal] = { ColorDrawable(Color.RED) }
         loader.imageLoader.execute(request(personal))

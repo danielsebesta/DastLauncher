@@ -42,6 +42,11 @@ internal interface IconsModule {
 
         @Provides
         @Singleton
+        fun appFilterDiskCache(@ApplicationContext context: Context): AppFilterDiskCache =
+            AppFilterDiskCache(File(context.cacheDir, AppFilterDiskCache.DIRECTORY_NAME))
+
+        @Provides
+        @Singleton
         fun iconDiskCache(
             @ApplicationContext context: Context,
             privateProfileGuard: PrivateProfileGuard,

@@ -7,9 +7,13 @@ interface AppIconPreloader {
 
     fun requestPrefetch(ids: List<AppEntryId>, sizePx: Int)
 
+    fun requestWarmup(ids: List<AppEntryId>, sizePx: Int)
+
     object NoOp : AppIconPreloader {
         override suspend fun prefetch(ids: List<AppEntryId>, sizePx: Int) = Unit
 
         override fun requestPrefetch(ids: List<AppEntryId>, sizePx: Int) = Unit
+
+        override fun requestWarmup(ids: List<AppEntryId>, sizePx: Int) = Unit
     }
 }

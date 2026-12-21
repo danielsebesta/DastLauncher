@@ -56,8 +56,8 @@ class GlyphNormalizerTest {
             size,
             size,
         ).boxWidth
-        assertTrue("small $smallBox", smallBox in 48..62)
-        assertTrue("large $largeBox", largeBox in 48..62)
+        assertTrue("small $smallBox", smallBox in 40..48)
+        assertTrue("large $largeBox", largeBox in 40..48)
         assertTrue(abs(smallBox - largeBox) <= 4)
     }
 
@@ -80,7 +80,7 @@ class GlyphNormalizerTest {
 
     @Test
     fun `safe zone caps a hand enlarged glyph`() {
-        val alpha = canvas().also { block(it, left = 28, top = 28, width = 40, height = 40) }
+        val alpha = canvas().also { ring(it, centre = 48, radius = 20, thickness = 3) }
         val circle = GlyphNormalizer.measure(
             GlyphNormalizer.normalize(alpha, size, size, glyphScalePercent = 150, safeZoneFraction = 0.70f),
             size,

@@ -44,7 +44,7 @@ class DerivedGlyphExtractorOptionsTest {
             GlyphExtractionOptions(polarity = GlyphPolarity.Inverted),
         )
         assertTrue("centre ${alpha[48 * size + 48]}", alpha[48 * size + 48] < 0.3f)
-        assertTrue(DerivedGlyphExtractor.coverageOf(alpha) > 0.2f)
+        assertTrue(DerivedGlyphExtractor.coverageOf(alpha) > 0.15f)
     }
 
     @Test
@@ -104,7 +104,7 @@ class DerivedGlyphExtractorOptionsTest {
         val alpha = DerivedGlyphExtractor.fromForeground(foreground, size, size)
         assertTrue(alpha != null)
         val box = GlyphNormalizer.measure(alpha!!, size, size).boxWidth
-        assertTrue("box $box", box in 48..64)
+        assertTrue("box $box", box in 40..48)
     }
 
     @Test

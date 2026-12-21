@@ -8,38 +8,32 @@ internal data class WaveShape(
     val glyphHalfWidth: Float = 0f,
     val share: Float = 1f,
     val baseShare: Float = 0f,
+    val fingerClearance: Float = 0f,
 ) {
     val isActive: Boolean
         get() = share > 0f && (base > 0f || baseShare > 0f)
 
-    fun depth(layout: RailLayout, edgeDistance: Float, bubbleDiameter: Float): Float {
-        val ceiling = ceiling(layout, bubbleDiameter)
-        return share.coerceIn(0f, 1f) * RailWave.depth(baseFor(layout), edgeDistance - restInset, ceiling)
-    }
+    fun depth(layout: RailLayout, edgeDistance: Float): Float =
+        share.coerceIn(0f, 1f) * RailWave.depth(baseFor(layout), edgeDistance - restInset, ceiling(layout))
 
-    fun pullProgress(layout: RailLayout, edgeDistance: Float, bubbleDiameter: Float): Float {
+    fun pullProgress(layout: RailLayout, edgeDistance: Float): Float {
         val base = baseFor(layout)
-        val ceiling = ceiling(layout, bubbleDiameter)
-        val span = ceiling - base
+        val span = ceiling(layout) - base
         if (!(span > 0f) || !span.isFinite()) return 0f
-        val rawDepth = RailWave.depth(base, edgeDistance - restInset, ceiling)
+        val rawDepth = RailWave.depth(base, edgeDistance - restInset, ceiling(layout))
         return ((rawDepth - base) / span).coerceIn(0f, 1f)
     }
 
-    fun maxDepth(layout: RailLayout, bubbleDiameter: Float): Float =
-        share.coerceIn(0f, 1f) * ceiling(layout, bubbleDiameter)
+    fun maxDepth(layout: RailLayout): Float = share.coerceIn(0f, 1f) * ceiling(layout)
 
-    fun peakEdgeDistance(layout: RailLayout, bubbleDiameter: Float): Float =
-        restInset.finiteOrZero().coerceAtLeast(0f) + maxDepth(layout, bubbleDiameter)
+    fun peakEdgeDistance(layout: RailLayout, edgeDistance: Float): Float =
+        restInset.finiteOrZero().coerceAtLeast(0f) + depth(layout, edgeDistance)
 
-    private fun ceiling(layout: RailLayout, bubbleDiameter: Float): Float = RailWave.ceiling(
-        layout.safeWidth,
-        restInset,
-        bubbleDiameter,
-        gap,
-        margin,
-        glyphHalfWidth,
-    )
+    fun bubbleRoom(layout: RailLayout, edgeDistance: Float, bubbleDiameter: Float): Float =
+        layout.safeWidth - margin - peakEdgeDistance(layout, edgeDistance) - glyphHalfWidth - gap - bubbleDiameter
+
+    private fun ceiling(layout: RailLayout): Float =
+        RailWave.ceiling(layout.safeWidth, restInset, margin, glyphHalfWidth)
 
     private fun baseFor(layout: RailLayout): Float {
         val shared = layout.safeWidth.finiteOrZero().coerceAtLeast(0f) *

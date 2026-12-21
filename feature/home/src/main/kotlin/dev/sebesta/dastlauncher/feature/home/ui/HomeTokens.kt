@@ -29,13 +29,15 @@ internal object HomeTokens {
 
     val BottomFade = 24.dp
 
-    const val RAIL_SPAN_FRACTION = 0.50f
+    const val RAIL_SPAN_FRACTION = 0.72f
 
     val MinPitch = 16.dp
 
-    val MaxPitch = 18.dp
+    val MaxPitch = 28.dp
     val GlyphEdgeInset = 24.dp
-    val GlyphFontSize = 15.sp
+    val GlyphFontSize = 18.sp
+
+    const val GLYPH_PITCH_FILL = 0.85f
     val StarGlyphSize = 15.dp
     val GearGlyphSize = 15.dp
 
@@ -56,7 +58,7 @@ internal object HomeTokens {
 
     const val WAVE_PEAK_SHARE = 0.27f
 
-    val GlyphHalfWidth = 7.5.dp
+    val GlyphHalfWidth = 9.dp
 
     val WaveEdgeMargin = 16.dp
 
@@ -68,6 +70,8 @@ internal object HomeTokens {
     val TeachFingerLength = 30.dp
 
     val BubbleGap = 8.dp
+
+    val BubbleFingerClearance = 32.dp
 
     val ChooseEngage = 72.dp
     val ChooseDisengage = 48.dp

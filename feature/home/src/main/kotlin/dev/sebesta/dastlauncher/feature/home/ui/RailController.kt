@@ -66,18 +66,14 @@ internal class RailController(
     val bubbleDiameter = mutableFloatStateOf(0f)
     var fallbackBubbleDiameter: Float = 0f
 
-    fun frame(fallbackBubbleDiameter: Float): RailWaveFrame {
-        val measured = bubbleDiameter.floatValue
-        return RailWaveFrame(
-            layout = layout,
-            shape = wave,
-            fingerY = fingerY.floatValue,
-            edgeDistance = edgeDistance.floatValue,
-            strength = strength.value,
-            bubbleDiameter = if (measured > 0f) measured else fallbackBubbleDiameter,
-            dodge = dodge.value,
-        )
-    }
+    fun frame(): RailWaveFrame = RailWaveFrame(
+        layout = layout,
+        shape = wave,
+        fingerY = fingerY.floatValue,
+        edgeDistance = edgeDistance.floatValue,
+        strength = strength.value,
+        dodge = dodge.value,
+    )
 
     fun onDown(x: Float, y: Float) {
         tickGate.reset()
@@ -122,9 +118,8 @@ internal class RailController(
         if (state !is RailState.Scrubbing || !wave.isActive) return
         val diameter = bubbleDiameter.floatValue.takeIf { it > 0f } ?: fallbackBubbleDiameter
         if (!(diameter > 0f) || !diameter.isFinite()) return
-        val peakEdgeDistance = wave.peakEdgeDistance(layout, diameter)
-        val gap = wave.gap + wave.glyphHalfWidth
-        val changed = bubbleDodge.update(edgeDistance.floatValue, peakEdgeDistance, gap, diameter)
+        val room = wave.bubbleRoom(layout, edgeDistance.floatValue, diameter)
+        val changed = bubbleDodge.update(room, diameter)
         if (!changed) return
         setDodgeTarget(if (bubbleDodge.dodging) 1f else 0f)
         if (config.ticksEnabled) haptics.tick(TickStrength.Letter)

@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.rail
 
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import kotlin.math.min
 
 internal object BubbleLayout {
     fun place(
@@ -13,11 +14,13 @@ internal object BubbleLayout {
         minY: Float = 0f,
         maxY: Float = Float.POSITIVE_INFINITY,
         dodge: Float = 0f,
+        fingerEdge: Float = Float.POSITIVE_INFINITY,
+        fingerClearance: Float = 0f,
     ): BubblePlacement {
         val radius = diameter / 2f
         val offset = letterOffset.coerceAtLeast(0f)
         val normal = restInset + offset + gap + radius
-        val dodged = restInset + offset - gap - radius
+        val dodged = min(restInset + offset - gap - radius, fingerEdge - fingerClearance - radius)
         val progress = if (dodge.isFinite()) dodge.coerceIn(0f, 1f) else 0f
         val edgeDistance = (normal + (dodged - normal) * progress)
             .coerceIn(radius, (layout.safeWidth - radius).coerceAtLeast(radius))

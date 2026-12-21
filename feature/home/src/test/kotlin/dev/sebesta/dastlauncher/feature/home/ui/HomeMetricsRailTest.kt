@@ -6,14 +6,14 @@ import org.junit.Test
 
 class HomeMetricsRailTest {
     @Test
-    fun theRailSpanIsAboutHalfTheUsableHeightAboveTheButton() {
+    fun theRailSpansMostOfTheUsableHeightAboveTheButton() {
         val railBottom = 800f
         val usableHeight = 760f
 
         val top = railSpanTop(railBottom = railBottom, usableHeight = usableHeight)
 
         assertEquals(railBottom - usableHeight * HomeTokens.RAIL_SPAN_FRACTION, top, 0.001f)
-        assertTrue(top > usableHeight / 3f)
+        assertTrue(top < usableHeight / 3f)
     }
 
     @Test

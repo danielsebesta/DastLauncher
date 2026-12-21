@@ -215,8 +215,13 @@ private fun Density.railLayout(
     glyphHeight = railGlyphHeight(),
 )
 
-internal fun Density.railGlyphHeight(): Float = maxOf(
-    HomeTokens.GlyphFontSize.value * min(fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE) * density,
+internal fun Density.railGlyphHeight(pitch: Float = Float.POSITIVE_INFINITY): Float = maxOf(
+    railFontPx(pitch),
     HomeTokens.StarGlyphSize.toPx(),
     HomeTokens.GearGlyphSize.toPx(),
+)
+
+internal fun Density.railFontPx(pitch: Float = Float.POSITIVE_INFINITY): Float = min(
+    HomeTokens.GlyphFontSize.value * min(fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE) * density,
+    pitch * HomeTokens.GLYPH_PITCH_FILL,
 )

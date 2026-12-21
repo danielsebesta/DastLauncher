@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.search
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.LauncherMode
@@ -13,13 +14,17 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 private const val MAX_SUGGESTIONS = 8
 
 internal class SuggestedApps(private val usage: UsageStore) {
-    suspend fun from(index: AppIndex, mode: LauncherMode? = null): List<SearchRow.App> {
+    suspend fun from(
+        index: AppIndex,
+        mode: LauncherMode? = null,
+        excluded: Set<AppEntryId> = emptySet(),
+    ): List<SearchRow.App> {
         val snapshot = usage.snapshot()
         val extra = modeHiddenExtra(index.entries, mode)
         return index.entries
             .filter {
                 it.hiddenLevel != HiddenLevel.Never && !it.isModeHidden(extra) &&
-                    !it.isSuspended && !it.isProfilePaused
+                    !it.isSuspended && !it.isProfilePaused && it.id !in excluded
             }
             .mapNotNull { app ->
                 val key = app.usageKey() ?: return@mapNotNull null

@@ -113,8 +113,8 @@ class SearchViewModel @Inject internal constructor(
         response,
         appIndex.index,
         bannerSource.banners,
-        menuState,
-    ) { local, response, index, banners, options -> build(local, response, index, banners, options) }
+        combine(menuState, activeMode) { options, mode -> options to mode },
+    ) { local, response, index, banners, (options, mode) -> build(local, response, index, banners, options, mode) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber), SearchUiState())
 
     init {
@@ -218,16 +218,17 @@ class SearchViewModel @Inject internal constructor(
         index: AppIndex,
         banners: List<SearchBanner>,
         options: SearchMenuState,
+        mode: LauncherMode?,
     ): SearchUiState {
         if (local.text.isBlank()) {
             val recent = if (options.suggestions) {
-                recentlyInstalledApps.from(index, activeMode.value).map { it.toRow() }
+                recentlyInstalledApps.from(index, mode).map { it.toRow() }
             } else {
                 emptyList()
             }
             val recentIds = recent.mapTo(HashSet()) { it.appId }
             val suggestions = if (options.suggestions) {
-                suggestedApps.from(index, activeMode.value).filterNot { it.appId in recentIds }
+                suggestedApps.from(index, mode, excluded = recentIds)
             } else {
                 emptyList()
             }

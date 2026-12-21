@@ -68,6 +68,20 @@ class SearchRecentlyInstalledTest : SearchViewModelFixture() {
     }
 
     @Test
+    fun `recent apps do not take the places of suggestions`() = runTest {
+        val used = (1..8).map { app("App$it") }
+        index.index.value = indexOf(chat, *used.toTypedArray())
+        usage.recordOpen(chat.usageKey()!!)
+        used.forEach { usage.recordOpen(it.usageKey()!!) }
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.Opened(""))
+
+        assertEquals(listOf("Chat"), viewModel.idle().recentlyInstalled.labels())
+        assertEquals(8, viewModel.idle().suggestions.size)
+        assertFalse("Chat" in viewModel.idle().suggestions.labels())
+    }
+
+    @Test
     fun `turning suggestions off also hides the section`() = runTest {
         index.index.value = indexOf(maps, chat)
         options.emptyFieldSuggestions.value = false

@@ -119,7 +119,7 @@
     <item quantity="two">%1$s من تطبيقين</item>
     <item quantity="few">%1$s من %2$d تطبيقات</item>
     <item quantity="many">%1$s من %2$d تطبيقًا</item>
-    <item quantity="other">%1$s من دون تطبيقات</item>
+    <item quantity="other">%1$s من %2$d تطبيق</item>
   </plurals>
   <string-array name="glance_clock_numbers">
     <item>صفر</item>

@@ -42,18 +42,18 @@ internal class RailPaint(
 private const val SHADOW_STEPS = 32
 
 @Composable
-internal fun rememberRailPaint(): RailPaint {
+internal fun rememberRailPaint(pitch: Float): RailPaint {
     val density = LocalDensity.current
     val color = DastTheme.onWallpaperColors.onWallpaper
     val accent = DastTheme.onWallpaperColors.accents.accent.takeOrElse { MaterialTheme.colorScheme.primary }
-    return remember(density, color, accent) {
+    return remember(density, color, accent, pitch) {
         with(density) {
             RailPaint(
                 color = color,
                 accent = accent,
                 glyphInset = HomeTokens.GlyphEdgeInset.toPx(),
-                starSize = HomeTokens.StarGlyphSize.toPx(),
-                gearSize = HomeTokens.GearGlyphSize.toPx(),
+                starSize = railSymbolPx(HomeTokens.StarGlyphSize, pitch),
+                gearSize = railSymbolPx(HomeTokens.GearGlyphSize, pitch),
                 glyphShadowRadius = HomeTokens.GlyphShadowRadius.toPx(),
                 glyphShadowDy = HomeTokens.GlyphShadowDy.toPx(),
                 bubbleDiameter = Sizes.LetterBubbleCompact.toPx(),

@@ -35,15 +35,17 @@ internal data class RailLayout(
             leftInset: Float = 0f,
             rightInset: Float = 0f,
             glyphHeight: Float = 0f,
+            topLimit: Float = Float.NEGATIVE_INFINITY,
         ): RailLayout {
             val count = max(entryCount, 1)
             val span = max(columnBottom - railTop, 0f)
-            val pitch = (span / count).coerceIn(minPitch, maxPitch)
+            val fittingPitch = ((columnBottom - topLimit) / count).coerceAtLeast(1f)
+            val pitch = (span / count).coerceIn(minPitch, maxPitch).coerceAtMost(fittingPitch)
             val end = columnBottom - max(0f, (glyphHeight - pitch) / 2)
             val top = if (pitch >= maxPitch) {
                 end - pitch * count
             } else {
-                min(railTop, end - pitch * count)
+                min(railTop, end - pitch * count).coerceAtLeast(topLimit)
             }
             val geometry = RailGeometry(top, pitch, entryCount)
             val bottom = top + pitch * count

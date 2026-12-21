@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -213,13 +214,17 @@ private fun Density.railLayout(
     leftInset = window.leftInset,
     rightInset = window.rightInset,
     glyphHeight = railGlyphHeight(),
+    topLimit = window.topInset,
 )
 
 internal fun Density.railGlyphHeight(pitch: Float = Float.POSITIVE_INFINITY): Float = maxOf(
     railFontPx(pitch),
-    HomeTokens.StarGlyphSize.toPx(),
-    HomeTokens.GearGlyphSize.toPx(),
+    railSymbolPx(HomeTokens.StarGlyphSize, pitch),
+    railSymbolPx(HomeTokens.GearGlyphSize, pitch),
 )
+
+internal fun Density.railSymbolPx(size: Dp, pitch: Float): Float =
+    min(size.toPx(), pitch * (size / HomeTokens.MinPitch))
 
 internal fun Density.railFontPx(pitch: Float = Float.POSITIVE_INFINITY): Float = min(
     HomeTokens.GlyphFontSize.value * min(fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE) * density,

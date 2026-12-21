@@ -104,6 +104,10 @@ internal class HomeScreenshotTest(
 
         Scrubbing(ready(), interact = { rule -> rule.touchRail() }),
 
+        ScrubbingDeep(ready(), interact = { rule -> rule.touchRailAndPullDeep() }),
+
+        ScrubbingDodged(ready(), interact = { rule -> rule.touchRailAndPullFarInward() }),
+
         NotHomeCard(ready().copy(showNotHomeCard = true)),
 
         SuspendedApp(
@@ -157,7 +161,13 @@ internal class HomeScreenshotTest(
         )
 
         private val CORE_VARIANT_SCREENS =
-            setOf(ScreenState.MovingBlock, ScreenState.TallHeader, ScreenState.FolderRowSingle)
+            setOf(
+                ScreenState.MovingBlock,
+                ScreenState.TallHeader,
+                ScreenState.FolderRowSingle,
+                ScreenState.ScrubbingDeep,
+                ScreenState.ScrubbingDodged,
+            )
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
@@ -213,3 +223,28 @@ private fun ComposeContentTestRule.touchRail() {
     onRoot().performTouchInput { down(Offset(strip.center.x, strip.top + strip.height * FINGER_HEIGHT_SHARE)) }
     waitForIdle()
 }
+
+private fun ComposeContentTestRule.touchRailAndPullDeep() {
+    val window = onRoot().fetchSemanticsNode().boundsInRoot
+    val strip = onNodeWithContentDescription(railName()).fetchSemanticsNode().boundsInRoot
+    val start = Offset(strip.center.x, strip.top + strip.height * FINGER_HEIGHT_SHARE)
+    onRoot().performTouchInput {
+        down(start)
+        moveTo(Offset(window.left + window.width * DEEP_PULL_SHARE, start.y))
+    }
+    waitForIdle()
+}
+
+private fun ComposeContentTestRule.touchRailAndPullFarInward() {
+    val window = onRoot().fetchSemanticsNode().boundsInRoot
+    val strip = onNodeWithContentDescription(railName()).fetchSemanticsNode().boundsInRoot
+    val start = Offset(strip.center.x, strip.top + strip.height * FINGER_HEIGHT_SHARE)
+    onRoot().performTouchInput {
+        down(start)
+        moveTo(Offset(window.left + DODGE_PULL_INSET_PX, start.y))
+    }
+    waitForIdle()
+}
+
+private const val DEEP_PULL_SHARE = 0.36f
+private const val DODGE_PULL_INSET_PX = 20f

@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.util.lerp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
@@ -116,7 +117,8 @@ private fun RailLetterBubble(entry: RailEntry, controller: RailController, thumb
                 scaleX = scale
                 scaleY = scale
                 transformOrigin = origin
-            },
+            }
+            .testTag(HomeTestTags.RAIL_BUBBLE),
     )
 }
 

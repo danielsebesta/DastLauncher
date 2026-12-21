@@ -212,7 +212,7 @@ private fun DrawScope.drawRail(
         val alpha = visibility * if (isHighlighted) 1f else RailWave.opacity(weight)
         val center = Offset(RailWave.glyphX(baseX, shift, layout.thumbSide), centerY)
         val glyphColor = if (isHighlighted) paint.accent else paint.color
-        val text = if (entry.kind == RailEntryKind.Section) {
+        val text = if (entry.kind == RailEntryKind.Section || entry.kind == RailEntryKind.Symbols) {
             if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
         } else {
             null
@@ -231,7 +231,7 @@ private fun DrawScope.drawEntry(
     text: androidx.compose.ui.text.TextLayoutResult?,
 ) {
     when (entry.kind) {
-        RailEntryKind.Section -> {
+        RailEntryKind.Section, RailEntryKind.Symbols -> {
             checkNotNull(text)
             val topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f)
             drawText(
@@ -270,8 +270,6 @@ private fun DrawScope.drawKindGlyph(
             path = paint.starPath,
         )
 
-        RailEntryKind.Symbols -> drawCircleGlyph(center, paint.circleRadius, color, alpha, highlighted)
-
         RailEntryKind.Settings -> drawGearGlyph(
             center,
             paint.gearSize,
@@ -281,7 +279,7 @@ private fun DrawScope.drawKindGlyph(
             path = paint.gearPath,
         )
 
-        RailEntryKind.Section -> Unit
+        RailEntryKind.Section, RailEntryKind.Symbols -> Unit
     }
 }
 

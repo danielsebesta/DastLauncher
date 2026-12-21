@@ -20,7 +20,6 @@ internal class RailPaint(
     val accent: Color,
     val glyphInset: Float,
     val starSize: Float,
-    val circleRadius: Float,
     val gearSize: Float,
     val glyphShadowRadius: Float,
     val glyphShadowDy: Float,
@@ -54,7 +53,6 @@ internal fun rememberRailPaint(): RailPaint {
                 accent = accent,
                 glyphInset = HomeTokens.GlyphEdgeInset.toPx(),
                 starSize = HomeTokens.StarGlyphSize.toPx(),
-                circleRadius = HomeTokens.SymbolsGlyphRadius.toPx(),
                 gearSize = HomeTokens.GearGlyphSize.toPx(),
                 glyphShadowRadius = HomeTokens.GlyphShadowRadius.toPx(),
                 glyphShadowDy = HomeTokens.GlyphShadowDy.toPx(),
@@ -68,12 +66,13 @@ internal fun waveShare(reducedEffects: Boolean): Float = if (reducedEffects) Hom
 
 internal fun waveShape(density: Density, reducedEffects: Boolean): WaveShape = with(density) {
     WaveShape(
-        base = HomeTokens.WaveBase.toPx(),
+        base = 0f,
         restInset = HomeTokens.GlyphEdgeInset.toPx(),
         gap = HomeTokens.BubbleGap.toPx(),
         glyphHalfWidth = HomeTokens.GlyphHalfWidth.toPx(),
         margin = HomeTokens.WaveEdgeMargin.toPx(),
         share = waveShare(reducedEffects),
+        baseShare = HomeTokens.WAVE_PEAK_SHARE,
     )
 }
 

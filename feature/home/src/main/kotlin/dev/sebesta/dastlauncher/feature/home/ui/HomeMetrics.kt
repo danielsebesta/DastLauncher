@@ -50,6 +50,19 @@ internal class HomeMetrics(
     } else {
         0
     }
+
+    fun sectionLandingTop(): Float {
+        val restTop = (topLine - columnStart).coerceAtLeast(0f)
+        if (compactHeight) return restTop
+        val target = windowHeight * HomeTokens.SCRUB_LANDING_WINDOW_FRACTION - columnStart
+        return max(restTop, target).coerceAtLeast(0f)
+    }
+
+    fun columnTopPadding(listOpen: Boolean, scrubbedEntry: Int?): Float =
+        if (listOpen && scrubbedEntry != 0) sectionLandingTop() else topLine - columnStart
+
+    fun columnSpareHeight(listOpen: Boolean, topPadding: Float): Float =
+        if (listOpen) (windowHeight - columnStart - topPadding).coerceAtLeast(0f) + landingLift() else 0f
 }
 
 @Composable

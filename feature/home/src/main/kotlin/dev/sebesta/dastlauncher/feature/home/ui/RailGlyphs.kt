@@ -51,10 +51,6 @@ internal fun DrawScope.drawStarGlyph(
     drawPath(path, color, alpha, glyphStyle(size, filled))
 }
 
-internal fun DrawScope.drawCircleGlyph(center: Offset, radius: Float, color: Color, alpha: Float, filled: Boolean) {
-    drawCircle(color, radius, center, alpha, glyphStyle(radius * 2f, filled))
-}
-
 internal fun DrawScope.drawGearGlyph(
     center: Offset,
     size: Float,

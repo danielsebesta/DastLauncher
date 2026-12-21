@@ -284,6 +284,24 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun aFavouriteHoldLiftedWithoutDraggingLeavesNoRowLitAfterTheMenuOpens() {
+        favouriteDrag()
+        val app = PreviewData.entry("Maps", "M")
+        val key = rowId(app.id)
+        gestures.appsById = mapOf(key to app)
+        bounds.update(RowLayer.Favourites, key) { Rect(0f, 600f, 900f, 700f) }
+        gestures.favouriteKeys = listOf(key)
+
+        gestures.handle(ArbiterEffect.LongPressed(key))
+        gestures.handle(ArbiterEffect.DragArmed(key))
+        assertTrue(gestures.drag.armed)
+        gestures.handle(ArbiterEffect.DragCancelled(key))
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.AppOptionsRequested(app)), events)
+        assertFalse(gestures.drag.armed)
+    }
+
+    @Test
     fun aFavouriteHoldOpensTheOptionsOnLiftAndDropsTheArm() {
         favouriteDrag()
         val app = dev.sebesta.dastlauncher.feature.home.data.PreviewData.entry("Maps", "M")

@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import android.content.Context
+import android.os.PowerManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.material3.MaterialTheme
@@ -11,6 +13,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.util.lerp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -25,8 +28,12 @@ internal fun rememberHomeArrival(reducedMotion: Boolean): Animatable<Float, Anim
     val spec by rememberUpdatedState(MaterialTheme.motionScheme.defaultSpatialSpec<Float>())
     val reduced by rememberUpdatedState(reducedMotion)
     val starts = remember { intArrayOf(0) }
+    val power = LocalContext.current.getSystemService(Context.POWER_SERVICE) as? PowerManager
+    val stoppedByScreenOff = remember { booleanArrayOf(false) }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { stoppedByScreenOff[0] = power?.isInteractive == false }
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
-        if (starts[0]++ == 0 || reduced) return@LifecycleEventEffect
+        val firstStart = starts[0]++ == 0
+        if (firstStart || reduced || stoppedByScreenOff[0]) return@LifecycleEventEffect
         scope.launch(start = CoroutineStart.UNDISPATCHED) {
             arrival.snapTo(0f)
             if (coroutineContext.motionDurationScale() <= 0f) {
@@ -42,7 +49,6 @@ internal fun rememberHomeArrival(reducedMotion: Boolean): Animatable<Float, Anim
 internal fun Modifier.homeArrival(arrival: Animatable<Float, AnimationVector1D>): Modifier = graphicsLayer {
     val progress = arrival.value
     if (progress >= 1f) return@graphicsLayer
-    alpha = lerp(HomeTokens.ARRIVAL_ALPHA_FROM, 1f, progress.coerceIn(0f, 1f))
     val scale = lerp(HomeTokens.ARRIVAL_SCALE_FROM, 1f, progress)
     scaleX = scale
     scaleY = scale

@@ -29,10 +29,9 @@ internal class ListCloseFade(private val scope: CoroutineScope) {
         job = scope.launch {
             val animate = coroutineContext.motionDurationScale() > 0f
             if (animate) {
-                coroutineScope {
-                    launch { alpha.animateTo(0f, motion.effects) }
-                    launch { shift.animateTo(motion.distance, motion.spatial) }
-                }
+                val slideOut = launch { shift.animateTo(motion.distance, motion.spatial) }
+                alpha.animateTo(HANDOFF_ALPHA, motion.effects)
+                slideOut.cancel()
             }
             closing = false
             close()
@@ -60,6 +59,8 @@ internal class ListCloseFade(private val scope: CoroutineScope) {
         }
     }
 }
+
+private const val HANDOFF_ALPHA = 0.2f
 
 internal class ListCloseMotion(
     val effects: AnimationSpec<Float>,

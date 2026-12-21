@@ -482,14 +482,14 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun aFavouriteHoldThatNeverDragsDoesNotRequestTheSheetAgainOnLift() {
+    fun aFavouriteHoldThatNeverDragsDisarmsOnLiftWithoutRequestingTheSheetAgain() {
         val run = run().down(TouchTarget.Row("row", favourite = true))
             .feed(ArbiterInput.LongPressElapsed)
             .move(503f, 508f)
             .clearEffects()
             .up()
 
-        assertTrue(run.effects.isEmpty())
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragCancelled("row")), run.effects)
         assertEquals(ArbiterState.Idle, run.state)
     }
 
@@ -520,7 +520,7 @@ class TouchArbiterTest {
         assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f, favourite = true), run.state)
 
         run.clearEffects().up()
-        assertTrue(run.effects.isEmpty())
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragCancelled("row")), run.effects)
     }
 
     @Test

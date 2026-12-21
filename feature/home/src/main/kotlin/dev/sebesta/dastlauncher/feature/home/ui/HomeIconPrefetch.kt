@@ -25,7 +25,7 @@ internal fun HomeIconPrefetchEffect(
     state: HomeUiState.Ready,
     column: HomeColumnState,
 ) {
-    val firstScreenIds = remember(state.favouriteItems, state.recentlyInstalled) { firstScreenIconIds(state) }
+    val firstScreenIds = remember(state.favouriteItems, state.suggestedApps) { firstScreenIconIds(state) }
     FirstFrameReadyWhen(rememberIconsShown(firstScreenIds, Sizes.HomeRowIcon))
     val preloader = rememberAppIconPreloader()
     val rowIconSizePx = with(LocalDensity.current) { Sizes.HomeRowIcon.roundToPx() }
@@ -55,7 +55,7 @@ internal fun HomeIconPrefetchEffect(
 
 internal fun firstScreenIconIds(state: HomeUiState.Ready): List<AppEntryId> = buildList {
     state.favouriteItems.filterIsInstance<HomeFavourite.App>().forEach { add(it.entry.id) }
-    state.recentlyInstalled.forEach { add(it.id) }
+    state.suggestedApps.forEach { add(it.id) }
 }.distinct().take(FIRST_SCREEN_ICONS)
 
 private fun collectInitialPrefetchIds(state: HomeUiState.Ready): List<AppEntryId> = buildList {

@@ -19,7 +19,6 @@
     <string name="settings_modes_schedule">%1$s من %2$s إلى %3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s من %2$s إلى %3$s، ينتهي صباح اليوم التالي</string>
     <string name="settings_modes_nfc_bound">بطاقة NFC</string>
-    <string name="settings_modes_pin">استخدم الآن</string>
     <string name="settings_mode_name">الاسم</string>
     <string name="settings_mode_name_counter">%1$d من %2$d</string>
     <string name="settings_mode_favourites">المفضلة في هذا الوضع</string>
@@ -34,7 +33,6 @@
     <string name="settings_mode_schedule_none">يدوي فقط</string>
     <string name="settings_mode_schedule_start">يبدأ</string>
     <string name="settings_mode_schedule_end">ينتهي</string>
-    <string name="settings_mode_schedule_clear">إزالة الجدول</string>
     <string name="settings_mode_nfc">بطاقة NFC</string>
     <string name="settings_mode_nfc_bind">ربط بطاقة…</string>
     <string name="settings_mode_nfc_waiting">قرّب بطاقة من الهاتف</string>
@@ -52,7 +50,6 @@
     <string name="home_mode_editing_note">أنت تعدّل مفضلتك. يعرض %1$s قائمته الخاصة.</string>
     <string name="home_mode_switcher">الوضع: %1$s</string>
     <string name="backup_section_modes">الأوضاع</string>
-    <string name="settings_mode_schedule_add">إضافة جدول</string>
     <string name="settings_search_synonyms_modes">أوضاع، ملفات تعريف، وضع العمل، المساء، عطلة نهاية الأسبوع، تركيز، روتين</string>
     <string name="settings_search_synonyms_modes_automatic">تلقائي، جدول، nfc، إلغاء التثبيت، تثبيت، يدوي</string>
     <string name="settings_search_synonyms_mode_add">إضافة وضع، وضع جديد، إنشاء وضع</string>
@@ -71,4 +68,9 @@
         <item quantity="many">%1$d تطبيقًا في الأوضاع غير مثبتة بعد. تبقى في أوضاعها.</item>
         <item quantity="other">%1$d تطبيق في الأوضاع غير مثبت بعد. يبقى في أوضاعه.</item>
     </plurals>
+    <string name="settings_modes_intro">يمنح الوضع الشاشة الرئيسية مفضلات وتطبيقات مخفية وخلفية خاصة به. يعمل حسب جدول أو ببطاقة NFC أو عند اختياره.</string>
+    <string name="settings_modes_group_current">الوضع المستخدم</string>
+    <string name="settings_modes_group_list">أوضاعك</string>
+    <string name="settings_mode_group_home">على الشاشة الرئيسية</string>
+    <string name="settings_mode_schedule_switch">التشغيل حسب الجدول</string>
 </resources>

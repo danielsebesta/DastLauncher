@@ -19,7 +19,6 @@
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, ertesi sabah biter</string>
     <string name="settings_modes_nfc_bound">NFC etiketi</string>
-    <string name="settings_modes_pin">Şimdi kullan</string>
     <string name="settings_mode_name">Ad</string>
     <string name="settings_mode_name_counter">%1$d / %2$d</string>
     <string name="settings_mode_favourites">Bu moddaki favoriler</string>
@@ -34,7 +33,6 @@
     <string name="settings_mode_schedule_none">Yalnızca elle</string>
     <string name="settings_mode_schedule_start">Başlar</string>
     <string name="settings_mode_schedule_end">Biter</string>
-    <string name="settings_mode_schedule_clear">Zamanlamayı kaldır</string>
     <string name="settings_mode_nfc">NFC etiketi</string>
     <string name="settings_mode_nfc_bind">Etiket bağla…</string>
     <string name="settings_mode_nfc_waiting">Telefona bir etiket tutun</string>
@@ -52,7 +50,6 @@
     <string name="home_mode_editing_note">Favorilerinizi düzenliyorsunuz. %1$s kendi listesini gösterir.</string>
     <string name="home_mode_switcher">Mod: %1$s</string>
     <string name="backup_section_modes">Modlar</string>
-    <string name="settings_mode_schedule_add">Zamanlama ekle</string>
     <string name="settings_search_synonyms_modes">modlar, profiller, iş modu, akşam, hafta sonu, odak, rutinler</string>
     <string name="settings_search_synonyms_modes_automatic">otomatik, zamanlama, nfc, sabitlemeyi kaldır, sabitle, elle</string>
     <string name="settings_search_synonyms_mode_add">mod ekle, yeni mod, mod oluştur</string>
@@ -67,4 +64,9 @@
         <item quantity="one">Bir modda bulunan %1$d uygulama henüz kurulu değil. Modunda kalır.</item>
         <item quantity="other">Modlardaki %1$d uygulama henüz kurulu değil. Modlarında kalır.</item>
     </plurals>
+    <string name="settings_modes_intro">Bir mod ana ekrana kendi favorilerini, gizli uygulamalarını ve duvar kâğıdını verir. Zamanlamayla, NFC etiketiyle ya da sen seçtiğinde açılır.</string>
+    <string name="settings_modes_group_current">Kullanılan mod</string>
+    <string name="settings_modes_group_list">Modların</string>
+    <string name="settings_mode_group_home">Ana ekranda</string>
+    <string name="settings_mode_schedule_switch">Zamanlamaya göre aç</string>
 </resources>

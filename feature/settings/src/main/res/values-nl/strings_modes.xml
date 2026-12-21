@@ -19,7 +19,6 @@
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, eindigt de volgende ochtend</string>
     <string name="settings_modes_nfc_bound">NFC-tag</string>
-    <string name="settings_modes_pin">Nu gebruiken</string>
     <string name="settings_mode_name">Naam</string>
     <string name="settings_mode_name_counter">%1$d van %2$d</string>
     <string name="settings_mode_favourites">Favorieten in deze modus</string>
@@ -34,7 +33,6 @@
     <string name="settings_mode_schedule_none">Alleen handmatig</string>
     <string name="settings_mode_schedule_start">Begint</string>
     <string name="settings_mode_schedule_end">Eindigt</string>
-    <string name="settings_mode_schedule_clear">Schema verwijderen</string>
     <string name="settings_mode_nfc">NFC-tag</string>
     <string name="settings_mode_nfc_bind">Tag koppelen…</string>
     <string name="settings_mode_nfc_waiting">Houd een tag tegen de telefoon</string>
@@ -52,7 +50,6 @@
     <string name="home_mode_editing_note">Je bewerkt je favorieten. %1$s heeft een eigen lijst.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="backup_section_modes">Modi</string>
-    <string name="settings_mode_schedule_add">Schema toevoegen</string>
     <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, modi, profielen, werkmodus, avond, weekend, focus, routines</string>
     <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatisch, schema, nfc, loszetten, vastzetten, handmatig</string>
     <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode, modus toevoegen, nieuwe modus, modus maken</string>
@@ -67,4 +64,9 @@
         <item quantity="one">%1$d app in een modus is nog niet geïnstalleerd. De app blijft in de modus.</item>
         <item quantity="other">%1$d apps in modi zijn nog niet geïnstalleerd. Ze blijven in hun modus.</item>
     </plurals>
+    <string name="settings_modes_intro">Een modus geeft je startscherm eigen favorieten, verborgen apps en achtergrond. Hij gaat aan volgens een schema, met een NFC-tag of wanneer je hem kiest.</string>
+    <string name="settings_modes_group_current">Modus in gebruik</string>
+    <string name="settings_modes_group_list">Je modi</string>
+    <string name="settings_mode_group_home">Op het startscherm</string>
+    <string name="settings_mode_schedule_switch">Inschakelen volgens schema</string>
 </resources>

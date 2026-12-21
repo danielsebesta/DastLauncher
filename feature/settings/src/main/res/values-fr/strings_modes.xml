@@ -25,7 +25,6 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, se termine le lendemain matin</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
-  <string name="settings_modes_pin">Utiliser maintenant</string>
   <string name="settings_mode_name">Nom</string>
   <string name="settings_mode_name_counter">%1$d sur %2$d</string>
   <string name="settings_mode_favourites">Favoris de ce mode</string>
@@ -40,7 +39,6 @@
   <string name="settings_mode_schedule_none">Manuel uniquement</string>
   <string name="settings_mode_schedule_start">Début</string>
   <string name="settings_mode_schedule_end">Fin</string>
-  <string name="settings_mode_schedule_clear">Retirer la planification</string>
   <string name="settings_mode_nfc">Tag NFC</string>
   <string name="settings_mode_nfc_bind">Associer un tag…</string>
   <string name="settings_mode_nfc_waiting">Approchez un tag du téléphone</string>
@@ -52,7 +50,6 @@
   <string name="settings_mode_delete_scheduled">%1$s a une planification ou un tag NFC. Le supprimer retire les deux.</string>
   <string name="settings_mode_save">Enregistrer</string>
   <string name="backup_section_modes">Modes</string>
-  <string name="settings_mode_schedule_add">Ajouter une planification</string>
   <string name="settings_search_synonyms_modes">modes, profils, mode travail, soir, week-end, concentration, routines</string>
   <string name="settings_search_synonyms_modes_automatic">automatique, planification, nfc, désépingler, épingler, manuel</string>
   <string name="settings_search_synonyms_mode_add">ajouter un mode, nouveau mode, créer un mode</string>
@@ -68,4 +65,9 @@
     <item quantity="many">%1$d applis de modes ne sont pas encore installées. Elles restent dans leurs modes.</item>
     <item quantity="other">%1$d applis de modes ne sont pas encore installées. Elles restent dans leurs modes.</item>
   </plurals>
+  <string name="settings_modes_intro">Un mode donne à l\'écran d\'accueil ses propres favoris, applis masquées et fond d\'écran. Il s\'active selon un horaire, avec un tag NFC ou quand vous le choisissez.</string>
+  <string name="settings_modes_group_current">Mode utilisé</string>
+  <string name="settings_modes_group_list">Vos modes</string>
+  <string name="settings_mode_group_home">Sur l\'écran d\'accueil</string>
+  <string name="settings_mode_schedule_switch">Activer selon un horaire</string>
 </resources>

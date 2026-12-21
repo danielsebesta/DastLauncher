@@ -12,6 +12,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
+import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameGate
+import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameGateOwner
 import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHost
 import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHostOwner
 import dev.sebesta.dastlauncher.core.ui.input.launcherInputBridge
@@ -25,6 +27,7 @@ import dev.sebesta.dastlauncher.feature.search.SearchKey
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.home.FirstRunGate
 import dev.sebesta.dastlauncher.home.HomeRoute
+import dev.sebesta.dastlauncher.home.drawFirstFrameOnlyWhenFinished
 import dev.sebesta.dastlauncher.theme.AppTheme
 import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
 import kotlinx.coroutines.Dispatchers
@@ -33,7 +36,7 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class HomeActivity : ComponentActivity(), LauncherKeyHostOwner {
+class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOwner {
     @Inject
     internal lateinit var firstRunGate: dagger.Lazy<FirstRunGate>
 
@@ -52,6 +55,8 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner {
     internal var searchKeyListener: ((String) -> Unit)? = null
 
     override val keyHost = LauncherKeyHost()
+
+    override val firstFrameGate = FirstFrameGate()
 
     private val inputBridge by lazy { launcherInputBridge(keyHost, closesAtRoot = false) }
 
@@ -91,6 +96,7 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner {
                 HomeRoute()
             }
         }
+        drawFirstFrameOnlyWhenFinished(firstFrameGate)
         lifecycleScope.launch {
             settings.home.collect { home -> applyHomeWindowPolicy(home) }
         }

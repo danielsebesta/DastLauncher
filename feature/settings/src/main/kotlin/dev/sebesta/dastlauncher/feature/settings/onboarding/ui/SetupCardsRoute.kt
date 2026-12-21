@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameReadyWhen
 
 @Composable
 fun SetupCardsRoute(
@@ -21,6 +22,7 @@ private fun SetupCardsRoute(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    FirstFrameReadyWhen(state.loaded)
     SetupCardsScreen(
         state = state,
         onEvent = { event ->

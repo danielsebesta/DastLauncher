@@ -49,7 +49,7 @@ private fun SetupCard.messageRes(): Int = when (this) {
 @Preview(widthDp = 360)
 @Composable
 private fun SetupCardsScreenPreview() {
-    DastLauncherTheme { SetupCardsScreen(SetupCardsUiState(), onEvent = {}) }
+    DastLauncherTheme { SetupCardsScreen(SetupCardsUiState(SetupCard.entries, loaded = true), onEvent = {}) }
 }
 
 @Preview(widthDp = 360)
@@ -57,7 +57,7 @@ private fun SetupCardsScreenPreview() {
 private fun SetupCardsScreenOneLeftPreview() {
     DastLauncherTheme {
         SetupCardsScreen(
-            SetupCardsUiState(cards = listOf(SetupCard.AccessibilityNote)),
+            SetupCardsUiState(cards = listOf(SetupCard.AccessibilityNote), loaded = true),
             onEvent = {},
         )
     }

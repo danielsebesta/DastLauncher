@@ -46,6 +46,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
@@ -71,6 +72,7 @@ fun HomeScreen(
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
+    searchReveal: SearchReveal? = null,
     popupWidgets: PopupWidgets? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
@@ -115,6 +117,7 @@ fun HomeScreen(
                         header = header,
                         widget = widget,
                         setupCards = setupCards,
+                        searchReveal = searchReveal,
                         loadShortcutRowIcon = loadShortcutRowIcon,
                     )
                     PopupFallbackTick(readyState.popupFallbacks)

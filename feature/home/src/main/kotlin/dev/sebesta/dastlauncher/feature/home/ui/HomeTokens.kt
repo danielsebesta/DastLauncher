@@ -73,6 +73,10 @@ internal object HomeTokens {
 
     val BubbleFingerClearance = 32.dp
 
+    val PullLimit = 104.dp
+
+    val SearchRevealSpan = 200.dp
+
     val ChooseEngage = 72.dp
     val ChooseDisengage = 48.dp
     val SwipeArm = ArbiterConfig.DEFAULT_ARM_DISTANCE_DP.dp

@@ -10,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import kotlinx.coroutines.CoroutineScope
@@ -26,11 +27,11 @@ fun ExpressiveOverscroll(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun rememberExpressiveOverscrollEffect(): OverscrollEffect? {
+fun rememberExpressiveOverscrollEffect(limit: Dp = Sizes.OverscrollPullLimit): OverscrollEffect? {
     val scheme = motionSchemeFor(expressive = true, reducedMotion = DastTheme.reducedMotion)
     val spec = scheme.fastSpatialSpec<Float>()
     val scope = rememberCoroutineScope()
-    val limitPx = with(LocalDensity.current) { Sizes.OverscrollPullLimit.toPx() }
+    val limitPx = with(LocalDensity.current) { limit.toPx() }
     val reducedMotion = DastTheme.reducedMotion
     return remember(scope, limitPx, spec, reducedMotion) {
         if (reducedMotion) null else SpringOverscrollEffect(scope, limitPx, spec)

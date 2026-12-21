@@ -37,6 +37,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import dev.sebesta.dastlauncher.feature.glance.GlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.HomeBlockEvent
@@ -58,6 +59,7 @@ internal fun HomeContent(
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
+    searchReveal: SearchReveal? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     val reducedMotion = DastTheme.reducedMotion
@@ -109,6 +111,7 @@ internal fun HomeContent(
             header = header,
             widget = widget,
             setupCards = setupCards,
+            searchReveal = searchReveal,
             loadShortcutRowIcon = loadShortcutRowIcon,
         )
     }
@@ -128,6 +131,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     header: @Composable () -> Unit,
     widget: (@Composable (WidgetSlotState) -> Unit)?,
     setupCards: (@Composable () -> Unit)?,
+    searchReveal: SearchReveal?,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     var blockOffsetDp by remember(state.preferences.blockOffsetDp) {
@@ -166,6 +170,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                 header = header,
                 widget = widget,
                 setupCards = setupCards,
+                searchReveal = searchReveal,
                 contentDirection = contentDirection,
                 onHeaderHeight = onHeaderHeight,
                 onEvent = forwardEvent,

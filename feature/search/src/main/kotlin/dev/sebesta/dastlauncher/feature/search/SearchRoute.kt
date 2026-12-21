@@ -35,6 +35,7 @@ fun SearchRoute(
     onOpenAppOptions: (AppEntryId) -> Unit = {},
     blurred: Boolean = false,
     scrimProgress: () -> Float = { 1f },
+    peeking: Boolean = false,
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -77,7 +78,8 @@ fun SearchRoute(
 
     val focusRequester = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
-    LaunchedEffect(focusRequester) {
+    LaunchedEffect(focusRequester, peeking) {
+        if (peeking) return@LaunchedEffect
         focusRequester.requestFocus()
         keyboard?.show()
     }

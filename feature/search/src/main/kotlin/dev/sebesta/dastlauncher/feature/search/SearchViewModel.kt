@@ -77,6 +77,7 @@ class SearchViewModel @Inject internal constructor(
     private val commandRequests = MutableSharedFlow<SearchCommand>(extraBufferCapacity = 1)
     internal val confirmedCommands: SharedFlow<SearchCommand> = commandRequests
     private val suggestedApps = SuggestedApps(usage)
+    private val recentlyInstalledApps = RecentlyInstalledApps()
 
     private val activeMode = MutableStateFlow<LauncherMode?>(null)
     private var enterPending = false
@@ -112,8 +113,8 @@ class SearchViewModel @Inject internal constructor(
         response,
         appIndex.index,
         bannerSource.banners,
-        menuState,
-    ) { local, response, index, banners, options -> build(local, response, index, banners, options) }
+        combine(menuState, activeMode) { options, mode -> options to mode },
+    ) { local, response, index, banners, (options, mode) -> build(local, response, index, banners, options, mode) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber), SearchUiState())
 
     init {
@@ -217,12 +218,23 @@ class SearchViewModel @Inject internal constructor(
         index: AppIndex,
         banners: List<SearchBanner>,
         options: SearchMenuState,
+        mode: LauncherMode?,
     ): SearchUiState {
         if (local.text.isBlank()) {
-            val suggestions = if (options.suggestions) suggestedApps.from(index, activeMode.value) else emptyList()
+            val recent = if (options.suggestions) {
+                recentlyInstalledApps.from(index, mode).map { it.toRow() }
+            } else {
+                emptyList()
+            }
+            val recentIds = recent.mapTo(HashSet()) { it.appId }
+            val suggestions = if (options.suggestions) {
+                suggestedApps.from(index, mode, excluded = recentIds)
+            } else {
+                emptyList()
+            }
             return SearchUiState(
                 text = local.text,
-                body = SearchBody.Idle(suggestions),
+                body = SearchBody.Idle(suggestions, recent),
                 message = local.message,
                 fieldText = local.fieldText,
                 permissionToAsk = local.permissionToAsk,

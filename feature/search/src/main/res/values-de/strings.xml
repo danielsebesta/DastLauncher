@@ -7,6 +7,7 @@
   <string name="search_best_match">Bester Treffer. Drücke die Eingabetaste, um ihn zu öffnen.</string>
   <string name="search_hint_empty">App suchen, rechnen oder Einheiten umrechnen</string>
   <string name="search_suggestions_heading">Vorgeschlagene Apps</string>
+  <string name="search_recently_installed_heading">Kürzlich installiert</string>
   <string name="search_loading_apps">Apps werden geladen</string>
   <string name="search_no_results">Keine Ergebnisse für „%1$s“</string>
   <string name="search_no_results_hint">Drücke die Eingabetaste, um im Web zu suchen. Dein Browser sendet den Text an die Suchmaschine – nicht DastLauncher.</string>

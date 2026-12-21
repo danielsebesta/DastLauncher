@@ -43,7 +43,6 @@ class EntryItemIndexesTest {
                 leadingItems = 0,
                 favouriteCount = 1,
                 sections = sections,
-                dastLauncherItems = 0,
                 hasWorkRow = true,
             ),
         )

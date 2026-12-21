@@ -71,7 +71,6 @@ internal fun HomeContent(
         favouriteCount = state.favouriteItems.size,
         sections = state.sections,
         suggestionCount = state.suggestedApps.size,
-        dastLauncherItems = state.dastLauncherSection.itemCount,
         hasWorkRow = state.workApps != null,
     )
     var privateWasLocked by remember { mutableStateOf(state.privateSpace?.isLocked != false) }
@@ -342,9 +341,7 @@ private fun rememberHomeItemIndexes(
     val privateItems = state.privateSpace?.let { space ->
         1 + if (state.privateSection.expanded) space.entries.size else 0
     } ?: 0
-    val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) +
-        privateItems +
-        state.dastLauncherSection.itemCount
+    val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) + privateItems
     return remember(
         hasLeadingCard,
         hasWidget,
@@ -364,7 +361,7 @@ private fun rememberHomeItemIndexes(
 }
 
 private fun HomeUiState.Ready.hasLeadingCard(hasSetupCards: Boolean): Boolean =
-    showNotHomeCard || recentlyInstalled.isNotEmpty() || mediaCard != null ||
+    showNotHomeCard || mediaCard != null ||
         musicSuggestion != null || hasSetupCards
 
 private const val PERCENT = 100f

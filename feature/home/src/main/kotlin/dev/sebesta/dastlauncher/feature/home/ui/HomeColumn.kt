@@ -42,7 +42,6 @@ import dev.sebesta.dastlauncher.feature.home.HomeListRow
 import dev.sebesta.dastlauncher.feature.home.HomeSection
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
-import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
 @Immutable
@@ -55,7 +54,6 @@ internal data class ColumnContent(
     val showList: Boolean = true,
     val widget: (@Composable () -> Unit)? = null,
     val suggestions: List<AppEntry> = emptyList(),
-    val dastLauncherSection: DastLauncherSection = DastLauncherSection(emptyList()),
 )
 
 @Immutable
@@ -121,12 +119,6 @@ internal fun HomeColumn(
         if (content.showList) {
             item(key = "list-gap", contentType = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
             sectionItems(content.sections, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
-            dastLauncherSectionItems(
-                section = content.dastLauncherSection,
-                environment = environment,
-                mask = mask,
-                horizontalPadding = horizontalPadding,
-            )
             val profileAlpha = mask.alphaLambda(rowEntry = PROFILE_MASK_ENTRY)
             profileItems(
                 rows = content.profileRows,

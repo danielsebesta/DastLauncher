@@ -100,18 +100,6 @@ internal object PreviewData {
     val suggestedApps: List<AppEntry> =
         listOf("Spotify", "Weather", "Gallery").map { label -> apps.first { it.label == label } }
 
-    private const val PREVIEW_NOW = 1_700_000_000_000L
-
-    val recentlyInstalledApps: List<AppEntry> =
-        listOf("Camera", "Maps", "News", "Gallery", "Chat").mapIndexed { index, label ->
-            entry(label, label.first().toString()).copy(
-                firstInstallTimeMillis = PREVIEW_NOW - (index + 1) * 3_600_000L,
-                isNew = true,
-            )
-        }
-
-    val dastLauncherSection = dastLauncherSection(recentlyInstalledApps)
-
     const val PREVIEW_FOLDER_ID = 1L
 
     private val previewFolder = HomeFavourite.Folder(

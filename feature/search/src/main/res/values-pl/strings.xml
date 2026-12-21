@@ -7,6 +7,7 @@
   <string name="search_best_match">Najlepszy wynik. Naciśnij Enter, żeby go otworzyć.</string>
   <string name="search_hint_empty">Wpisz, żeby znaleźć aplikację, coś policzyć lub przeliczyć jednostki.</string>
   <string name="search_suggestions_heading">Sugerowane aplikacje</string>
+  <string name="search_recently_installed_heading">Ostatnio zainstalowane</string>
   <string name="search_loading_apps">Wczytywanie aplikacji</string>
   <string name="search_no_results">Brak wyników dla „%1$s”</string>
   <string name="search_no_results_hint">Naciśnij Enter, żeby wyszukać w internecie. Tekst wyśle do wyszukiwarki Twoja przeglądarka, nie DastLauncher.</string>

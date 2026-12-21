@@ -213,8 +213,6 @@ sealed interface HomeEvent {
 
     data object MessageShown : HomeEvent
 
-    data class RecentlyInstalledDismissed(val app: AppEntry) : HomeEvent
-
     data class SuggestionDismissed(val app: AppEntry) : HomeEvent
 
     data object RailTeachDismissed : HomeEvent

@@ -6,6 +6,7 @@
   <string name="search_best_match">Nejlepší výsledek. Otevřete ji klávesou Enter.</string>
   <string name="search_hint_empty">Hledejte aplikace, počítejte nebo převádějte jednotky.</string>
   <string name="search_suggestions_heading">Navrhované aplikace</string>
+  <string name="search_recently_installed_heading">Nedávno nainstalované</string>
   <string name="search_loading_apps">Načítání aplikací</string>
   <string name="search_no_results">Žádné výsledky pro „%1$s“</string>
   <string name="search_no_results_hint">Enter vyhledá na webu. Text odešle vyhledávači váš prohlížeč, ne DastLauncher.</string>

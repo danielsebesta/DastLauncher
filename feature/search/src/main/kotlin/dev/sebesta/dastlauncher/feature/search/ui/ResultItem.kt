@@ -18,8 +18,12 @@ internal sealed interface ResultItem {
         override val key: String get() = "heading:suggestions"
     }
 
-    data class Row(val row: SearchRow, val highlighted: Boolean) : ResultItem {
-        override val key: String get() = row.key
+    data object RecentlyInstalledHeading : ResultItem {
+        override val key: String get() = "heading:$RECENTLY_INSTALLED_KEY_PREFIX"
+    }
+
+    data class Row(val row: SearchRow, val highlighted: Boolean, val keyPrefix: String = "") : ResultItem {
+        override val key: String get() = keyPrefix + row.key
     }
 
     data class ShowAll(val source: SearchSource, val count: Int) : ResultItem {

@@ -58,7 +58,11 @@ private enum class SearchBodyPhase {
 
 private fun SearchUiState.bodyPhase(): SearchBodyPhase = when (val current = body) {
     is SearchBody.Idle -> {
-        if (current.suggestions.isEmpty()) SearchBodyPhase.IdleEmpty else SearchBodyPhase.IdleSuggestions
+        if (current.suggestions.isEmpty() && current.recentlyInstalled.isEmpty()) {
+            SearchBodyPhase.IdleEmpty
+        } else {
+            SearchBodyPhase.IdleSuggestions
+        }
     }
 
     is SearchBody.Results -> {
@@ -139,6 +143,8 @@ private fun ResultItemContent(
         is ResultItem.SourceHeading -> BlockHeading(stringResource(item.source.labelRes()))
 
         ResultItem.SuggestionsHeading -> BlockHeading(stringResource(R.string.search_suggestions_heading))
+
+        ResultItem.RecentlyInstalledHeading -> BlockHeading(stringResource(R.string.search_recently_installed_heading))
 
         is ResultItem.Row -> RowContent(item, onEvent, contactPhotoLoader, onOpenAppOptions)
 

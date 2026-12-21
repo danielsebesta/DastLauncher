@@ -223,7 +223,6 @@ private fun ColumnPane(
                 showList = column.listOpen,
                 widget = widget?.let { slot -> { slot(widgetSlot) } },
                 suggestions = state.suggestedApps,
-                dastLauncherSection = state.dastLauncherSection,
             ),
             mask = mask,
             listState = column.listState,
@@ -318,8 +317,7 @@ private fun leadingCard(
 ): (@Composable () -> Unit)? {
     val media = state.mediaCard
     val suggestion = state.musicSuggestion
-    val hasLeadingState = media != null || suggestion != null ||
-        state.showNotHomeCard || state.recentlyInstalled.isNotEmpty()
+    val hasLeadingState = media != null || suggestion != null || state.showNotHomeCard
     if (!hasLeadingState && setupCards == null) return null
     return {
         Column {
@@ -340,14 +338,6 @@ private fun leadingCard(
                 NotHomeCard(
                     onSetAsHome = { onEvent(HomeEvent.SetAsHomeRequested) },
                     onDismiss = { onEvent(HomeEvent.NotHomeCardDismissed) },
-                )
-            }
-            if (state.recentlyInstalled.isNotEmpty()) {
-                RecentlyInstalledCard(
-                    apps = state.recentlyInstalled,
-                    onOpen = { onEvent(HomeEvent.AppLaunchRequested(it, bounds = null)) },
-                    onAddToFavourites = { onEvent(HomeEvent.AddFavourite(it)) },
-                    onDismiss = { onEvent(HomeEvent.RecentlyInstalledDismissed(it)) },
                 )
             }
             setupCards?.let { cards ->

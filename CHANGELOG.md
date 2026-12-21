@@ -5,6 +5,22 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-21
+
+### Added
+- Recently installed apps appear in the empty search view, beside eight suggestions, and follow the active mode.
+- Turning on a feature asks for the permission it needs: the next event asks for the calendar, contact search for contacts, and the notification summary shows the access card when notification access is missing. The Dast Button's Lock screen action opens the accessibility disclosure instead of sitting disabled.
+
+### Changed
+- The alphabet rail has larger letters set closer together, a rounded pyramid wave under the thumb that dims letters away from it, and a bubble that moves aside only when the thumb reaches the edge. The digits and symbols section is drawn as "#".
+- Back from an app opened from the app list or a folder returns to the same place within 6 s; the Home button or gesture, the screen turning off and later returns always land on Home at rest.
+- Home no longer lists recently installed apps; they live in search.
+- The Modes page uses the shared settings design.
+
+### Fixed
+- Home draws its finished state, icons included, as the first frame after a cold start instead of a loading spinner or letter placeholders.
+- An app's name never falls back to its package or class name.
+
 ## [0.1.1] - 2026-12-21
 
 ### Added

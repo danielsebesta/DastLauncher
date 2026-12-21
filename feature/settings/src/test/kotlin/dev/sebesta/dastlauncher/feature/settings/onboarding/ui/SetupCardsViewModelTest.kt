@@ -7,6 +7,8 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -16,10 +18,31 @@ class SetupCardsViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     @Test
-    fun allCardsShowAtFirst() = runTest {
+    fun noCardShowsBeforeTheDismissedCardsAreRead() {
+        val state = SetupCardsViewModel(FakeOnboardingPreferences()).uiState.value
+
+        assertEquals(emptyList<SetupCard>(), state.cards)
+        assertFalse(state.loaded)
+    }
+
+    @Test
+    fun allCardsShowOnceNothingIsDismissed() = runTest {
         val viewModel = cards(FakeOnboardingPreferences())
 
         assertEquals(SetupCard.entries, viewModel.uiState.value.cards)
+        assertTrue(viewModel.uiState.value.loaded)
+    }
+
+    @Test
+    fun aDismissedCardNeverShowsOnTheWayIn() = runTest {
+        val preferences = FakeOnboardingPreferences()
+        preferences.dismissSetupCard(SetupCard.Customisation)
+        val viewModel = SetupCardsViewModel(preferences)
+        val seen = mutableListOf<List<SetupCard>>()
+        backgroundScope.launch { viewModel.uiState.collect { seen += it.cards } }
+        advanceUntilIdle()
+
+        assertTrue(seen.none { SetupCard.Customisation in it })
     }
 
     @Test

@@ -18,7 +18,7 @@ internal class SetupCardsViewModel @Inject internal constructor(
     private val preferences: OnboardingPreferences,
 ) : ViewModel() {
     val uiState: StateFlow<SetupCardsUiState> = preferences.dismissedSetupCards
-        .map { dismissed -> SetupCardsUiState(cards = SetupCard.entries.filter { it !in dismissed }) }
+        .map { dismissed -> SetupCardsUiState(cards = SetupCard.entries.filter { it !in dismissed }, loaded = true) }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),

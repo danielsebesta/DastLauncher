@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameReadyWhen
 import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
 import dev.sebesta.dastlauncher.data.homerole.rememberHomeRoleRequest
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
@@ -47,6 +48,7 @@ fun HomeRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     ReportDrawnWhen { uiState is HomeUiState.Ready }
+    FirstFrameReadyWhen(uiState !is HomeUiState.Loading)
     val activity = LocalActivity.current as? ComponentActivity
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {

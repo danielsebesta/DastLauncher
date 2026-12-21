@@ -18,7 +18,6 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
-import dev.sebesta.dastlauncher.feature.home.rail.RailThinning
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -72,14 +71,12 @@ class HomeLandscapeRailTest {
             val pitch = maxOf(strip.height / (entries.size + 1), HomeTokens.MinPitch.toPx())
             val centre = { index: Int -> strip.top + pitch * (index + 1) }
             val glyph = railGlyphHeight()
-            val thinPitch = HomeTokens.ThinningPitch.toPx()
-            val drawn = entries.indices.filter { !RailThinning.isThinned(entries, it, pitch, thinPitch) }
-            drawn.zipWithNext().forEach { (upper, lower) ->
+            entries.indices.zipWithNext().forEach { (upper, lower) ->
                 val gap = centre(lower) - centre(upper)
                 val needed = (heightOf(entries[upper].kind, glyph) + heightOf(entries[lower].kind, glyph)) / 2
                 assertTrue("glyphs $upper and $lower are $gap px apart, under the $needed px they take", gap >= needed)
             }
-            assertTrue("the gear is drawn", entries.last().kind == RailEntryKind.Settings && entries.lastIndex in drawn)
+            assertTrue("the gear is the last glyph", entries.last().kind == RailEntryKind.Settings)
             val lastGlyphBottom = centre(entries.lastIndex) + glyph / 2
             val clearance = button.top - lastGlyphBottom
             assertTrue(

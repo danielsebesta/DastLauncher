@@ -22,8 +22,6 @@ internal class RailPaint(
     val starSize: Float,
     val circleRadius: Float,
     val gearSize: Float,
-    val dotRadius: Float,
-    val thinPitch: Float,
     val glyphShadowRadius: Float,
     val glyphShadowDy: Float,
     val bubbleDiameter: Float = 0f,
@@ -58,9 +56,6 @@ internal fun rememberRailPaint(): RailPaint {
                 starSize = HomeTokens.StarGlyphSize.toPx(),
                 circleRadius = HomeTokens.SymbolsGlyphRadius.toPx(),
                 gearSize = HomeTokens.GearGlyphSize.toPx(),
-                dotRadius = HomeTokens.DotRadius.toPx(),
-                thinPitch = HomeTokens.ThinningPitch.toPx() *
-                    density.fontScale.coerceIn(1f, HomeTokens.MAX_GLYPH_FONT_SCALE),
                 glyphShadowRadius = HomeTokens.GlyphShadowRadius.toPx(),
                 glyphShadowDy = HomeTokens.GlyphShadowDy.toPx(),
                 bubbleDiameter = Sizes.LetterBubbleCompact.toPx(),

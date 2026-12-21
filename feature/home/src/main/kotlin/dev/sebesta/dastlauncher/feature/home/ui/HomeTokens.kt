@@ -32,12 +32,11 @@ internal object HomeTokens {
     val MinPitch = 14.dp
 
     val MaxPitch = 30.dp
-    val ThinningPitch = 18.dp
     val GlyphEdgeInset = 24.dp
-    val GlyphFontSize = 18.sp
-    val StarGlyphSize = 18.dp
-    val SymbolsGlyphRadius = 4.dp
-    val GearGlyphSize = 18.dp
+    val GlyphFontSize = 12.sp
+    val StarGlyphSize = 12.dp
+    val SymbolsGlyphRadius = 3.dp
+    val GearGlyphSize = 12.dp
 
     val GlyphShadowRadius = 2.dp
     val GlyphShadowDy = 1.dp
@@ -51,11 +50,10 @@ internal object HomeTokens {
 
     const val SCRUB_DIMMED_ALPHA = 0.3f
     val BubbleGlyphSize = 24.dp
-    val DotRadius = 2.dp
 
     val WaveBase = 80.dp
 
-    val GlyphHalfWidth = 8.dp
+    val GlyphHalfWidth = 6.dp
 
     val WaveEdgeMargin = 16.dp
 
@@ -101,5 +99,5 @@ internal object HomeTokens {
     const val LIST_SCRIM_ALPHA = 0.96f
 
     const val ACTION_SWIPE_SHARE = 0.75f
-    const val MAX_GLYPH_FONT_SCALE = 1.3f
+    const val MAX_GLYPH_FONT_SCALE = 1.15f
 }

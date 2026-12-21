@@ -28,7 +28,8 @@ internal fun BoxScope.MediaCardLayout(
 ) {
     val openLabel = stringResource(R.string.media_card_open_session, state.sessionAppLabel)
     val actions = cardActions(state.transport, openLabel, onEvent)
-    if (state.showAlbumArt) MediaCoverGlow(art = snapshot.art, modifier = Modifier.matchParentSize())
+    val cover = rememberHeldCover(snapshot).shown
+    if (state.showAlbumArt) MediaCoverGlow(art = cover.art, modifier = Modifier.matchParentSize())
     val wave = remember { MediaLightWave() }
     Row(
         modifier = Modifier
@@ -40,7 +41,7 @@ internal fun BoxScope.MediaCardLayout(
     ) {
         if (state.showAlbumArt) {
             CoverThumbnail(
-                snapshot = snapshot,
+                cover = cover,
                 direction = direction,
                 onOpen = { onEvent(MediaCardEvent.OpenSession) },
             )

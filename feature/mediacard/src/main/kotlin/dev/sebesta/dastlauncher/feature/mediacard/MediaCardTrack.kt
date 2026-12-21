@@ -12,27 +12,18 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -45,7 +36,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 
 @Composable
 internal fun TrackIdentity(
@@ -91,56 +81,6 @@ internal data class TrackSnapshot(
     val artist: String,
     val art: ImageBitmap?,
 )
-
-@Composable
-internal fun CoverThumbnail(
-    snapshot: TrackSnapshot,
-    direction: TrackChangeDirection,
-    onOpen: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val transition = rememberTrackTransition(direction, COVER_ENTER_SCALE, COVER_EXIT_SCALE)
-    AnimatedContent(
-        targetState = snapshot,
-        contentKey = { it.key to (it.art != null) },
-        transitionSpec = { transition },
-        label = "mediaTrackCover",
-        modifier = modifier
-            .size(Sizes.MediaCoverSize)
-            .clip(MaterialTheme.shapes.medium)
-            .clearAndSetSemantics { }
-            .clickable(onClick = onOpen),
-    ) { track ->
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
-        ) {
-            val art = track.art
-            if (art != null) {
-                Image(
-                    bitmap = art,
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop,
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.mediacard_ic_headphones),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(Sizes.RowIcon),
-                    )
-                }
-            }
-        }
-    }
-}
 
 @Composable
 private fun rememberTrackTransition(

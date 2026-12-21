@@ -12,6 +12,7 @@ import android.os.UserHandle
 import android.os.UserManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
+import dev.sebesta.dastlauncher.core.model.AppDisplayName
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
@@ -124,7 +125,7 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
             sawOwner -> Cached(
                 resolved = ResolvedShortcut(
                     key = key,
-                    label = key.packageName,
+                    label = AppDisplayName.fromPackage(key.packageName),
                     ownerLabel = null,
                     activityName = null,
                     profileKind = first?.kind ?: ProfileKind.Personal,
@@ -138,7 +139,7 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
             else -> Cached(
                 resolved = ResolvedShortcut(
                     key = key,
-                    label = key.packageName,
+                    label = AppDisplayName.fromPackage(key.packageName),
                     ownerLabel = null,
                     activityName = null,
                     profileKind = first?.kind ?: ProfileKind.Personal,

@@ -190,8 +190,8 @@ class StatusBarNotificationMapperTest {
     }
 
     @Test
-    fun `an app without a label falls back to its package name`() {
-        assertEquals("com.example.chat", mapped(notification(title = "Anna")).app.label)
+    fun `an app without a label falls back to a name read from its package`() {
+        assertEquals("Chat", mapped(notification(title = "Anna")).app.label)
     }
 
     @Test

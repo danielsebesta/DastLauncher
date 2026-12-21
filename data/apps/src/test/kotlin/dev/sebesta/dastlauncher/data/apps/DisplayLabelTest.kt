@@ -12,8 +12,8 @@ class DisplayLabelTest {
             "‎Bank‏" to "Bank",
             "Zero​width" to "Zerowidth",
             "⁦Signal⁩" to "Signal",
-            " ​\n " to "com.example.app",
-            "" to "com.example.app",
+            " ​\n " to "Example",
+            "" to "Example",
             "Čtečka 😀" to "Čtečka 😀",
         )
 

@@ -126,13 +126,13 @@ class AppIndexBuilderTest {
     }
 
     @Test
-    fun `labels are cleaned and fall back to the package name`() {
+    fun `labels are cleaned and fall back to a name read from the package`() {
         val index = build(
             listOf(personal),
             mapOf(0L to listOf(activity("a", "\u200EBank\u200F "), activity("b", " \u200B\n"))),
         )
 
-        assertEquals(listOf("b", "Bank"), index.entries.map { it.label })
+        assertEquals(listOf("B", "Bank"), index.entries.map { it.label })
     }
 
     @Test

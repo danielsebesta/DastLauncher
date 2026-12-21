@@ -29,6 +29,7 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import android.util.Xml
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.model.AppDisplayName
 import org.xmlpull.v1.XmlPullParser
 import java.io.FileNotFoundException
 import java.io.InputStream
@@ -124,7 +125,11 @@ internal class AndroidIconPackPlatform @Inject constructor(
             versionCode = info.longVersionCode,
             lastUpdateTime = info.lastUpdateTime,
             themed = themed,
-            label = info.applicationInfo?.loadLabel(packageManager)?.toString() ?: packPackage,
+            label = AppDisplayName.of(
+                info.applicationInfo?.loadLabel(packageManager),
+                packPackage,
+                info.applicationInfo?.className,
+            ),
         )
     } catch (_: PackageManager.NameNotFoundException) {
         null

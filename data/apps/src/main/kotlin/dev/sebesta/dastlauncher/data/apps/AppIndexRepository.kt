@@ -8,9 +8,6 @@ import kotlinx.coroutines.flow.StateFlow
 interface AppIndexRepository {
     val index: StateFlow<AppIndex>
 
-    val firstRunAtMillis: Long
-        get() = 0L
-
     val packageChanges: Flow<PackageChange>
 
     fun refresh()

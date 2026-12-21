@@ -172,11 +172,10 @@ class SheetRulesTest {
             suspended = true,
             archived = true,
             hidden = true,
-            isNew = true,
         ).headerTags(OWN_PACKAGE)
 
         assertEquals(
-            listOf(HeaderTag.Paused, HeaderTag.Suspended, HeaderTag.Archived, HeaderTag.Hidden, HeaderTag.New),
+            listOf(HeaderTag.Paused, HeaderTag.Suspended, HeaderTag.Archived, HeaderTag.Hidden),
             tags,
         )
     }
@@ -359,7 +358,6 @@ class SheetRulesTest {
         reason: String? = null,
         archived: Boolean = false,
         hidden: Boolean = false,
-        isNew: Boolean = false,
         isHome: Boolean = true,
         shortcuts: List<PopupShortcut> = listOf(shortcut(id = "go", rank = 0, manifest = true)),
         creations: List<ShortcutCreation> = emptyList(),
@@ -379,7 +377,6 @@ class SheetRulesTest {
         suspendedReason = reason,
         archived = archived,
         hidden = hidden,
-        isNew = isNew,
         isHome = isHome,
         shortcuts = shortcuts,
         creations = creations,

@@ -21,7 +21,6 @@
   <string name="apppopup_tag_suspended">Felfüggesztve</string>
   <string name="apppopup_tag_archived">Archiválva</string>
   <string name="apppopup_tag_hidden">Rejtett</string>
-  <string name="apppopup_tag_new">Új</string>
   <string name="apppopup_work_paused">A munkahelyi alkalmazások szünetelnek</string>
   <string name="apppopup_turn_on">Bekapcsolás</string>
   <string name="apppopup_app_paused">Ez az alkalmazás szünetel</string>

@@ -35,14 +35,14 @@ internal fun AppRowSpecimen() {
                 }
             },
             profileLabel = "Work",
-            statusTags = listOf("Paused"),
+            spokenStates = listOf("Paused"),
             dimmed = true,
         )
         AppRow(
             label = "A very long application name that needs two lines to fit",
             onClick = {},
             icon = { SpecimenIcon(purple, "A") },
-            statusTags = listOf("New"),
+            statusTags = listOf("Archived"),
         )
     }
 }

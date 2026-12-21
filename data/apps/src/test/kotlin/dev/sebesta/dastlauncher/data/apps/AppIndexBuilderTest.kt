@@ -26,15 +26,11 @@ class AppIndexBuilderTest {
         profiles: List<PlatformProfile>,
         activities: Map<Long, List<PlatformActivity>>,
         isHomeApp: Boolean = true,
-        marks: LaunchMarks = LaunchMarks(firstRunAt = 0),
-        now: Long = 0,
         ownPackageName: String = OWN_PACKAGE,
         supportsPrivateSpace: Boolean = false,
         hideWhenLocked: Boolean = false,
     ) = AppIndexBuilder(
         LabelCollation(listOf(Locale.ENGLISH)),
-        marks,
-        now,
         ownPackageName,
         supportsPrivateSpace,
     ).build(profiles, activities, isHomeApp, hideWhenLocked = hideWhenLocked)
@@ -219,7 +215,6 @@ class AppIndexBuilderTest {
         val space = index.privateSpace!!
         assertFalse(space.isLocked)
         assertEquals(listOf("Bank", "Zebra"), space.entries.map { it.label })
-        assertTrue(space.entries.none { it.isNew })
         assertTrue(index.canPauseProfiles)
     }
 
@@ -252,8 +247,7 @@ class AppIndexBuilderTest {
     }
 
     @Test
-    fun `the own entry is flagged as self and is never new`() {
-        val marks = LaunchMarks(firstRunAt = 10)
+    fun `the own entry is flagged as self`() {
         val index = build(
             listOf(personal),
             mapOf(
@@ -262,31 +256,11 @@ class AppIndexBuilderTest {
                     activity("a", "Alpha", firstInstallTime = 20),
                 ),
             ),
-            marks = marks,
-            now = 30,
         )
 
         val byLabel = index.entries.associateBy { it.label }
         assertTrue(byLabel.getValue("DastLauncher").isSelf)
-        assertFalse(byLabel.getValue("DastLauncher").isNew)
         assertFalse(byLabel.getValue("Alpha").isSelf)
-        assertTrue(byLabel.getValue("Alpha").isNew)
-    }
-
-    @Test
-    fun `the new tag is set on shared entries only`() {
-        val marks = LaunchMarks(firstRunAt = 10)
-        val fresh = activity("a", "Fresh", firstInstallTime = 20)
-        val index = build(
-            listOf(personal, private),
-            mapOf(0L to listOf(fresh), 11L to listOf(activity("s", "Secret", firstInstallTime = 20))),
-            marks = marks,
-            now = 30,
-            supportsPrivateSpace = true,
-        )
-
-        assertTrue(index.entries.single().isNew)
-        assertFalse(index.privateSpace!!.entries.single().isNew)
     }
 
     private companion object {

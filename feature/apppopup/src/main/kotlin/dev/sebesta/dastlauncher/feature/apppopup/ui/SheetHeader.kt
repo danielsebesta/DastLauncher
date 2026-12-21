@@ -13,7 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.FiberNew
 import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
@@ -243,7 +242,6 @@ private fun HeaderTag.label(): String = when (this) {
     HeaderTag.Suspended -> stringResource(R.string.apppopup_tag_suspended)
     HeaderTag.Archived -> stringResource(R.string.apppopup_tag_archived)
     HeaderTag.Hidden -> stringResource(R.string.apppopup_tag_hidden)
-    HeaderTag.New -> stringResource(R.string.apppopup_tag_new)
 }
 
 private fun HeaderTag.icon(): ImageVector = when (this) {
@@ -251,7 +249,6 @@ private fun HeaderTag.icon(): ImageVector = when (this) {
     HeaderTag.Suspended -> Icons.Filled.HourglassEmpty
     HeaderTag.Archived -> Icons.Filled.Archive
     HeaderTag.Hidden -> Icons.Filled.VisibilityOff
-    HeaderTag.New -> Icons.Filled.FiberNew
 }
 
 @Preview

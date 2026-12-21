@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.FiberNew
 import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -300,7 +299,6 @@ private fun FolderMember.headerTags(): List<HeaderTag> = buildList {
     if (suspended) add(HeaderTag.Suspended)
     if (archived) add(HeaderTag.Archived)
     if (hidden) add(HeaderTag.Hidden)
-    if (isNew) add(HeaderTag.New)
 }
 
 @Composable
@@ -309,7 +307,6 @@ private fun HeaderTag.memberLabel(): String = when (this) {
     HeaderTag.Suspended -> stringResource(R.string.apppopup_tag_suspended)
     HeaderTag.Archived -> stringResource(R.string.apppopup_tag_archived)
     HeaderTag.Hidden -> stringResource(R.string.apppopup_tag_hidden)
-    HeaderTag.New -> stringResource(R.string.apppopup_tag_new)
 }
 
 @Preview
@@ -338,5 +335,4 @@ private fun HeaderTag.memberIcon() = when (this) {
     HeaderTag.Suspended -> Icons.Filled.HourglassEmpty
     HeaderTag.Archived -> Icons.Filled.Archive
     HeaderTag.Hidden -> Icons.Filled.VisibilityOff
-    HeaderTag.New -> Icons.Filled.FiberNew
 }

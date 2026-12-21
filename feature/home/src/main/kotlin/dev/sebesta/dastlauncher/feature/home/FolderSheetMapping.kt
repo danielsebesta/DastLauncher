@@ -66,6 +66,5 @@ private fun AppEntry.toSheetMember(notifications: RowNotifications) = SheetMembe
     suspended = isSuspended,
     archived = isArchived,
     hidden = hiddenLevel != HiddenLevel.Shown,
-    isNew = isNew,
     preview = notifications.of(id)?.preview?.text?.replace('\n', ' '),
 )

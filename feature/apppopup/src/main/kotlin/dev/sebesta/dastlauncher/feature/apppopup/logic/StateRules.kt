@@ -17,7 +17,6 @@ internal enum class HeaderTag {
     Suspended,
     Archived,
     Hidden,
-    New,
 }
 
 internal fun AppSheetContent.stateLine(): StateLine? = when {
@@ -39,5 +38,4 @@ internal fun AppSheetContent.headerTags(ownPackageName: String): List<HeaderTag>
     if (suspended) add(HeaderTag.Suspended)
     if (archived) add(HeaderTag.Archived)
     if ((hidden || visibility != Visibility.Shown) && !isOwnEntry(ownPackageName)) add(HeaderTag.Hidden)
-    if (isNew) add(HeaderTag.New)
 }

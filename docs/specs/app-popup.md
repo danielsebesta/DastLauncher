@@ -30,7 +30,7 @@ Words used in this spec: the **App sheet** is the bottom sheet for one app entry
 
 | # | Block | Shows | Owner |
 |---|---|---|---|
-| 1 | Header | Icon, shown name, the original name beneath it when the entry is renamed, profile badge and state tags (work, private, paused, suspended, archived, hidden, new) | This spec |
+| 1 | Header | Icon, shown name, the original name beneath it when the entry is renamed, profile badge and state tags (work, private, paused, suspended, archived, hidden) | This spec |
 | 2 | State line | One line explaining a state that limits the sheet, with one button (rule 30) | This spec |
 | 3 | Shortcuts | The app's shortcuts (2.3) | This spec |
 | 4 | Actions | The action grid (2.4) | This spec |

@@ -21,7 +21,6 @@
     <string name="apppopup_tag_suspended">Askıya alındı</string>
     <string name="apppopup_tag_archived">Arşivlendi</string>
     <string name="apppopup_tag_hidden">Gizli</string>
-    <string name="apppopup_tag_new">Yeni</string>
     <string name="apppopup_work_paused">İş uygulamaları duraklatıldı</string>
     <string name="apppopup_turn_on">Aç</string>
     <string name="apppopup_app_paused">Bu uygulama duraklatıldı</string>

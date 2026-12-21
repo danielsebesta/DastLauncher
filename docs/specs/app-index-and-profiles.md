@@ -19,13 +19,13 @@ The app index is the single list of everything the user can launch, across the p
 | DastLauncher's own entry | Yes, in the personal profile | Icon and label | Opens DastLauncher settings (rule 2) |
 | App the system lists as an "app info" entry (it requests permissions, but its launcher activity is turned off) | Yes | Like an ordinary app | The system opens the app's info page |
 | Disabled app | No | Not shown | Returns when it is enabled again (rule 14) |
-| Suspended app (app timer, focus mode, device policy) | Yes | Dimmed, with a pause glyph and a "Paused" tag | Asks the system to open it; the system shows its own explanation |
+| Suspended app (app timer, focus mode, device policy) | Yes | Desaturated; TalkBack reads "paused" (rule 39) | Asks the system to open it; the system shows its own explanation |
 | Archived app (Android 15+) | Yes | Dimmed, with the system's cloud overlay and an "Archived" tag | The system confirms and restores it; the row shows "Restoring n %" until it is installed |
 | App still loading after an incremental install (Android 12+) | Yes | A "n %" tag | Opens; the system handles the wait |
 | App being installed for the first time | No | Not shown | Appears once it is installed (rule 9) |
 | Instant app | No | Not shown | Not applicable |
 | Work app | Yes, mixed into A–Z | The system's work badge on the icon | Opens in the work profile |
-| Work app while work apps are paused | Yes | Dimmed, with the badge and a "Paused" tag | Rule 45 |
+| Work app while work apps are paused | Yes | Dimmed, with the badge; TalkBack reads "paused" (rule 39) | Rule 45 |
 | Private app | Only while the Private Space is unlocked, and only in its own section | The system's private badge | Opens in the private profile |
 
 3. **Choice:** an app being installed for the first time gets no placeholder row. Reason: without `QUERY_ALL_PACKAGES`, the system withholds install-session details for a package the launcher cannot yet see (see Platform notes).
@@ -117,11 +117,11 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 36. A section with no visible entries disappears from both the list and the rail.
 37. Custom icon: stored as a reference, either to an icon pack and one of its drawables, or to an image the user picked, which is copied into DastLauncher's private storage. If the pack is uninstalled, the default icon shows and the reference is kept, so the custom icon comes back with the pack. Picking and drawing icons belong to the customisation spec.
 
-### Recently installed marker
+### State tags on rows
 
-38. An entry shows a "New" tag in the app list and in search when three things hold: its package was first installed in the last 3 days, after DastLauncher's first run, and it has not been launched from DastLauncher since.
-39. The tag disappears on the first launch from any DastLauncher surface, or after 3 days, whichever comes first. Updates never add it; reinstalling the app does.
-40. Apps restored during device setup, before DastLauncher's first run, never get the tag.
+38. **Choice:** rows carry no "New" tag. Reason: whoever installed the app already knows it is new, and search's "Recently installed" section ([search.md](search.md) rule 8) finds it again. Maintainer decision, 2026-12-21.
+39. A row shows a text tag only for a state that changes what a tap does and that the icon does not already show: "Archived" and the loading "n %". A suspended app is desaturated and an app in a paused profile is dimmed, with no tag; TalkBack still reads "paused" after the label. Search rows follow the same rule.
+40. The app sheet keeps its state tags and state line ([app-popup.md](app-popup.md) rows 1 and 2), because that is where the user goes for an app's details.
 
 ### Work profile
 
@@ -129,7 +129,7 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 42. Search marks work results the same way. Work apps can be favourites, renamed, hidden and given custom icons, just like personal apps.
 43. Whenever a work profile exists, a "Work apps" row follows the "#" section. It holds a switch for on or paused.
 44. Pausing and resuming take effect when the system confirms them; the system may ask for the work credential first. All work entries change state within 1 s of the system broadcast.
-45. While paused, work entries stay in place, dimmed, with a "Paused" tag. Tapping one opens a dialog, "Work apps are paused", with "Turn on" and "Cancel". "Turn on" resumes the profile and then opens the tapped app once the profile is available. If that takes more than 10 s, nothing opens.
+45. While paused, work entries stay in place, dimmed (rule 39). Tapping one opens a dialog, "Work apps are paused", with "Turn on" and "Cancel". "Turn on" resumes the profile and then opens the tapped app once the profile is available. If that takes more than 10 s, nothing opens.
 46. Without the home role, the switch is disabled. The row explains that pausing needs DastLauncher as the home app and offers a "Set as home app" button. Tapping a paused work app then asks the system to open it, and the system responds (not confirmed; see Platform notes).
 47. Any other non-private profile the system exposes, such as a clone profile, is treated like the work profile, with the system's own badge and label.
 
@@ -143,7 +143,7 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 53. Locking happens through the Lock button, or when the system locks the space (for example on screen-off, if the user set that). **Guarantee:** within 1 s of the system broadcast, every private entry, label, icon, shortcut, search result, open app sheet and open row popup is gone from the screen and from memory.
 54. Hide when locked: on Android 16+, DastLauncher follows the system setting. On Android 15 it offers its own setting, off by default. While the space is hidden and locked, even the header is absent.
 55. On Android 15+, searching "private space" (or the Czech "soukromý prostor") always returns a "Private space" result, whether or not a space exists. Tapping it unlocks the space if one exists; otherwise it opens system settings, where the user can set one up.
-56. Nothing about private apps is written to disk, cached on disk, logged, exported or backed up. That rules out label cache rows, the icon disk cache, usage counts, "New" tag state, favourites, folders, renames, visibility and custom icons. A private app's app sheet therefore offers only shortcuts, App info and Uninstall, and its row popup only notifications and shortcuts.
+56. Nothing about private apps is written to disk, cached on disk, logged, exported or backed up. That rules out label cache rows, the icon disk cache, usage counts, favourites, folders, renames, visibility and custom icons. A private app's app sheet therefore offers only shortcuts, App info and Uninstall, and its row popup only notifications and shortcuts.
 57. Private apps appear in search only while the space is unlocked, marked with the private badge.
 
 ### Uninstall and app info
@@ -186,7 +186,7 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 
 ## 5. Accessibility
 
-- TalkBack reads each row as its label followed by its states: "Gmail, work, paused", "Maps, archived", "Signal, new", "Bank, restoring 45 percent". State is never shown by colour alone: every state has a glyph or a text tag.
+- TalkBack reads each row as its label followed by its states: "Gmail, work, paused", "Maps, archived", "Bank, restoring 45 percent". State is never shown by colour alone: a state is shown by a text tag, a badge, or a dimmed or desaturated icon (rule 39), and is always spoken.
 - Section headers are headings, so heading navigation moves letter by letter without the rail. "#" is read as "Numbers and symbols".
 - Every row exposes custom actions: Open, App options and, for a paused work app, "Turn on work apps". These cover Switch Access as well.
 - When the focused row disappears, focus moves to the next row. Adding or removing entries makes no announcement.
@@ -229,15 +229,15 @@ Android 15's launcher requirements are confirmed in the behaviour-changes page: 
 ## 7. Data
 
 - **Memory only:** the index itself, install progress, and everything about the private profile.
-- **Database:** customisations per entry, personal and work only: identity (package, activity, and the profile serial from `UserManager.getSerialNumberForUser`, API 17, which is never reused), custom label, visibility, custom icon reference, the install time at which the entry was launched (for the "New" tag), and the tombstone date. Also a label cache: identity, language, package update stamp and label.
+- **Database:** customisations per entry, personal and work only: identity (package, activity, and the profile serial from `UserManager.getSerialNumberForUser`, API 17, which is never reused), custom label, visibility, custom icon reference, and the tombstone date. Also a label cache: identity, language, package update stamp and label.
 - **Files:** icon images the user picked, in private app storage.
 - **Settings:** "Mark new apps" and, on Android 15, "Hide private space when locked".
-- **Backup export:** customisations, with the profile written as "personal" or "work". On restore, work entries map to the current work profile, or are dropped if there is none. The export never includes the label cache, tombstones, "New" tag state, anything private, or the hide-private setting, because exporting that setting would reveal that a space exists.
+- **Backup export:** customisations, with the profile written as "personal" or "work". On restore, work entries map to the current work profile, or are dropped if there is none. The export never includes the label cache, tombstones, anything private, or the hide-private setting, because exporting that setting would reveal that a space exists.
 
 ## 8. Acceptance criteria
 
 1. On a cold start, the index for the personal and work profiles equals the system's launcher-activity list for each profile, including DastLauncher's own entry in the personal profile (scripted comparison).
-2. Installing an app with home visible shows it within 1 s in the right section, with a "New" tag; launching it removes the tag.
+2. Installing an app with home visible shows it within 1 s in the right section, with no tag (rule 38).
 3. Uninstalling a favourite that is also in a folder removes it from the list, rail, search, favourites and folder within 1 s.
 4. Process death: kill the process, uninstall a favourite with adb, then press Home; the app never appears. Reinstalled within 30 days, it returns to its favourite slot with its custom name. An app installed while the process was dead is listed after Home.
 5. A fake that drops one removal callback leaves the entry until the next resume, then removes it.
@@ -269,4 +269,4 @@ Placeholder rows for first-time installs; filing CJK names by the app's English 
 1. **Czech letters on the rail.** Decided 2026-12-18: the rail shows the basic A to Z; Č, Ch, Ř, Š and Ž fold into C, C, R, S and Z (rule 22).
 2. **Readable Cyrillic romanisation.** ICU's ISO 9 style files "Яндекс" under A (Â). A readable scheme (Я becomes Ya) would need our own tables. Recommended: ship ICU's output in 1.0.
 3. **`QUERY_ALL_PACKAGES` in the F-Droid build**, only to show first-time installs. Recommended: no; one manifest for every channel.
-4. **Retention.** 30 days for tombstones and 3 days for the "New" tag. Recommended: as written.
+4. **Retention.** 30 days for tombstones. Recommended: as written.

@@ -11,7 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 
-class LauncherAndMarksTest {
+class LauncherAndRedactionTest {
     private class FakeStarter : ActivityStarter {
         val calls = mutableListOf<String>()
         var result = true
@@ -77,21 +77,6 @@ class LauncherAndMarksTest {
         assertEquals(listOf("details:example.launcher:0", "uninstall:example.launcher:0"), starter.calls)
         starter.result = false
         assertFalse(launcher.launch(AppEntryId("example.alpha", "example.Main", 0)))
-    }
-
-    @Test
-    fun `launch marks start at the process start and record per entry`() {
-        val store = InMemoryLaunchMarkStore(WallClock { 1234L })
-        val id = AppEntryId("example.alpha", "example.Main", 0)
-        val other = AppEntryId("example.alpha", "example.Main", 10)
-
-        assertEquals(1234L, store.marks.value.firstRunAt)
-        assertEquals(emptyMap<AppEntryId, Long>(), store.marks.value.launchedInstallTimes)
-        store.recordLaunch(id, firstInstallTime = 2000)
-        store.recordLaunch(other, firstInstallTime = 3000)
-        store.recordLaunch(id, firstInstallTime = 4000)
-        assertEquals(mapOf(id to 4000L, other to 3000L), store.marks.value.launchedInstallTimes)
-        assertEquals(1234L, store.marks.value.firstRunAt)
     }
 
     @Test

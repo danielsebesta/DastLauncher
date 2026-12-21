@@ -52,7 +52,6 @@
   <string name="home_profile_private">Privado</string>
   <string name="home_tag_paused">Pausado</string>
   <string name="home_tag_archived">Arquivado</string>
-  <string name="home_tag_new">Novo</string>
   <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">Apps de trabalho</string>
   <string name="home_work_apps_needs_home_app">Defina o DastLauncher como app da tela inicial para pausar os apps de trabalho.</string>

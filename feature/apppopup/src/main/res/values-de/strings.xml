@@ -21,7 +21,6 @@
   <string name="apppopup_tag_suspended">Ausgesetzt</string>
   <string name="apppopup_tag_archived">Archiviert</string>
   <string name="apppopup_tag_hidden">Ausgeblendet</string>
-  <string name="apppopup_tag_new">Neu</string>
   <string name="apppopup_work_paused">Arbeits-Apps sind pausiert</string>
   <string name="apppopup_turn_on">Aktivieren</string>
   <string name="apppopup_app_paused">Diese App ist pausiert</string>

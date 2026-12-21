@@ -21,7 +21,6 @@
   <string name="apppopup_tag_suspended">Zawieszony</string>
   <string name="apppopup_tag_archived">Zarchiwizowany</string>
   <string name="apppopup_tag_hidden">Ukryty</string>
-  <string name="apppopup_tag_new">Nowy</string>
   <string name="apppopup_work_paused">Aplikacje służbowe są wstrzymane</string>
   <string name="apppopup_turn_on">Włącz</string>
   <string name="apppopup_app_paused">Ta aplikacja jest wstrzymana</string>

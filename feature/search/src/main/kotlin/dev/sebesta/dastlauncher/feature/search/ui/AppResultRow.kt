@@ -32,11 +32,13 @@ internal fun AppResultRow(
     onLongClick: () -> Unit = {},
 ) {
     val suspended = row.availability == Availability.Suspended
-    val tags = listOfNotNull(
+    val spokenStates = listOfNotNull(
         when (row.availability) {
             Availability.Available -> null
             Availability.Suspended, Availability.Paused -> stringResource(R.string.search_tag_paused)
         },
+    )
+    val tags = listOfNotNull(
         if (row.hidden != HiddenLevel.Everywhere) stringResource(R.string.search_tag_hidden) else null,
     )
     AppRow(
@@ -55,6 +57,7 @@ internal fun AppResultRow(
         modifier = modifier.highlightedIf(highlighted),
         profileLabel = row.profile.label(),
         statusTags = tags,
+        spokenStates = spokenStates,
         dimmed = row.availability == Availability.Paused,
         suspended = suspended,
         backdrop = Backdrop.Surface,

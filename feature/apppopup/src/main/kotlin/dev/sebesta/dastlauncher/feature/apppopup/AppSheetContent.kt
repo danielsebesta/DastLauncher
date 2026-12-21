@@ -15,7 +15,6 @@ data class AppSheetContent(
     val suspendedReason: String? = null,
     val archived: Boolean = false,
     val hidden: Boolean = false,
-    val isNew: Boolean = false,
     val isFavourite: Boolean = false,
     val canUninstall: Boolean = true,
     val publishesWidgets: Boolean = false,

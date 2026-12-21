@@ -55,8 +55,6 @@ class AppCatalogSnapshotStoreTest {
         val collation = LabelCollation(listOf(Locale.ENGLISH))
         val index = AppIndexBuilder(
             collation = collation,
-            marks = LaunchMarks(firstRunAt = 0L),
-            now = 0L,
             ownPackageName = "dev.sebesta.dastlauncher",
             supportsPrivateSpace = true,
         ).build(
@@ -98,8 +96,6 @@ class AppCatalogSnapshotStoreTest {
         val collation = LabelCollation(listOf(Locale.ENGLISH))
         val index = AppIndexBuilder(
             collation = collation,
-            marks = LaunchMarks(firstRunAt = 0L),
-            now = 0L,
             ownPackageName = "dev.sebesta.dastlauncher",
         ).build(
             profiles = listOf(personal),
@@ -127,8 +123,6 @@ class AppCatalogSnapshotStoreTest {
         val collation = LabelCollation(listOf(Locale.ENGLISH))
         val warmIndex = AppIndexBuilder(
             collation = collation,
-            marks = LaunchMarks(firstRunAt = 0L),
-            now = 0L,
             ownPackageName = "dev.sebesta.dastlauncher",
         ).build(
             profiles = listOf(personal),
@@ -154,12 +148,9 @@ class AppCatalogSnapshotStoreTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
         scopes += scope
-        val clock = WallClock { 1_000_000L }
         val repository = PlatformAppIndexRepository(
             platform = gatedPlatform,
             homeApp = MutableStateFlow(true),
-            launchMarks = InMemoryLaunchMarkStore(clock),
-            clock = clock,
             iconLoader = RecordingAppIconLoader(),
             customisations = MutableStateFlow(AppCustomisation()),
             scope = scope,
@@ -190,12 +181,9 @@ class AppCatalogSnapshotStoreTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
         scopes += scope
-        val clock = WallClock { 1_000_000L }
         val repository = PlatformAppIndexRepository(
             platform = platform,
             homeApp = MutableStateFlow(true),
-            launchMarks = InMemoryLaunchMarkStore(clock),
-            clock = clock,
             iconLoader = RecordingAppIconLoader(),
             customisations = MutableStateFlow(AppCustomisation()),
             scope = scope,

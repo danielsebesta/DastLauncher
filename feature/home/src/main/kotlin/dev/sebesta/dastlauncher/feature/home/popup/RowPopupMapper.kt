@@ -45,7 +45,6 @@ private fun AppEntry.toSheetContent(
     workPaused = isProfilePaused,
     suspended = isSuspended,
     archived = isArchived,
-    isNew = isNew,
     canUninstall = canBeUninstalled,
     isHome = isHomeApp,
     capabilities = SheetCapabilities(

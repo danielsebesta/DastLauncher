@@ -42,8 +42,6 @@ class PrivateSpacePrivacyTest {
     private val customisation = MutableStateFlow(AppCustomisation())
     private val scopes = mutableListOf<CoroutineScope>()
 
-    private fun TestScope.clock() = WallClock { FIRST_RUN + testScheduler.currentTime }
-
     private fun test(body: suspend TestScope.() -> Unit) = runTest {
         try {
             body()
@@ -60,11 +58,13 @@ class PrivateSpacePrivacyTest {
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
         scopes += scope
         return PlatformAppIndexRepository(
-            platform, homeApp,
-            InMemoryLaunchMarkStore(
-                clock(),
-            ),
-            clock(), icons, customisation, scope, dispatcher, history,
+            platform,
+            homeApp,
+            icons,
+            customisation,
+            scope,
+            dispatcher,
+            history,
         )
     }
 
@@ -188,8 +188,6 @@ class PrivateSpacePrivacyTest {
         )
         val index = AppIndexBuilder(
             LabelCollation(listOf(Locale.ENGLISH)),
-            LaunchMarks(firstRunAt = 0),
-            now = 0,
             ownPackageName = OWN_PACKAGE,
             supportsPrivateSpace = true,
         ).build(
@@ -286,7 +284,6 @@ class PrivateSpacePrivacyTest {
     }
 
     private companion object {
-        const val FIRST_RUN = 1_800_000_000_000L
         const val OWN_PACKAGE = "dev.sebesta.dastlauncher"
         const val SENTINEL = "SENTINEL-LEAK"
     }

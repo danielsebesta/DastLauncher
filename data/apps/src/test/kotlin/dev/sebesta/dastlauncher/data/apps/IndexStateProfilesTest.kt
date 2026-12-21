@@ -94,36 +94,6 @@ class IndexStateProfilesTest {
     }
 
     @Test
-    fun `the next new tag expiry is the earliest shared one and never a private one`() {
-        val firstRun = 1_000_000L
-        val day = 24L * 60 * 60 * 1000
-        val state = IndexState(
-            profiles = listOf(personal, work, private),
-            activities = mapOf(
-                0L to listOf(activity("example.alpha", firstInstallTime = firstRun + 2 * day)),
-                10L to listOf(activity("example.beta", firstInstallTime = firstRun + day)),
-                20L to listOf(activity("example.secret", firstInstallTime = firstRun + day / 2)),
-            ),
-        )
-
-        val expiry = state.nextNewTagExpiry(LaunchMarks(firstRunAt = firstRun), now = firstRun + 2 * day)
-
-        assertEquals(firstRun + day + NEW_TAG_DURATION_MS, expiry)
-    }
-
-    @Test
-    fun `no showing new tag means no expiry`() {
-        val firstRun = 1_000_000L
-        val state = IndexState(
-            profiles = listOf(personal),
-            activities = mapOf(0L to listOf(activity("example.alpha", firstInstallTime = firstRun - 1))),
-        )
-
-        assertNull(state.nextNewTagExpiry(LaunchMarks(firstRunAt = firstRun), now = firstRun))
-        assertNull(IndexState().nextNewTagExpiry(LaunchMarks(firstRunAt = firstRun), now = firstRun))
-    }
-
-    @Test
     fun `the state prints profile kinds and counts only`() {
         val printed = state().toString()
 

@@ -194,7 +194,7 @@ The parser is our own. The text is a calculation only if all of it parses and it
 
 ### 2.11 Profiles
 
-60. Work apps and their shortcuts are searchable and carry the work badge. While the work profile is paused, its apps stay in the results dimmed with a "paused" label, sort last among equals, and tapping one opens the profiles spec's prompt to turn work apps on; its shortcuts are left out.
+60. Work apps and their shortcuts are searchable and carry the work badge. While the work profile is paused, its apps stay in the results dimmed, with "paused" spoken by TalkBack ([app-index-and-profiles.md](app-index-and-profiles.md) rule 39), sort last among equals, and tapping one opens the profiles spec's prompt to turn work apps on; its shortcuts are left out.
 61. Contacts, calendar and files come from the personal profile only in 1.0.
 62. Private Space apps are searchable only on Android 15 or later, while DastLauncher holds the home role and the space is unlocked. They carry the private badge, rank on text alone, and are never suggested. Their shortcuts are not searched in 1.0.
 63. A locked Private Space gives nothing: no rows, no placeholder, no card, no count. If it locks while search is open, its rows disappear at once and the best match is decided again.
@@ -240,7 +240,7 @@ The parser is our own. The text is a calculation only if all of it parses and it
 | Source failed or timed out | Its block is absent; no message | The next keystroke runs it again |
 | Permission missing (contacts, calendar, files) | An outlined card in the block's place once the text is long enough for that source | "Allow" asks for the permission, or opens the app's system settings page if the system no longer asks; "Turn off" disables the source |
 | Not the home app | The same card in the shortcuts block; Private Space apps absent | "Set as home app" opens the system's home-app choice; "Turn off" |
-| Work profile paused | Work apps dimmed with "paused" | Tap to turn work apps on |
+| Work profile paused | Work apps dimmed; TalkBack reads "paused" | Tap to turn work apps on |
 | Private Space locked | Nothing | Unlock it where the profiles spec says |
 | App suspended | Row dimmed | Tapping lets the system show its explanation |
 | Result gone or no app can open it | The row disappears if its item was removed; a tap that still lands shows a snackbar and search stays open | Install or choose a handler |

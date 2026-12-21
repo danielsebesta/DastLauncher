@@ -59,7 +59,6 @@
   <string name="home_profile_private">Приватний</string>
   <string name="home_tag_paused">Призупинено</string>
   <string name="home_tag_archived">Архівовано</string>
-  <string name="home_tag_new">Нове</string>
   <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">Робочі додатки</string>
   <string name="home_work_apps_needs_home_app">Щоб призупиняти робочі додатки, зробіть DastLauncher головним додатком.</string>

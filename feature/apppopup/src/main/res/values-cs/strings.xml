@@ -21,7 +21,6 @@
   <string name="apppopup_tag_suspended">Pozastaveno systémem</string>
   <string name="apppopup_tag_archived">Archivováno</string>
   <string name="apppopup_tag_hidden">Skryto</string>
-  <string name="apppopup_tag_new">Nové</string>
   <string name="apppopup_work_paused">Pracovní aplikace jsou pozastavené</string>
   <string name="apppopup_turn_on">Zapnout</string>
   <string name="apppopup_app_paused">Tato aplikace je pozastavená</string>

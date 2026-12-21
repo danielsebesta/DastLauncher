@@ -51,7 +51,6 @@
     <string name="home_profile_private">Özel</string>
     <string name="home_tag_paused">Duraklatıldı</string>
     <string name="home_tag_archived">Arşivlendi</string>
-    <string name="home_tag_new">Yeni</string>
     <string name="home_tag_loading">%%%1$d</string>
     <string name="home_work_apps_title">İş uygulamaları</string>
     <string name="home_work_apps_needs_home_app">İş uygulamalarını duraklatmak için DastLauncher’ı ana ekran uygulaması yapın.</string>

@@ -106,6 +106,7 @@ internal fun AppRow(
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
         statusTags = states.tags,
+        spokenStates = states.spokenStates,
         suspended = states.suspended,
         customActions = customActions,
         onClickLabel = stringResource(R.string.home_app_action_open),
@@ -290,7 +291,7 @@ private fun AppRowPausedWorkPreview() {
     DastLauncherTheme {
         val scope = rememberCoroutineScope()
         AppRow(
-            app = PreviewApp.copy(profileKind = ProfileKind.Work, isProfilePaused = true, isNew = true),
+            app = PreviewApp.copy(profileKind = ProfileKind.Work, isProfilePaused = true),
             layer = RowLayer.AppList,
             environment = previewEnvironment(scope, ThumbSide.Right),
             alpha = { 1f },

@@ -47,8 +47,6 @@ class AppIndexRepositoryTest {
     private val platform = FakeAppPlatform().apply { supportsPrivateSpace = true }
     private val homeApp = MutableStateFlow(false)
 
-    private fun TestScope.clock() = WallClock { FIRST_RUN + testScheduler.currentTime }
-
     private val scopes = mutableListOf<CoroutineScope>()
 
     private fun test(body: suspend TestScope.() -> Unit) = runTest {
@@ -63,9 +61,6 @@ class AppIndexRepositoryTest {
 
     private fun TestScope.repository(
         icons: AppIconLoader = RecordingAppIconLoader(),
-        marks: LaunchMarkStore = InMemoryLaunchMarkStore(
-            clock(),
-        ),
         history: FakeLaunchHistory = FakeLaunchHistory(),
         hideWhenLocked: Flow<Boolean> = MutableStateFlow(false),
     ): PlatformAppIndexRepository {
@@ -75,8 +70,6 @@ class AppIndexRepositoryTest {
         return PlatformAppIndexRepository(
             platform,
             homeApp,
-            marks,
-            clock(),
             icons,
             customisation,
             scope,
@@ -599,24 +592,6 @@ class AppIndexRepositoryTest {
     }
 
     @Test
-    fun `a private app is never recorded as launched`() = test {
-        platform.profiles = listOf(personal, private)
-        platform.set(0, activity("p", "Alpha", firstInstallTime = FIRST_RUN + 1))
-        platform.set(11, activity("secret", "Secret", firstInstallTime = FIRST_RUN + 1))
-        homeApp.value = true
-        val marks = InMemoryLaunchMarkStore(clock())
-        val repository = repository(marks = marks)
-        advanceUntilIdle()
-
-        repository.markLaunched(AppEntryId("secret", "secret.Main", private.serial))
-        repository.markLaunched(AppEntryId("p", "p.Main", personal.serial))
-        advanceUntilIdle()
-
-        assertEquals(setOf(AppEntryId("p", "p.Main", personal.serial)), marks.marks.value.launchedInstallTimes.keys)
-        assertFalse(repository.index.value.privateSpace!!.entries.single().isNew)
-    }
-
-    @Test
     fun `a successful launch is recorded once and private and own launches are not`() = test {
         platform.profiles = listOf(personal, work, private)
         platform.set(0, activity("p", "Alpha"), activity(platform.ownPackageName, "DastLauncher"))
@@ -668,35 +643,6 @@ class AppIndexRepositoryTest {
     }
 
     @Test
-    fun `an app installed after the first run is new until it is launched or three days pass`() = test {
-        platform.set(0, activity("old", "Old", firstInstallTime = FIRST_RUN - 1))
-        val repository = repository()
-        advanceUntilIdle()
-        assertTrue(repository.index.value.entries.none { it.isNew })
-
-        platform.install(0, activity("fresh", "Fresh", firstInstallTime = FIRST_RUN + 1))
-        platform.send(PlatformEvent.PackagesChanged(0, listOf("fresh")))
-        advanceTimeBy(100)
-        assertEquals(listOf("Fresh"), repository.index.value.entries.filter { it.isNew }.map { it.label })
-
-        repository.markLaunched(AppEntryId("fresh", "fresh.Main", 0))
-        advanceTimeBy(100)
-        assertTrue(repository.index.value.entries.none { it.isNew })
-    }
-
-    @Test
-    fun `the new tag disappears after three days without a refresh`() = test {
-        platform.set(0, activity("fresh", "Fresh", firstInstallTime = FIRST_RUN + 1))
-        val repository = repository()
-        advanceTimeBy(100)
-        assertTrue(repository.index.value.entries.single().isNew)
-
-        advanceTimeBy(TimeUnit.DAYS.toMillis(3) + 2)
-
-        assertFalse(repository.index.value.entries.single().isNew)
-    }
-
-    @Test
     fun `pausing a profile needs the home role`() = test {
         platform.set(0, activity("a", "Alpha"))
         val repository = repository()
@@ -713,7 +659,6 @@ class AppIndexRepositoryTest {
     }
 
     private companion object {
-        const val FIRST_RUN = 1_800_000_000_000L
         const val RETRY_FIRST_MS = 500L
         const val SENTINEL = "SENTINEL-LEAK"
     }

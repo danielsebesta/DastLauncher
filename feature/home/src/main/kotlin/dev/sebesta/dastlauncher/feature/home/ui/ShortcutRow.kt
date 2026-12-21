@@ -75,7 +75,6 @@ internal fun ShortcutRow(
 
         else -> stringResource(R.string.home_shortcut_state)
     }
-    val pausedTag = stringResource(R.string.home_tag_paused)
     DisposableEffect(layer, id) { onDispose { bounds.remove(layer, id) } }
 
     DesignSystemAppRow(
@@ -99,7 +98,6 @@ internal fun ShortcutRow(
         preview = null,
         notificationCount = 0,
         profileLabel = spokenState,
-        statusTags = if (shortcut.isProfilePaused) listOf(pausedTag) else emptyList(),
         dimmed = shortcut.isDimmed,
         customActions = customActions,
         onClickLabel = stringResource(R.string.home_app_action_open),

@@ -65,6 +65,7 @@ internal class ShortcutsProvider(
         val extra = modeHiddenExtra(apps, mode)
         val appEntries = apps
             .filter { it.profileKind != ProfileKind.Private && !it.isModeHidden(extra) }
+            .distinctBy { it.id.packageName to it.id.profileSerial }
             .flatMap { app ->
                 read(app.id.packageName, app.id.profileSerial)
                     .filterNot { pages.covers(app.id.packageName, it) }

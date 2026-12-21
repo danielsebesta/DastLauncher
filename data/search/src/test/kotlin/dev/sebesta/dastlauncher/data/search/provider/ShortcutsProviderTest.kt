@@ -184,6 +184,17 @@ class ShortcutsProviderTest {
     }
 
     @Test
+    fun `an app with several launcher activities lists each of its shortcuts once`() = runTest {
+        val editor = calendar.copy(id = calendar.id.copy(activityName = "Editor"), label = "Calendar editor")
+        index.value = indexOf(listOf(calendar, editor, mail))
+
+        val rows = provider().rows("new")
+
+        assertEquals(listOf("New event"), rows.map { it.entry.title })
+        assertEquals(rows.map { it.id }.distinct(), rows.map { it.id })
+    }
+
+    @Test
     fun `a shortcut without a label is left out`() = runTest {
         assertTrue(provider().rows("nameless").isEmpty())
     }

@@ -124,7 +124,7 @@ internal class SearchResponseMapper(private val index: AppIndex) {
 
             is EntryResult, is ToolResult, is CommandResult -> emptyList()
         }
-    }
+    }.distinctBy { it.key }
 
     private fun bannerBlocks(text: String, banners: List<SearchBanner>, rowBlocks: List<SearchBlock.Rows>) =
         banners

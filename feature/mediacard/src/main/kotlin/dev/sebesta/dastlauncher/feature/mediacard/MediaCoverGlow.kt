@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.alpha
@@ -33,8 +34,9 @@ internal fun MediaCoverGlow(art: ImageBitmap?, modifier: Modifier = Modifier) {
         if (cover == null) {
             Box(Modifier.fillMaxSize())
         } else {
+            val source = remember(cover) { GlowSource.of(cover) }
             Image(
-                bitmap = cover,
+                bitmap = source,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier

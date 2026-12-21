@@ -125,7 +125,7 @@ class SearchViewModel @Inject internal constructor(
         }
         viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch {
-            engine.search(local.map { it.text }.distinctUntilChanged()).collect {
+            engine.search(local.map { it.searchKey }.distinctUntilChanged().map { it.first }).collect {
                 response.value = it
                 actOnEnterIfDecided()
                 launchIfUnambiguous(it)
@@ -287,6 +287,7 @@ class SearchViewModel @Inject internal constructor(
             it.copy(
                 text = text,
                 editedSinceOpened = true,
+                openings = it.openings + 1,
                 fieldText = FieldTextRequest(text, selectAll = restored.isNotEmpty()),
                 pendingCommand = null,
             )
@@ -404,7 +405,10 @@ class SearchViewModel @Inject internal constructor(
         val opening: String? = null,
         val privacyNote: WebPrivacyPrompt? = null,
         val pendingCommand: SearchCommand? = null,
-    )
+        val openings: Int = 0,
+    ) {
+        val searchKey: Pair<String, Int> get() = text to openings
+    }
 }
 
 private object IdleModesStore : ModesStore {

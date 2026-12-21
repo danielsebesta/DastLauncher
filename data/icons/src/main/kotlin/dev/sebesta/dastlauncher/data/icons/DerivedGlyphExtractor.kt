@@ -48,6 +48,12 @@ private const val SRGB_GAMMA_OFFSET = 0.055f
 private const val SRGB_GAMMA_DIVISOR = 1.055f
 private const val SRGB_GAMMA_EXPONENT = 2.4f
 private const val CONTRAST_TOLERANCE_GAIN = 0.35f
+private const val PLANAR_FIT_MAX_RESIDUAL = 0.025f
+private const val PLANAR_MIN_SAMPLES = 12
+private const val PEEL_MIN_INSET = 2
+private const val PEEL_COVERAGE_MIN = 0.08f
+private const val DETERMINANT_EPSILON = 1e-9
+private const val TWO_TONE_RETRY_COVERAGE = 0.05f
 
 internal data class GlyphExtractionOptions(
     val contrast: Float = 0f,
@@ -110,15 +116,22 @@ internal object DerivedGlyphExtractor {
         height: Int,
         options: GlyphExtractionOptions,
     ): FloatArray {
-        if (options.polarity == GlyphPolarity.Automatic && hasTransparentBorder(pixels, width, height)) {
-            val ownAlpha = FloatArray(pixels.size) { alphaOf(pixels[it]) }
-            return finish(ownAlpha, width, height, options)
-        }
+        val ownAlpha = FloatArray(pixels.size) { alphaOf(pixels[it]) }
         val bounds = opaqueBounds(pixels, width, height) ?: return FloatArray(pixels.size)
         val toleranceScale = 0.5f + options.backgroundTolerancePercent.coerceIn(0, 100) / 100f
         val tolerance = BASE_TOLERANCE * toleranceScale *
             (1f + CONTRAST_TOLERANCE_GAIN * options.contrast.coerceIn(0f, 1f))
+        if (options.polarity == GlyphPolarity.Automatic && hasTransparentBorder(pixels, width, height)) {
+            val ownIsPlate = GlyphNormalizer.measure(ownAlpha, width, height).boxCoverage > USABLE_BOX_FILL_MAX
+            val onPlate = if (ownIsPlate) removeBackground(pixels, width, height, bounds, tolerance) else null
+            val glyph = onPlate?.takeIf { isUsable(it, width, height) } ?: ownAlpha
+            return finish(glyph, width, height, options)
+        }
         var alpha = removeBackground(pixels, width, height, bounds, tolerance)
+        if (coverage(alpha, bounds, width) < TWO_TONE_RETRY_COVERAGE) {
+            val dominant = removeBackground(pixels, width, height, bounds, tolerance, dominantOnly = true)
+            if (coverage(dominant, bounds, width) > coverage(alpha, bounds, width)) alpha = dominant
+        }
         if (options.polarity == GlyphPolarity.Inverted) {
             alpha = inverted(alpha, pixels, bounds, width)
             return finish(alpha, width, height, options)
@@ -130,6 +143,9 @@ internal object DerivedGlyphExtractor {
         if (options.polarity == GlyphPolarity.Automatic &&
             coverage(alpha, bounds, width) > HEALTHY_COVERAGE_MAX
         ) {
+            innerPlateRemoved(pixels, width, height, bounds, tolerance, alpha)?.let { peeled ->
+                return finish(peeled, width, height, options)
+            }
             val inverted = inverted(alpha, pixels, bounds, width)
             val invertedCoverage = coverage(inverted, bounds, width)
             alpha = if (invertedCoverage in INVERTED_COVERAGE_MIN..INVERTED_COVERAGE_MAX) {
@@ -198,21 +214,97 @@ internal object DerivedGlyphExtractor {
         return border > 0 && transparent.toFloat() / border >= TRANSPARENT_BORDER_RATIO
     }
 
+    private fun innerPlateRemoved(
+        pixels: IntArray,
+        width: Int,
+        height: Int,
+        outer: Bounds,
+        tolerance: Float,
+        remaining: FloatArray,
+    ): FloatArray? {
+        val inner = coveredBounds(remaining, width, height) ?: return null
+        val inset = maxOf(
+            maxOf(inner.left - outer.left, outer.right - inner.right),
+            maxOf(inner.top - outer.top, outer.bottom - inner.bottom),
+        )
+        if (inset < PEEL_MIN_INSET) return null
+        val peeled = removeBackground(pixels, width, height, inner, tolerance, remaining, dominantOnly = true)
+        return peeled.takeIf { coverage(it, inner, width) in PEEL_COVERAGE_MIN..HEALTHY_COVERAGE_MAX }
+    }
+
+    private fun clearTranslucentRim(alpha: FloatArray, width: Int, height: Int, bounds: Bounds) {
+        val visited = BooleanArray(alpha.size)
+        val queue = ArrayDeque<Int>()
+        fun enter(x: Int, y: Int) {
+            val index = y * width + x
+            if (!visited[index] && alpha[index] < OPAQUE_ALPHA) {
+                visited[index] = true
+                queue.add(index)
+            }
+        }
+        for (x in bounds.left..bounds.right) {
+            enter(x, bounds.top)
+            enter(x, bounds.bottom)
+        }
+        for (y in bounds.top..bounds.bottom) {
+            enter(bounds.left, y)
+            enter(bounds.right, y)
+        }
+        while (queue.isNotEmpty()) {
+            val index = queue.removeFirst()
+            alpha[index] = 0f
+            for ((nx, ny) in neighbours(index % width, index / width, width, height)) {
+                if (nx in bounds.left..bounds.right && ny in bounds.top..bounds.bottom) enter(nx, ny)
+            }
+        }
+    }
+
+    private fun coveredBounds(alpha: FloatArray, width: Int, height: Int): Bounds? {
+        var left = width
+        var top = height
+        var right = -1
+        var bottom = -1
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                if (alpha[y * width + x] > COVERAGE_THRESHOLD) {
+                    left = min(left, x)
+                    top = min(top, y)
+                    right = max(right, x)
+                    bottom = max(bottom, y)
+                }
+            }
+        }
+        return if (right < left) null else Bounds(left, top, right, bottom)
+    }
+
     private fun removeBackground(
         pixels: IntArray,
         width: Int,
         height: Int,
         bounds: Bounds,
         tolerance: Float,
+        base: FloatArray = FloatArray(pixels.size) { alphaOf(pixels[it]) },
+        dominantOnly: Boolean = false,
     ): FloatArray {
         val lab = labOf(pixels)
-        val clusters = ringClusters(lab, pixels, width, bounds)
-        val alpha = FloatArray(pixels.size) { alphaOf(pixels[it]) }
+        val alpha = FloatArray(pixels.size) { index ->
+            val x = index % width
+            val y = index / width
+            if (x in bounds.left..bounds.right && y in bounds.top..bounds.bottom) base[index] else 0f
+        }
+        clearTranslucentRim(alpha, width, height, bounds)
+        val clusters = ringClusters(lab, alpha, width, bounds).let { if (dominantOnly) it.take(1) else it }
+        val planar = if (dominantOnly) null else planarPlate(lab, alpha, width, bounds)
+        fun toPlate(index: Int): Float {
+            val clustered = clusters.minOf { distance(lab[index], it) }
+            val fitted = planar?.distanceAt(lab[index], index % width, index / width) ?: clustered
+            return min(clustered, fitted)
+        }
         val flooded = BooleanArray(pixels.size)
         val queue = ArrayDeque<Int>()
         fun seed(index: Int) {
             if (!flooded[index] && alpha[index] > ALPHA_EPSILON &&
-                clusters.minOf { distance(lab[index], it) } < tolerance * PLATE_TOLERANCE_FACTOR
+                toPlate(index) < tolerance * PLATE_TOLERANCE_FACTOR
             ) {
                 flooded[index] = true
                 queue.add(index)
@@ -233,7 +325,7 @@ internal object DerivedGlyphExtractor {
             for ((nx, ny) in neighbours(x, y, width, height)) {
                 val next = ny * width + nx
                 if (flooded[next] || alpha[next] <= ALPHA_EPSILON) continue
-                val toPlate = clusters.minOf { distance(lab[next], it) }
+                val toPlate = toPlate(next)
                 val localStep = distance(lab[next], lab[index])
                 val stepLimit = maxOf(LOCAL_STEP, tolerance * PLATE_FADE_HIGH)
                 if (toPlate < tolerance ||
@@ -246,8 +338,7 @@ internal object DerivedGlyphExtractor {
         }
         for (index in pixels.indices) {
             if (!flooded[index]) continue
-            val toPlate = clusters.minOf { distance(lab[index], it) }
-            alpha[index] *= smoothstep(tolerance * PLATE_FADE_LOW, tolerance * PLATE_FADE_HIGH, toPlate)
+            alpha[index] *= smoothstep(tolerance * PLATE_FADE_LOW, tolerance * PLATE_FADE_HIGH, toPlate(index))
         }
         return alpha
     }
@@ -329,8 +420,8 @@ internal object DerivedGlyphExtractor {
         return if (right < left) null else Bounds(left, top, right, bottom)
     }
 
-    private fun ringClusters(lab: Array<Lab>, pixels: IntArray, width: Int, bounds: Bounds): List<Lab> {
-        val ring = mutableListOf<Lab>()
+    private fun ringIndexes(alpha: FloatArray, width: Int, bounds: Bounds): List<Int> {
+        val ring = mutableListOf<Int>()
         for (y in bounds.top..bounds.bottom) {
             for (x in bounds.left..bounds.right) {
                 val depth = min(
@@ -338,9 +429,74 @@ internal object DerivedGlyphExtractor {
                     min(y - bounds.top, bounds.bottom - y),
                 )
                 val index = y * width + x
-                if (depth < RING_DEPTH && alphaOf(pixels[index]) >= OPAQUE_ALPHA) ring += lab[index]
+                if (depth < RING_DEPTH && alpha[index] >= OPAQUE_ALPHA) ring += index
             }
         }
+        return ring
+    }
+
+    private class PlanarPlate(private val coefficients: Array<FloatArray>, private val bounds: Bounds) {
+        fun predictedAt(x: Int, y: Int): Lab {
+            val u = (x - bounds.left).toFloat() / maxOf(1, bounds.right - bounds.left)
+            val v = (y - bounds.top).toFloat() / maxOf(1, bounds.bottom - bounds.top)
+            val channel = { c: FloatArray -> c[0] + c[1] * u + c[2] * v }
+            return Lab(channel(coefficients[0]), channel(coefficients[1]), channel(coefficients[2]))
+        }
+
+        fun distanceAt(colour: Lab, x: Int, y: Int): Float = distance(colour, predictedAt(x, y))
+    }
+
+    private fun planarPlate(lab: Array<Lab>, alpha: FloatArray, width: Int, bounds: Bounds): PlanarPlate? {
+        val ring = ringIndexes(alpha, width, bounds)
+        if (ring.size < PLANAR_MIN_SAMPLES) return null
+        val spanX = maxOf(1, bounds.right - bounds.left).toFloat()
+        val spanY = maxOf(1, bounds.bottom - bounds.top).toFloat()
+        val u = ring.map { (it % width - bounds.left) / spanX }
+        val v = ring.map { (it / width - bounds.top) / spanY }
+        val coefficients = listOf<(Lab) -> Float>({ it.l }, { it.a }, { it.b }).map { channelOf ->
+            fitPlane(u, v, ring.map { channelOf(lab[it]) }) ?: return null
+        }.toTypedArray()
+        val plate = PlanarPlate(coefficients, bounds)
+        val residual = sqrt(
+            ring.sumOf { index ->
+                val d = plate.distanceAt(lab[index], index % width, index / width)
+                (d * d).toDouble()
+            } / ring.size,
+        ).toFloat()
+        return plate.takeIf { residual <= PLANAR_FIT_MAX_RESIDUAL }
+    }
+
+    private fun fitPlane(u: List<Float>, v: List<Float>, f: List<Float>): FloatArray? {
+        var n = 0.0
+        var su = 0.0
+        var sv = 0.0
+        var suu = 0.0
+        var suv = 0.0
+        var svv = 0.0
+        var sf = 0.0
+        var suf = 0.0
+        var svf = 0.0
+        for (i in f.indices) {
+            n += 1
+            su += u[i]
+            sv += v[i]
+            suu += u[i] * u[i]
+            suv += u[i] * v[i]
+            svv += v[i] * v[i]
+            sf += f[i]
+            suf += u[i] * f[i]
+            svf += v[i] * f[i]
+        }
+        val det = n * (suu * svv - suv * suv) - su * (su * svv - suv * sv) + sv * (su * suv - suu * sv)
+        if (abs(det) < DETERMINANT_EPSILON) return null
+        val c0 = (sf * (suu * svv - suv * suv) - su * (suf * svv - suv * svf) + sv * (suf * suv - suu * svf)) / det
+        val c1 = (n * (suf * svv - suv * svf) - sf * (su * svv - suv * sv) + sv * (su * svf - suf * sv)) / det
+        val c2 = (n * (suu * svf - suf * suv) - su * (su * svf - suf * sv) + sf * (su * suv - suu * sv)) / det
+        return floatArrayOf(c0.toFloat(), c1.toFloat(), c2.toFloat())
+    }
+
+    private fun ringClusters(lab: Array<Lab>, alpha: FloatArray, width: Int, bounds: Bounds): List<Lab> {
+        val ring = ringIndexes(alpha, width, bounds).map { lab[it] }
         if (ring.isEmpty()) return listOf(Lab(1f, 0f, 0f))
         var first = ring.first()
         var second = ring.maxByOrNull { distance(it, first) } ?: first
@@ -350,7 +506,9 @@ internal object DerivedGlyphExtractor {
             if (firstGroup.isNotEmpty()) first = mean(firstGroup)
             if (secondGroup.isNotEmpty()) second = mean(secondGroup)
         }
-        return if (distance(first, second) < CLUSTER_MERGE_DISTANCE) listOf(mean(ring)) else listOf(first, second)
+        if (distance(first, second) < CLUSTER_MERGE_DISTANCE) return listOf(mean(ring))
+        val firstShare = ring.count { distance(it, first) <= distance(it, second) }
+        return if (firstShare * 2 >= ring.size) listOf(first, second) else listOf(second, first)
     }
 
     private fun colourVariance(pixels: IntArray): Float {

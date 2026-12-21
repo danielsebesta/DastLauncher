@@ -13,12 +13,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
@@ -63,17 +66,16 @@ fun AppRow(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = minHeight)
-            .combinedClickable(
+            .rowPress(
+                backdrop = backdrop,
+                shape = MaterialTheme.shapes.extraLarge,
                 interactionSource = interactionSource,
-                indication = null,
-                onClick = onClick,
-                onClickLabel = onClickLabel,
-                onLongClick = onLongClick,
-                onLongClickLabel = onLongClickLabel,
-                role = Role.Button,
+                click = RowClickActions(onClick, onClickLabel, onLongClick, onLongClickLabel),
             )
             .then(
-                if (backdrop == Backdrop.Wallpaper) {
+                if (backdrop ==
+                    Backdrop.Wallpaper
+                ) {
                     Modifier.wallpaperRowContainer(interactionSource, active)
                 } else {
                     Modifier
@@ -143,4 +145,30 @@ private fun AppRowTitle(label: String, statusTags: List<String>, backdrop: Backd
             }
         }
     }
+}
+
+private class RowClickActions(
+    val onClick: () -> Unit,
+    val onClickLabel: String?,
+    val onLongClick: (() -> Unit)?,
+    val onLongClickLabel: String?,
+)
+
+private fun Modifier.rowPress(
+    backdrop: Backdrop,
+    shape: Shape,
+    interactionSource: MutableInteractionSource,
+    click: RowClickActions,
+): Modifier {
+    val onSurface = backdrop == Backdrop.Surface
+    return then(if (onSurface) Modifier.clip(shape) else Modifier)
+        .combinedClickable(
+            interactionSource = interactionSource,
+            indication = if (onSurface) ripple() else null,
+            onClick = click.onClick,
+            onClickLabel = click.onClickLabel,
+            onLongClick = click.onLongClick,
+            onLongClickLabel = click.onLongClickLabel,
+            role = Role.Button,
+        )
 }

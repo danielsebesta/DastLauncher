@@ -19,10 +19,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalHapticFeedback
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import kotlinx.coroutines.launch
 import kotlin.math.sign
@@ -37,7 +37,7 @@ internal fun MediaCardSurface(
     val offset = remember { Animatable(0f) }
     var widthPx by remember { mutableFloatStateOf(0f) }
     val scope = rememberCoroutineScope()
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberDastHaptics()
     val dismiss by rememberUpdatedState(onDismiss)
     val reducedMotion by rememberUpdatedState(DastTheme.reducedMotion)
     val settleSpec by rememberUpdatedState(MaterialTheme.motionScheme.fastSpatialSpec<Float>())
@@ -64,7 +64,7 @@ internal fun MediaCardSurface(
                         val wasPast = mediaSwipeDismisses(offset.value, widthPx)
                         offset.snapTo(offset.value + amount)
                         if (!wasPast && mediaSwipeDismisses(offset.value, widthPx)) {
-                            haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+                            haptics.perform(DastHaptic.GestureThreshold)
                         }
                     }
                 }

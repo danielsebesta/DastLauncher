@@ -68,6 +68,7 @@ internal fun TrackIdentity(
         label = "mediaTrackText",
         modifier = modifier
             .fillMaxWidth()
+            .clip(MaterialTheme.shapes.medium)
             .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen)
             .semantics {
                 role = Role.Button

@@ -5,13 +5,17 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.clock.ClockFace
@@ -35,7 +39,10 @@ internal fun StyledClock(
     val menuLabel = stringResource(R.string.glance_action_open_menu)
     Column(
         modifier = Modifier
+            .clip(MaterialTheme.shapes.medium)
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
                 onClickLabel = actionLabel,
                 role = Role.Button,
                 onClick = onClick,

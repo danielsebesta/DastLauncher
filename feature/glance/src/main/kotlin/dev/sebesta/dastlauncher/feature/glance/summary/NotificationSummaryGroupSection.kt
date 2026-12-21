@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -74,6 +75,7 @@ private fun GroupHeader(group: NotificationSummaryGroup, onEvent: (NotificationS
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
             .clickable(onClickLabel = stringResource(R.string.glance_summary_open_app), role = Role.Button) {
                 onEvent(NotificationSummaryEvent.AppTapped(group.appId))
             }

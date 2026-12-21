@@ -16,9 +16,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
@@ -80,7 +82,10 @@ private fun BluetoothDeviceLine(
     } ?: stringResource(R.string.glance_bluetooth_spoken, name)
     Row(
         modifier = modifier
+            .clip(MaterialTheme.shapes.medium)
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
                 onClickLabel = stringResource(R.string.glance_action_open_bluetooth),
                 role = Role.Button,
                 onClick = onClick,

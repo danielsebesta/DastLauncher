@@ -31,6 +31,8 @@ sealed interface GlanceEvent {
 
     data object Resumed : GlanceEvent
 
+    data object Stopped : GlanceEvent
+
     data class BluetoothEnabledChanged(val enabled: Boolean) : GlanceEvent
 
     data object BluetoothSheetOpened : GlanceEvent

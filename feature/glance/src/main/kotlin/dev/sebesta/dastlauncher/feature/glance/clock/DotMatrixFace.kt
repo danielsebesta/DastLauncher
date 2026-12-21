@@ -20,6 +20,9 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -166,7 +169,8 @@ private fun rememberAnimatedSeconds(
     val seconds = remember(secondOverride) { mutableIntStateOf(secondOverride ?: currentSecond()) }
     var leaving by remember { mutableStateOf<List<List<Boolean>>?>(null) }
     val progress = remember { Animatable(1f) }
-    LaunchedEffect(showSeconds, reducedMotion, secondOverride) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(showSeconds, reducedMotion, secondOverride, lifecycle) {
         if (!showSeconds) {
             leaving = null
             progress.snapTo(1f)
@@ -178,25 +182,23 @@ private fun rememberAnimatedSeconds(
             progress.snapTo(1f)
             return@LaunchedEffect
         }
-        seconds.intValue = currentSecond()
-        if (reducedMotion) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            seconds.intValue = currentSecond()
             leaving = null
             progress.snapTo(1f)
-        }
-        while (true) {
-            delay(millisToNextSecond())
-            val next = currentSecond()
-            if (next == seconds.intValue) continue
-            if (reducedMotion) {
-                leaving = null
-                seconds.intValue = next
-                progress.snapTo(1f)
-            } else {
-                leaving = DotMatrixGlyphs.patternOf(secondsText(seconds.intValue))
-                seconds.intValue = next
-                if (progress.value >= 1f) progress.snapTo(0f)
-                progress.animateTo(1f, effectsSpec)
-                leaving = null
+            while (true) {
+                delay(millisToNextSecond())
+                val next = currentSecond()
+                if (next == seconds.intValue) continue
+                if (reducedMotion) {
+                    seconds.intValue = next
+                } else {
+                    leaving = DotMatrixGlyphs.patternOf(secondsText(seconds.intValue))
+                    seconds.intValue = next
+                    if (progress.value >= 1f) progress.snapTo(0f)
+                    progress.animateTo(1f, effectsSpec)
+                    leaving = null
+                }
             }
         }
     }

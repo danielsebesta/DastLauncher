@@ -326,6 +326,21 @@ internal class GlanceViewModelTest {
     }
 
     @Test
+    fun theClockIsNotWatchedWhileHomeIsStoppedAndIsReadAgainOnResume() {
+        clock.moment = moment(2026, Calendar.DECEMBER, 12, 14, 30)
+        val viewModel = viewModel()
+        val before = viewModel.uiState.value.clock
+
+        viewModel.onEvent(GlanceEvent.Stopped)
+        clock.moment = moment(2026, Calendar.DECEMBER, 12, 15, 45)
+        clock.tick()
+        assertEquals(before, viewModel.uiState.value.clock)
+
+        viewModel.onEvent(GlanceEvent.Resumed)
+        assertTrue(viewModel.uiState.value.clock != before)
+    }
+
+    @Test
     fun tappingTheDateAsksForTheCalendarAtToday() {
         clock.moment = moment(2026, Calendar.DECEMBER, 12, 14, 30)
 

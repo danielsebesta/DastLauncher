@@ -33,7 +33,7 @@ if (-not $env:ANDROID_HOME) {
 
 $Shards = [ordered]@{
     'lint'  = @('detekt', 'spotlessCheck', 'lintDebug', '--stacktrace')
-    'a'     = @(':app:testDebugUnitTest', ':feature:home:testDebugUnitTest', ':core:ui:testDebugUnitTest', ':app:assembleDebug', ':benchmark:assemble', '--stacktrace')
+    'a'     = @(':app:testDebugUnitTest', ':feature:home:testDebugUnitTest', ':core:ui:testDebugUnitTest', ':app:assembleDebug', ':app:compileReleaseKotlin', ':benchmark:assemble', '--stacktrace')
     'b'     = @(':core:designsystem:testDebugUnitTest', ':feature:apppopup:testDebugUnitTest', ':feature:glance:testDebugUnitTest', ':feature:mediacard:testDebugUnitTest', ':feature:usagebreaker:testDebugUnitTest', ':data:media:testDebugUnitTest', ':data:notifications:testDebugUnitTest', '--stacktrace')
     'c'     = @(':feature:search:testDebugUnitTest', ':feature:settings:testDebugUnitTest', ':data:search:testDebugUnitTest', '--stacktrace')
     'd'     = @(':core:datastore:testDebugUnitTest', ':core:gestures:test', ':core:model:test', ':data:apps:testDebugUnitTest', ':data:backup:test', ':data:icons:testDebugUnitTest', ':data:library:testDebugUnitTest', ':data:settings:testDebugUnitTest', ':data:shortcuts:testDebugUnitTest', ':data:usage:testDebugUnitTest', ':data:usagebreaker:testDebugUnitTest', ':data:widgets:test', ':feature:widgets:testDebugUnitTest', '--stacktrace')

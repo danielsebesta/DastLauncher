@@ -53,6 +53,8 @@ internal class HomeGestures(
 
     val clockWidgetSlot = WidgetSlotState()
 
+    val pull = HomePull()
+
     val highlightedState = mutableStateOf<RowRef?>(null)
 
     var highlighted: RowRef? by highlightedState
@@ -196,6 +198,8 @@ internal class HomeGestures(
 
     private fun handleEmptySpaceSwipe(effect: ArbiterEffect): Boolean {
         when (effect) {
+            is ArbiterEffect.EmptySpaceSwipePulled -> if (!touchStartedInSystemRegion) pull.follow(effect.distance)
+
             ArbiterEffect.EmptySpaceSwipeUpArmed -> if (!touchStartedInSystemRegion &&
                 swipeUpAction != GestureAction.Nothing
             ) {

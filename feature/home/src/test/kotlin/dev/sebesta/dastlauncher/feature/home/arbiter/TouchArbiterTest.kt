@@ -28,6 +28,12 @@ class TouchArbiterTest {
         fun up(pointer: Long = 1) = feed(ArbiterInput.Up(pointer))
 
         fun clearEffects() = apply { effects.clear() }
+
+        val gestureEffects: List<ArbiterEffect>
+            get() = effects.filterNot { it is ArbiterEffect.EmptySpaceSwipePulled }
+
+        val pulls: List<Float>
+            get() = effects.filterIsInstance<ArbiterEffect.EmptySpaceSwipePulled>().map { it.distance }
     }
 
     private fun run() = Run(config)
@@ -284,7 +290,8 @@ class TouchArbiterTest {
         val run = searchRun().down(TouchTarget.Other).move(500f, 450f)
 
         assertEquals(ArbiterState.EmptySpaceSwipe(1, 500f, armed = false), run.state)
-        assertTrue(run.effects.isEmpty())
+        assertTrue(run.gestureEffects.isEmpty())
+        assertEquals(listOf(-50f), run.pulls)
         assertTrue(run.state.consumesTouches)
     }
 
@@ -293,10 +300,11 @@ class TouchArbiterTest {
         val run = searchRun().down(TouchTarget.Other).move(500f, 450f).clearEffects()
 
         run.move(500f, 500f - 99f)
-        assertTrue(run.effects.isEmpty())
+        assertTrue(run.gestureEffects.isEmpty())
+        assertEquals(listOf(-99f), run.pulls)
 
         run.move(500f, 500f - 100f)
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeUpArmed), run.effects)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeUpArmed), run.gestureEffects)
 
         run.clearEffects().up()
         assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeUpCommitted), run.effects)
@@ -332,7 +340,8 @@ class TouchArbiterTest {
         val run = searchRun().down(TouchTarget.Other).move(500f, 600f)
 
         assertEquals(ArbiterState.EmptySpaceSwipe(1, 500f, armed = true, downward = true), run.state)
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeDownArmed), run.effects)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeDownArmed), run.gestureEffects)
+        assertEquals(listOf(100f), run.pulls)
         assertTrue(run.state.consumesTouches)
     }
 
@@ -341,7 +350,7 @@ class TouchArbiterTest {
         val run = searchRun().down(row).move(500f, 550f).clearEffects()
 
         run.move(500f, 500f + 100f)
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeDownArmed), run.effects)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeDownArmed), run.gestureEffects)
 
         run.clearEffects().up()
         assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeDownCommitted), run.effects)

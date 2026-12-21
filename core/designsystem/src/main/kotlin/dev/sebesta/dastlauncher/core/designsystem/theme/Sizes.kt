@@ -4,6 +4,8 @@ import androidx.compose.ui.unit.dp
 
 object Sizes {
     val MinTouchTarget = 48.dp
+
+    val OverscrollPullLimit = 48.dp
     val AppIcon = 40.dp
     val AppIconSmall = 32.dp
 

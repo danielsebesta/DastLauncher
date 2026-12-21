@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.foundation.OverscrollEffect
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.withoutVisualEffect
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -84,6 +86,7 @@ internal fun HomeColumn(
     environment: RowEnvironment,
     contentPadding: PaddingValues,
     userScrollEnabled: Boolean,
+    overscroll: OverscrollEffect?,
     modifier: Modifier = Modifier,
     horizontalPadding: PaddingValues = PaddingValues(),
 ) {
@@ -97,6 +100,7 @@ internal fun HomeColumn(
         state = listState,
         contentPadding = contentPadding,
         userScrollEnabled = userScrollEnabled,
+        overscrollEffect = overscroll?.withoutVisualEffect(),
     ) {
         content.widget?.let { widget ->
             item(key = "widget", contentType = "widget") {
@@ -388,6 +392,7 @@ private fun HomeColumnPreview() {
             contentPadding = PaddingValues(),
             horizontalPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = true,
+            overscroll = null,
         )
     }
 }
@@ -404,6 +409,7 @@ private fun HomeColumnNoFavouritesLeftPreview() {
             contentPadding = PaddingValues(),
             horizontalPadding = railPadding(ThumbSide.Left, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = true,
+            overscroll = null,
         )
     }
 }
@@ -429,6 +435,7 @@ private fun HomeColumnScrubbingPreview() {
             contentPadding = PaddingValues(),
             horizontalPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = false,
+            overscroll = null,
         )
     }
 }

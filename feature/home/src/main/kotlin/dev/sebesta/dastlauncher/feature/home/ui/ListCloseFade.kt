@@ -9,26 +9,43 @@ import androidx.compose.runtime.setValue
 import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 @Stable
 internal class ListCloseFade(private val scope: CoroutineScope) {
     val alpha = Animatable(1f)
 
+    val shift = Animatable(0f)
+
     var closing by mutableStateOf(false)
         private set
 
     private var job: Job? = null
 
-    fun start(spec: AnimationSpec<Float>, close: () -> Unit) {
+    fun start(motion: ListCloseMotion, close: () -> Unit) {
         if (closing) return
         closing = true
         job = scope.launch {
             val animate = coroutineContext.motionDurationScale() > 0f
-            if (animate) alpha.animateTo(0f, spec)
+            if (animate) {
+                coroutineScope {
+                    launch { alpha.animateTo(0f, motion.effects) }
+                    launch { shift.animateTo(motion.distance, motion.spatial) }
+                }
+            }
             closing = false
             close()
-            if (animate) alpha.animateTo(1f, spec) else alpha.snapTo(1f)
+            if (animate) {
+                shift.snapTo(-motion.distance)
+                coroutineScope {
+                    launch { alpha.animateTo(1f, motion.effects) }
+                    launch { shift.animateTo(0f, motion.spatial) }
+                }
+            } else {
+                alpha.snapTo(1f)
+                shift.snapTo(0f)
+            }
         }
     }
 
@@ -37,6 +54,15 @@ internal class ListCloseFade(private val scope: CoroutineScope) {
         job?.cancel()
         job = null
         closing = false
-        if (alpha.value != 1f) scope.launch { alpha.snapTo(1f) }
+        scope.launch {
+            alpha.snapTo(1f)
+            shift.snapTo(0f)
+        }
     }
 }
+
+internal class ListCloseMotion(
+    val effects: AnimationSpec<Float>,
+    val spatial: AnimationSpec<Float>,
+    val distance: Float,
+)

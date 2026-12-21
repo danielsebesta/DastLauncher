@@ -9,8 +9,9 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 fun ExpressiveMotion(content: @Composable () -> Unit) {
     MaterialTheme(
         motionScheme = motionSchemeFor(expressive = true, reducedMotion = DastTheme.reducedMotion),
-        content = content,
-    )
+    ) {
+        ProvideSpringOverscroll(content)
+    }
 }
 
 internal fun motionSchemeFor(expressive: Boolean, reducedMotion: Boolean): MotionScheme = when {

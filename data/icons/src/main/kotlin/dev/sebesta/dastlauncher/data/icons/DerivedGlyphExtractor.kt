@@ -54,6 +54,10 @@ private const val PEEL_MIN_INSET = 2
 private const val PEEL_COVERAGE_MIN = 0.08f
 private const val DETERMINANT_EPSILON = 1e-9
 private const val TWO_TONE_RETRY_COVERAGE = 0.05f
+private const val PLATE_SPAN_MIN = 1.25f
+private const val PLATE_FILL_MIN = 0.78f
+private const val PLATE_RIM_VARIANCE_MAX = 0.03
+private const val PLATE_RIM_INSET_DIVISOR = 12
 
 internal data class GlyphExtractionOptions(
     val contrast: Float = 0f,
@@ -105,6 +109,19 @@ internal object DerivedGlyphExtractor {
             alpha[index] *= 1f - detailWeight + detailWeight * graded
         }
         return finish(alpha, width, height, options)
+    }
+
+    fun fromPlatedForeground(
+        pixels: IntArray,
+        width: Int,
+        height: Int,
+        options: GlyphExtractionOptions = GlyphExtractionOptions(),
+    ): FloatArray? {
+        val bounds = opaqueBounds(pixels, width, height) ?: return null
+        if (!isPlate(pixels, width, bounds)) return null
+        val toleranceScale = 0.5f + options.backgroundTolerancePercent.coerceIn(0, 100) / 100f
+        val logo = removeBackground(pixels, width, height, bounds, BASE_TOLERANCE * toleranceScale, dominantOnly = true)
+        return logo.takeIf { isUsable(it, width, height) }?.let { finish(it, width, height, options) }
     }
 
     fun fromLegacy(pixels: IntArray, width: Int, height: Int, contrast: Float = 0f): FloatArray =
@@ -212,6 +229,29 @@ internal object DerivedGlyphExtractor {
             }
         }
         return border > 0 && transparent.toFloat() / border >= TRANSPARENT_BORDER_RATIO
+    }
+
+    private fun isPlate(pixels: IntArray, width: Int, bounds: Bounds): Boolean {
+        val spanX = bounds.right - bounds.left + 1
+        val spanY = bounds.bottom - bounds.top + 1
+        if (spanX * PLATE_SPAN_MIN < width || spanY * PLATE_SPAN_MIN < pixels.size / width) return false
+        var opaque = 0
+        for (y in bounds.top..bounds.bottom) {
+            for (x in bounds.left..bounds.right) {
+                if (alphaOf(pixels[y * width + x]) >= OPAQUE_ALPHA) opaque++
+            }
+        }
+        if (opaque < spanX * spanY * PLATE_FILL_MIN) return false
+        val alpha = FloatArray(pixels.size) { alphaOf(pixels[it]) }
+        val rim = ringIndexes(alpha, width, insetBounds(bounds)).map { toLab(pixels[it]) }
+        if (rim.size < PLANAR_MIN_SAMPLES) return false
+        val centre = mean(rim)
+        return rim.map { distance(it, centre) }.average() <= PLATE_RIM_VARIANCE_MAX
+    }
+
+    private fun insetBounds(bounds: Bounds): Bounds {
+        val inset = maxOf(1, (bounds.right - bounds.left) / PLATE_RIM_INSET_DIVISOR)
+        return Bounds(bounds.left + inset, bounds.top + inset, bounds.right - inset, bounds.bottom - inset)
     }
 
     private fun innerPlateRemoved(

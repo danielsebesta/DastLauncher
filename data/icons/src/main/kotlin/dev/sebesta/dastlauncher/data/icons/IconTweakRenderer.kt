@@ -118,6 +118,17 @@ internal object IconTweakRenderer {
         return scaledGlyph(alpha, working.width, working.height, source.width, source.height)
     }
 
+    fun glyphFromPlatedForeground(layer: Bitmap, options: GlyphExtractionOptions): Bitmap? {
+        val working = workingBitmap(layer)
+        val alpha = DerivedGlyphExtractor.fromPlatedForeground(
+            pixelsOf(working),
+            working.width,
+            working.height,
+            options,
+        ) ?: return null
+        return scaledGlyph(alpha, working.width, working.height, layer.width, layer.height)
+    }
+
     fun resizeGlyph(source: Bitmap, conversion: IconConversion, safeZoneFraction: Float): Bitmap {
         if (conversion.outlinePercent == 0 &&
             conversion.glyphScalePercent == IconConversion.DEFAULT_GLYPH_SCALE_PERCENT

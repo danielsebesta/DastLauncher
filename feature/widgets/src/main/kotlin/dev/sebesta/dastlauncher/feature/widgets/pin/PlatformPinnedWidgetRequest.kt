@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.UserHandle
 import androidx.core.graphics.drawable.toBitmap
+import dev.sebesta.dastlauncher.core.model.AppDisplayName
 import dev.sebesta.dastlauncher.data.shortcuts.PinAccept
 import dev.sebesta.dastlauncher.data.shortcuts.PinProfileKind
 import dev.sebesta.dastlauncher.data.shortcuts.PinRequestKind
@@ -151,7 +152,8 @@ internal class PlatformPinnedWidgetRequest(
 
     private fun appLabel(): String = try {
         val manager = context.packageManager
-        manager.getApplicationLabel(manager.getApplicationInfo(packageName, 0)).toString()
+        val info = manager.getApplicationInfo(packageName, 0)
+        AppDisplayName.of(manager.getApplicationLabel(info), packageName, info.className)
     } catch (_: PackageManager.NameNotFoundException) {
         label
     } catch (_: RuntimeException) {

@@ -24,11 +24,11 @@ class DisplayLabelNewTagTest {
     }
 
     @Test
-    fun `the label is trimmed and a blank label falls back to the package name`() {
+    fun `the label is trimmed and a blank label falls back to a name read from the package`() {
         assertEquals("Alpha", displayLabel("  Alpha  ", "example.alpha"))
-        assertEquals("example.alpha", displayLabel("", "example.alpha"))
-        assertEquals("example.alpha", displayLabel(" \n ", "example.alpha"))
-        assertEquals("example.alpha", displayLabel("\u200B\u200E", "example.alpha"))
+        assertEquals("Example", displayLabel("", "example.alpha"))
+        assertEquals("Example", displayLabel(" \n ", "example.alpha"))
+        assertEquals("Example", displayLabel("\u200B\u200E", "example.alpha"))
     }
 
     @Test

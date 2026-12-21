@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
+import dev.sebesta.dastlauncher.core.model.AppDisplayName
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
@@ -53,11 +54,12 @@ internal class MediaProfileResolver(
                 value.entries.firstOrNull { it.id.packageName == packageName && it.profileKind == ProfileKind.Personal }
                     ?: value.entries.firstOrNull { it.id.packageName == packageName }
                     ?: value.privateSpace?.entries?.firstOrNull { it.id.packageName == packageName }
-            entry?.label?.let { return it }
+            entry?.label?.let { return AppDisplayName.of(it, packageName) }
         }
         return runCatching {
-            context.packageManager.getApplicationLabel(applicationInfo(packageName)).toString()
-        }.getOrDefault(packageName)
+            val info = applicationInfo(packageName)
+            AppDisplayName.of(context.packageManager.getApplicationLabel(info), packageName, info.className)
+        }.getOrDefault(AppDisplayName.fromPackage(packageName))
     }
 
     @Suppress("DEPRECATION")

@@ -12,6 +12,8 @@ import android.os.UserManager
 import android.service.notification.StatusBarNotification
 import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.model.AppDisplayName
+import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
@@ -51,9 +53,9 @@ internal class StatusBarNotificationMapper @Inject constructor(
             app = AppTarget(
                 packageName = notification.packageName,
                 label = if (facts.skipLabelLookup(profile.kind, index.status)) {
-                    notification.packageName
+                    AppDisplayName.fromPackage(notification.packageName)
                 } else {
-                    labelOf(notification.packageName)
+                    labelOf(notification, index, profile.id.toLongOrNull())
                 },
                 profile = profile,
             ),
@@ -67,9 +69,14 @@ internal class StatusBarNotificationMapper @Inject constructor(
         )
     }
 
-    private fun labelOf(packageName: String): String = runCatching {
-        context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(packageName, 0)).toString()
-    }.getOrDefault(packageName)
+    private fun labelOf(notification: StatusBarNotification, index: AppIndex, profileSerial: Long?): String {
+        val packageName = notification.packageName
+        val listed = profileSerial?.let { index.entriesOf(packageName, it).firstOrNull()?.label }
+        if (listed != null) return AppDisplayName.of(listed, packageName)
+        val info = runCatching { launcherApps.getApplicationInfo(packageName, 0, notification.user) }.getOrNull()
+        val label = runCatching { info?.loadLabel(context.packageManager) }.getOrNull()
+        return AppDisplayName.of(label, packageName, info?.className)
+    }
 
     private fun profileOf(user: UserHandle): ProfileRef = ProfileRef(
         id = userManager.getSerialNumberForUser(user).toString(),

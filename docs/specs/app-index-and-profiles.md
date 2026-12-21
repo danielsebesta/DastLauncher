@@ -30,7 +30,7 @@ The app index is the single list of everything the user can launch, across the p
 
 3. **Choice:** an app being installed for the first time gets no placeholder row. Reason: without `QUERY_ALL_PACKAGES`, the system withholds install-session details for a package the launcher cannot yet see (see Platform notes).
 4. If a launch fails because the app has just gone, a snackbar says "{App} is no longer available" and the index re-checks that package at once.
-5. A label is the system's label in the current language, with leading and trailing white space, line breaks and invisible formatting characters (bidirectional marks, zero-width characters) removed. If the label is empty, the package name is used.
+5. A label is the system's label in the current language, with leading and trailing white space, line breaks and invisible formatting characters (bidirectional marks, zero-width characters) removed. If the label is empty, or is only the package name or the app's class name (what Android falls back to when a label cannot be loaded, for example from a notification posted before an update), a readable name is made from the package name instead: its last part that is not a generic word such as `com`, `android`, `app` or `debug`, with camel case split and the first letter capitalised (`com.sameerasw.essentials` reads Essentials). The same rule applies everywhere DastLauncher shows another app's name: rows, notifications and their summary, the media card, pinned shortcuts, widgets and icon packs. A package name is never shown as a name (maintainer feedback, 2026-12-21).
 
 ### Keeping it fresh
 

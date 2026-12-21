@@ -8,6 +8,7 @@ import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
 import androidx.annotation.RequiresApi
+import dev.sebesta.dastlauncher.core.model.AppDisplayName
 
 internal class PinProfiles(context: Context) {
     private val packageManager = context.packageManager
@@ -23,11 +24,12 @@ internal class PinProfiles(context: Context) {
     fun serialOf(user: UserHandle): Long = userManager.getSerialNumberForUser(user)
 
     fun appLabel(packageName: String, user: UserHandle): String = try {
-        launcherApps.getApplicationInfo(packageName, 0, user).loadLabel(packageManager).toString()
+        val info = launcherApps.getApplicationInfo(packageName, 0, user)
+        AppDisplayName.of(info.loadLabel(packageManager), packageName, info.className)
     } catch (_: PackageManager.NameNotFoundException) {
-        packageName
+        AppDisplayName.fromPackage(packageName)
     } catch (_: SecurityException) {
-        packageName
+        AppDisplayName.fromPackage(packageName)
     }
 
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)

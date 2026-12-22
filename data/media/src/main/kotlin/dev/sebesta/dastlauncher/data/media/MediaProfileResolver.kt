@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import dev.sebesta.dastlauncher.core.model.AppDisplayName
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
 internal class MediaProfileResolver(
@@ -46,6 +47,14 @@ internal class MediaProfileResolver(
                 .toSet()
         return kinds.minOrNull() ?: ProfileKind.Personal
     }
+
+    fun isIndexReady(): Boolean = index?.status == AppIndexStatus.Ready
+
+    fun isListedOutsidePrivateSpace(packageName: String): Boolean =
+        profileKindOf(packageName) != ProfileKind.Private &&
+            index?.entries.orEmpty().any {
+                it.id.packageName == packageName && it.profileKind != ProfileKind.Private
+            }
 
     fun appLabelOf(packageName: String): String {
         val value = index

@@ -20,8 +20,11 @@ internal class HiddenPlayers {
 
     fun restore(players: Set<String>) = players.forEach { profileOf.putIfAbsent(it, ProfileKind.Personal) }
 
-    fun storable(sessions: Collection<SessionState>): Set<String> {
+    fun storable(sessions: Collection<SessionState>, isListedOutsidePrivateSpace: (String) -> Boolean): Set<String> {
         val hidden = sessions.filter { it.locallyHidden }.associate { it.controller.packageName to it.profileKind }
-        return (profileOf + hidden).filterValues { it != ProfileKind.Private }.keys
+        return (profileOf + hidden)
+            .filterValues { it != ProfileKind.Private }
+            .keys
+            .filterTo(mutableSetOf(), isListedOutsidePrivateSpace)
     }
 }

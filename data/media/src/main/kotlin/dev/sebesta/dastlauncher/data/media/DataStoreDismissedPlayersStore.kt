@@ -22,12 +22,11 @@ internal class DataStoreDismissedPlayersStore internal constructor(
         emptySet()
     }
 
-    override suspend fun write(packages: Set<String>) {
-        try {
-            dataStore.edit { it[DismissedPlayersKey] = packages }
-        } catch (_: IOException) {
-            return
-        }
+    override suspend fun change(added: Set<String>, removed: Set<String>): Boolean = try {
+        dataStore.edit { it[DismissedPlayersKey] = it[DismissedPlayersKey].orEmpty() - removed + added }
+        true
+    } catch (_: IOException) {
+        false
     }
 
     private companion object {

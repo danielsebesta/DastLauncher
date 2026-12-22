@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
@@ -253,12 +254,14 @@ class AndroidMediaPlaybackRepositoryTest {
 
     @Test
     fun aDismissedPlayerStaysHiddenAfterTheLauncherRestarts() = runTest {
+        listMusicApp()
         val controller = playing("music.app", "Song")
-        repository(backgroundScope).dismissPlaying(controller)
+        dismissInNewRepository(controller)
         controller.emitPlayback(playbackState(PlaybackState.STATE_PAUSED))
         assertEquals(setOf("music.app"), dismissed.players)
 
         val restarted = repository(backgroundScope)
+        runCurrent()
         assertNull(restarted.card.value)
 
         controller.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
@@ -268,12 +271,80 @@ class AndroidMediaPlaybackRepositoryTest {
 
     @Test
     fun aPlayerStartedWhileTheLauncherWasAwayIsShown() = runTest {
+        listMusicApp()
         dismissed.players = setOf("music.app")
         gateway.controllers = listOf(playing("music.app", "Song"))
+        val repository = repository(backgroundScope)
+        runCurrent()
 
-        assertEquals("Song", repository(backgroundScope).card.value?.title)
+        assertEquals("Song", repository.card.value?.title)
         assertEquals(emptySet<String>(), dismissed.players)
     }
+
+    @Test
+    fun nothingIsStoredOrForgottenBeforeTheAppsAreKnown() = runTest {
+        dismissed.players = setOf("radio.app")
+        dismissInNewRepository(playing("music.app", "Song"))
+
+        assertEquals(setOf("radio.app"), dismissed.players)
+    }
+
+    @Test
+    fun aPlayerMissingFromTheAppListIsNotStored() = runTest {
+        listMusicApp()
+        dismissInNewRepository(playing("secret.app", "Song"))
+
+        assertEquals(emptySet<String>(), dismissed.players)
+    }
+
+    @Test
+    fun aPlayerFromPrivateSpaceIsNotStoredAndAnOldRecordOfItIsRemoved() = runTest {
+        listMusicApp()
+        dismissed.players = setOf("music.app")
+        val inPrivateSpace = index.indexFlow.value.entries.map { it.copy(profileKind = ProfileKind.Private) }
+        index.indexFlow.value = index.indexFlow.value.copy(
+            sections = emptyList(),
+            privateSpace = PrivateSpace(
+                serial = 1,
+                isLocked = false,
+                isHiddenWhenLocked = false,
+                entries = inPrivateSpace,
+            ),
+        )
+        dismissInNewRepository(playing("music.app", "Song"))
+
+        assertEquals(emptySet<String>(), dismissed.players)
+    }
+
+    @Test
+    fun aFailedWriteIsTriedAgain() = runTest {
+        listMusicApp()
+        dismissed.failing = true
+        val repository = dismissInNewRepository(playing("music.app", "Song"))
+        dismissed.failing = false
+        repository.refresh()
+
+        assertEquals(setOf("music.app"), dismissed.players)
+    }
+
+    @Test
+    fun aFailedReadDoesNotEraseWhatWasStored() = runTest {
+        listMusicApp()
+        dismissed.players = setOf("radio.app")
+        dismissed.failing = true
+        val repository = repository(backgroundScope)
+        runCurrent()
+        dismissed.failing = false
+        repository.dismissPlaying(playing("music.app", "Song"))
+
+        assertEquals(setOf("radio.app", "music.app"), dismissed.players)
+    }
+
+    private fun TestScope.dismissInNewRepository(controller: FakeSessionController): AndroidMediaPlaybackRepository =
+        repository(backgroundScope).also {
+            runCurrent()
+            it.dismissPlaying(controller)
+        }
 
     @Test
     fun aCardDismissedWhilePausedReturnsWhenThePlayerPlays() = runTest {

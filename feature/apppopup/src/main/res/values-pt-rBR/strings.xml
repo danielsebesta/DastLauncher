@@ -48,6 +48,7 @@
   <string name="apppopup_move_up">Mover para cima</string>
   <string name="apppopup_move_down">Mover para baixo</string>
   <string name="apppopup_reorder">Reordenar</string>
+  <string name="apppopup_reorder_favourites">Reordenar favoritos</string>
   <string name="apppopup_remove">Remover</string>
   <string name="apppopup_add_apps">Adicionar apps</string>
   <string name="apppopup_open_app_sheet">Abrir o menu de %1$s</string>

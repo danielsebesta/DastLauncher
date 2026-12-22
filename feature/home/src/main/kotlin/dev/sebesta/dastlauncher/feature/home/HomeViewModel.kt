@@ -1095,8 +1095,6 @@ class HomeViewModel @Inject internal constructor(
                     moveFavourite(event.movedKey, event.anchorKey)
                 }
 
-            is HomeEvent.EditFavouritesMove -> moveFavourite(event.movedKey, event.anchorKey)
-
             HomeEvent.OptionsUndone ->
                 if (pendingUndoKind == UndoAnnouncementKind.AppHidden) undoTapped()
 
@@ -1381,7 +1379,13 @@ class HomeViewModel @Inject internal constructor(
                 rowPopups.close()
                 sheet.close()
                 local.update {
-                    it.copy(editingFavourites = true, homeMenuOpen = false, folderSheet = null, shortcutSheet = null)
+                    it.copy(
+                        editingFavourites = true,
+                        homeMenuOpen = false,
+                        folderSheet = null,
+                        shortcutSheet = null,
+                        restRequests = it.restRequests + 1,
+                    )
                 }
             }
 

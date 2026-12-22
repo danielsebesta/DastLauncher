@@ -129,6 +129,7 @@ class SheetRulesTest {
             listOf(
                 SheetAction.RemoveFavourite,
                 SheetAction.Folder,
+                SheetAction.ReorderFavourites,
                 SheetAction.Edit,
                 SheetAction.ChangeIcon,
                 SheetAction.Hide,

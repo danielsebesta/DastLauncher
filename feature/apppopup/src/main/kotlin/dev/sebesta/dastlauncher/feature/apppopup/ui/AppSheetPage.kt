@@ -208,6 +208,8 @@ private fun onAppAction(
 
         SheetAction.Folder -> onOverlay(AppOverlay.Folders)
 
+        SheetAction.ReorderFavourites -> onEvent(AppPopupEvent.ReorderFavourites)
+
         SheetAction.Edit -> onOverlay(AppOverlay.Edit)
 
         SheetAction.ChangeIcon -> onOverlay(AppOverlay.ChangeIcon)

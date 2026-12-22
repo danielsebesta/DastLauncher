@@ -24,8 +24,8 @@
   <string name="home_block_done">Concluído</string>
   <string name="home_menu_title">Menu inicial</string>
   <string name="home_menu_widgets">Widgets</string>
-  <string name="home_menu_edit_favourites">Editar favoritos</string>
-  <string name="home_menu_edit_favourites_summary">Reordene com as setas</string>
+  <string name="home_menu_edit_favourites">Reordenar favoritos</string>
+  <string name="home_menu_edit_favourites_summary">Arraste as linhas para o lugar</string>
   <string name="home_menu_wallpaper">Papel de parede</string>
   <string name="home_settings_row">Configurações</string>
   <string name="home_app_action_open">Abrir</string>

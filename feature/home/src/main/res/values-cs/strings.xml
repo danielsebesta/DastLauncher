@@ -24,8 +24,8 @@
   <string name="home_block_done">Ukončit přesouvání</string>
   <string name="home_menu_title">Nabídka plochy</string>
   <string name="home_menu_widgets">Widgety</string>
-  <string name="home_menu_edit_favourites">Upravit oblíbené</string>
-  <string name="home_menu_edit_favourites_summary">Řaď šipkami</string>
+  <string name="home_menu_edit_favourites">Upravit pořadí</string>
+  <string name="home_menu_edit_favourites_summary">Přetáhni položky na místo</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Nastavení</string>
   <string name="home_app_action_open">Otevřít</string>

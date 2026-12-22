@@ -6,9 +6,12 @@ internal object HomeTestTags {
     const val RAIL_BUBBLE = "home_rail_bubble"
     const val ACTION_BUTTON = "home_action_button"
     const val DAST_CHOOSER = "home_dast_chooser"
+    const val REORDER_DONE = "home_reorder_done"
     const val PRIVATE_SETTINGS = "home_private_settings"
 
     fun appRow(id: String) = "home_app_row_$id"
+
+    fun reorderHandle(id: String) = "home_reorder_handle_$id"
 
     fun folderRow(id: Long) = "home_folder_row_$id"
 }

@@ -24,8 +24,8 @@
   <string name="home_block_done">סיום</string>
   <string name="home_menu_title">תפריט הבית</string>
   <string name="home_menu_widgets">וידג׳טים</string>
-  <string name="home_menu_edit_favourites">עריכת מועדפים</string>
-  <string name="home_menu_edit_favourites_summary">סידור מחדש עם החצים</string>
+  <string name="home_menu_edit_favourites">סדר מחדש מועדפים</string>
+  <string name="home_menu_edit_favourites_summary">גוררים את השורות למקומן</string>
   <string name="home_menu_wallpaper">טפט</string>
   <string name="home_settings_row">הגדרות</string>
   <string name="home_app_action_open">פתיחה</string>

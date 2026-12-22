@@ -1,10 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
@@ -13,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onPlaced
@@ -29,7 +25,6 @@ import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewLine
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -61,7 +56,6 @@ internal fun AppRow(
 ) {
     val id = idPrefix + rowId(app.id)
     val bounds = environment.bounds
-    val openNotificationLabel = stringResource(R.string.home_app_action_open_notification)
     val openRowPopup = rememberRowPopup(app, layer, id, environment)
     val openPreview = remember(bounds, layer, id, app, environment) {
         { key: String ->
@@ -75,9 +69,8 @@ internal fun AppRow(
     val notifications by remember(environment, app.id) {
         derivedStateOf { environment.notifications.value.of(app.id) }
     }
-    val inUse by remember(environment, layer, id) {
-        derivedStateOf { environment.rowInUse(layer, id) }
-    }
+    val inUse by remember(environment, layer, id) { derivedStateOf { environment.rowInUse(layer, id) } }
+    val reorderable = environment.reorders(layer, favouriteIndex)
     val preview = notifications?.preview
     val showsLabel = layer != RowLayer.Favourites || environment.showFavouriteLabels
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
@@ -88,7 +81,7 @@ internal fun AppRow(
         favouriteCount = favouriteCount,
         preview = preview,
         isSuggestion = isSuggestion,
-        openNotificationLabel = openNotificationLabel,
+        openNotificationLabel = stringResource(R.string.home_app_action_open_notification),
         openRowPopup = openRowPopup,
         openPreview = openPreview,
     )
@@ -99,11 +92,13 @@ internal fun AppRow(
         onClick = onClick,
         icon = { RowIcon(app, states) },
         modifier = modifier
+            .reorderRow(reorderable, id, environment)
             .rowPlateBleed(bleed)
             .rowChrome(environment, layer, id, alpha, openRowPopup)
-            .testTag(HomeTestTags.appRow(id)),
+            .testTag(HomeTestTags.appRow(id))
+            .reorderPlate(reorderable, lifted = environment.drag.isDragged(id)),
         preview = preview?.let { shown -> { NotificationPreviewLine(text = shown.text, unread = true) } },
-        trailing = openRowPopup.takeIf { preview != null && showsLabel }?.let { { NotificationDetailButton(it) } },
+        trailing = rowTrailing(reorderable, id, openRowPopup.takeIf { preview != null && showsLabel }),
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
         statusTags = states.tags,
@@ -113,9 +108,9 @@ internal fun AppRow(
         onClickLabel = stringResource(R.string.home_app_action_open),
         showLabel = showsLabel,
         notificationCountExceedsCap = notifications?.exceedsCap ?: false,
-        minHeight = Sizes.HomeRowMinHeight,
+        minHeight = reorderMinHeight(reorderable),
         contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
-        active = inUse,
+        active = inUse || reorderable,
     )
 }
 
@@ -152,6 +147,10 @@ private fun rememberAppRowCustomActions(
         dismissSuggestionLabel,
     ) {
         buildList {
+            if (environment.reorderMode) {
+                addAll(moveActions)
+                return@buildList
+            }
             add(
                 CustomAccessibilityAction(optionsActionLabel) {
                     environment.onOptions(app)
@@ -184,17 +183,6 @@ private fun rememberAppRowCustomActions(
 }
 
 @Composable
-private fun NotificationDetailButton(onClick: () -> Unit) {
-    IconButton(onClick = onClick) {
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = stringResource(R.string.home_app_action_row_popup),
-            tint = DastTheme.onWallpaperColors.onWallpaper,
-        )
-    }
-}
-
-@Composable
 private fun Modifier.rowChrome(
     environment: RowEnvironment,
     layer: RowLayer,
@@ -205,16 +193,16 @@ private fun Modifier.rowChrome(
     val dragged by remember(environment, id) {
         derivedStateOf { environment.drag.isDragged(id) }
     }
-    return graphicsLayer {
-        compositingStrategy = CompositingStrategy.ModulateAlpha
-        this.alpha = alpha()
-        translationX = environment.swipe.offsetOf(id)
-        translationY = environment.drag.translationOf(id)
-    }
+    val graphics = rowMotion(environment, id, alpha)
         .zIndex(if (dragged) 1f else 0f)
         .onPlaced { environment.bounds.update(layer, id, it) }
-        .onContextMenuKey(openRowPopup)
-        .onSecondaryClick(openRowPopup)
+    return if (environment.reorderMode) {
+        graphics
+    } else {
+        graphics
+            .onContextMenuKey(openRowPopup)
+            .onSecondaryClick(openRowPopup)
+    }
 }
 
 @Composable

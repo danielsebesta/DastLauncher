@@ -56,6 +56,15 @@ internal class HomeGestures(
 
     val pull = HomePull()
 
+    val favouriteReorder = FavouriteReorder(
+        bounds = bounds,
+        haptics = haptics,
+        drag = drag,
+        listState = column.listState,
+        keys = { favouriteKeys },
+        onMoved = { moved, anchor -> onEvent(HomeEvent.Reorder(moved, anchor)) },
+    )
+
     val highlightedState = mutableStateOf<RowRef?>(null)
 
     var highlighted: RowRef? by highlightedState
@@ -111,11 +120,8 @@ internal class HomeGestures(
 
     var favouriteKeys: List<String> = emptyList()
 
-    var dragThreshold = 0f
-
     private var touchedRow: RowRef? = null
     private var touchedWidgetSlot: WidgetSlotState? = null
-    private var longPressMenuKey: String? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
     var actionButtonBounds: Rect = Rect.Zero
@@ -210,7 +216,9 @@ internal class HomeGestures(
             }
 
             ArbiterEffect.EmptySpaceSwipeUpCommitted ->
-                if (!touchStartedInSystemRegion) swipeUpAction.toHomeEvent()?.let(onEvent)
+                if (!touchStartedInSystemRegion) {
+                    swipeUpAction.toHomeEvent()?.let(onEvent)
+                }
 
             ArbiterEffect.EmptySpaceSwipeDownArmed ->
                 if (!touchStartedInSystemRegion) haptics.tick(TickStrength.Boundary)
@@ -256,59 +264,8 @@ internal class HomeGestures(
             is ArbiterEffect.SwipeCancelled -> swipe.release(animated = !reducedMotion, spec = spatialSpec)
 
             is ArbiterEffect.LongPressed -> {
-                drag.clearArmed(effect.key)
                 haptics.tick(TickStrength.Boundary)
                 requestOptions(effect.key)
-            }
-
-            is ArbiterEffect.DragArmed,
-            is ArbiterEffect.DragMoved,
-            is ArbiterEffect.DragCommitted,
-            is ArbiterEffect.DragCancelled,
-            -> handleDrag(effect)
-
-            else -> Unit
-        }
-    }
-
-    @Suppress("CyclomaticComplexMethod")
-    private fun handleDrag(effect: ArbiterEffect) {
-        when (effect) {
-            is ArbiterEffect.DragArmed -> {
-                val draggedHeight = bounds.boundsOf(RowLayer.Favourites, effect.key)?.height
-                if (draggedHeight == null) {
-                    requestOptions(effect.key)
-                } else {
-                    val heights = drag.order(favouriteKeys).map {
-                        bounds.boundsOf(RowLayer.Favourites, it)?.height ?: draggedHeight
-                    }
-                    if (!drag.arm(effect.key, favouriteKeys, heights, dragThreshold)) {
-                        requestOptions(effect.key)
-                    }
-                }
-            }
-
-            is ArbiterEffect.DragMoved -> {
-                if (longPressMenuKey == effect.key && drag.draggedKey == effect.key) {
-                    longPressMenuKey = null
-                    when {
-                        effect.key.isFolderKey() -> onEvent(HomeFolderEvent.Sheet(AppPopupEvent.Close))
-                        effect.key in shortcutsByKey -> onEvent(HomeEvent.ShortcutOptionsDismissed)
-                        else -> onEvent(HomeEvent.AppOptionsDismissed)
-                    }
-                }
-                if (drag.dragTo(effect.offsetY)) haptics.tick(TickStrength.Letter)
-            }
-
-            is ArbiterEffect.DragCommitted -> {
-                drag.dragTo(effect.offsetY)
-                drag.commit()?.let { (moved, anchor) -> onEvent(HomeEvent.Reorder(moved, anchor)) }
-                longPressMenuKey = null
-            }
-
-            is ArbiterEffect.DragCancelled -> {
-                drag.cancel()
-                longPressMenuKey = null
             }
 
             else -> Unit
@@ -346,7 +303,6 @@ internal class HomeGestures(
     }
 
     private fun requestOptions(key: String) {
-        longPressMenuKey = key
         if (key.isFolderKey()) return requestFolder(key)
         shortcutsByKey[key]?.let { return onEvent(HomeEvent.ShortcutOptionsRequested(it)) }
         appsById[key]?.let { onEvent(HomeEvent.AppOptionsRequested(it)) }
@@ -435,6 +391,7 @@ internal fun rememberHomeGestures(
     val viewConfiguration = LocalViewConfiguration.current
     val context = LocalContext.current
     val doubleTapSlop = remember(context) { ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat() }
+    gestures.favouriteReorder.autoScroll.configure(scope, metrics, density)
     gestures.controller.layout = metrics.layout
     gestures.controller.config = config
     gestures.controller.reducedMotion = reducedMotion
@@ -450,7 +407,6 @@ internal fun rememberHomeGestures(
     val favouriteKeys = remember(state.favouriteItems) { state.favouriteItems.map(::favouriteRowKey) }
     gestures.favouriteKeys = if (state.modeSwitcher.activeModeName == null) favouriteKeys else emptyList()
     SideEffect { gestures.drag.sync(gestures.favouriteKeys) }
-    gestures.dragThreshold = viewConfiguration.touchSlop
     gestures.optionsOpen = state.sheetOpen
     gestures.swipeUpAction = state.gestures.swipeUp
     gestures.rowSwipeTowardThumbAction = state.gestures.rowSwipeTowardThumb

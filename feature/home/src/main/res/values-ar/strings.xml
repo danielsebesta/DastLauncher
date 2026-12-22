@@ -24,8 +24,8 @@
   <string name="home_block_done">تم</string>
   <string name="home_menu_title">قائمة الشاشة الرئيسية</string>
   <string name="home_menu_widgets">الأدوات</string>
-  <string name="home_menu_edit_favourites">تعديل المفضلة</string>
-  <string name="home_menu_edit_favourites_summary">أعد الترتيب بالأسهم</string>
+  <string name="home_menu_edit_favourites">إعادة ترتيب المفضلة</string>
+  <string name="home_menu_edit_favourites_summary">اسحب الصفوف إلى مكانها</string>
   <string name="home_menu_wallpaper">الخلفية</string>
   <string name="home_settings_row">الإعدادات</string>
   <string name="home_app_action_open">فتح</string>

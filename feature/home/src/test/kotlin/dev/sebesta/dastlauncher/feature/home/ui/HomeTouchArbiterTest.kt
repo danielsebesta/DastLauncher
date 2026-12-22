@@ -72,7 +72,7 @@ class HomeTouchArbiterTest {
     }
 
     @Test
-    fun aLongPressHoldOnAFavouriteOpensTheSheetAtTimeoutAndKeepsReorderArmed() {
+    fun aLongPressHoldOnAFavouriteOpensTheSheetAtTimeoutWithoutStartingADrag() {
         setContent(favourite = true)
         compose.mainClock.autoAdvance = false
 
@@ -80,12 +80,11 @@ class HomeTouchArbiterTest {
         compose.mainClock.advanceTimeBy(900)
         compose.waitForIdle()
         assertTrue(effects.contains(ArbiterEffect.LongPressed("row")))
-        assertTrue(effects.contains(ArbiterEffect.DragArmed("row")))
         compose.onNodeWithTag("zone").performTouchInput { up() }
         compose.waitForIdle()
 
         assertEquals(0, clicks)
-        assertEquals(ArbiterEffect.DragCancelled("row"), effects.last())
+        assertEquals(ArbiterEffect.LongPressed("row"), effects.last())
     }
 
     @Test

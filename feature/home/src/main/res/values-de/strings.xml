@@ -24,8 +24,8 @@
   <string name="home_block_done">Verschieben beenden</string>
   <string name="home_menu_title">Startmenü</string>
   <string name="home_menu_widgets">Widgets</string>
-  <string name="home_menu_edit_favourites">Favoriten bearbeiten</string>
-  <string name="home_menu_edit_favourites_summary">Mit den Pfeilen umsortieren</string>
+  <string name="home_menu_edit_favourites">Favoriten neu anordnen</string>
+  <string name="home_menu_edit_favourites_summary">Zeilen an ihren Platz ziehen</string>
   <string name="home_menu_wallpaper">Hintergrund</string>
   <string name="home_settings_row">Einstellungen</string>
   <string name="home_app_action_open">Öffnen</string>

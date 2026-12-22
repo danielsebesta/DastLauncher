@@ -74,6 +74,7 @@ internal fun HomeAppSheet(
             when (event) {
                 AppPopupEvent.AllowNotificationAccess -> explanationShown = true
                 AppPopupEvent.DismissNotificationAccess -> cardDismissed = true
+                AppPopupEvent.ReorderFavourites -> onEvent(HomeEvent.EditFavouritesRequested)
                 AppPopupEvent.AddWidget -> popupWidgets?.openPicker(widgetOwner)
                 else -> event.toHomeEvent(app)?.let(onEvent)
             }

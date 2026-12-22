@@ -94,4 +94,6 @@ sealed interface AppPopupEvent {
     data class SetPopupContent(val hidden: Set<PopupContentBlock>) : AppPopupEvent
 
     data object DismissSuggestion : AppPopupEvent
+
+    data object ReorderFavourites : AppPopupEvent
 }

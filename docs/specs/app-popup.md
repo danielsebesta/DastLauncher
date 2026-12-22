@@ -18,7 +18,7 @@ Words used in this spec: the **App sheet** is the bottom sheet for one app entry
    - the "App options" accessibility action on any app row;
    - the context-menu key or Shift+F10 on a focused app row.
 2. Every route in rule 1 opens the same sheet with the same content in the same order. **Choice:** two surfaces, as in Niagara (decided by the maintainer, 2026-12-12): the long-press opens the App sheet, for managing the app, and the row swipe opens the Row popup (section 2.10), a quick look at what the app has to say, attached to its row. Shortcuts are in both, so neither route is a dead end, and the popup's "More options" button leads to the sheet.
-3. A long-press opens the sheet when the system's long-press time passes, with one long-press haptic. The row does not lift and does not start a drag: favourites are reordered in the favourites editor ([home-and-rail.md](home-and-rail.md)).
+3. A long-press opens the sheet when the system's long-press time passes, with one long-press haptic. The row does not lift and does not start a drag: favourites are reordered in reorder mode ([home-and-rail.md](home-and-rail.md) rule 43a), which the sheet of a favourite opens with "Reorder favorites".
 4. The sheet is a Material 3 modal bottom sheet in `surfaceContainer` with a drag handle. It is as tall as its content, at most 85 % of the window height; longer content scrolls inside it. On windows 600 dp and wider it is at most 640 dp wide and sits on the thumb side; it never crosses a hinge.
 5. Home behind the sheet is dimmed with the standard scrim and is inert. The sheet uses standard motion, not expressive motion.
 6. The sheet closes on: Back (predictive back shows home behind it), a tap on the scrim, a downward drag on the handle or on content already scrolled to its top, the Home button or gesture, and any action that leaves home (launching the app, a shortcut, a notification, App info, Uninstall).
@@ -131,7 +131,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 | App sheet for long-press, Row popup for the swipe | One sheet for both | Follows Niagara (decided 2026-12-12). The swipe is a quick look at the app's notifications and shortcuts beside its row; the long-press manages the app. Shortcuts are in both, and the popup leads to the sheet, so neither is a dead end |
 | App sheet anchored to the screen bottom; Row popup anchored to its row | A bottom sheet for both | The sheet is reachable with the thumb wherever the row is. The popup stays attached to the app it describes, so a notification is read next to its app; it moves to stay in the window, and holds a widget and a reply field |
 | Actions as a fixed grid at the bottom | Niagara's long list with an "Advanced" group | Rename and icon are one tap away, not hidden in a header tap or a collapsed group |
-| Long-press opens the sheet; reordering lives in the editor | Long-press-and-drag to reorder | No conflict between a long-press and a drag, and no accidental moves |
+| Long-press opens the sheet; reordering lives in reorder mode | Long-press-and-drag to reorder | No conflict between a long-press and a drag, and no accidental moves |
 | Hiding offers both levels by name | A single "hide" | The user chooses between still searchable and invisible, in words from search |
 | Folders as one-level popups | Inline expansion; nested folders | Thumb reach and a bounded mental model |
 | Pinned shortcuts become favourites | A separate shortcut area | A list launcher has one place for things the user chose |

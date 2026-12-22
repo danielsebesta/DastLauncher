@@ -35,7 +35,7 @@ internal fun BoxScope.BottomCornerPanes(scene: HomeScene, onEvent: (HomeEvent) -
         val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
         val spatial = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
         RetainedAnimatedVisibility(
-            value = button,
+            value = button?.takeUnless { scene.state.editingFavourites },
             enter = spatialFadeIn(
                 effects,
                 spatial,

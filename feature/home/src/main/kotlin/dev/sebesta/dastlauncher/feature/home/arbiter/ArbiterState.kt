@@ -52,9 +52,6 @@ internal sealed interface ArbiterState {
         val key: String = "",
         val downX: Float = 0f,
         val downY: Float = 0f,
-        val favourite: Boolean = false,
-        val dragging: Boolean = false,
-        val offsetY: Float = 0f,
     ) : ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
@@ -88,8 +85,4 @@ internal fun ArbiterState.Undecided.emptySpaceTapEffects(config: ArbiterConfig):
     }
 }
 
-internal fun ArbiterState.RowLongPress.upEffects(): List<ArbiterEffect> = when {
-    !favourite -> emptyList()
-    dragging -> listOf(ArbiterEffect.DragCommitted(key, offsetY))
-    else -> listOf(ArbiterEffect.DragCancelled(key))
-}
+internal fun ArbiterState.RowLongPress.upEffects(): List<ArbiterEffect> = emptyList()

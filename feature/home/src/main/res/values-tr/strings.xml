@@ -24,8 +24,8 @@
     <string name="home_block_done">Bitti</string>
     <string name="home_menu_title">Ana ekran menüsü</string>
     <string name="home_menu_widgets">Widget’lar</string>
-    <string name="home_menu_edit_favourites">Favorileri düzenle</string>
-    <string name="home_menu_edit_favourites_summary">Oklarla yeniden sırala</string>
+    <string name="home_menu_edit_favourites">Favorileri yeniden sırala</string>
+    <string name="home_menu_edit_favourites_summary">Satırları yerlerine sürükle</string>
     <string name="home_menu_wallpaper">Duvar kâğıdı</string>
     <string name="home_settings_row">Ayarlar</string>
     <string name="home_app_action_open">Aç</string>

@@ -17,6 +17,7 @@ internal fun AppSheetContent.actions(ownPackageName: String): List<SheetAction> 
     return buildList {
         add(if (isFavourite) SheetAction.RemoveFavourite else SheetAction.Favourite)
         if (capabilities.folders) add(SheetAction.Folder)
+        if (isFavourite) add(SheetAction.ReorderFavourites)
         if (!isOwn) {
             add(SheetAction.Edit)
             if (capabilities.changeIcon) add(SheetAction.ChangeIcon)

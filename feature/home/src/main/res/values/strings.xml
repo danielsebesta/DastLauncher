@@ -24,8 +24,8 @@
   <string name="home_block_done">Done</string>
   <string name="home_menu_title">Home menu</string>
   <string name="home_menu_widgets">Widgets</string>
-  <string name="home_menu_edit_favourites">Edit favorites</string>
-  <string name="home_menu_edit_favourites_summary">Reorder with the arrows</string>
+  <string name="home_menu_edit_favourites">Reorder favorites</string>
+  <string name="home_menu_edit_favourites_summary">Drag rows into place</string>
   <string name="home_menu_wallpaper">Wallpaper</string>
   <string name="home_settings_row">Settings</string>
   <string name="home_app_action_open">Open</string>

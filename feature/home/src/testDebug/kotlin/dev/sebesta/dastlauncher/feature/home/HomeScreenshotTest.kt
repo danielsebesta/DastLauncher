@@ -128,6 +128,10 @@ internal class HomeScreenshotTest(
             ),
         ),
 
+        Reordering(
+            ready().copy(favouriteItems = PreviewData.favouriteItemsWithFolder, editingFavourites = true),
+        ),
+
         SuggestedApps(
             ready().copy(
                 favouriteItems = PreviewData.favouriteItems.take(VISIBLE_FAVOURITES),

@@ -4,6 +4,7 @@ internal enum class SheetAction {
     Favourite,
     RemoveFavourite,
     Folder,
+    ReorderFavourites,
     Edit,
     ChangeIcon,
     Hide,

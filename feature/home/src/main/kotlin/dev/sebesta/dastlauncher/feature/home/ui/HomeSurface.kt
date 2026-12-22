@@ -127,7 +127,9 @@ internal fun HomeSurface(
         modifier
             .fillMaxSize()
             .homeArrival(arrival)
-            .openListOnWheel(enabled = atRest) { column.jumpTo(1.coerceAtMost(scene.entries.lastIndex)) }
+            .openListOnWheel(enabled = atRest && !scene.state.editingFavourites) {
+                column.jumpTo(1.coerceAtMost(scene.entries.lastIndex))
+            }
             .homeTouchArbiter(
                 config = arbiterConfig,
                 longPressMillis = viewConfiguration.longPressTimeoutMillis,
@@ -138,6 +140,7 @@ internal fun HomeSurface(
                     onEvent(HomeEvent.TouchEnded)
                 },
                 onPointerTime = { gestures.eventTimeMs = it },
+                enabled = !scene.state.editingFavourites,
             ),
     ) {
         SurfaceShades(scene)
@@ -148,6 +151,10 @@ internal fun HomeSurface(
             InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
         }
         ScrimPanes(scene, atRest, onEvent)
+        ReorderDonePill(
+            visible = scene.state.editingFavourites,
+            onDone = { onEvent(HomeEvent.EditFavouritesDismissed) },
+        )
     }
 }
 
@@ -242,7 +249,7 @@ private fun ColumnPane(
                 thumbSideClear = with(density) { metrics.thumbSideClearance.toDp() },
                 direction = contentDirection,
             ),
-            userScrollEnabled = !column.masked,
+            userScrollEnabled = !column.masked && !state.editingFavourites,
             overscroll = pull,
             modifier = Modifier
                 .graphicsLayer {
@@ -379,7 +386,11 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 end = if (railOnStart) 0.dp else preferences.stripWidthDp.dp,
             )
             .placedWhile { headerShown || dragging }
-            .dragScrollsColumn(scene.column.listState, enabled = !scene.column.masked, interactionSource = drag)
+            .dragScrollsColumn(
+                scene.column.listState,
+                enabled = !scene.column.masked && !scene.state.editingFavourites,
+                interactionSource = drag,
+            )
             .graphicsLayer {
                 compositingStrategy = CompositingStrategy.ModulateAlpha
                 translationY = -scene.headerShift()
@@ -408,7 +419,7 @@ private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (Hom
         val railSpatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
         val railTravel = if (scene.state.preferences.thumbSide == ThumbSide.Right) 1 else -1
         AnimatedVisibility(
-            visible = !scene.state.sheetOpen && scene.state.preferences.showRail,
+            visible = !scene.state.sheetOpen && !scene.state.editingFavourites && scene.state.preferences.showRail,
             enter = spatialSlideInHorizontally(railEffects, railSpatial) { fullWidth ->
                 railTravel * fullWidth /
                     RAIL_SLIDE_DIVISOR

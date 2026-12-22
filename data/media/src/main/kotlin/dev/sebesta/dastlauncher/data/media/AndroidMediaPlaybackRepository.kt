@@ -153,7 +153,7 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
 
     private fun saveDismissed() {
         val saved = savedDismissed ?: return
-        val dismissed = tracker.storableHiddenPlayers()
+        val dismissed = tracker.hiddenPlayers.storable(tracker.values())
         if (dismissed == saved) return
         savedDismissed = dismissed
         scope.launch(start = CoroutineStart.UNDISPATCHED) { dismissedPlayers.write(dismissed) }

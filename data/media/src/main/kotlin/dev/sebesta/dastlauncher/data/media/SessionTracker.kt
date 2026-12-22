@@ -67,6 +67,18 @@ internal class SessionTracker(
         sessions.keys.toList().forEach(::remove)
     }
 
+    fun hide(state: SessionState) {
+        val active = state.playbackState == MediaPlaybackState.Playing ||
+            state.playbackState == MediaPlaybackState.Buffering
+        put(state.copy(locallyHidden = true, hiddenTrack = state.track, pausedSinceHidden = !active))
+    }
+
+    fun showHidden() {
+        hiddenPlayers.clear()
+        val hidden = sessions.values.firstOrNull { it.locallyHidden } ?: return
+        put(hidden.copy(locallyHidden = false, hiddenTrack = null, pausedSinceHidden = false))
+    }
+
     fun put(state: SessionState) {
         sessions[state.key] = state
     }

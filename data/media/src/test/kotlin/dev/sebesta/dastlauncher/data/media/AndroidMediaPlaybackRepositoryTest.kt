@@ -233,6 +233,39 @@ class AndroidMediaPlaybackRepositoryTest {
     }
 
     @Test
+    fun aCardDismissedWhilePausedReturnsWhenThePlayerPlays() = runTest {
+        val controller = playing("music.app", "Song")
+        gateway.controllers = listOf(controller)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PAUSED))
+        repository.dismissCard()
+        assertNull(repository.card.value)
+
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
+
+        assertEquals("Song", repository.card.value?.title)
+    }
+
+    @Test
+    fun askingForTheCardForgetsADismissedPlayer() = runTest {
+        val repository = repository(backgroundScope)
+        repository.dismissPlaying(playing("music.app", "Song", key = "first"))
+        gateway.controllers = emptyList()
+        repository.refresh()
+
+        repository.showCard()
+        gateway.controllers = listOf(
+            playing("music.app", "Song", key = "second").apply {
+                playback = playbackState(PlaybackState.STATE_PAUSED)
+            },
+        )
+        repository.refresh()
+
+        assertEquals("Song", repository.card.value?.title)
+    }
+
+    @Test
     fun bufferingDoesNotBringADismissedCardBack() = runTest {
         val controller = playing("music.app", "Song")
         val repository = repository(backgroundScope)

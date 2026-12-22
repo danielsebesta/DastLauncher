@@ -105,7 +105,7 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
 
     override fun hideCard() {
         val state = tracker[builder.visibleKey ?: return] ?: return
-        tracker.put(state.copy(locallyHidden = true, hiddenTrack = state.track, pausedSinceHidden = false))
+        tracker.hide(state)
         recompute()
     }
 
@@ -113,13 +113,12 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
         val state = tracker[builder.visibleKey ?: return] ?: return
         val transport = state.controller.transportControls()
         if (state.transportActions.canPause()) transport.pause() else transport.stop()
-        tracker.put(state.copy(locallyHidden = true, hiddenTrack = state.track, pausedSinceHidden = false))
+        tracker.hide(state)
         recompute()
     }
 
     override fun showCard() {
-        val hidden = tracker.values().firstOrNull { it.locallyHidden } ?: return
-        tracker.put(hidden.copy(locallyHidden = false, hiddenTrack = null, pausedSinceHidden = false))
+        tracker.showHidden()
         recompute()
     }
 

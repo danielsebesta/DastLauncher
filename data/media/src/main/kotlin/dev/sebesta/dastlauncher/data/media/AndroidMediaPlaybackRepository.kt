@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +27,7 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
     private val appIndex: AppIndexRepository,
     private val gateway: MediaSessionGateway,
     private val playerOpener: PlayerOpener,
+    private val dismissedPlayers: DismissedPlayersStore,
     @MediaScope private val scope: CoroutineScope,
     private val clock: () -> Instant = Instant::now,
     private val pausedDuration: () -> Duration? = { MediaCardSelector.pausedVisibleDuration },
@@ -44,6 +46,7 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
     private var watch: AutoCloseable? = null
     private var watchedComponent: ComponentName? = null
     private var expiryJob: Job? = null
+    private var savedDismissed: Set<String>? = null
 
     private val cardFlow = MutableStateFlow<MediaCardContent?>(null)
     override val card: StateFlow<MediaCardContent?> = cardFlow
@@ -51,10 +54,16 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
     init {
         tracker.onChanged = { recompute() }
         scope.launch { appIndex.index.collect { onIndex(it) } }
-        refresh()
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            val stored = dismissedPlayers.read()
+            tracker.hiddenPlayers.restore(stored)
+            savedDismissed = stored
+            refresh()
+        }
     }
 
     override fun refresh() {
+        if (savedDismissed == null) return
         val component = listenerProvider.listenerComponent()
         if (component == null) {
             watch?.close()
@@ -139,6 +148,20 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
     private fun recompute() {
         cardFlow.value = builder.build(profiles.availability())
         scheduleExpiry()
+        saveDismissed()
+    }
+
+    private fun saveDismissed() {
+        val saved = savedDismissed ?: return
+        if (!profiles.isIndexReady()) return
+        val dismissed = tracker.hiddenPlayers.storable(tracker.values(), profiles::isListedOutsidePrivateSpace)
+        if (dismissed == saved) return
+        val added = dismissed - saved
+        val removed = saved - dismissed
+        savedDismissed = dismissed
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            if (!dismissedPlayers.change(added, removed)) savedDismissed = savedDismissed.orEmpty() - added + removed
+        }
     }
 
     private fun scheduleExpiry() {

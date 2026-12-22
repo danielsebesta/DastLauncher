@@ -30,6 +30,9 @@ internal interface MediaModule {
     fun mediaSessionGateway(gateway: MediaSessionManagerGateway): MediaSessionGateway
 
     @Binds
+    fun dismissedPlayersStore(store: DataStoreDismissedPlayersStore): DismissedPlayersStore
+
+    @Binds
     fun musicAppRepository(repository: DataStoreMusicAppRepository): MusicAppRepository
 
     @Binds

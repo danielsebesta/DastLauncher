@@ -18,7 +18,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Fixed
 - Bluetooth devices that are already connected are found, and a blocked access says how to allow it.
-- A dismissed player card stays hidden until something plays again.
+- A dismissed player card stays hidden until something plays again, even when the launcher restarts.
 
 ## [0.1.4] - 2026-12-22
 

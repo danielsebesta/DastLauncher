@@ -224,6 +224,7 @@ private fun ColumnPane(
     column.landingLift = metrics.landingLift()
     val spare = with(density) { metrics.columnSpareHeight(column.listOpen, topPadding).toDp() }
     val mask = rememberColumnMask(scene)
+    val horizontalPadding = scene.columnPadding(density, contentDirection)
     InDirection(contentDirection) {
         HomeColumn(
             content = ColumnContent(
@@ -233,7 +234,7 @@ private fun ColumnPane(
                 profileRows = profileRows,
                 card = leadingCard(state, scene.gestures, onEvent, setupCards),
                 showList = column.listOpen,
-                widget = widget?.let { slot -> { slot(widgetSlot) } },
+                widget = widget?.let { slot -> { ColumnWidget(horizontalPadding) { slot(widgetSlot) } } },
                 suggestions = state.suggestedApps,
             ),
             mask = mask,
@@ -243,12 +244,7 @@ private fun ColumnPane(
                 top = with(density) { topPadding.toDp() },
                 bottom = with(density) { metrics.bottomInset.toDp() } + spare,
             ),
-            horizontalPadding = railPadding(
-                thumbSide = state.preferences.thumbSide,
-                stripWidth = state.preferences.railWidthDp.dp,
-                thumbSideClear = with(density) { metrics.thumbSideClearance.toDp() },
-                direction = contentDirection,
-            ),
+            horizontalPadding = horizontalPadding,
             userScrollEnabled = !column.masked && !state.editingFavourites,
             overscroll = pull,
             modifier = Modifier

@@ -3,9 +3,13 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.boundsInWindow
@@ -20,11 +24,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -122,6 +128,28 @@ class HomeWidgetSlotTest {
         val widgetBottom = compose.onNodeWithTag(WIDGET_TAG).getBoundsInRoot().bottom
         val firstRowTop = compose.onNodeWithText("Phone").getBoundsInRoot().top
         assertTrue(widgetBottom <= firstRowTop)
+    }
+
+    @Test
+    fun theWidgetMarginsKeepTheRailFreeOnEitherThumbSide() {
+        var thumbSide by mutableStateOf(ThumbSide.Right)
+        lateinit var margins: PaddingValues
+        compose.setContent {
+            DastLauncherTheme {
+                HomeScreen(
+                    state = ready(thumbSide),
+                    onEvent = ::record,
+                    widget = { margins = LocalWidgetColumnPadding.current },
+                )
+            }
+        }
+
+        compose.waitForIdle()
+        assertTrue(margins.calculateRightPadding(LayoutDirection.Ltr) >= Sizes.MinTouchTarget)
+
+        thumbSide = ThumbSide.Left
+        compose.waitForIdle()
+        assertTrue(margins.calculateLeftPadding(LayoutDirection.Ltr) >= Sizes.MinTouchTarget)
     }
 
     @Test

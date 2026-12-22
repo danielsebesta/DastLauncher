@@ -32,6 +32,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
+import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
+import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import org.junit.Rule
@@ -49,7 +51,14 @@ internal class HomeWidgetScreenshotTest(private val variant: ScreenshotVariant) 
     val composeRule = createComposeRule()
 
     @Test
-    fun matchesGolden() {
+    fun matchesGolden() = capture("FullWidth") { slot -> SampleWidget(slot, "Full-width home widget") }
+
+    @Test
+    fun aWidgetWithMarginsEndsBeforeTheRail() = capture("Margins") { slot ->
+        SampleWidget(slot, "Home widget", Modifier.padding(LocalWidgetColumnPadding.current))
+    }
+
+    private fun capture(name: String, widget: @Composable (WidgetSlotState) -> Unit) {
         val state = HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems.take(VISIBLE_FAVOURITES),
             sections = PreviewData.homeSections,
@@ -75,7 +84,7 @@ internal class HomeWidgetScreenshotTest(private val variant: ScreenshotVariant) 
                             state = state,
                             onEvent = {},
                             header = { SampleGlanceHeader() },
-                            widget = { slot -> FullWidthSampleWidget(slot) },
+                            widget = widget,
                         )
                     }
                 }
@@ -83,18 +92,18 @@ internal class HomeWidgetScreenshotTest(private val variant: ScreenshotVariant) 
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImageWhenSettled(
-            filePath = "src/test/screenshots/HomeWidget_FullWidth_${variant.name}.png",
+            filePath = "src/test/screenshots/HomeWidget_${name}_${variant.name}.png",
             roborazziOptions = screenshotOptions(),
             waitForIdle = composeRule::waitForIdle,
         )
     }
 
     @Composable
-    private fun FullWidthSampleWidget(slot: dev.sebesta.dastlauncher.core.ui.WidgetSlotState) {
+    private fun SampleWidget(slot: WidgetSlotState, text: String, modifier: Modifier = Modifier) {
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = MaterialTheme.shapes.large,
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
                 .padding(vertical = Spacing.Small)
                 .border(Sizes.Stroke, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
@@ -108,7 +117,7 @@ internal class HomeWidgetScreenshotTest(private val variant: ScreenshotVariant) 
             ) {
                 Text(text = "Weather forecast", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = "Full-width home widget",
+                    text = text,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

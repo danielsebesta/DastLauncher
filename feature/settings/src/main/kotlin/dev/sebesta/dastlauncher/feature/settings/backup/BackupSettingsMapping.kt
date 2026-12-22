@@ -69,8 +69,6 @@ internal object BackupSettingsMapping {
             flags = flags + mapOf(
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,
                 SettingKey.RAIL_HAPTIC_TICK to home.tickPerLetter,
-                SettingKey.THEMED_ICONS to appearance.themedIcons,
-                SettingKey.ICON_DERIVE_GLYPH to appearance.iconTweaks.deriveGlyph,
                 SettingKey.ICON_INVERT to appearance.iconTweaks.invert,
                 SettingKey.MATERIAL_SYMBOLS_DEFAULT to appearance.materialSymbolsDefault,
                 SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
@@ -136,15 +134,12 @@ internal object BackupSettingsMapping {
     )
 
     fun iconTweaksOf(settings: BackupSettings): IconTweaks = IconTweaks(
-        deriveGlyph = settings.flags[SettingKey.ICON_DERIVE_GLYPH] ?: false,
         contrastPercent = (settings.numbers[SettingKey.ICON_CONTRAST] ?: 0).coerceIn(
             0,
             IconTweaks.MAX_CONTRAST_PERCENT,
         ),
         invert = settings.flags[SettingKey.ICON_INVERT] ?: false,
     )
-
-    fun themedIconsOf(settings: BackupSettings): Boolean = settings.flags[SettingKey.THEMED_ICONS] ?: false
 
     private fun gestureEntries(
         gestures: GestureBindings,

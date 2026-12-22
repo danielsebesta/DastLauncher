@@ -21,6 +21,5 @@ internal fun SearchableSetting.rowShownIn(state: SettingsUiState): SearchableSet
 
 private fun SettingsUiState.usesMaterialSymbols(): Boolean = selectedIconSourcePreset(
     selectedIconPacks,
-    appearance.themedIcons,
     appearance.materialSymbolsDefault,
 ) == IconSourcePreset.MaterialSymbols

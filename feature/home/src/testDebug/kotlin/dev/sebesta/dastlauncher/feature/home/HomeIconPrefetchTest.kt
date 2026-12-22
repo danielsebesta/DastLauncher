@@ -39,7 +39,6 @@ class HomeIconPrefetchTest {
             override val imageLoader: ImageLoader = ImageLoader.Builder(context).build()
             override val revision: StateFlow<Int> = MutableStateFlow(0)
             override val privateProfileSerial: StateFlow<Long?> = MutableStateFlow(null)
-            override val themedIcons: StateFlow<Boolean> = MutableStateFlow(false)
 
             override val preloader: AppIconPreloader = object : AppIconPreloader {
                 override suspend fun prefetch(ids: List<AppEntryId>, sizePx: Int) = Unit

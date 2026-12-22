@@ -14,7 +14,6 @@ internal fun ConfigurableGesture.searchEntry(): SearchableSetting = when (this) 
 }
 
 internal fun IconSourcePreset.searchEntry(): SearchableSetting = when (this) {
-    IconSourcePreset.System -> SearchableSetting.IconsSystem
     IconSourcePreset.MaterialYou -> SearchableSetting.IconsMaterialYou
     IconSourcePreset.MaterialSymbols -> SearchableSetting.IconsMaterialSymbols
 }

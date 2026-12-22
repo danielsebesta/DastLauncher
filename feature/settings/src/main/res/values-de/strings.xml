@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">Standard</string>
   <string name="settings_font_size_large">Groß</string>
   <string name="settings_font_size_larger">Größer</string>
-  <string name="settings_themed_icons_title">Thematische Symbole</string>
-  <string name="settings_themed_icons_summary">Einfarbige App-Symbole mit der Akzentfarbe einfärben</string>
-  <string name="settings_themed_icons_summary_before_api33">Benötigt ein thematisches Symbolpaket für diese Android-Version</string>
   <string name="settings_icon_shape_title">Symbolform</string>
   <string name="settings_icon_shape_previous">Vorherige Form</string>
   <string name="settings_icon_shape_next">Nächste Form</string>
@@ -289,10 +286,8 @@
   <string name="appearance_group_theme">Design</string>
   <string name="appearance_group_text_icons">Text und Symbole</string>
   <string name="settings_icon_packs_title">Symbolpaket</string>
-  <string name="settings_icon_pack_system">Systemstandard</string>
   <string name="settings_icon_pack_themed">Thematisches Symbolpaket</string>
-  <string name="settings_icon_pack_system_summary">Eigenes Symbol jeder App verwenden</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Einfarbige Systemsymbole verwenden, sofern die App sie anbietet</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Alle Symbole in den Farben deines Hintergrunds</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Enthaltene Material Symbols verwenden, sofern verfügbar</string>
   <string name="settings_icon_pack_picker_heading">Ein Symbolpaket für alle Apps auswählen</string>
   <string name="settings_unknown_app_icons_heading">Unbekannte Apps</string>
@@ -397,12 +392,9 @@
   <string name="settings_language_system_summary">DastLauncher verwendet die Systemsprache</string>
   <string name="settings_language_unavailable">Spracheinstellungen sind auf diesem Gerät nicht verfügbar.</string>
   <string name="settings_search_synonyms_language">sprache, systemsprache, app-sprache, übersetzung, deutsch, englisch, language, locale, system language, app language, translation</string>
-  <string name="settings_icon_derive_title">Thematisches Aussehen für alle Apps</string>
-  <string name="settings_icon_derive_summary">Leitet aus Symbolen ohne thematische Ebene eine eingefärbte Silhouette ab. Benötigt thematische Symbole.</string>
   <string name="settings_icon_contrast_title">Symbolkontrast</string>
   <string name="settings_icon_invert_title">Symbolfarben invertieren</string>
   <string name="settings_icon_invert_summary">Vertauscht Hell und Dunkel in farbigen Symbolen.</string>
-  <string name="settings_search_synonyms_icon_derive">symbolumriss, silhouette, vektorisieren, icon outline, vectorize</string>
   <string name="settings_search_synonyms_icon_contrast">kontrast, verstärken, symbolschärfe, contrast, boost, icon sharpness</string>
   <string name="settings_search_synonyms_icon_invert">invertieren, negativ, dunkle symbole, invert, negative, dark icons</string>
   <string name="settings_search_contacts_title">Kontakte</string>

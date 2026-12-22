@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">Standaard</string>
   <string name="settings_font_size_large">Groot</string>
   <string name="settings_font_size_larger">Groter</string>
-  <string name="settings_themed_icons_title">Pictogrammen met thema</string>
-  <string name="settings_themed_icons_summary">Kleurt de monochrome laag van elke app in met de accentkleur</string>
-  <string name="settings_themed_icons_summary_before_api33">Hiervoor is een pictogrampakket met thema nodig op deze Android-versie</string>
   <string name="settings_icon_shape_title">Pictogramvorm</string>
   <string name="settings_icon_shape_previous">Vorige vorm</string>
   <string name="settings_icon_shape_next">Volgende vorm</string>
@@ -289,10 +286,8 @@
   <string name="appearance_group_theme">Thema</string>
   <string name="appearance_group_text_icons">Tekst en pictogrammen</string>
   <string name="settings_icon_packs_title">Pictogrampakket</string>
-  <string name="settings_icon_pack_system">Systeem</string>
   <string name="settings_icon_pack_themed">Pictogrampakket met thema</string>
-  <string name="settings_icon_pack_system_summary">Gebruik het eigen pictogram van elke app</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Monochrome systeempictogrammen als de app die ondersteunt</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Alle pictogrammen in de kleuren van je achtergrond</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Meegeleverde Material Symbols-pictogrammen waar beschikbaar</string>
   <string name="settings_icon_pack_picker_heading">Kies één pictogrampakket voor alle apps</string>
   <string name="settings_unknown_app_icons_heading">Onbekende apps</string>
@@ -397,12 +392,9 @@
   <string name="settings_language_system_summary">DastLauncher volgt de systeemtaal</string>
   <string name="settings_language_unavailable">Taalinstellingen zijn niet beschikbaar op dit apparaat.</string>
   <string name="settings_search_synonyms_language">language, locale, systeemtaal, app-taal, vertaling, taal</string>
-  <string name="settings_icon_derive_title">Pictogrammen met thema voor elke app</string>
-  <string name="settings_icon_derive_summary">Haalt een gekleurd silhouet uit pictogrammen zonder themalaag. Vereist pictogrammen met thema.</string>
   <string name="settings_icon_contrast_title">Pictogramcontrast</string>
   <string name="settings_icon_invert_title">Pictogramkleuren omkeren</string>
   <string name="settings_icon_invert_summary">Wisselt licht en donker in kleurpictogrammen.</string>
-  <string name="settings_search_synonyms_icon_derive">pictogramcontour, silhouet, vectoriseren</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, versterken, scherpte pictogrammen</string>
   <string name="settings_search_synonyms_icon_invert">omkeren, negatief, donkere pictogrammen</string>
   <string name="settings_search_contacts_title">Contacten</string>

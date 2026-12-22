@@ -181,9 +181,7 @@ class IconPipelinePackTest {
 
         assertEquals(Color.RED, checkNotNull(plain.render(request())).bitmap.centrePixel())
 
-        val solid = checkNotNull(plain.render(request(IconStyle.Monochrome)))
-        assertEquals(AppIconKind.Legacy, solid.kind)
-        assertEquals(Color.RED, solid.bitmap.centrePixel())
+        assertEquals(AppIconKind.Monochrome, checkNotNull(plain.render(request(IconStyle.Monochrome))).kind)
     }
 
     private class FailingDrawable(private val failure: Throwable) : Drawable() {

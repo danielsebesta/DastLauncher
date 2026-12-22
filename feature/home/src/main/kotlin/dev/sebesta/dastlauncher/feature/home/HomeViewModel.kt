@@ -395,10 +395,7 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch {
             settings.appearance.collect { next ->
                 val current = appearance.value
-                if (next.themedIcons != current.themedIcons ||
-                    next.iconTweaks != current.iconTweaks ||
-                    next.iconShape != current.iconShape
-                ) {
+                if (next.iconTweaks != current.iconTweaks || next.iconShape != current.iconShape) {
                     shortcutIconCache.clear()
                 }
                 appearance.value = next
@@ -590,8 +587,6 @@ class HomeViewModel @Inject internal constructor(
         val cacheKey = ShortcutIconCacheKey(
             key = shortcut.key,
             sizePx = sizePx,
-            themedIcons = current.themedIcons,
-            deriveGlyph = current.iconTweaks.deriveGlyph,
             contrastPercent = current.iconTweaks.contrastPercent,
             iconShape = current.iconShape,
         )
@@ -603,11 +598,7 @@ class HomeViewModel @Inject internal constructor(
             densityDpi,
         ) ?: return null
         val resolved = withContext(derivationDispatcher) {
-            val glyph = if (current.themedIcons) {
-                ThemedIconGlyph.of(drawable, sizePx, current.iconShape, current.iconTweaks)
-            } else {
-                null
-            }
+            val glyph = ThemedIconGlyph.of(drawable, sizePx, current.iconShape, current.iconTweaks)
             if (glyph != null) {
                 ShortcutRowIcon(glyph, themed = true)
             } else {
@@ -2059,8 +2050,6 @@ private const val MAX_CACHED_SHORTCUT_ICONS = 256
 private data class ShortcutIconCacheKey(
     val key: ShortcutKey,
     val sizePx: Int,
-    val themedIcons: Boolean,
-    val deriveGlyph: Boolean,
     val contrastPercent: Int,
     val iconShape: AppIconShape,
 )

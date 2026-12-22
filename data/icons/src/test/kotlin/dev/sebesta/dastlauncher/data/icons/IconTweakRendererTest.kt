@@ -77,7 +77,7 @@ class IconTweakRendererTest {
 
     @Test
     fun `only contrast or inversion change a colour icon`() {
-        assertEquals(false, IconTweakRenderer.changesColour(IconTweaks(deriveGlyph = true)))
+        assertEquals(false, IconTweakRenderer.changesColour(IconTweaks()))
         assertEquals(true, IconTweakRenderer.changesColour(IconTweaks(contrastPercent = 10)))
         assertEquals(true, IconTweakRenderer.changesColour(IconTweaks(invert = true)))
     }

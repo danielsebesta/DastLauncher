@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">Padrão</string>
   <string name="settings_font_size_large">Grande</string>
   <string name="settings_font_size_larger">Maior</string>
-  <string name="settings_themed_icons_title">Ícones temáticos</string>
-  <string name="settings_themed_icons_summary">Combinar os ícones dos apps com sua cor de destaque</string>
-  <string name="settings_themed_icons_summary_before_api33">Requer um pacote de ícones temáticos nesta versão do Android</string>
   <string name="settings_icon_shape_title">Formato do ícone</string>
   <string name="settings_icon_shape_previous">Formato anterior</string>
   <string name="settings_icon_shape_next">Próximo formato</string>
@@ -289,10 +286,8 @@
   <string name="appearance_group_theme">Tema</string>
   <string name="appearance_group_text_icons">Texto e ícones</string>
   <string name="settings_icon_packs_title">Pacote de ícones</string>
-  <string name="settings_icon_pack_system">Sistema</string>
   <string name="settings_icon_pack_themed">Pacote de ícones temáticos</string>
-  <string name="settings_icon_pack_system_summary">Usar o ícone próprio de cada app</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Ícones monocromáticos do sistema quando compatível</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Todos os ícones nas cores do seu papel de parede</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Ícones Material Symbols minimalistas</string>
   <string name="settings_icon_pack_picker_heading">Pacote de ícones global</string>
   <string name="settings_unknown_app_icons_heading">Apps desconhecidos</string>
@@ -397,12 +392,9 @@
   <string name="settings_language_system_summary">Padrão do sistema</string>
   <string name="settings_language_unavailable">As configurações de idioma do app não estão disponíveis neste dispositivo.</string>
   <string name="settings_search_synonyms_language">language, locale, system language, app language, translation, idioma, idioma do sistema, idioma do app, tradução</string>
-  <string name="settings_icon_derive_title">Visual temático para todos os apps</string>
-  <string name="settings_icon_derive_summary">Recorta um glifo colorido dos ícones sem camada temática. Requer ícones temáticos.</string>
   <string name="settings_icon_contrast_title">Contraste dos ícones</string>
   <string name="settings_icon_invert_title">Inverter cores dos ícones</string>
   <string name="settings_icon_invert_summary">Troca claro e escuro nos ícones coloridos.</string>
-  <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize, contorno do ícone, silhueta, vetorizar</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, contraste, reforçar, nitidez dos ícones</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, inverter, negativo, ícones escuros</string>
   <string name="settings_search_contacts_title">Contatos</string>

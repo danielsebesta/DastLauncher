@@ -129,10 +129,10 @@ class AppIconLoaderTest {
         assertEquals(0, loader.revisionOf("com.example.maps"))
         assertTrue(loader.revisionOf("com.example.mail") > 0)
         assertNotNull(
-            loader.cachedBitmap(other, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+            loader.cachedBitmap(other, 48, AppIconShape.Circle, IconStyle.Monochrome, IconGlyphTintPalette.Untinted),
         )
         assertNull(
-            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Monochrome, IconGlyphTintPalette.Untinted),
         )
     }
 
@@ -157,8 +157,8 @@ class AppIconLoaderTest {
 
         loader.prefetchAsShown(listOf(personal), 48, AppIconShape.Squircle, palette)
 
-        assertNotNull(loader.cachedBitmap(personal, 48, AppIconShape.Squircle, IconStyle.Colour, palette))
-        assertNull(loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, palette))
+        assertNotNull(loader.cachedBitmap(personal, 48, AppIconShape.Squircle, IconStyle.Monochrome, palette))
+        assertNull(loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Monochrome, palette))
     }
 
     @Test
@@ -174,12 +174,12 @@ class AppIconLoaderTest {
 
         checkNotNull(loader.imageLoader.memoryCache).clear()
         assertNotNull(
-            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Monochrome, IconGlyphTintPalette.Untinted),
         )
 
         loader.trimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_COMPLETE)
         assertNull(
-            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Monochrome, IconGlyphTintPalette.Untinted),
         )
     }
 
@@ -198,7 +198,7 @@ class AppIconLoaderTest {
         checkNotNull(loader.imageLoader.memoryCache).clear()
 
         assertNull(
-            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Colour, IconGlyphTintPalette.Untinted),
+            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Monochrome, IconGlyphTintPalette.Untinted),
         )
     }
 
@@ -326,10 +326,6 @@ private class FakeSettingsRepository : SettingsRepository {
     override suspend fun setIconShape(shape: AppIconShape) = Unit
 
     override suspend fun setFont(font: LauncherFont) = Unit
-
-    override suspend fun setThemedIcons(on: Boolean) {
-        appearanceState.value = appearanceState.value.copy(themedIcons = on)
-    }
 
     override suspend fun setThumbSide(side: ThumbSide) = Unit
 

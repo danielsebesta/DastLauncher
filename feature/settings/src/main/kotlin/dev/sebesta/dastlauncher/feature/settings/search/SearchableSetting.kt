@@ -59,18 +59,6 @@ enum class SearchableSetting(
         ),
         R.string.settings_search_synonyms_font_size,
     ),
-    ThemedIcons(
-        SettingsPage.Appearance,
-        R.string.settings_themed_icons_title,
-        listOf(R.string.settings_themed_icons_summary),
-        R.string.settings_search_synonyms_themed_icons,
-    ),
-    IconDeriveGlyph(
-        SettingsPage.Appearance,
-        R.string.settings_icon_derive_title,
-        listOf(R.string.settings_icon_derive_summary),
-        R.string.settings_search_synonyms_icon_derive,
-    ),
     IconContrast(
         SettingsPage.Appearance,
         R.string.settings_icon_contrast_title,
@@ -91,11 +79,6 @@ enum class SearchableSetting(
         SettingsPage.Appearance,
         R.string.settings_icon_packs_title,
         synonyms = R.string.settings_search_synonyms_icon_pack,
-    ),
-    IconsSystem(
-        SettingsPage.IconPacks,
-        IconSourcePreset.System.labelRes,
-        listOf(R.string.settings_icon_pack_system_summary),
     ),
     IconsMaterialYou(
         SettingsPage.IconPacks,

@@ -9,6 +9,7 @@ import android.graphics.Rect
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.os.Build
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toDrawable
@@ -24,7 +25,7 @@ private const val PREVIEW_MEMORY_CLASS_MB = 256
 private const val HUE_DEGREES = 360
 private const val SAFE_ZONE_FRACTION = 0.61f
 
-class PreviewAppIconLoader(context: Context, themedOn: Boolean = false) : AppIconLoader {
+class PreviewAppIconLoader(context: Context) : AppIconLoader {
     private val platform = PreviewIconPlatform()
     private val pipeline = IconPipeline(platform)
 
@@ -34,8 +35,6 @@ class PreviewAppIconLoader(context: Context, themedOn: Boolean = false) : AppIco
     override val revision: StateFlow<Int> = MutableStateFlow(0)
 
     override val privateProfileSerial: StateFlow<Long?> = MutableStateFlow(null)
-
-    override val themedIcons: StateFlow<Boolean> = MutableStateFlow(themedOn)
 
     override fun setPrivateProfileSerial(serial: Long?) = Unit
 
@@ -60,12 +59,17 @@ private class PreviewIconPlatform : IconPlatform {
         return if (id.activityName.length % 2 == 0) {
             adaptive(colour)
         } else {
-            GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(colour)
-                setSize(PREVIEW_SIZE_PX, PREVIEW_SIZE_PX)
+            LayerDrawable(arrayOf(disc(colour), disc(Color.WHITE))).apply {
+                val inset = PREVIEW_SIZE_PX / 3
+                setLayerInset(1, inset, inset, inset, inset)
             }
         }
+    }
+
+    private fun disc(colour: Int) = GradientDrawable().apply {
+        shape = GradientDrawable.OVAL
+        setColor(colour)
+        setSize(PREVIEW_SIZE_PX, PREVIEW_SIZE_PX)
     }
 
     override fun badgeOnBlank(profileSerial: Long, sizePx: Int, badgeBounds: Rect): Drawable? = null

@@ -65,42 +65,35 @@ class IconWithoutMonochromeLayerTest {
     )
 
     @Test
-    fun `a themed request for a legacy icon without a monochrome layer keeps its colours`() {
+    fun `a themed legacy icon without a monochrome layer becomes a glyph`() {
         platform.icons[entry] = { legacy() }
-        val pipeline = IconPipeline(platform)
 
-        val rendered = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
-
-        assertEquals(AppIconKind.Legacy, rendered.kind)
-        assertEquals(Color.GREEN, rendered.bitmap.getPixel(SIZE / 2, 12))
-        assertEquals(0, Color.alpha(rendered.bitmap.getPixel(2, 12)))
-        assertEquals(AppIconKind.Legacy, pipeline.kindOf(entry, IconStyle.Monochrome))
+        assertBecomesAGlyph(IconMask.None)
     }
 
     @Test
-    fun `a themed adaptive icon with a filled disc and a glyph and no monochrome layer is not inked into a disc`() {
+    fun `a themed adaptive icon without a monochrome layer becomes a glyph`() {
         platform.icons[entry] = { AdaptiveIconDrawable(ColorDrawable(Color.GREEN), discWithGlyph()) }
-        val pipeline = IconPipeline(platform)
 
-        val rendered = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
-
-        assertEquals(AppIconKind.Adaptive, rendered.kind)
-        assertEquals("the glyph keeps its colour", Color.WHITE, rendered.bitmap.getPixel(SIZE / 2, SIZE / 2))
-        assertEquals("the disc keeps its colour", Color.BLUE, rendered.bitmap.getPixel(SIZE / 2 + 6, SIZE / 2))
-        assertEquals("the background layer is drawn", Color.GREEN, rendered.bitmap.getPixel(1, 1))
-        assertEquals(AppIconKind.Adaptive, pipeline.kindOf(entry, IconStyle.Monochrome))
+        assertBecomesAGlyph(IconMask.None)
+        assertBecomesAGlyph(IconMask.System)
     }
 
-    @Test
-    fun `a themed adaptive icon without a monochrome layer keeps its colours under the device mask too`() {
-        platform.icons[entry] = { AdaptiveIconDrawable(ColorDrawable(Color.GREEN), discWithGlyph()) }
+    private fun assertBecomesAGlyph(mask: IconMask) {
         val pipeline = IconPipeline(platform)
 
-        val rendered = checkNotNull(pipeline.render(request(IconStyle.Monochrome, IconMask.System)))
+        val rendered = checkNotNull(pipeline.render(request(IconStyle.Monochrome, mask)))
 
-        assertEquals(AppIconKind.Adaptive, rendered.kind)
-        assertEquals(Color.WHITE, rendered.bitmap.getPixel(SIZE / 2, SIZE / 2))
-        assertTrue("the system mask still cuts the corners", Color.alpha(rendered.bitmap.getPixel(0, 0)) < HALF_ALPHA)
+        assertEquals(AppIconKind.Monochrome, rendered.kind)
+        assertEquals(AppIconKind.Monochrome, pipeline.kindOf(entry, IconStyle.Monochrome))
+        assertEquals("the corner is left to the plate", 0, Color.alpha(rendered.bitmap.getPixel(0, 0)))
+        assertTrue(
+            "something is drawn",
+            (0 until SIZE).any {
+                Color.alpha(rendered.bitmap.getPixel(it, SIZE / 2)) >
+                    HALF_ALPHA
+            },
+        )
     }
 
     @Test

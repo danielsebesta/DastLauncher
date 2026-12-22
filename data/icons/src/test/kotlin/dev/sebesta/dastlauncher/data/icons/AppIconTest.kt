@@ -100,6 +100,8 @@ class AppIconTest {
         return compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
     }
 
+    private fun inColour(kind: AppIconKind) = ControlledLoader(PreviewAppIconLoader(context), kind)
+
     private fun letterShown() = compose.onAllNodesWithText("M").fetchSemanticsNodes().isNotEmpty()
 
     @Test
@@ -120,7 +122,7 @@ class AppIconTest {
 
     @Test
     fun anAdaptiveIconInTheSystemShapeIsCutByTheDeviceMask() {
-        show(PreviewAppIconLoader(context), AppIconShape.System, id = maps)
+        show(inColour(AppIconKind.Adaptive), AppIconShape.System, id = maps)
 
         val icon = drawnIcon()
 
@@ -129,19 +131,8 @@ class AppIconTest {
     }
 
     @Test
-    fun aLegacyIconInTheSystemShapeIsDrawnAsTheAppMadeItWithNoPlate() {
-        show(PreviewAppIconLoader(context), AppIconShape.System, id = maps.copy(activityName = "Odd"))
-
-        val icon = drawnIcon()
-        val nearTheEdge = icon[icon.width / NEAR_EDGE_DIVISOR, icon.height / 2]
-
-        assertEquals(1f, nearTheEdge.alpha, 0f)
-        assertNotEquals(plate.toArgb(), nearTheEdge.toArgb())
-    }
-
-    @Test
     fun aLegacyIconInAnotherShapeSitsOnAPlate() {
-        show(PreviewAppIconLoader(context), AppIconShape.Circle, id = maps.copy(activityName = "Odd"))
+        show(inColour(AppIconKind.Legacy), AppIconShape.Circle, id = maps.copy(activityName = "Odd"))
 
         val icon = drawnIcon()
 

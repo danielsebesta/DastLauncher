@@ -33,17 +33,15 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun listsPresetsBeforeInstalledPacksAndDedupesSystem() {
+    fun listsPresetsBeforeInstalledPacks() {
         show(SettingsPreviewData.iconPacks)
 
-        composeRule.onNodeWithText("System icons").assertIsDisplayed()
         composeRule.onNodeWithText("Material You").assertIsDisplayed()
         composeRule.onNodeWithText("Material Symbols").assertIsDisplayed()
         composeRule.onNodeWithText("Basic icons").assertIsDisplayed()
         composeRule.onNodeWithText("Themed icons").assertIsDisplayed()
 
-        assertEquals(1, composeRule.onAllNodesWithText("System icons").fetchSemanticsNodes().size)
-        assertEquals(0, composeRule.onAllNodesWithText("System", substring = false).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("System icons").fetchSemanticsNodes().size)
     }
 
     @Test
@@ -51,7 +49,6 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.iconPacks)
 
         val labels = listOf(
-            "System icons",
             "Material You",
             "Material Symbols",
             "Basic icons",
@@ -104,10 +101,10 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun materialYouPresetIsShownWhenThemedAndNoPack() {
+    fun materialYouPresetIsShownWithoutAPack() {
         show(
             SettingsPreviewData.iconPacks.copy(
-                appearance = AppearanceSettings(themedIcons = true),
+                appearance = AppearanceSettings(),
                 selectedIconPacks = emptyList(),
             ),
         )
@@ -115,7 +112,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Material You").assertIsDisplayed()
         assertEquals(
             IconSourcePreset.MaterialYou,
-            selectedIconSourcePreset(emptyList(), themedIcons = true),
+            selectedIconSourcePreset(emptyList()),
         )
     }
 
@@ -165,7 +162,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Material Symbols").assertIsDisplayed()
         assertEquals(
             IconSourcePreset.MaterialSymbols,
-            selectedIconSourcePreset(emptyList(), themedIcons = false, materialSymbolsDefault = true),
+            selectedIconSourcePreset(emptyList(), materialSymbolsDefault = true),
         )
     }
 }

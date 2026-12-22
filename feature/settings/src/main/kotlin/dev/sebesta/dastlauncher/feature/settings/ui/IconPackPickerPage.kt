@@ -65,7 +65,6 @@ internal fun IconPackPickerPage(
     val selectedPack = state.selectedIconPacks.firstOrNull()
     val selectedPreset = selectedIconSourcePreset(
         state.selectedIconPacks,
-        state.appearance.themedIcons,
         state.appearance.materialSymbolsDefault,
     )
     Surface(modifier = modifier) {
@@ -115,7 +114,6 @@ internal fun IconPackPickerPage(
 }
 
 private fun IconSourcePreset.leadingIcon(): ImageVector = when (this) {
-    IconSourcePreset.System -> Icons.Outlined.Android
     IconSourcePreset.MaterialYou -> Icons.Outlined.Palette
     IconSourcePreset.MaterialSymbols -> Icons.Outlined.EmojiSymbols
 }
@@ -225,7 +223,7 @@ private fun IconPackPickerPageMaterialYouPreview() {
         IconPackPickerPage(
             state = SettingsUiState(
                 isLoading = false,
-                appearance = AppearanceSettings(themedIcons = true),
+                appearance = AppearanceSettings(),
                 installedIconPacks = listOf(
                     InstalledIconPackOption("example.pack", "Sample icons", themed = false),
                 ),

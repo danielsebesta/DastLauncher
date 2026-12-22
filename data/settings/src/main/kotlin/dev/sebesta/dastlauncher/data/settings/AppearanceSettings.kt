@@ -12,7 +12,6 @@ data class AppearanceSettings(
     val iconShape: AppIconShape = AppIconShape.System,
     val font: LauncherFont = LauncherFont.Allo,
     val fontSize: FontSize = FontSize.Default,
-    val themedIcons: Boolean = false,
     val materialSymbolsDefault: Boolean = false,
     val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Default,
     val iconTweaks: IconTweaks = IconTweaks(),

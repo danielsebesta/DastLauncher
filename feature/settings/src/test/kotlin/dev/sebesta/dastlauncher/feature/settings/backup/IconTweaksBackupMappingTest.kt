@@ -9,32 +9,10 @@ import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class ThemedIconsBackupMappingTest {
-    @Test
-    fun theLiveSwitchIsExportedUnderThemedIcons() {
-        val exported = BackupSettingsMapping.fromLive(
-            appearance = AppearanceSettings(themedIcons = true),
-            home = HomeSettings(),
-            gestures = GestureBindings.Defaults,
-            iconPacks = emptyList(),
-            respectDoNotDisturb = true,
-            launchSingleMatch = false,
-        )
-
-        assertEquals(true, exported.flags[SettingKey.THEMED_ICONS])
-        assertEquals("themed_icons", SettingKey.THEMED_ICONS)
-    }
-
-    @Test
-    fun aBackupAskingForThemedIconsReadsBackAsOn() {
-        val settings = BackupSettings(flags = mapOf(SettingKey.THEMED_ICONS to true))
-
-        assertEquals(true, BackupSettingsMapping.themedIconsOf(settings))
-    }
-
+class IconTweaksBackupMappingTest {
     @Test
     fun theIconTweaksSurviveAnExportAndAnImport() {
-        val tweaks = IconTweaks(deriveGlyph = true, contrastPercent = 60, invert = true)
+        val tweaks = IconTweaks(contrastPercent = 60, invert = true)
         val exported = BackupSettingsMapping.fromLive(
             appearance = AppearanceSettings(iconTweaks = tweaks),
             home = HomeSettings(),
@@ -53,7 +31,9 @@ class ThemedIconsBackupMappingTest {
     }
 
     @Test
-    fun aBackupWithoutTheFlagReadsAsTheOffDefault() {
-        assertEquals(false, BackupSettingsMapping.themedIconsOf(BackupSettings()))
+    fun theThemedSwitchesOfAnOlderBackupChangeNothing() {
+        val older = BackupSettings(flags = mapOf("themed_icons" to false, "icon_derive_glyph" to false))
+
+        assertEquals(IconTweaks(), BackupSettingsMapping.iconTweaksOf(older))
     }
 }

@@ -61,10 +61,6 @@ class FakeSettingsRepository : SettingsRepository {
         appearanceState.value = appearanceState.value.copy(fontSize = size)
     }
 
-    override suspend fun setThemedIcons(on: Boolean) {
-        appearanceState.value = appearanceState.value.copy(themedIcons = on)
-    }
-
     override suspend fun setIconTweaks(tweaks: IconTweaks) {
         appearanceState.value = appearanceState.value.copy(iconTweaks = tweaks)
     }

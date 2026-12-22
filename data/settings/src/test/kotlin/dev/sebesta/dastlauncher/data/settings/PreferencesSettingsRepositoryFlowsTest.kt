@@ -202,8 +202,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         repository.setIconShape(AppIconShape.Circle)
         repository.setFont(LauncherFont.PlusJakartaSans)
         repository.setFontSize(FontSize.Large)
-        repository.setThemedIcons(true)
-        repository.setIconTweaks(IconTweaks(deriveGlyph = true, contrastPercent = 250, invert = true))
+        repository.setIconTweaks(IconTweaks(contrastPercent = 250, invert = true))
         repository.setMaterialSymbolsDefault(true)
         repository.setUnknownAppIconFallback(UnknownAppIconFallback.Monogram)
 
@@ -212,8 +211,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         assertEquals(AppIconShape.Circle, appearance.iconShape)
         assertEquals(LauncherFont.PlusJakartaSans, appearance.font)
         assertEquals(FontSize.Large, appearance.fontSize)
-        assertTrue(appearance.themedIcons)
-        assertEquals(IconTweaks(deriveGlyph = true, contrastPercent = 100, invert = true), appearance.iconTweaks)
+        assertEquals(IconTweaks(contrastPercent = 100, invert = true), appearance.iconTweaks)
         assertTrue(appearance.materialSymbolsDefault)
         assertEquals(UnknownAppIconFallback.Monogram, appearance.unknownAppIconFallback)
     }

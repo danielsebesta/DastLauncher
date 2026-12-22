@@ -19,14 +19,6 @@ class IconAppearanceKeyTest {
     }
 
     @Test
-    fun `themed icons and the symbols default do not collide`() {
-        assertNotEquals(
-            IconThemeConfiguration.appearanceKey(base.copy(themedIcons = true), WALLPAPER_STAMP),
-            IconThemeConfiguration.appearanceKey(base.copy(materialSymbolsDefault = true), WALLPAPER_STAMP),
-        )
-    }
-
-    @Test
     fun `unknown app ring mode changes the appearance key`() {
         assertNotEquals(
             IconThemeConfiguration.appearanceKey(base.copy(materialSymbolsDefault = true), WALLPAPER_STAMP),

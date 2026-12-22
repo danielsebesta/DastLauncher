@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">الافتراضي</string>
   <string name="settings_font_size_large">كبير</string>
   <string name="settings_font_size_larger">كبير جدًا</string>
-  <string name="settings_themed_icons_title">الأيقونات المتناسقة مع المظهر</string>
-  <string name="settings_themed_icons_summary">مطابقة أيقونات التطبيقات مع لون التمييز</string>
-  <string name="settings_themed_icons_summary_before_api33">يتطلب حزمة أيقونات متناسقة مع المظهر في هذا الإصدار من Android</string>
   <string name="settings_icon_shape_title">شكل الأيقونة</string>
   <string name="settings_icon_shape_previous">الشكل السابق</string>
   <string name="settings_icon_shape_next">الشكل التالي</string>
@@ -307,10 +304,8 @@
   <string name="appearance_group_theme">السمة</string>
   <string name="appearance_group_text_icons">النص والأيقونات</string>
   <string name="settings_icon_packs_title">حزمة الأيقونات</string>
-  <string name="settings_icon_pack_system">حسب النظام</string>
   <string name="settings_icon_pack_themed">حزمة أيقونات متناسقة مع المظهر</string>
-  <string name="settings_icon_pack_system_summary">استخدام أيقونة كل تطبيق الخاصة</string>
-  <string name="settings_icon_pack_preset_material_you_summary">أيقونات النظام أحادية اللون عند دعمها</string>
+  <string name="settings_icon_pack_preset_material_you_summary">كل الأيقونات بألوان خلفيتك</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">أيقونات Material Symbols بسيطة</string>
   <string name="settings_icon_pack_picker_heading">حزمة الأيقونات العامة</string>
   <string name="settings_unknown_app_icons_heading">التطبيقات غير المعروفة</string>
@@ -415,12 +410,9 @@
   <string name="settings_language_system_summary">افتراضي النظام</string>
   <string name="settings_language_unavailable">إعدادات لغة التطبيق غير متاحة على هذا الجهاز.</string>
   <string name="settings_search_synonyms_language">language, locale, system language, app language, translation, لغة, اللغة, إعدادات اللغة, لغة التطبيق, ترجمة</string>
-  <string name="settings_icon_derive_title">مظهر متناسق لكل تطبيق</string>
-  <string name="settings_icon_derive_summary">يقتطع رمزًا ملوّنًا من الأيقونات دون طبقة متناسقة. يتطلب الأيقونات المتناسقة.</string>
   <string name="settings_icon_contrast_title">تباين الأيقونات</string>
   <string name="settings_icon_invert_title">عكس ألوان الأيقونات</string>
   <string name="settings_icon_invert_summary">يبدّل الفاتح والداكن في الأيقونات الملونة.</string>
-  <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize, حدود الأيقونة, ظل, تحويل متجهي, أيقونات متناسقة</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, تباين, تعزيز, حدة الأيقونات</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, عكس, سلبي, أيقونات داكنة</string>
   <string name="settings_search_contacts_title">جهات الاتصال</string>

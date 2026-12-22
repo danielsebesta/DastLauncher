@@ -84,26 +84,26 @@ class AppIconPreloaderTest {
         loader.prefetch(listOf(personal, work, privateApp), sizePx = 48)
 
         assertTrue(diskCache.totalSizeBytes() > 0L)
-        assertNotNull(loader.cachedKindOf(personal, IconStyle.Colour))
+        assertNotNull(loader.cachedKindOf(personal, IconStyle.Monochrome))
         assertNotNull(
             "The bitmap and kind are both available synchronously before composition draws",
             loader.cachedBitmap(
                 personal,
                 sizePx = 48,
                 shape = AppIconShape.System,
-                style = IconStyle.Colour,
+                style = IconStyle.Monochrome,
                 palette = dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette.Untinted,
             ),
         )
-        assertNotNull(loader.cachedKindOf(work, IconStyle.Colour))
-        assertNull(loader.cachedKindOf(privateApp, IconStyle.Colour))
+        assertNotNull(loader.cachedKindOf(work, IconStyle.Monochrome))
+        assertNull(loader.cachedKindOf(privateApp, IconStyle.Monochrome))
 
         platform.loads.clear()
         val requestPersonal = ImageRequest.Builder(context)
             .data(personal)
             .size(Size(48, 48))
             .iconMask(IconMask.System)
-            .iconStyle(IconStyle.Colour)
+            .iconStyle(IconStyle.Monochrome)
             .appIconShape(AppIconShape.System)
             .memoryCacheKeyExtra(REVISION_KEY, loader.revision.value.toString())
             .build()
@@ -144,8 +144,6 @@ private class PreloaderFakeSettingsRepository : SettingsRepository {
     override suspend fun setIconShape(shape: AppIconShape) = Unit
 
     override suspend fun setFont(font: LauncherFont) = Unit
-
-    override suspend fun setThemedIcons(on: Boolean) = Unit
 
     override suspend fun setThumbSide(side: ThumbSide) = Unit
 

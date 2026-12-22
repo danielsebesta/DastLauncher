@@ -59,7 +59,6 @@ internal class PlatformAppIconLoader @Inject constructor(
     private val everyIconRevision = MutableStateFlow(0)
     private val packageRevisions = ConcurrentHashMap<String, Int>()
     private val privateProfile = MutableStateFlow<Long?>(null)
-    private val themed = MutableStateFlow(false)
     private val currentShape = AtomicReference(AppIconShape.System)
     private val currentPalette = AtomicReference(IconGlyphTintPalette.Untinted)
     private val prefetchScope = CoroutineScope(SupervisorJob() + prefetchDispatcher)
@@ -71,8 +70,6 @@ internal class PlatformAppIconLoader @Inject constructor(
     override val revision: StateFlow<Int> = forgotten.asStateFlow()
 
     override val privateProfileSerial: StateFlow<Long?> = privateProfile.asStateFlow()
-
-    override val themedIcons: StateFlow<Boolean> = themed.asStateFlow()
 
     override val preloader: AppIconPreloader = this
 
@@ -87,7 +84,6 @@ internal class PlatformAppIconLoader @Inject constructor(
         }
         scope.launch {
             settingsRepository.appearance.collect { appearance ->
-                themed.value = appearance.themedIcons
                 pipeline.setMaterialSymbolsDefault(appearance.materialSymbolsDefault)
                 pipeline.setTweaks(appearance.iconTweaks)
                 pipeline.setUnknownAppIconFallback(appearance.unknownAppIconFallback)
@@ -229,7 +225,7 @@ internal class PlatformAppIconLoader @Inject constructor(
         val resolvedSize = sizePx.coerceIn(1, IconRequest.MAX_SIZE_PX)
         withContext(prefetchDispatcher) {
             val privateSerial = privateProfile.value
-            val requestedStyle = if (themed.value) IconStyle.Monochrome else IconStyle.Colour
+            val requestedStyle = IconStyle.Monochrome
             val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
             val kept = mutableMapOf<MemoryCache.Key, Bitmap>()
             for (id in ids.distinct()) {

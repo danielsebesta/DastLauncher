@@ -57,8 +57,6 @@ sealed interface SettingsEvent {
 
     data object FontPickerUnavailable : SettingsEvent
 
-    data class ThemedIconsChanged(val on: Boolean) : SettingsEvent
-
     data class IconSourcePresetSelected(val preset: IconSourcePreset) : SettingsEvent
 
     data class IconPackSelected(val packageName: String?) : SettingsEvent

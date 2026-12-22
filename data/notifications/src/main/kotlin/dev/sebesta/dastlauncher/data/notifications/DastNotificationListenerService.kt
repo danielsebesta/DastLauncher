@@ -40,9 +40,6 @@ import androidx.core.content.ContextCompat
 import dagger.hilt.android.AndroidEntryPoint
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
 import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
-import java.util.concurrent.RejectedExecutionException
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -51,11 +48,9 @@ class DastNotificationListenerService : NotificationListenerService() {
 
     @Inject internal lateinit var mapper: StatusBarNotificationMapper
 
-    private val worker: ExecutorService = Executors.newSingleThreadExecutor()
-
     private var intentHandler: NotificationIntentHandler? = null
 
-    private val rebuilds = RebuildCoalescer()
+    private val resyncs = ResyncWorker(RESYNC_COALESCE_MS, ::readActive)
 
     private val lifecycleLock = Any()
     private var accepting = false
@@ -129,29 +124,11 @@ class DastNotificationListenerService : NotificationListenerService() {
             unregisterReceiver(profileUnavailable)
         } catch (_: IllegalArgumentException) {
         }
-        worker.shutdownNow()
+        resyncs.stop()
         super.onDestroy()
     }
 
-    @Suppress("TooGenericExceptionCaught")
-    private fun resync() {
-        if (!rebuilds.offer()) return
-        try {
-            worker.execute {
-                try {
-                    Thread.sleep(RESYNC_COALESCE_MS)
-                    do {
-                        readActive()
-                    } while (rebuilds.passDone())
-                } catch (failure: Throwable) {
-                    rebuilds.reset()
-                    throw failure
-                }
-            }
-        } catch (_: RejectedExecutionException) {
-            rebuilds.reset()
-        }
-    }
+    private fun resync() = resyncs.request()
 
     private fun readActive() {
         try {

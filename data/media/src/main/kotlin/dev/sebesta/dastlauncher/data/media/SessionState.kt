@@ -21,6 +21,15 @@ internal data class SessionState(
     val hiddenTrack: MediaTrackIdentity? = null,
     val pausedSinceHidden: Boolean = false,
 ) {
+    fun hiddenByUser(): SessionState = copy(
+        locallyHidden = true,
+        hiddenTrack = track,
+        pausedSinceHidden = playbackState != MediaPlaybackState.Playing &&
+            playbackState != MediaPlaybackState.Buffering,
+    )
+
+    fun shownAgain(): SessionState = copy(locallyHidden = false, hiddenTrack = null, pausedSinceHidden = false)
+
     fun toSnapshot() = MediaSessionSnapshot(
         packageName = controller.packageName,
         key = key,

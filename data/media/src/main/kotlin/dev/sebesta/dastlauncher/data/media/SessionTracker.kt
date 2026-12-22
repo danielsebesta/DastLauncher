@@ -11,6 +11,7 @@ internal class SessionTracker(
 ) {
     private val sessions = LinkedHashMap<String, SessionState>()
     private val callbacks = mutableMapOf<String, MediaController.Callback>()
+    val hiddenPlayers = HiddenPlayers()
 
     var onChanged: (() -> Unit)? = null
 
@@ -52,9 +53,14 @@ internal class SessionTracker(
     }
 
     fun remove(key: String) {
-        sessions.remove(key)?.controller?.let { controller ->
-            callbacks.remove(key)?.let(controller::removeCallback)
-        }
+        val state = sessions.remove(key) ?: return
+        callbacks.remove(key)?.let(state.controller::removeCallback)
+        hiddenPlayers.sessionEnded(state)
+    }
+
+    fun forgetProfiles(unavailable: (ProfileKind) -> Boolean) {
+        sessions.values.filter { unavailable(it.profileKind) }.forEach { remove(it.key) }
+        hiddenPlayers.forgetProfiles(unavailable)
     }
 
     fun clear() {
@@ -69,8 +75,6 @@ internal class SessionTracker(
 
     fun values(): Collection<SessionState> = sessions.values
 
-    fun keys(): Set<String> = sessions.keys
-
     private fun readSession(
         previous: SessionState?,
         controller: SessionController,
@@ -80,7 +84,8 @@ internal class SessionTracker(
     ): SessionState {
         val playback = controller.playbackState()
         val state = SessionFields.playbackStateOf(playback)
-        val hiding = CardHiding.after(previous, state, details.track)
+        val lastHiding = previous?.let(CardHiding::of) ?: hiddenPlayers.takeHiding(controller.packageName)
+        val hiding = CardHiding.after(lastHiding, state, details.track)
         val pausedAt =
             if (state == MediaPlaybackState.Paused) {
                 previous?.pausedAt ?: clock()

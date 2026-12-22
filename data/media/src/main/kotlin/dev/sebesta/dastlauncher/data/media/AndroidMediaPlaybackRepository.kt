@@ -105,7 +105,7 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
 
     override fun hideCard() {
         val state = tracker[builder.visibleKey ?: return] ?: return
-        tracker.put(state.copy(locallyHidden = true, hiddenTrack = state.track, pausedSinceHidden = false))
+        tracker.put(state.hiddenByUser())
         recompute()
     }
 
@@ -113,13 +113,13 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
         val state = tracker[builder.visibleKey ?: return] ?: return
         val transport = state.controller.transportControls()
         if (state.transportActions.canPause()) transport.pause() else transport.stop()
-        tracker.put(state.copy(locallyHidden = true, hiddenTrack = state.track, pausedSinceHidden = false))
+        tracker.put(state.hiddenByUser())
         recompute()
     }
 
     override fun showCard() {
-        val hidden = tracker.values().firstOrNull { it.locallyHidden } ?: return
-        tracker.put(hidden.copy(locallyHidden = false, hiddenTrack = null, pausedSinceHidden = false))
+        tracker.hiddenPlayers.clear()
+        tracker.values().firstOrNull { it.locallyHidden }?.let { tracker.put(it.shownAgain()) }
         recompute()
     }
 
@@ -142,13 +142,9 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
 
     private fun onIndex(value: AppIndex) {
         profiles.onIndex(value)
-        tracker.keys()
-            .filter { key -> tracker[key]?.profileKind?.let { !profiles.isAvailable(it) } == true }
-            .forEach(tracker::remove)
-        tracker.keys().toList().forEach { key ->
-            tracker[key]?.let { state ->
-                tracker.put(state.copy(profileKind = profiles.profileKindOf(state.controller.packageName)))
-            }
+        tracker.forgetProfiles { !profiles.isAvailable(it) }
+        tracker.values().toList().forEach { state ->
+            tracker.put(state.copy(profileKind = profiles.profileKindOf(state.controller.packageName)))
         }
         recompute()
     }

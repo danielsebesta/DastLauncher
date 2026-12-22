@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
 import androidx.activity.ComponentActivity
+import androidx.activity.addCallback
 import androidx.activity.compose.setContent
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -85,6 +86,7 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        onBackPressedDispatcher.addCallback(this) {}
         enableLauncherEdgeToEdge(darkTheme = true)
         launchOrigin.attach(window.decorView)
         if (savedInstanceState == null) {

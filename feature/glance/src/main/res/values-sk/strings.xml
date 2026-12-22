@@ -45,7 +45,6 @@
   <string name="glance_menu_battery_percentage_summary">Vždy zobraziť batériu v hlavičke</string>
   <string name="glance_menu_move_block">Presunúť hodiny a obľúbené</string>
   <string name="glance_menu_go_to_favourites">Prejsť na obľúbené</string>
-  <string name="glance_menu_go_to_favourites_summary">Podržaním zmeníte poradie obľúbených</string>
   <string name="glance_menu_settings">Nastavenia DastLauncher</string>
 
   <string name="glance_slot_alarm">Budík %1$s</string>

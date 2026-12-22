@@ -36,7 +36,6 @@
   <string name="glance_menu_battery_percentage_summary">הצגת הסוללה תמיד בכותרת</string>
   <string name="glance_menu_move_block">הזזת השעון והמועדפים</string>
   <string name="glance_menu_go_to_favourites">מעבר למועדפים</string>
-  <string name="glance_menu_go_to_favourites_summary">לחיצה ארוכה על מועדף מאפשרת לשנות את הסדר</string>
   <string name="glance_menu_settings">הגדרות DastLauncher</string>
 
   <string name="glance_slot_alarm">שעון מעורר %1$s</string>

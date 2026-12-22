@@ -43,7 +43,6 @@
   <string name="glance_menu_battery_percentage_summary">Mostra sempre la batteria nell’intestazione</string>
   <string name="glance_menu_move_block">Sposta orologio e preferiti</string>
   <string name="glance_menu_go_to_favourites">Vai ai preferiti</string>
-  <string name="glance_menu_go_to_favourites_summary">Tieni premuto un preferito per riordinarlo</string>
   <string name="glance_menu_settings">Impostazioni di DastLauncher</string>
   <string name="glance_slot_alarm">Sveglia %1$s</string>
   <string name="glance_slot_charging">In carica · %1$d%%</string>

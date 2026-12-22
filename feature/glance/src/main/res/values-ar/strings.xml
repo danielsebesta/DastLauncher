@@ -39,7 +39,6 @@
   <string name="glance_menu_battery_percentage_summary">إظهار البطارية في الترويسة دائمًا</string>
   <string name="glance_menu_move_block">نقل الساعة والمفضلة</string>
   <string name="glance_menu_go_to_favourites">الانتقال إلى المفضلة</string>
-  <string name="glance_menu_go_to_favourites_summary">اضغط مطولًا على عنصر مفضل لإعادة الترتيب</string>
   <string name="glance_menu_settings">إعدادات DastLauncher</string>
 
   <string name="glance_slot_alarm">المنبّه %1$s</string>

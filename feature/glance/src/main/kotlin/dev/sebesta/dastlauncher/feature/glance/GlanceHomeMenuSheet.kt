@@ -278,7 +278,6 @@ private fun QuickActionsGroup(
         item {
             SettingsNavigationRow(
                 title = stringResource(R.string.glance_menu_go_to_favourites),
-                summary = stringResource(R.string.glance_menu_go_to_favourites_summary),
                 onClick = {
                     onDismiss()
                     host.onGoToFavourites()

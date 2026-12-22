@@ -44,7 +44,6 @@
   <string name="glance_menu_battery_percentage_summary">Toujours afficher le pourcentage de batterie dans l\'en-tête</string>
   <string name="glance_menu_move_block">Déplacer l\'horloge et les favoris</string>
   <string name="glance_menu_go_to_favourites">Aller aux favoris</string>
-  <string name="glance_menu_go_to_favourites_summary">Appuyez de manière prolongée sur un favori pour le réorganiser</string>
   <string name="glance_menu_settings">Paramètres DastLauncher</string>
 
   <string name="glance_slot_alarm">Alarme %1$s</string>

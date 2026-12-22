@@ -43,7 +43,6 @@
   <string name="glance_menu_battery_percentage_summary">Akku immer in der Überblicksleiste anzeigen</string>
   <string name="glance_menu_move_block">Uhr und Favoriten verschieben</string>
   <string name="glance_menu_go_to_favourites">Zu Favoriten wechseln</string>
-  <string name="glance_menu_go_to_favourites_summary">Favorit gedrückt halten, um ihn neu anzuordnen</string>
   <string name="glance_menu_settings">DastLauncher-Einstellungen</string>
 
   <string name="glance_slot_alarm">Wecker: %1$s</string>

@@ -42,7 +42,6 @@
   <string name="glance_menu_battery_percentage_summary">Az akkumulátor mindig látszik a fejlécben</string>
   <string name="glance_menu_move_block">Óra és kedvencek áthelyezése</string>
   <string name="glance_menu_go_to_favourites">Ugrás a kedvencekhez</string>
-  <string name="glance_menu_go_to_favourites_summary">Átrendezéshez tartsa lenyomva egy kedvencet</string>
   <string name="glance_menu_settings">A DastLauncher beállításai</string>
   <string name="glance_slot_alarm">Ébresztő: %1$s</string>
   <string name="glance_slot_charging">Töltés · %1$d %%</string>

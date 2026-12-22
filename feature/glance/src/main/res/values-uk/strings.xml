@@ -45,7 +45,6 @@
   <string name="glance_menu_battery_percentage_summary">Завжди показувати заряд у заголовку</string>
   <string name="glance_menu_move_block">Перемістити годинник і обране</string>
   <string name="glance_menu_go_to_favourites">Перейти до обраного</string>
-  <string name="glance_menu_go_to_favourites_summary">Утримайте додаток в обраному, щоб змінити порядок</string>
   <string name="glance_menu_settings">Налаштування DastLauncher</string>
 
   <string name="glance_slot_alarm">Будильник %1$s</string>

@@ -43,7 +43,6 @@
   <string name="glance_menu_battery_percentage_summary">Toont de accu altijd in de kop</string>
   <string name="glance_menu_move_block">Klok &amp; favorieten verplaatsen</string>
   <string name="glance_menu_go_to_favourites">Naar favorieten gaan</string>
-  <string name="glance_menu_go_to_favourites_summary">Houd een favoriete app lang ingedrukt om de volgorde te wijzigen</string>
   <string name="glance_menu_settings">DastLauncher-instellingen</string>
 
   <string name="glance_slot_alarm">Wekker %1$s</string>

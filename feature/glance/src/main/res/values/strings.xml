@@ -45,7 +45,6 @@
   <string name="glance_menu_battery_percentage_summary">Always show battery in the header</string>
   <string name="glance_menu_move_block">Move clock and favorites</string>
   <string name="glance_menu_go_to_favourites">Go to favorites</string>
-  <string name="glance_menu_go_to_favourites_summary">Touch &amp; hold a favorite to reorder</string>
   <string name="glance_menu_settings">DastLauncher settings</string>
 
   <string name="glance_slot_alarm">Alarm %1$s</string>

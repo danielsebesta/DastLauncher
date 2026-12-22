@@ -45,7 +45,6 @@
   <string name="glance_menu_battery_percentage_summary">Zawsze pokazuj baterię w nagłówku</string>
   <string name="glance_menu_move_block">Przesuń zegar i ulubione</string>
   <string name="glance_menu_go_to_favourites">Przejdź do ulubionych</string>
-  <string name="glance_menu_go_to_favourites_summary">Przytrzymaj pozycję, żeby zmienić kolejność</string>
   <string name="glance_menu_settings">Ustawienia DastLaunchera</string>
 
   <string name="glance_slot_alarm">Alarm %1$s</string>

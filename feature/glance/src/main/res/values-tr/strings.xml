@@ -34,7 +34,6 @@
     <string name="glance_menu_battery_percentage_summary">Pili başlıkta her zaman göster</string>
     <string name="glance_menu_move_block">Saati ve favorileri taşı</string>
     <string name="glance_menu_go_to_favourites">Favorilere git</string>
-    <string name="glance_menu_go_to_favourites_summary">Yeniden sıralamak için favoriye basılı tutun</string>
     <string name="glance_menu_settings">DastLauncher ayarları</string>
     <string name="glance_slot_alarm">Alarm %1$s</string>
     <string name="glance_slot_charging">Şarj oluyor · %%%1$d</string>

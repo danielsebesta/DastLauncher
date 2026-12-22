@@ -207,7 +207,15 @@
   <string name="glance_menu_bluetooth_summary">Een verbonden apparaat en de accu ervan tonen</string>
   <string name="glance_menu_bluetooth_choose">Apparaat kiezen</string>
   <string name="glance_bluetooth_title">Bluetooth-apparaat</string>
-  <string name="glance_bluetooth_permission_needed">Sta Bluetooth-toegang toe om verbonden apparaten hier te zien.</string>
+  <string name="glance_bluetooth_show_on_home">Tonen op startscherm</string>
+  <string name="glance_bluetooth_access">Bluetooth-toegang</string>
+  <string name="glance_bluetooth_access_allowed">Toegestaan</string>
+  <string name="glance_bluetooth_access_missing">Niet toegestaan. Tik om toe te staan.</string>
+  <string name="glance_bluetooth_access_blocked">Geblokkeerd. Tik om de app-info te openen en Apparaten in de buurt toe te staan.</string>
+  <string name="glance_bluetooth_on">Aan</string>
+  <string name="glance_bluetooth_off">Uit</string>
+  <string name="glance_bluetooth_battery_unknown">Meldt het batterijniveau niet</string>
+  <string name="glance_bluetooth_allow_line">Bluetooth-toegang toestaan</string>
   <string name="glance_bluetooth_none_connected">Er is geen Bluetooth-apparaat verbonden.</string>
   <string name="glance_bluetooth_automatic">Automatisch</string>
   <string name="glance_bluetooth_automatic_summary">Het eerste verbonden apparaat tonen</string>

@@ -202,7 +202,15 @@
   <string name="glance_menu_bluetooth_summary">Bağlı bir cihazı ve pilini göster</string>
   <string name="glance_menu_bluetooth_choose">Cihaz seç</string>
   <string name="glance_bluetooth_title">Bluetooth cihazı</string>
-  <string name="glance_bluetooth_permission_needed">Bağlı cihazları burada görmek için Bluetooth erişimine izin verin.</string>
+  <string name="glance_bluetooth_show_on_home">Ana ekranda göster</string>
+  <string name="glance_bluetooth_access">Bluetooth erişimi</string>
+  <string name="glance_bluetooth_access_allowed">İzin verildi</string>
+  <string name="glance_bluetooth_access_missing">İzin verilmedi. İzin vermek için dokunun.</string>
+  <string name="glance_bluetooth_access_blocked">Engellendi. Uygulama bilgilerini açıp Yakındaki cihazlar iznini vermek için dokunun.</string>
+  <string name="glance_bluetooth_on">Açık</string>
+  <string name="glance_bluetooth_off">Kapalı</string>
+  <string name="glance_bluetooth_battery_unknown">Pil düzeyini bildirmiyor</string>
+  <string name="glance_bluetooth_allow_line">Bluetooth erişimine izin ver</string>
   <string name="glance_bluetooth_none_connected">Bağlı Bluetooth cihazı yok.</string>
   <string name="glance_bluetooth_automatic">Otomatik</string>
   <string name="glance_bluetooth_automatic_summary">İlk bağlanan cihazı göster</string>

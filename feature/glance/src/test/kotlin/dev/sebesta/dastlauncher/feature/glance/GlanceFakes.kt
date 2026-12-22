@@ -154,6 +154,10 @@ internal class FakeGlanceLauncher : GlanceLauncher {
         opened += BLUETOOTH
     }
 
+    override fun openOwnAppInfo() {
+        opened += APP_INFO
+    }
+
     override fun openDoNotDisturb() {
         opened += DO_NOT_DISTURB
     }
@@ -162,6 +166,7 @@ internal class FakeGlanceLauncher : GlanceLauncher {
         const val TAP = "tap"
         const val SLOT = "slot"
         const val BLUETOOTH = "bluetooth"
+        const val APP_INFO = "app info"
         const val DO_NOT_DISTURB = "do not disturb"
     }
 }
@@ -218,13 +223,14 @@ internal class FakeBluetoothGlanceSource(
 
     override fun permissionGranted(): Boolean = granted
 
-    override fun start() {
+    override val adapterOn: StateFlow<Boolean> = MutableStateFlow(true)
+
+    override fun start(owner: Any) {
         starts += 1
     }
 
-    override fun stop() {
+    override fun stop(owner: Any) {
         stops += 1
-        state.value = emptyMap()
     }
 }
 

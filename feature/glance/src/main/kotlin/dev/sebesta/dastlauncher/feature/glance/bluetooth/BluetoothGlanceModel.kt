@@ -28,6 +28,8 @@ sealed interface BluetoothBroadcastEvent {
 
     data class BatteryChanged(val device: BluetoothDeviceSnapshot, val reportedLevel: Int) : BluetoothBroadcastEvent
 
+    data object AdapterOn : BluetoothBroadcastEvent
+
     data object AdapterOff : BluetoothBroadcastEvent
 }
 
@@ -48,11 +50,24 @@ fun reduceBluetoothDevices(
     is BluetoothBroadcastEvent.Disconnected -> current - event.address
 
     is BluetoothBroadcastEvent.BatteryChanged -> {
-        val device = event.device.copy(batteryPercent = bluetoothBatteryPercent(event.reportedLevel))
-        current + (device.address to device)
+        val percent = bluetoothBatteryPercent(event.reportedLevel)
+        if (percent == null && event.device.address !in current) {
+            current
+        } else {
+            current + (event.device.address to event.device.copy(batteryPercent = percent))
+        }
     }
 
+    BluetoothBroadcastEvent.AdapterOn -> current
+
     BluetoothBroadcastEvent.AdapterOff -> emptyMap()
+}
+
+fun bluetoothDevicesAfterReading(
+    known: Map<String, BluetoothDeviceSnapshot>,
+    found: List<BluetoothDeviceSnapshot>,
+): Map<String, BluetoothDeviceSnapshot> = found.associate { device ->
+    device.address to device.copy(batteryPercent = device.batteryPercent ?: known[device.address]?.batteryPercent)
 }
 
 @Immutable
@@ -105,5 +120,9 @@ fun bluetoothGlanceDevice(
 ): BluetoothGlanceDevice? {
     if (!enabled) return null
     val devices = bluetoothGlanceDevices(connected, overrides, pinnedAddress)
-    return if (pinnedAddress != null) devices.firstOrNull { it.pinned } else devices.firstOrNull()
+    return if (pinnedAddress != null) {
+        devices.firstOrNull { it.pinned }
+    } else {
+        devices.firstOrNull { it.batteryPercent != null } ?: devices.firstOrNull()
+    }
 }

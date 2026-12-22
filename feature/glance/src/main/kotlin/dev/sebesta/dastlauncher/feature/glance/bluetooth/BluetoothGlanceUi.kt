@@ -99,14 +99,18 @@ internal sealed interface BluetoothPickerEvent {
     data class Pinned(val address: String?) : BluetoothPickerEvent
 
     data class OverrideSaved(val address: String, val override: BluetoothDeviceOverride) : BluetoothPickerEvent
+
+    data class EnabledChanged(val enabled: Boolean) : BluetoothPickerEvent
+
+    data object AccessRequested : BluetoothPickerEvent
+
+    data object SettingsRequested : BluetoothPickerEvent
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BluetoothDeviceSheet(
-    devices: List<BluetoothGlanceDevice>,
-    pinnedAddress: String?,
-    permissionGranted: Boolean,
+    state: BluetoothSheetState,
     onEvent: (BluetoothPickerEvent) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -121,9 +125,7 @@ internal fun BluetoothDeviceSheet(
         shape = BottomSheetDefaults.ExpandedShape,
     ) {
         BluetoothDeviceSheetContent(
-            devices = devices,
-            pinnedAddress = pinnedAddress,
-            permissionGranted = permissionGranted,
+            state = state,
             onEvent = onEvent,
         )
     }
@@ -131,14 +133,12 @@ internal fun BluetoothDeviceSheet(
 
 @Composable
 internal fun BluetoothDeviceSheetContent(
-    devices: List<BluetoothGlanceDevice>,
-    pinnedAddress: String?,
-    permissionGranted: Boolean,
+    state: BluetoothSheetState,
     onEvent: (BluetoothPickerEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var editingAddress by remember { mutableStateOf<String?>(null) }
-    val editing = devices.firstOrNull { it.address == editingAddress }
+    val editing = state.devices.firstOrNull { it.address == editingAddress }
     Column(
         modifier
             .fillMaxWidth()
@@ -153,10 +153,9 @@ internal fun BluetoothDeviceSheetContent(
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.semantics { heading() },
         )
+        BluetoothStatusRows(state, onEvent)
         BluetoothDeviceChoices(
-            devices = devices,
-            pinnedAddress = pinnedAddress,
-            permissionGranted = permissionGranted,
+            state = state,
             editing = editing,
             onSelect = { editingAddress = it.address },
             onEvent = onEvent,
@@ -166,20 +165,18 @@ internal fun BluetoothDeviceSheetContent(
 
 @Composable
 private fun BluetoothDeviceChoices(
-    devices: List<BluetoothGlanceDevice>,
-    pinnedAddress: String?,
-    permissionGranted: Boolean,
+    state: BluetoothSheetState,
     editing: BluetoothGlanceDevice?,
     onSelect: (BluetoothGlanceDevice) -> Unit,
     onEvent: (BluetoothPickerEvent) -> Unit,
 ) {
     when {
-        !permissionGranted -> BluetoothChoiceMessage(R.string.glance_bluetooth_permission_needed)
+        !state.enabled || state.access != BluetoothAccess.Granted || !state.adapterOn -> Unit
 
-        devices.isEmpty() -> BluetoothChoiceMessage(R.string.glance_bluetooth_none_connected)
+        state.devices.isEmpty() -> BluetoothChoiceMessage(R.string.glance_bluetooth_none_connected)
 
         else -> {
-            BluetoothDeviceRows(devices, pinnedAddress, onSelect, onEvent)
+            BluetoothDeviceRows(state.devices, state.pinnedAddress, onSelect, onEvent)
             editing?.let { device ->
                 BluetoothOverrideEditor(
                     device = device,
@@ -224,7 +221,7 @@ private fun BluetoothDeviceRows(
                     title = name,
                     summary = device.batteryPercent?.let {
                         stringResource(R.string.glance_bluetooth_battery_percent, it)
-                    },
+                    } ?: stringResource(R.string.glance_bluetooth_battery_unknown),
                     onClick = {
                         onEvent(BluetoothPickerEvent.Pinned(device.address))
                         onSelect(device)
@@ -325,28 +322,32 @@ private const val MAX_ALIAS_INPUT = 40
 private fun BluetoothDeviceSheetContentPreview() {
     DastLauncherTheme {
         BluetoothDeviceSheetContent(
-            devices = listOf(
-                BluetoothGlanceDevice(
-                    address = "00:11:22:33:44:55",
-                    displayName = "Headphones",
-                    icon = BluetoothDeviceIcon.Headphones,
-                    batteryPercent = 80,
-                    alias = null,
-                    manualIcon = null,
-                    pinned = true,
+            state = BluetoothSheetState(
+                enabled = true,
+                access = BluetoothAccess.Granted,
+                adapterOn = true,
+                devices = listOf(
+                    BluetoothGlanceDevice(
+                        address = "00:11:22:33:44:55",
+                        displayName = "Headphones",
+                        icon = BluetoothDeviceIcon.Headphones,
+                        batteryPercent = 80,
+                        alias = null,
+                        manualIcon = null,
+                        pinned = true,
+                    ),
+                    BluetoothGlanceDevice(
+                        address = "66:77:88:99:AA:BB",
+                        displayName = "Watch",
+                        icon = BluetoothDeviceIcon.Smartwatch,
+                        batteryPercent = null,
+                        alias = null,
+                        manualIcon = null,
+                        pinned = false,
+                    ),
                 ),
-                BluetoothGlanceDevice(
-                    address = "66:77:88:99:AA:BB",
-                    displayName = "Watch",
-                    icon = BluetoothDeviceIcon.Smartwatch,
-                    batteryPercent = null,
-                    alias = null,
-                    manualIcon = null,
-                    pinned = false,
-                ),
+                pinnedAddress = "00:11:22:33:44:55",
             ),
-            pinnedAddress = "00:11:22:33:44:55",
-            permissionGranted = true,
             onEvent = {},
         )
     }

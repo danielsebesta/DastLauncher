@@ -217,7 +217,15 @@
   <string name="glance_menu_bluetooth_summary">Zobraziť pripojené zariadenie a jeho batériu</string>
   <string name="glance_menu_bluetooth_choose">Vybrať zariadenie</string>
   <string name="glance_bluetooth_title">Zariadenie Bluetooth</string>
-  <string name="glance_bluetooth_permission_needed">Povoľte prístup k Bluetooth, aby sa tu zobrazili pripojené zariadenia.</string>
+  <string name="glance_bluetooth_show_on_home">Zobraziť na ploche</string>
+  <string name="glance_bluetooth_access">Prístup k Bluetooth</string>
+  <string name="glance_bluetooth_access_allowed">Povolený</string>
+  <string name="glance_bluetooth_access_missing">Nie je povolený. Ťuknutím ho povolíte.</string>
+  <string name="glance_bluetooth_access_blocked">Zablokovaný. Ťuknutím otvoríte informácie o aplikácii a povoľte Zariadenia v okolí.</string>
+  <string name="glance_bluetooth_on">Zapnuté</string>
+  <string name="glance_bluetooth_off">Vypnuté</string>
+  <string name="glance_bluetooth_battery_unknown">Stav batérie nehlási</string>
+  <string name="glance_bluetooth_allow_line">Povoliť prístup k Bluetooth</string>
   <string name="glance_bluetooth_none_connected">Nie je pripojené žiadne zariadenie Bluetooth.</string>
   <string name="glance_bluetooth_automatic">Automaticky</string>
   <string name="glance_bluetooth_automatic_summary">Zobraziť prvé pripojené zariadenie</string>

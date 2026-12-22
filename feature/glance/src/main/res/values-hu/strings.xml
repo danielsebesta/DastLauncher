@@ -202,7 +202,15 @@
   <string name="glance_menu_bluetooth_summary">Egy csatlakoztatott eszköz és az akkumulátora</string>
   <string name="glance_menu_bluetooth_choose">Eszköz kiválasztása</string>
   <string name="glance_bluetooth_title">Bluetooth-eszköz</string>
-  <string name="glance_bluetooth_permission_needed">Engedélyezd a Bluetooth-hozzáférést, hogy itt lásd a csatlakoztatott eszközöket.</string>
+  <string name="glance_bluetooth_show_on_home">Megjelenítés a kezdőképernyőn</string>
+  <string name="glance_bluetooth_access">Bluetooth-hozzáférés</string>
+  <string name="glance_bluetooth_access_allowed">Engedélyezve</string>
+  <string name="glance_bluetooth_access_missing">Nincs engedélyezve. Koppintson az engedélyezéshez.</string>
+  <string name="glance_bluetooth_access_blocked">Letiltva. Koppintson az alkalmazásinfó megnyitásához, és engedélyezze a Közeli eszközök elemet.</string>
+  <string name="glance_bluetooth_on">Be</string>
+  <string name="glance_bluetooth_off">Ki</string>
+  <string name="glance_bluetooth_battery_unknown">Nem jelzi az akkumulátor töltöttségét</string>
+  <string name="glance_bluetooth_allow_line">Bluetooth-hozzáférés engedélyezése</string>
   <string name="glance_bluetooth_none_connected">Nincs csatlakoztatott Bluetooth-eszköz.</string>
   <string name="glance_bluetooth_automatic">Automatikus</string>
   <string name="glance_bluetooth_automatic_summary">Az első csatlakoztatott eszköz megjelenítése</string>

@@ -181,9 +181,7 @@ class BluetoothGlanceUiTest {
         show {
             DastLauncherTheme {
                 BluetoothDeviceSheetContent(
-                    devices = listOf(device(pinned = false)),
-                    pinnedAddress = null,
-                    permissionGranted = true,
+                    state = working(listOf(device(pinned = false))),
                     onEvent = { events += it },
                 )
             }
@@ -201,20 +199,54 @@ class BluetoothGlanceUiTest {
         assertCaptureNonBlank()
     }
 
+    private fun working(devices: List<BluetoothGlanceDevice>) = BluetoothSheetState(
+        enabled = true,
+        access = BluetoothAccess.Granted,
+        adapterOn = true,
+        devices = devices,
+    )
+
+    private fun showSheet(state: BluetoothSheetState): List<BluetoothPickerEvent> {
+        val events = mutableListOf<BluetoothPickerEvent>()
+        show { DastLauncherTheme { BluetoothDeviceSheetContent(state = state, onEvent = { events += it }) } }
+        compose.mainClock.advanceTimeBy(SETTLE_MS)
+        return events
+    }
+
+    private fun text(id: Int) = compose.onNodeWithText(context.getString(id))
+
     @Test
-    fun pickerExplainsMissingPermissionAndNoDevices() {
-        show {
-            DastLauncherTheme {
-                BluetoothDeviceSheetContent(
-                    devices = emptyList(),
-                    pinnedAddress = null,
-                    permissionGranted = false,
-                    onEvent = {},
-                )
-            }
-        }
-        compose.onNodeWithText(context.getString(R.string.glance_bluetooth_permission_needed))
-            .assertIsDisplayed()
+    fun missingAccessIsNamedAndTappingItAsks() {
+        val events = showSheet(BluetoothSheetState(enabled = true, access = BluetoothAccess.Missing))
+
+        text(R.string.glance_bluetooth_access_missing).assertIsDisplayed().performClick()
+
+        assertEquals(listOf(BluetoothPickerEvent.AccessRequested), events)
+    }
+
+    @Test
+    fun blockedAccessPointsToTheAppInfo() {
+        val events = showSheet(BluetoothSheetState(enabled = true, access = BluetoothAccess.Blocked))
+
+        text(R.string.glance_bluetooth_access_blocked).assertIsDisplayed().performClick()
+
+        assertEquals(listOf(BluetoothPickerEvent.AccessRequested), events)
+    }
+
+    @Test
+    fun theSheetSaysWhenBluetoothIsOffOrNothingIsConnected() {
+        showSheet(working(emptyList()))
+
+        text(R.string.glance_bluetooth_access_allowed).assertIsDisplayed()
+        text(R.string.glance_bluetooth_on).assertIsDisplayed()
+        text(R.string.glance_bluetooth_none_connected).assertIsDisplayed()
+    }
+
+    @Test
+    fun aDeviceWithoutABatteryReportSaysSo() {
+        showSheet(working(listOf(device(battery = null))))
+
+        text(R.string.glance_bluetooth_battery_unknown).assertIsDisplayed()
     }
 
     private companion object {

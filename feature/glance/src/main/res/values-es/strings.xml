@@ -212,7 +212,15 @@
   <string name="glance_menu_bluetooth_summary">Muestra un dispositivo conectado y su batería</string>
   <string name="glance_menu_bluetooth_choose">Elegir dispositivo</string>
   <string name="glance_bluetooth_title">Dispositivo Bluetooth</string>
-  <string name="glance_bluetooth_permission_needed">Permite el acceso a Bluetooth para ver aquí los dispositivos conectados.</string>
+  <string name="glance_bluetooth_show_on_home">Mostrar en la pantalla de inicio</string>
+  <string name="glance_bluetooth_access">Acceso a Bluetooth</string>
+  <string name="glance_bluetooth_access_allowed">Permitido</string>
+  <string name="glance_bluetooth_access_missing">No permitido. Toca para permitirlo.</string>
+  <string name="glance_bluetooth_access_blocked">Bloqueado. Toca para abrir la información de la aplicación y permitir Dispositivos cercanos.</string>
+  <string name="glance_bluetooth_on">Activado</string>
+  <string name="glance_bluetooth_off">Desactivado</string>
+  <string name="glance_bluetooth_battery_unknown">No informa de su batería</string>
+  <string name="glance_bluetooth_allow_line">Permitir el acceso a Bluetooth</string>
   <string name="glance_bluetooth_none_connected">No hay ningún dispositivo Bluetooth conectado.</string>
   <string name="glance_bluetooth_automatic">Automático</string>
   <string name="glance_bluetooth_automatic_summary">Muestra el primer dispositivo conectado</string>

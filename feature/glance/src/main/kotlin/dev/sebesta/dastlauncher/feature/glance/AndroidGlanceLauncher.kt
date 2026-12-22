@@ -31,6 +31,8 @@ internal class AndroidGlanceLauncher @Inject constructor(
 
     override fun openBluetooth() = start(intents.bluetooth())
 
+    override fun openOwnAppInfo() = start(intents.appInfo(context.packageName))
+
     override fun openDoNotDisturb() = start(intents.doNotDisturb())
 
     private fun openAlarm() {

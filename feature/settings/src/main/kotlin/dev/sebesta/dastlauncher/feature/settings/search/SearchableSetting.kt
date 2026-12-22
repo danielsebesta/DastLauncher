@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle as ClockStyle
+import dev.sebesta.dastlauncher.feature.glance.R as GlanceR
 
 enum class SearchableSetting(
     val page: SettingsPage,
@@ -166,6 +167,11 @@ enum class SearchableSetting(
         R.string.settings_rail_title,
         listOf(R.string.settings_rail_summary),
         R.string.settings_search_synonyms_rail,
+    ),
+    BluetoothDevice(
+        SettingsPage.Home,
+        GlanceR.string.glance_menu_bluetooth,
+        listOf(GlanceR.string.glance_menu_bluetooth_summary),
     ),
     TickPerLetter(
         SettingsPage.Home,

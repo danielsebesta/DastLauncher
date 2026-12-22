@@ -212,7 +212,15 @@
   <string name="glance_menu_bluetooth_summary">הצגת מכשיר מחובר והסוללה שלו</string>
   <string name="glance_menu_bluetooth_choose">בחירת מכשיר</string>
   <string name="glance_bluetooth_title">מכשיר Bluetooth</string>
-  <string name="glance_bluetooth_permission_needed">יש לאפשר גישה ל-Bluetooth כדי לראות כאן מכשירים מחוברים.</string>
+  <string name="glance_bluetooth_show_on_home">הצגה במסך הבית</string>
+  <string name="glance_bluetooth_access">גישה ל-Bluetooth</string>
+  <string name="glance_bluetooth_access_allowed">מותרת</string>
+  <string name="glance_bluetooth_access_missing">לא מותרת. יש להקיש כדי לאפשר.</string>
+  <string name="glance_bluetooth_access_blocked">חסומה. יש להקיש כדי לפתוח את פרטי האפליקציה ולאפשר מכשירים בקרבת מקום.</string>
+  <string name="glance_bluetooth_on">פועל</string>
+  <string name="glance_bluetooth_off">כבוי</string>
+  <string name="glance_bluetooth_battery_unknown">לא מדווח על מצב הסוללה</string>
+  <string name="glance_bluetooth_allow_line">מתן גישה ל-Bluetooth</string>
   <string name="glance_bluetooth_none_connected">אין מכשיר Bluetooth מחובר.</string>
   <string name="glance_bluetooth_automatic">אוטומטי</string>
   <string name="glance_bluetooth_automatic_summary">הצגת המכשיר המחובר הראשון</string>

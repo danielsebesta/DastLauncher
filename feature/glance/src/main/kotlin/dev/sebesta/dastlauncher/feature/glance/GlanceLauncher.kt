@@ -7,5 +7,7 @@ internal interface GlanceLauncher {
 
     fun openBluetooth()
 
+    fun openOwnAppInfo()
+
     fun openDoNotDisturb()
 }

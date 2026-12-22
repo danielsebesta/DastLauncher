@@ -23,8 +23,13 @@ internal class SettingsSearchTest {
 
     @Test
     fun aQueryNothingMatchesFindsNothing() {
-        assertEquals(emptyList<SearchableSetting>(), search("bluetooth"))
-        assertEquals(emptyList<SearchableSetting>(), search("thumb bluetooth"))
+        assertEquals(emptyList<SearchableSetting>(), search("printer"))
+        assertEquals(emptyList<SearchableSetting>(), search("thumb printer"))
+    }
+
+    @Test
+    fun bluetoothFindsTheConnectedDeviceSetting() {
+        assertEquals(listOf(SearchableSetting.BluetoothDevice), search("bluetooth"))
     }
 
     @Test

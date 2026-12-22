@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
+import dev.sebesta.dastlauncher.feature.glance.R as GlanceR
 
 @Composable
 internal fun HomeSettingsGroup(
@@ -131,6 +132,14 @@ private fun SettingsCardGroupScope.homeSwitchRows(
             summary = stringResource(R.string.settings_rail_summary),
             checked = state.home.showRail,
             onCheckedChange = { onEvent(SettingsEvent.ShowRailChanged(it)) },
+            enabled = enabled,
+        )
+    }
+    setting(SearchableSetting.BluetoothDevice) {
+        SettingsNavigationRow(
+            title = stringResource(GlanceR.string.glance_menu_bluetooth),
+            summary = stringResource(GlanceR.string.glance_menu_bluetooth_summary),
+            onClick = { onEvent(SettingsEvent.BluetoothDeviceRequested) },
             enabled = enabled,
         )
     }

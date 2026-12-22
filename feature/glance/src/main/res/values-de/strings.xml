@@ -146,7 +146,15 @@
   <string name="glance_menu_bluetooth_summary">Ein verbundenes Gerät und seinen Akku anzeigen</string>
   <string name="glance_menu_bluetooth_choose">Gerät auswählen</string>
   <string name="glance_bluetooth_title">Bluetooth-Gerät</string>
-  <string name="glance_bluetooth_permission_needed">Erlaube den Bluetooth-Zugriff, um verbundene Geräte hier zu sehen.</string>
+  <string name="glance_bluetooth_show_on_home">Auf dem Startbildschirm anzeigen</string>
+  <string name="glance_bluetooth_access">Bluetooth-Zugriff</string>
+  <string name="glance_bluetooth_access_allowed">Erlaubt</string>
+  <string name="glance_bluetooth_access_missing">Nicht erlaubt. Zum Erlauben tippen.</string>
+  <string name="glance_bluetooth_access_blocked">Blockiert. Tippen, um die App-Info zu öffnen und „Geräte in der Nähe“ zu erlauben.</string>
+  <string name="glance_bluetooth_on">Ein</string>
+  <string name="glance_bluetooth_off">Aus</string>
+  <string name="glance_bluetooth_battery_unknown">Meldet keinen Akkustand</string>
+  <string name="glance_bluetooth_allow_line">Bluetooth-Zugriff erlauben</string>
   <string name="glance_bluetooth_none_connected">Kein Bluetooth-Gerät verbunden.</string>
   <string name="glance_bluetooth_automatic">Automatisch</string>
   <string name="glance_bluetooth_automatic_summary">Das erste verbundene Gerät anzeigen</string>

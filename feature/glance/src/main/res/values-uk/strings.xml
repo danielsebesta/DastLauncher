@@ -217,7 +217,15 @@
   <string name="glance_menu_bluetooth_summary">Показувати підключений пристрій і його заряд</string>
   <string name="glance_menu_bluetooth_choose">Вибрати пристрій</string>
   <string name="glance_bluetooth_title">Пристрій Bluetooth</string>
-  <string name="glance_bluetooth_permission_needed">Дозвольте доступ до Bluetooth, щоб бачити тут підключені пристрої.</string>
+  <string name="glance_bluetooth_show_on_home">Показувати на головному екрані</string>
+  <string name="glance_bluetooth_access">Доступ до Bluetooth</string>
+  <string name="glance_bluetooth_access_allowed">Дозволено</string>
+  <string name="glance_bluetooth_access_missing">Не дозволено. Торкніться, щоб дозволити.</string>
+  <string name="glance_bluetooth_access_blocked">Заблоковано. Торкніться, щоб відкрити відомості про додаток і дозволити «Пристрої поблизу».</string>
+  <string name="glance_bluetooth_on">Увімкнено</string>
+  <string name="glance_bluetooth_off">Вимкнено</string>
+  <string name="glance_bluetooth_battery_unknown">Не повідомляє рівень заряду</string>
+  <string name="glance_bluetooth_allow_line">Дозволити доступ до Bluetooth</string>
   <string name="glance_bluetooth_none_connected">Немає підключених пристроїв Bluetooth.</string>
   <string name="glance_bluetooth_automatic">Автоматично</string>
   <string name="glance_bluetooth_automatic_summary">Показувати перший підключений пристрій</string>

@@ -1,7 +1,9 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceDevice
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -26,10 +28,10 @@ internal class GlanceUiStateMenuTest {
         assertEquals(GlanceTapAction.ClockDefault, state.clockTapAction)
         assertEquals(GlanceTapAction.DateDefault, state.dateTapAction)
         assertNull(state.bluetoothDevice)
-        assertTrue(state.bluetoothDevices.isEmpty())
-        assertFalse(state.bluetoothEnabled)
-        assertNull(state.bluetoothPinnedAddress)
-        assertFalse(state.bluetoothPermissionGranted)
+        assertTrue(state.bluetooth.devices.isEmpty())
+        assertFalse(state.bluetooth.enabled)
+        assertNull(state.bluetooth.pinnedAddress)
+        assertEquals(BluetoothAccess.Missing, state.bluetooth.access)
         assertFalse(state.bluetoothPermissionToAsk)
         assertFalse(state.bluetoothSheetOpen)
     }
@@ -54,10 +56,12 @@ internal class GlanceUiStateMenuTest {
             batteryPercentage = true,
             clockStyle = GlanceClockStyle.BoldTwoLine,
             bluetoothDevice = device,
-            bluetoothDevices = listOf(device),
-            bluetoothEnabled = true,
-            bluetoothPinnedAddress = device.address,
-            bluetoothPermissionGranted = true,
+            bluetooth = BluetoothSheetState(
+                enabled = true,
+                access = BluetoothAccess.Granted,
+                devices = listOf(device),
+                pinnedAddress = device.address,
+            ),
         )
 
         val menu = state.menu
@@ -67,10 +71,10 @@ internal class GlanceUiStateMenuTest {
         assertTrue(menu.mediaControlsHidden)
         assertEquals(GlanceClockStyle.BoldTwoLine, menu.clockStyle)
         assertEquals("9:05", menu.clock)
-        assertTrue(menu.bluetoothEnabled)
-        assertEquals(listOf(device), menu.bluetoothDevices)
-        assertEquals(device.address, menu.bluetoothPinnedAddress)
-        assertTrue(menu.bluetoothPermissionGranted)
+        assertTrue(menu.bluetooth.enabled)
+        assertEquals(listOf(device), menu.bluetooth.devices)
+        assertEquals(device.address, menu.bluetooth.pinnedAddress)
+        assertEquals(BluetoothAccess.Granted, menu.bluetooth.access)
     }
 
     @Test
@@ -83,10 +87,10 @@ internal class GlanceUiStateMenuTest {
         assertFalse(menu.mediaControlsHidden)
         assertEquals(GlanceClockStyle.Default, menu.clockStyle)
         assertEquals("9:05", menu.clock)
-        assertFalse(menu.bluetoothEnabled)
-        assertTrue(menu.bluetoothDevices.isEmpty())
-        assertNull(menu.bluetoothPinnedAddress)
-        assertFalse(menu.bluetoothPermissionGranted)
+        assertFalse(menu.bluetooth.enabled)
+        assertTrue(menu.bluetooth.devices.isEmpty())
+        assertNull(menu.bluetooth.pinnedAddress)
+        assertEquals(BluetoothAccess.Missing, menu.bluetooth.access)
     }
 
     @Test

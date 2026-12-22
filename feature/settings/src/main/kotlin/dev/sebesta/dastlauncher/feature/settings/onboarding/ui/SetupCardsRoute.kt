@@ -28,6 +28,7 @@ private fun SetupCardsRoute(
         onEvent = { event ->
             if (event is SetupCardsEvent.OpenRequested) {
                 onOpenSettings(event.card)
+                viewModel.onEvent(SetupCardsEvent.Dismissed(event.card))
             } else {
                 viewModel.onEvent(event)
             }

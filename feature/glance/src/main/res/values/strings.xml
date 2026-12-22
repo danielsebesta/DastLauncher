@@ -209,7 +209,16 @@
   <string name="glance_menu_bluetooth_summary">Show a connected device and its battery</string>
   <string name="glance_menu_bluetooth_choose">Choose device</string>
   <string name="glance_bluetooth_title">Bluetooth device</string>
-  <string name="glance_bluetooth_permission_needed">Allow Bluetooth access to see connected devices here.</string>
+  <string name="glance_bluetooth_show_on_home">Show on Home</string>
+  <string name="glance_bluetooth_access">Bluetooth access</string>
+  <string name="glance_bluetooth_access_allowed">Allowed</string>
+  <string name="glance_bluetooth_access_missing">Not allowed. Tap to allow.</string>
+  <string name="glance_bluetooth_access_blocked">Blocked. Tap to open app info and allow Nearby devices.</string>
+  <string name="glance_bluetooth_on">On</string>
+  <string name="glance_bluetooth_off">Off</string>
+  <string name="glance_bluetooth_battery_unknown">Does not report its battery</string>
+  <string name="glance_bluetooth_allow_line">Allow Bluetooth access</string>
+  <string name="glance_bluetooth_radio" translatable="false">Bluetooth</string>
   <string name="glance_bluetooth_none_connected">No Bluetooth device is connected.</string>
   <string name="glance_bluetooth_automatic">Automatic</string>
   <string name="glance_bluetooth_automatic_summary">Show the first connected device</string>

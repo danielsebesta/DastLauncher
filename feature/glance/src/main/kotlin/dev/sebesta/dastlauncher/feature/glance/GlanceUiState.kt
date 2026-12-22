@@ -1,7 +1,9 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceDevice
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 
 @Immutable
 data class GlanceUiState(
@@ -22,13 +24,13 @@ data class GlanceUiState(
     val clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     val dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
     val bluetoothDevice: BluetoothGlanceDevice? = null,
-    val bluetoothDevices: List<BluetoothGlanceDevice> = emptyList(),
-    val bluetoothEnabled: Boolean = false,
-    val bluetoothPinnedAddress: String? = null,
-    val bluetoothPermissionGranted: Boolean = false,
+    val bluetooth: BluetoothSheetState = BluetoothSheetState(),
     val bluetoothPermissionToAsk: Boolean = false,
     val bluetoothSheetOpen: Boolean = false,
 ) {
+    val bluetoothAccessNeeded: Boolean
+        get() = bluetooth.enabled && bluetooth.access != BluetoothAccess.Granted
+
     val menu: GlanceHomeMenuState
         get() = GlanceHomeMenuState(
             nextEvent = nextEvent,
@@ -38,9 +40,6 @@ data class GlanceUiState(
             clock = clock,
             mediaControlsAvailable = mediaControlsAvailable,
             mediaControlsHidden = mediaControlsHidden,
-            bluetoothEnabled = bluetoothEnabled,
-            bluetoothDevices = bluetoothDevices,
-            bluetoothPinnedAddress = bluetoothPinnedAddress,
-            bluetoothPermissionGranted = bluetoothPermissionGranted,
+            bluetooth = bluetooth,
         )
 }

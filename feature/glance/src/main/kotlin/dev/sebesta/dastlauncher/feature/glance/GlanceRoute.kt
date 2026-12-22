@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.feature.glance
 
-import android.Manifest
-import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -17,7 +15,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSheet
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothPermissionEffect
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothPickerEvent
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.toGlanceEvent
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryEvent
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummarySheet
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryUiState
@@ -56,16 +56,7 @@ private fun GlancePermissionEffects(state: GlanceUiState, onGlanceEvent: (Glance
     LaunchedEffect(state.calendarPermissionToAsk) {
         if (state.calendarPermissionToAsk) permissionRequest.launch(CalendarAccess.PERMISSION)
     }
-    val bluetoothPermissionRequest = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { granted ->
-        onGlanceEvent(GlanceEvent.BluetoothPermissionAnswered(granted))
-    }
-    LaunchedEffect(state.bluetoothPermissionToAsk) {
-        if (state.bluetoothPermissionToAsk && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            bluetoothPermissionRequest.launch(Manifest.permission.BLUETOOTH_CONNECT)
-        }
-    }
+    BluetoothPermissionEffect(state.bluetoothPermissionToAsk, onGlanceEvent)
 }
 
 @Composable
@@ -130,9 +121,7 @@ private fun GlanceOverlays(
         }
         if (state.bluetoothSheetOpen) {
             BluetoothDeviceSheet(
-                devices = state.bluetoothDevices,
-                pinnedAddress = state.bluetoothPinnedAddress,
-                permissionGranted = state.bluetoothPermissionGranted,
+                state = state.bluetooth,
                 onEvent = actions.onBluetoothEvent,
                 onDismiss = actions.onBluetoothDismiss,
             )
@@ -146,8 +135,3 @@ private data class GlanceRouteActions(
     val onBluetoothEvent: (BluetoothPickerEvent) -> Unit,
     val onBluetoothDismiss: () -> Unit,
 )
-
-private fun BluetoothPickerEvent.toGlanceEvent(): GlanceEvent = when (this) {
-    is BluetoothPickerEvent.Pinned -> GlanceEvent.BluetoothDevicePinned(address)
-    is BluetoothPickerEvent.OverrideSaved -> GlanceEvent.BluetoothOverrideSaved(address, override)
-}

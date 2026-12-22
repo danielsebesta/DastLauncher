@@ -12,6 +12,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.feature.glance.GlanceEvent
 import dev.sebesta.dastlauncher.feature.glance.GlanceViewModel
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.GlanceBluetoothSettings
 
 @Composable
 fun SettingsRoute(
@@ -53,6 +54,8 @@ fun SettingsRoute(
                     viewModel.onEvent(SettingsEvent.FontPickerUnavailable)
                 }
 
+                SettingsEvent.BluetoothDeviceRequested -> glanceViewModel.onEvent(GlanceEvent.BluetoothSheetOpened)
+
                 is SettingsEvent.GlanceClockStyleSelected ->
                     glanceViewModel.onEvent(GlanceEvent.ClockStyleChanged(event.style))
 
@@ -65,6 +68,7 @@ fun SettingsRoute(
         dateTapAction = glanceState.dateTapAction,
         modifier = modifier,
     )
+    GlanceBluetoothSettings(glanceState, glanceViewModel::onEvent)
 }
 
 private val FONT_MIME_TYPES = arrayOf(

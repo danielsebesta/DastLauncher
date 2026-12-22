@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import android.content.Intent
+import android.net.Uri
 import android.provider.Settings
 import javax.inject.Inject
 
@@ -32,6 +33,11 @@ internal class GlanceIntents @Inject constructor() {
 
     fun bluetooth(): List<Intent> = listOf(
         Intent(Settings.ACTION_BLUETOOTH_SETTINGS),
+        Intent(Settings.ACTION_SETTINGS),
+    )
+
+    fun appInfo(packageName: String): List<Intent> = listOf(
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)),
         Intent(Settings.ACTION_SETTINGS),
     )
 

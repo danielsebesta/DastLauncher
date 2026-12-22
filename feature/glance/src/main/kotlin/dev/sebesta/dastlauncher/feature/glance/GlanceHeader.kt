@@ -39,6 +39,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockAutoSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockTextStyle
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccessLine
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceRow
 import dev.sebesta.dastlauncher.feature.glance.clock.quietMarker
 
@@ -81,6 +82,12 @@ fun GlanceHeader(
             onChoose = { onEvent(GlanceEvent.BluetoothSheetOpened) },
             onLongClick = onLongPress,
         )
+        if (state.bluetoothAccessNeeded) {
+            BluetoothAccessLine(
+                onClick = { onEvent(GlanceEvent.BluetoothAccessRequested) },
+                onLongClick = onLongPress,
+            )
+        }
     }
 }
 

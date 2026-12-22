@@ -46,5 +46,11 @@ sealed interface GlanceEvent {
         val override: BluetoothDeviceOverride,
     ) : GlanceEvent
 
-    data class BluetoothPermissionAnswered(val granted: Boolean) : GlanceEvent
+    data object BluetoothAccessRequested : GlanceEvent
+
+    data class BluetoothPermissionAnswered(
+        val granted: Boolean,
+        val canAskAgain: Boolean = true,
+        val dialogShown: Boolean = true,
+    ) : GlanceEvent
 }

@@ -47,7 +47,7 @@ import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOver
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSheet
-import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothPickerEvent
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.toGlanceEvent
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.ClockStyleSheet
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 
@@ -121,17 +121,8 @@ internal fun GlanceHomeMenuContent(
     }
     if (choosingBluetoothDevice) {
         BluetoothDeviceSheet(
-            devices = state.bluetoothDevices,
-            pinnedAddress = state.bluetoothPinnedAddress,
-            permissionGranted = state.bluetoothPermissionGranted,
-            onEvent = { event ->
-                when (event) {
-                    is BluetoothPickerEvent.Pinned -> onEvent(GlanceEvent.BluetoothDevicePinned(event.address))
-
-                    is BluetoothPickerEvent.OverrideSaved ->
-                        onEvent(GlanceEvent.BluetoothOverrideSaved(event.address, event.override))
-                }
-            },
+            state = state.bluetooth,
+            onEvent = { onEvent(it.toGlanceEvent()) },
             onDismiss = { choosingBluetoothDevice = false },
         )
     }
@@ -228,12 +219,12 @@ private fun SegmentedCardGroupScope.mediaAndBatteryRows(
         SettingsSwitchRow(
             title = stringResource(R.string.glance_menu_bluetooth),
             summary = stringResource(R.string.glance_menu_bluetooth_summary),
-            checked = state.bluetoothEnabled,
+            checked = state.bluetooth.enabled,
             onCheckedChange = { onEvent(GlanceEvent.BluetoothEnabledChanged(it)) },
             icon = menuIcon(Icons.Outlined.Bluetooth),
         )
     }
-    if (state.bluetoothEnabled) {
+    if (state.bluetooth.enabled) {
         item {
             SettingsNavigationRow(
                 title = stringResource(R.string.glance_menu_bluetooth_choose),

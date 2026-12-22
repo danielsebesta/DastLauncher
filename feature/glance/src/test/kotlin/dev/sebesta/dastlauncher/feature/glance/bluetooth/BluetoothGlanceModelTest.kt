@@ -1,7 +1,10 @@
 package dev.sebesta.dastlauncher.feature.glance.bluetooth
 
+import android.bluetooth.BluetoothA2dp
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothHeadset
+import android.bluetooth.BluetoothProfile
 import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -24,7 +27,7 @@ class BluetoothGlanceModelTest {
             BluetoothDevice.ACTION_ACL_CONNECTED,
             device(),
             batteryLevel = -1,
-            adapterState = BluetoothAdapter.STATE_ON,
+            state = BluetoothAdapter.STATE_ON,
         )
         assertEquals(BluetoothBroadcastEvent.Connected(device()), connected)
 
@@ -32,7 +35,7 @@ class BluetoothGlanceModelTest {
             BluetoothDevice.ACTION_ACL_DISCONNECTED,
             device(),
             batteryLevel = -1,
-            adapterState = BluetoothAdapter.STATE_ON,
+            state = BluetoothAdapter.STATE_ON,
         )
         assertEquals(BluetoothBroadcastEvent.Disconnected("AA:BB"), disconnected)
     }
@@ -43,7 +46,7 @@ class BluetoothGlanceModelTest {
             "android.bluetooth.device.action.BATTERY_LEVEL_CHANGED",
             device(),
             batteryLevel = 80,
-            adapterState = BluetoothAdapter.STATE_ON,
+            state = BluetoothAdapter.STATE_ON,
         )
         assertEquals(BluetoothBroadcastEvent.BatteryChanged(device(), 80), event)
     }
@@ -54,7 +57,7 @@ class BluetoothGlanceModelTest {
             BluetoothAdapter.ACTION_STATE_CHANGED,
             device(),
             batteryLevel = -1,
-            adapterState = BluetoothAdapter.STATE_OFF,
+            state = BluetoothAdapter.STATE_OFF,
         )
         assertEquals(BluetoothBroadcastEvent.AdapterOff, off)
         assertNull(
@@ -62,7 +65,7 @@ class BluetoothGlanceModelTest {
                 "android.bluetooth.device.action.FOUND",
                 device(),
                 batteryLevel = -1,
-                adapterState = BluetoothAdapter.STATE_ON,
+                state = BluetoothAdapter.STATE_ON,
             ),
         )
         assertNull(
@@ -70,7 +73,7 @@ class BluetoothGlanceModelTest {
                 BluetoothDevice.ACTION_ACL_CONNECTED,
                 device = null,
                 batteryLevel = -1,
-                adapterState = BluetoothAdapter.STATE_ON,
+                state = BluetoothAdapter.STATE_ON,
             ),
         )
     }
@@ -107,6 +110,58 @@ class BluetoothGlanceModelTest {
 
         val gone = reduceBluetoothDevices(withBattery, BluetoothBroadcastEvent.Disconnected("AA:BB"))
         assertTrue(gone.isEmpty())
+    }
+
+    @Test
+    fun anUnknownLevelAfterADisconnectDoesNotBringTheDeviceBack() {
+        val event = BluetoothBroadcastEvent.BatteryChanged(device(), reportedLevel = -1)
+
+        assertTrue(reduceBluetoothDevices(emptyMap(), event).isEmpty())
+    }
+
+    @Test
+    fun audioProfilesConnectADeviceAndTheAdapterSwitchesBothWays() {
+        fun event(action: String, state: Int) = BluetoothBroadcasts.eventFor(action, device(), -1, state)
+
+        assertEquals(
+            BluetoothBroadcastEvent.Connected(device()),
+            event(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED, BluetoothProfile.STATE_CONNECTED),
+        )
+        assertNull(event(BluetoothHeadset.ACTION_CONNECTION_STATE_CHANGED, BluetoothProfile.STATE_DISCONNECTED))
+        assertEquals(
+            BluetoothBroadcastEvent.AdapterOn,
+            event(BluetoothAdapter.ACTION_STATE_CHANGED, BluetoothAdapter.STATE_ON),
+        )
+    }
+
+    @Test
+    fun aDroppedLinkOfAStillConnectedDeviceChangesNothing() {
+        val event = BluetoothBroadcasts.eventFor(
+            BluetoothDevice.ACTION_ACL_DISCONNECTED,
+            device(),
+            batteryLevel = -1,
+            state = -1,
+            stillConnected = true,
+        )
+
+        assertNull(event)
+    }
+
+    @Test
+    fun aReadingWithoutABatteryKeepsTheLastBroadcastPercent() {
+        val known = mapOf("AA:BB" to device(battery = 70), "CC:DD" to device("CC:DD", battery = 10))
+
+        val read = bluetoothDevicesAfterReading(known, listOf(device()))
+
+        assertEquals(mapOf("AA:BB" to device(battery = 70)), read)
+    }
+
+    @Test
+    fun automaticPrefersADeviceThatReportsItsBattery() {
+        val connected = listOf(device("AA", name = "A watch"), device("BB", name = "Buds", battery = 60))
+
+        assertEquals("BB", bluetoothGlanceDevice(true, connected, emptyMap(), pinnedAddress = null)?.address)
+        assertEquals("AA", bluetoothGlanceDevice(true, connected.take(1), emptyMap(), pinnedAddress = null)?.address)
     }
 
     @Test

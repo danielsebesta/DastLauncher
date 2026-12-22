@@ -4,6 +4,8 @@ import android.content.Context
 import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSnapshot
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -35,6 +37,8 @@ internal class GlanceViewModelTest {
     private val doNotDisturb = FakeDoNotDisturbSource()
     private val mediaVisibility = FakeGlanceMediaVisibility()
     private val preferences = FakeMutableGlancePreferences()
+    private val bluetooth = FakeBluetoothGlanceSource()
+    private val bluetoothPreferences = FakeMutableBluetoothGlancePreferences()
     private val zoneAtStart: TimeZone = TimeZone.getDefault()
 
     @After
@@ -53,8 +57,8 @@ internal class GlanceViewModelTest {
             preferences,
             FakeNextCalendarSource(),
             battery,
-            FakeBluetoothGlanceSource(),
-            FakeMutableBluetoothGlancePreferences(),
+            bluetooth,
+            bluetoothPreferences,
         )
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
@@ -273,6 +277,83 @@ internal class GlanceViewModelTest {
         viewModel().onEvent(GlanceEvent.BluetoothTapped)
 
         assertEquals(listOf(FakeGlanceLauncher.BLUETOOTH), launcher.opened)
+    }
+
+    @Test
+    fun turningTheBluetoothDeviceOnWithoutAccessAsksAtOnce() {
+        bluetooth.granted = false
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.BluetoothEnabledChanged(true))
+
+        assertTrue(viewModel.uiState.value.bluetoothPermissionToAsk)
+        assertTrue(viewModel.uiState.value.bluetoothAccessNeeded)
+    }
+
+    @Test
+    fun accessDeniedForGoodOpensTheAppInfoInsteadOfAsking() {
+        bluetooth.granted = false
+        val viewModel = viewModel()
+        viewModel.onEvent(GlanceEvent.BluetoothEnabledChanged(true))
+        viewModel.onEvent(GlanceEvent.BluetoothPermissionAnswered(granted = false, canAskAgain = false))
+        assertEquals(BluetoothAccess.Blocked, viewModel.uiState.value.bluetooth.access)
+
+        viewModel.onEvent(GlanceEvent.BluetoothAccessRequested)
+
+        assertEquals(listOf(FakeGlanceLauncher.APP_INFO), launcher.opened)
+        assertFalse(viewModel.uiState.value.bluetoothPermissionToAsk)
+    }
+
+    @Test
+    fun askingWithNoDialogLeftOpensTheAppInfoAtOnce() {
+        bluetooth.granted = false
+        val viewModel = viewModel()
+        viewModel.onEvent(GlanceEvent.BluetoothAccessRequested)
+
+        viewModel.onEvent(
+            GlanceEvent.BluetoothPermissionAnswered(granted = false, canAskAgain = false, dialogShown = false),
+        )
+
+        assertEquals(listOf(FakeGlanceLauncher.APP_INFO), launcher.opened)
+    }
+
+    @Test
+    fun comingBackWithAccessClearsTheBlockAndStartsReading() {
+        bluetooth.granted = false
+        val viewModel = viewModel()
+        viewModel.onEvent(GlanceEvent.BluetoothEnabledChanged(true))
+        viewModel.onEvent(GlanceEvent.BluetoothPermissionAnswered(granted = false, canAskAgain = false))
+
+        bluetooth.granted = true
+        viewModel.onEvent(GlanceEvent.Resumed)
+
+        assertEquals(BluetoothAccess.Granted, viewModel.uiState.value.bluetooth.access)
+        assertEquals(1, bluetooth.starts)
+    }
+
+    @Test
+    fun leavingHomeStopsListeningToBluetooth() {
+        val viewModel = viewModel()
+        viewModel.onEvent(GlanceEvent.BluetoothEnabledChanged(true))
+        viewModel.onEvent(GlanceEvent.Resumed)
+        val before = bluetooth.stops
+
+        viewModel.onEvent(GlanceEvent.Stopped)
+
+        assertEquals(before + 1, bluetooth.stops)
+    }
+
+    @Test
+    fun aConnectedDeviceIsShownBesideTheBatterySaver() {
+        slots.slot = GlanceSlot.Battery(percent = 99, kind = GlanceSlot.Battery.Kind.Saver)
+        val viewModel = viewModel()
+        viewModel.onEvent(GlanceEvent.BluetoothEnabledChanged(true))
+        bluetooth.setDevices(listOf(BluetoothDeviceSnapshot("AA:BB", "Buds", 0, 0, batteryPercent = 80)))
+
+        val state = viewModel.uiState.value
+
+        assertEquals(GlanceSlot.Battery(percent = 99, kind = GlanceSlot.Battery.Kind.Saver), state.slot)
+        assertEquals(80, state.bluetoothDevice?.batteryPercent)
     }
 
     @Test

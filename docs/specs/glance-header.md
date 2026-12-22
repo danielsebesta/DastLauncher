@@ -67,24 +67,34 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 - **Off by default.** The home menu sheet carries a "Bluetooth device" switch; turning it on asks for
   `BLUETOOTH_CONNECT` on Android 12+ (below that the normal `BLUETOOTH` permission, capped at API 30,
   needs no prompt). No scanning, no location, no `INTERNET`: only already-connected devices are named.
+  The same sheet opens from Settings > Home.
+- **Access.** Onboarding never asks. While the switch is on and access is missing, line 4 reads "Allow
+  Bluetooth access" and a tap asks for it. After a denial that Android no longer asks about, the tap and
+  the sheet's access row open the app info instead.
+- **Live state.** The sheet names the access (allowed, not allowed, blocked), whether Bluetooth is on,
+  and every connected device with its percent or "Does not report its battery".
 - **Line 4** under the adaptive slot shows one connected device: its icon, its name (the user's alias
   when set, otherwise the advertised name shortened), and the battery percent only when known. It
   collapses when the switch is off, nothing is connected, or the pinned device is not connected.
   Tapping it opens Bluetooth settings (`Settings.ACTION_BLUETOOTH_SETTINGS`, then Settings). The menu's
   "Choose device" row, or the line's "Choose Bluetooth device" TalkBack action, opens the picker sheet;
   long-press opens the home menu.
-- **Source:** broadcasts only, no polling. `ACTION_ACL_CONNECTED` / `ACTION_ACL_DISCONNECTED` track the
-  connected set, the hidden battery broadcast
+- **Source:** no polling. On resume the connected devices are read once: bonded devices the system
+  reports as connected, the devices of the headset, A2DP, hearing-aid and LE Audio profiles (each
+  profile proxy is closed as soon as it answers), and GATT. After that, broadcasts keep them current:
+  the ACL, A2DP and headset connection changes, the adapter state, and the battery broadcast
   (`android.bluetooth.device.action.BATTERY_LEVEL_CHANGED`, level extra
-  `android.bluetooth.device.extra.BATTERY_LEVEL`) carries the charge, and a level of -1 means unknown
-  and hides the percent, never 0 %. Devices connected before the receiver was armed are seeded once
-  from the profile connection lists on start/resume; their percent stays hidden until a battery
-  broadcast arrives, because the public API has no per-device level to read. The receiver is dynamic
-  and non-exported, armed only while the switch is on.
+  `android.bluetooth.device.extra.BATTERY_LEVEL`). The receiver is exported, because the Bluetooth
+  service does not run under the system UID and Android 13+ would drop its broadcasts otherwise; all
+  of these actions are protected, so only the system can send them. It is armed only while the switch
+  is on and Home or Settings is visible.
+- **Battery:** the last broadcast percent, or on a reading `BluetoothDevice.getBatteryLevel()`. That
+  method and `isConnected()` are not in the public SDK; they are called by reflection in one place and
+  a missing or refused method counts as "unknown". A level of -1 means unknown and is never 0 %.
 - **Icon:** from the Bluetooth device class (earbuds and headphones apart when the name says so), with
   a manual per-device choice from the full picker (earbuds, headphones, headset, speaker, watch,
   smartwatch, phone, computer, keyboard, mouse, gamepad, car, generic) always winning over automatic.
-- **Choice:** automatic (first connected device in a stable order) or one pinned device; a pinned
+- **Choice:** automatic (the first connected device that reports its battery, else the first in a stable order) or one pinned device; a pinned
   device that disconnects hides the line instead of silently swapping in another device.
 - **Privacy:** the advertised name and the device address are personal data. They live in memory and,
   for the alias/icon keys, in an on-device store that backup never reads; a backup may carry alias and

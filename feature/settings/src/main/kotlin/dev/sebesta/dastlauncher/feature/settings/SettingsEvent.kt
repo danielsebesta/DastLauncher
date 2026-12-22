@@ -65,6 +65,8 @@ sealed interface SettingsEvent {
 
     data class ThumbSideSelected(val side: ThumbSide) : SettingsEvent
 
+    data object BluetoothDeviceRequested : SettingsEvent
+
     data class GlanceClockStyleSelected(val style: GlanceClockStyle) : SettingsEvent
 
     data class ClockTapActionSelected(val action: GlanceTapAction) : SettingsEvent

@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -21,14 +23,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -80,17 +85,13 @@ private fun BluetoothDeviceLine(
     val spoken = device.batteryPercent?.let {
         stringResource(R.string.glance_bluetooth_spoken_battery, name, it)
     } ?: stringResource(R.string.glance_bluetooth_spoken, name)
-    Row(
+    BluetoothLine(
+        icon = device.icon.imageVector(),
+        text = text,
+        onClickLabel = stringResource(R.string.glance_action_open_bluetooth),
+        onClick = onClick,
+        onLongClick = onLongClick,
         modifier = modifier
-            .clip(MaterialTheme.shapes.medium)
-            .combinedClickable(
-                interactionSource = null,
-                indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
-                onClickLabel = stringResource(R.string.glance_action_open_bluetooth),
-                role = Role.Button,
-                onClick = onClick,
-                onLongClick = onLongClick,
-            )
             .semantics {
                 contentDescription = spoken
                 customActions = listOf(
@@ -103,13 +104,58 @@ private fun BluetoothDeviceLine(
                         true
                     },
                 )
-            }
+            },
+    )
+}
+
+@Composable
+internal fun BluetoothAccessLine(onClick: () -> Unit, onLongClick: () -> Unit, modifier: Modifier = Modifier) {
+    val menuLabel = stringResource(R.string.glance_action_open_menu)
+    BluetoothLine(
+        icon = Icons.Outlined.Bluetooth,
+        text = stringResource(R.string.glance_bluetooth_allow_line),
+        onClickLabel = null,
+        onClick = onClick,
+        onLongClick = onLongClick,
+        modifier = modifier.semantics {
+            customActions = listOf(
+                CustomAccessibilityAction(menuLabel) {
+                    onLongClick()
+                    true
+                },
+            )
+        },
+    )
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun BluetoothLine(
+    icon: ImageVector,
+    text: String,
+    onClickLabel: String?,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = Modifier
+            .clip(MaterialTheme.shapes.medium)
+            .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
+                onClickLabel = onClickLabel,
+                role = Role.Button,
+                onClick = onClick,
+                onLongClick = onLongClick,
+            )
+            .then(modifier)
             .padding(horizontal = Spacing.Small, vertical = Spacing.Small)
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = device.icon.imageVector(),
+            imageVector = icon,
             contentDescription = null,
             tint = DastTheme.onWallpaperColors.onWallpaperVariant,
             modifier = Modifier.size(Sizes.RowIcon),
@@ -122,4 +168,10 @@ private fun BluetoothDeviceLine(
             maxLines = 2,
         )
     }
+}
+
+@Preview
+@Composable
+private fun BluetoothAccessLinePreview() {
+    DastLauncherTheme { BluetoothAccessLine(onClick = {}, onLongClick = {}) }
 }

@@ -20,7 +20,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
@@ -202,10 +201,6 @@ private fun SingleInlineWidgetItem(
     onBoundsChange: (Rect?) -> Unit,
 ) {
     val currentOnViewReady by rememberUpdatedState(onViewReady)
-    val horizontalPadding = if (placement.fullWidth) 0.dp else Spacing.Large
-    val slotModifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = horizontalPadding, vertical = Spacing.Small)
     val appWidgetId = placement.appWidgetId
     val info = remember(appWidgetId) { session.infoFor(placement) }
     var reloads by remember { mutableIntStateOf(0) }
@@ -232,7 +227,10 @@ private fun SingleInlineWidgetItem(
         density = density,
         onTouchDown = onTouchDown,
         onBoundsChange = onBoundsChange,
-        modifier = slotModifier,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(widgetSidePadding(placement, view))
+            .padding(vertical = Spacing.Small),
     )
 }
 

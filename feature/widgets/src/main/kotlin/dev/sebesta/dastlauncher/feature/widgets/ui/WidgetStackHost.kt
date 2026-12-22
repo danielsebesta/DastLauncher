@@ -47,6 +47,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.data.widgets.WidgetStack
 import dev.sebesta.dastlauncher.data.widgets.WidgetStackHeight
@@ -189,6 +190,7 @@ private fun StackPager(
             onPage = onPage,
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(LocalWidgetColumnPadding.current)
                 .padding(vertical = Spacing.ExtraSmall),
         )
     }
@@ -253,7 +255,7 @@ private fun StackedWidgetPage(
         } else {
             stackHeightDp
         },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().padding(widgetSidePadding(placement, view)),
     )
 }
 

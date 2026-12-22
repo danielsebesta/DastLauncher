@@ -97,6 +97,7 @@ Compose:
       - LocalSettingHighlight
       - LocalSettingsPageScroll
       - LocalSystemBarIconsHost
+      - LocalWidgetColumnPadding
   CompositionLocalNaming:
     active: true
   ComputedStateNeverEqualPolicy:

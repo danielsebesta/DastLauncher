@@ -171,14 +171,16 @@ private fun SegmentedCardGroupScope.toggleRows(
             icon = rememberVectorPainter(Icons.Outlined.OpenInFull),
         )
     }
-    item {
-        SettingsSwitchRow(
-            title = stringResource(R.string.widgets_action_full_width),
-            summary = stringResource(R.string.widgets_action_full_width_summary),
-            checked = state.fullWidth,
-            onCheckedChange = { onEvent(WidgetsEvent.FullWidthChanged(it)) },
-            icon = rememberVectorPainter(Icons.Outlined.AspectRatio),
-        )
+    if (state.offersFullWidth) {
+        item {
+            SettingsSwitchRow(
+                title = stringResource(R.string.widgets_action_full_width),
+                summary = stringResource(R.string.widgets_action_full_width_summary),
+                checked = state.fullWidth,
+                onCheckedChange = { onEvent(WidgetsEvent.FullWidthChanged(it)) },
+                icon = rememberVectorPainter(Icons.Outlined.AspectRatio),
+            )
+        }
     }
 }
 

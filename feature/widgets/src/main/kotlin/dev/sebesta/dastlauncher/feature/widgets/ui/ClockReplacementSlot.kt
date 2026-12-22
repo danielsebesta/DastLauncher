@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.widgets.ui
 
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetProviderInfo
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -14,7 +15,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
@@ -83,7 +83,7 @@ private fun ClockReplacementItem(
     }
     val itemModifier = Modifier
         .fillMaxWidth()
-        .padding(horizontal = if (placement.fullWidth) 0.dp else Spacing.Large)
+        .padding(widgetSidePadding(placement, view, PaddingValues(horizontal = Spacing.Small)))
         .then(modifier)
     when {
         info == null || appWidgetId == null -> WidgetStatusCard(

@@ -18,6 +18,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Black bars around a video picture are cut off in the player, so the cover fills its place.
 
 ### Fixed
+- A widget on Home ends before the alphabet rail, like the rows and the player. Only "Full width" lets it reach the edges of the screen.
 - Bluetooth devices that are already connected are found, and a blocked access says how to allow it.
 - A dismissed player card stays hidden until something plays again, even when the launcher restarts.
 

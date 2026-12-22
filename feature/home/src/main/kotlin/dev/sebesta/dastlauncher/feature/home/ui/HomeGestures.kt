@@ -5,6 +5,7 @@ import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -405,7 +406,9 @@ internal fun rememberHomeGestures(
     gestures.shortcutsByKey = shortcutsByKey
     gestures.suggestionsByKey = remember(state.suggestedApps) { state.suggestedApps.associateBy { rowId(it.id) } }
     val favouriteKeys = remember(state.favouriteItems) { state.favouriteItems.map(::favouriteRowKey) }
-    gestures.favouriteKeys = if (state.modeSwitcher.activeModeName == null) favouriteKeys else emptyList()
+    val movable = state.modeSwitcher.activeModeName == null || state.editingFavourites
+    gestures.favouriteKeys = if (movable) favouriteKeys else emptyList()
+    LaunchedEffect(state.editingFavourites) { if (!state.editingFavourites) gestures.favouriteReorder.reset() }
     SideEffect { gestures.drag.sync(gestures.favouriteKeys) }
     gestures.optionsOpen = state.sheetOpen
     gestures.swipeUpAction = state.gestures.swipeUp

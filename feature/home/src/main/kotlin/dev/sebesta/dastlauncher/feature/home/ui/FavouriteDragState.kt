@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.sebesta.dastlauncher.feature.home.reorder.FavouriteDragMachine
+import kotlin.math.abs
 
 @Stable
 internal class FavouriteDragState {
@@ -48,13 +49,13 @@ internal class FavouriteDragState {
         return true
     }
 
-    fun dragTo(totalDisplacementY: Float): Boolean {
-        val active = machine ?: return false
+    fun dragTo(totalDisplacementY: Float): Int {
+        val active = machine ?: return 0
         val previousTarget = active.targetIndex
         val target = active.onDrag(totalDisplacementY)
         translationY = active.draggedTranslationY()
         previewKeys = previewOf(target)
-        return target != previousTarget
+        return abs(target - previousTarget)
     }
 
     fun translationOf(key: String): Float = if (key == draggedKey && dragging) translationY else 0f

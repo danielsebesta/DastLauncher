@@ -294,7 +294,8 @@ private fun forwardingEvents(
 ): (HomeEvent) -> Unit = { event ->
     when (event) {
         HomeEvent.OpenAppListRequested -> column.jumpTo(entry = 1.coerceAtMost(entries.lastIndex))
-        HomeEvent.EditFavouritesRequested, HomeBlockEvent.MoveRequested -> column.returnToRest()
+        HomeEvent.EditFavouritesRequested -> if (column.listOpen) column.returnToRest()
+        HomeBlockEvent.MoveRequested -> column.returnToRest()
         else -> Unit
     }
     onEvent(event)

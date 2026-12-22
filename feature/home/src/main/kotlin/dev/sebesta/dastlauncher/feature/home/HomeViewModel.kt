@@ -1091,7 +1091,7 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.ChangeAppIcon -> changeIcon(event)
 
             is HomeEvent.Reorder ->
-                if (modeSnapshot.value?.active?.mode == null) {
+                if (modeSnapshot.value?.active?.mode == null || local.value.editingFavourites) {
                     moveFavourite(event.movedKey, event.anchorKey)
                 }
 
@@ -1384,7 +1384,6 @@ class HomeViewModel @Inject internal constructor(
                         homeMenuOpen = false,
                         folderSheet = null,
                         shortcutSheet = null,
-                        restRequests = it.restRequests + 1,
                     )
                 }
             }
@@ -1514,7 +1513,7 @@ class HomeViewModel @Inject internal constructor(
         val stable = stableContent(index, rows, preferences, local, snapshot.active.mode)
         val activeMode = snapshot.active.mode
         return HomeUiState.Ready(
-            favouriteItems = stable.favouriteItems,
+            favouriteItems = stable.shownFavourites(editing = local.editingFavourites),
             sections = stable.sections,
             suggestedApps = stable.suggestedApps,
             workApps = stable.workApps,
@@ -1679,6 +1678,9 @@ class HomeViewModel @Inject internal constructor(
         val workApps: WorkApps?,
         val privateSpace: PrivateSpace?,
     ) {
+        fun shownFavourites(editing: Boolean): List<HomeFavourite> =
+            if (editing) underlyingFavouriteItems else favouriteItems
+
         fun matches(
             index: AppIndex,
             library: LibraryRows,

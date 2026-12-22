@@ -21,7 +21,7 @@ internal object TouchArbiter {
                 listOf(ArbiterEffect.RailDown(input.x, input.y)),
             )
 
-            TouchTarget.ActionButton, TouchTarget.Editor ->
+            TouchTarget.ActionButton, TouchTarget.Header, TouchTarget.Editor ->
                 ArbiterTransition(ArbiterState.ButtonOwned(input.pointer))
 
             else -> ArbiterTransition(ArbiterState.Undecided(input.pointer, input.x, input.y, input.target))
@@ -120,7 +120,7 @@ internal object TouchArbiter {
             ArbiterTransition(ArbiterState.Idle, listOf(effect))
         }
 
-        is ArbiterState.RowLongPress -> ArbiterTransition(ArbiterState.Idle, state.upEffects())
+        is ArbiterState.RowLongPress -> ArbiterTransition(ArbiterState.Idle)
 
         is ArbiterState.EmptySpaceSwipe -> ArbiterTransition(
             ArbiterState.Idle,
@@ -158,9 +158,7 @@ internal object TouchArbiter {
 
             TouchTarget.Card -> ArbiterTransition(ArbiterState.ButtonOwned(state.pointer))
 
-            TouchTarget.Header -> unchanged(state)
-
-            TouchTarget.Rail, TouchTarget.ActionButton, TouchTarget.Editor ->
+            TouchTarget.Rail, TouchTarget.ActionButton, TouchTarget.Header, TouchTarget.Editor ->
                 ArbiterTransition(ArbiterState.Unowned(pointer))
         }
     }

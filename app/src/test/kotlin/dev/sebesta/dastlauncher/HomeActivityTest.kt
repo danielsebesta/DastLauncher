@@ -5,11 +5,13 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.PixelFormat
+import android.os.Looper
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SharedPreferencesOnboardingPreferences
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -68,6 +70,18 @@ class HomeActivityTest {
 
         Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
             assertNull(shadowOf(controller.get()).nextStartedActivity)
+        }
+    }
+
+    @Test
+    fun backOnHomeAtRestKeepsTheActivity() {
+        SharedPreferencesOnboardingPreferences(context).markFinished()
+
+        Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
+            controller.get().onBackPressedDispatcher.onBackPressed()
+            shadowOf(Looper.getMainLooper()).idle()
+
+            assertFalse(controller.get().isFinishing)
         }
     }
 

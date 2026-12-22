@@ -64,7 +64,7 @@ internal class FingerFollower(private val scope: CoroutineScope) {
         var settled = false
         while (!settled) {
             withFrameNanos { now ->
-                val seconds = ((now - last) / NANOS_PER_SECOND / slowdown).coerceAtMost(LONGEST_STEP)
+                val seconds = (now - last) / NANOS_PER_SECOND / slowdown
                 last = now
                 val edgeSettled = edgeSpring.advance(targetEdge, seconds, damping, stiffness)
                 val heightSettled = heightSpring.advance(targetY, seconds, damping, stiffness)
@@ -81,6 +81,5 @@ internal class FingerFollower(private val scope: CoroutineScope) {
 
     private companion object {
         const val NANOS_PER_SECOND = 1_000_000_000f
-        const val LONGEST_STEP = 0.032f
     }
 }

@@ -19,8 +19,8 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
+import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -411,7 +411,7 @@ internal fun rememberHomeGestures(
     gestures.controller.followSpec = railFollowSpec
     gestures.controller.wave = rememberWaveShape()
     gestures.controller.bubble.path = remember(density) { bubblePath(density) }
-    gestures.controller.fallbackBubbleDiameter = with(density) { Sizes.LetterBubbleCompact.toPx() }
+    gestures.controller.fallbackBubbleDiameter = with(density) { compactLetterBubbleDiameter(density).toPx() }
     gestures.thumbSide = state.preferences.thumbSide
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec

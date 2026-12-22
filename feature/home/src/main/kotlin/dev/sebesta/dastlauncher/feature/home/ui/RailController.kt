@@ -90,8 +90,8 @@ internal class RailController(
         return if (layout.thumbSide == ThumbSide.Right) layout.safeRight - distance else layout.safeLeft + distance
     }
 
-    fun bubbleY(minY: Float, maxY: Float): Float {
-        val radius = diameter / 2f
+    fun bubbleY(minY: Float, maxY: Float, scale: Float = 1f): Float {
+        val radius = diameter * scale.coerceAtLeast(1f) / 2f
         val wanted = layout.geometry.onRail(follower.y - railShift) + railShift - bubble.path.lift(bubble.hop.value)
         return wanted.coerceIn(minY + radius, (maxY - radius).coerceAtLeast(minY + radius))
     }

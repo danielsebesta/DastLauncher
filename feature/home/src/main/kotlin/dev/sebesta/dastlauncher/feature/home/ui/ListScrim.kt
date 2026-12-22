@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 
 private const val ON_SCRIM_FROM = 0.5f
 
@@ -47,12 +48,17 @@ internal fun sameInk(onScrim: Color, onWallpaper: Color): Boolean =
     (onScrim.luminance() > HALF_LUMINANCE) == (onWallpaper.luminance() > HALF_LUMINANCE)
 
 private const val HALF_LUMINANCE = 0.5f
+private const val INK_HOLD_MILLIS = 250L
 
 @Composable
 internal fun HoldInkWhileScrubbing(scrim: ListScrim, column: HomeColumnState) {
     val same = sameInk(MaterialTheme.colorScheme.onSurface, DastTheme.onWallpaperColors.onWallpaper)
-    val held = same && column.scrubbingList
-    SideEffect { scrim.inkHeld = held }
+    val scrubbing = column.scrubbingList
+    val onFavourites = !column.coversHome
+    LaunchedEffect(same, scrubbing, onFavourites) {
+        if (same && scrubbing && onFavourites) delay(INK_HOLD_MILLIS)
+        scrim.inkHeld = same && scrubbing && !onFavourites
+    }
 }
 
 @Composable

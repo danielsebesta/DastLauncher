@@ -93,11 +93,11 @@ private fun RailLetterBubble(entry: RailEntry, controller: RailController) {
                 val reveal = controller.strength.value.coerceIn(0f, 1f)
                 alpha = reveal
                 if (reveal <= 0f) return@graphicsLayer
-                translationX = controller.bubbleX() - size.width / 2f
-                translationY = controller.bubbleY(topBar, windowHeight - bottomBar) - size.height / 2f
                 val hop = controller.bubble.path.arc(controller.bubble.hop.value)
                 val scale =
                     lerp(BUBBLE_HIDDEN_SCALE, 1f, reveal) + POP_GROWTH * controller.bubble.pop.value + HOP_GROWTH * hop
+                translationX = controller.bubbleX() - size.width / 2f
+                translationY = controller.bubbleY(topBar, windowHeight - bottomBar, scale) - size.height / 2f
                 scaleX = scale
                 scaleY = scale
             }

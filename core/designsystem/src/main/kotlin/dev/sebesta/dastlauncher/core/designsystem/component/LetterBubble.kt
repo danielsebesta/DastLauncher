@@ -17,6 +17,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.shape.letterBubbleShape
@@ -37,7 +38,15 @@ fun LetterBubble(
     Box(
         modifier = modifier
             .clearAndSetSemantics { }
-            .then(if (compact) Modifier.size(compactDiameter()) else Modifier.defaultMinSize(minSize, minSize))
+            .then(
+                if (compact) {
+                    Modifier.size(
+                        compactLetterBubbleDiameter(LocalDensity.current),
+                    )
+                } else {
+                    Modifier.defaultMinSize(minSize, minSize)
+                },
+            )
             .background(container, if (compact) CircleShape else letterBubbleShape())
             .padding(if (compact) 0.dp else Spacing.Large),
         contentAlignment = Alignment.Center,
@@ -56,8 +65,8 @@ fun LetterBubble(
     }
 }
 
-@Composable
-private fun compactDiameter(): Dp = Sizes.LetterBubbleCompact * LocalDensity.current.fontScale.coerceAtLeast(1f)
+fun compactLetterBubbleDiameter(density: Density): Dp =
+    Sizes.LetterBubbleCompact * density.fontScale.coerceAtLeast(1f)
 
 @Composable
 private fun compactLetterStyle(): TextStyle {

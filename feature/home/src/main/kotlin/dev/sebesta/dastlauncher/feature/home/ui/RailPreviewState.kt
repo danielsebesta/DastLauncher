@@ -5,7 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
@@ -65,7 +65,7 @@ internal fun rememberRailPreviewState(
         )
         controller.wave = shape
         controller.bubble.path = bubblePath(density)
-        controller.fallbackBubbleDiameter = with(density) { Sizes.LetterBubbleCompact.toPx() }
+        controller.fallbackBubbleDiameter = with(density) { compactLetterBubbleDiameter(density).toPx() }
         if (fingerAtEntry != null) {
             controller.selectedEntry.intValue = fingerAtEntry
             controller.place(previewEdgeDistance, layout.geometry.centerY(fingerAtEntry))

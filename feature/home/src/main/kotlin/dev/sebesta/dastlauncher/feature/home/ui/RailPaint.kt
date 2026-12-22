@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.home.rail.BubblePath
@@ -67,13 +68,13 @@ internal fun waveShape(density: Density): WaveShape = with(density) {
     WaveShape(
         restInset = HomeTokens.GlyphEdgeInset.toPx(),
         lead = HomeTokens.WaveLead.toPx(),
-        margin = bubbleRoom().toPx(),
+        margin = bubbleRoom(density).toPx(),
         give = HomeTokens.WaveGive.toPx(),
     )
 }
 
-private fun bubbleRoom() =
-    HomeTokens.BubbleLetterGap + Sizes.LetterBubbleCompact + HomeTokens.BubbleEdgePadding
+private fun bubbleRoom(density: Density) =
+    HomeTokens.BubbleLetterGap + compactLetterBubbleDiameter(density) + HomeTokens.BubbleEdgePadding
 
 internal fun bubblePath(density: Density): BubblePath = with(density) {
     BubblePath(

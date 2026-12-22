@@ -39,6 +39,7 @@ if ($permissions -contains 'android.permission.INTERNET') {
 
 $required = @{
     'android.permission.REQUEST_DELETE_PACKAGES' = 'The app sheet uninstall (Intent.ACTION_DELETE) needs it on targetSdk 28+: the system UninstallerActivity otherwise finishes silently and no dialog appears.'
+    'android.permission.health.READ_STEPS' = 'The Glance header asks for it when the user turns on Steps; without the declaration the request is refused silently.'
     'android.permission.READ_CALENDAR' = 'The Glance header asks for it when the user turns on "Next event"; without the declaration the request is refused silently and the event never shows.'
 }
 foreach ($permission in $required.Keys) {

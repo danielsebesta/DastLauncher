@@ -7,11 +7,16 @@ import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceSource
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.GlanceBluetooth
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.MutableBluetoothGlancePreferences
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
+import dev.sebesta.dastlauncher.feature.glance.steps.GlanceSteps
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsPreferences
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneId
 import javax.inject.Inject
 
 @HiltViewModel
@@ -27,6 +32,8 @@ class GlanceViewModel @Inject internal constructor(
     private val battery: BatterySource,
     bluetoothSource: BluetoothGlanceSource,
     bluetoothPreferences: MutableBluetoothGlancePreferences,
+    stepsSource: StepsSource,
+    stepsPreferences: StepsPreferences,
 ) : ViewModel() {
     @Volatile private var doNotDisturbOn = false
 
@@ -44,11 +51,23 @@ class GlanceViewModel @Inject internal constructor(
         onChanged = { mutableState.value = read() },
     )
 
+    private val steps = GlanceSteps(
+        source = stepsSource,
+        preferences = stepsPreferences,
+        launcher = launcher,
+        scope = viewModelScope,
+        today = { Instant.ofEpochMilli(clock.nowMillis()).atZone(ZoneId.systemDefault()).toLocalDate() },
+        onChanged = { mutableState.value = read() },
+    )
+
     private val mutableState = MutableStateFlow(read())
 
     val uiState: StateFlow<GlanceUiState> = mutableState.asStateFlow()
 
-    private val clockWatch = GlanceClockWatch(viewModelScope, clock.changes) { mutableState.value = read() }
+    private val clockWatch = GlanceClockWatch(viewModelScope, clock.changes) {
+        steps.refresh()
+        mutableState.value = read()
+    }
 
     init {
         clockWatch.start()
@@ -72,6 +91,7 @@ class GlanceViewModel @Inject internal constructor(
             nextCalendar.changes.collect { mutableState.value = read() }
         }
         bluetooth.watch()
+        steps.watch()
     }
 
     fun onEvent(event: GlanceEvent) {
@@ -100,7 +120,7 @@ class GlanceViewModel @Inject internal constructor(
 
     private fun handleOtherEvent(event: GlanceEvent) {
         if (handlePreferenceEvent(event)) return
-        if (bluetooth.handle(event)) return
+        if (bluetooth.handle(event) || steps.handle(event)) return
         handleLifecycleEvent(event)
     }
 
@@ -144,12 +164,14 @@ class GlanceViewModel @Inject internal constructor(
                 clockWatch.start()
                 calendarAccess.refresh()
                 bluetooth.resume()
+                steps.resume()
                 mutableState.value = read()
             }
 
             GlanceEvent.Stopped -> {
                 clockWatch.stop()
                 bluetooth.pause()
+                steps.pause()
             }
 
             else -> Unit
@@ -220,6 +242,8 @@ class GlanceViewModel @Inject internal constructor(
             bluetooth = bluetooth.sheetState(),
             bluetoothPermissionToAsk = bluetooth.permissionToAsk,
             bluetoothSheetOpen = bluetooth.sheetOpen,
+            steps = steps.state,
+            stepsPermissionToAsk = steps.permissionToAsk,
         )
     }
 

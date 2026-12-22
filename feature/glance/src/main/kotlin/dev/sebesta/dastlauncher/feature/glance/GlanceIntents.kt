@@ -47,10 +47,19 @@ internal class GlanceIntents @Inject constructor() {
         Intent(Settings.ACTION_SETTINGS),
     )
 
+    fun healthConnect(): List<Intent> = listOf(Intent(HEALTH_CONNECT_HOME), Intent(Settings.ACTION_SETTINGS))
+
+    fun healthConnectAccess(packageName: String): List<Intent> = listOf(
+        Intent(HEALTH_CONNECT_ACCESS).putExtra(Intent.EXTRA_PACKAGE_NAME, packageName),
+        Intent(HEALTH_CONNECT_HOME),
+    ) + appInfo(packageName)
+
     private fun defaultFor(fallback: GlanceTapAction, nowMillis: Long): List<Intent> =
         if (fallback is GlanceTapAction.OpenApp) emptyList() else tap(fallback, fallback, nowMillis)
 
     private companion object {
         const val ZEN_MODE_SETTINGS = "android.settings.ZEN_MODE_SETTINGS"
+        const val HEALTH_CONNECT_HOME = "android.health.connect.action.HEALTH_HOME_SETTINGS"
+        const val HEALTH_CONNECT_ACCESS = "android.health.connect.action.MANAGE_HEALTH_PERMISSIONS"
     }
 }

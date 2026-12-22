@@ -7,6 +7,8 @@ import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSnapshot
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
+import dev.sebesta.dastlauncher.feature.glance.steps.FakeStepsPreferences
+import dev.sebesta.dastlauncher.feature.glance.steps.FakeStepsSource
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -39,6 +41,8 @@ internal class GlanceViewModelTest {
     private val preferences = FakeMutableGlancePreferences()
     private val bluetooth = FakeBluetoothGlanceSource()
     private val bluetoothPreferences = FakeMutableBluetoothGlancePreferences()
+    private val stepsSource = FakeStepsSource()
+    private val stepsPreferences = FakeStepsPreferences()
     private val zoneAtStart: TimeZone = TimeZone.getDefault()
 
     @After
@@ -59,6 +63,8 @@ internal class GlanceViewModelTest {
             battery,
             bluetooth,
             bluetoothPreferences,
+            stepsSource,
+            stepsPreferences,
         )
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
@@ -256,6 +262,8 @@ internal class GlanceViewModelTest {
             battery,
             FakeBluetoothGlanceSource(),
             FakeMutableBluetoothGlancePreferences(),
+            stepsSource,
+            stepsPreferences,
         )
 
         viewModel.onEvent(GlanceEvent.ClockTapped)

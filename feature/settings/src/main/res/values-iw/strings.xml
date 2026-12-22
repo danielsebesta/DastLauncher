@@ -319,6 +319,7 @@
   <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, כיוון, לרוחב, לאורך, סיבוב</string>
   <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only, דוק, מועדפים, תוויות, סמלים בלבד</string>
   <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, מגירה, רשימת אפליקציות, אלפבית, פס גלילה, מגירת האפליקציות</string>
+  <string name="settings_search_synonyms_steps">הליכה, מד צעדים, ספירת צעדים, כושר, פעילות, בריאות, Google Fit, Health Connect</string>
   <string name="settings_search_synonyms_tick">haptics, vibration, drawer, משוב מגע, רטט, רטט בכל אות, מגירה</string>
   <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, דוק, מועדפים, תחזיות, בשימוש הרב ביותר</string>
   <string name="settings_search_synonyms_sort">drawer, app list, order, frequency, מגירה, רשימת אפליקציות, סדר, תדירות, הכי בשימוש</string>

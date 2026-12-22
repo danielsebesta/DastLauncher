@@ -162,6 +162,12 @@ enum class SearchableSetting(
         GlanceR.string.glance_menu_bluetooth,
         listOf(GlanceR.string.glance_menu_bluetooth_summary),
     ),
+    Steps(
+        SettingsPage.Home,
+        GlanceR.string.glance_menu_steps,
+        listOf(GlanceR.string.glance_menu_steps_summary),
+        R.string.settings_search_synonyms_steps,
+    ),
     TickPerLetter(
         SettingsPage.Home,
         R.string.settings_tick_title,

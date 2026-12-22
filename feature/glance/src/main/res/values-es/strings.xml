@@ -243,4 +243,17 @@
   <string name="glance_bluetooth_icon_car">Coche</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Ahora mismo</string>
+  <string name="glance_menu_steps">Pasos</string>
+  <string name="glance_menu_steps_summary">Los pasos de hoy de Salud conectada</string>
+  <string name="glance_action_open_steps">Abrir Salud conectada</string>
+  <string name="glance_steps_privacy_title">Tus pasos se quedan en este teléfono</string>
+  <string name="glance_steps_privacy_reads">DastLauncher lee los pasos de hoy y los muestra junto a la fecha. No lee nada más de Salud conectada ni escribe nada allí.</string>
+  <string name="glance_steps_privacy_memory">El número permanece solo en memoria mientras la pantalla principal está abierta. No se guarda, no se incluye en las copias de seguridad ni se envía a ningún sitio. DastLauncher no tiene acceso a internet.</string>
+  <string name="glance_steps_privacy_off">Puedes desactivar los pasos en el menú principal o revocar el acceso en Salud conectada.</string>
+  <string name="glance_steps_privacy_close">Entendido</string>
+  <plurals name="glance_steps">
+    <item quantity="one">%1$s paso</item>
+    <item quantity="many">%1$s de pasos</item>
+    <item quantity="other">%1$s pasos</item>
+  </plurals>
 </resources>

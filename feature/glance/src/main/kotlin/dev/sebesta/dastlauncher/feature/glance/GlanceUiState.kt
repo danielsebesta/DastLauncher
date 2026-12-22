@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceDevice
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsState
 
 @Immutable
 data class GlanceUiState(
@@ -27,7 +28,12 @@ data class GlanceUiState(
     val bluetooth: BluetoothSheetState = BluetoothSheetState(),
     val bluetoothPermissionToAsk: Boolean = false,
     val bluetoothSheetOpen: Boolean = false,
+    val steps: StepsState = StepsState(),
+    val stepsPermissionToAsk: Boolean = false,
 ) {
+    internal val batteryBesideDate: GlanceSlot.Battery?
+        get() = if (clockStyle.stacked) slot as? GlanceSlot.Battery else null
+
     val bluetoothAccessNeeded: Boolean
         get() = bluetooth.enabled && bluetooth.access != BluetoothAccess.Granted
 
@@ -41,5 +47,6 @@ data class GlanceUiState(
             mediaControlsAvailable = mediaControlsAvailable,
             mediaControlsHidden = mediaControlsHidden,
             bluetooth = bluetooth,
+            steps = steps,
         )
 }

@@ -120,6 +120,24 @@ private fun SettingsCardGroupScope.homePrimaryRows(
     }
 }
 
+private fun SettingsCardGroupScope.stepsRow(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    enabled: Boolean,
+) {
+    if (state.steps.available) {
+        setting(SearchableSetting.Steps) {
+            SettingsSwitchRow(
+                title = stringResource(GlanceR.string.glance_menu_steps),
+                summary = stringResource(GlanceR.string.glance_menu_steps_summary),
+                checked = state.steps.on,
+                onCheckedChange = { onEvent(SettingsEvent.StepsChanged(it)) },
+                enabled = enabled,
+            )
+        }
+    }
+}
+
 private fun SettingsCardGroupScope.homeSwitchRows(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
@@ -151,6 +169,7 @@ private fun SettingsCardGroupScope.homeSwitchRows(
             enabled = enabled,
         )
     }
+    stepsRow(state, onEvent, enabled)
     setting(SearchableSetting.TickPerLetter) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_tick_title),

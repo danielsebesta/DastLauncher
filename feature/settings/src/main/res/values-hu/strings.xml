@@ -319,6 +319,7 @@
   <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, tájolás, fekvő, álló, forgatás, elforgatás</string>
   <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only, kedvencek neve, kedvencek, címkék, csak ikonok</string>
   <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, betűsáv, alkalmazáslista, ábécé, a-z, betűugrás</string>
+  <string name="settings_search_synonyms_steps">séta, lépésszámláló, mozgás, fitnesz, egészség, Google Fit, Health Connect</string>
   <string name="settings_search_synonyms_tick">haptics, vibration, drawer, haptika, rezgés, betűnkénti rezgés, érintési visszajelzés</string>
   <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, javaslatok, kedvencek, ajánlások, leggyakrabban használt</string>
   <string name="settings_search_synonyms_sort">drawer, app list, order, frequency, alkalmazáslista, sorrend, rendezés, gyakoriság, használat</string>

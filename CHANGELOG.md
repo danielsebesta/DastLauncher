@@ -9,6 +9,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - A new setup guide with live demos of the alphabet rail, the gestures and the icon shapes. It makes DastLauncher the home app, asks for a clear yes or no to notifications, app usage, the calendar and Bluetooth, and ends on a home screen that is ready to use. It can be opened again in Settings > Home.
 - A quick way to move from Niagara Launcher: its encrypted backup cannot be read, so the guide suggests the default and most used apps to tick instead.
 - "What's new" after an update and in Settings > About, from the same text as the release notes, without internet access.
+- Today's steps from Health Connect next to the date, on Android 14 and newer. Off until you turn them on in the home menu or in Settings > Home; the number stays in memory.
 - The phone, messages, camera and browser apps are ticked in advance when favorites are chosen.
 
 ### Changed

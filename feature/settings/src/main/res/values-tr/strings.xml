@@ -313,6 +313,7 @@
     <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, ekran yönü, yatay, dikey, döndür</string>
     <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only, favoriler, etiketler, yalnızca simgeler, favori adları</string>
     <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, uygulama çekmecesi, uygulama listesi, alfabe, harf çubuğu, kaydırma çubuğu</string>
+    <string name="settings_search_synonyms_steps">yürüyüş, adımsayar, adım sayacı, hareket, fitness, sağlık, Google Fit, Health Connect</string>
     <string name="settings_search_synonyms_tick">haptics, vibration, drawer, dokunsal geri bildirim, titreşim, harf titreşimi</string>
     <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, favoriler, öneriler, en çok kullanılan, önerilen uygulamalar</string>
     <string name="settings_search_synonyms_sort">drawer, app list, order, frequency, uygulama listesi, sıralama, sıklık, kullanım</string>

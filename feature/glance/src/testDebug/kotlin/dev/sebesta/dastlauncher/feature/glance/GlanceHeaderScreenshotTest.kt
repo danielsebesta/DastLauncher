@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewData
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewWallpaper
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsState
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -90,6 +91,7 @@ internal class GlanceHeaderScreenshotTest(
         BoldTwoLine12Hour(
             GlancePreviewData.idle.copy(clock = "8:50 PM", clockStyle = GlanceClockStyle.BoldTwoLine),
         ),
+        Steps(GlancePreviewData.alarm.copy(steps = StepsState(available = true, on = true, count = 6_240))),
     }
 
     companion object {

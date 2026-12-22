@@ -104,7 +104,29 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
   wraps to two lines at 200 % font, and appears/disappears on the expressive spring; reduced motion
   snaps. The picker chips wrap at large font scales.
 
-### 2.7 Inline permission handling (not a top banner)
+### 2.7 Steps
+
+- **Off by default.** The home menu and Settings > Home carry a "Steps" switch with the line "Today's steps from Health
+  Connect". It is offered only where Health Connect is part of the system (Android 14 and newer); elsewhere the switch,
+  its search result and the item do not exist.
+- **Place.** The number follows the date on the same line, behind a walking figure: "Tue, Dec 22" and "6,240 steps". When the
+  line is too narrow it wraps under the date.
+- **Access.** Turning the switch on asks for `android.permission.health.READ_STEPS`, the only health permission the app
+  declares. After a denial the switch stays off and Home shows nothing. When Android no longer asks, the switch opens the
+  app's page in Health Connect; access granted there shows the steps on the next return to Home. Access taken back there
+  hides them. The privacy page that Android requires (`VIEW_PERMISSION_USAGE` with `HEALTH_PERMISSIONS`) says what is
+  read and that it never leaves the phone.
+- **Source.** The total of today, from local midnight until now, is read with `HealthConnectManager.aggregate` through the
+  platform API, so no library is added. Health Connect counts steps of the phone itself once an app may read them (since
+  SDK extension 20) and adds those of a watch or a fitness app without counting them twice.
+- **When it is read.** On resume and once a minute with the clock while Home or Settings is visible; never in the
+  background. A failed read keeps the last number of the same day; at midnight the old number disappears at once.
+- **Tap** opens Health Connect, or the system settings when it cannot be opened. A long-press opens the home menu.
+- **Privacy.** The number is health data. It lives in memory only and is never stored, logged or exported; the state that
+  holds it does not print it. Only the switch is stored, and it is not part of a backup, because the new phone has to be
+  asked again.
+
+### 2.8 Inline permission handling (not a top banner)
 
 23. **Fresh install:** Next event defaults to **Off** (this spec owns the default, overriding the draft table in `settings-backup-onboarding.md` §4 so a fresh install never shows a permission prompt on Home); allowing the calendar in the setup guide turns it on. Alarm and Battery default to **On** and need no runtime permission.
 24. **Missing calendar permission when Next event is On** (for example, after revoking `READ_CALENDAR` in system settings or importing a backup with Next event On):

@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.FontImportResult
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 @Immutable
@@ -37,4 +38,10 @@ data class SettingsUiState(
     val searchResults: List<SearchableSetting> = emptyList(),
     val highlight: SearchableSetting? = null,
     val fontImportError: FontImportResult.Rejection? = null,
-)
+    val steps: StepsState = StepsState(),
+) {
+    fun withSteps(steps: StepsState): SettingsUiState = copy(
+        steps = steps,
+        searchResults = if (steps.available) searchResults else searchResults - SearchableSetting.Steps,
+    )
+}

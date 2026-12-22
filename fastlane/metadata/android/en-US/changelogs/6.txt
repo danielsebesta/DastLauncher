@@ -1,12 +1,13 @@
 ## New
-- **Setup guide** with live demos: try the alphabet rail and gestures, choose what the launcher may use, and start with your favorites ready.
+- **Setup guide** with live demos, and your favorites ready at the end.
 - **From Niagara Launcher** in a minute, with your most-used apps suggested.
+- **Steps** from Health Connect next to the date (Android 14+).
 - **What's new** after every update.
 
 ## Improved
-- Every icon matches the colors of your wallpaper.
+- Every icon matches your wallpaper.
 - The alphabet rail opens in a rounded arc and follows your finger.
-- A tap on the media card opens the playing app.
+- Widgets stay clear of the alphabet rail.
 
 ## Fixed
 - Connected Bluetooth devices are found.

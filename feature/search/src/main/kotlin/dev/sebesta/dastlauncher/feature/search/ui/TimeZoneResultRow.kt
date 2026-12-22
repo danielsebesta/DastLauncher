@@ -1,8 +1,10 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -36,6 +38,7 @@ internal fun TimeZoneResultRow(
         highlighted = highlighted,
         modifier = modifier
             .semantics { contentDescription = description }
+            .clip(MaterialTheme.shapes.extraLarge)
             .combinedClickable(
                 onClickLabel = copyTime,
                 onClick = { onCopy(result.time) },

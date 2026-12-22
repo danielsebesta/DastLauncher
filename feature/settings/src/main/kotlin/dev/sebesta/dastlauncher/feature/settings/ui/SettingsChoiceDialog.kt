@@ -50,6 +50,7 @@ internal fun <T> SettingsChoiceDialog(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .clip(MaterialTheme.shapes.medium)
                             .selectable(selected = isSelected, role = Role.RadioButton) { onSelect(choice.value) }
                             .heightIn(min = Sizes.MinTouchTarget)
                             .padding(vertical = Spacing.Small),

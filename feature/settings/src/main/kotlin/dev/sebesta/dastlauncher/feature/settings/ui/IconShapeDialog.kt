@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -22,10 +20,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -48,7 +43,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.rememberMorphingIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -56,8 +50,6 @@ import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.settings.R
 
 private const val SWIPE_STEP_FRACTION = 0.2f
-
-private const val CHANGE_SCALE = 0.9f
 
 @Composable
 internal fun IconShapeDialog(
@@ -113,7 +105,6 @@ private fun MorphingPreview(shape: AppIconShape, onStep: (Int) -> Unit) {
     val ownIcon = rememberOwnIconId()
     val ownLabel = stringResource(R.string.onboarding_welcome_name)
     val outline = rememberMorphingIconShape(shape)
-    val scale = rememberShapeChangeBounce(shape)
     val currentOnStep by rememberUpdatedState(onStep)
     val towardStart = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
     Box(
@@ -135,33 +126,10 @@ private fun MorphingPreview(shape: AppIconShape, onStep: (Int) -> Unit) {
             },
         contentAlignment = Alignment.Center,
     ) {
-        Box(
-            modifier = Modifier
-                .graphicsLayer {
-                    scaleX = scale.value
-                    scaleY = scale.value
-                }
-                .clip(outline),
-        ) {
+        Box(modifier = Modifier.clip(outline)) {
             AppIcon(id = ownIcon, label = ownLabel, shape = AppIconShape.Square, size = Sizes.BrandLogo)
         }
     }
-}
-
-@Composable
-private fun rememberShapeChangeBounce(shape: AppIconShape): Animatable<Float, AnimationVector1D> {
-    val scale = remember { Animatable(1f) }
-    val reducedMotion = DastTheme.reducedMotion
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    var shown by remember { mutableStateOf(shape) }
-    LaunchedEffect(shape) {
-        if (shape == shown) return@LaunchedEffect
-        shown = shape
-        if (reducedMotion) return@LaunchedEffect
-        scale.snapTo(CHANGE_SCALE)
-        scale.animateTo(1f, spatial)
-    }
-    return scale
 }
 
 @Composable

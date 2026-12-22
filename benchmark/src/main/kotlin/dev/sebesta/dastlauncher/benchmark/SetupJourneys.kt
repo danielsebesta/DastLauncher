@@ -19,7 +19,7 @@ internal fun MacrobenchmarkScope.finishSetupIfShown() {
     device.wait(Until.hasObject(ADVANCE), ACTION_MILLIS)
     repeat(MAX_ACTIONS) {
         if (device.hasObject(By.res(TargetApp.RAIL))) return
-        val action = device.findObject(ANSWER) ?: device.findObject(ADVANCE)
+        val action = device.findObject(ADVANCE) ?: device.findObject(ANSWER)
         if (action == null) scrollSetup() else action.click()
         device.waitForIdle()
         device.wait(Until.hasObject(By.res(TargetApp.RAIL)), ACTION_MILLIS)

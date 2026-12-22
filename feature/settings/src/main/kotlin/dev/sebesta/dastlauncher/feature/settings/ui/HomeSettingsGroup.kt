@@ -70,6 +70,14 @@ private fun SettingsCardGroupScope.homePrimaryRows(
             enabled = enabled,
         )
     }
+    setting(SearchableSetting.SetupGuide) {
+        SettingsNavigationRow(
+            title = stringResource(R.string.settings_guide_title),
+            summary = stringResource(R.string.settings_guide_summary),
+            onClick = { onEvent(SettingsEvent.GuideRequested) },
+            enabled = enabled,
+        )
+    }
     setting(SearchableSetting.ThumbSide) {
         SettingsValueRow(
             title = stringResource(R.string.settings_thumb_side_title),

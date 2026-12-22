@@ -211,8 +211,6 @@ sealed interface HomeEvent {
     data object MessageShown : HomeEvent
 
     data class SuggestionDismissed(val app: AppEntry) : HomeEvent
-
-    data object RailTeachDismissed : HomeEvent
 }
 
 enum class ShortcutSheetActionName {

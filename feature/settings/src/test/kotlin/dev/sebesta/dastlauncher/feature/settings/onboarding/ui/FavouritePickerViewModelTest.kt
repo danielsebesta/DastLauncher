@@ -1,10 +1,12 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
+import androidx.lifecycle.SavedStateHandle
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.usage.ScreenTime
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -159,14 +161,21 @@ class FavouritePickerViewModelTest {
     }
 
     @Test
-    fun backLeavesWithoutWriting() = runTest {
-        val viewModel = picker()
+    fun theMostUsedAppsFollowTheEssentialsButOtherLaunchersDoNot() = runTest {
+        val used = FakeScreenTime(listOf("bitpit.launcher", "com.example.maps", "com.android.dialer"))
+        index.current.value = readyIndex(phone, messages, maps, entry("bitpit.launcher", "Niagara"))
 
-        viewModel.onEvent(FavouritePickerEvent.CancelRequested)
-        advanceUntilIdle()
+        val state = picker(FakeDefaultApps(launchers = setOf("bitpit.launcher")), screenTime = used).uiState.value
 
-        assertTrue(viewModel.uiState.value.isCancelled)
-        assertEquals(emptyList<FavouriteItem>(), library.items.value)
+        assertEquals(listOf("Phone", "Messages", "Maps"), state.suggestions.map { it.label })
+        assertEquals(listOf(true, true, false), state.suggestions.map { it.isSelected })
+    }
+
+    @Test
+    fun whatIsAlreadyAFavouriteIsNotSuggestedAgain() = runTest {
+        library.items.value = listOf(app("com.android.dialer"))
+
+        assertEquals(listOf("Messages"), picker().uiState.value.suggestions.map { it.label })
     }
 
     @Test
@@ -196,11 +205,27 @@ class FavouritePickerViewModelTest {
         assertEquals(1, viewModel.uiState.value.selectedCount)
     }
 
+    @Test
+    fun theTicksSurviveTheEndOfTheProcess() = runTest {
+        val savedState = SavedStateHandle()
+        val first = picker(savedState = savedState)
+        first.onEvent(FavouritePickerEvent.Toggled(phone.id))
+        first.onEvent(FavouritePickerEvent.Toggled(maps.id))
+        advanceUntilIdle()
+
+        val restored = picker(savedState = savedState).uiState.value
+
+        assertEquals(setOf("Messages", "Maps"), restored.rows.filter { it.isSelected }.map { it.label }.toSet())
+        assertEquals(listOf("Phone", "Messages"), restored.suggestions.map { it.label })
+    }
+
     private fun TestScope.picker(
         defaults: DefaultApps = FakeDefaultApps(),
         settle: Boolean = true,
+        screenTime: ScreenTime = FakeScreenTime(),
+        savedState: SavedStateHandle = SavedStateHandle(),
     ): FavouritePickerViewModel {
-        val viewModel = FavouritePickerViewModel(index, library, defaults)
+        val viewModel = FavouritePickerViewModel(index, library, defaults, screenTime, savedState)
         backgroundScope.launch { viewModel.uiState.collect {} }
         if (settle) advanceUntilIdle()
         return viewModel

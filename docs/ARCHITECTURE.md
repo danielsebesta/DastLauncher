@@ -6,7 +6,7 @@ These choices are settled. Changing one needs the maintainer's agreement first.
 
 | Area | Choice |
 |---|---|
-| Platform | Native Android in Kotlin. `HomeActivity` is the home screen only; `SettingsActivity` runs onboarding and settings and is the app's launcher entry |
+| Platform | Native Android in Kotlin. `HomeActivity` is the home screen only; `SettingsActivity` runs the setup guide and settings and is the app's launcher entry |
 | UI | Jetpack Compose only. Views appear only as hosted app widgets |
 | Design system | Compose Material 3 with Expressive components and motion, in `core/designsystem` |
 | Dependency injection | Hilt |
@@ -66,7 +66,7 @@ feature/
   home/         the home column, alphabet rail, Dast Button and touch arbiter
   mediacard/    the playback card on home
   search/       the search screen
-  settings/     settings screens and first-run onboarding
+  settings/     settings screens and the setup guide
   usagebreaker/ the pause screen before a flagged app opens
   widgets/      widget hosting, picker, placement, stacks and resizing
 docs/

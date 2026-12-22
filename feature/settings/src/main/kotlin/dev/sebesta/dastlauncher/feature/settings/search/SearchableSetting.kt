@@ -123,6 +123,12 @@ enum class SearchableSetting(
         R.string.settings_unknown_app_icon_ring,
         listOf(R.string.settings_unknown_app_icons_heading, R.string.settings_unknown_app_icon_ring_summary),
     ),
+    SetupGuide(
+        SettingsPage.Home,
+        R.string.settings_guide_title,
+        listOf(R.string.settings_guide_summary),
+        R.string.settings_search_synonyms_guide,
+    ),
     HomeScreenApp(
         SettingsPage.Home,
         R.string.settings_home_app_title,

@@ -214,6 +214,7 @@ internal class BackupViewModel @Inject constructor(
         if (origin.discardsStoredData) return BackupStep.Refused(BackupRefusal.OTHER_INSTALL)
         val bytes = guarded { documents.read(uri) }
             .getOrElse { return BackupStep.Refused(BackupRefusal.READ_FAILED) }
+        if (NiagaraBackup.isOne(bytes)) return BackupStep.Refused(BackupRefusal.NIAGARA)
         if (EncryptedBackupCodec.isEncrypted(bytes)) {
             pendingImportBytes = bytes
             return BackupStep.ImportPassword(failed = false)

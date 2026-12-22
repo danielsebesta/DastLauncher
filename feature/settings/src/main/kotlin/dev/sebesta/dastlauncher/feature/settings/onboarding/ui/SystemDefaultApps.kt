@@ -38,6 +38,12 @@ internal class SystemDefaultApps @Inject constructor(
         )
     }
 
+    override suspend fun launchers(): Set<String> = withContext(io) {
+        handlersOf(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).mapTo(mutableSetOf()) {
+            it.packageName
+        }
+    }
+
     private fun dialerPackage(): String? = runCatching {
         context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage
     }.getOrNull()

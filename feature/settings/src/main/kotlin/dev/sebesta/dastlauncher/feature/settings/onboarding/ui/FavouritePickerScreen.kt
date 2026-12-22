@@ -49,21 +49,24 @@ import dev.sebesta.dastlauncher.feature.settings.R
 internal fun FavouritePickerScreen(
     state: FavouritePickerState,
     onEvent: (FavouritePickerEvent) -> Unit,
+    text: String,
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier = modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.safeDrawingPadding().padding(horizontal = Spacing.Large, vertical = Spacing.ExtraLarge),
+            modifier = Modifier.padding(
+                horizontal = Spacing.ExtraLarge,
+            ).padding(top = Spacing.Large, bottom = Spacing.ExtraLarge),
             verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
         ) {
             Text(
                 text = stringResource(R.string.onboarding_picker_title),
                 modifier = Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineMedium,
             )
             Text(
-                text = stringResource(R.string.onboarding_picker_message),
-                style = MaterialTheme.typography.bodyMedium,
+                text = text,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
@@ -86,24 +89,11 @@ internal fun FavouritePickerScreen(
                 colors = FilledSearchFieldDefaults.colors(),
             )
             PickerList(state, onEvent, Modifier.weight(1f))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.Small, Alignment.End),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                TextButton(
-                    onClick = { onEvent(FavouritePickerEvent.CancelRequested) },
-                    modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),
-                ) {
-                    Text(stringResource(R.string.onboarding_picker_back))
-                }
-                Button(
-                    onClick = { onEvent(FavouritePickerEvent.Confirmed) },
-                    modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),
-                ) {
-                    Text(stringResource(R.string.onboarding_picker_done))
-                }
-            }
+            WizardPrimaryAction(
+                label = stringResource(R.string.wizard_finish),
+                onClick = { onEvent(FavouritePickerEvent.Confirmed) },
+                enabled = !state.isLoading && (state.selectedCount > 0 || state.isUnavailable),
+            )
         }
     }
 }
@@ -247,6 +237,8 @@ private val PreviewPickerState = FavouritePickerState(
     isLoading = false,
 )
 
+private const val PREVIEW_TEXT = "Choose apps for your home screen."
+
 private fun previewId(packageName: String) = AppEntryId(
     packageName = "com.example.$packageName",
     activityName = "com.example.$packageName.Main",
@@ -256,19 +248,19 @@ private fun previewId(packageName: String) = AppEntryId(
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
 private fun FavouritePickerScreenPreview() {
-    DastLauncherTheme { FavouritePickerScreen(PreviewPickerState, onEvent = {}) }
+    DastLauncherTheme { FavouritePickerScreen(PreviewPickerState, {}, PREVIEW_TEXT) }
 }
 
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
 private fun FavouritePickerScreenLoadingPreview() {
-    DastLauncherTheme { FavouritePickerScreen(FavouritePickerState(), onEvent = {}) }
+    DastLauncherTheme { FavouritePickerScreen(FavouritePickerState(), {}, PREVIEW_TEXT) }
 }
 
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
 private fun FavouritePickerScreenNoMatchPreview() {
     DastLauncherTheme {
-        FavouritePickerScreen(PreviewPickerState.copy(sections = emptyList(), query = "zz"), onEvent = {})
+        FavouritePickerScreen(PreviewPickerState.copy(sections = emptyList(), query = "zz"), {}, PREVIEW_TEXT)
     }
 }

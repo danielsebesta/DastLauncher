@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.util.lerp
 import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -75,6 +76,13 @@ internal class RailController(
 
     private val diameter: Float
         get() = bubbleDiameter.floatValue.takeIf { it > 0f } ?: fallbackBubbleDiameter
+
+    val finger: Offset
+        get() {
+            val distance = follower.edgeDistance
+            val x = if (layout.thumbSide == ThumbSide.Right) layout.safeRight - distance else layout.safeLeft + distance
+            return Offset(x, follower.y)
+        }
 
     private val liveSpec: AnimationSpec<Float>? get() = motionSpec.takeUnless { reducedMotion }
 

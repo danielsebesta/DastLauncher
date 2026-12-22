@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -46,14 +47,14 @@ internal class FavouritePickerScreenTest {
     @Test
     fun tickingARowAndFinishingReportTheirEvents() {
         composeRule.setContent {
-            DastLauncherTheme { FavouritePickerScreen(state = state, onEvent = { events.add(it) }) }
+            DastLauncherTheme { FavouritePickerScreen(state, { events.add(it) }, "Choose apps") }
         }
 
         composeRule.onNodeWithText("Phone").assertIsOn()
         composeRule.onNodeWithText("Maps").assertIsOff()
 
         composeRule.onNodeWithText("Maps").performClick()
-        composeRule.onNodeWithText("Done").performClick()
+        composeRule.onNodeWithText("Go to my home screen").performClick()
 
         assertEquals(
             listOf<FavouritePickerEvent>(
@@ -67,7 +68,7 @@ internal class FavouritePickerScreenTest {
     @Test
     fun typingInTheSearchFieldReportsTheQuery() {
         composeRule.setContent {
-            DastLauncherTheme { FavouritePickerScreen(state = state, onEvent = { events.add(it) }) }
+            DastLauncherTheme { FavouritePickerScreen(state, { events.add(it) }, "Choose apps") }
         }
 
         composeRule.onNodeWithText("Search apps").performTextInput("map")
@@ -87,7 +88,7 @@ internal class FavouritePickerScreenTest {
             ),
         )
         composeRule.setContent {
-            DastLauncherTheme { FavouritePickerScreen(state = withSuggestions, onEvent = { events.add(it) }) }
+            DastLauncherTheme { FavouritePickerScreen(withSuggestions, { events.add(it) }, "Choose apps") }
         }
 
         composeRule.onNodeWithText("Suggested").assertExists()
@@ -98,14 +99,12 @@ internal class FavouritePickerScreenTest {
     }
 
     @Test
-    fun backReportsACancel() {
+    fun nothingTickedKeepsTheWayHomeLocked() {
         composeRule.setContent {
-            DastLauncherTheme { FavouritePickerScreen(state = state, onEvent = { events.add(it) }) }
+            DastLauncherTheme { FavouritePickerScreen(state.copy(selectedCount = 0), {}, "Choose apps") }
         }
 
-        composeRule.onNodeWithText("Back").performClick()
-
-        assertEquals(listOf<FavouritePickerEvent>(FavouritePickerEvent.CancelRequested), events)
+        composeRule.onNodeWithText("Go to my home screen").assertIsNotEnabled()
     }
 
     private fun id(packageName: String) = AppEntryId(

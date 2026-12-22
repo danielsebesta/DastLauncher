@@ -35,4 +35,16 @@ internal class AndroidUsageStatsReader @Inject constructor(
             null
         }
     }
+
+    override fun foregroundMillisSince(startMillis: Long): Map<String, Long> {
+        if (!hasAccess()) return emptyMap()
+        val stats = usageStats ?: return emptyMap()
+        return try {
+            stats.queryAndAggregateUsageStats(startMillis, clock()).orEmpty().mapValues {
+                it.value.totalTimeInForeground
+            }
+        } catch (_: SecurityException) {
+            emptyMap()
+        }
+    }
 }

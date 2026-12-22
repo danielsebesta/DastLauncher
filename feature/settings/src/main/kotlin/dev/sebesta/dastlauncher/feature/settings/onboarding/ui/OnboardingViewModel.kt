@@ -4,15 +4,22 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessDecision
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessState
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.LauncherAccess
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardEvent
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardFlow
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardProgress
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardProgressStore
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardState
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.progress
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
@@ -23,91 +30,102 @@ private val StopSharingAfterLastSubscriber = 5.seconds
 class OnboardingViewModel @Inject internal constructor(
     private val homeRole: HomeRoleRepository,
     private val preferences: OnboardingPreferences,
+    private val progressStore: WizardProgressStore,
+    private val access: LauncherAccess,
 ) : ViewModel() {
-    private val local = MutableStateFlow(LocalState())
+    private val wizard = MutableStateFlow<WizardState?>(null)
+    private val leaving = MutableStateFlow(false)
 
-    private var hasBeenHome = false
-
-    val uiState: StateFlow<OnboardingUiState> = combine(
-        homeRole.isHomeApp.onEach { hasBeenHome = hasBeenHome || it },
+    internal val uiState: StateFlow<OnboardingUiState> = combine(
+        wizard,
         preferences.isFinished,
-        local,
-    ) { isHomeApp, finished, local -> stateOf(isHomeApp, finished, local) }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
-            initialValue = OnboardingUiState.Loading,
-        )
+        leaving,
+    ) { state, finished, leaving ->
+        when {
+            state == null -> OnboardingUiState.Loading
+            finished && !state.revisit && !leaving -> OnboardingUiState.Settings
+            else -> OnboardingUiState.Wizard(state)
+        }
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
+        initialValue = OnboardingUiState.Loading,
+    )
+
+    private val firstStart = viewModelScope.launch {
+        wizard.value = started(progressStore.read(), revisit = false)
+    }
 
     init {
         viewModelScope.launch {
-            homeRole.isHomeApp.collect { isHomeApp ->
-                local.update { it.copy(picking = it.picking && isHomeApp) }
-            }
+            firstStart.join()
+            homeRole.isHomeApp.collect { apply(WizardEvent.HomeChecked(it)) }
         }
     }
 
-    fun onEvent(event: OnboardingEvent) {
-        when (event) {
-            OnboardingEvent.HomeRoleRequested -> Unit
-            OnboardingEvent.HomeRoleRequestAnswered -> countAnswer()
-            OnboardingEvent.LookAroundRequested -> Unit
-            OnboardingEvent.PickFavouritesRequested -> local.update { it.copy(picking = true) }
-            OnboardingEvent.PickerDismissed -> local.update { it.copy(picking = false) }
-            OnboardingEvent.ReadyPassed -> markFinished()
-            OnboardingEvent.RestoreRequested -> local.update { it.copy(restoring = true, restoreStopped = false) }
-            OnboardingEvent.RestoreFinished -> markFinishedAfterRestore()
-            OnboardingEvent.RestoreStopped -> local.update { it.copy(restoring = false, restoreStopped = true) }
-        }
+    internal fun onEvent(event: WizardEvent) {
+        apply(event)
+        if (event is WizardEvent.AccessPutOff) viewModelScope.launch { access.turnOff(event.kind) }
     }
 
-    fun refreshHomeRole() {
+    fun refresh() {
         homeRole.refresh()
-    }
-
-    private fun countAnswer() {
         viewModelScope.launch {
-            homeRole.refresh()
-            if (!homeRole.isHomeApp.first()) local.update { it.copy(declines = it.declines + 1) }
+            val before = wizard.value ?: return@launch
+            val granted = access.granted()
+            apply(WizardEvent.AccessChecked(granted))
+            before.access
+                .filter { it.waiting && it.kind in granted }
+                .forEach { access.turnOn(it.kind) }
         }
     }
 
-    private fun markFinished() {
-        if (uiState.value != OnboardingUiState.Ready && uiState.value != OnboardingUiState.Picker) return
-        finishFirstRun()
+    internal fun homeRequestAnswered() {
+        homeRole.refresh()
+        viewModelScope.launch { if (!homeRole.isHomeApp.first()) apply(WizardEvent.HomeDeclined) }
     }
 
-    private fun markFinishedAfterRestore() {
-        val screen = uiState.value
-        if (screen !is OnboardingUiState.Welcome && screen != OnboardingUiState.Ready) return
-        finishFirstRun()
+    fun revisit() {
+        viewModelScope.launch {
+            firstStart.join()
+            wizard.value = started(WizardProgress(), revisit = true)
+        }
     }
 
-    private fun finishFirstRun() {
-        viewModelScope.launch { preferences.markFinished() }
+    fun finish() {
+        val state = wizard.value ?: return
+        if (!state.revisit) {
+            leaving.value = true
+            SetupCard.entries.forEach(preferences::dismissSetupCard)
+            preferences.markFinished()
+            progressStore.clear()
+        }
+        wizard.value = state.copy(revisit = false)
     }
 
-    private fun stateOf(isHomeApp: Boolean, finished: Boolean, local: LocalState): OnboardingUiState = when {
-        isHomeApp && !finished && local.picking -> OnboardingUiState.Picker
+    private fun apply(event: WizardEvent) {
+        val current = wizard.value ?: return
+        val next = WizardFlow.on(current, event)
+        wizard.value = next
+        if (!next.revisit && next.progress != current.progress) progressStore.write(next.progress)
+    }
 
-        isHomeApp && !finished -> OnboardingUiState.Ready
-
-        finished || hasBeenHome -> OnboardingUiState.Settings
-
-        else -> OnboardingUiState.Welcome(
-            roleWasDeclined = local.declines > 0,
-            opensHomeSettings = local.declines >= DECLINES_BEFORE_SETTINGS,
-            restoring = local.restoring,
-            restoreStopped = local.restoreStopped,
+    private suspend fun started(saved: WizardProgress, revisit: Boolean): WizardState {
+        val granted = access.granted()
+        return WizardState(
+            step = saved.step,
+            origin = saved.origin,
+            isHomeApp = homeRole.isHomeApp.first(),
+            homeDeclines = saved.homeDeclines,
+            access = access.kinds.map { kind ->
+                AccessState(
+                    kind = kind,
+                    granted = kind in granted,
+                    decision = saved.decisions[kind] ?: AccessDecision.Undecided,
+                    guide = access.guide(kind),
+                )
+            },
+            revisit = revisit,
         )
     }
-
-    private data class LocalState(
-        val declines: Int = 0,
-        val picking: Boolean = false,
-        val restoring: Boolean = false,
-        val restoreStopped: Boolean = false,
-    )
 }
-
-private const val DECLINES_BEFORE_SETTINGS = 2

@@ -433,7 +433,7 @@ private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (Hom
             },
             label = "rail pane",
         ) {
-            RailPane(scene, showTeachHint = scene.state.railTeach && atRest, onEvent = onEvent)
+            RailPane(scene)
         }
     }
 }

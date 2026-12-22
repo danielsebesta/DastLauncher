@@ -91,7 +91,6 @@
     <string name="home_dast_chooser_more">Ayarlar’da daha fazlası</string>
     <string name="home_suggestion_dismiss">Öneriyi kapat</string>
     <string name="home_suggestions_heading">Önerilen uygulamalar</string>
-    <string name="home_rail_teach_hint">Harfe atlamak için kenar boyunca kaydırın</string>
   <string name="home_edit_favourites_done">Bitti</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d öğe</item>

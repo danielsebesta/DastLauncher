@@ -118,8 +118,6 @@ internal class HomeGestures(
             railDoubleTap.config = value
         }
 
-    var railTeachActive = false
-
     var favouriteKeys: List<String> = emptyList()
 
     private var touchedRow: RowRef? = null
@@ -237,10 +235,7 @@ internal class HomeGestures(
     }
 
     private fun handleRail(effect: ArbiterEffect): Boolean {
-        if (effect is ArbiterEffect.RailDown) {
-            emptySpaceDoubleTap.clear()
-            if (railTeachActive) onEvent(HomeEvent.RailTeachDismissed)
-        }
+        if (effect is ArbiterEffect.RailDown) emptySpaceDoubleTap.clear()
         return railDoubleTap.handle(effect, eventTimeMs ?: clock())
     }
 
@@ -438,7 +433,6 @@ internal fun rememberHomeGestures(
         longPressTimeoutMs = viewConfiguration.longPressTimeoutMillis,
     )
     gestures.onEvent = onEvent
-    gestures.railTeachActive = state.railTeach
     if (state.dastButton == null) gestures.actionButtonBounds = Rect.Zero
     gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset

@@ -11,8 +11,9 @@ internal data class FavouritePickerState(
     val selectedCount: Int = 0,
     val isLoading: Boolean = true,
     val isDone: Boolean = false,
-    val isCancelled: Boolean = false,
 ) {
+    val isUnavailable: Boolean get() = !isLoading && sections.isEmpty() && query.isEmpty()
+
     val rows: List<FavouritePickerRow> get() = sections.flatMap { it.rows }
 }
 

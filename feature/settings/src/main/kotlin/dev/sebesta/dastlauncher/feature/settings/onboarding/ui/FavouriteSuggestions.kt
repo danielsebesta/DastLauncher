@@ -7,18 +7,35 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 
 internal object FavouriteSuggestions {
     const val LIMIT = 4
+    const val WITH_MOST_USED_LIMIT = 8
 
-    fun of(entries: List<AppEntry>, defaults: List<List<DefaultApp>> = emptyList()): List<AppEntryId> {
-        val personalFirst = entries.sortedBy { it.profileKind != ProfileKind.Personal }
+    fun essentials(entries: List<AppEntry>, defaults: List<List<DefaultApp>> = emptyList()): List<AppEntryId> {
+        val personalFirst = entries.personalFirst()
         return EssentialGroups
             .mapIndexedNotNull { index, wellKnown ->
                 defaults.getOrNull(index).orEmpty().firstNotNullOfOrNull(personalFirst::entryOf)
                     ?: personalFirst.firstOrNull { it.id.packageName in wellKnown }
             }
-            .distinctBy { it.id.packageName to it.id.profileSerial }
-            .take(LIMIT)
             .map { it.id }
+            .distinctBy { it.packageName to it.profileSerial }
+            .take(LIMIT)
     }
+
+    fun withMostUsed(
+        essentials: List<AppEntryId>,
+        entries: List<AppEntry>,
+        mostUsed: List<String>,
+    ): List<AppEntryId> {
+        val personalFirst = entries.personalFirst()
+        val used = mostUsed.mapNotNull { packageName ->
+            personalFirst.firstOrNull { it.id.packageName == packageName && !it.isSelf }?.id
+        }
+        return (essentials + used)
+            .distinctBy { it.packageName to it.profileSerial }
+            .take(WITH_MOST_USED_LIMIT)
+    }
+
+    private fun List<AppEntry>.personalFirst(): List<AppEntry> = sortedBy { it.profileKind != ProfileKind.Personal }
 }
 
 private fun List<AppEntry>.entryOf(app: DefaultApp): AppEntry? {

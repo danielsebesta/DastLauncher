@@ -34,9 +34,6 @@ internal interface HomeDataModule {
     ): SuggestionDismissalSource
 
     @Binds
-    fun railTeachStore(source: SharedPreferencesRailTeachStore): RailTeachStore
-
-    @Binds
     fun dastButtonDevice(device: AndroidDastButtonDevice): DastButtonDevice
 
     @Binds

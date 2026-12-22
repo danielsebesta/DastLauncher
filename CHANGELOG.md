@@ -5,8 +5,19 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- A new setup guide with live demos of the alphabet rail, the gestures and the icon shapes. It makes DastLauncher the home app, asks for a clear yes or no to notifications, app usage, the calendar and Bluetooth, and ends on a home screen that is ready to use. It can be opened again in Settings > Home.
+- A quick way to move from Niagara Launcher: its encrypted backup cannot be read, so the guide suggests the default and most used apps to tick instead.
+- The phone, messages, camera and browser apps are ticked in advance when favorites are chosen.
+
 ### Changed
+- The alphabet rail opens in a round bow and follows the finger across the screen, and its letter bubble sits closer to the letters.
+- A tap on the media card opens the app that is playing.
 - Black bars around a video picture are cut off in the player, so the cover fills its place.
+
+### Fixed
+- Bluetooth devices that are already connected are found, and a blocked access says how to allow it.
+- A dismissed player card stays hidden until something plays again.
 
 ## [0.1.4] - 2026-12-22
 

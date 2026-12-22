@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.RailShift
 import dev.sebesta.dastlauncher.feature.home.rail.RailState
 import dev.sebesta.dastlauncher.feature.home.rail.RailStateMachine
+import dev.sebesta.dastlauncher.feature.home.rail.RailUnfold
 import dev.sebesta.dastlauncher.feature.home.rail.RailWaveFrame
 import dev.sebesta.dastlauncher.feature.home.rail.TickGate
 import dev.sebesta.dastlauncher.feature.home.rail.WaveShape
@@ -54,6 +55,7 @@ internal class RailController(
     private var state: RailState = RailState.Idle
     private val tickGate = TickGate()
     private val waveFrame = RailWaveFrame()
+    private val unfold = RailUnfold()
     private val follower = FingerFollower(scope)
     private var strengthJob: Job? = null
 
@@ -77,7 +79,7 @@ internal class RailController(
     private val liveSpec: AnimationSpec<Float>? get() = motionSpec.takeUnless { reducedMotion }
 
     fun frame(): RailWaveFrame = waveFrame.also {
-        it.update(layout, wave, follower.y - railShift, follower.edgeDistance, strength.value)
+        it.update(layout, unfold.geometry(layout), wave, follower.y - railShift, follower.edgeDistance, strength.value)
     }
 
     fun railDrop(): Float = railShift * strength.value.coerceIn(0f, 1f)
@@ -92,11 +94,13 @@ internal class RailController(
 
     fun bubbleY(minY: Float, maxY: Float, scale: Float = 1f): Float {
         val radius = diameter * scale.coerceAtLeast(1f) / 2f
-        val wanted = layout.geometry.onRail(follower.y - railShift) + railShift - bubble.path.lift(bubble.hop.value)
+        val wanted =
+            unfold.geometry(layout).onRail(follower.y - railShift) + railShift - bubble.path.lift(bubble.hop.value)
         return wanted.coerceIn(minY + radius, (maxY - radius).coerceAtLeast(minY + radius))
     }
 
     fun place(edgeDistance: Float, y: Float) {
+        unfold.start(y)
         follower.snapTo(edgeDistance, y)
     }
 
@@ -104,7 +108,7 @@ internal class RailController(
         tickGate.reset()
         bubble.start()
         place(layout.edgeDistance(x), y)
-        railShift = RailShift.following(y, shift = 0f, layout.geometry)
+        railShift = RailShift.following(y, shift = 0f, unfold.geometry(layout))
         apply(RailInput.Down(y - railShift, layout.inwardBeyondStrip(x)))
         hasBubble.value = true
         animateStrength(to = 1f, spec = settleSpec)
@@ -113,9 +117,9 @@ internal class RailController(
     fun onMove(x: Float, y: Float) {
         val edgeDistance = layout.edgeDistance(x)
         follower.follow(edgeDistance, y, followSpec, instant = reducedMotion)
-        railShift = RailShift.following(y, railShift, layout.geometry)
+        railShift = RailShift.following(y, railShift, unfold.geometry(layout))
         apply(RailInput.Move(y - railShift, layout.inwardBeyondStrip(x)))
-        if (wave.isActive) bubble.follow(edgeDistance, diameter, layout.safeWidth, liveSpec)
+        if (wave.isActive) bubble.follow(edgeDistance, wave.peak(layout.safeWidth, edgeDistance), liveSpec)
     }
 
     fun onEnd(input: RailInput) {
@@ -127,7 +131,7 @@ internal class RailController(
     }
 
     private fun apply(input: RailInput) {
-        val transition = RailStateMachine.reduce(state, input, config)
+        val transition = RailStateMachine.reduce(state, input, config, unfold.geometry(layout))
         state = transition.state
         transition.effects.forEach(::handle)
     }

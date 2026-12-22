@@ -13,9 +13,8 @@ class RailWaveShapeTest {
             val diameter = compactLetterBubbleDiameter(density).value
             val path = bubblePath(density)
             val shape = waveShape(density)
-            val covered = path.coveredFrom(WIDTH, diameter)
 
-            (0..covered.toInt()).forEach { edge ->
+            (0..WIDTH.toInt()).filter { edge -> edge <= shape.peak(WIDTH, edge.toFloat()) }.forEach { edge ->
                 val peak = shape.peak(WIDTH, edge.toFloat())
                 val near = path.centre(peak, edge.toFloat(), diameter, hop = 0f, WIDTH) - diameter / 2f
                 assertTrue("over the letters at $edge, text $fontScale", near >= peak + path.letterGap - ROUNDING)

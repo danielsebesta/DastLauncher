@@ -10,7 +10,7 @@ internal fun rememberColumnMask(scene: HomeScene): ColumnMask {
     return remember(column, scrim) {
         ColumnMask(
             entry = { column.lastScrubbedEntry },
-            othersAlpha = { 1f - column.mask.value * (1f - HomeTokens.SCRUB_DIMMED_ALPHA) },
+            othersAlpha = { 1f - column.maskShare * (1f - HomeTokens.SCRUB_DIMMED_ALPHA) },
             listAlpha = { scrim.listAlpha },
         )
     }

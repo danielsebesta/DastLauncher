@@ -7,6 +7,7 @@ internal data class WaveShape(
     val lead: Float,
     val margin: Float,
     val give: Float,
+    val tipRadius: Float = 0f,
 ) {
     val isActive: Boolean get() = lead > 0f
 

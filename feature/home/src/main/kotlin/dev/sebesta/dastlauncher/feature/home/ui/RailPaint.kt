@@ -70,6 +70,7 @@ internal fun waveShape(density: Density): WaveShape = with(density) {
         lead = HomeTokens.WaveLead.toPx(),
         margin = bubbleRoom(density).toPx(),
         give = HomeTokens.WaveGive.toPx(),
+        tipRadius = HomeTokens.WaveTipRadius.toPx(),
     )
 }
 
@@ -81,8 +82,7 @@ internal fun bubblePath(density: Density): BubblePath = with(density) {
         letterGap = HomeTokens.BubbleLetterGap.toPx(),
         fingerGap = HomeTokens.BubbleFingerGap.toPx(),
         edgePadding = HomeTokens.BubbleEdgePadding.toPx(),
-        coverMargin = HomeTokens.BubbleCoverMargin.toPx(),
-        returnCushion = HomeTokens.BubbleReturnCushion.toPx(),
+        tremble = HomeTokens.BubbleTremble.toPx(),
         hopLift = HomeTokens.BubbleHopLift.toPx(),
     )
 }

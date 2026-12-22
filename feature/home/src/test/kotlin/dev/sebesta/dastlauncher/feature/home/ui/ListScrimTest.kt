@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ListScrimTest {
@@ -28,5 +31,27 @@ class ListScrimTest {
         scrim.opening = false
 
         assertEquals(scrim.visible, scrim.listAlpha, 0f)
+    }
+
+    @Test
+    fun scrubbingSwapsTheSolidScrimForTheLightVeil() = runTest {
+        val scrim = ListScrim()
+        scrim.fraction.snapTo(1f)
+        assertTrue(scrim.coversWallpaper)
+
+        scrim.scrubVeil.snapTo(1f)
+
+        assertEquals(0f, scrim.solid, 0f)
+        assertEquals(1f, scrim.light, 0f)
+        assertFalse(scrim.coversWallpaper)
+    }
+
+    @Test
+    fun theStarOpensTheVeilAsWell() = runTest {
+        val scrim = ListScrim()
+        scrim.scrubVeil.snapTo(1f)
+
+        assertEquals(0f, scrim.light, 0f)
+        assertEquals(0f, scrim.solid, 0f)
     }
 }

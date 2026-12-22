@@ -147,7 +147,7 @@ class HomeRailDodgeTest {
         const val FINGER_HEIGHT_SHARE = 0.4f
         const val STILL_AHEAD_DP = 65f
         const val HOPPED_DP = 59f
-        const val HELD_DP = 97f
-        const val RETURNED_DP = 106f
+        const val HELD_DP = 63f
+        const val RETURNED_DP = 67f
     }
 }

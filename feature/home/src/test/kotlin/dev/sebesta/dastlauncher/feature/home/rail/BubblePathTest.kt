@@ -11,8 +11,7 @@ class BubblePathTest {
         letterGap = 11f,
         fingerGap = 44f,
         edgePadding = 10f,
-        coverMargin = 12f,
-        returnCushion = 40f,
+        tremble = 4f,
         hopLift = 44f,
     )
     private val side = BubbleSide()
@@ -20,7 +19,7 @@ class BubblePathTest {
     private fun centre(edge: Float, hop: Float) =
         path.centre(shape.peak(WIDTH, edge), edge, DIAMETER, hop, WIDTH)
 
-    private fun moveTo(edge: Float) = side.update(edge, path.coveredFrom(WIDTH, DIAMETER), path.returnCushion)
+    private fun moveTo(edge: Float) = side.update(edge, shape.peak(WIDTH, edge), path.tremble)
 
     @Test
     fun theBubbleIsPushedAheadBesideTheLetter() {
@@ -30,7 +29,7 @@ class BubblePathTest {
     }
 
     @Test
-    fun itStaysAheadAndUncoveredUntilTheFingerReachesItAtTheEdge() {
+    fun itStaysInItsPlaceAsLongAsTheFingerIsNotBeyondTheLetters() {
         for (edge in 24..330) {
             moveTo(edge.toFloat())
             assertFalse("hopped early at $edge", side.behindFinger)
@@ -38,13 +37,13 @@ class BubblePathTest {
         }
         assertEquals("rests at the edge", WIDTH - 10f, centre(330f, 0f) + DIAMETER / 2f, 6f)
 
-        assertTrue(moveTo(331f))
+        assertTrue(moveTo(333f))
         assertTrue(side.behindFinger)
     }
 
     @Test
     fun behindTheFingerItStaysClearOfTheFingerAndTheLetters() {
-        listOf(331f, 345f, 360f, WIDTH).forEach { edge ->
+        listOf(333f, 345f, 360f, WIDTH).forEach { edge ->
             val near = centre(edge, hop = 1f) + DIAMETER / 2f
 
             assertTrue("covered at $edge", near <= edge - 44f)
@@ -54,16 +53,16 @@ class BubblePathTest {
 
     @Test
     fun aTremblingFingerHopsOnce() {
-        val hops = listOf(328f, 332f, 327f, 334f, 308f, 332f, 292f, 332f).count(::moveTo)
+        val hops = listOf(330f, 333f, 331f, 334f, 330f, 333f, 329f, 333f).count(::moveTo)
 
         assertEquals(1, hops)
     }
 
     @Test
-    fun itComesBackAfterTheCushionAndStartsAheadAfterAReset() {
+    fun itComesBackAsSoonAsTheFingerIsOnTheOtherSideOfTheLettersAgain() {
         moveTo(340f)
-        assertFalse(moveTo(292f))
-        assertTrue(moveTo(290f))
+        assertTrue(moveTo(327f))
+        assertFalse(side.behindFinger)
 
         moveTo(340f)
         side.reset()

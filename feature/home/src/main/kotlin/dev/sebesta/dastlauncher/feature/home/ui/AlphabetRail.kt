@@ -200,7 +200,6 @@ private fun DrawScope.drawRail(
     paint: RailPaint,
     visibility: Float,
 ) {
-    val geometry = layout.geometry
     val strength = controller.strength.value
     val active = strength != 0f
     val scrubbing = strength > 0f
@@ -211,7 +210,7 @@ private fun DrawScope.drawRail(
 
     entries.forEachIndexed { index, entry ->
         val shift = if (active) frame.glyphOffset(index) else 0f
-        val centerY = geometry.centerY(index) - top + drop
+        val centerY = frame.glyphY(index) - top + drop
         val isHighlighted = !scrubbing && index == committedEntry
         val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
         val glyphColor = if (isHighlighted) paint.accent else paint.color

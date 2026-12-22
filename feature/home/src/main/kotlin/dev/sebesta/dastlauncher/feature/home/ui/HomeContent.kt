@@ -84,7 +84,7 @@ internal fun HomeContent(
         privateWasLocked = locked
     }
     val scrim = rememberListScrim(column.coversHome, reducedMotion)
-    HoldInkWhileScrubbing(scrim, column)
+    LightenWhileScrubbing(scrim, scrubbing = column.scrubbingList, reducedMotion = reducedMotion)
     var headerHeight by rememberSaveable { mutableIntStateOf(0) }
     ListBackHandler(column, scrim)
     BackHandler(enabled = state.editingFavourites) { currentOnEvent(HomeEvent.EditFavouritesDismissed) }

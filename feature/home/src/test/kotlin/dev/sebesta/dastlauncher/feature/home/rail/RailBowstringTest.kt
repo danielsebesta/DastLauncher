@@ -21,12 +21,12 @@ class RailBowstringTest {
     private val geometry = layout.geometry
 
     private fun frame(edgeDistance: Float, finger: Int = 14, strength: Float = 1f) =
-        RailWaveFrame().apply { update(layout, shape, geometry.centerY(finger), edgeDistance, strength) }
+        RailWaveFrame().apply { update(layout, geometry, shape, geometry.centerY(finger), edgeDistance, strength) }
 
     @Test
     fun theCurveMatchesTheReferenceShots() {
         REFERENCES.forEach { shot ->
-            val sigma = RailWave.sigma(REFERENCE_HEIGHT, shot.depth)
+            val sigma = RailWave.sigma(RailWave.tipRadius(REFERENCE_HEIGHT), shot.depth)
             shot.letters.forEach { (y, x) ->
                 val drawn = REFERENCE_REST - shot.depth * RailWave.weight(y - shot.fingerY, sigma)
                 assertEquals("depth ${shot.depth} at $y", x, drawn, ONE_PERCENT_OF_THE_WIDTH)
@@ -74,8 +74,8 @@ class RailBowstringTest {
 
     @Test
     fun aRailWithoutHeightStaysFinite() {
-        assertEquals(1f, RailWave.weight(0f, RailWave.sigma(0f, 100f)), 0f)
-        assertEquals(0f, RailWave.weight(5f, RailWave.sigma(0f, 100f)), 0f)
+        assertEquals(1f, RailWave.weight(0f, RailWave.sigma(RailWave.tipRadius(0f), 100f)), 0f)
+        assertEquals(0f, RailWave.weight(5f, RailWave.sigma(RailWave.tipRadius(0f), 100f)), 0f)
     }
 
     private class Shot(val depth: Float, val fingerY: Float, val letters: List<Pair<Float, Float>>)

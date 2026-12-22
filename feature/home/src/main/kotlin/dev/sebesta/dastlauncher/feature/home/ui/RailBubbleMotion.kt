@@ -29,12 +29,8 @@ internal class RailBubbleMotion(private val scope: CoroutineScope, private val h
 
     fun end() = side.reset()
 
-    fun follow(edgeDistance: Float, diameter: Float, safeWidth: Float, spec: AnimationSpec<Float>?) {
-        if (diameter <= 0f ||
-            !side.update(edgeDistance, path.coveredFrom(safeWidth, diameter), path.returnCushion)
-        ) {
-            return
-        }
+    fun follow(edgeDistance: Float, letters: Float, spec: AnimationSpec<Float>?) {
+        if (!side.update(edgeDistance, letters, path.tremble)) return
         moveTo(if (side.behindFinger) 1f else 0f, spec)
         haptics.hop()
     }

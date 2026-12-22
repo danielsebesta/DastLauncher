@@ -38,7 +38,7 @@ object Sizes {
     val UnreadMarker = 8.dp
     val LetterBubble = 80.dp
 
-    val LetterBubbleCompact = 48.dp
+    val LetterBubbleCompact = 40.dp
     val EmptyStateIcon = 48.dp
 
     val BrandLogo = 96.dp

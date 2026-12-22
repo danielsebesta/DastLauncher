@@ -17,9 +17,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OnWallpaperColors
 import kotlinx.coroutines.CancellationException
 
 private const val ON_SCRIM_FROM = 0.5f
@@ -32,11 +35,31 @@ internal class ListScrim {
 
     var opening by mutableStateOf(false)
 
+    val scrubVeil = Animatable(0f)
+
     val visible: Float get() = scrimVisibleDuringBack(fraction.value, backProgress)
 
     val listAlpha: Float get() = if (opening && backProgress == 0f) 1f else visible
 
-    val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
+    val solid: Float get() = visible * (1f - scrubVeil.value)
+
+    val light: Float get() = visible * scrubVeil.value
+
+    val coversWallpaper: Boolean by derivedStateOf { solid > ON_SCRIM_FROM }
+}
+
+@Composable
+internal fun LightenWhileScrubbing(scrim: ListScrim, scrubbing: Boolean, reducedMotion: Boolean) {
+    val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    LaunchedEffect(scrubbing, reducedMotion) {
+        val target = if (scrubbing) 1f else 0f
+        val nothingShownYet = scrubbing && scrim.visible < ON_SCRIM_FROM
+        if (reducedMotion || nothingShownYet || coroutineContext.motionDurationScale() <= 0f) {
+            scrim.scrubVeil.snapTo(target)
+        } else {
+            scrim.scrubVeil.animateTo(target, spec)
+        }
+    }
 }
 
 @Composable
@@ -58,13 +81,19 @@ internal fun rememberListScrim(open: Boolean, reducedMotion: Boolean): ListScrim
 @Composable
 internal fun ListScrimLayer(scrim: ListScrim, modifier: Modifier = Modifier) {
     val color = MaterialTheme.colorScheme.surfaceContainerLow
+    val scrubColor = DastTheme.onWallpaperColors.scrubScrim()
     Box(
         modifier.fillMaxSize().drawBehind {
-            val alpha = scrim.visible * HomeTokens.LIST_SCRIM_ALPHA
-            if (alpha > 0f) drawRect(color, alpha = alpha)
+            val solid = scrim.solid * HomeTokens.LIST_SCRIM_ALPHA
+            if (solid > 0f) drawRect(color, alpha = solid)
+            val light = scrim.light
+            if (light > 0f) drawRect(scrubColor, alpha = light)
         },
     )
 }
+
+private fun OnWallpaperColors.scrubScrim(): Color =
+    scrim.copy(alpha = scrim.alpha.coerceAtLeast(HomeTokens.SCRUB_SCRIM_MIN_ALPHA))
 
 @Composable
 internal fun ListBackHandler(column: HomeColumnState, scrim: ListScrim) {

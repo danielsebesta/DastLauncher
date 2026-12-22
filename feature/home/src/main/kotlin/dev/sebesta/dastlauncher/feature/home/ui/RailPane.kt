@@ -3,12 +3,10 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -20,14 +18,12 @@ import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideInHorizontally
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideOutHorizontally
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
-import dev.sebesta.dastlauncher.feature.home.rail.RailWaveFrame
 import kotlin.math.max
 
-private const val BUBBLE_HIDDEN_SCALE = 0.8f
+private const val BUBBLE_HIDDEN_SCALE = 0.5f
 
 @Composable
 internal fun RailPane(scene: HomeScene, showTeachHint: Boolean, onEvent: (HomeEvent) -> Unit) {
@@ -77,22 +73,16 @@ private fun CommittedRail(scene: HomeScene) {
 private fun SelectedEntryBubble(scene: HomeScene) {
     val controller = scene.gestures.controller
     val entry = scene.entries.getOrNull(controller.selectedEntry.intValue) ?: return
-    RailLetterBubble(
-        entry = entry,
-        controller = controller,
-        thumbSideIsRight = scene.state.preferences.thumbSide == ThumbSide.Right,
-    )
+    RailLetterBubble(entry = entry, controller = controller)
 }
 
 @Composable
-private fun RailLetterBubble(entry: RailEntry, controller: RailController, thumbSideIsRight: Boolean) {
+private fun RailLetterBubble(entry: RailEntry, controller: RailController) {
     val density = LocalDensity.current
-    val fallbackDiameter = with(density) { Sizes.LetterBubbleCompact.toPx() }
     val windowHeight = LocalWindowInfo.current.containerSize.height.toFloat()
     val topBar = WindowInsets.statusBars.getTop(density).toFloat()
     val bottomBar = WindowInsets.navigationBars.getBottom(density).toFloat()
-    val glyphColor = MaterialTheme.colorScheme.onPrimaryContainer
-    val origin = TransformOrigin(if (thumbSideIsRight) 1f else 0f, BUBBLE_ORIGIN_Y)
+    val glyphColor = MaterialTheme.colorScheme.onPrimary
     LetterBubble(
         letter = entry.label,
         compact = true,
@@ -103,25 +93,20 @@ private fun RailLetterBubble(entry: RailEntry, controller: RailController, thumb
                 val reveal = controller.strength.value.coerceIn(0f, 1f)
                 alpha = reveal
                 if (reveal <= 0f) return@graphicsLayer
-                val measured = controller.bubbleDiameter.floatValue
-                val diameter = if (measured > 0f) measured else fallbackDiameter
-                val placement = controller.frame().bubble(
-                    index = controller.selectedEntry.intValue,
-                    diameter = diameter,
-                    minY = topBar,
-                    maxY = windowHeight - bottomBar,
-                )
-                translationX = placement.centerX - size.width / 2f
-                translationY = placement.centerY - size.height / 2f
-                val scale = lerp(BUBBLE_HIDDEN_SCALE, 1f, reveal)
+                val hop = controller.bubble.path.arc(controller.bubble.hop.value)
+                val scale =
+                    lerp(BUBBLE_HIDDEN_SCALE, 1f, reveal) + POP_GROWTH * controller.bubble.pop.value + HOP_GROWTH * hop
+                translationX = controller.bubbleX() - size.width / 2f
+                translationY = controller.bubbleY(topBar, windowHeight - bottomBar, scale) - size.height / 2f
                 scaleX = scale
                 scaleY = scale
-                transformOrigin = origin
             }
             .testTag(HomeTestTags.RAIL_BUBBLE),
     )
 }
 
-private const val BUBBLE_ORIGIN_Y = 0.5f
+private const val POP_GROWTH = 0.07f
+
+private const val HOP_GROWTH = 0.18f
 
 private const val TEACH_SLIDE_DIVISOR = 4

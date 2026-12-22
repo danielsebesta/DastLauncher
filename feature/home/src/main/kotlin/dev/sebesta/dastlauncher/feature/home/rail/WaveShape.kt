@@ -1,49 +1,34 @@
 package dev.sebesta.dastlauncher.feature.home.rail
 
+import kotlin.math.exp
+
 internal data class WaveShape(
-    val base: Float,
     val restInset: Float,
-    val gap: Float,
+    val lead: Float,
     val margin: Float,
-    val glyphHalfWidth: Float = 0f,
-    val share: Float = 1f,
-    val baseShare: Float = 0f,
-    val fingerClearance: Float = 0f,
+    val give: Float,
+    val tipRadius: Float = 0f,
 ) {
-    val isActive: Boolean
-        get() = share > 0f && (base > 0f || baseShare > 0f)
+    val isActive: Boolean get() = lead > 0f
 
-    fun depth(layout: RailLayout, edgeDistance: Float): Float =
-        share.coerceIn(0f, 1f) * RailWave.depth(baseFor(layout), edgeDistance - restInset, ceiling(layout))
-
-    fun pullProgress(layout: RailLayout, edgeDistance: Float): Float {
-        val base = baseFor(layout)
-        val span = ceiling(layout) - base
-        if (!(span > 0f) || !span.isFinite()) return 0f
-        val rawDepth = RailWave.depth(base, edgeDistance - restInset, ceiling(layout))
-        return ((rawDepth - base) / span).coerceIn(0f, 1f)
+    fun peak(safeWidth: Float, edgeDistance: Float): Float {
+        val wanted = edgeDistance.coerceAtLeast(0f) + lead
+        val limit = limit(safeWidth)
+        val softening = give.coerceAtMost(limit - restInset).coerceAtLeast(0f)
+        val knee = limit - softening
+        return when {
+            wanted <= knee -> wanted
+            softening == 0f -> limit
+            else -> limit - softening * exp(-(wanted - knee) / softening)
+        }
     }
 
-    fun maxDepth(layout: RailLayout): Float = share.coerceIn(0f, 1f) * ceiling(layout)
+    fun depth(safeWidth: Float, edgeDistance: Float): Float =
+        (peak(safeWidth, edgeDistance) - restInset).coerceAtLeast(0f)
 
-    fun peakEdgeDistance(layout: RailLayout, edgeDistance: Float): Float =
-        restInset.finiteOrZero().coerceAtLeast(0f) + depth(layout, edgeDistance)
-
-    fun bubbleRoom(layout: RailLayout, edgeDistance: Float, bubbleDiameter: Float): Float =
-        layout.safeWidth - margin - peakEdgeDistance(layout, edgeDistance) - glyphHalfWidth - gap - bubbleDiameter
-
-    private fun ceiling(layout: RailLayout): Float =
-        RailWave.ceiling(layout.safeWidth, restInset, margin, glyphHalfWidth)
-
-    private fun baseFor(layout: RailLayout): Float {
-        val shared = layout.safeWidth.finiteOrZero().coerceAtLeast(0f) *
-            baseShare.finiteOrZero().coerceAtLeast(0f)
-        return maxOf(base.finiteOrZero().coerceAtLeast(0f), shared)
-    }
-
-    private fun Float.finiteOrZero(): Float = if (isFinite()) this else 0f
+    private fun limit(safeWidth: Float): Float = (safeWidth - margin).coerceAtLeast(restInset)
 
     companion object {
-        val None = WaveShape(base = 0f, restInset = 0f, gap = 0f, margin = 0f, share = 0f)
+        val None = WaveShape(restInset = 0f, lead = 0f, margin = 0f, give = 0f)
     }
 }

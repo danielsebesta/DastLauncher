@@ -9,5 +9,7 @@ internal data class RailGeometry(
 
     fun position(y: Float): Float = (y - top) / pitch
 
+    fun onRail(y: Float): Float = y.coerceIn(top, bottom)
+
     fun centerY(index: Int): Float = top + index * pitch + pitch / 2
 }

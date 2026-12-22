@@ -33,8 +33,9 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 - Fixed strip **40 dp** wide at the thumb edge; transparent, no background.
 - Glyphs: only sections that exist, a star at the top (favourites) and a small circle at the bottom (`#`).
 - The rail spans from the favourites' top to above the action button (section 3).
-- Scrubbing: glyphs bow away from the edge in a spring wave; the letter bubble sits **16 dp** inward of the wave's peak
-  and **48 dp** above the finger so the thumb never covers it (home-and-rail.md rule 28); haptic tick per section change.
+- Scrubbing: glyphs move sideways only, in a bell curve whose peak keeps **101 dp** ahead of the finger; the letter
+  bubble sits level with the finger, **11 dp** beyond the peak, so the thumb never covers it (home-and-rail.md rules 28
+  and 29); haptic tick per section change.
 - **Home at rest shows no A–Z list.** Rail glyphs at rest: visible by default (maintainer decision, 2026-12-13, which
   reversed the earlier hidden-at-rest draft; home-and-rail.md rule 1), with a setting "Show alphabet on home" that hides
   them at rest until the list opens.
@@ -61,7 +62,7 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 - The action button and the rail's bottom end use `navigationBarsPadding()`. Horizontal navigation-bar insets
   (landscape, three buttons on the side) are respected too.
 - System-gesture exclusion for the rail only when `WindowInsets.systemGestures` is non-zero on that edge (gesture
-  navigation), bottom-anchored, at most 200 dp (already merged in #61).
+  navigation), for the whole strip: the home activity is exempt from the 200 dp limit (home-and-rail.md rule 55).
 - Every screen is checked with both gesture and three-button navigation (phone checklist).
 
 ## 3. The action button (bottom corner on the thumb side)
@@ -95,7 +96,7 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 2. **Home dim**: optional, default about 20–30 % black or a soft vertical gradient behind text only; adjustable in
    settings (0–60 %). On light wallpapers on-wallpaper text gets a light shadow.
 3. **Solid Material You scrim** for the A–Z list, search and full popups: animate in (about 200 ms, expressive effects
-   spec) a near-opaque `surface` / `surfaceContainerLow` (92–100 % alpha) from the dynamic scheme, so every list is fully
+   spec) `surface` / `surfaceContainerLow` from the dynamic scheme (the A–Z list at 78 % once the finger is up, a light veil while it scrubs, home-and-rail.md rule 31, so the wallpaper still shows through and body text keeps 4.5:1 on a white one; search and popups 92–100 %), so every list is fully
    readable; it animates out with predictive back.
 
 ## 6. Material You and M3 Expressive, where it shows

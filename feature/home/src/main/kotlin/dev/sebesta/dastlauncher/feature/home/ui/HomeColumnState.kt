@@ -75,6 +75,12 @@ internal class HomeColumnState(
 
     val masked: Boolean get() = maskWhileScrubbing && scrubbedEntry != null
 
+    val maskShare: Float get() = if (masked) 1f else mask.value
+
+    val coversHome: Boolean by derivedStateOf { listOpen && scrubbedEntry != 0 }
+
+    val scrubbingList: Boolean by derivedStateOf { listOpen && scrubbedEntry != null }
+
     val atRest: Boolean by derivedStateOf {
         listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0
     }

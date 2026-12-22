@@ -35,6 +35,8 @@ internal object HomeTokens {
     val MinPitch = 14.dp
 
     val MaxPitch = 20.dp
+    val ScrubPitch = 27.dp
+    const val SCRUB_RAIL_TOP_FRACTION = 0.2f
     val GlyphEdgeInset = 24.dp
     val GlyphFontSize = 18.sp
 
@@ -53,28 +55,27 @@ internal object HomeTokens {
 
     const val SCRUB_LANDING_WINDOW_FRACTION = 0.285f
 
-    const val SCRUB_DIMMED_ALPHA = 0.20f
+    const val SCRUB_DIMMED_ALPHA = 0f
 
     const val ARRIVAL_SCALE_FROM = 0.94f
 
     val BubbleGlyphSize = 24.dp
 
-    const val WAVE_PEAK_SHARE = 0.27f
-
-    val GlyphHalfWidth = 9.dp
-
-    val WaveEdgeMargin = 16.dp
-
-    const val REDUCED_WAVE_SHARE = 0.5f
+    val WaveLead = 101.dp
+    val WaveGive = 24.dp
+    val WaveTipRadius = 80.dp
 
     val TeachHintRoom = 180.dp
     val TeachHandPadRadius = 5.dp
     val TeachFingerWidth = 10.dp
     val TeachFingerLength = 30.dp
 
-    val BubbleGap = 8.dp
+    val BubbleLetterGap = 11.dp
 
-    val BubbleFingerClearance = 32.dp
+    val BubbleEdgePadding = 10.dp
+    val BubbleFingerGap = 44.dp
+    val BubbleTremble = 4.dp
+    val BubbleHopLift = 44.dp
 
     val PullLimit = 104.dp
 
@@ -115,7 +116,8 @@ internal object HomeTokens {
 
     val ActionButtonSideZone = 96.dp
 
-    const val LIST_SCRIM_ALPHA = 0.96f
+    const val LIST_SCRIM_ALPHA = 0.78f
+    const val SCRUB_SCRIM_MIN_ALPHA = 0.16f
 
     const val ACTION_SWIPE_SHARE = 0.75f
     const val MAX_GLYPH_FONT_SCALE = 1.05f

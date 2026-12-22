@@ -19,8 +19,8 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
+import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -378,7 +378,13 @@ internal fun rememberHomeGestures(
     }
     val spatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     var railSpec = spatialSpec
-    ExpressiveMotion { railSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>() }
+    var railSettleSpec = spatialSpec
+    var railFollowSpec = spatialSpec
+    ExpressiveMotion {
+        railSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+        railSettleSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+        railFollowSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+    }
     val appsById = remember(state.favourites, state.sections, state.privateSpace) {
         val listed = state.sections.flatMap { section ->
             section.rows.filterIsInstance<HomeListRow.App>().map { it.entry }
@@ -401,8 +407,11 @@ internal fun rememberHomeGestures(
     gestures.controller.config = config
     gestures.controller.reducedMotion = reducedMotion
     gestures.controller.motionSpec = railSpec
+    gestures.controller.settleSpec = railSettleSpec
+    gestures.controller.followSpec = railFollowSpec
     gestures.controller.wave = rememberWaveShape()
-    gestures.controller.fallbackBubbleDiameter = with(density) { Sizes.LetterBubbleCompact.toPx() }
+    gestures.controller.bubble.path = remember(density) { bubblePath(density) }
+    gestures.controller.fallbackBubbleDiameter = with(density) { compactLetterBubbleDiameter(density).toPx() }
     gestures.thumbSide = state.preferences.thumbSide
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec

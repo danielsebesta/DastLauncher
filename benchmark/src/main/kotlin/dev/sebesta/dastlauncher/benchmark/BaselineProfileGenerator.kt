@@ -18,14 +18,14 @@ class BaselineProfileGenerator {
     ) {
         becomeHomeApp()
         showHome()
-        finishOnboardingIfShown()
+        finishSetupIfShown()
     }
 
     @Test
     fun homeUse() = baselineProfileRule.collect(packageName = TargetApp.PACKAGE) {
         becomeHomeApp()
         showHome()
-        finishOnboardingIfShown()
+        finishSetupIfShown()
         openSearch()
         closeSearch()
         openAppListSection()
@@ -36,12 +36,21 @@ class BaselineProfileGenerator {
     }
 
     @Test
+    fun settingsUse() = baselineProfileRule.collect(packageName = TargetApp.PACKAGE) {
+        becomeHomeApp()
+        showHome()
+        finishSetupIfShown()
+        showSettings()
+        openAppearanceSettings()
+    }
+
+    @Test
     fun mediaUse() {
         TestPlayer().use {
             baselineProfileRule.collect(packageName = TargetApp.PACKAGE) {
                 becomeHomeApp()
                 showHome()
-                finishOnboardingIfShown()
+                finishSetupIfShown()
                 awaitMediaCard()
                 skipTracks()
             }

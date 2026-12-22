@@ -14,7 +14,7 @@ internal object TargetApp {
     const val NOTIFICATION_LISTENER =
         "$PACKAGE/dev.sebesta.dastlauncher.data.notifications.DastNotificationListenerService"
 
-    const val ONBOARDING_START_EMPTY = "Start empty"
+    const val APPEARANCE = "Appearance"
 
     const val ITERATIONS = 10
 

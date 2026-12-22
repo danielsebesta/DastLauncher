@@ -29,10 +29,6 @@ internal fun MacrobenchmarkScope.openAppListSection() {
     awaitRail().click()
 }
 
-internal fun MacrobenchmarkScope.finishOnboardingIfShown() {
-    device.wait(Until.findObject(By.text(TargetApp.ONBOARDING_START_EMPTY)), TargetApp.WAIT_TIMEOUT_MILLIS)?.click()
-}
-
 internal fun MacrobenchmarkScope.scrollAppList() {
     awaitAppList()
     val x = device.displayWidth / EDGE_DIVISOR

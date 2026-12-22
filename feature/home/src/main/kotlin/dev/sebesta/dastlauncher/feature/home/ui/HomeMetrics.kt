@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.mandatorySystemGestures
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
@@ -77,11 +76,12 @@ internal fun rememberHomeMetrics(
     hasActionButton: Boolean = true,
 ): HomeMetrics {
     val density = LocalDensity.current
-    val leftInset = WindowInsets.safeDrawing.getLeft(density, LayoutDirection.Ltr).toFloat()
-    val rightInset = WindowInsets.safeDrawing.getRight(density, LayoutDirection.Ltr).toFloat()
-    val topInset = WindowInsets.safeDrawing.getTop(density).toFloat()
+    val safe = homeInsets()
+    val leftInset = safe.getLeft(density, LayoutDirection.Ltr).toFloat()
+    val rightInset = safe.getRight(density, LayoutDirection.Ltr).toFloat()
+    val topInset = safe.getTop(density).toFloat()
     val bottomInset = max(
-        WindowInsets.safeDrawing.getBottom(density),
+        safe.getBottom(density),
         WindowInsets.mandatorySystemGestures.getBottom(density),
     ).toFloat()
     val stripWidth = with(density) { preferences.railWidthDp.dp.toPx() }

@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.home
 
 import android.content.Context
 import android.content.Intent
+import android.os.SystemClock
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -11,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import dev.sebesta.dastlauncher.HomeActivity
 import dev.sebesta.dastlauncher.SettingsActivity
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
@@ -21,6 +24,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
+import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewAfterUpdate
 import dev.sebesta.dastlauncher.feature.widgets.HomeWidgets
 import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
 import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
@@ -84,8 +88,24 @@ fun HomeRoute(
             )
             widgets.Messages(Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
         }
+        WhatsNewAfterUpdate(isHomeCalm = rememberHomeCalm(homeViewModel)) { close ->
+            CloseOnHomeButton(enabled = true, onClose = close)
+        }
     }
 }
+
+@Composable
+private fun rememberHomeCalm(homeViewModel: HomeViewModel): () -> Boolean {
+    val activity = LocalActivity.current as? HomeActivity
+    return remember(homeViewModel, activity) {
+        {
+            val untouchedSince = activity?.lastTouchedAt ?: 0L
+            homeViewModel.isAtRest && SystemClock.uptimeMillis() - untouchedSince > UNTOUCHED_MILLIS
+        }
+    }
+}
+
+private const val UNTOUCHED_MILLIS = 1_500L
 
 @Composable
 private fun rememberPopupWidgets(widgets: HomeWidgets): PopupWidgets = remember(widgets) {

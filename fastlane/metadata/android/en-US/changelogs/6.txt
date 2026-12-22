@@ -1,0 +1,11 @@
+## New
+- **Setup guide** with live demos: try the alphabet rail and the gestures, choose what the launcher may use and start with your favorites ready.
+- **From Niagara Launcher** in a minute.
+- **What's new** after every update.
+
+## Improved
+- The alphabet rail opens in a round bow and follows your finger.
+- A tap on the media card opens the playing app.
+
+## Fixed
+- Connected Bluetooth devices are found.

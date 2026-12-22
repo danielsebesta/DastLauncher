@@ -40,7 +40,7 @@ class IconTweaksSettingsViewModelTest {
         notificationAccess = FakeNotificationAccess(),
         installSource = FakeInstallSource(),
         launcherSettings = FakeLauncherSettingsStore(),
-        appVersion = { "0.1.0" },
+        appVersion = FakeAppVersionSource("0.1.0"),
         iconPackSettings = FakeGlobalIconPackSettings(),
         strings = FakeSettingsStrings(),
         glancePreferences = FakeGlancePreferences(),

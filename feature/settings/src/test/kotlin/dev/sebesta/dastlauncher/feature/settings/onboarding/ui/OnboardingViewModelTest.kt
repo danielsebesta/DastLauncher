@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.feature.settings.FakeAppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessDecision
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessKind
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardEvent
@@ -8,6 +9,7 @@ import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardOrigin
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardProgress
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardState
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardStep
+import dev.sebesta.dastlauncher.feature.settings.whatsnew.FakeSeenChangelog
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -28,6 +30,7 @@ class OnboardingViewModelTest {
 
     private val access = FakeLauncherAccess()
     private val progress = FakeWizardProgressStore()
+    private val seenChangelog = FakeSeenChangelog()
 
     @Test
     fun aFreshInstallStartsWithTheWelcome() = runTest {
@@ -116,6 +119,7 @@ class OnboardingViewModelTest {
         assertEquals(SetupCard.entries.toSet(), preferences.dismissedSetupCards.first())
         assertTrue(viewModel.uiState.value is OnboardingUiState.Wizard)
         assertEquals(WizardProgress(), progress.saved)
+        assertEquals("a clean install has no news", 6, seenChangelog.version)
     }
 
     @Test
@@ -147,7 +151,8 @@ class OnboardingViewModelTest {
         preferences: OnboardingPreferences = FakeOnboardingPreferences(),
         home: FakeHomeRoleRepository = FakeHomeRoleRepository(isHomeAppOnDevice = false),
     ): OnboardingViewModel {
-        val viewModel = OnboardingViewModel(home, preferences, progress, access)
+        val viewModel =
+            OnboardingViewModel(home, preferences, progress, access, seenChangelog, FakeAppVersionSource(code = 6))
         backgroundScope.launch { viewModel.uiState.collect {} }
         advanceUntilIdle()
         return viewModel

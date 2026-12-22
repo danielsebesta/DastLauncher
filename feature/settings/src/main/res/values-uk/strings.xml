@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">Про додаток</string>
   <string name="settings_about_default_launcher">Змінити стандартний додаток головного екрана</string>
   <string name="settings_about_default_launcher_summary">Відкриває системну сторінку, де ви вибираєте головний додаток</string>
-  <string name="settings_about_changelog">Список змін</string>
   <string name="settings_about_licence">Ліцензія</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Вихідний код</string>
@@ -486,4 +485,10 @@
   <string name="settings_guide_summary">Перегляньте огляд і дозволи ще раз або перейдіть із Niagara Launcher</string>
   <string name="settings_search_synonyms_guide">onboarding майстер огляд вступ імпорт Niagara дозволи</string>
   <string name="backup_error_niagara">Це резервна копія Niagara Launcher. Niagara її шифрує, тож жоден інший додаток не може її прочитати. У посібнику з налаштування виберіть «З Niagara Launcher», щоб швидко відтворити список.</string>
+  <string name="whats_new_title">Що нового</string>
+  <string name="whats_new_in">Що нового в %1$s</string>
+  <string name="whats_new_done">Зрозуміло</string>
+  <string name="whats_new_close">Закрити</string>
+  <string name="whats_new_empty">Для цієї версії немає приміток до випуску.</string>
+  <string name="whats_new_earlier">Попередні зміни</string>
 </resources>

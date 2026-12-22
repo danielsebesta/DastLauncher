@@ -36,6 +36,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.materialkolor)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel)

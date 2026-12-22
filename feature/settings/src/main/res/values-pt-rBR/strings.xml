@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">Informações do app</string>
   <string name="settings_about_default_launcher">App da tela inicial padrão</string>
   <string name="settings_about_default_launcher_summary">Escolha seu app da tela inicial padrão</string>
-  <string name="settings_about_changelog">Novidades</string>
   <string name="settings_about_licence">Licença</string>
   <string name="settings_about_licence_summary">Licença Apache 2.0</string>
   <string name="settings_about_source">Código-fonte</string>
@@ -478,4 +477,10 @@
   <string name="settings_guide_summary">Veja o tour e as permissões de novo, ou migre do Niagara Launcher</string>
   <string name="settings_search_synonyms_guide">onboarding assistente tour introdução importar Niagara permissões</string>
   <string name="backup_error_niagara">Este é um backup do Niagara Launcher. O Niagara o criptografa, então nenhum outro app consegue lê-lo. No guia de configuração, escolha “Do Niagara Launcher” para recriar sua lista rapidamente.</string>
+  <string name="whats_new_title">Novidades</string>
+  <string name="whats_new_in">Novidades em %1$s</string>
+  <string name="whats_new_done">Entendi</string>
+  <string name="whats_new_close">Fechar</string>
+  <string name="whats_new_empty">Não há notas de versão disponíveis.</string>
+  <string name="whats_new_earlier">Mudanças anteriores</string>
 </resources>

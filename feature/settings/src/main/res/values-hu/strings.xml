@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">Alkalmazásinformációk</string>
   <string name="settings_about_default_launcher">Alapértelmezett kezdőképernyő-alkalmazás</string>
   <string name="settings_about_default_launcher_summary">Válassza ki az alapértelmezett kezdőképernyő-alkalmazást</string>
-  <string name="settings_about_changelog">Változásnapló</string>
   <string name="settings_about_licence">Licenc</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Forráskód</string>
@@ -470,4 +469,10 @@
   <string name="settings_guide_summary">Nézze meg újra a bemutatót és az engedélyeket, vagy váltson Niagara Launcherről</string>
   <string name="settings_search_synonyms_guide">beállítás útmutató bemutató körbevezetés import niagara engedélyek onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_niagara">Ez egy Niagara Launcher-mentés. A Niagara titkosítja, így más alkalmazás nem tudja elolvasni. A beállítási útmutatóban válassza a „Niagara Launcherről” lehetőséget a lista gyors újraépítéséhez.</string>
+  <string name="whats_new_title">Újdonságok</string>
+  <string name="whats_new_in">Újdonságok: %1$s</string>
+  <string name="whats_new_done">Értem</string>
+  <string name="whats_new_close">Bezárás</string>
+  <string name="whats_new_empty">Ehhez a verzióhoz nincsenek kiadási megjegyzések.</string>
+  <string name="whats_new_earlier">Korábbi változások</string>
 </resources>

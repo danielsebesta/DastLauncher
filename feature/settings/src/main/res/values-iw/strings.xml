@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">פרטי האפליקציה</string>
   <string name="settings_about_default_launcher">אפליקציית הבית כברירת מחדל</string>
   <string name="settings_about_default_launcher_summary">בחירת אפליקציית הבית כברירת מחדל</string>
-  <string name="settings_about_changelog">יומן שינויים</string>
   <string name="settings_about_licence">רישיון</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">קוד מקור</string>
@@ -478,4 +477,10 @@
   <string name="settings_guide_summary">לצפות שוב בסיור ובהרשאות, או לעבור מ-Niagara Launcher</string>
   <string name="settings_search_synonyms_guide">הגדרה מדריך סיור היכרות ייבוא niagara הרשאות onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_niagara">זהו גיבוי של Niagara Launcher. Niagara מצפין אותו, כך שאף אפליקציה אחרת לא יכולה לקרוא אותו. במדריך ההגדרה בחרו ״מ-Niagara Launcher״ כדי לבנות את הרשימה מחדש במהירות.</string>
+  <string name="whats_new_title">מה חדש</string>
+  <string name="whats_new_in">מה חדש ב-%1$s</string>
+  <string name="whats_new_done">הבנתי</string>
+  <string name="whats_new_close">סגירה</string>
+  <string name="whats_new_empty">אין הערות גרסה לגרסה הזו.</string>
+  <string name="whats_new_earlier">שינויים קודמים</string>
 </resources>

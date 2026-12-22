@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">App-Info</string>
   <string name="settings_about_default_launcher">Standard-Startbildschirm ändern</string>
   <string name="settings_about_default_launcher_summary">Öffnet die Systemseite zur Auswahl der Startbildschirm-App</string>
-  <string name="settings_about_changelog">Änderungsprotokoll</string>
   <string name="settings_about_licence">Lizenz</string>
   <string name="settings_about_licence_summary">Apache-Lizenz 2.0</string>
   <string name="settings_about_source">Quellcode</string>
@@ -470,4 +469,10 @@
   <string name="settings_guide_summary">Tour und Berechtigungen noch einmal ansehen oder von Niagara Launcher wechseln</string>
   <string name="settings_search_synonyms_guide">einrichtung anleitung tour rundgang einführung import niagara berechtigungen onboarding wizard setup guide introduction permissions</string>
   <string name="backup_error_niagara">Das ist eine Sicherung von Niagara Launcher. Niagara verschlüsselt sie, sodass keine andere App sie lesen kann. Wähle in der Einrichtungsanleitung „Von Niagara Launcher“, um deine Liste schnell neu aufzubauen.</string>
+  <string name="whats_new_title">Neuerungen</string>
+  <string name="whats_new_in">Neuerungen in %1$s</string>
+  <string name="whats_new_done">Verstanden</string>
+  <string name="whats_new_close">Schließen</string>
+  <string name="whats_new_empty">Für diese Version gibt es keine Versionshinweise.</string>
+  <string name="whats_new_earlier">Frühere Änderungen</string>
 </resources>

@@ -2,15 +2,13 @@ package dev.sebesta.dastlauncher
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.activity.compose.setContent
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameGate
@@ -19,8 +17,6 @@ import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHost
 import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHostOwner
 import dev.sebesta.dastlauncher.core.ui.input.launcherInputBridge
 import dev.sebesta.dastlauncher.data.apps.LaunchOrigin
-import dev.sebesta.dastlauncher.data.settings.HomeRotation
-import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryDigestIntents
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryOpenRequests
@@ -28,6 +24,7 @@ import dev.sebesta.dastlauncher.feature.search.SearchKey
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.home.FirstRunGate
 import dev.sebesta.dastlauncher.home.HomeRoute
+import dev.sebesta.dastlauncher.home.applyHomeWindowPolicy
 import dev.sebesta.dastlauncher.home.drawFirstFrameOnlyWhenFinished
 import dev.sebesta.dastlauncher.theme.AppTheme
 import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
@@ -55,6 +52,9 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
 
     internal var searchKeyListener: ((String) -> Unit)? = null
 
+    internal var lastTouchedAt = 0L
+        private set
+
     override val keyHost = LauncherKeyHost()
 
     override val firstFrameGate = FirstFrameGate()
@@ -79,6 +79,11 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
         return true
     }
 
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        lastTouchedAt = SystemClock.uptimeMillis()
+    }
+
     override fun onDestroy() {
         launchOrigin.detach(window.decorView)
         super.onDestroy()
@@ -101,21 +106,6 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
         drawFirstFrameOnlyWhenFinished(firstFrameGate)
         lifecycleScope.launch {
             settings.home.collect { home -> applyHomeWindowPolicy(home) }
-        }
-    }
-
-    private fun applyHomeWindowPolicy(home: HomeSettings) {
-        requestedOrientation = when (home.rotation) {
-            HomeRotation.FollowSystem -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-            HomeRotation.PortraitOnly -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        }
-        val controller = WindowInsetsControllerCompat(window, window.decorView)
-        if (home.hideStatusBar) {
-            controller.systemBarsBehavior =
-                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            controller.hide(WindowInsetsCompat.Type.statusBars())
-        } else {
-            controller.show(WindowInsetsCompat.Type.statusBars())
         }
     }
 

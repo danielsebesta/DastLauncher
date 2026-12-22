@@ -1838,13 +1838,14 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
+    val isAtRest: Boolean
+        get() = !local.value.coversHome && !searchCovered && columnAtRest && !appListOpen
+
     private fun onHomePressed() {
         returnPolicy.onHomePressed()
         columnKeptForReturn = false
-        val state = local.value
-        val overlayOpen = state.coversHome || searchCovered || !columnAtRest || appListOpen
         val situation = when {
-            overlayOpen -> HomePressSituation.OverlayOpen
+            !isAtRest -> HomePressSituation.OverlayOpen
             !inForeground -> HomePressSituation.ReturningFromElsewhere
             else -> HomePressSituation.HomeAtRestAlreadyInFront
         }

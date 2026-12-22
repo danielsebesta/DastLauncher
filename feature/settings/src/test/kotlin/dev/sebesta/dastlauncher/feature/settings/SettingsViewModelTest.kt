@@ -58,7 +58,7 @@ class SettingsViewModelTest {
         notificationAccess = notificationAccess,
         installSource = FakeInstallSource(),
         launcherSettings = launcherSettings,
-        appVersion = { VERSION },
+        appVersion = FakeAppVersionSource(VERSION),
         iconPackSettings = iconPackSettings,
         strings = FakeSettingsStrings(),
         glancePreferences = glancePreferences,
@@ -231,7 +231,7 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.OpenHomeSettingsRequested)
             viewModel.onEvent(SettingsEvent.OpenAppInfoRequested)
-            viewModel.onEvent(SettingsEvent.OpenLinkRequested(SettingsLink.Changelog))
+            viewModel.onEvent(SettingsEvent.OpenLinkRequested(SettingsLink.Licence))
             advanceUntilIdle()
 
             expectNoEvents()

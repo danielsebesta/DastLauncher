@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessDecision
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessState
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.LauncherAccess
@@ -13,6 +14,7 @@ import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardProgres
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardProgressStore
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardState
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.progress
+import dev.sebesta.dastlauncher.feature.settings.whatsnew.SeenChangelog
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -32,6 +34,8 @@ class OnboardingViewModel @Inject internal constructor(
     private val preferences: OnboardingPreferences,
     private val progressStore: WizardProgressStore,
     private val access: LauncherAccess,
+    private val seenChangelog: SeenChangelog,
+    private val version: AppVersionSource,
 ) : ViewModel() {
     private val wizard = MutableStateFlow<WizardState?>(null)
     private val leaving = MutableStateFlow(false)
@@ -98,6 +102,7 @@ class OnboardingViewModel @Inject internal constructor(
             leaving.value = true
             SetupCard.entries.forEach(preferences::dismissSetupCard)
             preferences.markFinished()
+            viewModelScope.launch { seenChangelog.markSeen(version.versionCode()) }
             progressStore.clear()
         }
         wizard.value = state.copy(revisit = false)

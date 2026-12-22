@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">App info</string>
   <string name="settings_about_default_launcher">Default home app</string>
   <string name="settings_about_default_launcher_summary">Choose your default home app</string>
-  <string name="settings_about_changelog">Changelog</string>
   <string name="settings_about_licence">License</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Source code</string>
@@ -470,5 +469,11 @@
   <string name="settings_search_synonyms_guide">onboarding wizard tour introduction import Niagara permissions</string>
   <string name="backup_error_niagara">This is a Niagara Launcher backup. Niagara encrypts it, so no other app can read it. In the setup guide choose \"From Niagara Launcher\" to rebuild your list quickly.</string>
   <string name="onboarding_welcome_set_as_home">Set as home app</string>
+  <string name="whats_new_title">What\'s new</string>
+  <string name="whats_new_in">What\'s new in %1$s</string>
+  <string name="whats_new_done">Got it</string>
+  <string name="whats_new_close">Close</string>
+  <string name="whats_new_empty">There are no release notes for this version.</string>
+  <string name="whats_new_earlier">Earlier changes</string>
 </resources>
 

@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">Informace o aplikaci</string>
   <string name="settings_about_default_launcher">Změnit výchozí launcher</string>
   <string name="settings_about_default_launcher_summary">Otevře stránku systému, kde vyberete domovskou aplikaci</string>
-  <string name="settings_about_changelog">Seznam změn</string>
   <string name="settings_about_licence">Licence</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Zdrojový kód</string>
@@ -486,5 +485,11 @@
   <string name="settings_guide_summary">Znovu projděte ukázky a oprávnění nebo přejděte z Niagara Launcheru</string>
   <string name="settings_search_synonyms_guide">onboarding průvodce úvod prohlídka ukázka import Niagara oprávnění</string>
   <string name="backup_error_niagara">Toto je záloha Niagara Launcheru. Niagara ji šifruje, takže ji žádná jiná aplikace nepřečte. V průvodci nastavením zvolte „Z Niagara Launcheru“ a seznam rychle obnovíte.</string>
+  <string name="whats_new_title">Co je nového</string>
+  <string name="whats_new_in">Co je nového ve verzi %1$s</string>
+  <string name="whats_new_done">Rozumím</string>
+  <string name="whats_new_close">Zavřít</string>
+  <string name="whats_new_empty">K této verzi nejsou žádné poznámky k vydání.</string>
+  <string name="whats_new_earlier">Předchozí změny</string>
 </resources>
 

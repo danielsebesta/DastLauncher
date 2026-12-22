@@ -109,7 +109,6 @@
     <string name="settings_about_app_info">Uygulama bilgileri</string>
     <string name="settings_about_default_launcher">Varsayılan ana ekran uygulaması</string>
     <string name="settings_about_default_launcher_summary">Varsayılan ana ekran uygulamanızı seçin</string>
-    <string name="settings_about_changelog">Değişiklik günlüğü</string>
     <string name="settings_about_licence">Lisans</string>
     <string name="settings_about_licence_summary">Apache Lisansı 2.0</string>
     <string name="settings_about_source">Kaynak kodu</string>
@@ -470,4 +469,10 @@
   <string name="settings_guide_summary">Turu ve izinleri yeniden görün veya Niagara Launcher’dan geçin</string>
   <string name="settings_search_synonyms_guide">onboarding sihirbaz tur tanıtım içe aktarma Niagara izinler</string>
   <string name="backup_error_niagara">Bu bir Niagara Launcher yedeği. Niagara bunu şifreler, bu yüzden başka hiçbir uygulama okuyamaz. Listenizi hızlıca yeniden oluşturmak için kurulum kılavuzunda “Niagara Launcher’dan” seçeneğini seçin.</string>
+  <string name="whats_new_title">Yenilikler</string>
+  <string name="whats_new_in">%1$s sürümündeki yenilikler</string>
+  <string name="whats_new_done">Anladım</string>
+  <string name="whats_new_close">Kapat</string>
+  <string name="whats_new_empty">Bu sürüm için sürüm notu yok.</string>
+  <string name="whats_new_earlier">Önceki değişiklikler</string>
 </resources>

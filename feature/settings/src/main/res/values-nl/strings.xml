@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">App-info</string>
   <string name="settings_about_default_launcher">Standaardstartapp wijzigen</string>
   <string name="settings_about_default_launcher_summary">Opent de systeempagina waar je de startapp kiest</string>
-  <string name="settings_about_changelog">Wijzigingslogboek</string>
   <string name="settings_about_licence">Licentie</string>
   <string name="settings_about_licence_summary">Apache-licentie 2.0</string>
   <string name="settings_about_source">Broncode</string>
@@ -470,4 +469,10 @@
   <string name="settings_guide_summary">Bekijk de rondleiding en toestemmingen opnieuw, of stap over van Niagara Launcher</string>
   <string name="settings_search_synonyms_guide">onboarding wizard rondleiding introductie importeren Niagara toestemmingen</string>
   <string name="backup_error_niagara">Dit is een back-up van Niagara Launcher. Niagara versleutelt hem, dus geen enkele andere app kan hem lezen. Kies in de installatiegids ‘Vanaf Niagara Launcher’ om je lijst snel weer op te bouwen.</string>
+  <string name="whats_new_title">Wat is er nieuw</string>
+  <string name="whats_new_in">Wat is er nieuw in %1$s</string>
+  <string name="whats_new_done">Begrepen</string>
+  <string name="whats_new_close">Sluiten</string>
+  <string name="whats_new_empty">Er zijn geen releaseopmerkingen voor deze versie.</string>
+  <string name="whats_new_earlier">Eerdere wijzigingen</string>
 </resources>

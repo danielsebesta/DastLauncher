@@ -5,10 +5,10 @@ internal data class CardHiding(
     val track: MediaTrackIdentity?,
     val pausedSinceHidden: Boolean,
 ) {
-    fun sessionEnded(): CardHiding = copy(pausedSinceHidden = true)
-
     companion object {
         private val Shown = CardHiding(hidden = false, track = null, pausedSinceHidden = false)
+
+        val UntilPlayedAgain = CardHiding(hidden = true, track = null, pausedSinceHidden = true)
 
         fun of(state: SessionState): CardHiding =
             CardHiding(state.locallyHidden, state.hiddenTrack, state.pausedSinceHidden)

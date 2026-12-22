@@ -35,43 +35,45 @@ fun OnboardingRoute(
         viewModel.onEvent(OnboardingEvent.ReadyPassed)
     }
 
-    when (val state = uiState) {
-        OnboardingUiState.Loading -> Unit
+    OnboardingStepTransition(uiState) { state ->
+        when (state) {
+            OnboardingUiState.Loading -> Unit
 
-        OnboardingUiState.Settings -> settings()
+            OnboardingUiState.Settings -> settings()
 
-        OnboardingUiState.Ready -> ReadyScreen(
-            onEvent = { event ->
-                viewModel.onEvent(event)
-                if (event == OnboardingEvent.ReadyPassed) onOpenHome()
-            },
-            modifier = modifier,
-        )
+            OnboardingUiState.Ready -> ReadyScreen(
+                onEvent = { event ->
+                    viewModel.onEvent(event)
+                    if (event == OnboardingEvent.ReadyPassed) onOpenHome()
+                },
+                modifier = modifier,
+            )
 
-        OnboardingUiState.Picker -> FavouritePickerRoute(
-            modifier = modifier,
-            onDone = {
-                viewModel.onEvent(OnboardingEvent.ReadyPassed)
-                onOpenHome()
-            },
-            onCancel = { viewModel.onEvent(OnboardingEvent.PickerDismissed) },
-        )
+            OnboardingUiState.Picker -> FavouritePickerRoute(
+                modifier = modifier,
+                onDone = {
+                    viewModel.onEvent(OnboardingEvent.ReadyPassed)
+                    onOpenHome()
+                },
+                onCancel = { viewModel.onEvent(OnboardingEvent.PickerDismissed) },
+            )
 
-        is OnboardingUiState.Welcome -> OnboardingRestoreRoute(
-            state = state,
-            onEvent = { event ->
-                when (event) {
-                    OnboardingEvent.HomeRoleRequested ->
-                        if (state.opensHomeSettings) context.openHomeAppSettings() else requestHomeRole()
+            is OnboardingUiState.Welcome -> OnboardingRestoreRoute(
+                state = state,
+                onEvent = { event ->
+                    when (event) {
+                        OnboardingEvent.HomeRoleRequested ->
+                            if (state.opensHomeSettings) context.openHomeAppSettings() else requestHomeRole()
 
-                    OnboardingEvent.LookAroundRequested -> onOpenHome()
+                        OnboardingEvent.LookAroundRequested -> onOpenHome()
 
-                    else -> viewModel.onEvent(event)
-                }
-            },
-            onOpenHome = onOpenHome,
-            modifier = modifier,
-        )
+                        else -> viewModel.onEvent(event)
+                    }
+                },
+                onOpenHome = onOpenHome,
+                modifier = modifier,
+            )
+        }
     }
 }
 

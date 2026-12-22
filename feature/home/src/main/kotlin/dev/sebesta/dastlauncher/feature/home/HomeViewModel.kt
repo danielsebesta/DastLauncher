@@ -949,7 +949,7 @@ class HomeViewModel @Inject internal constructor(
         }
 
         is HomeEvent.MediaCardAction -> {
-            mediaPlayback.onCardEvent(event.action)
+            mediaPlayback.onCardEvent(event.action, event.bounds)
             true
         }
 

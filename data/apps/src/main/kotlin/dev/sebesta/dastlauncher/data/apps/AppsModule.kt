@@ -40,6 +40,9 @@ internal interface AppsModule {
     fun activityStarter(starter: LauncherAppsActivityStarter): ActivityStarter
 
     @Binds
+    fun pendingIntentOpener(opener: VisiblePendingIntentOpener): PendingIntentOpener
+
+    @Binds
     fun launchOrigin(origin: ClipRevealLaunchOrigin): LaunchOrigin
 
     @Binds

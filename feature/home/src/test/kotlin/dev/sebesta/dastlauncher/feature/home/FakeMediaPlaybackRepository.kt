@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.media.MediaCardContent
 import dev.sebesta.dastlauncher.data.media.MediaPlaybackRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,7 +44,7 @@ internal class FakeMediaPlaybackRepository : MediaPlaybackRepository {
         commands += "showCard"
     }
 
-    override fun openSession() {
+    override fun openSession(sourceBounds: SourceBounds?) {
         commands += "openSession"
     }
 }

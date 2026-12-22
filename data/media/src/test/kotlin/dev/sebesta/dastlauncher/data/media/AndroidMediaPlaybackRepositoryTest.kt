@@ -1,16 +1,25 @@
 package dev.sebesta.dastlauncher.data.media
 
+import android.app.PendingIntent
 import android.content.ComponentName
+import android.content.Intent
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.PlaybackState
 import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.PackageChange
+import dev.sebesta.dastlauncher.data.apps.PendingIntentOpener
 import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -41,6 +50,13 @@ class AndroidMediaPlaybackRepositoryTest {
     private val provider = FakeListenerProvider(listener)
     private val gateway = FakeGateway()
     private val index = FakeAppIndexRepository()
+    private val apps = FakeAppLauncher()
+    private val openedScreens = mutableListOf<Pair<PendingIntent, SourceBounds?>>()
+    private var playerScreenOpens = true
+    private val pendingIntents = PendingIntentOpener { intent, bounds ->
+        openedScreens += intent to bounds
+        playerScreenOpens
+    }
     private var now = Instant.parse("2026-01-01T12:00:00Z")
 
     private fun repository(scope: CoroutineScope) = AndroidMediaPlaybackRepository(
@@ -48,6 +64,7 @@ class AndroidMediaPlaybackRepositoryTest {
         listenerProvider = provider,
         appIndex = index,
         gateway = gateway,
+        playerOpener = PlayerOpener(context, index, apps, pendingIntents),
         scope = scope,
         clock = { now },
     )
@@ -313,6 +330,55 @@ class AndroidMediaPlaybackRepositoryTest {
     }
 
     @Test
+    fun openingTheCardShowsThePlayersOwnScreen() = runTest {
+        val screen = playerScreen()
+        val repository = showing(playing("music.app", "Song").apply { playerScreen = screen })
+
+        repository.openSession(CARD)
+
+        assertEquals(listOf(screen to CARD), openedScreens)
+        assertTrue(apps.launched.isEmpty())
+    }
+
+    @Test
+    fun aPlayerWithoutItsOwnScreenOpensAsAnApp() = runTest {
+        listMusicApp()
+        val repository = showing(playing("music.app", "Song"))
+
+        repository.openSession(CARD)
+
+        assertEquals(listOf(MUSIC_APP to CARD), apps.launched)
+    }
+
+    @Test
+    fun aCancelledPlayerScreenFallsBackToTheApp() = runTest {
+        listMusicApp()
+        playerScreenOpens = false
+        val repository = showing(playing("music.app", "Song").apply { playerScreen = playerScreen() })
+
+        repository.openSession(CARD)
+
+        assertEquals(1, openedScreens.size)
+        assertEquals(listOf(MUSIC_APP to CARD), apps.launched)
+    }
+
+    private fun TestScope.showing(controller: FakeSessionController): AndroidMediaPlaybackRepository {
+        gateway.controllers = listOf(controller)
+        return repository(backgroundScope).also { it.refresh() }
+    }
+
+    private fun playerScreen(): PendingIntent =
+        PendingIntent.getActivity(context, 0, Intent("player"), PendingIntent.FLAG_IMMUTABLE)
+
+    private fun listMusicApp() {
+        val entry = AppEntry(id = MUSIC_APP, label = "Music", profileKind = ProfileKind.Personal, section = "M")
+        index.indexFlow.value = AppIndex.Loading.copy(
+            status = AppIndexStatus.Ready,
+            sections = listOf(AppSection("M", listOf(entry))),
+        )
+    }
+
+    @Test
     fun losingAccessHidesTheCard() = runTest {
         val controller = playing("music.app", "Song")
         gateway.controllers = listOf(controller)
@@ -430,7 +496,9 @@ class AndroidMediaPlaybackRepositoryTest {
 
         override fun transportControls(): SessionTransport = transport
 
-        override fun sessionActivity() = null
+        var playerScreen: PendingIntent? = null
+
+        override fun sessionActivity() = playerScreen
 
         override fun addCallback(callback: MediaController.Callback) {
             callbacks += callback
@@ -465,8 +533,21 @@ class AndroidMediaPlaybackRepositoryTest {
         }
     }
 
+    private class FakeAppLauncher : AppLauncher {
+        val launched = mutableListOf<Pair<AppEntryId, SourceBounds?>>()
+
+        override fun launch(id: AppEntryId, sourceBounds: SourceBounds?): Boolean {
+            launched += id to sourceBounds
+            return true
+        }
+
+        override fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?) = false
+
+        override fun uninstall(id: AppEntryId) = false
+    }
+
     private class FakeAppIndexRepository : AppIndexRepository {
-        private val indexFlow = MutableStateFlow(AppIndex.Loading)
+        val indexFlow = MutableStateFlow(AppIndex.Loading)
         override val index: StateFlow<AppIndex> = indexFlow
         override val packageChanges: Flow<PackageChange> = emptyFlow()
 
@@ -480,6 +561,8 @@ class AndroidMediaPlaybackRepositoryTest {
     }
 
     private companion object {
+        val CARD = SourceBounds(10, 20, 300, 92)
+        val MUSIC_APP = AppEntryId("music.app", "music.app.Main", 0L)
         const val ALL_ACTIONS =
             PlaybackState.ACTION_PLAY_PAUSE or
                 PlaybackState.ACTION_PLAY or

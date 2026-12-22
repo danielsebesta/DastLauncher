@@ -9,7 +9,6 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -32,7 +31,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 internal fun CoverThumbnail(
     cover: ShownCover,
     direction: TrackChangeDirection,
-    onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val spec = if (DastTheme.reducedMotion) snap() else MaterialTheme.motionScheme.slowSpatialSpec<Float>()
@@ -44,8 +42,7 @@ internal fun CoverThumbnail(
         modifier = modifier
             .size(Sizes.MediaCoverSize)
             .clip(MaterialTheme.shapes.medium)
-            .clearAndSetSemantics { }
-            .clickable(onClick = onOpen),
+            .clearAndSetSemantics { },
     ) { shown ->
         val entered = transition.animateFloat(transitionSpec = { spec }, label = "coverEntered") { state ->
             if (state == EnterExitState.PreEnter) 0f else 1f

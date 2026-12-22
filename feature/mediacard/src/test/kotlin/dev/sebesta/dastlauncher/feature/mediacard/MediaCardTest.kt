@@ -106,6 +106,25 @@ class MediaCardTest {
     }
 
     @Test
+    fun theFreeEdgeOfTheCardOpensThePlayerToo() {
+        show()
+
+        track().performTouchInput { click(Offset(-Spacing.ExtraSmall.toPx(), centerY)) }
+
+        assertEquals(listOf(MediaCardEvent.OpenSession), events)
+    }
+
+    @Test
+    fun theButtonsDoNotOpenThePlayer() {
+        show()
+
+        compose.onNodeWithContentDescription(string(R.string.media_card_pause)).performClick()
+        compose.onNodeWithContentDescription(string(R.string.media_card_next)).performClick()
+
+        assertEquals(listOf(MediaCardEvent.PlayPause, MediaCardEvent.Next), events)
+    }
+
+    @Test
     fun theTrackOffersOpeningGoingBackAndHidingWithoutAGesture() {
         show()
         val actions = track().fetchSemanticsNode().config[SemanticsActions.CustomActions]

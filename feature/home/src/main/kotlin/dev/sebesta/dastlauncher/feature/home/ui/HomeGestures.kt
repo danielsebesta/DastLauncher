@@ -25,6 +25,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
@@ -130,6 +131,9 @@ internal class HomeGestures(
     var headerBounds: () -> Rect = { Rect.Zero }
 
     var mediaCard: LayoutCoordinates? = null
+
+    fun mediaCardBounds(): SourceBounds? =
+        mediaCard?.takeIf { it.isAttached }?.boundsInWindow()?.toSourceBounds()
 
     var topLine = 0f
 

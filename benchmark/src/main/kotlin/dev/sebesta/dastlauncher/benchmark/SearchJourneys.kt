@@ -23,4 +23,5 @@ internal fun MacrobenchmarkScope.closeSearch() {
         if (device.hasObject(SEARCH_FIELD)) device.pressBack()
         device.wait(Until.gone(SEARCH_FIELD), CLOSE_MILLIS)
     }
+    check(!device.hasObject(SEARCH_FIELD)) { "Search did not close" }
 }

@@ -51,8 +51,8 @@ internal fun AboutSettingsPage(
             }
             setting(SearchableSetting.Changelog) {
                 SettingsNavigationRow(
-                    title = stringResource(R.string.settings_about_changelog),
-                    onClick = { onEvent(SettingsEvent.OpenLinkRequested(SettingsLink.Changelog)) },
+                    title = stringResource(R.string.whats_new_title),
+                    onClick = { onEvent(SettingsEvent.WhatsNewRequested) },
                 )
             }
             setting(SearchableSetting.Licence) {

@@ -13,6 +13,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.feature.glance.GlanceEvent
 import dev.sebesta.dastlauncher.feature.glance.GlanceViewModel
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.GlanceBluetoothSettings
+import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewSheet
+import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewViewModel
 
 @Composable
 fun SettingsRoute(
@@ -24,9 +26,11 @@ fun SettingsRoute(
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
     glanceViewModel: GlanceViewModel = hiltViewModel(),
+    whatsNewViewModel: WhatsNewViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val glanceState by glanceViewModel.uiState.collectAsStateWithLifecycle()
+    val whatsNew by whatsNewViewModel.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onEvent(SettingsEvent.Resumed) }
 
     val fontPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -49,6 +53,8 @@ fun SettingsRoute(
                 SettingsEvent.GuideRequested -> currentOnOpenGuide()
 
                 is SettingsEvent.OpenLinkRequested -> currentOnOpenLink(event.link)
+
+                SettingsEvent.WhatsNewRequested -> whatsNewViewModel.showAll()
 
                 SettingsEvent.OpenAccessibilitySettingsRequested -> currentOnOpenAccessibilitySettings()
 
@@ -73,6 +79,7 @@ fun SettingsRoute(
         modifier = modifier,
     )
     GlanceBluetoothSettings(glanceState, glanceViewModel::onEvent)
+    whatsNew?.let { WhatsNewSheet(it, onClose = whatsNewViewModel::close) }
 }
 
 private val FONT_MIME_TYPES = arrayOf(

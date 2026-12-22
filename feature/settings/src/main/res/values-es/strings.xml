@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">Información de la app</string>
   <string name="settings_about_default_launcher">Cambiar la app de pantalla principal</string>
   <string name="settings_about_default_launcher_summary">Abre los ajustes del sistema donde se elige la app de pantalla principal</string>
-  <string name="settings_about_changelog">Novedades</string>
   <string name="settings_about_licence">Licencia</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Código fuente</string>
@@ -478,4 +477,10 @@
   <string name="settings_guide_summary">Vuelve a ver el tutorial y los permisos, o cambia desde Niagara Launcher</string>
   <string name="settings_search_synonyms_guide">configuración guía tutorial presentación importar niagara permisos asistente onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_niagara">Esta es una copia de Niagara Launcher. Niagara la cifra, así que ninguna otra app puede leerla. En la guía de configuración elige «Desde Niagara Launcher» para rehacer tu lista rápidamente.</string>
+  <string name="whats_new_title">Novedades</string>
+  <string name="whats_new_in">Novedades de %1$s</string>
+  <string name="whats_new_done">Entendido</string>
+  <string name="whats_new_close">Cerrar</string>
+  <string name="whats_new_empty">Esta versión no tiene notas de versión.</string>
+  <string name="whats_new_earlier">Cambios anteriores</string>
 </resources>

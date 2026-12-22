@@ -43,7 +43,7 @@ import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
-import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
+import dev.sebesta.dastlauncher.feature.settings.FakeAppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLaunchHistory
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeMusicAppStore
@@ -285,7 +285,7 @@ internal class BridgeFixture(
     )
 
     fun exportSource(): StoreExportRequestSource =
-        StoreExportRequestSource(reader(), AppVersionSource { "0.9.0" })
+        StoreExportRequestSource(reader(), FakeAppVersionSource("0.9.0"))
 
     fun importSource(): StoreImportRequestSource = StoreImportRequestSource(
         reader = reader(),
@@ -305,7 +305,7 @@ internal class BridgeFixture(
         appIndex = appIndex,
         reader = reader(using),
         undoCopy = undo,
-        appVersion = AppVersionSource { "0.9.0" },
+        appVersion = FakeAppVersionSource("0.9.0"),
         glancePreferences = glancePreferences,
         musicAppPackages = musicApps,
         usageBreakerPause = usageBreakerPause,

@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">Informacje o aplikacji</string>
   <string name="settings_about_default_launcher">Zmień domyślną aplikację ekranu głównego</string>
   <string name="settings_about_default_launcher_summary">Otwiera stronę systemową, na której wybierasz aplikację ekranu głównego</string>
-  <string name="settings_about_changelog">Lista zmian</string>
   <string name="settings_about_licence">Licencja</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Kod źródłowy</string>
@@ -531,4 +530,10 @@
   <string name="settings_guide_summary">Zobacz ponownie samouczek i uprawnienia lub przenieś się z Niagara Launcher</string>
   <string name="settings_search_synonyms_guide">onboarding kreator samouczek wprowadzenie import Niagara uprawnienia</string>
   <string name="backup_error_niagara">To kopia zapasowa Niagara Launcher. Niagara ją szyfruje, więc żadna inna aplikacja nie może jej odczytać. W przewodniku po konfiguracji wybierz „Z Niagara Launcher”, aby szybko odbudować listę.</string>
+  <string name="whats_new_title">Co nowego</string>
+  <string name="whats_new_in">Co nowego w %1$s</string>
+  <string name="whats_new_done">Rozumiem</string>
+  <string name="whats_new_close">Zamknij</string>
+  <string name="whats_new_empty">Brak informacji o zmianach w tej wersji.</string>
+  <string name="whats_new_earlier">Wcześniejsze zmiany</string>
 </resources>

@@ -2,15 +2,22 @@ package dev.sebesta.dastlauncher.home
 
 import android.content.Context
 import android.content.Intent
+import android.os.SystemClock
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import dev.sebesta.dastlauncher.HomeActivity
 import dev.sebesta.dastlauncher.SettingsActivity
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
@@ -21,6 +28,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
+import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewAfterUpdate
 import dev.sebesta.dastlauncher.feature.widgets.HomeWidgets
 import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
 import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
@@ -42,6 +50,7 @@ fun HomeRoute(
         )
         val popupWidgets = rememberPopupWidgets(widgets)
         val fillingWidget = widgets.fillingWidget()
+        var newsShown by remember { mutableStateOf(false) }
         CloseOnHomeButton(enabled = fillingWidget != null) { widgets.exitFillScreen() }
         Box(modifier.fillMaxSize()) {
             HomeWithSearch(
@@ -50,18 +59,9 @@ fun HomeRoute(
                         onOpenSearch = { onOpenSearch("") },
                         onOpenSettings = openSettings,
                         modifier = homeModifier,
-                        covered = covered || fillingWidget != null,
+                        covered = covered || fillingWidget != null || newsShown,
                         searchReveal = reveal,
-                        header = {
-                            val clockSlot = LocalGlanceHomeMenuHost.current.clockWidgetSlot
-                            GlanceRoute(
-                                clockReplacement = if (widgets.hasClockReplacement() && clockSlot != null) {
-                                    { widgets.ClockReplacement(clockSlot) }
-                                } else {
-                                    null
-                                },
-                            )
-                        },
+                        header = { HomeHeader(widgets) },
                         onAddWidget = widgets.openPicker,
                         widget = { slot -> widgets.Slot(slot) },
                         popupWidgets = popupWidgets,
@@ -84,8 +84,41 @@ fun HomeRoute(
             )
             widgets.Messages(Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
         }
+        WhatsNewAfterUpdate(isHomeCalm = rememberHomeCalm(homeViewModel, widgets)) { close ->
+            CloseOnHomeButton(enabled = true, onClose = close)
+            DisposableEffect(Unit) {
+                newsShown = true
+                onDispose { newsShown = false }
+            }
+        }
     }
 }
+
+@Composable
+private fun HomeHeader(widgets: HomeWidgets) {
+    val clockSlot = LocalGlanceHomeMenuHost.current.clockWidgetSlot
+    GlanceRoute(
+        clockReplacement = if (widgets.hasClockReplacement() && clockSlot != null) {
+            { widgets.ClockReplacement(clockSlot) }
+        } else {
+            null
+        },
+    )
+}
+
+@Composable
+private fun rememberHomeCalm(homeViewModel: HomeViewModel, widgets: HomeWidgets): () -> Boolean {
+    val activity = LocalActivity.current as? HomeActivity
+    return remember(homeViewModel, widgets, activity) {
+        {
+            val untouchedSince = activity?.lastTouchedAt ?: 0L
+            val untouched = SystemClock.uptimeMillis() - untouchedSince > UNTOUCHED_MILLIS
+            untouched && homeViewModel.isAtRest && !widgets.isResizing()
+        }
+    }
+}
+
+private const val UNTOUCHED_MILLIS = 1_500L
 
 @Composable
 private fun rememberPopupWidgets(widgets: HomeWidgets): PopupWidgets = remember(widgets) {

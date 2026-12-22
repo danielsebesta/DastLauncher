@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">معلومات التطبيق</string>
   <string name="settings_about_default_launcher">تطبيق الشاشة الرئيسية الافتراضي</string>
   <string name="settings_about_default_launcher_summary">اختيار تطبيق شاشتك الرئيسية الافتراضي</string>
-  <string name="settings_about_changelog">سجل التغييرات</string>
   <string name="settings_about_licence">الترخيص</string>
   <string name="settings_about_licence_summary">رخصة Apache 2.0</string>
   <string name="settings_about_source">الرمز المصدري</string>
@@ -502,4 +501,10 @@
   <string name="settings_guide_summary">أعد عرض الجولة والأذونات، أو انتقل من Niagara Launcher</string>
   <string name="settings_search_synonyms_guide">الإعداد دليل جولة تقديم استيراد niagara أذونات إذن onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_niagara">هذه نسخة احتياطية من Niagara Launcher. يشفّرها Niagara، لذا لا يمكن لأي تطبيق آخر قراءتها. في دليل الإعداد اختر «من Niagara Launcher» لإعادة بناء قائمتك بسرعة.</string>
+  <string name="whats_new_title">ما الجديد</string>
+  <string name="whats_new_in">ما الجديد في %1$s</string>
+  <string name="whats_new_done">حسنًا</string>
+  <string name="whats_new_close">إغلاق</string>
+  <string name="whats_new_empty">لا توجد ملاحظات إصدار لهذا الإصدار.</string>
+  <string name="whats_new_earlier">تغييرات سابقة</string>
 </resources>

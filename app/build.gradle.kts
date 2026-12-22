@@ -6,6 +6,36 @@ plugins {
     id("dastlauncher.hilt")
 }
 
+abstract class PackChangelogs : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val changelogs: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @get:Inject
+    abstract val files: FileSystemOperations
+
+    @TaskAction
+    fun pack() {
+        files.sync {
+            into(output)
+            changelogs.forEach { file ->
+                from(file) { into("changelogs/${file.parentFile.parentFile.name}") }
+            }
+        }
+    }
+}
+
+val packChangelogs = tasks.register<PackChangelogs>("packChangelogs") {
+    changelogs.from(rootProject.fileTree("fastlane/metadata/android") { include("*/changelogs/*.txt") })
+}
+
+androidComponents {
+    onVariants { it.sources.assets?.addGeneratedSourceDirectory(packChangelogs, PackChangelogs::output) }
+}
+
 val releaseKeystorePath = providers.environmentVariable("RELEASE_KEYSTORE_PATH").map { it.trim() }.orNull
 val releaseKeystorePassword = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").map { it.trim() }.orNull
 val releaseKeyAlias = providers.environmentVariable("RELEASE_KEY_ALIAS").map { it.trim() }.orNull

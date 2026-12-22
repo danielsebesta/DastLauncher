@@ -39,7 +39,7 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("0.1.0").assertIsDisplayed()
         composeRule.onNodeWithText("App info").performClick()
         composeRule.onNodeWithText("Default home app").performClick()
-        composeRule.onNodeWithText("Changelog").performClick()
+        composeRule.onNodeWithText("What's new").performClick()
         composeRule.onNodeWithText("License").performScrollTo()
         composeRule.onNodeWithText("License").performClick()
         composeRule.onNodeWithText("Source code").performScrollTo()
@@ -49,7 +49,7 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
             listOf(
                 SettingsEvent.OpenAppInfoRequested,
                 SettingsEvent.OpenHomeSettingsRequested,
-                SettingsEvent.OpenLinkRequested(SettingsLink.Changelog),
+                SettingsEvent.WhatsNewRequested,
                 SettingsEvent.OpenLinkRequested(SettingsLink.Licence),
                 SettingsEvent.OpenLinkRequested(SettingsLink.SourceCode),
             ),

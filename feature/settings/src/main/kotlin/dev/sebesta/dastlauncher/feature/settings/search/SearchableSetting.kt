@@ -411,7 +411,7 @@ enum class SearchableSetting(
     ),
     Changelog(
         SettingsPage.About,
-        R.string.settings_about_changelog,
+        R.string.whats_new_title,
         synonyms = R.string.settings_search_synonyms_changelog,
     ),
     Licence(

@@ -1,0 +1,11 @@
+## Novinky
+- **Průvodce nastavením** s živými ukázkami: vyzkoušejte abecední lištu a gesta, rozhodněte o přístupech a začněte s hotovými oblíbenými.
+- **Z Niagara Launcheru** za minutu.
+- **Co je nového** po každé aktualizaci.
+
+## Vylepšení
+- Abecední lišta se otevírá do oblouku a sleduje prst.
+- Klepnutí na přehrávač otevře hrající aplikaci.
+
+## Opravy
+- Připojená zařízení Bluetooth se najdou.

@@ -60,7 +60,7 @@ internal class SettingsNavigationTest {
             notificationAccess = FakeNotificationAccess(),
             installSource = FakeInstallSource(),
             launcherSettings = FakeLauncherSettingsStore(),
-            appVersion = AppVersionSource { "0.1.0" },
+            appVersion = FakeAppVersionSource("0.1.0"),
             iconPackSettings = FakeGlobalIconPackSettings(),
             strings = ResourceSettingsStrings(ApplicationProvider.getApplicationContext()),
             glancePreferences = FakeGlancePreferences(),

@@ -38,6 +38,17 @@ S12. Finishing marks the guide as done, dismisses the setup tips and opens home,
 S13. Settings > Home > "Setup guide" opens it again as a tour. There it can be closed at any time, the home app step can be passed, and the favourites step appears only for "From Niagara Launcher".
 S14. **Moving between steps:** a step slides a quarter of the width and fades, forwards towards the end edge and back the other way. With reduced motion, or with the system's animations off, steps change at once and each demo is a still picture.
 
+### What's new after an update
+
+W1. The text is the Fastlane changelog of the version, `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`. The build packs these files into the APK, the stores show them and the release workflow puts the English one on GitHub, so there is one source and no request at run time.
+W2. The app reads a small part of Markdown: headings, list entries and bold text. Anything else is shown as it is written. It is drawn by Compose, never by a web view, and links are not active.
+W3. The language is the app's language, then the user's next languages, then English. A version without a file, or with an empty one, shows nothing and counts as seen.
+W4. The sheet opens on the first calm moment on home after an update: home is resumed, focused and at rest, no widget is being resized, and nothing has been touched for a second and a half. The check starts only then, so a cold start does no extra work.
+W5. The title names the installed version. When versions were skipped, their notes follow under "Earlier changes", newest first.
+W6. The cross, "Got it", Back, a tap outside, a swipe down and the Home button close it. The Home button only closes it and runs no Home action. Closing stores the version code, and the same version never opens it again.
+W7. A clean install stores its version code when the setup guide ends, so the guide is not followed by news. A user who installed before this feature sees the notes of the installed version once.
+W8. About > "What's new" opens the same sheet with every version the APK carries.
+
 ### Without the home role
 
 9. Without the role, these work: app list and rail, launching, favourites and folders, hiding and renaming, search (except app shortcuts), Previews and media controls, widgets, settings and backup.
@@ -83,7 +94,7 @@ S14. **Moving between steps:** a step slides a quarter of the width and fades, f
 ### Settings structure
 
 24. The settings root shows, from top: the search bar; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then eight sections.
-25. Sections and what they hold: **Appearance** (theme, accent, wallpaper dim, font, icons, language); **Home** (home screen app, thumb side, favourites, favourite names, glance header, search button, rail and its tick, hidden apps, widgets); **Search** (sources, Enter, web search, usage learning); **Notifications and media**; **Gestures** (actions, lock service); **Profiles and privacy** (work, Private Space, privacy statement); **Backup and reset**; **About** (version, app info, change default launcher, changelog, licence, source, troubleshooting).
+25. Sections and what they hold: **Appearance** (theme, accent, wallpaper dim, font, icons, language); **Home** (home screen app, thumb side, favourites, favourite names, glance header, search button, rail and its tick, hidden apps, widgets); **Search** (sources, Enter, web search, usage learning); **Notifications and media**; **Gestures** (actions, lock service); **Profiles and privacy** (work, Private Space, privacy statement); **Backup and reset**; **About** (version, app info, change default launcher, what's new, licence, source, troubleshooting).
 26. Every change takes effect immediately and is saved; there is no Save button. A value that fails to save reverts and a snackbar says so.
 27. Controls: a switch row for on/off (the whole row toggles); a slider with its value shown for ranges; a connected button group for two to four short exclusive choices; a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices; a reorderable list with drag handles and move actions for ordered choices; the app picker for app targets. Destructive actions are error-coloured text buttons with a confirmation dialog.
 28. Appearance and Home open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge.
@@ -251,6 +262,7 @@ S14. **Moving between steps:** a step slides a quarter of the width and fades, f
 
 ## 7. Data
 
+- **What's new (DataStore `whats_new`):** the last version code whose notes were closed.
 - **Settings (DataStore):** every value in section 4, the onboarding-finished flag, the thumb side, the export usage-history choice and the second copy of the install ID. Read failures are salvaged value by value.
 - **Room (owned by other specs):** favourites, folders, renames, hidden levels, icon choices, widget placements, usage counts.
 - **No-backup storage:** the install ID file (rules 66–68) and the pre-import copy (rule 59), deleted on the next import or reset.

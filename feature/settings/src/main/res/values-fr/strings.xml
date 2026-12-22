@@ -109,7 +109,6 @@
   <string name="settings_about_app_info">Infos sur l\'appli</string>
   <string name="settings_about_default_launcher">Appli d\'accueil par défaut</string>
   <string name="settings_about_default_launcher_summary">Ouvre la page du système où vous choisissez l\'appli d\'accueil</string>
-  <string name="settings_about_changelog">Nouveautés</string>
   <string name="settings_about_licence">Licence</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Code source</string>
@@ -478,4 +477,10 @@
   <string name="settings_guide_summary">Revoir la visite et les autorisations, ou venir de Niagara Launcher</string>
   <string name="settings_search_synonyms_guide">configuration guide visite présentation import niagara autorisations onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_niagara">Ceci est une sauvegarde Niagara Launcher. Niagara la chiffre, aucune autre appli ne peut donc la lire. Dans le guide de configuration, choisissez « Depuis Niagara Launcher » pour reconstruire votre liste rapidement.</string>
+  <string name="whats_new_title">Nouveautés</string>
+  <string name="whats_new_in">Nouveautés de %1$s</string>
+  <string name="whats_new_done">J\'ai compris</string>
+  <string name="whats_new_close">Fermer</string>
+  <string name="whats_new_empty">Aucune note de version pour cette version.</string>
+  <string name="whats_new_earlier">Changements précédents</string>
 </resources>

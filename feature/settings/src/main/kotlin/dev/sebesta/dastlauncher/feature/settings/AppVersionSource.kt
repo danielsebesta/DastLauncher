@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings
 
-fun interface AppVersionSource {
+interface AppVersionSource {
     fun versionName(): String
+
+    fun versionCode(): Int
 }

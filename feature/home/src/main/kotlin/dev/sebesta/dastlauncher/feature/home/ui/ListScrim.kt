@@ -56,8 +56,11 @@ internal fun HoldInkWhileScrubbing(scrim: ListScrim, column: HomeColumnState) {
     val scrubbing = column.scrubbingList
     val onFavourites = !column.coversHome
     LaunchedEffect(same, scrubbing, onFavourites) {
-        if (same && scrubbing && onFavourites) delay(INK_HOLD_MILLIS)
-        scrim.inkHeld = same && scrubbing && !onFavourites
+        scrim.inkHeld = same && scrubbing
+        if (scrim.inkHeld && onFavourites) {
+            delay(INK_HOLD_MILLIS)
+            scrim.inkHeld = false
+        }
     }
 }
 

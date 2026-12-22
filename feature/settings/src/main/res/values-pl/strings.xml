@@ -354,6 +354,8 @@
 
   <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, szuflada aplikacji, lista aplikacji, alfabet, pasek alfabetu, litery, suwak</string>
 
+  <string name="settings_search_synonyms_steps">chodzenie, krokomierz, licznik kroków, ruch, fitness, zdrowie, Google Fit, Health Connect</string>
+
   <string name="settings_search_synonyms_tick">haptics, vibration, drawer, wibracje, wibracje dotykowe, odzew haptyczny, szuflada</string>
 
   <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, ulubione, sugerowane aplikacje, sugestie, najczęściej używane</string>

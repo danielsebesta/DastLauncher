@@ -80,6 +80,18 @@
         android:resource="@xml/lock_accessibility_service" />
     </service>
 
+    <activity
+      android:name=".StepsPrivacyActivity"
+      android:exported="true"
+      android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+      android:theme="@style/Theme.DastLauncher.Settings">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+      </intent-filter>
+    </activity>
+
     <activity-alias
       android:name=".LauncherEntryPoint"
       android:exported="true"

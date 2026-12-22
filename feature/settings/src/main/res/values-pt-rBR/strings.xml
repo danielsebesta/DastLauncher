@@ -319,6 +319,7 @@
   <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, orientação, paisagem, retrato, girar</string>
   <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only, favoritos, nomes, rótulos, somente ícones</string>
   <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, índice alfabético, barra lateral, gaveta de apps, lista de apps, alfabeto, letras, deslizar entre letras</string>
+  <string name="settings_search_synonyms_steps">caminhada, pedômetro, contador de passos, atividade, saúde, Google Fit, Health Connect</string>
   <string name="settings_search_synonyms_tick">haptics, vibration, drawer, resposta tátil, retorno tátil, háptico, vibração, índice alfabético</string>
   <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, favoritos, previsões, mais usados, sugestões</string>
   <string name="settings_search_synonyms_sort">drawer, app list, order, frequency, lista de apps, gaveta de apps, ordem, ordenar, frequência, uso</string>

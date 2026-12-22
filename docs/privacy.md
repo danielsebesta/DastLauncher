@@ -72,6 +72,12 @@ Features degrade gracefully if you decline:
 - **Bluetooth (`BLUETOOTH_CONNECT`)** — shows the battery of connected
   headphones or a watch under the clock. The launcher never scans for
   devices.
+- **Steps (`android.permission.health.READ_STEPS`)** — shows today's
+  number of steps from Health Connect next to the date, on Android 14
+  and newer. Off until you turn it on. The number is read only while
+  the home screen or Settings is open, stays in memory, and is never
+  saved, backed up or sent. No other health data is read, and nothing
+  is written to Health Connect.
 - **Contacts (`READ_CONTACTS`)** — lets search match contact names
   in memory. Nothing is written to disk from your contacts. Without
   it, search simply does not return people.

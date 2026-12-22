@@ -22,12 +22,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
@@ -57,7 +59,7 @@ fun GlanceHeader(
         horizontalAlignment = Alignment.Start,
     ) {
         val onLongPress = { onEvent(GlanceEvent.HeaderLongPressed) }
-        val inlineBattery = glanceClockAndDate(
+        GlanceClockAndDate(
             state,
             onEvent,
             onLongPress,
@@ -65,7 +67,7 @@ fun GlanceHeader(
             dotMatrixSecondOverride,
         )
         Slot(
-            slot = if (inlineBattery) null else state.slot,
+            slot = state.slot.takeIf { state.batteryBesideDate == null },
             doNotDisturbOn = state.doNotDisturbOn,
             onClick = { onEvent(GlanceEvent.SlotTapped) },
             onLongClick = onLongPress,
@@ -196,6 +198,28 @@ internal fun SlotItem(
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    GlanceItem(
+        icon = painterResource(slotIcon(slot)),
+        text = slotText(slot),
+        onClickLabel = slotActionLabel(slot),
+        onClick = onClick,
+        onLongClick = onLongClick,
+        modifier = modifier,
+        doNotDisturbOn = doNotDisturbOn,
+    )
+}
+
+@Composable
+internal fun GlanceItem(
+    icon: Painter,
+    text: String,
+    onClickLabel: String,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    doNotDisturbOn: Boolean = false,
+    verticalPadding: Dp = Spacing.Small,
+) {
     val menuLabel = stringResource(R.string.glance_action_open_menu)
     Row(
         modifier = modifier
@@ -203,18 +227,18 @@ internal fun SlotItem(
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
-                onClickLabel = slotActionLabel(slot),
+                onClickLabel = onClickLabel,
                 role = Role.Button,
                 onClick = onClick,
                 onLongClick = onLongClick,
             )
             .semantics { customActions = menuActions(menuLabel, onLongClick) }
-            .padding(horizontal = Spacing.Small, vertical = Spacing.Small),
+            .padding(horizontal = Spacing.Small, vertical = verticalPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (doNotDisturbOn) DoNotDisturbMoon()
         Icon(
-            painter = painterResource(slotIcon(slot)),
+            painter = icon,
             contentDescription = null,
             tint = DastTheme.onWallpaperColors.onWallpaperVariant,
             modifier = Modifier
@@ -222,7 +246,7 @@ internal fun SlotItem(
                 .size(Sizes.RowIcon),
         )
         Text(
-            text = slotText(slot),
+            text = text,
             modifier = Modifier.padding(start = Spacing.Small),
             style = MaterialTheme.typography.bodyLarge,
             color = DastTheme.onWallpaperColors.onWallpaperVariant,

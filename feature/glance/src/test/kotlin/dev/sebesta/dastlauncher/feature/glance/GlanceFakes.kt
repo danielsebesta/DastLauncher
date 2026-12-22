@@ -162,12 +162,22 @@ internal class FakeGlanceLauncher : GlanceLauncher {
         opened += DO_NOT_DISTURB
     }
 
+    override fun openSteps() {
+        opened += STEPS
+    }
+
+    override fun openStepsAccess() {
+        opened += STEPS_ACCESS
+    }
+
     companion object {
         const val TAP = "tap"
         const val SLOT = "slot"
         const val BLUETOOTH = "bluetooth"
         const val APP_INFO = "app info"
         const val DO_NOT_DISTURB = "do not disturb"
+        const val STEPS = "steps"
+        const val STEPS_ACCESS = "steps access"
     }
 }
 

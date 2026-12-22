@@ -10,4 +10,8 @@ internal interface GlanceLauncher {
     fun openOwnAppInfo()
 
     fun openDoNotDisturb()
+
+    fun openSteps()
+
+    fun openStepsAccess()
 }

@@ -13,6 +13,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.feature.glance.GlanceEvent
 import dev.sebesta.dastlauncher.feature.glance.GlanceViewModel
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.GlanceBluetoothSettings
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsPermissionEffect
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewSheet
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewViewModel
 
@@ -43,7 +44,7 @@ fun SettingsRoute(
     val currentOnOpenAccessibilitySettings by rememberUpdatedState(onOpenAccessibilitySettings)
     val currentOnOpenGuide by rememberUpdatedState(onOpenGuide)
     SettingsScreen(
-        state = uiState,
+        state = uiState.withSteps(glanceState.steps),
         onEvent = { event ->
             when (event) {
                 SettingsEvent.OpenHomeSettingsRequested -> currentOnOpenHomeSettings()
@@ -66,6 +67,8 @@ fun SettingsRoute(
 
                 SettingsEvent.BluetoothDeviceRequested -> glanceViewModel.onEvent(GlanceEvent.BluetoothSheetOpened)
 
+                is SettingsEvent.StepsChanged -> glanceViewModel.onEvent(GlanceEvent.StepsEnabledChanged(event.on))
+
                 is SettingsEvent.GlanceClockStyleSelected ->
                     glanceViewModel.onEvent(GlanceEvent.ClockStyleChanged(event.style))
 
@@ -79,6 +82,7 @@ fun SettingsRoute(
         modifier = modifier,
     )
     GlanceBluetoothSettings(glanceState, glanceViewModel::onEvent)
+    StepsPermissionEffect(glanceState.stepsPermissionToAsk, glanceViewModel::onEvent)
     whatsNew?.let { WhatsNewSheet(it, onClose = whatsNewViewModel::close) }
 }
 

@@ -238,4 +238,16 @@
   <string name="glance_bluetooth_icon_car">Auto</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Zojuist</string>
+  <string name="glance_menu_steps">Stappen</string>
+  <string name="glance_menu_steps_summary">Je stappen van vandaag uit Health Connect</string>
+  <string name="glance_action_open_steps">Health Connect openen</string>
+  <string name="glance_steps_privacy_title">Je stappen blijven op deze telefoon</string>
+  <string name="glance_steps_privacy_reads">DastLauncher leest je aantal stappen van vandaag en toont het naast de datum. Verder leest de app niets uit Health Connect en schrijft er niets naartoe.</string>
+  <string name="glance_steps_privacy_memory">Het aantal blijft alleen in het geheugen zolang het startscherm open is. Het wordt niet opgeslagen, niet in back-ups gezet en nergens heen gestuurd. DastLauncher heeft geen internettoegang.</string>
+  <string name="glance_steps_privacy_off">Je kunt stappen uitzetten in het startschermmenu of de toegang intrekken in Health Connect.</string>
+  <string name="glance_steps_privacy_close">Begrepen</string>
+  <plurals name="glance_steps">
+    <item quantity="one">%1$s stap</item>
+    <item quantity="other">%1$s stappen</item>
+  </plurals>
 </resources>

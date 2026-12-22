@@ -26,6 +26,7 @@ import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsState
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -107,6 +108,16 @@ internal class GlanceHomeMenuScreenshotTest(
                 mediaControlsHidden = false,
             ),
             widgetPlaced = true,
+        ),
+        Steps(
+            GlanceHomeMenuState(
+                nextEvent = false,
+                batteryPercentage = false,
+                mediaControlsAvailable = false,
+                mediaControlsHidden = false,
+                steps = StepsState(available = true, on = true, count = 6_240),
+            ),
+            widgetPlaced = false,
         ),
     }
 

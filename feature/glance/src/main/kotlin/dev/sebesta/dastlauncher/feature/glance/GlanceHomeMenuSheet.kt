@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
 import androidx.compose.material.icons.outlined.BatteryStd
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.CalendarMonth
@@ -231,6 +232,17 @@ private fun SegmentedCardGroupScope.mediaAndBatteryRows(
                 onClick = onChooseBluetoothDevice,
                 icon = menuIcon(Icons.Outlined.Bluetooth),
                 showChevron = false,
+            )
+        }
+    }
+    if (state.steps.available) {
+        item {
+            SettingsSwitchRow(
+                title = stringResource(R.string.glance_menu_steps),
+                summary = stringResource(R.string.glance_menu_steps_summary),
+                checked = state.steps.on,
+                onCheckedChange = { onEvent(GlanceEvent.StepsEnabledChanged(it)) },
+                icon = menuIcon(Icons.AutoMirrored.Outlined.DirectionsWalk),
             )
         }
     }

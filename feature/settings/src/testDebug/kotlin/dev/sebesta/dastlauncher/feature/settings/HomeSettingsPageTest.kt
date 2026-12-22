@@ -11,7 +11,9 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -34,6 +36,25 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
             ),
             events,
         )
+    }
+
+    @Test
+    fun theStepsSwitchIsOfferedOnlyWithHealthConnect() {
+        show(SettingsPreviewData.home.withSteps(StepsState(available = true, on = false)))
+        composeRule.onNodeWithText("Steps").performScrollTo()
+        composeRule.onNodeWithText("Steps").performClick()
+
+        assertEquals(listOf<SettingsEvent>(SettingsEvent.StepsChanged(on = true)), events)
+    }
+
+    @Test
+    fun aPhoneWithoutHealthConnectHasNoStepsRowAndNoSearchResult() {
+        val found = SettingsPreviewData.home.copy(searchResults = listOf(SearchableSetting.Steps))
+        show(found.withSteps(StepsState()))
+
+        composeRule.onAllNodesWithText("Steps").assertCountEquals(0)
+        assertEquals(emptyList<SearchableSetting>(), found.withSteps(StepsState()).searchResults)
+        assertEquals(found.searchResults, found.withSteps(StepsState(available = true)).searchResults)
     }
 
     @Test

@@ -1,12 +1,13 @@
 ## Novinky
-- **Průvodce nastavením** s živými ukázkami: vyzkoušejte abecední lištu a gesta, rozhodněte o přístupech a začněte s hotovými oblíbenými.
+- **Průvodce nastavením** s živými ukázkami abecední lišty a gest, na konci máte oblíbené připravené.
 - **Z Niagara Launcheru** za minutu, s návrhem nejpoužívanějších aplikací.
+- **Kroky** z Health Connect vedle data (Android 14+).
 - **Co je nového** po každé aktualizaci.
 
 ## Vylepšení
-- Všechny ikony ladí s barvami vaší tapety.
+- Všechny ikony ladí s tapetou.
 - Abecední lišta se otevírá do oblouku a sleduje prst.
-- Klepnutí na přehrávač otevře hrající aplikaci.
+- Widgety nezasahují do abecední lišty.
 
 ## Opravy
 - Připojená zařízení Bluetooth se najdou.

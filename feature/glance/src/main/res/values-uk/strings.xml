@@ -248,4 +248,18 @@
   <string name="glance_bluetooth_icon_car">Автомобіль</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Щойно</string>
+  <string name="glance_menu_steps">Кроки</string>
+  <string name="glance_menu_steps_summary">Сьогоднішні кроки з Health Connect</string>
+  <string name="glance_action_open_steps">Відкрити Health Connect</string>
+  <string name="glance_steps_privacy_title">Ваші кроки залишаються на цьому телефоні</string>
+  <string name="glance_steps_privacy_reads">DastLauncher зчитує кількість кроків за сьогодні й показує її поруч із датою. Більше нічого з Health Connect він не читає і нічого туди не записує.</string>
+  <string name="glance_steps_privacy_memory">Число зберігається лише в пам\'яті, поки відкрито головний екран. Воно не записується, не потрапляє в резервну копію й нікуди не надсилається. DastLauncher не має доступу до інтернету.</string>
+  <string name="glance_steps_privacy_off">Кроки можна вимкнути в меню головного екрана, а доступ відкликати в Health Connect.</string>
+  <string name="glance_steps_privacy_close">Зрозуміло</string>
+  <plurals name="glance_steps">
+    <item quantity="one">%1$s крок</item>
+    <item quantity="few">%1$s кроки</item>
+    <item quantity="many">%1$s кроків</item>
+    <item quantity="other">%1$s кроку</item>
+  </plurals>
 </resources>

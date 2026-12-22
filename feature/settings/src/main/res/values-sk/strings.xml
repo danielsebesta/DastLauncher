@@ -333,6 +333,7 @@
   <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, na výšku, orientácia, otočenie, na šírku, otočiť</string>
   <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only, dok, popisky, názvy, štítky, obľúbené, len ikony</string>
   <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, šuplík, abeceda, posuvník, abecedná lišta, zásuvka, zoznam aplikácií, posúvač</string>
+  <string name="settings_search_synonyms_steps">chôdza, krokomer, počítadlo krokov, pohyb, fitness, zdravie, Google Fit, Health Connect</string>
   <string name="settings_search_synonyms_tick">haptics, vibration, drawer, haptika, lišta, hmatová odozva, odozva, vibrácie, cvaknutie</string>
   <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, dok, návrhy, obľúbené, odporúčané, predikcie, najpoužívanejšie</string>
   <string name="settings_search_synonyms_sort">drawer, app list, order, frequency, zoznam aplikácií, poradie, zoradenie, frekvencia, používanie</string>

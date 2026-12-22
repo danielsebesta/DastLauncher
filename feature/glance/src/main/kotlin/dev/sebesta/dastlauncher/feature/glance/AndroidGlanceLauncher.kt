@@ -35,6 +35,10 @@ internal class AndroidGlanceLauncher @Inject constructor(
 
     override fun openDoNotDisturb() = start(intents.doNotDisturb())
 
+    override fun openSteps() = start(intents.healthConnect())
+
+    override fun openStepsAccess() = start(intents.healthConnectAccess(context.packageName))
+
     private fun openAlarm() {
         val show = alarmManager?.nextAlarmClock?.showIntent
         if (show != null && show.show()) return
@@ -64,19 +68,19 @@ internal class AndroidGlanceLauncher @Inject constructor(
     } catch (_: SecurityException) {
         false
     }
+}
 
-    @Suppress("DEPRECATION")
-    private fun visibleSenderOptions(): Bundle? = when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA -> ActivityOptions.makeBasic()
-            .setPendingIntentBackgroundActivityStartMode(
-                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE,
-            )
-            .toBundle()
+@Suppress("DEPRECATION")
+private fun visibleSenderOptions(): Bundle? = when {
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA -> ActivityOptions.makeBasic()
+        .setPendingIntentBackgroundActivityStartMode(
+            ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE,
+        )
+        .toBundle()
 
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> ActivityOptions.makeBasic()
-            .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
-            .toBundle()
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> ActivityOptions.makeBasic()
+        .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+        .toBundle()
 
-        else -> null
-    }
+    else -> null
 }

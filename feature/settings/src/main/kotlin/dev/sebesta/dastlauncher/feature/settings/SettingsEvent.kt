@@ -67,6 +67,8 @@ sealed interface SettingsEvent {
 
     data object BluetoothDeviceRequested : SettingsEvent
 
+    data class StepsChanged(val on: Boolean) : SettingsEvent
+
     data class GlanceClockStyleSelected(val style: GlanceClockStyle) : SettingsEvent
 
     data class ClockTapActionSelected(val action: GlanceTapAction) : SettingsEvent

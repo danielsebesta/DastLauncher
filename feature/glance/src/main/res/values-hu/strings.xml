@@ -233,4 +233,16 @@
   <string name="glance_bluetooth_icon_car">Autó</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Épp most</string>
+  <string name="glance_menu_steps">Lépések</string>
+  <string name="glance_menu_steps_summary">A mai lépések a Health Connectből</string>
+  <string name="glance_action_open_steps">A Health Connect megnyitása</string>
+  <string name="glance_steps_privacy_title">A lépései ezen a telefonon maradnak</string>
+  <string name="glance_steps_privacy_reads">A DastLauncher beolvassa a mai lépések számát, és a dátum mellett jeleníti meg. Mást nem olvas ki a Health Connectből, és semmit sem ír bele.</string>
+  <string name="glance_steps_privacy_memory">A szám csak a memóriában marad, amíg a kezdőképernyő nyitva van. Nem mentődik, nem kerül biztonsági mentésbe, és nem küldjük el sehová. A DastLaunchernek nincs internet-hozzáférése.</string>
+  <string name="glance_steps_privacy_off">A lépéseket a főmenüben kapcsolhatja ki, a hozzáférést pedig a Health Connectben vonhatja vissza.</string>
+  <string name="glance_steps_privacy_close">Értem</string>
+  <plurals name="glance_steps">
+    <item quantity="one">%1$s lépés</item>
+    <item quantity="other">%1$s lépés</item>
+  </plurals>
 </resources>

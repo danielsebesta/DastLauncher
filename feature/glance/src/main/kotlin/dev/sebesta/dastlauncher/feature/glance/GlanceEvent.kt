@@ -53,4 +53,10 @@ sealed interface GlanceEvent {
         val canAskAgain: Boolean = true,
         val dialogShown: Boolean = true,
     ) : GlanceEvent
+
+    data object StepsTapped : GlanceEvent
+
+    data class StepsEnabledChanged(val enabled: Boolean) : GlanceEvent
+
+    data class StepsPermissionAnswered(val granted: Boolean, val dialogShown: Boolean = true) : GlanceEvent
 }

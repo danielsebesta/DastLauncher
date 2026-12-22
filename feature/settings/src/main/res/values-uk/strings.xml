@@ -333,6 +333,7 @@
   <string name="settings_search_synonyms_rotation">орієнтація, альбомна, вертикальна, обертання, orientation, landscape, portrait, rotate</string>
   <string name="settings_search_synonyms_favourite_names">док, обране, підписи, лише значки, dock, favorites, labels, icons only</string>
   <string name="settings_search_synonyms_rail">список додатків, абетка, a-z, покажчик, смуга, drawer, app list, alphabet, scrubber</string>
+  <string name="settings_search_synonyms_steps">ходьба, крокомір, лічильник кроків, рух, фітнес, здоров\'я, Google Fit, Health Connect</string>
   <string name="settings_search_synonyms_tick">тактильний відгук, вібрація, список, haptics, vibration, drawer</string>
   <string name="settings_search_synonyms_suggestions">док, обране, прогнози, найуживаніші, dock, favorites, predictions, most used</string>
   <string name="settings_search_synonyms_sort">список додатків, порядок, сортування, частота, drawer, app list, order, frequency</string>

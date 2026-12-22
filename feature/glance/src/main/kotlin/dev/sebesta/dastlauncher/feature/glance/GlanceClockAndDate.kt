@@ -5,16 +5,17 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsItem
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun glanceClockAndDate(
+internal fun GlanceClockAndDate(
     state: GlanceUiState,
     onEvent: (GlanceEvent) -> Unit,
     onLongPress: () -> Unit,
     clockReplacement: (@Composable () -> Unit)?,
     dotMatrixSecondOverride: Int?,
-): Boolean {
+) {
     if (clockReplacement != null) {
         ClockReplacementBox(onLongPress = onLongPress) { clockReplacement() }
     } else if (state.clockStyle != GlanceClockStyle.Default) {
@@ -39,41 +40,45 @@ internal fun glanceClockAndDate(
         state.dotMatrix.showDate &&
         state.dateDots.isNotEmpty() &&
         state.batteryPercentOnDateLine == null
-    val inlineBatterySlot = if (state.clockStyle.stacked) state.slot as? GlanceSlot.Battery else null
-    val inlineBattery = inlineBatterySlot != null
-    if (inlineBatterySlot != null) {
-        GlanceDateAndBattery(state, inlineBatterySlot, dateText, onEvent, onLongPress)
-    } else if (!dotDateShown) {
-        Date(
-            date = dateText,
-            action = state.dateTapAction,
-            onClick = { onEvent(GlanceEvent.DateTapped) },
-            onLongClick = onLongPress,
-        )
-    }
-    return inlineBattery
+    val inlineBatterySlot = state.batteryBesideDate
+    GlanceDateLine(
+        state = state,
+        dateText = dateText.takeUnless { dotDateShown && inlineBatterySlot == null },
+        batterySlot = inlineBatterySlot,
+        onEvent = onEvent,
+        onLongPress = onLongPress,
+    )
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GlanceDateAndBattery(
+private fun GlanceDateLine(
     state: GlanceUiState,
-    batterySlot: GlanceSlot.Battery,
-    dateText: String,
+    dateText: String?,
+    batterySlot: GlanceSlot.Battery?,
     onEvent: (GlanceEvent) -> Unit,
     onLongPress: () -> Unit,
 ) {
     FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
-        Date(
-            date = dateText,
-            action = state.dateTapAction,
-            onClick = { onEvent(GlanceEvent.DateTapped) },
-            onLongClick = onLongPress,
-        )
-        SlotItem(
-            slot = batterySlot,
-            doNotDisturbOn = false,
-            onClick = { onEvent(GlanceEvent.SlotTapped) },
+        if (dateText != null) {
+            Date(
+                date = dateText,
+                action = state.dateTapAction,
+                onClick = { onEvent(GlanceEvent.DateTapped) },
+                onLongClick = onLongPress,
+            )
+        }
+        if (batterySlot != null) {
+            SlotItem(
+                slot = batterySlot,
+                doNotDisturbOn = false,
+                onClick = { onEvent(GlanceEvent.SlotTapped) },
+                onLongClick = onLongPress,
+            )
+        }
+        StepsItem(
+            count = state.steps.count,
+            onClick = { onEvent(GlanceEvent.StepsTapped) },
             onLongClick = onLongPress,
         )
     }

@@ -15,6 +15,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsState
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupPreviewData
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupScreen
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
@@ -54,7 +55,7 @@ internal class SettingsIndexTest {
             SettingsPreviewData.iconPacks.copy(appearance = AppearanceSettings(materialSymbolsDefault = true)),
             others = setOf("Basic icons", "Themed icons"),
         ),
-        settingsScene(SettingsPreviewData.home),
+        settingsScene(SettingsPreviewData.home.withSteps(StepsState(available = true))),
         settingsScene(SettingsPreviewData.search),
         settingsScene(SettingsPreviewData.notifications),
         settingsScene(

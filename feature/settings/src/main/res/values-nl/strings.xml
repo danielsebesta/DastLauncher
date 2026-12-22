@@ -319,6 +319,7 @@
   <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, oriëntatie, schermrotatie, liggend, staand, draaien</string>
   <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only, dock, favorieten, namen, alleen pictogrammen</string>
   <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, app-lijst, alfabet, a-z, alfabetbalk</string>
+  <string name="settings_search_synonyms_steps">wandelen, stappenteller, beweging, fitness, gezondheid, Google Fit, Health Connect</string>
   <string name="settings_search_synonyms_tick">haptics, vibration, drawer, haptiek, trillen, vibratie, app-lijst</string>
   <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, dock, favorieten, voorspellingen, meest gebruikt</string>
   <string name="settings_search_synonyms_sort">drawer, app list, order, frequency, app-lijst, volgorde, frequentie</string>

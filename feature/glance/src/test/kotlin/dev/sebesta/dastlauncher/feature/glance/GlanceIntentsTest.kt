@@ -137,6 +137,23 @@ internal class GlanceIntentsTest {
     }
 
     @Test
+    fun `steps open Health Connect, then settings`() {
+        assertEquals(
+            listOf("android.health.connect.action.HEALTH_HOME_SETTINGS", Settings.ACTION_SETTINGS),
+            intents.healthConnect().map { it.action },
+        )
+    }
+
+    @Test
+    fun `steps access opens the page of this app in Health Connect first`() {
+        val candidates = intents.healthConnectAccess("dev.example")
+
+        assertEquals("android.health.connect.action.MANAGE_HEALTH_PERMISSIONS", candidates.first().action)
+        assertEquals("dev.example", candidates.first().getStringExtra(Intent.EXTRA_PACKAGE_NAME))
+        assertEquals(Settings.ACTION_SETTINGS, candidates.last().action)
+    }
+
+    @Test
     fun `do not disturb opens its settings, then sound, then settings`() {
         assertEquals(
             listOf("android.settings.ZEN_MODE_SETTINGS", Settings.ACTION_SOUND_SETTINGS, Settings.ACTION_SETTINGS),

@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.feature.glance.bluetooth
+package dev.sebesta.dastlauncher.feature.glance
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

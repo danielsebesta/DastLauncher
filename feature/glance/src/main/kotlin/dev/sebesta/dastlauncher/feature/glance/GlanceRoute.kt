@@ -1,10 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -18,6 +15,7 @@ import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSheet
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothPermissionEffect
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothPickerEvent
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.toGlanceEvent
+import dev.sebesta.dastlauncher.feature.glance.steps.StepsPermissionEffect
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryEvent
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummarySheet
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryUiState
@@ -50,13 +48,11 @@ fun GlanceRoute(
 
 @Composable
 private fun GlancePermissionEffects(state: GlanceUiState, onGlanceEvent: (GlanceEvent) -> Unit) {
-    val permissionRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    AskedPermissionEffect(CalendarAccess.PERMISSION, state.calendarPermissionToAsk) { granted, _, _ ->
         onGlanceEvent(GlanceEvent.CalendarPermissionAnswered(granted))
     }
-    LaunchedEffect(state.calendarPermissionToAsk) {
-        if (state.calendarPermissionToAsk) permissionRequest.launch(CalendarAccess.PERMISSION)
-    }
     BluetoothPermissionEffect(state.bluetoothPermissionToAsk, onGlanceEvent)
+    StepsPermissionEffect(state.stepsPermissionToAsk, onGlanceEvent)
 }
 
 @Composable

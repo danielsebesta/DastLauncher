@@ -29,15 +29,18 @@ internal object HomeTokens {
 
     val BottomFade = 24.dp
 
-    const val RAIL_SPAN_FRACTION = 0.72f
+    const val RAIL_SPAN_FRACTION = 0.49f
+    const val RAIL_SPAN_FRACTION_COMPACT = 0.72f
 
-    val MinPitch = 16.dp
+    val MinPitch = 14.dp
 
-    val MaxPitch = 28.dp
+    val MaxPitch = 20.dp
     val GlyphEdgeInset = 24.dp
     val GlyphFontSize = 18.sp
 
-    const val GLYPH_PITCH_FILL = 0.85f
+    const val GLYPH_CAP_SHARE = 0.72f
+    const val GLYPH_PITCH_FILL = 0.76f
+    const val SYMBOL_PITCH_FILL = 0.92f
     val StarGlyphSize = 15.dp
     val GearGlyphSize = 15.dp
 

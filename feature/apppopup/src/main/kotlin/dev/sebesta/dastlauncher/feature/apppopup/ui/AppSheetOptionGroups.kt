@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.NotInterested
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.MaterialTheme
@@ -19,8 +20,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -28,7 +27,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
-import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -51,8 +49,7 @@ internal fun AppSheetOptionGroups(
 ) {
     val showsSwitches = content.showsAppSwitches(ownPackageName)
     val screenTime = content.screenTime.takeIf { SheetAction.ScreenTime in offered }
-    val showsRows = SheetAction.AddWidget in offered || SheetAction.ChangeIcon in offered ||
-        screenTime != null || showsSwitches
+    val showsRows = offered.any { it in rowActions } || screenTime != null || showsSwitches
     if (!showsRows && !content.isSuggestion) return
     Column(
         modifier.padding(horizontal = Spacing.Large).padding(top = Spacing.Small),
@@ -60,6 +57,7 @@ internal fun AppSheetOptionGroups(
     ) {
         if (showsRows) {
             SegmentedCardGroup {
+                if (SheetAction.ReorderFavourites in offered) item { ReorderFavouritesRow(onEvent) }
                 if (SheetAction.AddWidget in offered) item { AddWidgetRow(onEvent) }
                 if (SheetAction.ChangeIcon in offered) item { ChangeIconRow(onOverlay) }
                 if (screenTime != null) item { ScreenTimeRow(screenTime, onEvent) }
@@ -75,22 +73,14 @@ internal fun AppSheetOptionGroups(
     }
 }
 
+private val rowActions = setOf(SheetAction.ReorderFavourites, SheetAction.AddWidget, SheetAction.ChangeIcon)
+
 @Composable
-private fun SheetOptionRow(
-    label: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-    summary: String? = null,
-    opensSubmenu: Boolean = false,
-    trailing: (@Composable () -> Unit)? = null,
-) {
-    SettingsNavigationRow(
-        title = label,
-        onClick = onClick,
-        summary = summary,
-        icon = rememberVectorPainter(icon),
-        showChevron = opensSubmenu,
-        trailingContent = trailing,
+private fun ReorderFavouritesRow(onEvent: (AppPopupEvent) -> Unit) {
+    SheetOptionRow(
+        label = stringResource(R.string.apppopup_reorder_favourites),
+        icon = Icons.Outlined.SwapVert,
+        onClick = { onEvent(AppPopupEvent.ReorderFavourites) },
     )
 }
 

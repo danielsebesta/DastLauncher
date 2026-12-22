@@ -74,8 +74,6 @@ sealed interface HomeEvent {
         override fun toString(): String = "ModeNfcTagTapped(count=1)"
     }
 
-    data class EditFavouritesMove(val movedKey: String, val anchorKey: String) : HomeEvent
-
     data object HomeMenuDismissed : HomeEvent
 
     data object CornerActionsRequested : HomeEvent
@@ -154,7 +152,6 @@ sealed interface HomeEvent {
     data object EditFavouritesDismissed : HomeEvent
 
     data class Reorder(val movedKey: String, val anchorKey: String) : HomeEvent
-
     data class AppInfoRequested(val app: AppEntry) : HomeEvent
 
     data class ShortcutLaunchRequested(val app: AppEntry, val shortcutId: String) : HomeEvent

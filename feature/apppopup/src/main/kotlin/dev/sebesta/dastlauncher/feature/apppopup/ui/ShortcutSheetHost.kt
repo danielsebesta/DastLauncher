@@ -117,6 +117,7 @@ private fun onShortcutAction(
 
         SheetAction.Favourite,
         SheetAction.RemoveFavourite,
+        SheetAction.ReorderFavourites,
         SheetAction.Edit,
         SheetAction.ChangeIcon,
         SheetAction.Hide,

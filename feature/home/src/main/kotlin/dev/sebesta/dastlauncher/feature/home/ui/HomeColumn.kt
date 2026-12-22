@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -184,7 +185,8 @@ private fun LazyListScope.favouriteItems(
     ) { index, favourite ->
         PinnedInList()
         val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placementSpec) else Modifier
-        Box(itemPadding) {
+        val lifted = drag.isDragged(favouriteRowKey(favourite))
+        Box(itemPadding.zIndex(if (lifted) 1f else 0f)) {
             when (favourite) {
                 is HomeFavourite.App -> AppRow(
                     favourite.entry,

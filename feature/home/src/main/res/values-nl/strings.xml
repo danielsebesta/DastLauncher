@@ -24,8 +24,8 @@
   <string name="home_block_done">Klaar met verplaatsen</string>
   <string name="home_menu_title">Startschermmenu</string>
   <string name="home_menu_widgets">Widgets</string>
-  <string name="home_menu_edit_favourites">Favorieten bewerken</string>
-  <string name="home_menu_edit_favourites_summary">Herschik met de pijlen</string>
+  <string name="home_menu_edit_favourites">Favorieten herordenen</string>
+  <string name="home_menu_edit_favourites_summary">Sleep rijen naar hun plek</string>
   <string name="home_menu_wallpaper">Achtergrond</string>
   <string name="home_settings_row">Instellingen</string>
   <string name="home_app_action_open">Openen</string>

@@ -199,6 +199,7 @@ private fun onFolderAction(action: SheetAction, controls: FolderControls) {
         SheetAction.Favourite,
         SheetAction.RemoveFavourite,
         SheetAction.Folder,
+        SheetAction.ReorderFavourites,
         SheetAction.Edit,
         SheetAction.ChangeIcon,
         SheetAction.Hide,

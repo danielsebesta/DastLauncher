@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.graphics.Bitmap
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -37,6 +38,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
 import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import dev.sebesta.dastlauncher.feature.glance.GlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
@@ -84,6 +86,8 @@ internal fun HomeContent(
     val scrim = rememberListScrim(column.listOpen, reducedMotion)
     var headerHeight by rememberSaveable { mutableIntStateOf(0) }
     ListBackHandler(column, scrim)
+    BackHandler(enabled = state.editingFavourites) { currentOnEvent(HomeEvent.EditFavouritesDismissed) }
+    ScreenOffEffect { if (state.editingFavourites) currentOnEvent(HomeEvent.EditFavouritesDismissed) }
     LaunchedEffect(column) {
         snapshotFlow { column.atRest }.collect { currentOnEvent(HomeEvent.ColumnAtRestChanged(it)) }
     }
@@ -187,7 +191,6 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                 state = state,
                 contentDirection = contentDirection,
                 onEvent = forwardEvent,
-                loadShortcutRowIcon = loadShortcutRowIcon,
             )
         }
     }
@@ -229,7 +232,6 @@ private fun HomeOverlaySheets(
     state: HomeUiState.Ready,
     contentDirection: LayoutDirection,
     onEvent: (HomeEvent) -> Unit,
-    loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     if (state.homeMenuOpen) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
@@ -239,22 +241,6 @@ private fun HomeOverlaySheets(
                 onDismiss = { onEvent(HomeEvent.HomeMenuDismissed) },
                 showLockScreenRow = GestureAction.LockScreen in state.gestures.actions(),
                 modeSwitcher = state.modeSwitcher,
-            )
-        }
-    }
-    if (state.editingFavourites) {
-        CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
-            EditFavouritesSheet(
-                favourites = state.underlyingFavouriteItems,
-                onMove = { from, to ->
-                    val rows = state.underlyingFavouriteItems
-                    onEvent(
-                        HomeEvent.EditFavouritesMove(favouriteRowKey(rows[from]), favouriteRowKey(rows[to])),
-                    )
-                },
-                onDismiss = { onEvent(HomeEvent.EditFavouritesDismissed) },
-                loadShortcutRowIcon = loadShortcutRowIcon,
-                activeModeName = state.modeSwitcher.activeModeName,
             )
         }
     }

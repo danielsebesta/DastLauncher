@@ -96,6 +96,18 @@ class HomeAppSheetTest {
         compose.onNodeWithContentDescription(string(SheetR.string.apppopup_app_info)).assertIsDisplayed()
         compose.onNodeWithContentDescription(string(SheetR.string.apppopup_uninstall)).assertIsDisplayed()
         compose.onNodeWithText(string(SheetR.string.apppopup_folder)).assertIsDisplayed()
+        compose.onNodeWithText(string(SheetR.string.apppopup_reorder_favourites)).assertIsDisplayed()
+    }
+
+    @Test
+    fun theSheetOfAFavouriteStartsReorderMode() {
+        show()
+        longPress("Phone")
+
+        compose.onNodeWithText(string(SheetR.string.apppopup_reorder_favourites)).performClick()
+        compose.waitForIdle()
+
+        assertTrue(events.contains(HomeEvent.EditFavouritesRequested))
     }
 
     @Test

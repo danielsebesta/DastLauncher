@@ -470,86 +470,53 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun theLongPressTimeOnAFavouriteRowOpensTheSheetAndArmsADrag() {
+    fun theLongPressTimeOnAFavouriteRowOpensTheSheetLikeAnyOtherRow() {
         val run = run().down(TouchTarget.Row("row", favourite = true)).feed(ArbiterInput.LongPressElapsed)
 
-        assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f, favourite = true), run.state)
-        assertEquals(
-            listOf<ArbiterEffect>(ArbiterEffect.LongPressed("row"), ArbiterEffect.DragArmed("row")),
-            run.effects,
-        )
+        assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f), run.state)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.LongPressed("row")), run.effects)
         assertTrue(run.state.consumesTouches)
     }
 
     @Test
-    fun aFavouriteHoldThatNeverDragsDisarmsOnLiftWithoutRequestingTheSheetAgain() {
+    fun liftingAFavouriteAfterALongPressAsksForNothingMore() {
         val run = run().down(TouchTarget.Row("row", favourite = true))
             .feed(ArbiterInput.LongPressElapsed)
             .move(503f, 508f)
             .clearEffects()
             .up()
 
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragCancelled("row")), run.effects)
+        assertTrue(run.effects.isEmpty())
         assertEquals(ArbiterState.Idle, run.state)
     }
 
     @Test
-    fun aFavouriteDragFollowsTheFingerAndCommitsOnceOnLift() {
+    fun movingAfterALongPressOnAFavouriteNeverStartsAnInlineDrag() {
         val run = run().down(TouchTarget.Row("row", favourite = true))
             .feed(ArbiterInput.LongPressElapsed)
             .clearEffects()
 
         run.move(500f, 560f)
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragMoved("row", 60f)), run.effects)
+        run.move(500f, 700f)
 
-        run.clearEffects().move(500f, 620f).clearEffects().up()
+        assertTrue(run.effects.isEmpty())
+        assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f), run.state)
 
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragCommitted("row", 120f)), run.effects)
+        run.clearEffects().up()
+        assertTrue(run.effects.isEmpty())
         assertEquals(ArbiterState.Idle, run.state)
     }
 
     @Test
-    fun aSidewaysMoveAfterArmingDoesNotStartAFavouriteDrag() {
-        val run = run().down(TouchTarget.Row("row", favourite = true))
-            .feed(ArbiterInput.LongPressElapsed)
-            .clearEffects()
-
-        run.move(700f, 500f)
-
-        assertTrue(run.effects.isEmpty())
-        assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f, favourite = true), run.state)
-
-        run.clearEffects().up()
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragCancelled("row")), run.effects)
-    }
-
-    @Test
-    fun aSystemCancelOfAFavouriteDragCancelsWithoutACommit() {
+    fun aSystemCancelOfAFavouriteLongPressEndsCleanly() {
         val run = run().down(TouchTarget.Row("row", favourite = true))
             .feed(ArbiterInput.LongPressElapsed)
             .move(500f, 600f)
             .clearEffects()
             .feed(ArbiterInput.Cancel)
 
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragCancelled("row")), run.effects)
+        assertTrue(run.effects.isEmpty())
         assertEquals(ArbiterState.Idle, run.state)
-    }
-
-    @Test
-    fun aVerticalFavouriteDragWorksWithEitherThumbSide() {
-        val right = run().down(TouchTarget.Row("row", favourite = true))
-            .feed(ArbiterInput.LongPressElapsed)
-            .clearEffects()
-            .move(500f, 580f)
-        val left = Run(config.copy(thumbSide = ThumbSide.Left))
-            .down(TouchTarget.Row("row", favourite = true))
-            .feed(ArbiterInput.LongPressElapsed)
-            .clearEffects()
-            .move(500f, 580f)
-
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragMoved("row", 80f)), right.effects)
-        assertEquals(right.effects, left.effects)
-        assertEquals(right.state, left.state)
     }
 
     @Test
@@ -581,7 +548,7 @@ class TouchArbiterTest {
     fun aLongPressOnTheGlanceHeaderAsksForNothingSoTheHeaderCanOpenItsSheet() {
         val run = searchRun().down(TouchTarget.Header).feed(ArbiterInput.LongPressElapsed)
 
-        assertEquals(ArbiterState.ButtonOwned(1), run.state)
+        assertTrue(run.state is ArbiterState.Undecided)
         assertTrue(run.effects.isEmpty())
         assertFalse(run.state.consumesTouches)
     }

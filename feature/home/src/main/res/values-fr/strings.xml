@@ -24,8 +24,8 @@
   <string name="home_block_done">Terminer le déplacement</string>
   <string name="home_menu_title">Menu Accueil</string>
   <string name="home_menu_widgets">Widgets</string>
-  <string name="home_menu_edit_favourites">Modifier les favoris</string>
-  <string name="home_menu_edit_favourites_summary">Réorganiser avec les flèches</string>
+  <string name="home_menu_edit_favourites">Réorganiser les favoris</string>
+  <string name="home_menu_edit_favourites_summary">Faites glisser les lignes</string>
   <string name="home_menu_wallpaper">Fond d\'écran</string>
   <string name="home_settings_row">Paramètres</string>
   <string name="home_app_action_open">Ouvrir</string>

@@ -16,8 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -49,9 +47,12 @@ internal fun FolderRow(
 ) {
     val key = folderRowId(folder.id)
     val bounds = environment.bounds
+    val reorderable = environment.reorders(RowLayer.Favourites, favouriteIndex)
     val count = pluralStringResource(R.plurals.home_folder_item_count, folder.members.size, folder.members.size)
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
-    val onClick = remember(environment, folder.id) { { environment.onFolder(folder.id) } }
+    val onClick = remember(environment, folder.id) {
+        { environment.onFolder(folder.id) }
+    }
     val inUse by remember(environment, key) {
         derivedStateOf { environment.rowInUse(RowLayer.Favourites, key) }
     }
@@ -66,23 +67,21 @@ internal fun FolderRow(
         onClick = onClick,
         icon = { FolderIcons(folder.members) },
         modifier = modifier
+            .reorderRow(reorderable, key, environment)
             .rowPlateBleed(bleed)
-            .graphicsLayer {
-                compositingStrategy = CompositingStrategy.ModulateAlpha
-                this.alpha = alpha()
-                translationX = environment.swipe.offsetOf(key)
-                translationY = environment.drag.translationOf(key)
-            }
+            .rowMotion(environment, key, alpha)
             .zIndex(if (dragged) 1f else 0f)
             .onPlaced { bounds.update(RowLayer.Favourites, key, it) }
-            .testTag(HomeTestTags.folderRow(folder.id)),
+            .testTag(HomeTestTags.folderRow(folder.id))
+            .reorderPlate(reorderable, lifted = environment.drag.isDragged(key)),
         preview = { FolderCount(count) },
+        trailing = reorderHandle(reorderable, key),
         customActions = customActions,
         profileLabel = count,
         onClickLabel = stringResource(R.string.home_folder_action_open),
-        minHeight = Sizes.HomeRowMinHeight,
+        minHeight = reorderMinHeight(reorderable),
         contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
-        active = inUse,
+        active = inUse || reorderable,
     )
 }
 

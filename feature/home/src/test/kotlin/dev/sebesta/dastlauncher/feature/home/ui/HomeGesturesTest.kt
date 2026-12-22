@@ -261,18 +261,17 @@ class HomeGesturesTest {
         bounds.update(RowLayer.Favourites, "b") { Rect(0f, 700f, 900f, 800f) }
         bounds.update(RowLayer.Favourites, "c") { Rect(0f, 800f, 900f, 900f) }
         gestures.favouriteKeys = listOf("a", "b", "c")
-        gestures.dragThreshold = 10f
     }
 
     @Test
     fun aFavouriteDragCommitsExactlyOneReorderOnLift() {
         favouriteDrag()
 
-        gestures.handle(ArbiterEffect.DragArmed("a"))
-        gestures.handle(ArbiterEffect.DragMoved("a", 60f))
-        gestures.handle(ArbiterEffect.DragMoved("a", 120f))
-        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
-        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
+        gestures.favouriteReorder.begin("a")
+        gestures.favouriteReorder.move("a", 60f)
+        gestures.favouriteReorder.move("a", 60f)
+        gestures.favouriteReorder.end("a")
+        gestures.favouriteReorder.end("a")
 
         assertEquals(listOf<HomeEvent>(HomeEvent.Reorder("a", "b")), events)
         assertFalse(gestures.drag.armed)
@@ -283,8 +282,9 @@ class HomeGesturesTest {
         favouriteDrag()
         val stored = listOf("a", "b", "c")
 
-        gestures.handle(ArbiterEffect.DragArmed("a"))
-        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
+        gestures.favouriteReorder.begin("a")
+        gestures.favouriteReorder.move("a", 120f)
+        gestures.favouriteReorder.end("a")
 
         assertEquals(listOf("b", "a", "c"), gestures.drag.order(stored))
         gestures.drag.sync(listOf("b", "a", "c"))
@@ -295,11 +295,13 @@ class HomeGesturesTest {
     fun aSecondDragBeforeTheStateCatchesUpStartsFromTheOrderOnScreen() {
         favouriteDrag()
 
-        gestures.handle(ArbiterEffect.DragArmed("a"))
-        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
+        gestures.favouriteReorder.begin("a")
+        gestures.favouriteReorder.move("a", 120f)
+        gestures.favouriteReorder.end("a")
         bounds.update(RowLayer.Favourites, "a") { Rect(0f, 700f, 900f, 800f) }
-        gestures.handle(ArbiterEffect.DragArmed("a"))
-        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
+        gestures.favouriteReorder.begin("a")
+        gestures.favouriteReorder.move("a", 120f)
+        gestures.favouriteReorder.end("a")
 
         assertEquals(HomeEvent.Reorder("a", "c"), events.last())
         assertEquals(listOf("b", "c", "a"), gestures.drag.order(listOf("a", "b", "c")))
@@ -319,41 +321,22 @@ class HomeGesturesTest {
     fun aCancelledFavouriteDragWritesNothingAndRestoresTheOrder() {
         favouriteDrag()
 
-        gestures.handle(ArbiterEffect.DragArmed("a"))
-        gestures.handle(ArbiterEffect.DragMoved("a", 250f))
-        gestures.handle(ArbiterEffect.DragCancelled("a"))
+        gestures.favouriteReorder.begin("a")
+        gestures.favouriteReorder.move("a", 250f)
+        gestures.favouriteReorder.cancel("a")
 
         assertTrue(events.isEmpty())
         assertFalse(gestures.drag.armed)
     }
 
     @Test
-    fun aFavouriteHoldLiftedWithoutDraggingLeavesNoRowLitAfterTheMenuOpens() {
-        favouriteDrag()
-        val app = PreviewData.entry("Maps", "M")
-        val key = rowId(app.id)
-        gestures.appsById = mapOf(key to app)
-        bounds.update(RowLayer.Favourites, key) { Rect(0f, 600f, 900f, 700f) }
-        gestures.favouriteKeys = listOf(key)
-
-        gestures.handle(ArbiterEffect.LongPressed(key))
-        gestures.handle(ArbiterEffect.DragArmed(key))
-        assertTrue(gestures.drag.armed)
-        gestures.handle(ArbiterEffect.DragCancelled(key))
-
-        assertEquals(listOf<HomeEvent>(HomeEvent.AppOptionsRequested(app)), events)
-        assertFalse(gestures.drag.armed)
-    }
-
-    @Test
-    fun aFavouriteHoldOpensTheOptionsOnLiftAndDropsTheArm() {
+    fun aFavouriteLongPressOpensTheOptionsWithoutStartingAReorder() {
         favouriteDrag()
         val app = dev.sebesta.dastlauncher.feature.home.data.PreviewData.entry("Maps", "M")
         gestures.appsById = mapOf(rowId(app.id) to app)
         bounds.update(RowLayer.Favourites, rowId(app.id)) { Rect(0f, 600f, 900f, 700f) }
         gestures.favouriteKeys = listOf(rowId(app.id))
 
-        gestures.handle(ArbiterEffect.DragArmed(rowId(app.id)))
         gestures.handle(ArbiterEffect.LongPressed(rowId(app.id)))
 
         assertEquals(listOf<HomeEvent>(HomeEvent.AppOptionsRequested(app)), events)

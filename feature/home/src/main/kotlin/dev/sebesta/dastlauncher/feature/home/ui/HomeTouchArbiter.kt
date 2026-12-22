@@ -32,6 +32,7 @@ internal fun Modifier.homeTouchArbiter(
     onEffect: (ArbiterEffect) -> Unit,
     onTouchEnd: () -> Unit = {},
     onPointerTime: (Long) -> Unit = {},
+    enabled: Boolean = true,
 ): Modifier {
     val currentConfig by rememberUpdatedState(config)
     val currentClassify by rememberUpdatedState(classify)
@@ -39,6 +40,7 @@ internal fun Modifier.homeTouchArbiter(
     val currentOnTouchEnd by rememberUpdatedState(onTouchEnd)
     val currentOnPointerTime by rememberUpdatedState(onPointerTime)
     val holder = remember { ArbiterHolder() }
+    if (!enabled) return this
 
     return pointerInput(longPressMillis) {
         fun feed(input: ArbiterInput) {

@@ -34,12 +34,12 @@ internal class FavouriteDragState {
         if (settling?.from?.equals(keys) == false) settling = null
     }
 
-    fun arm(key: String, stateKeys: List<String>, heights: List<Float>, armThreshold: Float): Boolean {
+    fun begin(key: String, stateKeys: List<String>, heights: List<Float>): Boolean {
         val keys = order(stateKeys)
         val fromIndex = keys.indexOf(key)
         if (fromIndex < 0 || keys.size != heights.size) return false
-        machine = FavouriteDragMachine(keys.size, fromIndex, heights, armThreshold)
-        draggingState = false
+        machine = FavouriteDragMachine(keys.size, fromIndex, heights, armThreshold = 0f)
+        draggingState = true
         originalKeys = keys
         baseKeys = stateKeys
         draggedKey = key
@@ -50,12 +50,11 @@ internal class FavouriteDragState {
 
     fun dragTo(totalDisplacementY: Float): Boolean {
         val active = machine ?: return false
-        val wasDragging = active.dragging
+        val previousTarget = active.targetIndex
         val target = active.onDrag(totalDisplacementY)
-        draggingState = active.dragging
         translationY = active.draggedTranslationY()
         previewKeys = previewOf(target)
-        return active.dragging && !wasDragging
+        return target != previousTarget
     }
 
     fun translationOf(key: String): Float = if (key == draggedKey && dragging) translationY else 0f
@@ -74,10 +73,6 @@ internal class FavouriteDragState {
     fun cancel() {
         machine?.cancel()
         clear()
-    }
-
-    fun clearArmed(key: String) {
-        if (draggedKey == key) clear()
     }
 
     private fun clear() {

@@ -31,14 +31,6 @@ internal sealed interface ArbiterEffect {
 
     data class LongPressed(val key: String) : ArbiterEffect
 
-    data class DragArmed(val key: String) : ArbiterEffect
-
-    data class DragMoved(val key: String, val offsetY: Float) : ArbiterEffect
-
-    data class DragCommitted(val key: String, val offsetY: Float) : ArbiterEffect
-
-    data class DragCancelled(val key: String) : ArbiterEffect
-
     data object WidgetLongPressed : ArbiterEffect
 
     data object EmptySpaceLongPressed : ArbiterEffect

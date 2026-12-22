@@ -24,8 +24,8 @@
   <string name="home_block_done">Kész</string>
   <string name="home_menu_title">Főmenü</string>
   <string name="home_menu_widgets">Widgetek</string>
-  <string name="home_menu_edit_favourites">Kedvencek szerkesztése</string>
-  <string name="home_menu_edit_favourites_summary">Átrendezés nyilakkal</string>
+  <string name="home_menu_edit_favourites">Kedvencek átrendezése</string>
+  <string name="home_menu_edit_favourites_summary">Húzd a sorokat a helyükre</string>
   <string name="home_menu_wallpaper">Háttérkép</string>
   <string name="home_settings_row">Beállítások</string>
   <string name="home_app_action_open">Megnyitás</string>

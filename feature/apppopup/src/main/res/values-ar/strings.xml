@@ -48,6 +48,7 @@
   <string name="apppopup_move_up">تحريك لأعلى</string>
   <string name="apppopup_move_down">تحريك لأسفل</string>
   <string name="apppopup_reorder">إعادة الترتيب</string>
+  <string name="apppopup_reorder_favourites">إعادة ترتيب المفضلة</string>
   <string name="apppopup_remove">إزالة</string>
   <string name="apppopup_add_apps">إضافة تطبيقات</string>
   <string name="apppopup_open_app_sheet">فتح قائمة %1$s</string>

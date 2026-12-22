@@ -24,8 +24,8 @@
   <string name="home_block_done">Fine spostamento</string>
   <string name="home_menu_title">Menu Home</string>
   <string name="home_menu_widgets">Widget</string>
-  <string name="home_menu_edit_favourites">Modifica preferiti</string>
-  <string name="home_menu_edit_favourites_summary">Riordina con le frecce</string>
+  <string name="home_menu_edit_favourites">Riordina preferiti</string>
+  <string name="home_menu_edit_favourites_summary">Trascina le righe al loro posto</string>
   <string name="home_menu_wallpaper">Sfondo</string>
   <string name="home_settings_row">Impostazioni</string>
   <string name="home_app_action_open">Apri</string>

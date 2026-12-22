@@ -8,9 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalDensity
@@ -50,8 +48,11 @@ internal fun ShortcutRow(
 ) {
     val id = shortcut.stableKey
     val bounds = environment.bounds
+    val reorderable = environment.reorders(layer, favouriteIndex)
     val onClick = remember(bounds, layer, id, shortcut, environment) {
-        { environment.onShortcutLaunch(shortcut, bounds.boundsOf(layer, id)?.toSourceBounds()) }
+        {
+            environment.onShortcutLaunch(shortcut, bounds.boundsOf(layer, id)?.toSourceBounds())
+        }
     }
     val onOptions = remember(shortcut, environment, origin) {
         { environment.onShortcutOptions(shortcut, origin) }
@@ -60,55 +61,65 @@ internal fun ShortcutRow(
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
     val optionsLabel = stringResource(R.string.home_shortcut_action_options)
     val moveActions = favouriteMoveActions(environment, favouriteIndex, favouriteCount)
-    val customActions = remember(optionsLabel, onOptions, moveActions) {
-        listOf(
-            CustomAccessibilityAction(optionsLabel) {
-                onOptions()
-                true
-            },
-        ) + moveActions
-    }
-    val spokenState = when {
-        shortcut.isProfilePaused -> stringResource(R.string.home_shortcut_paused_state)
-
-        shortcut.profileKind == ProfileKind.Work || shortcut.profileKind == ProfileKind.Clone ->
-            stringResource(R.string.home_shortcut_work_state)
-
-        else -> stringResource(R.string.home_shortcut_state)
-    }
+    val customActions = rememberShortcutActions(optionsLabel, onOptions, moveActions, environment.reorderMode)
     DisposableEffect(layer, id) { onDispose { bounds.remove(layer, id) } }
 
     DesignSystemAppRow(
         label = shortcut.label,
         onClick = onClick,
-        onLongClick = onOptions,
+        onLongClick = onOptions.takeUnless { environment.reorderMode },
         onLongClickLabel = optionsLabel,
         icon = { ShortcutIcon(shortcut, environment.loadShortcutIcon, environment.shortcutIconRevision) },
         modifier = modifier
+            .reorderRow(reorderable, id, environment)
             .rowPlateBleed(bleed)
-            .graphicsLayer {
-                compositingStrategy = CompositingStrategy.ModulateAlpha
-                this.alpha = alpha()
-                translationX = environment.swipe.offsetOf(id)
-                translationY = environment.drag.translationOf(id)
-            }
+            .rowMotion(environment, id, alpha)
             .zIndex(if (environment.drag.isDragged(id)) 1f else 0f)
             .onPlaced { bounds.update(layer, id, it) }
-            .onContextMenuKey(onOptions)
-            .onSecondaryClick(onOptions)
-            .testTag("home-shortcut-row:$id"),
+            .rowMenuKeys(enabled = !environment.reorderMode, onMenu = onOptions)
+            .testTag("home-shortcut-row:$id")
+            .reorderPlate(reorderable, lifted = environment.drag.isDragged(id)),
         preview = null,
+        trailing = reorderHandle(reorderable, id),
         notificationCount = 0,
-        profileLabel = spokenState,
+        profileLabel = shortcut.spokenState(),
         dimmed = shortcut.isDimmed,
         customActions = customActions,
         onClickLabel = stringResource(R.string.home_app_action_open),
         showLabel = showsLabel,
-        minHeight = Sizes.HomeRowMinHeight,
+        minHeight = reorderMinHeight(reorderable),
         contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
-        active = environment.rowInUse(layer, id),
+        active = environment.rowInUse(layer, id) || reorderable,
     )
 }
+
+@Composable
+private fun HomeShortcut.spokenState(): String = when {
+    isProfilePaused -> stringResource(R.string.home_shortcut_paused_state)
+
+    profileKind == ProfileKind.Work || profileKind == ProfileKind.Clone ->
+        stringResource(R.string.home_shortcut_work_state)
+
+    else -> stringResource(R.string.home_shortcut_state)
+}
+
+@Composable
+private fun rememberShortcutActions(
+    optionsLabel: String,
+    onOptions: () -> Unit,
+    moveActions: List<CustomAccessibilityAction>,
+    reorderMode: Boolean,
+): List<CustomAccessibilityAction> = remember(optionsLabel, onOptions, moveActions, reorderMode) {
+    val options = CustomAccessibilityAction(optionsLabel) {
+        onOptions()
+        true
+    }
+    if (reorderMode) moveActions else listOf(options) + moveActions
+}
+
+@Composable
+private fun Modifier.rowMenuKeys(enabled: Boolean, onMenu: () -> Unit): Modifier =
+    if (enabled) onContextMenuKey(onMenu).onSecondaryClick(onMenu) else this
 
 @Composable
 internal fun ShortcutIcon(

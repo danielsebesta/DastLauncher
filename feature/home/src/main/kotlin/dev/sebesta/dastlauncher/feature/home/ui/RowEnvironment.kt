@@ -34,6 +34,8 @@ internal data class RowEnvironment(
     val onRowPopup: (AppEntry, SourceBounds) -> Unit,
     val showFavouriteLabels: Boolean = true,
     val drag: FavouriteDragState = FavouriteDragState(),
+    val reorderMode: Boolean = false,
+    val favouriteReorder: FavouriteReorder? = null,
     val reducedMotion: Boolean = false,
     val onReorderFavourite: (Int, Int) -> Unit = { _, _ -> },
     val onDismissSuggestion: (AppEntry) -> Unit = {},
@@ -67,6 +69,7 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
     val handlers = rememberRowEventHandlers(onEvent)
     val thumbSide = scene.state.preferences.thumbSide
     val showFavouriteLabels = scene.state.preferences.showFavouriteLabels
+    val reorderMode = scene.state.editingFavourites
     val shortcutIconRevision = listOf(
         scene.state.preferences.themedIcons,
         scene.state.preferences.deriveGlyph,
@@ -80,6 +83,7 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
         gestures.highlightedState,
         notifications,
         showFavouriteLabels,
+        reorderMode,
         gestures.drag,
         scene.column.reducedMotion,
         handlers,
@@ -92,18 +96,20 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
             swipe = gestures.swipe,
             highlighted = gestures.highlightedState,
             notifications = notifications,
-            onLaunch = handlers.onLaunch,
+            onLaunch = if (reorderMode) { _, _ -> } else handlers.onLaunch,
             onPreviewOpen = handlers.onPreviewOpen,
             onPreviewDismiss = handlers.onPreviewDismiss,
             onOptions = handlers.onOptions,
-            onFolder = handlers.onFolder,
+            onFolder = if (reorderMode) { _ -> } else handlers.onFolder,
             onRowPopup = handlers.onRowPopup,
             showFavouriteLabels = showFavouriteLabels,
             drag = gestures.drag,
+            reorderMode = reorderMode,
+            favouriteReorder = gestures.favouriteReorder,
             reducedMotion = scene.column.reducedMotion,
             onReorderFavourite = gestures::reorder,
             onDismissSuggestion = handlers.onDismissSuggestion,
-            onShortcutLaunch = handlers.onShortcutLaunch,
+            onShortcutLaunch = if (reorderMode) { _, _ -> } else handlers.onShortcutLaunch,
             onShortcutOptions = handlers.onShortcutOptions,
             loadShortcutIcon = scene.loadShortcutRowIcon,
             shortcutIconRevision = shortcutIconRevision,

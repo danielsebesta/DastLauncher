@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.widgets.ui
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetProviderInfo
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -22,7 +21,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightMetrics
@@ -203,10 +201,6 @@ private fun SingleInlineWidgetItem(
     onBoundsChange: (Rect?) -> Unit,
 ) {
     val currentOnViewReady by rememberUpdatedState(onViewReady)
-    val slotModifier = Modifier
-        .fillMaxWidth()
-        .padding(columnPadding(placement))
-        .padding(vertical = Spacing.Small)
     val appWidgetId = placement.appWidgetId
     val info = remember(appWidgetId) { session.infoFor(placement) }
     var reloads by remember { mutableIntStateOf(0) }
@@ -233,13 +227,12 @@ private fun SingleInlineWidgetItem(
         density = density,
         onTouchDown = onTouchDown,
         onBoundsChange = onBoundsChange,
-        modifier = slotModifier,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(widgetSidePadding(placement, view))
+            .padding(vertical = Spacing.Small),
     )
 }
-
-@Composable
-internal fun columnPadding(placement: WidgetPlacement): PaddingValues =
-    if (placement.fullWidth) PaddingValues() else LocalWidgetColumnPadding.current
 
 @Composable
 internal fun InlineItemBody(

@@ -107,6 +107,7 @@ class HomeInlineWidgetSlotTest {
         val session = sessionFor(hostView, manager)
         val slot = WidgetSlotState()
         var fullWidth by mutableStateOf(false)
+        hostView.setPadding(8, 0, 8, 0)
         compose.setContent {
             DastLauncherTheme {
                 CompositionLocalProvider(LocalWidgetColumnPadding provides PaddingValues(start = 24.dp, end = 48.dp)) {
@@ -123,7 +124,7 @@ class HomeInlineWidgetSlotTest {
             }
         }
         compose.waitForIdle()
-        assertEquals(288, hostView.width)
+        assertEquals("the visible part ends at the margins", 288, hostView.width - 16)
 
         fullWidth = true
         compose.waitForIdle()

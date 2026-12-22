@@ -17,4 +17,8 @@ internal class HiddenPlayers {
     }
 
     fun clear() = profileOf.clear()
+
+    fun restore(players: Set<String>) = players.forEach { profileOf.putIfAbsent(it, ProfileKind.Personal) }
+
+    fun storable(): Set<String> = profileOf.filterValues { it != ProfileKind.Private }.keys.toSet()
 }

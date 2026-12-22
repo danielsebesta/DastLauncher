@@ -71,6 +71,11 @@ internal class SessionTracker(
         sessions[state.key] = state
     }
 
+    fun storableHiddenPlayers(): Set<String> = hiddenPlayers.storable() +
+        sessions.values
+            .filter { it.locallyHidden && it.profileKind != ProfileKind.Private }
+            .map { it.controller.packageName }
+
     operator fun get(key: String): SessionState? = sessions[key]
 
     fun values(): Collection<SessionState> = sessions.values

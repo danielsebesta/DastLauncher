@@ -50,6 +50,7 @@ class AndroidMediaPlaybackRepositoryTest {
     private val provider = FakeListenerProvider(listener)
     private val gateway = FakeGateway()
     private val index = FakeAppIndexRepository()
+    private val dismissed = FakeDismissedPlayersStore()
     private val apps = FakeAppLauncher()
     private val openedScreens = mutableListOf<Pair<PendingIntent, SourceBounds?>>()
     private var playerScreenOpens = true
@@ -65,6 +66,7 @@ class AndroidMediaPlaybackRepositoryTest {
         appIndex = index,
         gateway = gateway,
         playerOpener = PlayerOpener(context, index, apps, pendingIntents),
+        dismissedPlayers = dismissed,
         scope = scope,
         clock = { now },
     )
@@ -247,6 +249,30 @@ class AndroidMediaPlaybackRepositoryTest {
 
         returned.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
         assertEquals("Song", repository.card.value?.title)
+    }
+
+    @Test
+    fun aDismissedPlayerStaysHiddenAfterTheLauncherRestarts() = runTest {
+        val controller = playing("music.app", "Song")
+        repository(backgroundScope).dismissPlaying(controller)
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PAUSED))
+        assertEquals(setOf("music.app"), dismissed.players)
+
+        val restarted = repository(backgroundScope)
+        assertNull(restarted.card.value)
+
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
+        assertEquals("Song", restarted.card.value?.title)
+        assertEquals(emptySet<String>(), dismissed.players)
+    }
+
+    @Test
+    fun aPlayerStartedWhileTheLauncherWasAwayIsShown() = runTest {
+        dismissed.players = setOf("music.app")
+        gateway.controllers = listOf(playing("music.app", "Song"))
+
+        assertEquals("Song", repository(backgroundScope).card.value?.title)
+        assertEquals(emptySet<String>(), dismissed.players)
     }
 
     @Test

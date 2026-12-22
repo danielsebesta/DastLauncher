@@ -35,12 +35,12 @@ internal class StatusBarNotificationMapper @Inject constructor(
 ) {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val profiles = NotificationProfiles(context)
-    private val labels = NotificationLabels()
 
     fun map(
         notification: StatusBarNotification,
         importance: NotificationImportance,
         matchesInterruptionFilter: Boolean,
+        labels: NotificationLabels = NotificationLabels(),
     ): IncomingNotification {
         val profile = profiles.of(notification.user)
         val index = appIndex.index.value
@@ -52,7 +52,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
                 label = if (facts.skipLabelLookup(profile.kind, index.status)) {
                     AppDisplayName.fromPackage(notification.packageName)
                 } else {
-                    labels.of(notification.packageName, profile.id, index) {
+                    labels.of(notification.packageName, profile.id) {
                         labelOf(notification, index, profile.id.toLongOrNull())
                     }
                 },

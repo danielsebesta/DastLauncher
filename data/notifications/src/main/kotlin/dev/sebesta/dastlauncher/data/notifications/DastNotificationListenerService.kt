@@ -137,12 +137,14 @@ class DastNotificationListenerService : NotificationListenerService() {
             val filter = runCatching { currentInterruptionFilter }.getOrNull()?.let(::interruptionFilterOf)
                 ?: InterruptionFilter.ALL
             val scratch = Ranking()
+            val labels = NotificationLabels()
             val records = active.asList().mapActiveOrSkippingFailures { posted ->
                 val ranked = ranking != null && ranking.getRanking(posted.key, scratch)
                 mapper.map(
                     notification = posted,
                     importance = notificationImportanceOf(scratch.importance.takeIf { ranked }),
                     matchesInterruptionFilter = !ranked || scratch.matchesInterruptionFilter(),
+                    labels = labels,
                 )
             }
             synchronized(lifecycleLock) {

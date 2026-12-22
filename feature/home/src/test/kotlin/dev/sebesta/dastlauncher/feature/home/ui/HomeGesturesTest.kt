@@ -318,6 +318,29 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun leavingReorderModeDropsAHeldRow() {
+        favouriteDrag()
+
+        gestures.favouriteReorder.begin("a")
+        gestures.favouriteReorder.move("a", 250f)
+        gestures.favouriteReorder.reset()
+
+        assertFalse(gestures.drag.armed)
+        assertEquals(listOf("a", "b", "c"), gestures.drag.order(listOf("a", "b", "c")))
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun aFastDragCountsEverySwappedPlace() {
+        favouriteDrag()
+
+        gestures.favouriteReorder.begin("a")
+
+        assertEquals(2, gestures.drag.dragTo(250f))
+        assertEquals(0, gestures.drag.dragTo(251f))
+    }
+
+    @Test
     fun aCancelledFavouriteDragWritesNothingAndRestoresTheOrder() {
         favouriteDrag()
 

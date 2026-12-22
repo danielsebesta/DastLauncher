@@ -41,13 +41,16 @@ internal class FavouriteReorder(
     }
 
     fun cancel(key: String) {
-        if (drag.draggedKey != key) return
+        if (drag.draggedKey == key) reset()
+    }
+
+    fun reset() {
         autoScroll.stop()
         drag.cancel()
     }
 
     private fun follow() {
-        if (drag.dragTo(offsetY)) haptics.tick(TickStrength.Letter)
+        repeat(drag.dragTo(offsetY)) { haptics.tick(TickStrength.Letter) }
     }
 
     private fun heightOf(key: String): Float? = bounds.boundsOf(RowLayer.Favourites, key)?.height
@@ -55,5 +58,5 @@ internal class FavouriteReorder(
     private fun centreOf(key: String): Float? =
         bounds.boundsOf(RowLayer.Favourites, key)
             ?.takeIf { drag.draggedKey == key }
-            ?.let { it.center.y + drag.translationOf(key) }
+            ?.center?.y
 }

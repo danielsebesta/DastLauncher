@@ -548,7 +548,7 @@ class TouchArbiterTest {
     fun aLongPressOnTheGlanceHeaderAsksForNothingSoTheHeaderCanOpenItsSheet() {
         val run = searchRun().down(TouchTarget.Header).feed(ArbiterInput.LongPressElapsed)
 
-        assertTrue(run.state is ArbiterState.Undecided)
+        assertEquals(ArbiterState.ButtonOwned(1), run.state)
         assertTrue(run.effects.isEmpty())
         assertFalse(run.state.consumesTouches)
     }

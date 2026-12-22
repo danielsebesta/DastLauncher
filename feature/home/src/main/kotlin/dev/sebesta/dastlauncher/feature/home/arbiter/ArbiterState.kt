@@ -84,5 +84,3 @@ internal fun ArbiterState.Undecided.emptySpaceTapEffects(config: ArbiterConfig):
         emptyList()
     }
 }
-
-internal fun ArbiterState.RowLongPress.upEffects(): List<ArbiterEffect> = emptyList()

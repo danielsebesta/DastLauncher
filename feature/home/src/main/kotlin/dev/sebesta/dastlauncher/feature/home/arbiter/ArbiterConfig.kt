@@ -15,9 +15,10 @@ internal data class ArbiterConfig(
     val rowSwipeTowardOther: Boolean = true,
     val listClosed: Boolean = false,
 ) {
-    fun swipeUpOpensSearch(target: TouchTarget): Boolean = when (target) {
-        TouchTarget.Widget, TouchTarget.Card, TouchTarget.Rail, TouchTarget.ActionButton, TouchTarget.Editor -> false
-        else -> if (atRest) searchFromColumn else listClosed && searchFromColumn
+    fun swipeUpOpensSearch(target: TouchTarget): Boolean = if (atRest) {
+        target == TouchTarget.Other || searchFromColumn
+    } else {
+        listClosed && searchFromColumn
     }
 
     companion object {

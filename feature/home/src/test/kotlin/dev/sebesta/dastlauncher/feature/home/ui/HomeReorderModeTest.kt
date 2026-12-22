@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.ModeSwitcherState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -157,6 +158,19 @@ class HomeReorderModeTest {
         compose.onNodeWithContentDescription(string(R.string.home_rail_name)).assertIsDisplayed()
         compose.onNodeWithTag(HomeTestTags.ACTION_BUTTON).assertIsDisplayed()
         assertTrue(rowTop("Messages") < rowTop("Phone"))
+    }
+
+    @Test
+    fun favouritesCanBeReorderedWhileALauncherModeIsActive() {
+        show(ready().copy(editingFavourites = true, modeSwitcher = ModeSwitcherState(activeModeName = "Work")))
+        val moveDown = string(R.string.home_app_action_move_down)
+        val row = compose.onNodeWithTag(HomeTestTags.appRow(rowId(phone.id)))
+
+        val action = row.fetchSemanticsNode().config[SemanticsActions.CustomActions].first { it.label == moveDown }
+        compose.runOnIdle { action.action() }
+        compose.waitForIdle()
+
+        assertEquals(rowId(phone.id), events.filterIsInstance<HomeEvent.Reorder>().last().movedKey)
     }
 
     @Test

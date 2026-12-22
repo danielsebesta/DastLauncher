@@ -56,6 +56,8 @@ android {
         }
     }
 
+    sourceSets.getByName("benchmark").baselineProfiles.srcDir("src/release/generated/baselineProfiles")
+
     testOptions.unitTests.isIncludeAndroidResources = true
 }
 

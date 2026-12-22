@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.benchmark
 
+import android.content.Intent
 import androidx.benchmark.macro.MacrobenchmarkScope
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiObject2
@@ -15,6 +16,14 @@ private const val SWIPE_FROM_PERCENT = 75
 private const val SWIPE_TO_PERCENT = 25
 private const val PERCENT = 100
 private const val SCRUB_REACH_PERCENT = 80
+
+internal fun MacrobenchmarkScope.becomeHomeApp() {
+    device.executeShellCommand("cmd package set-home-activity ${TargetApp.PACKAGE}/.HomeActivity")
+}
+
+internal fun MacrobenchmarkScope.showHome() = startActivityAndWait(
+    Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(TargetApp.PACKAGE),
+)
 
 internal fun MacrobenchmarkScope.openAppListSection() {
     awaitRail().click()
@@ -47,7 +56,7 @@ private fun MacrobenchmarkScope.awaitRail(): UiObject2 = await(TargetApp.RAIL)
 
 private fun MacrobenchmarkScope.awaitAppList(): UiObject2 = await(TargetApp.APP_LIST)
 
-private fun MacrobenchmarkScope.await(tag: String): UiObject2 =
+internal fun MacrobenchmarkScope.await(tag: String): UiObject2 =
     find(tag) ?: run {
         device.pressHome()
         find(tag)

@@ -12,14 +12,39 @@ class BaselineProfileGenerator {
     val baselineProfileRule = BaselineProfileRule()
 
     @Test
-    fun homeUse() = baselineProfileRule.collect(
+    fun startup() = baselineProfileRule.collect(
         packageName = TargetApp.PACKAGE,
         includeInStartupProfile = true,
     ) {
-        startActivityAndWait()
+        becomeHomeApp()
+        showHome()
         finishOnboardingIfShown()
+    }
+
+    @Test
+    fun homeUse() = baselineProfileRule.collect(packageName = TargetApp.PACKAGE) {
+        becomeHomeApp()
+        showHome()
+        finishOnboardingIfShown()
+        openSearch()
+        closeSearch()
         openAppListSection()
         scrollAppList()
         scrubRail()
+        openAppSheet()
+        closeAppSheet()
+    }
+
+    @Test
+    fun mediaUse() {
+        TestPlayer().use {
+            baselineProfileRule.collect(packageName = TargetApp.PACKAGE) {
+                becomeHomeApp()
+                showHome()
+                finishOnboardingIfShown()
+                awaitMediaCard()
+                skipTracks()
+            }
+        }
     }
 }

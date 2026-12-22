@@ -22,6 +22,6 @@ class StartupBenchmark {
         iterations = TargetApp.ITERATIONS,
         startupMode = StartupMode.COLD,
     ) {
-        startActivityAndWait()
+        showHome()
     }
 }

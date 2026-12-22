@@ -18,7 +18,7 @@ internal interface OnboardingDataModule {
     fun onboardingPreferences(preferences: SharedPreferencesOnboardingPreferences): OnboardingPreferences
 
     @Binds
-    fun defaultAppPackages(packages: IntentDefaultAppPackages): DefaultAppPackages
+    fun defaultApps(apps: SystemDefaultApps): DefaultApps
 
     companion object {
         @Provides

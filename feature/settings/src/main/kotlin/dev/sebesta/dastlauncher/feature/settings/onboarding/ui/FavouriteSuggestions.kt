@@ -8,21 +8,22 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 internal object FavouriteSuggestions {
     const val LIMIT = 4
 
-    fun of(entries: List<AppEntry>, defaultPackages: List<String?> = emptyList()): List<AppEntryId> =
-        EssentialGroups
-            .mapIndexedNotNull { index, group -> preferredEntry(entries, group, defaultPackages.getOrNull(index)) }
-            .take(LIMIT)
+    fun of(entries: List<AppEntry>, defaults: List<List<DefaultApp>> = emptyList()): List<AppEntryId> {
+        val personalFirst = entries.sortedBy { it.profileKind != ProfileKind.Personal }
+        return EssentialGroups
+            .mapIndexedNotNull { index, wellKnown ->
+                defaults.getOrNull(index).orEmpty().firstNotNullOfOrNull(personalFirst::entryOf)
+                    ?: personalFirst.firstOrNull { it.id.packageName in wellKnown }
+            }
             .map { it.id }
-
-    private fun preferredEntry(entries: List<AppEntry>, group: List<String>, defaultPackage: String?): AppEntry? {
-        val byDefault = if (defaultPackage == null) {
-            emptyList()
-        } else {
-            entries.filter { it.id.packageName == defaultPackage }
-        }
-        val candidates = byDefault.ifEmpty { entries.filter { it.id.packageName in group } }
-        return candidates.firstOrNull { it.profileKind == ProfileKind.Personal } ?: candidates.firstOrNull()
+            .distinct()
+            .take(LIMIT)
     }
+}
+
+private fun List<AppEntry>.entryOf(app: DefaultApp): AppEntry? {
+    val samePackage = filter { it.id.packageName == app.packageName }
+    return samePackage.firstOrNull { it.id.activityName == app.activityName } ?: samePackage.firstOrNull()
 }
 
 internal fun AppIndex.pickableApps(): List<AppEntry> = entries.filter { !it.isSuspended && !it.isArchived }

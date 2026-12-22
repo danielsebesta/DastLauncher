@@ -54,7 +54,7 @@ class FavouriteSuggestionsTest {
                 entry("com.android.dialer", "Phone"),
                 entry("org.example.caller", "Caller"),
             ),
-            defaultPackages = listOf("org.example.caller", null, null, null),
+            defaults = listOf(listOf(DefaultApp("org.example.caller"))),
         )
 
         assertEquals(listOf("org.example.caller"), suggested.map { it.packageName })
@@ -64,7 +64,7 @@ class FavouriteSuggestionsTest {
     fun aMissingSystemDefaultFallsBackToTheWellKnownPackages() {
         val suggested = FavouriteSuggestions.of(
             entries = listOf(entry("com.android.dialer", "Phone")),
-            defaultPackages = listOf("org.example.absent", null, null, null),
+            defaults = listOf(listOf(DefaultApp("org.example.absent"))),
         )
 
         assertEquals(listOf("com.android.dialer"), suggested.map { it.packageName })
@@ -76,6 +76,35 @@ class FavouriteSuggestionsTest {
         val work = entry("com.android.dialer", "Phone", serial = 10, kind = ProfileKind.Work)
 
         assertEquals(listOf(personal.id), FavouriteSuggestions.of(listOf(work, personal)))
+    }
+
+    @Test
+    fun theActivityThatAnswersPicksTheIconOfAnAppWithSeveral() {
+        val suggested = FavouriteSuggestions.of(
+            entries = listOf(entry("com.android.contacts", "Contacts"), entry("com.android.contacts", "Dialler")),
+            defaults = listOf(listOf(DefaultApp("com.android.contacts", "Dialler"))),
+        )
+
+        assertEquals(listOf("Dialler"), suggested.map { it.activityName })
+    }
+
+    @Test
+    fun anAppThatIsTheDefaultForTwoThingsIsSuggestedOnce() {
+        val both = listOf(DefaultApp("org.example.talk"))
+
+        val suggested = FavouriteSuggestions.of(listOf(entry("org.example.talk", "Talk")), listOf(both, both))
+
+        assertEquals(listOf("org.example.talk"), suggested.map { it.packageName })
+    }
+
+    @Test
+    fun aChooserInPlaceOfADefaultGivesWayToTheNextHandler() {
+        val suggested = FavouriteSuggestions.of(
+            entries = listOf(entry("org.example.lens", "Lens")),
+            defaults = listOf(emptyList(), emptyList(), listOf(DefaultApp("android"), DefaultApp("org.example.lens"))),
+        )
+
+        assertEquals(listOf("org.example.lens"), suggested.map { it.packageName })
     }
 
     private fun entry(

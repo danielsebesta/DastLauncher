@@ -10,6 +10,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:common"))
     implementation(project(":core:datastore"))
     implementation(project(":core:gestures"))
     implementation(project(":core:designsystem"))

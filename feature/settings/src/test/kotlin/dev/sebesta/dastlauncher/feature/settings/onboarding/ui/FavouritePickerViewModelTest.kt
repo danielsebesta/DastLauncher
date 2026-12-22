@@ -175,7 +175,7 @@ class FavouritePickerViewModelTest {
     }
 
     private fun TestScope.picker(): FavouritePickerViewModel {
-        val viewModel = FavouritePickerViewModel(index, library, FakeDefaultAppPackages())
+        val viewModel = FavouritePickerViewModel(index, library, FakeDefaultApps())
         backgroundScope.launch { viewModel.uiState.collect {} }
         advanceUntilIdle()
         return viewModel

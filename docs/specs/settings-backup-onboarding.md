@@ -19,7 +19,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ### First run, after the role is granted
 
-7. One screen, "Ready", offers three choices: "Pick favourites" (multi-select app list, then home), "Restore from a backup file" (the import flow, rules 51–62) and "Start empty". Pressing Home on this screen counts as "Start empty".
+7. One screen, "Ready", offers three choices: "Pick favourites" (multi-select app list, then home), "Restore from a backup file" (the import flow, rules 51–62) and "Start empty". Pressing Home on this screen counts as "Start empty". The favourites picker opens with the phone, messages, camera and browser apps ticked at the top. They are the ones the system itself uses for a call, a text message, a photo and a web link, read without any permission; where the system would ask which app to use, an app that came with the phone goes first. An app that serves two of them is listed once.
 8. If DastLauncher becomes the home app by any other path (system settings, a chooser), the "Ready" screen appears once on its first start as home. Onboarding is then marked finished and never shown again; resetting settings does not bring it back.
 
 8a. **Moving between steps:** Welcome, Ready and the favourites picker slide a quarter of the width and fade, forwards towards the end edge and back the other way. With reduced motion they change at once.

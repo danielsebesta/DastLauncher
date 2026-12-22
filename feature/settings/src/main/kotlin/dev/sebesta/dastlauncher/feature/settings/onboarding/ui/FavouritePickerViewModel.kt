@@ -26,7 +26,7 @@ private val StopSharingAfterLastSubscriber = 5.seconds
 internal class FavouritePickerViewModel @Inject internal constructor(
     private val appIndex: AppIndexRepository,
     private val library: LibraryStore,
-    private val defaultAppPackages: DefaultAppPackages,
+    private val defaultApps: DefaultApps,
 ) : ViewModel() {
     private val query = MutableStateFlow("")
     private val ticks = MutableStateFlow<List<AppEntryId>>(emptyList())
@@ -54,7 +54,7 @@ internal class FavouritePickerViewModel @Inject internal constructor(
             val index = appIndex.index.first { it.status == AppIndexStatus.Ready }
             if (!suggested) {
                 suggested = true
-                val picked = FavouriteSuggestions.of(index.pickableApps(), defaultAppPackages.packages())
+                val picked = FavouriteSuggestions.of(index.pickableApps(), defaultApps.forEssentials())
                 suggestions.value = picked
                 ticks.value = picked
             }

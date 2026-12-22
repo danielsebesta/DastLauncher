@@ -150,7 +150,7 @@ internal fun homeMetrics(
     val movedTopLine = topLine + blockOffset
     val layout = railLayout(
         window = window,
-        top = railSpanTop(railBottom = railBottom, usableHeight = usableHeight),
+        top = railSpanTop(railBottom, window.height, usableHeight, compact),
         bottom = railBottom,
         entryCount = entryCount,
         stripWidth = stripWidth,
@@ -175,8 +175,14 @@ internal fun homeMetrics(
     )
 }
 
-internal fun railSpanTop(railBottom: Float, usableHeight: Float): Float =
-    railBottom - usableHeight.coerceAtLeast(0f) * HomeTokens.RAIL_SPAN_FRACTION
+internal fun railSpanTop(railBottom: Float, windowHeight: Float, usableHeight: Float, compact: Boolean): Float {
+    val span = if (compact) {
+        usableHeight * HomeTokens.RAIL_SPAN_FRACTION_COMPACT
+    } else {
+        windowHeight * HomeTokens.RAIL_SPAN_FRACTION
+    }
+    return railBottom - span.coerceAtLeast(0f)
+}
 
 private fun Density.blockRange(
     windowHeight: Float,
@@ -218,15 +224,15 @@ private fun Density.railLayout(
 )
 
 internal fun Density.railGlyphHeight(pitch: Float = Float.POSITIVE_INFINITY): Float = maxOf(
-    railFontPx(pitch),
+    railFontPx(pitch) * HomeTokens.GLYPH_CAP_SHARE,
     railSymbolPx(HomeTokens.StarGlyphSize, pitch),
     railSymbolPx(HomeTokens.GearGlyphSize, pitch),
 )
 
 internal fun Density.railSymbolPx(size: Dp, pitch: Float): Float =
-    min(size.toPx(), pitch * (size / HomeTokens.MinPitch))
+    min(size.toPx(), pitch * HomeTokens.SYMBOL_PITCH_FILL)
 
 internal fun Density.railFontPx(pitch: Float = Float.POSITIVE_INFINITY): Float = min(
     HomeTokens.GlyphFontSize.value * min(fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE) * density,
-    pitch * HomeTokens.GLYPH_PITCH_FILL,
+    pitch * HomeTokens.GLYPH_PITCH_FILL / HomeTokens.GLYPH_CAP_SHARE,
 )

@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -124,6 +125,7 @@ private fun rememberGlyphs(entries: List<RailEntry>, pitch: Float): Glyphs {
         fontSize = fontSize,
         lineHeight = fontSize,
         fontWeight = FontWeight.Medium,
+        platformStyle = PlatformTextStyle(includeFontPadding = false),
     )
     val cappedDensity = remember(density) { Density(density.density, 1f) }
     return remember(entries, style, cappedDensity) {

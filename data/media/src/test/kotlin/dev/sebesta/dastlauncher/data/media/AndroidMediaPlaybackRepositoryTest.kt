@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.PlaybackState
+import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
@@ -285,6 +286,37 @@ class AndroidMediaPlaybackRepositoryTest {
         }
     }
 
+    @Test
+    fun `a playback change keeps the track without copying its metadata again`() = runTest {
+        val player = playing("music", "Song")
+        gateway.controllers = listOf(player)
+        val repository = repository(backgroundScope)
+        runCurrent()
+        val reads = player.metadataReads
+
+        player.emitPlayback(playbackState(PlaybackState.STATE_PAUSED))
+        runCurrent()
+
+        assertEquals(reads, player.metadataReads)
+        assertEquals("Song", repository.card.value?.title)
+    }
+
+    @Test
+    fun `artwork is kept at card size`() = runTest {
+        val player = playing("music", "Song")
+        player.media = MediaMetadata.Builder()
+            .putString(MediaMetadata.METADATA_KEY_TITLE, "Song")
+            .putBitmap(MediaMetadata.METADATA_KEY_ART, createBitmap(1200, 600))
+            .build()
+        gateway.controllers = listOf(player)
+        val repository = repository(backgroundScope)
+        runCurrent()
+
+        val artwork = repository.card.value?.artwork
+        assertEquals(320, artwork?.width)
+        assertEquals(160, artwork?.height)
+    }
+
     private class FakeSessionController(
         override val packageName: String,
         override val key: String,
@@ -306,7 +338,12 @@ class AndroidMediaPlaybackRepositoryTest {
 
         override fun playbackState(): PlaybackState? = playback
 
-        override fun metadata(): MediaMetadata? = media
+        var metadataReads = 0
+
+        override fun metadata(): MediaMetadata? {
+            metadataReads++
+            return media
+        }
 
         override fun transportControls(): SessionTransport = transport
 

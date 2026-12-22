@@ -5,6 +5,31 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-22
+
+### Added
+- Favourites are reordered in their own mode, opened with "Reorder favorites" in an app's sheet or in the home menu. Rows get a handle and move at once; Done, Back or Home ends the mode.
+- Icon and symbol names are translated into all 15 languages.
+
+### Changed
+- A drag on Home no longer picks up a favourite, so it only scrolls, pulls Home or opens search.
+- The first-run steps slide from one to the next, and Home shows one tip at a time instead of three.
+
+### Fixed
+- The launcher no longer crashes when Android disconnects its notification access while notifications are being read.
+- Search no longer opens by itself after the screen rotates or the theme changes. The Lock screen gesture had the same flaw.
+- Reopening search within 30 seconds shows the results again, not only the text.
+- Pressing Back on Home no longer closes Home and builds it again.
+- The title in the player no longer disappears for a moment when the track changes.
+- In landscape the whole alphabet rail stays below the status bar.
+- The Arabic notification summary shows the right number of apps.
+
+### Performance
+- The alphabet rail and the list are smoother, because the list is drawn through one layer instead of several.
+- Album covers are read only when the track changes and are kept small, which saves work and memory while music plays.
+- Notifications are read less often during bursts of changes.
+- Search, app sheets and the player are compiled ahead of time after an install or update.
+
 ## [0.1.3] - 2026-12-21
 
 ### Added

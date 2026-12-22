@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">Default</string>
   <string name="settings_font_size_large">Large</string>
   <string name="settings_font_size_larger">Larger</string>
-  <string name="settings_themed_icons_title">Themed icons</string>
-  <string name="settings_themed_icons_summary">Match app icons to your accent color</string>
-  <string name="settings_themed_icons_summary_before_api33">Requires a themed icon pack on this Android version</string>
   <string name="settings_icon_shape_title">Icon shape</string>
   <string name="settings_icon_shape_previous">Previous shape</string>
   <string name="settings_icon_shape_next">Next shape</string>
@@ -289,10 +286,8 @@
   <string name="appearance_group_theme">Theme</string>
   <string name="appearance_group_text_icons">Text and icons</string>
   <string name="settings_icon_packs_title">Icon pack</string>
-  <string name="settings_icon_pack_system">System</string>
   <string name="settings_icon_pack_themed">Themed icon pack</string>
-  <string name="settings_icon_pack_system_summary">Use each app\'s own icon</string>
-  <string name="settings_icon_pack_preset_material_you_summary">System monochrome icons when supported</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Every icon in the colors of your wallpaper</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Minimal Material Symbols icons</string>
   <string name="settings_icon_pack_picker_heading">Global icon pack</string>
   <string name="settings_unknown_app_icons_heading">Unknown apps</string>
@@ -397,12 +392,9 @@
   <string name="settings_language_system_summary">System default</string>
   <string name="settings_language_unavailable">App language settings aren\'t available on this device.</string>
   <string name="settings_search_synonyms_language">language, locale, system language, app language, translation</string>
-  <string name="settings_icon_derive_title">Themed look for every app</string>
-  <string name="settings_icon_derive_summary">Cuts a tinted glyph out of icons that have no themed layer. Needs themed icons.</string>
   <string name="settings_icon_contrast_title">Icon contrast</string>
   <string name="settings_icon_invert_title">Invert icon colors</string>
   <string name="settings_icon_invert_summary">Swaps light and dark in color icons.</string>
-  <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons</string>
   <string name="settings_search_contacts_title">Contacts</string>

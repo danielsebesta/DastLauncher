@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">ברירת מחדל</string>
   <string name="settings_font_size_large">גדול</string>
   <string name="settings_font_size_larger">גדול יותר</string>
-  <string name="settings_themed_icons_title">סמלים עם ערכת נושא</string>
-  <string name="settings_themed_icons_summary">התאמת סמלי האפליקציות לצבע ההדגשה</string>
-  <string name="settings_themed_icons_summary_before_api33">דורש חבילת סמלים עם ערכת נושא בגרסת Android הזו</string>
   <string name="settings_icon_shape_title">צורת סמלים</string>
   <string name="settings_icon_shape_previous">הצורה הקודמת</string>
   <string name="settings_icon_shape_next">הצורה הבאה</string>
@@ -289,10 +286,8 @@
   <string name="appearance_group_theme">ערכת נושא</string>
   <string name="appearance_group_text_icons">טקסט וסמלים</string>
   <string name="settings_icon_packs_title">חבילת סמלים</string>
-  <string name="settings_icon_pack_system">מערכת</string>
   <string name="settings_icon_pack_themed">חבילת סמלים עם ערכת נושא</string>
-  <string name="settings_icon_pack_system_summary">שימוש בסמל של כל אפליקציה</string>
-  <string name="settings_icon_pack_preset_material_you_summary">סמלי מערכת חד-גוניים כשנתמך</string>
+  <string name="settings_icon_pack_preset_material_you_summary">כל הסמלים בצבעי הטפט שלכם</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">סמלי Material Symbols מינימליים</string>
   <string name="settings_icon_pack_picker_heading">חבילת סמלים גלובלית</string>
   <string name="settings_unknown_app_icons_heading">אפליקציות לא מוכרות</string>
@@ -397,12 +392,9 @@
   <string name="settings_language_system_summary">ברירת המחדל של המערכת</string>
   <string name="settings_language_unavailable">הגדרות שפת האפליקציה לא זמינות במכשיר הזה.</string>
   <string name="settings_search_synonyms_language">language, locale, system language, app language, translation, שפה, שפת מערכת, שפת האפליקציה, תרגום, עברית</string>
-  <string name="settings_icon_derive_title">מראה עם ערכת נושא לכל אפליקציה</string>
-  <string name="settings_icon_derive_summary">חותך גליף צבוע מסמלים שאין להם שכבת ערכת נושא. דורש סמלים עם ערכת נושא.</string>
   <string name="settings_icon_contrast_title">ניגודיות סמלים</string>
   <string name="settings_icon_invert_title">היפוך צבעי סמלים</string>
   <string name="settings_icon_invert_summary">מחליף בהיר וכהה בסמלים צבעוניים.</string>
-  <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize, מתאר סמל, צללית, וקטור, אייקונים אחידים</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, ניגודיות, חיזוק, חדות סמלים</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, היפוך, נגטיב, סמלים כהים</string>
   <string name="settings_search_contacts_title">אנשי קשר</string>

@@ -155,8 +155,6 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
         ),
     ),
     ListDef(SettingKey.ICON_PACK_PACKAGES),
-    FlagDef(SettingKey.THEMED_ICONS, false),
-    FlagDef(SettingKey.ICON_DERIVE_GLYPH, false),
     NumberDef(SettingKey.ICON_CONTRAST, 0, 0..ICON_CONTRAST_MAX),
     FlagDef(SettingKey.ICON_INVERT, false),
     FlagDef(SettingKey.MATERIAL_SYMBOLS_DEFAULT, false),

@@ -16,8 +16,6 @@ interface AppIconLoader {
 
     val privateProfileSerial: StateFlow<Long?>
 
-    val themedIcons: StateFlow<Boolean>
-
     fun setPrivateProfileSerial(serial: Long?)
 
     suspend fun kindOf(id: AppEntryId, style: IconStyle = IconStyle.Colour): AppIconKind?

@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">Domyślny</string>
   <string name="settings_font_size_large">Duży</string>
   <string name="settings_font_size_larger">Większy</string>
-  <string name="settings_themed_icons_title">Ikony z motywem</string>
-  <string name="settings_themed_icons_summary">Dopasowuje ikony aplikacji do koloru akcentowego</string>
-  <string name="settings_themed_icons_summary_before_api33">Wymaga pakietu ikon z motywem w tej wersji Androida</string>
   <string name="settings_icon_shape_title">Kształt ikon</string>
   <string name="settings_icon_shape_previous">Poprzedni kształt</string>
   <string name="settings_icon_shape_next">Następny kształt</string>
@@ -303,10 +300,8 @@
   <string name="appearance_group_theme">Motyw</string>
   <string name="appearance_group_text_icons">Tekst i ikony</string>
   <string name="settings_icon_packs_title">Pakiet ikon</string>
-  <string name="settings_icon_pack_system">Systemowy</string>
   <string name="settings_icon_pack_themed">Pakiet ikon z motywem</string>
-  <string name="settings_icon_pack_system_summary">Używaj własnych ikon każdej aplikacji</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Systemowe ikony monochromatyczne, gdy aplikacja je oferuje</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Wszystkie ikony w kolorach tapety</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Dołączone ikony Material Symbols tam, gdzie dostępny jest domyślny symbol</string>
   <string name="settings_icon_pack_picker_heading">Wybierz jeden globalny pakiet ikon</string>
   <string name="settings_unknown_app_icons_heading">Nieznane aplikacje</string>
@@ -456,12 +451,9 @@
   <string name="settings_language_system_summary">DastLauncher używa języka systemu</string>
   <string name="settings_language_unavailable">Ustawienia języka aplikacji są niedostępne na tym urządzeniu.</string>
   <string name="settings_search_synonyms_language">language, locale, system language, app language, translation, język, język systemu, język aplikacji, tłumaczenie</string>
-  <string name="settings_icon_derive_title">Motyw dla każdej aplikacji</string>
-  <string name="settings_icon_derive_summary">Wycina barwiony glif z ikon bez warstwy motywu. Wymaga włączonych ikon z motywem.</string>
   <string name="settings_icon_contrast_title">Kontrast ikon</string>
   <string name="settings_icon_invert_title">Odwróć kolory ikon</string>
   <string name="settings_icon_invert_summary">Zamienia jasne kolory na ciemne i odwrotnie.</string>
-  <string name="settings_search_synonyms_icon_derive">kontur ikony, sylwetka, wektoryzacja</string>
   <string name="settings_search_synonyms_icon_contrast">kontrast, wzmocnienie, ostrość ikon</string>
   <string name="settings_search_synonyms_icon_invert">odwróć, negatyw, ciemne ikony</string>
   <string name="settings_search_contacts_title">Kontakty</string>

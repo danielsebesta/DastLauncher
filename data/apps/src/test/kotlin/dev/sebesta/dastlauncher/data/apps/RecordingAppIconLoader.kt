@@ -18,7 +18,6 @@ internal class RecordingAppIconLoader : AppIconLoader {
     private val privateProfile = MutableStateFlow<Long?>(null)
 
     override val privateProfileSerial: StateFlow<Long?> = privateProfile.asStateFlow()
-    override val themedIcons: StateFlow<Boolean> = MutableStateFlow(false)
 
     val forgottenProfiles = mutableListOf<Long>()
 

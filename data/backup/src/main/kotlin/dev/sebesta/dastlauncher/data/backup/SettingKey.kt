@@ -46,8 +46,6 @@ object SettingKey {
     const val FONT_SIZE_LARGE: String = "large"
     const val FONT_SIZE_LARGER: String = "larger"
     const val ICON_PACK_PACKAGES: String = "icon_pack_packages"
-    const val THEMED_ICONS: String = "themed_icons"
-    const val ICON_DERIVE_GLYPH: String = "icon_derive_glyph"
     const val ICON_CONTRAST: String = "icon_contrast"
     const val ICON_INVERT: String = "icon_invert"
     const val MATERIAL_SYMBOLS_DEFAULT: String = "material_symbols_default"

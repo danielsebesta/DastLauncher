@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">Predefinita</string>
   <string name="settings_font_size_large">Grande</string>
   <string name="settings_font_size_larger">Più grande</string>
-  <string name="settings_themed_icons_title">Icone a tema</string>
-  <string name="settings_themed_icons_summary">Abbina le icone delle app al colore di risalto</string>
-  <string name="settings_themed_icons_summary_before_api33">Richiede un pacchetto di icone a tema su questa versione di Android</string>
   <string name="settings_icon_shape_title">Forma delle icone</string>
   <string name="settings_icon_shape_previous">Forma precedente</string>
   <string name="settings_icon_shape_next">Forma successiva</string>
@@ -289,10 +286,8 @@
   <string name="appearance_group_theme">Tema</string>
   <string name="appearance_group_text_icons">Testo e icone</string>
   <string name="settings_icon_packs_title">Pacchetto di icone</string>
-  <string name="settings_icon_pack_system">Sistema</string>
   <string name="settings_icon_pack_themed">Pacchetto di icone a tema</string>
-  <string name="settings_icon_pack_system_summary">Usa l’icona fornita da ogni app</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Icone monocromatiche di sistema, se supportate</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Tutte le icone nei colori del tuo sfondo</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Icone Material Symbols minimali</string>
   <string name="settings_icon_pack_picker_heading">Pacchetto di icone globale</string>
   <string name="settings_unknown_app_icons_heading">App sconosciute</string>
@@ -397,12 +392,9 @@
   <string name="settings_language_system_summary">Predefinita di sistema</string>
   <string name="settings_language_unavailable">Le impostazioni della lingua dell’app non sono disponibili su questo dispositivo.</string>
   <string name="settings_search_synonyms_language">language, locale, lingua di sistema, lingua dell’app, traduzione, lingua</string>
-  <string name="settings_icon_derive_title">Aspetto a tema per ogni app</string>
-  <string name="settings_icon_derive_summary">Ritaglia un glifo colorato dalle icone senza livello a tema. Richiede le icone a tema.</string>
   <string name="settings_icon_contrast_title">Contrasto delle icone</string>
   <string name="settings_icon_invert_title">Inverti i colori delle icone</string>
   <string name="settings_icon_invert_summary">Scambia chiaro e scuro nelle icone a colori.</string>
-  <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize, contorno icona, vettorializzare</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, contrasto, nitidezza icone</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, inverti, negativo, icone scure</string>
   <string name="settings_search_contacts_title">Contatti</string>

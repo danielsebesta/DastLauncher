@@ -36,7 +36,6 @@ internal fun Int.toDimPercent(): Int {
 }
 
 internal fun Preferences.iconTweaks(): IconTweaks = IconTweaks(
-    deriveGlyph = get(StoredKeys.IconDeriveGlyph) ?: false,
     contrastPercent = (get(StoredKeys.IconContrast) ?: 0).coerceIn(0, IconTweaks.MAX_CONTRAST_PERCENT),
     invert = get(StoredKeys.IconInvert) ?: false,
 )

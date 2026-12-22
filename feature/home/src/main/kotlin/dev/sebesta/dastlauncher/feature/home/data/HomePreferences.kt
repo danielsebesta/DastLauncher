@@ -22,8 +22,6 @@ data class HomePreferences(
     val blockOffsetDp: Int = 0,
     val statusBarVisible: Boolean = true,
     val privateSpaceHideWhenLocked: Boolean = false,
-    val themedIcons: Boolean = false,
-    val deriveGlyph: Boolean = false,
 ) {
     val railWidthDp: Int get() = if (showRail) stripWidthDp else 0
 

@@ -41,9 +41,6 @@
     <string name="settings_font_size_default">Varsayılan</string>
     <string name="settings_font_size_large">Büyük</string>
     <string name="settings_font_size_larger">Daha büyük</string>
-    <string name="settings_themed_icons_title">Temalı simgeler</string>
-    <string name="settings_themed_icons_summary">Vurgu renginize uygun uygulama simgeleri</string>
-    <string name="settings_themed_icons_summary_before_api33">Bu Android sürümünde temalı simge paketi gerekir</string>
     <string name="settings_icon_shape_title">Simge şekli</string>
     <string name="settings_icon_shape_previous">Önceki şekil</string>
     <string name="settings_icon_shape_next">Sonraki şekil</string>
@@ -283,10 +280,8 @@
     <string name="appearance_group_theme">Tema</string>
     <string name="appearance_group_text_icons">Metin ve simgeler</string>
     <string name="settings_icon_packs_title">Simge paketi</string>
-    <string name="settings_icon_pack_system">Sistem</string>
     <string name="settings_icon_pack_themed">Temalı simge paketi</string>
-    <string name="settings_icon_pack_system_summary">Her uygulamanın kendi simgesini kullan</string>
-    <string name="settings_icon_pack_preset_material_you_summary">Desteklendiğinde sistem tek renkli simgeleri</string>
+    <string name="settings_icon_pack_preset_material_you_summary">Tüm simgeler duvar kâğıdınızın renklerinde</string>
     <string name="settings_icon_pack_preset_material_symbols_summary">Minimal Material Symbols simgeleri</string>
     <string name="settings_icon_pack_picker_heading">Genel simge paketi</string>
     <string name="settings_unknown_app_icons_heading">Bilinmeyen uygulamalar</string>
@@ -391,12 +386,9 @@
   <string name="settings_language_system_summary">Sistem varsayılanı</string>
   <string name="settings_language_unavailable">Uygulama dili ayarları bu cihazda kullanılamıyor.</string>
   <string name="settings_search_synonyms_language">language, locale, system language, app language, translation, dil, sistem dili, uygulama dili, çeviri, türkçe</string>
-  <string name="settings_icon_derive_title">Her uygulama için temalı görünüm</string>
-  <string name="settings_icon_derive_summary">Temalı katmanı olmayan simgelerden renkli bir glif çıkarır. Temalı simgeler gerekir.</string>
   <string name="settings_icon_contrast_title">Simge kontrastı</string>
   <string name="settings_icon_invert_title">Simge renklerini ters çevir</string>
   <string name="settings_icon_invert_summary">Renkli simgelerde açık ve koyuyu değiştirir.</string>
-  <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize, simge ana hatları, siluet, vektörleştir, temalı görünüm</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, kontrast, güçlendir, simge keskinliği</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, ters çevir, negatif, koyu simgeler, renkleri ters çevir</string>
   <string name="settings_search_contacts_title">Kişiler</string>

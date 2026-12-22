@@ -52,7 +52,7 @@ internal class ThemedAppIconScreenshotTest {
     private var hostView: View? = null
 
     @Test
-    fun theThemedGlyphIsTintedOnItsPlateAndTheColourIconIsNot() {
+    fun theThemedGlyphIsTintedOnItsPlate() {
         composeRule.setContent {
             val hostComposeView = LocalView.current
             SideEffect { hostView = hostComposeView }
@@ -69,20 +69,12 @@ internal class ThemedAppIconScreenshotTest {
                         modifier = Modifier.padding(Spacing.Large),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
                     ) {
-                        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current, themedOn = true)) {
+                        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current)) {
                             LoadedAppIcon(
                                 id = MapsId,
                                 label = "Maps",
                                 shape = AppIconShape.RoundedSquare,
                                 modifier = Modifier.testTag(THEMED_ICON_TAG),
-                            )
-                        }
-                        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current, themedOn = false)) {
-                            LoadedAppIcon(
-                                id = MapsId,
-                                label = "Maps",
-                                shape = AppIconShape.RoundedSquare,
-                                modifier = Modifier.testTag(COLOUR_ICON_TAG),
                             )
                         }
                     }
@@ -95,7 +87,7 @@ internal class ThemedAppIconScreenshotTest {
             redraw = { composeRule.runOnUiThread { hostView?.rootView?.invalidate() } },
         )
         waitForThemedGlyph()
-        assertThemedGlyphAndColourIcon()
+        assertThemedGlyph()
         composeRule.onNodeWithTag(SCENE_TAG).captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/ThemedAppIcon.png",
             roborazziOptions = screenshotOptions(),
@@ -112,19 +104,15 @@ internal class ThemedAppIconScreenshotTest {
         }
     }
 
-    private fun assertThemedGlyphAndColourIcon() {
+    private fun assertThemedGlyph() {
         val themed = composeRule.onNodeWithTag(THEMED_ICON_TAG).captureToImage().toPixelMap()
         assertEquals(glyphColour.toArgb(), themed[themed.width / 2, themed.height / 2].toArgb())
         assertEquals(plateColour.toArgb(), themed[themed.width / NEAR_EDGE_DIVISOR, themed.height / 2].toArgb())
-
-        val colour = composeRule.onNodeWithTag(COLOUR_ICON_TAG).captureToImage().toPixelMap()
-        assertEquals(Color.White.toArgb(), colour[colour.width / 2, colour.height / 2].toArgb())
     }
 
     private companion object {
-        const val SCENE_TAG = "themed and colour icons"
+        const val SCENE_TAG = "themed icon scene"
         const val THEMED_ICON_TAG = "themed icon"
-        const val COLOUR_ICON_TAG = "colour icon"
         const val LOAD_TIMEOUT_MILLIS = 5_000L
 
         const val NEAR_EDGE_DIVISOR = 10

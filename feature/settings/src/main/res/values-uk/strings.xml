@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">За замовчуванням</string>
   <string name="settings_font_size_large">Великий</string>
   <string name="settings_font_size_larger">Більший</string>
-  <string name="settings_themed_icons_title">Тематичні значки</string>
-  <string name="settings_themed_icons_summary">Підлаштовувати значки додатків під колір акценту</string>
-  <string name="settings_themed_icons_summary_before_api33">Потрібен пакет тематичних значків для цієї версії Android</string>
   <string name="settings_icon_shape_title">Форма значків</string>
   <string name="settings_icon_shape_previous">Попередня форма</string>
   <string name="settings_icon_shape_next">Наступна форма</string>
@@ -303,10 +300,8 @@
   <string name="appearance_group_theme">Тема</string>
   <string name="appearance_group_text_icons">Текст і значки</string>
   <string name="settings_icon_packs_title">Пакет значків</string>
-  <string name="settings_icon_pack_system">Системний</string>
   <string name="settings_icon_pack_themed">Пакет тематичних значків</string>
-  <string name="settings_icon_pack_system_summary">Використовувати власний значок кожного додатка</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Системні монохромні значки, якщо додаток їх підтримує</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Усі значки в кольорах ваших шпалер</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Мінімалістичні значки Material Symbols</string>
   <string name="settings_icon_pack_picker_heading">Виберіть один глобальний пакет значків</string>
   <string name="settings_unknown_app_icons_heading">Невідомі додатки</string>
@@ -411,12 +406,9 @@
   <string name="settings_language_system_summary">DastLauncher використовує мову системи</string>
   <string name="settings_language_unavailable">Налаштування мови додатка недоступні на цьому пристрої.</string>
   <string name="settings_search_synonyms_language">мова, мова системи, мова додатка, локаль, переклад, language, locale, system language, app language, translation</string>
-  <string name="settings_icon_derive_title">Тематичний вигляд для кожного додатка</string>
-  <string name="settings_icon_derive_summary">Вирізає забарвлений гліф зі значків без тематичного шару. Потрібно ввімкнути тематичні значки.</string>
   <string name="settings_icon_contrast_title">Контраст значків</string>
   <string name="settings_icon_invert_title">Інвертувати кольори значків</string>
   <string name="settings_icon_invert_summary">Міняє світлі кольори на темні й навпаки у кольорових значках.</string>
-  <string name="settings_search_synonyms_icon_derive">контур значка, силует, векторизація, icon outline, silhouette, vectorize</string>
   <string name="settings_search_synonyms_icon_contrast">контраст, посилення, різкість значків, contrast, boost, icon sharpness</string>
   <string name="settings_search_synonyms_icon_invert">інвертувати, негатив, темні значки, invert, negative, dark icons</string>
   <string name="settings_search_contacts_title">Контакти</string>

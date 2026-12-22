@@ -98,7 +98,6 @@ internal object SettingsPreviewData {
     val searchResults = SettingsUiState(
         searchQuery = "icon",
         searchResults = listOf(
-            SearchableSetting.ThemedIcons,
             SearchableSetting.IconShape,
             SearchableSetting.IconPack,
             SearchableSetting.IconsMaterialYou,

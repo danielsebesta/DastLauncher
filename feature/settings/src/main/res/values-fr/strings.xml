@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">Par défaut</string>
   <string name="settings_font_size_large">Grande</string>
   <string name="settings_font_size_larger">Très grande</string>
-  <string name="settings_themed_icons_title">Icônes à thème</string>
-  <string name="settings_themed_icons_summary">Assortir les icônes à votre couleur d\'accentuation</string>
-  <string name="settings_themed_icons_summary_before_api33">Nécessite un pack d\'icônes à thème sur cette version d\'Android</string>
   <string name="settings_icon_shape_title">Forme des icônes</string>
   <string name="settings_icon_shape_previous">Forme précédente</string>
   <string name="settings_icon_shape_next">Forme suivante</string>
@@ -289,10 +286,8 @@
   <string name="appearance_group_theme">Thème</string>
   <string name="appearance_group_text_icons">Texte et icônes</string>
   <string name="settings_icon_packs_title">Pack d\'icônes</string>
-  <string name="settings_icon_pack_system">Système</string>
   <string name="settings_icon_pack_themed">Pack d\'icônes à thème</string>
-  <string name="settings_icon_pack_system_summary">Utiliser l\'icône propre à chaque appli</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Icônes monochromes du système quand l\'appli en propose</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Toutes les icônes aux couleurs de votre fond d\'écran</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Icônes Material Symbols minimalistes</string>
   <string name="settings_icon_pack_picker_heading">Choisir un pack d\'icônes global</string>
   <string name="settings_unknown_app_icons_heading">Applis inconnues</string>
@@ -397,12 +392,9 @@
   <string name="settings_language_system_summary">DastLauncher suit la langue du système</string>
   <string name="settings_language_unavailable">Les paramètres de langue de l\'appli ne sont pas disponibles sur cet appareil.</string>
   <string name="settings_search_synonyms_language">language, locale, langue du système, langue de l\'application, traduction, langue</string>
-  <string name="settings_icon_derive_title">Icônes à thème pour toutes les applis</string>
-  <string name="settings_icon_derive_summary">Crée une icône teintée à partir des icônes sans version à thème. Nécessite les icônes à thème.</string>
   <string name="settings_icon_contrast_title">Contraste des icônes</string>
   <string name="settings_icon_invert_title">Inverser les couleurs des icônes</string>
   <string name="settings_icon_invert_summary">Inverse les zones claires et sombres des icônes en couleur.</string>
-  <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize, contour d\'icône, silhouette, vectoriser</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, contraste, renforcer, netteté des icônes</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, inverser, négatif, icônes sombres</string>
   <string name="settings_search_contacts_title">Contacts</string>

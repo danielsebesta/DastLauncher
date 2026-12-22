@@ -91,9 +91,8 @@ class StoredValuesDefaultsTest {
     fun `icon tweaks default neutral and contrast clamps to its range`() {
         assertEquals(IconTweaks(), mutablePreferencesOf().iconTweaks())
         assertEquals(
-            IconTweaks(deriveGlyph = true, contrastPercent = 100, invert = true),
+            IconTweaks(contrastPercent = 100, invert = true),
             mutablePreferencesOf(
-                StoredKeys.IconDeriveGlyph to true,
                 StoredKeys.IconContrast to 250,
                 StoredKeys.IconInvert to true,
             ).iconTweaks(),
@@ -147,8 +146,6 @@ class StoredValuesDefaultsTest {
             StoredKeys.LegacyCornerActionEnabled,
             StoredKeys.LegacyActionButtonTap,
             StoredKeys.LegacyActionButtonSwipeUp,
-            StoredKeys.ThemedIcons,
-            StoredKeys.IconDeriveGlyph,
             StoredKeys.IconContrast,
             StoredKeys.IconInvert,
             StoredKeys.FontSize,

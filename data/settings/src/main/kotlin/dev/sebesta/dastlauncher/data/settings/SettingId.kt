@@ -8,7 +8,6 @@ enum class SettingId(val section: SettingSection) {
     ClockStyle(SettingSection.Appearance),
     ListDensity(SettingSection.Appearance),
     IconPacks(SettingSection.Appearance),
-    ThemedIcons(SettingSection.Appearance),
     IconShape(SettingSection.Appearance),
     ShowIcons(SettingSection.Appearance),
     ShowLabels(SettingSection.Appearance),

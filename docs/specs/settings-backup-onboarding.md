@@ -190,7 +190,6 @@ S14. **Moving between steps:** a step slides a quarter of the width and fades, f
 | Appearance | Wallpaper dim | Slider, 0–80 % | 25 % | customisation |
 | Appearance | Font | List picker | Bundled font | customisation |
 | Appearance | Icon packs | Reorderable list | None (app icons) | customisation |
-| Appearance | Themed icons | Switch | Off | customisation |
 | Appearance | Icon shape | List picker | System shape | customisation |
 | Appearance | Show icons / Show labels | Switches (rule 37) | On / On | home |
 | Appearance | Language | Opens system page | Current app language | this spec |

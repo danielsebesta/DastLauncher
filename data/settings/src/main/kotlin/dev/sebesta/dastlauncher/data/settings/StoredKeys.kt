@@ -22,8 +22,6 @@ internal object StoredKeys {
 
     val LegacyActionButtonTap = stringPreferencesKey("home_action_button_tap")
     val LegacyActionButtonSwipeUp = stringPreferencesKey("home_action_button_swipe_up")
-    val ThemedIcons = booleanPreferencesKey("themed_icons")
-    val IconDeriveGlyph = booleanPreferencesKey("icon_derive_glyph")
     val IconContrast = intPreferencesKey("icon_contrast")
     val IconInvert = booleanPreferencesKey("icon_invert")
     val FontSize = stringPreferencesKey("font_size")

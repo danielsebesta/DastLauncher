@@ -27,7 +27,6 @@ interface SettingsRepository {
         setIconShape(next.iconShape)
         setFont(next.font)
         setFontSize(next.fontSize)
-        setThemedIcons(next.themedIcons)
         setIconTweaks(next.iconTweaks)
         setMaterialSymbolsDefault(next.materialSymbolsDefault)
         setUnknownAppIconFallback(next.unknownAppIconFallback)
@@ -47,8 +46,6 @@ interface SettingsRepository {
     suspend fun setFontSize(size: FontSize) = Unit
 
     suspend fun setCustomFont(font: CustomFont?) = Unit
-
-    suspend fun setThemedIcons(on: Boolean)
 
     suspend fun setIconTweaks(tweaks: IconTweaks) = Unit
 

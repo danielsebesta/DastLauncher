@@ -30,8 +30,6 @@ internal class StoredHomePreferencesSource @Inject constructor(
             blockOffsetDp = home.blockOffsetDp,
             statusBarVisible = !home.hideStatusBar,
             privateSpaceHideWhenLocked = home.privateSpaceHideWhenLocked,
-            themedIcons = appearance.themedIcons,
-            deriveGlyph = appearance.iconTweaks.deriveGlyph,
         )
     }
 }

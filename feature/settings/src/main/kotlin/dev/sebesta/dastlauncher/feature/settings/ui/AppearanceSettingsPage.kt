@@ -118,15 +118,6 @@ private fun AppearanceTextIconsGroup(
                 enabled = enabled,
             )
         }
-        setting(SearchableSetting.ThemedIcons) {
-            SettingsSwitchRow(
-                title = stringResource(R.string.settings_themed_icons_title),
-                summary = stringResource(themedIconsSummary()),
-                checked = appearance.themedIcons,
-                onCheckedChange = { onEvent(SettingsEvent.ThemedIconsChanged(it)) },
-                enabled = enabled,
-            )
-        }
         iconTweakRows(appearance, enabled, onEvent)
         setting(SearchableSetting.IconShape) {
             SettingsValueRow(
@@ -140,13 +131,11 @@ private fun AppearanceTextIconsGroup(
             val selected = selectedIconPacks.firstOrNull()
             val preset = selectedIconSourcePreset(
                 selectedIconPacks,
-                appearance.themedIcons,
                 appearance.materialSymbolsDefault,
             )
             val value = installedIconPacks.firstOrNull { it.packageName == selected }?.label
                 ?: selected
-                ?: preset?.let { stringResource(it.labelRes) }
-                ?: stringResource(R.string.settings_icon_pack_system)
+                ?: preset?.let { stringResource(it.labelRes) }.orEmpty()
             SettingsNavigationRow(
                 title = stringResource(R.string.settings_icon_packs_title),
                 summary = value,
@@ -165,17 +154,6 @@ private fun SettingsCardGroupScope.iconTweakRows(
     enabled: Boolean,
     onEvent: (SettingsEvent) -> Unit,
 ) {
-    setting(SearchableSetting.IconDeriveGlyph) {
-        SettingsSwitchRow(
-            title = stringResource(R.string.settings_icon_derive_title),
-            summary = stringResource(R.string.settings_icon_derive_summary),
-            checked = appearance.iconTweaks.deriveGlyph,
-            onCheckedChange = {
-                onEvent(SettingsEvent.IconTweaksChanged(appearance.iconTweaks.copy(deriveGlyph = it)))
-            },
-            enabled = enabled && appearance.themedIcons,
-        )
-    }
     setting(SearchableSetting.IconContrast) {
         SettingsSliderRow(
             title = stringResource(R.string.settings_icon_contrast_title),
@@ -203,13 +181,6 @@ private fun SettingsCardGroupScope.iconTweakRows(
 }
 
 private enum class AppearanceDialog { Theme, Font, FontSize, IconShape }
-
-private fun themedIconsSummary(): Int =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        R.string.settings_themed_icons_summary
-    } else {
-        R.string.settings_themed_icons_summary_before_api33
-    }
 
 @Composable
 private fun AppearanceDialogs(
@@ -288,7 +259,6 @@ private fun AppearanceSettingsPageDarkPreview() {
                     homeDimPercent = 30,
                     iconShape = AppIconShape.RoundedSquare,
                     font = LauncherFont.System,
-                    themedIcons = true,
                 ),
                 isLoading = false,
             ),

@@ -22,7 +22,6 @@ class SettingsModelsDefaultsTest {
         assertEquals(AppIconShape.System, appearance.iconShape)
         assertEquals(LauncherFont.Allo, appearance.font)
         assertEquals(FontSize.Default, appearance.fontSize)
-        assertFalse(appearance.themedIcons)
         assertFalse(appearance.materialSymbolsDefault)
         assertEquals(UnknownAppIconFallback.Default, appearance.unknownAppIconFallback)
         assertEquals(IconTweaks(), appearance.iconTweaks)
@@ -67,7 +66,6 @@ class SettingsModelsDefaultsTest {
     @Test
     fun `icon tweaks are neutral only when nothing is reworked`() {
         assertTrue(IconTweaks().isNeutral)
-        assertFalse(IconTweaks(deriveGlyph = true).isNeutral)
         assertFalse(IconTweaks(contrastPercent = 10).isNeutral)
         assertFalse(IconTweaks(invert = true).isNeutral)
     }

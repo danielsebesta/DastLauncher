@@ -67,7 +67,6 @@ internal class PreferencesSettingsRepository @Inject constructor(
         launcher.copy(
             font = font,
             homeDimPercent = stored.homeDimPercent,
-            themedIcons = preferences[StoredKeys.ThemedIcons] ?: false,
             iconTweaks = preferences.iconTweaks(),
             fontSize = preferences[StoredKeys.FontSize].toFontSize(),
             customFont = preferences.customFont()
@@ -176,13 +175,8 @@ internal class PreferencesSettingsRepository @Inject constructor(
         }
     }
 
-    override suspend fun setThemedIcons(on: Boolean) {
-        dataStore.edit { it[StoredKeys.ThemedIcons] = on }
-    }
-
     override suspend fun setIconTweaks(tweaks: IconTweaks) {
         dataStore.edit {
-            it[StoredKeys.IconDeriveGlyph] = tweaks.deriveGlyph
             it[StoredKeys.IconContrast] = tweaks.contrastPercent.coerceIn(0, IconTweaks.MAX_CONTRAST_PERCENT)
             it[StoredKeys.IconInvert] = tweaks.invert
         }

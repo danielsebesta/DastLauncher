@@ -27,7 +27,7 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
-class ThemedIconsSettingsRepositoryTest {
+class IconTweaksSettingsRepositoryTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()
 
@@ -39,41 +39,6 @@ class ThemedIconsSettingsRepositoryTest {
     }
 
     @Test
-    fun anEmptyFileReadsThemedIconsAsOff() = runTest {
-        val repository = PreferencesSettingsRepository(
-            store(),
-            FakeLauncherSettingsStore(),
-            FakeHomeSettingsStore(),
-            NoCustomFonts(),
-        )
-
-        assertEquals(false, repository.appearance.first().themedIcons)
-        assertEquals(AppearanceSettings(), repository.appearance.first())
-    }
-
-    @Test
-    fun theThemedIconsChoiceIsStoredUnderItsBackupName() = runTest {
-        val store = store()
-        val repository =
-            PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore(), NoCustomFonts())
-
-        repository.setThemedIcons(on = true)
-
-        assertEquals(true, repository.appearance.first().themedIcons)
-        assertEquals(true, store.data.first()[booleanPreferencesKey("themed_icons")])
-    }
-
-    @Test
-    fun aStoredThemedIconsFlagIsReadIntoTheAppearance() = runTest {
-        val store = store()
-        store.edit { it[booleanPreferencesKey("themed_icons")] = true }
-        val repository =
-            PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore(), NoCustomFonts())
-
-        assertEquals(true, repository.appearance.first().themedIcons)
-    }
-
-    @Test
     fun theIconTweaksAreStoredAndReadBackThroughTheAppearance() = runTest {
         val repository =
             PreferencesSettingsRepository(
@@ -82,7 +47,7 @@ class ThemedIconsSettingsRepositoryTest {
                 FakeHomeSettingsStore(),
                 NoCustomFonts(),
             )
-        val tweaks = IconTweaks(deriveGlyph = true, contrastPercent = 40, invert = true)
+        val tweaks = IconTweaks(contrastPercent = 40, invert = true)
 
         repository.setIconTweaks(tweaks)
 

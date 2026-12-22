@@ -11,6 +11,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The phone, messages, camera and browser apps are ticked in advance when favorites are chosen.
 
 ### Changed
+- Every icon now matches the colors of your wallpaper. Icons without a themed version get one made from their own picture, so the two switches for it are gone. Icon packs and per-app choices stay as you set them.
 - The alphabet rail opens in a round bow and follows the finger across the screen, and its letter bubble sits closer to the letters.
 - A tap on the media card opens the app that is playing.
 - Black bars around a video picture are cut off in the player, so the cover fills its place.

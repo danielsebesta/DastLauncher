@@ -41,9 +41,6 @@
   <string name="settings_font_size_default">Predvolená</string>
   <string name="settings_font_size_large">Veľká</string>
   <string name="settings_font_size_larger">Väčšia</string>
-  <string name="settings_themed_icons_title">Tematické ikony</string>
-  <string name="settings_themed_icons_summary">Zafarbiť monochromatickú vrstvu aplikácie farbou zvýraznenia</string>
-  <string name="settings_themed_icons_summary_before_api33">V tejto verzii Androidu vyžaduje balík tematických ikon</string>
   <string name="settings_icon_shape_title">Tvar ikon</string>
   <string name="settings_icon_shape_previous">Predchádzajúci tvar</string>
   <string name="settings_icon_shape_next">Ďalší tvar</string>
@@ -303,10 +300,8 @@
   <string name="appearance_group_theme">Motív</string>
   <string name="appearance_group_text_icons">Text a ikony</string>
   <string name="settings_icon_packs_title">Balík ikon</string>
-  <string name="settings_icon_pack_system">Systémový</string>
   <string name="settings_icon_pack_themed">Balík tematických ikon</string>
-  <string name="settings_icon_pack_system_summary">Používať ikony jednotlivých aplikácií</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Systémové monochromatické ikony, ak ich aplikácia ponúka</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Všetky ikony vo farbách vašej tapety</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Zabudované symboly Material Symbols, ak je predvolený k dispozícii</string>
   <string name="settings_icon_pack_picker_heading">Vyberte jeden globálny balík ikon</string>
   <string name="settings_unknown_app_icons_heading">Neznáme aplikácie</string>
@@ -411,12 +406,9 @@
   <string name="settings_language_system_summary">DastLauncher používa jazyk systému</string>
   <string name="settings_language_unavailable">Nastavenia jazyka nie sú v tomto zariadení dostupné.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, jazyk systému, jazyk aplikácie, preklad</string>
-  <string name="settings_icon_derive_title">Tematický vzhľad pre všetky aplikácie</string>
-  <string name="settings_icon_derive_summary">Z ikon bez tematickej vrstvy vyreže zafarbený obrys. Vyžaduje tematické ikony.</string>
   <string name="settings_icon_contrast_title">Kontrast ikon</string>
   <string name="settings_icon_invert_title">Invertovať farby ikon</string>
   <string name="settings_icon_invert_summary">Vymení svetlé a tmavé vo farebných ikonách.</string>
-  <string name="settings_search_synonyms_icon_derive">obrys ikony, silueta, vektorizácia</string>
   <string name="settings_search_synonyms_icon_contrast">kontrast, zvýraznenie, ostrosť ikon</string>
   <string name="settings_search_synonyms_icon_invert">invertovať, negatív, tmavé ikony</string>
   <string name="settings_search_contacts_title">Kontakty</string>

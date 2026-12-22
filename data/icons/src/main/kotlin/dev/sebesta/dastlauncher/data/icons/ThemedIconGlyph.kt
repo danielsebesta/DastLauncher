@@ -14,7 +14,6 @@ object ThemedIconGlyph {
         IconRenderer.renderMonochrome(drawable, sizePx, shape.glyphSafeZoneFraction())?.let { monochrome ->
             return monochrome.bitmap
         }
-        if (!tweaks.deriveGlyph) return null
         val options = GlyphExtractionOptions.from(
             conversion = IconConversion.NEUTRAL,
             contrastPercent = IconTweakRenderer.resolvedContrastPercent(tweaks, IconConversion.NEUTRAL),

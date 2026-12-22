@@ -84,7 +84,6 @@ internal class IconPipeline @Inject constructor(
             }
             if (!tweaks.isNeutral) {
                 append(":tweaks=")
-                append(tweaks.deriveGlyph)
                 append(tweaks.contrastPercent)
                 append(tweaks.invert)
             }
@@ -316,9 +315,7 @@ internal class IconPipeline @Inject constructor(
             IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx, request.appIconShape)
 
         else -> IconRenderer.renderPackArt(drawable, request.sizePx).let {
-            val derive = tweaks.deriveGlyph ||
-                (conversion.makesGlyph && conversion != IconConversion.NEUTRAL)
-            if (request.style == IconStyle.Monochrome && derive) {
+            if (conversion.makesGlyph && conversion != IconConversion.NEUTRAL) {
                 derivedGlyph(it, conversion, request.appIconShape)
             } else {
                 it
@@ -343,7 +340,6 @@ internal class IconPipeline @Inject constructor(
     private fun packKind(drawable: Drawable, resolved: ResolvedIcon.PackDrawable, themed: Boolean): AppIconKind = when {
         resolved.themed && themed -> AppIconKind.Monochrome
         drawable is AdaptiveIconDrawable -> AppIconKind.Adaptive
-        themed && tweaks.deriveGlyph -> AppIconKind.Monochrome
         else -> AppIconKind.PackArt
     }
 
@@ -447,11 +443,9 @@ internal class IconPipeline @Inject constructor(
         @Suppress("CyclomaticComplexMethod")
         private fun renderPlatform(request: IconRequest, monochromeLayer: Boolean): RenderedIcon? {
             val conversion = stored.conversion
-            val converted = stored is PerAppIconChoice.ConvertedAppIcon
             val drawable = platformDrawable()
             if (drawable == null) return null
-            val wantsGlyph = themed && conversion.source != IconConversionSource.ColourIcon &&
-                (tweaks.deriveGlyph || converted)
+            val wantsGlyph = themed && conversion.source != IconConversionSource.ColourIcon
             if (!wantsGlyph) {
                 return if (monochromeLayer && conversion.source == IconConversionSource.Automatic) {
                     IconRenderer.renderMonochrome(
@@ -542,9 +536,7 @@ internal class IconPipeline @Inject constructor(
         private fun platformKind(): AppIconKind? {
             val drawable = platformDrawable() ?: return null
             val conversion = stored.conversion
-            val converted = stored is PerAppIconChoice.ConvertedAppIcon
-            val wantsGlyph = themed && conversion.source != IconConversionSource.ColourIcon &&
-                (tweaks.deriveGlyph || converted)
+            val wantsGlyph = themed && conversion.source != IconConversionSource.ColourIcon
             return if (wantsGlyph) {
                 AppIconKind.Monochrome
             } else {

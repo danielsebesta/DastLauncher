@@ -24,7 +24,7 @@ import org.junit.Rule
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class ThemedIconsSettingsViewModelTest {
+class IconTweaksSettingsViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
@@ -49,22 +49,9 @@ class ThemedIconsSettingsViewModelTest {
     )
 
     @Test
-    fun themedIconsAreOffUntilTheSwitchTurnsThemOn() = runTest {
-        val viewModel = viewModel()
-        viewModel.uiState.test {
-            assertEquals(false, awaitItem().appearance.themedIcons)
-
-            viewModel.onEvent(SettingsEvent.ThemedIconsChanged(on = true))
-
-            assertEquals(true, awaitItem().appearance.themedIcons)
-            assertEquals(true, settings.appearance.value.themedIcons)
-        }
-    }
-
-    @Test
     fun theIconTweaksComeStraightBackInTheReadModel() = runTest {
         val viewModel = viewModel()
-        val tweaks = IconTweaks(deriveGlyph = true, contrastPercent = 30, invert = true)
+        val tweaks = IconTweaks(contrastPercent = 30, invert = true)
         viewModel.uiState.test {
             assertEquals(IconTweaks(), awaitItem().appearance.iconTweaks)
 

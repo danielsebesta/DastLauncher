@@ -42,7 +42,6 @@ internal data class RowEnvironment(
     val onShortcutLaunch: (HomeShortcut, SourceBounds?) -> Unit = { _, _ -> },
     val onShortcutOptions: (HomeShortcut, ShortcutSheetOriginState) -> Unit = { _, _ -> },
     val loadShortcutIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
-    val shortcutIconRevision: Int = 0,
 )
 
 internal fun RowEnvironment.rowInUse(layer: RowLayer, id: String): Boolean =
@@ -70,10 +69,6 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
     val thumbSide = scene.state.preferences.thumbSide
     val showFavouriteLabels = scene.state.preferences.showFavouriteLabels
     val reorderMode = scene.state.editingFavourites
-    val shortcutIconRevision = listOf(
-        scene.state.preferences.themedIcons,
-        scene.state.preferences.deriveGlyph,
-    ).hashCode()
     val wrappedNotifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) }
     val notifications = rememberUpdatedState(wrappedNotifications)
     return remember(
@@ -88,7 +83,6 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
         scene.column.reducedMotion,
         handlers,
         scene.loadShortcutRowIcon,
-        shortcutIconRevision,
     ) {
         RowEnvironment(
             thumbSide = thumbSide,
@@ -112,7 +106,6 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
             onShortcutLaunch = if (reorderMode) { _, _ -> } else handlers.onShortcutLaunch,
             onShortcutOptions = handlers.onShortcutOptions,
             loadShortcutIcon = scene.loadShortcutRowIcon,
-            shortcutIconRevision = shortcutIconRevision,
         )
     }
 }

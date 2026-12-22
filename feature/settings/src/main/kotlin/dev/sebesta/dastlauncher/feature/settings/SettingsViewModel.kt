@@ -278,11 +278,6 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
-        is SettingsEvent.ThemedIconsChanged -> {
-            save { setThemedIcons(event.on) }
-            true
-        }
-
         is SettingsEvent.UnknownAppIconFallbackSelected -> {
             save { setUnknownAppIconFallback(event.fallback) }
             true
@@ -429,16 +424,9 @@ class SettingsViewModel @Inject internal constructor(
 
     private suspend fun applyIconSourcePreset(preset: IconSourcePreset) {
         when (preset) {
-            IconSourcePreset.System -> {
-                iconPackSettings.select(null)
-                settings.setMaterialSymbolsDefault(false)
-                settings.setThemedIcons(false)
-            }
-
             IconSourcePreset.MaterialYou -> {
                 iconPackSettings.select(null)
                 settings.setMaterialSymbolsDefault(false)
-                settings.setThemedIcons(true)
             }
 
             IconSourcePreset.MaterialSymbols -> {

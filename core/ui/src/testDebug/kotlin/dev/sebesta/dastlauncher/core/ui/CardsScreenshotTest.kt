@@ -9,6 +9,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -41,6 +42,7 @@ internal class CardsScreenshotTest(private val case: Case) {
     val composeRule = createComposeRule()
 
     private var hostView: View? = null
+    private var glyphColour = Color.Unspecified
 
     @Test
     fun matchesGolden() {
@@ -61,6 +63,7 @@ internal class CardsScreenshotTest(private val case: Case) {
                     wallpaper = WallpaperHint.NoColors,
                     reducedMotion = false,
                 ) {
+                    glyphColour = MaterialTheme.colorScheme.onSecondaryContainer
                     Surface(
                         modifier = Modifier.fillMaxWidth().testTag(CARD_TAG),
                         color = MaterialTheme.colorScheme.background,
@@ -91,16 +94,8 @@ internal class CardsScreenshotTest(private val case: Case) {
 
     private fun waitForLoadedIcons() {
         composeRule.waitUntil(timeoutMillis = LOAD_TIMEOUT_MILLIS) {
-            val adaptive = composeRule.onNodeWithTag(LOADED_ICON_TAG).captureToImage().toPixelMap()
-            val legacy = composeRule.onNodeWithTag(LOADED_LEGACY_TAG).captureToImage().toPixelMap()
-            val adaptiveCentre = adaptive[adaptive.width / 2, adaptive.height / 2]
-            val legacyCentre = legacy[legacy.width / 2, legacy.height / 2]
-            val legacySpread = maxOf(legacyCentre.red, legacyCentre.green, legacyCentre.blue) -
-                minOf(legacyCentre.red, legacyCentre.green, legacyCentre.blue)
-            adaptiveCentre.red > WHITE_CHANNEL_MIN &&
-                adaptiveCentre.green > WHITE_CHANNEL_MIN &&
-                adaptiveCentre.blue > WHITE_CHANNEL_MIN &&
-                legacySpread > LEGACY_COLOUR_SPREAD_MIN
+            val icon = composeRule.onNodeWithTag(LOADED_ICON_TAG).captureToImage().toPixelMap()
+            icon[icon.width / 2, icon.height / 2].toArgb() == glyphColour.toArgb()
         }
     }
 
@@ -111,8 +106,6 @@ internal class CardsScreenshotTest(private val case: Case) {
     companion object {
         private const val CARD_TAG = "card"
         private const val LOAD_TIMEOUT_MILLIS = 5_000L
-        private const val WHITE_CHANNEL_MIN = 0.9f
-        private const val LEGACY_COLOUR_SPREAD_MIN = 0.2f
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")

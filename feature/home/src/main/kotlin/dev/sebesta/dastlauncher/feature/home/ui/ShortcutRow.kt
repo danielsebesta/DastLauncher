@@ -69,7 +69,7 @@ internal fun ShortcutRow(
         onClick = onClick,
         onLongClick = onOptions.takeUnless { environment.reorderMode },
         onLongClickLabel = optionsLabel,
-        icon = { ShortcutIcon(shortcut, environment.loadShortcutIcon, environment.shortcutIconRevision) },
+        icon = { ShortcutIcon(shortcut, environment.loadShortcutIcon) },
         modifier = modifier
             .reorderRow(reorderable, id, environment)
             .rowPlateBleed(bleed)
@@ -125,11 +125,10 @@ private fun Modifier.rowMenuKeys(enabled: Boolean, onMenu: () -> Unit): Modifier
 internal fun ShortcutIcon(
     shortcut: HomeShortcut,
     load: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
-    revision: Int = 0,
 ) {
     val density = LocalDensity.current
     val sizePx = with(density) { Sizes.HomeRowIcon.roundToPx() }
-    val icon by produceState<ShortcutRowIcon?>(null, shortcut.key, load, sizePx, revision) {
+    val icon by produceState<ShortcutRowIcon?>(null, shortcut.key, load, sizePx) {
         value = load?.invoke(shortcut, sizePx)
     }
     val badge: (@Composable () -> Unit)? =

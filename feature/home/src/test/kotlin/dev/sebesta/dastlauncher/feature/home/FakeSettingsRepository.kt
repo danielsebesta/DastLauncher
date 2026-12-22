@@ -31,8 +31,6 @@ internal class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setFont(font: LauncherFont) = Unit
 
-    override suspend fun setThemedIcons(on: Boolean) = Unit
-
     override suspend fun setThumbSide(side: ThumbSide) = Unit
 
     override suspend fun setHomeBlockOffset(offsetDp: Int) {

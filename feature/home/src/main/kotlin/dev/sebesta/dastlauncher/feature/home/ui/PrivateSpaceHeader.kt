@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -66,13 +67,13 @@ internal fun PrivateSpaceHeader(
             label = "private space actions",
         ) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(HomeTokens.TagGap)) {
-                TextButton(onClick = onInstallApps) {
-                    Text(stringResource(R.string.home_private_install))
-                }
+                WallpaperTextButton(stringResource(R.string.home_private_install), onInstallApps)
                 if (offersSettings) {
-                    TextButton(onClick = onOpenSettings, modifier = Modifier.testTag(HomeTestTags.PRIVATE_SETTINGS)) {
-                        Text(stringResource(R.string.home_private_settings))
-                    }
+                    WallpaperTextButton(
+                        text = stringResource(R.string.home_private_settings),
+                        onClick = onOpenSettings,
+                        modifier = Modifier.testTag(HomeTestTags.PRIVATE_SETTINGS),
+                    )
                 }
             }
         }
@@ -123,9 +124,22 @@ private fun PrivateSpaceTitleRow(
                 )
             }
         }
-        TextButton(onClick = { onLockChange(!isLocked) }) {
-            Text(stringResource(if (isLocked) R.string.home_private_unlock else R.string.home_private_lock))
-        }
+        WallpaperTextButton(
+            text = stringResource(if (isLocked) R.string.home_private_unlock else R.string.home_private_lock),
+            onClick = { onLockChange(!isLocked) },
+        )
+    }
+}
+
+@Composable
+private fun WallpaperTextButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val wallpaper = DastTheme.onWallpaperColors
+    TextButton(
+        onClick = onClick,
+        modifier = modifier,
+        colors = ButtonDefaults.textButtonColors(contentColor = wallpaper.onWallpaper),
+    ) {
+        Text(text = text, style = wallpaper.shadowed(MaterialTheme.typography.labelLarge))
     }
 }
 

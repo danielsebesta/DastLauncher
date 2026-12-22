@@ -32,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -83,7 +84,9 @@ internal fun SheetHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val activate = if (onActivate != null) {
-            Modifier.clickable(onClickLabel = openLabel, role = Role.Button, onClick = onActivate)
+            Modifier
+                .clip(MaterialTheme.shapes.medium)
+                .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onActivate)
         } else {
             Modifier.focusable()
         }
@@ -135,6 +138,7 @@ internal fun AppSheetHeader(
         Row(
             modifier = Modifier
                 .weight(1f)
+                .clip(MaterialTheme.shapes.medium)
                 .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onActivate)
                 .focusRequester(focus)
                 .semantics(mergeDescendants = true) {

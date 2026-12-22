@@ -42,6 +42,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalLocale
@@ -286,6 +287,7 @@ private fun AppPickerRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
+            .clip(MaterialTheme.shapes.medium)
             .clickable(role = Role.Button, onClick = onToggle)
             .semantics(mergeDescendants = true) { stateDescription = stateLabel }
             .padding(vertical = Spacing.Small),
@@ -349,6 +351,7 @@ private fun ProviderRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
+            .clip(MaterialTheme.shapes.medium)
             .clickable(role = Role.Button) { onSelect(item.selection) }
             .padding(start = Spacing.ExtraLarge, top = Spacing.Small, bottom = Spacing.Small),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Large),

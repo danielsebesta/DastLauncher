@@ -128,6 +128,7 @@ private fun ChoiceRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
+            .clip(MaterialTheme.shapes.large)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = Spacing.Large, vertical = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,

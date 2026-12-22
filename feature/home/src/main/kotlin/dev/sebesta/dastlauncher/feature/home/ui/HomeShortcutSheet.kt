@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -160,6 +161,7 @@ private fun ShortcutActionsPage(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .clip(MaterialTheme.shapes.medium)
                 .clickable(role = Role.Button, onClickLabel = stringResource(R.string.home_app_action_open)) {
                     onEvent(HomeEvent.ShortcutRowLaunchRequested(shortcut, null))
                 }

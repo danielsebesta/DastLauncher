@@ -16,7 +16,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 
 private const val CHECK_MILLIS = 250L
-private const val CALM_CHECKS = 4
+private const val CALM_CHECKS = 6
 
 @Composable
 fun WhatsNewAfterUpdate(

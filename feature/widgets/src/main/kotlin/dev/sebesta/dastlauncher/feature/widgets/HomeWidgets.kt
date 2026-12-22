@@ -56,6 +56,8 @@ class HomeWidgets internal constructor(
     private val clockContent: @Composable (WidgetSlotState, Modifier) -> Unit,
     private val messagesContent: @Composable (Modifier) -> Unit,
 ) {
+    fun isResizing(): Boolean = state.value.resizing
+
     @Composable
     fun Slot(state: WidgetSlotState) = slotContent(state)
 

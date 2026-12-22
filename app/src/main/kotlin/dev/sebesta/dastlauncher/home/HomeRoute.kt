@@ -8,7 +8,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -46,6 +50,7 @@ fun HomeRoute(
         )
         val popupWidgets = rememberPopupWidgets(widgets)
         val fillingWidget = widgets.fillingWidget()
+        var newsShown by remember { mutableStateOf(false) }
         CloseOnHomeButton(enabled = fillingWidget != null) { widgets.exitFillScreen() }
         Box(modifier.fillMaxSize()) {
             HomeWithSearch(
@@ -54,18 +59,9 @@ fun HomeRoute(
                         onOpenSearch = { onOpenSearch("") },
                         onOpenSettings = openSettings,
                         modifier = homeModifier,
-                        covered = covered || fillingWidget != null,
+                        covered = covered || fillingWidget != null || newsShown,
                         searchReveal = reveal,
-                        header = {
-                            val clockSlot = LocalGlanceHomeMenuHost.current.clockWidgetSlot
-                            GlanceRoute(
-                                clockReplacement = if (widgets.hasClockReplacement() && clockSlot != null) {
-                                    { widgets.ClockReplacement(clockSlot) }
-                                } else {
-                                    null
-                                },
-                            )
-                        },
+                        header = { HomeHeader(widgets) },
                         onAddWidget = widgets.openPicker,
                         widget = { slot -> widgets.Slot(slot) },
                         popupWidgets = popupWidgets,
@@ -88,19 +84,36 @@ fun HomeRoute(
             )
             widgets.Messages(Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
         }
-        WhatsNewAfterUpdate(isHomeCalm = rememberHomeCalm(homeViewModel)) { close ->
+        WhatsNewAfterUpdate(isHomeCalm = rememberHomeCalm(homeViewModel, widgets)) { close ->
             CloseOnHomeButton(enabled = true, onClose = close)
+            DisposableEffect(Unit) {
+                newsShown = true
+                onDispose { newsShown = false }
+            }
         }
     }
 }
 
 @Composable
-private fun rememberHomeCalm(homeViewModel: HomeViewModel): () -> Boolean {
+private fun HomeHeader(widgets: HomeWidgets) {
+    val clockSlot = LocalGlanceHomeMenuHost.current.clockWidgetSlot
+    GlanceRoute(
+        clockReplacement = if (widgets.hasClockReplacement() && clockSlot != null) {
+            { widgets.ClockReplacement(clockSlot) }
+        } else {
+            null
+        },
+    )
+}
+
+@Composable
+private fun rememberHomeCalm(homeViewModel: HomeViewModel, widgets: HomeWidgets): () -> Boolean {
     val activity = LocalActivity.current as? HomeActivity
-    return remember(homeViewModel, activity) {
+    return remember(homeViewModel, widgets, activity) {
         {
             val untouchedSince = activity?.lastTouchedAt ?: 0L
-            homeViewModel.isAtRest && SystemClock.uptimeMillis() - untouchedSince > UNTOUCHED_MILLIS
+            val untouched = SystemClock.uptimeMillis() - untouchedSince > UNTOUCHED_MILLIS
+            untouched && homeViewModel.isAtRest && !widgets.isResizing()
         }
     }
 }

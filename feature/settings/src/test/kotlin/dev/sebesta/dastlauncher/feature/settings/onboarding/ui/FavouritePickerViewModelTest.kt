@@ -6,9 +6,11 @@ import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -174,10 +176,33 @@ class FavouritePickerViewModelTest {
         assertEquals(emptyList<String>(), picker().uiState.value.rows.map { it.label })
     }
 
-    private fun TestScope.picker(): FavouritePickerViewModel {
-        val viewModel = FavouritePickerViewModel(index, library, FakeDefaultApps())
-        backgroundScope.launch { viewModel.uiState.collect {} }
+    @Test
+    fun nothingCanBeTickedBeforeTheSuggestionsAreIn() = runTest {
+        val viewModel = picker(FakeDefaultApps(answersAfter = { delay(LOOKUP_MILLIS) }), settle = false)
+        runCurrent()
+        assertTrue(viewModel.uiState.value.isLoading)
+
         advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.isLoading)
+        assertEquals(2, viewModel.uiState.value.selectedCount)
+    }
+
+    @Test
+    fun anAppThatIsRemovedDuringTheLookupIsNotSuggested() = runTest {
+        val viewModel = picker(FakeDefaultApps(answersAfter = { index.current.value = readyIndex(messages, maps) }))
+
+        assertEquals(listOf("Messages"), viewModel.uiState.value.suggestions.map { it.label })
+        assertEquals(1, viewModel.uiState.value.selectedCount)
+    }
+
+    private fun TestScope.picker(
+        defaults: DefaultApps = FakeDefaultApps(),
+        settle: Boolean = true,
+    ): FavouritePickerViewModel {
+        val viewModel = FavouritePickerViewModel(index, library, defaults)
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        if (settle) advanceUntilIdle()
         return viewModel
     }
 
@@ -186,5 +211,6 @@ class FavouritePickerViewModelTest {
 
     private companion object {
         const val WORK_SERIAL = 10L
+        const val LOOKUP_MILLIS = 100L
     }
 }

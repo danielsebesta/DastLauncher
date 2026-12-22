@@ -49,6 +49,14 @@ class SystemDefaultAppsTest {
     }
 
     @Test
+    fun theCameraOfThePhoneWinsEvenWhenItOnlyTakesStillImages() = runTest {
+        install("org.example.filters", system = false, filterFor(MediaStore.ACTION_IMAGE_CAPTURE))
+        install("com.motorola.camera", system = true, filterFor(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))
+
+        assertEquals("com.motorola.camera", apps.forEssentials()[CAMERA].first().packageName)
+    }
+
+    @Test
     fun aPhoneWithoutAnyOfThemSuggestsNothing() = runTest {
         assertEquals(ESSENTIALS, apps.forEssentials().size)
         assertTrue(apps.forEssentials()[CAMERA].isEmpty())

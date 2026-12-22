@@ -28,8 +28,10 @@ internal class SystemDefaultApps @Inject constructor(
         listOf(
             chosen(dialerPackage(), handlersOf(Intent(Intent.ACTION_DIAL))),
             chosen(smsPackage(), handlersOf(Intent(Intent.ACTION_SENDTO, schemeOnly("smsto")))),
-            handlersOf(Intent(MediaStore.ACTION_IMAGE_CAPTURE)) +
-                handlersOf(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)),
+            handlersOf(
+                Intent(MediaStore.ACTION_IMAGE_CAPTURE),
+                Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA),
+            ),
             handlersOf(
                 Intent(Intent.ACTION_VIEW, schemeOnly("http")).addCategory(Intent.CATEGORY_BROWSABLE),
             ),
@@ -49,11 +51,14 @@ internal class SystemDefaultApps @Inject constructor(
     }
 
     @SuppressLint("QueryPermissionsNeeded")
-    private fun handlersOf(intent: Intent): List<DefaultApp> {
-        val preferred = packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
-        val others = packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
-            .sortedByDescending { it.isPartOfTheSystem }
-        return (listOfNotNull(preferred) + others)
+    private fun handlersOf(vararg intents: Intent): List<DefaultApp> {
+        val answers = intents.associateWith { intent ->
+            packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
+        }
+        val chosenAmongSeveral = answers.filterValues { it.size > 1 }.keys.mapNotNull { intent ->
+            packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
+        }
+        return (chosenAmongSeveral + answers.values.flatten().sortedByDescending { it.isPartOfTheSystem })
             .mapNotNull { it.activityInfo }
             .map { DefaultApp(it.packageName, it.name) }
             .distinct()

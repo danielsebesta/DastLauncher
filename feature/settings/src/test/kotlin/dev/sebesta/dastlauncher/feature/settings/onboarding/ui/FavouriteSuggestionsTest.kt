@@ -98,6 +98,19 @@ class FavouriteSuggestionsTest {
     }
 
     @Test
+    fun anAppWithAnIconForEachOfTwoThingsIsSuggestedOnce() {
+        val suggested = FavouriteSuggestions.of(
+            entries = listOf(entry("org.example.talk", "Calls"), entry("org.example.talk", "Texts")),
+            defaults = listOf(
+                listOf(DefaultApp("org.example.talk", "Calls")),
+                listOf(DefaultApp("org.example.talk", "Texts")),
+            ),
+        )
+
+        assertEquals(listOf("Calls"), suggested.map { it.activityName })
+    }
+
+    @Test
     fun aChooserInPlaceOfADefaultGivesWayToTheNextHandler() {
         val suggested = FavouriteSuggestions.of(
             entries = listOf(entry("org.example.lens", "Lens")),

@@ -15,9 +15,9 @@ internal object FavouriteSuggestions {
                 defaults.getOrNull(index).orEmpty().firstNotNullOfOrNull(personalFirst::entryOf)
                     ?: personalFirst.firstOrNull { it.id.packageName in wellKnown }
             }
-            .map { it.id }
-            .distinct()
+            .distinctBy { it.id.packageName to it.id.profileSerial }
             .take(LIMIT)
+            .map { it.id }
     }
 }
 

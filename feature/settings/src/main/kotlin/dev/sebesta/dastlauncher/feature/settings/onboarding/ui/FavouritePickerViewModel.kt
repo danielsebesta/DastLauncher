@@ -30,7 +30,7 @@ internal class FavouritePickerViewModel @Inject internal constructor(
 ) : ViewModel() {
     private val query = MutableStateFlow("")
     private val ticks = MutableStateFlow<List<AppEntryId>>(emptyList())
-    private val suggestions = MutableStateFlow<List<AppEntryId>>(emptyList())
+    private val suggestions = MutableStateFlow<List<AppEntryId>?>(null)
     private val leaving = MutableStateFlow(Leaving())
     private var suggested = false
 
@@ -51,10 +51,11 @@ internal class FavouritePickerViewModel @Inject internal constructor(
 
     init {
         viewModelScope.launch {
-            val index = appIndex.index.first { it.status == AppIndexStatus.Ready }
+            appIndex.index.first { it.status == AppIndexStatus.Ready }
             if (!suggested) {
                 suggested = true
-                val picked = FavouriteSuggestions.of(index.pickableApps(), defaultApps.forEssentials())
+                val defaults = defaultApps.forEssentials()
+                val picked = FavouriteSuggestions.of(appIndex.index.value.pickableApps(), defaults)
                 suggestions.value = picked
                 ticks.value = picked
             }
@@ -89,14 +90,14 @@ internal class FavouritePickerViewModel @Inject internal constructor(
         query: String,
         ticks: List<AppEntryId>,
         leaving: Leaving,
-        suggestedIds: List<AppEntryId>,
+        suggestedIds: List<AppEntryId>?,
     ): FavouritePickerState {
         val picked = ticks.toSet()
         val needle = query.trim()
         val byId = index.pickableApps().associateBy { it.id }
         return FavouritePickerState(
             suggestions = if (needle.isEmpty()) {
-                suggestedIds.mapNotNull { id ->
+                suggestedIds.orEmpty().mapNotNull { id ->
                     byId[id]?.let { entry -> FavouritePickerRow(entry.id, entry.label, entry.id in picked) }
                 }
             } else {
@@ -111,7 +112,8 @@ internal class FavouritePickerViewModel @Inject internal constructor(
             },
             query = query,
             selectedCount = ticks.size,
-            isLoading = index.status == AppIndexStatus.Loading,
+            isLoading = index.status == AppIndexStatus.Loading ||
+                (index.status == AppIndexStatus.Ready && suggestedIds == null),
             isDone = leaving.isDone,
             isCancelled = leaving.isCancelled,
         )

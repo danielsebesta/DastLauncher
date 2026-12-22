@@ -25,6 +25,8 @@ internal data class WidgetOptionsState(
 ) {
     val canMove: Boolean get() = canMoveUp || canMoveDown
 
+    val offersFullWidth: Boolean get() = !popup && !replacesClock
+
     companion object {
         fun from(
             placement: WidgetPlacement,

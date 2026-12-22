@@ -94,6 +94,17 @@ class WidgetOptionsStateTest {
     }
 
     @Test
+    fun `full width is offered only where it changes the width`() {
+        val inColumn = placement(uuid = "column")
+        val asClock = placement(uuid = "clock").copy(replacesClock = true)
+        val inPopup = placement(uuid = "popup").copy(hostAppKey = "dev.example")
+
+        assertTrue(WidgetOptionsState.from(inColumn, listOf(inColumn), providerInfo()).offersFullWidth)
+        assertFalse(WidgetOptionsState.from(asClock, listOf(asClock), providerInfo()).offersFullWidth)
+        assertFalse(WidgetOptionsState.from(inPopup, listOf(inPopup), providerInfo()).offersFullWidth)
+    }
+
+    @Test
     fun `remove from stack appears only for a stacked widget`() {
         val stacked = placement(uuid = "stacked").copy(stackId = "s", stackOrder = 1)
         val plain = placement(uuid = "plain")

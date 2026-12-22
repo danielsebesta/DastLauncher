@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+- Black bars around a video picture are cut off in the player, so the cover fills its place.
+
 ## [0.1.4] - 2026-12-22
 
 ### Added

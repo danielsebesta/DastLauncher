@@ -6,11 +6,8 @@ import android.content.pm.LauncherApps
 import android.os.Build
 import android.os.Bundle
 import android.os.Parcelable
-import android.os.Process
-import android.os.UserHandle
 import android.os.UserManager
 import android.service.notification.StatusBarNotification
-import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppDisplayName
 import dev.sebesta.dastlauncher.core.model.AppIndex
@@ -26,7 +23,6 @@ import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationGroup
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationImportance
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationRanking
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
-import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
 import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
 import dev.sebesta.dastlauncher.data.notifications.notices.notificationPrivateFacts
 import javax.inject.Inject
@@ -37,15 +33,16 @@ internal class StatusBarNotificationMapper @Inject constructor(
     @ApplicationContext private val context: Context,
     private val appIndex: AppIndexRepository,
 ) {
-    private val userManager = context.getSystemService(UserManager::class.java)
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
+    private val profiles = NotificationProfiles(context)
 
     fun map(
         notification: StatusBarNotification,
         importance: NotificationImportance,
         matchesInterruptionFilter: Boolean,
+        labels: NotificationLabels = NotificationLabels(),
     ): IncomingNotification {
-        val profile = profileOf(notification.user)
+        val profile = profiles.of(notification.user)
         val index = appIndex.index.value
         val facts = profile.id.toLongOrNull()?.let(index::notificationPrivateFacts)
         return IncomingNotification(
@@ -55,7 +52,9 @@ internal class StatusBarNotificationMapper @Inject constructor(
                 label = if (facts.skipLabelLookup(profile.kind, index.status)) {
                     AppDisplayName.fromPackage(notification.packageName)
                 } else {
-                    labelOf(notification, index, profile.id.toLongOrNull())
+                    labels.of(notification.packageName, profile.id) {
+                        labelOf(notification, index, profile.id.toLongOrNull())
+                    }
                 },
                 profile = profile,
             ),
@@ -77,21 +76,6 @@ internal class StatusBarNotificationMapper @Inject constructor(
         val label = runCatching { info?.loadLabel(context.packageManager) }.getOrNull()
         return AppDisplayName.of(label, packageName, info?.className)
     }
-
-    private fun profileOf(user: UserHandle): ProfileRef = ProfileRef(
-        id = userManager.getSerialNumberForUser(user).toString(),
-        kind = kindOf(user),
-    )
-
-    private fun kindOf(user: UserHandle): ProfileKind = when {
-        user == Process.myUserHandle() -> ProfileKind.PERSONAL
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM -> ProfileKind.WORK
-        else -> typedKindOf(user)
-    }
-
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
-    private fun typedKindOf(user: UserHandle): ProfileKind =
-        profileKindForUserType(runCatching { launcherApps.getLauncherUserInfo(user) }.getOrNull()?.userType)
 
     private fun contentOf(notification: Notification): NotificationContent {
         val extras = runCatching { notification.extras }.getOrNull()

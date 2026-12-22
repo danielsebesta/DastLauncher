@@ -147,7 +147,7 @@ private fun SearchColumn(
     val keyboard = LocalSoftwareKeyboardController.current
     Column(
         modifier = Modifier
-            .searchWindowInsetsPadding()
+            .searchWindowInsetsPadding(fieldAtBottom = state.fieldPosition == FieldPosition.Bottom)
             .semantics {
                 isTraversalGroup = true
             },

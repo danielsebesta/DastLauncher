@@ -1,13 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="glance_action_open_clock">Apri Orologio</string>
-  <string name="glance_action_open_calendar">Apri Calendario</string>
+  <string name="glance_action_open_clock">Apri orologio</string>
+  <string name="glance_action_open_calendar">Apri calendario</string>
   <string name="glance_action_open_alarm">Apri sveglia</string>
   <string name="glance_action_open_battery">Apri impostazioni batteria</string>
   <string name="glance_action_open_event">Apri evento</string>
   <string name="glance_action_allow_calendar">Consenti accesso al calendario</string>
-  <string name="glance_action_hide_media">Nascondi controlli multimediali</string>
-  <string name="glance_action_show_media">Mostra controlli multimediali</string>
   <string name="glance_action_open_menu">Apri menu Home</string>
   <string name="glance_action_open_search">Apri ricerca</string>
   <string name="glance_action_lock_screen">Blocca schermo</string>
@@ -28,7 +26,7 @@
   <string name="glance_dot_matrix_seconds">Mostra secondi</string>
   <string name="glance_dot_matrix_seconds_summary">Secondi in punti più piccoli dopo i minuti</string>
   <string name="glance_dot_matrix_date">Mostra data in punti</string>
-  <string name="glance_dot_matrix_date_summary">La data sotto l\'ora, invece della data in testo</string>
+  <string name="glance_dot_matrix_date_summary">La data sotto l’ora, invece della data in testo</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">in punto</item>
@@ -67,7 +65,7 @@
   <string name="glance_summary_title">Riepilogo notifiche</string>
   <string name="glance_summary_open">Apri</string>
   <string name="glance_summary_work">Lavoro</string>
-  <string name="glance_summary_age_suffix"> · %1$s</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
   <string name="glance_summary_contents_hidden">Contenuti nascosti</string>
   <string name="glance_summary_open_failed">Impossibile aprire la notifica</string>
   <string name="glance_summary_empty_title">Nessuna notifica</string>

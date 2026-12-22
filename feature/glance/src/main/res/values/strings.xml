@@ -8,8 +8,6 @@
   <string name="glance_action_open_do_not_disturb">Open Do Not Disturb settings</string>
   <string name="glance_action_open_event">Open event</string>
   <string name="glance_action_allow_calendar">Allow calendar access</string>
-  <string name="glance_action_hide_media">Hide media controls</string>
-  <string name="glance_action_show_media">Show media controls</string>
   <string name="glance_action_open_menu">Open home menu</string>
   <string name="glance_action_open_search">Open search</string>
   <string name="glance_action_lock_screen">Lock screen</string>
@@ -45,7 +43,7 @@
   <string name="glance_menu_show_media">Show media player</string>
   <string name="glance_menu_battery_percentage">Show battery percentage</string>
   <string name="glance_menu_battery_percentage_summary">Always show battery in the header</string>
-  <string name="glance_menu_move_block">Move clock &amp; favorites</string>
+  <string name="glance_menu_move_block">Move clock and favorites</string>
   <string name="glance_menu_go_to_favourites">Go to favorites</string>
   <string name="glance_menu_go_to_favourites_summary">Touch &amp; hold a favorite to reorder</string>
   <string name="glance_menu_settings">DastLauncher settings</string>
@@ -89,7 +87,7 @@
   </plurals>
   <string name="glance_summary_show_less">Show less</string>
   <string name="glance_summary_close">Close summary</string>
-  <string name="glance_summary_close_and_schedule">Close &amp; schedule next</string>
+  <string name="glance_summary_close_and_schedule">Close and schedule next</string>
   <string name="glance_summary_next_at">Next summary at %1$s</string>
   <string name="glance_summary_schedule_hint">Get one silent notification with unread counts at scheduled times.</string>
   <string name="glance_summary_channel_name">Notification summary</string>
@@ -213,7 +211,7 @@
   <string name="glance_bluetooth_access">Bluetooth access</string>
   <string name="glance_bluetooth_access_allowed">Allowed</string>
   <string name="glance_bluetooth_access_missing">Not allowed. Tap to allow.</string>
-  <string name="glance_bluetooth_access_blocked">Blocked. Tap to open app info and allow Nearby devices.</string>
+  <string name="glance_bluetooth_access_blocked">Blocked. Tap to open App info and allow Nearby devices.</string>
   <string name="glance_bluetooth_on">On</string>
   <string name="glance_bluetooth_off">Off</string>
   <string name="glance_bluetooth_battery_unknown">Does not report its battery</string>

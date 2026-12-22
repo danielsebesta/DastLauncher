@@ -5,9 +5,8 @@
   <string name="home_undo_app_hidden">Ukryto %1$s</string>
   <string name="home_undo_favourite_removed">Usunięto %1$s z ulubionych</string>
   <string name="home_undo_folder_restored">Przywrócono folder %1$s</string>
-  <string name="home_undo_hidden_restored">%1$s jest znowu widoczna</string>
-  <string name="home_undo_favourite_restored">%1$s wróciła do ulubionych</string>
+  <string name="home_undo_hidden_restored">Aplikacja %1$s jest znowu widoczna</string>
+  <string name="home_undo_favourite_restored">Aplikacja %1$s wróciła do ulubionych</string>
   <string name="home_undo_restore_failed">Nie udało się cofnąć. Nic nie zostało zmienione.</string>
   <string name="home_undo_shortcut_restored">Przywrócono %1$s</string>
-  <string name="home_undo_dismiss">Odrzuć</string>
 </resources>

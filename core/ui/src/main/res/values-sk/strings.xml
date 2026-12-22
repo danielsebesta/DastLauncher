@@ -4,7 +4,7 @@
   <string name="ui_notification_access_allow">Povoliť</string>
   <string name="ui_notification_access_not_now">Teraz nie</string>
   <string name="ui_notification_access_title">Prístup k oznámeniam</string>
-  <string name="ui_notification_access_why">DastLauncher číta oznámenia, aby pod riadkom aplikácie zobrazil jej najnovšie oznámenie a na ikone ich počet.</string>
+  <string name="ui_notification_access_why">Zobrazuje náhľady oznámení, odznaky neprečítaných a ovládanie médií.</string>
   <string name="ui_notification_access_private">Text oznámení zostáva v pamäti tohto telefónu, kým beží DastLauncher. Nikdy sa neukladá, neopúšťa zariadenie a DastLauncher nemá prístup na internet.</string>
   <string name="ui_notification_access_continue">Pokračovať</string>
   <string name="ui_notification_access_restricted_link">Blokuje to „Obmedzené nastavenie“?</string>
@@ -14,7 +14,7 @@
   <string name="ui_notification_access_step_info">Otvorte informácie o aplikácii</string>
   <string name="ui_notification_access_step_info_body">V informáciách o aplikácii otvorte ponuku, vyberte „Povoliť obmedzené nastavenia“ a potvrďte zámkom obrazovky.</string>
   <string name="ui_notification_access_step_try">Skúste to znova</string>
-  <string name="ui_notification_access_step_try_body">Otvorte nastavenie znova a povoľte oznámenia.</string>
+  <string name="ui_notification_access_step_try_body">Otvorte nastavenie znova a zapnite prístup k oznámeniam.</string>
   <string name="ui_notification_access_restricted_note">Android takto obmedzuje aplikácie nainštalované mimo obchodu s aplikáciami. DastLauncher to nemôže obísť.</string>
   <string name="ui_notification_access_step_done">Hotovo</string>
 </resources>

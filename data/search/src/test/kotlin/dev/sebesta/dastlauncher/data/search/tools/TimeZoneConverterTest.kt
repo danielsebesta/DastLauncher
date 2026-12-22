@@ -7,6 +7,8 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 class TimeZoneConverterTest {
     private val prague = ZoneId.of("Europe/Prague")
@@ -20,6 +22,16 @@ class TimeZoneConverterTest {
         assertEquals(0, tokyo?.dayOffset)
         assertEquals("07:00", winter.convert("15:00 Tokio")?.time)
         assertEquals("07:00", winter.convert("15:00 tokio")?.time)
+    }
+
+    @Test
+    fun `the result follows the clock format of the device`() {
+        val twelveHours = TimeZoneConverter(
+            clock = Clock.fixed(Instant.parse("2026-01-15T12:00:00Z"), prague),
+            clockFormat = { DateTimeFormatter.ofPattern("h:mm a", Locale.US) },
+        )
+
+        assertEquals("4:00 PM", twelveHours.convert("15:00 UTC")?.time)
     }
 
     @Test

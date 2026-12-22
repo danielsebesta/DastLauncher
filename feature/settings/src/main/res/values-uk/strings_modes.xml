@@ -23,11 +23,15 @@
   <string name="settings_mode_name_counter">%1$d з %2$d</string>
   <string name="settings_mode_favourites">Обране в цьому режимі</string>
   <string name="settings_mode_hidden">Приховане в цьому режимі</string>
-  <string name="settings_mode_apps_count">%1$d додатків</string>
+  <plurals name="settings_mode_apps_count">
+    <item quantity="one">%1$d додаток</item>
+    <item quantity="few">%1$d додатки</item>
+    <item quantity="many">%1$d додатків</item>
+    <item quantity="other">%1$d додатка</item>
+  </plurals>
   <string name="settings_mode_wallpaper">Шпалери</string>
   <string name="settings_mode_wallpaper_none">Немає</string>
   <string name="settings_mode_wallpaper_set">Вибрано, застосовується, поки режим активний</string>
-  <string name="settings_mode_wallpaper_choose">Вибрати…</string>
   <string name="settings_mode_wallpaper_clear">Вилучити</string>
   <string name="settings_mode_schedule">Розклад</string>
   <string name="settings_mode_schedule_none">Лише вручну</string>
@@ -35,19 +39,17 @@
   <string name="settings_mode_schedule_end">Кінець</string>
   <string name="settings_mode_nfc">Мітка NFC</string>
   <string name="settings_mode_nfc_bind">Прив\'язати мітку…</string>
-  <string name="settings_mode_nfc_waiting">Прикладіть мітку до телефону</string>
   <string name="settings_mode_nfc_bound">Мітку прив\'язано</string>
   <string name="settings_mode_nfc_replace">Замінити мітку…</string>
   <string name="settings_mode_nfc_unbind">Відв\'язати</string>
   <string name="settings_mode_delete">Видалити режим</string>
-  <string name="settings_mode_delete_active">%1$s активний. Після видалення головний екран перейде на «Автоматично».</string>
+  <string name="settings_mode_delete_active">Режим %1$s активний. Після видалення головний екран перейде на «Автоматично».</string>
   <string name="settings_mode_delete_scheduled">%1$s має розклад або мітку NFC. Після видалення зникне й те, й те.</string>
   <string name="settings_mode_save">Зберегти</string>
   <string name="home_mode_on">Увімкнено режим %1$s</string>
   <string name="home_mode_automatic">Режими автоматично</string>
   <string name="home_mode_unknown_tag">До цієї мітки не прив\'язано жодного режиму</string>
   <string name="home_mode_pinned">Режим %1$s закріплено. Виберіть «Автоматично», щоб використовувати розклад і NFC.</string>
-  <string name="home_mode_editing_note">Ви редагуєте обране. Режим %1$s має власний список.</string>
   <string name="home_mode_switcher">Режим: %1$s</string>
   <string name="backup_section_modes">Режими</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, режими, профілі, робочий режим, вечір, вихідні, зосередження, звички</string>
@@ -66,7 +68,7 @@
     <item quantity="many">%1$d додатків у режимах ще не встановлено. Вони залишаться в режимах.</item>
     <item quantity="other">%1$d додатка в режимах ще не встановлено. Вони залишаться в режимах.</item>
   </plurals>
-  <string name="settings_modes_intro">Режим дає головному екрану власні обрані, приховані застосунки й шпалери. Він вмикається за розкладом, NFC-міткою або коли ви його обираєте.</string>
+  <string name="settings_modes_intro">Режим дає головному екрану власне обране, приховані додатки й шпалери. Він вмикається за розкладом, міткою NFC або коли ви його виберете.</string>
   <string name="settings_modes_group_current">Поточний режим</string>
   <string name="settings_modes_group_list">Ваші режими</string>
   <string name="settings_mode_group_home">На головному екрані</string>

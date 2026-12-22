@@ -9,5 +9,4 @@
   <string name="home_undo_favourite_restored">%1$s di nuovo tra i preferiti</string>
   <string name="home_undo_restore_failed">Impossibile annullare. Non è stato modificato nulla.</string>
   <string name="home_undo_shortcut_restored">%1$s è di nuovo disponibile</string>
-  <string name="home_undo_dismiss">Ignora</string>
 </resources>

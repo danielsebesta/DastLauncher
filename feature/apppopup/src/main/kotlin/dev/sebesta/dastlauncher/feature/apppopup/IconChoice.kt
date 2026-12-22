@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
 import androidx.compose.runtime.Immutable
+import java.util.Locale
 
 @Immutable
 sealed interface IconChoice {
@@ -23,5 +24,5 @@ fun String.asMonogram(): String? {
     val trimmed = trim()
     if (trimmed.isEmpty() || trimmed.length > MONOGRAM_MAX_CHARS) return null
     if (trimmed.any { !it.isLetter() }) return null
-    return trimmed.uppercase()
+    return trimmed.uppercase(Locale.getDefault())
 }

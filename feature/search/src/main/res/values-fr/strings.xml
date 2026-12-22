@@ -6,7 +6,7 @@
   <string name="search_action_clear">Effacer le texte</string>
   <string name="search_best_match">Meilleur résultat. Appuyez sur Entrée pour l\'ouvrir.</string>
   <string name="search_hint_empty">Rechercher des applis, calculer ou convertir des unités</string>
-  <string name="search_suggestions_heading">Applications suggérées</string>
+  <string name="search_suggestions_heading">Applis suggérées</string>
   <string name="search_recently_installed_heading">Installées récemment</string>
   <string name="search_loading_apps">Chargement des applis</string>
   <string name="search_no_results">Aucun résultat pour «\u00A0%1$s\u00A0»</string>
@@ -39,7 +39,6 @@
   <string name="search_tag_hidden">Masquée</string>
   <string name="search_action_keyboard">Afficher le clavier</string>
 
-  <string name="search_action_copy">Copier</string>
   <string name="search_action_copy_number">Copier %1$s</string>
   <string name="search_calculation_description">%1$s égale %2$s</string>
   <string name="search_calculation_result">= %1$s</string>
@@ -84,7 +83,7 @@
   <string name="search_action_options">Options de recherche</string>
   <string name="search_menu_engine">Moteur de recherche Web</string>
   <string name="search_menu_contacts">Contacts</string>
-  <string name="search_menu_suggestions">Applications suggérées</string>
+  <string name="search_menu_suggestions">Applis suggérées</string>
   <string name="search_menu_calculator">Calculatrice</string>
   <string name="search_menu_swipe_up">Balayer vers le haut pour rechercher</string>
   <string name="search_engine_none">Aucun</string>

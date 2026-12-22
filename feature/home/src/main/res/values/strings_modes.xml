@@ -4,7 +4,6 @@
     <string name="home_mode_automatic" tools:ignore="MissingTranslation">Modes automatic</string>
     <string name="home_mode_unknown_tag" tools:ignore="MissingTranslation">No mode is bound to this tag</string>
     <string name="home_mode_pinned" tools:ignore="MissingTranslation">%1$s is pinned. Choose Automatic to use schedule and NFC.</string>
-    <string name="home_mode_editing_note" tools:ignore="MissingTranslation">You\'re editing your favorites. %1$s shows its own list.</string>
     <string name="home_mode_switcher" tools:ignore="MissingTranslation">Mode: %1$s</string>
     <string name="home_mode_switcher_title" tools:ignore="MissingTranslation">Mode</string>
     <string name="home_mode_automatic_option" tools:ignore="MissingTranslation">Automatic</string>

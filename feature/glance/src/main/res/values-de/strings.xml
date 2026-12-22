@@ -6,8 +6,6 @@
   <string name="glance_action_open_battery">Akku-Einstellungen öffnen</string>
   <string name="glance_action_open_event">Termin öffnen</string>
   <string name="glance_action_allow_calendar">Kalenderzugriff erlauben</string>
-  <string name="glance_action_hide_media">Mediensteuerung ausblenden</string>
-  <string name="glance_action_show_media">Mediensteuerung anzeigen</string>
   <string name="glance_action_open_menu">Startmenü öffnen</string>
   <string name="glance_action_open_search">Suche öffnen</string>
   <string name="glance_action_lock_screen">Bildschirm sperren</string>
@@ -91,9 +89,9 @@
   <string name="glance_summary_next_at">Nächste Übersicht um %1$s</string>
   <string name="glance_summary_schedule_hint">Erhalte zu festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl ungelesener Benachrichtigungen.</string>
   <string name="glance_summary_channel_name">Benachrichtigungsübersicht</string>
-  <string name="glance_summary_channel_description">Unaufdringlicher Hinweis zur Anzahl ausstehender Benachrichtigungen.</string>
+  <string name="glance_summary_channel_description">Unaufdringlicher Hinweis zur Anzahl ungelesener Benachrichtigungen.</string>
   <string name="glance_schedule_title">Tägliche Übersicht</string>
-  <string name="glance_schedule_explanation">DastLauncher zeigt zu den unten festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl ausstehender Benachrichtigungen an. Inhalte werden nicht angezeigt. Tippe darauf, um diese Übersicht zu öffnen.</string>
+  <string name="glance_schedule_explanation">DastLauncher zeigt zu den unten festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl ungelesener Benachrichtigungen an. Inhalte werden nicht angezeigt. Tippe darauf, um diese Übersicht zu öffnen.</string>
   <string name="glance_schedule_turn_on">Aktivieren</string>
   <string name="glance_schedule_cancel">Abbrechen</string>
   <string name="glance_schedule_permission_denied">Benachrichtigungen für DastLauncher sind deaktiviert. Erlaube sie in den Systemeinstellungen und versuche es erneut.</string>

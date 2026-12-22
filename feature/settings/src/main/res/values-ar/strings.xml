@@ -56,9 +56,9 @@
   <string name="settings_icon_shape_arch">قوس</string>
   <string name="settings_icon_shape_soft_burst">نجمة ناعمة</string>
   <string name="settings_icon_shape_pebble">حصاة</string>
-  <string name="settings_home_app_title">تطبيق الشاشة الرئيسية</string>
+  <string name="settings_home_app_title">تطبيق الشاشة الرئيسية الافتراضي</string>
   <string name="settings_home_group_screen">الشاشة الرئيسية</string>
-  <string name="settings_home_app_is_home">DastLauncher هو تطبيق شاشتك الرئيسية</string>
+  <string name="settings_home_app_is_home">تطبيق شاشتك الرئيسية هو DastLauncher</string>
   <string name="settings_home_app_is_not_home">غير معيّن كافتراضي</string>
   <string name="settings_thumb_side_title">جانب الإبهام</string>
   <string name="settings_thumb_side_left">الأيسر</string>
@@ -74,7 +74,7 @@
   <string name="settings_rotation_follow_system">حسب النظام</string>
   <string name="settings_rotation_portrait_only">عمودي فقط</string>
   <string name="settings_favourite_labels_title">إظهار أسماء المفضلة</string>
-  <string name="settings_favourite_labels_summary">أوقف لإظهار الأيقونات فقط</string>
+  <string name="settings_favourite_labels_summary">عند الإيقاف، تظهر الأيقونات فقط</string>
   <string name="settings_rail_title">شريط الحروف</string>
   <string name="settings_rail_summary">حروف التمرير السريع على حافة الشاشة</string>
   <string name="settings_tick_title">اهتزاز عند كل حرف</string>
@@ -96,10 +96,10 @@
   <string name="settings_notifications_dnd_summary">إخفاء الشارات والمعاينات عند تفعيل وضع عدم الإزعاج</string>
   <string name="settings_summary_group_title">ملخص الإشعارات</string>
   <string name="settings_summary_enabled_title">الملخص المجدول</string>
-  <string name="settings_summary_enabled_summary">إشعار صامت بعدد غير المقروءة في الأوقات المجدولة</string>
+  <string name="settings_summary_enabled_summary">إشعار صامت بعدد الإشعارات غير المقروءة في الأوقات المجدولة</string>
   <string name="settings_summary_times_title">أوقات الملخص</string>
   <string name="settings_summary_permission_title">السماح بالإشعارات؟</string>
-  <string name="settings_summary_permission_message">يلزم لنشر الملخصات المجدولة بعدد غير المقروءة فقط.</string>
+  <string name="settings_summary_permission_message">يلزم لنشر الملخصات المجدولة بعدد الإشعارات غير المقروءة فقط.</string>
   <string name="settings_summary_permission_continue">متابعة</string>
   <string name="settings_summary_permission_not_now">ليس الآن</string>
   <string name="settings_summary_blocked_message">إشعارات DastLauncher متوقفة. فعّلها في الإعدادات.</string>
@@ -113,7 +113,6 @@
   <string name="settings_about_licence_summary">رخصة Apache 2.0</string>
   <string name="settings_about_source">الرمز المصدري</string>
   <string name="settings_choice_cancel">إلغاء</string>
-  <string name="settings_choice_save">حفظ</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">اختيار المفضلة</string>
   <string name="onboarding_picker_message">اختر تطبيقات لشاشتك الرئيسية. يمكنك تغييرها في أي وقت.</string>
@@ -158,7 +157,7 @@
   <string name="settings_action_open_app_sheet">فتح قائمة التطبيق</string>
   <string name="settings_action_open_app_info">فتح معلومات التطبيق</string>
   <string name="settings_action_open_app">فتح تطبيق</string>
-  <string name="settings_gesture_needs_lock_service">يتطلب خدمة القفل</string>
+  <string name="settings_gesture_needs_lock_service">يتطلب خدمة قفل الشاشة</string>
   <string name="settings_gesture_app_picker_search">البحث في التطبيقات</string>
   <string name="settings_gesture_app_picker_no_match">لا توجد تطبيقات مطابقة</string>
   <string name="settings_gesture_lock_service_title">خدمة قفل الشاشة</string>
@@ -186,12 +185,12 @@
   <string name="settings_private_space_sheet_got_it">حسنًا</string>
   <string name="backup_note">النسخ الاحتياطية غير مشفّرة ما لم تعيّن كلمة مرور.</string>
   <string name="backup_export_title">تصدير النسخة الاحتياطية</string>
-  <string name="backup_export_summary">الإعدادات والمفضلة والمجلدات والتطبيقات المخفية وخيارات الأيقونات والأدوات</string>
-  <string name="backup_import_title">استيراد النسخة الاحتياطية</string>
-  <string name="backup_import_summary">يستبدل الأقسام المحددة</string>
+  <string name="backup_export_summary">الإعدادات والمفضلة والمجلدات والتطبيقات المخفية وخيارات الأيقونات والأدوات والاختصارات المدرجة</string>
+  <string name="backup_import_title">استيراد من ملف</string>
+  <string name="backup_import_summary">يستبدل الأقسام المحددة؛ لا يُدمج أي شيء</string>
   <string name="backup_reset_title">إعادة تعيين جميع الإعدادات</string>
-  <string name="backup_reset_summary">يحتفظ بالمفضلة والمجلدات والتطبيقات المخفية والأيقونات والأدوات وسجل الاستخدام</string>
-  <string name="backup_reset_body">يستعيد كل الإعدادات إلى الافتراضية. لن تتأثر المفضلة والمجلدات والتطبيقات المخفية والأيقونات والأدوات وسجل الاستخدام.</string>
+  <string name="backup_reset_summary">يستعيد كل القيم الافتراضية. تبقى المفضلة والمجلدات والأسماء المعدّلة والتطبيقات المخفية وخيارات الأيقونات والأدوات وسجل الاستخدام كما هي.</string>
+  <string name="backup_reset_body">تبقى المفضلة والمجلدات والأسماء المعدّلة والتطبيقات المخفية وخيارات الأيقونات والأدوات وسجل الاستخدام كما هي. يعود كل شيء آخر إلى وضعه الافتراضي. يمكنك التراجع طوال هذه الجلسة.</string>
   <string name="backup_reset_confirm">إعادة تعيين</string>
   <string name="backup_reset_cancel">إلغاء</string>
   <string name="backup_reset_done">تمت إعادة تعيين الإعدادات إلى الوضع الافتراضي</string>
@@ -203,35 +202,35 @@
   <string name="backup_progress_exporting">جارٍ حفظ النسخة الاحتياطية…</string>
   <string name="backup_progress_reading">جارٍ قراءة النسخة الاحتياطية…</string>
   <string name="backup_progress_applying">جارٍ الاستعادة…</string>
-  <string name="backup_refusal_title">تعذّرت الاستعادة</string>
+  <string name="backup_refusal_title">لم يتغير شيء</string>
   <string name="backup_refusal_choose_another">اختيار ملف آخر</string>
   <string name="backup_refusal_close">إغلاق</string>
   <string name="backup_error_invalid_file">الملف غير صالح.</string>
   <string name="backup_error_wrong_format">الملف ليس نسخة احتياطية من DastLauncher.</string>
   <string name="backup_error_too_large">حجم الملف أكبر من 5 ميغابايت.</string>
-  <string name="backup_error_app_list_not_loaded">قائمة التطبيقات ما زالت تُحمّل. حاول مجددًا.</string>
-  <string name="backup_error_other_install">أعِد تشغيل DastLauncher وحاول الاستيراد مجددًا.</string>
+  <string name="backup_error_app_list_not_loaded">قائمة التطبيقات ما زالت تُحمّل. حاول مجددًا بعد قليل.</string>
+  <string name="backup_error_other_install">البيانات على هذا الهاتف من تثبيت آخر. أعِد تشغيل DastLauncher لمسحها، ثم استورد الملف مجددًا.</string>
   <string name="backup_error_read_failed">تعذّرت قراءة الملف.</string>
   <string name="backup_error_write_failed">تعذّر حفظ الملف.</string>
   <string name="backup_error_restore_failed">فشلت الاستعادة ولم يتم تغيير أي شيء.</string>
-  <string name="backup_error_encryption_unsupported">حدّث DastLauncher لفتح هذه النسخة الاحتياطية المشفّرة.</string>
-  <string name="backup_password_export_title">الحماية بكلمة مرور؟</string>
-  <string name="backup_password_export_body">اختياري. اتركه فارغًا لنسخة احتياطية غير مشفّرة.</string>
+  <string name="backup_error_encryption_unsupported">تستخدم هذه النسخة الاحتياطية إصدار تشفير لا يمكن لهذا الإصدار من DastLauncher فتحه.</string>
+  <string name="backup_password_export_title">حماية هذه النسخة بكلمة مرور؟</string>
+  <string name="backup_password_export_body">اختياري. اترك الحقلين فارغين لإنشاء ملف غير مشفّر يمكن لأي شخص قراءته. أما مع كلمة المرور، فلا يستطيع استعادة الملف إلا من يعرفها.</string>
   <string name="backup_password_field">كلمة المرور</string>
   <string name="backup_password_confirm_field">تأكيد كلمة المرور</string>
   <string name="backup_password_mismatch">كلمتا المرور غير متطابقتين</string>
-  <string name="backup_password_too_short">استخدم ما لا يقل عن %1$d أحرف</string>
+  <string name="backup_password_too_short">الحد الأدنى لعدد الأحرف: %1$d</string>
   <string name="backup_password_export_confirm">تصدير</string>
   <string name="backup_password_import_title">نسخة احتياطية مشفّرة</string>
-  <string name="backup_password_import_body">أدخل كلمة المرور لفك تشفير هذه النسخة الاحتياطية.</string>
+  <string name="backup_password_import_body">هذا الملف مشفّر. أدخل كلمة المرور التي صُدِّر بها.</string>
   <string name="backup_password_wrong">كلمة المرور غير صحيحة. أعد المحاولة.</string>
   <string name="backup_password_import_confirm">متابعة</string>
   <string name="backup_confirm_title">استبدال الأقسام المحددة؟</string>
-  <string name="backup_confirm_written">حُفظت %1$s · DastLauncher %2$s</string>
+  <string name="backup_confirm_written">حُفظت في %1$s بواسطة DastLauncher %2$s</string>
   <string name="backup_confirm_theme">السمة: %1$s</string>
   <string name="backup_confirm_dim">تعتيم الخلفية: %1$d%%</string>
   <string name="backup_confirm_sections">الأقسام</string>
-  <string name="backup_confirm_invalid">لم تتم استعادته: %1$s</string>
+  <string name="backup_confirm_invalid">لن يُستعاد: %1$s</string>
   <string name="backup_confirm_replace">استبدال</string>
   <string name="backup_confirm_cancel">إلغاء</string>
   <string name="backup_changes_none">لا توجد تغييرات</string>
@@ -244,12 +243,12 @@
     <item quantity="other">%d تغيير</item>
   </plurals>
   <plurals name="backup_confirm_skipped">
-  <item quantity="zero">لم يتم تخطي أي عنصر</item>
-  <item quantity="one">تم تخطي عنصر واحد</item>
-  <item quantity="two">تم تخطي عنصرين</item>
-  <item quantity="few">تم تخطي %d عناصر</item>
-  <item quantity="many">تم تخطي %d عنصرًا</item>
-  <item quantity="other">تم تخطي %d عنصر</item>
+  <item quantity="zero">لن يتم تخطي أي عنصر</item>
+  <item quantity="one">سيتم تخطي عنصر واحد</item>
+  <item quantity="two">سيتم تخطي عنصرين</item>
+  <item quantity="few">سيتم تخطي %d عناصر</item>
+  <item quantity="many">سيتم تخطي %d عنصرًا</item>
+  <item quantity="other">سيتم تخطي %d عنصر</item>
 </plurals>
   <plurals name="backup_missing_apps">
     <item quantity="zero">لا تطبيقات غير مثبّتة</item>
@@ -260,7 +259,7 @@
     <item quantity="other">%d تطبيق غير مثبّت</item>
   </plurals>
   <plurals name="backup_missing_icon_packs">
-    <item quantity="zero">لا حزم أيقونات مفقودة</item>
+    <item quantity="zero">لا حزم أيقونات غير مثبّتة</item>
     <item quantity="one">حزمة أيقونات واحدة غير مثبّتة</item>
     <item quantity="two">حزمتا أيقونات غير مثبّتتين</item>
     <item quantity="few">%d حزم أيقونات غير مثبّتة</item>
@@ -276,11 +275,11 @@
     <item quantity="other">%d عنصر عمل ليس له ملف شخصي للعمل هنا</item>
   </plurals>
   <string name="backup_note_newer_version">سيتم تخطي بعض الإعدادات الواردة من إصدار أحدث</string>
-  <string name="backup_note_apps_may_be_installing">قد تكون بعض التطبيقات ما زالت تُثبّت. يمكنك الاستيراد مجددًا لاحقًا.</string>
+  <string name="backup_note_apps_may_be_installing">قد تكون بعض التطبيقات ما زالت تُثبّت. يمكنك استيراد هذا الملف مجددًا لاحقًا بأمان.</string>
   <string name="backup_note_search_button_repaired">تم تفعيل زر البحث ليبقى الوصول إلى الإعدادات متاحًا</string>
-  <string name="backup_note_labels_repaired">تم تفعيل أسماء التطبيقات</string>
+  <string name="backup_note_labels_repaired">تم تفعيل أسماء التطبيقات ليكون لكل تطبيق اسم</string>
   <string name="backup_report_title">تمت الاستعادة</string>
-  <string name="backup_report_nothing">محدّث بالفعل. لم يتغير شيء.</string>
+  <string name="backup_report_nothing">لم يتغير شيء: كل قسم حدّدته يطابق الملف بالفعل</string>
   <string name="backup_report_close">إغلاق</string>
   <string name="backup_report_section_line">%1$s · %2$s</string>
   <string name="backup_report_skipped_line">%1$s · %2$s</string>
@@ -299,7 +298,7 @@
   <string name="backup_theme_system">حسب النظام</string>
   <string name="backup_theme_light">فاتح</string>
   <string name="backup_theme_dark">داكن</string>
-  <string name="backup_theme_pure_black">أسود</string>
+  <string name="backup_theme_pure_black">أسود خالص</string>
   <string name="appearance_group_theme">السمة</string>
   <string name="appearance_group_text_icons">النص والأيقونات</string>
   <string name="settings_icon_packs_title">حزمة الأيقونات</string>
@@ -324,7 +323,6 @@
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colors, colours, الوضع الداكن, الوضع الليلي, المظهر, الألوان, السمة, ثيم</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, الوضع الداكن, الوضع الليلي, أسود خالص, شاشة أوليد</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, تعتيم, سطوع, الخلفية, داكن, خلفية الشاشة</string>
-  <string name="settings_search_synonyms_themes">themes, presets, looks, ready-made, calm, midnight, paper, sunset, forest, mono, السمات, جاهزة, مظهر, هادئة, منتصف الليل, ورقية, غروب, غابة, أحادية</string>
   <string name="settings_search_synonyms_font">typeface, text, letters, خط, نص, أحرف, خطوط</string>
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, حجم الخط, حجم النص, تكبير النص, تصغير النص</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, أيقونات متناسقة مع المظهر, أيقونات متسقة مع المظهر, أيقونات أحادية, ثيم الأيقونات, أيقونات ملونة</string>
@@ -361,7 +359,7 @@
   <string name="settings_search_synonyms_source">github, open source, code, الرمز المصدري, الكود المصدري, شفرة المصدر, مفتوح المصدر</string>
   <string name="settings_dast_button_group">زر Dast</string>
   <string name="settings_dast_button_title">إظهار زر Dast</string>
-  <string name="settings_dast_button_logo_title">استخدام شعار Dast</string>
+  <string name="settings_dast_button_logo_title">إظهار شعار Dast</string>
   <string name="settings_dast_button_logo_summary">إظهار شعار Dast بدلًا من أيقونة إجراء النقر</string>
   <string name="settings_dast_button_summary">زر إجراء سريع في الزاوية السفلية. انقر، أو اسحب لأعلى، أو اضغط مطولًا.</string>
   <string name="settings_dast_button_tap_title">النقر</string>
@@ -396,7 +394,7 @@
   <string name="settings_dast_action_app">تطبيق</string>
   <string name="settings_dast_action_app_summary">فتح تطبيق مختار</string>
   <string name="settings_dast_action_nothing">لا شيء</string>
-  <string name="settings_dast_action_nothing_summary">لا تفعل شيئًا</string>
+  <string name="settings_dast_action_nothing_summary">بلا أي إجراء</string>
   <string name="settings_search_synonyms_dast_button_logo">dast, logo, mark, icon, brand, corner button, شعار, علامة, أيقونة, زر الزاوية</string>
   <string name="settings_search_synonyms_dast_button">dast, corner button, action button, fab, quick actions, search button, one-handed, زر الزاوية, زر الإجراء, إجراءات سريعة, زر البحث, بيد واحدة</string>
   <string name="settings_search_synonyms_dast_button_tap">dast, button tap, flashlight, torch, camera, lock, calculator, alarm, clock, calendar, notification summary, نقر الزر, مصباح, كاميرا, قفل, آلة حاسبة, منبّه, ساعة, تقويم, ملخص الإشعارات, كشاف</string>
@@ -411,7 +409,7 @@
   <string name="settings_search_synonyms_language">language, locale, system language, app language, translation, لغة, اللغة, إعدادات اللغة, لغة التطبيق, ترجمة</string>
   <string name="settings_icon_contrast_title">تباين الأيقونات</string>
   <string name="settings_icon_invert_title">عكس ألوان الأيقونات</string>
-  <string name="settings_icon_invert_summary">يبدّل الفاتح والداكن في الأيقونات الملونة.</string>
+  <string name="settings_icon_invert_summary">يبدّل الفاتح والداكن في الأيقونات الملونة</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, تباين, تعزيز, حدة الأيقونات</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, عكس, سلبي, أيقونات داكنة</string>
   <string name="settings_search_contacts_title">جهات الاتصال</string>
@@ -419,13 +417,13 @@
   <string name="settings_search_calculator_title">الحاسبة</string>
   <plurals name="backup_missing_shortcuts">
     <item quantity="zero">لا اختصارات مدرجة لم تعد تقدمها تطبيقاتها</item>
-    <item quantity="one">اختصار مدرج واحد لم يعد تقدمه تطبيقه</item>
-    <item quantity="two">اختصاران مدرجان لم يعد تقدمهما تطبيقاهما</item>
+    <item quantity="one">اختصار مدرج واحد لم يعد يقدمه تطبيقه</item>
+    <item quantity="two">اختصاران مدرجان لم يعد يقدمهما تطبيقاهما</item>
     <item quantity="few">%d اختصارات مدرجة لم تعد تقدمها تطبيقاتها</item>
-    <item quantity="many">%d اختصارًا مدرجًا لم يعد تقدمه تطبيقه</item>
-    <item quantity="other">%d اختصار مدرج لم يعد تقدمه تطبيقه</item>
+    <item quantity="many">%d اختصارًا مدرجًا لم يعد يقدمه تطبيقه</item>
+    <item quantity="other">%d اختصار مدرج لم يعد يقدمه تطبيقه</item>
   </plurals>
-  <string name="backup_skip_missing_shortcut">اختصار لم يعد تقدمه تطبيقه</string>
+  <string name="backup_skip_missing_shortcut">اختصار لم يعد يقدمه تطبيقه</string>
   <string name="backup_section_listed_shortcuts">الاختصارات المدرجة</string>
   <string name="onboarding_welcome_set_as_home">تعيين كتطبيق الشاشة الرئيسية</string>
   <string name="wizard_back">رجوع</string>
@@ -438,10 +436,10 @@
   <string name="wizard_welcome_text">مرّر إصبعك على الأحرف وانتقل مباشرةً إلى أي تطبيق. جرّبه في الأعلى.</string>
   <string name="wizard_welcome_offline">يعمل دون اتصال بالكامل. بلا حساب، بلا إعلانات، وبلا وصول إلى الإنترنت.</string>
   <string name="wizard_welcome_demo">عرض توضيحي: إصبع يمرّ على الأبجدية والقائمة تنتقل إلى كل حرف</string>
-  <string name="wizard_origin_title">من أين تأتي؟</string>
+  <string name="wizard_origin_title">من أين تنتقل؟</string>
   <string name="wizard_origin_text">اختر أسرع طريق إلى شاشتك الرئيسية الجديدة.</string>
   <string name="wizard_origin_fresh">البدء من الصفر</string>
-  <string name="wizard_origin_fresh_text">اختر بعض المفضلة وانطلق</string>
+  <string name="wizard_origin_fresh_text">اختر بضعة تطبيقات مفضلة وانطلق</string>
   <string name="wizard_origin_niagara">من Niagara Launcher</string>
   <string name="wizard_origin_niagara_text">أعد بناء قائمتك في دقيقة</string>
   <string name="wizard_origin_niagara_details">يشفّر Niagara نسخه الاحتياطية، لذا لا يمكن لأي تطبيق آخر قراءتها. بدلًا من ذلك، نقترح التطبيقات التي تستخدمها أكثر وتضع أنت علامة على مفضلتك.</string>
@@ -454,7 +452,7 @@
   <string name="wizard_gesture_swipe">سحب</string>
   <string name="wizard_gesture_swipe_text">اسحب تطبيقًا للاطلاع على اختصاراته وإشعاراته.</string>
   <string name="wizard_gesture_hold">ضغط مطوّل</string>
-  <string name="wizard_gesture_hold_text">اضغط مع الاستمرار على تطبيق لعرض كل خياراته.</string>
+  <string name="wizard_gesture_hold_text">اضغط مطولًا على تطبيق لعرض كل خياراته.</string>
   <string name="wizard_gesture_reorder">إعادة الترتيب</string>
   <string name="wizard_gesture_reorder_text">اختر «إعادة ترتيب المفضلة» واسحب. لن يتحرك شيء عن غير قصد.</string>
   <string name="wizard_look_title">خصّصه ليناسبك</string>
@@ -462,9 +460,9 @@
   <string name="wizard_look_demo">عرض توضيحي: أيقونات تطبيقاتك بالشكل المختار وألوان خلفيتك</string>
   <string name="wizard_home_title">اجعله شاشتك الرئيسية</string>
   <string name="wizard_home_text">يحتاج DastLauncher إلى أن يكون تطبيق الشاشة الرئيسية الافتراضي. تبقى تطبيقاتك وخلفيتك وملفاتك كما هي، ويمكنك العودة في أي وقت.</string>
-  <string name="wizard_home_set">تعيين كشاشة رئيسية</string>
+  <string name="wizard_home_set">تعيين كتطبيق الشاشة الرئيسية</string>
   <string name="wizard_home_settings">فتح إعدادات النظام</string>
-  <string name="wizard_home_done_title">وصلت إلى بيتك</string>
+  <string name="wizard_home_done_title">شاشتك الرئيسية جاهزة</string>
   <string name="wizard_home_done_text">أصبح DastLauncher شاشتك الرئيسية.</string>
   <string name="wizard_home_help_title">لم يُعيّن بعد</string>
   <string name="wizard_home_help_text">اختر DastLauncher في القائمة وأكّد. إذا لم يعرض Android أي قائمة، فافتح التطبيقات الافتراضية › تطبيق الشاشة الرئيسية في إعدادات النظام.</string>
@@ -489,9 +487,9 @@
   <string name="wizard_access_blocked">هل يمنعه Android؟</string>
   <string name="wizard_access_app_info">فتح معلومات التطبيق</string>
   <plurals name="wizard_access_undecided">
-    <item quantity="zero">لم يتبقَّ أي قرار (%1$d)</item>
-    <item quantity="one">بقي قرار واحد (%1$d)</item>
-    <item quantity="two">بقي قراران (%1$d)</item>
+    <item quantity="zero">لم يتبقَّ أي قرار</item>
+    <item quantity="one">بقي قرار واحد</item>
+    <item quantity="two">بقي قراران</item>
     <item quantity="few">بقيت %1$d قرارات</item>
     <item quantity="many">بقي %1$d قرارًا</item>
     <item quantity="other">بقي %1$d قرار</item>
@@ -505,6 +503,6 @@
   <string name="whats_new_in">ما الجديد في %1$s</string>
   <string name="whats_new_done">حسنًا</string>
   <string name="whats_new_close">إغلاق</string>
-  <string name="whats_new_empty">لا توجد ملاحظات إصدار لهذا الإصدار.</string>
+  <string name="whats_new_empty">لا توجد ملاحظات لهذا الإصدار.</string>
   <string name="whats_new_earlier">تغييرات سابقة</string>
 </resources>

@@ -1,9 +1,10 @@
 ## Novinky
 - **Průvodce nastavením** s živými ukázkami: vyzkoušejte abecední lištu a gesta, rozhodněte o přístupech a začněte s hotovými oblíbenými.
-- **Z Niagara Launcheru** za minutu.
+- **Z Niagara Launcheru** za minutu, s návrhem nejpoužívanějších aplikací.
 - **Co je nového** po každé aktualizaci.
 
 ## Vylepšení
+- Všechny ikony ladí s barvami vaší tapety.
 - Abecední lišta se otevírá do oblouku a sleduje prst.
 - Klepnutí na přehrávač otevře hrající aplikaci.
 

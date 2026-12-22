@@ -48,7 +48,15 @@ After an intended visual change, run `./gradlew :<module>:recordRoborazziDebug`,
 
 ## Translations
 
-User-visible text lives in `res/values*/strings.xml`. To add or fix a language, edit the matching `values-<locale>/strings.xml` and run `python tools/check-translations.py` to check placeholders and plurals.
+User-visible text lives in `res/values*/strings*.xml` of each module; English in `res/values` is the source. To fix a text, edit the matching `values-<locale>` file and run `python tools/check-translations.py`, which checks placeholders, plurals and missing texts. One corrected sentence is a welcome pull request.
+
+- Write what a native speaker would say, not a word-for-word translation, and keep the form of address the language already uses.
+- Use Android's own words for system screens and permissions, and one word for one thing across the app.
+- Keep it short: a button is a verb, a title fits a 360 dp screen.
+- Leave `DastLauncher` and placeholders such as `%1$s` as they are, and fill every plural form the language has.
+- Store texts and release notes are in `fastlane/metadata/android/<locale>`.
+
+The files keep this layout if the translations move to Weblate later, so nothing sent now is lost.
 
 ## Licence
 

@@ -25,7 +25,7 @@
     <string name="home_menu_title">Ana ekran menüsü</string>
     <string name="home_menu_widgets">Widget’lar</string>
     <string name="home_menu_edit_favourites">Favorileri yeniden sırala</string>
-    <string name="home_menu_edit_favourites_summary">Satırları yerlerine sürükle</string>
+    <string name="home_menu_edit_favourites_summary">Satırları yerlerine sürükleyin</string>
     <string name="home_menu_wallpaper">Duvar kâğıdı</string>
     <string name="home_settings_row">Ayarlar</string>
     <string name="home_app_action_open">Aç</string>
@@ -36,10 +36,6 @@
     <string name="home_app_action_move_up">Yukarı taşı</string>
     <string name="home_app_action_move_down">Aşağı taşı</string>
     <string name="home_folder_action_open">Klasörü aç</string>
-    <plurals name="home_folder_app_count">
-        <item quantity="one">%1$d uygulama</item>
-        <item quantity="other">%1$d uygulama</item>
-    </plurals>
     <string name="home_empty_favourites">Henüz favori yok. Eklemek için bir uygulamaya basılı tutun.</string>
     <string name="home_error_title">Uygulamalar yüklenemedi</string>
     <string name="home_error_retry">Yeniden dene</string>
@@ -115,7 +111,7 @@
   <string name="home_shortcut_add_to_favourites">Favorilere ekle</string>
   <string name="home_shortcut_remove_from_favourites">Favorilerden çıkar</string>
   <string name="home_shortcut_removed_from_folder">%1$s klasörden çıkarıldı</string>
-  <string name="home_shortcut_paused">%1$s uygulamasını açmak için iş uygulamalarını açın.</string>
+  <string name="home_shortcut_paused">%1$s öğesini açmak için iş uygulamalarını etkinleştirin.</string>
   <string name="home_shortcut_rename_title">Kısayolu yeniden adlandır</string>
   <string name="home_shortcut_rename_hint">Ad</string>
   <string name="home_shortcut_rename_reset">Kısayolun kendi adını kullan: %1$s</string>
@@ -123,8 +119,6 @@
   <string name="home_shortcut_cancel">İptal</string>
   <string name="home_shortcut_back">Geri</string>
   <string name="home_shortcut_folder_title">Klasör</string>
-  <string name="home_shortcut_new_folder">Yeni klasör</string>
   <string name="home_shortcut_new_folder_hint">Klasör adı</string>
   <string name="home_shortcut_create_folder">Klasör oluştur</string>
-  <string name="home_shortcut_in_folder">%1$s içinde</string>
 </resources>

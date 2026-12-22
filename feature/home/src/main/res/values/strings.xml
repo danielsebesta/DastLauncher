@@ -36,10 +36,6 @@
   <string name="home_app_action_move_up">Move up</string>
   <string name="home_app_action_move_down">Move down</string>
   <string name="home_folder_action_open">Open folder</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d app</item>
-    <item quantity="other">%1$d apps</item>
-  </plurals>
   <plurals name="home_folder_item_count" tools:ignore="MissingTranslation">
     <item quantity="one">%1$d item</item>
     <item quantity="other">%1$d items</item>
@@ -107,8 +103,8 @@
   <string name="home_shortcut_added_to_favourites" tools:ignore="MissingTranslation">%1$s added to favorites</string>
   <string name="home_shortcut_unavailable" tools:ignore="MissingTranslation">This shortcut is no longer available</string>
   <string name="home_shortcut_no_longer_available" tools:ignore="MissingTranslation">%1$s is no longer available</string>
-  <string name="home_shortcut_set_as_home" tools:ignore="MissingTranslation">Set DastLauncher as your home screen to open shortcuts</string>
-  <string name="home_shortcut_open_owner_sheet" tools:ignore="MissingTranslation">Open %1$s sheet</string>
+  <string name="home_shortcut_set_as_home" tools:ignore="MissingTranslation">Set DastLauncher as your home app to open shortcuts</string>
+  <string name="home_shortcut_open_owner_sheet" tools:ignore="MissingTranslation">Open menu for %1$s</string>
   <string name="home_shortcut_remove_from_folder" tools:ignore="MissingTranslation">Remove from folder</string>
   <string name="home_shortcut_rename" tools:ignore="MissingTranslation">Rename</string>
   <string name="home_shortcut_folder" tools:ignore="MissingTranslation">Folder</string>
@@ -123,8 +119,6 @@
   <string name="home_shortcut_cancel" tools:ignore="MissingTranslation">Cancel</string>
   <string name="home_shortcut_back" tools:ignore="MissingTranslation">Back</string>
   <string name="home_shortcut_folder_title" tools:ignore="MissingTranslation">Folder</string>
-  <string name="home_shortcut_new_folder" tools:ignore="MissingTranslation">New folder</string>
   <string name="home_shortcut_new_folder_hint" tools:ignore="MissingTranslation">Folder name</string>
   <string name="home_shortcut_create_folder" tools:ignore="MissingTranslation">Create folder</string>
-  <string name="home_shortcut_in_folder" tools:ignore="MissingTranslation">In %1$s</string>
 </resources>

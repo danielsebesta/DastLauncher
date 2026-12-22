@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Vyberte widget</string>
-  <string name="widgets_picker_subtitle">Vyberte widget, který chcete přidat na plochu</string>
+  <string name="widgets_picker_subtitle">Klepnutím widget přidáte</string>
   <string name="widgets_picker_suggestions">Navrhované</string>
   <string name="widgets_picker_expanded">Rozbaleno</string>
   <string name="widgets_picker_collapsed">Sbaleno</string>
   <plurals name="widgets_picker_widget_count">
     <item quantity="one">%1$d widget</item>
     <item quantity="few">%1$d widgety</item>
-    <item quantity="many">%1$d widgetů</item>
+    <item quantity="many">%1$d widgetu</item>
     <item quantity="other">%1$d widgetů</item>
   </plurals>
   <string name="widgets_picker_search">Hledat widgety</string>
@@ -31,7 +31,7 @@
   <string name="widgets_action_replace_clock_summary">Zobrazí tento widget místo hodin</string>
   <string name="widgets_action_show_clock">Zobrazit hodiny</string>
   <string name="widgets_action_fill_screen">Vyplnit obrazovku</string>
-  <string name="widgets_action_fill_screen_summary">Zakryje obrazovku, dokud ji neopustíte</string>
+  <string name="widgets_action_fill_screen_summary">Rozšíří widget přes celou obrazovku</string>
   <string name="widgets_fill_screen_close">Zavřít</string>
   <string name="widgets_action_full_width">Plná šířka</string>
   <string name="widgets_action_full_width_summary">Přes celou šířku obrazovky bez okrajů</string>

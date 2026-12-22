@@ -6,8 +6,6 @@
   <string name="glance_action_open_battery">Accu-instellingen openen</string>
   <string name="glance_action_open_event">Het evenement openen</string>
   <string name="glance_action_allow_calendar">Agendatoegang toestaan</string>
-  <string name="glance_action_hide_media">Mediabediening verbergen</string>
-  <string name="glance_action_show_media">Mediabediening tonen</string>
   <string name="glance_action_open_menu">Startschermmenu openen</string>
   <string name="glance_action_open_search">Zoeken openen</string>
   <string name="glance_action_lock_screen">Het scherm vergrendelen</string>
@@ -65,7 +63,7 @@
   </plurals>
 
   <string name="glance_menu_notification_summary">Meldingsoverzicht</string>
-  <string name="glance_menu_notification_summary_summary">Wat er wacht, app voor app</string>
+  <string name="glance_menu_notification_summary_summary">Ongelezen meldingen per app</string>
 
   <string name="glance_summary_title">Meldingsoverzicht</string>
   <string name="glance_summary_open">Openen</string>
@@ -207,23 +205,23 @@
   <string name="glance_menu_bluetooth_summary">Een verbonden apparaat en de accu ervan tonen</string>
   <string name="glance_menu_bluetooth_choose">Apparaat kiezen</string>
   <string name="glance_bluetooth_title">Bluetooth-apparaat</string>
-  <string name="glance_bluetooth_show_on_home">Tonen op startscherm</string>
+  <string name="glance_bluetooth_show_on_home">Tonen op het startscherm</string>
   <string name="glance_bluetooth_access">Bluetooth-toegang</string>
   <string name="glance_bluetooth_access_allowed">Toegestaan</string>
   <string name="glance_bluetooth_access_missing">Niet toegestaan. Tik om toe te staan.</string>
   <string name="glance_bluetooth_access_blocked">Geblokkeerd. Tik om de app-info te openen en Apparaten in de buurt toe te staan.</string>
   <string name="glance_bluetooth_on">Aan</string>
   <string name="glance_bluetooth_off">Uit</string>
-  <string name="glance_bluetooth_battery_unknown">Meldt het batterijniveau niet</string>
+  <string name="glance_bluetooth_battery_unknown">Meldt het accuniveau niet</string>
   <string name="glance_bluetooth_allow_line">Bluetooth-toegang toestaan</string>
   <string name="glance_bluetooth_none_connected">Er is geen Bluetooth-apparaat verbonden.</string>
   <string name="glance_bluetooth_automatic">Automatisch</string>
   <string name="glance_bluetooth_automatic_summary">Het eerste verbonden apparaat tonen</string>
   <string name="glance_bluetooth_battery_percent">Accu %1$d %%</string>
-  <string name="glance_bluetooth_edit_title">Naam en icoon</string>
+  <string name="glance_bluetooth_edit_title">Naam en pictogram</string>
   <string name="glance_bluetooth_alias">Naam</string>
   <string name="glance_bluetooth_alias_summary">Wordt getoond in plaats van de apparaatnaam. Blijft op deze telefoon.</string>
-  <string name="glance_bluetooth_icon">Icoon</string>
+  <string name="glance_bluetooth_icon">Pictogram</string>
   <string name="glance_bluetooth_icon_automatic">Automatisch</string>
   <string name="glance_bluetooth_save">Opslaan</string>
   <string name="glance_bluetooth_clear">Wissen</string>

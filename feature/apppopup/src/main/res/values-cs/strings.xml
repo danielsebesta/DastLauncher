@@ -12,7 +12,7 @@
   <string name="apppopup_heading_notifications">Oznámení</string>
   <string name="apppopup_heading_shortcuts">Zkratky</string>
   <string name="apppopup_heading_actions">Akce</string>
-  <string name="apppopup_shortcuts_need_home">Zkratky se zobrazí, když je DastLauncher vaší domovskou obrazovkou</string>
+  <string name="apppopup_shortcuts_need_home">Pro zobrazení zkratek nastavte DastLauncher jako domovskou aplikaci</string>
   <string name="apppopup_set_as_home">Nastavit jako domovskou</string>
   <string name="apppopup_create_shortcut">Vytvořit zkratku</string>
   <string name="apppopup_tag_work">Pracovní</string>
@@ -26,7 +26,7 @@
   <string name="apppopup_app_paused">Tato aplikace je pozastavená</string>
   <string name="apppopup_paused_by">Pozastaveno aplikací %1$s</string>
   <string name="apppopup_open">Otevřít</string>
-  <string name="apppopup_archived_line">Archivováno. Otevřením ji obnovíte.</string>
+  <string name="apppopup_archived_line">Archivováno. Klepnutím aplikaci obnovíte.</string>
   <string name="apppopup_restore">Obnovit</string>
   <string name="apppopup_name">Název</string>
   <string name="apppopup_reset_name">Obnovit název</string>
@@ -88,7 +88,7 @@
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Widget přidaný pro tuto aplikaci</string>
   <string name="apppopup_popup_notifications">Oznámení</string>
-  <string name="apppopup_popup_notifications_summary">Upozornění, která aplikace posílá</string>
+  <string name="apppopup_popup_notifications_summary">Aktivní oznámení</string>
   <string name="apppopup_popup_shortcuts">Zkratky</string>
   <string name="apppopup_popup_shortcuts_summary">Zkratky aplikace</string>
   <string name="apppopup_popup_content_reset">Obnovit výchozí</string>
@@ -102,12 +102,12 @@
   <string name="apppopup_tile_favourite">Oblíbené</string>
   <string name="apppopup_tile_icon">Ikona</string>
   <string name="apppopup_icon_system">Výchozí systémová</string>
-  <string name="apppopup_icon_system_summary">Podle balíčků ikon a systémové ikony</string>
+  <string name="apppopup_icon_system_summary">Podle balíčku ikon nebo výchozí ikony aplikace</string>
   <string name="apppopup_heading_icon_packs">Balíčky ikon</string>
   <string name="apppopup_icon_themed">Tematický balíček</string>
   <string name="apppopup_heading_symbols">Symboly</string>
   <string name="apppopup_heading_monogram">Monogram</string>
-  <string name="apppopup_monogram_hint">Jedno nebo dvě písmena</string>
+  <string name="apppopup_monogram_hint">1–2 písmena</string>
   <string name="apppopup_monogram_apply">Použít monogram</string>
   <string name="apppopup_notification_access">Chcete-li zde vidět oznámení, zapněte přístup k oznámením.</string>
   <string name="apppopup_notification_access_allow">Povolit</string>

@@ -3,8 +3,8 @@
   <string name="search_field_label">Hledat</string>
   <string name="search_action_close">Zavřít hledání</string>
   <string name="search_action_clear">Vymazat text</string>
-  <string name="search_best_match">Nejlepší výsledek. Otevřete ji klávesou Enter.</string>
-  <string name="search_hint_empty">Hledejte aplikace, počítejte nebo převádějte jednotky.</string>
+  <string name="search_best_match">Nejlepší výsledek. Otevřete ho klávesou Enter.</string>
+  <string name="search_hint_empty">Hledejte aplikace, počítejte nebo převádějte jednotky</string>
   <string name="search_suggestions_heading">Navrhované aplikace</string>
   <string name="search_recently_installed_heading">Nedávno nainstalované</string>
   <string name="search_loading_apps">Načítání aplikací</string>
@@ -39,7 +39,6 @@
   <string name="search_action_keyboard">Zobrazit klávesnici</string>
   <string name="search_app_options">Možnosti aplikace</string>
 
-  <string name="search_action_copy">Kopírovat</string>
   <string name="search_action_copy_number">Kopírovat %1$s</string>
   <string name="search_calculation_description">%1$s se rovná %2$s</string>
   <string name="search_calculation_result">= %1$s</string>
@@ -93,11 +92,11 @@
   <string name="search_error_division_by_zero">Nelze dělit nulou</string>
   <string name="search_error_too_large">Výsledek je příliš velký</string>
   <string name="search_error_outside_domain">Pro tuto hodnotu není definováno</string>
-  <string name="search_error_invalid_arguments">Neplatné argumenty této operace</string>
+  <string name="search_error_invalid_arguments">Neplatné zadání</string>
   <string name="search_boolean_true">pravda</string>
   <string name="search_boolean_false">nepravda</string>
 
-  <string name="search_auto_launch">Otevírání %1$s</string>
+  <string name="search_auto_launch">Otevírá se %1$s</string>
 
   <string name="search_message_app_unavailable">Aplikace %1$s už není dostupná</string>
   <string name="search_message_nothing_can_open">Toto nelze otevřít v žádné aplikaci</string>

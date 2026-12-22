@@ -4,11 +4,10 @@
     <string name="home_mode_automatic">Modi automatisch</string>
     <string name="home_mode_unknown_tag">Aan deze tag is geen modus gekoppeld</string>
     <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies Automatisch om schema en NFC te gebruiken.</string>
-    <string name="home_mode_editing_note">Je bewerkt je favorieten. %1$s heeft een eigen lijst.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="home_mode_switcher_title">Modus</string>
     <string name="home_mode_automatic_option">Automatisch</string>
-    <string name="home_mode_automatic_summary">Schema en NFC beslissen</string>
+    <string name="home_mode_automatic_summary">Schema en NFC bepalen</string>
     <string name="home_mode_active">Actief</string>
     <string name="home_mode_active_manual">Actief, door jou vastgezet</string>
     <string name="home_mode_active_nfc">Actief, NFC-tag</string>

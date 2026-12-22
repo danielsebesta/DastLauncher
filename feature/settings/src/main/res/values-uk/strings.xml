@@ -108,12 +108,11 @@
   <string name="settings_about_version">Версія</string>
   <string name="settings_about_app_info">Про додаток</string>
   <string name="settings_about_default_launcher">Змінити стандартний додаток головного екрана</string>
-  <string name="settings_about_default_launcher_summary">Відкриває системну сторінку, де ви вибираєте головний додаток</string>
+  <string name="settings_about_default_launcher_summary">Відкриває системну сторінку, де ви вибираєте додаток головного екрана</string>
   <string name="settings_about_licence">Ліцензія</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Вихідний код</string>
   <string name="settings_choice_cancel">Скасувати</string>
-  <string name="settings_choice_save">Зберегти</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Вибрати обране</string>
   <string name="onboarding_picker_message">Найпотрібніші додатки вже вибрано в розділі «Рекомендовані». Виберіть додатки або зніміть позначки з уже вибраних — пізніше це можна змінити в налаштуваннях.</string>
@@ -122,7 +121,7 @@
   <string name="onboarding_setup_card_customisation_title">Зробіть на свій смак</string>
   <string name="onboarding_setup_card_customisation_message">Тема, затемнення шпалер і форми значків — у налаштуваннях, у розділі «Вигляд».</string>
   <string name="onboarding_setup_card_features_title">Увімкніть функції</string>
-  <string name="onboarding_setup_card_features_message">Джерела пошуку, віджети, жести й заголовок Glance можна налаштувати в налаштуваннях, коли захочете.</string>
+  <string name="onboarding_setup_card_features_message">Джерела пошуку, віджети, жести й заголовок можна змінити в налаштуваннях, коли захочете.</string>
   <string name="onboarding_setup_card_accessibility_title">Служба спеціальних можливостей</string>
   <string name="onboarding_setup_card_accessibility_message">DastLauncher використовує службу спеціальних можливостей лише для необов\'язкового жесту «Заблокувати екран». Вона нічого не читає на екрані й вимкнена, доки ви її не ввімкнете.</string>
   <string name="onboarding_setup_card_open_settings">Відкрити налаштування</string>
@@ -165,9 +164,9 @@
   <string name="settings_gesture_lock_service_turn_on">Увімкнути</string>
   <string name="settings_gesture_lock_service_open_settings">Відкрити налаштування спеціальних можливостей</string>
   <string name="settings_gesture_lock_service_summary_off">Дає змогу блокувати екран жестом. Android показує її як службу спеціальних можливостей</string>
-  <string name="settings_gesture_lock_service_summary_on">Увімкнено. Вимкніть її в системних налаштуваннях спеціальних можливостей</string>
+  <string name="settings_gesture_lock_service_summary_on">Увімкнено. Вимкніть її в системних налаштуваннях спеціальних можливостей.</string>
   <string name="settings_gesture_lock_disclosure_title">Дозволити DastLauncher блокувати екран?</string>
-  <string name="settings_gesture_lock_disclosure_body">Android називає це службою спеціальних можливостей. DastLauncher використовує її для одного: натиснути кнопку блокування, коли ви про це попросите. Вона не читає ваш екран, ваше введення чи ваші додатки. Ви можете вимкнути її будь-коли. Android іноді може показувати нагадування про цю службу; це нормально.</string>
+  <string name="settings_gesture_lock_disclosure_body">Android називає це службою спеціальних можливостей. DastLauncher використовує її лише для одного: заблокувати екран, коли ви про це попросите. Вона не читає вміст екрана, те, що ви вводите, чи ваші додатки. Ви можете вимкнути її будь-коли. Android іноді може нагадувати про цю службу; це нормально.</string>
   <string name="settings_gesture_lock_disclosure_continue">Продовжити</string>
   <string name="settings_gesture_lock_disclosure_not_now">Не зараз</string>
   <string name="settings_gestures_reset">Скинути жести до типових</string>
@@ -184,7 +183,7 @@
   <string name="settings_private_space_sheet_got_it">Зрозуміло</string>
   <string name="backup_note">Резервна копія не шифрується, якщо не встановити пароль.</string>
   <string name="backup_export_title">Експортувати у файл</string>
-  <string name="backup_export_summary">Налаштування, обране, папки, приховані додатки, вибрані значки й віджети</string>
+  <string name="backup_export_summary">Налаштування, обране, папки, приховані додатки, вибрані значки, віджети й ярлики в списку</string>
   <string name="backup_import_title">Імпортувати з файлу</string>
   <string name="backup_import_summary">Замінює позначені розділи; нічого не об\'єднується</string>
   <string name="backup_reset_title">Скинути всі налаштування</string>
@@ -198,10 +197,10 @@
   <string name="backup_file_name">Резервна копія DastLauncher %1$s</string>
   <string name="backup_export_failed">Не вдалося записати резервну копію</string>
   <string name="backup_picker_missing">Вибір файлів недоступний</string>
-  <string name="backup_progress_exporting">Запис файлу…</string>
-  <string name="backup_progress_reading">Читання файлу…</string>
-  <string name="backup_progress_applying">Відновлення…</string>
-  <string name="backup_refusal_title">Не вдалося відновити</string>
+  <string name="backup_progress_exporting">Запис файлу</string>
+  <string name="backup_progress_reading">Читання файлу</string>
+  <string name="backup_progress_applying">Відновлення</string>
+  <string name="backup_refusal_title">Нічого не змінено</string>
   <string name="backup_refusal_choose_another">Вибрати інший файл</string>
   <string name="backup_refusal_close">Закрити</string>
   <string name="backup_error_invalid_file">Файл недійсний.</string>
@@ -229,7 +228,7 @@
   <string name="backup_confirm_theme">Тема: %1$s</string>
   <string name="backup_confirm_dim">Затемнення шпалер: %1$d%%</string>
   <string name="backup_confirm_sections">Розділи</string>
-  <string name="backup_confirm_invalid">Не відновлено: %1$s</string>
+  <string name="backup_confirm_invalid">Не буде відновлено: %1$s</string>
   <string name="backup_confirm_replace">Замінити</string>
   <string name="backup_confirm_cancel">Скасувати</string>
   <string name="backup_changes_none">Без змін</string>
@@ -265,9 +264,9 @@
   </plurals>
   <plurals name="backup_missing_shortcuts">
     <item quantity="one">%d ярлик зі списку більше не пропонується додатком</item>
-    <item quantity="few">%d ярлики зі списку більше не пропонуються додатком</item>
-    <item quantity="many">%d ярликів зі списку більше не пропонується додатком</item>
-    <item quantity="other">%d ярлика зі списку більше не пропонується додатком</item>
+    <item quantity="few">%d ярлики зі списку більше не пропонуються додатками</item>
+    <item quantity="many">%d ярликів зі списку більше не пропонується додатками</item>
+    <item quantity="other">%d ярлика зі списку більше не пропонується додатками</item>
   </plurals>
   <string name="backup_note_newer_version">Деякі налаштування з новішої версії буде пропущено</string>
   <string name="backup_note_apps_may_be_installing">Деякі додатки ще можуть установлюватися. Пізніше можна безпечно імпортувати файл ще раз.</string>
@@ -320,7 +319,6 @@
   <string name="settings_search_synonyms_theme">темний режим, нічний режим, вигляд, кольори, dark mode, night mode, appearance, colors, colours</string>
   <string name="settings_search_synonyms_pitch_black">темний режим, нічний режим, amoled, oled, справжній чорний, dark mode, night mode, true black</string>
   <string name="settings_search_synonyms_wallpaper_dim">затемнити, яскравість, тло, темні шпалери, darken, brightness, background, dark</string>
-  <string name="settings_search_synonyms_themes">теми, шаблони, вигляди, готові, спокійна, опівнічна, паперова, захід сонця, лісова, моно, themes, presets, looks, ready-made, calm, midnight, paper, sunset, forest, mono</string>
   <string name="settings_search_synonyms_font">шрифт, гарнітура, текст, літери, typeface, text, letters, font</string>
   <string name="settings_search_synonyms_font_size">розмір тексту, більший шрифт, менший шрифт, масштаб шрифту, text size, larger text, smaller text, font scale</string>
   <string name="settings_search_synonyms_themed_icons">монохромні, одноколірні значки, material you, тема значків, monochrome, icon theme</string>
@@ -359,7 +357,7 @@
   <string name="settings_dast_button_title">Показувати кнопку Dast</string>
   <string name="settings_dast_button_logo_title">Показувати логотип Dast</string>
   <string name="settings_dast_button_logo_summary">Показувати логотип Dast на кнопці замість значка її дії. Кнопка все одно повідомляє, що робить натискання.</string>
-  <string name="settings_dast_button_summary">Одна кнопка в нижньому куті з боку великого пальця. Натисніть її, проведіть з неї вгору або утримуйте для її меню, де також можна вибрати ярлик додатка.</string>
+  <string name="settings_dast_button_summary">Одна кнопка в нижньому куті з боку великого пальця. Натисніть її, проведіть з неї вгору або утримуйте, щоб відкрити меню, де також можна вибрати ярлик додатка.</string>
   <string name="settings_dast_button_tap_title">Натискання</string>
   <string name="settings_dast_button_swipe_title">Проведення вгору</string>
   <string name="settings_dast_picker_tap_title">Що робить натискання</string>
@@ -424,7 +422,7 @@
   <string name="wizard_welcome_text">Проведіть пальцем уздовж літер і одразу переходьте до будь-якого додатка. Спробуйте вище.</string>
   <string name="wizard_welcome_offline">Працює повністю офлайн. Без облікового запису, реклами й доступу до інтернету.</string>
   <string name="wizard_welcome_demo">Демонстрація: палець рухається вздовж абетки, а список переходить до кожної літери</string>
-  <string name="wizard_origin_title">Звідки ви приходите?</string>
+  <string name="wizard_origin_title">Звідки ви переходите?</string>
   <string name="wizard_origin_text">Виберіть найшвидший шлях до нового головного екрана.</string>
   <string name="wizard_origin_fresh">Почати з нуля</string>
   <string name="wizard_origin_fresh_text">Виберіть кілька обраних і починайте</string>
@@ -453,11 +451,11 @@
   <string name="wizard_home_done_title">Ви вдома</string>
   <string name="wizard_home_done_text">DastLauncher тепер ваш головний екран.</string>
   <string name="wizard_home_help_title">Ще не встановлено</string>
-  <string name="wizard_home_help_text">Виберіть DastLauncher у списку й підтвердьте. Якщо Android не показує список, відкрийте в системних налаштуваннях «Програми за замовчуванням» › «Додаток головного екрана».</string>
+  <string name="wizard_home_help_text">Виберіть DastLauncher у списку й підтвердьте. Якщо Android не показує список, відкрийте в системних налаштуваннях «Стандартні додатки» › «Додаток головного екрана».</string>
   <string name="wizard_access_title">Що дозволити DastLauncher?</string>
   <string name="wizard_access_text">Вирішуйте щодо кожного окремо. Усе залишається на вашому телефоні.</string>
   <string name="wizard_access_notifications">Сповіщення</string>
-  <string name="wizard_access_notifications_text">Попередній перегляд повідомлень, кількість непрочитаних і музичний плеєр.</string>
+  <string name="wizard_access_notifications_text">Попередній перегляд сповіщень, кількість непрочитаних і музичний плеєр.</string>
   <string name="wizard_access_usage">Використання додатків</string>
   <string name="wizard_access_usage_text">Пропонує додатки, якими ви користуєтеся найчастіше, і повертає вас туди, де ви були.</string>
   <string name="wizard_access_calendar">Календар</string>

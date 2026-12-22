@@ -10,7 +10,7 @@
   <string name="pin_request_close">Schließen</string>
   <string name="pin_request_already_pinned">Bereits in den Favoriten</string>
   <string name="pin_request_cannot_add">Diese Verknüpfung kann nicht hinzugefügt werden</string>
-  <string name="pin_request_private_space">Verknüpfungen aus dem Privaten Bereich können nicht hinzugefügt werden</string>
+  <string name="pin_request_private_space">Verknüpfungen aus dem vertraulichen Profil können nicht hinzugefügt werden</string>
   <string name="pin_request_work_profile">Arbeit</string>
   <string name="pin_request_widget_title">Dieses Widget zum Startbildschirm hinzufügen?</string>
   <string name="pin_request_add_widget">Widget hinzufügen</string>

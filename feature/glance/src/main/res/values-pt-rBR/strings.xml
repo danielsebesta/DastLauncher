@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <string name="glance_action_open_clock">Abrir relógio</string>
+  <string name="glance_action_open_clock">Abrir Relógio</string>
   <string name="glance_action_open_calendar">Abrir Agenda</string>
   <string name="glance_action_open_alarm">Abrir alarme</string>
   <string name="glance_action_open_battery">Abrir configurações da bateria</string>
   <string name="glance_action_open_event">Abrir evento</string>
   <string name="glance_action_allow_calendar">Permitir acesso à Agenda</string>
-  <string name="glance_action_hide_media">Ocultar controles de mídia</string>
-  <string name="glance_action_show_media">Mostrar controles de mídia</string>
   <string name="glance_action_open_menu">Abrir menu inicial</string>
   <string name="glance_action_open_search">Abrir pesquisa</string>
   <string name="glance_action_lock_screen">Bloquear tela</string>
@@ -67,7 +65,7 @@
   <string name="glance_summary_title">Resumo de notificações</string>
   <string name="glance_summary_open">Abrir</string>
   <string name="glance_summary_work">Trabalho</string>
-  <string name="glance_summary_age_suffix"> · %1$s</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
   <string name="glance_summary_contents_hidden">Conteúdo oculto</string>
   <string name="glance_summary_open_failed">Não foi possível abrir a notificação</string>
   <string name="glance_summary_empty_title">Nenhuma notificação</string>

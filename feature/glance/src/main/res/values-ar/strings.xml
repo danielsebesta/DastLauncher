@@ -6,8 +6,6 @@
   <string name="glance_action_open_battery">فتح إعدادات البطارية</string>
   <string name="glance_action_open_event">فتح الحدث</string>
   <string name="glance_action_allow_calendar">السماح بالوصول إلى التقويم</string>
-  <string name="glance_action_hide_media">إخفاء أدوات التحكم في الوسائط</string>
-  <string name="glance_action_show_media">إظهار أدوات التحكم في الوسائط</string>
   <string name="glance_action_open_menu">فتح قائمة الشاشة الرئيسية</string>
   <string name="glance_action_open_search">فتح البحث</string>
   <string name="glance_action_lock_screen">قفل الشاشة</string>
@@ -65,7 +63,7 @@
   </plurals>
 
   <string name="glance_menu_notification_summary">ملخص الإشعارات</string>
-  <string name="glance_menu_notification_summary_summary">الإشعارات المنتظرة حسب التطبيق</string>
+  <string name="glance_menu_notification_summary_summary">الإشعارات غير المقروءة حسب التطبيق</string>
 
   <string name="glance_summary_title">ملخص الإشعارات</string>
   <string name="glance_summary_open">فتح</string>
@@ -93,11 +91,11 @@
   <string name="glance_summary_close">إغلاق الملخص</string>
   <string name="glance_summary_close_and_schedule">إغلاق وجدولة التالي</string>
   <string name="glance_summary_next_at">الملخص التالي في %1$s</string>
-  <string name="glance_summary_schedule_hint">احصل على إشعار صامت واحد بعدد غير المقروءة في الأوقات المجدولة.</string>
+  <string name="glance_summary_schedule_hint">احصل على إشعار صامت واحد بعدد الإشعارات غير المقروءة في الأوقات المجدولة.</string>
   <string name="glance_summary_channel_name">ملخص الإشعارات</string>
-  <string name="glance_summary_channel_description">إشعار صامت بعدد غير المقروءة</string>
+  <string name="glance_summary_channel_description">إشعار صامت بعدد الإشعارات غير المقروءة</string>
   <string name="glance_schedule_title">الملخص اليومي</string>
-  <string name="glance_schedule_explanation">ينشر إشعارًا صامتًا واحدًا بعدد غير المقروءة فقط. انقر عليه لفتح الملخص.</string>
+  <string name="glance_schedule_explanation">ينشر إشعارًا صامتًا واحدًا بعدد الإشعارات غير المقروءة فقط. انقر عليه لفتح الملخص.</string>
   <string name="glance_schedule_turn_on">تفعيل</string>
   <string name="glance_schedule_cancel">إلغاء</string>
   <string name="glance_schedule_permission_denied">إشعارات DastLauncher متوقفة. فعّلها في الإعدادات لاستخدام الملخصات.</string>
@@ -123,65 +121,65 @@
   </plurals>
   <string-array name="glance_clock_numbers">
     <item>صفر</item>
-    <item>واحد</item>
-    <item>اثنان</item>
-    <item>ثلاثة</item>
-    <item>أربعة</item>
-    <item>خمسة</item>
-    <item>ستة</item>
-    <item>سبعة</item>
-    <item>ثمانية</item>
-    <item>تسعة</item>
-    <item>عشرة</item>
-    <item>أحد عشر</item>
-    <item>اثنا عشر</item>
-    <item>ثلاثة عشر</item>
-    <item>أربعة عشر</item>
-    <item>خمسة عشر</item>
-    <item>ستة عشر</item>
-    <item>سبعة عشر</item>
-    <item>ثمانية عشر</item>
-    <item>تسعة عشر</item>
+    <item>واحدة</item>
+    <item>اثنتان</item>
+    <item>ثلاث</item>
+    <item>أربع</item>
+    <item>خمس</item>
+    <item>ست</item>
+    <item>سبع</item>
+    <item>ثمانٍ</item>
+    <item>تسع</item>
+    <item>عشر</item>
+    <item>إحدى عشرة</item>
+    <item>اثنتا عشرة</item>
+    <item>ثلاث عشرة</item>
+    <item>أربع عشرة</item>
+    <item>خمس عشرة</item>
+    <item>ست عشرة</item>
+    <item>سبع عشرة</item>
+    <item>ثماني عشرة</item>
+    <item>تسع عشرة</item>
     <item>عشرون</item>
-    <item>واحد وعشرون</item>
-    <item>اثنان وعشرون</item>
-    <item>ثلاثة وعشرون</item>
-    <item>أربعة وعشرون</item>
-    <item>خمسة وعشرون</item>
-    <item>ستة وعشرون</item>
-    <item>سبعة وعشرون</item>
-    <item>ثمانية وعشرون</item>
-    <item>تسعة وعشرون</item>
+    <item>إحدى وعشرون</item>
+    <item>اثنتان وعشرون</item>
+    <item>ثلاث وعشرون</item>
+    <item>أربع وعشرون</item>
+    <item>خمس وعشرون</item>
+    <item>ست وعشرون</item>
+    <item>سبع وعشرون</item>
+    <item>ثمانٍ وعشرون</item>
+    <item>تسع وعشرون</item>
     <item>ثلاثون</item>
-    <item>واحد وثلاثون</item>
-    <item>اثنان وثلاثون</item>
-    <item>ثلاثة وثلاثون</item>
-    <item>أربعة وثلاثون</item>
-    <item>خمسة وثلاثون</item>
-    <item>ستة وثلاثون</item>
-    <item>سبعة وثلاثون</item>
-    <item>ثمانية وثلاثون</item>
-    <item>تسعة وثلاثون</item>
+    <item>إحدى وثلاثون</item>
+    <item>اثنتان وثلاثون</item>
+    <item>ثلاث وثلاثون</item>
+    <item>أربع وثلاثون</item>
+    <item>خمس وثلاثون</item>
+    <item>ست وثلاثون</item>
+    <item>سبع وثلاثون</item>
+    <item>ثمانٍ وثلاثون</item>
+    <item>تسع وثلاثون</item>
     <item>أربعون</item>
-    <item>واحد وأربعون</item>
-    <item>اثنان وأربعون</item>
-    <item>ثلاثة وأربعون</item>
-    <item>أربعة وأربعون</item>
-    <item>خمسة وأربعون</item>
-    <item>ستة وأربعون</item>
-    <item>سبعة وأربعون</item>
-    <item>ثمانية وأربعون</item>
-    <item>تسعة وأربعون</item>
+    <item>إحدى وأربعون</item>
+    <item>اثنتان وأربعون</item>
+    <item>ثلاث وأربعون</item>
+    <item>أربع وأربعون</item>
+    <item>خمس وأربعون</item>
+    <item>ست وأربعون</item>
+    <item>سبع وأربعون</item>
+    <item>ثمانٍ وأربعون</item>
+    <item>تسع وأربعون</item>
     <item>خمسون</item>
-    <item>واحد وخمسون</item>
-    <item>اثنان وخمسون</item>
-    <item>ثلاثة وخمسون</item>
-    <item>أربعة وخمسون</item>
-    <item>خمسة وخمسون</item>
-    <item>ستة وخمسون</item>
-    <item>سبعة وخمسون</item>
-    <item>ثمانية وخمسون</item>
-    <item>تسعة وخمسون</item>
+    <item>إحدى وخمسون</item>
+    <item>اثنتان وخمسون</item>
+    <item>ثلاث وخمسون</item>
+    <item>أربع وخمسون</item>
+    <item>خمس وخمسون</item>
+    <item>ست وخمسون</item>
+    <item>سبع وخمسون</item>
+    <item>ثمانٍ وخمسون</item>
+    <item>تسع وخمسون</item>
   </string-array>
   <string-array name="glance_clock_hours">
     <item>صفر</item>
@@ -240,10 +238,10 @@
   <string name="glance_bluetooth_automatic">تلقائي</string>
   <string name="glance_bluetooth_automatic_summary">عرض أول جهاز متصل</string>
   <string name="glance_bluetooth_battery_percent">البطارية %1$d%%</string>
-  <string name="glance_bluetooth_edit_title">الاسم والرمز</string>
+  <string name="glance_bluetooth_edit_title">الاسم والأيقونة</string>
   <string name="glance_bluetooth_alias">الاسم</string>
   <string name="glance_bluetooth_alias_summary">يظهر بدلًا من اسم الجهاز. يبقى على هذا الهاتف.</string>
-  <string name="glance_bluetooth_icon">الرمز</string>
+  <string name="glance_bluetooth_icon">الأيقونة</string>
   <string name="glance_bluetooth_icon_automatic">تلقائي</string>
   <string name="glance_bluetooth_save">حفظ</string>
   <string name="glance_bluetooth_clear">مسح</string>

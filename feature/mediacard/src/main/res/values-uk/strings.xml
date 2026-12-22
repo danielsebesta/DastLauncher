@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="media_card_open_session">Відкрити %1$s</string>
-  <string name="media_card_show">Показати</string>
   <string name="media_card_dismiss">Призупинити й сховати</string>
   <string name="media_card_previous">Попередній трек</string>
   <string name="media_card_next">Наступний трек</string>

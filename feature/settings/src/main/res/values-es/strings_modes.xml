@@ -4,7 +4,6 @@
   <string name="home_mode_automatic">Modos automáticos</string>
   <string name="home_mode_unknown_tag">Ningún modo está asociado a esta etiqueta</string>
   <string name="home_mode_pinned">%1$s está fijado. Elige Automático para usar la programación y NFC.</string>
-  <string name="home_mode_editing_note">Estás editando tus favoritos. %1$s muestra su propia lista.</string>
   <string name="home_mode_switcher">Modo: %1$s</string>
   <string name="settings_modes_title">Modos</string>
   <string name="settings_modes_summary_none">Automático</string>
@@ -29,11 +28,14 @@
   <string name="settings_mode_name_counter">%1$d de %2$d</string>
   <string name="settings_mode_favourites">Favoritos en este modo</string>
   <string name="settings_mode_hidden">Ocultas en este modo</string>
-  <string name="settings_mode_apps_count">%1$d apps</string>
+  <plurals name="settings_mode_apps_count">
+    <item quantity="one">%1$d app</item>
+    <item quantity="many">%1$d apps</item>
+    <item quantity="other">%1$d apps</item>
+  </plurals>
   <string name="settings_mode_wallpaper">Fondo de pantalla</string>
   <string name="settings_mode_wallpaper_none">Ninguno</string>
   <string name="settings_mode_wallpaper_set">Elegido, se aplica mientras este modo esté activo</string>
-  <string name="settings_mode_wallpaper_choose">Elegir…</string>
   <string name="settings_mode_wallpaper_clear">Quitar</string>
   <string name="settings_mode_schedule">Programación</string>
   <string name="settings_mode_schedule_none">Solo manual</string>
@@ -41,12 +43,11 @@
   <string name="settings_mode_schedule_end">Termina</string>
   <string name="settings_mode_nfc">Etiqueta NFC</string>
   <string name="settings_mode_nfc_bind">Vincular etiqueta…</string>
-  <string name="settings_mode_nfc_waiting">Acerca una etiqueta al teléfono</string>
   <string name="settings_mode_nfc_bound">Etiqueta vinculada</string>
   <string name="settings_mode_nfc_replace">Reemplazar etiqueta…</string>
   <string name="settings_mode_nfc_unbind">Desvincular</string>
   <string name="settings_mode_delete">Eliminar modo</string>
-  <string name="settings_mode_delete_active">%1$s está activo. Eliminarlo devuelve la pantalla de inicio al modo automático.</string>
+  <string name="settings_mode_delete_active">%1$s está activo. Eliminarlo devuelve la pantalla principal al modo automático.</string>
   <string name="settings_mode_delete_scheduled">%1$s tiene una programación o una etiqueta NFC. Eliminarlo quita ambas cosas.</string>
   <string name="settings_mode_save">Guardar</string>
   <string name="backup_section_modes">Modos</string>
@@ -65,9 +66,9 @@
     <item quantity="many">%1$d apps de modos aún no están instaladas. Siguen en sus modos.</item>
     <item quantity="other">%1$d apps de modos aún no están instaladas. Siguen en sus modos.</item>
   </plurals>
-  <string name="settings_modes_intro">Un modo da a la pantalla de inicio sus propios favoritos, apps ocultas y fondo. Se activa según un horario, con una etiqueta NFC o cuando lo eliges.</string>
+  <string name="settings_modes_intro">Un modo da a la pantalla principal sus propios favoritos, apps ocultas y fondo. Se activa según un horario, con una etiqueta NFC o cuando lo eliges.</string>
   <string name="settings_modes_group_current">Modo en uso</string>
   <string name="settings_modes_group_list">Tus modos</string>
-  <string name="settings_mode_group_home">En la pantalla de inicio</string>
+  <string name="settings_mode_group_home">En la pantalla principal</string>
   <string name="settings_mode_schedule_switch">Activar según horario</string>
 </resources>

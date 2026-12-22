@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="home_undo_action">Скасувати</string>
+  <string name="home_undo_action">Повернути</string>
   <string name="home_undo_folder_deleted">Папку %1$s видалено</string>
   <string name="home_undo_app_hidden">%1$s приховано</string>
   <string name="home_undo_favourite_removed">%1$s вилучено з обраного</string>
   <string name="home_undo_folder_restored">Папку %1$s відновлено</string>
   <string name="home_undo_hidden_restored">%1$s знову показано</string>
   <string name="home_undo_favourite_restored">%1$s знову в обраному</string>
-  <string name="home_undo_restore_failed">Не вдалося скасувати. Нічого не змінено.</string>
+  <string name="home_undo_restore_failed">Не вдалося повернути. Нічого не змінено.</string>
   <string name="home_undo_shortcut_restored">%1$s повернуто</string>
-  <string name="home_undo_dismiss">Відхилити</string>
 </resources>

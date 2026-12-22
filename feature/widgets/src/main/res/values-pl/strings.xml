@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Wybierz widget</string>
-  <string name="widgets_picker_subtitle">Wybierz widget do dodania na ekran główny</string>
+  <string name="widgets_picker_subtitle">Wybierz widget, który chcesz dodać na ekran główny</string>
   <string name="widgets_picker_suggestions">Sugestie</string>
   <string name="widgets_picker_expanded">Rozwinięty</string>
   <string name="widgets_picker_collapsed">Zwinięty</string>

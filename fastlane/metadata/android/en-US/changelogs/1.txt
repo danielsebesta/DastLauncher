@@ -1,1 +1,1 @@
-First public development build: list-first one-handed home with favourites, folders and the alphabet rail, typo-tolerant search, notifications with a digest, media card, widgets, themes, Work Profile and Private Space, and encrypted local backup.
+First public development build: list-first one-handed home with favorites, folders and the alphabet rail, typo-tolerant search, notifications with a summary, media card, widgets, themes, Work Profile and Private Space, and encrypted local backup.

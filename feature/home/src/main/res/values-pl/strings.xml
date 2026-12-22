@@ -36,12 +36,6 @@
   <string name="home_app_action_move_up">Przesuń w górę</string>
   <string name="home_app_action_move_down">Przesuń w dół</string>
   <string name="home_folder_action_open">Otwórz folder</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d aplikacja</item>
-    <item quantity="few">%1$d aplikacje</item>
-    <item quantity="many">%1$d aplikacji</item>
-    <item quantity="other">%1$d aplikacji</item>
-  </plurals>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d element</item>
     <item quantity="few">%1$d elementy</item>
@@ -51,7 +45,7 @@
   <string name="home_empty_favourites">Nie masz jeszcze ulubionych. Przytrzymaj aplikację na liście, żeby ją dodać.</string>
   <string name="home_error_title">Nie można teraz wczytać aplikacji</string>
   <string name="home_error_retry">Spróbuj ponownie</string>
-  <string name="home_app_unavailable">%1$s nie jest już dostępna</string>
+  <string name="home_app_unavailable">Aplikacja %1$s nie jest już dostępna</string>
   <string name="home_options_action_failed">Nie udało się tego otworzyć. Spróbuj ponownie.</string>
   <string name="home_loading">Wczytywanie aplikacji</string>
   <string name="home_section_heading">Sekcja %1$s</string>
@@ -110,9 +104,9 @@
   <string name="home_shortcut_still_in_list">Usunięto %1$s z ulubionych, nadal jest na liście</string>
   <string name="home_shortcut_added_to_favourites">Dodano %1$s do ulubionych</string>
   <string name="home_shortcut_unavailable">Ten skrót jest już niedostępny</string>
-  <string name="home_shortcut_no_longer_available">%1$s nie jest już dostępny</string>
+  <string name="home_shortcut_no_longer_available">Skrót %1$s nie jest już dostępny</string>
   <string name="home_shortcut_set_as_home">Skróty pojawią się, gdy DastLauncher będzie aplikacją ekranu głównego</string>
-  <string name="home_shortcut_open_owner_sheet">Otwórz panel %1$s</string>
+  <string name="home_shortcut_open_owner_sheet">Otwórz menu aplikacji: %1$s</string>
   <string name="home_shortcut_remove_from_folder">Usuń z folderu</string>
   <string name="home_shortcut_rename">Zmień nazwę</string>
   <string name="home_shortcut_folder">Folder</string>
@@ -127,8 +121,6 @@
   <string name="home_shortcut_cancel">Anuluj</string>
   <string name="home_shortcut_back">Wstecz</string>
   <string name="home_shortcut_folder_title">Folder</string>
-  <string name="home_shortcut_new_folder">Nowy folder</string>
   <string name="home_shortcut_new_folder_hint">Nazwa folderu</string>
   <string name="home_shortcut_create_folder">Utwórz folder</string>
-  <string name="home_shortcut_in_folder">W folderze %1$s</string>
 </resources>

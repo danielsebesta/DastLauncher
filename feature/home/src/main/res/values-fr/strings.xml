@@ -36,11 +36,6 @@
   <string name="home_app_action_move_up">Déplacer vers le haut</string>
   <string name="home_app_action_move_down">Déplacer vers le bas</string>
   <string name="home_folder_action_open">Ouvrir le dossier</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d appli</item>
-    <item quantity="many">%1$d applis</item>
-    <item quantity="other">%1$d applis</item>
-  </plurals>
   <string name="home_empty_favourites">Aucun favori pour l\'instant. Appuyez de manière prolongée sur une appli de la liste pour l\'ajouter aux favoris.</string>
   <string name="home_error_title">Impossible de charger les applis</string>
   <string name="home_error_retry">Réessayer</string>
@@ -67,7 +62,7 @@
   <string name="home_paused_turn_on">Activer</string>
   <string name="home_paused_cancel">Annuler</string>
   <string name="home_not_home_message">DastLauncher n\'est pas encore votre appli d\'accueil.</string>
-  <string name="home_not_home_set">Définir comme accueil</string>
+  <string name="home_not_home_set">Définir comme appli d\'accueil</string>
   <string name="home_not_home_not_now">Plus tard</string>
   <string name="home_action_camera">Appareil photo</string>
   <string name="home_action_button_choose">Choisir l\'action du bouton</string>
@@ -91,7 +86,7 @@
   <string name="home_dast_chooser_current">Utilisé</string>
   <string name="home_dast_chooser_more">Plus de choix dans Paramètres</string>
   <string name="home_suggestion_dismiss">Ignorer la suggestion</string>
-  <string name="home_suggestions_heading">Applications suggérées</string>
+  <string name="home_suggestions_heading">Applis suggérées</string>
   <string name="home_edit_favourites_done">Terminé</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d élément</item>
@@ -125,8 +120,6 @@
   <string name="home_shortcut_cancel">Annuler</string>
   <string name="home_shortcut_back">Retour</string>
   <string name="home_shortcut_folder_title">Dossier</string>
-  <string name="home_shortcut_new_folder">Nouveau dossier</string>
   <string name="home_shortcut_new_folder_hint">Nom du dossier</string>
   <string name="home_shortcut_create_folder">Créer le dossier</string>
-  <string name="home_shortcut_in_folder">Dans %1$s</string>
 </resources>

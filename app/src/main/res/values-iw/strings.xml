@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">נעילת מסך של DastLauncher</string>
-  <string name="lock_service_description">נועל את המסך במחוות. לא קורא את המסך, ההקלדה או האפליקציות שלך לעולם.</string>
+  <string name="lock_service_description">נועל את המסך במחוות. לא קורא את המסך, ההקלדה או האפליקציות שלכם לעולם.</string>
   <string name="pin_request_title">להוסיף למועדפים?</string>
   <string name="pin_request_from_app">מ-%1$s</string>
   <string name="pin_request_add">הוספה</string>

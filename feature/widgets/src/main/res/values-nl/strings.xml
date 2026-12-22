@@ -3,15 +3,15 @@
   <string name="widgets_picker_title">Kies een widget</string>
   <string name="widgets_picker_subtitle">Kies een widget om aan je startscherm toe te voegen</string>
   <string name="widgets_picker_suggestions">Suggesties</string>
-  <string name="widgets_picker_expanded">Uitgeklapt</string>
-  <string name="widgets_picker_collapsed">Ingeklapt</string>
+  <string name="widgets_picker_expanded">Uitgevouwen</string>
+  <string name="widgets_picker_collapsed">Samengevouwen</string>
   <plurals name="widgets_picker_widget_count">
     <item quantity="one">%1$d widget</item>
     <item quantity="other">%1$d widgets</item>
   </plurals>
   <string name="widgets_picker_search">Widgets zoeken</string>
   <string name="widgets_picker_empty">Geen widgets gevonden</string>
-  <string name="widgets_picker_group_work">%1$s, Werk</string>
+  <string name="widgets_picker_group_work">%1$s, werk</string>
   <string name="widgets_picker_size_cells">Cellen: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
   <string name="widgets_picker_preview">Voorbeeld van %1$s</string>
@@ -46,7 +46,7 @@
   <string name="widgets_action_remove_from_stack">Uit de stapel verwijderen</string>
   <string name="widgets_action_replace">Widget vervangen</string>
   <string name="widgets_action_remove">Verwijderen</string>
-  <string name="widgets_label_work">%1$s, Werk</string>
+  <string name="widgets_label_work">%1$s, werk</string>
   <string name="widgets_unavailable">Widget niet beschikbaar</string>
   <string name="widgets_unavailable_replace">Vervangen</string>
   <string name="widgets_could_not_load">Widget kon niet worden geladen</string>

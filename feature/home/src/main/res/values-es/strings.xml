@@ -36,11 +36,6 @@
   <string name="home_app_action_move_up">Mover arriba</string>
   <string name="home_app_action_move_down">Mover abajo</string>
   <string name="home_folder_action_open">Abrir carpeta</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d app</item>
-    <item quantity="many">%1$d apps</item>
-    <item quantity="other">%1$d apps</item>
-  </plurals>
   <string name="home_empty_favourites">Aún no hay favoritos. Mantén pulsada una app de la lista para añadirla.</string>
   <string name="home_error_title">No se pudieron cargar las apps</string>
   <string name="home_error_retry">Reintentar</string>
@@ -49,7 +44,7 @@
   <string name="home_loading">Cargando apps</string>
   <string name="home_section_heading">Sección %1$s</string>
   <string name="home_profile_work">Trabajo</string>
-  <string name="home_profile_private">Privado</string>
+  <string name="home_profile_private">Privada</string>
   <string name="home_tag_paused">En pausa</string>
   <string name="home_tag_archived">Archivada</string>
   <string name="home_tag_loading">%1$d%%</string>
@@ -109,7 +104,7 @@
   <string name="home_shortcut_added_to_favourites">%1$s añadido a favoritos</string>
   <string name="home_shortcut_unavailable">Este atajo ya no está disponible</string>
   <string name="home_shortcut_no_longer_available">%1$s ya no está disponible</string>
-  <string name="home_shortcut_set_as_home">Define DastLauncher como pantalla de inicio para abrir atajos</string>
+  <string name="home_shortcut_set_as_home">Define DastLauncher como pantalla principal para abrir atajos</string>
   <string name="home_shortcut_open_owner_sheet">Abrir la ficha de %1$s</string>
   <string name="home_shortcut_remove_from_folder">Quitar de la carpeta</string>
   <string name="home_shortcut_rename">Cambiar nombre</string>
@@ -125,8 +120,6 @@
   <string name="home_shortcut_cancel">Cancelar</string>
   <string name="home_shortcut_back">Atrás</string>
   <string name="home_shortcut_folder_title">Carpeta</string>
-  <string name="home_shortcut_new_folder">Nueva carpeta</string>
   <string name="home_shortcut_new_folder_hint">Nombre de la carpeta</string>
   <string name="home_shortcut_create_folder">Crear carpeta</string>
-  <string name="home_shortcut_in_folder">En %1$s</string>
 </resources>

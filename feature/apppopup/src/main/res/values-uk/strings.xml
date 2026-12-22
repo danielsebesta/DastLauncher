@@ -60,7 +60,7 @@
   <string name="apppopup_notice_shown">Показано скрізь</string>
   <string name="apppopup_notice_removed_favourite">Вилучено з обраного</string>
   <string name="apppopup_notice_folder_deleted">Папку видалено</string>
-  <string name="apppopup_notice_unavailable">%1$s більше недоступний</string>
+  <string name="apppopup_notice_unavailable">Додаток %1$s більше недоступний</string>
   <string name="apppopup_notice_shortcut_unavailable">Цей ярлик більше недоступний</string>
   <string name="apppopup_row_popup_title">Сповіщення й ярлики для %1$s</string>
   <string name="apppopup_more_options">Більше параметрів</string>

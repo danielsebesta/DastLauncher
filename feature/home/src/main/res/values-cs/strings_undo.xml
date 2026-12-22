@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="home_undo_action">Zpět</string>
+  <string name="home_undo_action">Vrátit zpět</string>
   <string name="home_undo_folder_deleted">Složka %1$s smazána</string>
   <string name="home_undo_app_hidden">Aplikace %1$s skryta</string>
   <string name="home_undo_favourite_removed">Aplikace %1$s odebrána z oblíbených</string>
@@ -9,5 +9,4 @@
   <string name="home_undo_favourite_restored">Aplikace %1$s je zpět v oblíbených</string>
   <string name="home_undo_restore_failed">Vrácení se nepovedlo. Nic se nezměnilo.</string>
   <string name="home_undo_shortcut_restored">%1$s je zpět</string>
-  <string name="home_undo_dismiss">Skrýt</string>
 </resources>

@@ -113,7 +113,6 @@
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Código fuente</string>
   <string name="settings_choice_cancel">Cancelar</string>
-  <string name="settings_choice_save">Guardar</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Elegir favoritos</string>
   <string name="onboarding_picker_message">Las apps esenciales ya están marcadas en Sugeridas. Marca o desmarca las que quieras; podrás cambiarlo más adelante en Ajustes.</string>
@@ -123,7 +122,7 @@
   <string name="onboarding_setup_card_customisation_message">El tema, la atenuación del fondo y la forma de los iconos están en Ajustes, en Aspecto.</string>
   <string name="onboarding_setup_card_features_title">Activa funciones</string>
   <string name="onboarding_setup_card_features_message">Las fuentes de búsqueda, los widgets, los gestos y el encabezado se pueden configurar en Ajustes cuando quieras.</string>
-  <string name="onboarding_setup_card_accessibility_title">Sobre las funciones de accesibilidad</string>
+  <string name="onboarding_setup_card_accessibility_title">Servicio de accesibilidad</string>
   <string name="onboarding_setup_card_accessibility_message">DastLauncher usa el servicio de accesibilidad solo para el gesto opcional de bloquear la pantalla. No lee nada en pantalla y permanece desactivado salvo que lo actives.</string>
   <string name="onboarding_setup_card_open_settings">Abrir ajustes</string>
   <string name="onboarding_setup_card_dismiss">Descartar</string>
@@ -177,8 +176,8 @@
   <string name="settings_private_space_needs_home">Requiere que DastLauncher sea la app de pantalla principal</string>
   <string name="settings_private_space_hide_title">Ocultar cuando esté bloqueado</string>
   <string name="settings_private_space_hide_summary">Mientras el espacio esté bloqueado, no se mostrará ni su encabezado</string>
-  <string name="settings_private_space_sheet_body">El Espacio privado es el espacio independiente de Android para apps. Mientras está desbloqueado, sus apps aparecen en su propia sección al final de la lista; mientras está bloqueado, no se muestra ninguna.</string>
-  <string name="settings_private_space_sheet_needs_home_body">El Espacio privado es el espacio independiente de Android para apps. DastLauncher lo muestra solo cuando es tu app de pantalla principal.</string>
+  <string name="settings_private_space_sheet_body">El espacio privado es el espacio independiente de Android para apps. Mientras está desbloqueado, sus apps aparecen en su propia sección al final de la lista; mientras está bloqueado, no se muestra ninguna.</string>
+  <string name="settings_private_space_sheet_needs_home_body">El espacio privado es el espacio independiente de Android para apps. DastLauncher lo muestra solo cuando es tu app de pantalla principal.</string>
   <string name="settings_private_space_sheet_not_now">Ahora no</string>
   <string name="settings_private_space_sheet_got_it">Entendido</string>
   <string name="backup_note">Las copias de seguridad se guardan en texto plano salvo que protejas la exportación con contraseña.</string>
@@ -217,7 +216,7 @@
   <string name="backup_password_field">Contraseña</string>
   <string name="backup_password_confirm_field">Repetir contraseña</string>
   <string name="backup_password_mismatch">Las contraseñas no coinciden</string>
-  <string name="backup_password_too_short">Use al menos %1$d caracteres</string>
+  <string name="backup_password_too_short">Usa al menos %1$d caracteres</string>
   <string name="backup_password_export_confirm">Exportar</string>
   <string name="backup_password_import_title">Copia protegida con contraseña</string>
   <string name="backup_password_import_body">Este archivo está cifrado. Introduce la contraseña con la que se exportó.</string>
@@ -306,7 +305,6 @@
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colours, modo oscuro, modo noche, aspecto, apariencia, colores, tema</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, modo oscuro, modo noche, negro puro</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, oscurecer, brillo, fondo, oscuro, atenuar</string>
-  <string name="settings_search_synonyms_themes">themes, presets, looks, ready-made, calm, midnight, paper, sunset, forest, mono, temas, preestablecidos, estilos, aspectos, sereno, medianoche, papel, atardecer, bosque</string>
   <string name="settings_search_synonyms_font">typeface, text, letters, tipografía, fuente, letra, texto, letras</string>
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, tamaño del texto, tamaño de letra, texto más grande, texto más pequeño, escala de fuente</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, monocromo, tema de iconos, iconos con tema</string>
@@ -342,7 +340,7 @@
   <string name="settings_search_synonyms_licence">license, licence, legal, open source, licencia, código abierto</string>
   <string name="settings_search_synonyms_source">github, open source, code, código abierto, código</string>
   <string name="settings_dast_button_group">Botón Dast</string>
-  <string name="settings_dast_button_title">Mostrar el Botón Dast</string>
+  <string name="settings_dast_button_title">Mostrar el botón Dast</string>
   <string name="settings_dast_button_logo_title">Usar el logo de Dast</string>
   <string name="settings_dast_button_logo_summary">Muestra el símbolo de Dast en el botón en lugar del icono de la acción al tocar. El botón sigue anunciando qué hace al tocarlo.</string>
   <string name="settings_dast_button_summary">Un botón en la esquina inferior del lado del pulgar. Tócalo, desliza hacia arriba desde él o mantenlo pulsado para abrir su menú, donde también puedes elegir un atajo de app.</string>
@@ -357,7 +355,7 @@
   <string name="settings_dast_action_camera">Cámara</string>
   <string name="settings_dast_action_camera_summary">Abre tu app de cámara para hacer una foto</string>
   <string name="settings_dast_action_notification_summary">Resumen de notificaciones</string>
-  <string name="settings_dast_action_notification_summary_summary">Tus notificaciones, agrupadas por app</string>
+  <string name="settings_dast_action_notification_summary_summary">Notificaciones no leídas por app</string>
   <string name="settings_dast_action_quick_actions">Acciones rápidas</string>
   <string name="settings_dast_action_quick_actions_summary">Un menú breve: búsqueda, lista de apps, widgets y ajustes</string>
   <string name="settings_dast_action_lock_screen">Bloquear pantalla</string>
@@ -378,7 +376,7 @@
   <string name="settings_dast_action_app">Una app</string>
   <string name="settings_dast_action_app_summary">Abre una app que elijas</string>
   <string name="settings_dast_action_nothing">Nada</string>
-  <string name="settings_dast_action_nothing_summary">Deslizar hacia arriba no hace nada</string>
+  <string name="settings_dast_action_nothing_summary">No hace nada</string>
   <string name="settings_search_synonyms_dast_button_logo">dast, logo, mark, icon, brand, corner button, logotipo, marca, icono, botón de esquina</string>
   <string name="settings_search_synonyms_dast_button">dast, corner button, action button, fab, quick actions, search button, one-handed, botón de esquina, botón de acción, acciones rápidas, botón de búsqueda, una mano</string>
   <string name="settings_search_synonyms_dast_button_tap">dast, button tap, flashlight, torch, camera, lock, calculator, alarm, clock, calendar, notification summary, toque, pulsar botón, linterna, cámara, bloquear, calculadora, alarma, reloj, calendario, resumen de notificaciones</string>

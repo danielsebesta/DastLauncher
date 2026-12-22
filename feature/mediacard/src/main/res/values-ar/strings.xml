@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="media_card_open_session">فتح %1$s</string>
-  <string name="media_card_show">إظهار</string>
   <string name="media_card_dismiss">إيقاف مؤقت وإخفاء</string>
   <string name="media_card_previous">المقطع السابق</string>
   <string name="media_card_next">المقطع التالي</string>
@@ -11,7 +10,7 @@
   <string name="media_card_progress">تقدّم التشغيل</string>
   <string name="media_card_progress_position">%1$s من %2$s</string>
   <string name="music_suggestion_title_wired">سماعات الرأس متصلة</string>
-  <string name="music_suggestion_title_bluetooth">سماعات Bluetooth متصلة</string>
+  <string name="music_suggestion_title_bluetooth">سماعات بلوتوث متصلة</string>
   <string name="music_suggestion_message">بدء الاستماع في %1$s؟</string>
   <string name="music_suggestion_open">فتح %1$s</string>
   <string name="music_suggestion_not_now">ليس الآن</string>

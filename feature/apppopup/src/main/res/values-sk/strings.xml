@@ -17,8 +17,8 @@
   <string name="apppopup_create_shortcut">Vytvoriť skratku</string>
   <string name="apppopup_tag_work">Pracovné</string>
   <string name="apppopup_tag_private">Súkromné</string>
-  <string name="apppopup_tag_paused">Pauza</string>
-  <string name="apppopup_tag_suspended">Pozastavené</string>
+  <string name="apppopup_tag_paused">Pozastavené</string>
+  <string name="apppopup_tag_suspended">Pozastavené systémom</string>
   <string name="apppopup_tag_archived">Archivované</string>
   <string name="apppopup_tag_hidden">Skryté</string>
   <string name="apppopup_work_paused">Pracovné aplikácie sú pozastavené</string>
@@ -84,7 +84,7 @@
   <string name="apppopup_pause_before_opening">Pauza pred otvorením</string>
   <string name="apppopup_pause_before_opening_summary">Pridá krátke oneskorenie</string>
   <string name="apppopup_dont_suggest">Túto aplikáciu nenavrhovať</string>
-  <string name="apppopup_popup_content">Obsah ponuky riadku</string>
+  <string name="apppopup_popup_content">Obsah ponuky aplikácie</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Widget pridaný pre túto aplikáciu</string>
   <string name="apppopup_popup_notifications">Oznámenia</string>

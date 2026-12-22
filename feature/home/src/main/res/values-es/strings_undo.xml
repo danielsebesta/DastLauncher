@@ -3,11 +3,10 @@
   <string name="home_undo_action">Deshacer</string>
   <string name="home_undo_folder_deleted">Carpeta %1$s eliminada</string>
   <string name="home_undo_app_hidden">%1$s oculta</string>
-  <string name="home_undo_favourite_removed">%1$s quitada de favoritos</string>
+  <string name="home_undo_favourite_removed">%1$s quitado de favoritos</string>
   <string name="home_undo_folder_restored">Carpeta %1$s restaurada</string>
   <string name="home_undo_hidden_restored">%1$s visible de nuevo</string>
   <string name="home_undo_favourite_restored">%1$s de vuelta en favoritos</string>
   <string name="home_undo_restore_failed">No se pudo deshacer. No se cambió nada.</string>
   <string name="home_undo_shortcut_restored">%1$s ha vuelto</string>
-  <string name="home_undo_dismiss">Descartar</string>
 </resources>

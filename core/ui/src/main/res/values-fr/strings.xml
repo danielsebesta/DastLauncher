@@ -4,7 +4,7 @@
   <string name="ui_notification_access_allow">Autoriser</string>
   <string name="ui_notification_access_not_now">Plus tard</string>
   <string name="ui_notification_access_title">Accès aux notifications</string>
-  <string name="ui_notification_access_why">DastLauncher lit les notifications pour afficher, sous chaque appli, sa notification la plus récente et un compteur sur son icône.</string>
+  <string name="ui_notification_access_why">DastLauncher lit les notifications pour afficher un aperçu sous chaque appli, un compteur sur son icône et les commandes multimédias.</string>
   <string name="ui_notification_access_private">Le texte des notifications reste en mémoire sur cet appareil tant que DastLauncher est actif. Il n\'est jamais enregistré et ne quitte jamais l\'appareil\u00A0; DastLauncher n\'a aucun accès à Internet.</string>
   <string name="ui_notification_access_continue">Continuer</string>
   <string name="ui_notification_access_restricted_link">Bloqué par «\u00A0Paramètre restreint\u00A0»\u00A0?</string>

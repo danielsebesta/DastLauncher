@@ -13,7 +13,7 @@
   <string name="apppopup_heading_shortcuts">Snelkoppelingen</string>
   <string name="apppopup_heading_actions">Acties</string>
   <string name="apppopup_shortcuts_need_home">Snelkoppelingen verschijnen wanneer DastLauncher je startapp is</string>
-  <string name="apppopup_set_as_home">Instellen als startscherm</string>
+  <string name="apppopup_set_as_home">Instellen als startapp</string>
   <string name="apppopup_create_shortcut">Snelkoppeling maken</string>
   <string name="apppopup_tag_work">Werk</string>
   <string name="apppopup_tag_private">Privé</string>
@@ -33,7 +33,7 @@
   <string name="apppopup_reset_icon">Pictogram herstellen</string>
   <string name="apppopup_change_icon">Pictogram wijzigen</string>
   <string name="apppopup_done">Gereed</string>
-  <string name="apppopup_hide_from_list">Verbergen in de app-lijst</string>
+  <string name="apppopup_hide_from_list">Uit de app-lijst verbergen</string>
   <string name="apppopup_hide_everywhere">Overal verbergen</string>
   <string name="apppopup_show_in_list">Tonen in de app-lijst</string>
   <string name="apppopup_new_folder">Nieuwe map</string>
@@ -102,7 +102,7 @@
   <string name="apppopup_icon_system">Systeemstandaard</string>
   <string name="apppopup_icon_system_summary">Gebruikt het pictogrampakket of het standaardpictogram van de app</string>
   <string name="apppopup_heading_icon_packs">Pictogrampakketten</string>
-  <string name="apppopup_icon_themed">Themapakket</string>
+  <string name="apppopup_icon_themed">Pictogrampakket met thema</string>
   <string name="apppopup_heading_symbols">Symbolen</string>
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">Een of twee letters</string>

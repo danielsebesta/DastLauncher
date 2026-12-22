@@ -15,7 +15,7 @@
   <string name="settings_theme_dark">Donker</string>
   <string name="settings_theme_pure_black">Puur zwart</string>
   <string name="settings_pitch_black_title">Zwarte achtergrond in donker thema</string>
-  <string name="settings_pitch_black_summary">Puur zwart achter alles zolang het donkere thema aanstaat</string>
+  <string name="settings_pitch_black_summary">Puur zwarte achtergronden zolang het donkere thema aanstaat</string>
   <string name="settings_wallpaper_dim_title">Achtergrond dimmen</string>
   <string name="settings_wallpaper_dim_value">%1$d %%</string>
   <string name="settings_themes_apply">Toepassen</string>
@@ -58,8 +58,8 @@
   <string name="settings_icon_shape_pebble">Kiezel</string>
   <string name="settings_home_app_title">Startapp</string>
   <string name="settings_home_group_screen">Startscherm</string>
-  <string name="settings_home_app_is_home">DastLauncher is je startscherm</string>
-  <string name="settings_home_app_is_not_home">DastLauncher is niet je startscherm</string>
+  <string name="settings_home_app_is_home">DastLauncher is je startapp</string>
+  <string name="settings_home_app_is_not_home">DastLauncher is niet je startapp</string>
   <string name="settings_thumb_side_title">Duimzijde</string>
   <string name="settings_thumb_side_left">Links</string>
   <string name="settings_thumb_side_right">Rechts</string>
@@ -76,7 +76,7 @@
   <string name="settings_favourite_labels_title">Namen van favorieten tonen</string>
   <string name="settings_favourite_labels_summary">Als dit uitstaat, zie je bij elke favoriet alleen het pictogram</string>
   <string name="settings_rail_title">Alfabetbalk tonen</string>
-  <string name="settings_rail_summary">De alfabetbalk aan de rand. Uitgeschakeld: scrol door de lijst of gebruik de actie App-lijst openen</string>
+  <string name="settings_rail_summary">Snel scrollen met letters langs de rand van het scherm</string>
   <string name="settings_tick_title">Trillen bij elke letter</string>
   <string name="settings_tick_summary">Een kleine trilling terwijl je tussen letters beweegt, als het systeem aanraakfeedback toestaat</string>
   <string name="settings_suggestions_title">Voorgestelde apps</string>
@@ -113,14 +113,13 @@
   <string name="settings_about_licence_summary">Apache-licentie 2.0</string>
   <string name="settings_about_source">Broncode</string>
   <string name="settings_choice_cancel">Annuleren</string>
-  <string name="settings_choice_save">Opslaan</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Favorieten kiezen</string>
   <string name="onboarding_picker_message">De gebruikelijke basis staat al aangevinkt onder Voorgesteld. Vink elke app aan of uit — je kunt dit later wijzigen in Instellingen.</string>
   <string name="onboarding_picker_suggestions">Voorgesteld</string>
   <string name="onboarding_picker_search">Apps zoeken</string>
   <string name="onboarding_setup_card_customisation_title">Maak het je eigen</string>
-  <string name="onboarding_setup_card_customisation_message">Thema, achtergronddimmen en pictogramvormen staan in Instellingen, onder Uiterlijk.</string>
+  <string name="onboarding_setup_card_customisation_message">Wijzig het thema en de pictogramvorm in Instellingen › Uiterlijk.</string>
   <string name="onboarding_setup_card_features_title">Functies aanzetten</string>
   <string name="onboarding_setup_card_features_message">Zoekbronnen, widgets, gebaren en de glance-kop kun je in Instellingen afstemmen, wanneer je dat wilt.</string>
   <string name="onboarding_setup_card_accessibility_title">Toegankelijkheidsdienst</string>
@@ -135,11 +134,11 @@
   </plurals>
   <string name="settings_gesture_group_home">Startscherm</string>
   <string name="settings_gesture_group_rows">App-rijen</string>
-  <string name="settings_gesture_swipe_up">Omhoogvegen op startscherm</string>
-  <string name="settings_gesture_swipe_down">Omlaagvegen op startscherm</string>
+  <string name="settings_gesture_swipe_up">Omhoogvegen op het startscherm</string>
+  <string name="settings_gesture_swipe_down">Omlaagvegen op het startscherm</string>
   <string name="settings_gesture_double_tap">Dubbeltikken op een leeg gedeelte</string>
   <string name="settings_gesture_long_press">Lang indrukken op een leeg gedeelte</string>
-  <string name="settings_gesture_home_while_home">Thuisknop ingedrukt op het startscherm</string>
+  <string name="settings_gesture_home_while_home">Thuisknop indrukken op het startscherm</string>
   <string name="settings_gesture_row_swipe_toward_thumb">Rij naar je duim vegen</string>
   <string name="settings_gesture_row_swipe_toward_other">Rij van je duim af vegen</string>
   <string name="settings_action_nothing">Niets</string>
@@ -182,7 +181,7 @@
   <string name="settings_private_space_sheet_got_it">Begrepen</string>
   <string name="backup_note">Back-ups zijn niet versleuteld, tenzij je een export met een wachtwoord beveiligt.</string>
   <string name="backup_export_title">Naar een bestand exporteren</string>
-  <string name="backup_export_summary">Instellingen, favorieten, mappen, verborgen apps, pictogramkeuzes en widgets</string>
+  <string name="backup_export_summary">Instellingen, favorieten, mappen, verborgen apps, pictogramkeuzes, widgets en snelkoppelingen in de lijst</string>
   <string name="backup_import_title">Uit een bestand importeren</string>
   <string name="backup_import_summary">Vervangt de onderdelen die je aanvinkt; er wordt niets samengevoegd</string>
   <string name="backup_reset_title">Alle instellingen resetten</string>
@@ -287,8 +286,8 @@
   <string name="settings_icon_packs_title">Pictogrampakket</string>
   <string name="settings_icon_pack_themed">Pictogrampakket met thema</string>
   <string name="settings_icon_pack_preset_material_you_summary">Alle pictogrammen in de kleuren van je achtergrond</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">Meegeleverde Material Symbols-pictogrammen waar beschikbaar</string>
-  <string name="settings_icon_pack_picker_heading">Kies één pictogrampakket voor alle apps</string>
+  <string name="settings_icon_pack_preset_material_symbols_summary">Material Symbols-pictogrammen, indien beschikbaar</string>
+  <string name="settings_icon_pack_picker_heading">Pictogrampakket voor alle apps</string>
   <string name="settings_unknown_app_icons_heading">Onbekende apps</string>
   <string name="settings_unknown_app_icon_own">Eigen pictogram van de app</string>
   <string name="settings_unknown_app_icon_own_summary">Het oorspronkelijke pictogram van de app</string>
@@ -306,7 +305,6 @@
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colours, donkere modus, nachtmodus, uiterlijk, kleuren</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, donkere modus, nachtmodus, puur zwart</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, dimmen, donkerder, helderheid, achtergrond, donker</string>
-  <string name="settings_search_synonyms_themes">themes, presets, looks, ready-made, calm, midnight, paper, sunset, forest, mono, thema\'s, voorinstellingen, stijlen, kant-en-klaar, rustig, middernacht, papier, zonsondergang, bos, mono</string>
   <string name="settings_search_synonyms_font">typeface, text, letters, lettertype, tekst, letters</string>
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, tekstgrootte, grotere tekst, kleinere tekst, letterschaal</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, monochroom, pictogramthema</string>
@@ -357,11 +355,11 @@
   <string name="settings_dast_action_camera">Camera</string>
   <string name="settings_dast_action_camera_summary">Opent je camera-app om een foto te maken</string>
   <string name="settings_dast_action_notification_summary">Meldingsoverzicht</string>
-  <string name="settings_dast_action_notification_summary_summary">Je meldingen, per app gegroepeerd</string>
+  <string name="settings_dast_action_notification_summary_summary">Ongelezen meldingen per app</string>
   <string name="settings_dast_action_quick_actions">Snelle acties</string>
   <string name="settings_dast_action_quick_actions_summary">Een klein menu: zoeken, de app-lijst, widgets en instellingen</string>
   <string name="settings_dast_action_lock_screen">Scherm vergrendelen</string>
-  <string name="settings_dast_action_lock_screen_summary">Vergrendelt de telefoon</string>
+  <string name="settings_dast_action_lock_screen_summary">Vergrendelt het scherm</string>
   <string name="settings_dast_action_lock_screen_off">Zet de vergrendeldienst aan onder Gebaren om dit te gebruiken</string>
   <string name="settings_dast_action_notification_shade">Meldingenpaneel</string>
   <string name="settings_dast_action_notification_shade_summary">Opent het meldingenpaneel</string>
@@ -378,7 +376,7 @@
   <string name="settings_dast_action_app">Een app</string>
   <string name="settings_dast_action_app_summary">Opent een app die je kiest</string>
   <string name="settings_dast_action_nothing">Niets</string>
-  <string name="settings_dast_action_nothing_summary">Omhoogvegen doet niets</string>
+  <string name="settings_dast_action_nothing_summary">Er gebeurt niets</string>
   <string name="settings_search_synonyms_dast_button_logo">dast, logo, mark, icon, brand, corner button, dast, logo, teken, pictogram, merk, hoekknop</string>
   <string name="settings_search_synonyms_dast_button">dast, corner button, action button, fab, quick actions, search button, one-handed, dast, hoekknop, actieknop, snelle acties, zoekknop, met één hand</string>
   <string name="settings_search_synonyms_dast_button_tap">dast, button tap, flashlight, torch, camera, lock, calculator, alarm, clock, calendar, notification summary, dast, tik op knop, zaklamp, camera, vergrendelen, rekenmachine, wekker, klok, agenda, meldingsoverzicht</string>
@@ -399,7 +397,7 @@
   <string name="settings_search_contacts_title">Contacten</string>
   <string name="settings_search_suggestions_title">Voorgestelde apps</string>
   <string name="settings_search_calculator_title">Rekenmachine</string>
-  <string name="onboarding_welcome_set_as_home">Instellen als startscherm</string>
+  <string name="onboarding_welcome_set_as_home">Instellen als startapp</string>
   <string name="wizard_back">Terug</string>
   <string name="wizard_close">Gids sluiten</string>
   <string name="wizard_progress">Stap %1$d van %2$d</string>
@@ -427,7 +425,7 @@
   <string name="wizard_gesture_swipe_text">Veeg over een app voor de snelkoppelingen en meldingen.</string>
   <string name="wizard_gesture_hold">Vasthouden</string>
   <string name="wizard_gesture_hold_text">Houd een app vast voor alle opties.</string>
-  <string name="wizard_gesture_reorder">Herschikken</string>
+  <string name="wizard_gesture_reorder">Herordenen</string>
   <string name="wizard_gesture_reorder_text">Kies ‘Favorieten herordenen’ en sleep. Niets verschuift per ongeluk.</string>
   <string name="wizard_look_title">Maak het je eigen</string>
   <string name="wizard_look_text">Kleuren komen uit je achtergrond. Kies een vorm voor je pictogrammen.</string>
@@ -449,7 +447,7 @@
   <string name="wizard_access_calendar">Agenda</string>
   <string name="wizard_access_calendar_text">Je volgende afspraak onder de klok.</string>
   <string name="wizard_access_bluetooth">Bluetooth</string>
-  <string name="wizard_access_bluetooth_text">Batterij van je koptelefoon of horloge onder de klok.</string>
+  <string name="wizard_access_bluetooth_text">Accu van je koptelefoon of horloge onder de klok.</string>
   <string name="wizard_access_granted">Toegestaan</string>
   <string name="wizard_access_put_off">Niet gebruikt. Je kunt dit later aanzetten in Instellingen.</string>
   <string name="wizard_access_waiting">Nog niet toegestaan in Android.</string>

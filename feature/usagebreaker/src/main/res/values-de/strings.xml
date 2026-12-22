@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">Kurz innehalten vor %1$s</string>
-  <string name="usagebreaker_message">Du hast eine Pause vor dem Öffnen dieser App festgelegt. Atme einmal tief durch.</string>
+  <string name="usagebreaker_message">Atme einmal tief durch, bevor du die App öffnest.</string>
   <string name="usagebreaker_breathe_in">Einatmen</string>
   <string name="usagebreaker_breathe_out">Ausatmen</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>
   <string name="usagebreaker_progress">Pause vor %1$s</string>
   <string name="usagebreaker_open_anyway">Trotzdem öffnen</string>
-  <string name="usagebreaker_open_anyway_waiting">In %1$d s verfügbar</string>
+  <string name="usagebreaker_open_anyway_waiting">In %1$d Sek. verfügbar</string>
   <string name="usagebreaker_skip_pause">Pause überspringen</string>
   <string name="usagebreaker_not_now">Jetzt nicht</string>
 </resources>

@@ -10,7 +10,7 @@
   <string name="pin_request_close">Cerrar</string>
   <string name="pin_request_already_pinned">Ya está en tus favoritos</string>
   <string name="pin_request_cannot_add">No se puede añadir este atajo</string>
-  <string name="pin_request_private_space">Los atajos del Espacio privado no se pueden añadir</string>
+  <string name="pin_request_private_space">Los atajos del espacio privado no se pueden añadir</string>
   <string name="pin_request_work_profile">Trabajo</string>
   <string name="pin_request_widget_title">¿Añadir este widget a tu pantalla principal?</string>
   <string name="pin_request_add_widget">Añadir widget</string>

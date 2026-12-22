@@ -13,6 +13,7 @@ import java.time.temporal.ChronoUnit
 class DatedTimeZoneConverter(
     private val clock: Clock = Clock.systemDefaultZone(),
     private val deviceZone: ZoneId = clock.zone,
+    private val clockFormat: () -> DateTimeFormatter = { CLOCK },
 ) {
     fun convert(text: String): TimeZoneResult? {
         val echo = text.trim()
@@ -26,7 +27,7 @@ class DatedTimeZoneConverter(
         val resolved = ZonedDateTime.of(LocalDateTime.of(date, time), zones.source)
         val there = resolved.withZoneSameInstant(zones.target)
         val offset = ChronoUnit.DAYS.between(resolved.toLocalDate(), there.toLocalDate()).toInt()
-        return TimeZoneResult(echo, there.toLocalTime().format(CLOCK), offset)
+        return TimeZoneResult(echo, there.toLocalTime().format(clockFormat()), offset)
     }
 
     fun difference(text: String): TimeZoneDifferenceResult? {

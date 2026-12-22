@@ -5,7 +5,7 @@
   <string name="ui_notification_access_not_now">Jetzt nicht</string>
   <string name="ui_notification_access_title">Benachrichtigungszugriff</string>
   <string name="ui_notification_access_why">DastLauncher liest Benachrichtigungen, um Vorschauen unter App-Einträgen, Zähler auf App-Symbolen und die Mediensteuerung anzuzeigen.</string>
-  <string name="ui_notification_access_private">Benachrichtigungstexte bleiben während der Nutzung im Arbeitsspeicher dieses Smartphones. Sie werden nie gespeichert oder vom Gerät übertragen. DastLauncher hat keinen Internetzugriff.</string>
+  <string name="ui_notification_access_private">Benachrichtigungstexte bleiben während der Nutzung im Arbeitsspeicher dieses Smartphones und werden nie gespeichert oder vom Gerät übertragen. DastLauncher hat keinen Internetzugriff.</string>
   <string name="ui_notification_access_continue">Weiter</string>
   <string name="ui_notification_access_restricted_link">Durch „Eingeschränkte Einstellung“ blockiert?</string>
   <string name="ui_notification_access_restricted_title">Eingeschränkte Einstellungen zulassen</string>

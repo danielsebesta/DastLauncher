@@ -21,7 +21,7 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
     fun choosingLockScreenStoresItAndOpensTheDisclosure() {
         show(SettingsPreviewData.gestures)
         composeRule.onNodeWithText("Swipe up on home").performClick()
-        composeRule.onAllNodesWithText("Needs lock service", substring = true).onFirst()
+        composeRule.onAllNodesWithText("Needs Lock screen service", substring = true).onFirst()
             .performScrollTo().performClick()
 
         assertEquals(

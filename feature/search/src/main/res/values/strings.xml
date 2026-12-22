@@ -16,7 +16,7 @@
 
   <string name="search_source_commands">Commands</string>
   <string name="search_source_apps">Apps</string>
-  <string name="search_source_tools">Calculator, units and time</string>
+  <string name="search_source_tools">Calculator, units, and time</string>
   <string name="search_source_shortcuts">Shortcuts</string>
   <string name="search_source_settings">Settings</string>
   <string name="search_source_contacts">Contacts</string>
@@ -39,7 +39,6 @@
   <string name="search_action_keyboard">Show keyboard</string>
   <string name="search_app_options">App options</string>
 
-  <string name="search_action_copy">Copy</string>
   <string name="search_action_copy_number">Copy %1$s</string>
   <string name="search_calculation_description">%1$s equals %2$s</string>
   <string name="search_calculation_result">= %1$s</string>

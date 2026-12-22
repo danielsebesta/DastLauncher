@@ -6,8 +6,6 @@
   <string name="glance_action_open_battery">פתיחת הגדרות הסוללה</string>
   <string name="glance_action_open_event">פתיחת האירוע</string>
   <string name="glance_action_allow_calendar">מתן גישה ליומן</string>
-  <string name="glance_action_hide_media">הסתרת בקרי המדיה</string>
-  <string name="glance_action_show_media">הצגת בקרי המדיה</string>
   <string name="glance_action_open_menu">פתיחת תפריט הבית</string>
   <string name="glance_action_open_search">פתיחת חיפוש</string>
   <string name="glance_action_lock_screen">נעילת המסך</string>
@@ -84,11 +82,11 @@
   <string name="glance_summary_close">סגירת הסיכום</string>
   <string name="glance_summary_close_and_schedule">סגירה ותזמון הסיכום הבא</string>
   <string name="glance_summary_next_at">הסיכום הבא ב-%1$s</string>
-  <string name="glance_summary_schedule_hint">קבלת התראה שקטה אחת עם מספרי לא נקראו בשעות מתוזמנות.</string>
+  <string name="glance_summary_schedule_hint">קבלת התראה שקטה אחת עם מספר ההתראות שלא נקראו בשעות מתוזמנות.</string>
   <string name="glance_summary_channel_name">סיכום התראות</string>
-  <string name="glance_summary_channel_description">התראה שקטה עם מספרי לא נקראו</string>
+  <string name="glance_summary_channel_description">התראה שקטה עם מספר ההתראות שלא נקראו</string>
   <string name="glance_schedule_title">סיכום יומי</string>
-  <string name="glance_schedule_explanation">מפרסם התראה שקטה אחת עם מספרי לא נקראו בלבד. הקשה עליה פותחת את הסיכום.</string>
+  <string name="glance_schedule_explanation">מפרסם התראה שקטה אחת עם מספר ההתראות שלא נקראו בלבד. הקשה עליה פותחת את הסיכום.</string>
   <string name="glance_schedule_turn_on">הפעלה</string>
   <string name="glance_schedule_cancel">ביטול</string>
   <string name="glance_schedule_permission_denied">ההתראות כבויות עבור DastLauncher. יש להפעיל אותן בהגדרות כדי להשתמש בסיכומים.</string>

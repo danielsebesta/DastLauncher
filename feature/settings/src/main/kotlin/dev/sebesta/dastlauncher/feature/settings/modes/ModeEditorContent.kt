@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
@@ -143,7 +144,11 @@ private fun ModeHomeCards(
         unindexed {
             SettingsNavigationRow(
                 title = stringResource(R.string.settings_mode_favourites),
-                summary = stringResource(R.string.settings_mode_apps_count, draft.favourites.size),
+                summary = pluralStringResource(
+                    R.plurals.settings_mode_apps_count,
+                    draft.favourites.size,
+                    draft.favourites.size,
+                ),
                 highlighted = highlight == SearchableSetting.ModeFavourites,
                 onClick = onPickFavourites,
             )
@@ -151,7 +156,11 @@ private fun ModeHomeCards(
         unindexed {
             SettingsNavigationRow(
                 title = stringResource(R.string.settings_mode_hidden),
-                summary = stringResource(R.string.settings_mode_apps_count, draft.hidden.size),
+                summary = pluralStringResource(
+                    R.plurals.settings_mode_apps_count,
+                    draft.hidden.size,
+                    draft.hidden.size,
+                ),
                 highlighted = highlight == SearchableSetting.ModeHidden,
                 onClick = onPickHide,
             )

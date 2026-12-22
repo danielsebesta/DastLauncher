@@ -12,7 +12,7 @@
     <string name="ui_notification_access_step_open">Bildirim erişimini aç</string>
     <string name="ui_notification_access_step_open_body">Android, “Kısıtlanmış ayar” mesajını gösterir.</string>
     <string name="ui_notification_access_step_info">Uygulama bilgilerini aç</string>
-    <string name="ui_notification_access_step_info_body">Sağ üstteki menüyü açın, “Kısıtlanmış ayarlara izin ver”e dokunun ve onaylayın.</string>
+    <string name="ui_notification_access_step_info_body">Sağ üstteki menüyü açın, “Kısıtlanmış ayarlara izin ver” seçeneğine dokunun ve onaylayın.</string>
     <string name="ui_notification_access_step_try">Yeniden dene</string>
     <string name="ui_notification_access_step_try_body">Geri dönüp bildirim erişimini açın.</string>
     <string name="ui_notification_access_restricted_note">Uygulama mağazası dışından yüklenen uygulamalar için Android bunu zorunlu kılar.</string>

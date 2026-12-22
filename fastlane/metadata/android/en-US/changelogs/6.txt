@@ -1,10 +1,11 @@
 ## New
-- **Setup guide** with live demos: try the alphabet rail and the gestures, choose what the launcher may use and start with your favorites ready.
-- **From Niagara Launcher** in a minute.
+- **Setup guide** with live demos: try the alphabet rail and gestures, choose what the launcher may use, and start with your favorites ready.
+- **From Niagara Launcher** in a minute, with your most-used apps suggested.
 - **What's new** after every update.
 
 ## Improved
-- The alphabet rail opens in a round bow and follows your finger.
+- Every icon matches the colors of your wallpaper.
+- The alphabet rail opens in a rounded arc and follows your finger.
 - A tap on the media card opens the playing app.
 
 ## Fixed

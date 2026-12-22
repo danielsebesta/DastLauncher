@@ -9,7 +9,7 @@
   <string name="home_rail_action_next">Nächster Abschnitt</string>
   <string name="home_rail_action_first">Erster Abschnitt</string>
   <string name="home_rail_action_last">Letzter Abschnitt</string>
-  <string name="home_rail_action_home">Startseite</string>
+  <string name="home_rail_action_home">Startbildschirm</string>
   <string name="home_action_open_app_list">App-Liste öffnen</string>
   <string name="home_action_search">Suchen</string>
   <string name="home_action_notifications">Benachrichtigungen</string>
@@ -36,10 +36,6 @@
   <string name="home_app_action_move_up">Nach oben</string>
   <string name="home_app_action_move_down">Nach unten</string>
   <string name="home_folder_action_open">Ordner öffnen</string>
-  <plurals name="home_folder_app_count">
-  <item quantity="one">%1$d App</item>
-  <item quantity="other">%1$d Apps</item>
-</plurals>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d Eintrag</item>
     <item quantity="other">%1$d Einträge</item>
@@ -57,8 +53,8 @@
   <string name="home_tag_archived">Archiviert</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Arbeits-Apps</string>
-  <string name="home_work_apps_needs_home_app">Zum Pausieren von Arbeits-Apps muss DastLauncher als Startbildschirm festgelegt sein.</string>
-  <string name="home_private_title">Privater Bereich</string>
+  <string name="home_work_apps_needs_home_app">Zum Pausieren von Arbeits-Apps muss DastLauncher als Start-App festgelegt sein.</string>
+  <string name="home_private_title">Vertrauliches Profil</string>
   <string name="home_private_lock">Sperren</string>
   <string name="home_private_unlock">Entsperren</string>
   <string name="home_private_install">Apps installieren</string>
@@ -69,8 +65,8 @@
   <string name="home_paused_message">Aktiviere Arbeits-Apps, um %1$s zu öffnen.</string>
   <string name="home_paused_turn_on">Aktivieren</string>
   <string name="home_paused_cancel">Abbrechen</string>
-  <string name="home_not_home_message">DastLauncher ist noch nicht dein Startbildschirm.</string>
-  <string name="home_not_home_set">Als Startbildschirm festlegen</string>
+  <string name="home_not_home_message">DastLauncher ist noch nicht deine Start-App.</string>
+  <string name="home_not_home_set">Als Start-App festlegen</string>
   <string name="home_not_home_not_now">Jetzt nicht</string>
   <string name="home_action_camera">Kamera</string>
   <string name="home_action_button_choose">Aktion für die Schaltfläche auswählen</string>
@@ -123,8 +119,6 @@
   <string name="home_shortcut_cancel">Abbrechen</string>
   <string name="home_shortcut_back">Zurück</string>
   <string name="home_shortcut_folder_title">Ordner</string>
-  <string name="home_shortcut_new_folder">Neuer Ordner</string>
   <string name="home_shortcut_new_folder_hint">Ordnername</string>
   <string name="home_shortcut_create_folder">Ordner erstellen</string>
-  <string name="home_shortcut_in_folder">In %1$s</string>
 </resources>

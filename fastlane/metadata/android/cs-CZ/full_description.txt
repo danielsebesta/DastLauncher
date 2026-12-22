@@ -1,19 +1,19 @@
-DastLauncher je launcher pro Android, který ovládáte jedním palcem: místo mřížky ikon držíte seznam.
+DastLauncher je launcher pro Android, který ovládáte jedním palcem: místo mřížky ikon máte před sebou seznam.
 
-<b>Jeden palec.</b> Oblíbené jsou v seznamu u palce a abeceda na kraji obrazovky vás jedním tahem dostane ke kterékoliv aplikaci. Levák? Zrcadlí se.
+<b>Jeden palec.</b> Oblíbené jsou v seznamu u palce a abecední lišta na kraji obrazovky vás jedním tahem dostane ke kterékoli aplikaci. Jste levák? Rozložení se zrcadlí.
 
-<b>Prohledá všechno.</b> Jedno pole najde aplikace, obrazovky nastavení, kontakty i zkratky, spočítá příklady a převody jednotek a Enter otevře nejlepší shodu. Hledá shody i přes překlepy a řadí podle českých pravidel.
+<b>Prohledá všechno.</b> Jedno pole najde aplikace, obrazovky nastavení, kontakty i zkratky, spočítá příklady, převede jednotky a Enter otevře nejlepší výsledek. Poradí si s překlepy a řadí podle českých pravidel.
 
-<b>Vidíte, aniž byste otevřeli.</b> Nejnovější notifikace se ukazuje pod svou aplikací, ovládání médií a další událost zůstávají na ploše a naplánovaný přehled shrne, co vám uniklo.
+<b>Přehled bez otevírání.</b> Nejnovější oznámení se ukazuje pod svou aplikací, ovládání médií a nejbližší událost jsou na domovské obrazovce a plánovaný souhrn ukáže, co vám uniklo.
 
-<b>Widgety.</b> Výběr widgetů ve formě seznamu s vyhledáváním a abecedou, widgety přímo v seznamu, posouvatelné zásobníky widgetů a widgety na celou obrazovku.
+<b>Widgety.</b> Výběr widgetů v podobě seznamu s vyhledáváním a abecední lištou, widgety přímo na domovské obrazovce, stohy widgetů, kterými listujete, a widgety na celou obrazovku.
 
-<b>Soukromí konstrukcí.</b> Žádné oprávnění INTERNET, žádný účet, žádná analytika. Obsah notifikací zůstává v paměti a nikdy se nezapisuje na disk. Volitelná heslem šifrovaná (AES-256-GCM) lokální záloha: exportujete jeden soubor a necháte si ho u sebe.
+<b>Soukromí od základu.</b> Žádné oprávnění INTERNET, žádný účet, žádná analytika. Obsah oznámení zůstává v paměti a nikdy se nezapisuje na disk. Volitelná místní záloha je šifrovaná heslem (AES-256-GCM): exportujete jeden soubor a necháte si ho u sebe.
 
-<b>Přizpůsobitelný.</b> Devět stylů hodin, světlé, tmavé a čistě černé téma s barvami z tapety, tvary ikon a balíčky ikon, fonty a nastavitelné tlačítko v rohu — u každého gesta existuje i klepnutí.
+<b>Přizpůsobitelný.</b> Devět stylů hodin, světlý, tmavý a čistě černý motiv s barvami z tapety, tvary a balíčky ikon, písma a nastavitelné tlačítko v rohu – a každé gesto má i variantu s klepnutím.
 
-<b>Pro každého.</b> Pracovní profil, soukromý prostor Androidu, péče o TalkBack a velký text, 15 jazyků.
+<b>Pro každého.</b> Pracovní profil, soukromý prostor Androidu, TalkBack i velké písmo, v 15 jazycích.
 
-<b>Expressivní, ne hlučný.</b> Postaveno na Jetpack Compose a Material 3 Expressive: tvar a pohyb tam, kde pomáhají, klid všude jinde.
+<b>Výrazný, ne hlučný.</b> Postavený na Jetpack Compose a Material 3 Expressive: tvary a pohyb tam, kde pomáhají, jinde klid.
 
-DastLauncher je open source (Apache-2.0) a před verzí 1.0 v aktivním vývoji. Ověřuje se na omezené sadě zařízení; prosím, počítejte s drsnými hranami a uvítáme hlášení chyb.
+DastLauncher je open source (Apache-2.0) a před verzí 1.0 se dál aktivně vyvíjí. Ověřuje se na omezené sadě zařízení. Občas proto něco zadrhne a za hlášení chyb budeme rádi.

@@ -6,8 +6,6 @@
   <string name="glance_action_open_battery">Akkumulátor-beállítások megnyitása</string>
   <string name="glance_action_open_event">Esemény megnyitása</string>
   <string name="glance_action_allow_calendar">Naptárhozzáférés engedélyezése</string>
-  <string name="glance_action_hide_media">Médiavezérlők elrejtése</string>
-  <string name="glance_action_show_media">Médiavezérlők megjelenítése</string>
   <string name="glance_action_open_menu">Főmenü megnyitása</string>
   <string name="glance_action_open_search">Keresés megnyitása</string>
   <string name="glance_action_lock_screen">Képernyő lezárása</string>
@@ -196,7 +194,7 @@
   <string name="glance_action_open_do_not_disturb">Ne zavarjanak beállítások megnyitása</string>
   <string name="glance_bluetooth_device">Bluetooth-eszköz</string>
   <string name="glance_bluetooth_spoken">%1$s csatlakoztatva</string>
-  <string name="glance_bluetooth_spoken_battery">%1$s csatlakoztatva, akkumulátor: %2$d%%</string>
+  <string name="glance_bluetooth_spoken_battery">%1$s csatlakoztatva, akkumulátor: %2$d %%</string>
   <string name="glance_bluetooth_action_choose">Bluetooth-eszköz kiválasztása</string>
   <string name="glance_menu_bluetooth">Bluetooth-eszköz</string>
   <string name="glance_menu_bluetooth_summary">Egy csatlakoztatott eszköz és az akkumulátora</string>
@@ -214,7 +212,7 @@
   <string name="glance_bluetooth_none_connected">Nincs csatlakoztatott Bluetooth-eszköz.</string>
   <string name="glance_bluetooth_automatic">Automatikus</string>
   <string name="glance_bluetooth_automatic_summary">Az első csatlakoztatott eszköz megjelenítése</string>
-  <string name="glance_bluetooth_battery_percent">Akkumulátor: %1$d%%</string>
+  <string name="glance_bluetooth_battery_percent">Akkumulátor: %1$d %%</string>
   <string name="glance_bluetooth_edit_title">Név és ikon</string>
   <string name="glance_bluetooth_alias">Név</string>
   <string name="glance_bluetooth_alias_summary">Az eszköz neve helyett jelenik meg. Csak ezen a telefonon marad.</string>

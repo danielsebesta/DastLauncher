@@ -113,7 +113,6 @@
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Source code</string>
   <string name="settings_choice_cancel">Cancel</string>
-  <string name="settings_choice_save">Save</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Pick favorites</string>
   <string name="onboarding_picker_message">Choose apps for your home screen. You can change these anytime.</string>
@@ -124,7 +123,7 @@
   <string name="onboarding_setup_card_features_title">Turn features on</string>
   <string name="onboarding_setup_card_features_message">Customize search, widgets, gestures, and header in Settings.</string>
   <string name="onboarding_setup_card_accessibility_title">Accessibility service</string>
-  <string name="onboarding_setup_card_accessibility_message">Used only for the optional Lock screen gesture. Never reads your screen, and off by default.</string>
+  <string name="onboarding_setup_card_accessibility_message">Used only for the optional Lock screen gesture. Never reads your screen, and it\'s off by default.</string>
   <string name="onboarding_setup_card_open_settings">Open settings</string>
   <string name="onboarding_setup_card_dismiss">Dismiss</string>
   <string name="onboarding_picker_loading">Loading apps…</string>
@@ -154,7 +153,7 @@
   <string name="settings_action_open_app_sheet">Open app menu</string>
   <string name="settings_action_open_app_info">Open app info</string>
   <string name="settings_action_open_app">Open an app</string>
-  <string name="settings_gesture_needs_lock_service">Needs lock service</string>
+  <string name="settings_gesture_needs_lock_service">Needs Lock screen service</string>
   <string name="settings_gesture_app_picker_search">Search apps</string>
   <string name="settings_gesture_app_picker_no_match">No matching apps</string>
   <string name="settings_gesture_lock_service_title">Lock screen service</string>
@@ -184,10 +183,10 @@
   <string name="backup_export_title">Export backup</string>
   <string name="backup_export_summary">Settings, favorites, folders, hidden apps, icon choices, widgets, and listed shortcuts</string>
   <string name="backup_import_title">Import from a file</string>
-  <string name="backup_import_summary">Replaces the sections you tick; nothing is merged</string>
+  <string name="backup_import_summary">Replaces the selected sections; nothing is merged</string>
   <string name="backup_reset_title">Reset all settings</string>
-  <string name="backup_reset_summary">Restores every default. Favorites, folders, renames, hidden apps, icon choices, widgets, and usage history stay</string>
-  <string name="backup_reset_body">Favorites, folders, renames, hidden apps, icon choices, widgets, and usage history stay. Everything else goes back to its default. You can Undo for the rest of this session.</string>
+  <string name="backup_reset_summary">Restores every default. Favorites, folders, renames, hidden apps, icon choices, widgets, and usage history stay.</string>
+  <string name="backup_reset_body">Favorites, folders, renames, hidden apps, icon choices, widgets, and usage history stay. Everything else goes back to its default. You can undo this for the rest of this session.</string>
   <string name="backup_reset_confirm">Reset</string>
   <string name="backup_reset_cancel">Cancel</string>
   <string name="backup_reset_done">Settings were reset to defaults</string>
@@ -206,11 +205,11 @@
   <string name="backup_error_wrong_format">The file is not a DastLauncher backup.</string>
   <string name="backup_error_too_large">The file is larger than 5 MB.</string>
   <string name="backup_error_app_list_not_loaded">Your app list has not loaded yet. Try again in a moment.</string>
-  <string name="backup_error_other_install">The data in this phone came from another install. Restart DastLauncher so it can be cleared, then import the file again.</string>
+  <string name="backup_error_other_install">The data on this phone came from another install. Restart DastLauncher so it can be cleared, then import the file again.</string>
   <string name="backup_error_read_failed">The file could not be read.</string>
   <string name="backup_error_write_failed">The file could not be written.</string>
   <string name="backup_error_restore_failed">The restore failed. Nothing was changed.</string>
-  <string name="backup_error_encryption_unsupported">This backup uses an encryption version this version of DastLauncher cannot open.</string>
+  <string name="backup_error_encryption_unsupported">This version of DastLauncher can\'t open this backup\'s encryption.</string>
   <string name="backup_password_export_title">Protect this backup with a password?</string>
   <string name="backup_password_export_body">Optional. Leave both fields empty for a plain file anyone can read; with a password, only someone who knows it can restore the file.</string>
   <string name="backup_password_field">Password</string>
@@ -218,7 +217,7 @@
   <string name="backup_password_mismatch">The passwords do not match</string>
   <string name="backup_password_too_short" tools:ignore="PluralsCandidate">Use at least %1$d characters</string>
   <string name="backup_password_export_confirm">Export</string>
-  <string name="backup_password_import_title">Password protected backup</string>
+  <string name="backup_password_import_title">Password-protected backup</string>
   <string name="backup_password_import_body">This file is encrypted. Enter the password it was exported with.</string>
   <string name="backup_password_wrong">Wrong password. Try again.</string>
   <string name="backup_password_import_confirm">Continue</string>
@@ -230,7 +229,7 @@
   <string name="backup_confirm_invalid">Not restored: %1$s</string>
   <string name="backup_confirm_replace">Replace</string>
   <string name="backup_confirm_cancel">Cancel</string>
-  <string name="backup_changes_none">No change</string>
+  <string name="backup_changes_none">No changes</string>
   <plurals name="backup_changes_count">
     <item quantity="one">%d change</item>
     <item quantity="other">%d changes</item>
@@ -257,10 +256,10 @@
   </plurals>
   <string name="backup_note_newer_version">Some settings from a newer version will be skipped</string>
   <string name="backup_note_apps_may_be_installing">Some apps may still be installing. Importing this file again later is safe.</string>
-  <string name="backup_note_search_button_repaired">The glance search button was turned on so settings stay reachable</string>
+  <string name="backup_note_search_button_repaired">The search button was turned on so settings stay reachable</string>
   <string name="backup_note_labels_repaired">App labels were turned on so every app has a name</string>
   <string name="backup_report_title">Restored</string>
-  <string name="backup_report_nothing">Nothing changed: every section you ticked already matched the file</string>
+  <string name="backup_report_nothing">Nothing changed: every selected section already matched the file</string>
   <string name="backup_report_close">Close</string>
   <string name="backup_report_section_line">%1$s · %2$s</string>
   <string name="backup_report_skipped_line">%1$s · %2$s</string>
@@ -273,7 +272,7 @@
   <string name="backup_section_favourites">Favorites and folders</string>
   <string name="backup_section_renames">Renames</string>
   <string name="backup_section_hidden">Hidden apps</string>
-  <string name="backup_section_popup_content">App menu contents</string>
+  <string name="backup_section_popup_content">App menu items</string>
   <string name="backup_section_icons">Icon choices</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Usage history</string>
@@ -281,7 +280,7 @@
   <string name="backup_theme_system">System</string>
   <string name="backup_theme_light">Light</string>
   <string name="backup_theme_dark">Dark</string>
-  <string name="backup_theme_pure_black">Black</string>
+  <string name="backup_theme_pure_black">Pure black</string>
   <string name="appearance_group_theme">Theme</string>
   <string name="appearance_group_text_icons">Text and icons</string>
   <string name="settings_icon_packs_title">Icon pack</string>
@@ -306,7 +305,6 @@
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colors, colours</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark</string>
-  <string name="settings_search_synonyms_themes">themes, presets, looks, ready-made, calm, midnight, paper, sunset, forest, mono</string>
   <string name="settings_search_synonyms_font">typeface, text, letters</string>
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme</string>
@@ -349,7 +347,7 @@
   <string name="settings_dast_button_tap_title">Tap</string>
   <string name="settings_dast_button_swipe_title">Swipe up</string>
   <string name="settings_dast_picker_tap_title">Tap action</string>
-  <string name="settings_dast_picker_swipe_title">Swipe up action</string>
+  <string name="settings_dast_picker_swipe_title">Swipe-up action</string>
   <string name="settings_dast_action_search">Search</string>
   <string name="settings_dast_action_search_summary">Search apps, contacts, and more</string>
   <string name="settings_dast_action_flashlight">Flashlight</string>
@@ -393,7 +391,7 @@
   <string name="settings_search_synonyms_language">language, locale, system language, app language, translation</string>
   <string name="settings_icon_contrast_title">Icon contrast</string>
   <string name="settings_icon_invert_title">Invert icon colors</string>
-  <string name="settings_icon_invert_summary">Swaps light and dark in color icons.</string>
+  <string name="settings_icon_invert_summary">Swaps light and dark in color icons</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons</string>
   <string name="settings_search_contacts_title">Contacts</string>
@@ -415,7 +413,7 @@
   <string name="wizard_origin_fresh_text">Pick a few favorites and go</string>
   <string name="wizard_origin_niagara">From Niagara Launcher</string>
   <string name="wizard_origin_niagara_text">Rebuild your list in a minute</string>
-  <string name="wizard_origin_niagara_details">Niagara encrypts its backups, so no other app can read them. Instead, we suggest the apps you use most and you tick your favorites.</string>
+  <string name="wizard_origin_niagara_details">Niagara encrypts its backups, so no other app can read them. Instead, we suggest the apps you use most and you select your favorites.</string>
   <string name="wizard_origin_backup">Restore a DastLauncher backup</string>
   <string name="wizard_origin_backup_text">You see what it contains before anything changes</string>
   <string name="wizard_origin_nothing_restored">Nothing was restored. You can also do it later in Settings › Backup and reset.</string>
@@ -425,15 +423,15 @@
   <string name="wizard_gesture_swipe">Swipe</string>
   <string name="wizard_gesture_swipe_text">Swipe an app for its shortcuts and notifications.</string>
   <string name="wizard_gesture_hold">Hold</string>
-  <string name="wizard_gesture_hold_text">Hold an app for all its options.</string>
+  <string name="wizard_gesture_hold_text">Touch &amp; hold an app for all its options.</string>
   <string name="wizard_gesture_reorder">Reorder</string>
   <string name="wizard_gesture_reorder_text">Choose Reorder favorites and drag. Nothing moves by accident.</string>
   <string name="wizard_look_title">Make it yours</string>
   <string name="wizard_look_text">Colors come from your wallpaper. Pick a shape for your icons.</string>
   <string name="wizard_look_demo">Demo: your app icons in the chosen shape and the colors of your wallpaper</string>
   <string name="wizard_home_title">Make it your home screen</string>
-  <string name="wizard_home_text">DastLauncher needs to be your default home app. Your apps, wallpaper and files stay as they are, and you can switch back anytime.</string>
-  <string name="wizard_home_set">Set as home screen</string>
+  <string name="wizard_home_text">DastLauncher needs to be your default home app. Your apps, wallpaper, and files stay as they are, and you can switch back anytime.</string>
+  <string name="wizard_home_set">Set as home app</string>
   <string name="wizard_home_settings">Open system settings</string>
   <string name="wizard_home_done_title">You\'re home</string>
   <string name="wizard_home_done_text">DastLauncher is now your home screen.</string>
@@ -442,7 +440,7 @@
   <string name="wizard_access_title">What may DastLauncher use?</string>
   <string name="wizard_access_text">Decide on each one. Everything stays on your phone.</string>
   <string name="wizard_access_notifications">Notifications</string>
-  <string name="wizard_access_notifications_text">Message previews, unread counts and the music player.</string>
+  <string name="wizard_access_notifications_text">Message previews, unread counts, and the music player.</string>
   <string name="wizard_access_usage">App usage</string>
   <string name="wizard_access_usage_text">Suggests the apps you use most and brings you back where you were.</string>
   <string name="wizard_access_calendar">Calendar</string>
@@ -456,18 +454,18 @@
   <string name="wizard_access_retry">Try again</string>
   <string name="wizard_access_not_now">Don\'t use now</string>
   <string name="wizard_access_use_after_all">Use it after all</string>
-  <string name="wizard_access_restricted">If Android blocks it, open App info, tap the menu in the top corner and choose \"Allow restricted settings\".</string>
+  <string name="wizard_access_restricted">If Android blocks it, open App info, tap the menu in the top corner, and choose “Allow restricted settings”.</string>
   <string name="wizard_access_blocked">Is Android blocking it?</string>
   <string name="wizard_access_app_info">Open App info</string>
   <plurals name="wizard_access_undecided">
     <item quantity="one">%1$d decision left</item>
     <item quantity="other">%1$d decisions left</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Tick what was on your Niagara home screen. Your most used apps come first.</string>
+  <string name="wizard_favourites_niagara">Select what was on your Niagara home screen. Your most-used apps come first.</string>
   <string name="settings_guide_title">Setup guide</string>
   <string name="settings_guide_summary">See the tour and permissions again, or move from Niagara Launcher</string>
   <string name="settings_search_synonyms_guide">onboarding wizard tour introduction import Niagara permissions</string>
-  <string name="backup_error_niagara">This is a Niagara Launcher backup. Niagara encrypts it, so no other app can read it. In the setup guide choose \"From Niagara Launcher\" to rebuild your list quickly.</string>
+  <string name="backup_error_niagara">This is a Niagara Launcher backup. Niagara encrypts it, so no other app can read it. In the setup guide, choose “From Niagara Launcher” to rebuild your list quickly.</string>
   <string name="onboarding_welcome_set_as_home">Set as home app</string>
   <string name="whats_new_title">What\'s new</string>
   <string name="whats_new_in">What\'s new in %1$s</string>

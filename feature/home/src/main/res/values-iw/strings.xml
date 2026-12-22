@@ -24,7 +24,7 @@
   <string name="home_block_done">סיום</string>
   <string name="home_menu_title">תפריט הבית</string>
   <string name="home_menu_widgets">וידג׳טים</string>
-  <string name="home_menu_edit_favourites">סדר מחדש מועדפים</string>
+  <string name="home_menu_edit_favourites">שינוי סדר המועדפים</string>
   <string name="home_menu_edit_favourites_summary">גוררים את השורות למקומן</string>
   <string name="home_menu_wallpaper">טפט</string>
   <string name="home_settings_row">הגדרות</string>
@@ -36,11 +36,6 @@
   <string name="home_app_action_move_up">העברה למעלה</string>
   <string name="home_app_action_move_down">העברה למטה</string>
   <string name="home_folder_action_open">פתיחת תיקייה</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">אפליקציה אחת</item>
-    <item quantity="two">שתי אפליקציות</item>
-    <item quantity="other">%1$d אפליקציות</item>
-  </plurals>
   <string name="home_empty_favourites">אין מועדפים עדיין. לחיצה ארוכה על אפליקציה מוסיפה אותה.</string>
   <string name="home_error_title">לא ניתן לטעון אפליקציות</string>
   <string name="home_error_retry">ניסיון חוזר</string>
@@ -66,14 +61,14 @@
   <string name="home_paused_message">יש להפעיל אפליקציות עבודה כדי לפתוח את %1$s.</string>
   <string name="home_paused_turn_on">הפעלה</string>
   <string name="home_paused_cancel">ביטול</string>
-  <string name="home_not_home_message">DastLauncher עדיין לא אפליקציית הבית שלך.</string>
+  <string name="home_not_home_message">DastLauncher עדיין לא אפליקציית הבית שלכם.</string>
   <string name="home_not_home_set">הגדרה כאפליקציית הבית</string>
   <string name="home_not_home_not_now">לא עכשיו</string>
   <string name="home_action_camera">מצלמה</string>
   <string name="home_action_button_choose">בחירת פעולת הכפתור</string>
   <string name="home_camera_unavailable">אין אפליקציית מצלמה זמינה</string>
   <string name="home_flashlight_unavailable">הפנס לא זמין. ייתכן שהמצלמה בשימוש.</string>
-  <string name="home_system_app_unavailable">אין אפליקציה זמינה לפתיחת זה</string>
+  <string name="home_system_app_unavailable">אין אפליקציה זמינה שיכולה לפתוח את זה</string>
   <string name="home_dast_notification_summary">סיכום התראות</string>
   <string name="home_dast_notification_shade">לוח ההתראות</string>
   <string name="home_dast_settings">הגדרות DastLauncher</string>
@@ -110,7 +105,7 @@
   <string name="home_shortcut_unavailable">קיצור הדרך הזה כבר לא זמין</string>
   <string name="home_shortcut_no_longer_available">%1$s כבר לא זמין</string>
   <string name="home_shortcut_set_as_home">יש להגדיר את DastLauncher כמסך הבית כדי לפתוח קיצורי דרך</string>
-  <string name="home_shortcut_open_owner_sheet">פתיחת הגיליון של %1$s</string>
+  <string name="home_shortcut_open_owner_sheet">פתיחת התפריט של %1$s</string>
   <string name="home_shortcut_remove_from_folder">הסרה מהתיקייה</string>
   <string name="home_shortcut_rename">שינוי שם</string>
   <string name="home_shortcut_folder">תיקייה</string>
@@ -125,8 +120,6 @@
   <string name="home_shortcut_cancel">ביטול</string>
   <string name="home_shortcut_back">חזרה</string>
   <string name="home_shortcut_folder_title">תיקייה</string>
-  <string name="home_shortcut_new_folder">תיקייה חדשה</string>
   <string name="home_shortcut_new_folder_hint">שם התיקייה</string>
   <string name="home_shortcut_create_folder">יצירת תיקייה</string>
-  <string name="home_shortcut_in_folder">ב-%1$s</string>
 </resources>

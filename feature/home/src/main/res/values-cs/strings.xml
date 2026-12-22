@@ -22,10 +22,10 @@
   <string name="home_block_reset">Obnovit polohu</string>
   <string name="home_block_handle">Posunout hodiny a oblíbené</string>
   <string name="home_block_done">Ukončit přesouvání</string>
-  <string name="home_menu_title">Nabídka plochy</string>
+  <string name="home_menu_title">Nabídka domovské obrazovky</string>
   <string name="home_menu_widgets">Widgety</string>
   <string name="home_menu_edit_favourites">Upravit pořadí</string>
-  <string name="home_menu_edit_favourites_summary">Přetáhni položky na místo</string>
+  <string name="home_menu_edit_favourites_summary">Přetáhněte položky na místo</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Nastavení</string>
   <string name="home_app_action_open">Otevřít</string>
@@ -36,12 +36,6 @@
   <string name="home_app_action_move_up">Posunout nahoru</string>
   <string name="home_app_action_move_down">Posunout dolů</string>
   <string name="home_folder_action_open">Otevřít složku</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d aplikace</item>
-    <item quantity="few">%1$d aplikace</item>
-    <item quantity="many">%1$d aplikace</item>
-    <item quantity="other">%1$d aplikací</item>
-  </plurals>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d položka</item>
     <item quantity="few">%1$d položky</item>
@@ -78,7 +72,7 @@
   <string name="home_not_home_not_now">Teď ne</string>
   <string name="home_action_camera">Fotoaparát</string>
   <string name="home_action_button_choose">Vybrat, co tlačítko dělá</string>
-  <string name="home_camera_unavailable">Žádná aplikace fotoaparátu teď nemůže pořídit fotku</string>
+  <string name="home_camera_unavailable">Žádná aplikace fotoaparátu není k dispozici</string>
   <string name="home_flashlight_unavailable">Svítilna teď není k dispozici. Fotoaparát možná používá jiná aplikace.</string>
   <string name="home_system_app_unavailable">Žádná aplikace v telefonu to nedokáže otevřít</string>
   <string name="home_dast_notification_summary">Souhrn oznámení</string>
@@ -105,20 +99,20 @@
   <string name="home_shortcut_paused_state">Zkratka, pozastaveno</string>
   <string name="home_shortcut_action_options">Možnosti zkratky</string>
   <string name="home_shortcut_remove_from_list">Odebrat ze seznamu</string>
-  <string name="home_shortcut_removed_from_list">%1$s odebrán ze seznamu</string>
-  <string name="home_shortcut_removed_from_favourites">%1$s odebrán z oblíbených</string>
-  <string name="home_shortcut_still_in_list">%1$s odebrán z oblíbených, zůstává v seznamu</string>
-  <string name="home_shortcut_added_to_favourites">%1$s přidán do oblíbených</string>
+  <string name="home_shortcut_removed_from_list">Odebráno ze seznamu: %1$s</string>
+  <string name="home_shortcut_removed_from_favourites">Odebráno z oblíbených: %1$s</string>
+  <string name="home_shortcut_still_in_list">Odebráno z oblíbených, v seznamu zůstává: %1$s</string>
+  <string name="home_shortcut_added_to_favourites">Přidáno do oblíbených: %1$s</string>
   <string name="home_shortcut_unavailable">Tato zkratka už není k dispozici</string>
   <string name="home_shortcut_no_longer_available">%1$s už není k dispozici</string>
-  <string name="home_shortcut_set_as_home">Zkratky se zobrazí, když je DastLauncher vaší domovskou obrazovkou</string>
-  <string name="home_shortcut_open_owner_sheet">Otevřít nabídku %1$s</string>
+  <string name="home_shortcut_set_as_home">Pro otevírání zkratek nastavte DastLauncher jako domovskou obrazovku</string>
+  <string name="home_shortcut_open_owner_sheet">Otevřít nabídku aplikace %1$s</string>
   <string name="home_shortcut_remove_from_folder">Odebrat ze složky</string>
   <string name="home_shortcut_rename">Přejmenovat</string>
   <string name="home_shortcut_folder">Složka</string>
   <string name="home_shortcut_add_to_favourites">Přidat do oblíbených</string>
   <string name="home_shortcut_remove_from_favourites">Odebrat z oblíbených</string>
-  <string name="home_shortcut_removed_from_folder">%1$s odebrán ze složky</string>
+  <string name="home_shortcut_removed_from_folder">Odebráno ze složky: %1$s</string>
   <string name="home_shortcut_paused">Chcete-li otevřít %1$s, zapněte pracovní aplikace.</string>
   <string name="home_shortcut_rename_title">Přejmenovat zkratku</string>
   <string name="home_shortcut_rename_hint">Název</string>
@@ -127,8 +121,6 @@
   <string name="home_shortcut_cancel">Zrušit</string>
   <string name="home_shortcut_back">Zpět</string>
   <string name="home_shortcut_folder_title">Složka</string>
-  <string name="home_shortcut_new_folder">Nová složka</string>
   <string name="home_shortcut_new_folder_hint">Název složky</string>
   <string name="home_shortcut_create_folder">Vytvořit složku</string>
-  <string name="home_shortcut_in_folder">Ve složce %1$s</string>
 </resources>

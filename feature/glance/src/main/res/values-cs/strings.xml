@@ -6,14 +6,12 @@
   <string name="glance_action_open_battery">Otevřít nastavení baterie</string>
   <string name="glance_action_open_event">Otevřít událost</string>
   <string name="glance_action_allow_calendar">Povolit přístup ke kalendáři</string>
-  <string name="glance_action_hide_media">Skrýt ovládání médií</string>
-  <string name="glance_action_show_media">Zobrazit ovládání médií</string>
-  <string name="glance_action_open_menu">Otevřít nabídku plochy</string>
+  <string name="glance_action_open_menu">Otevřít nabídku domovské obrazovky</string>
   <string name="glance_action_open_search">Otevřít hledání</string>
   <string name="glance_action_lock_screen">Zamknout obrazovku</string>
   <string name="glance_action_open_app">Otevřít aplikaci</string>
 
-  <string name="glance_menu_title">Nabídka plochy</string>
+  <string name="glance_menu_title">Nabídka domovské obrazovky</string>
   <string name="glance_menu_clock_style">Styl hodin</string>
   <string name="glance_menu_clock_style_default">Výchozí</string>
   <string name="glance_menu_clock_style_bold">Tučné dvouřádkové</string>
@@ -30,7 +28,7 @@
   <string name="glance_dot_matrix_seconds_summary">Sekundy menšími body za minutami</string>
   <string name="glance_dot_matrix_date">Datum v bodech</string>
   <string name="glance_dot_matrix_date_summary">Datum pod časem místo textového data</string>
-  <string name="glance_dot_matrix_percent">%1$d%%</string>
+  <string name="glance_dot_matrix_percent">%1$d %%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">hodina</item>
     <item quantity="few">hodiny</item>
@@ -210,14 +208,14 @@
   <string name="glance_action_open_bluetooth">Otevřít nastavení Bluetooth</string>
   <string name="glance_action_open_do_not_disturb">Otevřít nastavení režimu Nerušit</string>
   <string name="glance_bluetooth_device">Zařízení Bluetooth</string>
-  <string name="glance_bluetooth_spoken">%1$s připojeno</string>
-  <string name="glance_bluetooth_spoken_battery">%1$s připojeno, baterie %2$d %%</string>
+  <string name="glance_bluetooth_spoken">Připojeno: %1$s</string>
+  <string name="glance_bluetooth_spoken_battery">Připojeno: %1$s, baterie %2$d %%</string>
   <string name="glance_bluetooth_action_choose">Vybrat zařízení Bluetooth</string>
   <string name="glance_menu_bluetooth">Zařízení Bluetooth</string>
   <string name="glance_menu_bluetooth_summary">Zobrazit připojené zařízení a jeho baterii</string>
   <string name="glance_menu_bluetooth_choose">Vybrat zařízení</string>
   <string name="glance_bluetooth_title">Zařízení Bluetooth</string>
-  <string name="glance_bluetooth_show_on_home">Zobrazit na ploše</string>
+  <string name="glance_bluetooth_show_on_home">Zobrazit na domovské obrazovce</string>
   <string name="glance_bluetooth_access">Přístup k Bluetooth</string>
   <string name="glance_bluetooth_access_allowed">Povolen</string>
   <string name="glance_bluetooth_access_missing">Není povolen. Klepnutím ho povolíte.</string>

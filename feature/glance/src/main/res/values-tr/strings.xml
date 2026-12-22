@@ -6,8 +6,6 @@
     <string name="glance_action_open_battery">Pil ayarlarını aç</string>
     <string name="glance_action_open_event">Etkinliği aç</string>
     <string name="glance_action_allow_calendar">Takvim erişimine izin ver</string>
-    <string name="glance_action_hide_media">Medya denetimlerini gizle</string>
-    <string name="glance_action_show_media">Medya denetimlerini göster</string>
     <string name="glance_action_open_menu">Ana ekran menüsünü aç</string>
     <string name="glance_action_open_search">Aramayı aç</string>
     <string name="glance_action_lock_screen">Ekranı kilitle</string>
@@ -190,8 +188,8 @@
   <string name="glance_dot_matrix_seconds">Saniyeleri göster</string>
   <string name="glance_dot_matrix_seconds_summary">Saniyeler, dakikaların ardından daha küçük noktalarla</string>
   <string name="glance_dot_matrix_date">Tarihi noktalarla göster</string>
-  <string name="glance_dot_matrix_date_summary">Saatin altındaki tarih, yazı tarihi yerine</string>
-  <string name="glance_dot_matrix_percent">%1$d%%</string>
+  <string name="glance_dot_matrix_date_summary">Yazı tarihi yerine saatin altında tarih</string>
+  <string name="glance_dot_matrix_percent">%%%1$d</string>
   <string name="glance_action_open_bluetooth">Bluetooth ayarlarını aç</string>
   <string name="glance_action_open_do_not_disturb">Rahatsız Etmeyin ayarlarını aç</string>
   <string name="glance_bluetooth_device">Bluetooth cihazı</string>

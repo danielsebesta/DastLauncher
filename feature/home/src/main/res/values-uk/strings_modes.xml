@@ -4,7 +4,6 @@
   <string name="home_mode_automatic">Режими автоматично</string>
   <string name="home_mode_unknown_tag">До цієї мітки не прив\'язано жодного режиму</string>
   <string name="home_mode_pinned">Режим %1$s закріплено. Виберіть «Автоматично», щоб використовувати розклад і NFC.</string>
-  <string name="home_mode_editing_note">Ви редагуєте обране. Режим %1$s має власний список.</string>
   <string name="home_mode_switcher">Режим: %1$s</string>
   <string name="home_mode_switcher_title">Режим</string>
   <string name="home_mode_automatic_option">Автоматично</string>

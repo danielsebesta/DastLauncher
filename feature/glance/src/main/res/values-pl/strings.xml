@@ -6,8 +6,6 @@
   <string name="glance_action_open_battery">Otwórz ustawienia baterii</string>
   <string name="glance_action_open_event">Otwórz wydarzenie</string>
   <string name="glance_action_allow_calendar">Zezwól na dostęp do kalendarza</string>
-  <string name="glance_action_hide_media">Ukryj sterowanie multimediami</string>
-  <string name="glance_action_show_media">Pokaż sterowanie multimediami</string>
   <string name="glance_action_open_menu">Otwórz menu ekranu głównego</string>
   <string name="glance_action_open_search">Otwórz wyszukiwanie</string>
   <string name="glance_action_lock_screen">Zablokuj ekran</string>
@@ -121,8 +119,8 @@
   </plurals>
   <string-array name="glance_clock_numbers">
     <item>zero</item>
-    <item>jeden</item>
-    <item>dwa</item>
+    <item>jedna</item>
+    <item>dwie</item>
     <item>trzy</item>
     <item>cztery</item>
     <item>pięć</item>
@@ -142,7 +140,7 @@
     <item>dziewiętnaście</item>
     <item>dwadzieścia</item>
     <item>dwadzieścia jeden</item>
-    <item>dwadzieścia dwa</item>
+    <item>dwadzieścia dwie</item>
     <item>dwadzieścia trzy</item>
     <item>dwadzieścia cztery</item>
     <item>dwadzieścia pięć</item>
@@ -152,7 +150,7 @@
     <item>dwadzieścia dziewięć</item>
     <item>trzydzieści</item>
     <item>trzydzieści jeden</item>
-    <item>trzydzieści dwa</item>
+    <item>trzydzieści dwie</item>
     <item>trzydzieści trzy</item>
     <item>trzydzieści cztery</item>
     <item>trzydzieści pięć</item>
@@ -162,7 +160,7 @@
     <item>trzydzieści dziewięć</item>
     <item>czterdzieści</item>
     <item>czterdzieści jeden</item>
-    <item>czterdzieści dwa</item>
+    <item>czterdzieści dwie</item>
     <item>czterdzieści trzy</item>
     <item>czterdzieści cztery</item>
     <item>czterdzieści pięć</item>
@@ -172,7 +170,7 @@
     <item>czterdzieści dziewięć</item>
     <item>pięćdziesiąt</item>
     <item>pięćdziesiąt jeden</item>
-    <item>pięćdziesiąt dwa</item>
+    <item>pięćdziesiąt dwie</item>
     <item>pięćdziesiąt trzy</item>
     <item>pięćdziesiąt cztery</item>
     <item>pięćdziesiąt pięć</item>
@@ -220,8 +218,8 @@
   <string name="glance_bluetooth_show_on_home">Pokaż na ekranie głównym</string>
   <string name="glance_bluetooth_access">Dostęp do Bluetooth</string>
   <string name="glance_bluetooth_access_allowed">Dozwolony</string>
-  <string name="glance_bluetooth_access_missing">Niedozwolony. Kliknij, aby zezwolić.</string>
-  <string name="glance_bluetooth_access_blocked">Zablokowany. Kliknij, aby otworzyć informacje o aplikacji i zezwolić na Urządzenia w pobliżu.</string>
+  <string name="glance_bluetooth_access_missing">Niedozwolony. Dotknij, aby zezwolić.</string>
+  <string name="glance_bluetooth_access_blocked">Zablokowany. Dotknij, aby otworzyć informacje o aplikacji i zezwolić na „Urządzenia w pobliżu”.</string>
   <string name="glance_bluetooth_on">Włączony</string>
   <string name="glance_bluetooth_off">Wyłączony</string>
   <string name="glance_bluetooth_battery_unknown">Nie podaje stanu baterii</string>

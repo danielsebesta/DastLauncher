@@ -215,6 +215,56 @@ class AndroidMediaPlaybackRepositoryTest {
     }
 
     @Test
+    fun aDismissedPlayerThatComesBackPausedStaysHidden() = runTest {
+        val repository = repository(backgroundScope)
+        repository.dismissPlaying(playing("music.app", "Song", key = "first"))
+
+        gateway.controllers = emptyList()
+        repository.refresh()
+        val returned = playing("music.app", "Song", key = "second").apply {
+            playback = playbackState(PlaybackState.STATE_PAUSED)
+        }
+        gateway.controllers = listOf(returned)
+        repository.refresh()
+        assertNull(repository.card.value)
+
+        returned.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
+        assertEquals("Song", repository.card.value?.title)
+    }
+
+    @Test
+    fun bufferingDoesNotBringADismissedCardBack() = runTest {
+        val controller = playing("music.app", "Song")
+        val repository = repository(backgroundScope)
+        repository.dismissPlaying(controller)
+
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PAUSED))
+        controller.emitPlayback(playbackState(PlaybackState.STATE_BUFFERING))
+
+        assertNull(repository.card.value)
+    }
+
+    @Test
+    fun detailsArrivingLaterForTheSameTrackKeepTheCardHidden() = runTest {
+        val controller = playing("music.app", "Song").apply { media = mediaMetadata("Song", artist = null) }
+        val repository = repository(backgroundScope)
+        repository.dismissPlaying(controller)
+
+        controller.emitMetadata(mediaMetadata("Song", artist = "Late artist"))
+        assertNull(repository.card.value)
+
+        controller.emitMetadata(mediaMetadata("Next Song", artist = "Late artist"))
+        assertEquals("Next Song", repository.card.value?.title)
+    }
+
+    private fun AndroidMediaPlaybackRepository.dismissPlaying(controller: FakeSessionController) {
+        gateway.controllers = listOf(controller)
+        refresh()
+        dismissCard()
+        assertNull(card.value)
+    }
+
+    @Test
     fun dismissingAPlayerThatCannotPauseStopsIt() = runTest {
         val controller = playing("radio.app", "Stream").apply {
             playback = playbackState(PlaybackState.STATE_PLAYING, PlaybackState.ACTION_STOP)
@@ -255,10 +305,10 @@ class AndroidMediaPlaybackRepositoryTest {
             .setActions(actions)
             .build()
 
-    private fun mediaMetadata(title: String) =
+    private fun mediaMetadata(title: String, artist: String? = "Artist") =
         MediaMetadata.Builder()
             .putString(MediaMetadata.METADATA_KEY_TITLE, title)
-            .putString(MediaMetadata.METADATA_KEY_ARTIST, "Artist")
+            .putString(MediaMetadata.METADATA_KEY_ARTIST, artist)
             .putLong(MediaMetadata.METADATA_KEY_DURATION, 60_000L)
             .build()
 

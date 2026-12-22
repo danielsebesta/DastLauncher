@@ -5,6 +5,17 @@ data class MediaTrackIdentity(
     val title: String?,
     val artist: String?,
 ) {
+    internal fun isAnotherThan(other: MediaTrackIdentity): Boolean =
+        differs(mediaId, other.mediaId) || differs(title, other.title) || differs(artist, other.artist)
+
+    internal fun filledFrom(earlier: MediaTrackIdentity?): MediaTrackIdentity = MediaTrackIdentity(
+        mediaId = earlier?.mediaId ?: mediaId,
+        title = earlier?.title ?: title,
+        artist = earlier?.artist ?: artist,
+    )
+
+    private fun differs(one: String?, other: String?): Boolean = one != null && other != null && one != other
+
     override fun toString(): String =
         "MediaTrackIdentity(hasMediaId=${mediaId != null}, titleChars=${title?.length}, artistChars=${artist?.length})"
 }

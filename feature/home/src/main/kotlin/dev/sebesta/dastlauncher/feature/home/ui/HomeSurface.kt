@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -378,7 +377,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
             .align(Alignment.TopStart)
             .fillMaxWidth()
             .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                homeInsets().only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
             )
             .padding(
                 top = with(density) { (metrics.headerMargin + metrics.blockOffset).toDp() },

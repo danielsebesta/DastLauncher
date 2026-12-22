@@ -56,7 +56,7 @@ class SettingsActivityTest {
     fun aFreshInstallShowsTheWelcomeScreen() {
         open().use {
             composeRule.onNodeWithText(
-                context.getString(SettingsR.string.onboarding_welcome_tagline),
+                context.getString(SettingsR.string.wizard_welcome_title),
             ).assertIsDisplayed()
             composeRule.onNodeWithText(context.getString(SettingsR.string.settings_title)).assertDoesNotExist()
         }
@@ -69,21 +69,8 @@ class SettingsActivityTest {
         open().use {
             composeRule.onNodeWithText(context.getString(SettingsR.string.settings_title)).assertIsDisplayed()
             composeRule.onNodeWithText(
-                context.getString(SettingsR.string.onboarding_welcome_tagline),
+                context.getString(SettingsR.string.wizard_welcome_title),
             ).assertDoesNotExist()
-        }
-    }
-
-    @Test
-    fun lookingAroundFirstOpensHomeAndLeavesTheWelcomeScreen() {
-        open().use { controller ->
-            composeRule.onNodeWithText(
-                context.getString(SettingsR.string.onboarding_welcome_look_around),
-            ).performClick()
-
-            val started = shadowOf(controller.get()).nextStartedActivity
-            assertEquals(HomeActivity::class.java.name, started.component?.className)
-            assertTrue(controller.get().isFinishing)
         }
     }
 

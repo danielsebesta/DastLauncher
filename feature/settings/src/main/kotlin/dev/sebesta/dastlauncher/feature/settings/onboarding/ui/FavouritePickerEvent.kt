@@ -10,8 +10,4 @@ internal sealed interface FavouritePickerEvent {
     data object Confirmed : FavouritePickerEvent
 
     data object DoneHandled : FavouritePickerEvent
-
-    data object CancelRequested : FavouritePickerEvent
-
-    data object CancelHandled : FavouritePickerEvent
 }

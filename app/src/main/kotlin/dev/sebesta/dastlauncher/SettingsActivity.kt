@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher
 
 import android.annotation.SuppressLint
+import android.app.ActivityOptions
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
@@ -14,6 +15,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHost
 import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHostOwner
 import dev.sebesta.dastlauncher.core.ui.input.launcherInputBridge
+import dev.sebesta.dastlauncher.feature.home.demo.HomeDemo
 import dev.sebesta.dastlauncher.feature.settings.SettingsRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.OnboardingRoute
 import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
@@ -43,8 +45,10 @@ class SettingsActivity : ComponentActivity(), LauncherKeyHostOwner {
                 ProvideLauncherIcons {
                     OnboardingRoute(
                         onOpenHome = ::openHome,
-                        settings = {
+                        homeDemo = { description, demo -> HomeDemo(description, demo) },
+                        settings = { openGuide ->
                             SettingsRoute(
+                                onOpenGuide = openGuide,
                                 onOpenHomeSettings = { startSafely(Intent(Settings.ACTION_HOME_SETTINGS)) },
                                 onOpenAppInfo = {
                                     startSafely(
@@ -79,7 +83,11 @@ class SettingsActivity : ComponentActivity(), LauncherKeyHostOwner {
     }
 
     private fun openHome() {
-        startActivity(Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val fade = ActivityOptions.makeCustomAnimation(this, android.R.anim.fade_in, android.R.anim.fade_out)
+        startActivity(
+            Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            fade.toBundle(),
+        )
         finish()
     }
 }

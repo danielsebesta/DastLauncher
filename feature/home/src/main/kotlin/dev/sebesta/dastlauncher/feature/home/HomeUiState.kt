@@ -54,7 +54,6 @@ sealed interface HomeUiState {
         val mediaCard: HomeMediaCard? = null,
         val musicSuggestion: MusicAppSuggestion? = null,
         val breakerPauseLength: Duration = UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH,
-        val railTeach: Boolean = false,
         val underlyingFavouriteItems: List<HomeFavourite> = favouriteItems,
         val favouriteRows: Map<String, FavouriteItem> = emptyMap(),
         val modeSwitcher: ModeSwitcherState = ModeSwitcherState(),

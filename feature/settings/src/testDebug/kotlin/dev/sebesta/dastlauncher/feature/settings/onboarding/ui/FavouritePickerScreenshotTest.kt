@@ -63,7 +63,7 @@ internal class FavouritePickerScreenshotTest(
                     reducedMotion = false,
                 ) {
                     Box(modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG)) {
-                        FavouritePickerScreen(state = state.state, onEvent = {}, modifier = Modifier.fillMaxSize())
+                        FavouritePickerScreen(state.state, {}, PICKER_TEXT, Modifier.fillMaxSize())
                     }
                 }
             }
@@ -84,10 +84,10 @@ internal class FavouritePickerScreenshotTest(
         Suggested(suggested(), ""),
         SearchNarrowed(
             suggested().copy(
-                query = "ar",
+                query = "ma",
                 suggestions = emptyList(),
                 sections = suggested().sections.mapNotNull { section ->
-                    val rows = section.rows.filter { it.label.contains("ar") }
+                    val rows = section.rows.filter { it.label.contains("ma", ignoreCase = true) }
                     if (rows.isEmpty()) null else section.copy(rows = rows)
                 },
             ),
@@ -98,6 +98,7 @@ internal class FavouritePickerScreenshotTest(
 
     companion object {
         private const val SCREEN_TAG = "screen"
+        private const val PICKER_TEXT = "Choose apps for your home screen. You can change these anytime."
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")

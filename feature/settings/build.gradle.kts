@@ -26,6 +26,7 @@ dependencies {
     implementation(project(":data:search"))
     implementation(project(":data:shortcuts"))
     implementation(project(":data:settings"))
+    implementation(project(":data:usage"))
     implementation(project(":data:usagebreaker"))
     implementation(project(":data:widgets"))
     implementation(project(":feature:glance"))

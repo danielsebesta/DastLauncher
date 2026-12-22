@@ -33,7 +33,7 @@ internal fun BackupRoute(
 
                 BackupEvent.ImportRequested, BackupEvent.ChooseAnotherFileRequested -> {
                     viewModel.onEvent(event)
-                    openPickerOrReport(viewModel) { openPicker.launch(arrayOf(BACKUP_MIME_TYPE)) }
+                    openPickerOrReport(viewModel) { openPicker.launch(arrayOf(ANY_FILE)) }
                 }
 
                 else -> viewModel.onEvent(event)
@@ -48,3 +48,5 @@ private fun openPickerOrReport(viewModel: BackupViewModel, open: () -> Unit) {
 }
 
 internal const val BACKUP_MIME_TYPE: String = "application/json"
+
+internal const val ANY_FILE: String = "*/*"

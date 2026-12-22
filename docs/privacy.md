@@ -54,13 +54,24 @@ Private Space data do not belong in backups.
 
 ## Permissions and why they exist
 
-Permissions are requested only for the feature that needs them, and
-features degrade gracefully if you decline:
+The setup guide explains four of them and asks for a clear yes or no to
+each. Everything else is requested only by the feature that needs it.
+Features degrade gracefully if you decline:
 
+- **Notification access** — an access you grant in Android system
+  settings. Shows message previews, unread counts and the music
+  player. Notification text stays in memory and is never saved.
 - **Usage access (`PACKAGE_USAGE_STATS`)** — an app-op you grant in
   Android system settings, not a runtime prompt. Lets the launcher
-  order apps by recent/frequent use and show screen-time style
-  information. Without it, ordering falls back to non-usage signals.
+  suggest the apps you use most, order apps by recent/frequent use and
+  show screen-time style information. Without it, ordering falls back
+  to non-usage signals.
+- **Calendar (`READ_CALENDAR`)** — shows your next event under the
+  clock and finds events in search. Events are read when shown and are
+  not stored.
+- **Bluetooth (`BLUETOOTH_CONNECT`)** — shows the battery of connected
+  headphones or a watch under the clock. The launcher never scans for
+  devices.
 - **Contacts (`READ_CONTACTS`)** — lets search match contact names
   in memory. Nothing is written to disk from your contacts. Without
   it, search simply does not return people.

@@ -90,7 +90,7 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
         enableLauncherEdgeToEdge(darkTheme = true)
         launchOrigin.attach(window.decorView)
         if (savedInstanceState == null) {
-            showReadyScreenOnFirstStartAsHome()
+            openSetupWhenPending()
             openSummaryWhenAsked(intent)
         }
         setContent {
@@ -122,7 +122,7 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.hasCategory(Intent.CATEGORY_HOME)) {
-            lifecycleScope.launch { withContext(Dispatchers.Default) { firstRunGate.get().homePressed() } }
+            openSetupWhenPending()
         }
         openSummaryWhenAsked(intent)
     }
@@ -131,12 +131,13 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
         if (intent.action == SummaryDigestIntents.ACTION_OPEN) summaryOpenRequests.request()
     }
 
-    private fun showReadyScreenOnFirstStartAsHome() {
+    private fun openSetupWhenPending() {
         lifecycleScope.launch {
-            if (withContext(Dispatchers.Default) { firstRunGate.get().readyIsPending() }) {
+            if (withContext(Dispatchers.Default) { firstRunGate.get().setupIsPending() }) {
                 startActivity(
                     Intent(this@HomeActivity, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 )
+                finish()
             }
         }
     }

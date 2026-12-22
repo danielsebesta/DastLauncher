@@ -10,4 +10,6 @@ interface ScreenTime {
     fun screenTimeScreen(packageName: String): Intent?
 
     fun usageAccessSettings(): Intent
+
+    suspend fun mostUsedPackages(limit: Int): List<String> = emptyList()
 }

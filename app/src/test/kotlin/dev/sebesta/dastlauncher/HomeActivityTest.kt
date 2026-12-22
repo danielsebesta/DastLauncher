@@ -47,24 +47,41 @@ class HomeActivityTest {
     fun theHomeIntentOpensHomeWithoutTheWelcomeScreen() {
         Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
             composeRule.onNodeWithText(
-                context.getString(SettingsR.string.onboarding_welcome_tagline),
+                context.getString(SettingsR.string.wizard_welcome_title),
             ).assertDoesNotExist()
             assertNull(shadowOf(controller.get()).nextStartedActivity)
         }
     }
 
     @Test
-    fun becomingTheHomeAppBeforeOnboardingEndsShowsTheReadyScreenInSettings() {
+    fun becomingTheHomeAppBeforeTheWizardEndsOpensTheWizard() {
         holdTheHomeRole()
         Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
-            val started = shadowOf(controller.get()).nextStartedActivity
-
-            assertEquals(SettingsActivity::class.java.name, started.component?.className)
+            assertOpensTheWizardAndEnds(controller.get())
         }
     }
 
     @Test
-    fun aFinishedFirstRunShowsNoReadyScreen() {
+    fun pressingHomeBeforeTheWizardEndsBringsItBack() {
+        Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
+            holdTheHomeRole()
+
+            controller.newIntent(homeIntent)
+
+            assertOpensTheWizardAndEnds(controller.get())
+        }
+    }
+
+    private fun assertOpensTheWizardAndEnds(home: HomeActivity) {
+        composeRule.waitUntil(timeoutMillis = WIZARD_TIMEOUT_MILLIS) {
+            shadowOf(Looper.getMainLooper()).idle()
+            home.isFinishing
+        }
+        assertEquals(SettingsActivity::class.java.name, shadowOf(home).nextStartedActivity?.component?.className)
+    }
+
+    @Test
+    fun aFinishedFirstRunOpensNoWizard() {
         SharedPreferencesOnboardingPreferences(context).markFinished()
         holdTheHomeRole()
 
@@ -105,5 +122,9 @@ class HomeActivityTest {
 
     private fun holdTheHomeRole() {
         shadowOf(context.getSystemService(RoleManager::class.java)).addHeldRole(RoleManager.ROLE_HOME)
+    }
+
+    private companion object {
+        const val WIZARD_TIMEOUT_MILLIS = 5_000L
     }
 }

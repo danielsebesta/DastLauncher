@@ -27,6 +27,8 @@ sealed interface SettingsEvent {
 
     data object HighlightShown : SettingsEvent
 
+    data object GuideRequested : SettingsEvent
+
     data object PageClosed : SettingsEvent
 
     data object Resumed : SettingsEvent

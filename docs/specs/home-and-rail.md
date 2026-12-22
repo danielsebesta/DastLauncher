@@ -128,7 +128,7 @@ The owner of each setting's screen is the settings spec; the default here wins o
 
 | Setting | Where | Default |
 |---|---|---|
-| Thumb side: Left, Right | Settings > Home, and the welcome screen | Right |
+| Thumb side: Left, Right | Settings > Home | Right |
 | Touch strip width | Settings > Home | 48 dp (40–96 dp) |
 | Show only the current letter while scrubbing | Settings > Home | On |
 | Haptic tick per letter | Settings > Home | On |

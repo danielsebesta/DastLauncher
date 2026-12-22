@@ -65,11 +65,6 @@ internal object HomeTokens {
     val WaveGive = 24.dp
     val WaveTipRadius = 80.dp
 
-    val TeachHintRoom = 180.dp
-    val TeachHandPadRadius = 5.dp
-    val TeachFingerWidth = 10.dp
-    val TeachFingerLength = 30.dp
-
     val BubbleLetterGap = 11.dp
 
     val BubbleEdgePadding = 10.dp

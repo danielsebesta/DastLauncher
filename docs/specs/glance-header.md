@@ -68,7 +68,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
   `BLUETOOTH_CONNECT` on Android 12+ (below that the normal `BLUETOOTH` permission, capped at API 30,
   needs no prompt). No scanning, no location, no `INTERNET`: only already-connected devices are named.
   The same sheet opens from Settings > Home.
-- **Access.** Onboarding never asks. While the switch is on and access is missing, line 4 reads "Allow
+- **Access.** The setup guide asks once and turns the switch on when access is granted. Later, while the switch is on and access is missing, line 4 reads "Allow
   Bluetooth access" and a tap asks for it. After a denial that Android no longer asks about, the tap and
   the sheet's access row open the app info instead.
 - **Live state.** The sheet names the access (allowed, not allowed, blocked), whether Bluetooth is on,
@@ -106,7 +106,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 
 ### 2.7 Inline permission handling (not a top banner)
 
-23. **Fresh install:** Next event defaults to **Off** (this spec owns the default, overriding the draft table in `settings-backup-onboarding.md` §4 so a fresh install never shows a permission prompt on Home). Alarm and Battery default to **On** and need no runtime permission.
+23. **Fresh install:** Next event defaults to **Off** (this spec owns the default, overriding the draft table in `settings-backup-onboarding.md` §4 so a fresh install never shows a permission prompt on Home); allowing the calendar in the setup guide turns it on. Alarm and Battery default to **On** and need no runtime permission.
 24. **Missing calendar permission when Next event is On** (for example, after revoking `READ_CALENDAR` in system settings or importing a backup with Next event On):
     - Home never shows a full-width top banner above the clock.
     - Instead, Line 3 renders an **inline outlined card** (matching `PLAN.md` §4) reading `"Calendar access needed for next event"` with two text buttons: `"Allow"` (opens the explanation sheet -> system permission dialog, or App info if permanently denied) and `"Turn off"` (sets Next event intent to Off and collapses the card at once).

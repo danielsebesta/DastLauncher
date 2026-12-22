@@ -19,8 +19,6 @@ import dev.sebesta.dastlauncher.feature.home.data.FakeLaunchHistory
 import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
-import dev.sebesta.dastlauncher.feature.home.data.IdleRailTeachStore
-import dev.sebesta.dastlauncher.feature.home.data.RailTeachStore
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
@@ -39,7 +37,6 @@ internal fun testHomeViewModel(
     appIndex: FakeAppIndexRepository = FakeAppIndexRepository(),
     privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
     homePreferences: HomePreferences = HomePreferences(),
-    railTeachStore: RailTeachStore = IdleRailTeachStore,
     dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
     derivationDispatcher: CoroutineDispatcher = Dispatchers.Main,
     library: FakeHomeLibrarySource = FakeHomeLibrarySource(),
@@ -73,7 +70,6 @@ internal fun testHomeViewModel(
     suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
     settings = settings,
     privateSpaceActions = privateSpaceActions,
-    railTeachStore = railTeachStore,
     dastButtonDevice = dastButtonDevice,
     derivationDispatcher = derivationDispatcher,
     returnPolicy = returnPolicy,

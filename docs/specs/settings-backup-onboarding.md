@@ -4,42 +4,55 @@ Milestones M3 (onboarding, settings shell), M7 (settings search, lock-out detect
 
 ## 1. Purpose
 
-The user installs DastLauncher, makes it the home screen in one step, and is never asked for anything else until a feature needs it. Every option lives in one calm settings area that can be searched by any word the user is likely to type, takes effect at once, and can never be configured into a state that hides settings or search. The whole setup fits in one file the user owns, which restores on another phone without carrying device-specific IDs or anything from Private Space.
+The user installs DastLauncher and is led through one short guide: what the launcher can do, where they come from, making it the home screen, and a clear yes or no to each access it can use. After that nothing is asked until a feature needs it. Every option lives in one calm settings area that can be searched by any word the user is likely to type, takes effect at once, and can never be configured into a state that hides settings or search. The whole setup fits in one file the user owns, which restores on another phone without carrying device-specific IDs or anything from Private Space.
 
 ## 2. Behaviour
 
-### First run, before DastLauncher holds the home role
+### The setup guide
 
-1. DastLauncher declares a second entry point labelled "DastLauncher" that appears in other launchers' app lists. Opening it shows the welcome screen while onboarding is unfinished, and settings afterwards. Without it, a freshly installed home app has nothing to open.
-2. The welcome screen shows the name, one sentence on what the launcher does, one line saying it has no internet access and no account, a thumb-side choice (connected button group, Left hand / Right hand, Right selected), a filled button "Set as home screen" and a text button "Look around first".
-3. "Set as home screen" opens the system's home-role dialog. If the role is unavailable on the device, it opens the system's default-home-app screen instead.
-4. If the dialog returns without the role, the welcome screen stays and adds one line saying it can be done later from Settings > Home. After two declined requests in a row the button opens the system's default-home-app screen, because the system may stop showing the dialog.
-5. "Look around first" opens home (rule 69). Everything that works without the role works (rule 9). An inline outlined card near the favourites says DastLauncher is not the home screen yet, with "Set as home" and "Not now"; "Not now" hides it until the next start.
-6. Nothing else is asked on the welcome screen. No runtime permission or special access is requested during onboarding.
+The guide replaces the old Welcome, Ready and picker screens and the rule that onboarding never asks for access (maintainer decision, 2026-12-22). Its rules are numbered S1–S14.
 
-### First run, after the role is granted
+S1. DastLauncher declares a second entry point labelled "DastLauncher" that appears in other launchers' app lists. Opening it shows the guide while it is unfinished, and settings afterwards. Without it, a freshly installed home app has nothing to open.
+S2. The guide is one screen per step, with a segmented progress bar and Back at the top and one filled button at the bottom. The steps are, in order:
 
-7. One screen, "Ready", offers three choices: "Pick favourites" (multi-select app list, then home), "Restore from a backup file" (the import flow, rules 51–62) and "Start empty". Pressing Home on this screen counts as "Start empty". The favourites picker opens with the phone, messages, camera and browser apps ticked at the top. They are the ones the system itself uses for a call, a text message, a photo and a web link, read without any permission; where the system would ask which app to use, an app that came with the phone goes first. An app that serves two of them is listed once.
-8. If DastLauncher becomes the home app by any other path (system settings, a chooser), the "Ready" screen appears once on its first start as home. Onboarding is then marked finished and never shown again; resetting settings does not bring it back.
+| Step | What it does | Continue is enabled |
+|---|---|---|
+| Welcome | A live demo of home and the alphabet rail; says that there is no account, no ads and no internet access | Always |
+| Origin | "Start fresh", "From Niagara Launcher", "Restore a DastLauncher backup" | After a choice |
+| Gestures | A looped demo of tap, swipe, hold and reorder; each can be chosen | Always |
+| Look | The icon shape on the wallpaper's own colours; the choice is saved at once | Always |
+| Home app | Makes DastLauncher the home app | Only with the home role |
+| Access | Notifications, app usage, calendar, Bluetooth | After every one is settled |
+| Favourites | The app picker with suggestions | With at least one favourite |
 
-8a. **Moving between steps:** Welcome, Ready and the favourites picker slide a quarter of the width and fade, forwards towards the end edge and back the other way. With reduced motion they change at once.
-8b. **Tips on Home:** after onboarding, Home shows one tip card at a time above the favourites. Dismissing it or opening its settings brings the next one, so tips never push the favourites off the screen (maintainer decision, 2026-12-22).
+S3. **Demos are the real thing.** The home demo draws the real rail and bubble with the phone's own personal, visible apps, and answers to the user's finger; the look demo shows the real icons. Work, hidden and Private Space apps never appear. Each demo is one TalkBack stop with a sentence that says what it shows.
+S4. **Coming from Niagara.** Niagara encrypts its backup, so no other app can read it ([launcher-import.md](launcher-import.md) rule 11). The step says so and offers the quick way instead: the favourites step then lists the default apps, already ticked, and the most used apps first, and tells the user to tick what was on their Niagara home screen.
+S5. **Restoring a backup** uses the import flow (rules 51–62) without leaving the guide. The report is shown as in Settings. After it is closed the Look and Favourites steps are left out, because the backup decided them. A cancelled restore, or one that changed nothing, stays on the step.
+S6. **The home app step cannot be skipped.** The button opens the system's home-role dialog. If the role is unavailable, or was declined twice in a row, it opens the system's default-home-app screen, because the system may stop showing the dialog. After a decline a card explains what to choose and where. Losing the role before the guide ends brings the user back to this step.
+S7. **Access.** Each access has a card with what it is for and two answers, "Allow" and "Don't use now"; the answer can be changed until access is granted; a granted access is taken back in Android or in the settings of its feature. "Allow" opens the system dialog or page. An access is settled when it is granted or put off, never by itself, and the line above the button counts what is left. Putting the calendar or Bluetooth off turns its line in the header off, and granting it turns the line on. Notifications and app usage have no switch: what needs them stays hidden until access is granted. Access that Android already granted is shown as allowed.
+S8. The state is read again on every resume, so a card changes as soon as the user comes back from a system page. A runtime permission that Android no longer asks about sends "Try again" to App info.
+S9. On Android 13+ notification access, and on Android 15+ usage access, can be blocked for apps installed outside a store. When the install source says so, the notification card opens the guide of rules 21–23 after the first failed attempt, and the usage card says the same in one sentence with a link to App info; otherwise it offers "Is Android blocking it?".
+S10. **Favourites.** The phone, messages, camera and browser apps are ticked at the top. They are the ones the system itself uses for a call, a text message, a photo and a web link, read without any permission; where the system would ask which app to use, an app that came with the phone goes first. An app that serves two of them is listed once. With usage access, the most used apps of the last 28 days follow unticked, up to eight suggestions in all, other launchers left out. Search finds every other app.
+S11. The guide keeps its place and answers through a rotation, a restart and a trip to Settings; ticked favourites are kept until the guide is closed from Recents. Pressing Home before it ends opens it again, because home would be empty.
+S12. Finishing marks the guide as done, dismisses the setup tips and opens home, which appears finished and holds the chosen favourites. Android covers a starting home screen with a plain window and does not allow a transparent one, so on Android 12+ that window has a dark tone of the wallpaper instead of white. No further hint follows: the live demo replaces the rail hint that home used to show. The guide never comes back by itself; resetting settings does not bring it back.
+S13. Settings > Home > "Setup guide" opens it again as a tour. There it can be closed at any time, the home app step can be passed, and the favourites step appears only for "From Niagara Launcher".
+S14. **Moving between steps:** a step slides a quarter of the width and fades, forwards towards the end edge and back the other way. With reduced motion, or with the system's animations off, steps change at once and each demo is a still picture.
 
 ### Without the home role
 
 9. Without the role, these work: app list and rail, launching, favourites and folders, hiding and renaming, search (except app shortcuts), Previews and media controls, widgets, settings and backup.
 10. These need the role and show this instead: app shortcuts in the App sheet show one line saying they appear when DastLauncher is the home screen, with a "Set as home" text button; the shortcut search category is left out; pin requests never arrive; the work Profile shows its paused or running state but no pause control; Private Space is not shown, and on Android 15+ Settings > Profiles and privacy says why.
-11. The role is re-checked on every start and resume. Losing it moves the user into the states of rules 5 and 10 with no dialog.
+11. The role is re-checked on every start and resume. Losing it moves the user into the state of rule 10 with no dialog.
 
 ### Leaving DastLauncher and reaching settings
 
 12. Settings > Home starts with "Home screen app", which states whether DastLauncher holds the role and opens the system's default-home-app screen. This is how the user returns to the system launcher; uninstalling also does it.
-13. No setting can turn off these routes to settings: the settings row at the end of the App list; a "DastLauncher settings" search result, which matches even with the launcher-settings search source off; the DastLauncher entry in another launcher (rule 1); the DastLauncher entry in its own app list, which is never hidden, renamed or uninstalled from its sheet ([app-index-and-profiles.md](app-index-and-profiles.md) rule 62); and the app-preferences gear, where the system shows one. The home menu (long-press on empty space by default) adds a "Settings" item.
-14. Pressing Home while settings or onboarding is open returns to home. Settings and onboarding live in their own activity and task (rule 69), so they stay in Recents where they were left and reopen at the place they were left; leaving for a system screen (permission page, file picker) keeps the place the same way. Back from the root of settings returns to home.
+13. No setting can turn off these routes to settings: the settings row at the end of the App list; a "DastLauncher settings" search result, which matches even with the launcher-settings search source off; the DastLauncher entry in another launcher (rule S1); the DastLauncher entry in its own app list, which is never hidden, renamed or uninstalled from its sheet ([app-index-and-profiles.md](app-index-and-profiles.md) rule 62); and the app-preferences gear, where the system shows one. The home menu (long-press on empty space by default) adds a "Settings" item.
+14. Pressing Home while settings is open returns to home; before the guide has ended it returns to the guide (rule S11). Settings and the guide live in their own activity and task (rule 69), so they stay in Recents where they were left and reopen at the place they were left; leaving for a system screen (permission page, file picker) keeps the place the same way. Back from the root of settings returns to home.
 
 ### Permissions and special access
 
-15. Nothing is requested unless the user has just done something that needs it. Each request starts with an explanation sheet (modal bottom sheet: a title, why it is needed, what stays private, a filled "Continue" and a text "Not now"); "Continue" opens the system dialog or page.
+15. Outside the setup guide (rule S7) nothing is requested unless the user has just done something that needs it. Each such request starts with an explanation sheet (modal bottom sheet: a title, why it is needed, what stays private, a filled "Continue" and a text "Not now"); "Continue" opens the system dialog or page.
 16. On return from a system page DastLauncher re-reads the state and updates the row or card in place. It never re-prompts on its own.
 17. Every feature switch backed by a permission stores the user's intent separately from the grant. With the intent on and the grant missing, the row reads "Needs access" with a "Grant" button and the feature shows its missing state; granting later restores it without reconfiguring.
 18. A runtime permission that the system will no longer show a dialog for routes "Continue" to DastLauncher's App info page with one line saying which switch to turn on.
@@ -47,17 +60,19 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 | Access | Kind | Asked when | Explanation intent | Denied or later revoked |
 |---|---|---|---|---|
-| Home role | Role | Welcome screen; "not home" card; Settings > Home | Become the screen Home opens; unlocks shortcuts, pin requests, profile controls | Rules 5, 10, 11 |
-| Notification access | Special access, restricted | Turning on Previews or media controls; the card in the Row popup's notification area | Show each app's newest notification and control playing media; content stays in memory, is never saved, and cannot leave the phone | Previews, Row popup notifications and media controls hide; row shows "Needs access"; a listener that is granted but disconnected appears under "Needs attention" (notifications spec) |
+| Home role | Role | Setup guide; "not home" card; Settings > Home | Become the screen Home opens; unlocks shortcuts, pin requests, profile controls | Rules S6, 10, 11 |
+| Notification access | Special access, restricted | Setup guide; turning on Previews or media controls; the card in the Row popup's notification area | Show each app's newest notification and control playing media; content stays in memory, is never saved, and cannot leave the phone | Previews, Row popup notifications and media controls hide; row shows "Needs access"; a listener that is granted but disconnected appears under "Needs attention" (notifications spec) |
 | Contacts | Runtime | First query while contact search is on (inline card in the category) | Find people by name or number as you type | Card offers "Grant" or "Turn off contact search" (search spec) |
-| Calendar | Runtime | First query while calendar search is on; turning on the next event in the glance header | Find events and show the next one | Category card; glance slot skips events (glance spec) |
+| Usage access | Special access, restricted since Android 15 | Setup guide; Settings > Search and Home, where a feature uses it | Suggest the most used apps and count screen time; read on the phone, never sent | Suggestions fall back to what was opened from DastLauncher; row shows "Needs access" |
+| Bluetooth | Runtime since Android 12 | Setup guide; turning on the Bluetooth line | Show the battery of connected headphones or a watch | The line asks for access or stays off (glance spec) |
+| Calendar | Runtime | Setup guide; first query while calendar search is on; turning on the next event in the glance header | Find events and show the next one | Category card; glance slot skips events (glance spec) |
 | Photos, videos, audio | Runtime; one read permission below Android 13 | First query while file search is on | Find your photos, videos and music by name | Category card; partial access on Android 14+ shows "Limited to selected items" with "Allow all" |
 | Accessibility service | Special access, restricted | Choosing "Lock screen" for a gesture; "Turn on" in the gesture failure sheet | Used only to lock the screen; reads nothing on screen. Shown as the prominent disclosure before the system page | Gesture stays bound; using it opens the failure sheet (gestures spec) |
 | Widget binding | System consent per provider | Adding a widget; setting up an imported widget | System dialog only, with its "always allow" option | Widget is not added; snackbar says so (widgets spec) |
 | Uninstall | Install-time | Never; the system confirms each uninstall | None | Not applicable |
 | Hidden profiles | Install-time | Never | None | Private Space handling (profiles spec) |
 
-20. DastLauncher declares no internet, all-files, all-packages, usage-access or post-notifications permission.
+20. DastLauncher declares no internet, all-files or all-packages permission.
 
 ### Restricted settings on Android 13+
 
@@ -91,7 +106,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ### Thumb side, language, reset
 
-39. Thumb side is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors the rail and what hangs on it (the favourites and the list stay left-aligned, after the strip): rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live and is also offered on the welcome screen.
+39. Thumb side is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors the rail and what hangs on it (the favourites and the list stay left-aligned, after the strip): rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live.
 40. Appearance > Language opens the system's per-app language page on Android 13+, offering the languages DastLauncher is translated into. On Android 10–12 the row is disabled and says DastLauncher follows the system language.
 41. Backup and reset > "Reset all settings" restores every default in section 4. Favourites, folders, renames, hidden apps, icon choices, widgets and usage history stay; the confirmation dialog says so. A snackbar offers Undo for the rest of the session.
 42. Each section's overflow menu offers "Reset this section", with the same Undo.
@@ -112,7 +127,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ### Import
 
-51. Entry points: Backup and reset > "Import from a file", and "Restore from a backup file" on the "Ready" screen. The system open-document picker is used.
+51. Entry points: Backup and reset > "Import from a file", and "Restore a DastLauncher backup" in the setup guide. The system open-document picker is used.
 52. An unreadable file, a file of another format, or an oversized one is refused with a reason before anything changes. A file whose header marks it encrypted (rule 47) asks for its password before anything is parsed: a wrong password keeps the dialog with an error and changes nothing, and an encryption version this build cannot open is refused like any other unreadable file.
 53. If the app index is empty or not yet loaded, import is refused with "Your app list hasn't loaded yet" and Retry. A transient empty list would otherwise wipe the layout.
 54. Otherwise an import summary lists, per section, what will change: settings values changed, favourites and folders, renames, hidden apps, icon choices, widgets, usage history, listed shortcuts. It also counts references to apps not installed, icon packs not installed, work-Profile items with no work Profile on this phone and listed shortcuts their app no longer offers. A file without a listed-shortcuts section leaves the listed shortcuts on this phone unchanged and does not warn as a missing section; an unreadable listed-shortcuts section is skipped and named, and also leaves them unchanged. A file from a newer version adds "Some settings from a newer version will be skipped".
@@ -128,18 +143,18 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 ### Android backup and device transfer
 
 63. Android cloud backup and device-to-device transfer are both off: backup is disallowed and the data-extraction rules exclude everything from both. Reason: restored data would carry widget and Profile IDs from another device, would land before apps are reinstalled (the empty-list case of rule 53), and would send launcher data to a cloud account the plan rules out. The export file is the one supported path.
-64. Some manufacturers cannot disable device transfer. DastLauncher keeps an install ID (rules 66–68): stored data whose install ID does not match the one the platform keeps out of backups is treated as transferred, discarded, and the "Ready" screen offers "Restore from a backup file".
+64. Some manufacturers cannot disable device transfer. DastLauncher keeps an install ID (rules 66–68): stored data whose install ID does not match the one the platform keeps out of backups is treated as transferred, discarded, and the setup guide offers "Restore a DastLauncher backup".
 65. Private Space is safe either way: DastLauncher stores nothing about it (rule 45), so no backup channel can carry it.
 
 ### Install ID and discarding transferred data
 
 66. **The ID.** On the first start after install, before any database or settings file is opened, DastLauncher creates a random 128-bit ID (a random UUID from a cryptographically secure source) and writes it twice: to one small file in the app's no-backup directory, and as a value in the settings store. The no-backup copy is the reference, because the platform excludes that directory from automatic backup; the settings copy travels with the rest of the data, because it is stored with it.
 67. **The check.** On every process start, before any other storage is opened, the two IDs are compared. Both missing is a fresh install: create them. Both present and equal is normal. The no-backup ID missing while data exists, or the two IDs present and different, means the data came from somewhere else. The settings ID missing while the no-backup ID is present means only the settings file was lost: it follows the "Settings partly unreadable" state and nothing else is discarded.
-68. **The discard.** Transferred data is deleted before any store is opened (the graph is built first and opens none), by resetting every store registered with the install-reset registry: the database, the settings store, picked icon images and every other file DastLauncher wrote to its data directory. Then a new install ID is created (rule 66) and the "Transferred data found" state shows the "Ready" screen. Nothing is merged and nothing is kept "just in case", because the stored widget and Profile IDs belong to another device. The check reads two small files and takes no network, permission or user action.
+68. **The discard.** Transferred data is deleted before any store is opened (the graph is built first and opens none), by resetting every store registered with the install-reset registry: the database, the settings store, picked icon images and every other file DastLauncher wrote to its data directory. Then a new install ID is created (rule 66) and the "Transferred data found" state shows the setup guide. Nothing is merged and nothing is kept "just in case", because the stored widget and Profile IDs belong to another device. The check reads two small files and takes no network, permission or user action.
 
 ### Entry points and activities
 
-69. Home and settings are two activities. The home activity is started only by the system's home intent and by DastLauncher itself when "Look around first" or an "Open home" button asks for it; it carries no launcher category. The settings activity carries onboarding and settings, has its own task, shows in Recents like any app, uses an opaque theme (not the wallpaper window), and is the target of the "DastLauncher" entry other launchers show (rule 1). System pages for permissions, restricted settings and pickers are opened from the settings activity only.
+69. Home and settings are two activities. The home activity is started only by the system's home intent and by DastLauncher itself when the setup guide ends; it carries no launcher category. The settings activity carries onboarding and settings, has its own task, shows in Recents like any app, uses an opaque theme (not the wallpaper window), and is the target of the "DastLauncher" entry other launchers show (rule S1). System pages for permissions, restricted settings and pickers are opened from the settings activity only.
 70. The settings activity saves what the user has typed or chosen before it can be stopped (rule 26), because the system may end it while the user is in a system page; it never asks the system to skip saving its state.
 71. DastLauncher's own entry stays in the A–Z list as an ordinary app, labelled "DastLauncher", and opens the settings activity. Its app sheet offers no "Hide", no custom label and no "Uninstall", so one of the routes in rule 13 can never be removed by accident; "App info" stays.
 
@@ -147,7 +162,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 | State | What shows | Way out |
 |---|---|---|
-| Not home | Welcome screen (first run), card on home, "Needs attention" entry | "Set as home" |
+| Not home | Setup guide (first run), card on home, "Needs attention" entry | "Set as home" |
 | Role dialog unavailable | System default-home-app screen opens instead | Pick DastLauncher there |
 | Settings loading | Rows visible but disabled, no values, until the first read | Loads; read failure goes to the next state |
 | Settings partly unreadable | Readable values kept, the rest reset to defaults, "Needs attention" lists them | Dismiss |
@@ -162,7 +177,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 | Import summary | Rules 54–56 | Replace or Cancel |
 | Import done | Report with counts, skipped items and Undo | Close or Undo |
 | Import failed while writing | "Nothing was changed" | Close |
-| Transferred data found | "Ready" screen | Restore from file or start |
+| Transferred data found | Setup guide | Restore from file or start |
 
 ## 4. Settings
 
@@ -214,8 +229,8 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 - **TalkBack:** each row is one focus stop reading title, value and state; switches, sliders (value and unit), connected button groups (as a radio group) and list pickers use their standard roles. Colour swatches have names. Reordering has "Move up" and "Move down" actions. The search result count, refusals (rules 36–37) and import completion are announced politely. The import summary uses headings per section.
 - **Switch Access:** every action is reachable without dragging; reordering uses the move actions.
-- **Large text:** at 200 % rows wrap instead of truncating; a connected button group whose labels do not fit becomes a list picker; the sample pane collapses into a "Show sample" button that opens it full screen; the welcome screen scrolls as one column when its actions fill more than half of the window, with the actions at the end, so the primary button is reachable by scrolling but not always on screen.
-- **Reduced motion:** the search-result highlight is a static tint; onboarding has no animation; sample panes update without transitions.
+- **Large text:** at 200 % rows wrap instead of truncating; a connected button group whose labels do not fit becomes a list picker; the sample pane collapses into a "Show sample" button that opens it full screen; a step of the setup guide scrolls above its button, which stays on screen, and its demo keeps its height so the text below it stays readable.
+- **Reduced motion:** the search-result highlight is a static tint; the setup guide has no animation; sample panes update without transitions.
 - **RTL:** settings and onboarding follow the layout direction; thumb side stays physical (rule 39).
 - **Keyboard:** focus order is search bar, "Needs attention", sections; Enter activates; Escape clears search, then goes back. In list-detail, arrow keys move between panes.
 
@@ -233,7 +248,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 - **Files:** the create-document and open-document pickers need no permission.
 - **Backup:** `allowBackup="false"` plus `dataExtractionRules` (API 31+) excluding everything from cloud backup and device transfer. The Android 12 behaviour changes and the `<application>` reference confirm that some manufacturers do not let apps disable device transfer, hence rule 64. `Context.getNoBackupFilesDir()` is documented as excluded from "automatic backup to remote storage"; the reference does not promise that a manufacturer's phone-to-phone tool leaves it out. Rules 66–68 therefore catch a restore that skips the directory, which is what the platform's own transfer does, and cannot catch a tool that copies the whole data directory including it. That residue is harmless by design: stale widget IDs are recovered by the widgets spec (rules 24–25) and nothing private is stored (rule 65). Confirmed from the reference; the residue is untried on a device.
 - **Activities and tasks:** `android:excludeFromRecents` is documented as applying to the task of which the activity is the root, so any activity that shares the home task is also kept out of Recents; `android:stateNotNeeded` tells the system the activity may be restarted without its state, which settings must not claim; `android:taskAffinity` decides which task a new-task launch lands in. Confirmed in the `<activity>` reference. The claim that these flags break the restricted-settings round trip is not in any documentation read; the documented problem is Recents (platform review, point 1).
-- **Not confirmed in official documentation:** whether the system stops showing the home-role dialog after repeated declines (rule 4 assumes it may); whether "Allow restricted settings" appears only after a blocked attempt, as third-party reports say (rule 22 orders the steps so it works either way); whether installs through the F-Droid client count as app-store installs (the CDD implies yes); where Settings shows the app-preferences gear; whether the home role allows binding widgets silently; any Android 17 change to restricted settings beyond the CDD text.
+- **Not confirmed in official documentation:** whether the system stops showing the home-role dialog after repeated declines (rule S6 assumes it may); whether "Allow restricted settings" appears only after a blocked attempt, as third-party reports say (rule 22 orders the steps so it works either way); whether installs through the F-Droid client count as app-store installs (the CDD implies yes); where Settings shows the app-preferences gear; whether the home role allows binding widgets silently; any Android 17 change to restricted settings beyond the CDD text.
 
 ## 7. Data
 
@@ -245,11 +260,11 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ## 8. Acceptance criteria
 
-1. A fresh install shows a "DastLauncher" entry in the system launcher; opening it shows the welcome screen.
-2. On the reference emulator, "Set as home screen" shows the system role dialog; accepting leads to "Ready", and pressing Home then shows DastLauncher.
+1. A fresh install shows a "DastLauncher" entry in the system launcher; opening it shows the setup guide.
+2. On the reference emulator, "Set as home screen" shows the system role dialog; accepting lets the guide continue, and declining explains what to do.
 3. Declining twice makes the button open the system default-home-app screen.
-4. "Look around first" shows home with the "not home" card; the app list, launching and search work; the App sheet's shortcut area shows the home-role line.
-5. A scripted first run through "Start empty" triggers no permission dialog or special-access page.
+4. When DastLauncher loses the home role after the guide, home shows the "not home" card; the app list, launching and search work; the App sheet's shortcut area shows the home-role line.
+5. The guide cannot end while it is not the home app or while an access has no answer; every "Don't use now" and every grant enables Continue without a restart.
 6. Settings > Home > "Home screen app" opens the system default-home-app screen; choosing another launcher there makes Home open it.
 7. Each route in rule 13 opens settings, including with every gesture set to nothing and every optional switch off.
 8. Turning on Previews without notification access opens the explanation sheet, then the listener page for DastLauncher; after granting, Previews appear without further steps.
@@ -270,7 +285,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 23. With the app index empty, import is refused and storage is unchanged.
 24. Importing a file that names five apps that are not installed reports them as skipped; installing one and importing again adds it.
 25. A write failure injected during import leaves storage byte-identical to before; "Undo last import" after a successful import restores the previous state.
-26. A transfer of the app's data from a device without the install ID in its no-backup directory (simulated by copying the data directory except that file) leads to the "Ready" screen with no imported state, a new install ID and no database or settings file from the old data.
+26. A transfer of the app's data from a device without the install ID in its no-backup directory (simulated by copying the data directory except that file) leads to the setup guide with no imported state, a new install ID and no database or settings file from the old data.
 27. Backup and device-transfer rules exclude every domain, checked by a manifest and resources test.
 28. Install ID (rules 66–68), unit tests with a fake file system: both missing creates both; both equal changes nothing; no-backup ID missing with data present discards; the two IDs different discards; settings ID missing alone discards nothing and reports the settings state; a discard leaves no file of the old data and the next start is "both equal".
 29. Manifest test: the home activity has the home category and no launcher category; the settings activity has the launcher alias, its own task affinity, no `excludeFromRecents` and no `stateNotNeeded`.
@@ -278,7 +293,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ## 9. Out of scope
 
-Scheduled or automatic exports, merging imports, importing other launchers' backups, an in-app language picker on Android 10–12, settings deep links, a guided gesture tutorial, multiple home layouts, sharing theme files, downloadable theme or font catalogues, and anything else that needs a network (the app declares no `INTERNET` permission). Password-protected export is in scope (rules 47 and 52); what stays out is anything beyond the optional per-file password.
+Scheduled or automatic exports, merging imports, an in-app language picker on Android 10–12, settings deep links, multiple home layouts, sharing theme files, downloadable theme or font catalogues, and anything else that needs a network (the app declares no `INTERNET` permission). Password-protected export is in scope (rules 47 and 52); what stays out is anything beyond the optional per-file password.
 
 ## 10. Open questions
 

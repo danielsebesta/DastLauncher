@@ -20,6 +20,7 @@ fun SettingsRoute(
     onOpenAppInfo: () -> Unit,
     onOpenLink: (SettingsLink) -> Unit,
     onOpenAccessibilitySettings: () -> Unit,
+    onOpenGuide: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
     glanceViewModel: GlanceViewModel = hiltViewModel(),
@@ -36,6 +37,7 @@ fun SettingsRoute(
     val currentOnOpenAppInfo by rememberUpdatedState(onOpenAppInfo)
     val currentOnOpenLink by rememberUpdatedState(onOpenLink)
     val currentOnOpenAccessibilitySettings by rememberUpdatedState(onOpenAccessibilitySettings)
+    val currentOnOpenGuide by rememberUpdatedState(onOpenGuide)
     SettingsScreen(
         state = uiState,
         onEvent = { event ->
@@ -43,6 +45,8 @@ fun SettingsRoute(
                 SettingsEvent.OpenHomeSettingsRequested -> currentOnOpenHomeSettings()
 
                 SettingsEvent.OpenAppInfoRequested -> currentOnOpenAppInfo()
+
+                SettingsEvent.GuideRequested -> currentOnOpenGuide()
 
                 is SettingsEvent.OpenLinkRequested -> currentOnOpenLink(event.link)
 

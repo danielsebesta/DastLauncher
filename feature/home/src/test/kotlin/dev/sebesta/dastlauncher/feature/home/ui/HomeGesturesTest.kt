@@ -467,25 +467,6 @@ class HomeGesturesTest {
         assertTrue(column.listOpen)
     }
 
-    @Test
-    fun aRailTouchEndsTheTeachShowingAndStillScrubs() {
-        gestures.railTeachActive = true
-
-        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f))
-
-        assertEquals(listOf<HomeEvent>(HomeEvent.RailTeachDismissed), events)
-        assertTrue(column.listOpen)
-    }
-
-    @Test
-    fun aRailTouchReportsNothingWhileTheTeachHintIsAway() {
-        gestures.railTeachActive = false
-
-        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f))
-
-        assertTrue(events.isEmpty())
-    }
-
     private val maps = PreviewData.entry("Maps", "M")
 
     private fun commitRowSwipe(towardThumb: Boolean) {

@@ -92,7 +92,6 @@
   <string name="home_dast_chooser_more">Mais opções em Configurações</string>
   <string name="home_suggestion_dismiss">Dispensar sugestão</string>
   <string name="home_suggestions_heading">Apps sugeridos</string>
-  <string name="home_rail_teach_hint">Deslize pela borda para ir a uma letra</string>
   <string name="home_edit_favourites_done">Concluir</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d item</item>

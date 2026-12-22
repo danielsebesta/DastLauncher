@@ -95,7 +95,6 @@
   <string name="home_dast_chooser_more">More in Settings</string>
   <string name="home_suggestion_dismiss">Dismiss suggestion</string>
   <string name="home_suggestions_heading">Suggested apps</string>
-  <string name="home_rail_teach_hint">Slide along the edge to jump to a letter</string>
   <string name="home_edit_favourites_done">Done</string>
   <string name="home_shortcut_state" tools:ignore="MissingTranslation">Shortcut</string>
   <string name="home_shortcut_work_state" tools:ignore="MissingTranslation">Work, shortcut</string>

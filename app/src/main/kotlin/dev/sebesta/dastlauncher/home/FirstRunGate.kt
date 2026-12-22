@@ -9,12 +9,8 @@ internal class FirstRunGate @Inject constructor(
     private val homeRole: HomeRoleRepository,
     private val preferences: OnboardingPreferences,
 ) {
-    suspend fun readyIsPending(): Boolean {
+    suspend fun setupIsPending(): Boolean {
         homeRole.refresh()
         return homeRole.isHomeApp.first() && !preferences.isFinished.first()
-    }
-
-    suspend fun homePressed() {
-        if (readyIsPending()) preferences.markFinished()
     }
 }

@@ -9,7 +9,7 @@ import org.junit.Test
 class FavouriteSuggestionsTest {
     @Test
     fun suggestsTheEssentialsThePhoneHasInAFixedOrder() {
-        val suggested = FavouriteSuggestions.of(
+        val suggested = FavouriteSuggestions.essentials(
             listOf(
                 entry("com.android.chrome", "Browser"),
                 entry("com.google.android.apps.messaging", "Messages"),
@@ -26,14 +26,14 @@ class FavouriteSuggestionsTest {
 
     @Test
     fun suggestsNothingThePhoneDoesNotHave() {
-        val suggested = FavouriteSuggestions.of(listOf(entry("com.example.maps", "Maps")))
+        val suggested = FavouriteSuggestions.essentials(listOf(entry("com.example.maps", "Maps")))
 
         assertEquals(emptyList<AppEntryId>(), suggested)
     }
 
     @Test
     fun suggestsAtMostFour() {
-        val suggested = FavouriteSuggestions.of(
+        val suggested = FavouriteSuggestions.essentials(
             listOf(
                 entry("com.android.dialer", "Phone"),
                 entry("com.android.mms", "Messages"),
@@ -49,7 +49,7 @@ class FavouriteSuggestionsTest {
 
     @Test
     fun theSystemDefaultWinsOverAWellKnownFallback() {
-        val suggested = FavouriteSuggestions.of(
+        val suggested = FavouriteSuggestions.essentials(
             entries = listOf(
                 entry("com.android.dialer", "Phone"),
                 entry("org.example.caller", "Caller"),
@@ -62,7 +62,7 @@ class FavouriteSuggestionsTest {
 
     @Test
     fun aMissingSystemDefaultFallsBackToTheWellKnownPackages() {
-        val suggested = FavouriteSuggestions.of(
+        val suggested = FavouriteSuggestions.essentials(
             entries = listOf(entry("com.android.dialer", "Phone")),
             defaults = listOf(listOf(DefaultApp("org.example.absent"))),
         )
@@ -75,12 +75,12 @@ class FavouriteSuggestionsTest {
         val personal = entry("com.android.dialer", "Phone", serial = 0, kind = ProfileKind.Personal)
         val work = entry("com.android.dialer", "Phone", serial = 10, kind = ProfileKind.Work)
 
-        assertEquals(listOf(personal.id), FavouriteSuggestions.of(listOf(work, personal)))
+        assertEquals(listOf(personal.id), FavouriteSuggestions.essentials(listOf(work, personal)))
     }
 
     @Test
     fun theActivityThatAnswersPicksTheIconOfAnAppWithSeveral() {
-        val suggested = FavouriteSuggestions.of(
+        val suggested = FavouriteSuggestions.essentials(
             entries = listOf(entry("com.android.contacts", "Contacts"), entry("com.android.contacts", "Dialler")),
             defaults = listOf(listOf(DefaultApp("com.android.contacts", "Dialler"))),
         )
@@ -92,14 +92,14 @@ class FavouriteSuggestionsTest {
     fun anAppThatIsTheDefaultForTwoThingsIsSuggestedOnce() {
         val both = listOf(DefaultApp("org.example.talk"))
 
-        val suggested = FavouriteSuggestions.of(listOf(entry("org.example.talk", "Talk")), listOf(both, both))
+        val suggested = FavouriteSuggestions.essentials(listOf(entry("org.example.talk", "Talk")), listOf(both, both))
 
         assertEquals(listOf("org.example.talk"), suggested.map { it.packageName })
     }
 
     @Test
     fun anAppWithAnIconForEachOfTwoThingsIsSuggestedOnce() {
-        val suggested = FavouriteSuggestions.of(
+        val suggested = FavouriteSuggestions.essentials(
             entries = listOf(entry("org.example.talk", "Calls"), entry("org.example.talk", "Texts")),
             defaults = listOf(
                 listOf(DefaultApp("org.example.talk", "Calls")),
@@ -112,7 +112,7 @@ class FavouriteSuggestionsTest {
 
     @Test
     fun aChooserInPlaceOfADefaultGivesWayToTheNextHandler() {
-        val suggested = FavouriteSuggestions.of(
+        val suggested = FavouriteSuggestions.essentials(
             entries = listOf(entry("org.example.lens", "Lens")),
             defaults = listOf(emptyList(), emptyList(), listOf(DefaultApp("android"), DefaultApp("org.example.lens"))),
         )

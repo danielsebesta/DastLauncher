@@ -1,196 +1,155 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
-import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
-import kotlinx.coroutines.flow.filterNot
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessDecision
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessKind
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardEvent
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardOrigin
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardProgress
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardState
+import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardStep
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class OnboardingViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = false)
-    private val preferences = FakeOnboardingPreferences()
-
-    private fun viewModel() = OnboardingViewModel(homeRole, preferences)
+    private val access = FakeLauncherAccess()
+    private val progress = FakeWizardProgressStore()
 
     @Test
-    fun aFreshInstallStartsOnTheWelcomeScreen() = runTest {
-        viewModel().loadedUiState().test {
-            assertEquals(OnboardingUiState.Welcome(), awaitItem())
-        }
+    fun aFreshInstallStartsWithTheWelcome() = runTest {
+        assertEquals(WizardStep.Welcome, viewModel().wizard().step)
     }
 
     @Test
-    fun grantingTheRoleLeadsToReadyAndTheScreenIsThenDone() = runTest {
+    fun aFinishedInstallShowsSettings() = runTest {
+        assertEquals(OnboardingUiState.Settings, viewModel(FakeOnboardingPreferences(finished = true)).uiState.value)
+    }
+
+    @Test
+    fun theWizardGoesOnWhereItWasLeft() = runTest {
+        progress.saved = WizardProgress(
+            step = WizardStep.Access,
+            origin = WizardOrigin.Niagara,
+            decisions = mapOf(AccessKind.Calendar to AccessDecision.NotNow),
+        )
+
+        val state = viewModel(home = FakeHomeRoleRepository(isHomeAppOnDevice = true)).wizard()
+
+        assertEquals(WizardStep.Access, state.step)
+        assertEquals(WizardOrigin.Niagara, state.origin)
+        assertTrue(state.access.first { it.kind == AccessKind.Calendar }.settled)
+    }
+
+    @Test
+    fun becomingHomeInTheSystemUnlocksTheStepOnReturn() = runTest {
+        progress.saved = WizardProgress(WizardStep.HomeApp, WizardOrigin.Fresh)
+        val home = FakeHomeRoleRepository(isHomeAppOnDevice = false)
+        val viewModel = viewModel(home = home)
+        assertFalse(viewModel.wizard().canContinue)
+
+        home.isHomeAppOnDevice = true
+        viewModel.refresh()
+        advanceUntilIdle()
+
+        assertTrue(viewModel.wizard().canContinue)
+    }
+
+    @Test
+    fun aRefusedRoleIsCounted() = runTest {
+        progress.saved = WizardProgress(WizardStep.HomeApp, WizardOrigin.Fresh)
         val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Welcome(), awaitItem())
 
-            homeRole.isHomeAppOnDevice = true
-            viewModel.onEvent(OnboardingEvent.HomeRoleRequestAnswered)
-            assertEquals(OnboardingUiState.Ready, awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.ReadyPassed)
-            assertEquals(OnboardingUiState.Settings, awaitItem())
+        repeat(2) {
+            viewModel.homeRequestAnswered()
+            advanceUntilIdle()
         }
+
+        assertTrue(viewModel.wizard().opensHomeSettings)
     }
 
     @Test
-    fun declinedOnceTheWelcomeScreenSaysItCanBeDoneLater() = runTest {
+    fun anAccessGrantedInSettingsShowsAtOnceAndTurnsItsFeatureOn() = runTest {
         val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Welcome(), awaitItem())
+        viewModel.onEvent(WizardEvent.AccessWanted(AccessKind.Calendar))
 
-            viewModel.onEvent(OnboardingEvent.HomeRoleRequestAnswered)
+        access.held = setOf(AccessKind.Calendar, AccessKind.Notifications)
+        viewModel.refresh()
+        advanceUntilIdle()
 
-            assertEquals(OnboardingUiState.Welcome(roleWasDeclined = true), awaitItem())
-        }
+        assertTrue(viewModel.wizard().access.first { it.kind == AccessKind.Calendar }.granted)
+        assertEquals(listOf(AccessKind.Calendar to true), access.switched)
     }
 
     @Test
-    fun declinedTwiceTheButtonLeadsToTheSystemHomeAppScreen() = runTest {
+    fun puttingAnAccessOffTurnsItsFeatureOff() = runTest {
         val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Welcome(), awaitItem())
 
-            viewModel.onEvent(OnboardingEvent.HomeRoleRequestAnswered)
-            awaitItem()
-            viewModel.onEvent(OnboardingEvent.HomeRoleRequestAnswered)
+        viewModel.onEvent(WizardEvent.AccessPutOff(AccessKind.Bluetooth))
+        advanceUntilIdle()
 
-            assertEquals(
-                OnboardingUiState.Welcome(roleWasDeclined = true, opensHomeSettings = true),
-                awaitItem(),
-            )
-        }
+        assertEquals(listOf(AccessKind.Bluetooth to false), access.switched)
     }
 
     @Test
-    fun losingTheRoleOnResumeLeadsToHomeNotBackToWelcome() = runTest {
-        homeRole.isHomeAppOnDevice = true
-        homeRole.refresh()
-        val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Ready, awaitItem())
+    fun finishingEndsTheFirstRunWithoutShowingSettingsAndLeavesNoTips() = runTest {
+        val preferences = FakeOnboardingPreferences()
+        val viewModel = viewModel(preferences)
 
-            homeRole.isHomeAppOnDevice = false
-            viewModel.refreshHomeRole()
+        viewModel.finish()
+        advanceUntilIdle()
 
-            assertEquals(OnboardingUiState.Settings, awaitItem())
-        }
-    }
-
-    @Test
-    fun grantingTheRoleInSystemSettingsShowsReadyOnce() = runTest {
-        val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Welcome(), awaitItem())
-
-            homeRole.isHomeAppOnDevice = true
-            viewModel.refreshHomeRole()
-            assertEquals(OnboardingUiState.Ready, awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.ReadyPassed)
-            assertEquals(OnboardingUiState.Settings, awaitItem())
-
-            viewModel.refreshHomeRole()
-            expectNoEvents()
-        }
-    }
-
-    @Test
-    fun aFinishedFirstRunGoesStraightToSettingsWithoutTheRole() = runTest {
-        val finished = OnboardingViewModel(homeRole, FakeOnboardingPreferences(finished = true))
-
-        finished.loadedUiState().test {
-            assertEquals(OnboardingUiState.Settings, awaitItem())
-        }
-    }
-
-    @Test
-    fun onlyTheReadyScreenFinishesOnboarding() = runTest {
-        val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Welcome(), awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.ReadyPassed)
-
-            assertFalse(preferences.isFinishedNow)
-        }
-    }
-
-    @Test
-    fun pickFavouritesOpensThePickerAndBackReturnsToReady() = runTest {
-        homeRole.isHomeAppOnDevice = true
-        homeRole.refresh()
-        val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Ready, awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.PickFavouritesRequested)
-            assertEquals(OnboardingUiState.Picker, awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.PickerDismissed)
-            assertEquals(OnboardingUiState.Ready, awaitItem())
-        }
-        assertFalse(preferences.isFinishedNow)
-    }
-
-    @Test
-    fun doneInThePickerFinishesTheFirstRun() = runTest {
-        homeRole.isHomeAppOnDevice = true
-        homeRole.refresh()
-        val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Ready, awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.PickFavouritesRequested)
-            assertEquals(OnboardingUiState.Picker, awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.ReadyPassed)
-            assertEquals(OnboardingUiState.Settings, awaitItem())
-        }
         assertTrue(preferences.isFinishedNow)
+        assertEquals(SetupCard.entries.toSet(), preferences.dismissedSetupCards.first())
+        assertTrue(viewModel.uiState.value is OnboardingUiState.Wizard)
+        assertEquals(WizardProgress(), progress.saved)
     }
 
     @Test
-    fun aWrittenRestoreEndsTheFirstRunFromTheWelcomeScreen() = runTest {
-        val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Welcome(), awaitItem())
+    fun twoDeclinesStillLeadToTheSettingsAfterARestart() = runTest {
+        progress.saved = WizardProgress(WizardStep.HomeApp, WizardOrigin.Fresh, homeDeclines = 2)
 
-            viewModel.onEvent(OnboardingEvent.RestoreRequested)
-            assertEquals(OnboardingUiState.Welcome(restoring = true), awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.RestoreFinished)
-            assertEquals(OnboardingUiState.Settings, awaitItem())
-        }
-        assertTrue(preferences.isFinishedNow)
+        assertTrue(viewModel().wizard().opensHomeSettings)
     }
 
     @Test
-    fun aStoppedRestoreLeavesTheWelcomeScreenWithItsLine() = runTest {
-        val viewModel = viewModel()
-        viewModel.loadedUiState().test {
-            assertEquals(OnboardingUiState.Welcome(), awaitItem())
+    fun theGuideCanBeOpenedAgainAndClosed() = runTest {
+        val viewModel = viewModel(FakeOnboardingPreferences(finished = true))
 
-            viewModel.onEvent(OnboardingEvent.RestoreRequested)
-            awaitItem()
-            viewModel.onEvent(OnboardingEvent.RestoreStopped)
+        viewModel.revisit()
+        advanceUntilIdle()
+        assertTrue(viewModel.wizard().revisit)
+        assertEquals(WizardStep.Welcome, viewModel.wizard().step)
 
-            assertEquals(OnboardingUiState.Welcome(restoreStopped = true), awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.RestoreRequested)
-            assertEquals(OnboardingUiState.Welcome(restoring = true), awaitItem())
-        }
-        assertFalse(preferences.isFinishedNow)
+        viewModel.onEvent(WizardEvent.OriginChosen(WizardOrigin.Niagara))
+        viewModel.finish()
+        advanceUntilIdle()
+        assertEquals(OnboardingUiState.Settings, viewModel.uiState.value)
+        assertNull("a revisit is not saved", progress.saved.origin)
     }
 
-    private fun OnboardingViewModel.loadedUiState() =
-        uiState.filterNot { it == OnboardingUiState.Loading }
+    private fun OnboardingViewModel.wizard(): WizardState = (uiState.value as OnboardingUiState.Wizard).state
+
+    private fun TestScope.viewModel(
+        preferences: OnboardingPreferences = FakeOnboardingPreferences(),
+        home: FakeHomeRoleRepository = FakeHomeRoleRepository(isHomeAppOnDevice = false),
+    ): OnboardingViewModel {
+        val viewModel = OnboardingViewModel(home, preferences, progress, access)
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+        return viewModel
+    }
 }

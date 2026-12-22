@@ -85,9 +85,9 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 
 ### 2.8 Hand side
 
-41. The setting is "Thumb side" (Left, Right), default Right in every locale, in Settings > Home and on the welcome screen. [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 39 owns it. This section says what changes.
+41. The setting is "Thumb side" (Left, Right), default Right in every locale, in Settings > Home. [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 39 owns it. This section says what changes.
 42. **Mirrored with Left:** the rail and its touch strip; the letter bubble; search results alignment; the action grid and placement of a sheet on wide windows ([app-popup.md](app-popup.md) rule 4); widget placement; the glance header's alignment ([glance-header.md](glance-header.md) rule 1); and the meaning of "toward the thumb side" in every gesture ([gestures.md](gestures.md)).
-43. **Not mirrored:** settings and onboarding; the system bars; the order of icon and label inside a row, which follows the language's layout direction; digits and times; the internals of hosted widgets.
+43. **Not mirrored:** settings and the setup guide; the system bars; the order of icon and label inside a row, which follows the language's layout direction; digits and times; the internals of hosted widgets.
 44. Thumb side is a physical edge. It does not flip with the layout direction. With a right-to-left language and Right selected, the rail is on the physical right and the text in each row runs right to left.
 45. The change is live: the sample pane and home move together. It needs no restart.
 

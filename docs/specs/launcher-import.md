@@ -1,6 +1,7 @@
 # Importing a layout from another launcher
 
-Status: planned for **1.1**, deliberately not in 1.0. The 1.0 release ships a clean `main`; reverse engineering
+Status: planned for **1.1**, deliberately not in 1.0. Niagara cannot be read at all (rule 11); the setup guide offers
+a quick way to rebuild its list instead. The 1.0 release ships a clean `main`; reverse engineering
 foreign formats and their edge cases would put the release at risk for no gain before the first phone test.
 Sources: the plan, [settings, backup and onboarding](settings-backup-onboarding.md),
 [icon packs](icon-packs.md).
@@ -11,9 +12,8 @@ The largest barrier to trying a new launcher is rebuilding a home screen from no
 old one's layout cuts that to seconds: the user picks the file they exported, sees what was found, and lands on a
 home screen that already holds their favourites, folders, hidden apps, renames and icon pack.
 
-Niagara is the first target because it shares this launcher's mental model — a list of favourites, folders, hidden
-apps, custom names and an icon pack — so most of its layout maps one to one. Nova and Lawnchair follow, then the
-open-source minimalists.
+Nova and Lawnchair are the first targets, then the open-source minimalists. Niagara shares this launcher's mental
+model most closely, but it encrypts its backup.
 
 ## 2. Behaviour
 
@@ -22,8 +22,8 @@ labels and the icon pack.
 
 ### Entry and picking
 
-1. The entry point sits where the user is already thinking about a fresh start: the "Ready" screen next to
-   "Restore from a backup file", and Settings > Backup afterwards. The row reads "Import from another launcher".
+1. The entry point sits where the user is already thinking about a fresh start: the Origin step of the setup guide
+   next to "Restore a DastLauncher backup", and Settings > Backup afterwards. The row reads "Import from another launcher".
 2. Picking a file uses the system document picker (`ACTION_OPEN_DOCUMENT`). No storage permission is requested and
    the file never enters the app's own storage.
 3. The source is detected from the file, never asked for: extension and content first, the picker's display name
@@ -49,10 +49,13 @@ labels and the icon pack.
     dock container `-100`), folders from their titles and members, the icon pack package from the preferences.
     Grid columns, spans and widget rows are ignored. Lawnchair 15+ reads Nova's backups the same way, which covers
     the shape of both files with an implementation to compare against.
-11. **Niagara (`.nlb`)** — `NiagaraLauncherBackup-*.nlb` files carry favourites, folders, renames, the icon pack
-    and settings in a closed, undocumented format that its author keeps changing. The reader is written against a
-    set of real exports and is strictly defensive: it takes packages, folder names and renames, skips every part it
-    does not recognise, and refuses cleanly instead of guessing when nothing parses (rule 8).
+11. **Niagara (`.nlb`) is not readable.** `NiagaraLauncherBackup-*.nlb` files are encrypted: after a short header
+    (`nlb` and a version byte) comes a random 16-byte block and a body whose length is a multiple of 16, and two
+    backups of the same layout share no more bytes than random data does. Only Niagara holds the key, so there is no
+    reader, and none may be written that needs a key taken from another app. DastLauncher recognises the header and
+    says so in one sentence, both in the backup import and in the setup guide, and offers the default and most used
+    apps to tick instead ([settings, backup and onboarding](settings-backup-onboarding.md) rule S4). If Niagara ever
+    offers an open export, this rule is the place to change.
 12. **Open-source minimalists (Kvaesitso, KISS, Olauncher)** — their formats are in their repositories, so each
     reader is a small module for favourites, hidden apps and tags or folders. Kvaesitso documents its backup and
     setup files; the documented format is used, not an internal one.
@@ -128,8 +131,8 @@ labels and the icon pack.
    from the plan.
 2. A Lawnchair fixture yields the same five outputs.
 3. A Kvaesitso fixture yields favourites, hidden apps and folders.
-4. Two Niagara fixtures: the real shape yields the five outputs, the truncated one ends in state 3 or 4 and leaves
-   the layout untouched.
+4. A file with Niagara's header, whole or cut short, is refused with the sentence that names Niagara, and the layout
+   stays untouched.
 5. An entry named `../../escape` refuses the archive; so does a 100 MB entry, a 1 000-entry archive, a non-database
    SQLite file and XML that declares a DTD.
 6. A package that is not installed appears in the skipped list and is not written.
@@ -149,16 +152,12 @@ labels and the icon pack.
 
 ## 10. Open questions
 
-1. **Niagara's format drift.** The `.nlb` reader can break with any Niagara release. *Recommended:* keep it behind
-   one clearly named reader, cover it with the real and truncated fixtures, and treat "no layout found" as a
-   supported outcome rather than a bug.
-2. **Niagara settings inside the file.** Some parts look like settings we do not want. *Recommended:* ignore
-   everything that is not one of the five outputs, even if a later analysis names more.
-3. **Lawnchair variants.** The database name changed across Lawnchair generations. *Recommended:* accept both
+1. **Niagara.** Settled: rule 11.
+2. **Lawnchair variants.** The database name changed across Lawnchair generations. *Recommended:* accept both
    names and pick the first database that contains a workspace table.
-4. **Kvaesitso and KISS versioning.** Their formats are public but not frozen. *Recommended:* one reader per
+3. **Kvaesitso and KISS versioning.** Their formats are public but not frozen. *Recommended:* one reader per
    project, each refusing a version it does not know.
-5. **Work profile and Private Space.** Other launchers may hold work apps. *Recommended:* import them as skipped
+4. **Work profile and Private Space.** Other launchers may hold work apps. *Recommended:* import them as skipped
    with a line naming the profile, since Private Space data is never carried across.
-6. **Where the picker lives in the flow.** *Recommended:* Ready screen and Settings > Backup, one row, no second
-   onboarding step; measure whether users find it before adding a card to the welcome screen.
+5. **Where the picker lives in the flow.** *Recommended:* the Origin step of the setup guide and Settings > Backup,
+   one row, no second step.

@@ -82,10 +82,7 @@ import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
-import dev.sebesta.dastlauncher.feature.home.data.IdleRailTeachStore
 import dev.sebesta.dastlauncher.feature.home.data.LibraryUndoRestore
-import dev.sebesta.dastlauncher.feature.home.data.RAIL_TEACH_MAX_SHOWINGS
-import dev.sebesta.dastlauncher.feature.home.data.RailTeachStore
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.favouriteRemovedAction
@@ -172,7 +169,6 @@ class HomeViewModel @Inject internal constructor(
     private val iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
     private val iconPacks: InstalledIconPackCatalog = IdleIconPacks,
     private val privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
-    private val railTeachStore: RailTeachStore = IdleRailTeachStore,
     private val dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
     private val shortcutResolver: ShortcutResolver = IdleShortcutResolver,
     private val labelSections: LabelSections = IdleLabelSections,
@@ -421,11 +417,6 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch {
             suggestedAppsHolder.dismissed.collect { dismissed ->
                 local.update { it.copy(dismissedSuggestions = dismissed) }
-            }
-        }
-        viewModelScope.launch {
-            railTeachStore.timesShown.collect { shown ->
-                local.update { it.copy(railTeachTimesShown = shown) }
             }
         }
         viewModelScope.launch { collectModes() }
@@ -926,11 +917,6 @@ class HomeViewModel @Inject internal constructor(
             true
         }
 
-        HomeEvent.RailTeachDismissed -> {
-            onRailTeachDismissed()
-            true
-        }
-
         is HomeEvent.MusicSuggestionEvent,
         is HomeEvent.MediaCardAction,
         -> onMediaCardEvent(event)
@@ -970,17 +956,6 @@ class HomeViewModel @Inject internal constructor(
         }
 
         else -> false
-    }
-
-    private fun railTeachEligible(showRail: Boolean, local: LocalState): Boolean =
-        showRail &&
-            !local.railTeachDismissed &&
-            (local.railTeachTimesShown ?: Int.MAX_VALUE) < RAIL_TEACH_MAX_SHOWINGS
-
-    private fun onRailTeachDismissed() {
-        if (local.value.railTeachDismissed) return
-        local.update { it.copy(railTeachDismissed = true) }
-        railTeachStore.recordShown()
     }
 
     private fun onPromptEvent(event: HomeEvent): Boolean = when (event) {
@@ -1574,7 +1549,6 @@ class HomeViewModel @Inject internal constructor(
             popupFallbacks = local.popupFallbacks,
             searchRequests = local.searchRequests,
             lockRequests = local.lockRequests,
-            railTeach = railTeachEligible(preferences.showRail, local),
             underlyingFavouriteItems = stable.underlyingFavouriteItems,
             favouriteRows = stable.favouriteRows,
             modeSwitcher = ModeSwitcherState(
@@ -1947,8 +1921,6 @@ class HomeViewModel @Inject internal constructor(
         val launchHistory: List<LaunchHistoryEntry> = emptyList(),
         val dismissedSuggestions: Set<AppKey> = emptySet(),
         val privateExpanded: Boolean = true,
-        val railTeachTimesShown: Int? = null,
-        val railTeachDismissed: Boolean = false,
         val modeSwitcherOpen: Boolean = false,
         val modeAnnouncement: ModeAnnouncement? = null,
     ) {
@@ -1975,7 +1947,6 @@ class HomeViewModel @Inject internal constructor(
             lockRequests = lockRequests,
             launchHistory = launchHistory,
             dismissedSuggestions = dismissedSuggestions,
-            railTeachTimesShown = railTeachTimesShown,
             modeAnnouncement = modeAnnouncement,
             dast = dast.afterStop(),
         )

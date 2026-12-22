@@ -76,7 +76,7 @@
   <string name="settings_favourite_labels_title">Pokazuj nazwy ulubionych</string>
   <string name="settings_favourite_labels_summary">Po wyłączeniu widoczne są tylko ikony</string>
   <string name="settings_rail_title">Pokaż pasek alfabetu</string>
-  <string name="settings_rail_summary">Pasek liter na krawędzi ekranu. Po wyłączeniu przewijaj listę lub użyj akcji „Otwórz listę aplikacji“</string>
+  <string name="settings_rail_summary">Pasek alfabetu na krawędzi ekranu. Po wyłączeniu przewijaj listę lub użyj akcji „Otwórz listę aplikacji”</string>
   <string name="settings_tick_title">Wibracja przy każdej literze</string>
   <string name="settings_tick_summary">Lekka wibracja przy przechodzeniu między literami, jeśli system zezwala na wibracje dotykowe</string>
   <string name="settings_suggestions_title">Sugerowane aplikacje</string>
@@ -113,7 +113,6 @@
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Kod źródłowy</string>
   <string name="settings_choice_cancel">Anuluj</string>
-  <string name="settings_choice_save">Zapisz</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Wybierz ulubione</string>
   <string name="onboarding_picker_message">Podstawowe aplikacje są już wybrane w sekcji Sugerowane. Wybierz aplikacje lub odznacz już wybrane. Możesz to później zmienić w Ustawieniach.</string>
@@ -122,7 +121,7 @@
   <string name="onboarding_setup_card_customisation_title">Dostosuj go</string>
   <string name="onboarding_setup_card_customisation_message">Motyw, przyciemnienie tapety i kształty ikon znajdziesz w Ustawieniach, w sekcji Wygląd.</string>
   <string name="onboarding_setup_card_features_title">Włącz funkcje</string>
-  <string name="onboarding_setup_card_features_message">Źródła wyszukiwania, widgety, gesty i nagłówek Glance możesz dostroić w Ustawieniach, kiedy zechcesz.</string>
+  <string name="onboarding_setup_card_features_message">Źródła wyszukiwania, widgety, gesty i nagłówek możesz dostroić w Ustawieniach, kiedy zechcesz.</string>
   <string name="onboarding_setup_card_accessibility_title">Usługa ułatwień dostępu</string>
   <string name="onboarding_setup_card_accessibility_message">DastLauncher używa usługi ułatwień dostępu tylko do opcjonalnego gestu blokady ekranu. Usługa nie odczytuje zawartości ekranu i pozostaje wyłączona, dopóki jej nie włączysz.</string>
   <string name="onboarding_setup_card_open_settings">Otwórz ustawienia</string>
@@ -165,12 +164,12 @@
   <string name="settings_gesture_lock_service_turn_on">Włącz</string>
   <string name="settings_gesture_lock_service_open_settings">Otwórz ustawienia ułatwień dostępu</string>
   <string name="settings_gesture_lock_service_summary_off">Umożliwia blokowanie ekranu gestem. Android pokazuje ją jako usługę ułatwień dostępu</string>
-  <string name="settings_gesture_lock_service_summary_on">Włączona. Wyłączysz ją w systemowych ustawieniach ułatwień dostępu</string>
+  <string name="settings_gesture_lock_service_summary_on">Włączona. Wyłączysz ją w systemowych ustawieniach ułatwień dostępu.</string>
   <string name="settings_gesture_lock_disclosure_title">Zezwolić DastLauncherowi na blokowanie ekranu?</string>
   <string name="settings_gesture_lock_disclosure_body">Android nazywa to usługą ułatwień dostępu. DastLauncher używa jej wyłącznie do zablokowania ekranu po wykonaniu wybranego gestu. Nie odczytuje zawartości ekranu, wpisywanego tekstu ani Twoich aplikacji. Możesz ją wyłączyć w każdej chwili. Android może co jakiś czas wyświetlać przypomnienie o tej usłudze — to normalne.</string>
   <string name="settings_gesture_lock_disclosure_continue">Kontynuuj</string>
   <string name="settings_gesture_lock_disclosure_not_now">Nie teraz</string>
-  <string name="settings_gestures_reset">Resetuj gesty do domyślnych</string>
+  <string name="settings_gestures_reset">Przywróć domyślne gesty</string>
   <string name="settings_gestures_reset_summary">Wszystkie gesty wracają do ustawień domyślnych. Usługa blokady ekranu pozostaje bez zmian</string>
   <string name="settings_private_space_title">Przestrzeń prywatna</string>
   <string name="settings_privacy_group_profiles">Profile</string>
@@ -184,7 +183,7 @@
   <string name="settings_private_space_sheet_got_it">Rozumiem</string>
   <string name="backup_note">Kopia zapasowa nie jest szyfrowana, chyba że ustawisz hasło.</string>
   <string name="backup_export_title">Eksportuj do pliku</string>
-  <string name="backup_export_summary">Ustawienia, ulubione, foldery, ukryte aplikacje, wybrane ikony i widgety</string>
+  <string name="backup_export_summary">Ustawienia, ulubione, foldery, ukryte aplikacje, wybrane ikony, widgety i skróty na liście</string>
   <string name="backup_import_title">Importuj z pliku</string>
   <string name="backup_import_summary">Zastępuje zaznaczone sekcje; nic nie jest scalane</string>
   <string name="backup_reset_title">Resetuj wszystkie ustawienia</string>
@@ -229,7 +228,7 @@
   <string name="backup_confirm_theme">Motyw: %1$s</string>
   <string name="backup_confirm_dim">Przyciemnienie tapety: %1$d%%</string>
   <string name="backup_confirm_sections">Sekcje</string>
-  <string name="backup_confirm_invalid">Nie przywrócono: %1$s</string>
+  <string name="backup_confirm_invalid">Nie zostanie przywrócone: %1$s</string>
   <string name="backup_confirm_replace">Zastąp</string>
   <string name="backup_confirm_cancel">Anuluj</string>
   <string name="backup_changes_none">Brak zmian</string>
@@ -301,7 +300,7 @@
   <string name="settings_icon_packs_title">Pakiet ikon</string>
   <string name="settings_icon_pack_themed">Pakiet ikon z motywem</string>
   <string name="settings_icon_pack_preset_material_you_summary">Wszystkie ikony w kolorach tapety</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">Dołączone ikony Material Symbols tam, gdzie dostępny jest domyślny symbol</string>
+  <string name="settings_icon_pack_preset_material_symbols_summary">Dołączone minimalne ikony Material Symbols tam, gdzie jest dostępny domyślny symbol</string>
   <string name="settings_icon_pack_picker_heading">Wybierz jeden globalny pakiet ikon</string>
   <string name="settings_unknown_app_icons_heading">Nieznane aplikacje</string>
   <string name="settings_unknown_app_icon_own">Własna ikona aplikacji</string>
@@ -326,7 +325,6 @@
 
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, przyciemnić, przyciemnienie, jasność, tło, tapeta, ciemna tapeta</string>
 
-  <string name="settings_search_synonyms_themes">themes, presets, looks, ready-made, calm, midnight, paper, sunset, forest, mono, motywy, presety, gotowe wyglądy, spokojny, północny, papierowy, zachód słońca, leśny, jednokolorowy, mono</string>
 
   <string name="settings_search_synonyms_font">typeface, text, letters, font, czcionka, krój pisma, tekst, litery</string>
 
@@ -516,7 +514,7 @@
   <string name="wizard_access_retry">Spróbuj ponownie</string>
   <string name="wizard_access_not_now">Nie używaj teraz</string>
   <string name="wizard_access_use_after_all">Użyj mimo to</string>
-  <string name="wizard_access_restricted">Jeśli Android to zablokuje, otwórz Informacje o aplikacji, dotknij menu w rogu u góry i wybierz „Zezwalaj na ograniczone ustawienia”.</string>
+  <string name="wizard_access_restricted">Jeśli Android to zablokuje, otwórz Informacje o aplikacji, dotknij menu w rogu u góry i wybierz „Zezwól na ustawienia ograniczone”.</string>
   <string name="wizard_access_blocked">Android to blokuje?</string>
   <string name="wizard_access_app_info">Otwórz informacje o aplikacji</string>
   <plurals name="wizard_access_undecided">

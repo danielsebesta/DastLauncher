@@ -228,21 +228,6 @@ internal class GlanceHeaderTest {
             .assertDoesNotExist()
     }
 
-    private fun assertNoMediaToggle(state: GlanceUiState) {
-        show(state)
-
-        compose.onNodeWithContentDescription(context.getString(R.string.glance_action_hide_media))
-            .assertDoesNotExist()
-        compose.onNodeWithContentDescription(context.getString(R.string.glance_action_show_media))
-            .assertDoesNotExist()
-    }
-
-    @Test
-    fun aShownMediaCardAddsNoToggleToTheHeader() = assertNoMediaToggle(GlancePreviewData.mediaShown)
-
-    @Test
-    fun aHiddenMediaCardAddsNoToggleToTheHeader() = assertNoMediaToggle(GlancePreviewData.mediaHidden)
-
     @Test
     fun theBatteryPercentFollowsTheDateWhenAnotherItemHoldsTheSlot() {
         show(GlancePreviewData.idle.copy(date = "Thu 17 Dec", batteryPercentOnDateLine = 97))

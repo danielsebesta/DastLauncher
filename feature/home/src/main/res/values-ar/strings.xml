@@ -36,15 +36,7 @@
   <string name="home_app_action_move_up">تحريك لأعلى</string>
   <string name="home_app_action_move_down">تحريك لأسفل</string>
   <string name="home_folder_action_open">فتح المجلد</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="zero">لا تطبيقات</item>
-    <item quantity="one">تطبيق واحد</item>
-    <item quantity="two">تطبيقان</item>
-    <item quantity="few">%1$d تطبيقات</item>
-    <item quantity="many">%1$d تطبيقًا</item>
-    <item quantity="other">%1$d تطبيق</item>
-  </plurals>
-  <string name="home_empty_favourites">لا مفضلة بعد. اضغط مطولًا على تطبيق لإضافته.</string>
+  <string name="home_empty_favourites">المفضلة فارغة. اضغط مطولًا على تطبيق لإضافته.</string>
   <string name="home_error_title">تعذّر تحميل التطبيقات</string>
   <string name="home_error_retry">إعادة المحاولة</string>
   <string name="home_app_unavailable">لم يعد %1$s متاحًا</string>
@@ -69,7 +61,7 @@
   <string name="home_paused_message">فعّل تطبيقات العمل لفتح %1$s.</string>
   <string name="home_paused_turn_on">تفعيل</string>
   <string name="home_paused_cancel">إلغاء</string>
-  <string name="home_not_home_message">DastLauncher ليس تطبيق شاشتك الرئيسية بعد.</string>
+  <string name="home_not_home_message">لم يصبح DastLauncher تطبيق شاشتك الرئيسية بعد.</string>
   <string name="home_not_home_set">تعيين كتطبيق الشاشة الرئيسية</string>
   <string name="home_not_home_not_now">ليس الآن</string>
   <string name="home_action_camera">الكاميرا</string>
@@ -114,9 +106,9 @@
   <string name="home_shortcut_still_in_list">تمت إزالة %1$s من المفضلة، وما زال في القائمة</string>
   <string name="home_shortcut_added_to_favourites">تمت إضافة %1$s إلى المفضلة</string>
   <string name="home_shortcut_unavailable">لم يعد هذا الاختصار متاحًا</string>
-  <string name="home_shortcut_no_longer_available">%1$s لم يعد متاحًا</string>
-  <string name="home_shortcut_set_as_home">عيّن DastLauncher شاشةً رئيسية لفتح الاختصارات</string>
-  <string name="home_shortcut_open_owner_sheet">فتح نافذة %1$s</string>
+  <string name="home_shortcut_no_longer_available">لم يعد %1$s متاحًا</string>
+  <string name="home_shortcut_set_as_home">عيّن DastLauncher كتطبيق الشاشة الرئيسية لفتح الاختصارات</string>
+  <string name="home_shortcut_open_owner_sheet">فتح قائمة %1$s</string>
   <string name="home_shortcut_remove_from_folder">إزالة من المجلد</string>
   <string name="home_shortcut_rename">إعادة التسمية</string>
   <string name="home_shortcut_folder">مجلد</string>
@@ -131,8 +123,6 @@
   <string name="home_shortcut_cancel">إلغاء</string>
   <string name="home_shortcut_back">رجوع</string>
   <string name="home_shortcut_folder_title">مجلد</string>
-  <string name="home_shortcut_new_folder">مجلد جديد</string>
   <string name="home_shortcut_new_folder_hint">اسم المجلد</string>
   <string name="home_shortcut_create_folder">إنشاء مجلد</string>
-  <string name="home_shortcut_in_folder">في %1$s</string>
 </resources>

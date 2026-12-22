@@ -36,11 +36,6 @@
   <string name="home_app_action_move_up">Sposta su</string>
   <string name="home_app_action_move_down">Sposta giù</string>
   <string name="home_folder_action_open">Apri cartella</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d app</item>
-    <item quantity="other">%1$d app</item>
-    <item quantity="many">%1$d app</item>
-  </plurals>
   <string name="home_empty_favourites">Non hai ancora preferiti. Tieni premuta un’app nell’elenco per aggiungerla.</string>
   <string name="home_error_title">Impossibile caricare le app</string>
   <string name="home_error_retry">Riprova</string>
@@ -67,7 +62,7 @@
   <string name="home_paused_turn_on">Attiva</string>
   <string name="home_paused_cancel">Annulla</string>
   <string name="home_not_home_message">DastLauncher non è ancora la tua app Home.</string>
-  <string name="home_not_home_set">Imposta come Home</string>
+  <string name="home_not_home_set">Imposta come app Home</string>
   <string name="home_not_home_not_now">Non ora</string>
   <string name="home_action_camera">Fotocamera</string>
   <string name="home_action_button_choose">Scegli l’azione del pulsante</string>
@@ -102,10 +97,10 @@
   <string name="home_shortcut_work_state">Lavoro, scorciatoia</string>
   <string name="home_shortcut_paused_state">Scorciatoia, in pausa</string>
   <string name="home_shortcut_action_options">Opzioni scorciatoia</string>
-  <string name="home_shortcut_remove_from_list">Rimuovi dall\'elenco</string>
-  <string name="home_shortcut_removed_from_list">%1$s rimosso dall\'elenco</string>
+  <string name="home_shortcut_remove_from_list">Rimuovi dall’elenco</string>
+  <string name="home_shortcut_removed_from_list">%1$s rimosso dall’elenco</string>
   <string name="home_shortcut_removed_from_favourites">%1$s rimosso dai preferiti</string>
-  <string name="home_shortcut_still_in_list">%1$s rimosso dai preferiti, ancora nell\'elenco</string>
+  <string name="home_shortcut_still_in_list">%1$s rimosso dai preferiti, ancora nell’elenco</string>
   <string name="home_shortcut_added_to_favourites">%1$s aggiunto ai preferiti</string>
   <string name="home_shortcut_unavailable">Questa scorciatoia non è più disponibile</string>
   <string name="home_shortcut_no_longer_available">%1$s non è più disponibile</string>
@@ -125,8 +120,6 @@
   <string name="home_shortcut_cancel">Annulla</string>
   <string name="home_shortcut_back">Indietro</string>
   <string name="home_shortcut_folder_title">Cartella</string>
-  <string name="home_shortcut_new_folder">Nuova cartella</string>
   <string name="home_shortcut_new_folder_hint">Nome cartella</string>
   <string name="home_shortcut_create_folder">Crea cartella</string>
-  <string name="home_shortcut_in_folder">In %1$s</string>
 </resources>

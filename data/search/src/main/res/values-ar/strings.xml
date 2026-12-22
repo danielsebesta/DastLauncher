@@ -45,6 +45,6 @@
   <string name="search_setting_keyboard_keywords">keyboard, input method, gboard, spell check, لوحة مفاتيح, طريقة الإدخال, تدقيق إملائي, كيبورد</string>
   <string name="search_setting_developer_options">خيارات المطوّرين</string>
   <string name="search_setting_developer_options_keywords">developer options, usb debugging, animation scale, خيارات المطوّرين, تصحيح أخطاء usb, مقياس الرسوم المتحركة, المطور</string>
-  <string name="search_setting_about_phone">حول الهاتف</string>
+  <string name="search_setting_about_phone">لمحة عن الهاتف</string>
   <string name="search_setting_about_phone_keywords">about phone, device info, build number, android version, معلومات الهاتف, لمحة عن الهاتف, معلومات الجهاز, رقم الإصدار, إصدار android, حول الهاتف, عن الهاتف</string>
 </resources>

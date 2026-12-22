@@ -4,7 +4,6 @@
   <string name="home_mode_automatic">Modos automáticos</string>
   <string name="home_mode_unknown_tag">Nenhum modo está vinculado a esta tag</string>
   <string name="home_mode_pinned">%1$s está fixado. Escolha Automático para usar a programação e o NFC.</string>
-  <string name="home_mode_editing_note">Você está editando seus favoritos. %1$s mostra a própria lista.</string>
   <string name="home_mode_switcher">Modo: %1$s</string>
   <string name="settings_modes_title">Modos</string>
   <string name="settings_modes_summary_none">Automático</string>
@@ -29,11 +28,14 @@
   <string name="settings_mode_name_counter">%1$d de %2$d</string>
   <string name="settings_mode_favourites">Favoritos neste modo</string>
   <string name="settings_mode_hidden">Ocultos neste modo</string>
-  <string name="settings_mode_apps_count">%1$d apps</string>
+  <plurals name="settings_mode_apps_count">
+    <item quantity="one">%1$d app</item>
+    <item quantity="many">%1$d apps</item>
+    <item quantity="other">%1$d apps</item>
+  </plurals>
   <string name="settings_mode_wallpaper">Papel de parede</string>
   <string name="settings_mode_wallpaper_none">Nenhum</string>
   <string name="settings_mode_wallpaper_set">Escolhido, aplicado enquanto este modo estiver ativo</string>
-  <string name="settings_mode_wallpaper_choose">Escolher…</string>
   <string name="settings_mode_wallpaper_clear">Remover</string>
   <string name="settings_mode_schedule">Programação</string>
   <string name="settings_mode_schedule_none">Somente manual</string>
@@ -41,12 +43,11 @@
   <string name="settings_mode_schedule_end">Fim</string>
   <string name="settings_mode_nfc">Tag NFC</string>
   <string name="settings_mode_nfc_bind">Vincular tag…</string>
-  <string name="settings_mode_nfc_waiting">Aproxime uma tag do celular</string>
   <string name="settings_mode_nfc_bound">Tag vinculada</string>
   <string name="settings_mode_nfc_replace">Substituir tag…</string>
   <string name="settings_mode_nfc_unbind">Desvincular</string>
   <string name="settings_mode_delete">Excluir modo</string>
-  <string name="settings_mode_delete_active">%1$s está ativo. Excluí-lo volta a tela inicial para o automático.</string>
+  <string name="settings_mode_delete_active">%1$s está ativo. Ao excluí-lo, a tela inicial volta ao automático.</string>
   <string name="settings_mode_delete_scheduled">%1$s tem uma programação ou uma tag NFC. Excluí-lo remove as duas.</string>
   <string name="settings_mode_save">Salvar</string>
   <string name="backup_section_modes">Modos</string>
@@ -65,9 +66,9 @@
     <item quantity="many">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
     <item quantity="other">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
   </plurals>
-  <string name="settings_modes_intro">Um modo dá à tela inicial seus próprios favoritos, apps ocultos e plano de fundo. Ele é ativado por agenda, por tag NFC ou quando você o escolhe.</string>
+  <string name="settings_modes_intro">Um modo dá à tela inicial seus próprios favoritos, apps ocultos e plano de fundo. Ele é ativado por programação, por tag NFC ou quando você o escolhe.</string>
   <string name="settings_modes_group_current">Modo em uso</string>
   <string name="settings_modes_group_list">Seus modos</string>
   <string name="settings_mode_group_home">Na tela inicial</string>
-  <string name="settings_mode_schedule_switch">Ativar por agenda</string>
+  <string name="settings_mode_schedule_switch">Ativar por programação</string>
 </resources>

@@ -4,7 +4,6 @@
   <string name="home_mode_automatic">Tryby automatycznie</string>
   <string name="home_mode_unknown_tag">Do tego tagu nie przypisano żadnego trybu</string>
   <string name="home_mode_pinned">Tryb %1$s jest przypięty. Wybierz Automatycznie, żeby używać harmonogramu i NFC.</string>
-  <string name="home_mode_editing_note">Edytujesz ulubione. Tryb %1$s ma własną listę.</string>
   <string name="home_mode_switcher">Tryb: %1$s</string>
   <string name="home_mode_switcher_title">Tryb</string>
   <string name="home_mode_automatic_option">Automatycznie</string>

@@ -12,8 +12,8 @@
   <string name="apppopup_heading_notifications">Benachrichtigungen</string>
   <string name="apppopup_heading_shortcuts">Verknüpfungen</string>
   <string name="apppopup_heading_actions">Aktionen</string>
-  <string name="apppopup_shortcuts_need_home">Lege DastLauncher als Startbildschirm fest, um Verknüpfungen zu sehen</string>
-  <string name="apppopup_set_as_home">Als Startbildschirm festlegen</string>
+  <string name="apppopup_shortcuts_need_home">Lege DastLauncher als Start-App fest, um Verknüpfungen zu sehen</string>
+  <string name="apppopup_set_as_home">Als Start-App festlegen</string>
   <string name="apppopup_create_shortcut">Verknüpfung erstellen</string>
   <string name="apppopup_tag_work">Arbeit</string>
   <string name="apppopup_tag_private">Privat</string>
@@ -33,7 +33,7 @@
   <string name="apppopup_reset_icon">Symbol zurücksetzen</string>
   <string name="apppopup_change_icon">Symbol ändern</string>
   <string name="apppopup_done">Fertig</string>
-  <string name="apppopup_hide_from_list">In App-Liste ausblenden</string>
+  <string name="apppopup_hide_from_list">Aus der App-Liste ausblenden</string>
   <string name="apppopup_hide_everywhere">Überall ausblenden</string>
   <string name="apppopup_show_in_list">In App-Liste anzeigen</string>
   <string name="apppopup_new_folder">Neuer Ordner</string>
@@ -76,7 +76,7 @@
   <string name="apppopup_reply_hint">Antwort eingeben</string>
   <string name="apppopup_send_reply">Antwort senden</string>
   <string name="apppopup_reply_failed">Antwort konnte nicht gesendet werden</string>
-  <string name="apppopup_sending_reply">Wird gesendet …</string>
+  <string name="apppopup_sending_reply">Wird gesendet…</string>
   <string name="apppopup_screen_time">Bildschirmzeit</string>
   <string name="apppopup_grant_usage_access">Nutzungszugriff erlauben</string>
   <string name="apppopup_music_app">Musik-App</string>

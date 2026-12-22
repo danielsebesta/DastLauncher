@@ -22,7 +22,7 @@
   <string name="home_block_reset">Obnoviť polohu</string>
   <string name="home_block_handle">Posunúť hodiny a obľúbené</string>
   <string name="home_block_done">Ukončiť presúvanie</string>
-  <string name="home_menu_title">Ponuka plochy</string>
+  <string name="home_menu_title">Ponuka domovskej obrazovky</string>
   <string name="home_menu_widgets">Widgety</string>
   <string name="home_menu_edit_favourites">Upraviť poradie</string>
   <string name="home_menu_edit_favourites_summary">Potiahnite riadky na miesto</string>
@@ -36,12 +36,6 @@
   <string name="home_app_action_move_up">Posunúť nahor</string>
   <string name="home_app_action_move_down">Posunúť nadol</string>
   <string name="home_folder_action_open">Otvoriť priečinok</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d aplikácia</item>
-    <item quantity="few">%1$d aplikácie</item>
-    <item quantity="many">%1$d aplikácie</item>
-    <item quantity="other">%1$d aplikácií</item>
-  </plurals>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d položka</item>
     <item quantity="few">%1$d položky</item>
@@ -57,7 +51,7 @@
   <string name="home_section_heading">Sekcia %1$s</string>
   <string name="home_profile_work">Pracovné</string>
   <string name="home_profile_private">Súkromné</string>
-  <string name="home_tag_paused">Pauza</string>
+  <string name="home_tag_paused">Pozastavené</string>
   <string name="home_tag_archived">Archivované</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Pracovné aplikácie</string>
@@ -102,13 +96,13 @@
   <string name="home_edit_favourites_done">Hotovo</string>
   <string name="home_shortcut_state">Skratka</string>
   <string name="home_shortcut_work_state">Pracovné, skratka</string>
-  <string name="home_shortcut_paused_state">Skratka, pauza</string>
+  <string name="home_shortcut_paused_state">Skratka, pozastavená</string>
   <string name="home_shortcut_action_options">Možnosti skratky</string>
   <string name="home_shortcut_remove_from_list">Odstrániť zo zoznamu</string>
-  <string name="home_shortcut_removed_from_list">%1$s bol odstránený zo zoznamu</string>
-  <string name="home_shortcut_removed_from_favourites">%1$s bol odstránený z obľúbených</string>
-  <string name="home_shortcut_still_in_list">%1$s bol odstránený z obľúbených, zostáva v zozname</string>
-  <string name="home_shortcut_added_to_favourites">%1$s bol pridaný k obľúbeným</string>
+  <string name="home_shortcut_removed_from_list">Odstránené zo zoznamu: %1$s</string>
+  <string name="home_shortcut_removed_from_favourites">Odstránené z obľúbených: %1$s</string>
+  <string name="home_shortcut_still_in_list">Odstránené z obľúbených, v zozname zostáva: %1$s</string>
+  <string name="home_shortcut_added_to_favourites">Pridané k obľúbeným: %1$s</string>
   <string name="home_shortcut_unavailable">Táto skratka už nie je k dispozícii</string>
   <string name="home_shortcut_no_longer_available">%1$s už nie je k dispozícii</string>
   <string name="home_shortcut_set_as_home">Skratky sa zobrazia, keď je DastLauncher vašou domovskou obrazovkou</string>
@@ -118,7 +112,7 @@
   <string name="home_shortcut_folder">Priečinok</string>
   <string name="home_shortcut_add_to_favourites">Pridať k obľúbeným</string>
   <string name="home_shortcut_remove_from_favourites">Odstrániť z obľúbených</string>
-  <string name="home_shortcut_removed_from_folder">%1$s bol odstránený z priečinka</string>
+  <string name="home_shortcut_removed_from_folder">Odstránené z priečinka: %1$s</string>
   <string name="home_shortcut_paused">Zapnite pracovné aplikácie, aby ste mohli otvoriť %1$s.</string>
   <string name="home_shortcut_rename_title">Premenovať skratku</string>
   <string name="home_shortcut_rename_hint">Názov</string>
@@ -127,8 +121,6 @@
   <string name="home_shortcut_cancel">Zrušiť</string>
   <string name="home_shortcut_back">Späť</string>
   <string name="home_shortcut_folder_title">Priečinok</string>
-  <string name="home_shortcut_new_folder">Nový priečinok</string>
   <string name="home_shortcut_new_folder_hint">Názov priečinka</string>
   <string name="home_shortcut_create_folder">Vytvoriť priečinok</string>
-  <string name="home_shortcut_in_folder">V priečinku %1$s</string>
 </resources>

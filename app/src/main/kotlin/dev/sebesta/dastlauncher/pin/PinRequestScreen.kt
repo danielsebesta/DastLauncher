@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -164,7 +165,10 @@ private fun LetterPlate(label: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(text = label.take(1).uppercase(), style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = label.take(1).uppercase(LocalLocale.current.platformLocale),
+            style = MaterialTheme.typography.titleMedium,
+        )
     }
 }
 

@@ -4,7 +4,6 @@
     <string name="home_mode_automatic">Modlar otomatik</string>
     <string name="home_mode_unknown_tag">Bu etikete bağlı bir mod yok</string>
     <string name="home_mode_pinned">%1$s sabitlendi. Zamanlama ve NFC’yi kullanmak için Otomatik’i seçin.</string>
-    <string name="home_mode_editing_note">Favorilerinizi düzenliyorsunuz. %1$s kendi listesini gösterir.</string>
     <string name="home_mode_switcher">Mod: %1$s</string>
     <string name="home_mode_switcher_title">Mod</string>
     <string name="home_mode_automatic_option">Otomatik</string>

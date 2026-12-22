@@ -3,7 +3,7 @@
   <string name="widgets_picker_title">Widget auswählen</string>
   <string name="widgets_picker_subtitle">Tippe auf ein Widget, um es hinzuzufügen</string>
   <string name="widgets_picker_suggestions">Vorschläge</string>
-  <string name="widgets_picker_expanded">Ausgeklappt</string>
+  <string name="widgets_picker_expanded">Erweitert</string>
   <string name="widgets_picker_collapsed">Eingeklappt</string>
   <plurals name="widgets_picker_widget_count">
   <item quantity="one">%1$d Widget</item>

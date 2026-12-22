@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
+import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -21,6 +22,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -41,6 +44,8 @@ import dev.sebesta.dastlauncher.feature.settings.ui.SettingsGroup
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsPageColumn
 import dev.sebesta.dastlauncher.feature.settings.ui.unindexed
 import java.time.DayOfWeek
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -164,8 +169,13 @@ fun modeSummary(mode: LauncherMode, active: ActiveMode): String {
     return parts.joinToString(" · ")
 }
 
-internal fun formatMinute(minute: Int): String =
-    "%02d:%02d".format(minute / MINUTES_PER_HOUR, minute % MINUTES_PER_HOUR)
+@Composable
+internal fun formatMinute(minute: Int): String {
+    val locale = LocalLocale.current.platformLocale
+    val skeleton = if (DateFormat.is24HourFormat(LocalContext.current)) "Hm" else "hm"
+    return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+        .format(LocalTime.of(minute / MINUTES_PER_HOUR, minute % MINUTES_PER_HOUR))
+}
 
 @Composable
 fun ModesAnimatedContent(

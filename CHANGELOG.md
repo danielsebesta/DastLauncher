@@ -16,6 +16,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The alphabet rail opens in a round bow and follows the finger across the screen, and its letter bubble sits closer to the letters.
 - A tap on the media card opens the app that is playing.
 - Black bars around a video picture are cut off in the player, so the cover fills its place.
+- All 15 languages were read through and rewritten where a text sounded translated, was too long or named an Android screen wrongly.
+- Times in modes and in the time zone search follow the 12- or 24-hour clock of the device.
 
 ### Fixed
 - A widget on Home ends before the alphabet rail, like the rows and the player. Only "Full width" lets it reach the edges of the screen.

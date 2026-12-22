@@ -117,7 +117,7 @@ internal class BackupScreenTest {
         composeRule.onNodeWithText("Restored").assertIsDisplayed()
         composeRule.onNodeWithText("Settings · 12 changes").assertIsDisplayed()
         composeRule.onNodeWithText("com.example.maps · app not installed").assertIsDisplayed()
-        composeRule.onNodeWithText("The glance search button was turned on so settings stay reachable")
+        composeRule.onNodeWithText("The search button was turned on so settings stay reachable")
             .assertIsDisplayed()
 
         composeRule.onNodeWithText("Close").performClick()

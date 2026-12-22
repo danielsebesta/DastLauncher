@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Vybrať widget</string>
-  <string name="widgets_picker_subtitle">Vyberte widget, ktorý chcete pridať na plochu</string>
-  <string name="widgets_picker_suggestions">Odporúčané</string>
+  <string name="widgets_picker_subtitle">Vyberte widget, ktorý chcete pridať na domovskú obrazovku</string>
+  <string name="widgets_picker_suggestions">Navrhované</string>
   <string name="widgets_picker_expanded">Rozbalené</string>
   <string name="widgets_picker_collapsed">Zbalené</string>
   <plurals name="widgets_picker_widget_count">

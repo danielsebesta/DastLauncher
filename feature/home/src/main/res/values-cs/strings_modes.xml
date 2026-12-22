@@ -4,7 +4,6 @@
   <string name="home_mode_automatic">Režimy automaticky</string>
   <string name="home_mode_unknown_tag">K tomuto štítku není přiřazen žádný režim</string>
   <string name="home_mode_pinned">Režim %1$s je připnutý. Pro plán a NFC zvolte Automaticky.</string>
-  <string name="home_mode_editing_note">Upravujete oblíbené. Režim %1$s má vlastní seznam.</string>
   <string name="home_mode_switcher">Režim: %1$s</string>
   <string name="home_mode_switcher_title">Režim</string>
   <string name="home_mode_automatic_option">Automaticky</string>

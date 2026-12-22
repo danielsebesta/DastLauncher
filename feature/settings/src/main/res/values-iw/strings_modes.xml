@@ -23,11 +23,14 @@
     <string name="settings_mode_name_counter">%1$d מתוך %2$d</string>
     <string name="settings_mode_favourites">מועדפים במצב הזה</string>
     <string name="settings_mode_hidden">מוסתר במצב הזה</string>
-    <string name="settings_mode_apps_count">%1$d אפליקציות</string>
+    <plurals name="settings_mode_apps_count">
+      <item quantity="one">אפליקציה אחת</item>
+      <item quantity="two">שתי אפליקציות</item>
+      <item quantity="other">%1$d אפליקציות</item>
+    </plurals>
     <string name="settings_mode_wallpaper">טפט</string>
     <string name="settings_mode_wallpaper_none">ללא</string>
     <string name="settings_mode_wallpaper_set">נבחר, מוחל בזמן שהמצב פעיל</string>
-    <string name="settings_mode_wallpaper_choose">בחירה…</string>
     <string name="settings_mode_wallpaper_clear">הסרה</string>
     <string name="settings_mode_schedule">לוח זמנים</string>
     <string name="settings_mode_schedule_none">ידני בלבד</string>
@@ -35,19 +38,17 @@
     <string name="settings_mode_schedule_end">סיום</string>
     <string name="settings_mode_nfc">תג NFC</string>
     <string name="settings_mode_nfc_bind">שיוך תג…</string>
-    <string name="settings_mode_nfc_waiting">מניחים תג על הטלפון</string>
     <string name="settings_mode_nfc_bound">התג משויך</string>
     <string name="settings_mode_nfc_replace">החלפת תג…</string>
     <string name="settings_mode_nfc_unbind">ביטול שיוך</string>
     <string name="settings_mode_delete">מחיקת מצב</string>
-    <string name="settings_mode_delete_active">%1$s פעיל. מחיקתו מחזירה את המסך הראשי למצב אוטומטי.</string>
+    <string name="settings_mode_delete_active">%1$s פעיל. מחיקתו מחזירה את מסך הבית למצב אוטומטי.</string>
     <string name="settings_mode_delete_scheduled">ל-%1$s יש לוח זמנים או תג NFC. מחיקתו מסירה את שניהם.</string>
     <string name="settings_mode_save">שמירה</string>
     <string name="home_mode_on">מצב %1$s פעיל</string>
     <string name="home_mode_automatic">המצבים אוטומטיים</string>
     <string name="home_mode_unknown_tag">אין מצב המשויך לתג הזה</string>
     <string name="home_mode_pinned">%1$s מוצמד. יש לבחור באוטומטי כדי להשתמש בלוח זמנים וב-NFC.</string>
-    <string name="home_mode_editing_note">עורכים כעת את המועדפים. ל-%1$s רשימה משלו.</string>
     <string name="home_mode_switcher">מצב: %1$s</string>
     <string name="backup_section_modes">מצבים</string>
     <string name="settings_search_synonyms_modes">מצבים, פרופילים, מצב עבודה, ערב, סוף שבוע, פוקוס, שגרות</string>
@@ -67,7 +68,7 @@
     </plurals>
     <string name="settings_modes_intro">מצב נותן למסך הבית מועדפים, אפליקציות מוסתרות וטפט משלו. הוא מופעל לפי לוח זמנים, לפי תג NFC או כשבוחרים בו.</string>
     <string name="settings_modes_group_current">המצב הפעיל</string>
-    <string name="settings_modes_group_list">המצבים שלך</string>
+    <string name="settings_modes_group_list">המצבים שלכם</string>
     <string name="settings_mode_group_home">במסך הבית</string>
     <string name="settings_mode_schedule_switch">הפעלה לפי לוח זמנים</string>
 </resources>

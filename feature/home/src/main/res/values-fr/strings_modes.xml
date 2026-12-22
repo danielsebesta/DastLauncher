@@ -4,7 +4,6 @@
   <string name="home_mode_automatic">Modes automatiques</string>
   <string name="home_mode_unknown_tag">Aucun mode n\'est associé à ce tag</string>
   <string name="home_mode_pinned">%1$s est épinglé. Choisissez Automatique pour utiliser la planification et le NFC.</string>
-  <string name="home_mode_editing_note">Vous modifiez vos favoris. %1$s affiche sa propre liste.</string>
   <string name="home_mode_switcher">Mode\u00A0: %1$s</string>
   <string name="home_mode_switcher_title">Mode</string>
   <string name="home_mode_automatic_option">Automatique</string>

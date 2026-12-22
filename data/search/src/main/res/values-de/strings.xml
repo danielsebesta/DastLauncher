@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="search_launcher_settings_title">DastLauncher-Einstellungen</string>
-  <string name="search_private_space_title">Privater Bereich</string>
+  <string name="search_private_space_title">Vertrauliches Profil</string>
   <string name="search_setting_subtitle">Einstellungen</string>
   <string name="search_setting_wifi">WLAN</string>
   <string name="search_setting_wifi_keywords">wlan, wi-fi, wifi, funknetz, drahtloses netzwerk, wireless network, internet, netzwerk</string>
@@ -26,7 +26,7 @@
   <string name="search_setting_apps">Apps</string>
   <string name="search_setting_apps_keywords">apps, anwendungen, installierte apps, deinstallieren, applications, installed apps, uninstall</string>
   <string name="search_setting_default_apps">Standard-Apps</string>
-  <string name="search_setting_default_apps_keywords">standard-apps, standardbrowser, startbildschirm-app, launcher, default apps, default browser, home app</string>
+  <string name="search_setting_default_apps_keywords">standard-apps, standardbrowser, start-app, startbildschirm-app, launcher, default apps, default browser, home app</string>
   <string name="search_setting_notifications">Benachrichtigungen</string>
   <string name="search_setting_notifications_keywords">benachrichtigungen, hinweise, benachrichtigungsverlauf, notifications, alerts, notification history</string>
   <string name="search_setting_location">Standort</string>

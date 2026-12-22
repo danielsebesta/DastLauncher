@@ -6,8 +6,6 @@
   <string name="glance_action_open_battery">Відкрити налаштування акумулятора</string>
   <string name="glance_action_open_event">Відкрити подію</string>
   <string name="glance_action_allow_calendar">Дозволити доступ до календаря</string>
-  <string name="glance_action_hide_media">Сховати керування медіа</string>
-  <string name="glance_action_show_media">Показати керування медіа</string>
   <string name="glance_action_open_menu">Відкрити меню головного екрана</string>
   <string name="glance_action_open_search">Відкрити пошук</string>
   <string name="glance_action_lock_screen">Заблокувати екран</string>
@@ -47,7 +45,6 @@
   <string name="glance_menu_battery_percentage_summary">Завжди показувати заряд у заголовку</string>
   <string name="glance_menu_move_block">Перемістити годинник і обране</string>
   <string name="glance_menu_go_to_favourites">Перейти до обраного</string>
-  <string name="glance_menu_go_to_favourites_summary">Утримайте додаток в обраному, щоб змінити порядок</string>
   <string name="glance_menu_settings">Налаштування DastLauncher</string>
 
   <string name="glance_slot_alarm">Будильник %1$s</string>
@@ -121,8 +118,8 @@
   </plurals>
   <string-array name="glance_clock_numbers">
     <item>нуль</item>
-    <item>один</item>
-    <item>два</item>
+    <item>одна</item>
+    <item>дві</item>
     <item>три</item>
     <item>чотири</item>
     <item>п\'ять</item>
@@ -141,8 +138,8 @@
     <item>вісімнадцять</item>
     <item>дев\'ятнадцять</item>
     <item>двадцять</item>
-    <item>двадцять один</item>
-    <item>двадцять два</item>
+    <item>двадцять одна</item>
+    <item>двадцять дві</item>
     <item>двадцять три</item>
     <item>двадцять чотири</item>
     <item>двадцять п\'ять</item>
@@ -151,8 +148,8 @@
     <item>двадцять вісім</item>
     <item>двадцять дев\'ять</item>
     <item>тридцять</item>
-    <item>тридцять один</item>
-    <item>тридцять два</item>
+    <item>тридцять одна</item>
+    <item>тридцять дві</item>
     <item>тридцять три</item>
     <item>тридцять чотири</item>
     <item>тридцять п\'ять</item>
@@ -161,8 +158,8 @@
     <item>тридцять вісім</item>
     <item>тридцять дев\'ять</item>
     <item>сорок</item>
-    <item>сорок один</item>
-    <item>сорок два</item>
+    <item>сорок одна</item>
+    <item>сорок дві</item>
     <item>сорок три</item>
     <item>сорок чотири</item>
     <item>сорок п\'ять</item>
@@ -171,8 +168,8 @@
     <item>сорок вісім</item>
     <item>сорок дев\'ять</item>
     <item>п\'ятдесят</item>
-    <item>п\'ятдесят один</item>
-    <item>п\'ятдесят два</item>
+    <item>п\'ятдесят одна</item>
+    <item>п\'ятдесят дві</item>
     <item>п\'ятдесят три</item>
     <item>п\'ятдесят чотири</item>
     <item>п\'ятдесят п\'ять</item>
@@ -221,7 +218,7 @@
   <string name="glance_bluetooth_access">Доступ до Bluetooth</string>
   <string name="glance_bluetooth_access_allowed">Дозволено</string>
   <string name="glance_bluetooth_access_missing">Не дозволено. Торкніться, щоб дозволити.</string>
-  <string name="glance_bluetooth_access_blocked">Заблоковано. Торкніться, щоб відкрити відомості про додаток і дозволити «Пристрої поблизу».</string>
+  <string name="glance_bluetooth_access_blocked">Заблоковано. Торкніться, щоб відкрити «Про додаток» і дозволити «Пристрої поблизу».</string>
   <string name="glance_bluetooth_on">Увімкнено</string>
   <string name="glance_bluetooth_off">Вимкнено</string>
   <string name="glance_bluetooth_battery_unknown">Не повідомляє рівень заряду</string>
@@ -244,7 +241,7 @@
   <string name="glance_bluetooth_icon_watch">Годинник</string>
   <string name="glance_bluetooth_icon_smartwatch">Смарт-годинник</string>
   <string name="glance_bluetooth_icon_phone">Телефон</string>
-  <string name="glance_bluetooth_icon_computer">Комп’ютер</string>
+  <string name="glance_bluetooth_icon_computer">Комп\'ютер</string>
   <string name="glance_bluetooth_icon_keyboard">Клавіатура</string>
   <string name="glance_bluetooth_icon_mouse">Миша</string>
   <string name="glance_bluetooth_icon_gamepad">Геймпад</string>

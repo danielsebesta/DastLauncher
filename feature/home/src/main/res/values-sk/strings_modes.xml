@@ -4,7 +4,6 @@
   <string name="home_mode_automatic">Režimy automaticky</string>
   <string name="home_mode_unknown_tag">K tomuto štítku nie je priradený žiadny režim</string>
   <string name="home_mode_pinned">Režim %1$s je pripnutý. Pre plán a NFC zvoľte Automaticky.</string>
-  <string name="home_mode_editing_note">Upravujete obľúbené. Režim %1$s má vlastný zoznam.</string>
   <string name="home_mode_switcher">Režim: %1$s</string>
   <string name="home_mode_switcher_title">Režim</string>
   <string name="home_mode_automatic_option">Automaticky</string>
@@ -15,7 +14,7 @@
   <string name="home_mode_active_schedule">Aktívny, plán</string>
   <string name="home_mode_pinned_summary">Pripnutý, kým nezvolíte Automaticky</string>
   <string name="mode_lifecycle_on">Zapnutý režim %1$s</string>
-  <string name="mode_lifecycle_on_pinned">Zapnutý režim %1$s, pripnuté vami</string>
+  <string name="mode_lifecycle_on_pinned">Zapnutý režim %1$s, pripnutý vami</string>
   <string name="mode_lifecycle_on_nfc">Zapnutý režim %1$s, NFC štítok</string>
   <string name="mode_lifecycle_on_schedule">Zapnutý režim %1$s, plán</string>
   <string name="mode_lifecycle_automatic">Režimy automaticky</string>

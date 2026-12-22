@@ -39,6 +39,9 @@ import dev.sebesta.dastlauncher.data.search.settings.settingsEntriesFlow
 import dev.sebesta.dastlauncher.data.search.shortcuts.AndroidShortcutSource
 import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLauncher
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
+import dev.sebesta.dastlauncher.data.search.tools.DatedTimeZoneConverter
+import dev.sebesta.dastlauncher.data.search.tools.TimeZoneConverter
+import dev.sebesta.dastlauncher.data.search.tools.currentClockFormat
 import dev.sebesta.dastlauncher.data.search.tools.currentNumberTools
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
@@ -159,7 +162,12 @@ internal interface SearchModule {
         fun toolsProvider(
             @ApplicationContext context: Context,
             options: SearchOptionPreferences,
-        ): SearchProvider = ToolsProvider(context.currentNumberTools(), options.calculator)
+        ): SearchProvider = ToolsProvider(
+            tools = context.currentNumberTools(),
+            calculatorOn = options.calculator,
+            timeZones = TimeZoneConverter(clockFormat = context.currentClockFormat()),
+            datedTimeZones = DatedTimeZoneConverter(clockFormat = context.currentClockFormat()),
+        )
 
         @Provides
         @IntoSet

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="media_card_open_session">Ouvrir %1$s</string>
-  <string name="media_card_show">Afficher</string>
   <string name="media_card_dismiss">Mettre en pause et masquer</string>
   <string name="media_card_previous">Piste précédente</string>
   <string name="media_card_next">Piste suivante</string>

@@ -14,7 +14,7 @@
   <string name="search_setting_airplane_mode">Modo avião</string>
   <string name="search_setting_airplane_mode_keywords">airplane mode, aeroplane mode, flight mode, offline, modo avião, modo voo</string>
   <string name="search_setting_nfc">NFC</string>
-  <string name="search_setting_nfc_keywords">nfc, near field communication, tap to pay, comunicação por aproximação, pagamento por aproximação, aproximação</string>
+  <string name="search_setting_nfc_keywords">nfc, near field communication, tap to pay, comunicação por aproximação, pagamento por aproximação</string>
   <string name="search_setting_display">Tela</string>
   <string name="search_setting_display_keywords">display, screen, brightness, dark theme, refresh rate, tela, brilho, tema escuro, modo escuro, taxa de atualização</string>
   <string name="search_setting_sound">Som</string>

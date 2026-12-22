@@ -1,18 +1,18 @@
-DastLauncher is a list-first Android launcher you can drive with one thumb.
+DastLauncher is a list-first Android launcher you can use with one thumb.
 
-<b>One thumb.</b> Favourites sit in a list near your thumb, and an alphabet rail on the screen edge takes you to any app in one gesture. Left-handed? It mirrors.
+<b>One thumb.</b> Favorites sit in a list near your thumb, and an alphabet rail on the screen edge takes you to any app in one gesture. Left-handed? It mirrors.
 
-<b>Search everything.</b> One field finds apps, device settings, contacts and shortcuts, does sums and unit conversions, and Enter opens the best match. Typo-tolerant ranking, Czech sorting included.
+<b>Search everything.</b> One field finds apps, device settings, contacts, and shortcuts, does sums and unit conversions, and Enter opens the best match. It forgives typos and sorts by the rules of your language.
 
-<b>See without opening.</b> The newest notification shows under its app in the list, media controls and your next event sit on the home screen, and a scheduled digest summarises what you missed.
+<b>See without opening.</b> The newest notification shows under its app in the list, media controls and your next event sit on the home screen, and a scheduled summary shows what you missed.
 
-<b>Widgets.</b> A list-style widget picker with search and a letter rail, inline home widgets, swipeable widget stacks and full-screen widgets.
+<b>Widgets.</b> A list-style widget picker with search and an alphabet rail, widgets right on the home screen, swipeable widget stacks, and full-screen widgets.
 
-<b>Private by construction.</b> No INTERNET permission, no account, no analytics. Notification content stays in memory and is never written to disk. Optional AES-256-GCM password-encrypted local backup: you export one file and you keep it.
+<b>Private by design.</b> No INTERNET permission, no account, no analytics. Notification content stays in memory and is never written to disk. An optional local backup is encrypted with your password (AES-256-GCM): you export one file and keep it.
 
-<b>Yours to shape.</b> Nine clock styles, light, dark and pitch-black themes with colours taken from your wallpaper, icon shapes and icon packs, fonts, and a configurable corner button — with a tap alternative for every gesture.
+<b>Yours to shape.</b> Nine clock styles, light, dark, and pure black themes with colors taken from your wallpaper, icon shapes and icon packs, fonts, and a configurable corner button — with a tap alternative for every gesture.
 
-<b>For everyone.</b> Work profile support, Android's Private Space, TalkBack and large text taken seriously, in 15 languages.
+<b>For everyone.</b> Work profile, Android's Private space, TalkBack, and large text, in 15 languages.
 
 <b>Expressive, not noisy.</b> Built with Jetpack Compose and Material 3 Expressive: shape and motion where they help you, calm everywhere else.
 

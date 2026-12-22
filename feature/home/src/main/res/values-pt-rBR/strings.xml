@@ -36,12 +36,7 @@
   <string name="home_app_action_move_up">Mover para cima</string>
   <string name="home_app_action_move_down">Mover para baixo</string>
   <string name="home_folder_action_open">Abrir pasta</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d app</item>
-    <item quantity="many">%1$d apps</item>
-    <item quantity="other">%1$d apps</item>
-  </plurals>
-  <string name="home_empty_favourites">Nenhum favorito ainda. Mantenha um app pressionado para adicionar.</string>
+  <string name="home_empty_favourites">Nenhum favorito ainda. Mantenha um app pressionado para adicioná-lo.</string>
   <string name="home_error_title">Não foi possível carregar os apps</string>
   <string name="home_error_retry">Tentar novamente</string>
   <string name="home_app_unavailable">%1$s não está mais disponível</string>
@@ -92,7 +87,7 @@
   <string name="home_dast_chooser_more">Mais opções em Configurações</string>
   <string name="home_suggestion_dismiss">Dispensar sugestão</string>
   <string name="home_suggestions_heading">Apps sugeridos</string>
-  <string name="home_edit_favourites_done">Concluir</string>
+  <string name="home_edit_favourites_done">Concluído</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d item</item>
     <item quantity="many">%1$d itens</item>
@@ -125,8 +120,6 @@
   <string name="home_shortcut_cancel">Cancelar</string>
   <string name="home_shortcut_back">Voltar</string>
   <string name="home_shortcut_folder_title">Pasta</string>
-  <string name="home_shortcut_new_folder">Nova pasta</string>
   <string name="home_shortcut_new_folder_hint">Nome da pasta</string>
   <string name="home_shortcut_create_folder">Criar pasta</string>
-  <string name="home_shortcut_in_folder">Em %1$s</string>
 </resources>

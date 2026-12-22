@@ -12,6 +12,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
@@ -100,7 +101,7 @@ private fun LetterIcon(label: String, shape: AppIconShape, size: Dp) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = label.take(1).uppercase(),
+            text = label.take(1).uppercase(LocalLocale.current.platformLocale),
             style = typography.copy(fontSize = typography.fontSize * (size / Sizes.AppIcon)),
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )

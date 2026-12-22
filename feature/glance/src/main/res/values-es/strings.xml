@@ -6,8 +6,6 @@
   <string name="glance_action_open_battery">Abrir los ajustes de batería</string>
   <string name="glance_action_open_event">Abrir el evento</string>
   <string name="glance_action_allow_calendar">Permitir acceso al calendario</string>
-  <string name="glance_action_hide_media">Ocultar controles multimedia</string>
-  <string name="glance_action_show_media">Mostrar controles multimedia</string>
   <string name="glance_action_open_menu">Abrir el menú principal</string>
   <string name="glance_action_open_search">Abrir búsqueda</string>
   <string name="glance_action_lock_screen">Bloquear la pantalla</string>
@@ -46,7 +44,6 @@
   <string name="glance_menu_battery_percentage_summary">Mostrar siempre la batería en el encabezado</string>
   <string name="glance_menu_move_block">Mover reloj y favoritos</string>
   <string name="glance_menu_go_to_favourites">Ir a favoritos</string>
-  <string name="glance_menu_go_to_favourites_summary">Mantén pulsado un favorito para reordenarlo</string>
   <string name="glance_menu_settings">Ajustes de DastLauncher</string>
 
   <string name="glance_slot_alarm">Alarma %1$s</string>
@@ -212,7 +209,7 @@
   <string name="glance_menu_bluetooth_summary">Muestra un dispositivo conectado y su batería</string>
   <string name="glance_menu_bluetooth_choose">Elegir dispositivo</string>
   <string name="glance_bluetooth_title">Dispositivo Bluetooth</string>
-  <string name="glance_bluetooth_show_on_home">Mostrar en la pantalla de inicio</string>
+  <string name="glance_bluetooth_show_on_home">Mostrar en la pantalla principal</string>
   <string name="glance_bluetooth_access">Acceso a Bluetooth</string>
   <string name="glance_bluetooth_access_allowed">Permitido</string>
   <string name="glance_bluetooth_access_missing">No permitido. Toca para permitirlo.</string>

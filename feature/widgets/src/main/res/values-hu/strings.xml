@@ -3,7 +3,7 @@
   <string name="widgets_picker_title">Widget kiválasztása</string>
   <string name="widgets_picker_subtitle">Koppintson egy widgetre a hozzáadásához</string>
   <string name="widgets_picker_suggestions">Javaslatok</string>
-  <string name="widgets_picker_expanded">Kibontva</string>
+  <string name="widgets_picker_expanded">Kinyitva</string>
   <string name="widgets_picker_collapsed">Összecsukva</string>
   <plurals name="widgets_picker_widget_count">
     <item quantity="one">%1$d widget</item>

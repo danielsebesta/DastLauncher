@@ -23,11 +23,13 @@
     <string name="settings_mode_name_counter">%1$d von %2$d</string>
     <string name="settings_mode_favourites">Favoriten in diesem Modus</string>
     <string name="settings_mode_hidden">In diesem Modus ausgeblendet</string>
-    <string name="settings_mode_apps_count">%1$d Apps</string>
+    <plurals name="settings_mode_apps_count">
+      <item quantity="one">%1$d App</item>
+      <item quantity="other">%1$d Apps</item>
+    </plurals>
     <string name="settings_mode_wallpaper">Hintergrund</string>
     <string name="settings_mode_wallpaper_none">Keiner</string>
     <string name="settings_mode_wallpaper_set">Gewählt, gilt, solange dieser Modus aktiv ist</string>
-    <string name="settings_mode_wallpaper_choose">Auswählen…</string>
     <string name="settings_mode_wallpaper_clear">Entfernen</string>
     <string name="settings_mode_schedule">Zeitplan</string>
     <string name="settings_mode_schedule_none">Nur manuell</string>
@@ -35,19 +37,17 @@
     <string name="settings_mode_schedule_end">Endet</string>
     <string name="settings_mode_nfc">NFC-Tag</string>
     <string name="settings_mode_nfc_bind">Tag zuweisen…</string>
-    <string name="settings_mode_nfc_waiting">Halte einen Tag an das Smartphone</string>
     <string name="settings_mode_nfc_bound">Tag zugewiesen</string>
     <string name="settings_mode_nfc_replace">Tag ersetzen…</string>
     <string name="settings_mode_nfc_unbind">Zuweisung aufheben</string>
     <string name="settings_mode_delete">Modus löschen</string>
-    <string name="settings_mode_delete_active">%1$s ist aktiv. Beim Löschen wechselt die Startseite zurück auf Automatisch.</string>
+    <string name="settings_mode_delete_active">%1$s ist aktiv. Beim Löschen kehrt der Startbildschirm zu Automatisch zurück.</string>
     <string name="settings_mode_delete_scheduled">%1$s hat einen Zeitplan oder NFC-Tag. Beim Löschen wird beides entfernt.</string>
     <string name="settings_mode_save">Speichern</string>
     <string name="home_mode_on">Modus %1$s ist aktiv</string>
     <string name="home_mode_automatic">Modi automatisch</string>
     <string name="home_mode_unknown_tag">Diesem Tag ist kein Modus zugeordnet</string>
     <string name="home_mode_pinned">Modus %1$s ist angeheftet. Wähle Automatisch, um Zeitplan und NFC zu nutzen.</string>
-    <string name="home_mode_editing_note">Du bearbeitest deine Favoriten. %1$s zeigt eine eigene Liste.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="backup_section_modes">Modi</string>
     <string name="settings_search_synonyms_modes">modi, profile, arbeitsmodus, abend, wochenende, fokus, routinen, modes, profiles, work mode, evening, weekend, focus, routines</string>
@@ -61,8 +61,8 @@
     <string name="settings_search_synonyms_mode_nfc">nfc-tag, tag antippen, tag zuweisen, modustag, nfc tag, tap tag, bind tag, mode tag</string>
     <string name="settings_search_synonyms_mode_delete">modus löschen, modus entfernen, delete mode, remove mode</string>
     <plurals name="backup_mode_entries_kept">
-        <item quantity="one">%1$d App in einem Modus ist noch nicht installiert. Sie bleibt im Modus.</item>
-        <item quantity="other">%1$d Apps in Modi sind noch nicht installiert. Sie bleiben in ihren Modi.</item>
+        <item quantity="one">%1$d App in einem Modus ist noch nicht installiert und bleibt im Modus.</item>
+        <item quantity="other">%1$d Apps in Modi sind noch nicht installiert und bleiben in ihren Modi.</item>
     </plurals>
     <string name="settings_modes_intro">Ein Modus gibt dem Startbildschirm eigene Favoriten, ausgeblendete Apps und ein eigenes Hintergrundbild. Er schaltet sich per Zeitplan, per NFC-Tag oder auf deine Wahl ein.</string>
     <string name="settings_modes_group_current">Aktiver Modus</string>

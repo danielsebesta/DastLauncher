@@ -23,11 +23,13 @@
     <string name="settings_mode_name_counter">%1$d van %2$d</string>
     <string name="settings_mode_favourites">Favorieten in deze modus</string>
     <string name="settings_mode_hidden">Verborgen in deze modus</string>
-    <string name="settings_mode_apps_count">%1$d apps</string>
+    <plurals name="settings_mode_apps_count">
+      <item quantity="one">%1$d app</item>
+      <item quantity="other">%1$d apps</item>
+    </plurals>
     <string name="settings_mode_wallpaper">Achtergrond</string>
     <string name="settings_mode_wallpaper_none">Geen</string>
     <string name="settings_mode_wallpaper_set">Gekozen, geldt zolang deze modus actief is</string>
-    <string name="settings_mode_wallpaper_choose">Kiezen…</string>
     <string name="settings_mode_wallpaper_clear">Verwijderen</string>
     <string name="settings_mode_schedule">Schema</string>
     <string name="settings_mode_schedule_none">Alleen handmatig</string>
@@ -35,7 +37,6 @@
     <string name="settings_mode_schedule_end">Eindigt</string>
     <string name="settings_mode_nfc">NFC-tag</string>
     <string name="settings_mode_nfc_bind">Tag koppelen…</string>
-    <string name="settings_mode_nfc_waiting">Houd een tag tegen de telefoon</string>
     <string name="settings_mode_nfc_bound">Tag gekoppeld</string>
     <string name="settings_mode_nfc_replace">Tag vervangen…</string>
     <string name="settings_mode_nfc_unbind">Ontkoppelen</string>
@@ -47,7 +48,6 @@
     <string name="home_mode_automatic">Modi automatisch</string>
     <string name="home_mode_unknown_tag">Aan deze tag is geen modus gekoppeld</string>
     <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies Automatisch om schema en NFC te gebruiken.</string>
-    <string name="home_mode_editing_note">Je bewerkt je favorieten. %1$s heeft een eigen lijst.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="backup_section_modes">Modi</string>
     <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, modi, profielen, werkmodus, avond, weekend, focus, routines</string>

@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 
 @Composable
@@ -24,7 +25,7 @@ internal fun InitialIconContent(text: String) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = text.trim().take(1).uppercase(),
+            text = text.trim().take(1).uppercase(LocalLocale.current.platformLocale),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )

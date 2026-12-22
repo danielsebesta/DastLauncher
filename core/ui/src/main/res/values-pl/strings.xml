@@ -14,7 +14,7 @@
   <string name="ui_notification_access_step_info">Otwórz Informacje o aplikacji</string>
   <string name="ui_notification_access_step_info_body">W Informacjach o aplikacji otwórz menu, wybierz „Zezwól na ustawienia ograniczone” i potwierdź blokadą ekranu.</string>
   <string name="ui_notification_access_step_try">Spróbuj ponownie</string>
-  <string name="ui_notification_access_step_try_body">Otwórz ustawienie ponownie i zezwól na powiadomienia.</string>
+  <string name="ui_notification_access_step_try_body">Otwórz ustawienie ponownie i włącz dostęp do powiadomień.</string>
   <string name="ui_notification_access_restricted_note">Android stosuje tę blokadę wobec aplikacji instalowanych spoza sklepu z aplikacjami. DastLauncher nie może jej pominąć.</string>
   <string name="ui_notification_access_step_done">Gotowe</string>
 </resources>

@@ -9,10 +9,10 @@
   <string name="pin_request_cancel">Zrušit</string>
   <string name="pin_request_close">Zavřít</string>
   <string name="pin_request_already_pinned">Už je v oblíbených</string>
-  <string name="pin_request_cannot_add">Tuto zkratku už nelze přidat</string>
+  <string name="pin_request_cannot_add">Tuto zkratku nelze přidat</string>
   <string name="pin_request_private_space">Zkratky ze Soukromého prostoru přidat nelze</string>
   <string name="pin_request_work_profile">Pracovní</string>
-  <string name="pin_request_widget_title">Přidat tento widget na plochu?</string>
+  <string name="pin_request_widget_title">Přidat widget na domovskou obrazovku?</string>
   <string name="pin_request_add_widget">Přidat widget</string>
-  <string name="pin_request_widget_cannot_add">Tento widget už nelze přidat</string>
+  <string name="pin_request_widget_cannot_add">Tento widget nelze přidat</string>
 </resources>

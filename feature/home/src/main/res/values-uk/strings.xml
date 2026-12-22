@@ -36,12 +36,6 @@
   <string name="home_app_action_move_up">Перемістити вгору</string>
   <string name="home_app_action_move_down">Перемістити вниз</string>
   <string name="home_folder_action_open">Відкрити папку</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d додаток</item>
-    <item quantity="few">%1$d додатки</item>
-    <item quantity="many">%1$d додатків</item>
-    <item quantity="other">%1$d додатка</item>
-  </plurals>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d елемент</item>
     <item quantity="few">%1$d елементи</item>
@@ -51,7 +45,7 @@
   <string name="home_empty_favourites">Поки що в обраному нічого немає. Утримайте додаток у списку, щоб додати його.</string>
   <string name="home_error_title">Не вдалося завантажити додатки</string>
   <string name="home_error_retry">Повторити</string>
-  <string name="home_app_unavailable">%1$s більше недоступний</string>
+  <string name="home_app_unavailable">Додаток %1$s більше недоступний</string>
   <string name="home_options_action_failed">Не вдалося відкрити. Спробуйте ще раз.</string>
   <string name="home_loading">Завантаження додатків</string>
   <string name="home_section_heading">Розділ %1$s</string>
@@ -61,7 +55,7 @@
   <string name="home_tag_archived">Архівовано</string>
   <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">Робочі додатки</string>
-  <string name="home_work_apps_needs_home_app">Щоб призупиняти робочі додатки, зробіть DastLauncher головним додатком.</string>
+  <string name="home_work_apps_needs_home_app">Щоб призупиняти робочі додатки, зробіть DastLauncher додатком головного екрана.</string>
   <string name="home_private_title">Приватний простір</string>
   <string name="home_private_lock">Заблокувати</string>
   <string name="home_private_unlock">Розблокувати</string>
@@ -110,9 +104,9 @@
   <string name="home_shortcut_still_in_list">%1$s вилучено з обраного, але лишилося в списку</string>
   <string name="home_shortcut_added_to_favourites">%1$s додано до обраного</string>
   <string name="home_shortcut_unavailable">Цей ярлик більше недоступний</string>
-  <string name="home_shortcut_no_longer_available">%1$s більше недоступний</string>
+  <string name="home_shortcut_no_longer_available">Ярлик %1$s більше недоступний</string>
   <string name="home_shortcut_set_as_home">Ярлики з\'являться, коли DastLauncher стане головним екраном</string>
-  <string name="home_shortcut_open_owner_sheet">Відкрити панель %1$s</string>
+  <string name="home_shortcut_open_owner_sheet">Відкрити меню додатка: %1$s</string>
   <string name="home_shortcut_remove_from_folder">Вилучити з папки</string>
   <string name="home_shortcut_rename">Перейменувати</string>
   <string name="home_shortcut_folder">Папка</string>
@@ -127,8 +121,6 @@
   <string name="home_shortcut_cancel">Скасувати</string>
   <string name="home_shortcut_back">Назад</string>
   <string name="home_shortcut_folder_title">Папка</string>
-  <string name="home_shortcut_new_folder">Нова папка</string>
   <string name="home_shortcut_new_folder_hint">Назва папки</string>
   <string name="home_shortcut_create_folder">Створити папку</string>
-  <string name="home_shortcut_in_folder">У папці %1$s</string>
 </resources>

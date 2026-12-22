@@ -13,7 +13,7 @@
   <string name="apppopup_heading_shortcuts">Scorciatoie</string>
   <string name="apppopup_heading_actions">Azioni</string>
   <string name="apppopup_shortcuts_need_home">Imposta DastLauncher come app Home per vedere le scorciatoie</string>
-  <string name="apppopup_set_as_home">Imposta come Home</string>
+  <string name="apppopup_set_as_home">Imposta come app Home</string>
   <string name="apppopup_create_shortcut">Crea scorciatoia</string>
   <string name="apppopup_tag_work">Lavoro</string>
   <string name="apppopup_tag_private">Privato</string>
@@ -101,7 +101,7 @@
   <string name="apppopup_tile_favourite">Preferito</string>
   <string name="apppopup_tile_icon">Icona</string>
   <string name="apppopup_icon_system">Predefinita di sistema</string>
-  <string name="apppopup_icon_system_summary">Segue i pacchetti di icone e l’icona di sistema</string>
+  <string name="apppopup_icon_system_summary">Icona del pacchetto di icone o predefinita dell’app</string>
   <string name="apppopup_heading_icon_packs">Pacchetti di icone</string>
   <string name="apppopup_icon_themed">Pacchetto a tema</string>
   <string name="apppopup_heading_symbols">Simboli</string>

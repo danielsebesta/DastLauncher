@@ -9,7 +9,7 @@
   <string name="home_rail_action_next">Következő szakasz</string>
   <string name="home_rail_action_first">Első szakasz</string>
   <string name="home_rail_action_last">Utolsó szakasz</string>
-  <string name="home_rail_action_home">Kezdőlap</string>
+  <string name="home_rail_action_home">Kezdőképernyő</string>
   <string name="home_action_open_app_list">Alkalmazáslista megnyitása</string>
   <string name="home_action_search">Keresés</string>
   <string name="home_action_notifications">Értesítések</string>
@@ -25,7 +25,7 @@
   <string name="home_menu_title">Főmenü</string>
   <string name="home_menu_widgets">Widgetek</string>
   <string name="home_menu_edit_favourites">Kedvencek átrendezése</string>
-  <string name="home_menu_edit_favourites_summary">Húzd a sorokat a helyükre</string>
+  <string name="home_menu_edit_favourites_summary">Húzza a sorokat a helyükre</string>
   <string name="home_menu_wallpaper">Háttérkép</string>
   <string name="home_settings_row">Beállítások</string>
   <string name="home_app_action_open">Megnyitás</string>
@@ -36,10 +36,6 @@
   <string name="home_app_action_move_up">Mozgatás felfelé</string>
   <string name="home_app_action_move_down">Mozgatás lefelé</string>
   <string name="home_folder_action_open">Mappa megnyitása</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d alkalmazás</item>
-    <item quantity="other">%1$d alkalmazás</item>
-  </plurals>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d elem</item>
     <item quantity="other">%1$d elem</item>
@@ -107,8 +103,8 @@
   <string name="home_shortcut_added_to_favourites">%1$s hozzáadva a kedvencekhez</string>
   <string name="home_shortcut_unavailable">Ez a parancsikon már nem elérhető</string>
   <string name="home_shortcut_no_longer_available">%1$s már nem elérhető</string>
-  <string name="home_shortcut_set_as_home">A parancsikonok megnyitásához állítsa be a DastLaunchert kezdőképernyő-alkalmazásnak</string>
-  <string name="home_shortcut_open_owner_sheet">%1$s parancsikonjainak megnyitása</string>
+  <string name="home_shortcut_set_as_home">A parancsikonok megnyitásához állítsa be a DastLaunchert kezdőképernyőként.</string>
+  <string name="home_shortcut_open_owner_sheet">%1$s paneljának megnyitása</string>
   <string name="home_shortcut_remove_from_folder">Eltávolítás a mappából</string>
   <string name="home_shortcut_rename">Átnevezés</string>
   <string name="home_shortcut_folder">Mappa</string>
@@ -123,8 +119,6 @@
   <string name="home_shortcut_cancel">Mégse</string>
   <string name="home_shortcut_back">Vissza</string>
   <string name="home_shortcut_folder_title">Mappa</string>
-  <string name="home_shortcut_new_folder">Új mappa</string>
   <string name="home_shortcut_new_folder_hint">Mappa neve</string>
   <string name="home_shortcut_create_folder">Mappa létrehozása</string>
-  <string name="home_shortcut_in_folder">%1$s mappában</string>
 </resources>

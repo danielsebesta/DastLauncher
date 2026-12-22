@@ -9,5 +9,4 @@
   <string name="home_undo_favourite_restored">%1$s weer bij favorieten</string>
   <string name="home_undo_restore_failed">Ongedaan maken is mislukt. Er is niets gewijzigd.</string>
   <string name="home_undo_shortcut_restored">%1$s is terug</string>
-  <string name="home_undo_dismiss">Sluiten</string>
 </resources>

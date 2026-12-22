@@ -1,1 +1,1 @@
-Launcher se seznamem aplikací pro jednu ruku. Bez internetu a bez účtu.
+Launcher se seznamem aplikací pro jednu ruku. Bez účtu a přístupu k internetu.

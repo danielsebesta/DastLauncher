@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -169,7 +170,7 @@ private fun TonalMonogramPlaceholder(label: String, shape: AppIconShape, modifie
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = label.take(1).uppercase(),
+            text = label.take(1).uppercase(LocalLocale.current.platformLocale),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )

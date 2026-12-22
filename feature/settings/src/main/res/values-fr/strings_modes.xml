@@ -4,7 +4,6 @@
   <string name="home_mode_automatic">Modes automatiques</string>
   <string name="home_mode_unknown_tag">Aucun mode n\'est associé à ce tag</string>
   <string name="home_mode_pinned">%1$s est épinglé. Choisissez Automatique pour utiliser la planification et le NFC.</string>
-  <string name="home_mode_editing_note">Vous modifiez vos favoris. %1$s affiche sa propre liste.</string>
   <string name="home_mode_switcher">Mode\u00A0: %1$s</string>
   <string name="settings_modes_title">Modes</string>
   <string name="settings_modes_summary_none">Automatique</string>
@@ -29,11 +28,14 @@
   <string name="settings_mode_name_counter">%1$d sur %2$d</string>
   <string name="settings_mode_favourites">Favoris de ce mode</string>
   <string name="settings_mode_hidden">Masquées dans ce mode</string>
-  <string name="settings_mode_apps_count">%1$d applis</string>
+  <plurals name="settings_mode_apps_count">
+    <item quantity="one">%1$d appli</item>
+    <item quantity="many">%1$d applis</item>
+    <item quantity="other">%1$d applis</item>
+  </plurals>
   <string name="settings_mode_wallpaper">Fond d\'écran</string>
   <string name="settings_mode_wallpaper_none">Aucun</string>
   <string name="settings_mode_wallpaper_set">Choisi, appliqué pendant que ce mode est actif</string>
-  <string name="settings_mode_wallpaper_choose">Choisir…</string>
   <string name="settings_mode_wallpaper_clear">Retirer</string>
   <string name="settings_mode_schedule">Planification</string>
   <string name="settings_mode_schedule_none">Manuel uniquement</string>
@@ -41,7 +43,6 @@
   <string name="settings_mode_schedule_end">Fin</string>
   <string name="settings_mode_nfc">Tag NFC</string>
   <string name="settings_mode_nfc_bind">Associer un tag…</string>
-  <string name="settings_mode_nfc_waiting">Approchez un tag du téléphone</string>
   <string name="settings_mode_nfc_bound">Tag associé</string>
   <string name="settings_mode_nfc_replace">Remplacer le tag…</string>
   <string name="settings_mode_nfc_unbind">Dissocier</string>

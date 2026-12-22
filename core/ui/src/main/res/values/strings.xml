@@ -7,12 +7,12 @@
   <string name="ui_notification_access_why">Shows notification previews, unread badges, and media controls.</string>
   <string name="ui_notification_access_private">Notifications stay in memory only. Nothing is saved or sent — DastLauncher has no internet access.</string>
   <string name="ui_notification_access_continue">Continue</string>
-  <string name="ui_notification_access_restricted_link">Blocked by \"Restricted setting\"?</string>
+  <string name="ui_notification_access_restricted_link">Blocked by “Restricted setting”?</string>
   <string name="ui_notification_access_restricted_title">Allow restricted settings</string>
   <string name="ui_notification_access_step_open">Open Notification access</string>
-  <string name="ui_notification_access_step_open_body">Android will show a \"Restricted setting\" message.</string>
+  <string name="ui_notification_access_step_open_body">Android will show a “Restricted setting” message.</string>
   <string name="ui_notification_access_step_info">Open App info</string>
-  <string name="ui_notification_access_step_info_body">Open the top-right menu, tap \"Allow restricted settings\", and confirm.</string>
+  <string name="ui_notification_access_step_info_body">Open the top-right menu, tap “Allow restricted settings”, and confirm.</string>
   <string name="ui_notification_access_step_try">Try again</string>
   <string name="ui_notification_access_step_try_body">Go back and turn on Notification access.</string>
   <string name="ui_notification_access_restricted_note">Required by Android for apps installed outside an app store.</string>

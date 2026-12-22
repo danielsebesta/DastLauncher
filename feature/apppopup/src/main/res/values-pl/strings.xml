@@ -60,7 +60,7 @@
   <string name="apppopup_notice_shown">Pokazywane wszędzie</string>
   <string name="apppopup_notice_removed_favourite">Usunięto z ulubionych</string>
   <string name="apppopup_notice_folder_deleted">Folder usunięty</string>
-  <string name="apppopup_notice_unavailable">%1$s nie jest już dostępna</string>
+  <string name="apppopup_notice_unavailable">Aplikacja %1$s nie jest już dostępna</string>
   <string name="apppopup_notice_shortcut_unavailable">Ten skrót jest już niedostępny</string>
   <string name="apppopup_row_popup_title">Powiadomienia i skróty aplikacji %1$s</string>
   <string name="apppopup_more_options">Więcej opcji</string>

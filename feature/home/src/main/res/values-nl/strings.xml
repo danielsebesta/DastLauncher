@@ -36,10 +36,6 @@
   <string name="home_app_action_move_up">Omhoog</string>
   <string name="home_app_action_move_down">Omlaag</string>
   <string name="home_folder_action_open">Map openen</string>
-  <plurals name="home_folder_app_count">
-    <item quantity="one">%1$d app</item>
-    <item quantity="other">%1$d apps</item>
-  </plurals>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d item</item>
     <item quantity="other">%1$d items</item>
@@ -70,7 +66,7 @@
   <string name="home_paused_turn_on">Aanzetten</string>
   <string name="home_paused_cancel">Annuleren</string>
   <string name="home_not_home_message">DastLauncher is nog niet je startapp.</string>
-  <string name="home_not_home_set">Instellen als startscherm</string>
+  <string name="home_not_home_set">Instellen als startapp</string>
   <string name="home_not_home_not_now">Niet nu</string>
   <string name="home_action_camera">Camera</string>
   <string name="home_action_button_choose">Kies wat de knop doet</string>
@@ -123,8 +119,6 @@
   <string name="home_shortcut_cancel">Annuleren</string>
   <string name="home_shortcut_back">Terug</string>
   <string name="home_shortcut_folder_title">Map</string>
-  <string name="home_shortcut_new_folder">Nieuwe map</string>
   <string name="home_shortcut_new_folder_hint">Mapnaam</string>
   <string name="home_shortcut_create_folder">Map maken</string>
-  <string name="home_shortcut_in_folder">In %1$s</string>
 </resources>

@@ -5,6 +5,14 @@ internal object TargetApp {
 
     const val APP_LIST = "home_app_list"
     const val RAIL = "home_rail"
+    const val ACTION_BUTTON = "home_action_button"
+    const val APP_ROW_PREFIX = "home_app_row"
+
+    const val NEXT_TRACK = "Next track"
+    const val SEARCH_TEXT = "c"
+
+    const val NOTIFICATION_LISTENER =
+        "$PACKAGE/dev.sebesta.dastlauncher.data.notifications.DastNotificationListenerService"
 
     const val ONBOARDING_START_EMPTY = "Start empty"
 

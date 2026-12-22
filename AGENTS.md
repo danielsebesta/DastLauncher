@@ -30,7 +30,7 @@ On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppD
 | `./gradlew spotlessApply` | Formats Kotlin sources and Gradle scripts. `spotlessCheck`, part of `check`, only reports |
 | `./gradlew detekt` | Static analysis with the Compose rules, configured in `config/detekt/detekt.yml` |
 | `./gradlew :app:installDebug` | Installs the debug build, `dev.sebesta.dastlauncher.debug`, on the connected device or emulator |
-| `./gradlew :benchmark:connectedBenchmarkBenchmarkAndroidTest` | Runs the macrobenchmarks on the connected device or emulator: cold start of the home activity, scrolling the app list, scrubbing the alphabet rail. They measure the `benchmark` build type, so `check` only compiles them: timings need a device and an undisturbed machine. `./gradlew :app:generateReleaseBaselineProfile` walks the same journeys to regenerate the Baseline Profile |
+| `./gradlew :benchmark:connectedBenchmarkBenchmarkAndroidTest` | Runs the macrobenchmarks on the connected device or emulator: cold start of the home activity, scrolling the app list, scrubbing the alphabet rail. They measure the `benchmark` build type, which includes the Baseline Profile, so `check` only compiles them: timings need a device and an undisturbed machine. `./gradlew :app:generateReleaseBaselineProfile` walks the same journeys to regenerate the Baseline Profile |
 
 - While you work on one module, run only its tasks, for example `./gradlew :app:testDebugUnitTest :app:detekt`.
 - CI sets `CI=true`, which turns Android Lint warnings into errors. Locally they are only reported, so run `CI=true ./gradlew lint` to see what CI will reject.

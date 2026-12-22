@@ -13,6 +13,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -88,6 +89,7 @@ fun SearchRoute(
         state = uiState,
         onEvent = viewModel::onEvent,
         modifier = modifier.graphicsLayer {
+            compositingStrategy = CompositingStrategy.ModulateAlpha
             alpha = searchBackAlpha(backPreview.progress, reducedMotion)
         },
         focusRequester = focusRequester,

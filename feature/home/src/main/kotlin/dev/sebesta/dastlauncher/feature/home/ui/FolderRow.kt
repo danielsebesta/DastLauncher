@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -67,6 +68,7 @@ internal fun FolderRow(
         modifier = modifier
             .rowPlateBleed(bleed)
             .graphicsLayer {
+                compositingStrategy = CompositingStrategy.ModulateAlpha
                 this.alpha = alpha()
                 translationX = environment.swipe.offsetOf(key)
                 translationY = environment.drag.translationOf(key)

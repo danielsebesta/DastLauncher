@@ -24,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -86,6 +87,7 @@ internal fun HomeWithSearch(
             reveal,
             (if (searchOpen) Modifier.clearAndSetSemantics {} else Modifier).graphicsLayer {
                 val progress = overlay.value
+                compositingStrategy = CompositingStrategy.ModulateAlpha
                 alpha = (1f - progress).coerceIn(0f, 1f)
                 translationY = -homeLift * progress
                 val scale = 1f - HOME_SHRINK * progress

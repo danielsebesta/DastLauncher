@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -86,6 +87,7 @@ internal fun ShortcutRow(
         modifier = modifier
             .rowPlateBleed(bleed)
             .graphicsLayer {
+                compositingStrategy = CompositingStrategy.ModulateAlpha
                 this.alpha = alpha()
                 translationX = environment.swipe.offsetOf(id)
                 translationY = environment.drag.translationOf(id)

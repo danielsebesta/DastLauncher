@@ -17,9 +17,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import kotlinx.coroutines.CancellationException
 
 private const val ON_SCRIM_FROM = 0.5f
@@ -31,12 +34,25 @@ internal class ListScrim {
     var backProgress by mutableFloatStateOf(0f)
 
     var opening by mutableStateOf(false)
+    var inkHeld by mutableStateOf(false)
 
     val visible: Float get() = scrimVisibleDuringBack(fraction.value, backProgress)
 
     val listAlpha: Float get() = if (opening && backProgress == 0f) 1f else visible
 
-    val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
+    val coversWallpaper: Boolean by derivedStateOf { inkHeld || visible > ON_SCRIM_FROM }
+}
+
+internal fun sameInk(onScrim: Color, onWallpaper: Color): Boolean =
+    (onScrim.luminance() > HALF_LUMINANCE) == (onWallpaper.luminance() > HALF_LUMINANCE)
+
+private const val HALF_LUMINANCE = 0.5f
+
+@Composable
+internal fun HoldInkWhileScrubbing(scrim: ListScrim, column: HomeColumnState) {
+    val same = sameInk(MaterialTheme.colorScheme.onSurface, DastTheme.onWallpaperColors.onWallpaper)
+    val held = same && column.scrubbingList
+    SideEffect { scrim.inkHeld = held }
 }
 
 @Composable

@@ -95,7 +95,7 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 2. **Home dim**: optional, default about 20–30 % black or a soft vertical gradient behind text only; adjustable in
    settings (0–60 %). On light wallpapers on-wallpaper text gets a light shadow.
 3. **Solid Material You scrim** for the A–Z list, search and full popups: animate in (about 200 ms, expressive effects
-   spec) a near-opaque `surface` / `surfaceContainerLow` (92–100 % alpha) from the dynamic scheme, so every list is fully
+   spec) `surface` / `surfaceContainerLow` from the dynamic scheme (the A–Z list at 78 %, so the wallpaper still shows through and body text keeps 4.5:1 on a white one; search and popups 92–100 %), so every list is fully
    readable; it animates out with predictive back.
 
 ## 6. Material You and M3 Expressive, where it shows

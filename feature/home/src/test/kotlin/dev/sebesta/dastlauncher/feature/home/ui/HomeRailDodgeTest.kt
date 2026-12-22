@@ -16,13 +16,13 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import kotlin.math.abs
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
@@ -62,37 +62,45 @@ class HomeRailDodgeTest {
         assertTrue("bubble bottom ${bubble.bottom} over window bottom ${window.bottom}", bubble.bottom <= window.bottom)
     }
 
-    private fun assertDodgesTowardsThumb(thumbSide: ThumbSide, reducedMotion: Boolean = false) {
+    private fun assertHopsOnlyAtTheScreenEdge(thumbSide: ThumbSide, reducedMotion: Boolean = false) {
         show(thumbSide, reducedMotion = reducedMotion)
         val density = compose.activity.resources.displayMetrics.density
         val window = compose.onRoot().fetchSemanticsNode().boundsInRoot
         val strip = stripBounds()
-        val start = Offset(strip.center.x, strip.top + strip.height * FINGER_HEIGHT_SHARE)
-        val normal = touchAndMeasureBubble(start)
-        val pulled = moveAndMeasureBubble(Offset(window.center.x, start.y))
-        assertStaysOnDefaultSide(thumbSide, normal, pulled)
-
-        val farX = if (thumbSide == ThumbSide.Right) window.left + 20f else window.right - 20f
-        val dodged = moveAndMeasureBubble(Offset(farX, start.y))
-        val movedPx = 40f * density
-        assertDodgedPastTheFinger(thumbSide, pulled, dodged, farX)
-
-        val hysteresisX = if (thumbSide == ThumbSide.Right) {
-            window.right - HYSTERESIS_EDGE_DP * density
-        } else {
-            window.left + HYSTERESIS_EDGE_DP * density
+        val y = strip.top + strip.height * FINGER_HEIGHT_SHARE
+        fun fromFarEdge(distanceDp: Float): Offset {
+            val distance = distanceDp * density
+            return Offset(if (thumbSide == ThumbSide.Right) window.left + distance else window.right - distance, y)
         }
-        val held = moveAndMeasureBubble(Offset(hysteresisX, start.y))
-        assertDodgedPastTheFinger(thumbSide, pulled, held, hysteresisX)
+        val start = touchAndMeasureBubble(Offset(strip.center.x, y))
+
+        listOf(300f, 180f, STILL_AHEAD_DP).forEach { distance ->
+            val finger = fromFarEdge(distance)
+            assertAhead(thumbSide, moveAndMeasureBubble(finger), finger.x)
+        }
+        listOf(HOPPED_DP, 40f, 0.5f, HELD_DP).forEach { distance ->
+            val finger = fromFarEdge(distance)
+            assertBehind(thumbSide, moveAndMeasureBubble(finger), finger.x)
+        }
+        val back = fromFarEdge(RETURNED_DP)
+        assertAhead(thumbSide, moveAndMeasureBubble(back), back.x)
+        moveAndMeasureBubble(fromFarEdge(HOPPED_DP))
 
         compose.onRoot().performTouchInput { up() }
         compose.waitForIdle()
-        val repeated = touchAndMeasureBubble(start)
-        assertTrue(
-            "a new touch starts from the default side: $normal vs $repeated",
-            abs(repeated.center.x - normal.center.x) < movedPx,
-        )
+        val repeated = touchAndMeasureBubble(Offset(strip.center.x, y))
+        assertEquals("a new touch starts ahead of the finger", start.center.x, repeated.center.x, 1f)
         compose.onRoot().performTouchInput { up() }
+    }
+
+    private fun assertAhead(thumbSide: ThumbSide, bubble: Rect, fingerX: Float) {
+        val ahead = if (thumbSide == ThumbSide.Right) bubble.right < fingerX else bubble.left > fingerX
+        assertTrue("the bubble $bubble is not ahead of the finger at $fingerX", ahead)
+    }
+
+    private fun assertBehind(thumbSide: ThumbSide, bubble: Rect, fingerX: Float) {
+        val behind = if (thumbSide == ThumbSide.Right) bubble.left > fingerX else bubble.right < fingerX
+        assertTrue("the bubble $bubble is not behind the finger at $fingerX", behind)
     }
 
     private fun touchAndMeasureBubble(point: Offset): Rect {
@@ -107,44 +115,14 @@ class HomeRailDodgeTest {
         return bubbleBounds().also(::assertBubbleInsideWindow)
     }
 
-    private fun assertStaysOnDefaultSide(thumbSide: ThumbSide, normal: Rect, pulled: Rect) {
-        if (thumbSide == ThumbSide.Right) {
-            assertTrue(
-                "pulling halfway keeps the bubble left of rest: $normal vs $pulled",
-                pulled.center.x < normal.center.x,
-            )
-        } else {
-            assertTrue(
-                "pulling halfway keeps the bubble right of rest: $normal vs $pulled",
-                pulled.center.x > normal.center.x,
-            )
-        }
-    }
-
-    private fun assertDodgedPastTheFinger(thumbSide: ThumbSide, pulled: Rect, dodged: Rect, fingerX: Float) {
-        if (thumbSide == ThumbSide.Right) {
-            assertTrue("bubble should dodge right: pulled $pulled dodged $dodged", dodged.center.x > pulled.center.x)
-            assertTrue("bubble should clear the finger at $fingerX: $dodged", dodged.left > fingerX)
-        } else {
-            assertTrue("bubble should dodge left: pulled $pulled dodged $dodged", dodged.center.x < pulled.center.x)
-            assertTrue("bubble should clear the finger at $fingerX: $dodged", dodged.right < fingerX)
-        }
-    }
+    @Test
+    fun theBubbleHopsOnlyAtTheLeftScreenEdgeForTheRightHand() = assertHopsOnlyAtTheScreenEdge(ThumbSide.Right)
 
     @Test
-    fun draggingFarInwardDodgesTheBubbleToTheRightForTheRightHand() {
-        assertDodgesTowardsThumb(ThumbSide.Right)
-    }
+    fun theBubbleHopsOnlyAtTheRightScreenEdgeForTheLeftHand() = assertHopsOnlyAtTheScreenEdge(ThumbSide.Left)
 
     @Test
-    fun draggingFarInwardDodgesTheBubbleToTheLeftForTheLeftHand() {
-        assertDodgesTowardsThumb(ThumbSide.Left)
-    }
-
-    @Test
-    fun reducedMotionSnapsTheDodgedBubbleImmediately() {
-        assertDodgesTowardsThumb(ThumbSide.Right, reducedMotion = true)
-    }
+    fun withReducedMotionTheHopIsImmediate() = assertHopsOnlyAtTheScreenEdge(ThumbSide.Right, reducedMotion = true)
 
     @Test
     fun swipingOutsideTheRailNeverShowsTheBubble() {
@@ -167,6 +145,9 @@ class HomeRailDodgeTest {
 
     private companion object {
         const val FINGER_HEIGHT_SHARE = 0.4f
-        const val HYSTERESIS_EDGE_DP = 296f
+        const val STILL_AHEAD_DP = 65f
+        const val HOPPED_DP = 59f
+        const val HELD_DP = 97f
+        const val RETURNED_DP = 106f
     }
 }

@@ -51,7 +51,6 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
-import dev.sebesta.dastlauncher.feature.home.rail.RailWave
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -81,7 +80,7 @@ internal fun AlphabetRail(
             .offset { IntOffset(strip.left.roundToInt(), strip.top.roundToInt()) }
             .size(with(density) { strip.width.toDp() }, with(density) { strip.height.toDp() })
             .systemGestureExclusion { coordinates ->
-                plannedExclusionRect(coordinates, density, layout.thumbSide, systemGestureLeft, systemGestureRight)
+                plannedExclusionRect(coordinates, layout.thumbSide, systemGestureLeft, systemGestureRight)
             }
             .semantics {
                 testTag = HomeTestTags.RAIL
@@ -203,26 +202,25 @@ private fun DrawScope.drawRail(
 ) {
     val geometry = layout.geometry
     val strength = controller.strength.value
-    val active = strength > 0f
-    val highlighted = if (active) controller.selectedEntry.intValue else committedEntry
+    val active = strength != 0f
+    val scrubbing = strength > 0f
     val frame = controller.frame()
     val top = layout.strip.top
+    val drop = controller.railDrop()
     val baseX = if (layout.thumbSide == ThumbSide.Right) size.width - paint.glyphInset else paint.glyphInset
 
     entries.forEachIndexed { index, entry ->
-        val weight = if (active) frame.glyphWeight(index) else 0f
         val shift = if (active) frame.glyphOffset(index) else 0f
-        val centerY = (if (active) frame.glyphY(index) else geometry.centerY(index)) - top
-        val isHighlighted = index == highlighted
-        val alpha = visibility * if (isHighlighted) 1f else RailWave.opacity(weight)
-        val center = Offset(RailWave.glyphX(baseX, shift, layout.thumbSide), centerY)
+        val centerY = geometry.centerY(index) - top + drop
+        val isHighlighted = !scrubbing && index == committedEntry
+        val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
         val glyphColor = if (isHighlighted) paint.accent else paint.color
         val text = if (entry.kind == RailEntryKind.Section || entry.kind == RailEntryKind.Symbols) {
             if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
         } else {
             null
         }
-        drawEntry(entry, center, alpha, isHighlighted, glyphColor, paint, text)
+        drawEntry(entry, center, visibility, isHighlighted, glyphColor, paint, text)
     }
 }
 

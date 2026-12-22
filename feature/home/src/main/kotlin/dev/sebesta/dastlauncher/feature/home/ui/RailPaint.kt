@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.feature.home.rail.BubblePath
 import dev.sebesta.dastlauncher.feature.home.rail.WaveShape
 import kotlin.math.roundToInt
 
@@ -62,24 +63,31 @@ internal fun rememberRailPaint(pitch: Float): RailPaint {
     }
 }
 
-internal fun waveShare(reducedEffects: Boolean): Float = if (reducedEffects) HomeTokens.REDUCED_WAVE_SHARE else 1f
-
-internal fun waveShape(density: Density, reducedEffects: Boolean): WaveShape = with(density) {
+internal fun waveShape(density: Density): WaveShape = with(density) {
     WaveShape(
-        base = 0f,
         restInset = HomeTokens.GlyphEdgeInset.toPx(),
-        gap = HomeTokens.BubbleGap.toPx(),
-        glyphHalfWidth = HomeTokens.GlyphHalfWidth.toPx(),
-        margin = HomeTokens.WaveEdgeMargin.toPx(),
-        share = waveShare(reducedEffects),
-        baseShare = HomeTokens.WAVE_PEAK_SHARE,
-        fingerClearance = HomeTokens.BubbleFingerClearance.toPx(),
+        lead = HomeTokens.WaveLead.toPx(),
+        margin = bubbleRoom().toPx(),
+        give = HomeTokens.WaveGive.toPx(),
+    )
+}
+
+private fun bubbleRoom() =
+    HomeTokens.BubbleLetterGap + Sizes.LetterBubbleCompact + HomeTokens.BubbleEdgePadding
+
+internal fun bubblePath(density: Density): BubblePath = with(density) {
+    BubblePath(
+        letterGap = HomeTokens.BubbleLetterGap.toPx(),
+        fingerGap = HomeTokens.BubbleFingerGap.toPx(),
+        edgePadding = HomeTokens.BubbleEdgePadding.toPx(),
+        coverMargin = HomeTokens.BubbleCoverMargin.toPx(),
+        returnCushion = HomeTokens.BubbleReturnCushion.toPx(),
+        hopLift = HomeTokens.BubbleHopLift.toPx(),
     )
 }
 
 @Composable
 internal fun rememberWaveShape(): WaveShape {
     val density = LocalDensity.current
-    val reducedEffects = DastTheme.reducedEffects
-    return remember(density, reducedEffects) { waveShape(density, reducedEffects) }
+    return remember(density) { waveShape(density) }
 }

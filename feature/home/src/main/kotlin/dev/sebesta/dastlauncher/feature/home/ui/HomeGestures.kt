@@ -378,7 +378,13 @@ internal fun rememberHomeGestures(
     }
     val spatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     var railSpec = spatialSpec
-    ExpressiveMotion { railSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>() }
+    var railSettleSpec = spatialSpec
+    var railFollowSpec = spatialSpec
+    ExpressiveMotion {
+        railSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+        railSettleSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+        railFollowSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+    }
     val appsById = remember(state.favourites, state.sections, state.privateSpace) {
         val listed = state.sections.flatMap { section ->
             section.rows.filterIsInstance<HomeListRow.App>().map { it.entry }
@@ -401,7 +407,10 @@ internal fun rememberHomeGestures(
     gestures.controller.config = config
     gestures.controller.reducedMotion = reducedMotion
     gestures.controller.motionSpec = railSpec
+    gestures.controller.settleSpec = railSettleSpec
+    gestures.controller.followSpec = railFollowSpec
     gestures.controller.wave = rememberWaveShape()
+    gestures.controller.bubble.path = remember(density) { bubblePath(density) }
     gestures.controller.fallbackBubbleDiameter = with(density) { Sizes.LetterBubbleCompact.toPx() }
     gestures.thumbSide = state.preferences.thumbSide
     gestures.reducedMotion = reducedMotion

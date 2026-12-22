@@ -54,7 +54,7 @@ internal fun rememberRailPreviewState(
             chooseDisengageDistance = 0f,
         )
         val touching = fingerAtEntry != null
-        val shape = waveShape(density, reducedEffects = false)
+        val shape = waveShape(density)
         val previewEdgeDistance = layout.strip.width / 2f
         val controller = RailController(
             scope = scope,
@@ -64,11 +64,11 @@ internal fun rememberRailPreviewState(
             initialStrength = if (touching) 1f else 0f,
         )
         controller.wave = shape
+        controller.bubble.path = bubblePath(density)
         controller.fallbackBubbleDiameter = with(density) { Sizes.LetterBubbleCompact.toPx() }
         if (fingerAtEntry != null) {
             controller.selectedEntry.intValue = fingerAtEntry
-            controller.fingerY.floatValue = layout.geometry.centerY(fingerAtEntry)
-            controller.edgeDistance.floatValue = previewEdgeDistance
+            controller.place(previewEdgeDistance, layout.geometry.centerY(fingerAtEntry))
         }
         RailPreviewState(entries, layout, controller)
     }

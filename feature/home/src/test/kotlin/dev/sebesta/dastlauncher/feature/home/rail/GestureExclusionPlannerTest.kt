@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home.rail
 
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GestureExclusionPlannerTest {
@@ -11,14 +10,12 @@ class GestureExclusionPlannerTest {
 
     private fun plan(
         strip: PxRect = this.strip,
-        density: Float = 2f,
         thumbSide: ThumbSide = ThumbSide.Right,
         visible: Boolean = true,
         systemGestureLeftPx: Float = Float.POSITIVE_INFINITY,
         systemGestureRightPx: Float = Float.POSITIVE_INFINITY,
     ): List<PxRect> = GestureExclusionPlanner.plan(
         strip = strip,
-        density = density,
         thumbSide = thumbSide,
         visible = visible,
         systemGestureLeftPx = systemGestureLeftPx,
@@ -26,38 +23,8 @@ class GestureExclusionPlannerTest {
     )
 
     @Test
-    fun aStripShorterThan200dpIsShieldedWhole() {
-        val short = PxRect(left = 1000f, top = 1400f, right = 1100f, bottom = 1700f)
-
-        assertEquals(listOf(short), plan(strip = short, density = 2f))
-        assertEquals(listOf(short), plan(strip = short, density = 3f))
-    }
-
-    @Test
-    fun aTallStripIsCutToABottomBandOf200dpAtDensity2() {
-        val planned = plan(density = 2f)
-
-        assertEquals(listOf(PxRect(1000f, 1300f, 1100f, 1700f)), planned)
-        assertEquals(400f, planned.single().height, 0f)
-    }
-
-    @Test
-    fun aTallStripIsCutToABottomBandOf200dpAtDensity3() {
-        val planned = plan(density = 3f)
-
-        assertEquals(listOf(PxRect(1000f, 1100f, 1100f, 1700f)), planned)
-        assertEquals(600f, planned.single().height, 0f)
-    }
-
-    @Test
-    fun theBandStaysInsideTheStripAndEndsAtItsBottom() {
-        val planned = plan(density = 2f).single()
-
-        assertEquals(strip.bottom, planned.bottom, 0f)
-        assertEquals(strip.left, planned.left, 0f)
-        assertEquals(strip.right, planned.right, 0f)
-        assertTrue(planned.top >= strip.top)
-        assertTrue(planned.bottom <= strip.bottom)
+    fun theWholeStripIsShielded() {
+        assertEquals(listOf(strip), plan())
     }
 
     @Test
@@ -69,7 +36,7 @@ class GestureExclusionPlannerTest {
             systemGestureRightPx = 0f,
         )
 
-        assertEquals(listOf(PxRect(0f, 1300f, 100f, 1700f)), planned)
+        assertEquals(listOf(leftStrip), planned)
     }
 
     @Test
@@ -80,7 +47,7 @@ class GestureExclusionPlannerTest {
             systemGestureRightPx = 48f,
         )
 
-        assertEquals(listOf(PxRect(1000f, 1300f, 1100f, 1700f)), planned)
+        assertEquals(listOf(strip), planned)
     }
 
     @Test
@@ -113,9 +80,8 @@ class GestureExclusionPlannerTest {
     }
 
     @Test
-    fun noBandIsRequestedForADegenerateStripOrDensity() {
+    fun noBandIsRequestedForADegenerateStrip() {
         assertEquals(emptyList<PxRect>(), plan(strip = strip.copy(bottom = strip.top)))
         assertEquals(emptyList<PxRect>(), plan(strip = strip.copy(right = strip.left)))
-        assertEquals(emptyList<PxRect>(), plan(density = 0f))
     }
 }

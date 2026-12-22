@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapInput
 import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapMachine
 import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapState
 import dev.sebesta.dastlauncher.feature.home.rail.RailFirstTap
+import dev.sebesta.dastlauncher.feature.home.rail.RailInput
 import kotlin.math.hypot
 
 internal class RailDoubleTapHost(
@@ -50,9 +51,9 @@ internal class RailDoubleTapHost(
                 if (controller.choosing.value) onHighlight(effect.y)
             }
 
-            RailDoubleTapEffect.ForwardUp -> controller.onUp()
+            RailDoubleTapEffect.ForwardUp -> controller.onEnd(RailInput.Up)
 
-            RailDoubleTapEffect.ForwardCancel -> controller.onCancel()
+            RailDoubleTapEffect.ForwardCancel -> controller.onEnd(RailInput.Cancel)
 
             RailDoubleTapEffect.RestorePreTapState -> preTapSnapshot?.let(column::restoreSnapshot)
 

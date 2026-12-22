@@ -45,9 +45,9 @@ internal class SessionTracker(
         if (keep) sessions[key] = paused.copy(playbackState = MediaPlaybackState.Paused) else remove(key)
     }
 
-    fun changed(key: String) {
+    private fun changed(key: String, detailsOf: (SessionState) -> TrackDetails) {
         val state = sessions[key] ?: return
-        sessions[key] = readSession(state, state.controller, state.listOrder, state.profileKind)
+        sessions[key] = readSession(state, state.controller, state.listOrder, state.profileKind, detailsOf(state))
         onChanged?.invoke()
     }
 
@@ -76,14 +76,11 @@ internal class SessionTracker(
         controller: SessionController,
         listOrder: Int,
         profileKind: ProfileKind,
+        details: TrackDetails = TrackDetails.from(controller.metadata()),
     ): SessionState {
         val playback = controller.playbackState()
         val state = SessionFields.playbackStateOf(playback)
-        val metadata = controller.metadata()
-        val title = SessionFields.titleOf(metadata)
-        val artist = SessionFields.artistOf(metadata)
-        val track = SessionFields.trackOf(metadata, title, artist)
-        val hiding = CardHiding.after(previous, state, track)
+        val hiding = CardHiding.after(previous, state, details.track)
         val pausedAt =
             if (state == MediaPlaybackState.Paused) {
                 previous?.pausedAt ?: clock()
@@ -97,12 +94,12 @@ internal class SessionTracker(
             profileKind = profileKind,
             playbackState = state,
             transportActions = SessionFields.actionsOf(playback),
-            track = track,
-            title = title.orEmpty(),
-            artist = artist.orEmpty(),
-            durationMs = SessionFields.durationMsOf(metadata),
+            track = details.track,
+            title = details.title,
+            artist = details.artist,
+            durationMs = details.durationMs,
             positionMs = SessionFields.positionMsOf(playback, state),
-            artwork = SessionFields.artworkOf(metadata),
+            artwork = details.artwork,
             pausedAt = pausedAt,
             locallyHidden = hiding.hidden,
             hiddenTrack = hiding.track,
@@ -111,8 +108,10 @@ internal class SessionTracker(
     }
 
     private fun sessionCallback(key: String) = object : MediaController.Callback() {
-        override fun onPlaybackStateChanged(state: android.media.session.PlaybackState?) = changed(key)
+        override fun onPlaybackStateChanged(state: android.media.session.PlaybackState?) =
+            changed(key, TrackDetails::kept)
 
-        override fun onMetadataChanged(metadata: android.media.MediaMetadata?) = changed(key)
+        override fun onMetadataChanged(metadata: android.media.MediaMetadata?) =
+            changed(key) { TrackDetails.from(it.controller.metadata()) }
     }
 }

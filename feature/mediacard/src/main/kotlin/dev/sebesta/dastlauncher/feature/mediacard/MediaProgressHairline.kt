@@ -18,6 +18,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import kotlinx.coroutines.delay
 import java.util.Locale
@@ -73,15 +76,19 @@ internal fun MediaProgressHairline(
 }
 
 @Composable
-private fun rememberLivePosition(progress: MediaCardProgress, playing: Boolean): State<Long> =
-    produceState(progress.positionMs, progress, playing) {
+private fun rememberLivePosition(progress: MediaCardProgress, playing: Boolean): State<Long> {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    return produceState(progress.positionMs, progress, playing, lifecycle) {
         value = progress.positionMs
         if (!playing || progress.durationMs <= 0L) return@produceState
         val start = withInfiniteAnimationFrameMillis { it }
-        while (true) {
-            delay(TICK_MS)
-            withInfiniteAnimationFrameMillis { now ->
-                value = (progress.positionMs + now - start).coerceAtMost(progress.durationMs)
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                withInfiniteAnimationFrameMillis { now ->
+                    value = (progress.positionMs + now - start).coerceAtMost(progress.durationMs)
+                }
+                delay(TICK_MS)
             }
         }
     }
+}

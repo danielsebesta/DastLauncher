@@ -206,7 +206,7 @@ sealed interface HomeEvent {
 
     data object NotHomeCardDismissed : HomeEvent
 
-    data class MediaCardAction(val action: MediaCardEvent) : HomeEvent
+    data class MediaCardAction(val action: MediaCardEvent, val bounds: SourceBounds? = null) : HomeEvent
 
     data object MessageShown : HomeEvent
 

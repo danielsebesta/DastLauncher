@@ -19,7 +19,9 @@ internal class ClipRevealLaunchOrigin @Inject constructor() : LaunchOrigin {
         if (this.root?.get() === root) this.root = null
     }
 
-    fun options(bounds: SourceBounds?): Bundle? {
+    fun options(bounds: SourceBounds?): Bundle? = activityOptions(bounds)?.toBundle()
+
+    fun activityOptions(bounds: SourceBounds?): ActivityOptions? {
         val view = root?.get()?.takeIf { it.isAttachedToWindow } ?: return null
         val source = bounds?.takeIf { it.right > it.left && it.bottom > it.top } ?: return null
         return ActivityOptions.makeClipRevealAnimation(
@@ -28,6 +30,6 @@ internal class ClipRevealLaunchOrigin @Inject constructor() : LaunchOrigin {
             source.top,
             source.right - source.left,
             source.bottom - source.top,
-        ).toBundle()
+        )
     }
 }

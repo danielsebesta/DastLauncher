@@ -61,6 +61,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
+import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
 import kotlin.math.max
 
@@ -335,7 +336,10 @@ private fun leadingCard(
             media?.let { card ->
                 MediaCard(
                     state = card.toCardState(),
-                    onEvent = { action -> onEvent(HomeEvent.MediaCardAction(action)) },
+                    onEvent = { action ->
+                        val bounds = if (action == MediaCardEvent.OpenSession) gestures.mediaCardBounds() else null
+                        onEvent(HomeEvent.MediaCardAction(action, bounds))
+                    },
                     modifier = Modifier.onGloballyPositioned { gestures.mediaCard = it },
                 )
             }

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.media
 
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import kotlinx.coroutines.flow.StateFlow
 
 interface MediaPlaybackRepository {
@@ -21,5 +22,5 @@ interface MediaPlaybackRepository {
 
     fun showCard()
 
-    fun openSession()
+    fun openSession(sourceBounds: SourceBounds? = null)
 }

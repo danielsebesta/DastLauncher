@@ -1,12 +1,11 @@
 package dev.sebesta.dastlauncher.data.media
 
-import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -26,6 +25,7 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
     private val listenerProvider: NotificationListenerProvider,
     private val appIndex: AppIndexRepository,
     private val gateway: MediaSessionGateway,
+    private val playerOpener: PlayerOpener,
     @MediaScope private val scope: CoroutineScope,
     private val clock: () -> Instant = Instant::now,
     private val pausedDuration: () -> Duration? = { MediaCardSelector.pausedVisibleDuration },
@@ -123,21 +123,8 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
         recompute()
     }
 
-    override fun openSession() {
-        val controller = tracker[builder.visibleKey ?: return]?.controller ?: return
-        val activity = controller.sessionActivity()
-        if (activity != null) {
-            try {
-                activity.send()
-                return
-            } catch (_: android.app.PendingIntent.CanceledException) {
-            }
-        }
-        val launch = context.packageManager.getLaunchIntentForPackage(controller.packageName) ?: return
-        try {
-            context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (_: ActivityNotFoundException) {
-        }
+    override fun openSession(sourceBounds: SourceBounds?) {
+        tracker[builder.visibleKey ?: return]?.let { playerOpener.open(it, sourceBounds) }
     }
 
     private fun onIndex(value: AppIndex) {

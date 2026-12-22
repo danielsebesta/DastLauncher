@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
@@ -30,6 +33,8 @@ internal fun BoxScope.MediaCardLayout(
     val actions = cardActions(state.transport, openLabel, onEvent)
     val cover = rememberHeldCover(snapshot).shown
     if (state.showAlbumArt) MediaCoverGlow(art = cover.art, modifier = Modifier.matchParentSize())
+    val open = { onEvent(MediaCardEvent.OpenSession) }
+    Box(Modifier.matchParentSize().clearAndSetSemantics { }.clickable(onClick = open))
     val wave = remember { MediaLightWave() }
     Row(
         modifier = Modifier
@@ -40,18 +45,14 @@ internal fun BoxScope.MediaCardLayout(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (state.showAlbumArt) {
-            CoverThumbnail(
-                cover = cover,
-                direction = direction,
-                onOpen = { onEvent(MediaCardEvent.OpenSession) },
-            )
+            CoverThumbnail(cover = cover, direction = direction)
         }
         TrackIdentity(
             snapshot = snapshot,
             direction = direction,
             announcedLabel = announcedLabel,
             openLabel = openLabel,
-            onOpen = { onEvent(MediaCardEvent.OpenSession) },
+            onOpen = open,
             modifier = Modifier
                 .weight(1f)
                 .semantics { customActions = actions },

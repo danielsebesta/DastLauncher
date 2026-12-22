@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onPlaced
@@ -205,6 +206,7 @@ private fun Modifier.rowChrome(
         derivedStateOf { environment.drag.isDragged(id) }
     }
     return graphicsLayer {
+        compositingStrategy = CompositingStrategy.ModulateAlpha
         this.alpha = alpha()
         translationX = environment.swipe.offsetOf(id)
         translationY = environment.drag.translationOf(id)

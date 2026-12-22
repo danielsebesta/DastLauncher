@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -273,7 +274,10 @@ private fun IconBitmapContent(
             model = request,
             contentDescription = null,
             imageLoader = imageLoader,
-            modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha() },
+            modifier = Modifier.fillMaxSize().graphicsLayer {
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+                this.alpha = alpha()
+            },
             onSuccess = { success ->
                 val bitmap = (success.result.image as? BitmapImage)?.bitmap?.asImageBitmap()
                 onSuccess(success.result.dataSource, bitmap)

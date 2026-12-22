@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
@@ -245,6 +246,7 @@ private fun ColumnPane(
             overscroll = pull,
             modifier = Modifier
                 .graphicsLayer {
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
                     alpha = column.closeFade.alpha.value
                     translationY = column.closeFade.shift.value
                 }
@@ -309,8 +311,7 @@ private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float, fad
     val density = LocalDensity.current
     val top = if (reducedMotion) 0f else with(density) { HomeTokens.TopFade.toPx() }
     val bottom = if (reducedMotion) 0f else max(with(density) { HomeTokens.BottomFade.toPx() }, bottomInset)
-    return then(if (top > 0f) Modifier.fadeUnderTopLine(top) else Modifier)
-        .fadeAtBottomEdge(fadeHeight = bottom, fadeWhile = fadeBottom)
+    return columnEdgeFades(topHeight = top, bottomHeight = bottom, fadeBottom = fadeBottom)
 }
 
 private fun leadingCard(
@@ -364,6 +365,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     scene.gestures.headerBounds = {
         coordinates.value?.takeIf { it.isAttached && scene.headerAlpha() > 0f }?.boundsInWindow() ?: Rect.Zero
     }
+    val headerShown by remember(scene) { derivedStateOf { scene.headerAlpha() > 0f } }
     Box(
         Modifier
             .align(Alignment.TopStart)
@@ -376,9 +378,10 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp, direction) - Spacing.Small,
                 end = if (railOnStart) 0.dp else preferences.stripWidthDp.dp,
             )
-            .placedWhile { scene.headerAlpha() > 0f || dragging }
+            .placedWhile { headerShown || dragging }
             .dragScrollsColumn(scene.column.listState, enabled = !scene.column.masked, interactionSource = drag)
             .graphicsLayer {
+                compositingStrategy = CompositingStrategy.ModulateAlpha
                 translationY = -scene.headerShift()
                 this.alpha = scene.headerAlpha()
             },

@@ -11,7 +11,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -54,7 +53,7 @@ internal fun SettingsEntryRow(
                 }
             }
         },
-        modifier = modifier.rowPlateBleed(bleed).graphicsLayer { this.alpha = alpha() },
+        modifier = modifier.rowPlateBleed(bleed).fadesWith(alpha),
         backdrop = Backdrop.Wallpaper,
         onClickLabel = label,
         minHeight = Sizes.HomeRowMinHeight,
@@ -78,7 +77,7 @@ internal fun LazyListScope.settingsSection(
         Box(Modifier.padding(horizontalPadding)) {
             SectionHeader(
                 text = label,
-                modifier = Modifier.graphicsLayer { this.alpha = alpha() },
+                modifier = Modifier.fadesWith(alpha),
                 contentDescription = label,
                 contentPadding = PaddingValues(),
                 minHeight = HomeTokens.SectionHeaderHeight,

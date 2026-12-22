@@ -233,7 +233,7 @@ private fun LazyListScope.suggestionItems(
                 Text(
                     text = stringResource(R.string.home_suggestions_heading),
                     modifier = Modifier
-                        .graphicsLayer { this.alpha = alpha() }
+                        .fadesWith(alpha)
                         .padding(vertical = Spacing.ExtraSmall),
                     style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.labelMedium),
                     color = DastTheme.onWallpaperColors.onWallpaperVariant,
@@ -275,7 +275,7 @@ private fun LazyListScope.sectionItems(
             Box(itemPadding) {
                 SectionHeader(
                     text = section.label,
-                    modifier = Modifier.graphicsLayer { this.alpha = alpha() },
+                    modifier = Modifier.fadesWith(alpha),
                     contentDescription = description,
                     contentPadding = PaddingValues(),
                     minHeight = HomeTokens.SectionHeaderHeight,
@@ -370,7 +370,7 @@ private fun NoFavouritesLine(alpha: () -> Float) {
         color = wallpaperColors.onWallpaperVariant,
         textAlign = TextAlign.Start,
         modifier = Modifier
-            .graphicsLayer { this.alpha = alpha() }
+            .fadesWith(alpha)
             .padding(vertical = HomeTokens.RowVerticalPadding),
     )
 }

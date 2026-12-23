@@ -11,6 +11,7 @@ internal data class RestoreSummary(
     val appVersion: String,
     val sections: List<RestoreSection>,
     val theme: RestoreTheme,
+    val pureBlack: Boolean,
     val dimPercent: Int,
     val invalidSections: List<BackupSection>,
     val warnings: List<BackupNote>,

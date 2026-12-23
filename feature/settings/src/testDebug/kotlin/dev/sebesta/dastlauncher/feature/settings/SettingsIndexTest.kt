@@ -52,18 +52,18 @@ internal class SettingsIndexTest {
     ) = Scene(state.page, others + "Back", { SettingsScreen(state = state, onEvent = {}) }, straysAreExact)
 
     private val rootRowsWithAPage = setOf(
-        "Theme and wallpaper",
+        "Theme & wallpaper",
         "Icons",
-        "Text and language",
+        "Text & language",
         "Home screen",
         "Alphabet rail",
-        "Clock and header",
+        "Clock & header",
         "Dast Button",
         "Modes",
         "Notifications",
         "Gestures",
         "Search",
-        "Backup and reset",
+        "Backup & reset",
         "About DastLauncher",
     )
 
@@ -76,8 +76,7 @@ internal class SettingsIndexTest {
         settingsScene(SettingsPreviewData.theme),
         settingsScene(SettingsPreviewData.text),
         settingsScene(
-            SettingsPreviewData.icons.copy(appearance = AppearanceSettings(materialSymbolsDefault = true)),
-            others = setOf("Basic icons", "Themed icons"),
+            SettingsPreviewData.icons,
         ),
         settingsScene(SettingsPreviewData.home),
         settingsScene(SettingsPreviewData.rail),
@@ -89,7 +88,7 @@ internal class SettingsIndexTest {
             SettingsPreviewData.notificationsSummaryOn,
             others = setOf("Dismiss", "Open settings"),
         ),
-        settingsScene(SettingsPreviewData.gestures, others = setOf("Turn on")),
+        settingsScene(SettingsPreviewData.gestures),
         settingsScene(SettingsPreviewData.privacy),
         settingsScene(SettingsPreviewData.about),
         Scene(

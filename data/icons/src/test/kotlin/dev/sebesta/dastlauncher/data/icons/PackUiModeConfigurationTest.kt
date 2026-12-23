@@ -19,7 +19,7 @@ class PackUiModeConfigurationTest {
     fun `effective configuration threads forced light and dark ui mode`() {
         val host = Configuration().apply { uiMode = Configuration.UI_MODE_NIGHT_YES }
         val light = IconThemeConfiguration.effective(host, ThemeMode.Light)
-        val dark = IconThemeConfiguration.effective(host, ThemeMode.PureBlack)
+        val dark = IconThemeConfiguration.effective(host, ThemeMode.Dark)
         assertEquals(Configuration.UI_MODE_NIGHT_NO, light.uiMode and Configuration.UI_MODE_NIGHT_MASK)
         assertEquals(Configuration.UI_MODE_NIGHT_YES, dark.uiMode and Configuration.UI_MODE_NIGHT_MASK)
     }

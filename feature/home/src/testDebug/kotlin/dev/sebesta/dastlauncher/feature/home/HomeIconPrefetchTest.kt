@@ -38,6 +38,8 @@ class HomeIconPrefetchTest {
         val fakeLoader = object : AppIconLoader {
             override val imageLoader: ImageLoader = ImageLoader.Builder(context).build()
             override val revision: StateFlow<Int> = MutableStateFlow(0)
+
+            override val shownStyle = MutableStateFlow(IconStyle.Monochrome)
             override val privateProfileSerial: StateFlow<Long?> = MutableStateFlow(null)
 
             override val preloader: AppIconPreloader = object : AppIconPreloader {

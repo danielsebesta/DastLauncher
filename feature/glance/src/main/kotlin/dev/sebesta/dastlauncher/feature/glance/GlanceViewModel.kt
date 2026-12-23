@@ -104,6 +104,8 @@ class GlanceViewModel @Inject internal constructor(
 
             GlanceEvent.SlotTapped -> openSlot()
 
+            GlanceEvent.BatteryTapped -> launcher.openBattery()
+
             GlanceEvent.BluetoothTapped -> launcher.openBluetooth()
 
             GlanceEvent.DoNotDisturbTapped -> launcher.openDoNotDisturb()

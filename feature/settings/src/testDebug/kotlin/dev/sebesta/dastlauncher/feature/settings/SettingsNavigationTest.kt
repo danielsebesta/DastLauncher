@@ -89,11 +89,23 @@ internal class SettingsNavigationTest {
     fun aGroupOpensFromTheRootAndBackReturnsToIt() {
         show()
 
-        composeRule.onNodeWithText("Theme and wallpaper").performClick()
+        composeRule.onNodeWithText("Theme & wallpaper").performClick()
         composeRule.onNodeWithText("Wallpaper dim").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
         composeRule.onNodeWithText("Icons").assertIsDisplayed()
+    }
+
+    @Test
+    fun backFromAPageKeepsTheListWhereItWas() {
+        show()
+
+        openSection("About DastLauncher")
+        composeRule.onNodeWithText("Version").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        composeRule.onNodeWithText("About DastLauncher").assertIsDisplayed()
+        composeRule.onNodeWithText("Setup guide").assertIsDisplayed()
     }
 
     @Test
@@ -116,14 +128,14 @@ internal class SettingsNavigationTest {
     fun aSearchResultOpensItsPageAndBackReturnsToTheResults() {
         show()
 
-        composeRule.onNode(hasSetTextAction()).performTextInput("thumb")
-        composeRule.onNodeWithText("Thumb side").performClick()
-        composeRule.onNodeWithText("Vibrate on each letter").assertExists()
+        composeRule.onNode(hasSetTextAction()).performTextInput("handed")
+        composeRule.onNodeWithText("Position").performClick()
+        composeRule.onNodeWithText("Haptic feedback").assertExists()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
-        composeRule.onNodeWithText("Thumb side").assertIsDisplayed()
+        composeRule.onNodeWithText("Position").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Clear search").performClick()
-        composeRule.onNodeWithText("Theme and wallpaper").assertIsDisplayed()
+        composeRule.onNodeWithText("Theme & wallpaper").assertIsDisplayed()
     }
 
     @Test
@@ -131,7 +143,7 @@ internal class SettingsNavigationTest {
         show()
 
         openSection("Alphabet rail")
-        composeRule.onNode(hasText("Alphabet rail") and hasClickAction()).performClick()
+        composeRule.onNode(hasText("Show alphabet rail") and hasClickAction()).performClick()
 
         composeRule.waitForIdle()
         assertEquals(false, settings.home.value.showRail)
@@ -142,7 +154,7 @@ internal class SettingsNavigationTest {
         show()
 
         openSection("Gestures")
-        composeRule.onNodeWithText("Turn on").performScrollTo().performClick()
+        composeRule.onNodeWithText("Lock screen service").performScrollTo().performClick()
 
         composeRule.onNodeWithText("Allow DastLauncher to lock the screen?").assertIsDisplayed()
         composeRule.onNodeWithText("Not now").performClick()

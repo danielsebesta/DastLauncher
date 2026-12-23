@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -17,7 +18,10 @@ internal fun SettingsCardGroup(
     modifier: Modifier = Modifier,
     content: SettingsCardGroupScope.() -> Unit,
 ) {
-    SegmentedCardGroup(modifier = modifier.padding(horizontal = Spacing.Large)) {
+    SegmentedCardGroup(
+        modifier = modifier.padding(horizontal = Spacing.Large),
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
         IndexedRows(this).content()
     }
 }

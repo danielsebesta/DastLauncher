@@ -52,4 +52,14 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
             events,
         )
     }
+
+    @Test
+    fun theAboutPageShowsWhatIsNewAndRestartsTheLauncher() {
+        show(SettingsPreviewData.about)
+
+        composeRule.onNodeWithText("What's new").performScrollTo().performClick()
+        composeRule.onNodeWithText("Restart launcher").performScrollTo().performClick()
+
+        assertEquals(listOf(SettingsEvent.WhatsNewRequested, SettingsEvent.RestartRequested), events)
+    }
 }

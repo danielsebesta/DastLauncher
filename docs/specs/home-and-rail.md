@@ -128,7 +128,7 @@ The owner of each setting's screen is the settings spec; the default here wins o
 
 | Setting | Where | Default |
 |---|---|---|
-| Thumb side: Left, Right | Settings > Alphabet rail | Right |
+| Position: Left, Right | Settings > Alphabet rail | Right |
 | Touch strip width | Settings > Alphabet rail | 48 dp (40–96 dp) |
 | Show only the current letter while scrubbing | Settings > Alphabet rail | On |
 | Haptic tick per letter | Settings > Alphabet rail | On |

@@ -70,7 +70,6 @@ private fun SettingsCardGroupScope.iconTweakRows(
     setting(SearchableSetting.IconInvert) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_icon_invert_title),
-            summary = stringResource(R.string.settings_icon_invert_summary),
             checked = appearance.iconTweaks.invert,
             onCheckedChange = {
                 onEvent(SettingsEvent.IconTweaksChanged(appearance.iconTweaks.copy(invert = it)))

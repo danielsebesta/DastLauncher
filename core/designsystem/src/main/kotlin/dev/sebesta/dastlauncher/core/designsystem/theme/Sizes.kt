@@ -49,6 +49,8 @@ object Sizes {
     val BrandLogo = 96.dp
     val RowIcon = 24.dp
 
+    val GlanceIcon = 20.dp
+
     val SmallIcon = 18.dp
     val Stroke = 1.dp
     val StrokeThick = 1.5.dp

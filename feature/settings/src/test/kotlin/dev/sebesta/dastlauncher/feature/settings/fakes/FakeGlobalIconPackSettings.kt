@@ -10,8 +10,8 @@ internal class FakeGlobalIconPackSettings : GlobalIconPackSettings {
     private val selected = MutableStateFlow(emptyList<String>())
     private val installed = MutableStateFlow(
         listOf(
-            InstalledIconPackOption("org.example.basic", "Basic icons", themed = false),
-            InstalledIconPackOption("org.example.themed", "Themed icons", themed = true),
+            InstalledIconPackOption("org.example.basic", "Outline", themed = false),
+            InstalledIconPackOption("org.example.themed", "Retro", themed = true),
         ),
     )
 

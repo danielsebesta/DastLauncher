@@ -25,7 +25,7 @@ private const val PREVIEW_MEMORY_CLASS_MB = 256
 private const val HUE_DEGREES = 360
 private const val SAFE_ZONE_FRACTION = 0.61f
 
-class PreviewAppIconLoader(context: Context) : AppIconLoader {
+class PreviewAppIconLoader(context: Context, style: IconStyle = IconStyle.Monochrome) : AppIconLoader {
     private val platform = PreviewIconPlatform()
     private val pipeline = IconPipeline(platform)
 
@@ -33,6 +33,8 @@ class PreviewAppIconLoader(context: Context) : AppIconLoader {
         createIconImageLoader(context, pipeline, platform, Dispatchers.Default)
 
     override val revision: StateFlow<Int> = MutableStateFlow(0)
+
+    override val shownStyle: StateFlow<IconStyle> = MutableStateFlow(style)
 
     override val privateProfileSerial: StateFlow<Long?> = MutableStateFlow(null)
 

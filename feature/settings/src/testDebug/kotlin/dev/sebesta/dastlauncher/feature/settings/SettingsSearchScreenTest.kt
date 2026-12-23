@@ -41,7 +41,7 @@ internal class SettingsSearchScreenTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.searchNoResults)
 
         composeRule.onNodeWithText("No settings match").assertIsDisplayed()
-        composeRule.onNodeWithText("Theme and wallpaper").assertDoesNotExist()
+        composeRule.onNodeWithText("Theme & wallpaper").assertDoesNotExist()
     }
 
     @Test

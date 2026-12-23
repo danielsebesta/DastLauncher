@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="settings_modes_title" tools:ignore="MissingTranslation">Modes</string>
-    <string name="settings_modes_summary_none" tools:ignore="MissingTranslation">Automatic</string>
-    <string name="settings_modes_summary_pinned" tools:ignore="MissingTranslation">%1$s pinned</string>
     <string name="settings_modes_summary_active" tools:ignore="MissingTranslation">%1$s active</string>
     <string name="settings_modes_add" tools:ignore="MissingTranslation">Add mode</string>
     <string name="settings_modes_limit" tools:ignore="MissingTranslation">You can have up to 16 modes</string>
     <string name="settings_modes_empty" tools:ignore="MissingTranslation">No modes yet. A mode shows its own favorites and hides apps. It turns on by schedule, by NFC tag, or when you choose it.</string>
-    <string name="settings_modes_automatic" tools:ignore="MissingTranslation">Automatic (schedule and NFC)</string>
+    <string name="settings_modes_automatic" tools:ignore="MissingTranslation">Automatic</string>
     <string name="settings_modes_active" tools:ignore="MissingTranslation">Active</string>
-    <string name="settings_modes_active_manual" tools:ignore="MissingTranslation">Active, pinned by you</string>
-    <string name="settings_modes_active_nfc" tools:ignore="MissingTranslation">Active, NFC tag</string>
-    <string name="settings_modes_active_schedule" tools:ignore="MissingTranslation">Active, schedule</string>
     <string name="settings_modes_manual_only" tools:ignore="MissingTranslation">Manual only</string>
     <string name="settings_modes_weekdays" tools:ignore="MissingTranslation">Weekdays</string>
     <string name="settings_modes_weekend" tools:ignore="MissingTranslation">Weekend</string>
@@ -64,7 +59,7 @@
         <item quantity="one">%1$d app in a mode is not installed yet. It stays in the mode.</item>
         <item quantity="other">%1$d apps in modes are not installed yet. They stay in their modes.</item>
     </plurals>
-    <string name="settings_modes_intro" tools:ignore="MissingTranslation">A mode gives Home its own favorites, hidden apps, and wallpaper. It turns on by schedule, by NFC tag, or when you pick it.</string>
+    <string name="settings_modes_intro" tools:ignore="MissingTranslation">Modes change your favorites, hidden apps, and wallpaper.</string>
     <string name="settings_modes_group_current" tools:ignore="MissingTranslation">Mode in use</string>
     <string name="settings_modes_group_list" tools:ignore="MissingTranslation">Your modes</string>
     <string name="settings_mode_group_home" tools:ignore="MissingTranslation">On Home</string>

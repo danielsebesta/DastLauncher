@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -25,10 +27,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
-import dev.sebesta.dastlauncher.feature.settings.modes.ModesRootSummary
 import dev.sebesta.dastlauncher.feature.settings.search.directEvent
 
 @Composable
@@ -36,8 +36,7 @@ internal fun SettingsRootList(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
-    clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
-    modes: ModesRootSummary = ModesRootSummary.Automatic,
+    list: LazyListState = rememberLazyListState(),
 ) {
     val query = rememberTextFieldState(state.searchQuery)
     SearchQuerySync(query, state.searchQuery, onEvent)
@@ -46,13 +45,13 @@ internal fun SettingsRootList(
     val itemPlacement = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeUnless {
         DastTheme.reducedMotion
     }
-    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+    LazyColumn(modifier = modifier, state = list, verticalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
         item(key = "search") { SettingsSearchField(query) }
         if (state.searchQuery.isBlank()) {
             SettingsRootGroup.entries.forEach { group ->
                 item(key = "group-${group.name}") {
                     Box(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) {
-                        SettingsSectionGroup(group, state, onEvent, clockStyle, modes)
+                        SettingsSectionGroup(group, state, onEvent)
                     }
                 }
             }
@@ -94,18 +93,14 @@ private fun SettingsSectionGroup(
     group: SettingsRootGroup,
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
-    clockStyle: GlanceClockStyle,
-    modes: ModesRootSummary,
 ) {
-    SettingsGroup(stringResource(group.heading)) {
-        SettingsCardGroup {
-            group.sections.filter { it != SettingsSection.Privacy || state.privateSpaceSupported }.forEach { section ->
-                val action = section.action
-                if (action == null) {
-                    unindexed { SettingsSectionRow(section, state, onEvent, clockStyle, modes) }
-                } else {
-                    setting(action) { SettingsSectionRow(section, state, onEvent, clockStyle, modes) }
-                }
+    SettingsCardGroup {
+        group.sections.filter { it != SettingsSection.Privacy || state.privateSpaceSupported }.forEach { section ->
+            val action = section.action
+            if (action == null) {
+                unindexed { SettingsSectionRow(section, state, onEvent) }
+            } else {
+                setting(action) { SettingsSectionRow(section, state, onEvent) }
             }
         }
     }
@@ -116,8 +111,6 @@ private fun SettingsSectionRow(
     section: SettingsSection,
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
-    clockStyle: GlanceClockStyle,
-    modes: ModesRootSummary,
 ) {
     SettingsNavigationRow(
         title = stringResource(section.title),
@@ -125,9 +118,8 @@ private fun SettingsSectionRow(
             val event = section.action?.directEvent() ?: section.page?.let(SettingsEvent::PageOpened)
             event?.let(onEvent)
         },
-        summary = section.value(state, clockStyle, modes),
+        summary = stringResource(section.summary),
         enabled = !state.isLoading,
-        showChevron = section.page != null,
         leadingContent = {
             Icon(
                 imageVector = section.icon,

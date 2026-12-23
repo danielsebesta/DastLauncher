@@ -9,13 +9,9 @@ interface LauncherSettingsStore {
 
     suspend fun setIconPacks(ordered: List<String>)
 
-    val materialSymbolsDefault: Flow<Boolean> get() = flowOf(false)
+    val originalIcons: Flow<Boolean> get() = flowOf(false)
 
-    suspend fun setMaterialSymbolsDefault(enabled: Boolean) = Unit
-
-    val unknownAppIconFallbackKey: Flow<String> get() = flowOf("app_icon")
-
-    suspend fun setUnknownAppIconFallbackKey(key: String) = Unit
+    suspend fun setOriginalIcons(on: Boolean) = Unit
 
     val respectDoNotDisturb: Flow<Boolean>
 
@@ -24,6 +20,10 @@ interface LauncherSettingsStore {
     val themeMode: Flow<ThemeMode>
 
     suspend fun setThemeMode(mode: ThemeMode)
+
+    val pitchBlack: Flow<Boolean> get() = flowOf(false)
+
+    suspend fun setPitchBlack(on: Boolean) = Unit
 
     val iconShape: Flow<String?>
 

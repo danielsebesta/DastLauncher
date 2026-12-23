@@ -40,34 +40,31 @@ internal fun PrivacySettingsPage(
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
         if (state.privateSpaceSupported) {
-            SettingsGroup(stringResource(R.string.settings_privacy_group_profiles)) {
-                SettingsCardGroup {
-                    setting(SearchableSetting.PrivateSpace) {
-                        SettingsNavigationRow(
-                            title = stringResource(R.string.settings_private_space_title),
-                            summary = stringResource(
-                                if (state.isHomeApp) {
-                                    R.string.settings_private_space_summary
-                                } else {
-                                    R.string.settings_private_space_needs_home
-                                },
-                            ),
-                            onClick = { showPrivateSpaceExplanation = true },
+            SettingsCardGroup {
+                setting(SearchableSetting.PrivateSpace) {
+                    SettingsNavigationRow(
+                        title = stringResource(R.string.settings_private_space_title),
+                        summary = if (state.isHomeApp) {
+                            null
+                        } else {
+                            stringResource(
+                                R.string.settings_private_space_needs_home,
+                            )
+                        },
+                        onClick = { showPrivateSpaceExplanation = true },
+                        enabled = enabled,
+                    )
+                }
+                if (state.privateSpaceHideSwitchShown) {
+                    setting(SearchableSetting.PrivateSpaceHideWhenLocked) {
+                        SettingsSwitchRow(
+                            title = stringResource(R.string.settings_private_space_hide_title),
+                            checked = state.home.privateSpaceHideWhenLocked,
+                            onCheckedChange = {
+                                onEvent(SettingsEvent.PrivateSpaceHideWhenLockedChanged(it))
+                            },
                             enabled = enabled,
                         )
-                    }
-                    if (state.privateSpaceHideSwitchShown) {
-                        setting(SearchableSetting.PrivateSpaceHideWhenLocked) {
-                            SettingsSwitchRow(
-                                title = stringResource(R.string.settings_private_space_hide_title),
-                                summary = stringResource(R.string.settings_private_space_hide_summary),
-                                checked = state.home.privateSpaceHideWhenLocked,
-                                onCheckedChange = {
-                                    onEvent(SettingsEvent.PrivateSpaceHideWhenLockedChanged(it))
-                                },
-                                enabled = enabled,
-                            )
-                        }
                     }
                 }
             }

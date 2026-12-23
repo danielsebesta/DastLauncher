@@ -47,24 +47,15 @@ class ResolvedThemeTest {
     }
 
     @Test
-    fun `pure black is dark with black surfaces whatever the platform and battery saver say`() {
-        for (systemDark in booleans) {
-            for (powerSave in booleans) {
-                val resolved = resolve(ThemeMode.PureBlack, systemDark, powerSave)
-
-                assertTrue(resolved.darkTheme)
-                assertTrue(resolved.pitchBlack)
-            }
-        }
-    }
-
-    @Test
-    fun `only pure black has black surfaces`() {
-        for (mode in ThemeMode.entries - ThemeMode.PureBlack) {
+    fun `black surfaces are their own choice and never turn the theme dark`() {
+        for (mode in ThemeMode.entries) {
             for (systemDark in booleans) {
-                for (powerSave in booleans) {
-                    assertFalse(resolve(mode, systemDark, powerSave).pitchBlack)
-                }
+                val plain = resolve(mode, systemDark, powerSave = false)
+                val black = resolveTheme(mode, systemDark, powerSave = false, pitchBlack = true)
+
+                assertEquals(plain.darkTheme, black.darkTheme)
+                assertFalse(plain.pitchBlack)
+                assertTrue(black.pitchBlack)
             }
         }
     }

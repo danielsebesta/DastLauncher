@@ -6,8 +6,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
@@ -26,15 +29,17 @@ internal fun TextSettingsPage(
     SettingsPageColumn(modifier = modifier) {
         SettingsCardGroup {
             setting(SearchableSetting.Font) {
-                FontSettingsRow(
-                    appearance = appearance,
+                SettingsValueRow(
+                    title = stringResource(R.string.settings_font_title),
+                    value = currentFontLabel(appearance),
                     onClick = { choosingFont = true },
                     enabled = enabled,
                 )
             }
             setting(SearchableSetting.FontSize) {
-                FontSizeSettingsRow(
-                    fontSize = appearance.fontSize,
+                SettingsValueRow(
+                    title = stringResource(R.string.settings_font_size_title),
+                    value = stringResource(appearance.fontSize.label()),
                     onClick = { choosingSize = true },
                     enabled = enabled,
                 )

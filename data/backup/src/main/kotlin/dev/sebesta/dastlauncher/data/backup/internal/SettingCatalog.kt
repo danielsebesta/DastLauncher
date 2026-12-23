@@ -57,7 +57,7 @@ internal fun BackupSettings.resolved(): BackupSettings {
     migrateLegacyDim(numbers)
     migrateLegacyCornerActions(choices)
     val resolved = BackupSettings(flags, numbers, texts, choices, lists)
-    return BackupTheme.withChoice(resolved, BackupTheme.effectiveChoice(this))
+    return BackupTheme.with(resolved, BackupTheme.choice(this), BackupTheme.blackBackground(this))
 }
 
 private fun BackupSettings.migrateLegacyDim(numbers: MutableMap<String, Int>) {
@@ -157,17 +157,8 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     ListDef(SettingKey.ICON_PACK_PACKAGES),
     NumberDef(SettingKey.ICON_CONTRAST, 0, 0..ICON_CONTRAST_MAX),
     FlagDef(SettingKey.ICON_INVERT, false),
-    FlagDef(SettingKey.MATERIAL_SYMBOLS_DEFAULT, false),
+    FlagDef(SettingKey.ORIGINAL_ICONS, false),
     TextDef(SettingKey.ICON_SHAPE, "system"),
-    ChoiceDef(
-        SettingKey.UNKNOWN_APP_ICON_FALLBACK,
-        SettingKey.UNKNOWN_APP_ICON_OWN,
-        setOf(
-            SettingKey.UNKNOWN_APP_ICON_OWN,
-            SettingKey.UNKNOWN_APP_ICON_MONOGRAM,
-            SettingKey.UNKNOWN_APP_ICON_RING,
-        ),
-    ),
     FlagDef(SettingKey.SHOW_ICONS, true),
     FlagDef(SettingKey.SHOW_LABELS, true),
     ChoiceDef(SettingKey.THUMB_SIDE, SettingKey.THUMB_RIGHT, setOf(SettingKey.THUMB_LEFT, SettingKey.THUMB_RIGHT)),

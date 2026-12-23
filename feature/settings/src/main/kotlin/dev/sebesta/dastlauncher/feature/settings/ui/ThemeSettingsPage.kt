@@ -45,7 +45,7 @@ internal fun ThemeSettingsPage(
                     summary = stringResource(R.string.settings_pitch_black_summary),
                     checked = appearance.pitchBlack,
                     onCheckedChange = { onEvent(SettingsEvent.PitchBlackChanged(it)) },
-                    enabled = enabled,
+                    enabled = enabled && appearance.theme != ThemeMode.Light,
                 )
             }
             setting(SearchableSetting.WallpaperDim) {

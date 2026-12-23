@@ -139,6 +139,7 @@ internal fun DastQuickPickContent(
                     title = stringResource(R.string.home_dast_chooser_more),
                     onClick = onMoreInSettings,
                     icon = rememberVectorPainter(Icons.Outlined.Settings),
+                    showChevron = true,
                 )
             }
         }
@@ -159,7 +160,6 @@ private fun SegmentedCardGroupScope.quickPickRows(
                 onClick = { onPick(action) },
                 modifier = Modifier.semantics { if (inUse) stateDescription = inUseText },
                 summary = inUseText.takeIf { inUse },
-                showChevron = false,
                 highlighted = inUse,
                 leadingContent = {
                     DastActionIcon(action = action, app = state.appNamedBy(action), torchOn = null)

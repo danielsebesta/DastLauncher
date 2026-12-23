@@ -211,7 +211,7 @@
   <string name="glance_bluetooth_spoken_battery">Připojeno: %1$s, baterie %2$d %%</string>
   <string name="glance_bluetooth_action_choose">Vybrat zařízení Bluetooth</string>
   <string name="glance_menu_bluetooth">Zařízení Bluetooth</string>
-  <string name="glance_menu_bluetooth_summary">Zobrazit připojené zařízení a jeho baterii</string>
+  <string name="glance_menu_bluetooth_summary">Název a stav baterie</string>
   <string name="glance_menu_bluetooth_choose">Vybrat zařízení</string>
   <string name="glance_bluetooth_title">Zařízení Bluetooth</string>
   <string name="glance_bluetooth_show_on_home">Zobrazit na domovské obrazovce</string>
@@ -246,8 +246,8 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Právě teď</string>
   <string name="glance_menu_steps">Kroky</string>
-  <string name="glance_menu_steps_summary">Dnešní kroky z Health Connect</string>
-  <string name="glance_action_open_steps">Otevřít Health Connect</string>
+  <string name="glance_menu_steps_summary">Z Health Connect</string>
+  <string name="glance_action_open_steps">Otevřít kroky</string>
   <string name="glance_steps_privacy_title">Vaše kroky zůstávají v tomto telefonu</string>
   <string name="glance_steps_privacy_reads">DastLauncher čte dnešní počet kroků a zobrazuje ho vedle data. Nic jiného z Health Connect nečte a nic tam nezapisuje.</string>
   <string name="glance_steps_privacy_memory">Číslo zůstává jen v paměti, dokud je otevřená domovská obrazovka. Neukládá se, nezálohuje se ani se nikam neposílá. DastLauncher nemá přístup k internetu.</string>

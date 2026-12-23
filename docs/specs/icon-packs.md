@@ -21,7 +21,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 
 ### 2.2 Choosing the source
 
-7. The page "Icons" has one list of icon sources and one choice. "Material You" and "Material Symbols" come first, then every installed pack in alphabetical order, by the collator of [app-index-and-profiles.md](app-index-and-profiles.md) rule 21. A themed pack carries the line "Themed icon pack". With "Material Symbols" chosen, the page also asks what an app without a symbol gets.
+7. The page "Icons" has one choice in two cards: "Icon style" with "Material You" and "Default" (the apps' own icons), and below it "Icon packs" with every installed pack in alphabetical order, by the collator of [app-index-and-profiles.md](app-index-and-profiles.md) rule 21.
 8. **Choice:** one source at a time, not an ordered list. Reason: the order of several packs was hard to explain and to predict, and an app the pack misses can be given any icon by hand (rule 45).
 9. A tap chooses the source at once and redraws Home; there is nothing to confirm.
 10. **Choice:** "Material You" is the default, and installing a pack never chooses it. Reason: restyling every row of Home because an app arrived is a surprise nobody asked for.
@@ -75,7 +75,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 35. A legacy icon is scaled to fit inside the safe zone, centred on a plate, and masked. Before that it is fitted by its own drawing, not its canvas: the visible bounds are centred and scaled to fill the tile, at most 2.5× so a tiny drawing is not blown up into a blur, and a drawing that fills its bounds (a square) is scaled to 88–100 % so it weighs as much as a round one, so icons drawn with wide or no margins end the same size (maintainer request, 2026-12-21). The plate uses `surfaceContainerHigh` ([customisation.md](customisation.md) rule 21), follows the effective theme live, and scales with the icon.
 36. An adaptive icon never gets a plate; its own background layer fills the shape. A picked image is centre-cropped to a square and drawn through the shape, with no plate.
 37. Notification dots, progress rings and badges sit above the shaped icon and are not clipped by it.
-38. Icons are always themed, on every API level ([customisation.md](customisation.md) rule 20). There is no switch, neither for all icons nor per pack.
+38. Icons are themed on every API level unless "Default" is chosen ([customisation.md](customisation.md) rule 20). There is no switch per pack.
 39. On Android 13 and later (API 33+) an entry whose adaptive icon has a monochrome layer shows that layer as a glyph on a plate; its other layers are not drawn. An entry without one, and every entry below API 33, shows a glyph lifted from its icon ([customisation.md](customisation.md) rule 21a).
 40. A themed glyph is drawn in `onSecondaryContainer` on a `secondaryContainer` plate ([customisation.md](customisation.md) rule 21), and follows the accent and the effective theme live. Every glyph source (a monochrome layer, a themed pack's glyph, a lifted or tonal glyph) is measured, centred by its own drawing and scaled to one size, with no further inset in the UI (maintainer feedback from the phone, 2026-12-20, 2026-12-21 and 2026-12-23):
     - **What counts as the drawing:** pixels with at least a quarter of the strongest alpha, without specks. Faint leftovers of a removed plate and single stray pixels do not move the centre or the size.
@@ -124,7 +124,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 
 | State | What shows | Way out |
 |---|---|---|
-| No icon pack installed | The page lists "Material You" and "Material Symbols" | Install one from any source; DastLauncher does not link a store |
+| No icon pack installed | The page lists "Material You" and "Default" | Install one from any source; DastLauncher does not link a store |
 | Pack installed, not chosen | In the list, not selected | Tap it |
 | Pack being read | Home unchanged | It finishes (rule 29) |
 | Pack not readable | Its entries use the next source | Retry runs by itself (rule 55) |
@@ -187,7 +187,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 7. Data
 
-- **DataStore (settings):** the package name of the chosen pack (stored as a list; empty means Material You or Material Symbols), Icon shape. Unknown values fall back to the defaults.
+- **DataStore (settings):** the package name of the chosen pack (stored as a list; empty means one of the two built-in styles), whether the apps' own icons are shown, Icon shape. Unknown values fall back to the defaults.
 - **Room:** each entry's choice as a reference: Automatic, "App icon", pack package and drawable name, or the name of a picked-image file. Keyed by entry identity with the profile serial ([app-index-and-profiles.md](app-index-and-profiles.md) section 7), personal and work only. The pack index (rule 25).
 - **Files:** picked images, in private storage (rule 48). The pack bitmap cache, in the cache directory (rule 26), which the system may clear.
 - **Memory only:** finished icons, parse state and retry timers, and every icon and key of a Private Space entry.
@@ -195,7 +195,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 8. Acceptance criteria
 
-1. With two fake packs installed, the Icons page lists "Material You", "Material Symbols" and both packs in alphabetical order, with "Material You" selected. The manifest has no `QUERY_ALL_PACKAGES`.
+1. With two fake packs installed, the Icons page lists "Material You", "Default" and both packs in alphabetical order, with "Material You" selected. The manifest has no `QUERY_ALL_PACKAGES`.
 2. A tap on a source selects it and redraws Home without a confirmation; the previous source is no longer selected.
 3. An app mapped in the chosen pack shows its drawable; choosing the other pack swaps it. An app the chosen pack does not map shows its themed glyph even when the other pack maps it.
 4. An app mapped by no pack shows the platform icon with no pack background; a pack drawable is drawn with no plate and no mask, in every shape.
@@ -247,4 +247,4 @@ These clauses extend section 2 for milestone M7 Wave 2. They are the contract in
 
 6. **Adaptive pack art.** A pack drawable that decodes as an adaptive icon follows rule 17: Icon shape applies. With System shape the device's mask is used; with any other shape the pack layers are rasterised and clipped to that shape. Ordinary pack bitmaps and vectors still follow rule 34 (no plate, fitted, not cropped).
 
-7. **Preset icon sources (API only).** `IconSourcePreset` in `data/icons` lists the two built-in sources: `material_you` (themed glyphs, the default) and `material_symbols` (bundled Material Symbols subset). Each has an English and Czech label resource. Category default symbols (`MaterialSymbolCategoryDefaults`) stay unwired until the picker wires them. No settings row uses these presets in 1.0.
+7. **Preset icon sources (API only).** `IconSourcePreset` in `data/icons` lists the two built-in sources: `material_you` (themed glyphs, the default) and `original` (the apps' own icons). Each has an English and Czech label resource. Category default symbols (`MaterialSymbolCategoryDefaults`) stay unwired until the picker wires them. No settings row uses these presets in 1.0.

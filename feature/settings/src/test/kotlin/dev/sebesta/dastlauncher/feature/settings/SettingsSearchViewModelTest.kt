@@ -34,7 +34,7 @@ class SettingsSearchViewModelTest {
 
     private val strings = FakeSettingsStrings(
         mapOf(
-            R.string.settings_thumb_side_title to "Thumb side",
+            R.string.settings_thumb_side_title to "Position",
             R.string.settings_private_space_title to "Private space",
             R.string.settings_private_space_hide_title to "Hide when locked",
             R.string.settings_search_synonyms_private_space to "soukromý prostor",
@@ -65,10 +65,10 @@ class SettingsSearchViewModelTest {
 
     @Test
     fun aQueryPublishesWhatItFinds() = withViewModel { viewModel ->
-        viewModel.onEvent(SettingsEvent.SearchQueryChanged("thumb"))
+        viewModel.onEvent(SettingsEvent.SearchQueryChanged("position"))
 
         val state = settled()
-        assertEquals("thumb", state.searchQuery)
+        assertEquals("position", state.searchQuery)
         assertEquals(listOf(SearchableSetting.ThumbSide), state.searchResults)
     }
 
@@ -111,7 +111,7 @@ class SettingsSearchViewModelTest {
 
     @Test
     fun leavingThePageDropsTheHighlightAndKeepsTheQuery() = withViewModel { viewModel ->
-        viewModel.onEvent(SettingsEvent.SearchQueryChanged("thumb"))
+        viewModel.onEvent(SettingsEvent.SearchQueryChanged("position"))
         viewModel.onEvent(SettingsEvent.SearchResultOpened(SearchableSetting.ThumbSide))
         settled()
 
@@ -120,7 +120,7 @@ class SettingsSearchViewModelTest {
         val root = settled()
         assertEquals(SettingsPage.Root, root.page)
         assertEquals(null, root.highlight)
-        assertEquals("thumb", root.searchQuery)
+        assertEquals("position", root.searchQuery)
     }
 
     @Test

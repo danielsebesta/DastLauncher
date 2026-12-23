@@ -7,7 +7,6 @@ import androidx.compose.ui.test.performClick
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
-import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import dev.sebesta.dastlauncher.feature.settings.ui.IconsSettingsPage
@@ -37,9 +36,9 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.icons)
 
         composeRule.onNodeWithText("Material You").assertIsDisplayed()
-        composeRule.onNodeWithText("Material Symbols").assertIsDisplayed()
-        composeRule.onNodeWithText("Basic icons").assertIsDisplayed()
-        composeRule.onNodeWithText("Themed icons").assertIsDisplayed()
+        composeRule.onNodeWithText("Default").assertIsDisplayed()
+        composeRule.onNodeWithText("Outline").assertIsDisplayed()
+        composeRule.onNodeWithText("Retro").assertIsDisplayed()
 
         assertEquals(0, composeRule.onAllNodesWithText("System icons").fetchSemanticsNodes().size)
     }
@@ -50,9 +49,9 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
 
         val labels = listOf(
             "Material You",
-            "Material Symbols",
-            "Basic icons",
-            "Themed icons",
+            "Default",
+            "Outline",
+            "Retro",
         )
         val positions = labels.map { label ->
             composeRule.onNodeWithText(label).fetchSemanticsNode().positionInRoot.y
@@ -73,7 +72,7 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
     fun selectingAnInstalledPackStillEmitsIconPackSelected() {
         show(SettingsPreviewData.icons)
 
-        composeRule.onNodeWithText("Themed icons").performClick()
+        composeRule.onNodeWithText("Retro").performClick()
 
         assertEquals(SettingsEvent.IconPackSelected("org.example.themed"), events.single())
     }
@@ -117,52 +116,17 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun unknownAppsChoicesShowForMaterialSymbols() {
-        showPicker(
-            SettingsPreviewData.icons.copy(
-                appearance = AppearanceSettings(materialSymbolsDefault = true),
-                selectedIconPacks = emptyList(),
-            ),
-        )
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText("Unknown apps").assertIsDisplayed()
-        composeRule.onNodeWithText("Monogram").assertIsDisplayed()
-        composeRule.onNodeWithText("Ring").assertIsDisplayed()
-    }
-
-    @Test
-    fun unknownAppsChoicesHideWithoutMaterialSymbols() {
-        showPicker(SettingsPreviewData.icons)
-        assertEquals(0, composeRule.onAllNodesWithText("Unknown apps").fetchSemanticsNodes().size)
-    }
-
-    @Test
-    fun selectingRingEmitsUnknownAppFallbackEvent() {
-        showPicker(
-            SettingsPreviewData.icons.copy(
-                appearance = AppearanceSettings(
-                    materialSymbolsDefault = true,
-                    unknownAppIconFallback = UnknownAppIconFallback.Monogram,
-                ),
-                selectedIconPacks = emptyList(),
-            ),
-        )
-        composeRule.onNodeWithText("Ring").performClick()
-        assertEquals(SettingsEvent.UnknownAppIconFallbackSelected(UnknownAppIconFallback.Ring), events.single())
-    }
-
-    @Test
-    fun materialSymbolsPresetIsShownWhenGlobalDefaultIsActive() {
+    fun theOriginalIconsAreOffered() {
         show(
             SettingsPreviewData.icons.copy(
-                appearance = AppearanceSettings(materialSymbolsDefault = true),
+                appearance = AppearanceSettings(originalIcons = true),
                 selectedIconPacks = emptyList(),
             ),
         )
-        composeRule.onNodeWithText("Material Symbols").assertIsDisplayed()
+        composeRule.onNodeWithText("Default").assertIsDisplayed()
         assertEquals(
-            IconSourcePreset.MaterialSymbols,
-            selectedIconSourcePreset(emptyList(), materialSymbolsDefault = true),
+            IconSourcePreset.Original,
+            selectedIconSourcePreset(emptyList(), originalIcons = true),
         )
     }
 }

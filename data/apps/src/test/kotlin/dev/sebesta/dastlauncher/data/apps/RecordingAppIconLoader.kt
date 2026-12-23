@@ -15,6 +15,8 @@ internal class RecordingAppIconLoader : AppIconLoader {
 
     override val revision: StateFlow<Int> = MutableStateFlow(0)
 
+    override val shownStyle = MutableStateFlow(IconStyle.Monochrome)
+
     private val privateProfile = MutableStateFlow<Long?>(null)
 
     override val privateProfileSerial: StateFlow<Long?> = privateProfile.asStateFlow()

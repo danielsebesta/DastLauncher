@@ -211,7 +211,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s підключено, заряд %2$d%%</string>
   <string name="glance_bluetooth_action_choose">Вибрати пристрій Bluetooth</string>
   <string name="glance_menu_bluetooth">Пристрій Bluetooth</string>
-  <string name="glance_menu_bluetooth_summary">Показувати підключений пристрій і його заряд</string>
+  <string name="glance_menu_bluetooth_summary">Назва й рівень заряду</string>
   <string name="glance_menu_bluetooth_choose">Вибрати пристрій</string>
   <string name="glance_bluetooth_title">Пристрій Bluetooth</string>
   <string name="glance_bluetooth_show_on_home">Показувати на головному екрані</string>
@@ -246,8 +246,8 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Щойно</string>
   <string name="glance_menu_steps">Кроки</string>
-  <string name="glance_menu_steps_summary">Сьогоднішні кроки з Health Connect</string>
-  <string name="glance_action_open_steps">Відкрити Health Connect</string>
+  <string name="glance_menu_steps_summary">З Health Connect</string>
+  <string name="glance_action_open_steps">Відкрити кроки</string>
   <string name="glance_steps_privacy_title">Ваші кроки залишаються на цьому телефоні</string>
   <string name="glance_steps_privacy_reads">DastLauncher зчитує кількість кроків за сьогодні й показує її поруч із датою. Більше нічого з Health Connect він не читає і нічого туди не записує.</string>
   <string name="glance_steps_privacy_memory">Число зберігається лише в пам\'яті, поки відкрито головний екран. Воно не записується, не потрапляє в резервну копію й нікуди не надсилається. DastLauncher не має доступу до інтернету.</string>

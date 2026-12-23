@@ -3,18 +3,8 @@ package dev.sebesta.dastlauncher.data.icons.symbols
 import android.content.pm.ApplicationInfo
 
 object MaterialSymbolCategoryDefaults {
-    fun symbolFor(category: Int?, intentSymbol: String?, packageName: String): String? =
-        if (packageName in KEEP_OWN_ICON) {
-            null
-        } else {
-            val intent = intentSymbol?.takeIf(MaterialSymbolCatalog::contains)
-            packageName.knownPackageSymbol()
-                ?: intent.takeIf { category == ApplicationInfo.CATEGORY_PRODUCTIVITY }
-                ?: category.categorySymbol()
-                ?: intent
-        }
-
-    fun symbolFor(category: Int?, packageName: String): String? = symbolFor(category, null, packageName)
+    fun symbolFor(category: Int?, packageName: String): String? =
+        if (packageName in KEEP_OWN_ICON) null else packageName.knownPackageSymbol() ?: category.categorySymbol()
 
     private val KEEP_OWN_ICON = setOf(
         "com.android.contacts",

@@ -2,5 +2,5 @@
 <resources>
   <string name="icon_source_preset_system">Systémové ikony</string>
   <string name="icon_source_preset_material_you">Material You</string>
-  <string name="icon_source_preset_material_symbols">Material Symbols</string>
+  <string name="icon_source_preset_original">Predvolené</string>
 </resources>

@@ -72,6 +72,7 @@ fun DastLauncherTheme(
 @Composable
 fun DastLauncherTheme(
     themeMode: ThemeMode,
+    pitchBlack: Boolean = false,
     font: LauncherFont = LauncherFont.Allo,
     fontSize: FontSize = FontSize.Default,
     colorSource: ColorSource = ColorSource.Wallpaper,
@@ -82,7 +83,12 @@ fun DastLauncherTheme(
     content: @Composable () -> Unit,
 ) {
     val powerSave by rememberPowerSaveMode()
-    val resolved = resolveTheme(themeMode, systemDark = isSystemInDarkTheme(), powerSave = powerSave)
+    val resolved = resolveTheme(
+        mode = themeMode,
+        systemDark = isSystemInDarkTheme(),
+        powerSave = powerSave,
+        pitchBlack = pitchBlack,
+    )
     DastLauncherTheme(
         darkTheme = resolved.darkTheme,
         colorSource = colorSource,

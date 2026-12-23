@@ -6,6 +6,8 @@ internal object DotMatrixGlyphs {
 
     const val GLYPH_GAP = 1
 
+    private const val DECIMAL = 10
+
     private val glyphs: Map<Char, List<String>> = mapOf(
         '0' to listOf(
             ".###.",
@@ -144,15 +146,17 @@ internal object DotMatrixGlyphs {
         ),
     )
 
-    fun glyph(char: Char): List<String>? = glyphs[char]
+    fun glyph(char: Char): List<String>? = glyphs[char] ?: glyphs[asciiDigit(char)]
+
+    private fun asciiDigit(char: Char): Char? = Character.digit(char, DECIMAL).takeIf { it >= 0 }?.digitToChar()
 
     fun columnsOf(text: String): Int {
-        val widths = text.mapNotNull { glyphs[it]?.first()?.length }
+        val widths = text.mapNotNull { glyph(it)?.first()?.length }
         return if (widths.isEmpty()) 0 else widths.sum() + GLYPH_GAP * (widths.size - 1)
     }
 
     fun patternOf(text: String): List<List<Boolean>> {
-        val drawn = text.mapNotNull { glyphs[it] }
+        val drawn = text.mapNotNull(::glyph)
         if (drawn.isEmpty()) return List(ROWS) { emptyList() }
         return List(ROWS) { row ->
             buildList {

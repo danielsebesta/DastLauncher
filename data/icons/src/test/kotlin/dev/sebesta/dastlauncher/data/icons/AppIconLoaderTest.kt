@@ -236,6 +236,17 @@ class AppIconLoaderTest {
     }
 
     @Test
+    fun `choosing the original icons shows every app in its own colours`() = runTest {
+        val appearance = FakeSettingsRepository()
+        val loader = platformLoader(platform, packPlatform, settingsRepository = appearance)
+        assertEquals(IconStyle.Monochrome, loader.shownStyle.value)
+
+        appearance.setOriginalIcons(on = true)
+
+        assertEquals(IconStyle.Colour, loader.shownStyle.value)
+    }
+
+    @Test
     fun `a throwing icon is isolated during kind lookup and prefetch`() = runTest {
         val broken = AppEntryId("com.example.broken", "com.example.broken.Main", 0)
         platform.icons[broken] = { throw IllegalStateException("corrupt drawable") }
@@ -335,6 +346,10 @@ private class FakeSettingsRepository : SettingsRepository {
     private val appearanceState = MutableStateFlow(AppearanceSettings())
 
     override val appearance: StateFlow<AppearanceSettings> = appearanceState
+
+    override suspend fun setOriginalIcons(on: Boolean) {
+        appearanceState.value = appearanceState.value.copy(originalIcons = on)
+    }
     override val home: Flow<HomeSettings> = MutableStateFlow(HomeSettings())
     override val gestures: Flow<GestureBindings> = MutableStateFlow(GestureBindings.Defaults)
 

@@ -11,7 +11,7 @@ internal object IconThemeConfiguration {
         val night = when (themeMode) {
             ThemeMode.System -> host.uiMode and Configuration.UI_MODE_NIGHT_MASK
             ThemeMode.Light -> Configuration.UI_MODE_NIGHT_NO
-            ThemeMode.Dark, ThemeMode.PureBlack -> Configuration.UI_MODE_NIGHT_YES
+            ThemeMode.Dark -> Configuration.UI_MODE_NIGHT_YES
         }
         return Configuration(host).apply {
             uiMode = uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or night
@@ -19,8 +19,7 @@ internal object IconThemeConfiguration {
     }
 
     fun appearanceKey(appearance: AppearanceSettings, wallpaperStamp: Int): Int {
-        val iconSourcePart = APPEARANCE_HASH_SEED * appearance.materialSymbolsDefault.hashCode() +
-            appearance.unknownAppIconFallback.hashCode() +
+        val iconSourcePart = APPEARANCE_HASH_SEED * appearance.originalIcons.hashCode() +
             appearance.iconTweaks.hashCode()
         return APPEARANCE_HASH_SEED * APPEARANCE_HASH_SEED * wallpaperStamp + iconSourcePart
     }

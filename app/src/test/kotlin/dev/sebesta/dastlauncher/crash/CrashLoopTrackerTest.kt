@@ -17,6 +17,7 @@ class CrashLoopTrackerTest {
 
         assertFalse(tracker.recordCrash(10_000L, "report-1"))
         assertTrue(tracker.recordCrash(20_000L, "report-2"))
+        tracker.markShown(20_000L)
         assertEquals("report-2", tracker.readReport())
         assertFalse(tracker.recordCrash(22_000L, "report-3"))
         assertTrue(tracker.recordCrash(26_000L, "report-4"))

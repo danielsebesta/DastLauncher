@@ -8,15 +8,19 @@ internal class CrashLoopTracker(private val directory: File) {
     private val lastShownFile = File(directory, LAST_SHOWN_NAME)
     private val reportFile = File(directory, REPORT_NAME)
 
+    @Synchronized
     fun recordCrash(nowMillis: Long, report: String): Boolean {
         val recent = readTimestamps().filter { nowMillis - it in 0..WINDOW_MS } + nowMillis
         val lastShown = readLong(lastShownFile)
         val cooledDown = lastShown == null || nowMillis - lastShown >= COOLDOWN_MS || nowMillis < lastShown
-        val shouldShow = recent.size >= TRIGGER_COUNT && cooledDown
         writeSafely(reportFile, report)
         writeSafely(historyFile, recent.joinToString("\n"))
-        if (shouldShow) writeSafely(lastShownFile, nowMillis.toString())
-        return shouldShow
+        return recent.size >= TRIGGER_COUNT && cooledDown
+    }
+
+    @Synchronized
+    fun markShown(nowMillis: Long) {
+        writeSafely(lastShownFile, nowMillis.toString())
     }
 
     fun readReport(): String = try {
@@ -59,11 +63,16 @@ internal class CrashLoopTracker(private val directory: File) {
     private fun writeSafely(file: File, content: String) {
         try {
             directory.mkdirs()
-            file.writeText(content, Charsets.UTF_8)
+            val temp = File(directory, "${file.name}.tmp")
+            temp.writeText(content, Charsets.UTF_8)
+            if (!temp.renameTo(file)) {
+                file.writeText(content, Charsets.UTF_8)
+                temp.delete()
+            }
         } catch (_: IOException) {
-            Unit
+            return
         } catch (_: SecurityException) {
-            Unit
+            return
         }
     }
 

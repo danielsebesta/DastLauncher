@@ -108,7 +108,8 @@ class CrashRecoveryActivity : Activity() {
                 filesDir,
                 noBackupFilesDir,
                 File(applicationInfo.dataDir, "databases"),
-            ).forEach { runCatching { it.deleteRecursively() } }
+                File(applicationInfo.dataDir, "shared_prefs"),
+            ).forEach { directory -> runCatching { directory.deleteRecursively() } }
             relaunchHome()
         }
     }

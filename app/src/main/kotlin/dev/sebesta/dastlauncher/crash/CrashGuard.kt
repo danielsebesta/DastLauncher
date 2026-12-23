@@ -11,6 +11,8 @@ import kotlin.system.exitProcess
 internal object CrashGuard {
     private const val CRASH_PROCESS_SUFFIX = ":crash"
 
+    fun isCrashProcessName(processName: String): Boolean = processName.endsWith(CRASH_PROCESS_SUFFIX)
+
     fun isCrashProcess(context: Context): Boolean =
         Application.getProcessName() == "${context.packageName}$CRASH_PROCESS_SUFFIX"
 
@@ -42,16 +44,18 @@ internal object CrashGuard {
             model = Build.MODEL ?: "unknown",
             sdkInt = Build.VERSION.SDK_INT,
         )
-        val shouldShow = tracker(context).recordCrash(System.currentTimeMillis(), report)
-        if (shouldShow) {
-            val intent = Intent(context, CrashRecoveryActivity::class.java).addFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_CLEAR_TASK or
-                    Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS,
-            )
-            context.startActivity(intent)
-        }
-        shouldShow
+        val now = System.currentTimeMillis()
+        val tracker = tracker(context)
+        val shouldShow = tracker.recordCrash(now, report)
+        if (!shouldShow) return false
+        val intent = Intent(context, CrashRecoveryActivity::class.java).addFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK or
+                Intent.FLAG_ACTIVITY_CLEAR_TASK or
+                Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS,
+        )
+        context.startActivity(intent)
+        tracker.markShown(now)
+        true
     } catch (_: Throwable) {
         false
     }

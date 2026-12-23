@@ -10,8 +10,10 @@
 
   <application
     android:name=".DastLauncherApplication"
+    android:appComponentFactory="dev.sebesta.dastlauncher.crash.DastAppComponentFactory"
     android:allowBackup="false"
     android:enableOnBackInvokedCallback="true"
+    tools:replace="android:appComponentFactory"
     tools:targetApi="33"
     android:dataExtractionRules="@xml/data_extraction_rules"
     android:fullBackupContent="@xml/backup_rules"

@@ -25,6 +25,9 @@ internal interface NotificationsModule {
     fun rowNotificationsSource(source: InMemoryRowNotificationsSource): RowNotificationsSource
 
     @Binds
+    fun companionBatteries(batteries: InMemoryCompanionBatteries): CompanionBatteries
+
+    @Binds
     fun notificationPictures(pictures: ListenerNotificationPictures): NotificationPictures
 
     @Binds

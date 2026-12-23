@@ -48,6 +48,8 @@ class DastNotificationListenerService : NotificationListenerService() {
 
     @Inject internal lateinit var mapper: StatusBarNotificationMapper
 
+    @Inject internal lateinit var companions: InMemoryCompanionBatteries
+
     private var intentHandler: NotificationIntentHandler? = null
 
     private val resyncs = ResyncWorker(RESYNC_COALESCE_MS, ::readActive)
@@ -103,6 +105,7 @@ class DastNotificationListenerService : NotificationListenerService() {
         synchronized(lifecycleLock) {
             accepting = false
             notifications.clear()
+            companions.clear()
         }
     }
 
@@ -118,6 +121,7 @@ class DastNotificationListenerService : NotificationListenerService() {
         synchronized(lifecycleLock) {
             accepting = false
             notifications.clear()
+            companions.clear()
         }
         intentHandler?.let { notifications.intentHandlers.unregister(it) }
         try {
@@ -149,7 +153,10 @@ class DastNotificationListenerService : NotificationListenerService() {
                 )
             }
             synchronized(lifecycleLock) {
-                if (accepting) notifications.replaceAll(records, filter)
+                if (accepting) {
+                    notifications.replaceAll(records, filter)
+                    companions.readFrom(active.asList())
+                }
             }
         } catch (_: Exception) {
         }

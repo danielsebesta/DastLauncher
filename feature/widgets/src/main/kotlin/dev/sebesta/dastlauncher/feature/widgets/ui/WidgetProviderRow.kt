@@ -1,21 +1,23 @@
 package dev.sebesta.dastlauncher.feature.widgets.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,7 +25,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
@@ -36,23 +39,29 @@ internal fun WidgetProviderRow(
     item: WidgetProviderItem,
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
     onSelect: (ProviderSelection) -> Unit,
+    fallback: @Composable () -> Unit,
 ) {
     val currentLoad by rememberUpdatedState(loadPreview)
-    val preview by produceState<WidgetPreview>(WidgetPreview.None, item.selection) {
+    val preview by produceState<WidgetPreview?>(null, item.selection) {
         value = currentLoad(item.selection)
     }
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = Sizes.MinTouchTarget)
-            .clip(MaterialTheme.shapes.medium)
+            .padding(vertical = Spacing.Small)
+            .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(role = Role.Button) { onSelect(item.selection) }
-            .padding(start = Spacing.ExtraLarge, top = Spacing.Small, bottom = Spacing.Small),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(Spacing.Medium),
+        verticalArrangement = Arrangement.spacedBy(Spacing.Small),
     ) {
-        PreviewBox(preview, item.selection.label)
-        Column(Modifier.weight(1f)) {
+        Box(
+            Modifier.fillMaxWidth().height(WidgetTokens.PreviewHeight),
+            contentAlignment = Alignment.Center,
+        ) {
+            preview?.let { PreviewContent(it, item, fallback) }
+        }
+        Column {
             Text(text = item.selection.label, style = MaterialTheme.typography.bodyLarge)
             Text(
                 text = sizeText(item.sizeHint),
@@ -64,21 +73,31 @@ internal fun WidgetProviderRow(
 }
 
 @Composable
-private fun PreviewBox(preview: WidgetPreview, label: String) {
-    val box = Modifier.size(WidgetTokens.PreviewWidth, WidgetTokens.PreviewHeight)
-    Box(box, contentAlignment = Alignment.Center) {
-        when (preview) {
-            is WidgetPreview.Generated -> GeneratedWidgetPreview(preview.views)
+private fun PreviewContent(preview: WidgetPreview, item: WidgetProviderItem, fallback: @Composable () -> Unit) {
+    var failed by remember(preview) { mutableStateOf(false) }
+    when {
+        failed || preview is WidgetPreview.None -> fallback()
 
-            is WidgetPreview.Image -> Image(
-                bitmap = preview.bitmap.asImageBitmap(),
-                contentDescription = stringResource(R.string.widgets_picker_preview, label),
-                contentScale = ContentScale.Fit,
-            )
+        preview is WidgetPreview.Live -> LiveWidgetPreview(
+            preview = preview,
+            naturalSize = item.naturalSize(),
+            onFail = { failed = true },
+        )
 
-            WidgetPreview.None -> Unit
-        }
+        preview is WidgetPreview.Image -> Image(
+            bitmap = preview.bitmap.asImageBitmap(),
+            contentDescription = stringResource(R.string.widgets_picker_preview, item.selection.label),
+            contentScale = ContentScale.Fit,
+        )
     }
+}
+
+private fun WidgetProviderItem.naturalSize(): DpSize {
+    val width = when (val hint = sizeHint) {
+        is WidgetSizeHint.Cells -> WidgetTokens.CellWidth * hint.columns
+        is WidgetSizeHint.Dp -> hint.width.dp
+    }
+    return DpSize(width, selection.heightDp.dp)
 }
 
 @Composable

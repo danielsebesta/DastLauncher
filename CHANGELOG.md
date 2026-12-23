@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- Every widget you can add shows a larger preview, also widgets that only bring a live layout instead of a picture.
 - Choosing a widget has the same alphabet as Home, with the bow, the letter bubble and the dimmed neighbours. It sits on the side you chose for Home.
 - In the open app list the Dast Button turns into Search, even when the button is turned off on Home. Back on Home it is your button again.
 

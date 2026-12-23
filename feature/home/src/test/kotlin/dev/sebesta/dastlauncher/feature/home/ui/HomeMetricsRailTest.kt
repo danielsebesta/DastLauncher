@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.ui.unit.Density
+import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
+import dev.sebesta.dastlauncher.core.ui.rail.railFontPx
+import dev.sebesta.dastlauncher.core.ui.rail.railGlyphHeight
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -27,14 +30,14 @@ class HomeMetricsRailTest {
 
         assertTrue(DENSITY.railFontPx(full) >= 15f)
         assertTrue(DENSITY.railGlyphHeight(full) < full)
-        assertEquals(HomeTokens.GlyphFontSize.value, DENSITY.railFontPx(usual), 0.01f)
+        assertEquals(RailTokens.GlyphFontSize.value, DENSITY.railFontPx(usual), 0.01f)
     }
 
     @Test
     fun aShortAlphabetStaysCompactInTheThumbZone() {
         val rail = metrics(393f, 852f, entries = 10).layout.geometry
 
-        assertEquals(HomeTokens.MaxPitch.value, rail.pitch, 0.01f)
+        assertEquals(RailTokens.MaxPitch.value, rail.pitch, 0.01f)
         assertEquals(852f - GESTURE_BAR - ACTION_BUTTON_ZONE, rail.bottom, 2f)
     }
 

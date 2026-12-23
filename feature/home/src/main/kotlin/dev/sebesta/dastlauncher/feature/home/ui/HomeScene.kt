@@ -1,10 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.graphics.Bitmap
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 
 internal class HomeScene(
     val state: HomeUiState.Ready,

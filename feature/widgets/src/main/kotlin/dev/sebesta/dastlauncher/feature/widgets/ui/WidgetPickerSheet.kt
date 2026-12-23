@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,17 +33,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
@@ -64,6 +60,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.WidgetPickerState
@@ -72,12 +70,9 @@ import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPickerListEntry
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPickerListModel
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
-import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderItem
-import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetSizeHint
 import dev.sebesta.dastlauncher.feature.widgets.picker.pickerGroupKey
 import dev.sebesta.dastlauncher.feature.widgets.picker.suggestWidgetGroups
 import dev.sebesta.dastlauncher.feature.widgets.picker.widgetPickerListModel
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,6 +83,7 @@ internal fun WidgetPickerSheet(
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
     onSelect: (ProviderSelection) -> Unit,
     onDismiss: () -> Unit,
+    railSetup: RailSetup = RailSetup(),
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -103,6 +99,7 @@ internal fun WidgetPickerSheet(
             onToggleGroup = onToggleGroup,
             loadPreview = loadPreview,
             onSelect = onSelect,
+            railSetup = railSetup,
         )
     }
 }
@@ -115,6 +112,7 @@ internal fun WidgetPickerContent(
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
     onSelect: (ProviderSelection) -> Unit,
     modifier: Modifier = Modifier,
+    railSetup: RailSetup = RailSetup(),
 ) {
     val searching = state.query.isNotBlank()
     val locale = LocalLocale.current.platformLocale
@@ -128,10 +126,14 @@ internal fun WidgetPickerContent(
         widgetPickerListModel(state.groups, suggestions, expandedKeys, locale)
     }
     val listState = rememberLazyListState()
-    val scope = rememberCoroutineScope()
-    var selectedLetter by remember(model.letters) { mutableIntStateOf(0) }
-    Column(modifier.padding(horizontal = Spacing.Large)) {
-        PickerHeading(query = state.query, onQueryChange = onQueryChange)
+    val firstIndexes = remember(model) { model.letters.mapNotNull(model::firstIndexFor) }
+    val rail = rememberPickerRailState(listState, firstIndexes)
+    Column(modifier) {
+        PickerHeading(
+            query = state.query,
+            onQueryChange = onQueryChange,
+            modifier = Modifier.padding(horizontal = Spacing.Large),
+        )
         val showRail = !searching && model.letters.isNotEmpty()
         Box(
             Modifier
@@ -150,30 +152,29 @@ internal fun WidgetPickerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .fillMaxHeight()
-                    .then(if (showRail) Modifier.padding(end = Sizes.MinTouchTarget) else Modifier),
+                    .clearOfRail(railSetup.thumbSide.takeIf { showRail }),
+                alphaOf = { index -> rail.alphaOf(rail.sectionOf(index)) },
             )
             if (showRail) {
                 WidgetPickerRail(
                     letters = model.letters,
-                    selectedIndex = selectedLetter.coerceIn(0, model.letters.lastIndex),
-                    onJump = { index ->
-                        selectedLetter = index
-                        val letter = model.letters[index]
-                        val target = model.firstIndexFor(letter) ?: return@WidgetPickerRail
-                        scope.launch { listState.scrollToItem(target) }
-                    },
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .fillMaxHeight(),
+                    state = rail,
+                    setup = railSetup,
+                    modifier = Modifier.matchParentSize(),
                 )
             }
         }
     }
 }
 
+private fun Modifier.clearOfRail(railSide: ThumbSide?): Modifier = absolutePadding(
+    left = if (railSide == ThumbSide.Left) Sizes.MinTouchTarget else Spacing.Large,
+    right = if (railSide == ThumbSide.Right) Sizes.MinTouchTarget else Spacing.Large,
+)
+
 @Composable
-private fun PickerHeading(query: String, onQueryChange: (String) -> Unit) {
-    Column(Modifier.heightIn(max = WidgetTokens.PreviewHeight * 2).verticalScroll(rememberScrollState())) {
+private fun PickerHeading(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.heightIn(max = WidgetTokens.PreviewHeight * 2).verticalScroll(rememberScrollState())) {
         Text(
             text = stringResource(R.string.widgets_picker_title),
             style = MaterialTheme.typography.titleLarge,
@@ -206,6 +207,7 @@ private fun PickerList(
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
     onToggleGroup: (String) -> Unit,
     onSelect: (ProviderSelection) -> Unit,
+    alphaOf: (Int) -> Float,
     modifier: Modifier = Modifier,
 ) {
     if (model.entries.isEmpty()) {
@@ -225,28 +227,30 @@ private fun PickerList(
         itemsIndexed(
             items = model.entries,
             key = { _, entry -> entryKey(entry) },
-        ) { _, entry ->
-            when (entry) {
-                WidgetPickerListEntry.SuggestionsHeader -> SectionHeader(
-                    text = stringResource(R.string.widgets_picker_suggestions),
-                    backdrop = Backdrop.Surface,
-                    contentPadding = PaddingValues(),
-                )
+        ) { index, entry ->
+            Box(Modifier.graphicsLayer { alpha = alphaOf(index) }) {
+                when (entry) {
+                    WidgetPickerListEntry.SuggestionsHeader -> SectionHeader(
+                        text = stringResource(R.string.widgets_picker_suggestions),
+                        backdrop = Backdrop.Surface,
+                        contentPadding = PaddingValues(),
+                    )
 
-                is WidgetPickerListEntry.LetterHeader -> SectionHeader(
-                    text = entry.letter,
-                    backdrop = Backdrop.Surface,
-                    contentDescription = if (entry.letter == AppSection.OTHER) symbolsDescription else null,
-                    contentPadding = PaddingValues(),
-                )
+                    is WidgetPickerListEntry.LetterHeader -> SectionHeader(
+                        text = entry.letter,
+                        backdrop = Backdrop.Surface,
+                        contentDescription = if (entry.letter == AppSection.OTHER) symbolsDescription else null,
+                        contentPadding = PaddingValues(),
+                    )
 
-                is WidgetPickerListEntry.AppHeader -> AppPickerRow(
-                    group = entry.group,
-                    expanded = entry.group.pickerGroupKey() in expandedKeys,
-                    onToggle = { onToggleGroup(entry.group.pickerGroupKey()) },
-                )
+                    is WidgetPickerListEntry.AppHeader -> AppPickerRow(
+                        group = entry.group,
+                        expanded = entry.group.pickerGroupKey() in expandedKeys,
+                        onToggle = { onToggleGroup(entry.group.pickerGroupKey()) },
+                    )
 
-                is WidgetPickerListEntry.Provider -> ProviderRow(entry.item, loadPreview, onSelect)
+                    is WidgetPickerListEntry.Provider -> WidgetProviderRow(entry.item, loadPreview, onSelect)
+                }
             }
         }
     }
@@ -333,62 +337,6 @@ private fun AppPickerIcon(group: WidgetProviderGroup) {
             }
         }
     }
-}
-
-@Composable
-private fun ProviderRow(
-    item: WidgetProviderItem,
-    loadPreview: suspend (ProviderSelection) -> WidgetPreview,
-    onSelect: (ProviderSelection) -> Unit,
-) {
-    val currentLoad by rememberUpdatedState(loadPreview)
-    val preview by produceState<WidgetPreview>(WidgetPreview.None, item.selection) {
-        value = currentLoad(item.selection)
-    }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = Sizes.MinTouchTarget)
-            .clip(MaterialTheme.shapes.medium)
-            .clickable(role = Role.Button) { onSelect(item.selection) }
-            .padding(start = Spacing.ExtraLarge, top = Spacing.Small, bottom = Spacing.Small),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        PreviewBox(preview, item.selection.label)
-        Column(Modifier.weight(1f)) {
-            Text(text = item.selection.label, style = MaterialTheme.typography.bodyLarge)
-            Text(
-                text = sizeText(item.sizeHint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
-private fun PreviewBox(preview: WidgetPreview, label: String) {
-    val box = Modifier.size(WidgetTokens.PreviewWidth, WidgetTokens.PreviewHeight)
-    Box(box, contentAlignment = Alignment.Center) {
-        when (preview) {
-            is WidgetPreview.Generated -> GeneratedWidgetPreview(preview.views)
-
-            is WidgetPreview.Image -> Image(
-                bitmap = preview.bitmap.asImageBitmap(),
-                contentDescription = stringResource(R.string.widgets_picker_preview, label),
-                contentScale = ContentScale.Fit,
-            )
-
-            WidgetPreview.None -> Unit
-        }
-    }
-}
-
-@Composable
-private fun sizeText(hint: WidgetSizeHint): String = when (hint) {
-    is WidgetSizeHint.Cells -> stringResource(R.string.widgets_picker_size_cells, hint.columns, hint.rows)
-    is WidgetSizeHint.Dp -> stringResource(R.string.widgets_picker_size_dp, hint.width, hint.height)
 }
 
 @Preview

@@ -123,26 +123,28 @@ fun HomeScreen(
                         loadShortcutRowIcon = loadShortcutRowIcon,
                         cover = cover,
                     )
-                    PopupFallbackTick(readyState.popupFallbacks)
-                    HomeReadyOverlays(
-                        readyState = readyState,
-                        overlayDirection = overlayDirection,
-                        onEvent = onEvent,
-                        popupWidgets = popupWidgets,
-                        loadIconPackPreview = loadIconPackPreview,
-                        loadShortcutIcon = loadShortcutIcon,
-                        loadShortcutRowIcon = loadShortcutRowIcon,
-                    )
-                    MessageHost(
-                        readyState.message,
-                        snackbarHost,
-                        onDismiss = { onEvent(HomeEvent.MessageShown) },
-                        onEvent = onEvent,
-                    )
+                    Box(Modifier.fillMaxSize().leavesUnder(cover)) {
+                        PopupFallbackTick(readyState.popupFallbacks)
+                        HomeReadyOverlays(
+                            readyState = readyState,
+                            overlayDirection = overlayDirection,
+                            onEvent = onEvent,
+                            popupWidgets = popupWidgets,
+                            loadIconPackPreview = loadIconPackPreview,
+                            loadShortcutIcon = loadShortcutIcon,
+                            loadShortcutRowIcon = loadShortcutRowIcon,
+                        )
+                        MessageHost(
+                            readyState.message,
+                            snackbarHost,
+                            onDismiss = { onEvent(HomeEvent.MessageShown) },
+                            onEvent = onEvent,
+                        )
+                    }
                 }
             }
         }
-        SnackbarHost(snackbarHost, Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
+        SnackbarHost(snackbarHost, Modifier.align(Alignment.BottomCenter).leavesUnder(cover).safeDrawingPadding())
     }
 }
 

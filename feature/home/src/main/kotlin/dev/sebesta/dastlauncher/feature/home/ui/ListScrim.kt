@@ -39,8 +39,10 @@ internal class ListScrim {
 
     val listAlpha: Float get() = if (opening && backProgress == 0f) 1f else visible
 
-    val coversWallpaper: Boolean by derivedStateOf {
-        if (opening && backProgress == 0f) true else visible > ON_SCRIM_FROM
+    val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
+
+    val carriesText: Boolean by derivedStateOf {
+        (opening && backProgress == 0f) || coversWallpaper
     }
 }
 

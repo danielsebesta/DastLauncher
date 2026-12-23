@@ -69,9 +69,13 @@ class RailCurveTest {
         listOf(80f, 180f, 280f, 400f, 480f).forEach { height ->
             pulls.forEach { pull ->
                 val depth = shape.depth(WIDTH, pull)
-                val sigma = RailWave.sigma(RailWave.tipRadius(height, TIP_RADIUS), depth, height)
+                val wanted = RailWave.tipRadius(height, TIP_RADIUS)
+                val sigma = RailWave.sigma(wanted, depth, height)
 
-                assertTrue("tip at $pull on $height", sigma * sigma / depth >= TIP_RADIUS * 0.7f)
+                assertTrue(
+                    "tip at $pull on $height",
+                    sigma * sigma / depth >= wanted * RailWave.SMALLEST_TIP_SHARE * 0.999f,
+                )
             }
         }
     }

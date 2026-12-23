@@ -36,20 +36,21 @@ class ListScrimTest {
     @Test
     fun contentTakesTheScrimColoursAsSoonAsTheListOpens() {
         val scrim = ListScrim()
-        assertFalse(scrim.coversWallpaper)
+        assertFalse(scrim.carriesText)
 
         scrim.opening = true
 
-        assertTrue(scrim.coversWallpaper)
+        assertTrue(scrim.carriesText)
+        assertFalse("the system bars wait for the scrim", scrim.coversWallpaper)
     }
 
     @Test
     fun aClosingListKeepsTheScrimColoursWhileTheScrimIsMostlyThere() = runTest {
         val scrim = ListScrim()
         scrim.fraction.snapTo(0.8f)
-        assertTrue(scrim.coversWallpaper)
+        assertTrue(scrim.carriesText)
 
         scrim.fraction.snapTo(0.4f)
-        assertFalse(scrim.coversWallpaper)
+        assertFalse(scrim.carriesText)
     }
 }

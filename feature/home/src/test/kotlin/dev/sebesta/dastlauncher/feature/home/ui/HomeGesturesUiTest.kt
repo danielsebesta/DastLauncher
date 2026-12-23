@@ -2,7 +2,11 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -16,6 +20,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
@@ -45,6 +51,7 @@ class HomeGesturesUiTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val events = mutableListOf<HomeEvent>()
+    private val vibrations = mutableListOf<HapticFeedbackType>()
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     private fun string(id: Int, vararg args: Any) = context.getString(id, *args)
@@ -63,7 +70,69 @@ class HomeGesturesUiTest {
     }
 
     private fun show(state: HomeUiState) {
-        compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = ::record) } }
+        compose.setContent {
+            CompositionLocalProvider(LocalHapticFeedback provides RecordingHaptics(vibrations)) {
+                DastLauncherTheme { HomeScreen(state, onEvent = ::record) }
+            }
+        }
+    }
+
+    private class RecordingHaptics(private val vibrations: MutableList<HapticFeedbackType>) : HapticFeedback {
+        override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
+            vibrations += hapticFeedbackType
+        }
+    }
+
+    private fun swipeEmptySpaceIn(distance: Dp, millis: Long) {
+        val steps = millis / SWIPE_STEP_MILLIS
+        compose.onRoot().performTouchInput {
+            down(Offset(300f, BARE_WALLPAPER_Y))
+            repeat(steps.toInt()) { moveBy(Offset(0f, distance.toPx() / steps), SWIPE_STEP_MILLIS) }
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun aSlowPullUnderTheDistanceAsksForNothingAndNeverVibrates() {
+        show(ready())
+
+        swipeEmptySpaceIn(distance = (-60).dp, millis = 600)
+        swipeEmptySpaceIn(distance = 60.dp, millis = 600)
+
+        assertTrue(events.isEmpty())
+        assertTrue(vibrations.isEmpty())
+    }
+
+    @Test
+    fun aLongPullUpAsksForSearchOnReleaseWithOneVibration() {
+        show(ready())
+
+        swipeEmptySpaceIn(distance = (-120).dp, millis = 600)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
+        assertEquals(listOf(HapticFeedbackType.GestureThresholdActivate), vibrations)
+    }
+
+    @Test
+    fun aQuickShortFlickUpAsksForSearchWithOneVibration() {
+        show(ready())
+
+        swipeEmptySpaceIn(distance = (-50).dp, millis = 30)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
+        assertEquals(listOf(HapticFeedbackType.GestureThresholdActivate), vibrations)
+    }
+
+    @Test
+    fun pullingAndFlickingDownAskForTheShadeWithOneVibrationEach() {
+        show(ready())
+
+        swipeEmptySpaceIn(distance = 120.dp, millis = 600)
+        swipeEmptySpaceIn(distance = 50.dp, millis = 30)
+
+        assertEquals(List(2) { HomeEvent.NotificationShadeRequested }, events)
+        assertEquals(List(2) { HapticFeedbackType.GestureThresholdActivate }, vibrations)
     }
 
     private fun rail() = compose.onNodeWithContentDescription(string(R.string.home_rail_name))
@@ -197,3 +266,5 @@ class HomeGesturesUiTest {
         const val TOP_LINE = 96f
     }
 }
+
+private const val SWIPE_STEP_MILLIS = 10L

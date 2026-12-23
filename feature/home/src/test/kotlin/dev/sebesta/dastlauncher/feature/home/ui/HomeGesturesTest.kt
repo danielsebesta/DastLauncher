@@ -3,10 +3,10 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
@@ -25,6 +25,7 @@ import org.junit.Test
 class HomeGesturesTest {
     private val scope = TestScope()
     private val ticks = mutableListOf<TickStrength>()
+    private val vibrations = mutableListOf<DastHaptic>()
     private val events = mutableListOf<HomeEvent>()
 
     private val layout = RailLayout.compute(
@@ -56,6 +57,7 @@ class HomeGesturesTest {
         bounds = bounds,
         swipe = RowSwipeState(scope),
         haptics = { ticks += it },
+        swipeHaptics = { vibrations += it },
         column = column,
     ).apply {
         onEvent = { events += it }
@@ -66,59 +68,53 @@ class HomeGesturesTest {
 
     private fun swipeUpFrom(y: Float) {
         gestures.classify(Offset(400f, y))
-        gestures.handle(ArbiterEffect.EmptySpaceSwipeUpArmed)
+        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(-120f))
         gestures.handle(ArbiterEffect.EmptySpaceSwipeUpCommitted)
     }
 
     @Test
-    fun anUpwardSwipeFromEmptySpaceAsksForSearchWithATickWhenArmed() {
+    fun anUpwardSwipeFromEmptySpaceAsksForSearchWithOneVibration() {
         swipeUpFrom(y = 800f)
 
         assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
-        assertEquals(listOf(TickStrength.Boundary), ticks)
+        assertEquals(listOf(DastHaptic.GestureThreshold), vibrations)
+        assertTrue(ticks.isEmpty())
     }
 
     @Test
-    fun anUpwardPullDragsSearchInWithTheFingerAndLiftingEndsIt() {
-        val reveal = SearchReveal()
-        gestures.pull.searchReveal = reveal
-        gestures.pull.searchRevealSpan = 400f
+    fun aDownwardSwipeAsksForTheShadeWithOneVibration() {
         gestures.classify(Offset(400f, 800f))
-
-        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(-100f))
-        assertTrue(reveal.dragging)
-        assertEquals(0.25f, reveal.progress, 0.001f)
-        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(-800f))
-        assertEquals(1f, reveal.progress, 0f)
-
-        gestures.pull.release()
-        assertFalse(reveal.dragging)
-        assertEquals(0f, reveal.progress, 0f)
-    }
-
-    @Test
-    fun anUpwardPullBoundToAnotherActionLeavesSearchAlone() {
-        val reveal = SearchReveal()
-        gestures.pull.searchReveal = reveal
-        gestures.pull.searchRevealSpan = 400f
-        gestures.swipeUpAction = GestureAction.Nothing
-        gestures.classify(Offset(400f, 800f))
-
-        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(-100f))
-
-        assertFalse(reveal.dragging)
-    }
-
-    @Test
-    fun aDownwardPullNeverDragsSearch() {
-        val reveal = SearchReveal()
-        gestures.pull.searchReveal = reveal
-        gestures.pull.searchRevealSpan = 400f
-        gestures.classify(Offset(400f, 800f))
-
         gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(120f))
+        assertTrue(vibrations.isEmpty())
 
-        assertFalse(reveal.dragging)
+        gestures.handle(ArbiterEffect.EmptySpaceSwipeDownCommitted)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.NotificationShadeRequested), events)
+        assertEquals(listOf(DastHaptic.GestureThreshold), vibrations)
+        assertTrue(ticks.isEmpty())
+    }
+
+    @Test
+    fun pullingHomeEitherWayWithoutCommittingNeitherVibratesNorAsksForAnything() {
+        gestures.classify(Offset(400f, 800f))
+        listOf(-20f, -90f, -40f, 30f, 110f, 0f).forEach { distance ->
+            gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(distance))
+        }
+        gestures.pull.release()
+
+        assertTrue(events.isEmpty())
+        assertTrue(vibrations.isEmpty())
+        assertTrue(ticks.isEmpty())
+    }
+
+    @Test
+    fun anUpwardSwipeBoundToNothingStaysSilent() {
+        gestures.swipeUpAction = GestureAction.Nothing
+
+        swipeUpFrom(y = 800f)
+
+        assertTrue(events.isEmpty())
+        assertTrue(vibrations.isEmpty())
     }
 
     @Test
@@ -135,7 +131,7 @@ class HomeGesturesTest {
         swipeUpFrom(y = 60f)
 
         assertTrue(events.isEmpty())
-        assertTrue(ticks.isEmpty())
+        assertTrue(vibrations.isEmpty())
     }
 
     @Test
@@ -143,7 +139,7 @@ class HomeGesturesTest {
         swipeUpFrom(y = 2050f)
 
         assertTrue(events.isEmpty())
-        assertTrue(ticks.isEmpty())
+        assertTrue(vibrations.isEmpty())
     }
 
     @Test
@@ -383,20 +379,21 @@ class HomeGesturesTest {
 
         for ((action, expectedEvent) in cases) {
             events.clear()
-            ticks.clear()
+            vibrations.clear()
             gestures.swipeUpAction = action
             swipeUpFrom(y = 800f)
 
             assertEquals(listOf(expectedEvent), events)
-            assertEquals(listOf(TickStrength.Boundary), ticks)
+            assertEquals(listOf(DastHaptic.GestureThreshold), vibrations)
         }
 
         events.clear()
-        ticks.clear()
+        vibrations.clear()
         gestures.swipeUpAction = GestureAction.Nothing
         swipeUpFrom(y = 800f)
 
         assertTrue(events.isEmpty())
+        assertTrue(vibrations.isEmpty())
         assertTrue(ticks.isEmpty())
     }
 

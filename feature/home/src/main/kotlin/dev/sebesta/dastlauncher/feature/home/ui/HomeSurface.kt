@@ -55,7 +55,6 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.input.onWheelScroll
-import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
@@ -75,13 +74,12 @@ internal fun HomeSurface(
     modifier: Modifier = Modifier,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
-    searchReveal: SearchReveal? = null,
     contentDirection: LayoutDirection = LayoutDirection.Ltr,
 ) {
     val viewConfiguration = LocalViewConfiguration.current
     val gestures = scene.gestures
     val thumbSide = scene.state.preferences.thumbSide
-    val swipeArm = with(LocalDensity.current) { HomeTokens.SwipeArm.toPx() }
+    val density = LocalDensity.current
     val column = scene.column
     val listClosed by remember(scene.state, column) {
         derivedStateOf { !column.listOpen && !scene.state.sheetOpen && scene.state.pausedPrompt == null }
@@ -93,7 +91,7 @@ internal fun HomeSurface(
     val rowSwipeTowardOther = scene.state.gestures.rowSwipeTowardOther != GestureAction.Nothing
     val arbiterConfig = remember(
         viewConfiguration,
-        swipeArm,
+        density,
         thumbSide,
         atRest,
         listClosed,
@@ -104,14 +102,16 @@ internal fun HomeSurface(
     ) {
         ArbiterConfig(
             viewConfiguration.touchSlop,
-            swipeArm,
-            thumbSide,
+            swipeArmDistance = with(density) { HomeTokens.SwipeArm.toPx() },
+            thumbSide = thumbSide,
             atRest = atRest,
             searchFromColumn = searchFromColumn,
             emptySpaceDoubleTapEnabled = emptySpaceDoubleTapEnabled,
             rowSwipeTowardThumb = rowSwipeTowardThumb,
             rowSwipeTowardOther = rowSwipeTowardOther,
             listClosed = listClosed,
+            flingDistance = with(density) { HomeTokens.SwipeFling.toPx() },
+            flingVelocity = with(density) { HomeTokens.SwipeFlingVelocity.toPx() },
         )
     }
     val environment = rowEnvironment(scene, onEvent)
@@ -120,8 +120,6 @@ internal fun HomeSurface(
     val pull = rememberExpressiveOverscrollEffect(HomeTokens.PullLimit)
     gestures.pull.effect = pull
     gestures.pull.scope = rememberCoroutineScope()
-    gestures.pull.searchReveal = searchReveal.takeUnless { scene.column.reducedMotion }
-    gestures.pull.searchRevealSpan = with(LocalDensity.current) { HomeTokens.SearchRevealSpan.toPx() }
 
     Box(
         modifier

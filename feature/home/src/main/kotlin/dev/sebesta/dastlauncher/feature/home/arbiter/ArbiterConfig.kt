@@ -14,6 +14,8 @@ internal data class ArbiterConfig(
     val rowSwipeTowardThumb: Boolean = true,
     val rowSwipeTowardOther: Boolean = true,
     val listClosed: Boolean = false,
+    val flingDistance: Float = swipeArmDistance,
+    val flingVelocity: Float = Float.POSITIVE_INFINITY,
 ) {
     fun swipeUpOpensSearch(target: TouchTarget): Boolean = if (atRest) {
         target == TouchTarget.Other || searchFromColumn
@@ -24,6 +26,8 @@ internal data class ArbiterConfig(
     companion object {
         const val DEFAULT_HORIZONTAL_BIAS = 1.5f
         const val DEFAULT_ARM_DISTANCE_DP = 72
+        const val DEFAULT_FLING_DISTANCE_DP = 40
+        const val DEFAULT_FLING_VELOCITY_DP = 1000
         const val DEFAULT_VERTICAL_BIAS = 2f
     }
 }

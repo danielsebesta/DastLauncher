@@ -35,7 +35,7 @@ internal sealed interface ArbiterState {
     data class EmptySpaceSwipe(
         val pointer: Long,
         val downY: Float,
-        val armed: Boolean,
+        val rise: Float = 0f,
         val downward: Boolean = false,
     ) : ArbiterState {
         override val consumesTouches: Boolean get() = true

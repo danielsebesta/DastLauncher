@@ -12,12 +12,15 @@ import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChangedIgnoreConsumed
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterInput
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterState
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchArbiter
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
+import dev.sebesta.dastlauncher.feature.home.arbiter.pointer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
@@ -57,10 +60,13 @@ internal fun Modifier.homeTouchArbiter(
                         val event = awaitPointerEvent(PointerEventPass.Initial)
                         val consumedBefore = holder.state.consumesTouches
                         for (change in event.changes) {
+                            holder.follow(change)
                             when {
                                 change.changedToDownIgnoreConsumed() -> {
                                     currentOnPointerTime(change.uptimeMillis)
-                                    feed(change.toDown(currentClassify(change.position)))
+                                    if (holder.state == ArbiterState.Idle) {
+                                        feed(change.toDown(currentClassify(change.position)))
+                                    }
                                     longPress?.cancel()
                                     longPress = launch {
                                         delay(longPressMillis)
@@ -71,7 +77,7 @@ internal fun Modifier.homeTouchArbiter(
                                 change.changedToUpIgnoreConsumed() -> {
                                     longPress?.cancel()
                                     currentOnPointerTime(change.uptimeMillis)
-                                    feed(ArbiterInput.Up(change.id.value))
+                                    holder.lift(change).forEach(::feed)
                                     currentOnTouchEnd()
                                 }
 
@@ -101,4 +107,15 @@ private fun PointerInputChange.toMove() = ArbiterInput.Move(id.value, position.x
 
 private class ArbiterHolder {
     var state: ArbiterState = ArbiterState.Idle
+    private val tracker = VelocityTracker()
+
+    fun follow(change: PointerInputChange) {
+        val starts = state == ArbiterState.Idle && change.changedToDownIgnoreConsumed()
+        if (starts || change.id.value == state.pointer) tracker.addPointerInputChange(change)
+    }
+
+    fun lift(change: PointerInputChange): List<ArbiterInput> = listOfNotNull(
+        change.toMove().takeIf { change.positionChangedIgnoreConsumed() },
+        ArbiterInput.Up(change.id.value, tracker.calculateVelocity().y),
+    )
 }

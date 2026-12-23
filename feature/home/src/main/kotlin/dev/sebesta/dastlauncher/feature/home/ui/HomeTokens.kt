@@ -74,8 +74,6 @@ internal object HomeTokens {
 
     val PullLimit = 104.dp
 
-    val SearchRevealSpan = 200.dp
-
     val ReorderRowGap = 2.dp
     val ReorderScrollZone = 96.dp
     val ReorderScrollStep = 6.dp
@@ -84,6 +82,8 @@ internal object HomeTokens {
     val ChooseEngage = 72.dp
     val ChooseDisengage = 48.dp
     val SwipeArm = ArbiterConfig.DEFAULT_ARM_DISTANCE_DP.dp
+    val SwipeFling = ArbiterConfig.DEFAULT_FLING_DISTANCE_DP.dp
+    val SwipeFlingVelocity = ArbiterConfig.DEFAULT_FLING_VELOCITY_DP.dp
 
     val HeaderTopMargin = 32.dp
 

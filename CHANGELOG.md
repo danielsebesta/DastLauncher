@@ -5,6 +5,10 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+- Search opens only after a clear swipe up: a long pull, or a short quick flick. A small pull just stretches Home a little, and search no longer shows through.
+- Swiping up or down on Home vibrates once, when search or the notifications open. Pulling and letting go is silent.
+
 ## [0.1.5] - 2026-12-23
 
 ### Added

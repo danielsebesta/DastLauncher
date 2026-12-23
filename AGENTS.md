@@ -100,7 +100,7 @@ The first run in a fresh home downloads the dependencies again (measured locally
 - Colours, type, shapes and motion come from the theme in `core/designsystem`. No raw colour, `dp` radius or duration literals in feature code.
 - Choose components by what they do, not how they look. Prefer a Material 3 component; build a custom one only when none fits, and give it role, state, name and a 48 dp target.
 - Content that sits on the wallpaper uses the on-wallpaper roles, not `onSurface`.
-- Expressive shape and spring motion are reserved for the moments listed in the plan (alphabet rail, launching an app, glance header, media controls, the Dast Button, App sheet action cells and search chips; maintainer decision, 2026-12-21). Settings stay calm: state layers and colour transitions only.
+- Expressive shape and spring motion are reserved for the moments listed in the plan (alphabet rail, launching an app, glance header, media controls, the Dast Button, App sheet action cells and search chips; maintainer decision, 2026-12-21; and search opening from Home, 2026-12-23). Settings stay calm: state layers and colour transitions only.
 - Every gesture has a non-gesture alternative. Honour reduced motion, 200 % font scale, dark theme and RTL.
 
 ### Material 3 skill for UI work

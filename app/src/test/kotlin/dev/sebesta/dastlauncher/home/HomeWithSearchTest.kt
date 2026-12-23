@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performClick
 import dev.sebesta.dastlauncher.HomeActivity
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,14 +33,18 @@ class HomeWithSearchTest {
     private lateinit var activity: ActivityController<ComponentActivity>
     private lateinit var homeActivity: ActivityController<HomeActivity>
     private var searchClosedByScreen = 0
+    private var openProgress: () -> Float = { 0f }
 
     private fun show() {
         activity = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         activity.get().setContent {
             DastLauncherTheme {
                 HomeWithSearch(
-                    home = { onOpenSearch, _, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
-                    search = { initialText, onClose, _, _, _ -> SearchStandIn(initialText, onClose) },
+                    home = { onOpenSearch, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
+                    search = { initialText, onClose, _, progress ->
+                        openProgress = progress
+                        SearchStandIn(initialText, onClose)
+                    },
                 )
             }
         }
@@ -50,8 +55,8 @@ class HomeWithSearchTest {
         homeActivity.get().setContent {
             DastLauncherTheme {
                 HomeWithSearch(
-                    home = { onOpenSearch, _, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
-                    search = { initialText, onClose, _, _, _ -> SearchStandIn(initialText, onClose) },
+                    home = { onOpenSearch, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
+                    search = { initialText, onClose, _, _ -> SearchStandIn(initialText, onClose) },
                 )
             }
         }
@@ -119,6 +124,20 @@ class HomeWithSearchTest {
         composeRule.waitForIdle()
 
         assertSearchOpen()
+    }
+
+    @Test
+    fun searchStartsUnopenedAndSettlesFullyOpen() {
+        show()
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithText("Ask for search").performClick()
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.runOnIdle { assertTrue(openProgress() < 0.1f) }
+
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        assertEquals(1f, openProgress(), 0f)
     }
 
     @Test

@@ -3,7 +3,7 @@ package dev.sebesta.dastlauncher.data.notifications.inbox
 internal fun IncomingNotification.lockScreenTitle(): String? = when {
     flags.secret -> null
     flags.privateVisibility -> content.publicTitle.trim()
-    else -> content.title.trim()
+    else -> content.heading()
 }?.takeIf { it.isNotEmpty() }
 
 internal fun IncomingNotification.lockScreenText(): String? = when {

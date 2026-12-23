@@ -77,6 +77,8 @@
   <string name="apppopup_send_reply">Надіслати відповідь</string>
   <string name="apppopup_reply_failed">Не вдалося надіслати відповідь</string>
   <string name="apppopup_sending_reply">Надсилання…</string>
+  <string name="apppopup_reply_sent">Надіслано</string>
+  <string name="apppopup_action_failed">Не вдалося виконати дію. Спробуйте ще раз.</string>
   <string name="apppopup_screen_time">Час на екрані</string>
   <string name="apppopup_grant_usage_access">Надати доступ до використання</string>
   <string name="apppopup_music_app">Музичний додаток</string>
@@ -122,5 +124,5 @@
   </plurals>
   <string name="apppopup_notification_just_now">Щойно</string>
   <string name="apppopup_you">Ви</string>
-  <string name="apppopup_own_message">Ви: %1$s</string>
+  <string name="apppopup_message_sender">%1$s:</string>
 </resources>

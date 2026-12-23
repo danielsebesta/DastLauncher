@@ -39,6 +39,7 @@ class NotificationPrivacyTest {
             lockScreenTitle = SENTINEL_TITLE,
             lockScreenText = SENTINEL_BODY,
             subject = SENTINEL_BODY,
+            account = SENTINEL_TITLE,
             conversation = SheetConversation(
                 group = true,
                 messages = listOf(SheetMessage(SENTINEL_TITLE, SENTINEL_BODY, 1L, avatar = picture())),

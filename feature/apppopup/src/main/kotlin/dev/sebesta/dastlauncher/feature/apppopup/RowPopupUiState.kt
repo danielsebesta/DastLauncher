@@ -11,6 +11,7 @@ data class RowPopupUiState(
     val thumbSide: ThumbSide = ThumbSide.Right,
     val fold: FoldSpan? = null,
     val notice: PopupNotice? = null,
+    val outOfNotifications: Boolean = false,
 ) {
     override fun toString(): String = "RowPopupUiState(notifications=${notifications.size}, notice=$notice)"
 }

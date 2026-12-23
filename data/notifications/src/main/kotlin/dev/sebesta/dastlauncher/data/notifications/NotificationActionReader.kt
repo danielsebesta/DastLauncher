@@ -17,7 +17,7 @@ internal object NotificationActionReader {
                 null
             } else {
                 IncomingAction(
-                    id = index.toString(),
+                    id = stableId(index, label),
                     label = label,
                     intent = intent,
                     kind = kindOf(action.semanticAction),
@@ -31,7 +31,7 @@ internal object NotificationActionReader {
             val intent = action.actionIntent ?: return@mapIndexedNotNull null
             val input = action.remoteInputs?.firstOrNull { it.accepts() } ?: return@mapIndexedNotNull null
             IncomingReplyAction(
-                id = index.toString(),
+                id = stableId(index, action.title?.toString().orEmpty()),
                 label = action.title?.toString().orEmpty(),
                 intent = intent,
                 remoteInput = input,
@@ -40,6 +40,8 @@ internal object NotificationActionReader {
         }
         return replies.firstOrNull { it.remoteInput.allowFreeFormInput } ?: replies.firstOrNull()
     }
+
+    private fun stableId(index: Int, label: String): String = "$index:${label.hashCode()}"
 
     private fun RemoteInput.accepts(): Boolean = allowFreeFormInput || !choices.isNullOrEmpty()
 

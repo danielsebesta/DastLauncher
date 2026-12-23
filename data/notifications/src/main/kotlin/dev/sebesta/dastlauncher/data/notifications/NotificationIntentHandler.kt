@@ -105,7 +105,7 @@ internal fun firePendingIntentReply(
     val intent = reply.intent
     val fillIn = replyFillInIntent(reply, text)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-        intent.send(context, 0, fillIn, null, null, context.packageName, backgroundActivityOptions())
+        intent.send(context, 0, fillIn, null, null, null, backgroundActivityOptions())
     } else {
         intent.send(context, 0, fillIn, null, null)
     }

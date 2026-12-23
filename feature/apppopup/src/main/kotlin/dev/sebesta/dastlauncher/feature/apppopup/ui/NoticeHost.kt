@@ -61,6 +61,8 @@ private fun PopupNotice.text(): String = when (this) {
     is PopupNotice.ShortcutDisabled -> message?.takeIf { it.isNotBlank() }
         ?: stringResource(R.string.apppopup_notice_shortcut_unavailable)
 
+    PopupNotice.ActionFailed -> stringResource(R.string.apppopup_action_failed)
+
     PopupNotice.ReplyFailed -> stringResource(R.string.apppopup_reply_failed)
 
     PopupNotice.PinFailed -> stringResource(R.string.apppopup_pin_failed)

@@ -8,10 +8,11 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Added
 - "What's new" sits on the first page of Settings and shows the notes of this version and of the earlier ones.
 - "Restart launcher" in Settings starts the launcher again without touching your data.
-- Notifications show who wrote: the profile picture of the sender, or the initials when there is none, in the shape you chose for icons.
+- Notifications show who wrote: the profile picture of the sender, or the initials when there is none.
+- Reply to a message right in its card, or send one of the suggested replies with one tap. Reactions, "Mark as read", "Archive" and the other actions of the app are there too, and the cards stay open.
 
 ### Changed
-- Notifications are easier to read. Chats show the last messages and who sent them, emails keep the sender, the subject and the text apart, and a sent photo appears as a small picture.
+- Notifications are easier to read. Chats show the last messages and who sent them, emails keep the sender, the subject and the text apart, and a sent photo appears as a small picture. Apps with several accounts, such as Instagram, show which one it is about.
 - Today's steps have a shoe icon instead of a walking figure.
 - Settings are sorted into clear groups. Every item has its own icon and shows its current value, and long pages are split into shorter ones.
 - Search opens only after a clear swipe up: a long pull, or a short quick flick. A small pull just stretches Home a little, and search no longer shows through.
@@ -20,6 +21,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The alphabet, the app list and search now share one background, so nothing changes color or flickers between them.
 
 ### Fixed
+- Replies sent from the launcher now reach the app on Android 14 and newer.
 - An opened notification no longer comes back after a moment.
 - A notification stays in the launcher after a reply as long as the app keeps it.
 - The launcher no longer crashes when an icon pack is installed or chosen.

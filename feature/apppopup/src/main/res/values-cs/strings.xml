@@ -77,6 +77,8 @@
   <string name="apppopup_send_reply">Odeslat odpověď</string>
   <string name="apppopup_reply_failed">Odpověď se nepodařilo odeslat</string>
   <string name="apppopup_sending_reply">Odesílání…</string>
+  <string name="apppopup_reply_sent">Odesláno</string>
+  <string name="apppopup_action_failed">Akci se nepodařilo provést. Zkuste to znovu.</string>
   <string name="apppopup_screen_time">Čas u obrazovky</string>
   <string name="apppopup_grant_usage_access">Udělit přístup k údajům o používání</string>
   <string name="apppopup_music_app">Hudební aplikace</string>
@@ -122,5 +124,5 @@
 </plurals>
   <string name="apppopup_notification_just_now">Právě teď</string>
   <string name="apppopup_you">Vy</string>
-  <string name="apppopup_own_message">Vy: %1$s</string>
+  <string name="apppopup_message_sender">%1$s:</string>
 </resources>

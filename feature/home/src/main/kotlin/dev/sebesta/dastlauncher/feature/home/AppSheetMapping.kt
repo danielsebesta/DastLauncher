@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
 import dev.sebesta.dastlauncher.feature.apppopup.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.apppopup.PopupContentChoice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
@@ -28,7 +29,7 @@ internal fun AppEntry.toSheetContent(
     iconPicker: IconPickerModel = IconPickerModel(),
     pinnedShortcutIds: Set<String> = emptySet(),
     screenTime: ScreenTimeInfo? = null,
-    sendingReplyKeys: Set<String> = emptySet(),
+    replies: Map<String, ReplyStatus> = emptyMap(),
     isMusicApp: Boolean = false,
     pauseBeforeOpening: Boolean = false,
     popupContent: PopupContentChoice = PopupContentChoice(),
@@ -51,7 +52,7 @@ internal fun AppEntry.toSheetContent(
     folders = folders,
     packageName = id.packageName,
     screenTime = screenTime,
-    sendingReplyKeys = sendingReplyKeys,
+    replies = replies,
     isMusicApp = isMusicApp,
     pauseBeforeOpening = pauseBeforeOpening,
     isSuggestion = isSuggestion,

@@ -62,6 +62,14 @@ internal class AppNotificationFixtures(private val context: Context) {
         addAction(replyAction("Odpovědět", "👍", "❤️", "Jsem na cestě"))
     }
 
+    fun messengerChatAfterReply() = posted(MESSENGER, id = 11, postTime = 5_000L) {
+        setStyle(
+            Notification.MessagingStyle(ME)
+                .addMessage("Tak v sedm u kina", 3_000L, ALICE)
+                .addMessage("Budu tam", 4_000L, ME),
+        )
+    }
+
     fun whatsAppGroup() = posted(WHATSAPP, id = 21) {
         setStyle(
             Notification.MessagingStyle(ME)
@@ -86,12 +94,14 @@ internal class AppNotificationFixtures(private val context: Context) {
     }
 
     fun instagramDirect() = posted(INSTAGRAM, id = 31, postTime = 3_000L) {
+        setSubText("dast.official")
         setStyle(Notification.MessagingStyle(ME).addMessage("Viděl jsi to?", 3_000L, ALICE))
         addAction(replyAction("Odpovědět"))
     }
 
     fun instagramActivity() = posted(INSTAGRAM, id = 32, postTime = 2_000L) {
         setContentTitle("Instagram")
+        setSubText("dast.foto")
         setContentText("alice a 99 dalších: To se mi líbí")
         setLargeIcon(Icon.createWithBitmap(square(Color.MAGENTA)))
         setStyle(Notification.BigPictureStyle().bigPicture(square(Color.BLUE, WIDE_SIDE)))

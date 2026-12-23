@@ -31,6 +31,7 @@ internal object NotificationContentReader {
             email = notification.category == Notification.CATEGORY_EMAIL,
             largeIcon = pictureOf(posted, NotificationPictureKind.LargeIcon)
                 .takeIf { NotificationPictureFinder.largeIconOf(notification) != null },
+            account = extras.text(Notification.EXTRA_SUB_TEXT),
             writtenAtMillis =
             messages.lastOrNull()?.sentAtMillis?.takeIf { it > 0L } ?: shownTimeOf(notification, extras),
             image = pictureOf(posted, NotificationPictureKind.Image).takeIf {

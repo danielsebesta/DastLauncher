@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,8 +24,8 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.dialog
+import androidx.compose.ui.semantics.dismiss
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -37,8 +37,6 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
-
-internal const val FOOTER_DIVIDER_TAG = "popup-footer-divider"
 
 @Composable
 internal fun CenteredPopup(
@@ -74,7 +72,7 @@ internal fun CenteredPopup(
                 reveal = { reveal.growth },
                 alpha = { reveal.opacity },
             ) {
-                PopupCard(title = title, footer = footer) { content(reveal::close) }
+                PopupCard(title = title, onDismiss = reveal::close, footer = footer) { content(reveal::close) }
             }
             PopupNoticeHost(
                 notice = environment.notice,
@@ -88,6 +86,7 @@ internal fun CenteredPopup(
 @Composable
 private fun PopupCard(
     title: String,
+    onDismiss: () -> Unit,
     footer: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
@@ -102,23 +101,25 @@ private fun PopupCard(
                 dialog()
                 paneTitle = title
                 isTraversalGroup = true
+                dismiss {
+                    onDismiss()
+                    true
+                }
             },
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         val scroll = rememberScrollState()
         Column {
-            Column(Modifier.weight(1f, fill = false).verticalScroll(scroll)) {
+            Column(
+                Modifier
+                    .weight(1f, fill = false)
+                    .scrollFade(scroll, Spacing.ExtraExtraLarge, Orientation.Vertical)
+                    .verticalScroll(scroll),
+            ) {
                 content()
             }
-            if (footer != null) {
-                if (scroll.canScrollForward ||
-                    scroll.canScrollBackward
-                ) {
-                    HorizontalDivider(Modifier.testTag(FOOTER_DIVIDER_TAG))
-                }
-                footer()
-            }
+            footer?.invoke()
         }
     }
 }

@@ -41,8 +41,15 @@ internal fun IncomingNotification.toSheetEntry(): SheetEntry {
         lines = lines(),
         avatar = avatar(),
         writtenAtMillis = content.writtenAtMillis?.coerceAtMost(postedAtMillis) ?: postedAtMillis,
+        account = account(),
         image = content.image.takeUnless { content.systemRedacted },
     )
+}
+
+private fun IncomingNotification.account(): String {
+    val account = content.account.trim()
+    val repeats = account == content.heading() || account == app.label.trim()
+    return if (repeats || content.systemRedacted) "" else account
 }
 
 internal fun IncomingNotification.avatar(): NotificationPicture? {

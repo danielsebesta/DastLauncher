@@ -11,7 +11,7 @@ interface RowNotificationsSource {
 
     fun dismissAll(keys: List<String>) = Unit
 
-    fun perform(key: String, actionId: String) = Unit
+    fun perform(key: String, actionId: String): Boolean = false
 
     fun reply(key: String, actionId: String, text: String): Boolean = false
 

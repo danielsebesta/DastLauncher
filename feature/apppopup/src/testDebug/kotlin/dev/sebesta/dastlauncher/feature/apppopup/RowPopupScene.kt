@@ -30,7 +30,7 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
 
     Sending(
         RowPopupUiState(
-            content = content().copy(sendingReplyKeys = setOf("a")),
+            content = content().copy(replies = mapOf("a" to ReplyStatus.Sending)),
             anchor = RowAnchor(left = 0, top = 400, right = 720, bottom = 520),
             notifications = listOf(
                 RowNotification(

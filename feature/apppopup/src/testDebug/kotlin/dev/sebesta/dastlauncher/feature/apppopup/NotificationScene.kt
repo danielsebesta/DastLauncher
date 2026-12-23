@@ -55,6 +55,7 @@ internal enum class NotificationScene(val notifications: List<RowNotification>) 
                 body = "Ahoj, posílám tabulku a dvě fotky z místa. Podívej se na druhý list, prosím.",
                 postedAtMillis = NOW - 12 * MINUTE,
                 subject = "Podklady na pondělí",
+                account = "me@example.com",
                 avatar = picture("mail", NotificationPictureKind.LargeIcon, 1),
                 actions = listOf(
                     RowNotificationAction("a", "Archivovat", NotificationActionKind.Archive),
@@ -80,6 +81,7 @@ internal enum class NotificationScene(val notifications: List<RowNotification>) 
                 key = "activity",
                 title = "Instagram",
                 body = "alice a 99 dalších: To se mi líbí",
+                account = "dast.official",
                 postedAtMillis = NOW - 3 * MINUTE,
                 avatar = picture("activity", NotificationPictureKind.LargeIcon, 2),
                 image = picture("activity", NotificationPictureKind.Image, 1),

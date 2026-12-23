@@ -16,6 +16,8 @@ sealed interface PopupNotice {
 
     data class ShortcutDisabled(val message: String?) : PopupNotice
 
+    data object ActionFailed : PopupNotice
+
     data object ReplyFailed : PopupNotice
 
     data object PinFailed : PopupNotice

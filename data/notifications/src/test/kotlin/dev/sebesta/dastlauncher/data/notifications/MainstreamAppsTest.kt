@@ -94,6 +94,15 @@ class MainstreamAppsTest {
     }
 
     @Test
+    fun `a chat keeps the name of the other person after the user replied`() {
+        val entry = cards(apps.messengerChatAfterReply()).single()
+
+        assertEquals("Alice", entry.title)
+        assertEquals(listOf(false, true), entry.conversation?.messages?.map { it.own })
+        assertEquals(Triple("Alice", "Budu tam", true), preview().let { Triple(it.title, it.text, it.own) })
+    }
+
+    @Test
     fun `a chat puts the reaction first and mute last, with the quick replies of the app`() {
         val entry = cards(apps.messengerChat()).single()
 
@@ -115,6 +124,14 @@ class MainstreamAppsTest {
         assertEquals(entry.avatar, conversation.messages.last().avatar)
         assertEquals("Rodina" to "Bob: A mléko", preview().let { it.title to it.text })
         assertEquals(1, store.snapshot().badges.single().count)
+    }
+
+    @Test
+    fun `an action keeps its identity only while it is the same action`() {
+        val before = cards(apps.messengerChat()).single().actions
+        val after = cards(apps.whatsAppGroup()).single().actions
+
+        assertTrue(before.map { it.id }.intersect(after.map { it.id }.toSet()).isEmpty())
     }
 
     @Test
@@ -145,6 +162,27 @@ class MainstreamAppsTest {
 
         assertEquals(90_000L, entry.postedAtMillis)
         assertEquals(3_000L, entry.writtenAtMillis)
+    }
+
+    @Test
+    fun `each card names the account it belongs to`() {
+        assertEquals(
+            listOf("dast.official", "dast.foto"),
+            cards(apps.instagramActivity(), apps.instagramDirect()).map { it.account },
+        )
+    }
+
+    @Test
+    fun `an account that only repeats the name is left out`() {
+        val entry = cards(
+            apps.posted(AppNotificationFixtures.INSTAGRAM, id = 33) {
+                setContentTitle("dast.official")
+                setContentText("Nový sledující")
+                setSubText("dast.official")
+            },
+        ).single()
+
+        assertEquals("", entry.account)
     }
 
     @Test
@@ -183,7 +221,8 @@ class MainstreamAppsTest {
 
     private fun cards(vararg posted: StatusBarNotification): List<SheetEntry> {
         posted.forEach { store.post(mapper.map(it, NotificationImportance.HIGH, matchesInterruptionFilter = true)) }
-        return store.snapshot().sheets.single().primary
+        val packageName = posted.first().packageName
+        return store.snapshot().sheets.single { it.packageName == packageName }.primary
     }
 
     private fun preview(): HomePreview = store.snapshot().homePreviews.single()

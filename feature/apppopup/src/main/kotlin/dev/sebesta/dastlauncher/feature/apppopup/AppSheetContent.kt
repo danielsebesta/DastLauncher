@@ -30,7 +30,8 @@ data class AppSheetContent(
     val iconPicker: IconPickerModel = IconPickerModel(),
     val activeNotifications: List<RowNotification> = emptyList(),
     val notificationAccessOff: Boolean = false,
-    val sendingReplyKeys: Set<String> = emptySet(),
+    val replies: Map<String, ReplyStatus> = emptyMap(),
+    val performed: Map<String, String> = emptyMap(),
     val screenTime: ScreenTimeInfo? = null,
     val isMusicApp: Boolean = false,
     val pauseBeforeOpening: Boolean = false,
@@ -38,6 +39,6 @@ data class AppSheetContent(
     val popupContent: PopupContentChoice = PopupContentChoice(),
 ) {
     override fun toString(): String =
-        "AppSheetContent(notifications=${activeNotifications.size}, sendingReplies=${sendingReplyKeys.size}, " +
+        "AppSheetContent(notifications=${activeNotifications.size}, replies=${replies.size}, " +
             "hasScreenTime=${screenTime != null})"
 }

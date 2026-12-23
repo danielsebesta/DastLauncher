@@ -14,6 +14,7 @@ internal data class HomePreview(
     val own: Boolean = false,
     val avatar: NotificationPicture? = null,
     val attachment: MessageAttachment? = null,
+    val sender: String = "",
 ) {
     override fun toString(): String =
         "HomePreview(keyHash=${key.hashCode()}, profile=${profile.kind}, titleChars=${title.length}, " +

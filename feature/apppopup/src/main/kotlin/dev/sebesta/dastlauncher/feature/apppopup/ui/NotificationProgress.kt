@@ -60,7 +60,7 @@ private fun SegmentedProgress(progress: RowProgress, fraction: Float, modifier: 
 }
 
 internal fun RowProgress.pointsInsideSegments(): List<Float> {
-    val edges = segments.runningReduce(Float::plus)
+    val edges = segments.runningReduce(Float::plus).dropLast(1)
     return points.filter { point -> edges.none { abs(it - point) < EDGE_TOLERANCE } }
 }
 

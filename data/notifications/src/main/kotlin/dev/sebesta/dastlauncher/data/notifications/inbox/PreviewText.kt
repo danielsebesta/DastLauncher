@@ -7,6 +7,7 @@ internal data class PreviewText(
     val text: String,
     val own: Boolean = false,
     val attachment: MessageAttachment? = null,
+    val sender: String = "",
 ) {
     val isBlank: Boolean
         get() = title.isBlank() && text.isBlank() && attachment == null
@@ -33,8 +34,9 @@ private fun messagePreview(content: NotificationContent, newest: ConversationLin
     val heading = content.heading().takeUnless { it == label }.orEmpty().ifEmpty { sender }
     val showsSender = content.groupConversation && !newest.own && sender.isNotEmpty() && sender != heading
     val text = newest.text.trim()
-    val shown = if (showsSender && text.isNotEmpty()) "$sender: $text" else text
-    return PreviewText(heading, shown, newest.own, newest.attachment.takeIf { text.isEmpty() })
+    val shown = if (showsSender) "$sender: $text" else text
+    if (text.isNotEmpty()) return PreviewText(heading, shown, newest.own)
+    return PreviewText(heading, "", newest.own, newest.attachment, if (showsSender) sender else "")
 }
 
 private fun PreviewText.withoutRepeats(label: String): PreviewText = when {

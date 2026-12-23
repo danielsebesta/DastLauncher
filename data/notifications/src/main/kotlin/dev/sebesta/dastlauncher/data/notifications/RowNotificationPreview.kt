@@ -12,6 +12,7 @@ data class RowNotificationPreview(
     val own: Boolean = false,
     val avatar: NotificationPicture? = null,
     val attachment: MessageAttachment? = null,
+    val sender: String = "",
 ) {
     override fun toString(): String =
         "RowNotificationPreview(postedAtMillis=$postedAtMillis, clearable=$clearable, " +

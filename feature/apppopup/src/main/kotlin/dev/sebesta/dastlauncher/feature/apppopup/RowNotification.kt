@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.core.model.MessageAttachment
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 
 @Immutable
@@ -24,6 +25,7 @@ data class RowNotification(
     val chronometer: RowChronometer? = null,
     val imageDescription: String = "",
     val repliesSent: List<String> = emptyList(),
+    val attachment: MessageAttachment? = null,
 ) {
     val isFromSomeone: Boolean
         get() = avatar != null || conversation != null || subject.isNotEmpty()

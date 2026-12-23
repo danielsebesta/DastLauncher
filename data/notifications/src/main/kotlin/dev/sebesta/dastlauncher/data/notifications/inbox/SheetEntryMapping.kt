@@ -20,6 +20,9 @@ internal fun IncomingNotification.toSheetEntry(): SheetEntry {
         key = key,
         title = content.heading().ifEmpty { app.label.trim() },
         body = if (conversation == null) reading.detail else "",
+        attachment = content.messages.lastOrNull()?.attachment.takeIf {
+            conversation == null && !content.systemRedacted
+        },
         postedAtMillis = postedAtMillis,
         clearable = flags.clearable,
         progress = content.progress?.takeIf { it.isPresent() },
@@ -61,13 +64,15 @@ internal fun IncomingNotification.avatar(): NotificationPicture? {
     return content.messages.lastOrNull { !it.own && it.avatar != null }?.avatar
         ?: content.callerIcon
         ?: content.largeIcon
-        ?: content.conversationIcon.takeIf { content.messages.isNotEmpty() }
+        ?: content.conversationIcon.takeIf { content.hasNamedChat() }
 }
+
+private fun NotificationContent.hasNamedChat(): Boolean =
+    messages.takeLast(MAX_SHEET_MESSAGES).any { it.own || it.sender.isNotBlank() }
 
 private fun IncomingNotification.conversation(): SheetConversation? {
     val written = content.messages.takeLast(MAX_SHEET_MESSAGES)
-    val nameless = written.none { it.own || it.sender.isNotBlank() }
-    if (nameless || content.systemRedacted) return null
+    if (!content.hasNamedChat() || content.systemRedacted) return null
     return SheetConversation(
         group = content.groupConversation,
         messages = written.map { line ->

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.notifications.model
 
+import dev.sebesta.dastlauncher.core.model.MessageAttachment
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 
 data class SheetEntry(
@@ -24,6 +25,7 @@ data class SheetEntry(
     val chronometer: SheetChronometer? = null,
     val imageDescription: String = "",
     val repliesSent: List<String> = emptyList(),
+    val attachment: MessageAttachment? = null,
 ) {
     override fun toString(): String =
         "SheetEntry(keyHash=${key.hashCode()}, titleChars=${title.length}, bodyChars=${body.length}, " +

@@ -65,6 +65,7 @@ private fun SheetEntry.toCard(silent: Boolean): RowNotification = RowNotificatio
     chronometer = chronometer?.let { RowChronometer(it.baseMillis, it.countsDown) },
     imageDescription = imageDescription,
     repliesSent = repliesSent,
+    attachment = attachment,
 )
 
 private fun ProgressReport.toRowProgress(): RowProgress {

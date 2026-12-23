@@ -91,7 +91,7 @@ internal fun RowNotificationsBlock(
     val visible = shown.filter { it.key !in undo.hidden }
     val clearable = ordered.filter { it.clearable && it.key !in undo.hidden }.map { it.key }
     val params = CardParams(
-        nowMillis = nowMillis,
+        nowMillis = rememberTickingNow(nowMillis, ticks = notifications.any { it.chronometer != null }),
         onEvent = onEvent,
         undo = undo,
         segmented = segmented,

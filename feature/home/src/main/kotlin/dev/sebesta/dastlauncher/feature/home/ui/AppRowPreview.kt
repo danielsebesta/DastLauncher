@@ -13,7 +13,9 @@ import dev.sebesta.dastlauncher.feature.home.R
 
 @Composable
 internal fun AppRowPreview(preview: RowNotificationPreview, modifier: Modifier = Modifier) {
-    val text = preview.text.ifEmpty { preview.attachment?.let { attachmentLabel(it) }.orEmpty() }
+    val attachment = preview.attachment?.let { attachmentLabel(it) }.orEmpty()
+    val named = if (preview.sender.isEmpty()) attachment else "${preview.sender}: $attachment"
+    val text = preview.text.ifEmpty { named }
     NotificationPreviewLine(
         title = preview.title,
         text = if (preview.own) stringResource(R.string.home_preview_own_message, text) else text,

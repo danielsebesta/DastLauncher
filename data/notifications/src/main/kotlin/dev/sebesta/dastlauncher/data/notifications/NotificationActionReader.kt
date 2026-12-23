@@ -16,6 +16,7 @@ internal object NotificationActionReader {
         val labels = own.map { it.label }.toSet()
         val extra = suggested
             .mapIndexedNotNull { index, action -> plainAction("$SUGGESTED_PREFIX$index", action) }
+            .map { it.copy(kind = NotificationActionKind.Other) }
             .filterNot { it.label in labels }
             .take(MAX_SUGGESTED)
         return (calls + own).sortedBy { it.kind.ordinal } + extra

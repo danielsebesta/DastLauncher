@@ -35,9 +35,9 @@ internal fun List<SequencedNotification>.excludingCoveredSummaries(): List<Seque
 private val byRecency = compareBy<SequencedNotification> { it.notification.postedAtMillis }
     .thenBy { it.sequence }
 
-private val callsFirst = compareByDescending<SequencedNotification> { record ->
-    record.notification.actions.any { it.kind.isCall() }
-}
+private val callsFirst = compareByDescending<SequencedNotification> { it.notification.isCall() }
+
+private fun IncomingNotification.isCall(): Boolean = actions.any { it.kind.isCall() }
 
 private fun homePreviews(
     records: List<SequencedNotification>,
@@ -76,11 +76,12 @@ private fun sheets(records: List<SequencedNotification>): List<AppSheet> = recor
     .map { (_, group) ->
         val ordered = group.sortedWith(callsFirst.then(byRecency.reversed()))
         val sample = ordered.first().notification
+        val (silent, primary) = ordered.partition { it.notification.isSilent() && !it.notification.isCall() }
         AppSheet(
             packageName = sample.app.packageName,
             profile = sample.app.profile,
-            primary = ordered.filter { !it.notification.isSilent() }.map { it.notification.toSheetEntry() },
-            silent = ordered.filter { it.notification.isSilent() }.map { it.notification.toSheetEntry() },
+            primary = primary.map { it.notification.toSheetEntry() },
+            silent = silent.map { it.notification.toSheetEntry() },
         )
     }
     .filter { it.primary.isNotEmpty() || it.silent.isNotEmpty() }
@@ -103,6 +104,7 @@ private fun SequencedNotification.toHomePreview(preview: PreviewText): HomePrevi
     own = preview.own,
     avatar = notification.avatar(),
     attachment = preview.attachment,
+    sender = preview.sender,
 )
 
 private fun SequencedNotification.toProgress(): AppProgress {

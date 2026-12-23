@@ -42,16 +42,21 @@ private fun Age(postedAtMillis: Long, nowMillis: Long, modifier: Modifier = Modi
 
 @Composable
 private fun TickingTime(chronometer: RowChronometer, nowMillis: Long, modifier: Modifier = Modifier) {
-    var passedMillis by remember(chronometer, nowMillis) { mutableLongStateOf(0L) }
-    LaunchedEffect(chronometer, nowMillis) {
-        val start = withFrameMillis { it }
-        while (true) {
+    val time = chronometerText(chronometer, nowMillis)
+    MetaText(time, time, modifier)
+}
+
+@Composable
+internal fun rememberTickingNow(nowMillis: Long, ticks: Boolean): Long {
+    var passedMillis by remember(nowMillis) { mutableLongStateOf(0L) }
+    LaunchedEffect(nowMillis, ticks) {
+        val start = withFrameMillis { it } - passedMillis
+        while (ticks) {
             passedMillis = withFrameMillis { it } - start
             delay(DateUtils.SECOND_IN_MILLIS - passedMillis % DateUtils.SECOND_IN_MILLIS)
         }
     }
-    val time = chronometerText(chronometer, nowMillis + passedMillis)
-    MetaText(time, time, modifier)
+    return nowMillis + passedMillis
 }
 
 internal fun chronometerText(chronometer: RowChronometer, nowMillis: Long): String {

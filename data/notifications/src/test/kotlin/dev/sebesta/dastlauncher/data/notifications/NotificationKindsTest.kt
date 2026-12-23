@@ -68,6 +68,24 @@ class NotificationKindsTest {
     }
 
     @Test
+    fun `a call on a quiet channel still stands on top`() {
+        val call = post(id = 1) {
+            setStyle(Notification.CallStyle.forOngoingCall(AppNotificationFixtures.ALICE, apps.pendingIntent()))
+            setFullScreenIntent(apps.pendingIntent(), true)
+        }
+        store.post(
+            mapper.map(
+                call,
+                NotificationImportance.LOW,
+                matchesInterruptionFilter = true,
+                hints = NotificationHints(),
+            ),
+        )
+
+        assertEquals(listOf("Alice", "Newer"), titles(post(id = 2) { setContentTitle("Newer") }))
+    }
+
+    @Test
     fun `an ongoing call ticks up and can be hung up but not dismissed`() {
         val entry = card(ongoing = true) {
             setStyle(Notification.CallStyle.forOngoingCall(AppNotificationFixtures.ALICE, apps.pendingIntent()))
@@ -140,6 +158,46 @@ class NotificationKindsTest {
         )
         assertEquals(NotificationPictureKind.Image, entry.image?.kind)
         assertEquals(MessageAttachment.Audio, store.snapshot().homePreviews.single().attachment)
+    }
+
+    @Test
+    fun `a photo in a group keeps its sender on home`() {
+        store.post(
+            map(
+                post {
+                    setStyle(
+                        Notification.MessagingStyle(AppNotificationFixtures.ME)
+                            .setConversationTitle("Friends")
+                            .setGroupConversation(true)
+                            .addMessage(attached("image/webp", at = 1_000L)),
+                    )
+                },
+            ),
+        )
+        val preview = store.snapshot().homePreviews.single()
+
+        assertEquals("Friends", preview.title)
+        assertEquals("", preview.text)
+        assertEquals("Alice", preview.sender)
+        assertEquals(MessageAttachment.Image, preview.attachment)
+    }
+
+    @Test
+    fun `a voice message from nobody named keeps its label without an avatar`() {
+        val posted = post {
+            setStyle(
+                Notification.MessagingStyle(AppNotificationFixtures.ME).addMessage(
+                    Notification.MessagingStyle.Message("", 1_000L, Person.Builder().setName("").build())
+                        .setData("audio/ogg", "content://example/1".toUri()),
+                ),
+            )
+        }
+        store.post(map(posted, NotificationHints(conversationShortcutId = "chat")))
+        val entry = entries().single()
+
+        assertNull(entry.conversation)
+        assertNull(entry.avatar)
+        assertEquals(MessageAttachment.Audio, entry.attachment)
     }
 
     @Test

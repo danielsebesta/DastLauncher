@@ -108,6 +108,7 @@ private fun CardBody(notification: RowNotification) {
         conversation != null -> ConversationLines(conversation)
         notification.lines.isNotEmpty() -> InboxLines(notification.lines)
         notification.body.isNotBlank() -> CardText(notification.body, PopupMetrics.NOTIFICATION_BODY_LINES)
+        notification.attachment != null -> CardText(attachmentLabel(notification.attachment), maxLines = 1)
     }
     notification.repliesSent.forEach { reply ->
         MessageLine(stringResource(R.string.apppopup_you), reply, maxLines = 2, newest = false)

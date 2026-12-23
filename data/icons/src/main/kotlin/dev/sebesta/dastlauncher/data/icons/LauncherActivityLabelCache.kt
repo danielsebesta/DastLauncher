@@ -28,9 +28,9 @@ internal class LauncherActivityLabelCache(
 
     @Synchronized
     private fun labelFor(packageName: String, load: () -> CharSequence?): LauncherActivityLabel? {
-        if (packageName !in labels) {
-            labels[packageName] = load()?.toString()?.takeIf { it.isNotBlank() }?.let(::LauncherActivityLabel)
-        }
-        return labels[packageName]
+        labels[packageName]?.let { return it }
+        val loaded = load()?.toString()?.takeIf { it.isNotBlank() }?.let(::LauncherActivityLabel)
+        if (loaded != null) labels[packageName] = loaded
+        return loaded
     }
 }

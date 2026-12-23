@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+- Pulling the top edge of a widget no longer stretches it at the bottom. The bottom edge stays put while you drag.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

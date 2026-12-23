@@ -235,7 +235,7 @@
   <string name="glance_summary_just_now">Şimdi</string>
   <string name="glance_menu_steps">Adımlar</string>
   <string name="glance_menu_steps_summary">Health Connect’ten</string>
-  <string name="glance_action_open_steps">Health Connect uygulamasını aç</string>
+  <string name="glance_action_open_steps">Adımları aç</string>
   <string name="glance_steps_privacy_title">Adımlarınız bu telefonda kalır</string>
   <string name="glance_steps_privacy_reads">DastLauncher bugünkü adım sayısını okur ve tarihin yanında gösterir. Health Connect uygulamasından başka hiçbir şey okumaz ve oraya hiçbir şey yazmaz.</string>
   <string name="glance_steps_privacy_memory">Sayı, ana ekran açıkken yalnızca bellekte kalır. Kaydedilmez, yedeklenmez ve hiçbir yere gönderilmez. DastLauncher’ın internet erişimi yoktur.</string>

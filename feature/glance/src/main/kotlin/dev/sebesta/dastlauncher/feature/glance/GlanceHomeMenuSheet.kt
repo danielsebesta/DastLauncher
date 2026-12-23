@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BatteryStd
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -245,7 +244,7 @@ private fun SegmentedCardGroupScope.mediaAndBatteryRows(
             summary = stringResource(R.string.glance_menu_battery_percentage_summary),
             checked = state.batteryPercentage,
             onCheckedChange = { onEvent(GlanceEvent.BatteryPercentageChanged(it)) },
-            icon = menuIcon(Icons.Outlined.BatteryStd),
+            icon = painterResource(R.drawable.glance_ic_battery_3),
         )
     }
 }

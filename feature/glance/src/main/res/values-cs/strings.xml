@@ -250,7 +250,7 @@
   <string name="glance_summary_just_now">Právě teď</string>
   <string name="glance_menu_steps">Kroky</string>
   <string name="glance_menu_steps_summary">Z Health Connect</string>
-  <string name="glance_action_open_steps">Otevřít Health Connect</string>
+  <string name="glance_action_open_steps">Otevřít kroky</string>
   <string name="glance_steps_privacy_title">Vaše kroky zůstávají v tomto telefonu</string>
   <string name="glance_steps_privacy_reads">DastLauncher čte dnešní počet kroků a zobrazuje ho vedle data. Nic jiného z Health Connect nečte a nic tam nezapisuje.</string>
   <string name="glance_steps_privacy_memory">Číslo zůstává jen v paměti, dokud je otevřená domovská obrazovka. Neukládá se, nezálohuje se ani se nikam neposílá. DastLauncher nemá přístup k internetu.</string>

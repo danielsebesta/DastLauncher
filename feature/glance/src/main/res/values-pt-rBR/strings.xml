@@ -240,7 +240,7 @@
   <string name="glance_summary_just_now">Agora mesmo</string>
   <string name="glance_menu_steps">Passos</string>
   <string name="glance_menu_steps_summary">Do Health Connect</string>
-  <string name="glance_action_open_steps">Abrir Conexão Saúde</string>
+  <string name="glance_action_open_steps">Abrir passos</string>
   <string name="glance_steps_privacy_title">Seus passos ficam neste celular</string>
   <string name="glance_steps_privacy_reads">O DastLauncher lê os passos de hoje e mostra o número ao lado da data. Ele não lê mais nada do app Conexão Saúde nem grava nada nele.</string>
   <string name="glance_steps_privacy_memory">O número fica só na memória enquanto a tela inicial está aberta. Ele não é salvo, não entra no backup nem é enviado a lugar nenhum. O DastLauncher não tem acesso à internet.</string>

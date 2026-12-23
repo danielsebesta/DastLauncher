@@ -25,6 +25,8 @@ internal class HealthConnectStepsSource @Inject constructor(
         }
     }
 
+    private val primarySource = PrimaryStepsSource { context.packageManager.getLaunchIntentForPackage(it) != null }
+
     override suspend fun access(): StepsAccess = withContext(dispatcher) {
         when {
             reader == null -> StepsAccess.Unavailable
@@ -37,7 +39,11 @@ internal class HealthConnectStepsSource @Inject constructor(
         val now = LocalDateTime.now()
         val today = now.toLocalDate()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return@withContext null
-        reader?.stepsBetween(today.atStartOfDay(), now)?.let { DailySteps(today, it) }
+        val health = reader ?: return@withContext null
+        val start = today.atStartOfDay()
+        val total = health.stepsBetween(start, now) ?: return@withContext null
+        val source = primarySource.of(now, total.sources) { health.stepsBetween(start, now, it)?.count }
+        DailySteps(today, total.count, source)
     }
 
     private fun isGranted(): Boolean =

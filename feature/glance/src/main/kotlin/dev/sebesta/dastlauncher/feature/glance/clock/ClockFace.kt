@@ -19,7 +19,6 @@ internal fun ClockFace(
     size: ClockSize,
     modifier: Modifier = Modifier,
     dotMatrix: DotMatrixClockOptions = DotMatrixClockOptions(),
-    dateDots: String = "",
     dotMatrixSecondOverride: Int? = null,
 ) {
     val parts = remember(clock) { ClockParts.of(clock) }
@@ -28,7 +27,7 @@ internal fun ClockFace(
             if (parts.minutes == null) {
                 DefaultFace(parts, ink, size)
             } else {
-                StyledFace(style, parts, ink, size, dotMatrix, dateDots, dotMatrixSecondOverride)
+                StyledFace(style, parts, ink, size, dotMatrix, dotMatrixSecondOverride)
             }
         }
     }
@@ -41,7 +40,6 @@ private fun StyledFace(
     ink: ClockInk,
     size: ClockSize,
     dotMatrix: DotMatrixClockOptions,
-    dateDots: String,
     dotMatrixSecondOverride: Int?,
 ) {
     when (style) {
@@ -66,7 +64,6 @@ private fun StyledFace(
             ink,
             size,
             dotMatrix,
-            dateDots,
             secondOverride = dotMatrixSecondOverride,
         )
     }

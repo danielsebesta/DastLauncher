@@ -15,6 +15,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Changed
 - Notifications are easier to read. Chats show the last messages and who sent them, emails keep the sender, the subject and the text apart, and a sent photo appears as a small picture. Apps with several accounts, such as Instagram, show which one it is about.
 - Today's steps have a shoe icon instead of a walking figure.
+- The lines under the clock share one look: icons of one size close to their text, and even gaps between the items. The battery icon fills with the charge.
+- Every item under the clock opens its own app. Steps open the app that counted them, the battery percentage opens the battery settings, the moon opens Do Not Disturb, and a date in dots opens the calendar.
 - Settings are shorter and easier to read: clear groups, plain names, one line under each item and no repeated values. Built-in icon styles and installed icon packs have their own lists.
 - Icons can be shown as the apps made them again: choose "Default" in Settings > Icons. "Material Symbols" is gone; a single app can still get a symbol of its own.
 - "Pure black" is a switch of its own. It works with the system theme too, and no longer keeps the launcher dark all day.
@@ -24,6 +26,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The alphabet, the app list and search now share one background, so nothing changes color or flickers between them.
 
 ### Fixed
+- The dot matrix clock and date draw their digits in languages with Arabic numerals too.
 - Replies sent from the launcher now reach the app on Android 14 and newer.
 - An opened notification no longer comes back after a moment.
 - Dismissing the last notification of a group no longer leaves its summary behind.

@@ -67,19 +67,15 @@ internal class DotMatrixClockTest {
     }
 
     @Test
-    fun talkBackHearsTheTimeInWords() {
-        showClock()
-        compose.onNodeWithContentDescription("14:30").assertExists()
+    fun digitsOfOtherScriptsAreDrawnLikeTheirWesternOnes() {
+        assertEquals(DotMatrixGlyphs.patternOf("14:30"), DotMatrixGlyphs.patternOf("١٤:٣٠"))
+        assertEquals(DotMatrixGlyphs.columnsOf("22/12/2026"), DotMatrixGlyphs.columnsOf("٢٢/١٢/٢٠٢٦"))
     }
 
     @Test
-    fun talkBackHearsTheDateWithTheTimeWhenTheDateIsInDots() {
-        showClock(
-            options = DotMatrixClockOptions(showDate = true),
-            dateDots = "17.12.2026",
-            date = "Thu 17 Dec",
-        )
-        compose.onNodeWithContentDescription("14:30, Thu 17 Dec").assertExists()
+    fun talkBackHearsTheTimeInWords() {
+        showClock()
+        compose.onNodeWithContentDescription("14:30").assertExists()
     }
 
     @Test
@@ -95,14 +91,12 @@ internal class DotMatrixClockTest {
                             onClick = {},
                             onLongClick = {},
                             dotMatrix = DotMatrixClockOptions(showSeconds = true, showDate = true),
-                            dateDots = "17.12.2026",
-                            date = "Thu 17 Dec",
                         )
                     }
                 }
             }
         }
-        val clockWidthPx = compose.onNodeWithContentDescription("14:30, Thu 17 Dec")
+        val clockWidthPx = compose.onNodeWithContentDescription("14:30")
             .fetchSemanticsNode()
             .boundsInRoot
             .width
@@ -112,11 +106,7 @@ internal class DotMatrixClockTest {
         )
     }
 
-    private fun showClock(
-        options: DotMatrixClockOptions = DotMatrixClockOptions(),
-        dateDots: String = "",
-        date: String = "",
-    ) {
+    private fun showClock() {
         compose.setContent {
             GlancePreviewTheme {
                 StyledClock(
@@ -125,9 +115,6 @@ internal class DotMatrixClockTest {
                     action = GlanceTapAction.ClockDefault,
                     onClick = {},
                     onLongClick = {},
-                    dotMatrix = options,
-                    dateDots = dateDots,
-                    date = date,
                 )
             }
         }

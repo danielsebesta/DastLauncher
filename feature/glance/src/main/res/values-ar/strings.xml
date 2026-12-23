@@ -260,7 +260,7 @@
   <string name="glance_summary_just_now">الآن</string>
   <string name="glance_menu_steps">الخطوات</string>
   <string name="glance_menu_steps_summary">من Health Connect</string>
-  <string name="glance_action_open_steps">فتح Health Connect</string>
+  <string name="glance_action_open_steps">فتح الخطوات</string>
   <string name="glance_steps_privacy_title">تبقى خطواتك على هذا الهاتف</string>
   <string name="glance_steps_privacy_reads">يقرأ DastLauncher عدد خطوات اليوم ويعرضه بجانب التاريخ. لا يقرأ أي شيء آخر من Health Connect ولا يكتب فيه شيئًا.</string>
   <string name="glance_steps_privacy_memory">يبقى العدد في الذاكرة فقط ما دامت الشاشة الرئيسية مفتوحة. لا يُحفظ ولا يُضاف إلى النسخ الاحتياطية ولا يُرسل إلى أي مكان. ليس لدى DastLauncher اتصال بالإنترنت.</string>

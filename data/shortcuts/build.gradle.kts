@@ -11,6 +11,7 @@ dependencies {
     api(project(":core:model"))
     api(libs.kotlinx.coroutines.core)
     implementation(project(":core:common"))
+    implementation(project(":data:apps"))
     implementation(project(":data:library"))
     implementation(project(":data:widgets"))
     implementation(libs.androidx.core.ktx)

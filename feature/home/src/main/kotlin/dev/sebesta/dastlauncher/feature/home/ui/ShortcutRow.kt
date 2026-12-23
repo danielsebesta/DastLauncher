@@ -27,6 +27,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.core.ui.input.onContextMenuKey
 import dev.sebesta.dastlauncher.core.ui.input.onSecondaryClick
+import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
@@ -137,10 +138,12 @@ internal fun ShortcutIcon(
         } else {
             null
         }
+    val placed = Modifier.launchIcon(shortcut.stableKey)
     val shown = icon
     if (shown == null) {
         AppIcon(
             label = shortcut.label,
+            modifier = placed,
             size = Sizes.HomeRowIcon,
             badge = badge,
             desaturated = shortcut.isDimmed,
@@ -149,6 +152,7 @@ internal fun ShortcutIcon(
     } else {
         AppIcon(
             label = shortcut.label,
+            modifier = placed,
             size = Sizes.HomeRowIcon,
             badge = badge,
             desaturated = shortcut.isDimmed,

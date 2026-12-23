@@ -28,7 +28,9 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
@@ -120,12 +122,17 @@ private fun FolderIcons(members: List<HomeFolderMember>) {
                                 is HomeFolderMember.App -> AppIcon(
                                     id = member.entry.id,
                                     label = member.entry.label,
+                                    modifier = Modifier.launchIcon(
+                                        member.entry.id,
+                                        isLandingSpot = member.entry.profileKind != ProfileKind.Private,
+                                    ),
                                     shape = AppIconShape.System,
                                     size = iconSize,
                                 )
 
                                 is HomeFolderMember.Shortcut -> dev.sebesta.dastlauncher.core.ui.AppIcon(
                                     label = member.shortcut.label,
+                                    modifier = Modifier.launchIcon(member.shortcut.stableKey),
                                     shape = AppIconShape.System,
                                     size = iconSize,
                                     showLetter = true,

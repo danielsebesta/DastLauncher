@@ -140,16 +140,17 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 
 - Launch: every icon tracks its window bounds; launches pass those `sourceBounds` to
   `LauncherApps.startMainActivity` with `ActivityOptions.makeClipRevealAnimation` (or scale-up) anchored on the icon.
-- Return from an app (resume after really leaving the window, not after closing our own sheet): a short expressive
-  settle of home (scale 0.96 → 1, alpha 0.85 → 1, about 220 ms) and, if the last launched app's row is visible, a
-  spring pulse on its icon (1.12 → 1). Reduced motion: none.
+- Return from an app: rules 50a and 50b of [home-and-rail.md](home-and-rail.md). Where the system offers the gesture
+  navigation contract the window lands in the icon; elsewhere home settles from 97.5 % and the icon bounces once.
+  Reduced motion: none.
 - If the app was launched from the A–Z list, reset home to rest in `onStop()`, never in `onResume()`, so nothing jumps
   on return.
 - API 30+: `WallpaperManager.setWallpaperZoomOut` slightly zoomed while the list/search is open and released to 0 on
   return to home.
 - Predictive back for every own layer (list, search, popups).
 - No I/O or index recomputation on the resume path; the first frame after return must not wait for the list.
-- A true window-to-icon return morph needs the system recents component; out of reach for a third-party launcher.
+- A window-to-icon return morph drawn by the launcher itself needs the system recents component and is out of reach.
+  The gesture navigation contract (rule 50b) is the supported way: the system draws it with the icon we lend it.
 
 ## 10. Ordering
 

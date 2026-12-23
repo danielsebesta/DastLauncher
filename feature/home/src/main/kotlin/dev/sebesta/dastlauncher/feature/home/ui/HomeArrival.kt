@@ -1,58 +1,96 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
+import android.content.Intent
 import android.os.PowerManager
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
+import android.os.UserManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.util.lerp
+import androidx.core.util.Consumer
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
+import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
+import dev.sebesta.dastlauncher.core.ui.launch.currentLaunchIcons
+import dev.sebesta.dastlauncher.feature.home.returning.GestureNavContract
+import dev.sebesta.dastlauncher.feature.home.returning.GestureProvider
+import dev.sebesta.dastlauncher.feature.home.returning.HomeReturnMotion
+import dev.sebesta.dastlauncher.feature.home.returning.IconSurface
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 @Composable
-internal fun rememberHomeArrival(reducedMotion: Boolean): Animatable<Float, AnimationVector1D> {
-    val arrival = remember { Animatable(1f) }
+internal fun Modifier.homeArrival(reducedMotion: Boolean): Modifier {
+    val activity = LocalActivity.current as? ComponentActivity ?: return this
+    val icons = currentLaunchIcons() ?: return this
+    val motion = remember(activity, icons) { homeReturnMotion(activity, icons) }
+    motion.reducedMotion = reducedMotion
+    var arrivalSpec: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultSpatialSpec()
+    var echoSpec = arrivalSpec
+    ExpressiveMotion {
+        arrivalSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+        echoSpec = MaterialTheme.motionScheme.fastSpatialSpec()
+    }
+    val currentArrivalSpec by rememberUpdatedState(arrivalSpec)
+    val currentEchoSpec by rememberUpdatedState(echoSpec)
     val scope = rememberCoroutineScope()
-    val spec by rememberUpdatedState(MaterialTheme.motionScheme.defaultSpatialSpec<Float>())
-    val reduced by rememberUpdatedState(reducedMotion)
-    val starts = remember { intArrayOf(0) }
-    val power = LocalContext.current.getSystemService(Context.POWER_SERVICE) as? PowerManager
-    val stoppedByScreenOff = remember { booleanArrayOf(false) }
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { stoppedByScreenOff[0] = power?.isInteractive == false }
-    LifecycleEventEffect(Lifecycle.Event.ON_START) {
-        val firstStart = starts[0]++ == 0
-        if (firstStart || reduced || stoppedByScreenOff[0]) return@LifecycleEventEffect
-        scope.launch(start = CoroutineStart.UNDISPATCHED) {
-            arrival.snapTo(0f)
-            if (coroutineContext.motionDurationScale() <= 0f) {
-                arrival.snapTo(1f)
-            } else {
-                arrival.animateTo(1f, spec)
-            }
+    val running = remember { arrayOfNulls<Job>(1) }
+    fun play(block: suspend () -> Unit) {
+        running[0]?.cancel()
+        running[0] = scope.launch(start = CoroutineStart.UNDISPATCHED) { block() }
+    }
+    ContractEffect(activity) { contract -> play { motion.onContract(contract, currentArrivalSpec) } }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { play { motion.onStopped(screenOff = activity.isScreenOff()) } }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (!motion.isLanding) play { motion.onResumed(currentArrivalSpec) }
+    }
+    LaunchedEffect(icons) {
+        snapshotFlow { icons.echo.request }.filterNotNull().collectLatest { request ->
+            if (!motion.reducedMotion) icons.echo.play(request, currentEchoSpec)
         }
     }
-    return arrival
+    return graphicsLayer {
+        val scale = lerp(HomeTokens.ARRIVAL_SCALE_FROM, 1f, motion.arrival.value)
+        scaleX = scale
+        scaleY = scale
+    }
 }
 
-internal fun Modifier.homeArrival(arrival: Animatable<Float, AnimationVector1D>): Modifier = graphicsLayer {
-    val progress = arrival.value
-    if (progress >= 1f) return@graphicsLayer
-    val scale = lerp(HomeTokens.ARRIVAL_SCALE_FROM, 1f, progress)
-    scaleX = scale
-    scaleY = scale
-    transformOrigin = TransformOrigin(pivotFractionX = 0.5f, pivotFractionY = ARRIVAL_PIVOT_Y)
+@Composable
+private fun ContractEffect(activity: ComponentActivity, onContract: (GestureNavContract) -> Unit) {
+    val currentOnContract by rememberUpdatedState(onContract)
+    DisposableEffect(activity) {
+        val gestures = GestureProvider(activity)
+        val listener = Consumer<Intent> { intent ->
+            val contract = GestureNavContract.takeFrom(intent)
+            if (contract != null && gestures.sent(intent)) currentOnContract(contract)
+        }
+        listener.accept(activity.intent)
+        activity.addOnNewIntentListener(listener)
+        onDispose { activity.removeOnNewIntentListener(listener) }
+    }
 }
 
-private const val ARRIVAL_PIVOT_Y = 0.8f
+private fun homeReturnMotion(activity: ComponentActivity, icons: LaunchIcons): HomeReturnMotion {
+    val users = activity.getSystemService(Context.USER_SERVICE) as UserManager
+    return HomeReturnMotion(icons, IconSurface(activity)) { contract -> users.getSerialNumberForUser(contract.user) }
+}
+
+private fun Context.isScreenOff(): Boolean =
+    (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isInteractive == false

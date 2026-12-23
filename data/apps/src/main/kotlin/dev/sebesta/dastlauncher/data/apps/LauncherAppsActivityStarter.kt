@@ -15,13 +15,17 @@ import javax.inject.Inject
 
 internal class LauncherAppsActivityStarter @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val origin: ClipRevealLaunchOrigin,
+    private val origin: LaunchOrigin,
 ) : ActivityStarter {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
 
-    override fun startMainActivity(id: AppEntryId, sourceBounds: SourceBounds?): Boolean = start(id) { user ->
-        launcherApps.startMainActivity(id.component(), user, sourceBounds?.toRect(), origin.options(sourceBounds))
+    override fun startMainActivity(id: AppEntryId, sourceBounds: SourceBounds?): Boolean {
+        val start = origin.startOf(id, sourceBounds)
+        return start(id) { user ->
+            launcherApps.startMainActivity(id.component(), user, start.sourceRect, start.optionsBundle)
+            origin.onLaunched(id)
+        }
     }
 
     override fun startAppDetails(id: AppEntryId, sourceBounds: SourceBounds?): Boolean = start(id) { user ->

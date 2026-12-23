@@ -55,7 +55,7 @@ internal object HomeTokens {
 
     const val SCRUB_DIMMED_ALPHA = 0f
 
-    const val ARRIVAL_SCALE_FROM = 0.94f
+    const val ARRIVAL_SCALE_FROM = 0.975f
 
     val BubbleGlyphSize = 24.dp
 

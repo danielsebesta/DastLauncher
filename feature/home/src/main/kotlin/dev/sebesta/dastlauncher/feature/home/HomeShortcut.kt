@@ -22,8 +22,7 @@ data class HomeShortcut(
         get() = isProfilePaused || state != ResolvedShortcut.State.Ready
 
     val stableKey: String
-        get() = "shortcut:${key.profile}:${key.packageName.length}:${key.packageName}" +
-            ":${key.shortcutId.length}:${key.shortcutId}"
+        get() = key.stableId
 
     override fun toString(): String = "HomeShortcut(profileKind=$profileKind, isListed=$isListed, count=1)"
 }

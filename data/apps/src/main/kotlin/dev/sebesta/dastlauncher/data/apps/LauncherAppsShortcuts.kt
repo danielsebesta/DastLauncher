@@ -16,6 +16,7 @@ import javax.inject.Inject
 internal class LauncherAppsShortcuts @Inject constructor(
     @ApplicationContext context: Context,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
+    private val origin: LaunchOrigin,
 ) : AppShortcuts {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
@@ -42,8 +43,10 @@ internal class LauncherAppsShortcuts @Inject constructor(
 
     override fun start(id: AppEntryId, shortcutId: String): Boolean {
         val user = userManager.getUserForSerialNumber(id.profileSerial) ?: return false
+        val start = origin.startOf(id, near = null)
         return try {
-            launcherApps.startShortcut(id.packageName, shortcutId, null, null, user)
+            launcherApps.startShortcut(id.packageName, shortcutId, start.sourceRect, start.optionsBundle, user)
+            origin.onLaunched(id)
             true
         } catch (_: SecurityException) {
             false

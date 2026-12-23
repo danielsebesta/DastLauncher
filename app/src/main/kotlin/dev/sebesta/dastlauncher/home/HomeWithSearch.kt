@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
@@ -31,10 +30,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.HomeActivity
+import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
-import dev.sebesta.dastlauncher.core.ui.search.SearchReveal
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 import androidx.core.util.Consumer as IntentConsumer
@@ -45,15 +44,13 @@ internal fun HomeWithSearch(
     home: @Composable (
         onOpenSearch: (String) -> Unit,
         covered: Boolean,
-        reveal: SearchReveal,
         modifier: Modifier,
     ) -> Unit,
     search: @Composable (
         initialText: String,
         onClose: (quietly: Boolean) -> Unit,
         blurred: Boolean,
-        scrimProgress: () -> Float,
-        peeking: Boolean,
+        openProgress: () -> Float,
     ) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -73,54 +70,42 @@ internal fun HomeWithSearch(
     ScreenOffEffect { if (searchOpen) closeSearch(true) }
     OpenOnSearchKey(openSearch)
     val crossWindowBlurEnabled = rememberSearchBlur(searchOpen) { closingQuietly }
-    val reveal = remember { SearchReveal() }
-    val overlay = rememberSearchOverlay(searchOpen, reveal) { closingQuietly }
-    val density = LocalDensity.current
-    val homeLift = with(density) { Sizes.SearchRevealHomeLift.toPx() }
-    val searchRise = with(density) { Sizes.SearchRevealRise.toPx() }
+    val overlay = rememberSearchOverlay(searchOpen) { closingQuietly }
     val overlayShown by remember(overlay) { derivedStateOf { overlay.value > 0f } }
 
     Box(modifier.fillMaxSize()) {
         home(
             openSearch,
             searchOpen,
-            reveal,
             (if (searchOpen) Modifier.clearAndSetSemantics {} else Modifier).graphicsLayer {
                 val progress = overlay.value
                 compositingStrategy = CompositingStrategy.ModulateAlpha
                 alpha = (1f - progress).coerceIn(0f, 1f)
-                translationY = -homeLift * progress
+                translationY = -Sizes.SearchRevealHomeLift.toPx() * progress
                 val scale = 1f - HOME_SHRINK * progress
                 scaleX = scale
                 scaleY = scale
             },
         )
         if (searchOpen || overlayShown) {
-            Box(Modifier.graphicsLayer { translationY = searchRise * (1f - overlay.value) }) {
-                search(searchText, closeSearch, crossWindowBlurEnabled, { overlay.value }, reveal.dragging)
-            }
+            search(searchText, closeSearch, crossWindowBlurEnabled, { overlay.value })
         }
     }
 }
 
 @Composable
-private fun rememberSearchOverlay(
-    searchOpen: Boolean,
-    reveal: SearchReveal,
-    closingQuietly: () -> Boolean,
-): State<Float> {
+private fun rememberSearchOverlay(searchOpen: Boolean, closingQuietly: () -> Boolean): State<Float> {
     val overlay = remember { Animatable(if (searchOpen) 1f else 0f) }
-    val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    var openSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    val closeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    ExpressiveMotion { openSpec = MaterialTheme.motionScheme.defaultSpatialSpec() }
     val currentClosingQuietly by rememberUpdatedState(closingQuietly)
-    LaunchedEffect(reveal) {
-        snapshotFlow { reveal.dragging to reveal.progress }.collect { (dragging, progress) ->
-            if (dragging) overlay.snapTo(progress)
+    LaunchedEffect(searchOpen, openSpec, closeSpec) {
+        when {
+            searchOpen -> overlay.animateTo(1f, openSpec)
+            currentClosingQuietly() -> overlay.snapTo(0f)
+            else -> overlay.animateTo(0f, closeSpec)
         }
-    }
-    LaunchedEffect(searchOpen, reveal.dragging, spec) {
-        if (reveal.dragging) return@LaunchedEffect
-        val target = if (searchOpen) 1f else 0f
-        if (!searchOpen && currentClosingQuietly()) overlay.snapTo(target) else overlay.animateTo(target, spec)
     }
     return overlay.asState()
 }
@@ -195,8 +180,8 @@ internal fun CloseOnHomeButton(enabled: Boolean, onClose: () -> Unit) {
 private fun HomeWithSearchPreview() {
     DastLauncherTheme {
         HomeWithSearch(
-            home = { _, _, _, modifier -> Text("Home", modifier) },
-            search = { _, _, _, _, _ -> Text("Search") },
+            home = { _, _, modifier -> Text("Home", modifier) },
+            search = { _, _, _, _ -> Text("Search") },
         )
     }
 }

@@ -54,13 +54,12 @@ fun HomeRoute(
         CloseOnHomeButton(enabled = fillingWidget != null) { widgets.exitFillScreen() }
         Box(modifier.fillMaxSize()) {
             HomeWithSearch(
-                home = { onOpenSearch, covered, reveal, homeModifier ->
+                home = { onOpenSearch, covered, homeModifier ->
                     FeatureHomeRoute(
                         onOpenSearch = { onOpenSearch("") },
                         onOpenSettings = openSettings,
                         modifier = homeModifier,
                         covered = covered || fillingWidget != null || newsShown,
-                        searchReveal = reveal,
                         header = { HomeHeader(widgets) },
                         onAddWidget = widgets.openPicker,
                         widget = { slot -> widgets.Slot(slot) },
@@ -70,13 +69,12 @@ fun HomeRoute(
                         },
                     )
                 },
-                search = { initialText, onClose, blurred, scrimProgress, peeking ->
+                search = { initialText, onClose, blurred, openProgress ->
                     HomeSearchEntry(
                         initialText = initialText,
                         onClose = onClose,
                         blurred = blurred,
-                        scrimProgress = scrimProgress,
-                        peeking = peeking,
+                        openProgress = openProgress,
                         onCommand = { command -> searchCommands.onCommand(command, openSettings) },
                         onAppOptions = homeSearchAppOptions(homeViewModel) { onClose(false) },
                     )
@@ -141,8 +139,7 @@ private fun HomeSearchEntry(
     initialText: String,
     onClose: (quietly: Boolean) -> Unit,
     blurred: Boolean,
-    scrimProgress: () -> Float,
-    peeking: Boolean,
+    openProgress: () -> Float,
     onCommand: (SearchCommand) -> Unit,
     onAppOptions: (AppEntryId) -> Unit,
 ) {
@@ -153,8 +150,7 @@ private fun HomeSearchEntry(
         onCommand = onCommand,
         onOpenAppOptions = onAppOptions,
         blurred = blurred,
-        scrimProgress = scrimProgress,
-        peeking = peeking,
+        openProgress = openProgress,
     )
 }
 

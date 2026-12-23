@@ -476,11 +476,11 @@ class HomeScreenTest {
         assertEquals(2, events.count { it is HomeEvent.RowPopupRequested })
     }
 
-    private fun swipeEmptySpace(dyPx: Float) {
+    private fun swipeEmptySpace(dyPx: Float, stepMillis: Long = 16L) {
         compose.onRoot().performTouchInput {
             down(Offset(300f, BARE_WALLPAPER_Y))
-            moveBy(Offset(0f, dyPx / 2))
-            moveBy(Offset(0f, dyPx / 2))
+            moveBy(Offset(0f, dyPx / 2), stepMillis)
+            moveBy(Offset(0f, dyPx / 2), stepMillis)
             up()
         }
         compose.waitForIdle()
@@ -496,10 +496,10 @@ class HomeScreenTest {
     }
 
     @Test
-    fun aShortSwipeUpOnEmptySpaceAsksForNothing() {
+    fun aShortSlowSwipeUpOnEmptySpaceAsksForNothing() {
         show(ready())
 
-        swipeEmptySpace(dyPx = -150f)
+        swipeEmptySpace(dyPx = -150f, stepMillis = 120L)
 
         assertTrue(events.isEmpty())
     }

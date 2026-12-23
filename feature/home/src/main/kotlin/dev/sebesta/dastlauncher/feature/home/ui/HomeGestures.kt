@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -20,6 +21,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptics
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -48,6 +52,7 @@ internal class HomeGestures(
     val bounds: RowBoundsRegistry,
     val swipe: RowSwipeState,
     private val haptics: RailHaptics,
+    private val swipeHaptics: DastHaptics,
     private val column: HomeColumnState,
     val drag: FavouriteDragState = FavouriteDragState(),
     private val clock: () -> Long = { System.nanoTime() / NANOS_PER_MS },
@@ -138,6 +143,7 @@ internal class HomeGestures(
     var usableTop = 0f
     var usableBottom = Float.MAX_VALUE
     private var touchStartedInSystemRegion = false
+    private var touchCaughtTheList = false
 
     init {
         controller.listener = RailListener()
@@ -146,6 +152,7 @@ internal class HomeGestures(
     @Suppress("CyclomaticComplexMethod")
     fun classify(position: Offset): TouchTarget {
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
+        touchCaughtTheList = column.listState.isScrollInProgress
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
         val inWidget = widgetSlot.bounds?.contains(position) == true
@@ -209,25 +216,16 @@ internal class HomeGestures(
     private fun handleEmptySpaceSwipe(effect: ArbiterEffect): Boolean {
         when (effect) {
             is ArbiterEffect.EmptySpaceSwipePulled -> if (!touchStartedInSystemRegion) {
-                pull.follow(effect.distance, revealSearch = swipeUpAction == GestureAction.OpenSearch)
+                pull.follow(effect.distance)
             }
 
-            ArbiterEffect.EmptySpaceSwipeUpArmed -> if (!touchStartedInSystemRegion &&
-                swipeUpAction != GestureAction.Nothing
-            ) {
-                haptics.tick(TickStrength.Boundary)
+            ArbiterEffect.EmptySpaceSwipeUpCommitted, ArbiterEffect.EmptySpaceSwipeDownCommitted -> {
+                val downward = effect == ArbiterEffect.EmptySpaceSwipeDownCommitted
+                val event = if (downward) HomeEvent.NotificationShadeRequested else swipeUpAction.toHomeEvent()
+                if (touchStartedInSystemRegion || touchCaughtTheList || event == null) return true
+                swipeHaptics.perform(DastHaptic.GestureThreshold)
+                onEvent(event)
             }
-
-            ArbiterEffect.EmptySpaceSwipeUpCommitted ->
-                if (!touchStartedInSystemRegion) {
-                    swipeUpAction.toHomeEvent()?.let(onEvent)
-                }
-
-            ArbiterEffect.EmptySpaceSwipeDownArmed ->
-                if (!touchStartedInSystemRegion) haptics.tick(TickStrength.Boundary)
-
-            ArbiterEffect.EmptySpaceSwipeDownCommitted ->
-                if (!touchStartedInSystemRegion) onEvent(HomeEvent.NotificationShadeRequested)
 
             else -> return false
         }
@@ -366,10 +364,13 @@ internal fun rememberHomeGestures(
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val haptics = rememberRailHaptics()
+    val swipeHaptics by rememberUpdatedState(rememberDastHaptics())
     val config = rememberRailConfig(metrics.layout, entries, state.preferences)
     val gestures = remember {
         val controller = RailController(scope, haptics, metrics.layout, config)
-        HomeGestures(controller, RowBoundsRegistry(), RowSwipeState(scope), haptics, column)
+        HomeGestures(controller, RowBoundsRegistry(), RowSwipeState(scope), haptics, {
+            swipeHaptics.perform(it)
+        }, column)
     }
     val spatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     var railSpec = spatialSpec

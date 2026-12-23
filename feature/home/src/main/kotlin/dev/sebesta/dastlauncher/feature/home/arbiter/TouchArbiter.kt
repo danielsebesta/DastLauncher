@@ -6,7 +6,7 @@ internal object TouchArbiter {
     fun reduce(state: ArbiterState, input: ArbiterInput, config: ArbiterConfig): ArbiterTransition = when (input) {
         is ArbiterInput.Down -> down(state, input)
         is ArbiterInput.Move -> if (input.pointer == state.pointer) move(state, input, config) else unchanged(state)
-        is ArbiterInput.Up -> if (input.pointer == state.pointer) up(state, config) else unchanged(state)
+        is ArbiterInput.Up -> if (input.pointer == state.pointer) up(state, input, config) else unchanged(state)
         ArbiterInput.LongPressElapsed -> longPress(state, config)
         ArbiterInput.Cancel -> cancel(state)
     }
@@ -39,7 +39,7 @@ internal object TouchArbiter {
             is ArbiterState.RowLongPress -> unchanged(state)
 
             is ArbiterState.EmptySpaceSwipe ->
-                state.rise(if (state.downward) input.y - state.downY else state.downY - input.y, config)
+                state.risenTo(if (state.downward) input.y - state.downY else state.downY - input.y)
 
             else -> unchanged(state)
         }
@@ -57,15 +57,11 @@ internal object TouchArbiter {
         return when {
             target == TouchTarget.Widget -> ArbiterTransition(ArbiterState.WidgetOwned(state.pointer))
 
-            isUpwardSwipe(dx, dy, config) && config.swipeUpOpensSearch(target) -> {
-                val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false)
-                started.rise(-dy, config)
-            }
+            isUpwardSwipe(dx, dy, config) && config.swipeUpOpensSearch(target) ->
+                ArbiterState.EmptySpaceSwipe(state.pointer, state.downY).risenTo(-dy)
 
-            config.atRest && isDownwardSwipe(dx, dy, config) -> {
-                val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false, downward = true)
-                started.rise(dy, config)
-            }
+            config.atRest && isDownwardSwipe(dx, dy, config) ->
+                ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, downward = true).risenTo(dy)
 
             !horizontal -> vertical(state, dy, config)
 
@@ -104,7 +100,11 @@ internal object TouchArbiter {
         return ArbiterTransition(state.copy(pull = pull, armed = armed), effects)
     }
 
-    private fun up(state: ArbiterState, config: ArbiterConfig): ArbiterTransition = when (state) {
+    private fun up(
+        state: ArbiterState,
+        input: ArbiterInput.Up,
+        config: ArbiterConfig,
+    ): ArbiterTransition = when (state) {
         ArbiterState.Idle -> unchanged(state)
 
         is ArbiterState.Undecided -> ArbiterTransition(ArbiterState.Idle, state.emptySpaceTapEffects(config))
@@ -122,14 +122,7 @@ internal object TouchArbiter {
 
         is ArbiterState.RowLongPress -> ArbiterTransition(ArbiterState.Idle)
 
-        is ArbiterState.EmptySpaceSwipe -> ArbiterTransition(
-            ArbiterState.Idle,
-            when {
-                !state.armed -> emptyList()
-                state.downward -> listOf(ArbiterEffect.EmptySpaceSwipeDownCommitted)
-                else -> listOf(ArbiterEffect.EmptySpaceSwipeUpCommitted)
-            },
-        )
+        is ArbiterState.EmptySpaceSwipe -> state.released(input.velocityY, config)
 
         else -> ArbiterTransition(ArbiterState.Idle)
     }

@@ -8,13 +8,23 @@ internal fun isUpwardSwipe(dx: Float, dy: Float, config: ArbiterConfig): Boolean
 internal fun isDownwardSwipe(dx: Float, dy: Float, config: ArbiterConfig): Boolean =
     dy > 0f && abs(dy) > config.verticalBias * abs(dx)
 
-internal fun ArbiterState.EmptySpaceSwipe.rise(rise: Float, config: ArbiterConfig): ArbiterTransition {
-    val nowArmed = rise >= config.swipeArmDistance
-    val pulled = ArbiterEffect.EmptySpaceSwipePulled(if (downward) rise else -rise)
-    val effects = if (nowArmed && !armed) {
-        listOf(pulled, if (downward) ArbiterEffect.EmptySpaceSwipeDownArmed else ArbiterEffect.EmptySpaceSwipeUpArmed)
+internal fun ArbiterState.EmptySpaceSwipe.risenTo(rise: Float): ArbiterTransition = ArbiterTransition(
+    copy(rise = rise),
+    listOf(ArbiterEffect.EmptySpaceSwipePulled(if (downward) rise else -rise)),
+)
+
+internal fun ArbiterState.EmptySpaceSwipe.released(velocityY: Float, config: ArbiterConfig): ArbiterTransition {
+    val committed = if (downward) {
+        ArbiterEffect.EmptySpaceSwipeDownCommitted
     } else {
-        listOf(pulled)
+        ArbiterEffect.EmptySpaceSwipeUpCommitted
     }
-    return ArbiterTransition(copy(armed = nowArmed), effects)
+    val speed = if (downward) velocityY else -velocityY
+    return ArbiterTransition(ArbiterState.Idle, if (isDeliberate(speed, config)) listOf(committed) else emptyList())
+}
+
+private fun ArbiterState.EmptySpaceSwipe.isDeliberate(speed: Float, config: ArbiterConfig): Boolean = when {
+    speed <= -config.flingVelocity -> false
+    rise >= config.swipeArmDistance -> true
+    else -> rise >= config.flingDistance && speed >= config.flingVelocity
 }

@@ -12,12 +12,15 @@ import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChangedIgnoreConsumed
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterInput
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterState
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchArbiter
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
+import dev.sebesta.dastlauncher.feature.home.arbiter.pointer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
@@ -49,6 +52,7 @@ internal fun Modifier.homeTouchArbiter(
             transition.effects.forEach(currentOnEffect)
         }
 
+        val tracker = VelocityTracker()
         var longPress: Job? = null
         try {
             coroutineScope {
@@ -57,9 +61,11 @@ internal fun Modifier.homeTouchArbiter(
                         val event = awaitPointerEvent(PointerEventPass.Initial)
                         val consumedBefore = holder.state.consumesTouches
                         for (change in event.changes) {
+                            if (change.id.value == holder.state.pointer) tracker.addPointerInputChange(change)
                             when {
                                 change.changedToDownIgnoreConsumed() -> {
                                     currentOnPointerTime(change.uptimeMillis)
+                                    if (holder.state == ArbiterState.Idle) tracker.resetTracking()
                                     feed(change.toDown(currentClassify(change.position)))
                                     longPress?.cancel()
                                     longPress = launch {
@@ -71,7 +77,7 @@ internal fun Modifier.homeTouchArbiter(
                                 change.changedToUpIgnoreConsumed() -> {
                                     longPress?.cancel()
                                     currentOnPointerTime(change.uptimeMillis)
-                                    feed(ArbiterInput.Up(change.id.value))
+                                    feed(ArbiterInput.Up(change.id.value, tracker.calculateVelocity().y))
                                     currentOnTouchEnd()
                                 }
 

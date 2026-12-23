@@ -5,7 +5,7 @@ internal sealed interface ArbiterInput {
 
     data class Move(val pointer: Long, val x: Float, val y: Float) : ArbiterInput
 
-    data class Up(val pointer: Long) : ArbiterInput
+    data class Up(val pointer: Long, val velocityY: Float = 0f) : ArbiterInput
 
     data object LongPressElapsed : ArbiterInput
 

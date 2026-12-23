@@ -71,7 +71,7 @@ internal fun SearchScreen(
     contactPhotoLoader: ContactPhotoLoader? = null,
     onOpenAppOptions: (AppEntryId) -> Unit = {},
     blurred: Boolean = false,
-    scrimProgress: () -> Float = { 1f },
+    openProgress: () -> Float = { 1f },
 ) {
     val fieldState = remember { TextFieldState(state.text) }
     val latestOnEvent by rememberUpdatedState(onEvent)
@@ -112,7 +112,7 @@ internal fun SearchScreen(
     Box(modifier = modifier.fillMaxSize()) {
         OverlayScrim(
             scrim = overlayScrimColor(MaterialTheme.colorScheme, blurred),
-            progress = scrimProgress,
+            progress = openProgress,
         )
         SearchColumn(
             state = state,
@@ -125,6 +125,7 @@ internal fun SearchScreen(
             imeVisible = imeVisible ?: WindowInsets.isImeVisible,
             contactPhotoLoader = contactPhotoLoader,
             onOpenAppOptions = onOpenAppOptions,
+            modifier = Modifier.searchEntrance(openProgress),
         )
     }
 }
@@ -141,12 +142,13 @@ private fun SearchColumn(
     imeVisible: Boolean,
     contactPhotoLoader: ContactPhotoLoader?,
     onOpenAppOptions: (AppEntryId) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val ownFocus = remember { FocusRequester() }
     val requester = focusRequester ?: ownFocus
     val keyboard = LocalSoftwareKeyboardController.current
     Column(
-        modifier = Modifier
+        modifier = modifier
             .searchWindowInsetsPadding(fieldAtBottom = state.fieldPosition == FieldPosition.Bottom)
             .semantics {
                 isTraversalGroup = true

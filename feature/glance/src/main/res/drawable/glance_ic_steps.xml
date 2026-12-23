@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright Google LLC. Material Symbols, licensed under the Apache License, Version 2.0:
+  http://www.apache.org/licenses/LICENSE-2.0
+  Modified by DastLauncher contributors, 2026: fixed fill colour, mirrored in right-to-left layouts.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
   android:width="24dp"
   android:height="24dp"

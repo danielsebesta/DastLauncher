@@ -47,6 +47,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRo
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.R
@@ -165,7 +166,7 @@ private fun ShortcutActionsPage(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         ) {
-            ShortcutIcon(shortcut, loadShortcutRowIcon)
+            ShortcutIcon(shortcut, loadShortcutRowIcon, IconPlace.Sheet)
             Column {
                 Text(text = shortcut.label, style = MaterialTheme.typography.titleMedium)
                 shortcut.ownerLabel?.let { owner ->

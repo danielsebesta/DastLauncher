@@ -9,6 +9,7 @@ import kotlin.coroutines.coroutineContext
 
 internal class HomeReturnMotion(
     private val icons: LaunchIcons,
+    private val destination: LandingHome,
     private val carrier: IconCarrier? = null,
     private val serialOf: (GestureNavContract) -> Long,
 ) {
@@ -32,21 +33,27 @@ internal class HomeReturnMotion(
     suspend fun onContract(contract: GestureNavContract, settle: FiniteAnimationSpec<Float>) {
         isLanding = true
         val landed = try {
-            IconLanding(icons, contract, serialOf(contract), finish).land(carrier.takeUnless { reducedMotion })
+            IconLanding(icons, destination, contract, serialOf(contract), finish).land(
+                carrier.takeUnless {
+                    reducedMotion
+                },
+            )
         } finally {
             isLanding = false
         }
-        if (landed == null) return onResumed(settle)
+        if (landed == null) return settleAfterLaunch(settle, bounces = false)
         stopped = false
         icons.forgetLaunch()
         bounce(landed)
     }
 
-    suspend fun onResumed(settle: FiniteAnimationSpec<Float>) {
+    suspend fun onResumed(settle: FiniteAnimationSpec<Float>) = settleAfterLaunch(settle, bounces = true)
+
+    private suspend fun settleAfterLaunch(settle: FiniteAnimationSpec<Float>, bounces: Boolean) {
         val launch = icons.takeLaunch()
         val returned = stopped.also { stopped = false }
         if (launch == null || !returned) return
-        bounce(launch.target)
+        if (bounces) bounce(launch.target)
         settle(settle)
     }
 

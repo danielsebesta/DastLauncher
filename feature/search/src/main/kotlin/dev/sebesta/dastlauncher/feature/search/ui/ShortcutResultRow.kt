@@ -8,6 +8,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
+import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
@@ -22,7 +23,7 @@ internal fun ShortcutResultRow(
     AppRow(
         label = row.label,
         onClick = onClick,
-        icon = { InitialIcon(row.label, Modifier.launchIcon(row.shortcutId, isLandingSpot = false)) },
+        icon = { InitialIcon(row.label, Modifier.launchIcon(row.shortcutId, IconPlace.Search)) },
         modifier = modifier.highlightedIf(highlighted),
         preview = { OwningApp(row.appLabel) },
         backdrop = Backdrop.Surface,

@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+- Going Home with a swipe from an app that has no icon on Home no longer leaves a stray icon on the wallpaper. The app just closes.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

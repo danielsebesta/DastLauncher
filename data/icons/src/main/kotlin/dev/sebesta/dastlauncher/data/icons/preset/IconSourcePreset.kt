@@ -5,7 +5,7 @@ import dev.sebesta.dastlauncher.data.icons.R
 
 enum class IconSourcePreset(val id: String, @StringRes val labelRes: Int) {
     MaterialYou("material_you", R.string.icon_source_preset_material_you),
-    MaterialSymbols("material_symbols", R.string.icon_source_preset_material_symbols),
+    Original("original", R.string.icon_source_preset_original),
     ;
 
     companion object {

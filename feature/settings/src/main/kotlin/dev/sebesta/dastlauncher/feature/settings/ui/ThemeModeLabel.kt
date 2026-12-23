@@ -9,5 +9,4 @@ internal fun ThemeMode.label(): Int = when (this) {
     ThemeMode.System -> R.string.settings_theme_system
     ThemeMode.Light -> R.string.settings_theme_light
     ThemeMode.Dark -> R.string.settings_theme_dark
-    ThemeMode.PureBlack -> R.string.settings_theme_pure_black
 }

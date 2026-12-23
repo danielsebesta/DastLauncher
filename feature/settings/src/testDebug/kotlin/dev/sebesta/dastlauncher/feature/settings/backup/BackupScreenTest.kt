@@ -35,7 +35,7 @@ internal class BackupScreenTest {
         composeRule.onNodeWithText("Backups are unencrypted unless you set a password.")
             .assertIsDisplayed()
         composeRule.onNodeWithText("Export backup").performClick()
-        composeRule.onNodeWithText("Import from a file").performClick()
+        composeRule.onNodeWithText("Import backup").performClick()
         composeRule.onNodeWithText("Reset all settings").performClick()
 
         assertEquals(

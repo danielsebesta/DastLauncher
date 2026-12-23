@@ -67,26 +67,29 @@ private fun GesturesSettingsList(
         )
         GestureBindingGroup(
             heading = stringResource(R.string.settings_gesture_group_rows),
-            gestures = RowGestures,
+            gestures = listOf(rowSwipeRight(state.home.thumbSide), rowSwipeLeft(state.home.thumbSide)),
             state = state,
             enabled = enabled,
             onChoose = onChoose,
         )
-        GestureLockGroup(
-            state = state,
-            enabled = enabled,
-            onEvent = onEvent,
-            onShowDisclosure = onShowDisclosure,
-        )
-        SettingsCardGroup {
-            setting(SearchableSetting.ResetGestures) {
-                SettingsNavigationRow(
-                    title = stringResource(R.string.settings_gestures_reset),
-                    summary = stringResource(R.string.settings_gestures_reset_summary),
-                    onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
-                    enabled = enabled,
-                    showChevron = false,
-                )
+        SettingsGroup(stringResource(R.string.settings_gesture_group_other)) {
+            SettingsCardGroup {
+                setting(SearchableSetting.LockService) {
+                    LockStatusRow(state, enabled) {
+                        if (state.lockServiceEnabled) {
+                            onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
+                        } else {
+                            onShowDisclosure()
+                        }
+                    }
+                }
+                setting(SearchableSetting.ResetGestures) {
+                    SettingsNavigationRow(
+                        title = stringResource(R.string.settings_gestures_reset),
+                        onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
+                        enabled = enabled,
+                    )
+                }
             }
         }
     }
@@ -103,7 +106,7 @@ private fun GestureBindingGroup(
     SettingsGroup(heading) {
         SettingsCardGroup {
             gestures.forEach { gesture ->
-                setting(gesture.searchEntry()) {
+                setting(gesture.searchEntry(state.home.thumbSide)) {
                     BindingRow(state, gesture, enabled) { onChoose(gesture) }
                 }
             }
@@ -112,39 +115,9 @@ private fun GestureBindingGroup(
 }
 
 @Composable
-private fun GestureLockGroup(
-    state: SettingsUiState,
-    enabled: Boolean,
-    onEvent: (SettingsEvent) -> Unit,
-    onShowDisclosure: () -> Unit,
-) {
-    SettingsGroup(stringResource(R.string.settings_gesture_lock_service_title)) {
-        SettingsCardGroup {
-            setting(SearchableSetting.LockService) {
-                LockStatusRow(state, enabled) {
-                    if (state.lockServiceEnabled) {
-                        onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
-                    } else {
-                        onShowDisclosure()
-                    }
-                }
-            }
-            unindexed {
-                LockActionRow(
-                    state = state,
-                    enabled = enabled,
-                    onTurnOn = onShowDisclosure,
-                    onOpenSettings = { onEvent(SettingsEvent.OpenAccessibilitySettingsRequested) },
-                )
-            }
-        }
-    }
-}
-
-@Composable
 private fun GestureDialogHost(
     state: SettingsUiState,
-    onEvent: (dev.sebesta.dastlauncher.feature.settings.SettingsEvent) -> Unit,
+    onEvent: (SettingsEvent) -> Unit,
     choosing: ConfigurableGesture?,
     pickingAppFor: ConfigurableGesture?,
     showDisclosure: Boolean,
@@ -163,7 +136,7 @@ private fun GestureDialogHost(
 
                     is GestureChoice.Fixed -> {
                         onEvent(
-                            dev.sebesta.dastlauncher.feature.settings.SettingsEvent.GestureActionSelected(
+                            SettingsEvent.GestureActionSelected(
                                 gesture,
                                 outcome.action,
                             ),
@@ -183,7 +156,7 @@ private fun GestureDialogHost(
             onSelect = { option ->
                 onPickingAppFor(null)
                 onEvent(
-                    dev.sebesta.dastlauncher.feature.settings.SettingsEvent.GestureActionSelected(
+                    SettingsEvent.GestureActionSelected(
                         gesture,
                         GestureAction.OpenApp(option.packageName, option.activityName, option.profile),
                     ),
@@ -201,7 +174,7 @@ private fun GestureDialogHost(
                 notNowLabel = stringResource(R.string.settings_gesture_lock_disclosure_not_now),
                 onContinue = {
                     onShowDisclosure(false)
-                    onEvent(dev.sebesta.dastlauncher.feature.settings.SettingsEvent.OpenAccessibilitySettingsRequested)
+                    onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
                 },
                 onNotNow = { onShowDisclosure(false) },
             )
@@ -215,11 +188,6 @@ private val HomeGestures = listOf(
     ConfigurableGesture.DoubleTap,
     ConfigurableGesture.LongPress,
     ConfigurableGesture.HomeWhileHome,
-)
-
-private val RowGestures = listOf(
-    ConfigurableGesture.RowSwipeTowardThumb,
-    ConfigurableGesture.RowSwipeTowardOther,
 )
 
 @Composable
@@ -238,7 +206,7 @@ private fun BindingRow(
         else -> stringResource(action.labelRes() ?: R.string.settings_action_nothing)
     }
     SettingsValueRow(
-        title = stringResource(gesture.label()),
+        title = stringResource(gesture.label(state.home.thumbSide)),
         value = value,
         onClick = onClick,
         enabled = enabled,
@@ -259,30 +227,6 @@ private fun LockStatusRow(state: SettingsUiState, enabled: Boolean, onClick: () 
         onClick = onClick,
         enabled = enabled,
     )
-}
-
-@Composable
-private fun LockActionRow(
-    state: SettingsUiState,
-    enabled: Boolean,
-    onTurnOn: () -> Unit,
-    onOpenSettings: () -> Unit,
-) {
-    if (state.lockServiceEnabled) {
-        SettingsNavigationRow(
-            title = stringResource(R.string.settings_gesture_lock_service_open_settings),
-            summary = stringResource(R.string.settings_gesture_lock_service_summary_on),
-            onClick = onOpenSettings,
-            enabled = enabled,
-        )
-    } else {
-        SettingsNavigationRow(
-            title = stringResource(R.string.settings_gesture_lock_service_turn_on),
-            summary = stringResource(R.string.settings_gesture_lock_service_summary_off),
-            onClick = onTurnOn,
-            enabled = enabled,
-        )
-    }
 }
 
 @Preview(widthDp = 360, heightDp = 640)

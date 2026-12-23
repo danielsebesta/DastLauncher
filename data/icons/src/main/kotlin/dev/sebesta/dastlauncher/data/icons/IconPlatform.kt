@@ -16,11 +16,7 @@ internal interface IconPlatform {
 
     fun applicationCategory(id: AppEntryId): Int = ApplicationInfo.CATEGORY_UNDEFINED
 
-    fun symbolForIntents(id: AppEntryId): String? = null
-
     fun forgetPackage(packageName: String) = Unit
-
-    fun monogramForLauncherActivity(id: AppEntryId): String = "?"
 
     fun packageLastUpdateTime(id: AppEntryId): Long = 0L
 

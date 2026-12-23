@@ -17,10 +17,10 @@ class IconPackPickerSelectionTest {
     }
 
     @Test
-    fun materialSymbolsHasDistinctSelection() {
+    fun theOriginalIconsHaveTheirOwnSelection() {
         assertEquals(
-            IconSourcePreset.MaterialSymbols,
-            selectedIconSourcePreset(emptyList(), materialSymbolsDefault = true),
+            IconSourcePreset.Original,
+            selectedIconSourcePreset(emptyList(), originalIcons = true),
         )
     }
 }

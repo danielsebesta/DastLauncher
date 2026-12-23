@@ -6,8 +6,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
-- "What's new" sits on the first page of Settings and shows the notes of this version and of the earlier ones.
-- "Restart launcher" in Settings starts the launcher again without touching your data.
+- "What's new" in Settings > About shows the notes of this version and of the earlier ones.
+- "Restart launcher" in Settings > About starts the launcher again without touching your data.
 - Notifications show who wrote: the profile picture of the sender, or the initials when there is none.
 - Notifications show calls with their answer and hang-up buttons, running timers, the steps of a delivery or a ride, and whether a message is a photo or a voice message.
 - Reply to a message right in its card, or send one of the suggested replies with one tap. Reactions, "Mark as read", "Archive" and the other actions of the app are there too, and the cards stay open.
@@ -15,7 +15,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Changed
 - Notifications are easier to read. Chats show the last messages and who sent them, emails keep the sender, the subject and the text apart, and a sent photo appears as a small picture. Apps with several accounts, such as Instagram, show which one it is about.
 - Today's steps have a shoe icon instead of a walking figure.
-- Settings are sorted into clear groups. Every item has its own icon and shows its current value, and long pages are split into shorter ones.
+- Settings are shorter and easier to read: clear groups, plain names, one line under each item and no repeated values. Built-in icon styles and installed icon packs have their own lists.
+- Icons can be shown as the apps made them again: choose "Default" in Settings > Icons. "Material Symbols" is gone; a single app can still get a symbol of its own.
+- "Pure black" is a switch of its own. It works with the system theme too, and no longer keeps the launcher dark all day.
 - Search opens only after a clear swipe up: a long pull, or a short quick flick. A small pull just stretches Home a little, and search no longer shows through.
 - Swiping up or down on Home vibrates once, when search or the notifications open. Pulling and letting go is silent.
 - The alphabet stays in its place when you touch it. The letters bow out in a smaller, rounder wave, and app names stay readable next to it.

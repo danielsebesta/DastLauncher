@@ -1,15 +1,19 @@
 package dev.sebesta.dastlauncher.core.designsystem.component
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,7 +35,6 @@ fun SettingsSliderRow(
     ListItem(
         modifier = modifier,
         enabled = enabled,
-        trailingContent = { Text(text = valueLabel(shown), style = MaterialTheme.typography.labelLarge) },
         supportingContent = {
             Slider(
                 value = dragged,
@@ -41,11 +44,20 @@ fun SettingsSliderRow(
                 enabled = enabled,
                 valueRange = valueRange.first.toFloat()..valueRange.last.toFloat(),
                 steps = (valueRange.last - valueRange.first) / step - 1,
+                colors = SliderDefaults.colors(
+                    activeTickColor = Color.Transparent,
+                    inactiveTickColor = Color.Transparent,
+                    disabledActiveTickColor = Color.Transparent,
+                    disabledInactiveTickColor = Color.Transparent,
+                ),
             )
         },
         colors = calmListItemColors(),
     ) {
-        Text(text = title)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text = title, modifier = Modifier.weight(1f))
+            Text(text = valueLabel(shown), style = MaterialTheme.typography.labelLarge)
+        }
     }
 }
 

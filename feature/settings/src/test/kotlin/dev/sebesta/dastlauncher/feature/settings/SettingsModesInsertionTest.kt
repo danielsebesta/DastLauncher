@@ -1,13 +1,9 @@
 package dev.sebesta.dastlauncher.feature.settings
 
-import dev.sebesta.dastlauncher.feature.settings.modes.ModesRootSummary
 import dev.sebesta.dastlauncher.feature.settings.search.directEvent
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootGroup
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsSection
-import dev.sebesta.dastlauncher.feature.settings.ui.summaryName
-import dev.sebesta.dastlauncher.feature.settings.ui.summaryRes
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class SettingsModesInsertionTest {
@@ -48,22 +44,8 @@ class SettingsModesInsertionTest {
     fun `sections without a page run their action straight away`() {
         val direct = SettingsSection.entries.filter { it.page == null }.mapNotNull { it.action?.directEvent() }
         assertEquals(
-            listOf(
-                SettingsEvent.GuideRequested,
-                SettingsEvent.WhatsNewRequested,
-                SettingsEvent.RestartRequested,
-            ),
+            listOf<SettingsEvent?>(SettingsEvent.GuideRequested),
             direct,
         )
-    }
-
-    @Test
-    fun `root summary words match pinned, active and automatic`() {
-        assertEquals(R.string.settings_modes_summary_none, ModesRootSummary.Automatic.summaryRes())
-        assertNull(ModesRootSummary.Automatic.summaryName())
-        assertEquals(R.string.settings_modes_summary_pinned, ModesRootSummary.Pinned("Work").summaryRes())
-        assertEquals("Work", ModesRootSummary.Pinned("Work").summaryName())
-        assertEquals(R.string.settings_modes_summary_active, ModesRootSummary.Active("Work").summaryRes())
-        assertEquals("Work", ModesRootSummary.Active("Work").summaryName())
     }
 }

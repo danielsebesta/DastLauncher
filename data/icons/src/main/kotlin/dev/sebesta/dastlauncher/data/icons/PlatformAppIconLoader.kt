@@ -67,6 +67,11 @@ internal class PlatformAppIconLoader @Inject constructor(
     private val firstScreenIcons = FirstScreenIcons()
     private val shapeKnown = AtomicBoolean(false)
     private val paletteKnown = AtomicBoolean(false)
+    private val styleKnown = AtomicBoolean(false)
+
+    private val iconStyle = MutableStateFlow(IconStyle.Monochrome)
+
+    override val shownStyle: StateFlow<IconStyle> = iconStyle.asStateFlow()
 
     override val revision: StateFlow<Int> = forgotten.asStateFlow()
 
@@ -85,9 +90,10 @@ internal class PlatformAppIconLoader @Inject constructor(
         }
         scope.launch {
             settingsRepository.appearance.collect { appearance ->
-                pipeline.setMaterialSymbolsDefault(appearance.materialSymbolsDefault)
+                iconStyle.value = if (appearance.originalIcons) IconStyle.Colour else IconStyle.Monochrome
                 pipeline.setTweaks(appearance.iconTweaks)
-                pipeline.setUnknownAppIconFallback(appearance.unknownAppIconFallback)
+                styleKnown.set(true)
+                releaseWarmupWhenShownStyleIsKnown()
             }
         }
         scope.launch {
@@ -135,7 +141,7 @@ internal class PlatformAppIconLoader @Inject constructor(
     }
 
     private fun releaseWarmupWhenShownStyleIsKnown() {
-        if (shapeKnown.get() && paletteKnown.get()) prefetchQueue.releaseWarmup()
+        if (shapeKnown.get() && paletteKnown.get() && styleKnown.get()) prefetchQueue.releaseWarmup()
     }
 
     private fun forgetFinishedIcons() {
@@ -226,7 +232,7 @@ internal class PlatformAppIconLoader @Inject constructor(
         val resolvedSize = sizePx.coerceIn(1, IconRequest.MAX_SIZE_PX)
         withContext(prefetchDispatcher) {
             val privateSerial = privateProfile.value
-            val requestedStyle = IconStyle.Monochrome
+            val requestedStyle = iconStyle.value
             val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
             val kept = mutableMapOf<MemoryCache.Key, Bitmap>()
             for (id in ids.distinct()) {

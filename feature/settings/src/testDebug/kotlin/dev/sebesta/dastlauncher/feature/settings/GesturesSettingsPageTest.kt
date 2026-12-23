@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -11,6 +12,7 @@ import androidx.compose.ui.test.performScrollTo
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -55,17 +57,30 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.gestures)
         composeRule.onNodeWithText("Off").performScrollTo()
         composeRule.onNodeWithText("Off").assertIsDisplayed()
-        composeRule.onNodeWithText("Turn on").performScrollTo().performClick()
+        composeRule.onNodeWithText("Lock screen service").performScrollTo().performClick()
 
         composeRule.onNodeWithText("Allow DastLauncher to lock the screen?").assertIsDisplayed()
         assertTrue(events.isEmpty())
     }
 
     @Test
+    fun rowSwipesAreNamedByTheirDirectionOnBothSides() {
+        val bindings = SettingsPreviewData.gestures.gestures.copy(
+            rowSwipeTowardThumb = GestureAction.OpenAppInfo,
+            rowSwipeTowardOther = GestureAction.Nothing,
+        )
+        val home = SettingsPreviewData.gestures.home.copy(thumbSide = ThumbSide.Left)
+        show(SettingsPreviewData.gestures.copy(gestures = bindings, home = home))
+
+        composeRule.onNode(hasText("Swipe row left") and hasText("Open app info")).assertExists()
+        composeRule.onNode(hasText("Swipe row right") and hasText("Nothing")).assertExists()
+    }
+
+    @Test
     fun rowSwipesOfferOnlyRowActions() {
         show(SettingsPreviewData.gestures)
-        composeRule.onNodeWithText("Swipe toward thumb").performScrollTo()
-        composeRule.onNodeWithText("Swipe toward thumb").performClick()
+        composeRule.onNodeWithText("Swipe row right").performScrollTo()
+        composeRule.onNodeWithText("Swipe row right").performClick()
 
         composeRule.onAllNodesWithText("Open app menu").assertCountEquals(3)
         composeRule.onNodeWithText("Open app info").assertIsDisplayed()

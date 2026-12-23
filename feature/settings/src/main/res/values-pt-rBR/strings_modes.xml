@@ -6,17 +6,12 @@
   <string name="home_mode_pinned">%1$s está fixado. Escolha Automático para usar a programação e o NFC.</string>
   <string name="home_mode_switcher">Modo: %1$s</string>
   <string name="settings_modes_title">Modos</string>
-  <string name="settings_modes_summary_none">Automático</string>
-  <string name="settings_modes_summary_pinned">%1$s fixado</string>
   <string name="settings_modes_summary_active">%1$s ativo</string>
   <string name="settings_modes_add">Adicionar modo</string>
   <string name="settings_modes_limit">Você pode ter até 16 modos</string>
   <string name="settings_modes_empty">Nenhum modo ainda. Um modo mostra os próprios favoritos e oculta apps, por programação, por tag NFC ou quando você escolhe.</string>
-  <string name="settings_modes_automatic">Automático (programação e NFC)</string>
+  <string name="settings_modes_automatic">Automático</string>
   <string name="settings_modes_active">Ativo</string>
-  <string name="settings_modes_active_manual">Ativo, fixado por você</string>
-  <string name="settings_modes_active_nfc">Ativo, tag NFC</string>
-  <string name="settings_modes_active_schedule">Ativo, programado</string>
   <string name="settings_modes_manual_only">Somente manual</string>
   <string name="settings_modes_weekdays">Dias úteis</string>
   <string name="settings_modes_weekend">Fim de semana</string>
@@ -66,7 +61,7 @@
     <item quantity="many">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
     <item quantity="other">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
   </plurals>
-  <string name="settings_modes_intro">Um modo dá à tela inicial seus próprios favoritos, apps ocultos e plano de fundo. Ele é ativado por programação, por tag NFC ou quando você o escolhe.</string>
+  <string name="settings_modes_intro">Os modos mudam seus favoritos, apps ocultos e plano de fundo.</string>
   <string name="settings_modes_group_current">Modo em uso</string>
   <string name="settings_modes_group_list">Seus modos</string>
   <string name="settings_mode_group_home">Na tela inicial</string>

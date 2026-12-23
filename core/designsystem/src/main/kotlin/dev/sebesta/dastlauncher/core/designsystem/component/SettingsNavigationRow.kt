@@ -23,7 +23,7 @@ fun SettingsNavigationRow(
     summary: String? = null,
     icon: Painter? = null,
     enabled: Boolean = true,
-    showChevron: Boolean = true,
+    showChevron: Boolean = false,
     leadingContent: (@Composable () -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
     highlighted: Boolean = false,

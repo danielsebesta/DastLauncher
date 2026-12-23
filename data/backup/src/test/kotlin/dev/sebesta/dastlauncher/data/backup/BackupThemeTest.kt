@@ -10,66 +10,62 @@ import java.time.LocalDate
 
 class BackupThemeTest {
     @Test
-    fun everyThemeRoundTripsThroughTheLegacyPair() {
-        for (choice in CHOICES) {
-            val written = BackupTheme.withChoice(BackupSettings(), choice)
+    fun everyThemeAndBlackBackgroundSurvivesExportAndParse() {
+        for (choice in listOf(SettingKey.THEME_SYSTEM, SettingKey.THEME_LIGHT, SettingKey.THEME_DARK)) {
+            for (black in listOf(false, true)) {
+                val json = export(BackupTheme.with(BackupSettings(), choice, black))
+                val settings = (BackupCodec.parse(json.encodeToByteArray()) as BackupReady).document.settings
 
-            assertEquals(choice, BackupTheme.effectiveChoice(written))
-            assertEquals(choice, BackupTheme.effectiveChoice(written.resolvedForTest()))
+                assertEquals(choice, BackupTheme.choice(settings))
+                assertEquals(black, BackupTheme.blackBackground(settings))
+                assertFalse(json.contains(SettingKey.THEME_PURE_BLACK))
+            }
         }
     }
 
     @Test
-    fun pureBlackIsWrittenAsDarkWithTheBlackBackgroundFlag() {
-        val written = BackupTheme.withChoice(BackupSettings(), SettingKey.THEME_PURE_BLACK)
+    fun aFileWithThePureBlackChoiceRestoresAsDarkWithABlackBackground() {
+        val settings = parsed(""""theme":"pure_black"""")
 
-        assertEquals(SettingKey.THEME_DARK, written.choices.getValue(SettingKey.THEME))
-        assertEquals(true, written.flags.getValue(SettingKey.BLACK_BACKGROUND))
+        assertEquals(SettingKey.THEME_DARK, BackupTheme.choice(settings))
+        assertTrue(BackupTheme.blackBackground(settings))
     }
 
     @Test
-    fun aLegacyDarkWithTheBlackBackgroundFlagRestoresAsPureBlack() {
-        val legacy = BackupSettings(
-            choices = mapOf(SettingKey.THEME to SettingKey.THEME_DARK),
-            flags = mapOf(SettingKey.BLACK_BACKGROUND to true),
-        )
+    fun aFileWithDarkAndTheFlagRestoresBoth() {
+        val settings = parsed(""""theme":"dark","black_background":true""")
 
-        assertEquals(SettingKey.THEME_PURE_BLACK, BackupTheme.effectiveChoice(legacy))
-        assertEquals(SettingKey.THEME_PURE_BLACK, BackupTheme.effectiveChoice(legacy.resolvedForTest()))
+        assertEquals(SettingKey.THEME_DARK, BackupTheme.choice(settings))
+        assertTrue(BackupTheme.blackBackground(settings))
     }
 
     @Test
-    fun aLegacyFlagAloneRestoresAsPureBlack() {
-        val legacy = BackupSettings(flags = mapOf(SettingKey.BLACK_BACKGROUND to true))
+    fun aFileWithOnlyTheFlagKeepsFollowingTheSystem() {
+        val settings = parsed(""""black_background":true""")
 
-        assertEquals(SettingKey.THEME_PURE_BLACK, BackupTheme.effectiveChoice(legacy))
-        assertEquals(SettingKey.THEME_PURE_BLACK, BackupTheme.effectiveChoice(legacy.resolvedForTest()))
+        assertEquals(SettingKey.THEME_SYSTEM, BackupTheme.choice(settings))
+        assertTrue(BackupTheme.blackBackground(settings))
     }
 
     @Test
-    fun aPureBlackChoiceInAFileRestoresAsPureBlackWithTheLegacyWirePair() {
-        val written = BackupSettings(choices = mapOf(SettingKey.THEME to SettingKey.THEME_PURE_BLACK))
-        val resolved = written.resolvedForTest()
+    fun anUnknownThemeFollowsTheSystem() {
+        val settings = BackupSettings(choices = mapOf(SettingKey.THEME to "neon")).resolved()
 
-        assertEquals(SettingKey.THEME_PURE_BLACK, BackupTheme.effectiveChoice(resolved))
-        assertEquals(SettingKey.THEME_DARK, resolved.choices.getValue(SettingKey.THEME))
-        assertEquals(true, resolved.flags.getValue(SettingKey.BLACK_BACKGROUND))
+        assertEquals(SettingKey.THEME_SYSTEM, BackupTheme.choice(settings))
+        assertFalse(BackupTheme.blackBackground(settings))
     }
 
-    @Test
-    fun lightKeepsWinningOverTheBlackBackgroundFlag() {
-        val legacy = BackupSettings(
-            choices = mapOf(SettingKey.THEME to SettingKey.THEME_LIGHT),
-            flags = mapOf(SettingKey.BLACK_BACKGROUND to true),
-        )
-
-        assertEquals(SettingKey.THEME_LIGHT, BackupTheme.effectiveChoice(legacy.resolvedForTest()))
+    private fun parsed(settings: String): BackupSettings {
+        val ready = parseText(
+            """{"formatName":"dastlauncher-backup","formatVersion":1,"appVersion":"1","writtenOn":"2026-12-12",""" +
+                """"settings":{$settings}}""",
+        ) as BackupReady
+        assertTrue(ready.invalidSections.isEmpty())
+        return ready.document.settings
     }
 
-    @Test
-    fun pureBlackSurvivesExportSerialiseAndParse() {
-        val settings = BackupTheme.withChoice(BackupSettings(), SettingKey.THEME_PURE_BLACK)
-        val document = BackupCodec.export(
+    private fun export(settings: BackupSettings): String = BackupCodec.serialise(
+        BackupCodec.export(
             ExportRequest(
                 appVersion = "1",
                 writtenOn = LocalDate.of(YEAR, MONTH, DAY),
@@ -78,58 +74,10 @@ class BackupThemeTest {
                 webSearch = standardWebSearch(),
                 stored = StoredLauncherData(),
             ),
-        )
-        val json = BackupCodec.serialise(document)
-        val parsed = BackupCodec.parse(json.encodeToByteArray()) as BackupReady
-
-        assertEquals(SettingKey.THEME_PURE_BLACK, BackupTheme.effectiveChoice(parsed.document.settings))
-        assertEquals(SettingKey.THEME_DARK, parsed.document.settings.choices.getValue(SettingKey.THEME))
-        assertEquals(true, parsed.document.settings.flags.getValue(SettingKey.BLACK_BACKGROUND))
-        assertFalse(json.contains(SettingKey.THEME_PURE_BLACK))
-    }
-
-    @Test
-    fun aLegacyFileWithDarkAndTheFlagParsesAsPureBlack() {
-        val ready = parseText(
-            """{"formatName":"dastlauncher-backup","formatVersion":1,"appVersion":"1","writtenOn":"2026-12-12",""" +
-                """"settings":{"theme":"dark","black_background":true}}""",
-        ) as BackupReady
-
-        assertEquals(SettingKey.THEME_PURE_BLACK, BackupTheme.effectiveChoice(ready.document.settings))
-        assertTrue(ready.invalidSections.isEmpty())
-    }
-
-    @Test
-    fun aLegacyFileWithOnlyTheFlagParsesAsPureBlack() {
-        val ready = parseText(
-            """{"formatName":"dastlauncher-backup","formatVersion":1,"appVersion":"1","writtenOn":"2026-12-12",""" +
-                """"settings":{"black_background":true}}""",
-        ) as BackupReady
-
-        assertEquals(SettingKey.THEME_PURE_BLACK, BackupTheme.effectiveChoice(ready.document.settings))
-        assertTrue(ready.invalidSections.isEmpty())
-    }
-
-    @Test
-    fun aFileWithThePureBlackChoiceParsesAsPureBlack() {
-        val ready = parseText(
-            """{"formatName":"dastlauncher-backup","formatVersion":1,"appVersion":"1","writtenOn":"2026-12-12",""" +
-                """"settings":{"theme":"pure_black"}}""",
-        ) as BackupReady
-
-        assertEquals(SettingKey.THEME_PURE_BLACK, BackupTheme.effectiveChoice(ready.document.settings))
-        assertEquals(SettingKey.THEME_DARK, ready.document.settings.choices.getValue(SettingKey.THEME))
-    }
-
-    private fun BackupSettings.resolvedForTest(): BackupSettings = resolved()
+        ),
+    )
 
     private companion object {
-        val CHOICES = listOf(
-            SettingKey.THEME_SYSTEM,
-            SettingKey.THEME_LIGHT,
-            SettingKey.THEME_DARK,
-            SettingKey.THEME_PURE_BLACK,
-        )
         const val YEAR: Int = 2026
         const val MONTH: Int = 12
         const val DAY: Int = 12

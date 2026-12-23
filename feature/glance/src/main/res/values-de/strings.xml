@@ -140,7 +140,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s verbunden, Akku bei %2$d %%</string>
   <string name="glance_bluetooth_action_choose">Bluetooth-Gerät auswählen</string>
   <string name="glance_menu_bluetooth">Bluetooth-Gerät</string>
-  <string name="glance_menu_bluetooth_summary">Ein verbundenes Gerät und seinen Akku anzeigen</string>
+  <string name="glance_menu_bluetooth_summary">Name und Akkustand</string>
   <string name="glance_menu_bluetooth_choose">Gerät auswählen</string>
   <string name="glance_bluetooth_title">Bluetooth-Gerät</string>
   <string name="glance_bluetooth_show_on_home">Auf dem Startbildschirm anzeigen</string>
@@ -178,7 +178,7 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Gerade eben</string>
   <string name="glance_menu_steps">Schritte</string>
-  <string name="glance_menu_steps_summary">Heutige Schritte aus Health Connect</string>
+  <string name="glance_menu_steps_summary">Aus Health Connect</string>
   <string name="glance_action_open_steps">Health Connect öffnen</string>
   <string name="glance_steps_privacy_title">Deine Schritte bleiben auf diesem Smartphone</string>
   <string name="glance_steps_privacy_reads">DastLauncher liest deine heutige Schrittzahl und zeigt sie neben dem Datum. Sonst liest er nichts aus Health Connect und schreibt auch nichts hinein.</string>

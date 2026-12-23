@@ -15,8 +15,6 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceEvent
 import dev.sebesta.dastlauncher.feature.glance.GlanceViewModel
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.GlanceBluetoothSettings
 import dev.sebesta.dastlauncher.feature.glance.steps.StepsPermissionEffect
-import dev.sebesta.dastlauncher.feature.settings.modes.ModesNavigation
-import dev.sebesta.dastlauncher.feature.settings.modes.ModesViewModel
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewSheet
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewViewModel
 import kotlinx.coroutines.launch
@@ -34,7 +32,6 @@ fun SettingsRoute(
     glanceViewModel: GlanceViewModel = hiltViewModel(),
     whatsNewViewModel: WhatsNewViewModel = hiltViewModel(),
 ) {
-    val modes by hiltViewModel<ModesViewModel>().state.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val glanceState by glanceViewModel.uiState.collectAsStateWithLifecycle()
     val whatsNew by whatsNewViewModel.state.collectAsStateWithLifecycle()
@@ -85,7 +82,6 @@ fun SettingsRoute(
         clockStyle = glanceState.clockStyle,
         clockTapAction = glanceState.clockTapAction,
         dateTapAction = glanceState.dateTapAction,
-        modes = ModesNavigation.rootSummary(modes),
         modifier = modifier,
     )
     GlanceBluetoothSettings(glanceState, glanceViewModel::onEvent)

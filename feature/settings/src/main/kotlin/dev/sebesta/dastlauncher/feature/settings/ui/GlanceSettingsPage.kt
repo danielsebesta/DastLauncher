@@ -84,7 +84,6 @@ private fun SettingsCardGroupScope.headerExtras(state: SettingsUiState, onEvent:
         setting(SearchableSetting.Steps) {
             SettingsSwitchRow(
                 title = stringResource(GlanceR.string.glance_menu_steps),
-                summary = stringResource(GlanceR.string.glance_menu_steps_summary),
                 checked = state.steps.on,
                 onCheckedChange = { onEvent(SettingsEvent.StepsChanged(it)) },
                 enabled = !state.isLoading,
@@ -94,7 +93,6 @@ private fun SettingsCardGroupScope.headerExtras(state: SettingsUiState, onEvent:
     setting(SearchableSetting.BluetoothDevice) {
         SettingsNavigationRow(
             title = stringResource(GlanceR.string.glance_menu_bluetooth),
-            summary = stringResource(GlanceR.string.glance_menu_bluetooth_summary),
             onClick = { onEvent(SettingsEvent.BluetoothDeviceRequested) },
             enabled = !state.isLoading,
         )

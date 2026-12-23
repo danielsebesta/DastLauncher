@@ -2,5 +2,5 @@
 <resources>
   <string name="icon_source_preset_system">Icone di sistema</string>
   <string name="icon_source_preset_material_you">Material You</string>
-  <string name="icon_source_preset_material_symbols">Material Symbols</string>
+  <string name="icon_source_preset_original">Predefinito</string>
 </resources>

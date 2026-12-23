@@ -206,7 +206,6 @@ private fun BluetoothDeviceRows(
                 summary = stringResource(R.string.glance_bluetooth_automatic_summary),
                 onClick = { onEvent(BluetoothPickerEvent.Pinned(null)) },
                 icon = rememberVectorPainter(Icons.Outlined.Bluetooth),
-                showChevron = false,
                 highlighted = pinnedAddress == null,
             )
         }
@@ -223,7 +222,6 @@ private fun BluetoothDeviceRows(
                         onSelect(device)
                     },
                     icon = rememberVectorPainter(device.icon.imageVector()),
-                    showChevron = false,
                     highlighted = device.pinned,
                 )
             }

@@ -22,18 +22,10 @@ class SettingsModelsDefaultsTest {
         assertEquals(AppIconShape.System, appearance.iconShape)
         assertEquals(LauncherFont.Allo, appearance.font)
         assertEquals(FontSize.Default, appearance.fontSize)
-        assertFalse(appearance.materialSymbolsDefault)
-        assertEquals(UnknownAppIconFallback.Default, appearance.unknownAppIconFallback)
+        assertFalse(appearance.originalIcons)
         assertEquals(IconTweaks(), appearance.iconTweaks)
         assertEquals(null, appearance.customFont)
         assertFalse(appearance.pitchBlack)
-    }
-
-    @Test
-    fun `pitch black is exactly the pure black theme`() {
-        assertTrue(AppearanceSettings(theme = ThemeMode.PureBlack).pitchBlack)
-        assertFalse(AppearanceSettings(theme = ThemeMode.Dark).pitchBlack)
-        assertFalse(AppearanceSettings(theme = ThemeMode.Light).pitchBlack)
     }
 
     @Test

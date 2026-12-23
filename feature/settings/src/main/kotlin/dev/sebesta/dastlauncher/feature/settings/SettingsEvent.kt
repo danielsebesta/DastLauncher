@@ -13,7 +13,6 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
-import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
@@ -60,8 +59,6 @@ sealed interface SettingsEvent {
     data class IconSourcePresetSelected(val preset: IconSourcePreset) : SettingsEvent
 
     data class IconPackSelected(val packageName: String?) : SettingsEvent
-
-    data class UnknownAppIconFallbackSelected(val fallback: UnknownAppIconFallback) : SettingsEvent
 
     data class ThumbSideSelected(val side: ThumbSide) : SettingsEvent
 

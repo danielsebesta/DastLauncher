@@ -6,17 +6,12 @@
   <string name="home_mode_pinned">%1$s está fijado. Elige Automático para usar la programación y NFC.</string>
   <string name="home_mode_switcher">Modo: %1$s</string>
   <string name="settings_modes_title">Modos</string>
-  <string name="settings_modes_summary_none">Automático</string>
-  <string name="settings_modes_summary_pinned">%1$s fijado</string>
   <string name="settings_modes_summary_active">%1$s activo</string>
   <string name="settings_modes_add">Añadir modo</string>
   <string name="settings_modes_limit">Puedes tener hasta 16 modos</string>
   <string name="settings_modes_empty">Aún no hay modos. Un modo muestra sus propios favoritos y oculta apps, según un horario, una etiqueta NFC o cuando lo eliges.</string>
-  <string name="settings_modes_automatic">Automático (programación y NFC)</string>
+  <string name="settings_modes_automatic">Automático</string>
   <string name="settings_modes_active">Activo</string>
-  <string name="settings_modes_active_manual">Activo, fijado por ti</string>
-  <string name="settings_modes_active_nfc">Activo, etiqueta NFC</string>
-  <string name="settings_modes_active_schedule">Activo, programado</string>
   <string name="settings_modes_manual_only">Solo manual</string>
   <string name="settings_modes_weekdays">Entre semana</string>
   <string name="settings_modes_weekend">Fin de semana</string>
@@ -66,7 +61,7 @@
     <item quantity="many">%1$d apps de modos aún no están instaladas. Siguen en sus modos.</item>
     <item quantity="other">%1$d apps de modos aún no están instaladas. Siguen en sus modos.</item>
   </plurals>
-  <string name="settings_modes_intro">Un modo da a la pantalla principal sus propios favoritos, apps ocultas y fondo. Se activa según un horario, con una etiqueta NFC o cuando lo eliges.</string>
+  <string name="settings_modes_intro">Los modos cambian tus favoritos, apps ocultas y fondo.</string>
   <string name="settings_modes_group_current">Modo en uso</string>
   <string name="settings_modes_group_list">Tus modos</string>
   <string name="settings_mode_group_home">En la pantalla principal</string>

@@ -10,10 +10,8 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SortByAlpha
 import androidx.compose.material.icons.outlined.TextFields
@@ -26,35 +24,29 @@ import androidx.compose.material.icons.Icons as MaterialIcons
 
 internal enum class SettingsSection(
     val icon: ImageVector,
+    @param:StringRes val summary: Int,
     val page: SettingsPage? = null,
     val action: SearchableSetting? = null,
-    @param:StringRes val summary: Int? = null,
 ) {
-    Theme(MaterialIcons.Outlined.Palette, SettingsPage.Theme),
-    Icons(MaterialIcons.Outlined.Category, SettingsPage.Icons),
-    Text(MaterialIcons.Outlined.TextFields, SettingsPage.Text),
-    Home(MaterialIcons.Outlined.Home, SettingsPage.Home),
-    Rail(MaterialIcons.Outlined.SortByAlpha, SettingsPage.Rail),
-    Glance(MaterialIcons.Outlined.AccessTime, SettingsPage.Glance),
-    DastButton(MaterialIcons.Outlined.TouchApp, SettingsPage.DastButton),
-    Modes(MaterialIcons.Outlined.Layers, SettingsPage.Modes),
-    Notifications(MaterialIcons.Outlined.Notifications, SettingsPage.Notifications),
-    Gestures(MaterialIcons.Outlined.Gesture, SettingsPage.Gestures),
-    Search(MaterialIcons.Outlined.Search, SettingsPage.Search),
-    Backup(MaterialIcons.Outlined.Backup, SettingsPage.Backup, summary = R.string.settings_backup_row_summary),
-    Guide(
-        MaterialIcons.Outlined.Explore,
-        action = SearchableSetting.SetupGuide,
-        summary = R.string.settings_guide_summary,
+    Theme(MaterialIcons.Outlined.Palette, R.string.settings_root_theme, SettingsPage.Theme),
+    Icons(MaterialIcons.Outlined.Category, R.string.settings_root_icons, SettingsPage.Icons),
+    Text(MaterialIcons.Outlined.TextFields, R.string.settings_root_text, SettingsPage.Text),
+    Home(MaterialIcons.Outlined.Home, R.string.settings_root_home, SettingsPage.Home),
+    Rail(MaterialIcons.Outlined.SortByAlpha, R.string.settings_root_rail, SettingsPage.Rail),
+    Glance(MaterialIcons.Outlined.AccessTime, R.string.settings_root_glance, SettingsPage.Glance),
+    DastButton(MaterialIcons.Outlined.TouchApp, R.string.settings_root_dast_button, SettingsPage.DastButton),
+    Modes(MaterialIcons.Outlined.Layers, R.string.settings_root_modes, SettingsPage.Modes),
+    Notifications(
+        MaterialIcons.Outlined.Notifications,
+        R.string.settings_root_notifications,
+        SettingsPage.Notifications,
     ),
-    Privacy(MaterialIcons.Outlined.Lock, SettingsPage.Privacy, summary = R.string.settings_private_space_title),
-    WhatsNew(MaterialIcons.Outlined.NewReleases, action = SearchableSetting.Changelog),
-    Restart(
-        MaterialIcons.Outlined.RestartAlt,
-        action = SearchableSetting.Restart,
-        summary = R.string.settings_restart_summary,
-    ),
-    About(MaterialIcons.Outlined.Info, SettingsPage.About, summary = R.string.settings_about_row_summary),
+    Gestures(MaterialIcons.Outlined.Gesture, R.string.settings_root_gestures, SettingsPage.Gestures),
+    Search(MaterialIcons.Outlined.Search, R.string.settings_root_search, SettingsPage.Search),
+    Backup(MaterialIcons.Outlined.Backup, R.string.settings_root_backup, SettingsPage.Backup),
+    Guide(MaterialIcons.Outlined.Explore, R.string.settings_root_guide, action = SearchableSetting.SetupGuide),
+    Privacy(MaterialIcons.Outlined.Lock, R.string.settings_private_space_title, SettingsPage.Privacy),
+    About(MaterialIcons.Outlined.Info, R.string.settings_root_about, SettingsPage.About),
     ;
 
     @get:StringRes

@@ -179,7 +179,6 @@ private fun SegmentedCardGroupScope.widgetRows(host: GlanceHomeMenuHost, onDismi
                 host.onAddWidget()
             },
             icon = menuIcon(Icons.Outlined.Widgets),
-            showChevron = false,
         )
     }
     if (host.widgetPlaced) {
@@ -191,7 +190,6 @@ private fun SegmentedCardGroupScope.widgetRows(host: GlanceHomeMenuHost, onDismi
                     host.onMoveResizeWidget()
                 },
                 icon = menuIcon(Icons.Outlined.OpenWith),
-                showChevron = false,
             )
         }
     }
@@ -227,7 +225,6 @@ private fun SegmentedCardGroupScope.mediaAndBatteryRows(
                 title = stringResource(R.string.glance_menu_bluetooth_choose),
                 onClick = onChooseBluetoothDevice,
                 icon = menuIcon(Icons.Outlined.Bluetooth),
-                showChevron = false,
             )
         }
     }
@@ -269,7 +266,6 @@ private fun QuickActionsGroup(
                     onOpenNotificationSummary()
                 },
                 icon = menuIcon(Icons.Outlined.Notifications),
-                showChevron = false,
             )
         }
         item {
@@ -280,7 +276,6 @@ private fun QuickActionsGroup(
                     host.onMoveClockAndFavourites()
                 },
                 icon = menuIcon(Icons.Outlined.SwapVert),
-                showChevron = false,
             )
         }
         item {
@@ -291,7 +286,6 @@ private fun QuickActionsGroup(
                     host.onGoToFavourites()
                 },
                 icon = menuIcon(Icons.Outlined.FavoriteBorder),
-                showChevron = false,
             )
         }
         item {
@@ -302,7 +296,6 @@ private fun QuickActionsGroup(
                     host.onOpenSettings()
                 },
                 icon = menuIcon(Icons.Outlined.Settings),
-                showChevron = false,
             )
         }
     }

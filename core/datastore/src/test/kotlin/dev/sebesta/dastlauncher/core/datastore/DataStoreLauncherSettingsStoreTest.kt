@@ -43,26 +43,6 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
-    fun `unknown app fallback defaults to the apps own icon and persists every other choice`() = runBlocking {
-        assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
-        store.setUnknownAppIconFallbackKey("ring")
-        assertEquals("ring", store.unknownAppIconFallbackKey.first())
-        store.setUnknownAppIconFallbackKey("monogram")
-        assertEquals("monogram", store.unknownAppIconFallbackKey.first())
-        store.setUnknownAppIconFallbackKey("app_icon")
-        assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
-    }
-
-    @Test
-    fun `material symbols default is off for existing installs and persists when enabled`() = runBlocking {
-        assertEquals(false, store.materialSymbolsDefault.first())
-        store.setMaterialSymbolsDefault(true)
-        assertEquals(true, store.materialSymbolsDefault.first())
-        store.setMaterialSymbolsDefault(false)
-        assertEquals(false, store.materialSymbolsDefault.first())
-    }
-
-    @Test
     fun `the home block offset is clamped, kept and reset to the default`() = runBlocking {
         assertEquals(0, store.homeBlockOffsetDp.first())
 

@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.core.datastore.internal
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -36,8 +37,7 @@ class DataStoreLauncherSettingsStoreTest {
         val store = DataStoreLauncherSettingsStore(FakeStore())
 
         assertEquals(emptyList<String>(), store.iconPacks.first())
-        assertFalse(store.materialSymbolsDefault.first())
-        assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
+        assertFalse(store.originalIcons.first())
         assertTrue(store.respectDoNotDisturb.first())
         assertEquals(ThemeMode.System, store.themeMode.first())
         assertNull(store.iconShape.first())
@@ -81,29 +81,27 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
-    fun `material symbols default is stored only while on`() = runTest {
+    fun `original icons are stored only while on`() = runTest {
         val fake = FakeStore()
         val store = DataStoreLauncherSettingsStore(fake)
 
-        store.setMaterialSymbolsDefault(true)
-        assertTrue(store.materialSymbolsDefault.first())
+        store.setOriginalIcons(true)
+        assertTrue(store.originalIcons.first())
 
-        store.setMaterialSymbolsDefault(false)
-        assertFalse(store.materialSymbolsDefault.first())
+        store.setOriginalIcons(false)
+        assertFalse(store.originalIcons.first())
         assertTrue(fake.raw().asMap().isEmpty())
     }
 
     @Test
-    fun `the unknown app fallback default removes its stored value`() = runTest {
+    fun `an icon style that is gone reads as the wallpaper colours`() = runTest {
         val fake = FakeStore()
-        val store = DataStoreLauncherSettingsStore(fake)
+        fake.edit {
+            it[booleanPreferencesKey("material_symbols_default")] = true
+            it[stringPreferencesKey("unknown_app_icon_fallback")] = "ring"
+        }
 
-        store.setUnknownAppIconFallbackKey("monogram")
-        assertEquals("monogram", store.unknownAppIconFallbackKey.first())
-
-        store.setUnknownAppIconFallbackKey("app_icon")
-        assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
-        assertTrue(fake.raw().asMap().isEmpty())
+        assertFalse(DataStoreLauncherSettingsStore(fake).originalIcons.first())
     }
 
     @Test
@@ -129,6 +127,32 @@ class DataStoreLauncherSettingsStoreTest {
         store.setThemeMode(ThemeMode.System)
         assertEquals(ThemeMode.System, store.themeMode.first())
         assertNull(fake.raw()[stringPreferencesKey("theme_mode")])
+    }
+
+    @Test
+    fun `the pure black theme of earlier versions reads as dark with black surfaces`() = runTest {
+        val fake = FakeStore()
+        fake.edit { it[stringPreferencesKey("theme_mode")] = "PureBlack" }
+        val store = DataStoreLauncherSettingsStore(fake)
+
+        assertEquals(ThemeMode.Dark, store.themeMode.first())
+        assertEquals(true, store.pitchBlack.first())
+
+        store.setThemeMode(ThemeMode.System)
+        assertEquals(ThemeMode.System, store.themeMode.first())
+        assertEquals(true, store.pitchBlack.first())
+    }
+
+    @Test
+    fun `turning black surfaces off after an upgrade keeps the dark theme`() = runTest {
+        val fake = FakeStore()
+        fake.edit { it[stringPreferencesKey("theme_mode")] = "PureBlack" }
+        val store = DataStoreLauncherSettingsStore(fake)
+
+        store.setPitchBlack(false)
+
+        assertEquals(ThemeMode.Dark, store.themeMode.first())
+        assertEquals(false, store.pitchBlack.first())
     }
 
     @Test

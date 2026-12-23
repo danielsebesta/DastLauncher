@@ -9,12 +9,17 @@ data class ResolvedTheme(
     val reducedEffects: Boolean,
 )
 
-fun resolveTheme(mode: ThemeMode, systemDark: Boolean, powerSave: Boolean): ResolvedTheme = ResolvedTheme(
+fun resolveTheme(
+    mode: ThemeMode,
+    systemDark: Boolean,
+    powerSave: Boolean,
+    pitchBlack: Boolean = false,
+): ResolvedTheme = ResolvedTheme(
     darkTheme = when (mode) {
         ThemeMode.System -> systemDark || powerSave
         ThemeMode.Light -> false
-        ThemeMode.Dark, ThemeMode.PureBlack -> true
+        ThemeMode.Dark -> true
     },
-    pitchBlack = mode == ThemeMode.PureBlack,
+    pitchBlack = pitchBlack,
     reducedEffects = powerSave,
 )

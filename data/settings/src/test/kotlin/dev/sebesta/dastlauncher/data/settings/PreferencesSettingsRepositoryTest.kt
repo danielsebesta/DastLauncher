@@ -181,35 +181,6 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
-    fun theUnknownAppIconDefaultsToTheAppsOwnIcon() = runTest {
-        val repository = repository()
-
-        assertEquals(UnknownAppIconFallback.AppIcon, repository.appearance.first().unknownAppIconFallback)
-    }
-
-    @Test
-    fun everyUnknownAppIconChoiceIsKeptByTheLauncherSettingsStore() = runTest {
-        val launcherSettings = FakeLauncherSettingsStore()
-        val repository = repository(launcherSettings = launcherSettings)
-
-        UnknownAppIconFallback.entries.forEach { fallback ->
-            repository.setUnknownAppIconFallback(fallback)
-
-            assertEquals(fallback, repository.appearance.first().unknownAppIconFallback)
-            assertEquals(fallback.storageKey, launcherSettings.unknownAppIconFallbackKey.first())
-        }
-    }
-
-    @Test
-    fun anUnknownAppIconKeyThisVersionDoesNotKnowReadsAsTheAppsOwnIcon() = runTest {
-        val launcherSettings = FakeLauncherSettingsStore()
-        launcherSettings.setUnknownAppIconFallbackKey("choice_from_a_later_version")
-        val repository = repository(launcherSettings = launcherSettings)
-
-        assertEquals(UnknownAppIconFallback.AppIcon, repository.appearance.first().unknownAppIconFallback)
-    }
-
-    @Test
     fun theAlternativeBundledFamilyIsStoredUnderItsBackupName() = runTest {
         val store = store()
         val launcherSettings = FakeLauncherSettingsStore()
@@ -261,21 +232,6 @@ class PreferencesSettingsRepositoryTest {
         val repository = repository(store)
 
         assertEquals(FontSize.Default, repository.appearance.first().fontSize)
-    }
-
-    @Test
-    fun theBlackBackgroundSwitchSelectsPureBlack() = runTest {
-        val launcherSettings = FakeLauncherSettingsStore()
-        val repository = repository(launcherSettings = launcherSettings)
-
-        repository.setPitchBlack(on = true)
-
-        assertEquals(ThemeMode.PureBlack, repository.appearance.first().theme)
-        assertEquals(true, repository.appearance.first().pitchBlack)
-
-        repository.setPitchBlack(on = false)
-
-        assertEquals(ThemeMode.Dark, repository.appearance.first().theme)
     }
 
     @Test
@@ -528,11 +484,9 @@ class PreferencesSettingsRepositoryTest {
         private val respectDnd = MutableStateFlow(true)
         private val shape = MutableStateFlow<String?>(null)
         private val systemFont = MutableStateFlow(false)
-        private val unknownFallback = MutableStateFlow("app_icon")
         private val blockOffset = MutableStateFlow(0)
 
         override val homeBlockOffsetDp: Flow<Int> = blockOffset
-        override val unknownAppIconFallbackKey: Flow<String> = unknownFallback
         override val iconPacks: Flow<List<String>> = packs
         override val respectDoNotDisturb: Flow<Boolean> = respectDnd
         override val themeMode: StateFlow<ThemeMode> = theme
@@ -557,10 +511,6 @@ class PreferencesSettingsRepositoryTest {
 
         override suspend fun setUseSystemFont(value: Boolean) {
             systemFont.value = value
-        }
-
-        override suspend fun setUnknownAppIconFallbackKey(key: String) {
-            unknownFallback.value = key
         }
 
         override suspend fun setHomeBlockOffsetDp(offsetDp: Int) {

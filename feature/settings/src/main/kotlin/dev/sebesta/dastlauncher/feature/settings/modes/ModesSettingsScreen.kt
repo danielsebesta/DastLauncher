@@ -76,7 +76,7 @@ fun ModesSettingsContent(
                 unindexed(state.modes) { mode ->
                     SettingsNavigationRow(
                         title = mode.name,
-                        summary = modeSummary(mode, state.active),
+                        summary = modeSummary(mode),
                         onClick = { onEditMode(mode) },
                     )
                 }
@@ -85,7 +85,6 @@ fun ModesSettingsContent(
                         title = stringResource(R.string.settings_modes_add),
                         summary = if (state.canAddMode) null else stringResource(R.string.settings_modes_limit),
                         enabled = state.canAddMode,
-                        showChevron = false,
                         leadingContent = { Icon(imageVector = Icons.Outlined.Add, contentDescription = null) },
                         highlighted = highlight == SearchableSetting.ModeAdd,
                         onClick = onAddMode,
@@ -127,46 +126,33 @@ private fun ModeInUseCards(
 }
 
 @Composable
-@Suppress("CyclomaticComplexMethod")
-fun modeSummary(mode: LauncherMode, active: ActiveMode): String {
-    val tokens = mode.summaryTokens(active)
-    val parts = mutableListOf<String>()
-    if (tokens.daysKind == null) {
-        parts += stringResource(R.string.settings_modes_manual_only)
-    } else {
-        val days = when (tokens.daysKind) {
-            ScheduleDaysKind.EveryDay -> stringResource(R.string.settings_modes_every_day)
+internal fun modeSummary(mode: LauncherMode): String {
+    val tokens = mode.summaryTokens(ActiveMode(mode = null, activation = ModeActivation.None))
+    val days = when (tokens.daysKind) {
+        ScheduleDaysKind.EveryDay -> stringResource(R.string.settings_modes_every_day)
 
-            ScheduleDaysKind.Weekdays -> stringResource(R.string.settings_modes_weekdays)
+        ScheduleDaysKind.Weekdays -> stringResource(R.string.settings_modes_weekdays)
 
-            ScheduleDaysKind.Weekend -> stringResource(R.string.settings_modes_weekend)
+        ScheduleDaysKind.Weekend -> stringResource(R.string.settings_modes_weekend)
 
-            ScheduleDaysKind.Custom -> tokens.customDays.joinToString(", ") { day ->
-                DayOfWeek.of(day).getDisplayName(TextStyle.SHORT, Locale.getDefault())
-            }
-
-            null -> ""
+        ScheduleDaysKind.Custom -> tokens.customDays.joinToString(", ") { day ->
+            DayOfWeek.of(day).getDisplayName(TextStyle.SHORT, Locale.getDefault())
         }
-        val start = formatMinute(tokens.startMinute ?: 0)
-        val end = formatMinute(tokens.endMinute ?: 0)
-        parts += if (tokens.overnight) {
-            stringResource(R.string.settings_modes_schedule_overnight, days, start, end)
-        } else {
-            stringResource(R.string.settings_modes_schedule, days, start, end)
-        }
+
+        null -> null
     }
-    if (tokens.hasNfcTag) parts += stringResource(R.string.settings_modes_nfc_bound)
-    if (tokens.isActive) {
-        parts += stringResource(
-            when (tokens.activation) {
-                ModeActivation.Manual -> R.string.settings_modes_active_manual
-                ModeActivation.Nfc -> R.string.settings_modes_active_nfc
-                ModeActivation.Schedule -> R.string.settings_modes_active_schedule
-                ModeActivation.None -> R.string.settings_modes_active
-            },
+    return when {
+        days != null -> stringResource(
+            R.string.settings_modes_schedule,
+            days,
+            formatMinute(tokens.startMinute ?: 0),
+            formatMinute(tokens.endMinute ?: 0),
         )
+
+        tokens.hasNfcTag -> stringResource(R.string.settings_modes_nfc_bound)
+
+        else -> stringResource(R.string.settings_modes_manual_only)
     }
-    return parts.joinToString(" · ")
 }
 
 @Composable

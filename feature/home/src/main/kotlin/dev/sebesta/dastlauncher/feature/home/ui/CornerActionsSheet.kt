@@ -103,7 +103,6 @@ private fun SegmentedCardGroupScope.cornerActionRow(
             title = stringResource(titleRes),
             onClick = onClick,
             icon = rememberVectorPainter(icon),
-            showChevron = false,
         )
     }
 }

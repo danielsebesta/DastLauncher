@@ -62,7 +62,6 @@ internal fun NotificationSummaryGroupSection(
                         pluralStringResource(R.plurals.glance_summary_show_more, hiddenCount, hiddenCount)
                     },
                     onClick = { onEvent(NotificationSummaryEvent.GroupExpansionToggled(group.appId)) },
-                    showChevron = false,
                 )
             }
         }

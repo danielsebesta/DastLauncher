@@ -5,11 +5,14 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-23
+
 ### Added
 - A new setup guide with live demos of the alphabet rail, the gestures and the icon shapes. It makes DastLauncher the home app, asks for a clear yes or no to notifications, app usage, the calendar and Bluetooth, and ends on a home screen that is ready to use. It can be opened again in Settings > Home.
 - A quick way to move from Niagara Launcher: its encrypted backup cannot be read, so the guide suggests the default and most used apps to tick instead.
 - "What's new" after an update and in Settings > About, from the same text as the release notes, without internet access.
 - Today's steps from Health Connect next to the date, on Android 14 and newer. Off until you turn them on in the home menu or in Settings > Home; the number stays in memory.
+- A recovery screen after two crashes within a minute: try again, copy a technical log without personal text, or reset the app. It works offline and without the rest of the launcher.
 - The phone, messages, camera and browser apps are ticked in advance when favorites are chosen.
 
 ### Changed
@@ -21,6 +24,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Times in modes and in the time zone search follow the 12- or 24-hour clock of the device.
 
 ### Fixed
+- One faulty app or icon no longer takes the whole launcher down; it is skipped or gets a fallback icon.
+- Damaged glance, Bluetooth or suggestion settings are replaced by the defaults instead of crashing the launcher.
 - Escape closes sheets and menus, or goes one page back inside them, like the Back button.
 - A tall menu ends below the status bar, so the time and the battery stay readable.
 - A widget on Home ends before the alphabet rail, like the rows and the player. Only "Full width" lets it reach the edges of the screen.

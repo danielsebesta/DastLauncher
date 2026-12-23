@@ -22,7 +22,7 @@
 
 | Home | App list | Search |
 |---|---|---|
-| ![Home with the clock, the next event, the media card and favourites](fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png) | ![Scrubbing the alphabet rail through the app list](fastlane/metadata/android/en-US/images/phoneScreenshots/2_list.png) | ![Search across apps, settings and tools](fastlane/metadata/android/en-US/images/phoneScreenshots/3_search.png) |
+| ![Home with the clock, today's steps, the next event, the media card and favourites](fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png) | ![Scrubbing the alphabet rail through the app list](fastlane/metadata/android/en-US/images/phoneScreenshots/2_list.png) | ![Search across apps, settings and tools](fastlane/metadata/android/en-US/images/phoneScreenshots/3_search.png) |
 
 | Dast Button | App sheet | Icon shapes |
 |---|---|---|
@@ -37,7 +37,7 @@ It is still before 1.0: I'm smoothing rough edges and defaults still move, and n
 ## What it does
 
 - **One-handed home.** Favourites, folders and the whole A–Z app list in one column, with an alphabet rail on the thumb side and a Dast Button for your own tap and swipe actions. Left-handed layout included.
-- **Glance and notifications.** A clock in nine styles with the next event, alarm and battery; the newest notification and quick replies under each app; a media card on home.
+- **Glance and notifications.** A clock in nine styles with the next event, alarm, battery and today's steps from Health Connect; the newest notification and quick replies under each app; a media card on home.
 - **Search.** Typo-tolerant search across apps, contacts, shortcuts and device settings, plus a calculator, unit converter, time zones and `/commands`.
 - **Widgets.** Resizable inline widgets, stacks, a clock replacement and full-screen widgets.
 - **Theming.** Colours from your wallpaper in light, dark or pure black, icon shapes, icon packs and custom fonts.

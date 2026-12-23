@@ -1,13 +1,15 @@
 ## New
-- **Setup guide** with live demos, and your favorites ready at the end.
-- **From Niagara Launcher** in a minute, with your most-used apps suggested.
+- **Setup guide** with live demos.
+- **From Niagara Launcher** in a minute.
 - **Steps** from Health Connect next to the date (Android 14+).
 - **What's new** after every update.
 
 ## Improved
 - Every icon matches your wallpaper.
-- The alphabet rail opens in a rounded arc and follows your finger.
-- Widgets stay clear of the alphabet rail.
+- The alphabet rail follows your finger in an arc.
+- Widgets stay clear of the rail.
+- Better texts in all 15 languages.
 
 ## Fixed
-- Connected Bluetooth devices are found.
+- A faulty app or icon no longer stops the launcher, and a recovery screen helps after repeated crashes.
+- Escape closes menus.

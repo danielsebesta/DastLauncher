@@ -250,7 +250,6 @@
   <string name="backup_theme_system">מערכת</string>
   <string name="backup_theme_light">בהיר</string>
   <string name="backup_theme_dark">כהה</string>
-  <string name="backup_theme_pure_black">שחור</string>
   <string name="settings_icon_pack_preset_material_you_summary">צבעים מהטפט</string>
   <string name="settings_icon_pack_picker_heading">סגנון סמלים</string>
   <string name="settings_search_hint">חיפוש בהגדרות</string>
@@ -263,7 +262,7 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, גודל טקסט, טקסט גדול יותר, טקסט קטן יותר, קנה מידה של גופן</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, חד-גוני, ערכת נושא לסמלים, אייקונים</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, סקוורקל, מסכה, סמלים עגולים, אייקונים עגולים</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, סמלים, ערכת נושא לסמלים, חבילת סמלים</string>
+  <string name="settings_search_synonyms_icon_pack">icon pack, icon theme, סמלים, חבילת סמלים, ערכת נושא לסמלים</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, אפליקציית ברירת מחדל, משגר, אפליקציית הבית, חזרה למסך הקודם</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, שמאלי, ימני, יד שמאל, יד ימין, מראה</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, זמן, שעה, ספרות, שתי שורות</string>

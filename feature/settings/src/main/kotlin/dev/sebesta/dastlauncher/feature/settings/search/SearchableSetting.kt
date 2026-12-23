@@ -84,7 +84,11 @@ enum class SearchableSetting(
         SettingsPage.Icons,
         IconSourcePreset.Original.labelRes,
         listOf(R.string.settings_icon_pack_preset_original_summary),
-        R.string.settings_search_synonyms_icon_pack,
+    ),
+    IconPacks(
+        SettingsPage.Icons,
+        R.string.settings_icon_packs_heading,
+        synonyms = R.string.settings_search_synonyms_icon_pack,
     ),
     SetupGuide(
         SettingsPage.Root,

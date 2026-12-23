@@ -49,6 +49,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.pickerSummaryRes
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
 import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 import kotlin.coroutines.cancellation.CancellationException
@@ -86,17 +87,19 @@ internal fun IconsSettingsPage(
                 }
             }
             if (state.installedIconPacks.isNotEmpty()) {
-                SettingsGroup(stringResource(R.string.settings_icon_packs_heading)) {
-                    SettingsCardGroup {
-                        unindexed(state.installedIconPacks) { pack ->
-                            IconPackOptionRow(
-                                label = pack.label,
-                                summary = null,
-                                leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
-                                selected = selectedPack == pack.packageName,
-                                enabled = !state.isLoading,
-                                onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
-                            )
+                SettingAnchor(SearchableSetting.IconPacks) {
+                    SettingsGroup(stringResource(R.string.settings_icon_packs_heading)) {
+                        SettingsCardGroup {
+                            unindexed(state.installedIconPacks) { pack ->
+                                IconPackOptionRow(
+                                    label = pack.label,
+                                    summary = null,
+                                    leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
+                                    selected = selectedPack == pack.packageName,
+                                    enabled = !state.isLoading,
+                                    onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
+                                )
+                            }
                         }
                     }
                 }

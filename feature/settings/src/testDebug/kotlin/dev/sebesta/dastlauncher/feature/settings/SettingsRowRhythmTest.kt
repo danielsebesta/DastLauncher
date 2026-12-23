@@ -38,7 +38,9 @@ internal class SettingsRowRhythmTest(private val language: String) {
             val texts = composeRule.onAllNodes(hasLayout, useUnmergedTree = true).fetchSemanticsNodes()
                 .map { it.layout() }
             assertTrue("no rows on ${next.page}", texts.size > 2)
-            texts.filter { it.lineCount > 1 || '\u00b7' in it.layoutInput.text }.map {
+            texts.filter {
+                it.lineCount > 1 || it.isLineEllipsized(it.lineCount - 1) || '\u00b7' in it.layoutInput.text
+            }.map {
                 "${next.page}: ${it.layoutInput.text}"
             }
         }

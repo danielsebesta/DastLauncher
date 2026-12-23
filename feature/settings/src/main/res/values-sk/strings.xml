@@ -264,7 +264,6 @@
   <string name="backup_theme_system">Systémový</string>
   <string name="backup_theme_light">Svetlý</string>
   <string name="backup_theme_dark">Tmavý</string>
-  <string name="backup_theme_pure_black">Čierny</string>
   <string name="settings_icon_pack_preset_material_you_summary">Farby podľa tapety</string>
   <string name="settings_icon_pack_picker_heading">Štýl ikon</string>
   <string name="settings_search_hint">Hľadať v nastaveniach</string>
@@ -277,7 +276,7 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, veľkosť písma, veľkosť textu, väčšie písmo, menšie písmo, zväčšenie</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, tematické ikony, monochromatické ikony, jednofarebné ikony, motív ikon</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, maska, zaoblené ikony, okrúhle ikony</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, ikony, sada ikon, balík ikon, motív ikon</string>
+  <string name="settings_search_synonyms_icon_pack">icon pack, icon theme, ikony, balík ikon, sada ikon, motív ikon</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, plocha, predvolená aplikácia, spúšťač, domovská aplikácia, prepnúť späť</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, pravák, pravá ruka, ľavák, ľavá ruka, strana, zrkadliť</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, čas, hodiny, ciferník, číslice, dvojriadkové, prehľad</string>

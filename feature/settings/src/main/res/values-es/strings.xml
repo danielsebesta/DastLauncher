@@ -250,7 +250,6 @@
   <string name="backup_theme_system">Sistema</string>
   <string name="backup_theme_light">Claro</string>
   <string name="backup_theme_dark">Oscuro</string>
-  <string name="backup_theme_pure_black">Negro</string>
   <string name="settings_icon_pack_preset_material_you_summary">Colores de tu fondo</string>
   <string name="settings_icon_pack_picker_heading">Estilo de los iconos</string>
   <string name="settings_search_hint">Buscar en ajustes</string>
@@ -263,7 +262,7 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, tamaño del texto, tamaño de letra, texto más grande, texto más pequeño, escala de fuente</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, monocromo, tema de iconos, iconos con tema</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, superelipse, máscara, iconos redondos, forma</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, iconos, tema de iconos, paquete de iconos</string>
+  <string name="settings_search_synonyms_icon_pack">icon pack, icon theme, iconos, paquete de iconos, tema de iconos</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, app predeterminada, lanzador, app de pantalla principal, inicio predeterminado, volver</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, zurdo, diestro, mano, lateral, espejo, una mano</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, hora, esfera del reloj, dígitos, dos líneas, encabezado</string>

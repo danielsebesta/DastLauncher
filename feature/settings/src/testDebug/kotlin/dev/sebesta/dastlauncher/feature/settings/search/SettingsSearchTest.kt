@@ -2,7 +2,9 @@ package dev.sebesta.dastlauncher.feature.settings.search
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
+import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -54,6 +56,18 @@ internal class SettingsSearchTest {
         assertEquals(SearchableSetting.IconContrast, search("contrast").first())
         assertTrue(SearchableSetting.PitchBlack in search("dark"))
         assertTrue(SearchableSetting.Theme in search("dark"))
+    }
+
+    @Test
+    fun anIconPackLeadsToThePacksAndWithoutOneToTheIconStyle() {
+        assertEquals(SearchableSetting.IconPacks, search("icon pack").first())
+        val none = SettingsUiState()
+        val some = none.copy(
+            installedIconPacks = listOf(InstalledIconPackOption("dev.example.pack", "Pack", themed = false)),
+        )
+
+        assertEquals(SearchableSetting.IconPacks, SearchableSetting.IconPacks.rowShownIn(some))
+        assertEquals(SearchableSetting.IconsMaterialYou, SearchableSetting.IconPacks.rowShownIn(none))
     }
 
     @Test

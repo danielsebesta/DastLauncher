@@ -77,7 +77,6 @@ internal class SettingsIndexTest {
         settingsScene(SettingsPreviewData.text),
         settingsScene(
             SettingsPreviewData.icons,
-            others = setOf("Outline", "Retro"),
         ),
         settingsScene(SettingsPreviewData.home),
         settingsScene(SettingsPreviewData.rail),

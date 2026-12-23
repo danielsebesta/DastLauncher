@@ -49,10 +49,7 @@ internal fun RestoreConfirmDialog(
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                Text(
-                    text = stringResource(R.string.backup_confirm_theme, stringResource(summary.theme.label)),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                ThemeLines(summary)
                 Text(
                     text = stringResource(R.string.backup_confirm_dim, summary.dimPercent),
                     style = MaterialTheme.typography.bodyMedium,
@@ -90,6 +87,15 @@ internal fun RestoreConfirmDialog(
             TextButton(onClick = onCancel) { Text(text = stringResource(R.string.backup_confirm_cancel)) }
         },
     )
+}
+
+@Composable
+private fun ThemeLines(summary: RestoreSummary) {
+    val lines = listOfNotNull(
+        stringResource(R.string.backup_confirm_theme, stringResource(summary.theme.label)),
+        stringResource(R.string.settings_pitch_black_title).takeIf { summary.pureBlack },
+    )
+    lines.forEach { line -> Text(text = line, style = MaterialTheme.typography.bodyMedium) }
 }
 
 @Composable

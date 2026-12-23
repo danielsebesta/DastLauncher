@@ -264,7 +264,6 @@
   <string name="backup_theme_system">Systemowy</string>
   <string name="backup_theme_light">Jasny</string>
   <string name="backup_theme_dark">Ciemny</string>
-  <string name="backup_theme_pure_black">Czarny</string>
   <string name="settings_icon_pack_preset_material_you_summary">Kolory z tapety</string>
   <string name="settings_icon_pack_picker_heading">Styl ikon</string>
   <string name="settings_search_hint">Szukaj w ustawieniach</string>
@@ -288,7 +287,7 @@
 
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, kształt ikon, maska, okrągłe ikony, zaokrąglone ikony</string>
 
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, ikony, zestaw ikon, motyw ikon, pakiet ikon</string>
+  <string name="settings_search_synonyms_icon_pack">icon pack, icon theme, ikony, pakiet ikon, zestaw ikon, motyw ikon</string>
 
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, aplikacja domyślna, aplikacja ekranu głównego, ekran główny, poprzedni ekran główny</string>
 

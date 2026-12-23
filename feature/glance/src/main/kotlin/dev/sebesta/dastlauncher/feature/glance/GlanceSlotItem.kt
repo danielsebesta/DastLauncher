@@ -64,11 +64,14 @@ internal fun SlotItem(
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val event = slot as? GlanceSlot.CalendarEvent
     GlanceItem(
-        text = slotText(slot),
+        text = event?.title ?: slotText(slot),
         tap = glanceTap(slotActionLabel(slot), onClick, onLongClick),
         modifier = modifier,
         icon = slotIcon(slot),
+        ending = event?.timeText,
+        description = event?.let { slotText(it) },
     )
 }
 

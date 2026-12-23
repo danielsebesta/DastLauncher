@@ -197,7 +197,6 @@
     <item>twenty-three</item>
   </string-array>
   <string name="glance_bluetooth_device">Bluetooth device</string>
-  <string name="glance_bluetooth_with_battery" translatable="false">%1$s · %2$d%%</string>
   <string name="glance_bluetooth_spoken">%1$s connected</string>
   <string name="glance_bluetooth_spoken_battery">%1$s connected, battery at %2$d%%</string>
   <string name="glance_bluetooth_action_choose">Choose Bluetooth device</string>

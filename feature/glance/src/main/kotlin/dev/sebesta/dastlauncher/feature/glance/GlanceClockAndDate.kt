@@ -1,19 +1,18 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.feature.glance.clock.DotMatrixDate
 import dev.sebesta.dastlauncher.feature.glance.clock.wallpaperInk
 import dev.sebesta.dastlauncher.feature.glance.steps.StepsItem
-import java.text.NumberFormat
-
-private const val PERCENT = 100.0
 
 @Composable
 internal fun GlanceClockAndDate(
@@ -44,6 +43,9 @@ internal fun GlanceClockAndDate(
             inDots = clockReplacement == null && state.dateInDots,
             tap = glanceTap(tapActionLabel(state.dateTapAction), { onEvent(GlanceEvent.DateTapped) }, onLongPress),
         )
+        if (state.doNotDisturbOn) {
+            DoNotDisturbItem({ onEvent(GlanceEvent.DoNotDisturbTapped) }, onLongPress)
+        }
         state.batteryPercentOnDateLine?.let { percent ->
             BatteryPercentItem(percent, { onEvent(GlanceEvent.BatteryTapped) }, onLongPress)
         }
@@ -62,7 +64,12 @@ internal fun GlanceClockAndDate(
 private fun DateItem(state: GlanceUiState, inDots: Boolean, tap: GlanceTap) {
     if (inDots) {
         GlanceItem(tap = tap, description = state.date) {
-            DotMatrixDate(state.dateDots, wallpaperInk(), state.dotMatrix)
+            DotMatrixDate(
+                text = state.dateDots,
+                ink = wallpaperInk(),
+                options = state.dotMatrix,
+                modifier = Modifier.align(Alignment.CenterVertically),
+            )
         }
     } else {
         GlanceItem(text = state.date, tap = tap, style = MaterialTheme.typography.titleMedium)
@@ -71,12 +78,19 @@ private fun DateItem(state: GlanceUiState, inDots: Boolean, tap: GlanceTap) {
 
 @Composable
 private fun BatteryPercentItem(percent: Int, onClick: () -> Unit, onLongClick: () -> Unit) {
-    val locale = LocalLocale.current.platformLocale
-    val text = remember(percent, locale) { NumberFormat.getPercentInstance(locale).format(percent / PERCENT) }
     GlanceItem(
-        text = text,
+        text = percentText(percent),
         tap = glanceTap(stringResource(R.string.glance_action_open_battery), onClick, onLongClick),
         icon = painterResource(batteryIcon(percent)),
         description = stringResource(R.string.glance_slot_battery_percent, percent),
+    )
+}
+
+@Composable
+private fun DoNotDisturbItem(onClick: () -> Unit, onLongClick: () -> Unit) {
+    GlanceItem(
+        tap = glanceTap(stringResource(R.string.glance_action_open_do_not_disturb), onClick, onLongClick),
+        icon = rememberVectorPainter(Icons.Outlined.DarkMode),
+        description = stringResource(R.string.glance_do_not_disturb_on),
     )
 }

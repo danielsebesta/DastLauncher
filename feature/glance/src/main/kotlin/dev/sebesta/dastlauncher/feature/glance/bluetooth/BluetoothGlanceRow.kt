@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.glance.GlanceItem
 import dev.sebesta.dastlauncher.feature.glance.R
 import dev.sebesta.dastlauncher.feature.glance.glanceTap
+import dev.sebesta.dastlauncher.feature.glance.percentText
 
 @Composable
 internal fun BluetoothGlanceRow(
@@ -65,7 +66,7 @@ private fun BluetoothDeviceLine(
         true
     }
     GlanceItem(
-        text = percent?.let { stringResource(R.string.glance_bluetooth_with_battery, name, it) } ?: name,
+        text = name,
         tap = glanceTap(
             label = stringResource(R.string.glance_action_open_bluetooth),
             onClick = onClick,
@@ -74,6 +75,7 @@ private fun BluetoothDeviceLine(
         ),
         modifier = modifier,
         icon = rememberVectorPainter(device.icon.imageVector()),
+        ending = percent?.let { percentText(it) },
         description = percent?.let { stringResource(R.string.glance_bluetooth_spoken_battery, name, it) }
             ?: stringResource(R.string.glance_bluetooth_spoken, name),
     )

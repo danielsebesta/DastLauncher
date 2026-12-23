@@ -1,9 +1,12 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -30,10 +33,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-private const val MAX_LINES = 2
-private const val MAX_LINES_LARGE_FONT = 4
-private const val LARGE_FONT_SCALE = 1.5f
-
 private val ItemPadding = PaddingValues(horizontal = Spacing.Large / 2, vertical = Spacing.Medium / 2)
 
 @Composable
@@ -42,18 +41,25 @@ internal fun GlanceItem(
     tap: GlanceTap,
     modifier: Modifier = Modifier,
     icon: Painter? = null,
+    ending: String? = null,
     description: String? = null,
     style: TextStyle = MaterialTheme.typography.bodyLarge,
 ) {
+    val shadowed = DastTheme.onWallpaperColors.shadowed(style)
     GlanceItem(tap = tap, modifier = modifier, icon = icon, description = description) {
-        Text(
-            text = text,
-            modifier = if (description != null) Modifier.clearAndSetSemantics {} else Modifier,
-            style = DastTheme.onWallpaperColors.shadowed(style),
-            color = DastTheme.onWallpaperColors.onWallpaperVariant,
-            maxLines = if (LocalDensity.current.fontScale >= LARGE_FONT_SCALE) MAX_LINES_LARGE_FONT else MAX_LINES,
-            overflow = TextOverflow.Ellipsis,
-        )
+        val silentWhenDescribed = if (description != null) Modifier.clearAndSetSemantics {} else Modifier
+        if (ending != null) {
+            GlanceEndingText(title = text, ending = ending, style = shadowed, modifier = silentWhenDescribed)
+        } else {
+            Text(
+                text = text,
+                modifier = silentWhenDescribed,
+                style = shadowed,
+                color = DastTheme.onWallpaperColors.onWallpaperVariant,
+                maxLines = GLANCE_MAX_LINES,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
@@ -63,7 +69,7 @@ internal fun GlanceItem(
     modifier: Modifier = Modifier,
     icon: Painter? = null,
     description: String? = null,
-    content: @Composable () -> Unit = {},
+    content: @Composable RowScope.() -> Unit = {},
 ) {
     val lineHeight = with(LocalDensity.current) { MaterialTheme.typography.bodyLarge.lineHeight.toDp() }
     Row(
@@ -73,15 +79,17 @@ internal fun GlanceItem(
             .padding(ItemPadding)
             .defaultMinSize(minHeight = lineHeight),
         horizontalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
     ) {
         if (icon != null) {
-            Icon(
-                painter = icon,
-                contentDescription = null,
-                tint = DastTheme.onWallpaperColors.onWallpaperVariant,
-                modifier = Modifier.size(iconSize()),
-            )
+            Box(modifier = Modifier.height(lineHeight), contentAlignment = Alignment.Center) {
+                Icon(
+                    painter = icon,
+                    contentDescription = null,
+                    tint = DastTheme.onWallpaperColors.onWallpaperVariant,
+                    modifier = Modifier.size(iconSize()),
+                )
+            }
         }
         content()
     }

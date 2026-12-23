@@ -14,7 +14,6 @@ import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.Earbuds
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Headphones
-import androidx.compose.material.icons.outlined.Headset
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.Mouse
 import androidx.compose.material.icons.outlined.Smartphone
@@ -47,15 +46,12 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
 import dev.sebesta.dastlauncher.feature.glance.R
-import androidx.compose.material.icons.filled.Watch as FilledWatch
 
 internal fun BluetoothDeviceIcon.imageVector(): ImageVector = when (this) {
     BluetoothDeviceIcon.Earbuds -> Icons.Outlined.Earbuds
     BluetoothDeviceIcon.Headphones -> Icons.Outlined.Headphones
-    BluetoothDeviceIcon.Headset -> Icons.Outlined.Headset
     BluetoothDeviceIcon.Speaker -> Icons.Outlined.Speaker
     BluetoothDeviceIcon.Watch -> Icons.Outlined.Watch
-    BluetoothDeviceIcon.Smartwatch -> Icons.Filled.FilledWatch
     BluetoothDeviceIcon.Phone -> Icons.Outlined.Smartphone
     BluetoothDeviceIcon.Computer -> Icons.Outlined.Computer
     BluetoothDeviceIcon.Keyboard -> Icons.Outlined.Keyboard
@@ -70,10 +66,8 @@ internal fun BluetoothDeviceIcon.label(): String = stringResource(
     when (this) {
         BluetoothDeviceIcon.Earbuds -> R.string.glance_bluetooth_icon_earbuds
         BluetoothDeviceIcon.Headphones -> R.string.glance_bluetooth_icon_headphones
-        BluetoothDeviceIcon.Headset -> R.string.glance_bluetooth_icon_headset
         BluetoothDeviceIcon.Speaker -> R.string.glance_bluetooth_icon_speaker
         BluetoothDeviceIcon.Watch -> R.string.glance_bluetooth_icon_watch
-        BluetoothDeviceIcon.Smartwatch -> R.string.glance_bluetooth_icon_smartwatch
         BluetoothDeviceIcon.Phone -> R.string.glance_bluetooth_icon_phone
         BluetoothDeviceIcon.Computer -> R.string.glance_bluetooth_icon_computer
         BluetoothDeviceIcon.Keyboard -> R.string.glance_bluetooth_icon_keyboard
@@ -124,16 +118,15 @@ internal fun BluetoothDeviceSheetContent(
     onEvent: (BluetoothPickerEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var editingAddress by remember { mutableStateOf<String?>(null) }
-    val editing = state.devices.firstOrNull { it.address == editingAddress }
-    if (editing != null) {
+    var editing by remember { mutableStateOf<BluetoothGlanceDevice?>(null) }
+    editing?.let { device ->
         BluetoothOverrideEditor(
-            device = editing,
+            device = device,
             onSave = {
-                onEvent(BluetoothPickerEvent.OverrideSaved(editing.address, it))
-                editingAddress = null
+                onEvent(BluetoothPickerEvent.OverrideSaved(device.address, it))
+                editing = null
             },
-            onCancel = { editingAddress = null },
+            onCancel = { editing = null },
             modifier = modifier,
         )
         return
@@ -153,7 +146,7 @@ internal fun BluetoothDeviceSheetContent(
             modifier = Modifier.semantics { heading() },
         )
         BluetoothStatusRows(state, onEvent)
-        BluetoothDeviceChoices(state = state, onEdit = { editingAddress = it.address }, onEvent = onEvent)
+        BluetoothDeviceChoices(state = state, onEdit = { editing = it }, onEvent = onEvent)
     }
 }
 
@@ -247,7 +240,7 @@ private fun BluetoothDeviceSheetContentPreview() {
                     BluetoothGlanceDevice(
                         address = "66:77:88:99:AA:BB",
                         displayName = "Watch",
-                        icon = BluetoothDeviceIcon.Smartwatch,
+                        icon = BluetoothDeviceIcon.Watch,
                         batteryPercent = null,
                         alias = null,
                         manualIcon = null,

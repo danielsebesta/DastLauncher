@@ -145,10 +145,8 @@
   <string name="glance_bluetooth_title">Bluetooth-Gerät</string>
   <string name="glance_bluetooth_show_on_home">Auf dem Startbildschirm anzeigen</string>
   <string name="glance_bluetooth_access">Bluetooth-Zugriff</string>
-  <string name="glance_bluetooth_access_allowed">Erlaubt</string>
   <string name="glance_bluetooth_access_missing">Nicht erlaubt. Zum Erlauben tippen.</string>
   <string name="glance_bluetooth_access_blocked">Blockiert. Tippen, um die App-Info zu öffnen und „Geräte in der Nähe“ zu erlauben.</string>
-  <string name="glance_bluetooth_on">Ein</string>
   <string name="glance_bluetooth_off">Aus</string>
   <string name="glance_bluetooth_battery_unknown">Meldet keinen Akkustand</string>
   <string name="glance_bluetooth_allow_line">Bluetooth-Zugriff erlauben</string>
@@ -158,7 +156,7 @@
   <string name="glance_bluetooth_battery_percent">Akku %1$d %%</string>
   <string name="glance_bluetooth_edit_title">Name und Symbol</string>
   <string name="glance_bluetooth_alias">Name</string>
-  <string name="glance_bluetooth_alias_summary">Wird statt des Gerätenamens angezeigt. Bleibt auf diesem Smartphone.</string>
+  <string name="glance_bluetooth_alias_summary">Wird statt des Gerätenamens angezeigt</string>
   <string name="glance_bluetooth_icon">Symbol</string>
   <string name="glance_bluetooth_icon_automatic">Automatisch</string>
   <string name="glance_bluetooth_save">Speichern</string>
@@ -166,10 +164,8 @@
   <string name="glance_bluetooth_edit_device">%1$s bearbeiten</string>
   <string name="glance_bluetooth_icon_earbuds">Earbuds</string>
   <string name="glance_bluetooth_icon_headphones">Kopfhörer</string>
-  <string name="glance_bluetooth_icon_headset">Headset</string>
   <string name="glance_bluetooth_icon_speaker">Lautsprecher</string>
   <string name="glance_bluetooth_icon_watch">Uhr</string>
-  <string name="glance_bluetooth_icon_smartwatch">Smartwatch</string>
   <string name="glance_bluetooth_icon_phone">Smartphone</string>
   <string name="glance_bluetooth_icon_computer">Computer</string>
   <string name="glance_bluetooth_icon_keyboard">Tastatur</string>

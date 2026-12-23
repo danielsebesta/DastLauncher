@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -196,7 +199,7 @@ class BluetoothGlanceUiTest {
         assertEquals(listOf(BluetoothPickerEvent.Pinned("AA:BB")), events)
         edit("Headphones").performClick()
 
-        for (label in listOf("Earbuds", "Headphones", "Headset", "Speaker", "Watch", "Smartwatch")) {
+        for (label in listOf("Earbuds", "Headphones", "Watch", "Speaker", "Car", "Gamepad", "Bluetooth")) {
             val expectedCount = if (label == "Headphones") 2 else 1
             compose.onAllNodesWithText(label).assertCountEquals(expectedCount)
         }
@@ -228,6 +231,25 @@ class BluetoothGlanceUiTest {
         val saved = BluetoothDeviceOverride(alias = "Dacia", icon = BluetoothDeviceIcon.Speaker)
         assertEquals(listOf(BluetoothPickerEvent.OverrideSaved("AA:BB", saved)), events)
         text(R.string.glance_bluetooth_automatic).assertIsDisplayed()
+    }
+
+    @Test
+    fun aDeviceThatDisconnectsKeepsItsDraftAndDoesNotReopenTheEditor() {
+        val events = mutableListOf<BluetoothPickerEvent>()
+        var state by mutableStateOf(working(listOf(device())))
+        show { DastLauncherTheme { BluetoothDeviceSheetContent(state = state, onEvent = { events += it }) } }
+        edit("Headphones").performClick()
+        compose.onNode(hasSetTextAction()).performTextInput("Work")
+
+        state = working(emptyList())
+        text(R.string.glance_bluetooth_save).performScrollTo().performClick()
+        state = working(listOf(device()))
+
+        assertEquals(
+            listOf(BluetoothPickerEvent.OverrideSaved("AA:BB", BluetoothDeviceOverride(alias = "Work"))),
+            events,
+        )
+        text(R.string.glance_bluetooth_edit_title).assertDoesNotExist()
     }
 
     @Test
@@ -276,12 +298,36 @@ class BluetoothGlanceUiTest {
     }
 
     @Test
-    fun theSheetSaysWhenBluetoothIsOffOrNothingIsConnected() {
+    fun workingBluetoothNeedsNoStatusRows() {
         showSheet(working(emptyList()))
 
-        text(R.string.glance_bluetooth_access_allowed).assertIsDisplayed()
-        text(R.string.glance_bluetooth_on).assertIsDisplayed()
         text(R.string.glance_bluetooth_none_connected).assertIsDisplayed()
+        text(R.string.glance_bluetooth_access).assertDoesNotExist()
+        text(R.string.glance_bluetooth_radio).assertDoesNotExist()
+    }
+
+    @Test
+    fun switchedOffBluetoothLeadsToItsSettings() {
+        val events = showSheet(working(emptyList()).copy(adapterOn = false))
+
+        text(R.string.glance_bluetooth_off).assertIsDisplayed()
+        text(R.string.glance_bluetooth_radio).performClick()
+
+        assertEquals(listOf(BluetoothPickerEvent.SettingsRequested), events)
+    }
+
+    @Test
+    fun clearingTheNameAndChoosingAutomaticBringsTheDeviceBack() {
+        val named = device().copy(alias = "Moje", manualIcon = BluetoothDeviceIcon.Keyboard)
+        val events = showSheet(working(listOf(named)))
+        edit("Headphones").performClick()
+
+        text(R.string.glance_bluetooth_icon_keyboard).assertExists()
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_bluetooth_clear)).performClick()
+        text(R.string.glance_bluetooth_icon_automatic).performClick()
+        text(R.string.glance_bluetooth_save).performScrollTo().performClick()
+
+        assertEquals(listOf(BluetoothPickerEvent.OverrideSaved("AA:BB", BluetoothDeviceOverride(alias = ""))), events)
     }
 
     @Test

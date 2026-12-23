@@ -41,6 +41,7 @@ class BluetoothDeviceIconTest {
             "Moje sluchátka" to BluetoothDeviceIcon.Headphones,
             "Słuchawki" to BluetoothDeviceIcon.Headphones,
             "Sony WH-1000XM5" to BluetoothDeviceIcon.Headphones,
+            "USB Headset" to BluetoothDeviceIcon.Headphones,
             "Kitchen speaker" to BluetoothDeviceIcon.Speaker,
             "DualSense Wireless Controller" to BluetoothDeviceIcon.Gamepad,
         )
@@ -49,6 +50,13 @@ class BluetoothDeviceIconTest {
             assertEquals(name, icon, bluetoothIconFor(0, 0, name))
             assertEquals(name, icon, bluetoothIconFor(1032, 1024, name))
         }
+    }
+
+    @Test
+    fun `a radio is a car unless it reports itself as a speaker`() {
+        assertEquals(BluetoothDeviceIcon.Car, bluetoothIconFor(1032, 1024, "Radio"))
+        assertEquals(BluetoothDeviceIcon.Speaker, bluetoothIconFor(1044, 1024, "Kitchen Radio"))
+        assertEquals(BluetoothDeviceIcon.Car, bluetoothIconFor(1044, 1024, "Car Radio"))
     }
 
     @Test
@@ -83,17 +91,26 @@ class BluetoothDeviceIconTest {
     fun `unknown minor class falls back to the major class`() {
         assertEquals(BluetoothDeviceIcon.Phone, bluetoothIconFor(524, 512, null))
         assertEquals(BluetoothDeviceIcon.Computer, bluetoothIconFor(268, 256, null))
-        assertEquals(BluetoothDeviceIcon.Smartwatch, bluetoothIconFor(1812, 1792, null))
+        assertEquals(BluetoothDeviceIcon.Watch, bluetoothIconFor(1812, 1792, null))
         assertEquals(BluetoothDeviceIcon.Headphones, bluetoothIconFor(1024, 1024, null))
         assertEquals(BluetoothDeviceIcon.Generic, bluetoothIconFor(0, 0, null))
         assertEquals(BluetoothDeviceIcon.Generic, bluetoothIconFor(2304, 2304, null))
     }
 
     @Test
-    fun `picker offers every icon with earbuds and headphones apart`() {
-        assertEquals(BluetoothDeviceIcon.entries.toSet(), BluetoothDeviceIcon.pickerOrder.toSet())
-        assertTrue(BluetoothDeviceIcon.Earbuds in BluetoothDeviceIcon.pickerOrder)
-        assertTrue(BluetoothDeviceIcon.Headphones in BluetoothDeviceIcon.pickerOrder)
+    fun `picker offers seven icons that are easy to tell apart`() {
+        assertEquals(
+            listOf(
+                BluetoothDeviceIcon.Earbuds,
+                BluetoothDeviceIcon.Headphones,
+                BluetoothDeviceIcon.Watch,
+                BluetoothDeviceIcon.Speaker,
+                BluetoothDeviceIcon.Car,
+                BluetoothDeviceIcon.Gamepad,
+                BluetoothDeviceIcon.Generic,
+            ),
+            BluetoothDeviceIcon.pickerOrder,
+        )
     }
 
     @Test

@@ -201,10 +201,8 @@
   <string name="glance_bluetooth_title">Bluetooth-eszköz</string>
   <string name="glance_bluetooth_show_on_home">Megjelenítés a kezdőképernyőn</string>
   <string name="glance_bluetooth_access">Bluetooth-hozzáférés</string>
-  <string name="glance_bluetooth_access_allowed">Engedélyezve</string>
   <string name="glance_bluetooth_access_missing">Nincs engedélyezve. Koppintson az engedélyezéshez.</string>
   <string name="glance_bluetooth_access_blocked">Letiltva. Koppintson az alkalmazásinfó megnyitásához, és engedélyezze a Közeli eszközök elemet.</string>
-  <string name="glance_bluetooth_on">Be</string>
   <string name="glance_bluetooth_off">Ki</string>
   <string name="glance_bluetooth_battery_unknown">Nem jelzi az akkumulátor töltöttségét</string>
   <string name="glance_bluetooth_allow_line">Bluetooth-hozzáférés engedélyezése</string>
@@ -214,7 +212,7 @@
   <string name="glance_bluetooth_battery_percent">Akkumulátor: %1$d %%</string>
   <string name="glance_bluetooth_edit_title">Név és ikon</string>
   <string name="glance_bluetooth_alias">Név</string>
-  <string name="glance_bluetooth_alias_summary">Az eszköz neve helyett jelenik meg. Csak ezen a telefonon marad.</string>
+  <string name="glance_bluetooth_alias_summary">Az eszköz neve helyett jelenik meg</string>
   <string name="glance_bluetooth_icon">Ikon</string>
   <string name="glance_bluetooth_icon_automatic">Automatikus</string>
   <string name="glance_bluetooth_save">Mentés</string>
@@ -222,10 +220,8 @@
   <string name="glance_bluetooth_edit_device">%1$s szerkesztése</string>
   <string name="glance_bluetooth_icon_earbuds">Fülhallgató</string>
   <string name="glance_bluetooth_icon_headphones">Fejhallgató</string>
-  <string name="glance_bluetooth_icon_headset">Headset</string>
   <string name="glance_bluetooth_icon_speaker">Hangszóró</string>
   <string name="glance_bluetooth_icon_watch">Óra</string>
-  <string name="glance_bluetooth_icon_smartwatch">Okosóra</string>
   <string name="glance_bluetooth_icon_phone">Telefon</string>
   <string name="glance_bluetooth_icon_computer">Számítógép</string>
   <string name="glance_bluetooth_icon_keyboard">Billentyűzet</string>

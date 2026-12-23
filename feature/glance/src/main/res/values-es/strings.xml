@@ -211,10 +211,8 @@
   <string name="glance_bluetooth_title">Dispositivo Bluetooth</string>
   <string name="glance_bluetooth_show_on_home">Mostrar en la pantalla principal</string>
   <string name="glance_bluetooth_access">Acceso a Bluetooth</string>
-  <string name="glance_bluetooth_access_allowed">Permitido</string>
   <string name="glance_bluetooth_access_missing">No permitido. Toca para permitirlo.</string>
   <string name="glance_bluetooth_access_blocked">Bloqueado. Toca para abrir la información de la aplicación y permitir Dispositivos cercanos.</string>
-  <string name="glance_bluetooth_on">Activado</string>
   <string name="glance_bluetooth_off">Desactivado</string>
   <string name="glance_bluetooth_battery_unknown">No informa de su batería</string>
   <string name="glance_bluetooth_allow_line">Permitir el acceso a Bluetooth</string>
@@ -224,7 +222,7 @@
   <string name="glance_bluetooth_battery_percent">Batería %1$d%%</string>
   <string name="glance_bluetooth_edit_title">Nombre e icono</string>
   <string name="glance_bluetooth_alias">Nombre</string>
-  <string name="glance_bluetooth_alias_summary">Se muestra en lugar del nombre del dispositivo. Se guarda en este teléfono.</string>
+  <string name="glance_bluetooth_alias_summary">Se muestra en lugar del nombre del dispositivo</string>
   <string name="glance_bluetooth_icon">Icono</string>
   <string name="glance_bluetooth_icon_automatic">Automático</string>
   <string name="glance_bluetooth_save">Guardar</string>
@@ -232,10 +230,8 @@
   <string name="glance_bluetooth_edit_device">Editar %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">Auriculares de botón</string>
   <string name="glance_bluetooth_icon_headphones">Auriculares</string>
-  <string name="glance_bluetooth_icon_headset">Auriculares con micrófono</string>
   <string name="glance_bluetooth_icon_speaker">Altavoz</string>
   <string name="glance_bluetooth_icon_watch">Reloj</string>
-  <string name="glance_bluetooth_icon_smartwatch">Reloj inteligente</string>
   <string name="glance_bluetooth_icon_phone">Teléfono</string>
   <string name="glance_bluetooth_icon_computer">Ordenador</string>
   <string name="glance_bluetooth_icon_keyboard">Teclado</string>

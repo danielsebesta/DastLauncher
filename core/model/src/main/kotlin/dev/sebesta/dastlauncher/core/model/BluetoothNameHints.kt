@@ -8,11 +8,15 @@ private class NameHint(val icon: BluetoothDeviceIcon, val parts: List<String>, v
 internal fun bluetoothIconFromName(name: String?): BluetoothDeviceIcon? {
     if (name.isNullOrBlank()) return null
     val folded = name.folded()
-    val words = name.replace(camelBoundary, " ").folded().split(notLetters).toSet()
+    val words = name.words()
     return nameHints.firstOrNull { hint ->
         hint.parts.any { it in folded } || hint.words.any { it in words }
     }?.icon
 }
+
+internal fun namesARadio(name: String?): Boolean = name != null && "radio" in name.words()
+
+private fun String.words(): Set<String> = replace(camelBoundary, " ").folded().split(notLetters).toSet()
 
 private fun String.folded(): String = Normalizer.normalize(this, Normalizer.Form.NFD)
     .replace(accents, "")
@@ -34,13 +38,12 @@ private val nameHints = listOf(
     NameHint(
         icon = BluetoothDeviceIcon.Headphones,
         parts = listOf(
-            "headphone", "quietcomfort", "wh-1000", "wh-ch", "sluchatk", "sluchadl", "sluchawk", "kopfhorer",
+            "headphone", "headset", "quietcomfort", "wh-1000", "wh-ch", "sluchatk", "sluchadl", "sluchawk", "kopfhorer",
             "auricular", "auricolar", "ecouteur", "koptelefoon", "fulhallgato", "kulaklik", "навушник", "наушник",
             "سماعات", "אוזניות",
         ),
         words = setOf("casque", "cuffie", "fone", "fones"),
     ),
-    NameHint(BluetoothDeviceIcon.Headset, parts = listOf("headset")),
     NameHint(
         icon = BluetoothDeviceIcon.Watch,
         parts = listOf("watch", "smartband", "fitbit", "amazfit", "forerunner", "hodink", "zegarek", "годинник"),
@@ -54,7 +57,7 @@ private val nameHints = listOf(
         icon = BluetoothDeviceIcon.Car,
         parts = listOf("carplay", "carkit", "autoradio", "media nav", "medianav", "skoda", "volkswagen", "mercedes"),
         words = setOf(
-            "car", "auto", "radio", "dacia", "audi", "bmw", "vw", "seat", "cupra", "ford", "opel", "vauxhall",
+            "car", "auto", "dacia", "audi", "bmw", "vw", "seat", "cupra", "ford", "opel", "vauxhall",
             "renault", "peugeot", "citroen", "fiat", "toyota", "lexus", "honda", "hyundai", "kia", "mazda", "nissan",
             "suzuki", "subaru", "mitsubishi", "volvo", "tesla", "porsche", "jeep", "chevrolet", "jaguar",
         ),

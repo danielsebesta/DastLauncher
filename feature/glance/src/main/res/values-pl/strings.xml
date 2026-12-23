@@ -216,10 +216,8 @@
   <string name="glance_bluetooth_title">Urządzenie Bluetooth</string>
   <string name="glance_bluetooth_show_on_home">Pokaż na ekranie głównym</string>
   <string name="glance_bluetooth_access">Dostęp do Bluetooth</string>
-  <string name="glance_bluetooth_access_allowed">Dozwolony</string>
   <string name="glance_bluetooth_access_missing">Niedozwolony. Dotknij, aby zezwolić.</string>
   <string name="glance_bluetooth_access_blocked">Zablokowany. Dotknij, aby otworzyć informacje o aplikacji i zezwolić na „Urządzenia w pobliżu”.</string>
-  <string name="glance_bluetooth_on">Włączony</string>
   <string name="glance_bluetooth_off">Wyłączony</string>
   <string name="glance_bluetooth_battery_unknown">Nie podaje stanu baterii</string>
   <string name="glance_bluetooth_allow_line">Zezwól na dostęp do Bluetooth</string>
@@ -229,7 +227,7 @@
   <string name="glance_bluetooth_battery_percent">Bateria %1$d%%</string>
   <string name="glance_bluetooth_edit_title">Nazwa i ikona</string>
   <string name="glance_bluetooth_alias">Nazwa</string>
-  <string name="glance_bluetooth_alias_summary">Wyświetlana zamiast nazwy urządzenia. Zostaje na tym telefonie.</string>
+  <string name="glance_bluetooth_alias_summary">Wyświetlana zamiast nazwy urządzenia</string>
   <string name="glance_bluetooth_icon">Ikona</string>
   <string name="glance_bluetooth_icon_automatic">Automatycznie</string>
   <string name="glance_bluetooth_save">Zapisz</string>
@@ -237,10 +235,8 @@
   <string name="glance_bluetooth_edit_device">Edytuj: %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">Słuchawki douszne</string>
   <string name="glance_bluetooth_icon_headphones">Słuchawki</string>
-  <string name="glance_bluetooth_icon_headset">Zestaw słuchawkowy</string>
   <string name="glance_bluetooth_icon_speaker">Głośnik</string>
   <string name="glance_bluetooth_icon_watch">Zegarek</string>
-  <string name="glance_bluetooth_icon_smartwatch">Smartwatch</string>
   <string name="glance_bluetooth_icon_phone">Telefon</string>
   <string name="glance_bluetooth_icon_computer">Komputer</string>
   <string name="glance_bluetooth_icon_keyboard">Klawiatura</string>

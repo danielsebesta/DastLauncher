@@ -3,10 +3,8 @@ package dev.sebesta.dastlauncher.core.model
 enum class BluetoothDeviceIcon {
     Earbuds,
     Headphones,
-    Headset,
     Speaker,
     Watch,
-    Smartwatch,
     Phone,
     Computer,
     Keyboard,
@@ -17,7 +15,7 @@ enum class BluetoothDeviceIcon {
     ;
 
     companion object {
-        val pickerOrder: List<BluetoothDeviceIcon> = entries.toList()
+        val pickerOrder: List<BluetoothDeviceIcon> = listOf(Earbuds, Headphones, Watch, Speaker, Car, Gamepad, Generic)
     }
 }
 
@@ -29,8 +27,10 @@ fun bluetoothIconFor(
 ): BluetoothDeviceIcon {
     val byClass = iconForClass(deviceClass, majorClass)
     if (byClass in ICONS_THE_CLASS_DECIDES) return byClass
-    val byName = bluetoothIconFromName(alias) ?: bluetoothIconFromName(name)
-    return byName ?: byClass
+    val names = listOf(alias, name)
+    val byName = names.firstNotNullOfOrNull(::bluetoothIconFromName)
+    val carRadio = byClass != BluetoothDeviceIcon.Speaker && names.any(::namesARadio)
+    return byName ?: if (carRadio) BluetoothDeviceIcon.Car else byClass
 }
 
 private val ICONS_THE_CLASS_DECIDES = setOf(
@@ -76,7 +76,7 @@ private fun iconForMajorClass(majorClass: Int): BluetoothDeviceIcon =
     when (majorClass) {
         MAJOR_PHONE -> BluetoothDeviceIcon.Phone
         MAJOR_COMPUTER -> BluetoothDeviceIcon.Computer
-        MAJOR_WEARABLE -> BluetoothDeviceIcon.Smartwatch
+        MAJOR_WEARABLE -> BluetoothDeviceIcon.Watch
         MAJOR_AUDIO_VIDEO -> BluetoothDeviceIcon.Headphones
         else -> BluetoothDeviceIcon.Generic
     }

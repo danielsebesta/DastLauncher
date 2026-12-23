@@ -71,8 +71,8 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 - **Access.** The setup guide asks once and turns the switch on when access is granted. Later, while the switch is on and access is missing, line 4 reads "Allow
   Bluetooth access" and a tap asks for it. After a denial that Android no longer asks about, the tap and
   the sheet's access row open the app info instead.
-- **Live state.** The sheet names the access (allowed, not allowed, blocked), whether Bluetooth is on,
-  and every connected device with its percent or "Does not report its battery".
+- **Live state.** The sheet lists every connected device with its percent or "Does not report its battery". A status row
+  appears only when something is needed: access is missing or blocked, or Bluetooth is off.
 - **Line 4** under the adaptive slot shows one connected device: its icon, its name (the user's alias
   when set, otherwise the advertised name shortened), and the battery percent only when known. It
   collapses when the switch is off, nothing is connected, or the pinned device is not connected.
@@ -94,12 +94,14 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 - **Icon:** automatic or chosen by hand; a chosen icon always wins. Automatic reads the name first, the user's own
   name before the advertised one, because many cars and watches report themselves as a headset: buds, earbuds and
   AirPods are earbuds; headphones in the languages of the app are headphones; watch and band are a watch; car, auto,
-  radio, a car make or its media unit is a car; a few names mark speakers, keyboards, mice and gamepads. Short words
+  a car make or its media unit is a car, and so is a radio that does not report itself as a speaker; a few names mark speakers, keyboards, mice and gamepads. Short words
   count only as whole words ("Audio" is not Audi), accents do not matter. A name that says nothing leaves the
   Bluetooth device class to decide, and a phone, computer, keyboard, mouse or gamepad keeps the icon of its class.
-- **Name and icon:** the pencil beside a device in the picker opens the editor with a name of up to 40 characters and
-  the icons (earbuds, headphones, headset, speaker, watch, smartwatch, phone, computer, keyboard, mouse, gamepad, car,
-  generic). It does not choose the device. Save, Clear and Cancel, like Back, return to the picker.
+- **Name and icon:** the pencil beside a device in the picker opens the editor. It does not choose the device. The name
+  has up to 40 characters and a clear button inside the field. The icons are Automatic, earbuds, headphones, watch,
+  speaker, car, gamepad and Bluetooth; an icon outside this list that was chosen before stays in the list for its
+  device. A stored smartwatch reads as a watch and a stored headset as headphones. Cancel and Save sit at the end of
+  the sheet; Cancel and Back leave the device as it was.
 - **Choice:** automatic (the first connected device that reports its battery, else the first in a stable order) or one pinned device; a pinned
   device that disconnects hides the line instead of silently swapping in another device.
 - **Privacy:** the advertised name and the device address are personal data. They live in memory and,

@@ -206,10 +206,8 @@
   <string name="glance_bluetooth_title">Dispositivo Bluetooth</string>
   <string name="glance_bluetooth_show_on_home">Mostra nella schermata Home</string>
   <string name="glance_bluetooth_access">Accesso al Bluetooth</string>
-  <string name="glance_bluetooth_access_allowed">Consentito</string>
   <string name="glance_bluetooth_access_missing">Non consentito. Tocca per consentire.</string>
   <string name="glance_bluetooth_access_blocked">Bloccato. Tocca per aprire le informazioni sull’app e consentire Dispositivi nelle vicinanze.</string>
-  <string name="glance_bluetooth_on">Attivo</string>
   <string name="glance_bluetooth_off">Disattivato</string>
   <string name="glance_bluetooth_battery_unknown">Non comunica la batteria</string>
   <string name="glance_bluetooth_allow_line">Consenti l’accesso al Bluetooth</string>
@@ -219,7 +217,7 @@
   <string name="glance_bluetooth_battery_percent">Batteria %1$d%%</string>
   <string name="glance_bluetooth_edit_title">Nome e icona</string>
   <string name="glance_bluetooth_alias">Nome</string>
-  <string name="glance_bluetooth_alias_summary">Mostrato al posto del nome del dispositivo. Resta su questo telefono.</string>
+  <string name="glance_bluetooth_alias_summary">Mostrato al posto del nome del dispositivo</string>
   <string name="glance_bluetooth_icon">Icona</string>
   <string name="glance_bluetooth_icon_automatic">Automatica</string>
   <string name="glance_bluetooth_save">Salva</string>
@@ -227,10 +225,8 @@
   <string name="glance_bluetooth_edit_device">Modifica %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">Auricolari</string>
   <string name="glance_bluetooth_icon_headphones">Cuffie</string>
-  <string name="glance_bluetooth_icon_headset">Cuffie con microfono</string>
   <string name="glance_bluetooth_icon_speaker">Altoparlante</string>
   <string name="glance_bluetooth_icon_watch">Orologio</string>
-  <string name="glance_bluetooth_icon_smartwatch">Smartwatch</string>
   <string name="glance_bluetooth_icon_phone">Telefono</string>
   <string name="glance_bluetooth_icon_computer">Computer</string>
   <string name="glance_bluetooth_icon_keyboard">Tastiera</string>

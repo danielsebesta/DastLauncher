@@ -16,23 +16,19 @@ internal fun BluetoothStatusRows(state: BluetoothSheetState, onEvent: (Bluetooth
         item {
             SettingsSwitchRow(
                 title = stringResource(R.string.glance_bluetooth_show_on_home),
-                summary = stringResource(R.string.glance_menu_bluetooth_summary),
                 checked = state.enabled,
                 onCheckedChange = { onEvent(BluetoothPickerEvent.EnabledChanged(it)) },
             )
         }
-        if (state.enabled) {
+        if (state.enabled && state.access != BluetoothAccess.Granted) {
             item { AccessRow(state.access, onEvent) }
-            if (state.access == BluetoothAccess.Granted) {
-                item {
-                    SettingsValueRow(
-                        title = stringResource(R.string.glance_bluetooth_radio),
-                        value = stringResource(
-                            if (state.adapterOn) R.string.glance_bluetooth_on else R.string.glance_bluetooth_off,
-                        ),
-                        onClick = { onEvent(BluetoothPickerEvent.SettingsRequested) },
-                    )
-                }
+        } else if (state.enabled && !state.adapterOn) {
+            item {
+                SettingsValueRow(
+                    title = stringResource(R.string.glance_bluetooth_radio),
+                    value = stringResource(R.string.glance_bluetooth_off),
+                    onClick = { onEvent(BluetoothPickerEvent.SettingsRequested) },
+                )
             }
         }
     }
@@ -40,20 +36,14 @@ internal fun BluetoothStatusRows(state: BluetoothSheetState, onEvent: (Bluetooth
 
 @Composable
 private fun AccessRow(access: BluetoothAccess, onEvent: (BluetoothPickerEvent) -> Unit) {
-    val title = stringResource(R.string.glance_bluetooth_access)
-    val state = stringResource(
-        when (access) {
-            BluetoothAccess.Granted -> R.string.glance_bluetooth_access_allowed
-            BluetoothAccess.Missing -> R.string.glance_bluetooth_access_missing
-            BluetoothAccess.Blocked -> R.string.glance_bluetooth_access_blocked
-        },
-    )
+    val blocked = access == BluetoothAccess.Blocked
     SettingsNavigationRow(
-        title = title,
-        summary = state,
+        title = stringResource(R.string.glance_bluetooth_access),
+        summary = stringResource(
+            if (blocked) R.string.glance_bluetooth_access_blocked else R.string.glance_bluetooth_access_missing,
+        ),
         onClick = { onEvent(BluetoothPickerEvent.AccessRequested) },
-        enabled = access != BluetoothAccess.Granted,
-        showChevron = access == BluetoothAccess.Blocked,
+        showChevron = blocked,
     )
 }
 

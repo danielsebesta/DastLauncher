@@ -209,7 +209,7 @@ class BluetoothGlanceModelTest {
     @Test
     fun overrideCodecRoundTripsAliasesWithSeparators() {
         val overrides = mapOf(
-            "AA:BB" to BluetoothDeviceOverride(alias = "A|B%C\nD", icon = BluetoothDeviceIcon.Smartwatch),
+            "AA:BB" to BluetoothDeviceOverride(alias = "A|B%C\nD", icon = BluetoothDeviceIcon.Gamepad),
             "CC:DD" to BluetoothDeviceOverride(alias = "Speaker"),
         )
         assertEquals(overrides, BluetoothOverrideCodec.decode(BluetoothOverrideCodec.encode(overrides)))
@@ -221,6 +221,14 @@ class BluetoothGlanceModelTest {
         assertEquals(mapOf("CC:DD" to BluetoothDeviceOverride(icon = BluetoothDeviceIcon.Car)), decoded)
         assertEquals("", BluetoothOverrideCodec.encode(mapOf("AA:BB" to BluetoothDeviceOverride())))
         assertFalse(BluetoothDeviceOverride(alias = "x").isEmpty)
+    }
+
+    @Test
+    fun iconsThatWereMergedKeepTheChoiceOfTheUser() {
+        val decoded = BluetoothOverrideCodec.decode("AA:BB|Smartwatch|\nCC:DD|Headset|Work")
+
+        assertEquals(BluetoothDeviceIcon.Watch, decoded["AA:BB"]?.icon)
+        assertEquals(BluetoothDeviceOverride("Work", BluetoothDeviceIcon.Headphones), decoded["CC:DD"])
     }
 
     @Test

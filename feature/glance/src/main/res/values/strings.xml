@@ -208,10 +208,8 @@
   <string name="glance_bluetooth_title">Bluetooth device</string>
   <string name="glance_bluetooth_show_on_home">Show on Home</string>
   <string name="glance_bluetooth_access">Bluetooth access</string>
-  <string name="glance_bluetooth_access_allowed">Allowed</string>
   <string name="glance_bluetooth_access_missing">Not allowed. Tap to allow.</string>
   <string name="glance_bluetooth_access_blocked">Blocked. Tap to open App info and allow Nearby devices.</string>
-  <string name="glance_bluetooth_on">On</string>
   <string name="glance_bluetooth_off">Off</string>
   <string name="glance_bluetooth_battery_unknown">Does not report its battery</string>
   <string name="glance_bluetooth_allow_line">Allow Bluetooth access</string>
@@ -222,7 +220,7 @@
   <string name="glance_bluetooth_battery_percent">Battery %1$d%%</string>
   <string name="glance_bluetooth_edit_title">Name and icon</string>
   <string name="glance_bluetooth_alias">Name</string>
-  <string name="glance_bluetooth_alias_summary">Shown instead of the device name. Kept on this phone.</string>
+  <string name="glance_bluetooth_alias_summary">Shown instead of the device name</string>
   <string name="glance_bluetooth_icon">Icon</string>
   <string name="glance_bluetooth_icon_automatic">Automatic</string>
   <string name="glance_bluetooth_save">Save</string>
@@ -230,10 +228,8 @@
   <string name="glance_bluetooth_edit_device">Edit %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">Earbuds</string>
   <string name="glance_bluetooth_icon_headphones">Headphones</string>
-  <string name="glance_bluetooth_icon_headset">Headset</string>
   <string name="glance_bluetooth_icon_speaker">Speaker</string>
   <string name="glance_bluetooth_icon_watch">Watch</string>
-  <string name="glance_bluetooth_icon_smartwatch">Smartwatch</string>
   <string name="glance_bluetooth_icon_phone">Phone</string>
   <string name="glance_bluetooth_icon_computer">Computer</string>
   <string name="glance_bluetooth_icon_keyboard">Keyboard</string>

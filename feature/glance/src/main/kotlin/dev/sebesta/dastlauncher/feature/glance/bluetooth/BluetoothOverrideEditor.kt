@@ -5,6 +5,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -12,9 +13,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -24,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -74,6 +79,11 @@ internal fun BluetoothOverrideEditor(
             onValueChange = { alias = it.take(MAX_ALIAS_INPUT) },
             label = { Text(stringResource(R.string.glance_bluetooth_alias)) },
             supportingText = { Text(stringResource(R.string.glance_bluetooth_alias_summary)) },
+            trailingIcon = if (alias.isEmpty()) {
+                null
+            } else {
+                { ClearNameButton(onClick = { alias = "" }) }
+            },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -83,18 +93,22 @@ internal fun BluetoothOverrideEditor(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         BluetoothIconPicker(icon, onSelect = { icon = it })
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.Small, Alignment.End),
+        ) {
+            TextButton(onClick = onCancel) { Text(stringResource(R.string.glance_schedule_cancel)) }
             Button(onClick = { onSave(BluetoothDeviceOverride(alias = alias, icon = icon)) }) {
                 Text(stringResource(R.string.glance_bluetooth_save))
             }
-            TextButton(
-                onClick = { onSave(BluetoothDeviceOverride()) },
-                enabled = device.alias != null || device.manualIcon != null,
-            ) {
-                Text(stringResource(R.string.glance_bluetooth_clear))
-            }
-            TextButton(onClick = onCancel) { Text(stringResource(R.string.glance_schedule_cancel)) }
         }
+    }
+}
+
+@Composable
+private fun ClearNameButton(onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.glance_bluetooth_clear))
     }
 }
 
@@ -103,6 +117,7 @@ private fun BluetoothIconPicker(
     selected: BluetoothDeviceIcon?,
     onSelect: (BluetoothDeviceIcon?) -> Unit,
 ) {
+    val offered = remember { (BluetoothDeviceIcon.pickerOrder + listOfNotNull(selected)).distinct() }
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
         verticalArrangement = Arrangement.spacedBy(Spacing.Small),
@@ -113,7 +128,7 @@ private fun BluetoothIconPicker(
             label = { Text(stringResource(R.string.glance_bluetooth_icon_automatic)) },
             modifier = Modifier.defaultMinSize(minHeight = Sizes.MinTouchTarget),
         )
-        BluetoothDeviceIcon.pickerOrder.forEach { candidate ->
+        offered.forEach { candidate ->
             FilterChip(
                 selected = selected == candidate,
                 onClick = { onSelect(candidate) },

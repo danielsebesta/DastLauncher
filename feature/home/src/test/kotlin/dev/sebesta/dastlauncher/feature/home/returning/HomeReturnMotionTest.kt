@@ -30,6 +30,8 @@ import dev.sebesta.dastlauncher.core.ui.launch.LandingSpot
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIconOwner
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
+import dev.sebesta.dastlauncher.data.library.ProfileKind
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -80,6 +82,7 @@ class HomeReturnMotionTest {
     private var carrierFails = false
     private lateinit var scope: CoroutineScope
     private var iconShown by mutableStateOf(true)
+    private var shortcut: ShortcutKey? by mutableStateOf(null)
     private val spec = tween<Float>(durationMillis = 200)
 
     private fun show() {
@@ -87,6 +90,7 @@ class HomeReturnMotionTest {
             scope = rememberCoroutineScope()
             Box(Modifier.fillMaxSize()) {
                 if (iconShown) Box(Modifier.offset(20.dp, 300.dp).launchIcon(maps).size(48.dp))
+                shortcut?.let { Box(Modifier.offset(20.dp, 400.dp).launchIcon(it.stableId).size(48.dp)) }
             }
         }
         compose.waitForIdle()
@@ -272,6 +276,27 @@ class HomeReturnMotionTest {
 
         assertEquals(1, answers.size)
         assertFalse(iconIsHidden())
+    }
+
+    private fun landingAfterShortcutOf(profile: ProfileKind): Float? {
+        val key = ShortcutKey("com.maps", "home", profile)
+        shortcut = key
+        show()
+        compose.runOnUiThread { icons.onLaunched(key.stableId) }
+        stop()
+        resume(contract())
+        advance(64)
+        return answers.first().iconPosition()?.top
+    }
+
+    @Test
+    fun `an app opened by its shortcut lands in the shortcut`() {
+        assertEquals(800f, landingAfterShortcutOf(ProfileKind.Personal))
+    }
+
+    @Test
+    fun `a work shortcut does not take the personal app`() {
+        assertEquals(600f, landingAfterShortcutOf(ProfileKind.Work))
     }
 
     @Test

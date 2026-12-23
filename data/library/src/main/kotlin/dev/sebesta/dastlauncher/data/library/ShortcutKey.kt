@@ -12,16 +12,13 @@ data class ShortcutKey(
         private const val PREFIX = "shortcut"
         private const val PARTS = 4
 
-        fun packageOf(stableId: String): String? {
+        fun ownerOf(stableId: String): ShortcutOwner? {
             val parts = stableId.split(':', limit = PARTS)
-            val length = parts.getOrNull(2)?.toIntOrNull()
-            return if (parts.size == PARTS && parts[0] == PREFIX &&
-                length != null
-            ) {
-                parts[PARTS - 1].take(length)
-            } else {
-                null
-            }
+            if (parts.size != PARTS || parts[0] != PREFIX) return null
+            val (_, profileName, packageLength, rest) = parts
+            val profile = ProfileKind.entries.firstOrNull { it.name == profileName }
+            val length = packageLength.toIntOrNull()
+            return if (profile == null || length == null) null else ShortcutOwner(rest.take(length), profile)
         }
     }
 }

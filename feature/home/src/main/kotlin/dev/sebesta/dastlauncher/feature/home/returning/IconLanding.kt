@@ -1,13 +1,16 @@
 package dev.sebesta.dastlauncher.feature.home.returning
 
 import android.graphics.RectF
+import android.os.Process
 import android.view.SurfaceControl
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.ui.launch.LandingSpot
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
+import dev.sebesta.dastlauncher.data.library.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import dev.sebesta.dastlauncher.data.library.ShortcutOwner
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -78,12 +81,17 @@ internal class IconLanding(
 
     private fun spot(): LandingSpot? {
         val component = contract.component
-        val shortcut = (launched as? String)?.takeIf { ShortcutKey.packageOf(it) == component.packageName }
+        val shortcut = (launched as? String)?.takeIf { ShortcutKey.ownerOf(it)?.isClosing() == true }
         fun sameApp(target: Any) = target is AppEntryId && target.packageName == component.packageName &&
             target.profileSerial == profileSerial
         return icons.landingSpot { it == launched && (it == shortcut || sameApp(it)) }
             ?: icons.landingSpot { sameApp(it) && (it as AppEntryId).activityName == component.className }
             ?: icons.landingSpot(::sameApp)
+    }
+
+    private fun ShortcutOwner.isClosing(): Boolean {
+        val personal = contract.user == Process.myUserHandle()
+        return packageName == contract.component.packageName && (profile == ProfileKind.Personal) == personal
     }
 }
 

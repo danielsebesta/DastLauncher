@@ -11,6 +11,7 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withScale
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.shape.GlyphSafeZone
 import dev.sebesta.dastlauncher.core.designsystem.shape.innerDiameterFraction
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -80,16 +81,19 @@ internal object IconRenderer {
         return bitmap
     }
 
-    fun renderPackGlyph(drawable: Drawable, sizePx: Int, safeZoneFraction: Float): RenderedIcon =
+    fun renderPackGlyph(drawable: Drawable, sizePx: Int, safeZone: GlyphSafeZone): RenderedIcon =
         RenderedIcon(
-            GlyphCanvas.normalized(sizePx, safeZoneFraction) { canvas -> drawFitted(canvas, drawable, sizePx) },
+            GlyphCanvas.normalized(sizePx, safeZone) { canvas -> drawFitted(canvas, drawable, sizePx) },
             AppIconKind.Monochrome,
         )
 
-    fun renderMonochrome(drawable: Drawable, sizePx: Int, safeZoneFraction: Float): RenderedIcon? {
+    fun renderMonochrome(drawable: Drawable, sizePx: Int, safeZone: GlyphSafeZone): RenderedIcon? {
         val layer = monochromeLayer(drawable) ?: return null
         return RenderedIcon(
-            GlyphCanvas.normalized(sizePx, safeZoneFraction) { canvas -> drawLayers(canvas, sizePx, layer) },
+            GlyphCanvas.normalized(sizePx, safeZone) { canvas ->
+                layer.setBounds(0, 0, sizePx, sizePx)
+                layer.draw(canvas)
+            },
             AppIconKind.Monochrome,
         )
     }

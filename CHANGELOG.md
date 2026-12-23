@@ -28,6 +28,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - A notification stays in the launcher after a reply as long as the app keeps it.
 - The launcher no longer crashes when an icon pack is installed or chosen.
 - Large icon packs such as Whicons apply at once: the pack is read one time instead of again for every app.
+- Icons made from an app's own picture have the same size as the others, sit in the middle and stay inside the chosen shape. Leftovers of the old background are gone, and closed letters keep their holes.
 - Opening the icon pack settings no longer redraws every icon on Home.
 
 ## [0.1.5] - 2026-12-23

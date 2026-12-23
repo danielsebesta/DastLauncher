@@ -2,8 +2,10 @@ package dev.sebesta.dastlauncher.feature.home.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -18,6 +20,7 @@ internal const val SUGGESTED_APPS_STORE = "home_suggestions"
 
 internal val Context.suggestedAppsStore: DataStore<Preferences> by preferencesDataStore(
     name = SUGGESTED_APPS_STORE,
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
 @Singleton

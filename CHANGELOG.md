@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+- In the open app list, a swipe from the screen edge at the height of the alphabet goes back to Home, on either side. Tapping and sliding along the letters works as before.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

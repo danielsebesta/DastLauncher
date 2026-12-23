@@ -86,6 +86,7 @@ fun HomeRoute(
         loadShortcutIcon = viewModel::loadShortcutIcon,
         loadShortcutRowIcon = viewModel::loadShortcutRowIcon,
         cover = cover,
+        covered = covered,
     )
 }
 

@@ -1,20 +1,22 @@
 package dev.sebesta.dastlauncher.data.icons.conversion
 
+import dev.sebesta.dastlauncher.core.designsystem.shape.GlyphSafeZone
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
 internal object GlyphNormalizer {
-    const val TARGET_FRACTION = 0.56f
+    const val THIN_TARGET = 0.58f
+    const val DENSE_TARGET = 0.53f
 
+    private const val THIN_COVERAGE = 0.35f
+    private const val DENSE_COVERAGE = 0.75f
+    private const val PIXEL_CENTRE = 0.5f
     private const val ALPHA_THRESHOLD = 0.1f
     private const val COVERED_THRESHOLD = 0.5f
 
     private const val MAX_UPSCALE = 3f
-    private const val MIN_CORRECTION = 0.8f
-    private const val MAX_CORRECTION = 1.2f
-    private const val REFERENCE_FILL = 0.45f
-    private const val FILL_FLOOR = 0.05f
 
     data class Measure(
         val left: Int,
@@ -66,22 +68,22 @@ internal object GlyphNormalizer {
     }
 
     fun scaleFor(
-        measure: Measure,
+        ink: GlyphInk,
         tileSize: Int,
         glyphScalePercent: Int = IconConversion.DEFAULT_GLYPH_SCALE_PERCENT,
-        safeZoneFraction: Float = 1f,
+        safeZone: GlyphSafeZone = GlyphSafeZone.Unbounded,
     ): Float {
-        if (measure.isEmpty || tileSize <= 0) return 1f
-        val boxSide = max(measure.boxWidth, measure.boxHeight).toFloat()
-        val correction = sqrt(REFERENCE_FILL / max(measure.boxCoverage, FILL_FLOOR))
-            .coerceIn(MIN_CORRECTION, MAX_CORRECTION)
+        if (tileSize <= 0) return 1f
+        val density = ((ink.boxCoverage - THIN_COVERAGE) / (DENSE_COVERAGE - THIN_COVERAGE)).coerceIn(0f, 1f)
+        val target = THIN_TARGET + (DENSE_TARGET - THIN_TARGET) * density
         val handScale = glyphScalePercent.coerceIn(
             IconConversion.MIN_GLYPH_SCALE_PERCENT,
             IconConversion.MAX_GLYPH_SCALE_PERCENT,
         ) / 100f
-        val wanted = tileSize * TARGET_FRACTION * handScale * correction / boxSide
-        val safeCap = tileSize * safeZoneFraction.coerceIn(0f, 1f) / boxSide
-        return min(min(wanted, safeCap), MAX_UPSCALE)
+        val wanted = tileSize * target * handScale / ink.boxSide
+        val boxCap = tileSize * safeZone.box / ink.boxSide
+        val circleCap = tileSize * safeZone.circle / 2f / ink.reach
+        return minOf(wanted, boxCap, circleCap, MAX_UPSCALE)
     }
 
     fun normalize(
@@ -89,28 +91,16 @@ internal object GlyphNormalizer {
         width: Int,
         height: Int,
         glyphScalePercent: Int = IconConversion.DEFAULT_GLYPH_SCALE_PERCENT,
-        safeZoneFraction: Float = 1f,
+        safeZone: GlyphSafeZone = GlyphSafeZone.Unbounded,
     ): FloatArray {
-        val measure = measure(alpha, width, height)
-        if (measure.isEmpty) return alpha.copyOf()
-        val scale = scaleFor(measure, min(width, height), glyphScalePercent, safeZoneFraction)
-        val scaledWidth = max(1, (measure.boxWidth * scale).toInt())
-        val scaledHeight = max(1, (measure.boxHeight * scale).toInt())
-        val offsetX = (width - scaledWidth) / 2
-        val offsetY = (height - scaledHeight) / 2
-        val result = FloatArray(alpha.size)
-        for (y in 0 until scaledHeight) {
-            for (x in 0 until scaledWidth) {
-                val sourceX = measure.left + (x + 0.5f) / scale - 0.5f
-                val sourceY = measure.top + (y + 0.5f) / scale - 0.5f
-                val targetX = offsetX + x
-                val targetY = offsetY + y
-                if (targetX in 0 until width && targetY in 0 until height) {
-                    result[targetY * width + targetX] = sample(alpha, width, height, sourceX, sourceY)
-                }
-            }
+        val ink = GlyphInk.of(alpha, width, height) ?: return FloatArray(alpha.size)
+        val scale = scaleFor(ink, min(width, height), glyphScalePercent, safeZone)
+        val kept = ink.withoutLeftovers(alpha, width)
+        return FloatArray(alpha.size) { index ->
+            val x = ink.centreX + (index % width + PIXEL_CENTRE - width / 2f) / scale - PIXEL_CENTRE
+            val y = ink.centreY + (index / width + PIXEL_CENTRE - height / 2f) / scale - PIXEL_CENTRE
+            sample(kept, width, height, x, y)
         }
-        return result
     }
 
     fun dilate(alpha: FloatArray, width: Int, height: Int, radius: Int): FloatArray {
@@ -148,14 +138,14 @@ internal object GlyphNormalizer {
     }
 
     private fun sample(alpha: FloatArray, width: Int, height: Int, x: Float, y: Float): Float {
-        val x0 = x.toInt().coerceIn(0, width - 1)
-        val y0 = y.toInt().coerceIn(0, height - 1)
-        val x1 = min(x0 + 1, width - 1)
-        val y1 = min(y0 + 1, height - 1)
-        val fx = (x - x0).coerceIn(0f, 1f)
-        val fy = (y - y0).coerceIn(0f, 1f)
-        val top = alpha[y0 * width + x0] * (1f - fx) + alpha[y0 * width + x1] * fx
-        val bottom = alpha[y1 * width + x0] * (1f - fx) + alpha[y1 * width + x1] * fx
+        fun at(column: Int, row: Int): Float =
+            if (column in 0 until width && row in 0 until height) alpha[row * width + column] else 0f
+        val x0 = floor(x).toInt()
+        val y0 = floor(y).toInt()
+        val fx = x - x0
+        val fy = y - y0
+        val top = at(x0, y0) * (1f - fx) + at(x0 + 1, y0) * fx
+        val bottom = at(x0, y0 + 1) * (1f - fx) + at(x0 + 1, y0 + 1) * fx
         return top * (1f - fy) + bottom * fy
     }
 }

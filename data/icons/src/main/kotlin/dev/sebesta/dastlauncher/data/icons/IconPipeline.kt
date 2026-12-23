@@ -9,7 +9,7 @@ import android.os.Build
 import android.util.LruCache
 import androidx.core.graphics.createBitmap
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
-import dev.sebesta.dastlauncher.core.designsystem.shape.glyphSafeZoneFraction
+import dev.sebesta.dastlauncher.core.designsystem.shape.glyphSafeZone
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.choice.AutomaticPerAppIconChoiceSource
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceSource
@@ -196,7 +196,7 @@ internal class IconPipeline @Inject constructor(
         GlyphExtractionOptions.from(
             conversion = conversion,
             contrastPercent = IconTweakRenderer.resolvedContrastPercent(tweaks, conversion),
-            safeZoneFraction = shape.glyphSafeZoneFraction(),
+            safeZone = shape.glyphSafeZone(),
         )
 
     private fun derivedGlyph(
@@ -208,6 +208,14 @@ internal class IconPipeline @Inject constructor(
         AppIconKind.Monochrome,
     )
 
+    private fun foregroundGlyph(drawable: Drawable, sizePx: Int, options: GlyphExtractionOptions): Bitmap? {
+        val visible = IconRenderer.renderForeground(drawable, sizePx)
+            ?.let { IconTweakRenderer.glyphFromForeground(it, options) } ?: return null
+        val whole = IconRenderer.renderForegroundLayer(drawable, sizePx)
+            ?.let { IconTweakRenderer.glyphFromForeground(it, options) }
+        return whole ?: visible
+    }
+
     private fun derivedPlatformGlyph(
         drawable: Drawable,
         sizePx: Int,
@@ -216,11 +224,7 @@ internal class IconPipeline @Inject constructor(
     ): RenderedIcon? {
         val options = extractionOptions(conversion, shape)
         if (conversion.source != IconConversionSource.ComposedIcon) {
-            IconRenderer.renderForeground(drawable, sizePx)?.let { foreground ->
-                IconTweakRenderer.glyphFromForeground(foreground, options)?.let { glyph ->
-                    return RenderedIcon(glyph, AppIconKind.Monochrome)
-                }
-            }
+            foregroundGlyph(drawable, sizePx, options)?.let { return RenderedIcon(it, AppIconKind.Monochrome) }
             IconRenderer.renderForegroundLayer(drawable, sizePx)
                 ?.let { layer -> IconTweakRenderer.glyphFromPlatedForeground(layer, options) }
                 ?.let { glyph -> return RenderedIcon(glyph, AppIconKind.Monochrome) }
@@ -231,7 +235,7 @@ internal class IconPipeline @Inject constructor(
 
     private fun tonalGlyph(drawable: Drawable, sizePx: Int, shape: AppIconShape): RenderedIcon? =
         IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
-            ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap, shape.glyphSafeZoneFraction()) }
+            ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap, shape.glyphSafeZone()) }
             ?.let { RenderedIcon(it, AppIconKind.Monochrome) }
 
     private fun categoryFallback(id: AppEntryId, request: IconRequest): RenderedIcon? {
@@ -299,13 +303,13 @@ internal class IconPipeline @Inject constructor(
             val glyph = IconRenderer.renderPackGlyph(
                 drawable,
                 request.sizePx,
-                request.appIconShape.glyphSafeZoneFraction(),
+                request.appIconShape.glyphSafeZone(),
             )
             RenderedIcon(
                 IconTweakRenderer.resizeGlyph(
                     glyph.bitmap,
                     conversion,
-                    request.appIconShape.glyphSafeZoneFraction(),
+                    request.appIconShape.glyphSafeZone(),
                 ),
                 glyph.kind,
             )
@@ -451,14 +455,14 @@ internal class IconPipeline @Inject constructor(
                     IconRenderer.renderMonochrome(
                         drawable,
                         request.sizePx,
-                        request.appIconShape.glyphSafeZoneFraction(),
+                        request.appIconShape.glyphSafeZone(),
                     )
                         ?.let { glyph ->
                             RenderedIcon(
                                 IconTweakRenderer.resizeGlyph(
                                     glyph.bitmap,
                                     conversion,
-                                    request.appIconShape.glyphSafeZoneFraction(),
+                                    request.appIconShape.glyphSafeZone(),
                                 ),
                                 glyph.kind,
                             )
@@ -473,14 +477,14 @@ internal class IconPipeline @Inject constructor(
                         IconRenderer.renderMonochrome(
                             drawable,
                             request.sizePx,
-                            request.appIconShape.glyphSafeZoneFraction(),
+                            request.appIconShape.glyphSafeZone(),
                         )
                             ?.let { layer ->
                                 RenderedIcon(
                                     IconTweakRenderer.resizeGlyph(
                                         layer.bitmap,
                                         conversion,
-                                        request.appIconShape.glyphSafeZoneFraction(),
+                                        request.appIconShape.glyphSafeZone(),
                                     ),
                                     layer.kind,
                                 )

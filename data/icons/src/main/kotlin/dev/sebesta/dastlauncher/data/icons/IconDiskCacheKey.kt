@@ -10,7 +10,7 @@ private const val HIGH_NIBBLE_SHIFT = 4
 private const val LOW_NIBBLE_MASK = 0x0F
 private const val KEY_FIELD_SEPARATOR = '\u0000'
 private const val ICON_FILE_EXTENSION = ".icon"
-private const val PIPELINE_VERSION = "glyph-v6"
+private const val PIPELINE_VERSION = "glyph-v7"
 
 internal data class IconDiskCacheKey(
     val profileSerial: Long,
@@ -25,6 +25,7 @@ internal data class IconDiskCacheKey(
             request: IconRequest,
             packageLastUpdateTime: Long,
             packRevision: String,
+            pipelineVersion: String = PIPELINE_VERSION,
         ): IconDiskCacheKey {
             val themed = request.style == IconStyle.Monochrome
             val canonical = buildString {
@@ -46,7 +47,7 @@ internal data class IconDiskCacheKey(
                 append(KEY_FIELD_SEPARATOR)
                 append(request.appIconShape.key)
                 append(KEY_FIELD_SEPARATOR)
-                append(PIPELINE_VERSION)
+                append(pipelineVersion)
             }
             return IconDiskCacheKey(
                 profileSerial = request.id.profileSerial,

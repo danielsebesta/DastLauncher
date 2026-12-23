@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import dev.sebesta.dastlauncher.core.designsystem.shape.GlyphSafeZone
 import dev.sebesta.dastlauncher.data.icons.conversion.GlyphNormalizer
 import dev.sebesta.dastlauncher.data.icons.conversion.GlyphPolarity
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
@@ -23,7 +24,9 @@ private const val HEALTHY_COVERAGE_MAX = 0.55f
 private const val INVERTED_COVERAGE_MIN = 0.12f
 private const val INVERTED_COVERAGE_MAX = 0.45f
 private const val ALPHA_EPSILON = 0.04f
-private const val USABLE_COVERAGE_MIN = 0.01f
+private const val USABLE_COVERAGE_MIN = 0.025f
+private const val HAZE_MAX = 0.6f
+private const val LIFTED_COVERAGE_MIN = 0.045f
 private const val USABLE_COVERAGE_MAX = 0.92f
 private const val USABLE_BOX_FILL_MAX = 0.82f
 private const val OUTLINE_RADIUS_MAX = 3
@@ -65,10 +68,10 @@ internal data class GlyphExtractionOptions(
     val polarity: GlyphPolarity = GlyphPolarity.Automatic,
     val outlinePercent: Int = 0,
     val glyphScalePercent: Int = IconConversion.DEFAULT_GLYPH_SCALE_PERCENT,
-    val safeZoneFraction: Float = 1f,
+    val safeZone: GlyphSafeZone = GlyphSafeZone.Unbounded,
 ) {
     companion object {
-        fun from(conversion: IconConversion, contrastPercent: Int, safeZoneFraction: Float) =
+        fun from(conversion: IconConversion, contrastPercent: Int, safeZone: GlyphSafeZone) =
             GlyphExtractionOptions(
                 contrast = contrastPercent.coerceIn(0, IconConversion.MAX_CONTRAST_PERCENT).toFloat() /
                     IconConversion.MAX_CONTRAST_PERCENT,
@@ -76,7 +79,7 @@ internal data class GlyphExtractionOptions(
                 polarity = conversion.polarity,
                 outlinePercent = conversion.outlinePercent,
                 glyphScalePercent = conversion.glyphScalePercent,
-                safeZoneFraction = safeZoneFraction,
+                safeZone = safeZone,
             )
     }
 }
@@ -171,7 +174,9 @@ internal object DerivedGlyphExtractor {
                 edgeMap(pixels, width, height)
             }
         }
-        return finish(alpha, width, height, options)
+        val leftovers =
+            options.polarity == GlyphPolarity.Automatic && coverage(alpha, bounds, width) < LIFTED_COVERAGE_MIN
+        return finish(if (leftovers) FloatArray(pixels.size) else alpha, width, height, options)
     }
 
     fun isUsable(alpha: FloatArray, width: Int, height: Int): Boolean {
@@ -203,7 +208,7 @@ internal object DerivedGlyphExtractor {
             width,
             height,
             glyphScalePercent = options.glyphScalePercent,
-            safeZoneFraction = options.safeZoneFraction,
+            safeZone = options.safeZone,
         )
     }
 
@@ -377,11 +382,23 @@ internal object DerivedGlyphExtractor {
             }
         }
         for (index in pixels.indices) {
-            if (!flooded[index]) continue
-            alpha[index] *= smoothstep(tolerance * PLATE_FADE_LOW, tolerance * PLATE_FADE_HIGH, toPlate(index))
+            val toPlate = toPlate(index)
+            val enclosedPlate = !flooded[index] && toPlate < tolerance
+            if (!flooded[index] && !enclosedPlate) continue
+            flooded[index] = true
+            alpha[index] *= smoothstep(tolerance * PLATE_FADE_LOW, tolerance * PLATE_FADE_HIGH, toPlate)
         }
-        return alpha
+        return withoutHaze(alpha, flooded, width, height)
     }
+
+    private fun withoutHaze(alpha: FloatArray, flooded: BooleanArray, width: Int, height: Int): FloatArray =
+        FloatArray(alpha.size) { index ->
+            val haze = flooded[index] && alpha[index] < HAZE_MAX &&
+                neighbours(index % width, index / width, width, height).none { (x, y) ->
+                    alpha[y * width + x] >= HAZE_MAX
+                }
+            if (haze) 0f else alpha[index]
+        }
 
     private fun inverted(alpha: FloatArray, pixels: IntArray, bounds: Bounds, width: Int): FloatArray {
         val result = FloatArray(alpha.size)

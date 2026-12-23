@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import dev.sebesta.dastlauncher.core.designsystem.shape.GlyphSafeZone
 import dev.sebesta.dastlauncher.data.icons.conversion.GlyphNormalizer
 import dev.sebesta.dastlauncher.data.icons.conversion.GlyphPolarity
 import org.junit.Assert.assertFalse
@@ -89,7 +90,7 @@ class DerivedGlyphExtractorOptionsTest {
             plateWithDisc(),
             size,
             size,
-            GlyphExtractionOptions(glyphScalePercent = 150, safeZoneFraction = 0.70f),
+            GlyphExtractionOptions(glyphScalePercent = 150, safeZone = GlyphSafeZone(box = 0.70f, circle = 1.4f)),
         )
         val box = GlyphNormalizer.measure(alpha, size, size).boxWidth
         assertTrue("box $box", box <= (size * 0.70f).toInt() + 1)
@@ -104,7 +105,7 @@ class DerivedGlyphExtractorOptionsTest {
         val alpha = DerivedGlyphExtractor.fromForeground(foreground, size, size)
         assertTrue(alpha != null)
         val box = GlyphNormalizer.measure(alpha!!, size, size).boxWidth
-        assertTrue("box $box", box in 40..48)
+        assertTrue("box $box", box in 49..53)
     }
 
     @Test

@@ -103,7 +103,8 @@ fun bluetoothGlanceDevices(
         BluetoothGlanceDevice(
             address = device.address,
             displayName = bluetoothDisplayName(override?.alias, device.name),
-            icon = override?.icon ?: bluetoothIconFor(device.deviceClass, device.majorClass, device.name),
+            icon = override?.icon
+                ?: bluetoothIconFor(device.deviceClass, device.majorClass, device.name, override?.alias),
             batteryPercent = device.batteryPercent,
             alias = override?.alias?.trim()?.takeIf { it.isNotEmpty() },
             manualIcon = override?.icon,

@@ -131,11 +131,19 @@ internal object BluetoothOverrideCodec {
             if (parts.size < 2 || parts[0].isBlank()) return@mapNotNull null
             val override = BluetoothDeviceOverride(
                 alias = parts.getOrNull(2)?.let(::unescape)?.trim()?.takeIf { it.isNotEmpty() },
-                icon = BluetoothDeviceIcon.entries.firstOrNull { it.name == parts[1] },
+                icon = storedIcon(parts[1]),
             )
             if (override.isEmpty) null else parts[0] to override
         }.toMap()
     }
+
+    private fun storedIcon(name: String): BluetoothDeviceIcon? =
+        mergedIcons[name] ?: BluetoothDeviceIcon.entries.firstOrNull { it.name == name }
+
+    private val mergedIcons = mapOf(
+        "Smartwatch" to BluetoothDeviceIcon.Watch,
+        "Headset" to BluetoothDeviceIcon.Headphones,
+    )
 
     private fun escape(value: String): String = value
         .replace("%", "%25")

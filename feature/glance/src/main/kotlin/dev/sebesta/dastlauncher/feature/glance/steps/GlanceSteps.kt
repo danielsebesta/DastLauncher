@@ -27,7 +27,7 @@ internal class GlanceSteps(
         get() = StepsState(
             available = access != StepsAccess.Unavailable,
             on = preferences.enabled.value && access == StepsAccess.Granted,
-            count = latest?.takeIf { it.date == today() }?.count,
+            count = todays()?.count,
         )
 
     fun watch() {
@@ -59,12 +59,14 @@ internal class GlanceSteps(
         when (event) {
             is GlanceEvent.StepsEnabledChanged -> changeEnabled(event.enabled)
             is GlanceEvent.StepsPermissionAnswered -> answer(event)
-            GlanceEvent.StepsTapped -> launcher.openSteps(latest?.sourcePackage)
+            GlanceEvent.StepsTapped -> launcher.openSteps(todays()?.sourcePackage)
             else -> return false
         }
         onChanged()
         return true
     }
+
+    private fun todays(): DailySteps? = latest?.takeIf { it.date == today() }
 
     private fun changeEnabled(enabled: Boolean) {
         permissionToAsk = enabled && access != StepsAccess.Granted

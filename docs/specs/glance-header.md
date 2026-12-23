@@ -125,7 +125,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 - **When it is read.** On resume and once a minute with the clock while Home or Settings is visible; never in the
   background. A failed read keeps the last number of the same day; at midnight the old number disappears at once.
 - **Tap** opens the app today's steps come from: Health Connect names the apps behind the total, and among those that can
-  be opened the one with the most steps today wins. Steps counted by the phone itself have no app, so the tap opens Health
+  be opened the one with the most steps today wins; the apps are compared once a day and again when they change. Steps counted by the phone itself have no app, so the tap opens Health
   Connect, then the system settings. The name of the app stays in memory with the number. A long-press opens the home menu.
 - **Privacy.** The number is health data. It lives in memory only and is never stored, logged or exported; the state that
   holds it does not print it. Only the switch is stored, and it is not part of a backup, because the new phone has to be

@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -29,7 +30,9 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-private const val MAX_LINES = 3
+private const val MAX_LINES = 2
+private const val MAX_LINES_LARGE_FONT = 4
+private const val LARGE_FONT_SCALE = 1.5f
 
 private val ItemPadding = PaddingValues(horizontal = Spacing.Large / 2, vertical = Spacing.Medium / 2)
 
@@ -45,9 +48,10 @@ internal fun GlanceItem(
     GlanceItem(tap = tap, modifier = modifier, icon = icon, description = description) {
         Text(
             text = text,
+            modifier = if (description != null) Modifier.clearAndSetSemantics {} else Modifier,
             style = DastTheme.onWallpaperColors.shadowed(style),
             color = DastTheme.onWallpaperColors.onWallpaperVariant,
-            maxLines = MAX_LINES,
+            maxLines = if (LocalDensity.current.fontScale >= LARGE_FONT_SCALE) MAX_LINES_LARGE_FONT else MAX_LINES,
             overflow = TextOverflow.Ellipsis,
         )
     }

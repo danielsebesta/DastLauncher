@@ -137,6 +137,17 @@ class GlanceStepsTest {
     }
 
     @Test
+    fun yesterdaysAppIsNotOpenedAfterMidnight() = runTest {
+        source.steps = DailySteps(TODAY, 6_240, "com.example.fitness")
+        val steps = steps()
+        today = TODAY.plusDays(1)
+
+        steps.handle(GlanceEvent.StepsTapped)
+
+        assertNull(launcher.stepsSource)
+    }
+
+    @Test
     fun theNumberIsNeverPrinted() {
         val printed = StepsState(available = true, on = true, count = 6_240).toString() + DailySteps(TODAY, 6_240)
 

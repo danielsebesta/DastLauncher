@@ -163,7 +163,6 @@ class BluetoothGlanceUiTest {
         showRow(device(battery = null))
 
         compose.onNodeWithContentDescription("Headphones connected").assertIsDisplayed()
-        compose.onNodeWithText("Headphones").assertIsDisplayed()
     }
 
     @Test

@@ -7,6 +7,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTouchHeightIsEqualTo
 import androidx.compose.ui.test.assertTouchWidthIsEqualTo
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -236,18 +238,22 @@ internal class GlanceHeaderTest {
         show(GlancePreviewData.idle.copy(date = "Thu 17 Dec", batteryPercentOnDateLine = 97))
 
         compose.onNodeWithText("Thu 17 Dec").assertIsDisplayed()
-        compose.onNodeWithText("97%").assertIsDisplayed()
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.glance_slot_battery_percent, 97),
+        ).assertIsDisplayed()
+        compose.onNodeWithText("97%").assertDoesNotExist()
     }
 
     @Test
     fun everyItemOpensItsOwnTarget() {
         show(GlancePreviewData.everything)
 
-        listOf("14:30", "Sat 12 Dec", "97%").forEach { compose.onNodeWithText(it).performClick() }
+        listOf("14:30", "Sat 12 Dec").forEach { compose.onNodeWithText(it).performClick() }
+        compose.onNodeWithContentDescription("97%", substring = true).performClick()
         compose.onNodeWithText("6,240", substring = true).performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on)).performClick()
         compose.onNodeWithText("Dentist", substring = true).performClick()
-        compose.onNodeWithText("Pixel Buds", substring = true).performClick()
+        compose.onNodeWithContentDescription("Pixel Buds", substring = true).performClick()
 
         assertEquals(
             listOf(
@@ -279,10 +285,26 @@ internal class GlanceHeaderTest {
     }
 
     @Test
+    fun aTapOnTheEdgeOfAnItemStaysWithThatItem() {
+        show(GlancePreviewData.everything)
+
+        compose.onNodeWithText("Sat 12 Dec").performTouchInput {
+            click(Offset(centerX, bottom - 1f))
+            click(Offset(right - 1f, centerY))
+        }
+        compose.onNodeWithText("Dentist", substring = true).performTouchInput { click(Offset(1f, 1f)) }
+
+        assertEquals(listOf(GlanceEvent.DateTapped, GlanceEvent.DateTapped, GlanceEvent.SlotTapped), events)
+    }
+
+    @Test
     fun everyItemHasTheSameHeightAndTheItemsTouchWithoutGaps() {
         show(GlancePreviewData.everything)
 
-        fun bounds(text: String) = compose.onNodeWithText(text, substring = true).fetchSemanticsNode().boundsInRoot
+        fun bounds(text: String) = compose
+            .onNode(hasText(text, substring = true) or hasContentDescription(text, substring = true))
+            .fetchSemanticsNode()
+            .boundsInRoot
         val items = listOf("Sat 12 Dec", "97%", "6,240", "Dentist", "Pixel Buds").map(::bounds)
 
         assertEquals(1, items.map { it.height }.distinct().size)

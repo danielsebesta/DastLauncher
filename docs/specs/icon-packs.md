@@ -43,7 +43,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 15. If the drawable a pack names for an entry cannot be loaded, the pack counts as not matching that entry and the next source is used. The user sees no error.
 16. **Choice:** an app no pack covers keeps its platform icon; DastLauncher draws no pack background, mask or recolouring behind it. Reason: most current packs ship none, a mixed list is honest, and the user can pick a drawable for any app by hand.
 17. A drawable that is itself an adaptive icon is treated as an app's adaptive icon: Icon shape (rule 31) applies to it. Every other pack drawable follows rule 34.
-18. A later pack fills what an earlier one does not cover. A user can put a broad pack under a small one.
+18. What the chosen pack does not cover keeps the next source of rule 12, never the art of another installed pack. The one exception is a list of several packs left by an early version or its backup: it still fills gaps in its old order until another source is chosen.
 
 ### 2.4 Calendar icons
 
@@ -107,7 +107,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 
 ### 2.10 Reset and backup
 
-61. "Reset this section" on Appearance sets the pack list to empty and Icon shape to System, with the Undo of [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 42. It leaves per-app choices alone, as [customisation.md](customisation.md) section 4 says.
+61. "Reset this section" on Appearance sets the source back to Material You and Icon shape to System, with the Undo of [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 42. It leaves per-app choices alone, as [customisation.md](customisation.md) section 4 says.
 62. "Reset all settings" does the same for these rows and keeps per-app choices ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 41). An action that resets every per-app icon at once is planned and not built; a single app is reset in its icon picker.
 63. An export carries the chosen source and the shape by stable names, and each entry's pack choice as pack package and drawable name ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 44).
 64. An import skips packs and per-app choices whose pack is not installed and lists them in the report; importing again after installing the pack picks them up ([settings-backup-onboarding.md](settings-backup-onboarding.md) rules 54 and 57). An unknown shape name falls back to System and is listed.
@@ -181,7 +181,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 7. Data
 
-- **DataStore (settings):** the ordered list of pack package names, Icon shape. Unknown values fall back to the defaults.
+- **DataStore (settings):** the package name of the chosen pack (stored as a list; empty means Material You or Material Symbols), Icon shape. Unknown values fall back to the defaults.
 - **Room:** each entry's choice as a reference: Automatic, "App icon", pack package and drawable name, or the name of a picked-image file. Keyed by entry identity with the profile serial ([app-index-and-profiles.md](app-index-and-profiles.md) section 7), personal and work only. The pack index (rule 25).
 - **Files:** picked images, in private storage (rule 48). The pack bitmap cache, in the cache directory (rule 26), which the system may clear.
 - **Memory only:** finished icons, parse state and retry timers, and every icon and key of a Private Space entry.

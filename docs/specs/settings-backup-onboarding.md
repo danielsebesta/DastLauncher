@@ -201,7 +201,7 @@ W8. About > "What's new" opens the same sheet with every version the APK carries
 | Appearance | Black background in dark theme | Switch | Off | customisation |
 | Appearance | Wallpaper dim | Slider, 0–80 % | 25 % | customisation |
 | Appearance | Font | List picker | Bundled font | customisation |
-| Appearance | Icon packs | Reorderable list | None (app icons) | customisation |
+| Appearance | Icon pack | One choice from a list | Material You | icon packs |
 | Appearance | Icon shape | List picker | System shape | customisation |
 | Appearance | Show icons / Show labels | Switches (rule 37) | On / On | home |
 | Appearance | Language | Opens system page | Current app language | this spec |

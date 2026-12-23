@@ -12,7 +12,7 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 
 ### 2.1 Where it lives, and live previews
 
-1. Every row of this spec sits in Settings > Appearance, in this order: sample pane, Theme, Black background in dark theme, Wallpaper dim, Font, Clock style, List density, Icon packs, Icon shape. The rows "Show icons" and "Show labels" (home spec) and "Language" ([settings-backup-onboarding.md](settings-backup-onboarding.md)) follow them. Hand side is "Thumb side" in Settings > Home (rule 41).
+1. Every row of this spec sits in Settings > Appearance, in this order: sample pane, Theme, Black background in dark theme, Wallpaper dim, Font, Clock style, List density, Icon pack, Icon shape. The rows "Show icons" and "Show labels" (home spec) and "Language" ([settings-backup-onboarding.md](settings-backup-onboarding.md)) follow them. Hand side is "Thumb side" in Settings > Home (rule 41).
 2. The sample pane opens with Appearance, App list and rail, and **Home** (this spec adds Home to the two sections that [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 28 names, because thumb side changes the layout). It is made of the real home composables fed with fixed sample state, not of a second drawing. It holds: a glance header with the clock in the chosen style and today's date; three favourite rows (the user's first three favourites, or the first three launchable apps when there are none) drawn with the current icons, density and font; a short rail with the letter C selected; and a strip of surface with a search field, a switch and a filled button, so the surface roles show too.
 3. The pane redraws in the same frame as a control changes. A slider redraws while the thumb moves. Reduced motion means no transition, only the new state.
 4. The pane sits over the user's real wallpaper. The settings window leaves a transparent cut-out where the pane is, so the wallpaper shows through without any read permission (section 6). Touches on the pane do nothing. TalkBack reads one description, "Sample of home with your current settings", and not its parts.
@@ -141,17 +141,17 @@ Defaults here win over the table in [settings-backup-onboarding.md](settings-bac
 | Appearance | Font | List picker | Roboto Flex |
 | Appearance | Clock style (new) | Grid of eight typographic samples (rules 32–35) | Default |
 | Appearance | List density (new) | Button group: Compact, Comfortable, Spacious | Comfortable |
-| Appearance | Icon packs, Icon shape | As [icon-packs.md](icon-packs.md) | Empty, System |
+| Appearance | Icon pack, Icon shape | As [icon-packs.md](icon-packs.md) | Material You, System |
 | Home | Thumb side | Button group: Left, Right | Right |
 
 "Reset this section" on Appearance returns every Appearance row to its default and leaves per-app icon choices alone, as [settings-backup-onboarding.md](settings-backup-onboarding.md) rules 41–42 say. The same action on Home resets Thumb side.
 
-Settings search finds the rows by their titles and these hidden synonyms: dark mode, night mode, amoled, pitch black, oled (Black background); brightness, darken (Wallpaper dim); typeface, text, letters (Font); time, clock face, digits (Clock style); compact, spacing, rows, size (List density); left-handed, lefty, mirror, handedness (Thumb side); icon theme, monochrome (Material You in Icon packs). A search for "custom colour" opens Appearance and highlights Accent source.
+Settings search finds the rows by their titles and these hidden synonyms: dark mode, night mode, amoled, pitch black, oled (Black background); brightness, darken (Wallpaper dim); typeface, text, letters (Font); time, clock face, digits (Clock style); compact, spacing, rows, size (List density); left-handed, lefty, mirror, handedness (Thumb side); icon theme, monochrome (Material You in Icon pack). A search for "custom colour" opens Appearance and highlights Accent source.
 
 ## 5. Accessibility
 
 - **TalkBack.** Every row reads title, value and state. The Wallpaper dim slider reads its percentage and moves in steps with the standard increase and decrease actions. The sample pane is one described element (rule 4). The icon picker's cells read the drawable name, and its sections are headings. Changes to theme, font, density and thumb side are announced by the control's new value, not by describing the whole screen.
-- **Switch Access.** Every control works without dragging: the slider has increase and decrease, the icon pack list has "Move up" and "Move down" ([icon-packs.md](icon-packs.md)).
+- **Switch Access.** Every control works without dragging: the slider has increase and decrease, and an icon source is one selectable row ([icon-packs.md](icon-packs.md)).
 - **Large text.** Rows wrap. Button groups whose labels do not fit become list pickers. The sample pane becomes "Show sample" (rule 5). Density never reduces a row below what the text needs.
 - **Reduced motion.** The sample pane, theme changes, font changes and icon changes swap with no transition. The wallpaper text pair swaps instantly.
 - **RTL.** Settings follow the layout direction and are not mirrored by thumb side. Home keeps the thumb side physical (rule 44). Clock digits stay left to right.

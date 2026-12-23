@@ -20,6 +20,7 @@
  */
 package dev.sebesta.dastlauncher.data.icons
 
+import dev.sebesta.dastlauncher.data.icons.resolve.ComponentInfoText
 import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
 import org.xmlpull.v1.XmlPullParser
 
@@ -35,7 +36,7 @@ internal object AppFilterParser {
         while (event != XmlPullParser.END_DOCUMENT) {
             if (event == XmlPullParser.START_TAG) {
                 when (parser.name) {
-                    "item" -> item(parser)?.let(items::add)
+                    "item" -> if (items.size < MAX_ITEMS) item(parser)?.let(items::add)
                     "calendar" -> calendar(parser)?.let(calendars::add)
                     "iconback" -> back = imageNames(parser)
                     "iconmask" -> mask = imageNames(parser).firstOrNull()
@@ -68,13 +69,10 @@ internal object AppFilterParser {
 
     private fun componentName(raw: String?): String? {
         val trimmed = raw?.trim().orEmpty()
-        if (trimmed.isEmpty()) return null
-        return trimmed.takeIf { componentInfo.matches(it) || genericKey.matches(it) || suffixedKey.matches(it) }
+        return trimmed.takeIf { ComponentInfoText.isWellFormed(it) }
     }
 
-    private val componentInfo = Regex("""ComponentInfo\{[^/{}]+/[^{}]+}""")
-    private val genericKey = Regex("""^:[A-Z][A-Z0-9_]*$""")
-    private val suffixedKey = Regex("""ComponentInfo\{[^/{}]+/[^{}]+\}(:[A-Z][A-Z0-9_]*)$""")
+    const val MAX_ITEMS = 100_000
 }
 
 internal data class ParsedAppFilter(

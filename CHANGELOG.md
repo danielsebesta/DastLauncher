@@ -9,6 +9,11 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Search opens only after a clear swipe up: a long pull, or a short quick flick. A small pull just stretches Home a little, and search no longer shows through.
 - Swiping up or down on Home vibrates once, when search or the notifications open. Pulling and letting go is silent.
 
+### Fixed
+- The launcher no longer crashes when an icon pack is installed or chosen.
+- Large icon packs such as Whicons apply at once: the pack is read one time instead of again for every app.
+- Opening the icon pack settings no longer redraws every icon on Home.
+
 ## [0.1.5] - 2026-12-23
 
 ### Added

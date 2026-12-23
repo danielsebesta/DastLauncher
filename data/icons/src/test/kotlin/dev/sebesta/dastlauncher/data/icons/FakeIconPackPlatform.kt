@@ -14,8 +14,10 @@ internal class FakeIconPackPlatform : IconPackPlatform {
     val drawableFailures = mutableMapOf<Pair<String, String>, Throwable>()
     val forgotten = mutableListOf<String>()
     var appFilterOpens = 0
+    var lookUps = 0
 
     override fun installedPacks(): List<InstalledIconPack> {
+        lookUps++
         installedPacksFailure?.let { throw it }
         return packs
     }

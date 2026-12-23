@@ -31,6 +31,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.model.MessageAttachment
+import dev.sebesta.dastlauncher.core.ui.notifications.previewLine
+import dev.sebesta.dastlauncher.data.notifications.model.SheetSummary
 import dev.sebesta.dastlauncher.feature.glance.R
 
 private const val STACKED_FONT_SCALE = 1.5f
@@ -73,12 +76,15 @@ internal fun NotificationSummaryItemRow(
                 .heightIn(min = Sizes.MinTouchTarget)
                 .padding(vertical = Spacing.Small),
         ) {
-            val lead = notification.title
-                ?: stringResource(R.string.glance_summary_contents_hidden).takeIf { notification.contentsHidden }
-            TitleAndAge(lead = lead, age = relativeTime(LocalContext.current, notification.postedAtMillis, nowMillis))
-            notification.text?.let { text ->
+            val contents = notification.contents
+            val line = previewLine(contents.text, contents.own, contents.sender, contents.attachment)
+            TitleAndAge(
+                lead = contents.title,
+                age = relativeTime(LocalContext.current, notification.postedAtMillis, nowMillis),
+            )
+            if (line.isNotEmpty()) {
                 Text(
-                    text = text,
+                    text = line,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -97,11 +103,11 @@ internal fun NotificationSummaryItemRow(
 }
 
 @Composable
-private fun TitleAndAge(lead: String?, age: String) {
+private fun TitleAndAge(lead: String, age: String) {
     val style = MaterialTheme.typography.titleSmall
     val color = MaterialTheme.colorScheme.onSurface
     when {
-        lead == null -> Text(text = age, style = style, color = color, maxLines = 1)
+        lead.isEmpty() -> Text(text = age, style = style, color = color, maxLines = 1)
 
         LocalDensity.current.fontScale >= STACKED_FONT_SCALE -> Column {
             Text(text = lead, style = style, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -134,7 +140,12 @@ private fun NotificationSummaryItemRowPreview() {
     DastLauncherTheme {
         NotificationSummaryItemRow(
             appLabel = "Chat",
-            notification = SummaryNotification("k", "Alice", "Are we still on for lunch?", 0, clearable = true),
+            notification = SummaryNotification(
+                key = "k",
+                contents = SheetSummary("Alice", "Are we still on for lunch?"),
+                postedAtMillis = 0,
+                clearable = true,
+            ),
             nowMillis = PREVIEW_MINUTES_AGO * DateUtils.MINUTE_IN_MILLIS,
             onEvent = {},
         )
@@ -143,11 +154,16 @@ private fun NotificationSummaryItemRowPreview() {
 
 @Preview
 @Composable
-private fun NotificationSummaryItemRowHiddenPreview() {
+private fun NotificationSummaryItemRowPhotoPreview() {
     DastLauncherTheme {
         NotificationSummaryItemRow(
-            appLabel = "Bank",
-            notification = SummaryNotification("k", null, null, 0, clearable = false),
+            appLabel = "Chat",
+            notification = SummaryNotification(
+                key = "k",
+                contents = SheetSummary("Hike", sender = "Bob", attachment = MessageAttachment.Image),
+                postedAtMillis = 0,
+                clearable = false,
+            ),
             nowMillis = DateUtils.HOUR_IN_MILLIS,
             onEvent = {},
         )

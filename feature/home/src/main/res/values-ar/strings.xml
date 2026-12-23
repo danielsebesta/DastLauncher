@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">فتح قائمة التطبيقات</string>
   <string name="home_action_search">البحث</string>
   <string name="home_action_notifications">الإشعارات</string>
-  <string name="home_preview_own_message">أنت: %1$s</string>
   <string name="home_action_lock_screen">قفل الشاشة</string>
   <string name="home_screen_lock_unavailable">فعّل خدمة قفل الشاشة في الإعدادات › الإيماءات.</string>
   <string name="home_notification_shade_unavailable">غير مدعوم على هذا الجهاز. اسحب لأسفل من الأعلى بدلًا من ذلك.</string>

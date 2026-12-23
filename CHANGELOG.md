@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+- The notification summary shows what your notifications say instead of "Contents hidden".
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

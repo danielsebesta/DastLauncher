@@ -12,6 +12,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.MessageAttachment
+import dev.sebesta.dastlauncher.data.notifications.model.SheetSummary
 import dev.sebesta.dastlauncher.feature.glance.R
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -19,6 +21,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import dev.sebesta.dastlauncher.core.ui.R as UiR
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h800dp-xhdpi")
@@ -38,8 +41,11 @@ internal class NotificationSummaryContentTest {
         }
     }
 
-    private fun note(key: String, title: String?, text: String? = null, clearable: Boolean = true) =
-        SummaryNotification(key = key, title = title, text = text, postedAtMillis = 1_000L, clearable = clearable)
+    private fun note(key: String, title: String, text: String = "", clearable: Boolean = true) =
+        note(key, SheetSummary(title, text), clearable)
+
+    private fun note(key: String, contents: SheetSummary, clearable: Boolean = true) =
+        SummaryNotification(key = key, contents = contents, postedAtMillis = 1_000L, clearable = clearable)
 
     private fun group(vararg notifications: SummaryNotification) = NotificationSummaryGroup(
         appId = chat,
@@ -83,10 +89,11 @@ internal class NotificationSummaryContentTest {
     }
 
     @Test
-    fun aNotificationWithNothingToShowSaysItsContentsAreHidden() {
-        show(withGroups(group(note("secret", null, text = null, clearable = false))))
+    fun aPhotoInAGroupSaysWhoSentIt() {
+        val photo = SheetSummary("Hike", sender = "Bob", attachment = MessageAttachment.Image)
+        show(withGroups(group(note("photo", photo, clearable = false))))
 
-        compose.onNodeWithText(context.getString(R.string.glance_summary_contents_hidden), useUnmergedTree = true)
+        compose.onNodeWithText("Bob: ${context.getString(UiR.string.ui_attachment_photo)}", useUnmergedTree = true)
             .assertIsDisplayed()
         compose.onNodeWithContentDescription(context.getString(R.string.glance_summary_dismiss_notification, "Chat"))
             .assertDoesNotExist()

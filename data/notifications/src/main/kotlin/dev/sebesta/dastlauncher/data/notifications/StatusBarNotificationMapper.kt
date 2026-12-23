@@ -81,7 +81,6 @@ internal class StatusBarNotificationMapper @Inject constructor(
             ongoingEvent = flags and Notification.FLAG_ONGOING_EVENT != 0,
             clearable = notification.isClearable,
             secret = posted.visibility == Notification.VISIBILITY_SECRET,
-            privateVisibility = posted.visibility == Notification.VISIBILITY_PRIVATE,
             mediaSession =
             runCatching { posted.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) }.getOrNull() == true,
             autoCancel = flags and Notification.FLAG_AUTO_CANCEL != 0,

@@ -70,7 +70,6 @@
   <string name="glance_summary_open">Ouvrir</string>
   <string name="glance_summary_work">Travail</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">Contenu masqué</string>
   <string name="glance_summary_open_failed">Impossible d\'ouvrir la notification</string>
   <string name="glance_summary_empty_title">Aucune notification</string>
   <string name="glance_summary_empty_message">Vous êtes à jour.</string>

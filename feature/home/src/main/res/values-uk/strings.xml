@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">Відкрити список додатків</string>
   <string name="home_action_search">Пошук</string>
   <string name="home_action_notifications">Сповіщення</string>
-  <string name="home_preview_own_message">Ви: %1$s</string>
   <string name="home_action_lock_screen">Заблокувати екран</string>
   <string name="home_screen_lock_unavailable">Для блокування потрібна служба блокування екрана DastLauncher, а вона вимкнена. Увімкніть її в налаштуваннях, у розділі «Жести».</string>
   <string name="home_notification_shade_unavailable">Android не дозволяє DastLauncher відкривати панель сповіщень на цьому телефоні. Проведіть пальцем униз від верхнього краю.</string>

@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.data.apps.AppShortcut
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
@@ -132,14 +133,14 @@ class AppSheetMappingTest {
             ),
             pinnedShortcutIds = setOf("share"),
             screenTime = ScreenTimeInfo(minutesToday = 42, usageAccessGranted = true),
-            sendingReplyKeys = setOf("key"),
+            replies = mapOf("key" to ReplyStatus.Sending),
             isMusicApp = true,
             pauseBeforeOpening = true,
         )
 
         assertEquals(listOf(false, true), content.shortcuts.map { it.pinned })
         assertEquals(ScreenTimeInfo(42, true), content.screenTime)
-        assertEquals(setOf("key"), content.sendingReplyKeys)
+        assertEquals(mapOf("key" to ReplyStatus.Sending), content.replies)
         assertTrue(content.isMusicApp)
         assertTrue(content.pauseBeforeOpening)
     }

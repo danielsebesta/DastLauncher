@@ -35,6 +35,7 @@ import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
@@ -187,8 +188,9 @@ class AppSheetViewModelTest {
             return cards.map { it[packageName to profileSerial].orEmpty() }
         }
 
-        override fun open(key: String) {
+        override fun open(key: String): Boolean {
             calls += "open:$key"
+            return true
         }
 
         override fun dismiss(key: String) {
@@ -199,8 +201,9 @@ class AppSheetViewModelTest {
             calls += "clear:${keys.joinToString(",")}"
         }
 
-        override fun perform(key: String, actionId: String) {
+        override fun perform(key: String, actionId: String): Boolean {
             calls += "perform:$key:$actionId"
+            return true
         }
 
         override fun reply(key: String, actionId: String, text: String): Boolean {
@@ -476,7 +479,7 @@ class AppSheetViewModelTest {
 
         val options = viewModel.options()!!
         assertEquals(OptionsNotice.ReplyFailed, options.notice)
-        assertTrue(options.content.sendingReplyKeys.isEmpty())
+        assertEquals(mapOf("key" to ReplyStatus.Failed), options.content.replies)
         assertEquals(listOf("reply:key:0:9"), source.calls)
     }
 

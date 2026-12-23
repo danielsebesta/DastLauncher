@@ -1,32 +1,55 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccessTime
+import androidx.compose.material.icons.outlined.Backup
+import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Gesture
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SortByAlpha
+import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.ui.graphics.vector.ImageVector
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
+import androidx.compose.material.icons.Icons as MaterialIcons
 
 internal enum class SettingsSection(
-    @StringRes val title: Int,
-    val page: SettingsPage?,
-    val symbol: String,
-    val vector: ImageVector? = null,
+    val icon: ImageVector,
+    @param:StringRes val summary: Int,
+    val page: SettingsPage? = null,
+    val action: SearchableSetting? = null,
 ) {
-    Appearance(R.string.settings_section_appearance, SettingsPage.Appearance, "image"),
-    Home(R.string.settings_section_home, SettingsPage.Home, "home"),
-
-    Modes(R.string.settings_modes_title, SettingsPage.Modes, "schedule"),
-    Search(R.string.settings_section_search, SettingsPage.Search, "search"),
+    Theme(MaterialIcons.Outlined.Palette, R.string.settings_root_theme, SettingsPage.Theme),
+    Icons(MaterialIcons.Outlined.Category, R.string.settings_root_icons, SettingsPage.Icons),
+    Text(MaterialIcons.Outlined.TextFields, R.string.settings_root_text, SettingsPage.Text),
+    Home(MaterialIcons.Outlined.Home, R.string.settings_root_home, SettingsPage.Home),
+    Rail(MaterialIcons.Outlined.SortByAlpha, R.string.settings_root_rail, SettingsPage.Rail),
+    Glance(MaterialIcons.Outlined.AccessTime, R.string.settings_root_glance, SettingsPage.Glance),
+    DastButton(MaterialIcons.Outlined.TouchApp, R.string.settings_root_dast_button, SettingsPage.DastButton),
+    Modes(MaterialIcons.Outlined.Layers, R.string.settings_root_modes, SettingsPage.Modes),
     Notifications(
-        R.string.settings_section_notifications,
+        MaterialIcons.Outlined.Notifications,
+        R.string.settings_root_notifications,
         SettingsPage.Notifications,
-        "music_note",
-        Icons.Outlined.Notifications,
     ),
-    Gestures(R.string.settings_section_gestures, SettingsPage.Gestures, "settings", Icons.Outlined.Gesture),
-    Privacy(R.string.settings_section_privacy, SettingsPage.Privacy, "lock"),
-    Backup(R.string.settings_section_backup, SettingsPage.Backup, "upload"),
-    About(R.string.settings_section_about, SettingsPage.About, "menu_book"),
+    Gestures(MaterialIcons.Outlined.Gesture, R.string.settings_root_gestures, SettingsPage.Gestures),
+    Search(MaterialIcons.Outlined.Search, R.string.settings_root_search, SettingsPage.Search),
+    Backup(MaterialIcons.Outlined.Backup, R.string.settings_root_backup, SettingsPage.Backup),
+    Guide(MaterialIcons.Outlined.Explore, R.string.settings_root_guide, action = SearchableSetting.SetupGuide),
+    Privacy(MaterialIcons.Outlined.Lock, R.string.settings_private_space_title, SettingsPage.Privacy),
+    About(MaterialIcons.Outlined.Info, R.string.settings_root_about, SettingsPage.About),
+    ;
+
+    @get:StringRes
+    val title: Int
+        get() = page?.title ?: checkNotNull(action).title
 }

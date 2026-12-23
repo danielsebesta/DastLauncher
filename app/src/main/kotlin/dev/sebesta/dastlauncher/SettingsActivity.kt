@@ -49,6 +49,7 @@ class SettingsActivity : ComponentActivity(), LauncherKeyHostOwner {
                         settings = { openGuide ->
                             SettingsRoute(
                                 onOpenGuide = openGuide,
+                                onRestart = { LauncherRestart(this).restart() },
                                 onOpenHomeSettings = { startSafely(Intent(Settings.ACTION_HOME_SETTINGS)) },
                                 onOpenAppInfo = {
                                     startSafely(

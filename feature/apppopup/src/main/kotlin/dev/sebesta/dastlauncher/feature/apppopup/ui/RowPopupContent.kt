@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -27,7 +29,6 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibil
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
-import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
@@ -50,6 +51,9 @@ internal fun RowPopupContent(
 ) {
     val content = state.content
     val blocks = state.blocks(hasWidgetSlot = widget != null)
+    val nothingLeft = state.outOfNotifications && blocks.isEmpty
+    val close by rememberUpdatedState(onClose)
+    LaunchedEffect(nothingLeft) { if (nothingLeft) close() }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
     var notificationsOnly by rememberSaveable { mutableStateOf(false) }
@@ -57,13 +61,11 @@ internal fun RowPopupContent(
     Column(modifier) {
         val header = content.toHeader(LocalContext.current.packageName)
         val onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) }
-        val closeTint = MaterialTheme.colorScheme.onSurfaceVariant
         val headingStyle = MaterialTheme.typography.labelMedium
         SheetHeader(
             header = header,
-            onClose = onClose,
+            onClose = null,
             onActivate = onActivate,
-            closeTint = closeTint,
             icon = icon ?: { LetterIcon(label = header.title, profile = header.profile) },
         )
         StateLineAndWidget(blocks = blocks, widget = widget.takeUnless { only }, onEvent = onEvent)
@@ -78,11 +80,13 @@ internal fun RowPopupContent(
                 notifications = notifications,
                 nowMillis = nowMillis,
                 onEvent = onEvent,
-                sendingKeys = state.content.sendingReplyKeys,
-                replyFailed = state.notice is PopupNotice.ReplyFailed,
+                replies = state.content.replies,
+                performed = state.content.performed,
                 headingStyle = headingStyle,
                 notificationsOnly = only,
-                onToggleNotificationsOnly = { notificationsOnly = !notificationsOnly },
+                onToggleNotificationsOnly = {
+                    notificationsOnly = !notificationsOnly
+                }.takeIf { blocks.hasMoreThanCards },
             )
         }
         if (!only) {

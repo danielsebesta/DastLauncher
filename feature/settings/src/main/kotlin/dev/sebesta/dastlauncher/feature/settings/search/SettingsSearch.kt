@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.search
 
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
-import dev.sebesta.dastlauncher.feature.settings.path
 
 internal object SettingsSearch {
     private val wordSeparators = Regex("[^\\p{L}\\p{N}]+")
@@ -21,7 +20,7 @@ internal object SettingsSearch {
         return matches.sortedByDescending { (_, inTitle) -> inTitle }.map { (entry, _) -> entry }
     }
 
-    private fun SearchableSetting.otherTexts(): List<Int> = details + listOfNotNull(synonyms) + page.path()
+    private fun SearchableSetting.otherTexts(): List<Int> = details + listOfNotNull(synonyms) + page.title
 
     private fun SettingsStrings.wordsOf(ids: List<Int>): List<String> = ids.flatMap { id -> texts(id) }.flatMap(::words)
 

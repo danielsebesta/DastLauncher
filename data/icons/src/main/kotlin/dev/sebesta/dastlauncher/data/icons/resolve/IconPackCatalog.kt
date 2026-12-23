@@ -10,6 +10,8 @@ internal data class IconPackCatalog(
     val themed: Boolean = false,
     val stamp: String = "",
 ) {
+    val index: IconPackIndex by lazy { IconPackIndex.of(this) }
+
     data class Item(
         val component: String,
         val drawable: String,

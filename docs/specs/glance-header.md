@@ -14,11 +14,14 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 2. **Typography and contrast:** the clock uses Material 3's emphasised display/headline typography roles, which are reserved exclusively for the Glance header (`PLAN.md` §4). Text and icons use `onWallpaper` and `onWallpaperVariant`, backed by an adaptive contrast scrim whenever wallpaper luminance contrast falls below 4.5:1 (or a fixed scrim when the wallpaper reports no colour hints).
 3. **Three lines at rest:**
    - **Line 1 (Clock):** current local time in the device's 12-hour or 24-hour format (`DateFormat.is24HourFormat`), without seconds. Updates immediately on `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, and `ACTION_TIMEZONE_CHANGED`.
-   - **Clock styles:** the time can be drawn in the typographic styles or as a **dot matrix** — a grid of lit dots whose glyphs are written in code, with no font or asset. The dots use the same monochrome ink as the text clock styles, with no background, outline or glow: no container, card, wash or unlit grid, only solid dots straight on the wallpaper. Brightness adjusts dot opacity and dot size is adjustable. It can optionally show seconds in smaller dots after the minutes and the numeric date in dots under the time in place of the text date line (the text line returns while a battery percent rides on it). A minute change springs the dots that differ on the expressive effects spring, never linearly; reduced motion swaps at once. The dots are drawn in the draw phase: without seconds nothing updates between minutes, and with them only the face redraws, never the header around it. At a 200 % font or on a narrow display the cells shrink to the width given instead of clipping. TalkBack reads the time (and the date, when it is in dots) in words, whatever the dots show.
+   - **Clock styles:** the time can be drawn in the typographic styles or as a **dot matrix** — a grid of lit dots whose glyphs are written in code, with no font or asset. The dots use the same monochrome ink as the text clock styles, with no background, outline or glow: no container, card, wash or unlit grid, only solid dots straight on the wallpaper. Brightness adjusts dot opacity and dot size is adjustable. It can optionally show seconds in smaller dots after the minutes and the numeric date in dots under the time in place of the text date. The date in dots is an item of its own, so a tap on it opens the date target, not the clock. A minute change springs the dots that differ on the expressive effects spring, never linearly; reduced motion swaps at once. The dots are drawn in the draw phase: without seconds nothing updates between minutes, and with them only the face redraws, never the header around it. At a 200 % font or on a narrow display the cells shrink to the width given instead of clipping. TalkBack reads the time, and the date as its own stop, in words, whatever the dots show.
    - **Line 2 (Date, optional weather, Search button):** formatted date in the user's locale (short weekday, day, month, e.g. `"Sat 12 Dec"` / `"so 12. 12."`), followed by an inline weather summary (`"· 8 °C"` with condition icon) when weather sharing is active and fresh, and the Search icon button (`>= 48 dp` target) at the trailing edge of the header.
    - **Line 3 (Adaptive slot):** shows at most **one** contextual item at a time (2.3), or collapses to zero height when nothing qualifies.
+   - **One item, one geometry:** the date, battery, steps, Do Not Disturb moon, slot, Bluetooth device and Bluetooth access are all drawn by the same `GlanceItem`: an optional icon of one size (`Sizes.GlanceIcon`, 20 dp, growing with the font), a 4 dp gap, then the text; the icon is centred on the first line of the text, also when the text wraps. Items on one line are 16 dp apart and lines are 12 dp apart, always from the same item padding, so no item brings its own. The visible item stays compact; its touch area reaches 48 dp. The battery icon fills in eight steps with the charge. The moon stands on the date line, so the slot and the Bluetooth device always start at the same edge and have the full width. A text has at most two lines; a long event or device name is shortened, while the time or the percentage after it stays whole and never leaves its dot behind. A line that does not fit wraps a whole item, never an icon away from its text.
 
 ### 2.2 Tap targets and quick settings
+
+Every item opens exactly one target of its own and vibrates lightly when it does. A failed start (`ActivityNotFoundException`, `SecurityException`) moves on to the next target in the list.
 
 4. **Clock tap:** launches the target chosen in `"Clock tap opens"` (default: system Clock app via `AlarmClock.ACTION_SHOW_ALARMS`, then `AlarmClock.ACTION_SHOW_TIMERS`).
 5. **Date tap:** launches the target chosen in `"Date tap opens"` (default: today in the Calendar app via `CalendarContract.CONTENT_URI/time/<now>`, then any Calendar app via `Intent.makeMainSelectorActivity(ACTION_MAIN, CATEGORY_APP_CALENDAR)`).
@@ -26,8 +29,8 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 7. **Adaptive slot tap:** opens the item currently shown:
    - **Next calendar event:** opens that occurrence in the Calendar app (`ACTION_VIEW` on `CalendarContract.Events.CONTENT_URI` with `EXTRA_EVENT_BEGIN_TIME` and `EXTRA_EVENT_END_TIME`), then its day, then any Calendar app.
    - **Next alarm:** launches `AlarmClockInfo.showIntent` if non-null, sent with the visible-sender background activity start mode (Android 14+), otherwise `AlarmClock.ACTION_SHOW_ALARMS`.
-   - **Battery/charging:** opens `Intent.ACTION_POWER_USAGE_SUMMARY` (Settings > Battery), then `Settings.ACTION_BATTERY_SAVER_SETTINGS`, then Settings.
-   - **Do Not Disturb moon** (alone, when no item holds the slot): opens `android.settings.ZEN_MODE_SETTINGS`, then sound settings, then Settings.
+   - **Battery/charging**, in the slot or as the percentage after the date: opens `Intent.ACTION_POWER_USAGE_SUMMARY` (Settings > Battery), then `Settings.ACTION_BATTERY_SAVER_SETTINGS`, then Settings.
+   - **Do Not Disturb moon** (its own item, after the date): opens `android.settings.ZEN_MODE_SETTINGS`, then sound settings, then Settings.
 8. **Timer tap** (when a running timer replaces the date, rule 12): fires the timer notification's `contentIntent` (fallback: `AlarmClock.ACTION_SHOW_TIMERS`).
 9. **Search button:** opens Search (`search.md`). It cannot be disabled if no home gesture is bound to `"Open search"` (`settings-backup-onboarding.md` rule 36).
 10. **Unavailable target:** every tap tries its targets in order and stops at the first one that starts. A rebound app that is gone falls back to the default target of that line; the user's choice stays saved, so reinstalling the app brings it back. If nothing resolves, Home stays open and nothing happens.
@@ -67,12 +70,12 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 - **Off by default.** The home menu sheet carries a "Bluetooth device" switch; turning it on asks for
   `BLUETOOTH_CONNECT` on Android 12+ (below that the normal `BLUETOOTH` permission, capped at API 30,
   needs no prompt). No scanning, no location, no `INTERNET`: only already-connected devices are named.
-  The same sheet opens from Settings > Home.
+  The same sheet opens from Settings > Clock and header.
 - **Access.** The setup guide asks once and turns the switch on when access is granted. Later, while the switch is on and access is missing, line 4 reads "Allow
   Bluetooth access" and a tap asks for it. After a denial that Android no longer asks about, the tap and
   the sheet's access row open the app info instead.
-- **Live state.** The sheet names the access (allowed, not allowed, blocked), whether Bluetooth is on,
-  and every connected device with its percent or "Does not report its battery".
+- **Live state.** The sheet lists every connected device with its percent or "Does not report its battery". A status row
+  appears only when something is needed: access is missing or blocked, or Bluetooth is off.
 - **Line 4** under the adaptive slot shows one connected device: its icon, its name (the user's alias
   when set, otherwise the advertised name shortened), and the battery percent only when known. It
   collapses when the switch is off, nothing is connected, or the pinned device is not connected.
@@ -91,9 +94,17 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 - **Battery:** the last broadcast percent, or on a reading `BluetoothDevice.getBatteryLevel()`. That
   method and `isConnected()` are not in the public SDK; they are called by reflection in one place and
   a missing or refused method counts as "unknown". A level of -1 means unknown and is never 0 %.
-- **Icon:** from the Bluetooth device class (earbuds and headphones apart when the name says so), with
-  a manual per-device choice from the full picker (earbuds, headphones, headset, speaker, watch,
-  smartwatch, phone, computer, keyboard, mouse, gamepad, car, generic) always winning over automatic.
+- **Icon:** automatic or chosen by hand; a chosen icon always wins. Automatic reads the name first, the user's own
+  name before the advertised one, because many cars and watches report themselves as a headset: buds, earbuds and
+  AirPods are earbuds; headphones in the languages of the app are headphones; watch and band are a watch; car, auto,
+  a car make or its media unit is a car, and so is a radio that does not report itself as a speaker; a few names mark speakers, keyboards, mice and gamepads. Short words
+  count only as whole words ("Audio" is not Audi), accents do not matter. A name that says nothing leaves the
+  Bluetooth device class to decide, and a phone, computer, keyboard, mouse or gamepad keeps the icon of its class.
+- **Name and icon:** the pencil beside a device in the picker opens the editor. It does not choose the device. The name
+  has up to 40 characters and a clear button inside the field. The icons are Automatic, earbuds, headphones, watch,
+  speaker, car, gamepad and Bluetooth; an icon outside this list that was chosen before stays in the list for its
+  device. A stored smartwatch reads as a watch and a stored headset as headphones. Cancel and Save sit at the end of
+  the sheet; Cancel and Back leave the device as it was.
 - **Choice:** automatic (the first connected device that reports its battery, else the first in a stable order) or one pinned device; a pinned
   device that disconnects hides the line instead of silently swapping in another device.
 - **Privacy:** the advertised name and the device address are personal data. They live in memory and,
@@ -106,10 +117,10 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 
 ### 2.7 Steps
 
-- **Off by default.** The home menu and Settings > Home carry a "Steps" switch with the line "Today's steps from Health
+- **Off by default.** The home menu and Settings > Clock and header carry a "Steps" switch with the line "Today's steps from Health
   Connect". It is offered only where Health Connect is part of the system (Android 14 and newer); elsewhere the switch,
   its search result and the item do not exist.
-- **Place.** The number follows the date on the same line, behind a walking figure: "Tue, Dec 22" and "6,240 steps". When the
+- **Place.** The number follows the date on the same line, behind the Material Symbols "steps" shoe: "Tue, Dec 22" and "6,240 steps". When the
   line is too narrow it wraps under the date.
 - **Access.** Turning the switch on asks for `android.permission.health.READ_STEPS`, the only health permission the app
   declares. After a denial the switch stays off and Home shows nothing. When Android no longer asks, the switch opens the
@@ -121,7 +132,9 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
   SDK extension 20) and adds those of a watch or a fitness app without counting them twice.
 - **When it is read.** On resume and once a minute with the clock while Home or Settings is visible; never in the
   background. A failed read keeps the last number of the same day; at midnight the old number disappears at once.
-- **Tap** opens Health Connect, or the system settings when it cannot be opened. A long-press opens the home menu.
+- **Tap** opens the app today's steps come from: Health Connect names the apps behind the total, and among those that can
+  be opened the one with the most steps today wins; the apps are compared once a day and again when they change. Steps counted by the phone itself have no app, so the tap opens Health
+  Connect, then the system settings. The name of the app stays in memory with the number. A long-press opens the home menu.
 - **Privacy.** The number is health data. It lives in memory only and is never stored, logged or exported; the state that
   holds it does not print it. Only the switch is stored, and it is not part of a backup, because the new phone has to be
   asked again.
@@ -142,12 +155,12 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 | Calendar permission missing (Next event On) | Inline outlined card in Line 3 with `"Allow"` and `"Turn off"` | Grant `READ_CALENDAR` or tap `"Turn off"` |
 | Weather enabled, no supported app installed | Line 2 shows Date without weather; Settings row states `"No supported weather app installed"` | Install supported weather app or turn Weather off |
 | Weather enabled, data missing or stale (> 6 h) | Line 2 omits weather; Glance sheet notes `"Weather outdated"` | Open weather app to refresh |
-| Tap target app uninstalled | The tap opens the line's default target; the choice stays saved | Reinstall the app or pick another in Settings > Home |
+| Tap target app uninstalled | The tap opens the line's default target; the choice stays saved | Reinstall the app or pick another in Settings > Clock and header |
 | Contrast below 4.5:1 on bright wallpaper | Adaptive translucent scrim behind header text | Automatic |
 
 ## 4. Settings
 
-All settings live in **Settings > Home > Glance header** (with quick toggles in the long-press Glance sheet). Changes take effect immediately.
+All settings live in **Settings > Clock and header** (with quick toggles in the long-press Glance sheet). Changes take effect immediately.
 
 | Setting | Control | Default |
 |---|---|---|

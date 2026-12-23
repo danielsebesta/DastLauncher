@@ -146,6 +146,8 @@ class SettingsViewModel @Inject internal constructor(
         initialValue = SettingsUiState(appVersion = versionName),
     )
 
+    private val saves = PendingSaves(viewModelScope)
+
     fun onEvent(event: SettingsEvent) {
         when (event) {
             is SettingsEvent.PageOpened,
@@ -168,9 +170,11 @@ class SettingsViewModel @Inject internal constructor(
             is SettingsEvent.OpenLinkRequested,
             -> Unit
 
-            else -> saveChoice(event)
+            else -> saves.track { saveChoice(event) }
         }
     }
+
+    suspend fun awaitSaves() = saves.await()
 
     private fun navigate(event: SettingsEvent) {
         when (event) {
@@ -202,7 +206,7 @@ class SettingsViewModel @Inject internal constructor(
         highlight.value = null
         page.value = opened
         savedState[PAGE_KEY] = opened.name
-        if (opened == SettingsPage.IconPacks) {
+        if (opened == SettingsPage.Icons) {
             viewModelScope.launch { iconPackSettings.refreshCatalog() }
         }
     }
@@ -218,7 +222,7 @@ class SettingsViewModel @Inject internal constructor(
 
             is SettingsEvent.IconPackSelected -> viewModelScope.launch {
                 iconPackSettings.select(event.packageName)
-                settings.setMaterialSymbolsDefault(false)
+                settings.setOriginalIcons(false)
             }
 
             is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
@@ -275,11 +279,6 @@ class SettingsViewModel @Inject internal constructor(
 
         is SettingsEvent.IconTweaksChanged -> {
             save { setIconTweaks(event.tweaks) }
-            true
-        }
-
-        is SettingsEvent.UnknownAppIconFallbackSelected -> {
-            save { setUnknownAppIconFallback(event.fallback) }
             true
         }
 
@@ -426,12 +425,12 @@ class SettingsViewModel @Inject internal constructor(
         when (preset) {
             IconSourcePreset.MaterialYou -> {
                 iconPackSettings.select(null)
-                settings.setMaterialSymbolsDefault(false)
+                settings.setOriginalIcons(false)
             }
 
-            IconSourcePreset.MaterialSymbols -> {
+            IconSourcePreset.Original -> {
                 iconPackSettings.select(null)
-                settings.setMaterialSymbolsDefault(true)
+                settings.setOriginalIcons(true)
             }
         }
     }

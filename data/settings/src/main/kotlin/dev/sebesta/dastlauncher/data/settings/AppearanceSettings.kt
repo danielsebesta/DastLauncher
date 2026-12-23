@@ -8,17 +8,15 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSetting
 
 data class AppearanceSettings(
     val theme: ThemeMode = ThemeMode.System,
+    val pitchBlack: Boolean = false,
     val homeDimPercent: Int = StoredHomeSettings.DEFAULT_DIM_PERCENT,
     val iconShape: AppIconShape = AppIconShape.System,
     val font: LauncherFont = LauncherFont.Allo,
     val fontSize: FontSize = FontSize.Default,
-    val materialSymbolsDefault: Boolean = false,
-    val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Default,
+    val originalIcons: Boolean = false,
     val iconTweaks: IconTweaks = IconTweaks(),
     val customFont: CustomFont? = null,
 ) {
-    val pitchBlack: Boolean get() = theme == ThemeMode.PureBlack
-
     companion object {
         const val MAX_HOME_DIM_PERCENT = StoredHomeSettings.MAX_DIM_PERCENT
         const val HOME_DIM_STEP_PERCENT = 5

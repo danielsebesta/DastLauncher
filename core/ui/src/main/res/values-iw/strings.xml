@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">יש לחזור ולהפעיל גישה להתראות.</string>
   <string name="ui_notification_access_restricted_note">נדרש על ידי Android לאפליקציות שהותקנו מחוץ לחנות אפליקציות.</string>
   <string name="ui_notification_access_step_done">סיום</string>
+  <string name="ui_attachment_photo">תמונה</string>
+  <string name="ui_attachment_voice">הודעה קולית</string>
+  <string name="ui_attachment_file">קובץ מצורף</string>
 </resources>

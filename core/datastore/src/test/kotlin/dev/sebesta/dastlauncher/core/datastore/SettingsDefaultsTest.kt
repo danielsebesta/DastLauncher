@@ -30,16 +30,14 @@ class SettingsDefaultsTest {
     }
 
     @Test
-    fun `the inherited defaults are material symbols off app icon and no offset`() = runTest {
+    fun `the inherited defaults are themed icons and no offset`() = runTest {
         val store = MinimalStore()
 
-        assertFalse(store.materialSymbolsDefault.first())
-        assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
+        assertFalse(store.originalIcons.first())
         assertEquals(0, store.homeBlockOffsetDp.first())
-        store.setMaterialSymbolsDefault(true)
-        store.setUnknownAppIconFallbackKey("ring")
+        store.setOriginalIcons(true)
         store.setHomeBlockOffsetDp(120)
-        assertFalse(store.materialSymbolsDefault.first())
+        assertFalse(store.originalIcons.first())
     }
 
     @Test

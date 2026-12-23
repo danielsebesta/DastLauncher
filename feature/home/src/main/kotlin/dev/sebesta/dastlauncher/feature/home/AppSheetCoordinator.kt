@@ -8,10 +8,12 @@ import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import dev.sebesta.dastlauncher.data.usage.ScreenTime
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.home.data.appHiddenAction
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.undoModeEntry
+import dev.sebesta.dastlauncher.feature.home.popup.updated
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -81,10 +83,16 @@ internal class AppSheetCoordinator(
         }
     }
 
-    fun setSendingReply(key: String, sending: Boolean) {
+    fun setPerformed(key: String, actionId: String?) {
+        change { it.copy(performed = it.performed.updated(key, actionId)) }
+    }
+
+    fun setReply(key: String, status: ReplyStatus?) {
+        val failed = status == ReplyStatus.Failed
         change {
             it.copy(
-                sendingReplyKeys = if (sending) it.sendingReplyKeys + key else it.sendingReplyKeys - key,
+                replies = it.replies.updated(key, status),
+                notice = if (failed) OptionsNotice.ReplyFailed else it.notice,
             )
         }
     }

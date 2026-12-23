@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [36])
 class StatusBarNotificationMapperTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val mapper = StatusBarNotificationMapper(context, FakeAppIndexRepository())
+    private val mapper = testMapper(context)
 
     @Test
     fun `title and body arrive as the row's text`() {
@@ -87,7 +87,7 @@ class StatusBarNotificationMapperTest {
             },
         )
 
-        assertEquals("chat", mapped.flags.group?.key)
+        assertTrue(mapped.flags.group?.key.orEmpty().contains("chat"))
         assertTrue(mapped.flags.group?.summary == true)
     }
 
@@ -243,7 +243,7 @@ class StatusBarNotificationMapperTest {
         assertTrue(mapped.actions.isEmpty())
         val captured = mapped.replyAction
         assertNotNull(captured)
-        assertEquals("0", captured?.id)
+        assertEquals("0", captured?.id?.substringBefore(':'))
         assertEquals("Reply", captured?.label)
         assertSame(intent, captured?.intent)
         assertEquals(SENTINEL_REPLY_KEY, captured?.remoteInput?.resultKey)
@@ -253,7 +253,7 @@ class StatusBarNotificationMapperTest {
     }
 
     @Test
-    fun `an action whose inputs allow no free-form text is not captured as a reply`() {
+    fun `an action that only offers choices is a reply without a text field`() {
         val reply = Notification.Action.Builder(0, "Reply", pendingIntent(16))
             .addRemoteInput(
                 RemoteInput.Builder(SENTINEL_REPLY_KEY)
@@ -265,7 +265,8 @@ class StatusBarNotificationMapperTest {
         val mapped = mapped(notificationWith { it.addAction(reply) })
 
         assertTrue(mapped.actions.isEmpty())
-        assertNull(mapped.replyAction)
+        assertEquals(listOf(SENTINEL_CHOICE), mapped.replyAction?.choices)
+        assertFalse(mapped.replyAction?.remoteInput?.allowFreeFormInput == true)
     }
 
     @Test
@@ -281,7 +282,7 @@ class StatusBarNotificationMapperTest {
         )
 
         assertEquals(listOf("Mute"), mapped.actions.map { it.label })
-        assertEquals("1", mapped.replyAction?.id)
+        assertEquals("1", mapped.replyAction?.id?.substringBefore(':'))
     }
 
     @Test

@@ -22,7 +22,6 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.zIndex
-import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewLine
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -98,7 +97,7 @@ internal fun AppRow(
             .rowChrome(environment, layer, id, alpha, openRowPopup)
             .testTag(HomeTestTags.appRow(id))
             .reorderPlate(reorderable, lifted = environment.drag.isDragged(id)),
-        preview = preview?.let { shown -> { NotificationPreviewLine(text = shown.text, unread = true) } },
+        preview = preview?.let { shown -> { AppRowPreview(shown) } },
         trailing = rowTrailing(reorderable, id, openRowPopup.takeIf { preview != null && showsLabel }),
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
@@ -236,7 +235,7 @@ private val PreviewApp = PreviewData.entry("Messages", "M")
 
 @Preview(widthDp = 360)
 @Composable
-private fun AppRowPreview() {
+private fun AppRowPlainPreview() {
     DastLauncherTheme {
         val scope = rememberCoroutineScope()
         AppRow(

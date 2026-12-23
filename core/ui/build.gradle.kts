@@ -12,8 +12,10 @@ android {
 
 dependencies {
     api(project(":core:designsystem"))
+    api(project(":core:model"))
 
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.compose.material.icons.extended)
 
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(project(":core:testing"))

@@ -1,11 +1,15 @@
 package dev.sebesta.dastlauncher.feature.glance.steps
 
+import android.view.View
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
@@ -13,6 +17,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import org.junit.Rule
@@ -31,7 +36,9 @@ internal class StepsPrivacyScreenshotTest(private val variant: ScreenshotVariant
 
     @Test
     fun matchesGolden() {
+        var hostView: View? = null
         composeRule.setContent {
+            hostView = LocalView.current
             CompositionLocalProvider(
                 LocalDensity provides Density(LocalDensity.current.density, fontScale = variant.fontScale),
                 LocalLayoutDirection provides variant.layoutDirection,
@@ -44,6 +51,11 @@ internal class StepsPrivacyScreenshotTest(private val variant: ScreenshotVariant
                 }
             }
         }
+        awaitFirstFrame(
+            waitForIdle = composeRule::waitForIdle,
+            capture = { composeRule.onNodeWithTag(SCREEN_TAG).captureToImage().asAndroidBitmap() },
+            redraw = { composeRule.runOnUiThread { hostView?.rootView?.invalidate() } },
+        )
         composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/StepsPrivacy_${variant.name}.png",
             roborazziOptions = screenshotOptions(),

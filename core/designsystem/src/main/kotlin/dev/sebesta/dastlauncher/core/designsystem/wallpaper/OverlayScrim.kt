@@ -12,26 +12,19 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 
-internal const val OVERLAY_SCRIM_LIGHT_BLURRED = 0.74f
-internal const val OVERLAY_SCRIM_DARK_BLURRED = 0.76f
-internal const val OVERLAY_SCRIM_LIGHT_SHARP = 0.77f
-internal const val OVERLAY_SCRIM_DARK_SHARP = 0.778f
+private const val OVERLAY_SCRIM_LIGHT = 0.77f
+private const val OVERLAY_SCRIM_DARK = 0.778f
 
 private const val LIGHT_SURFACE_LUMINANCE = 0.5f
 
-fun overlayScrimColor(scheme: ColorScheme, blurred: Boolean): Color {
+fun overlayScrimColor(scheme: ColorScheme): Color {
     val light = scheme.surface.luminance() > LIGHT_SURFACE_LUMINANCE
-    val alpha = when {
-        light && blurred -> OVERLAY_SCRIM_LIGHT_BLURRED
-        light -> OVERLAY_SCRIM_LIGHT_SHARP
-        blurred -> OVERLAY_SCRIM_DARK_BLURRED
-        else -> OVERLAY_SCRIM_DARK_SHARP
-    }
-    return scheme.surface.copy(alpha = alpha)
+    return scheme.surface.copy(alpha = if (light) OVERLAY_SCRIM_LIGHT else OVERLAY_SCRIM_DARK)
 }
 
 @Composable
-fun OverlayScrim(scrim: Color, progress: () -> Float, modifier: Modifier = Modifier) {
+fun OverlayScrim(progress: () -> Float, modifier: Modifier = Modifier) {
+    val scrim = overlayScrimColor(MaterialTheme.colorScheme)
     Spacer(modifier.fillMaxSize().drawBehind { drawRect(scrim, alpha = progress().coerceIn(0f, 1f)) })
 }
 
@@ -39,6 +32,6 @@ fun OverlayScrim(scrim: Color, progress: () -> Float, modifier: Modifier = Modif
 @Composable
 private fun OverlayScrimPreview() {
     DastLauncherTheme {
-        OverlayScrim(scrim = overlayScrimColor(MaterialTheme.colorScheme, blurred = true), progress = { 1f })
+        OverlayScrim(progress = { 1f })
     }
 }

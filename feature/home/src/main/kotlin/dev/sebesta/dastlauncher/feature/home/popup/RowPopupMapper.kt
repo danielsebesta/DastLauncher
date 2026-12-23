@@ -22,11 +22,17 @@ internal fun RowPopupSession.toHomeRowPopup(
     app = app,
     bounds = bounds,
     ui = RowPopupUiState(
-        content = app.toSheetContent(shortcuts, isHomeApp, pinnedIds, sendingReplyKeys, popupContent),
+        content = app.toSheetContent(
+            shortcuts,
+            isHomeApp,
+            pinnedIds,
+            popupContent,
+        ).copy(replies = replies, performed = performed),
         anchor = RowAnchor(bounds.left, bounds.top, bounds.right, bounds.bottom),
         notifications = notifications,
         thumbSide = thumbSide,
         notice = notice,
+        outOfNotifications = hadNotifications && notifications.isEmpty() && shortcutsRead,
     ),
 )
 
@@ -34,7 +40,6 @@ private fun AppEntry.toSheetContent(
     shortcuts: List<AppShortcut>,
     isHomeApp: Boolean,
     pinnedIds: Set<String>,
-    sendingReplyKeys: Set<String>,
     popupContent: PopupContentChoice,
 ) = AppSheetContent(
     entryId = rowId(id),
@@ -53,7 +58,6 @@ private fun AppEntry.toSheetContent(
         changeIcon = false,
     ),
     shortcuts = shortcuts.filter { it.isManifest || it.isDynamic }.map { it.toPopupShortcut(pinnedIds) },
-    sendingReplyKeys = sendingReplyKeys,
     popupContent = popupContent,
 )
 

@@ -23,7 +23,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [36])
 class ActiveNotificationMappingTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val mapper = StatusBarNotificationMapper(context, FakeAppIndexRepository())
+    private val mapper = testMapper(context)
 
     @Test
     fun `a notification that throws while it is read is dropped and the rest survive`() {

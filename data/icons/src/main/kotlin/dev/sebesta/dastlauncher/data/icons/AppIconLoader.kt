@@ -12,6 +12,8 @@ interface AppIconLoader {
 
     val revision: StateFlow<Int>
 
+    val shownStyle: StateFlow<IconStyle>
+
     fun revisionOf(packageName: String): Int = revision.value
 
     val privateProfileSerial: StateFlow<Long?>

@@ -35,7 +35,7 @@ S9. On Android 13+ notification access, and on Android 15+ usage access, can be 
 S10. **Favourites.** The phone, messages, camera and browser apps are ticked at the top. They are the ones the system itself uses for a call, a text message, a photo and a web link, read without any permission; where the system would ask which app to use, an app that came with the phone goes first. An app that serves two of them is listed once. With usage access, the most used apps of the last 28 days follow unticked, up to eight suggestions in all, other launchers left out. Search finds every other app.
 S11. The guide keeps its place and answers through a rotation, a restart and a trip to Settings; ticked favourites are kept until the guide is closed from Recents. Pressing Home before it ends opens it again, because home would be empty.
 S12. Finishing marks the guide as done, dismisses the setup tips and opens home, which appears finished and holds the chosen favourites. Android covers a starting home screen with a plain window and does not allow a transparent one, so on Android 12+ that window has a dark tone of the wallpaper instead of white. No further hint follows: the live demo replaces the rail hint that home used to show. The guide never comes back by itself; resetting settings does not bring it back.
-S13. Settings > Home > "Setup guide" opens it again as a tour. There it can be closed at any time, the home app step can be passed, and the favourites step appears only for "From Niagara Launcher".
+S13. "Setup guide" in the Backup and guide group of the settings root opens it again as a tour. There it can be closed at any time, the home app step can be passed, and the favourites step appears only for "From Niagara Launcher".
 S14. **Moving between steps:** a step slides a quarter of the width and fades, forwards towards the end edge and back the other way. With reduced motion, or with the system's animations off, steps change at once and each demo is a still picture.
 
 ### What's new after an update
@@ -47,7 +47,7 @@ W4. The sheet opens on the first calm moment on home after an update: home is re
 W5. The title names the installed version. When versions were skipped, their notes follow under "Earlier changes", newest first.
 W6. The cross, "Got it", Back, a tap outside, a swipe down and the Home button close it. The Home button only closes it and runs no Home action. Closing stores the version code, and the same version never opens it again.
 W7. A clean install stores its version code when the setup guide ends, so the guide is not followed by news. A user who installed before this feature sees the notes of the installed version once.
-W8. About > "What's new" opens the same sheet with every version the APK carries.
+W8. "What's new" on the About page opens the same sheet with every version the APK carries.
 
 ### Without the home role
 
@@ -57,7 +57,7 @@ W8. About > "What's new" opens the same sheet with every version the APK carries
 
 ### Leaving DastLauncher and reaching settings
 
-12. Settings > Home starts with "Home screen app", which states whether DastLauncher holds the role and opens the system's default-home-app screen. This is how the user returns to the system launcher; uninstalling also does it.
+12. Settings > Home screen starts with "Home screen app", which states whether DastLauncher holds the role and opens the system's default-home-app screen. This is how the user returns to the system launcher; uninstalling also does it.
 13. No setting can turn off these routes to settings: the settings row at the end of the App list; a "DastLauncher settings" search result, which matches even with the launcher-settings search source off; the DastLauncher entry in another launcher (rule S1); the DastLauncher entry in its own app list, which is never hidden, renamed or uninstalled from its sheet ([app-index-and-profiles.md](app-index-and-profiles.md) rule 62); and the app-preferences gear, where the system shows one. The home menu (long-press on empty space by default) adds a "Settings" item.
 14. Pressing Home while settings is open returns to home; before the guide has ended it returns to the guide (rule S11). Settings and the guide live in their own activity and task (rule 69), so they stay in Recents where they were left and reopen at the place they were left; leaving for a system screen (permission page, file picker) keeps the place the same way. Back from the root of settings returns to home.
 
@@ -71,12 +71,12 @@ W8. About > "What's new" opens the same sheet with every version the APK carries
 
 | Access | Kind | Asked when | Explanation intent | Denied or later revoked |
 |---|---|---|---|---|
-| Home role | Role | Setup guide; "not home" card; Settings > Home | Become the screen Home opens; unlocks shortcuts, pin requests, profile controls | Rules S6, 10, 11 |
+| Home role | Role | Setup guide; "not home" card; Settings > Home screen | Become the screen Home opens; unlocks shortcuts, pin requests, profile controls | Rules S6, 10, 11 |
 | Notification access | Special access, restricted | Setup guide; turning on Previews or media controls; the card in the Row popup's notification area | Show each app's newest notification and control playing media; content stays in memory, is never saved, and cannot leave the phone | Previews, Row popup notifications and media controls hide; row shows "Needs access"; a listener that is granted but disconnected appears under "Needs attention" (notifications spec) |
 | Contacts | Runtime | First query while contact search is on (inline card in the category) | Find people by name or number as you type | Card offers "Grant" or "Turn off contact search" (search spec) |
 | Usage access | Special access, restricted since Android 15 | Setup guide; Settings > Search and Home, where a feature uses it | Suggest the most used apps and count screen time; read on the phone, never sent | Suggestions fall back to what was opened from DastLauncher; row shows "Needs access" |
 | Bluetooth | Runtime since Android 12 | Setup guide; turning on the Bluetooth line | Show the battery of connected headphones or a watch | The line asks for access or stays off (glance spec) |
-| Steps | Runtime, Android 14+ (Health Connect) | Turning on Steps in the home menu or in Settings > Home | Show the steps of today next to the date | The switch stays off (glance spec) |
+| Steps | Runtime, Android 14+ (Health Connect) | Turning on Steps in the home menu or in Settings > Clock and header | Show the steps of today next to the date | The switch stays off (glance spec) |
 | Calendar | Runtime | Setup guide; first query while calendar search is on; turning on the next event in the glance header | Find events and show the next one | Category card; glance slot skips events (glance spec) |
 | Photos, videos, audio | Runtime; one read permission below Android 13 | First query while file search is on | Find your photos, videos and music by name | Category card; partial access on Android 14+ shows "Limited to selected items" with "Allow all" |
 | Accessibility service | Special access, restricted | Choosing "Lock screen" for a gesture; "Turn on" in the gesture failure sheet | Used only to lock the screen; reads nothing on screen. Shown as the prominent disclosure before the system page | Gesture stays bound; using it opens the failure sheet (gestures spec) |
@@ -94,11 +94,20 @@ W8. About > "What's new" opens the same sheet with every version the APK carries
 
 ### Settings structure
 
-24. The settings root shows, from top: the search bar; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then eight sections.
-25. Sections and what they hold: **Appearance** (theme, accent, wallpaper dim, font, icons, language); **Home** (home screen app, thumb side, favourites, favourite names, glance header, search button, rail and its tick, hidden apps, widgets); **Search** (sources, Enter, web search, usage learning); **Notifications and media**; **Gestures** (actions, lock service); **Profiles and privacy** (work, Private Space, privacy statement); **Backup and reset**; **About** (version, app info, change default launcher, what's new, licence, source, troubleshooting).
+24. The settings root shows, from top: the search bar; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then the six groups of rule 25.
+25. The root lists the sections in six groups, each one card without a heading. Every row carries an icon and a second line of two to four words that says what is inside, never a current value (maintainer decision, 2026-12-23).
+    - **Appearance:** Theme and wallpaper (theme, black background, wallpaper dim); Icons (icon pack, icon shape, apps the pack does not know); Text and language (font, font size, language).
+    - **Home:** Home screen (home screen app, favourite names, suggestions, status bar, rotation); Alphabet rail (thumb side, show the rail, tick per letter, sorting); Clock and header (clock style, clock and date taps, Bluetooth, steps); Dast Button; Modes.
+    - **Notifications:** Notifications (access, previews, scheduled summary).
+    - **Controls:** Gestures (actions, lock service); Search (sources, Enter, web search, usage learning).
+    - **Backup:** Backup and reset; Setup guide; Profiles and privacy (work, Private Space), listed only where the phone supports Private Space.
+    - **About:** About DastLauncher (version, What's new, Restart launcher, app info, licence, source).
+25a. A setting has one place. A row that only runs an action (Setup guide on the root, What's new and Restart launcher on About) runs at once, also from settings search.
+25b. "Restart launcher" ends the launcher's process and opens home in a new one. It writes and deletes nothing, needs no confirmation, and is an orderly exit, so the crash history that opens the recovery screen does not count it.
+25c. **Wording and rhythm** (maintainer decision, 2026-12-23). Settings read like those of the system: a title of one to four words, and under it at most one line, either the value of that one setting or a short note. A note that repeats the title is left out. No values joined with dots, no sentences, no sample text in a row. `SettingsRowRhythmTest` checks in every language that no text on a settings page takes more than one line at the default font size.
 26. Every change takes effect immediately and is saved; there is no Save button. A value that fails to save reverts and a snackbar says so.
 27. Controls: a switch row for on/off (the whole row toggles); a slider with its value shown for ranges; a connected button group for two to four short exclusive choices; a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices; a reorderable list with drag handles and move actions for ordered choices; the app picker for app targets. Destructive actions are error-coloured text buttons with a confirmation dialog.
-28. Appearance and Home open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge.
+28. Theme and wallpaper, Icons, Text and language, and Home screen open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge.
 29. **Post-1.0** (PLAN section 3; 1.0 settings are one pane at every width). On windows 840 dp and wider, settings use list-detail: sections on the start side, the open section beside them; neither pane spans a hinge. Narrower windows show one pane at a time. Settings follow the layout direction and are not mirrored by thumb side, because they are read, not thumbed.
 30. Settings stay calm: standard motion only, no expressive shapes.
 
@@ -118,8 +127,8 @@ W8. About > "What's new" opens the same sheet with every version the APK carries
 
 ### Thumb side, language, reset
 
-39. Thumb side is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors the rail and what hangs on it (the favourites and the list stay left-aligned, after the strip): rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live.
-40. Appearance > Language opens the system's per-app language page on Android 13+, offering the languages DastLauncher is translated into. On Android 10–12 the row is disabled and says DastLauncher follows the system language.
+39. The alphabet's "Position" (thumb side in these specs) is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors the rail and what hangs on it (the favourites and the list stay left-aligned, after the strip): rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live. The row swipes are named by their direction, "Swipe row right" and "Swipe row left", and keep their actions when the position changes. No setting names the thumb (maintainer decision, 2026-12-23).
+40. Text and language > Language opens the system's per-app language page on Android 13+, offering the languages DastLauncher is translated into. On Android 10–12 the row is disabled and says DastLauncher follows the system language.
 41. Backup and reset > "Reset all settings" restores every default in section 4. Favourites, folders, renames, hidden apps, icon choices, widgets and usage history stay; the confirmation dialog says so. A snackbar offers Undo for the rest of the session.
 42. Each section's overflow menu offers "Reset this section", with the same Undo.
 
@@ -197,27 +206,27 @@ W8. About > "What's new" opens the same sheet with every version the APK carries
 
 | Section | Setting | Control | Default | Owner |
 |---|---|---|---|---|
-| Appearance | Theme | Button group: System, Light, Dark | System | customisation |
-| Appearance | Black background in dark theme | Switch | Off | customisation |
-| Appearance | Wallpaper dim | Slider, 0–80 % | 25 % | customisation |
-| Appearance | Font | List picker | Bundled font | customisation |
-| Appearance | Icon pack | One choice from a list | Material You | icon packs |
-| Appearance | Icon shape | List picker | System shape | customisation |
-| Appearance | Show icons / Show labels | Switches (rule 37) | On / On | home |
-| Appearance | Language | Opens system page | Current app language | this spec |
-| Home | Home screen app | Opens system page | Not applicable | this spec |
-| Home | Thumb side | Button group: Left, Right | Right | this spec |
-| Home | Favourites | Opens editor | None | home |
-| Home | Glance slot: next event, alarm, battery | Switches | On, On, On | glance |
-| Home | Clock tap opens / Date tap opens | App picker | Clock app / Calendar app | glance |
-| Home | Weather from an installed app | Switch and app picker | Off | glance |
-| Home | Search button in glance header | Switch (rule 36) | On | this spec |
-| Home | Show the rail | Switch (rule 35) | On | rail |
-| Home | Touch strip width | Slider | Rail spec | rail |
-| Home | Lifting over an app opens it | Switch | Off | rail |
-| Home | Show only the current letter while scrubbing | Switch | On | rail |
-| Home | Haptic tick per letter | Switch | On | rail |
-| Home | Hidden apps | Opens list with levels | None hidden | app list |
+| Theme and wallpaper | Theme | Button group: System, Light, Dark | System | customisation |
+| Theme and wallpaper | Black background in dark theme | Switch | Off | customisation |
+| Theme and wallpaper | Wallpaper dim | Slider, 0–80 % | 25 % | customisation |
+| Text and language | Font | List picker | Bundled font | customisation |
+| Icons | Icon style or icon pack | One choice from two lists | Material You | icon packs |
+| Icons | Icon shape | List picker | System shape | customisation |
+| Home screen | Show icons / Show labels | Switches (rule 37) | On / On | home |
+| Text and language | Language | Opens system page | Current app language | this spec |
+| Home screen | Home screen app | Opens system page | Not applicable | this spec |
+| Alphabet rail | Position | Button group: Left, Right | Right | this spec |
+| Home screen | Favourites | Opens editor | None | home |
+| Clock and header | Glance slot: next event, alarm, battery | Switches | On, On, On | glance |
+| Clock and header | Clock tap opens / Date tap opens | App picker | Clock app / Calendar app | glance |
+| Clock and header | Weather from an installed app | Switch and app picker | Off | glance |
+| Clock and header | Search button in glance header | Switch (rule 36) | On | this spec |
+| Alphabet rail | Show the rail | Switch (rule 35) | On | rail |
+| Alphabet rail | Touch strip width | Slider | Rail spec | rail |
+| Alphabet rail | Lifting over an app opens it | Switch | Off | rail |
+| Alphabet rail | Show only the current letter while scrubbing | Switch | On | rail |
+| Alphabet rail | Haptic tick per letter | Switch | On | rail |
+| Home screen | Hidden apps | Opens list with levels | None hidden | app list |
 | Search | Sources: apps, shortcuts, contacts, calendar, launcher settings, files, calculator, unit converter | Switch each | All on | search |
 | Search | Enter opens the best match | Switch | On | search |
 | Search | Web search engine | List picker | Browser's default search | search |
@@ -283,8 +292,8 @@ W8. About > "What's new" opens the same sheet with every version the APK carries
 9. Revoking notification access in system settings and returning makes Previews and media controls disappear and the row read "Needs access", with no crash and no dialog.
 10. On Android 13+ with the APK installed from a file, the notification-access sheet shows the three-step guide, and completing it grants access.
 11. Denying contacts permanently routes "Continue" to the App info page.
-12. Every change in section 4 takes effect without leaving the screen; a screenshot test shows the sample pane after each Appearance change.
-13. Searching settings for "left-handed", "dark", "drawer", "export" and "jazyk" finds Thumb side, Theme, Home, Export and Language.
+12. Every change in section 4 takes effect without leaving the screen; a screenshot test shows the sample pane after each change of theme, icons or text.
+13. Searching settings for "left-handed", "dark", "drawer", "export" and "jazyk" finds Position, Theme, Home, Export and Language.
 14. Post-1.0 (rule 29): at 840 dp and wider, settings show two panes; at 600 dp, one. In 1.0 settings show one pane at every width.
 15. Unbinding "Open search" from every gesture while the glance search button is off is refused with a dialog; the same holds for icons and labels.
 16. Importing a file with search fully disabled turns the glance search button on and adds a "Needs attention" entry.

@@ -20,42 +20,38 @@ internal fun DastButtonSettingsGroup(
     onChoose: (DastButtonSlot) -> Unit,
 ) {
     val button = state.home.dastButton
-    SettingsGroup(stringResource(R.string.settings_dast_button_group)) {
-        SettingsCardGroup {
-            setting(SearchableSetting.DastButton) {
-                SettingsSwitchRow(
-                    title = stringResource(R.string.settings_dast_button_title),
-                    summary = stringResource(R.string.settings_dast_button_summary),
-                    checked = button.enabled,
-                    onCheckedChange = { onEvent(SettingsEvent.DastButtonChanged(button.copy(enabled = it))) },
-                    enabled = enabled,
-                )
-            }
-            setting(SearchableSetting.DastButtonLogo) {
-                SettingsSwitchRow(
-                    title = stringResource(R.string.settings_dast_button_logo_title),
-                    summary = stringResource(R.string.settings_dast_button_logo_summary),
-                    checked = button.useLogo,
-                    onCheckedChange = { onEvent(SettingsEvent.DastButtonChanged(button.copy(useLogo = it))) },
-                    enabled = enabled && button.enabled,
-                )
-            }
-            setting(SearchableSetting.DastButtonTap) {
-                SettingsValueRow(
-                    title = stringResource(R.string.settings_dast_button_tap_title),
-                    value = button.tap.label(state.gestureAppOptions),
-                    onClick = { onChoose(DastButtonSlot.Tap) },
-                    enabled = enabled && button.enabled,
-                )
-            }
-            setting(SearchableSetting.DastButtonSwipeUp) {
-                SettingsValueRow(
-                    title = stringResource(R.string.settings_dast_button_swipe_title),
-                    value = button.swipeUp.label(state.gestureAppOptions),
-                    onClick = { onChoose(DastButtonSlot.SwipeUp) },
-                    enabled = enabled && button.enabled,
-                )
-            }
+    SettingsCardGroup {
+        setting(SearchableSetting.DastButton) {
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_dast_button_title),
+                checked = button.enabled,
+                onCheckedChange = { onEvent(SettingsEvent.DastButtonChanged(button.copy(enabled = it))) },
+                enabled = enabled,
+            )
+        }
+        setting(SearchableSetting.DastButtonLogo) {
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_dast_button_logo_title),
+                checked = button.useLogo,
+                onCheckedChange = { onEvent(SettingsEvent.DastButtonChanged(button.copy(useLogo = it))) },
+                enabled = enabled && button.enabled,
+            )
+        }
+        setting(SearchableSetting.DastButtonTap) {
+            SettingsValueRow(
+                title = stringResource(R.string.settings_dast_button_tap_title),
+                value = button.tap.label(state.gestureAppOptions),
+                onClick = { onChoose(DastButtonSlot.Tap) },
+                enabled = enabled && button.enabled,
+            )
+        }
+        setting(SearchableSetting.DastButtonSwipeUp) {
+            SettingsValueRow(
+                title = stringResource(R.string.settings_dast_button_swipe_title),
+                value = button.swipeUp.label(state.gestureAppOptions),
+                onClick = { onChoose(DastButtonSlot.SwipeUp) },
+                enabled = enabled && button.enabled,
+            )
         }
     }
 }

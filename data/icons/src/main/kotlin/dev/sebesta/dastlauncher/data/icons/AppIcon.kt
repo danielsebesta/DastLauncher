@@ -94,7 +94,7 @@ private fun LoadedAppIcon(
 ) {
     val anyRevision by loader.revision.collectAsState()
     val revision = remember(anyRevision, loader, id.packageName) { loader.revisionOf(id.packageName) }
-    val requestedStyle = IconStyle.Monochrome
+    val requestedStyle by loader.shownStyle.collectAsState()
     val initialAnswer = remember(id, loader, revision, requestedStyle) {
         loader.cachedKindOf(id, requestedStyle)?.let { KindAnswer(it, requestedStyle) }
     }

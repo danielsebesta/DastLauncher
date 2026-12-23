@@ -27,11 +27,13 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h2400dp-xhdpi")
 internal class SettingsIndexTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -49,20 +51,44 @@ internal class SettingsIndexTest {
         straysAreExact: Boolean = true,
     ) = Scene(state.page, others + "Back", { SettingsScreen(state = state, onEvent = {}) }, straysAreExact)
 
+    private val rootRowsWithAPage = setOf(
+        "Theme & wallpaper",
+        "Icons",
+        "Text & language",
+        "Home screen",
+        "Alphabet rail",
+        "Clock & header",
+        "Dast Button",
+        "Modes",
+        "Notifications",
+        "Gestures",
+        "Search",
+        "Backup & reset",
+        "About DastLauncher",
+    )
+
     private val scenes = listOf(
-        settingsScene(SettingsPreviewData.appearance),
-        settingsScene(
-            SettingsPreviewData.iconPacks.copy(appearance = AppearanceSettings(materialSymbolsDefault = true)),
-            others = setOf("Basic icons", "Themed icons"),
+        Scene(
+            SettingsPage.Root,
+            rootRowsWithAPage + "Search settings",
+            content = { SettingsScreen(state = SettingsPreviewData.root, onEvent = {}) },
         ),
-        settingsScene(SettingsPreviewData.home.withSteps(StepsState(available = true))),
+        settingsScene(SettingsPreviewData.theme),
+        settingsScene(SettingsPreviewData.text),
+        settingsScene(
+            SettingsPreviewData.icons,
+        ),
+        settingsScene(SettingsPreviewData.home),
+        settingsScene(SettingsPreviewData.rail),
+        settingsScene(SettingsPreviewData.glance.withSteps(StepsState(available = true))),
+        settingsScene(SettingsPreviewData.dastButton),
         settingsScene(SettingsPreviewData.search),
         settingsScene(SettingsPreviewData.notifications),
         settingsScene(
             SettingsPreviewData.notificationsSummaryOn,
             others = setOf("Dismiss", "Open settings"),
         ),
-        settingsScene(SettingsPreviewData.gestures, others = setOf("Turn on")),
+        settingsScene(SettingsPreviewData.gestures),
         settingsScene(SettingsPreviewData.privacy),
         settingsScene(SettingsPreviewData.about),
         Scene(

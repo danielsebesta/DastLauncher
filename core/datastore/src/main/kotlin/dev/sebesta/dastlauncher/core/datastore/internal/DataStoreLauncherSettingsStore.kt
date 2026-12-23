@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.core.datastore.internal
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -35,27 +36,13 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
-    override val materialSymbolsDefault: Flow<Boolean> = store.data.map { preferences ->
-        preferences[MATERIAL_SYMBOLS_DEFAULT] ?: false
+    override val originalIcons: Flow<Boolean> = store.data.map { preferences ->
+        preferences[ORIGINAL_ICONS] ?: false
     }
 
-    override suspend fun setMaterialSymbolsDefault(enabled: Boolean) {
+    override suspend fun setOriginalIcons(on: Boolean) {
         store.edit { preferences ->
-            if (enabled) preferences[MATERIAL_SYMBOLS_DEFAULT] = true else preferences.remove(MATERIAL_SYMBOLS_DEFAULT)
-        }
-    }
-
-    override val unknownAppIconFallbackKey: Flow<String> = store.data.map { preferences ->
-        preferences[UNKNOWN_APP_ICON_FALLBACK] ?: DEFAULT_UNKNOWN_APP_ICON_FALLBACK
-    }
-
-    override suspend fun setUnknownAppIconFallbackKey(key: String) {
-        store.edit { preferences ->
-            if (key == DEFAULT_UNKNOWN_APP_ICON_FALLBACK) {
-                preferences.remove(UNKNOWN_APP_ICON_FALLBACK)
-            } else {
-                preferences[UNKNOWN_APP_ICON_FALLBACK] = key
-            }
+            if (on) preferences[ORIGINAL_ICONS] = true else preferences.remove(ORIGINAL_ICONS)
         }
     }
 
@@ -68,13 +55,37 @@ internal class DataStoreLauncherSettingsStore(
     }
 
     override val themeMode: Flow<ThemeMode> = store.data.map { preferences ->
-        ThemeMode.entries.firstOrNull { it.name == preferences[THEME_MODE] } ?: ThemeMode.System
+        if (preferences.hasLegacyPureBlack()) {
+            ThemeMode.Dark
+        } else {
+            ThemeMode.entries.firstOrNull { it.name == preferences[THEME_MODE] } ?: ThemeMode.System
+        }
     }
 
     override suspend fun setThemeMode(mode: ThemeMode) {
         store.edit { preferences ->
+            preferences.splitLegacyPureBlack()
             if (mode == ThemeMode.System) preferences.remove(THEME_MODE) else preferences[THEME_MODE] = mode.name
         }
+    }
+
+    override val pitchBlack: Flow<Boolean> = store.data.map { preferences ->
+        preferences[PITCH_BLACK] ?: preferences.hasLegacyPureBlack()
+    }
+
+    override suspend fun setPitchBlack(on: Boolean) {
+        store.edit { preferences ->
+            preferences.splitLegacyPureBlack()
+            preferences[PITCH_BLACK] = on
+        }
+    }
+
+    private fun Preferences.hasLegacyPureBlack(): Boolean = this[THEME_MODE] == LEGACY_PURE_BLACK
+
+    private fun MutablePreferences.splitLegacyPureBlack() {
+        if (!hasLegacyPureBlack()) return
+        this[THEME_MODE] = ThemeMode.Dark.name
+        this[PITCH_BLACK] = true
     }
 
     override val iconShape: Flow<String?> = store.data.map { preferences -> preferences[ICON_SHAPE] }
@@ -105,10 +116,10 @@ internal class DataStoreLauncherSettingsStore(
     private companion object {
         val HOME_BLOCK_OFFSET = intPreferencesKey("home_block_offset_dp")
         val THEME_MODE = stringPreferencesKey("theme_mode")
+        const val LEGACY_PURE_BLACK = "PureBlack"
+        val PITCH_BLACK = booleanPreferencesKey("pitch_black")
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
-        val MATERIAL_SYMBOLS_DEFAULT = booleanPreferencesKey("material_symbols_default")
-        val UNKNOWN_APP_ICON_FALLBACK = stringPreferencesKey("unknown_app_icon_fallback")
-        const val DEFAULT_UNKNOWN_APP_ICON_FALLBACK = "app_icon"
+        val ORIGINAL_ICONS = booleanPreferencesKey("original_icons")
         val RESPECT_DO_NOT_DISTURB = booleanPreferencesKey("respect_do_not_disturb")
         const val DEFAULT_RESPECT_DO_NOT_DISTURB = true
         val ICON_SHAPE = stringPreferencesKey("icon_shape")

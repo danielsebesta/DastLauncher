@@ -1,7 +1,12 @@
 package dev.sebesta.dastlauncher.data.notifications
 
+import dev.sebesta.dastlauncher.core.model.NotificationPicture
+import dev.sebesta.dastlauncher.core.model.NotificationPictureKind
 import dev.sebesta.dastlauncher.data.notifications.model.SheetAction
+import dev.sebesta.dastlauncher.data.notifications.model.SheetConversation
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
+import dev.sebesta.dastlauncher.data.notifications.model.SheetLine
+import dev.sebesta.dastlauncher.data.notifications.model.SheetMessage
 import dev.sebesta.dastlauncher.data.notifications.model.SheetReply
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -33,10 +38,21 @@ class NotificationPrivacyTest {
             actions = listOf(SheetAction(id = "0", label = SENTINEL_BODY)),
             lockScreenTitle = SENTINEL_TITLE,
             lockScreenText = SENTINEL_BODY,
+            subject = SENTINEL_BODY,
+            account = SENTINEL_TITLE,
+            conversation = SheetConversation(
+                group = true,
+                messages = listOf(SheetMessage(SENTINEL_TITLE, SENTINEL_BODY, 1L, avatar = picture())),
+            ),
+            lines = listOf(SheetLine(SENTINEL_TITLE, SENTINEL_BODY)),
+            avatar = picture(),
         )
 
         assertNothingLeaks(card.toString())
         assertNothingLeaks(card.actions.single().toString())
+        assertNothingLeaks(card.conversation?.messages.toString())
+        assertNothingLeaks(card.lines.toString())
+        assertNothingLeaks(card.avatar.toString())
     }
 
     @Test
@@ -84,6 +100,8 @@ class NotificationPrivacyTest {
         assertTrue("The manifest is missing", manifest.isFile)
         assertFalse(manifest.readText().contains("android.permission.INTERNET"))
     }
+
+    private fun picture() = NotificationPicture(SENTINEL_KEY, NotificationPictureKind.Sender, identity = 7)
 
     private fun assertNothingLeaks(printed: String) {
         listOf(SENTINEL_TITLE, SENTINEL_BODY, SENTINEL_KEY).forEach { sentinel ->

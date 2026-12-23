@@ -21,7 +21,9 @@ import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource
 import dev.sebesta.dastlauncher.feature.home.FakeMediaPlaybackRepository
 import dev.sebesta.dastlauncher.feature.home.FakeSettingsRepository
@@ -68,6 +70,7 @@ class RowPopupViewModelTest {
     private val library = FakeHomeLibrarySource()
     private val shortcuts = FakeShortcutRepository()
     private val notifications = RecordingNotifications()
+    private val launcher = RecordingAppLauncher()
     private val homeRole = MutableStateFlow(true)
     private val bounds = SourceBounds(left = 0, top = 400, right = 1080, bottom = 560)
 
@@ -86,7 +89,7 @@ class RowPopupViewModelTest {
 
             override fun refresh() = Unit
         },
-        appLauncher = RecordingAppLauncher(),
+        appLauncher = launcher,
         rowNotifications = object : StoreNotifications {
             override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = flowOf(emptyMap())
 
@@ -365,7 +368,26 @@ class RowPopupViewModelTest {
     }
 
     @Test
-    fun aSentReplyClosesThePopupAndARefusedOneKeepsItWithANotice() = runTest {
+    fun aNotificationThatOpensNothingOpensItsAppInstead() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
+        notifications.openResult = false
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            notifications.cards.value =
+                listOf(RowNotification(key = "k", title = "Alice", body = "", postedAtMillis = 0))
+            expectMostRecentItem().popup()
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.OpenNotification("k")))
+
+            assertEquals(listOf(maps.id), launcher.launched.map { it.first })
+            assertNull(expectMostRecentItem().popup())
+        }
+    }
+
+    @Test
+    fun aSentReplyIsConfirmedInThePopupAndARefusedOneKeepsItWithANotice() = runTest {
         shortcuts.cache = listOf(shortcut("navigate"))
         val card = RowNotification(key = "k", title = "Alice", body = "On my way", postedAtMillis = 0)
         val viewModel = viewModel()
@@ -381,8 +403,62 @@ class RowPopupViewModelTest {
 
             notifications.replyResult = true
             viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.ReplyNotification("k", "0", "Still typing")))
-            assertNull(expectMostRecentItem().popup())
+            assertEquals(mapOf("k" to ReplyStatus.Sent), expectMostRecentItem().popup()!!.ui.content.replies)
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.ReplyNotification("k", "0", "Still typing")))
+            advanceTimeBy(2_000)
+            assertTrue(expectMostRecentItem().popup()!!.ui.content.replies.isEmpty())
             assertEquals(listOf("reply:k:0:9", "reply:k:0:12"), notifications.calls)
+        }
+    }
+
+    @Test
+    fun anActionKeepsThePopupUnlessItOpensTheAppAndAnExpiredOneSaysSo() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
+        val card = RowNotification(
+            key = "k",
+            title = "Alice",
+            body = "On my way",
+            postedAtMillis = 0,
+            actions = listOf(
+                RowNotificationAction("0", "Like"),
+                RowNotificationAction("1", "Call back", opensApp = true),
+            ),
+        )
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            notifications.cards.value = listOf(card)
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.NotificationAction("k", "0")))
+            assertNotNull(expectMostRecentItem().popup())
+
+            advanceTimeBy(2_000)
+            notifications.performResult = false
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.NotificationAction("k", "0")))
+            assertEquals(PopupNotice.ActionFailed, expectMostRecentItem().popup()!!.ui.notice)
+
+            notifications.performResult = true
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.NotificationAction("k", "1")))
+            assertNull(expectMostRecentItem().popup())
+        }
+    }
+
+    @Test
+    fun thePopupKnowsWhenItsLastCardLeft() = runTest {
+        notifications.cards.value = listOf(RowNotification(key = "k", title = "A", body = "B", postedAtMillis = 0))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            runCurrent()
+            assertNotNull(expectMostRecentItem().popup())
+
+            notifications.cards.value = emptyList()
+            runCurrent()
+
+            assertTrue(expectMostRecentItem().popup()!!.ui.outOfNotifications)
         }
     }
 
@@ -492,11 +568,19 @@ class RowPopupViewModelTest {
         val cards = MutableStateFlow<List<RowNotification>>(emptyList())
         val calls = mutableListOf<String>()
         var replyResult = true
+        var performResult = true
+        var openResult = true
+
+        override fun perform(key: String, actionId: String): Boolean {
+            calls += "perform:$key:$actionId"
+            return performResult
+        }
 
         override fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>> = cards
 
-        override fun open(key: String) {
+        override fun open(key: String): Boolean {
             calls += "open:$key"
+            return openResult
         }
 
         override fun dismiss(key: String) {

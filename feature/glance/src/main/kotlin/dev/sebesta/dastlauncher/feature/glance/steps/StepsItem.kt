@@ -4,21 +4,19 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.GlanceItem
 import dev.sebesta.dastlauncher.feature.glance.R
+import dev.sebesta.dastlauncher.feature.glance.glanceTap
 import java.text.NumberFormat
 
 @Composable
@@ -38,12 +36,9 @@ internal fun StepsItem(
     ) { shown ->
         if (shown != null) {
             GlanceItem(
-                icon = rememberVectorPainter(Icons.AutoMirrored.Outlined.DirectionsWalk),
                 text = stepsText(shown),
-                onClickLabel = stringResource(R.string.glance_action_open_steps),
-                onClick = onClick,
-                onLongClick = onLongClick,
-                verticalPadding = Spacing.ExtraSmall,
+                icon = painterResource(R.drawable.glance_ic_steps),
+                tap = glanceTap(stringResource(R.string.glance_action_open_steps), onClick, onLongClick),
             )
         }
     }

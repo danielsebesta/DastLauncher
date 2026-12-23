@@ -15,23 +15,24 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 internal object SettingsPreviewData {
-    val root = SettingsUiState(isLoading = false)
+    val root = SettingsUiState(appVersion = "0.1.0", isHomeApp = true, isLoading = false)
 
-    val appearance = SettingsUiState(
-        page = SettingsPage.Appearance,
+    val theme = SettingsUiState(
+        page = SettingsPage.Theme,
         appearance = AppearanceSettings(
-            theme = ThemeMode.PureBlack,
+            theme = ThemeMode.Dark,
+            pitchBlack = true,
             homeDimPercent = 30,
             iconShape = AppIconShape.Circle,
         ),
         isLoading = false,
     )
 
-    val iconPacks = SettingsUiState(
-        page = SettingsPage.IconPacks,
+    val icons = SettingsUiState(
+        page = SettingsPage.Icons,
         installedIconPacks = listOf(
-            InstalledIconPackOption("org.example.basic", "Basic icons", themed = false),
-            InstalledIconPackOption("org.example.themed", "Themed icons", themed = true),
+            InstalledIconPackOption("org.example.basic", "Outline", themed = false),
+            InstalledIconPackOption("org.example.themed", "Retro", themed = true),
         ),
         isLoading = false,
     )
@@ -42,6 +43,14 @@ internal object SettingsPreviewData {
         isHomeApp = false,
         isLoading = false,
     )
+
+    val text = theme.copy(page = SettingsPage.Text)
+
+    val rail = home.copy(page = SettingsPage.Rail)
+
+    val glance = home.copy(page = SettingsPage.Glance)
+
+    val dastButton = home.copy(page = SettingsPage.DastButton)
 
     val search = SettingsUiState(
         page = SettingsPage.Search,
@@ -99,9 +108,8 @@ internal object SettingsPreviewData {
         searchQuery = "icon",
         searchResults = listOf(
             SearchableSetting.IconShape,
-            SearchableSetting.IconPack,
             SearchableSetting.IconsMaterialYou,
-            SearchableSetting.UnknownAppOwnIcon,
+            SearchableSetting.IconsOriginal,
         ),
         isLoading = false,
     )

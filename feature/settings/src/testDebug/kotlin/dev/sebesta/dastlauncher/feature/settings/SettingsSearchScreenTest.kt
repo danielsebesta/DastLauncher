@@ -27,10 +27,10 @@ internal class SettingsSearchScreenTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun aResultShowsItsPagePathAndOpens() {
+    fun aResultShowsItsPageAndOpens() {
         show(SettingsPreviewData.searchResults)
 
-        composeRule.onAllNodesWithText("Appearance › Icon pack").assertCountEquals(2)
+        composeRule.onAllNodesWithText("Icons").assertCountEquals(3)
         composeRule.onNodeWithText("Icon shape").performClick()
 
         assertEquals(SettingsEvent.SearchResultOpened(SearchableSetting.IconShape), events.single())
@@ -41,7 +41,7 @@ internal class SettingsSearchScreenTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.searchNoResults)
 
         composeRule.onNodeWithText("No settings match").assertIsDisplayed()
-        composeRule.onNodeWithText("Appearance").assertDoesNotExist()
+        composeRule.onNodeWithText("Theme & wallpaper").assertDoesNotExist()
     }
 
     @Test

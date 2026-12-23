@@ -19,7 +19,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 internal class DastButtonSettingsTest : SettingsScreenTestBase() {
-    private val state = SettingsPreviewData.home.copy(
+    private val state = SettingsPreviewData.dastButton.copy(
         gestureAppOptions = SettingsPreviewData.gestures.gestureAppOptions,
     )
 

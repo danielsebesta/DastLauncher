@@ -205,15 +205,15 @@ private fun DrawScope.drawRail(
     val scrubbing = strength > 0f
     val frame = controller.frame()
     val top = layout.strip.top
-    val drop = controller.railDrop()
     val baseX = if (layout.thumbSide == ThumbSide.Right) size.width - paint.glyphInset else paint.glyphInset
 
     entries.forEachIndexed { index, entry ->
         val shift = if (active) frame.glyphOffset(index) else 0f
-        val centerY = frame.glyphY(index) - top + drop
-        val isHighlighted = !scrubbing && index == committedEntry
+        val centerY = layout.geometry.centerY(index) - top
+        val isCurrent = index == if (scrubbing) controller.selectedEntry.intValue else committedEntry
+        val isHighlighted = !scrubbing && isCurrent
         val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
-        val glyphColor = if (isHighlighted) paint.accent else paint.color
+        val glyphColor = if (isCurrent) paint.accent else paint.color
         val text = if (entry.kind == RailEntryKind.Section || entry.kind == RailEntryKind.Symbols) {
             if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
         } else {

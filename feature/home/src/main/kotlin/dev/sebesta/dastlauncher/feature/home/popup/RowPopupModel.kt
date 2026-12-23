@@ -7,6 +7,8 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -14,7 +16,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlinx.coroutines.yield
 import kotlin.time.Duration.Companion.milliseconds
 
 private val ShortcutReadWait = 150.milliseconds
@@ -24,12 +25,33 @@ internal class RowPopupModel(
     private val scope: CoroutineScope,
     private val publish: ((RowPopupSession?) -> RowPopupSession?) -> Unit,
     private val onEmpty: (AppEntry) -> Unit = {},
+    private val onLaunch: (AppEntry) -> Unit = {},
 ) {
     private var job: Job? = null
     private var openFor: AppEntryId? = null
     private var openEntry: AppEntry? = null
     private var undoPinShortcut: String? = null
     private var pinnedWrites = 0
+    private var shown: List<RowNotification> = emptyList()
+    private val commands = NotificationCommands(
+        source = data.notifications,
+        scope = scope,
+        onReply = { key, status ->
+            publish { session ->
+                session.changedFor(key) {
+                    it.copy(
+                        replies = it.replies.updated(key, status),
+                        notice = if (status == ReplyStatus.Failed) PopupNotice.ReplyFailed else it.notice,
+                    )
+                }
+            }
+        },
+        onPerformed = { key, actionId ->
+            publish { session ->
+                session.changedFor(key) { it.copy(performed = it.performed.updated(key, actionId)) }
+            }
+        },
+    )
 
     fun open(app: AppEntry, bounds: SourceBounds) {
         job?.cancel()
@@ -60,18 +82,21 @@ internal class RowPopupModel(
                 onEmpty(app)
                 return@launch
             }
+            shown = firstCards.orEmpty()
             publish {
                 RowPopupSession(
                     app.id,
                     bounds,
                     shortcuts = first.orEmpty(),
                     notifications = firstCards.orEmpty(),
+                    shortcutsRead = first != null || !readShortcuts,
+                    hadNotifications = !firstCards.isNullOrEmpty(),
                 )
             }
             if (readNotifications) launch { collectNotifications(app) }
             if (read != null && first == null) {
                 val late = read.await()
-                publish { it?.copy(shortcuts = late) }
+                publish { it?.copy(shortcuts = late, shortcutsRead = true) }
             }
         }
         scope.launch {
@@ -92,6 +117,7 @@ internal class RowPopupModel(
         openFor = null
         openEntry = null
         undoPinShortcut = null
+        shown = emptyList()
         publish { null }
     }
 
@@ -109,11 +135,13 @@ internal class RowPopupModel(
 
             AppPopupEvent.Undo -> undoPin()
 
-            is AppPopupEvent.OpenNotification -> leave { data.notifications.open(event.key) }
+            is AppPopupEvent.OpenNotification -> leave {
+                if (!data.notifications.open(event.key)) openEntry?.let(onLaunch)
+            }
 
-            is AppPopupEvent.NotificationAction -> leave { data.notifications.perform(event.key, event.actionId) }
+            is AppPopupEvent.NotificationAction -> perform(event)
 
-            is AppPopupEvent.ReplyNotification -> reply(event.key, event.actionId, event.text)
+            is AppPopupEvent.ReplyNotification -> commands.reply(event)
 
             is AppPopupEvent.DismissNotification -> data.notifications.dismiss(event.key)
 
@@ -130,7 +158,19 @@ internal class RowPopupModel(
 
     private suspend fun collectNotifications(app: AppEntry) {
         data.notifications.notifications(app.id.packageName, app.id.profileSerial).collect { cards ->
-            publish { it?.copy(notifications = cards) }
+            shown = cards
+            publish {
+                it?.copy(notifications = cards, hadNotifications = it.hadNotifications || cards.isNotEmpty())
+            }
+        }
+    }
+
+    private fun perform(event: AppPopupEvent.NotificationAction) {
+        when {
+            !commands.perform(event) ->
+                publish { it?.copy(notice = PopupNotice.ActionFailed) }
+
+            shown.opensApp(event) -> close()
         }
     }
 
@@ -172,20 +212,6 @@ internal class RowPopupModel(
             pins.setPinned(entry, shortcutId, pinned = true)?.let { reported ->
                 undoPinShortcut = null
                 publish { it?.copy(pinnedIds = reported, undoPinShortcut = null, notice = null) }
-            }
-        }
-    }
-
-    private fun reply(key: String, actionId: String, text: String) {
-        publish { it?.copy(sendingReplyKeys = it.sendingReplyKeys + key) }
-        scope.launch {
-            yield()
-            val sent = data.notifications.reply(key, actionId, text)
-            publish { it?.copy(sendingReplyKeys = it.sendingReplyKeys - key) }
-            if (sent) {
-                close()
-            } else {
-                publish { it?.copy(notice = PopupNotice.ReplyFailed) }
             }
         }
     }

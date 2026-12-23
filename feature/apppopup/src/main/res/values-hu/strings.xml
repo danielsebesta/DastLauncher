@@ -77,6 +77,11 @@
   <string name="apppopup_send_reply">Válasz küldése</string>
   <string name="apppopup_reply_failed">Nem sikerült elküldeni a választ</string>
   <string name="apppopup_sending_reply">Küldés…</string>
+  <string name="apppopup_reply_sent">Elküldve</string>
+  <string name="apppopup_action_failed">A művelet nem sikerült. Próbálja újra.</string>
+  <string name="apppopup_call_answer">Fogadás</string>
+  <string name="apppopup_call_decline">Elutasítás</string>
+  <string name="apppopup_call_hang_up">Hívás befejezése</string>
   <string name="apppopup_screen_time">Képernyőidő</string>
   <string name="apppopup_grant_usage_access">Használati hozzáférés engedélyezése</string>
   <string name="apppopup_music_app">Zenealkalmazás</string>
@@ -117,4 +122,6 @@
     <item quantity="other">%1$d alkalmazás</item>
   </plurals>
   <string name="apppopup_notification_just_now">Épp most</string>
+  <string name="apppopup_you">Ön</string>
+  <string name="apppopup_message_sender">%1$s:</string>
 </resources>

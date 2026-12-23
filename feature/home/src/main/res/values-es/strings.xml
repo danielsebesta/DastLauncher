@@ -13,6 +13,7 @@
   <string name="home_action_open_app_list">Abrir lista de apps</string>
   <string name="home_action_search">Buscar</string>
   <string name="home_action_notifications">Notificaciones</string>
+  <string name="home_preview_own_message">Tú: %1$s</string>
   <string name="home_action_lock_screen">Bloquear pantalla</string>
   <string name="home_screen_lock_unavailable">Activa el servicio de bloqueo de pantalla en Ajustes › Gestos.</string>
   <string name="home_notification_shade_unavailable">No es compatible con este dispositivo. Desliza hacia abajo desde arriba.</string>

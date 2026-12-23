@@ -9,7 +9,7 @@ import android.os.Build
 import android.util.LruCache
 import androidx.core.graphics.createBitmap
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
-import dev.sebesta.dastlauncher.core.designsystem.shape.glyphSafeZoneFraction
+import dev.sebesta.dastlauncher.core.designsystem.shape.glyphSafeZone
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.choice.AutomaticPerAppIconChoiceSource
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceSource
@@ -24,7 +24,6 @@ import dev.sebesta.dastlauncher.data.icons.resolve.ResolvedIcon
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
-import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import java.util.Calendar
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -42,12 +41,6 @@ internal class IconPipeline @Inject constructor(
     private val diskCache: IconDiskCache? = null,
     private val privateProfileGuard: PrivateProfileGuard = PrivateProfileGuard(platform),
 ) {
-    @Volatile
-    private var materialSymbolsDefault = false
-
-    @Volatile
-    private var unknownAppIconFallback = UnknownAppIconFallback.Default
-
     @Volatile
     private var tweaks = IconTweaks()
     private val kinds = LruCache<String, AppIconKind>(KIND_CACHE_ENTRIES)
@@ -86,10 +79,6 @@ internal class IconPipeline @Inject constructor(
                 append(":tweaks=")
                 append(tweaks.contrastPercent)
                 append(tweaks.invert)
-            }
-            if (materialSymbolsDefault) {
-                append(":symbols=1:")
-                append(unknownAppIconFallback.name)
             }
         }
         return IconDiskCacheKey.of(
@@ -171,12 +160,6 @@ internal class IconPipeline @Inject constructor(
         diskCache?.evictPackage(packageName)
     }
 
-    fun setMaterialSymbolsDefault(enabled: Boolean) {
-        if (materialSymbolsDefault == enabled) return
-        materialSymbolsDefault = enabled
-        forgetAllKinds()
-    }
-
     fun setTweaks(next: IconTweaks) {
         if (tweaks == next) return
         tweaks = next
@@ -196,7 +179,7 @@ internal class IconPipeline @Inject constructor(
         GlyphExtractionOptions.from(
             conversion = conversion,
             contrastPercent = IconTweakRenderer.resolvedContrastPercent(tweaks, conversion),
-            safeZoneFraction = shape.glyphSafeZoneFraction(),
+            safeZone = shape.glyphSafeZone(),
         )
 
     private fun derivedGlyph(
@@ -208,6 +191,14 @@ internal class IconPipeline @Inject constructor(
         AppIconKind.Monochrome,
     )
 
+    private fun foregroundGlyph(drawable: Drawable, sizePx: Int, options: GlyphExtractionOptions): Bitmap? {
+        val visible = IconRenderer.renderForeground(drawable, sizePx)
+            ?.let { IconTweakRenderer.glyphFromForeground(it, options) } ?: return null
+        val whole = IconRenderer.renderForegroundLayer(drawable, sizePx)
+            ?.let { IconTweakRenderer.glyphFromForeground(it, options) }
+        return whole ?: visible
+    }
+
     private fun derivedPlatformGlyph(
         drawable: Drawable,
         sizePx: Int,
@@ -216,11 +207,7 @@ internal class IconPipeline @Inject constructor(
     ): RenderedIcon? {
         val options = extractionOptions(conversion, shape)
         if (conversion.source != IconConversionSource.ComposedIcon) {
-            IconRenderer.renderForeground(drawable, sizePx)?.let { foreground ->
-                IconTweakRenderer.glyphFromForeground(foreground, options)?.let { glyph ->
-                    return RenderedIcon(glyph, AppIconKind.Monochrome)
-                }
-            }
+            foregroundGlyph(drawable, sizePx, options)?.let { return RenderedIcon(it, AppIconKind.Monochrome) }
             IconRenderer.renderForegroundLayer(drawable, sizePx)
                 ?.let { layer -> IconTweakRenderer.glyphFromPlatedForeground(layer, options) }
                 ?.let { glyph -> return RenderedIcon(glyph, AppIconKind.Monochrome) }
@@ -231,7 +218,7 @@ internal class IconPipeline @Inject constructor(
 
     private fun tonalGlyph(drawable: Drawable, sizePx: Int, shape: AppIconShape): RenderedIcon? =
         IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
-            ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap, shape.glyphSafeZoneFraction()) }
+            ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap, shape.glyphSafeZone()) }
             ?.let { RenderedIcon(it, AppIconKind.Monochrome) }
 
     private fun categoryFallback(id: AppEntryId, request: IconRequest): RenderedIcon? {
@@ -267,12 +254,6 @@ internal class IconPipeline @Inject constructor(
         }
     }
 
-    fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
-        if (unknownAppIconFallback == fallback) return
-        unknownAppIconFallback = fallback
-        forgetAllKinds()
-    }
-
     fun forgetProfile(profileSerial: Long) {
         kinds.snapshot().keys.filter { it.isKeyOfProfile(profileSerial) }.forEach(kinds::remove)
         synchronized(badges) { badges.remove(profileSerial) }
@@ -299,13 +280,13 @@ internal class IconPipeline @Inject constructor(
             val glyph = IconRenderer.renderPackGlyph(
                 drawable,
                 request.sizePx,
-                request.appIconShape.glyphSafeZoneFraction(),
+                request.appIconShape.glyphSafeZone(),
             )
             RenderedIcon(
                 IconTweakRenderer.resizeGlyph(
                     glyph.bitmap,
                     conversion,
-                    request.appIconShape.glyphSafeZoneFraction(),
+                    request.appIconShape.glyphSafeZone(),
                 ),
                 glyph.kind,
             )
@@ -451,14 +432,14 @@ internal class IconPipeline @Inject constructor(
                     IconRenderer.renderMonochrome(
                         drawable,
                         request.sizePx,
-                        request.appIconShape.glyphSafeZoneFraction(),
+                        request.appIconShape.glyphSafeZone(),
                     )
                         ?.let { glyph ->
                             RenderedIcon(
                                 IconTweakRenderer.resizeGlyph(
                                     glyph.bitmap,
                                     conversion,
-                                    request.appIconShape.glyphSafeZoneFraction(),
+                                    request.appIconShape.glyphSafeZone(),
                                 ),
                                 glyph.kind,
                             )
@@ -473,14 +454,14 @@ internal class IconPipeline @Inject constructor(
                         IconRenderer.renderMonochrome(
                             drawable,
                             request.sizePx,
-                            request.appIconShape.glyphSafeZoneFraction(),
+                            request.appIconShape.glyphSafeZone(),
                         )
                             ?.let { layer ->
                                 RenderedIcon(
                                     IconTweakRenderer.resizeGlyph(
                                         layer.bitmap,
                                         conversion,
-                                        request.appIconShape.glyphSafeZoneFraction(),
+                                        request.appIconShape.glyphSafeZone(),
                                     ),
                                     layer.kind,
                                 )
@@ -557,21 +538,6 @@ internal class IconPipeline @Inject constructor(
                 platformHasMonochrome = platformHasMonochrome,
                 packs = packs,
                 dayOfMonth = Calendar.getInstance().get(Calendar.DAY_OF_MONTH),
-                applicationCategory = if (materialSymbolsDefault) {
-                    platform.applicationCategory(id).takeIf {
-                        it >= 0
-                    }
-                } else {
-                    null
-                },
-                materialSymbolsDefault = materialSymbolsDefault,
-                intentSymbol = if (materialSymbolsDefault) platform.symbolForIntents(id) else null,
-                unknownAppIconFallback = unknownAppIconFallback,
-                unknownAppMonogram = if (materialSymbolsDefault) {
-                    platform.monogramForLauncherActivity(id)
-                } else {
-                    "?"
-                },
             ),
         )
     }

@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_modes_title">Režimy</string>
-  <string name="settings_modes_summary_none">Automaticky</string>
-  <string name="settings_modes_summary_pinned">Režim %1$s připnut</string>
   <string name="settings_modes_summary_active">Režim %1$s aktivní</string>
   <string name="settings_modes_add">Přidat režim</string>
   <string name="settings_modes_limit">Můžete mít až 16 režimů</string>
   <string name="settings_modes_empty">Zatím žádné režimy. Režim zobrazuje vlastní oblíbené a skrývá aplikace podle plánu, podle NFC štítku, nebo když ho sami vyberete.</string>
-  <string name="settings_modes_automatic">Automaticky (plán a NFC)</string>
+  <string name="settings_modes_automatic">Automaticky</string>
   <string name="settings_modes_active">Aktivní</string>
-  <string name="settings_modes_active_manual">Aktivní, připnuto vámi</string>
-  <string name="settings_modes_active_nfc">Aktivní, NFC štítek</string>
-  <string name="settings_modes_active_schedule">Aktivní, plán</string>
   <string name="settings_modes_manual_only">Jen ručně</string>
   <string name="settings_modes_weekdays">Všední dny</string>
   <string name="settings_modes_weekend">Víkend</string>
@@ -68,7 +63,7 @@
     <item quantity="many">%1$d aplikace v režimech zatím není nainstalovaná. Zůstane v režimech.</item>
     <item quantity="other">%1$d aplikací v režimech zatím není nainstalovaných. Zůstanou v režimech.</item>
   </plurals>
-  <string name="settings_modes_intro">Režim dá domovské obrazovce vlastní oblíbené, skryté aplikace a tapetu. Zapne se podle plánu, NFC štítkem nebo když ho vyberete.</string>
+  <string name="settings_modes_intro">Režimy mění oblíbené, skryté aplikace a tapetu.</string>
   <string name="settings_modes_group_current">Aktuální režim</string>
   <string name="settings_modes_group_list">Vaše režimy</string>
   <string name="settings_mode_group_home">Na domovské obrazovce</string>

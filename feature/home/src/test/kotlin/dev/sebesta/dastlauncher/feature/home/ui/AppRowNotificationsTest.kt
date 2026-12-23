@@ -46,7 +46,7 @@ class AppRowNotificationsTest {
     private val previewOpened = mutableListOf<String>()
     private val previewDismissed = mutableListOf<String>()
     private val detailsOpened = mutableListOf<AppEntry>()
-    private val previewText = "Anna: On my way"
+    private val previewText = "On my way"
 
     @Test
     fun `a favourite row shows the newest notification under its name`() {
@@ -159,7 +159,7 @@ class AppRowNotificationsTest {
                     key = key,
                     count = 2,
                     exceedsCap = false,
-                    preview = RowNotificationPreview("chat-1", previewText, 1_000L),
+                    preview = RowNotificationPreview("chat-1", previewText, 1_000L, title = "Anna"),
                 ),
             ),
         )

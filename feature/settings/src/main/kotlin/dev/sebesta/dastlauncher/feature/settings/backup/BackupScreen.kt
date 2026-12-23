@@ -44,8 +44,8 @@ internal fun BackupScreen(
     Surface(modifier = modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             SettingsPageColumn(modifier = Modifier.weight(1f)) {
-                BackupFileNote()
                 BackupActionsGroup(enabled = !state.isBusy, onEvent = onEvent)
+                BackupFileNote()
                 RetainedAnimatedVisibility(
                     value = state.notice,
                     enter = fadeIn(effects) + expandVertically(spatial),
@@ -122,6 +122,7 @@ internal fun BackupFileNote(modifier: Modifier = Modifier) {
         text = stringResource(R.string.backup_note),
         modifier = modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
         style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 

@@ -1,17 +1,30 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import android.content.Context
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTouchHeightIsEqualTo
+import androidx.compose.ui.test.assertTouchWidthIsEqualTo
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewData
@@ -24,6 +37,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -141,13 +155,14 @@ internal class GlanceHeaderTest {
     fun aCalendarEventReadsItsTitleAndTimeAndOpensTheEvent() {
         show(GlancePreviewData.nextEvent)
 
-        compose.onNodeWithText(context.getString(R.string.glance_slot_calendar_event, "Dentist", "16:30"))
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_slot_calendar_event, "Dentist", "16:30"))
             .performClick()
 
         assertEquals(listOf<GlanceEvent>(GlanceEvent.SlotTapped), events)
         assertEquals(
             context.getString(R.string.glance_action_open_event),
-            label(context.getString(R.string.glance_slot_calendar_event, "Dentist", "16:30")),
+            compose.onNodeWithContentDescription("Dentist", substring = true)
+                .fetchSemanticsNode().config[SemanticsActions.OnClick].label,
         )
     }
 
@@ -197,7 +212,9 @@ internal class GlanceHeaderTest {
         show(GlancePreviewData.idle.copy(doNotDisturbOn = true))
 
         val moon = compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on))
-        moon.assertHeightIsAtLeast(Sizes.MinTouchTarget).performClick()
+        moon.assertTouchHeightIsEqualTo(
+            Sizes.MinTouchTarget,
+        ).assertTouchWidthIsEqualTo(Sizes.MinTouchTarget).performClick()
 
         assertEquals(listOf<GlanceEvent>(GlanceEvent.DoNotDisturbTapped), events)
         assertEquals(
@@ -232,7 +249,124 @@ internal class GlanceHeaderTest {
     fun theBatteryPercentFollowsTheDateWhenAnotherItemHoldsTheSlot() {
         show(GlancePreviewData.idle.copy(date = "Thu 17 Dec", batteryPercentOnDateLine = 97))
 
-        compose.onNodeWithText("Thu 17 Dec · 97%").assertIsDisplayed()
+        compose.onNodeWithText("Thu 17 Dec").assertIsDisplayed()
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.glance_slot_battery_percent, 97),
+        ).assertIsDisplayed()
+        compose.onNodeWithText("97%").assertDoesNotExist()
+    }
+
+    @Test
+    fun everyItemOpensItsOwnTarget() {
+        show(GlancePreviewData.everything)
+
+        listOf("14:30", "Sat 12 Dec").forEach { compose.onNodeWithText(it).performClick() }
+        compose.onNodeWithContentDescription("97%", substring = true).performClick()
+        compose.onNodeWithText("6,240", substring = true).performClick()
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on)).performClick()
+        compose.onNodeWithContentDescription("Dentist", substring = true).performClick()
+        compose.onNodeWithContentDescription("Pixel Buds", substring = true).performClick()
+
+        assertEquals(
+            listOf(
+                GlanceEvent.ClockTapped,
+                GlanceEvent.DateTapped,
+                GlanceEvent.BatteryTapped,
+                GlanceEvent.StepsTapped,
+                GlanceEvent.DoNotDisturbTapped,
+                GlanceEvent.SlotTapped,
+                GlanceEvent.BluetoothTapped,
+            ),
+            events,
+        )
+    }
+
+    @Test
+    fun aDateInDotsOpensTheCalendarAndNotTheClock() {
+        show(
+            GlancePreviewData.idle.copy(
+                clockStyle = GlanceClockStyle.DotMatrix,
+                dotMatrix = DotMatrixClockOptions(showDate = true),
+                dateDots = "12.12.2026",
+            ),
+        )
+
+        compose.onNodeWithContentDescription("Sat 12 Dec").performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.DateTapped), events)
+    }
+
+    @Test
+    fun theMoonSharesTheLineOfTheDateSoTheLinesBelowStartTogether() {
+        show(GlancePreviewData.longTexts)
+
+        fun bounds(text: String) = compose.onNode(hasText(text) or hasContentDescription(text, substring = true))
+            .fetchSemanticsNode().boundsInRoot
+        val date = bounds("Sat 12 Dec")
+        val moon = bounds(context.getString(R.string.glance_do_not_disturb_on))
+
+        assertEquals(date.top, moon.top)
+        assertEquals(date.right, moon.left)
+        assertEquals(date.left, bounds("Quarterly").left)
+        assertEquals(date.left, bounds("Living room").left)
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun aLongTitleIsShortenedAndItsTimeStaysWhole() {
+        val drawn = mutableListOf<String>()
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(density = 2f, fontScale = 2f)) {
+                GlancePreviewTheme {
+                    Box(Modifier.width(280.dp)) {
+                        GlanceEndingText(
+                            title = "Quarterly planning with the whole design team",
+                            ending = "16:30",
+                            style = TextStyle(fontSize = 16.sp),
+                        )
+                    }
+                }
+            }
+        }
+        compose.onNodeWithText("16:30", substring = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+            val results = mutableListOf<TextLayoutResult>()
+            it(results)
+            assertEquals(2, results.single().lineCount)
+            drawn += results.single().layoutInput.text.text
+        }
+
+        assertTrue(drawn.single(), drawn.single().endsWith("\u2026\u00A0\u00B7\u00A016:30"))
+        assertTrue(drawn.single(), drawn.single().startsWith("Quarterly planning"))
+    }
+
+    @Test
+    fun aTapOnTheEdgeOfAnItemStaysWithThatItem() {
+        show(GlancePreviewData.everything)
+
+        compose.onNodeWithText("Sat 12 Dec").performTouchInput {
+            click(Offset(centerX, bottom - 1f))
+            click(Offset(right - 1f, centerY))
+        }
+        compose.onNodeWithContentDescription("Dentist", substring = true).performTouchInput { click(Offset(1f, 1f)) }
+
+        assertEquals(listOf(GlanceEvent.DateTapped, GlanceEvent.DateTapped, GlanceEvent.SlotTapped), events)
+    }
+
+    @Test
+    fun everyItemHasTheSameHeightAndTheItemsTouchWithoutGaps() {
+        show(GlancePreviewData.everything)
+
+        fun bounds(text: String) = compose
+            .onNode(hasText(text, substring = true) or hasContentDescription(text, substring = true))
+            .fetchSemanticsNode()
+            .boundsInRoot
+        val moon = context.getString(R.string.glance_do_not_disturb_on)
+        val firstLine = listOf("Sat 12 Dec", moon, "97%", "6,240").map(::bounds)
+        val lines = listOf("Sat 12 Dec", "Dentist", "Pixel Buds").map(::bounds)
+
+        assertEquals(1, (firstLine + lines).map { it.height }.distinct().size)
+        firstLine.zipWithNext { item, next -> assertEquals(item.right, next.left) }
+        lines.zipWithNext { line, next -> assertEquals(line.bottom, next.top) }
     }
 
     @Test

@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">Otevřete nastavení znovu a zapněte přístup k oznámením.</string>
   <string name="ui_notification_access_restricted_note">Android takto chrání aplikace nainstalované mimo obchod s aplikacemi. DastLauncher to nemůže obejít.</string>
   <string name="ui_notification_access_step_done">Hotovo</string>
+  <string name="ui_attachment_photo">Fotka</string>
+  <string name="ui_attachment_voice">Hlasová zpráva</string>
+  <string name="ui_attachment_file">Příloha</string>
 </resources>

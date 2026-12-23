@@ -41,7 +41,6 @@ internal fun AppSheetPage(
     notifications: (@Composable () -> Unit)? = null,
     nowMillis: Long = System.currentTimeMillis(),
     loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
-    replyFailed: Boolean = false,
 ) {
     val ownPackageName = LocalContext.current.packageName
     val offered = content.actions(ownPackageName)
@@ -60,7 +59,6 @@ internal fun AppSheetPage(
             notifications = notifications,
             nowMillis = nowMillis,
             loadShortcutIcon = loadShortcutIcon,
-            replyFailed = replyFailed,
         )
         AppSheetExtras(content = content, widget = widget)
         AppSheetManagementSection(
@@ -87,7 +85,6 @@ private fun AppSheetFeedbackBlocks(
     notifications: (@Composable () -> Unit)?,
     nowMillis: Long,
     loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)?,
-    replyFailed: Boolean,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
@@ -117,7 +114,6 @@ private fun AppSheetFeedbackBlocks(
             onEvent = onEvent,
             notifications = notifications,
             nowMillis = nowMillis,
-            replyFailed = replyFailed,
         )
     }
 }
@@ -145,7 +141,6 @@ private fun AppSheetNotifications(
     onEvent: (AppPopupEvent) -> Unit,
     notifications: (@Composable () -> Unit)?,
     nowMillis: Long,
-    replyFailed: Boolean,
 ) {
     val cards = content.activeNotifications
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -171,8 +166,8 @@ private fun AppSheetNotifications(
                     onEvent = onEvent,
                     segmented = true,
                     showHeading = false,
-                    sendingKeys = content.sendingReplyKeys,
-                    replyFailed = replyFailed,
+                    replies = content.replies,
+                    performed = content.performed,
                 )
             }
             RetainedAnimatedVisibility(

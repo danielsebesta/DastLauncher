@@ -7,7 +7,7 @@ internal fun IncomingNotification.isDropped(
 ): Boolean = blocked(ownPackageName, unavailableProfileIds) || !content.hasVisibleContent() || flags.mediaSession
 
 internal fun NotificationContent.hasVisibleContent(): Boolean =
-    hasText() || hasMessage() || progress?.isPresent() == true
+    hasText() || hasMessage() || lines.isNotEmpty() || hasOwnLayout || progress?.isPresent() == true
 
 internal fun ProgressReport.isPresent(): Boolean = max > 0 || indeterminate || progressStyle
 
@@ -21,4 +21,4 @@ private fun IncomingNotification.blocked(
 
 private fun NotificationContent.hasText(): Boolean = title.isNotBlank() || body.isNotBlank() || bigText.isNotBlank()
 
-private fun NotificationContent.hasMessage(): Boolean = messages.any { it.text.isNotBlank() }
+private fun NotificationContent.hasMessage(): Boolean = messages.any { it.text.isNotBlank() || it.attachment != null }

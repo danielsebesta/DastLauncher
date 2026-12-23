@@ -34,7 +34,6 @@ fun SearchRoute(
     initialText: String = "",
     onCommand: (SearchCommand) -> Unit = {},
     onOpenAppOptions: (AppEntryId) -> Unit = {},
-    blurred: Boolean = false,
     openProgress: () -> Float = { 1f },
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
@@ -93,7 +92,7 @@ fun SearchRoute(
         focusRequester = focusRequester,
         contactPhotoLoader = viewModel.contactPhotoLoader,
         onOpenAppOptions = onOpenAppOptions,
-        blurred = blurred,
+        backdrop = {},
         openProgress = openProgress,
     )
 }

@@ -16,8 +16,6 @@ import androidx.core.graphics.drawable.toDrawable
 import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppEntryId
-import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolIntentClassifier
-import dev.sebesta.dastlauncher.data.icons.symbols.SymbolIntentResolver
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -30,18 +28,8 @@ internal class AndroidIconPlatform @Inject constructor(
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
     private val activityManager = context.getSystemService(ActivityManager::class.java)
-    private val labelCache = LauncherActivityLabelCache()
     private val updateTimes = ConcurrentHashMap<Pair<Long, String>, Long>()
     private val privateProfiles = ConcurrentHashMap<Long, Boolean>()
-    private val intentClassifier = MaterialSymbolIntentClassifier(
-        SymbolIntentResolver { packageName, query ->
-            val intent = Intent(query.action).setPackage(packageName)
-            if (query.data != null) intent.data = query.data.toUri()
-            if (query.mimeType != null) intent.type = query.mimeType
-            runCatching { context.packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY) }
-                .getOrNull()?.isNotEmpty() == true
-        },
-    )
 
     override val defaultSizePx: Int get() = activityManager.launcherLargeIconSize
     override val densityDpi: Int get() = activityManager.launcherLargeIconDensity
@@ -70,32 +58,7 @@ internal class AndroidIconPlatform @Inject constructor(
     }.getOrDefault(ApplicationInfo.CATEGORY_UNDEFINED)
 
     @Synchronized
-    override fun symbolForIntents(id: AppEntryId): String? = intentClassifier.symbolFor(id.packageName)
-
-    override fun monogramForLauncherActivity(id: AppEntryId): String {
-        val user = userOf(id.profileSerial) ?: return "?"
-        return labelCache.monogramFor(id) {
-            val activities = try {
-                launcherApps.getActivityList(id.packageName, user)
-            } catch (_: RuntimeException) {
-                return@monogramFor null
-            } catch (_: OutOfMemoryError) {
-                return@monogramFor null
-            }
-            try {
-                activities.firstOrNull { it.componentName.className == id.activityName }?.label
-            } catch (_: RuntimeException) {
-                null
-            } catch (_: OutOfMemoryError) {
-                null
-            }
-        }
-    }
-
-    @Synchronized
     override fun forgetPackage(packageName: String) {
-        intentClassifier.forget(packageName)
-        labelCache.forget(packageName)
         updateTimes.keys.removeIf { (_, pkg) -> pkg == packageName }
     }
 

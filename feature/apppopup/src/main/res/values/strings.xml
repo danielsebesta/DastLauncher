@@ -77,6 +77,11 @@
   <string name="apppopup_send_reply">Send reply</string>
   <string name="apppopup_reply_failed">Couldn\'t send reply</string>
   <string name="apppopup_sending_reply">Sending…</string>
+  <string name="apppopup_reply_sent">Sent</string>
+  <string name="apppopup_action_failed">Couldn\'t do that. Try again.</string>
+  <string name="apppopup_call_answer">Answer</string>
+  <string name="apppopup_call_decline">Decline</string>
+  <string name="apppopup_call_hang_up">Hang up</string>
   <string name="apppopup_screen_time">Screen time</string>
   <string name="apppopup_grant_usage_access">Grant usage access</string>
   <string name="apppopup_music_app">Music app</string>
@@ -117,4 +122,6 @@
     <item quantity="other">%1$d apps</item>
   </plurals>
   <string name="apppopup_notification_just_now">Just now</string>
+  <string name="apppopup_you">You</string>
+  <string name="apppopup_message_sender">%1$s:</string>
 </resources>

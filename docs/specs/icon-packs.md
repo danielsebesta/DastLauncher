@@ -17,11 +17,11 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 3. A pack is usable when its mapping can be read and holds at least one valid item: an app activity, and a drawable the pack really contains. Items that fail either test are dropped one by one and the rest still count. A pack with no usable item changes nothing when it is chosen: every app keeps the icon of the next source.
 4. Each pack shows its own icon and its name, the app's label. A themed pack also says so.
 5. A pack with a drawable list but no usable mapping matches no app by itself, but its drawables can be picked for one app (rule 45).
-6. Discovery and parsing run off the main thread: at process start; whenever the app index reports an added, removed or changed package ([app-index-and-profiles.md](app-index-and-profiles.md) rules 6–7); when Settings > Appearance > Icon pack opens; and on each return to Home. No scan runs while a row is drawn.
+6. Discovery and parsing run off the main thread: at process start; whenever the app index reports an added, removed or changed package ([app-index-and-profiles.md](app-index-and-profiles.md) rules 6–7); when Settings > Icons opens; and on each return to Home. No scan runs while a row is drawn.
 
 ### 2.2 Choosing the source
 
-7. "Icon pack" opens a page with one list and one choice. "Material You" and "Material Symbols" come first, then every installed pack in alphabetical order, by the collator of [app-index-and-profiles.md](app-index-and-profiles.md) rule 21. A themed pack carries the line "Themed icon pack". With "Material Symbols" chosen, the page also asks what an app without a symbol gets.
+7. The page "Icons" has one choice in two cards: "Icon style" with "Material You" and "Default" (the apps' own icons), and below it "Icon packs" with every installed pack in alphabetical order, by the collator of [app-index-and-profiles.md](app-index-and-profiles.md) rule 21.
 8. **Choice:** one source at a time, not an ordered list. Reason: the order of several packs was hard to explain and to predict, and an app the pack misses can be given any icon by hand (rule 45).
 9. A tap chooses the source at once and redraws Home; there is nothing to confirm.
 10. **Choice:** "Material You" is the default, and installing a pack never chooses it. Reason: restyling every row of Home because an app arrived is a surprise nobody asked for.
@@ -63,7 +63,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 26. **Pack bitmaps, on disk.** A pack drawable rasterised at the row icon size, keyed by pack package, version stamp, drawable name and pixel size. The key has no entry and no profile. The bitmap is never shaped, tinted or badged. Only personal and work entries write one; a Private Space entry never does. The cache is capped at 20 MB, least recently used out first.
 27. **Memory.** Finished icons are kept keyed by entry, source, shape, accent, effective theme and size. Platform icons are not cached on disk in 1.0 (open question 2). A change of shape, accent, density or order drops the affected keys and redraws in one step. Icons are fetched ahead through one queue with two lanes: the rows on screen (and the next few) go first and replace any older window still waiting; the warmup of every listed app follows in small batches, pauses whenever rows on screen ask, resumes where it stopped, and starts only once the shape and colours Home draws with are known, so its icons are the ones Home asks for. The icons of Home's first screen (at most 12 favourites, home-and-rail rule on coming back) are also held outside the size-limited cache, so they survive the image loader's own trim when Home goes to the background; they are dropped when the app is updated or forgotten, and under critical memory pressure (`TRIM_MEMORY_RUNNING_CRITICAL`, `TRIM_MEMORY_COMPLETE`). A private entry's icon is never held (app-index rule 63) (maintainer decision, 2026-12-21).
 28. **Invalidation.** A pack whose version stamp (version code with last update time) has changed is read again; the old index and bitmaps keep serving until the new index is ready, then both are replaced in one step. A pack that is uninstalled loses both at once. Neither touches settings or per-app choices.
-29. **Guarantee:** a pack that is installed, updated or removed shows up on the Icon pack page within 1 s of the system event, or at the latest on the next return to Home. For the chosen pack, every visible icon is correct within 2 s of the event, with 300 apps and 5 000 mapped items on the reference emulator. Home never waits for a parse.
+29. **Guarantee:** a pack that is installed, updated or removed shows up on the Icons page within 1 s of the system event, or at the latest on the next return to Home. For the chosen pack, every visible icon is correct within 2 s of the event, with 300 apps and 5 000 mapped items on the reference emulator. Home never waits for a parse.
 
 ### 2.7 Shape, plates and themed icons
 
@@ -75,9 +75,15 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 35. A legacy icon is scaled to fit inside the safe zone, centred on a plate, and masked. Before that it is fitted by its own drawing, not its canvas: the visible bounds are centred and scaled to fill the tile, at most 2.5× so a tiny drawing is not blown up into a blur, and a drawing that fills its bounds (a square) is scaled to 88–100 % so it weighs as much as a round one, so icons drawn with wide or no margins end the same size (maintainer request, 2026-12-21). The plate uses `surfaceContainerHigh` ([customisation.md](customisation.md) rule 21), follows the effective theme live, and scales with the icon.
 36. An adaptive icon never gets a plate; its own background layer fills the shape. A picked image is centre-cropped to a square and drawn through the shape, with no plate.
 37. Notification dots, progress rings and badges sit above the shaped icon and are not clipped by it.
-38. Icons are always themed, on every API level ([customisation.md](customisation.md) rule 20). There is no switch, neither for all icons nor per pack.
+38. Icons are themed on every API level unless "Default" is chosen ([customisation.md](customisation.md) rule 20). There is no switch per pack.
 39. On Android 13 and later (API 33+) an entry whose adaptive icon has a monochrome layer shows that layer as a glyph on a plate; its other layers are not drawn. An entry without one, and every entry below API 33, shows a glyph lifted from its icon ([customisation.md](customisation.md) rule 21a).
-40. A themed glyph is drawn in `onSecondaryContainer` on a `secondaryContainer` plate ([customisation.md](customisation.md) rule 21), and follows the accent and the effective theme live. Every glyph source (a monochrome layer, a themed pack's glyph, a lifted or tonal glyph) is measured, cropped to its drawing and scaled so that drawing fills the same share of the shape's safe zone, about 56 %, with no further inset in the UI. The share is weighted by how much of its own box the drawing inks: a solid shape is drawn up to a fifth smaller and a thin outline up to a fifth larger, so a filled radio and an outlined folder read as the same size (maintainer feedback from the phone, 2026-12-21). Reason: apps leave very different margins inside their monochrome layer (Google Drive's glyph covers about a third of its canvas), so a fixed inset on top of the layer drew some glyphs tiny (maintainer feedback, 2026-12-20). An entry with no monochrome layer keeps its normal icon, unchanged and unplated. **Choice:** a mixed list, and no glyph drawn by DastLauncher ([customisation.md](customisation.md) rule 20). Reason: a generated silhouette is wrong for many apps. Bundled symbols and monograms use the same plate and tint as a themed glyph. DastLauncher never inks a silhouette from an app's colours: an app without a monochrome layer keeps its own colour icon.
+40. A themed glyph is drawn in `onSecondaryContainer` on a `secondaryContainer` plate ([customisation.md](customisation.md) rule 21), and follows the accent and the effective theme live. Every glyph source (a monochrome layer, a themed pack's glyph, a lifted or tonal glyph) is measured, centred by its own drawing and scaled to one size, with no further inset in the UI (maintainer feedback from the phone, 2026-12-20, 2026-12-21 and 2026-12-23):
+    - **What counts as the drawing:** pixels with at least a quarter of the strongest alpha, without specks. Faint leftovers of a removed plate and single stray pixels do not move the centre or the size.
+    - **Size:** the longer side of a thin drawing takes 58 % of the icon, that of a dense one 53 %, so an outlined and a filled icon read as the same size.
+    - **Safe circle:** no pixel of the drawing reaches further from the centre than 90 % of the radius that fits inside the notches of the chosen shape. A square box is not enough: the tips of an X lie in its corners. Square shapes use their own box instead.
+    - The whole 108 dp layer is measured, not only the part a mask shows, so a layer drawn too large is held back instead of cut.
+
+    Reason: apps leave very different margins inside their monochrome layer (Google Drive's glyph covers about a third of its canvas), so a fixed inset on top of the layer drew some glyphs tiny (maintainer feedback, 2026-12-20). An entry with no monochrome layer keeps its normal icon, unchanged and unplated. **Choice:** a mixed list, and no glyph drawn by DastLauncher ([customisation.md](customisation.md) rule 20). Reason: a generated silhouette is wrong for many apps. Bundled symbols and monograms use the same plate and tint as a themed glyph. DastLauncher never inks a silhouette from an app's colours: an app without a monochrome layer keeps its own colour icon.
 41. Withdrawn: the themed look no longer depends on the Android version (rule 39).
 42. A themed pack is a pack that declares the themed signature (section 6). Its drawables are glyphs and are drawn as in rule 40, and its row carries the tag "Themed".
 43. The order is: the entry's choice, the chosen pack (a themed pack's glyph tinted, an ordinary pack's art as it is), the platform's monochrome layer, then a glyph lifted from the icon. An ordinary pack's art therefore beats the monochrome layer.
@@ -107,7 +113,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 
 ### 2.10 Reset and backup
 
-61. "Reset this section" on Appearance sets the source back to Material You and Icon shape to System, with the Undo of [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 42. It leaves per-app choices alone, as [customisation.md](customisation.md) section 4 says.
+61. "Reset this section" on Icons sets the source back to Material You and Icon shape to System, with the Undo of [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 42. It leaves per-app choices alone, as [customisation.md](customisation.md) section 4 says.
 62. "Reset all settings" does the same for these rows and keeps per-app choices ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 41). An action that resets every per-app icon at once is planned and not built; a single app is reset in its icon picker.
 63. An export carries the chosen source and the shape by stable names, and each entry's pack choice as pack package and drawable name ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 44).
 64. An import skips packs and per-app choices whose pack is not installed and lists them in the report; importing again after installing the pack picks them up ([settings-backup-onboarding.md](settings-backup-onboarding.md) rules 54 and 57). An unknown shape name falls back to System and is listed.
@@ -118,7 +124,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 
 | State | What shows | Way out |
 |---|---|---|
-| No icon pack installed | The page lists "Material You" and "Material Symbols" | Install one from any source; DastLauncher does not link a store |
+| No icon pack installed | The page lists "Material You" and "Default" | Install one from any source; DastLauncher does not link a store |
 | Pack installed, not chosen | In the list, not selected | Tap it |
 | Pack being read | Home unchanged | It finishes (rule 29) |
 | Pack not readable | Its entries use the next source | Retry runs by itself (rule 55) |
@@ -134,14 +140,14 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 
 ## 4. Settings
 
-Both rows sit in Settings > Appearance, in the order of [customisation.md](customisation.md) rule 1. Defaults do not change what other specs set: "Show icons" On, "Show labels" On, List density Comfortable, Thumb side Right.
+Both rows sit in Settings > Icons, in the group named in [customisation.md](customisation.md) rule 1. Defaults do not change what other specs set: "Show icons" On, "Show labels" On, List density Comfortable, Thumb side Right.
 
 | Section | Setting | Control | Default |
 |---|---|---|---|
-| Appearance | Icon pack (opens the page of rule 7) | One choice from a list | Material You |
-| Appearance | Icon shape | List picker: the shapes of rule 31 | System |
+| Icons | Icon pack (rule 7) | One choice from a list | Material You |
+| Icons | Icon shape | List picker: the shapes of rule 31 | System |
 
-"Reset this section" on Appearance: rule 61. Settings search finds these rows by their titles and the synonyms: icon set, theme pack, restyle icons (Icon pack); round icons, circle icons, squircle, mask (Icon shape). "Icon theme" and "monochrome" find Material You ([customisation.md](customisation.md) section 4).
+"Reset this section" on Icons: rule 61. Settings search finds these rows by their titles and the synonyms: icon set, theme pack, restyle icons (Icon pack); round icons, circle icons, squircle, mask (Icon shape). "Icon theme" and "monochrome" find Material You ([customisation.md](customisation.md) section 4).
 
 ## 5. Accessibility
 
@@ -181,7 +187,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 7. Data
 
-- **DataStore (settings):** the package name of the chosen pack (stored as a list; empty means Material You or Material Symbols), Icon shape. Unknown values fall back to the defaults.
+- **DataStore (settings):** the package name of the chosen pack (stored as a list; empty means one of the two built-in styles), whether the apps' own icons are shown, Icon shape. Unknown values fall back to the defaults.
 - **Room:** each entry's choice as a reference: Automatic, "App icon", pack package and drawable name, or the name of a picked-image file. Keyed by entry identity with the profile serial ([app-index-and-profiles.md](app-index-and-profiles.md) section 7), personal and work only. The pack index (rule 25).
 - **Files:** picked images, in private storage (rule 48). The pack bitmap cache, in the cache directory (rule 26), which the system may clear.
 - **Memory only:** finished icons, parse state and retry timers, and every icon and key of a Private Space entry.
@@ -189,7 +195,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 8. Acceptance criteria
 
-1. With two fake packs installed, the Icon pack page lists "Material You", "Material Symbols" and both packs in alphabetical order, with "Material You" selected. The manifest has no `QUERY_ALL_PACKAGES`.
+1. With two fake packs installed, the Icons page lists "Material You", "Default" and both packs in alphabetical order, with "Material You" selected. The manifest has no `QUERY_ALL_PACKAGES`.
 2. A tap on a source selects it and redraws Home without a confirmation; the previous source is no longer selected.
 3. An app mapped in the chosen pack shows its drawable; choosing the other pack swaps it. An app the chosen pack does not map shows its themed glyph even when the other pack maps it.
 4. An app mapped by no pack shows the platform icon with no pack background; a pack drawable is drawn with no plate and no mask, in every shape.
@@ -205,7 +211,7 @@ Checked against developer.android.com on 2026-12-12.
 14. "Pick an image" with the fake picker writes one square file of at most 512 px to private storage with a random name; a cancelled picker changes nothing; resetting deletes the file; the manifest has no storage permission.
 15. Uninstalling the chosen pack changes every entry that used it to the next source within 1 s with no blank frame; reinstalling it restores the icons and every per-app choice.
 16. Updating a pack with the same drawables changes nothing visible; updating it to an unreadable mapping falls back to the next source; a later fixed update restores icons within 2 s.
-17. Installing a pack with the Icon pack page open lists it within 1 s. The reference run (300 apps, 5 000 mapped items) shows every visible icon of a changed pack correct within 2 s, and Home stays scrollable throughout.
+17. Installing a pack with the Icons page open lists it within 1 s. The reference run (300 apps, 5 000 mapped items) shows every visible icon of a changed pack correct within 2 s, and Home stays scrollable throughout.
 18. The pack index and bitmap cache hold no row for a Private Space app after unlock, launch, lock and process kill; a grep of the database, files and cache directories finds no private package name, and memory holds no private icon 1 s after the lock.
 19. An entry whose system icon is null shows the letter tile; no entry is ever blank.
 20. "Reset all settings" restores Material You and the System shape and keeps per-app choices; Undo restores both.
@@ -241,4 +247,4 @@ These clauses extend section 2 for milestone M7 Wave 2. They are the contract in
 
 6. **Adaptive pack art.** A pack drawable that decodes as an adaptive icon follows rule 17: Icon shape applies. With System shape the device's mask is used; with any other shape the pack layers are rasterised and clipped to that shape. Ordinary pack bitmaps and vectors still follow rule 34 (no plate, fitted, not cropped).
 
-7. **Preset icon sources (API only).** `IconSourcePreset` in `data/icons` lists the two built-in sources: `material_you` (themed glyphs, the default) and `material_symbols` (bundled Material Symbols subset). Each has an English and Czech label resource. Category default symbols (`MaterialSymbolCategoryDefaults`) stay unwired until the picker wires them. No settings row uses these presets in 1.0.
+7. **Preset icon sources (API only).** `IconSourcePreset` in `data/icons` lists the two built-in sources: `material_you` (themed glyphs, the default) and `original` (the apps' own icons). Each has an English and Czech label resource. Category default symbols (`MaterialSymbolCategoryDefaults`) stay unwired until the picker wires them. No settings row uses these presets in 1.0.

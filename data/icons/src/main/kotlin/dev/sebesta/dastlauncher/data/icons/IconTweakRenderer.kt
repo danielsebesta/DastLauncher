@@ -8,6 +8,7 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
+import dev.sebesta.dastlauncher.core.designsystem.shape.GlyphSafeZone
 import dev.sebesta.dastlauncher.data.icons.conversion.GlyphNormalizer
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
@@ -92,14 +93,14 @@ internal object IconTweakRenderer {
         return DerivedGlyphExtractor.isUsable(alpha, working.width, working.height)
     }
 
-    fun tonalGlyphOf(colour: Bitmap, safeZoneFraction: Float): Bitmap? {
+    fun tonalGlyphOf(colour: Bitmap, safeZone: GlyphSafeZone): Bitmap? {
         val working = workingBitmap(colour)
         val alpha = TonalGlyphExtractor.alpha(pixelsOf(working), working.width, working.height) ?: return null
         val normalized = GlyphNormalizer.normalize(
             alpha,
             working.width,
             working.height,
-            safeZoneFraction = safeZoneFraction,
+            safeZone = safeZone,
         )
         return scaledGlyph(normalized, working.width, working.height, colour.width, colour.height)
     }
@@ -129,7 +130,7 @@ internal object IconTweakRenderer {
         return scaledGlyph(alpha, working.width, working.height, layer.width, layer.height)
     }
 
-    fun resizeGlyph(source: Bitmap, conversion: IconConversion, safeZoneFraction: Float): Bitmap {
+    fun resizeGlyph(source: Bitmap, conversion: IconConversion, safeZone: GlyphSafeZone): Bitmap {
         if (conversion.outlinePercent == 0 &&
             conversion.glyphScalePercent == IconConversion.DEFAULT_GLYPH_SCALE_PERCENT
         ) {
@@ -150,7 +151,7 @@ internal object IconTweakRenderer {
             working.width,
             working.height,
             glyphScalePercent = conversion.glyphScalePercent,
-            safeZoneFraction = safeZoneFraction,
+            safeZone = safeZone,
         )
         return scaledGlyph(alpha, working.width, working.height, source.width, source.height)
     }

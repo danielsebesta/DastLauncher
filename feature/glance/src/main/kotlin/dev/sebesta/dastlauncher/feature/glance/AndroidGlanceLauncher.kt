@@ -25,9 +25,11 @@ internal class AndroidGlanceLauncher @Inject constructor(
             is GlanceSlot.CalendarEvent -> start(intents.event(slot))
             GlanceSlot.CalendarPrompt -> Unit
             is GlanceSlot.Alarm -> openAlarm()
-            is GlanceSlot.Battery -> start(intents.battery())
+            is GlanceSlot.Battery -> openBattery()
         }
     }
+
+    override fun openBattery() = start(intents.battery())
 
     override fun openBluetooth() = start(intents.bluetooth())
 
@@ -35,13 +37,16 @@ internal class AndroidGlanceLauncher @Inject constructor(
 
     override fun openDoNotDisturb() = start(intents.doNotDisturb())
 
-    override fun openSteps() = start(intents.healthConnect())
+    override fun openSteps(sourcePackage: String?) {
+        val sourceApp = sourcePackage?.let(context.packageManager::getLaunchIntentForPackage)
+        start(listOfNotNull(sourceApp) + intents.healthConnect())
+    }
 
     override fun openStepsAccess() = start(intents.healthConnectAccess(context.packageName))
 
     private fun openAlarm() {
         val show = alarmManager?.nextAlarmClock?.showIntent
-        if (show != null && show.show()) return
+        if (show != null && show.show(context)) return
         start(intents.alarm())
     }
 
@@ -59,15 +64,15 @@ internal class AndroidGlanceLauncher @Inject constructor(
     } catch (_: SecurityException) {
         false
     }
+}
 
-    private fun PendingIntent.show(): Boolean = try {
-        send(context, 0, null, null, null, null, visibleSenderOptions())
-        true
-    } catch (_: PendingIntent.CanceledException) {
-        false
-    } catch (_: SecurityException) {
-        false
-    }
+private fun PendingIntent.show(context: Context): Boolean = try {
+    send(context, 0, null, null, null, null, visibleSenderOptions())
+    true
+} catch (_: PendingIntent.CanceledException) {
+    false
+} catch (_: SecurityException) {
+    false
 }
 
 @Suppress("DEPRECATION")

@@ -1,27 +1,38 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import android.app.ActivityOptions
+import android.app.Notification
 import android.app.PendingIntent
 import android.app.RemoteInput
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.LauncherApps
+import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
 import android.service.notification.NotificationListenerService
 import androidx.annotation.RequiresApi
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
+import javax.inject.Inject
+import javax.inject.Singleton
 
 internal interface NotificationIntentHandler {
     fun fire(intent: PendingIntent): Boolean
 
-    fun fireReply(intent: PendingIntent, remoteInput: RemoteInput, text: CharSequence): Boolean = false
+    fun fireReply(reply: IncomingReplyAction, text: String): Boolean = false
+
+    fun active(key: String): Notification? = null
+
+    fun conversationIcon(key: String): Drawable? = null
 
     fun cancel(key: String)
 
     fun cancelAll(keys: List<String>)
 }
 
-internal class NotificationIntentHandlerRegistration {
+@Singleton
+internal class NotificationIntentHandlerRegistration @Inject constructor() {
     private val lock = Any()
     private var handler: NotificationIntentHandler? = null
 
@@ -41,8 +52,22 @@ internal class ListenerNotificationIntentHandler(
 ) : NotificationIntentHandler {
     override fun fire(intent: PendingIntent): Boolean = firePendingIntent(intent)
 
-    override fun fireReply(intent: PendingIntent, remoteInput: RemoteInput, text: CharSequence): Boolean =
-        firePendingIntentReply(service, intent, remoteInput, text)
+    override fun fireReply(reply: IncomingReplyAction, text: String): Boolean =
+        firePendingIntentReply(service, reply, text)
+
+    override fun active(key: String): Notification? =
+        runCatching { service.getActiveNotifications(arrayOf(key)) }.getOrNull()?.firstOrNull()?.notification
+
+    override fun conversationIcon(key: String): Drawable? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+        return runCatching {
+            val ranking = NotificationListenerService.Ranking()
+            service.currentRanking.getRanking(key, ranking)
+            ranking.conversationShortcutInfo?.let { shortcut ->
+                service.getSystemService(LauncherApps::class.java).getShortcutIconDrawable(shortcut, 0)
+            }
+        }.getOrNull()
+    }
 
     override fun cancel(key: String) {
         try {
@@ -75,20 +100,27 @@ internal fun firePendingIntent(intent: PendingIntent): Boolean = try {
     false
 }
 
-internal fun replyFillInIntent(remoteInput: RemoteInput, text: CharSequence): Intent {
+internal fun replyFillInIntent(reply: IncomingReplyAction, text: String): Intent {
+    val remoteInput = reply.remoteInput
     val results = Bundle().apply { putCharSequence(remoteInput.resultKey, text) }
-    return Intent().also { RemoteInput.addResultsToIntent(arrayOf(remoteInput), it, results) }
+    return Intent().also {
+        RemoteInput.addResultsToIntent(arrayOf(remoteInput), it, results)
+        RemoteInput.setResultsSource(
+            it,
+            if (text in reply.choices) RemoteInput.SOURCE_CHOICE else RemoteInput.SOURCE_FREE_FORM_INPUT,
+        )
+    }
 }
 
 internal fun firePendingIntentReply(
     context: Context,
-    intent: PendingIntent,
-    remoteInput: RemoteInput,
-    text: CharSequence,
+    reply: IncomingReplyAction,
+    text: String,
 ): Boolean = try {
-    val fillIn = replyFillInIntent(remoteInput, text)
+    val intent = reply.intent
+    val fillIn = replyFillInIntent(reply, text)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-        intent.send(context, 0, fillIn, null, null, context.packageName, backgroundActivityOptions())
+        intent.send(context, 0, fillIn, null, null, null, backgroundActivityOptions())
     } else {
         intent.send(context, 0, fillIn, null, null)
     }

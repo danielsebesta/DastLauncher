@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_modes_title">الأوضاع</string>
-    <string name="settings_modes_summary_none">تلقائي</string>
-    <string name="settings_modes_summary_pinned">وضع %1$s مثبّت</string>
     <string name="settings_modes_summary_active">وضع %1$s نشط</string>
     <string name="settings_modes_add">إضافة وضع</string>
     <string name="settings_modes_limit">يمكنك إنشاء 16 وضعًا كحد أقصى</string>
     <string name="settings_modes_empty">لا توجد أوضاع بعد. يعرض الوضع مفضلته الخاصة ويخفي التطبيقات. يعمل حسب جدول أو ببطاقة NFC أو عند اختياره.</string>
-    <string name="settings_modes_automatic">تلقائي (الجدول وبطاقة NFC)</string>
+    <string name="settings_modes_automatic">تلقائي</string>
     <string name="settings_modes_active">نشط</string>
-    <string name="settings_modes_active_manual">نشط، مثبّت يدويًا</string>
-    <string name="settings_modes_active_nfc">نشط، بطاقة NFC</string>
-    <string name="settings_modes_active_schedule">نشط، حسب الجدول</string>
     <string name="settings_modes_manual_only">يدوي فقط</string>
     <string name="settings_modes_weekdays">أيام العمل</string>
     <string name="settings_modes_weekend">عطلة نهاية الأسبوع</string>
@@ -72,7 +67,7 @@
         <item quantity="many">%1$d تطبيقًا في الأوضاع غير مثبّت بعد. يبقى في أوضاعه.</item>
         <item quantity="other">%1$d تطبيق في الأوضاع غير مثبت بعد. يبقى في أوضاعه.</item>
     </plurals>
-    <string name="settings_modes_intro">يمنح الوضع الشاشة الرئيسية مفضلة وتطبيقات مخفية وخلفية خاصة به. يعمل حسب جدول أو ببطاقة NFC أو عند اختياره.</string>
+    <string name="settings_modes_intro">تغيّر الأوضاع المفضلة والتطبيقات المخفية والخلفية.</string>
     <string name="settings_modes_group_current">الوضع المستخدم</string>
     <string name="settings_modes_group_list">أوضاعك</string>
     <string name="settings_mode_group_home">على الشاشة الرئيسية</string>

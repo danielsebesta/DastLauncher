@@ -28,6 +28,7 @@ internal object BackupPreviewData {
             RestoreSection(BackupSection.USAGE_HISTORY, changedCount = 0, isSelected = false),
         ),
         theme = RestoreTheme.Dark,
+        pureBlack = false,
         dimPercent = 30,
         invalidSections = listOf(BackupSection.ICON_CHOICES),
         warnings = listOf(BackupNote.NewerVersion, BackupNote.AppsMayBeInstalling),

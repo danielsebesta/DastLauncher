@@ -1,0 +1,179 @@
+package dev.sebesta.dastlauncher.feature.settings.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
+import dev.sebesta.dastlauncher.feature.settings.R
+import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
+import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
+import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
+import dev.sebesta.dastlauncher.feature.glance.R as GlanceR
+
+@Composable
+internal fun GlanceSettingsPage(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    clockStyle: GlanceClockStyle,
+    clockTapAction: GlanceTapAction,
+    dateTapAction: GlanceTapAction,
+    modifier: Modifier = Modifier,
+) {
+    var choosingClockStyle by rememberSaveable { mutableStateOf(false) }
+    var choosingTap by rememberSaveable { mutableStateOf<TapTarget?>(null) }
+    var pickingAppFor by rememberSaveable { mutableStateOf<TapTarget?>(null) }
+    val enabled = !state.isLoading
+    SettingsPageColumn(modifier = modifier) {
+        SettingsCardGroup {
+            setting(SearchableSetting.GlanceClockStyle) {
+                SettingsValueRow(
+                    title = stringResource(R.string.settings_clock_style_title),
+                    value = stringResource(clockStyle.labelRes()),
+                    onClick = { choosingClockStyle = true },
+                    enabled = enabled,
+                )
+            }
+            setting(SearchableSetting.ClockTap) {
+                SettingsValueRow(
+                    title = stringResource(R.string.settings_clock_tap_title),
+                    value = clockTapAction.label(state.gestureAppOptions),
+                    onClick = { choosingTap = TapTarget.Clock },
+                    enabled = enabled,
+                )
+            }
+            setting(SearchableSetting.DateTap) {
+                SettingsValueRow(
+                    title = stringResource(R.string.settings_date_tap_title),
+                    value = dateTapAction.label(state.gestureAppOptions),
+                    onClick = { choosingTap = TapTarget.Date },
+                    enabled = enabled,
+                )
+            }
+            headerExtras(state, onEvent)
+        }
+    }
+    if (choosingClockStyle) {
+        ClockStyleDialog(clockStyle, onEvent, onClose = { choosingClockStyle = false })
+    }
+    TapActionDialogs(
+        state = state,
+        choosing = choosingTap,
+        pickingAppFor = pickingAppFor,
+        onChoosing = { choosingTap = it },
+        onPickingAppFor = { pickingAppFor = it },
+        clockTapAction = clockTapAction,
+        dateTapAction = dateTapAction,
+        onEvent = onEvent,
+    )
+}
+
+private fun SettingsCardGroupScope.headerExtras(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
+    if (state.steps.available) {
+        setting(SearchableSetting.Steps) {
+            SettingsSwitchRow(
+                title = stringResource(GlanceR.string.glance_menu_steps),
+                checked = state.steps.on,
+                onCheckedChange = { onEvent(SettingsEvent.StepsChanged(it)) },
+                enabled = !state.isLoading,
+            )
+        }
+    }
+    setting(SearchableSetting.BluetoothDevice) {
+        SettingsNavigationRow(
+            title = stringResource(GlanceR.string.glance_menu_bluetooth),
+            onClick = { onEvent(SettingsEvent.BluetoothDeviceRequested) },
+            enabled = !state.isLoading,
+        )
+    }
+}
+
+@Composable
+private fun ClockStyleDialog(selected: GlanceClockStyle, onEvent: (SettingsEvent) -> Unit, onClose: () -> Unit) {
+    SettingsChoiceDialog(
+        title = stringResource(R.string.settings_clock_style_title),
+        choices = GlanceClockStyle.entries.map { SettingsChoice(it, stringResource(it.labelRes())) },
+        selected = selected,
+        onSelect = { style ->
+            onClose()
+            onEvent(SettingsEvent.GlanceClockStyleSelected(style))
+        },
+        onDismiss = onClose,
+    )
+}
+
+private enum class TapTarget { Clock, Date }
+
+@Composable
+private fun TapActionDialogs(
+    state: SettingsUiState,
+    choosing: TapTarget?,
+    pickingAppFor: TapTarget?,
+    onChoosing: (TapTarget?) -> Unit,
+    onPickingAppFor: (TapTarget?) -> Unit,
+    clockTapAction: GlanceTapAction,
+    dateTapAction: GlanceTapAction,
+    onEvent: (SettingsEvent) -> Unit,
+) {
+    choosing?.let { target ->
+        TapActionPickerDialog(
+            title = stringResource(
+                if (target == TapTarget.Clock) R.string.settings_clock_tap_title else R.string.settings_date_tap_title,
+            ),
+            selected = if (target == TapTarget.Clock) clockTapAction else dateTapAction,
+            lockServiceEnabled = state.lockServiceEnabled,
+            onSelect = { choice ->
+                onChoosing(null)
+                when (choice) {
+                    TapActionChoice.OpenApp -> onPickingAppFor(target)
+                    is TapActionChoice.Fixed -> onEvent(target.actionEvent(choice.action))
+                }
+            },
+            onDismiss = { onChoosing(null) },
+        )
+    }
+    pickingAppFor?.let { target ->
+        AppPickerDialog(
+            options = state.gestureAppOptions.distinctBy { it.packageName to it.activityName },
+            onSelect = { option ->
+                onPickingAppFor(null)
+                onEvent(
+                    target.actionEvent(
+                        GlanceTapAction.OpenApp(option.packageName, option.activityName),
+                    ),
+                )
+            },
+            onDismiss = { onPickingAppFor(null) },
+        )
+    }
+}
+
+private fun TapTarget.actionEvent(action: GlanceTapAction): SettingsEvent = when (this) {
+    TapTarget.Clock -> SettingsEvent.ClockTapActionSelected(action)
+    TapTarget.Date -> SettingsEvent.DateTapActionSelected(action)
+}
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+private fun GlanceSettingsPagePreview() {
+    DastLauncherTheme {
+        GlanceSettingsPage(
+            state = SettingsPreviewData.glance,
+            onEvent = {},
+            clockStyle = GlanceClockStyle.Default,
+            clockTapAction = GlanceTapAction.ClockDefault,
+            dateTapAction = GlanceTapAction.DateDefault,
+        )
+    }
+}

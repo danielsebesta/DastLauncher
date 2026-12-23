@@ -107,6 +107,3 @@ private fun Int.categoryKeys(): List<PackGenericIconKey> = when (this) {
     ApplicationInfo.CATEGORY_PRODUCTIVITY -> listOf(PackGenericIconKey.Notes, PackGenericIconKey.Todo)
     else -> emptyList()
 }
-
-internal fun PackGenericIconKey.matchesComponent(component: String): Boolean =
-    component == token || component.endsWith(token)

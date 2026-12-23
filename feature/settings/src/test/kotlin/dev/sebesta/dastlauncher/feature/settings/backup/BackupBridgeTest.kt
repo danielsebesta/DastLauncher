@@ -551,14 +551,14 @@ class BackupBridgeTest {
         fixture.arrangeLiveState()
         val base = plannedRestore()
         val withSymbols = base.applied.settings!!.copy(
-            flags = base.applied.settings!!.flags + (SettingKey.MATERIAL_SYMBOLS_DEFAULT to true),
+            flags = base.applied.settings!!.flags + (SettingKey.ORIGINAL_ICONS to true),
         )
 
         fixture.applier().apply(base.copy(applied = base.applied.copy(settings = withSymbols)))
-        assertTrue(fixture.settingsRepo.appearance.first().materialSymbolsDefault)
+        assertTrue(fixture.settingsRepo.appearance.first().originalIcons)
 
         fixture.applier().apply(base)
-        assertFalse(fixture.settingsRepo.appearance.first().materialSymbolsDefault)
+        assertFalse(fixture.settingsRepo.appearance.first().originalIcons)
     }
 
     @Test

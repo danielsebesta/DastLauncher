@@ -4,6 +4,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -16,6 +17,7 @@ import dev.sebesta.dastlauncher.feature.glance.bluetooth.GlanceBluetoothSettings
 import dev.sebesta.dastlauncher.feature.glance.steps.StepsPermissionEffect
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewSheet
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun SettingsRoute(
@@ -24,6 +26,7 @@ fun SettingsRoute(
     onOpenLink: (SettingsLink) -> Unit,
     onOpenAccessibilitySettings: () -> Unit,
     onOpenGuide: () -> Unit,
+    onRestart: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
     glanceViewModel: GlanceViewModel = hiltViewModel(),
@@ -43,6 +46,8 @@ fun SettingsRoute(
     val currentOnOpenLink by rememberUpdatedState(onOpenLink)
     val currentOnOpenAccessibilitySettings by rememberUpdatedState(onOpenAccessibilitySettings)
     val currentOnOpenGuide by rememberUpdatedState(onOpenGuide)
+    val scope = rememberCoroutineScope()
+    val currentOnRestart by rememberUpdatedState(onRestart)
     SettingsScreen(
         state = uiState.withSteps(glanceState.steps),
         onEvent = { event ->
@@ -55,6 +60,11 @@ fun SettingsRoute(
 
                 is SettingsEvent.OpenLinkRequested -> currentOnOpenLink(event.link)
 
+                SettingsEvent.RestartRequested -> scope.launch {
+                    viewModel.awaitSaves()
+                    currentOnRestart()
+                }
+
                 SettingsEvent.WhatsNewRequested -> whatsNewViewModel.showAll()
 
                 SettingsEvent.OpenAccessibilitySettingsRequested -> currentOnOpenAccessibilitySettings()
@@ -65,14 +75,7 @@ fun SettingsRoute(
                     viewModel.onEvent(SettingsEvent.FontPickerUnavailable)
                 }
 
-                SettingsEvent.BluetoothDeviceRequested -> glanceViewModel.onEvent(GlanceEvent.BluetoothSheetOpened)
-
-                is SettingsEvent.StepsChanged -> glanceViewModel.onEvent(GlanceEvent.StepsEnabledChanged(event.on))
-
-                is SettingsEvent.GlanceClockStyleSelected ->
-                    glanceViewModel.onEvent(GlanceEvent.ClockStyleChanged(event.style))
-
-                else -> viewModel.onEvent(event)
+                else -> event.glanceEvent()?.let(glanceViewModel::onEvent) ?: viewModel.onEvent(event)
             }
         },
         onLoadIconPackPreview = viewModel::loadIconPackPreview,
@@ -84,6 +87,13 @@ fun SettingsRoute(
     GlanceBluetoothSettings(glanceState, glanceViewModel::onEvent)
     StepsPermissionEffect(glanceState.stepsPermissionToAsk, glanceViewModel::onEvent)
     whatsNew?.let { WhatsNewSheet(it, onClose = whatsNewViewModel::close) }
+}
+
+private fun SettingsEvent.glanceEvent(): GlanceEvent? = when (this) {
+    SettingsEvent.BluetoothDeviceRequested -> GlanceEvent.BluetoothSheetOpened
+    is SettingsEvent.StepsChanged -> GlanceEvent.StepsEnabledChanged(on)
+    is SettingsEvent.GlanceClockStyleSelected -> GlanceEvent.ClockStyleChanged(style)
+    else -> null
 }
 
 private val FONT_MIME_TYPES = arrayOf(

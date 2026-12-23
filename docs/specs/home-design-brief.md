@@ -33,7 +33,7 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 - Fixed strip **40 dp** wide at the thumb edge; transparent, no background.
 - Glyphs: only sections that exist, a star at the top (favourites) and a small circle at the bottom (`#`).
 - The rail spans from the favourites' top to above the action button (section 3).
-- Scrubbing: glyphs move sideways only, in a bell curve whose peak keeps **101 dp** ahead of the finger; the letter
+- Scrubbing: glyphs move sideways only, in a bell curve whose peak keeps **72 dp** ahead of the finger; the letter
   bubble sits level with the finger, **11 dp** beyond the peak, so the thumb never covers it (home-and-rail.md rules 28
   and 29); haptic tick per section change.
 - **Home at rest shows no A–Z list.** Rail glyphs at rest: visible by default (maintainer decision, 2026-12-13, which
@@ -95,8 +95,9 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 1. **Wallpaper**: always visible behind home (`Theme.Wallpaper`, transparent Compose root, no opaque `Surface`).
 2. **Home dim**: optional, default about 20–30 % black or a soft vertical gradient behind text only; adjustable in
    settings (0–60 %). On light wallpapers on-wallpaper text gets a light shadow.
-3. **Solid Material You scrim** for the A–Z list, search and full popups: animate in (about 200 ms, expressive effects
-   spec) `surface` / `surfaceContainerLow` from the dynamic scheme (the A–Z list at 78 % once the finger is up, a light veil while it scrubs, home-and-rail.md rule 31, so the wallpaper still shows through and body text keeps 4.5:1 on a white one; search and popups 92–100 %), so every list is fully
+3. **One Material You overlay** for the scrub, the A–Z list and search: `surface` from the dynamic scheme at 77–78 %
+   (home-and-rail.md rule 31), animated in once (about 200 ms, effects spec), so the wallpaper still shows through and
+   body text keeps 4.5:1 on a white one. Popups have their own surfaces at 92–100 %. Every list is fully
    readable; it animates out with predictive back.
 
 ## 6. Material You and M3 Expressive, where it shows

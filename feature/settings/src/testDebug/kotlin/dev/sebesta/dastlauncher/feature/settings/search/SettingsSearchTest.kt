@@ -2,7 +2,9 @@ package dev.sebesta.dastlauncher.feature.settings.search
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
+import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -24,7 +26,7 @@ internal class SettingsSearchTest {
     @Test
     fun aQueryNothingMatchesFindsNothing() {
         assertEquals(emptyList<SearchableSetting>(), search("printer"))
-        assertEquals(emptyList<SearchableSetting>(), search("thumb printer"))
+        assertEquals(emptyList<SearchableSetting>(), search("position printer"))
     }
 
     @Test
@@ -34,8 +36,8 @@ internal class SettingsSearchTest {
 
     @Test
     fun caseAndWordOrderDoNotMatter() {
-        assertEquals(search("thumb side"), search("SIDE Thumb"))
-        assertEquals(SearchableSetting.ThumbSide, search("THUMB").first())
+        assertEquals(search("left handed"), search("HANDED Left"))
+        assertEquals(SearchableSetting.ThumbSide, search("POSITION").first())
     }
 
     @Test
@@ -51,17 +53,30 @@ internal class SettingsSearchTest {
 
     @Test
     fun aTitleMatchComesBeforeAMatchElsewhere() {
-        assertEquals(SearchableSetting.PitchBlack, search("dark").first())
+        assertEquals(SearchableSetting.IconContrast, search("contrast").first())
+        assertTrue(SearchableSetting.PitchBlack in search("dark"))
         assertTrue(SearchableSetting.Theme in search("dark"))
+    }
+
+    @Test
+    fun anIconPackLeadsToThePacksAndWithoutOneToTheIconStyle() {
+        assertEquals(SearchableSetting.IconPacks, search("icon pack").first())
+        val none = SettingsUiState()
+        val some = none.copy(
+            installedIconPacks = listOf(InstalledIconPackOption("dev.example.pack", "Pack", themed = false)),
+        )
+
+        assertEquals(SearchableSetting.IconPacks, SearchableSetting.IconPacks.rowShownIn(some))
+        assertEquals(SearchableSetting.IconsMaterialYou, SearchableSetting.IconPacks.rowShownIn(none))
     }
 
     @Test
     fun thePagePathFindsItsRows() {
         assertEquals(listOf(SearchableSetting.Version), search("about version"))
         assertTrue(
-            search("icon pack").containsAll(
+            search("icons").containsAll(
                 SearchableSetting.entries.filter {
-                    it.page == SettingsPage.IconPacks
+                    it.page == SettingsPage.Icons
                 },
             ),
         )
@@ -96,7 +111,7 @@ internal class SettingsSearchTest {
     @Config(qualifiers = "cs")
     fun englishStillWorksInCzech() {
         assertTrue(SearchableSetting.PitchBlack in search("dark"))
-        assertEquals(SearchableSetting.ThumbSide, search("thumb").first())
+        assertEquals(SearchableSetting.ThumbSide, search("position").first())
     }
 
     @Test

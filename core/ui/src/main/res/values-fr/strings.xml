@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">Revenez en arrière et activez l\'accès aux notifications.</string>
   <string name="ui_notification_access_restricted_note">Android impose cette restriction aux applis installées en dehors d\'une boutique d\'applications. DastLauncher ne peut pas la contourner.</string>
   <string name="ui_notification_access_step_done">Terminé</string>
+  <string name="ui_attachment_photo">Photo</string>
+  <string name="ui_attachment_voice">Message vocal</string>
+  <string name="ui_attachment_file">Pièce jointe</string>
 </resources>

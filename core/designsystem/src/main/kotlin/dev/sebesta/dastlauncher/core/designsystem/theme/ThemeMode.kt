@@ -6,6 +6,4 @@ enum class ThemeMode {
     Light,
 
     Dark,
-
-    PureBlack,
 }

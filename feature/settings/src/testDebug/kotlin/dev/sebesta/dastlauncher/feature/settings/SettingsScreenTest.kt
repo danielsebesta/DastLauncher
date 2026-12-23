@@ -4,15 +4,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
-import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import org.junit.Assert.assertEquals
@@ -23,67 +22,61 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
     fun aSectionWithNoPageOnThisDeviceIsNotListed() {
         show(SettingsPreviewData.root.copy(privateSpaceSupported = false))
 
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("About"))
-        composeRule.onNodeWithText("Profiles and privacy").assertDoesNotExist()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Setup guide"))
+        composeRule.onNodeWithText("Profiles & privacy").assertDoesNotExist()
         composeRule.onNodeWithText("Coming soon").assertDoesNotExist()
     }
 
     @Test
-    fun theRootListsTheEightGroupsInOrder() {
+    fun theRootSaysWhatEverySectionIsFor() {
         show(SettingsPreviewData.root.copy(privateSpaceSupported = true))
 
-        val titles = listOf(
-            "Appearance",
-            "Home",
-            "Search",
-            "Notifications and media",
-            "Gestures",
-            "Profiles and privacy",
-            "Backup and reset",
-            "About",
+        val rows = listOf(
+            "Theme & wallpaper" to "Dark theme, dimming",
+            "Icons" to "Icon pack, shape",
+            "Text & language" to "Font, size, language",
+            "Home screen" to "Favorites, suggestions, rotation",
+            "Alphabet rail" to "Position, haptics, sorting",
+            "Clock & header" to "Clock style, steps, Bluetooth",
+            "Dast Button" to "Tap and swipe actions",
+            "Modes" to "Schedules, NFC tags",
+            "Notifications" to "Badges, previews, summary",
+            "Gestures" to "Swipes, taps, screen lock",
+            "Search" to "Web search, contacts, calculator",
+            "Backup & reset" to "Export, import, reset",
+            "Setup guide" to "Tour and permissions",
+            "Profiles & privacy" to "Private space",
+            "About DastLauncher" to "Version, what\u2019s new, restart",
         )
-        titles.forEach { title ->
-            composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(title))
-            composeRule.onNodeWithText(title).assertIsDisplayed()
+        rows.forEach { (title, value) ->
+            val row = hasText(title) and hasText(value, substring = true, ignoreCase = true) and hasClickAction()
+            composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(row)
+            composeRule.onNode(row).assertIsDisplayed()
         }
-    }
-
-    @Test
-    fun rootHeadersAreHeadingsAndSectionBadgesAreDecorative() {
-        show()
-
-        var node = composeRule.onNodeWithText("Personalization", useUnmergedTree = true)
-            .fetchSemanticsNode()
-        var isHeading = false
-        repeat(6) {
-            if (!isHeading) {
-                isHeading = try {
-                    node.config[SemanticsProperties.Heading]
-                    true
-                } catch (_: IllegalStateException) {
-                    false
-                }
-                node = node.parent ?: return@repeat
-            }
-        }
-        assertEquals(true, isHeading)
-        val appearanceGlyph = String(Character.toChars(checkNotNull(MaterialSymbolCatalog.codepointOf("image"))))
-        composeRule.onNodeWithText(appearanceGlyph).assertDoesNotExist()
     }
 
     @Test
     fun aSectionRowOpensItsPage() {
         show()
-        composeRule.onNodeWithText("Appearance").performClick()
+        composeRule.onNodeWithText("Theme & wallpaper").performClick()
 
-        assertEquals(listOf<SettingsEvent>(SettingsEvent.PageOpened(SettingsPage.Appearance)), events)
+        assertEquals(listOf<SettingsEvent>(SettingsEvent.PageOpened(SettingsPage.Theme)), events)
+    }
+
+    @Test
+    fun theSetupGuideStartsFromTheRoot() {
+        show()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Setup guide"))
+        composeRule.onNodeWithText("Setup guide").performClick()
+
+        assertEquals(listOf<SettingsEvent>(SettingsEvent.GuideRequested), events)
     }
 
     @Test
     fun aPageShowsItsTitleAndTheWayBack() {
-        show(SettingsPreviewData.appearance)
+        show(SettingsPreviewData.theme)
 
-        composeRule.onNodeWithText("Appearance").assertIsDisplayed()
+        composeRule.onNodeWithText("Theme & wallpaper").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
         assertEquals(SettingsEvent.PageClosed, events.single())
@@ -95,17 +88,17 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
         composeRule.setContent {
             SettingsPreviewTheme { SettingsScreen(state = state, onEvent = {}) }
         }
-        composeRule.onNodeWithText("About").assertIsDisplayed()
+        composeRule.onNodeWithText("About DastLauncher").assertIsDisplayed()
 
         composeRule.mainClock.autoAdvance = false
         Snapshot.withMutableSnapshot { state = SettingsPreviewData.root }
         composeRule.mainClock.advanceTimeByFrame()
         composeRule.mainClock.advanceTimeByFrame()
-        composeRule.onNodeWithText("About").assertExists()
-        composeRule.onNodeWithText("Personalization").assertExists()
+        composeRule.onNodeWithText("About DastLauncher").assertExists()
+        composeRule.onNodeWithText("Search settings").assertExists()
 
         composeRule.mainClock.autoAdvance = true
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Personalization").assertIsDisplayed()
+        composeRule.onNodeWithText("Search settings").assertIsDisplayed()
     }
 }

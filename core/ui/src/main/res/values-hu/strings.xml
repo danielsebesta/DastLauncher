@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">Lépjen vissza, és kapcsolja be az értesítési hozzáférést.</string>
   <string name="ui_notification_access_restricted_note">Az Android megköveteli az alkalmazásbolton kívül telepített alkalmazásoknál.</string>
   <string name="ui_notification_access_step_done">Kész</string>
+  <string name="ui_attachment_photo">Fotó</string>
+  <string name="ui_attachment_voice">Hangüzenet</string>
+  <string name="ui_attachment_file">Melléklet</string>
 </resources>

@@ -140,9 +140,8 @@ internal fun HomeSurface(
                 enabled = !scene.state.editingFavourites,
             ),
     ) {
-        SurfaceShades(scene)
         Box(Modifier.matchParentSize().pulledBy(pull)) {
-            ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
+            ProvideScrimContentColors(onScrim = scene.scrim.carriesText) {
                 ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection, pull)
             }
             InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
@@ -403,13 +402,8 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
 }
 
 @Composable
-private fun SurfaceShades(scene: HomeScene) {
-    ListScrimLayer(scene.scrim)
-}
-
-@Composable
 private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (HomeEvent) -> Unit) {
-    ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
+    ProvideScrimContentColors(onScrim = scene.scrim.carriesText) {
         BottomCornerPanes(scene, onEvent)
         val railEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val railSpatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()

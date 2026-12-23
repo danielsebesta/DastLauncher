@@ -1,9 +1,6 @@
 package dev.sebesta.dastlauncher.data.notifications.inbox
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
-import dev.sebesta.dastlauncher.data.notifications.model.SheetAction
-import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
-import dev.sebesta.dastlauncher.data.notifications.model.SheetReply
 
 internal const val MAX_VISIBLE_BADGE_COUNT = 99
 
@@ -38,6 +35,10 @@ internal fun List<SequencedNotification>.excludingCoveredSummaries(): List<Seque
 private val byRecency = compareBy<SequencedNotification> { it.notification.postedAtMillis }
     .thenBy { it.sequence }
 
+private val callsFirst = compareByDescending<SequencedNotification> { it.notification.isCall() }
+
+private fun IncomingNotification.isCall(): Boolean = actions.any { it.kind.isCall() }
+
 private fun homePreviews(
     records: List<SequencedNotification>,
     settings: NotificationSettings,
@@ -47,8 +48,7 @@ private fun homePreviews(
     .groupBy { it.notification.app.packageName to it.notification.app.profile.id }
     .mapNotNull { (_, group) ->
         val newest = group.maxWith(byRecency)
-        val text = homePreviewText(newest.notification)
-        if (text.isBlank()) null else newest.toHomePreview(text)
+        homePreviewText(newest.notification).takeUnless { it.isBlank }?.let(newest::toHomePreview)
     }
     .sortedWith(compareBy({ it.packageName }, { it.profile.id }))
 
@@ -74,13 +74,14 @@ private fun badges(
 private fun sheets(records: List<SequencedNotification>): List<AppSheet> = records
     .groupBy { it.notification.app.packageName to it.notification.app.profile.id }
     .map { (_, group) ->
-        val ordered = group.sortedWith(byRecency.reversed())
+        val ordered = group.sortedWith(callsFirst.then(byRecency.reversed()))
         val sample = ordered.first().notification
+        val (silent, primary) = ordered.partition { it.notification.isSilent() && !it.notification.isCall() }
         AppSheet(
             packageName = sample.app.packageName,
             profile = sample.app.profile,
-            primary = ordered.filter { !it.notification.isSilent() }.map { it.toSheetEntry() },
-            silent = ordered.filter { it.notification.isSilent() }.map { it.toSheetEntry() },
+            primary = primary.map { it.notification.toSheetEntry() },
+            silent = silent.map { it.notification.toSheetEntry() },
         )
     }
     .filter { it.primary.isNotEmpty() || it.silent.isNotEmpty() }
@@ -92,32 +93,18 @@ private fun progress(records: List<SequencedNotification>): List<AppProgress> = 
     .map { (_, group) -> group.maxWith(byRecency).toProgress() }
     .sortedWith(compareBy({ it.packageName }, { it.profile.id }))
 
-private fun SequencedNotification.toHomePreview(text: String): HomePreview = HomePreview(
+private fun SequencedNotification.toHomePreview(preview: PreviewText): HomePreview = HomePreview(
     key = notification.key,
     packageName = notification.app.packageName,
     profile = notification.app.profile,
-    text = text,
+    text = preview.text,
     postedAtMillis = notification.postedAtMillis,
     clearable = notification.flags.clearable,
-)
-
-private fun SequencedNotification.toSheetEntry(): SheetEntry = SheetEntry(
-    key = notification.key,
-    title = notification.content.title.trim(),
-    body = sheetBody(notification),
-    postedAtMillis = notification.postedAtMillis,
-    clearable = notification.flags.clearable,
-    progress = notification.content.progress?.takeIf { it.isPresent() },
-    actions = notification.actions.map { SheetAction(id = it.id, label = it.label) },
-    reply = notification.replyAction?.let {
-        SheetReply(
-            id = it.id,
-            label = it.remoteInput.label?.toString().orEmpty(),
-            choices = it.remoteInput.choices?.map(CharSequence::toString).orEmpty(),
-        )
-    },
-    lockScreenTitle = notification.lockScreenTitle(),
-    lockScreenText = notification.lockScreenText(),
+    title = preview.title,
+    own = preview.own,
+    avatar = notification.avatar(),
+    attachment = preview.attachment,
+    sender = preview.sender,
 )
 
 private fun SequencedNotification.toProgress(): AppProgress {

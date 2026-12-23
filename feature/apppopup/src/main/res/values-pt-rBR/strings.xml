@@ -77,6 +77,11 @@
   <string name="apppopup_send_reply">Enviar resposta</string>
   <string name="apppopup_reply_failed">Não foi possível enviar a resposta</string>
   <string name="apppopup_sending_reply">Enviando…</string>
+  <string name="apppopup_reply_sent">Enviado</string>
+  <string name="apppopup_action_failed">Não foi possível concluir a ação. Tente de novo.</string>
+  <string name="apppopup_call_answer">Atender</string>
+  <string name="apppopup_call_decline">Recusar</string>
+  <string name="apppopup_call_hang_up">Desligar</string>
   <string name="apppopup_screen_time">Tempo de uso</string>
   <string name="apppopup_grant_usage_access">Permitir acesso aos dados de uso</string>
   <string name="apppopup_music_app">App de música</string>
@@ -119,4 +124,6 @@
     <item quantity="other">%1$d apps</item>
   </plurals>
   <string name="apppopup_notification_just_now">Agora mesmo</string>
+  <string name="apppopup_you">Você</string>
+  <string name="apppopup_message_sender">%1$s:</string>
 </resources>

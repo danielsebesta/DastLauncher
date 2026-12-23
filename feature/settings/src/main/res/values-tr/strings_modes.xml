@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_modes_title">Modlar</string>
-    <string name="settings_modes_summary_none">Otomatik</string>
-    <string name="settings_modes_summary_pinned">%1$s sabitlendi</string>
     <string name="settings_modes_summary_active">%1$s etkin</string>
     <string name="settings_modes_add">Mod ekle</string>
     <string name="settings_modes_limit">En fazla 16 modunuz olabilir</string>
     <string name="settings_modes_empty">Henüz mod yok. Bir mod, kendi favorilerini gösterir ve uygulamaları gizler; zamanlamaya, NFC etiketine göre veya siz seçtiğinizde etkinleşir.</string>
-    <string name="settings_modes_automatic">Otomatik (zamanlama ve NFC)</string>
+    <string name="settings_modes_automatic">Otomatik</string>
     <string name="settings_modes_active">Etkin</string>
-    <string name="settings_modes_active_manual">Etkin, sizin tarafınızdan sabitlendi</string>
-    <string name="settings_modes_active_nfc">Etkin, NFC etiketi</string>
-    <string name="settings_modes_active_schedule">Etkin, zamanlama</string>
     <string name="settings_modes_manual_only">Yalnızca elle</string>
     <string name="settings_modes_weekdays">Hafta içi</string>
     <string name="settings_modes_weekend">Hafta sonu</string>
@@ -64,7 +59,7 @@
         <item quantity="one">Bir modda bulunan %1$d uygulama henüz yüklü değil. Modunda kalır.</item>
         <item quantity="other">Modlardaki %1$d uygulama henüz yüklü değil. Modlarında kalır.</item>
     </plurals>
-    <string name="settings_modes_intro">Bir mod ana ekrana kendi favorilerini, gizli uygulamalarını ve duvar kâğıdını verir. Zamanlamayla, NFC etiketiyle ya da siz seçtiğinizde açılır.</string>
+    <string name="settings_modes_intro">Modlar favorileri, gizli uygulamaları ve duvar kâğıdını değiştirir.</string>
     <string name="settings_modes_group_current">Kullanılan mod</string>
     <string name="settings_modes_group_list">Modlarınız</string>
     <string name="settings_mode_group_home">Ana ekranda</string>

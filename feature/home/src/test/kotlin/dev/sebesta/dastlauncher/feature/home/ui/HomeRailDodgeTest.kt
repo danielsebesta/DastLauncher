@@ -62,7 +62,7 @@ class HomeRailDodgeTest {
         assertTrue("bubble bottom ${bubble.bottom} over window bottom ${window.bottom}", bubble.bottom <= window.bottom)
     }
 
-    private fun assertHopsOnlyAtTheScreenEdge(thumbSide: ThumbSide, reducedMotion: Boolean = false) {
+    private fun assertHopsOnlyPastTheLetters(thumbSide: ThumbSide, reducedMotion: Boolean = false) {
         show(thumbSide, reducedMotion = reducedMotion)
         val density = compose.activity.resources.displayMetrics.density
         val window = compose.onRoot().fetchSemanticsNode().boundsInRoot
@@ -116,13 +116,13 @@ class HomeRailDodgeTest {
     }
 
     @Test
-    fun theBubbleHopsOnlyAtTheLeftScreenEdgeForTheRightHand() = assertHopsOnlyAtTheScreenEdge(ThumbSide.Right)
+    fun theBubbleHopsOnlyWhenTheRightHandReachesPastTheLetters() = assertHopsOnlyPastTheLetters(ThumbSide.Right)
 
     @Test
-    fun theBubbleHopsOnlyAtTheRightScreenEdgeForTheLeftHand() = assertHopsOnlyAtTheScreenEdge(ThumbSide.Left)
+    fun theBubbleHopsOnlyWhenTheLeftHandReachesPastTheLetters() = assertHopsOnlyPastTheLetters(ThumbSide.Left)
 
     @Test
-    fun withReducedMotionTheHopIsImmediate() = assertHopsOnlyAtTheScreenEdge(ThumbSide.Right, reducedMotion = true)
+    fun withReducedMotionTheHopIsImmediate() = assertHopsOnlyPastTheLetters(ThumbSide.Right, reducedMotion = true)
 
     @Test
     fun swipingOutsideTheRailNeverShowsTheBubble() {
@@ -145,9 +145,9 @@ class HomeRailDodgeTest {
 
     private companion object {
         const val FINGER_HEIGHT_SHARE = 0.4f
-        const val STILL_AHEAD_DP = 65f
-        const val HOPPED_DP = 59f
-        const val HELD_DP = 63f
-        const val RETURNED_DP = 67f
+        const val STILL_AHEAD_DP = 156f
+        const val HOPPED_DP = 146f
+        const val HELD_DP = 152f
+        const val RETURNED_DP = 158f
     }
 }

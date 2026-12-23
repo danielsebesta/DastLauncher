@@ -2,7 +2,11 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -73,31 +77,50 @@ internal class SettingsNavigationTest {
         }
     }
 
+    private fun openSection(title: String) {
+        val row = SemanticsMatcher("is the row of $title") { node ->
+            node.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text == title
+        } and hasClickAction()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(row)
+        composeRule.onNode(row).performClick()
+    }
+
     @Test
     fun aGroupOpensFromTheRootAndBackReturnsToIt() {
         show()
 
-        composeRule.onNodeWithText("Appearance").performClick()
+        composeRule.onNodeWithText("Theme & wallpaper").performClick()
         composeRule.onNodeWithText("Wallpaper dim").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
-        composeRule.onNodeWithText("Home").assertIsDisplayed()
+        composeRule.onNodeWithText("Icons").assertIsDisplayed()
+    }
+
+    @Test
+    fun backFromAPageKeepsTheListWhereItWas() {
+        show()
+
+        openSection("About DastLauncher")
+        composeRule.onNodeWithText("Version").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        composeRule.onNodeWithText("About DastLauncher").assertIsDisplayed()
+        composeRule.onNodeWithText("Setup guide").assertIsDisplayed()
     }
 
     @Test
     fun theGroupsOpenOneAfterAnother() {
         show()
 
-        composeRule.onNodeWithText("Home").performClick()
-        composeRule.onNodeWithText("Thumb side").assertIsDisplayed()
+        openSection("Home screen")
+        composeRule.onNodeWithText("Default home app").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
-        composeRule.onNodeWithText("Search").performClick()
+        openSection("Search")
         composeRule.onNodeWithText("Web search engine").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("About"))
-        composeRule.onNodeWithText("About").performClick()
+        openSection("About DastLauncher")
         composeRule.onNodeWithText("Version").assertIsDisplayed()
     }
 
@@ -105,23 +128,22 @@ internal class SettingsNavigationTest {
     fun aSearchResultOpensItsPageAndBackReturnsToTheResults() {
         show()
 
-        composeRule.onNode(hasSetTextAction()).performTextInput("thumb")
-        composeRule.onNodeWithText("Thumb side").performClick()
-        composeRule.onNodeWithText("Alphabet rail").assertExists()
+        composeRule.onNode(hasSetTextAction()).performTextInput("handed")
+        composeRule.onNodeWithText("Position").performClick()
+        composeRule.onNodeWithText("Haptic feedback").assertExists()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
-        composeRule.onNodeWithText("Thumb side").assertIsDisplayed()
+        composeRule.onNodeWithText("Position").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Clear search").performClick()
-        composeRule.onNodeWithText("Appearance").assertIsDisplayed()
+        composeRule.onNodeWithText("Theme & wallpaper").assertIsDisplayed()
     }
 
     @Test
     fun aChoiceMadeOnAPageIsStoredAndShownAtOnce() {
         show()
 
-        composeRule.onNodeWithText("Home").performClick()
-        composeRule.onNodeWithText("Alphabet rail").performScrollTo()
-        composeRule.onNodeWithText("Alphabet rail").performClick()
+        openSection("Alphabet rail")
+        composeRule.onNode(hasText("Show alphabet rail") and hasClickAction()).performClick()
 
         composeRule.waitForIdle()
         assertEquals(false, settings.home.value.showRail)
@@ -131,9 +153,8 @@ internal class SettingsNavigationTest {
     fun theLockServiceDisclosureExplainsBeforeItOffersTheSystemPage() {
         show()
 
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Gestures"))
-        composeRule.onNodeWithText("Gestures").performClick()
-        composeRule.onNodeWithText("Turn on").performScrollTo().performClick()
+        openSection("Gestures")
+        composeRule.onNodeWithText("Lock screen service").performScrollTo().performClick()
 
         composeRule.onNodeWithText("Allow DastLauncher to lock the screen?").assertIsDisplayed()
         composeRule.onNodeWithText("Not now").performClick()
@@ -144,8 +165,7 @@ internal class SettingsNavigationTest {
     fun theNotificationAccessRowExplainsBeforeItOffersTheSystemPage() {
         show()
 
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Notifications and media"))
-        composeRule.onNodeWithText("Notifications and media").performClick()
+        openSection("Notifications")
         composeRule.onNodeWithText("Notification access").performClick()
 
         composeRule.onNodeWithText("Shows notification previews", substring = true).assertIsDisplayed()

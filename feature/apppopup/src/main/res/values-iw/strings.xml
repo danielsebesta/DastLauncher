@@ -77,6 +77,11 @@
   <string name="apppopup_send_reply">שליחת תגובה</string>
   <string name="apppopup_reply_failed">לא ניתן לשלוח את התגובה</string>
   <string name="apppopup_sending_reply">שולח…</string>
+  <string name="apppopup_reply_sent">נשלח</string>
+  <string name="apppopup_action_failed">הפעולה נכשלה. יש לנסות שוב.</string>
+  <string name="apppopup_call_answer">מענה</string>
+  <string name="apppopup_call_decline">דחייה</string>
+  <string name="apppopup_call_hang_up">ניתוק</string>
   <string name="apppopup_screen_time">זמן מסך</string>
   <string name="apppopup_grant_usage_access">הענקת גישה לנתוני שימוש</string>
   <string name="apppopup_music_app">אפליקציית מוזיקה</string>
@@ -119,4 +124,6 @@
     <item quantity="other">%1$d פריטים</item>
   </plurals>
   <string name="apppopup_notification_just_now">עכשיו</string>
+  <string name="apppopup_you">אני</string>
+  <string name="apppopup_message_sender">%1$s:</string>
 </resources>

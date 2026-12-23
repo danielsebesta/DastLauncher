@@ -28,8 +28,7 @@ interface SettingsRepository {
         setFont(next.font)
         setFontSize(next.fontSize)
         setIconTweaks(next.iconTweaks)
-        setMaterialSymbolsDefault(next.materialSymbolsDefault)
-        setUnknownAppIconFallback(next.unknownAppIconFallback)
+        setOriginalIcons(next.originalIcons)
         next.customFont?.let { setCustomFont(it) }
     }
 
@@ -49,9 +48,7 @@ interface SettingsRepository {
 
     suspend fun setIconTweaks(tweaks: IconTweaks) = Unit
 
-    suspend fun setMaterialSymbolsDefault(on: Boolean) = Unit
-
-    suspend fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) = Unit
+    suspend fun setOriginalIcons(on: Boolean) = Unit
 
     suspend fun setThumbSide(side: ThumbSide)
 

@@ -100,7 +100,7 @@ private fun SettingsCardGroupScope.searchSourceRows(state: SettingsUiState, onEv
 }
 
 @Composable
-private fun WebEngine.displayName(): String =
+internal fun WebEngine.displayName(): String =
     when {
         this == WebEngine.None -> stringResource(R.string.settings_web_engine_none)
         address == null -> stringResource(R.string.settings_web_engine_system)

@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.rail
 
 import kotlin.math.exp
+import kotlin.math.min
 
 internal data class WaveShape(
     val restInset: Float,
@@ -8,6 +9,7 @@ internal data class WaveShape(
     val margin: Float,
     val give: Float,
     val tipRadius: Float = 0f,
+    val reachShare: Float = 1f,
 ) {
     val isActive: Boolean get() = lead > 0f
 
@@ -26,7 +28,10 @@ internal data class WaveShape(
     fun depth(safeWidth: Float, edgeDistance: Float): Float =
         (peak(safeWidth, edgeDistance) - restInset).coerceAtLeast(0f)
 
-    private fun limit(safeWidth: Float): Float = (safeWidth - margin).coerceAtLeast(restInset)
+    private fun limit(safeWidth: Float): Float = min(
+        safeWidth - margin,
+        safeWidth * reachShare,
+    ).coerceAtLeast(restInset)
 
     companion object {
         val None = WaveShape(restInset = 0f, lead = 0f, margin = 0f, give = 0f)

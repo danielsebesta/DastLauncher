@@ -66,6 +66,17 @@ class AppFilterParserTest {
     }
 
     @Test
+    fun `a list without end is cut off`() {
+        val xml = buildString {
+            append("<resources>")
+            repeat(AppFilterParser.MAX_ITEMS + 10) { append("""<item component=":CAMERA" drawable="camera"/>""") }
+            append("</resources>")
+        }
+
+        assertEquals(AppFilterParser.MAX_ITEMS, AppFilterParser.parse(parserOf(xml)).items.size)
+    }
+
+    @Test
     fun `generic component keys are kept`() {
         val xml = """
             <resources>

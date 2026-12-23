@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">Torna indietro e attiva l’accesso alle notifiche.</string>
   <string name="ui_notification_access_restricted_note">Richiesto da Android per le app installate fuori da un app store.</string>
   <string name="ui_notification_access_step_done">Fine</string>
+  <string name="ui_attachment_photo">Foto</string>
+  <string name="ui_attachment_voice">Messaggio vocale</string>
+  <string name="ui_attachment_file">Allegato</string>
 </resources>

@@ -58,7 +58,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.logic.HeaderTag
 @Composable
 internal fun SheetHeader(
     header: HeaderModel,
-    onClose: () -> Unit,
+    onClose: (() -> Unit)?,
     modifier: Modifier = Modifier,
     onActivate: (() -> Unit)? = null,
     takeFocus: Boolean = true,
@@ -77,7 +77,7 @@ internal fun SheetHeader(
     Row(
         modifier = modifier.padding(
             start = Spacing.Large,
-            end = Spacing.Small,
+            end = if (onClose == null) Spacing.Large else Spacing.Small,
             top = Spacing.Small,
             bottom = Spacing.Small,
         ),
@@ -105,12 +105,14 @@ internal fun SheetHeader(
             icon?.invoke()
             HeaderCopy(header = header, profileText = profileText, tagTexts = tagTexts)
         }
-        IconButton(onClick = onClose, modifier = Modifier.size(Sizes.MinTouchTarget)) {
-            Icon(
-                imageVector = Icons.Filled.Close,
-                contentDescription = stringResource(R.string.apppopup_close),
-                tint = closeTint,
-            )
+        if (onClose != null) {
+            IconButton(onClick = onClose, modifier = Modifier.size(Sizes.MinTouchTarget)) {
+                Icon(
+                    imageVector = Icons.Filled.Close,
+                    contentDescription = stringResource(R.string.apppopup_close),
+                    tint = closeTint,
+                )
+            }
         }
     }
 }

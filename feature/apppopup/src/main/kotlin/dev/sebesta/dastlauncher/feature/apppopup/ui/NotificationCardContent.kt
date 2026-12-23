@@ -17,8 +17,11 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -33,6 +36,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowMessage
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationLine
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
+import dev.sebesta.dastlauncher.feature.apppopup.logic.givenName
 
 @Composable
 internal fun NotificationCardContent(
@@ -52,7 +56,7 @@ internal fun NotificationCardContent(
                     ),
                     verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
                 ) {
-                    CardBody(notification, nowMillis)
+                    CardBody(notification)
                 }
                 notification.image?.let { NotificationThumbnail(it, Modifier.padding(end = Spacing.Large)) }
             }
@@ -88,46 +92,55 @@ private fun CardTitle(notification: RowNotification, nowMillis: Long) {
 }
 
 @Composable
-private fun CardBody(notification: RowNotification, nowMillis: Long) {
+private fun CardBody(notification: RowNotification) {
     if (notification.subject.isNotEmpty()) CardText(notification.subject, maxLines = 2, tone = TextTone.Heading)
     val conversation = notification.conversation
     when {
-        conversation != null -> ConversationLines(conversation, nowMillis)
+        conversation != null -> ConversationLines(conversation)
         notification.lines.isNotEmpty() -> InboxLines(notification.lines)
         notification.body.isNotBlank() -> CardText(notification.body, PopupMetrics.NOTIFICATION_BODY_LINES)
     }
 }
 
 @Composable
-private fun ConversationLines(conversation: RowConversation, nowMillis: Long) {
+private fun ConversationLines(conversation: RowConversation) {
     val messages = conversation.messages
+    val named = conversation.group || messages.any { it.own }
     messages.forEachIndexed { index, message ->
         val previous = messages.getOrNull(index - 1)
         val continues = previous != null && previous.own == message.own && previous.sender == message.sender
-        if (conversation.group && !continues) SenderLine(message, nowMillis)
         val newest = index == messages.lastIndex
-        CardText(
-            text = if (message.own && !conversation.group) {
-                stringResource(R.string.apppopup_own_message, message.text)
-            } else {
-                message.text
+        MessageLine(
+            sender = when {
+                !named || continues -> null
+                message.own -> stringResource(R.string.apppopup_you)
+                conversation.group -> message.sender
+                else -> givenName(message.sender)
             },
+            text = message.text,
             maxLines = if (newest) PopupMetrics.NOTIFICATION_BODY_LINES else 2,
-            tone = if (newest && !message.own) TextTone.Emphasised else TextTone.Quiet,
+            newest = newest,
         )
     }
 }
 
 @Composable
-private fun SenderLine(message: RowMessage, nowMillis: Long) {
-    val sender = if (message.own) stringResource(R.string.apppopup_you) else message.sender
-    val spoken = listOfNotNull(sender, relativeTime(message.sentAtMillis, nowMillis)).joinToString(", ")
+private fun MessageLine(sender: String?, text: String, maxLines: Int, newest: Boolean) {
+    val colors = MaterialTheme.colorScheme
+    val line = buildAnnotatedString {
+        if (!sender.isNullOrEmpty()) {
+            withStyle(SpanStyle(color = colors.onSurface, fontWeight = FontWeight.Medium)) {
+                append(stringResource(R.string.apppopup_message_sender, sender))
+            }
+            append(' ')
+        }
+        append(text)
+    }
     Text(
-        text = sender,
-        modifier = Modifier.padding(top = Spacing.ExtraSmall).semantics { contentDescription = spoken },
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.primary,
-        maxLines = 1,
+        text = line,
+        style = MaterialTheme.typography.bodyMedium,
+        color = if (newest) colors.onSurface else colors.onSurfaceVariant,
+        maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
     )
 }
@@ -144,7 +157,7 @@ private fun InboxLines(lines: List<RowNotificationLine>) {
     }
 }
 
-private enum class TextTone { Quiet, Emphasised, Heading }
+private enum class TextTone { Quiet, Heading }
 
 @Composable
 private fun CardText(text: String, maxLines: Int, tone: TextTone = TextTone.Quiet) {

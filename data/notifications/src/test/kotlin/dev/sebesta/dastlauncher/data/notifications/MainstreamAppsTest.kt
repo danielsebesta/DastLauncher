@@ -94,6 +94,15 @@ class MainstreamAppsTest {
     }
 
     @Test
+    fun `a chat keeps the name of the other person after the user replied`() {
+        val entry = cards(apps.messengerChatAfterReply()).single()
+
+        assertEquals("Alice", entry.title)
+        assertEquals(listOf(false, true), entry.conversation?.messages?.map { it.own })
+        assertEquals(Triple("Alice", "Budu tam", true), preview().let { Triple(it.title, it.text, it.own) })
+    }
+
+    @Test
     fun `a chat puts the reaction first and mute last, with the quick replies of the app`() {
         val entry = cards(apps.messengerChat()).single()
 

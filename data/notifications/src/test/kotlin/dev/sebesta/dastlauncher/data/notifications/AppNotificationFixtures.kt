@@ -62,6 +62,14 @@ internal class AppNotificationFixtures(private val context: Context) {
         addAction(replyAction("Odpovědět", "👍", "❤️", "Jsem na cestě"))
     }
 
+    fun messengerChatAfterReply() = posted(MESSENGER, id = 11, postTime = 5_000L) {
+        setStyle(
+            Notification.MessagingStyle(ME)
+                .addMessage("Tak v sedm u kina", 3_000L, ALICE)
+                .addMessage("Budu tam", 4_000L, ME),
+        )
+    }
+
     fun whatsAppGroup() = posted(WHATSAPP, id = 21) {
         setStyle(
             Notification.MessagingStyle(ME)

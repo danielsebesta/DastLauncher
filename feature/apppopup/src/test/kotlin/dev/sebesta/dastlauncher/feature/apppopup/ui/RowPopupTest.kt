@@ -12,18 +12,15 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -243,19 +240,20 @@ class RowPopupTest {
     }
 
     @Test
-    fun theDismissBackdropShowsOnlyWhileDragging() {
-        show(state())
-        compose.onNodeWithTag(DISMISS_BACKDROP_TAG, useUnmergedTree = true).assertDoesNotExist()
+    fun aSwipedCardGivesWayToOneUndoRowAndKeepsItsDraft() {
+        show(state(notifications = listOf(card("a", reply = RowNotificationReply("reply-a", "Reply")))))
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput(SENTINEL_REPLY_TEXT)
         compose.mainClock.autoAdvance = false
 
-        compose.onNodeWithTag("notification-a").performTouchInput {
-            down(center)
-            moveBy(Offset(-40f, 0f))
-        }
-        compose.mainClock.advanceTimeByFrame()
+        compose.onNodeWithTag("notification-a").performTouchInput { swipeLeft() }
+        compose.mainClock.advanceTimeBy(600)
 
-        compose.onAllNodesWithTag(DISMISS_BACKDROP_TAG, useUnmergedTree = true).assertCountEquals(1)
-        compose.onNodeWithTag("notification-a").performTouchInput { up() }
+        compose.onNodeWithTag("notification-a").assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.apppopup_undo)).performClick()
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertEquals(SENTINEL_REPLY_TEXT, draftText())
     }
 
     @Test
@@ -605,15 +603,6 @@ class RowPopupTest {
     }
 
     @Test
-    fun theCloseButtonCloses() {
-        show(state())
-
-        compose.onNodeWithContentDescription(string(R.string.apppopup_close)).performClick()
-        compose.waitForIdle()
-        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.Close), events)
-    }
-
-    @Test
     fun backClosesIt() {
         show(state())
 
@@ -686,15 +675,6 @@ class RowPopupTest {
             .assertIsDisplayed()
             .assertHeightIsAtLeast(48.dp)
         assertTrue(top("Navigate") < top(string(R.string.apppopup_more_options)))
-    }
-
-    @Test
-    fun theCloseButtonIsA48dpTarget() {
-        show(state())
-
-        compose.onNodeWithContentDescription(string(R.string.apppopup_close))
-            .assertWidthIsAtLeast(48.dp)
-            .assertHeightIsAtLeast(48.dp)
     }
 
     @Test

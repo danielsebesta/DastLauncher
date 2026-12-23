@@ -120,5 +120,5 @@
   </plurals>
   <string name="apppopup_notification_just_now">Just now</string>
   <string name="apppopup_you">You</string>
-  <string name="apppopup_own_message">You: %1$s</string>
+  <string name="apppopup_message_sender">%1$s:</string>
 </resources>

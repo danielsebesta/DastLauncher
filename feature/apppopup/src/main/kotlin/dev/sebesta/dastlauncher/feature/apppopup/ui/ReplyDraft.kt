@@ -15,8 +15,12 @@ internal class ReplyDraft {
         isOpen = true
     }
 
-    fun toggle() {
-        isOpen = !isOpen
+    fun open() {
+        isOpen = true
+    }
+
+    fun close() {
+        isOpen = false
     }
 
     fun finish() {

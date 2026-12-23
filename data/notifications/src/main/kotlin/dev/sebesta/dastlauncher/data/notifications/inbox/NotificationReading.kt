@@ -8,7 +8,13 @@ internal data class NotificationReading(
         "NotificationReading(subjectChars=${subject.length}, detailChars=${detail.length})"
 }
 
-internal fun NotificationContent.heading(): String = conversationTitle.trim().ifEmpty { title.trim() }
+internal fun NotificationContent.heading(): String =
+    conversationTitle.trim().ifEmpty { partnerOfAnsweredChat() ?: title.trim() }
+
+private fun NotificationContent.partnerOfAnsweredChat(): String? {
+    if (messages.lastOrNull()?.own != true) return null
+    return messages.lastOrNull { !it.own && it.sender.isNotBlank() }?.sender?.trim()
+}
 
 internal fun NotificationContent.reading(): NotificationReading {
     val short = body.trim()

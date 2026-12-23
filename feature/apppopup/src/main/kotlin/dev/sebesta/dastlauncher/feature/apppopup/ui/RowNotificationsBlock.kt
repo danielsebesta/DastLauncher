@@ -1,13 +1,15 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +35,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -192,33 +196,53 @@ private fun NotificationEntry(
         exit = fadeOut(effects) + shrinkVertically(spatial),
         label = "row notification",
     ) {
-        val pending = notification.key in params.undo.pending
-        Box(Modifier.fillMaxWidth()) {
-            RowNotificationCard(
-                notification = notification,
-                nowMillis = params.nowMillis,
-                onEvent = params.onEvent,
-                contained = !params.segmented,
-                onArmDismiss = params.undo::arm,
-                onRejectDismiss = params.onReject,
-                settled = !pending && notification.key !in params.undo.hidden,
-                replyStatus = params.replies[notification.key],
-            )
-            if (pending) {
-                NotificationUndoRow(onUndo = { params.undo.undo(notification.key) })
+        val dismissed = notification.key in params.undo.pending || notification.key in params.undo.hidden
+        val draft = remember(notification.key) { ReplyDraft() }
+        AnimatedContent(
+            targetState = dismissed,
+            transitionSpec = {
+                (fadeIn(effects) togetherWith fadeOut(effects)).using(SizeTransform(clip = false) { _, _ -> spatial })
+            },
+            label = "row notification dismissed",
+        ) { gone ->
+            if (gone) {
+                NotificationUndoRow(
+                    contained = !params.segmented,
+                    onUndo = { params.undo.undo(notification.key) },
+                )
+            } else {
+                RowNotificationCard(
+                    notification = notification,
+                    nowMillis = params.nowMillis,
+                    onEvent = params.onEvent,
+                    contained = !params.segmented,
+                    onArmDismiss = params.undo::arm,
+                    onRejectDismiss = params.onReject,
+                    draft = draft,
+                    replyStatus = params.replies[notification.key],
+                )
             }
         }
     }
 }
 
 @Composable
-private fun NotificationUndoRow(onUndo: () -> Unit, modifier: Modifier = Modifier) {
+private fun NotificationUndoRow(contained: Boolean, onUndo: () -> Unit, modifier: Modifier = Modifier) {
+    val inset = if (contained) {
+        Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.ExtraSmall)
+    } else {
+        Modifier
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .then(inset)
+            .clip(if (contained) MaterialTheme.shapes.large else RectangleShape)
+            .background(
+                with(MaterialTheme.colorScheme) { if (contained) surfaceContainerHighest else surfaceContainerHigh },
+            )
             .heightIn(min = Sizes.MinTouchTarget)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .padding(horizontal = Spacing.Medium),
+            .padding(start = Spacing.Large, end = Spacing.Small),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

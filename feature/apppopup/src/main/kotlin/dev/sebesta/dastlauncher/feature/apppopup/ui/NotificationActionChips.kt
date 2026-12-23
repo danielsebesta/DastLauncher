@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -70,7 +71,7 @@ internal fun NotificationActionChips(
     val scroll = rememberScrollState()
     Row(
         modifier = modifier
-            .scrollEndFade(scroll, Spacing.ExtraExtraLarge)
+            .scrollFade(scroll, Spacing.ExtraExtraLarge, Orientation.Horizontal)
             .horizontalScroll(scroll)
             .padding(contentPadding),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),

@@ -41,7 +41,6 @@ internal fun RowPopupContent(
     state: RowPopupUiState,
     nowMillis: Long,
     onEvent: (AppPopupEvent) -> Unit,
-    onClose: () -> Unit,
     modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
@@ -56,13 +55,11 @@ internal fun RowPopupContent(
     Column(modifier) {
         val header = content.toHeader(LocalContext.current.packageName)
         val onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) }
-        val closeTint = MaterialTheme.colorScheme.onSurfaceVariant
         val headingStyle = MaterialTheme.typography.labelMedium
         SheetHeader(
             header = header,
-            onClose = onClose,
+            onClose = null,
             onActivate = onActivate,
-            closeTint = closeTint,
             icon = icon ?: { LetterIcon(label = header.title, profile = header.profile) },
         )
         StateLineAndWidget(blocks = blocks, widget = widget.takeUnless { only }, onEvent = onEvent)
@@ -80,7 +77,9 @@ internal fun RowPopupContent(
                 replies = state.content.replies,
                 headingStyle = headingStyle,
                 notificationsOnly = only,
-                onToggleNotificationsOnly = { notificationsOnly = !notificationsOnly },
+                onToggleNotificationsOnly = {
+                    notificationsOnly = !notificationsOnly
+                }.takeIf { blocks.hasMoreThanCards },
             )
         }
         if (!only) {
@@ -184,7 +183,6 @@ private fun RowPopupContentPreview() {
             state = samplePopupState(),
             nowMillis = 0,
             onEvent = {},
-            onClose = {},
         )
     }
 }

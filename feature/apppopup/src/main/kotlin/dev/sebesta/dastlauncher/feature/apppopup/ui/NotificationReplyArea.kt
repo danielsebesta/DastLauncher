@@ -5,15 +5,20 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -30,12 +35,25 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -45,6 +63,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.toSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -69,7 +88,12 @@ internal fun NotificationReplyArea(
             ReplyProgress(status, Modifier.padding(contentPadding))
             return@Column
         }
-        if (reply.choices.isNotEmpty()) {
+        AnimatedVisibility(
+            visible = reply.choices.isNotEmpty() && (!draft.isOpen || draft.text.isEmpty()),
+            enter = fadeIn(effects) + expandVertically(spatial),
+            exit = fadeOut(effects) + shrinkVertically(spatial),
+            label = "notification quick replies",
+        ) {
             QuickReplies(
                 choices = reply.choices,
                 onChoice = { choice ->
@@ -105,7 +129,7 @@ private fun QuickReplies(choices: List<String>, onChoice: (String) -> Unit, cont
     val scroll = rememberScrollState()
     Row(
         modifier = Modifier
-            .scrollEndFade(scroll, Spacing.ExtraExtraLarge)
+            .scrollFade(scroll, Spacing.ExtraExtraLarge, Orientation.Horizontal)
             .horizontalScroll(scroll)
             .padding(contentPadding),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
@@ -125,14 +149,24 @@ private fun ReplyField(label: String, draft: ReplyDraft, onSend: () -> Unit, mod
     val focus = remember { FocusRequester() }
     LaunchedEffect(focus) { focus.requestFocus() }
     Row(
-        modifier = modifier.fillMaxWidth().padding(top = Spacing.ExtraSmall),
+        modifier = modifier
+            .keepClearOfKeyboard()
+            .fillMaxWidth()
+            .padding(top = Spacing.Small),
         horizontalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
         verticalAlignment = Alignment.Bottom,
     ) {
         TextField(
             value = draft.text,
             onValueChange = { draft.text = it },
-            modifier = Modifier.weight(1f).focusRequester(focus),
+            modifier = Modifier
+                .weight(1f)
+                .focusRequester(focus)
+                .onPreviewKeyEvent { event ->
+                    val sends = event.key == Key.Enter && !event.isShiftPressed
+                    if (sends && event.type == KeyEventType.KeyDown) onSend()
+                    sends
+                },
             placeholder = {
                 Text(
                     text = label.ifBlank { stringResource(R.string.apppopup_reply_hint) },
@@ -165,6 +199,17 @@ private fun ReplyField(label: String, draft: ReplyDraft, onSend: () -> Unit, mod
             )
         }
     }
+}
+
+@Composable
+private fun Modifier.keepClearOfKeyboard(): Modifier {
+    val view = remember { BringIntoViewRequester() }
+    var size by remember { mutableStateOf(Size.Zero) }
+    val density = LocalDensity.current
+    val keyboard = WindowInsets.ime.getBottom(density)
+    val clearance = with(density) { Spacing.ExtraExtraLarge.toPx() }
+    LaunchedEffect(keyboard, size) { view.bringIntoView(Rect(0f, 0f, size.width, size.height + clearance)) }
+    return bringIntoViewRequester(view).onSizeChanged { size = it.toSize() }
 }
 
 @Composable

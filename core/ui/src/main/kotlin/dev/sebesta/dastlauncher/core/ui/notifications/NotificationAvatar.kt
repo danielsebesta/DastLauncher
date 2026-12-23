@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.ColorScheme
@@ -26,8 +27,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
-import dev.sebesta.dastlauncher.core.designsystem.shape.LocalAppIconShape
-import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -44,7 +43,7 @@ fun NotificationAvatar(
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     Crossfade(
         targetState = bitmap,
-        modifier = modifier.size(size).clip(LocalAppIconShape.current.toShape()).clearAndSetSemantics {},
+        modifier = modifier.size(size).clip(CircleShape).clearAndSetSemantics {},
         animationSpec = if (DastTheme.reducedMotion) snap() else effects,
         label = "notification avatar",
     ) { shown ->

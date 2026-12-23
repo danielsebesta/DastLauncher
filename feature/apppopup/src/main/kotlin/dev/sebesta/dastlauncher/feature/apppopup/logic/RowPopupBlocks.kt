@@ -12,6 +12,9 @@ internal data class RowPopupBlocks(
     val accessPrompt: Boolean,
     val shortcuts: ShortcutSection,
 ) {
+    val hasMoreThanCards: Boolean
+        get() = widget || shortcuts != ShortcutSection.Hidden
+
     val isEmpty: Boolean
         get() = stateLine == null && !widget && notifications.isEmpty() && !accessPrompt &&
             shortcuts == ShortcutSection.Hidden

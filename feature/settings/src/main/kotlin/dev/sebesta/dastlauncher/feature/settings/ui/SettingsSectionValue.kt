@@ -105,7 +105,9 @@ private fun swipeUpLabel(state: SettingsUiState): String {
     val action = state.gestures[ConfigurableGesture.SwipeUp]
     val app = (action as? GestureAction.OpenApp)?.let { target ->
         state.gestureAppOptions.firstOrNull {
-            it.packageName == target.packageName && it.activityName == target.activityName
+            it.packageName == target.packageName &&
+                it.activityName == target.activityName &&
+                it.profile == target.profile
         }
     }
     return app?.label ?: stringResource(action.labelRes() ?: R.string.settings_action_open_app)

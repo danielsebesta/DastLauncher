@@ -4,6 +4,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -18,6 +19,7 @@ import dev.sebesta.dastlauncher.feature.settings.modes.ModesNavigation
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesViewModel
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewSheet
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun SettingsRoute(
@@ -47,6 +49,7 @@ fun SettingsRoute(
     val currentOnOpenLink by rememberUpdatedState(onOpenLink)
     val currentOnOpenAccessibilitySettings by rememberUpdatedState(onOpenAccessibilitySettings)
     val currentOnOpenGuide by rememberUpdatedState(onOpenGuide)
+    val scope = rememberCoroutineScope()
     val currentOnRestart by rememberUpdatedState(onRestart)
     SettingsScreen(
         state = uiState.withSteps(glanceState.steps),
@@ -60,7 +63,10 @@ fun SettingsRoute(
 
                 is SettingsEvent.OpenLinkRequested -> currentOnOpenLink(event.link)
 
-                SettingsEvent.RestartRequested -> currentOnRestart()
+                SettingsEvent.RestartRequested -> scope.launch {
+                    viewModel.awaitSaves()
+                    currentOnRestart()
+                }
 
                 SettingsEvent.WhatsNewRequested -> whatsNewViewModel.showAll()
 

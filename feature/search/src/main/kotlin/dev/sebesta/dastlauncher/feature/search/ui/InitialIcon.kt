@@ -12,8 +12,8 @@ import androidx.compose.ui.platform.LocalLocale
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 
 @Composable
-internal fun InitialIcon(text: String) {
-    AppIconContainer {
+internal fun InitialIcon(text: String, modifier: Modifier = Modifier) {
+    AppIconContainer(modifier) {
         InitialIconContent(text)
     }
 }

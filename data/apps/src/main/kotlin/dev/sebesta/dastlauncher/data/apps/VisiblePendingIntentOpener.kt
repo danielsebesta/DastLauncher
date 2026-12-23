@@ -9,12 +9,13 @@ import javax.inject.Inject
 
 internal class VisiblePendingIntentOpener @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val origin: ClipRevealLaunchOrigin,
+    private val origin: LaunchOrigin,
 ) : PendingIntentOpener {
     override fun open(intent: PendingIntent, sourceBounds: SourceBounds?): Boolean {
-        val options = (origin.activityOptions(sourceBounds) ?: ActivityOptions.makeBasic()).allowingTheStart()
+        val options = (origin.startOf(null, sourceBounds).options ?: ActivityOptions.makeBasic()).allowingTheStart()
         return try {
             intent.send(context, 0, null, null, null, null, options.toBundle())
+            origin.onLaunched(null)
             true
         } catch (_: PendingIntent.CanceledException) {
             false

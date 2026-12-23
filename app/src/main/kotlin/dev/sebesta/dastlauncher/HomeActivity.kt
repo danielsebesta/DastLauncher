@@ -16,6 +16,8 @@ import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameGateOwner
 import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHost
 import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHostOwner
 import dev.sebesta.dastlauncher.core.ui.input.launcherInputBridge
+import dev.sebesta.dastlauncher.core.ui.launch.LaunchIconOwner
+import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import dev.sebesta.dastlauncher.data.apps.LaunchOrigin
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryDigestIntents
@@ -24,6 +26,7 @@ import dev.sebesta.dastlauncher.feature.search.SearchKey
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.home.FirstRunGate
 import dev.sebesta.dastlauncher.home.HomeRoute
+import dev.sebesta.dastlauncher.home.PlacedIconSource
 import dev.sebesta.dastlauncher.home.applyHomeWindowPolicy
 import dev.sebesta.dastlauncher.home.drawFirstFrameOnlyWhenFinished
 import dev.sebesta.dastlauncher.theme.AppTheme
@@ -34,7 +37,7 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOwner {
+class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOwner, LaunchIconOwner {
     @Inject
     internal lateinit var firstRunGate: dagger.Lazy<FirstRunGate>
 
@@ -58,6 +61,8 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
     override val keyHost = LauncherKeyHost()
 
     override val firstFrameGate = FirstFrameGate()
+
+    override val launchIcons = LaunchIcons()
 
     private val inputBridge by lazy { launcherInputBridge(keyHost, closesAtRoot = false) }
 
@@ -93,7 +98,7 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
         super.onCreate(savedInstanceState)
         onBackPressedDispatcher.addCallback(this) {}
         enableLauncherEdgeToEdge(darkTheme = true)
-        launchOrigin.attach(window.decorView)
+        launchOrigin.attach(window.decorView, PlacedIconSource(launchIcons))
         if (savedInstanceState == null) {
             openSetupWhenPending()
             openSummaryWhenAsked(intent)

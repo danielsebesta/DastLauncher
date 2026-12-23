@@ -116,7 +116,6 @@ internal fun HomeSurface(
     }
     val environment = rowEnvironment(scene, onEvent)
     HomeSurfaceKeys(scene, onEvent)
-    val arrival = rememberHomeArrival(scene.column.reducedMotion)
     val pull = rememberExpressiveOverscrollEffect(HomeTokens.PullLimit)
     gestures.pull.effect = pull
     gestures.pull.scope = rememberCoroutineScope()
@@ -124,7 +123,7 @@ internal fun HomeSurface(
     Box(
         modifier
             .fillMaxSize()
-            .homeArrival(arrival)
+            .homeArrival(scene.column.reducedMotion)
             .openListOnWheel(enabled = atRest && !scene.state.editingFavourites) {
                 column.jumpTo(1.coerceAtMost(scene.entries.lastIndex))
             }

@@ -1,0 +1,62 @@
+package dev.sebesta.dastlauncher.feature.home.returning
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FiniteAnimationSpec
+import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
+import dev.sebesta.dastlauncher.core.ui.launch.LaunchEcho
+import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
+import kotlin.coroutines.coroutineContext
+
+internal class HomeReturnMotion(
+    private val icons: LaunchIcons,
+    private val carrier: IconCarrier? = null,
+    private val serialOf: (GestureNavContract) -> Long,
+) {
+    val arrival = Animatable(1f)
+
+    var reducedMotion = false
+
+    var isLanding = false
+        private set
+
+    private val finish = LandingFinish()
+    private var stopped = false
+
+    suspend fun onStopped(screenOff: Boolean) {
+        stopped = true
+        if (screenOff) icons.forgetLaunch()
+        arrival.snapTo(1f)
+        icons.echo.rest()
+    }
+
+    suspend fun onContract(contract: GestureNavContract, settle: FiniteAnimationSpec<Float>) {
+        isLanding = true
+        val landed = try {
+            IconLanding(icons, contract, serialOf(contract), finish).land(carrier.takeUnless { reducedMotion })
+        } finally {
+            isLanding = false
+        }
+        if (landed == null) return onResumed(settle)
+        stopped = false
+        icons.forgetLaunch()
+        bounce(landed)
+    }
+
+    suspend fun onResumed(settle: FiniteAnimationSpec<Float>) {
+        val launch = icons.takeLaunch()
+        val returned = stopped.also { stopped = false }
+        if (launch == null || !returned) return
+        bounce(launch.target)
+        settle(settle)
+    }
+
+    private fun bounce(target: Any?) {
+        if (!reducedMotion) icons.echo.request(target, LaunchEcho.Kind.Returned)
+    }
+
+    private suspend fun settle(spec: FiniteAnimationSpec<Float>) {
+        if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) return
+        arrival.snapTo(0f)
+        arrival.animateTo(1f, spec)
+    }
+}

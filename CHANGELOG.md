@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- With gesture navigation on Pixel and other phones close to plain Android, a closing app shrinks back into its icon on Home.
 - "What's new" in Settings > About shows the notes of this version and of the earlier ones.
 - "Restart launcher" in Settings > About starts the launcher again without touching your data.
 - Notifications show who wrote: the profile picture of the sender, or the initials when there is none.
@@ -13,6 +14,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Reply to a message right in its card, or send one of the suggested replies with one tap. Reactions, "Mark as read", "Archive" and the other actions of the app are there too, and the cards stay open.
 
 ### Changed
+- Apps open out of their icon, also from folders and from search. The icon answers the tap with a short dip.
+- Coming back from an app you opened, Home settles gently and the icon bounces once. This no longer plays after a visit to Settings.
 - A connected Bluetooth device gets its icon from its name too, so a car, a band, or earbuds are recognized even when they report themselves as something else. The pencil next to a device sets your own name and icon.
 - Notifications are easier to read. Chats show the last messages and who sent them, emails keep the sender, the subject and the text apart, and a sent photo appears as a small picture. Apps with several accounts, such as Instagram, show which one it is about.
 - Today's steps have a shoe icon instead of a walking figure.

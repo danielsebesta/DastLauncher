@@ -15,4 +15,13 @@
   <string name="pin_request_widget_title">Dieses Widget zum Startbildschirm hinzufügen?</string>
   <string name="pin_request_add_widget">Widget hinzufügen</string>
   <string name="pin_request_widget_cannot_add">Dieses Widget kann nicht hinzugefügt werden</string>
+  <string name="crash_title">DastLauncher wurde unerwartet beendet</string>
+  <string name="crash_body">Die App wurde zweimal hintereinander geschlossen. Du kannst es erneut versuchen, das technische Protokoll ohne persönliche Texte kopieren oder die App-Daten zurücksetzen.</string>
+  <string name="crash_copy">Protokoll kopieren</string>
+  <string name="crash_copied">Protokoll kopiert</string>
+  <string name="crash_retry">Erneut versuchen</string>
+  <string name="crash_reset">Cache und Daten zurücksetzen</string>
+  <string name="crash_reset_confirm_title">Cache und Daten zurücksetzen?</string>
+  <string name="crash_reset_confirm_body">Dadurch werden Einstellungen, Favoriten und der Cache von DastLauncher auf diesem Gerät gelöscht. Deine installierten Apps bleiben unverändert.</string>
+  <string name="crash_reset_confirm">Zurücksetzen</string>
 </resources>

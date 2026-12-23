@@ -15,4 +15,13 @@
   <string name="pin_request_widget_title">Widget hozzáadása a kezdőképernyőhöz?</string>
   <string name="pin_request_add_widget">Widget hozzáadása</string>
   <string name="pin_request_widget_cannot_add">A widget nem adható hozzá</string>
+  <string name="crash_title">A DastLauncher váratlanul leállt</string>
+  <string name="crash_body">Az alkalmazás kétszer egymás után bezárult. Megpróbálhatod újra, másolhatod a személyes szöveg nélküli technikai naplót, vagy alaphelyzetbe állíthatod az adatokat.</string>
+  <string name="crash_copy">Napló másolása</string>
+  <string name="crash_copied">Napló másolva</string>
+  <string name="crash_retry">Újrapróbálás</string>
+  <string name="crash_reset">Gyorsítótár és adatok törlése</string>
+  <string name="crash_reset_confirm_title">Törlöd a gyorsítótárat és az adatokat?</string>
+  <string name="crash_reset_confirm_body">Ez törli a DastLauncher beállításait, kedvenceit és gyorsítótárát ezen az eszközön. A telepített alkalmazásaid érintetlenek maradnak.</string>
+  <string name="crash_reset_confirm">Törlés</string>
 </resources>

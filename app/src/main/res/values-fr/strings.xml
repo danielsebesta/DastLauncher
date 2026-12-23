@@ -15,4 +15,13 @@
   <string name="pin_request_widget_title">Ajouter ce widget à votre écran d\'accueil\u00A0?</string>
   <string name="pin_request_add_widget">Ajouter le widget</string>
   <string name="pin_request_widget_cannot_add">Impossible d\'ajouter ce widget</string>
+  <string name="crash_title">DastLauncher s\'est arrêté de façon inattendue</string>
+  <string name="crash_body">L\'application s\'est fermée deux fois de suite. Vous pouvez réessayer, copier le journal technique sans texte personnel ou réinitialiser les données.</string>
+  <string name="crash_copy">Copier le journal</string>
+  <string name="crash_copied">Journal copié</string>
+  <string name="crash_retry">Réessayer</string>
+  <string name="crash_reset">Réinitialiser le cache et les données</string>
+  <string name="crash_reset_confirm_title">Réinitialiser le cache et les données ?</string>
+  <string name="crash_reset_confirm_body">Cela supprime les réglages, les favoris et le cache de DastLauncher sur cet appareil. Vos applications installées restent intactes.</string>
+  <string name="crash_reset_confirm">Réinitialiser</string>
 </resources>

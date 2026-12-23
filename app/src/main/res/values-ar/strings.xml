@@ -15,4 +15,13 @@
   <string name="pin_request_widget_title">إضافة أداة إلى الشاشة الرئيسية؟</string>
   <string name="pin_request_add_widget">إضافة أداة</string>
   <string name="pin_request_widget_cannot_add">تعذّرت إضافة هذه الأداة</string>
+  <string name="crash_title">توقف DastLauncher بشكل غير متوقع</string>
+  <string name="crash_body">أُغلق التطبيق مرتين متتاليتين. يمكنك المحاولة مجددًا، أو نسخ السجل التقني دون أي نصوص شخصية، أو إعادة تعيين بيانات التطبيق.</string>
+  <string name="crash_copy">نسخ السجل</string>
+  <string name="crash_copied">تم نسخ السجل</string>
+  <string name="crash_retry">إعادة المحاولة</string>
+  <string name="crash_reset">إعادة تعيين ذاكرة التخزين المؤقت والبيانات</string>
+  <string name="crash_reset_confirm_title">إعادة تعيين ذاكرة التخزين المؤقت والبيانات؟</string>
+  <string name="crash_reset_confirm_body">سيحذف هذا إعدادات DastLauncher والمفضلة وذاكرة التخزين المؤقت على هذا الجهاز. لن تتأثر تطبيقاتك المثبتة.</string>
+  <string name="crash_reset_confirm">إعادة تعيين</string>
 </resources>

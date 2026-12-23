@@ -6,6 +6,7 @@ import dagger.hilt.android.HiltAndroidApp
 import dev.sebesta.dastlauncher.core.datastore.InstallIdGuard
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.crash.CrashGuard
 import dev.sebesta.dastlauncher.data.apps.AppIconCatalog
 import dev.sebesta.dastlauncher.data.icons.AppIconLoader
 import dev.sebesta.dastlauncher.data.icons.AppIconPreloader
@@ -52,7 +53,9 @@ class DastLauncherApplication : Application() {
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun onCreate() {
+        CrashGuard.install(this)
         super.onCreate()
+        if (CrashGuard.isCrashProcess(this)) return
         val installState = installIdGuard.check()
         if (installState.transferredDataFound) {
             Log.i(TAG, "Stored data came from another install and was discarded")

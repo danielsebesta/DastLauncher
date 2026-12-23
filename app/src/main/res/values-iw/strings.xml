@@ -15,4 +15,13 @@
   <string name="pin_request_widget_title">להוסיף וידג׳ט למסך הבית?</string>
   <string name="pin_request_add_widget">הוספת וידג׳ט</string>
   <string name="pin_request_widget_cannot_add">לא ניתן להוסיף את הווידג׳ט הזה</string>
+  <string name="crash_title">DastLauncher נעצר באופן בלתי צפוי</string>
+  <string name="crash_body">האפליקציה נסגרה פעמיים ברציפות. אפשר לנסות שוב, להעתיק את היומן הטכני ללא טקסט אישי או לאפס את נתוני האפליקציה.</string>
+  <string name="crash_copy">העתקת היומן</string>
+  <string name="crash_copied">היומן הועתק</string>
+  <string name="crash_retry">ניסיון נוסף</string>
+  <string name="crash_reset">איפוס מטמון ונתונים</string>
+  <string name="crash_reset_confirm_title">לאפס מטמון ונתונים?</string>
+  <string name="crash_reset_confirm_body">פעולה זו תמחק את ההגדרות, המועדפים והמטמון של DastLauncher במכשיר זה. האפליקציות המותקנות יישארו ללא שינוי.</string>
+  <string name="crash_reset_confirm">איפוס</string>
 </resources>

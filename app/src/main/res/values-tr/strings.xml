@@ -15,4 +15,13 @@
     <string name="pin_request_widget_title">Widget ana ekrana eklensin mi?</string>
     <string name="pin_request_add_widget">Widget ekle</string>
     <string name="pin_request_widget_cannot_add">Bu widget eklenemiyor</string>
+  <string name="crash_title">DastLauncher beklenmedik şekilde durdu</string>
+  <string name="crash_body">Uygulama art arda iki kez kapandı. Tekrar deneyebilir, kişisel metin içermeyen teknik günlüğü kopyalayabilir veya uygulama verilerini sıfırlayabilirsiniz.</string>
+  <string name="crash_copy">Günlüğü kopyala</string>
+  <string name="crash_copied">Günlük kopyalandı</string>
+  <string name="crash_retry">Tekrar dene</string>
+  <string name="crash_reset">Önbelleği ve verileri sıfırla</string>
+  <string name="crash_reset_confirm_title">Önbellek ve veriler sıfırlansın mı?</string>
+  <string name="crash_reset_confirm_body">Bu işlem bu cihazdaki DastLauncher ayarlarını, favorilerini ve önbelleğini siler. Yüklü uygulamalarınız etkilenmez.</string>
+  <string name="crash_reset_confirm">Sıfırla</string>
 </resources>

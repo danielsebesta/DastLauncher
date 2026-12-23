@@ -15,4 +15,13 @@
   <string name="pin_request_widget_title">Deze widget toevoegen aan je startscherm?</string>
   <string name="pin_request_add_widget">Widget toevoegen</string>
   <string name="pin_request_widget_cannot_add">Deze widget kan niet worden toegevoegd</string>
+  <string name="crash_title">DastLauncher is onverwacht gestopt</string>
+  <string name="crash_body">De app is twee keer achter elkaar gesloten. Je kunt het opnieuw proberen, het technische logboek zonder persoonlijke tekst kopiëren of de appgegevens wissen.</string>
+  <string name="crash_copy">Logboek kopiëren</string>
+  <string name="crash_copied">Logboek gekopieerd</string>
+  <string name="crash_retry">Opnieuw proberen</string>
+  <string name="crash_reset">Cache en gegevens resetten</string>
+  <string name="crash_reset_confirm_title">Cache en gegevens resetten?</string>
+  <string name="crash_reset_confirm_body">Hiermee verwijder je de instellingen, favorieten en cache van DastLauncher op dit apparaat. Je geïnstalleerde apps blijven behouden.</string>
+  <string name="crash_reset_confirm">Resetten</string>
 </resources>

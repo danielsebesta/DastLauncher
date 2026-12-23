@@ -34,6 +34,7 @@ private fun messagePreview(content: NotificationContent, newest: ConversationLin
 }
 
 private fun PreviewText.withoutRepeats(label: String): PreviewText = when {
-    text.isNotEmpty() && (title == label || title == text) -> copy(title = text, text = "")
+    title == text -> copy(text = "")
+    title == label && text.isNotEmpty() -> copy(title = "")
     else -> this
 }

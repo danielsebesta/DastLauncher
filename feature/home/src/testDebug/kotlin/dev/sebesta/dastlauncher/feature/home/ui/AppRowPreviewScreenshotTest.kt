@@ -125,7 +125,7 @@ internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVarian
     companion object {
         private const val TAG = "rows"
 
-        private val APPS = listOf("Messenger", "Gmail", "WhatsApp", "Instagram", "Kalendář").map {
+        private val APPS = listOf("Messenger", "Gmail", "WhatsApp", "Instagram", "Kalendář", "Pinterest").map {
             PreviewData.entry(it, it.take(1))
         }
 
@@ -135,16 +135,17 @@ internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVarian
             preview("Rodina", "Mamka: A mléko taky", identity = null),
             preview("Tomáš", "Uvidíme se zítra", identity = 2, own = true),
             preview("Porada", "", identity = null),
+            preview("", "alice a 99 dalších: To se mi líbí", identity = 1),
         )
 
         private fun preview(title: String, text: String, identity: Long?, own: Boolean = false) =
             RowNotificationPreview(
-                key = title,
+                key = title + text,
                 text = text,
                 postedAtMillis = 0,
                 title = title,
                 own = own,
-                avatar = identity?.let { NotificationPicture(title, NotificationPictureKind.Sender, it) },
+                avatar = identity?.let { NotificationPicture(title + text, NotificationPictureKind.Sender, it) },
             )
 
         @JvmStatic

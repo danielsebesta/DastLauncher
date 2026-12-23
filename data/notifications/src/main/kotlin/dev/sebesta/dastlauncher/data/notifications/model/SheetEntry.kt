@@ -18,6 +18,7 @@ data class SheetEntry(
     val lines: List<SheetLine> = emptyList(),
     val avatar: NotificationPicture? = null,
     val image: NotificationPicture? = null,
+    val writtenAtMillis: Long = postedAtMillis,
 ) {
     override fun toString(): String =
         "SheetEntry(keyHash=${key.hashCode()}, titleChars=${title.length}, bodyChars=${body.length}, " +

@@ -35,16 +35,18 @@ fun NotificationPreviewLine(
     )
     val colors = DastTheme.onWallpaperColors
     Column(modifier = modifier.clearAndSetSemantics { contentDescription = description }) {
-        if (title.isNotBlank()) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                avatar?.invoke()
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            avatar?.invoke()
+            if (title.isNotBlank()) {
                 PreviewText(title, colors.onWallpaper, maxLines = 1, weight = FontWeight.SemiBold)
+            } else {
+                PreviewText(body, colors.onWallpaper, maxLines = 2)
             }
         }
-        if (body.isNotBlank()) PreviewText(body, colors.onWallpaperVariant, maxLines = 2)
+        if (title.isNotBlank() && body.isNotBlank()) PreviewText(body, colors.onWallpaperVariant, maxLines = 2)
     }
 }
 

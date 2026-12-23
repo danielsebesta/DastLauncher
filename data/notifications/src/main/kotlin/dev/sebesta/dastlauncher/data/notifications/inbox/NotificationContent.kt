@@ -18,6 +18,7 @@ internal data class NotificationContent(
     val email: Boolean = false,
     val largeIcon: NotificationPicture? = null,
     val image: NotificationPicture? = null,
+    val writtenAtMillis: Long? = null,
 ) {
     override fun toString(): String =
         "NotificationContent(hasTitle=${title.isNotEmpty()}, hasBody=${body.isNotEmpty()}, " +

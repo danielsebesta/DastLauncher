@@ -40,6 +40,7 @@ internal fun IncomingNotification.toSheetEntry(): SheetEntry {
         conversation = conversation,
         lines = lines(),
         avatar = avatar(),
+        writtenAtMillis = content.writtenAtMillis?.coerceAtMost(postedAtMillis) ?: postedAtMillis,
         image = content.image.takeUnless { content.systemRedacted },
     )
 }

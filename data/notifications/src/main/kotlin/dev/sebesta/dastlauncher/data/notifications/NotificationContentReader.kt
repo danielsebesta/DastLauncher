@@ -31,11 +31,16 @@ internal object NotificationContentReader {
             email = notification.category == Notification.CATEGORY_EMAIL,
             largeIcon = pictureOf(posted, NotificationPictureKind.LargeIcon)
                 .takeIf { NotificationPictureFinder.largeIconOf(notification) != null },
+            writtenAtMillis =
+            messages.lastOrNull()?.sentAtMillis?.takeIf { it > 0L } ?: shownTimeOf(notification, extras),
             image = pictureOf(posted, NotificationPictureKind.Image).takeIf {
                 NotificationPictureFinder.hasImage(extras)
             },
         )
     }
+
+    private fun shownTimeOf(notification: Notification, extras: Bundle?): Long? =
+        notification.`when`.takeIf { it > 0L && extras?.getBoolean(Notification.EXTRA_SHOW_WHEN) == true }
 
     private fun pictureOf(posted: StatusBarNotification, kind: NotificationPictureKind) =
         NotificationPicture(notificationKey = posted.key, kind = kind, identity = posted.postTime)

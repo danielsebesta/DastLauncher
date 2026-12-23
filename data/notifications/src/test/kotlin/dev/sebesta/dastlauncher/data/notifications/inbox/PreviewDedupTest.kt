@@ -96,7 +96,7 @@ class PreviewDedupTest {
         )
 
         val preview = store.snapshot().homePreviews.single()
-        assertEquals("Standup at 9" to "", preview.title to preview.text)
+        assertEquals("" to "Standup at 9", preview.title to preview.text)
     }
 
     @Test

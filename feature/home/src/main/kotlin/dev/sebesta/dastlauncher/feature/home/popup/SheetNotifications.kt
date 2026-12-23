@@ -46,7 +46,7 @@ private fun SheetEntry.toCard(silent: Boolean): RowNotification {
         key = key,
         title = title,
         body = body,
-        postedAtMillis = postedAtMillis,
+        postedAtMillis = writtenAtMillis,
         clearable = clearable,
         silent = silent,
         progress = bar?.fraction(),

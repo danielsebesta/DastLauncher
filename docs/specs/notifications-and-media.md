@@ -46,7 +46,7 @@ When a notification arrives or updates, it passes through these rules in order:
     - **Group chat** (`EXTRA_IS_GROUP_CONVERSATION`, or a conversation title that differs from the sender): the group's name, then `"Sender: message"`.
     - **Email** (`CATEGORY_EMAIL`): the sender, then the subject.
     - **Lone `InboxStyle` summary:** the first line, split into its emphasised start and the rest.
-    - **Anything else:** the title, then the body. If the title matches the app row's shown label, or equals the body, only one of them is shown.
+    - **Anything else:** the title, then the body. If the title matches the app row's shown label, the body stands alone in up to two lines; if it equals the body, the title does.
 16. **Appearance and updates:** the first line uses the semibold body style in `onWallpaper`, the text `onWallpaperVariant`, over the adaptive wallpaper contrast scrim (`PLAN.md` §4). A Preview whose notification carries a picture of the sender shows it as a 20 dp avatar before the name (rule 24a); it scales with the font size. A Preview without one shows no placeholder. The time is in the Row popup, not on Home. Updating an existing notification key replaces the Preview in place with no re-entry animation.
 17. **Tap behaviour:** a tap anywhere on the row, the Preview text included, opens the app. An arrow button at the end of a row with a Preview opens the Row popup with the app's notifications (maintainer decision, 2026-12-19).
 
@@ -63,7 +63,7 @@ When a notification arrives or updates, it passes through these rules in order:
 The Row popup is the popup that grows out of an app row on a row swipe ([app-popup.md](app-popup.md) rules 53 to 59). It, and not the long-press App sheet, holds an app's notifications.
 
 20. Inside the Row popup (`feature:apppopup`), active notifications for `(package, profile)` appear newest-first above shortcuts, showing up to 5 cards with a `"Show all (n)"` expander when more exist.
-21. Each card has the sender's avatar (rule 24a), the title in one line with a short localised age beside it (`"2m"`, `"1h"`; TalkBack reads the full form), and then:
+21. Each card has the sender's avatar (rule 24a), the title in one line with a short localised age beside it (`"2m"`, `"1h"`; TalkBack reads the full form). The age is that of the newest message, else the time the app shows (`Notification.when`), else the post time; cards are still ordered by post time, and then:
     - **Chat:** the last three messages. They read from the oldest to the newest without ages of their own, because the age in the title is that of the newest one. A group names each sender above their messages; in a chat of two only the user's own messages are marked, `"You: "`. The newest message has up to 4 lines, the older ones 2.
     - **Email:** the subject in the semibold body style, then the snippet up to 4 lines. The snippet is the big text without the subject it repeats.
     - **Lone `InboxStyle` summary:** up to five lines, each with its sender above it in the semibold body style.

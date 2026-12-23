@@ -49,7 +49,7 @@ internal class AppNotificationFixtures(private val context: Context) {
         setGroupSummary(true)
     }
 
-    fun messengerChat(reaction: Boolean = true) = posted(MESSENGER, id = 11) {
+    fun messengerChat(posted: Long = 1_011L) = posted(MESSENGER, id = 11, postTime = posted) {
         setShortcutId("alice")
         setStyle(
             Notification.MessagingStyle(ME)
@@ -57,7 +57,7 @@ internal class AppNotificationFixtures(private val context: Context) {
                 .addMessage("Jasně", 2_000L, null as Person?)
                 .addMessage("Tak v sedm u kina", 3_000L, ALICE),
         )
-        if (reaction) addAction(action("To se mi líbí", Notification.Action.SEMANTIC_ACTION_THUMBS_UP))
+        addAction(action("To se mi líbí", Notification.Action.SEMANTIC_ACTION_THUMBS_UP))
         addAction(action("Ztlumit", Notification.Action.SEMANTIC_ACTION_MUTE))
         addAction(replyAction("Odpovědět", "👍", "❤️", "Jsem na cestě"))
     }

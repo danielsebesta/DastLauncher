@@ -140,6 +140,14 @@ class MainstreamAppsTest {
     }
 
     @Test
+    fun `a card tells when the newest message was written, not when it was posted again`() {
+        val entry = cards(apps.messengerChat(posted = 90_000L)).single()
+
+        assertEquals(90_000L, entry.postedAtMillis)
+        assertEquals(3_000L, entry.writtenAtMillis)
+    }
+
+    @Test
     fun `a channel shows its name and the author of each message`() {
         val entry = cards(apps.discordChannel()).single()
 

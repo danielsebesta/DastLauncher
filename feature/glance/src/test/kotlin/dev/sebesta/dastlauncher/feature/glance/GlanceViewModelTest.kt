@@ -281,6 +281,13 @@ internal class GlanceViewModelTest {
     }
 
     @Test
+    fun tappingTheBatteryPercentOpensTheBatterySettings() {
+        viewModel().onEvent(GlanceEvent.BatteryTapped)
+
+        assertEquals(listOf(FakeGlanceLauncher.BATTERY), launcher.opened)
+    }
+
+    @Test
     fun tappingTheBluetoothLineOpensTheBluetoothSettings() {
         viewModel().onEvent(GlanceEvent.BluetoothTapped)
 

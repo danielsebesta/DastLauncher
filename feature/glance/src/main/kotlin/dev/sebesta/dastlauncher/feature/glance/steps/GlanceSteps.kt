@@ -59,7 +59,7 @@ internal class GlanceSteps(
         when (event) {
             is GlanceEvent.StepsEnabledChanged -> changeEnabled(event.enabled)
             is GlanceEvent.StepsPermissionAnswered -> answer(event)
-            GlanceEvent.StepsTapped -> launcher.openSteps()
+            GlanceEvent.StepsTapped -> launcher.openSteps(latest?.sourcePackage)
             else -> return false
         }
         onChanged()

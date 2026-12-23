@@ -37,7 +37,15 @@ internal class HealthConnectStepsSource @Inject constructor(
         val now = LocalDateTime.now()
         val today = now.toLocalDate()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return@withContext null
-        reader?.stepsBetween(today.atStartOfDay(), now)?.let { DailySteps(today, it) }
+        val health = reader ?: return@withContext null
+        val start = today.atStartOfDay()
+        val total = health.stepsBetween(start, now) ?: return@withContext null
+        val source = primaryStepsSource(
+            sources = total.sources,
+            canOpen = { context.packageManager.getLaunchIntentForPackage(it) != null },
+            countOf = { health.stepsBetween(start, now, it)?.count ?: 0L },
+        )
+        DailySteps(today, total.count, source)
     }
 
     private fun isGranted(): Boolean =

@@ -17,8 +17,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTouchHeightIsEqualTo
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -155,7 +155,7 @@ class BluetoothGlanceUiTest {
         showRow(device())
 
         compose.onNodeWithContentDescription("Headphones connected, battery at 80%")
-            .assertHeightIsAtLeast(Sizes.MinTouchTarget)
+            .assertTouchHeightIsEqualTo(Sizes.MinTouchTarget)
     }
 
     @Test

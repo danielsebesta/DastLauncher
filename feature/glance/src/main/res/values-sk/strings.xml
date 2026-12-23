@@ -250,7 +250,7 @@
   <string name="glance_summary_just_now">Práve teraz</string>
   <string name="glance_menu_steps">Kroky</string>
   <string name="glance_menu_steps_summary">Dnešné kroky z aplikácie Dáta o zdraví</string>
-  <string name="glance_action_open_steps">Otvoriť Dáta o zdraví</string>
+  <string name="glance_action_open_steps">Otvoriť kroky</string>
   <string name="glance_steps_privacy_title">Vaše kroky zostávajú v tomto telefóne</string>
   <string name="glance_steps_privacy_reads">DastLauncher číta dnešný počet krokov a zobrazuje ho vedľa dátumu. Nič iné z aplikácie Dáta o zdraví nečíta a nič do nej nezapisuje.</string>
   <string name="glance_steps_privacy_memory">Číslo zostáva iba v pamäti, kým je otvorená domovská obrazovka. Neukladá sa, nezálohuje sa ani sa nikam neposiela. DastLauncher nemá prístup na internet.</string>

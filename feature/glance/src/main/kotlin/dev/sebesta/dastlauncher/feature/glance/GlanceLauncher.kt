@@ -5,13 +5,15 @@ internal interface GlanceLauncher {
 
     fun openSlot(slot: GlanceSlot)
 
+    fun openBattery()
+
     fun openBluetooth()
 
     fun openOwnAppInfo()
 
     fun openDoNotDisturb()
 
-    fun openSteps()
+    fun openSteps(sourcePackage: String?)
 
     fun openStepsAccess()
 }

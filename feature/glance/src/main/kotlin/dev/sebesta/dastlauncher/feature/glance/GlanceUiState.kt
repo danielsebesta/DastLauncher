@@ -34,6 +34,9 @@ data class GlanceUiState(
     internal val batteryBesideDate: GlanceSlot.Battery?
         get() = if (clockStyle.stacked) slot as? GlanceSlot.Battery else null
 
+    internal val dateInDots: Boolean
+        get() = clockStyle == GlanceClockStyle.DotMatrix && dotMatrix.showDate && dateDots.isNotEmpty()
+
     val bluetoothAccessNeeded: Boolean
         get() = bluetooth.enabled && bluetooth.access != BluetoothAccess.Granted
 

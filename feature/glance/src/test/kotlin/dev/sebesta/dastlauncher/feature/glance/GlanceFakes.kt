@@ -137,6 +137,7 @@ internal class FakeGlanceLauncher : GlanceLauncher {
 
     var tapAt: Long? = null
     var slotOpened: GlanceSlot? = null
+    var stepsSource: String? = null
 
     override fun openTap(action: GlanceTapAction, fallback: GlanceTapAction, nowMillis: Long) {
         opened += TAP
@@ -148,6 +149,10 @@ internal class FakeGlanceLauncher : GlanceLauncher {
     override fun openSlot(slot: GlanceSlot) {
         opened += SLOT
         slotOpened = slot
+    }
+
+    override fun openBattery() {
+        opened += BATTERY
     }
 
     override fun openBluetooth() {
@@ -162,8 +167,9 @@ internal class FakeGlanceLauncher : GlanceLauncher {
         opened += DO_NOT_DISTURB
     }
 
-    override fun openSteps() {
+    override fun openSteps(sourcePackage: String?) {
         opened += STEPS
+        stepsSource = sourcePackage
     }
 
     override fun openStepsAccess() {
@@ -173,6 +179,7 @@ internal class FakeGlanceLauncher : GlanceLauncher {
     companion object {
         const val TAP = "tap"
         const val SLOT = "slot"
+        const val BATTERY = "battery"
         const val BLUETOOTH = "bluetooth"
         const val APP_INFO = "app info"
         const val DO_NOT_DISTURB = "do not disturb"

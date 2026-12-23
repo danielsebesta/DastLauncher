@@ -3,8 +3,9 @@ package dev.sebesta.dastlauncher.feature.glance
 import android.content.Context
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTouchHeightIsEqualTo
+import androidx.compose.ui.test.assertTouchWidthIsEqualTo
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -197,7 +198,9 @@ internal class GlanceHeaderTest {
         show(GlancePreviewData.idle.copy(doNotDisturbOn = true))
 
         val moon = compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on))
-        moon.assertHeightIsAtLeast(Sizes.MinTouchTarget).performClick()
+        moon.assertTouchHeightIsEqualTo(
+            Sizes.MinTouchTarget,
+        ).assertTouchWidthIsEqualTo(Sizes.MinTouchTarget).performClick()
 
         assertEquals(listOf<GlanceEvent>(GlanceEvent.DoNotDisturbTapped), events)
         assertEquals(
@@ -232,7 +235,61 @@ internal class GlanceHeaderTest {
     fun theBatteryPercentFollowsTheDateWhenAnotherItemHoldsTheSlot() {
         show(GlancePreviewData.idle.copy(date = "Thu 17 Dec", batteryPercentOnDateLine = 97))
 
-        compose.onNodeWithText("Thu 17 Dec · 97%").assertIsDisplayed()
+        compose.onNodeWithText("Thu 17 Dec").assertIsDisplayed()
+        compose.onNodeWithText("97%").assertIsDisplayed()
+    }
+
+    @Test
+    fun everyItemOpensItsOwnTarget() {
+        show(GlancePreviewData.everything)
+
+        listOf("14:30", "Sat 12 Dec", "97%").forEach { compose.onNodeWithText(it).performClick() }
+        compose.onNodeWithText("6,240", substring = true).performClick()
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on)).performClick()
+        compose.onNodeWithText("Dentist", substring = true).performClick()
+        compose.onNodeWithText("Pixel Buds", substring = true).performClick()
+
+        assertEquals(
+            listOf(
+                GlanceEvent.ClockTapped,
+                GlanceEvent.DateTapped,
+                GlanceEvent.BatteryTapped,
+                GlanceEvent.StepsTapped,
+                GlanceEvent.DoNotDisturbTapped,
+                GlanceEvent.SlotTapped,
+                GlanceEvent.BluetoothTapped,
+            ),
+            events,
+        )
+    }
+
+    @Test
+    fun aDateInDotsOpensTheCalendarAndNotTheClock() {
+        show(
+            GlancePreviewData.idle.copy(
+                clockStyle = GlanceClockStyle.DotMatrix,
+                dotMatrix = DotMatrixClockOptions(showDate = true),
+                dateDots = "12.12.2026",
+            ),
+        )
+
+        compose.onNodeWithContentDescription("Sat 12 Dec").performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.DateTapped), events)
+    }
+
+    @Test
+    fun everyItemHasTheSameHeightAndTheItemsTouchWithoutGaps() {
+        show(GlancePreviewData.everything)
+
+        fun bounds(text: String) = compose.onNodeWithText(text, substring = true).fetchSemanticsNode().boundsInRoot
+        val items = listOf("Sat 12 Dec", "97%", "6,240", "Dentist", "Pixel Buds").map(::bounds)
+
+        assertEquals(1, items.map { it.height }.distinct().size)
+        assertEquals(items[0].right, items[1].left)
+        assertEquals(items[1].right, items[2].left)
+        assertEquals(items[0].bottom, items[3].top)
+        assertEquals(items[3].bottom, items[4].top)
     }
 
     @Test

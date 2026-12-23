@@ -16,21 +16,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
 import kotlinx.coroutines.delay
 import java.util.Calendar
 import kotlin.math.min
-import kotlin.math.roundToInt
 
 @Composable
 internal fun DotMatrixFace(
@@ -38,20 +32,17 @@ internal fun DotMatrixFace(
     ink: ClockInk,
     size: ClockSize,
     options: DotMatrixClockOptions,
-    dateDots: String,
     modifier: Modifier = Modifier,
     secondOverride: Int? = null,
 ) {
     val shown = options.normalized()
     val text = parts.hours + ":" + parts.minutes.orEmpty()
-    val showDate = shown.showDate && dateDots.isNotEmpty()
     ExpressiveMotion {
         DotMatrixCanvas(
             text = text,
             ink = ink,
             clockSize = size,
             options = shown,
-            dateDots = if (showDate) dateDots else "",
             modifier = modifier,
             secondOverride = secondOverride,
         )
@@ -64,7 +55,6 @@ private fun DotMatrixCanvas(
     ink: ClockInk,
     clockSize: ClockSize,
     options: DotMatrixClockOptions,
-    dateDots: String,
     modifier: Modifier = Modifier,
     secondOverride: Int? = null,
 ) {
@@ -73,51 +63,17 @@ private fun DotMatrixCanvas(
     val fastEffectsSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
     val main = rememberAnimatedPattern(text, reducedMotion, effectsSpec)
     val seconds = rememberAnimatedSeconds(options.showSeconds, reducedMotion, fastEffectsSpec, secondOverride)
-    val density = LocalDensity.current
-    val preferredHeight = with(density) {
-        clockTextStyle(clockSize, ClockStep.Large, ClockWeight.Heavy).fontSize.toDp() * HEIGHT_SHARE
-    }
-    val preferredCellPx = with(density) { preferredHeight.toPx() / DotMatrixGlyphs.ROWS }
+    val preferredCellPx = dotCellPx(clockSize)
     val mainColumns = DotMatrixGlyphs.columnsOf(text)
     val secondsColumns = if (options.showSeconds) {
         DotMatrixGlyphs.columnsOf(secondsText(0)) * SECONDS_SCALE + SECONDS_GAP_COLUMNS
     } else {
         0f
     }
-    val dateColumns = DotMatrixGlyphs.columnsOf(dateDots)
-    val dateGap = if (dateDots.isEmpty()) 0.dp else Spacing.Small
-    val contentColumns = maxOf(mainColumns + secondsColumns, dateColumns * DATE_SCALE)
-    val contentRows = DotMatrixGlyphs.ROWS * (1f + if (dateDots.isEmpty()) 0f else DATE_SCALE)
-
-    Canvas(
-        modifier = modifier.layout { measurable, constraints ->
-            val dateGapPx = dateGap.toPx()
-            val availableCellWidth = constraints.maxWidth.toFloat() / contentColumns
-            val availableCellHeight = if (constraints.hasBoundedHeight) {
-                (constraints.maxHeight.toFloat() - dateGapPx).coerceAtLeast(0f) / contentRows
-            } else {
-                Float.POSITIVE_INFINITY
-            }
-            val cellPx = min(preferredCellPx, min(availableCellWidth, availableCellHeight))
-            val width = (cellPx * contentColumns).roundToInt().coerceIn(
-                constraints.minWidth,
-                constraints.maxWidth,
-            )
-            val height = (cellPx * contentRows + dateGapPx).roundToInt().coerceIn(
-                constraints.minHeight,
-                constraints.maxHeight,
-            )
-            val placeable = measurable.measure(androidx.compose.ui.unit.Constraints.fixed(width, height))
-            layout(width, height) {
-                placeable.place(0, 0)
-            }
-        },
-    ) {
-        val cellPx = min(
-            preferredCellPx,
-            min(size.width / contentColumns, (size.height - dateGap.toPx()) / contentRows),
-        )
-        drawDotMatrix(main, seconds, mainColumns, cellPx, dateDots, dateGap, ink, options)
+    val columns = mainColumns + secondsColumns
+    Canvas(modifier.dotGrid(columns, preferredCellPx)) {
+        val cellPx = min(preferredCellPx, size.width / columns)
+        drawDotMatrix(main, seconds, mainColumns, cellPx, ink, options)
     }
 }
 
@@ -210,8 +166,6 @@ private fun DrawScope.drawDotMatrix(
     seconds: AnimatedSeconds,
     mainColumns: Int,
     cellPx: Float,
-    dateDots: String,
-    dateGap: Dp,
     ink: ClockInk,
     options: DotMatrixClockOptions,
 ) {
@@ -225,7 +179,6 @@ private fun DrawScope.drawDotMatrix(
         options,
     )
     if (options.showSeconds) drawSeconds(seconds, mainColumns, cellPx, ink, options)
-    if (dateDots.isNotEmpty()) drawDate(dateDots, cellPx, dateGap, ink, options)
 }
 
 private fun DrawScope.drawSeconds(
@@ -251,74 +204,13 @@ private fun DrawScope.drawSeconds(
     )
 }
 
-private fun DrawScope.drawDate(
-    dateDots: String,
-    cellPx: Float,
-    dateGap: Dp,
-    ink: ClockInk,
-    options: DotMatrixClockOptions,
-) {
-    val dateCellPx = cellPx * DATE_SCALE
-    drawPattern(
-        pattern = DotMatrixGlyphs.patternOf(dateDots),
-        leaving = null,
-        progress = 1f,
-        origin = Offset(0f, DotMatrixGlyphs.ROWS * cellPx + dateGap.toPx()),
-        cellPx = dateCellPx,
-        ink = ink,
-        options = options,
-        litAlpha = DATE_ALPHA,
-    )
-}
-
-private fun DrawScope.drawPattern(
-    pattern: List<List<Boolean>>,
-    leaving: List<List<Boolean>>?,
-    progress: Float,
-    origin: Offset,
-    cellPx: Float,
-    ink: ClockInk,
-    options: DotMatrixClockOptions,
-    litAlpha: Float = 1f,
-) {
-    val brightness = options.brightnessPercent / 100f
-    val fullRadius = cellPx / 2f * (options.dotSizePercent / 100f)
-    pattern.forEachIndexed { row, columns ->
-        columns.forEachIndexed { column, lit ->
-            val wasLit = leaving?.getOrNull(row)?.getOrNull(column) ?: lit
-            val share = when {
-                wasLit == lit -> if (lit) 1f else 0f
-                lit -> progress
-                else -> 1f - progress
-            }.coerceIn(0f, 1f)
-            val center = Offset(
-                x = origin.x + (column + 0.5f) * cellPx,
-                y = origin.y + (row + 0.5f) * cellPx,
-            )
-            if (share > 0f) {
-                val alpha = share * brightness * litAlpha
-                drawCircle(
-                    color = ink.primary.copy(alpha = alpha),
-                    radius = fullRadius * (RADIUS_FLOOR + (1f - RADIUS_FLOOR) * share),
-                    center = center,
-                )
-            }
-        }
-    }
-}
-
 private fun secondsText(second: Int): String = ":" + second.toString().padStart(2, '0')
 
 private fun currentSecond(): Int = Calendar.getInstance().get(Calendar.SECOND)
 
 private fun millisToNextSecond(): Long = MILLIS_PER_SECOND - (System.currentTimeMillis() % MILLIS_PER_SECOND) + 1
 
-private const val HEIGHT_SHARE = 1.15f
-
 private const val SECONDS_SCALE = 0.45f
 private const val SECONDS_GAP_COLUMNS = 1f
 private const val SECONDS_ALPHA = 0.85f
-private const val DATE_SCALE = 0.38f
-private const val DATE_ALPHA = 0.85f
-private const val RADIUS_FLOOR = 0.55f
 private const val MILLIS_PER_SECOND = 1_000L

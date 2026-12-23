@@ -196,7 +196,6 @@
     <item>twenty-two</item>
     <item>twenty-three</item>
   </string-array>
-  <string name="glance_date_with_battery" translatable="false">%1$s · %2$d%%</string>
   <string name="glance_bluetooth_device">Bluetooth device</string>
   <string name="glance_bluetooth_with_battery" translatable="false">%1$s · %2$d%%</string>
   <string name="glance_bluetooth_spoken">%1$s connected</string>
@@ -243,7 +242,7 @@
   <string name="glance_summary_just_now">Just now</string>
   <string name="glance_menu_steps">Steps</string>
   <string name="glance_menu_steps_summary">Today\'s steps from Health Connect</string>
-  <string name="glance_action_open_steps">Open Health Connect</string>
+  <string name="glance_action_open_steps">Open steps</string>
   <string name="glance_steps_privacy_title">Your steps stay on this phone</string>
   <string name="glance_steps_privacy_reads">DastLauncher reads today\'s number of steps and shows it next to the date. It reads nothing else from Health Connect and writes nothing to it.</string>
   <string name="glance_steps_privacy_memory">The number stays in memory while the home screen is open. It isn\'t saved, backed up, or sent anywhere. DastLauncher has no internet access.</string>

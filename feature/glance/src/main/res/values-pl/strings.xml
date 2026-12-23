@@ -250,7 +250,7 @@
   <string name="glance_summary_just_now">Przed chwilą</string>
   <string name="glance_menu_steps">Kroki</string>
   <string name="glance_menu_steps_summary">Dzisiejsze kroki z Health Connect</string>
-  <string name="glance_action_open_steps">Otwórz Health Connect</string>
+  <string name="glance_action_open_steps">Otwórz kroki</string>
   <string name="glance_steps_privacy_title">Twoje kroki zostają w tym telefonie</string>
   <string name="glance_steps_privacy_reads">DastLauncher odczytuje dzisiejszą liczbę kroków i pokazuje ją obok daty. Niczego więcej z Health Connect nie odczytuje i niczego tam nie zapisuje.</string>
   <string name="glance_steps_privacy_memory">Liczba pozostaje tylko w pamięci, dopóki ekran główny jest otwarty. Nie jest zapisywana, nie trafia do kopii zapasowej i nie jest nigdzie wysyłana. DastLauncher nie ma dostępu do internetu.</string>

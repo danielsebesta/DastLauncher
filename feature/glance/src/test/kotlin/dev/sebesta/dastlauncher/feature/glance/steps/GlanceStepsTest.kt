@@ -128,9 +128,12 @@ class GlanceStepsTest {
     }
 
     @Test
-    fun aTapOpensHealthConnect() = runTest {
+    fun aTapOpensTheAppTheStepsComeFrom() = runTest {
+        source.steps = DailySteps(TODAY, 6_240, "com.example.fitness")
+
         assertTrue(steps().handle(GlanceEvent.StepsTapped))
         assertEquals(listOf(FakeGlanceLauncher.STEPS), launcher.opened)
+        assertEquals("com.example.fitness", launcher.stepsSource)
     }
 
     @Test

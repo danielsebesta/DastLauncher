@@ -245,7 +245,7 @@
   <string name="glance_summary_just_now">Ahora mismo</string>
   <string name="glance_menu_steps">Pasos</string>
   <string name="glance_menu_steps_summary">Los pasos de hoy de Salud conectada</string>
-  <string name="glance_action_open_steps">Abrir Salud conectada</string>
+  <string name="glance_action_open_steps">Abrir pasos</string>
   <string name="glance_steps_privacy_title">Tus pasos se quedan en este teléfono</string>
   <string name="glance_steps_privacy_reads">DastLauncher lee los pasos de hoy y los muestra junto a la fecha. No lee nada más de Salud conectada ni escribe nada allí.</string>
   <string name="glance_steps_privacy_memory">El número permanece solo en memoria mientras la pantalla principal está abierta. No se guarda, no se incluye en las copias de seguridad ni se envía a ningún sitio. DastLauncher no tiene acceso a internet.</string>

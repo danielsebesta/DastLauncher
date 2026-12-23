@@ -245,7 +245,7 @@
   <string name="glance_summary_just_now">À l\'instant</string>
   <string name="glance_menu_steps">Pas</string>
   <string name="glance_menu_steps_summary">Vos pas du jour depuis Santé Connect</string>
-  <string name="glance_action_open_steps">Ouvrir Santé Connect</string>
+  <string name="glance_action_open_steps">Ouvrir les pas</string>
   <string name="glance_steps_privacy_title">Vos pas restent sur ce téléphone</string>
   <string name="glance_steps_privacy_reads">DastLauncher lit le nombre de pas du jour et l\'affiche à côté de la date. Il ne lit rien d\'autre dans Santé Connect et n\'y écrit rien.</string>
   <string name="glance_steps_privacy_memory">Le nombre reste uniquement en mémoire tant que l\'écran d\'accueil est ouvert. Il n\'est ni enregistré, ni sauvegardé, ni envoyé. DastLauncher n\'a pas accès à Internet.</string>

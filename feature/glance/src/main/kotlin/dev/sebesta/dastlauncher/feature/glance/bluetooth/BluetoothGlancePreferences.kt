@@ -2,9 +2,11 @@ package dev.sebesta.dastlauncher.feature.glance.bluetooth
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -24,6 +26,7 @@ internal const val BLUETOOTH_GLANCE_STORE = "bluetooth_glance_preferences"
 
 internal val Context.bluetoothGlanceStore: DataStore<Preferences> by preferencesDataStore(
     name = BLUETOOTH_GLANCE_STORE,
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
 interface BluetoothGlancePreferences {

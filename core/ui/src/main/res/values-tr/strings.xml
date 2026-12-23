@@ -17,4 +17,7 @@
     <string name="ui_notification_access_step_try_body">Geri dönüp bildirim erişimini açın.</string>
     <string name="ui_notification_access_restricted_note">Uygulama mağazası dışından yüklenen uygulamalar için Android bunu zorunlu kılar.</string>
     <string name="ui_notification_access_step_done">Bitti</string>
+    <string name="ui_attachment_photo">Fotoğraf</string>
+    <string name="ui_attachment_voice">Sesli mesaj</string>
+    <string name="ui_attachment_file">Ek</string>
 </resources>

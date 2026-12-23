@@ -9,6 +9,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "What's new" sits on the first page of Settings and shows the notes of this version and of the earlier ones.
 - "Restart launcher" in Settings starts the launcher again without touching your data.
 - Notifications show who wrote: the profile picture of the sender, or the initials when there is none.
+- Notifications show calls with their answer and hang-up buttons, running timers, the steps of a delivery or a ride, and whether a message is a photo or a voice message.
 - Reply to a message right in its card, or send one of the suggested replies with one tap. Reactions, "Mark as read", "Archive" and the other actions of the app are there too, and the cards stay open.
 
 ### Changed
@@ -23,6 +24,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Fixed
 - Replies sent from the launcher now reach the app on Android 14 and newer.
 - An opened notification no longer comes back after a moment.
+- Dismissing the last notification of a group no longer leaves its summary behind.
 - A notification stays in the launcher after a reply as long as the app keeps it.
 - The launcher no longer crashes when an icon pack is installed or chosen.
 - Large icon packs such as Whicons apply at once: the pack is read one time instead of again for every app.

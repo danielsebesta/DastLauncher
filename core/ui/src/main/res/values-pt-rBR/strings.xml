@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">Volte e ative o Acesso às notificações.</string>
   <string name="ui_notification_access_restricted_note">Exigido pelo Android para apps instalados fora de uma loja de apps.</string>
   <string name="ui_notification_access_step_done">Concluído</string>
+  <string name="ui_attachment_photo">Foto</string>
+  <string name="ui_attachment_voice">Mensagem de voz</string>
+  <string name="ui_attachment_file">Anexo</string>
 </resources>

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxState
@@ -24,6 +23,7 @@ import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Durations
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
@@ -51,6 +52,8 @@ import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
+import dev.sebesta.dastlauncher.feature.apppopup.RowProgress
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlin.math.abs
 
@@ -63,12 +66,18 @@ internal fun RowNotificationCard(
     modifier: Modifier = Modifier,
     contained: Boolean = true,
     onArmDismiss: (String) -> Unit = { key -> onEvent(AppPopupEvent.DismissNotification(key)) },
-    onRejectDismiss: () -> Unit = {},
     draft: ReplyDraft = remember(notification.key) { ReplyDraft() },
     replyStatus: ReplyStatus? = null,
     performed: String? = null,
 ) {
     val haptics = rememberDastHaptics()
+    var refused by remember(notification.key) { mutableStateOf(false) }
+    LaunchedEffect(refused) {
+        if (refused) {
+            delay(Durations.Confirmation)
+            refused = false
+        }
+    }
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             when {
@@ -80,7 +89,7 @@ internal fun RowNotificationCard(
                 }
 
                 else -> {
-                    onRejectDismiss()
+                    refused = true
                     false
                 }
             }
@@ -115,6 +124,7 @@ internal fun RowNotificationCard(
                 performed = performed,
                 onDismiss = { onArmDismiss(notification.key) }.takeIf { notification.clearable },
                 draft = draft,
+                refused = refused,
                 modifier = Modifier.fadeWhileSwiped(dismissState),
             )
         }
@@ -160,6 +170,7 @@ private fun NotificationBody(
     performed: String?,
     onDismiss: (() -> Unit)?,
     draft: ReplyDraft,
+    refused: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val open = { onEvent(AppPopupEvent.OpenNotification(notification.key)) }
@@ -186,7 +197,10 @@ private fun NotificationBody(
             .padding(start = Spacing.Large, top = Spacing.Medium, bottom = Spacing.Medium),
     ) {
         NotificationCardContent(notification, nowMillis, Modifier.fillMaxWidth())
-        CardProgress(notification)
+        CantDismissHint(refused, Modifier.padding(start = textInset, end = Spacing.Large, top = Spacing.ExtraSmall))
+        notification.progress?.let {
+            NotificationProgress(it, Modifier.padding(start = textInset, end = Spacing.Large, top = Spacing.Small))
+        }
         AnimatedVisibility(
             visible = !draft.isOpen,
             enter = fadeIn(effects) + expandVertically(spatial),
@@ -211,16 +225,6 @@ private fun NotificationBody(
                 contentPadding = padding,
             )
         }
-    }
-}
-
-@Composable
-private fun CardProgress(notification: RowNotification) {
-    val bar = Modifier.fillMaxWidth().padding(end = Spacing.Medium, top = Spacing.Small)
-    val progress = notification.progress
-    when {
-        progress != null -> LinearProgressIndicator(progress = { progress.coerceIn(0f, 1f) }, modifier = bar)
-        notification.indeterminate -> LinearProgressIndicator(modifier = bar)
     }
 }
 
@@ -263,7 +267,7 @@ private fun RowNotificationCardPreview() {
                 title = "Alice",
                 body = "On my way",
                 postedAtMillis = 0,
-                progress = 0.4f,
+                progress = RowProgress(fraction = 0.4f),
                 actions = listOf(RowNotificationAction("mute", "Mute")),
                 reply = RowNotificationReply("reply", "Reply", choices = listOf("On my way", "Be there soon")),
             ),

@@ -79,6 +79,9 @@
   <string name="apppopup_sending_reply">Invio in corso…</string>
   <string name="apppopup_reply_sent">Inviato</string>
   <string name="apppopup_action_failed">Azione non riuscita. Riprova.</string>
+  <string name="apppopup_call_answer">Rispondi</string>
+  <string name="apppopup_call_decline">Rifiuta</string>
+  <string name="apppopup_call_hang_up">Riaggancia</string>
   <string name="apppopup_screen_time">Tempo di utilizzo</string>
   <string name="apppopup_grant_usage_access">Consenti l’accesso ai dati di utilizzo</string>
   <string name="apppopup_music_app">App musicale</string>

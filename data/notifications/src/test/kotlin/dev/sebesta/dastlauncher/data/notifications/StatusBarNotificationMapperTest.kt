@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [36])
 class StatusBarNotificationMapperTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val mapper = StatusBarNotificationMapper(context, FakeAppIndexRepository())
+    private val mapper = testMapper(context)
 
     @Test
     fun `title and body arrive as the row's text`() {

@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">Go back and turn on Notification access.</string>
   <string name="ui_notification_access_restricted_note">Required by Android for apps installed outside an app store.</string>
   <string name="ui_notification_access_step_done">Done</string>
+  <string name="ui_attachment_photo">Photo</string>
+  <string name="ui_attachment_voice">Voice message</string>
+  <string name="ui_attachment_file">Attachment</string>
 </resources>

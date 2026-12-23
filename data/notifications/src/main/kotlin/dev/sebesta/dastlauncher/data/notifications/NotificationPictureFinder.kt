@@ -7,6 +7,7 @@ import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import dev.sebesta.dastlauncher.core.model.MessageAttachment
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 import dev.sebesta.dastlauncher.core.model.NotificationPictureKind
 
@@ -15,6 +16,10 @@ internal object NotificationPictureFinder {
         NotificationPictureKind.LargeIcon -> largeIconOf(notification)
 
         NotificationPictureKind.Image -> imageOf(notification.extras)
+
+        NotificationPictureKind.Caller -> NotificationCallReader.caller(notification.extras)?.icon
+
+        NotificationPictureKind.Conversation -> null
 
         NotificationPictureKind.Sender ->
             messageBundles(notification.extras)
@@ -32,21 +37,37 @@ internal object NotificationPictureFinder {
         }
         return icon
             ?: extras.parcelable<Bitmap>(Notification.EXTRA_PICTURE)?.let(Icon::createWithBitmap)
-            ?: messageBundles(extras).lastOrNull()?.let(::imageUriOf)?.let(Icon::createWithContentUri)
+            ?: latestImageUri(extras)?.let(Icon::createWithContentUri)
     }
 
     fun hasImage(extras: Bundle?): Boolean = when {
         extras == null -> false
         extras.containsKey(Notification.EXTRA_PICTURE) -> true
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && extras.containsKey(Notification.EXTRA_PICTURE_ICON) -> true
-        else -> messageBundles(extras).lastOrNull()?.let(::imageUriOf) != null
+        else -> latestImageUri(extras) != null
     }
+
+    fun descriptionOf(extras: Bundle?): String =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            extras.text(Notification.EXTRA_PICTURE_CONTENT_DESCRIPTION)
+        } else {
+            ""
+        }
 
     fun largeIconOf(notification: Notification): Icon? = runCatching { notification.getLargeIcon() }.getOrNull()
 
-    private fun imageUriOf(message: Bundle): Uri? {
-        val isImage = message.getString(MESSAGE_TYPE)?.startsWith(IMAGE_TYPE_PREFIX) == true
-        return if (isImage) message.parcelable<Uri>(MESSAGE_URI) else null
+    private fun latestImageUri(extras: Bundle): Uri? = messageBundles(extras).takeLast(RECENT_MESSAGES)
+        .lastOrNull { attachmentOf(it) == MessageAttachment.Image }
+        ?.parcelable<Uri>(MESSAGE_URI)
+
+    fun attachmentOf(message: Bundle): MessageAttachment? {
+        val type = message.getString(MESSAGE_TYPE) ?: return null
+        return when {
+            message.parcelable<Uri>(MESSAGE_URI) == null -> null
+            type.startsWith(IMAGE_TYPE_PREFIX) -> MessageAttachment.Image
+            type.startsWith(AUDIO_TYPE_PREFIX) -> MessageAttachment.Audio
+            else -> MessageAttachment.Other
+        }
     }
 
     fun messageBundles(extras: Bundle?): List<Bundle> =
@@ -62,4 +83,6 @@ internal object NotificationPictureFinder {
     private const val MESSAGE_TYPE = "type"
     private const val MESSAGE_URI = "uri"
     private const val IMAGE_TYPE_PREFIX = "image/"
+    private const val AUDIO_TYPE_PREFIX = "audio/"
+    private const val RECENT_MESSAGES = 3
 }

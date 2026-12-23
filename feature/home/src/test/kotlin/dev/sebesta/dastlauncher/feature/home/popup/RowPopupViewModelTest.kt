@@ -70,6 +70,7 @@ class RowPopupViewModelTest {
     private val library = FakeHomeLibrarySource()
     private val shortcuts = FakeShortcutRepository()
     private val notifications = RecordingNotifications()
+    private val launcher = RecordingAppLauncher()
     private val homeRole = MutableStateFlow(true)
     private val bounds = SourceBounds(left = 0, top = 400, right = 1080, bottom = 560)
 
@@ -88,7 +89,7 @@ class RowPopupViewModelTest {
 
             override fun refresh() = Unit
         },
-        appLauncher = RecordingAppLauncher(),
+        appLauncher = launcher,
         rowNotifications = object : StoreNotifications {
             override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = flowOf(emptyMap())
 
@@ -367,6 +368,25 @@ class RowPopupViewModelTest {
     }
 
     @Test
+    fun aNotificationThatOpensNothingOpensItsAppInstead() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
+        notifications.openResult = false
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            notifications.cards.value =
+                listOf(RowNotification(key = "k", title = "Alice", body = "", postedAtMillis = 0))
+            expectMostRecentItem().popup()
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.OpenNotification("k")))
+
+            assertEquals(listOf(maps.id), launcher.launched.map { it.first })
+            assertNull(expectMostRecentItem().popup())
+        }
+    }
+
+    @Test
     fun aSentReplyIsConfirmedInThePopupAndARefusedOneKeepsItWithANotice() = runTest {
         shortcuts.cache = listOf(shortcut("navigate"))
         val card = RowNotification(key = "k", title = "Alice", body = "On my way", postedAtMillis = 0)
@@ -549,6 +569,7 @@ class RowPopupViewModelTest {
         val calls = mutableListOf<String>()
         var replyResult = true
         var performResult = true
+        var openResult = true
 
         override fun perform(key: String, actionId: String): Boolean {
             calls += "perform:$key:$actionId"
@@ -557,8 +578,9 @@ class RowPopupViewModelTest {
 
         override fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>> = cards
 
-        override fun open(key: String) {
+        override fun open(key: String): Boolean {
             calls += "open:$key"
+            return openResult
         }
 
         override fun dismiss(key: String) {

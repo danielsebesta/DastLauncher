@@ -7,6 +7,8 @@ import android.app.RemoteInput
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.LauncherApps
+import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
 import android.service.notification.NotificationListenerService
@@ -21,6 +23,8 @@ internal interface NotificationIntentHandler {
     fun fireReply(reply: IncomingReplyAction, text: String): Boolean = false
 
     fun active(key: String): Notification? = null
+
+    fun conversationIcon(key: String): Drawable? = null
 
     fun cancel(key: String)
 
@@ -53,6 +57,17 @@ internal class ListenerNotificationIntentHandler(
 
     override fun active(key: String): Notification? =
         runCatching { service.getActiveNotifications(arrayOf(key)) }.getOrNull()?.firstOrNull()?.notification
+
+    override fun conversationIcon(key: String): Drawable? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+        return runCatching {
+            val ranking = NotificationListenerService.Ranking()
+            service.currentRanking.getRanking(key, ranking)
+            ranking.conversationShortcutInfo?.let { shortcut ->
+                service.getSystemService(LauncherApps::class.java).getShortcutIconDrawable(shortcut, 0)
+            }
+        }.getOrNull()
+    }
 
     override fun cancel(key: String) {
         try {

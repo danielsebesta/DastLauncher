@@ -13,10 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -29,6 +27,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAvatar
+import dev.sebesta.dastlauncher.core.ui.notifications.attachmentLabel
 import dev.sebesta.dastlauncher.core.ui.notifications.rememberNotificationPicture
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.RowConversation
@@ -59,7 +58,13 @@ internal fun NotificationCardContent(
                 ) {
                     CardBody(notification)
                 }
-                notification.image?.let { NotificationThumbnail(it, Modifier.padding(end = Spacing.Large)) }
+                notification.image?.let { picture ->
+                    NotificationThumbnail(
+                        picture = picture,
+                        description = notification.imageDescription.ifEmpty { null },
+                        modifier = Modifier.padding(end = Spacing.Large),
+                    )
+                }
             }
         }
     }
@@ -67,9 +72,6 @@ internal fun NotificationCardContent(
 
 @Composable
 private fun CardTitle(notification: RowNotification, nowMillis: Long) {
-    val spokenAge = relativeTime(notification.postedAtMillis, nowMillis)
-        ?: stringResource(R.string.apppopup_notification_just_now)
-    val age = shortAge(notification.postedAtMillis, nowMillis, LocalLocale.current.platformLocale) ?: spokenAge
     Row(
         modifier = Modifier.heightIn(min = Sizes.RowIcon).padding(end = Spacing.Large),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
@@ -82,13 +84,7 @@ private fun CardTitle(notification: RowNotification, nowMillis: Long) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(
-            text = age,
-            modifier = Modifier.alignByBaseline().semantics { contentDescription = spokenAge },
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-        )
+        NotificationMeta(notification, nowMillis, Modifier.alignByBaseline())
     }
 }
 
@@ -112,6 +108,10 @@ private fun CardBody(notification: RowNotification) {
         conversation != null -> ConversationLines(conversation)
         notification.lines.isNotEmpty() -> InboxLines(notification.lines)
         notification.body.isNotBlank() -> CardText(notification.body, PopupMetrics.NOTIFICATION_BODY_LINES)
+        notification.attachment != null -> CardText(attachmentLabel(notification.attachment), maxLines = 1)
+    }
+    notification.repliesSent.forEach { reply ->
+        MessageLine(stringResource(R.string.apppopup_you), reply, maxLines = 2, newest = false)
     }
 }
 
@@ -130,7 +130,7 @@ private fun ConversationLines(conversation: RowConversation) {
                 conversation.group -> message.sender
                 else -> givenName(message.sender)
             },
-            text = message.text,
+            text = message.text.ifEmpty { message.attachment?.let { attachmentLabel(it) }.orEmpty() },
             maxLines = if (newest) PopupMetrics.NOTIFICATION_BODY_LINES else 2,
             newest = newest,
         )
@@ -186,11 +186,15 @@ private fun CardText(text: String, maxLines: Int, tone: TextTone = TextTone.Quie
 }
 
 @Composable
-private fun NotificationThumbnail(picture: NotificationPicture, modifier: Modifier = Modifier) {
+private fun NotificationThumbnail(
+    picture: NotificationPicture,
+    description: String?,
+    modifier: Modifier = Modifier,
+) {
     val bitmap = rememberNotificationPicture(picture, Sizes.NotificationImage) ?: return
     Image(
         bitmap = bitmap,
-        contentDescription = null,
+        contentDescription = description,
         modifier = modifier
             .padding(top = Spacing.ExtraSmall)
             .size(Sizes.NotificationImage)

@@ -213,6 +213,7 @@ class HomeViewModel @Inject internal constructor(
             local.update { it.copy(popupFallbacks = it.popupFallbacks + 1) }
             sheet.open(app)
         },
+        onLaunch = { app -> launches.launch(app, bounds = null) },
     )
 
     private val sheetCommands = NotificationCommands(
@@ -1417,7 +1418,8 @@ class HomeViewModel @Inject internal constructor(
     private fun onAppSheetNotificationEvent(event: AppPopupEvent) {
         when (event) {
             is AppPopupEvent.OpenNotification -> {
-                rowPopupData.notifications.open(event.key)
+                val app = (uiState.value as? HomeUiState.Ready)?.optionsFor?.app
+                if (!rowPopupData.notifications.open(event.key) && app != null) launches.launch(app, bounds = null)
                 sheet.close()
             }
 

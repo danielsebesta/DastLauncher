@@ -145,7 +145,7 @@ class DastNotificationListenerService : NotificationListenerService() {
                     importance = notificationImportanceOf(scratch.importance.takeIf { ranked }),
                     matchesInterruptionFilter = !ranked || scratch.matchesInterruptionFilter(),
                     labels = labels,
-                    smartReplies = if (ranked) scratch.smartReplies else emptyList(),
+                    hints = if (ranked) scratch.hints() else NotificationHints(),
                 )
             }
             synchronized(lifecycleLock) {
@@ -159,5 +159,13 @@ class DastNotificationListenerService : NotificationListenerService() {
 internal fun List<StatusBarNotification>.mapActiveOrSkippingFailures(
     map: (StatusBarNotification) -> IncomingNotification,
 ): List<IncomingNotification> = mapNotNull { posted -> runCatching { map(posted) }.getOrNull() }
+
+private fun NotificationListenerService.Ranking.hints() = NotificationHints(
+    replies = smartReplies,
+    actions = smartActions,
+    conversationShortcutId =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) conversationShortcutInfo?.id else null,
+    showsBadge = canShowBadge(),
+)
 
 private const val RESYNC_COALESCE_MS = 250L

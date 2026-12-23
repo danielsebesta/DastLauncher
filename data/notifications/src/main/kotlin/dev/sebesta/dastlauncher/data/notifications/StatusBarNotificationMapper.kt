@@ -24,6 +24,7 @@ import javax.inject.Singleton
 internal class StatusBarNotificationMapper @Inject constructor(
     @ApplicationContext private val context: Context,
     private val appIndex: AppIndexRepository,
+    private val contents: NotificationContentReader,
 ) {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val profiles = NotificationProfiles(context)
@@ -33,7 +34,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
         importance: NotificationImportance,
         matchesInterruptionFilter: Boolean,
         labels: NotificationLabels = NotificationLabels(),
-        smartReplies: List<CharSequence> = emptyList(),
+        hints: NotificationHints = NotificationHints(),
     ): IncomingNotification {
         val profile = profiles.of(notification.user)
         val index = appIndex.index.value
@@ -52,12 +53,12 @@ internal class StatusBarNotificationMapper @Inject constructor(
                 profile = profile,
             ),
             postedAtMillis = notification.postTime,
-            content = NotificationContentReader.read(notification),
-            ranking = NotificationRanking(importance, matchesInterruptionFilter),
+            content = contents.read(notification, hints.conversationShortcutId),
+            ranking = NotificationRanking(importance, matchesInterruptionFilter, hints.showsBadge),
             flags = flagsOf(notification),
-            contentIntent = notification.notification.contentIntent,
-            actions = NotificationActionReader.actions(notification.notification),
-            replyAction = NotificationActionReader.reply(notification.notification, smartReplies),
+            contentIntent = notification.notification.run { contentIntent ?: fullScreenIntent },
+            actions = NotificationActionReader.actions(notification.notification, hints.actions),
+            replyAction = NotificationActionReader.reply(notification.notification, hints.replies),
         )
     }
 

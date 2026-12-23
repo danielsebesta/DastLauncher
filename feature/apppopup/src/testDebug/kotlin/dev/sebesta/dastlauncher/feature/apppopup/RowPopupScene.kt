@@ -22,7 +22,7 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
                     body = "Prague",
                     postedAtMillis = NOW - TWO_MINUTES * 5,
                     clearable = false,
-                    progress = 0.4f,
+                    progress = RowProgress(fraction = 0.4f),
                 ),
             ),
         ),

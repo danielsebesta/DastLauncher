@@ -25,6 +25,7 @@ internal class RowPopupModel(
     private val scope: CoroutineScope,
     private val publish: ((RowPopupSession?) -> RowPopupSession?) -> Unit,
     private val onEmpty: (AppEntry) -> Unit = {},
+    private val onLaunch: (AppEntry) -> Unit = {},
 ) {
     private var job: Job? = null
     private var openFor: AppEntryId? = null
@@ -134,7 +135,9 @@ internal class RowPopupModel(
 
             AppPopupEvent.Undo -> undoPin()
 
-            is AppPopupEvent.OpenNotification -> leave { data.notifications.open(event.key) }
+            is AppPopupEvent.OpenNotification -> leave {
+                if (!data.notifications.open(event.key)) openEntry?.let(onLaunch)
+            }
 
             is AppPopupEvent.NotificationAction -> perform(event)
 

@@ -20,6 +20,7 @@
  */
 package dev.sebesta.dastlauncher.data.icons
 
+import dev.sebesta.dastlauncher.data.icons.resolve.ComponentInfoText
 import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
 import org.xmlpull.v1.XmlPullParser
 
@@ -68,13 +69,8 @@ internal object AppFilterParser {
 
     private fun componentName(raw: String?): String? {
         val trimmed = raw?.trim().orEmpty()
-        if (trimmed.isEmpty()) return null
-        return trimmed.takeIf { componentInfo.matches(it) || genericKey.matches(it) || suffixedKey.matches(it) }
+        return trimmed.takeIf { ComponentInfoText.isWellFormed(it) }
     }
-
-    private val componentInfo = Regex("""ComponentInfo\{[^/{}]+/[^{}]+}""")
-    private val genericKey = Regex("""^:[A-Z][A-Z0-9_]*$""")
-    private val suffixedKey = Regex("""ComponentInfo\{[^/{}]+/[^{}]+\}(:[A-Z][A-Z0-9_]*)$""")
 }
 
 internal data class ParsedAppFilter(

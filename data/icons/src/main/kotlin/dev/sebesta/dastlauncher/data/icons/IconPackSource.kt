@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.icons
 
-import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
@@ -19,8 +18,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.xmlpull.v1.XmlPullParserException
-import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.roundToInt
@@ -34,6 +31,7 @@ internal class IconPackSource @Inject constructor(
 ) : InstalledIconPackCatalog {
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
     private val lock = Any()
+    private val refreshing = Any()
     private var activePacks: List<String> = emptyList()
     private var knownPacks: Set<String> = emptySet()
     private val cache = mutableMapOf<String, CachedPack>()
@@ -112,8 +110,10 @@ internal class IconPackSource @Inject constructor(
         }
     }
 
+    private fun doRefresh() = synchronized(refreshing) { refreshPacks() }
+
     @Suppress("TooGenericExceptionCaught")
-    private fun doRefresh() {
+    private fun refreshPacks() {
         val installed = try {
             platform.installedPacks()
         } catch (_: RuntimeException) {
@@ -138,31 +138,18 @@ internal class IconPackSource @Inject constructor(
         installedOptions.value = installed.map { pack ->
             InstalledIconPackOption(pack.packageName, pack.label, pack.themed)
         }.sortedBy { it.label.lowercase() }
-        active.value = activeSnapshot.map { packPackage ->
+        val shown = activeSnapshot.map { packPackage ->
             entries.firstOrNull { entry -> entry.catalog.packageName == packPackage }?.catalog
                 ?: IconPackCatalog(packageName = packPackage, installed = false, readable = false)
         }
-        changes.update { it + 1 }
+        val drawnBefore = active.value.map { it.drawnAs() }
+        active.value = shown
+        if (changes.value == 0 || shown.map { it.drawnAs() } != drawnBefore) changes.update { it + 1 }
     }
 
     private fun parsePack(pack: InstalledIconPack): CachedPack {
         filterCache?.read(pack.packageName, pack.stamp())?.let { stored -> return CachedPack(stored.stamp, stored) }
-        var parsed: ParsedAppFilter? = null
-        try {
-            platform.appFilter(pack.packageName)?.use { opened -> parsed = AppFilterParser.parse(opened.parser) }
-        } catch (_: XmlPullParserException) {
-            parsed = null
-        } catch (_: IOException) {
-            parsed = null
-        } catch (_: PackageManager.NameNotFoundException) {
-            parsed = null
-        } catch (_: RuntimeException) {
-            parsed = null
-        } catch (_: OutOfMemoryError) {
-            parsed = null
-        } catch (_: StackOverflowError) {
-            parsed = null
-        }
+        val parsed = readingPack { platform.appFilter(pack.packageName)?.use { AppFilterParser.parse(it.parser) } }
         val drawableNames = drawableListOf(pack.packageName)
         val items = parsed?.items.orEmpty()
         val calendars = parsed?.calendars.orEmpty()
@@ -181,15 +168,13 @@ internal class IconPackSource @Inject constructor(
         return CachedPack(stamp, catalog)
     }
 
-    private fun drawableListOf(packPackage: String): List<String>? = try {
-        platform.drawableList(packPackage)?.use { opened -> DrawableListParser.parse(opened.parser) }
-    } catch (_: XmlPullParserException) {
-        null
-    } catch (_: IOException) {
-        null
-    } catch (_: PackageManager.NameNotFoundException) {
-        null
-    } catch (_: RuntimeException) {
+    private fun drawableListOf(packPackage: String): List<String>? =
+        readingPack { platform.drawableList(packPackage)?.use { DrawableListParser.parse(it.parser) } }
+
+    @Suppress("TooGenericExceptionCaught")
+    private fun <T> readingPack(read: () -> T?): T? = try {
+        read()
+    } catch (_: Exception) {
         null
     } catch (_: OutOfMemoryError) {
         null
@@ -201,6 +186,8 @@ internal class IconPackSource @Inject constructor(
         val stamp: String,
         val catalog: IconPackCatalog,
     )
+
+    private fun IconPackCatalog.drawnAs() = "$packageName@$stamp:$installed:$readable"
 
     private fun InstalledIconPack.stamp(): String = "$versionCode:$lastUpdateTime"
 }

@@ -17,19 +17,13 @@ internal object SpecificIconLookup {
     }
 
     private fun fromPack(pack: IconPackCatalog, request: IconResolveRequest): ResolvedIcon? {
-        val prefix = calendarPrefix(pack, request)
+        val prefix = pack.index.calendarPrefix(request.packageName, request.className)
         val dayName = prefix?.let { CalendarSeries.drawableName(it, request.dayOfMonth, pack.drawableNames) }
         val drawableName = dayName
-            ?: StaticIconMatch.drawable(pack, request.packageName, request.className)
+            ?: pack.index.drawable(request.packageName, request.className)
             ?: GenericIconMatch.drawable(pack, request.packageName, request.className, request.applicationCategory)
         return drawableName?.let { ResolvedIcon.PackDrawable(pack.packageName, it, themed = pack.themed) }
     }
-
-    private fun calendarPrefix(pack: IconPackCatalog, request: IconResolveRequest): String? =
-        pack.calendars.firstOrNull { calendar ->
-            val parsed = ComponentInfoParser.parse(calendar.component)
-            parsed?.packageName == request.packageName && parsed.className == request.className
-        }?.prefix
 }
 
 private fun IconPackCatalog.counts(request: IconResolveRequest): Boolean = !themed || request.themedIcons

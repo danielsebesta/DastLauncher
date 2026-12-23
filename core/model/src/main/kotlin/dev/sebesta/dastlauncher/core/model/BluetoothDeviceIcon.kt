@@ -25,12 +25,28 @@ fun bluetoothIconFor(
     deviceClass: Int,
     majorClass: Int,
     name: String?,
-): BluetoothDeviceIcon =
+    alias: String? = null,
+): BluetoothDeviceIcon {
+    val byClass = iconForClass(deviceClass, majorClass)
+    if (byClass in ICONS_THE_CLASS_DECIDES) return byClass
+    val byName = bluetoothIconFromName(alias) ?: bluetoothIconFromName(name)
+    return byName ?: byClass
+}
+
+private val ICONS_THE_CLASS_DECIDES = setOf(
+    BluetoothDeviceIcon.Phone,
+    BluetoothDeviceIcon.Computer,
+    BluetoothDeviceIcon.Keyboard,
+    BluetoothDeviceIcon.Mouse,
+    BluetoothDeviceIcon.Gamepad,
+)
+
+private fun iconForClass(deviceClass: Int, majorClass: Int): BluetoothDeviceIcon =
     when (deviceClass) {
         DEVICE_AUDIO_VIDEO_HEADPHONES,
         DEVICE_AUDIO_VIDEO_WEARABLE_HEADSET,
         DEVICE_AUDIO_VIDEO_HANDSFREE,
-        -> if (name.looksLikeEarbuds()) BluetoothDeviceIcon.Earbuds else BluetoothDeviceIcon.Headphones
+        -> BluetoothDeviceIcon.Headphones
 
         DEVICE_AUDIO_VIDEO_LOUDSPEAKER,
         DEVICE_AUDIO_VIDEO_HIFI_AUDIO,
@@ -64,25 +80,6 @@ private fun iconForMajorClass(majorClass: Int): BluetoothDeviceIcon =
         MAJOR_AUDIO_VIDEO -> BluetoothDeviceIcon.Headphones
         else -> BluetoothDeviceIcon.Generic
     }
-
-private fun String?.looksLikeEarbuds(): Boolean {
-    val folded = this?.lowercase() ?: return false
-    return EARBUD_NAME_HINTS.any { hint -> hint in folded }
-}
-
-private val EARBUD_NAME_HINTS =
-    listOf(
-        "earbuds",
-        "ear bud",
-        "airpods",
-        "buds",
-        "freebuds",
-        "galaxy buds",
-        "pixel buds",
-        "nothing ear",
-        "in-ear",
-        "tws",
-    )
 
 private const val DEVICE_AUDIO_VIDEO_WEARABLE_HEADSET = 1028
 private const val DEVICE_AUDIO_VIDEO_HANDSFREE = 1032

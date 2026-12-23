@@ -172,6 +172,16 @@ class BluetoothGlanceModelTest {
     }
 
     @Test
+    fun aCarThatReportsItselfAsAHeadsetGetsTheCarIconFromEitherName() {
+        val handsFree = device(name = "MEDIA NAV", deviceClass = 1032)
+        val unnamed = device(name = "HF-2041", deviceClass = 1032)
+        val alias = mapOf("AA:BB" to BluetoothDeviceOverride(alias = "Škoda"))
+
+        assertEquals(BluetoothDeviceIcon.Car, bluetoothGlanceDevices(listOf(handsFree), emptyMap(), null).single().icon)
+        assertEquals(BluetoothDeviceIcon.Car, bluetoothGlanceDevices(listOf(unnamed), alias, null).single().icon)
+    }
+
+    @Test
     fun aliasAndManualIconWinOverAdvertisedNameAndClass() {
         val resolved = bluetoothGlanceDevice(
             enabled = true,

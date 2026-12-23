@@ -234,6 +234,7 @@
   <string name="glance_bluetooth_icon_automatic">Automatycznie</string>
   <string name="glance_bluetooth_save">Zapisz</string>
   <string name="glance_bluetooth_clear">Wyczyść</string>
+  <string name="glance_bluetooth_edit_device">Edytuj: %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">Słuchawki douszne</string>
   <string name="glance_bluetooth_icon_headphones">Słuchawki</string>
   <string name="glance_bluetooth_icon_headset">Zestaw słuchawkowy</string>

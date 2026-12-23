@@ -219,6 +219,7 @@
   <string name="glance_bluetooth_icon_automatic">Otomatik</string>
   <string name="glance_bluetooth_save">Kaydet</string>
   <string name="glance_bluetooth_clear">Temizle</string>
+  <string name="glance_bluetooth_edit_device">%1$s öğesini düzenle</string>
   <string name="glance_bluetooth_icon_earbuds">Kulak içi kulaklık</string>
   <string name="glance_bluetooth_icon_headphones">Kulaklık</string>
   <string name="glance_bluetooth_icon_headset">Mikrofonlu kulaklık</string>

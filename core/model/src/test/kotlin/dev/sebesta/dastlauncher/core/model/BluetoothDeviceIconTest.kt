@@ -20,7 +20,54 @@ class BluetoothDeviceIconTest {
         assertEquals(BluetoothDeviceIcon.Speaker, bluetoothIconFor(1044, 1024, "Living room"))
         assertEquals(BluetoothDeviceIcon.Speaker, bluetoothIconFor(1064, 1024, null))
         assertEquals(BluetoothDeviceIcon.Car, bluetoothIconFor(1056, 1024, "Car audio"))
-        assertEquals(BluetoothDeviceIcon.Watch, bluetoothIconFor(1796, 1792, "Watch"))
+        assertEquals(BluetoothDeviceIcon.Watch, bluetoothIconFor(1796, 1792, null))
+    }
+
+    @Test
+    fun `the name decides when the class is wrong or missing`() {
+        val named = mapOf(
+            "Mi Smart Band 8" to BluetoothDeviceIcon.Watch,
+            "MiBand8" to BluetoothDeviceIcon.Watch,
+            "Galaxy Watch6" to BluetoothDeviceIcon.Watch,
+            "Dacia" to BluetoothDeviceIcon.Car,
+            "MEDIA NAV" to BluetoothDeviceIcon.Car,
+            "Škoda Octavia" to BluetoothDeviceIcon.Car,
+            "SKODA_BT 4021" to BluetoothDeviceIcon.Car,
+            "My Car" to BluetoothDeviceIcon.Car,
+            "BT RADIO" to BluetoothDeviceIcon.Car,
+            "AirPods Pro" to BluetoothDeviceIcon.Earbuds,
+            "AirPods Max" to BluetoothDeviceIcon.Headphones,
+            "Pixel Buds" to BluetoothDeviceIcon.Earbuds,
+            "Moje sluchátka" to BluetoothDeviceIcon.Headphones,
+            "Słuchawki" to BluetoothDeviceIcon.Headphones,
+            "Sony WH-1000XM5" to BluetoothDeviceIcon.Headphones,
+            "Kitchen speaker" to BluetoothDeviceIcon.Speaker,
+            "DualSense Wireless Controller" to BluetoothDeviceIcon.Gamepad,
+        )
+
+        named.forEach { (name, icon) ->
+            assertEquals(name, icon, bluetoothIconFor(0, 0, name))
+            assertEquals(name, icon, bluetoothIconFor(1032, 1024, name))
+        }
+    }
+
+    @Test
+    fun `short words count only as whole words`() {
+        listOf("Audio Pro", "Scarlett", "Bandwidth", "Autumn", "Oscar", "").forEach { name ->
+            assertEquals(name, BluetoothDeviceIcon.Generic, bluetoothIconFor(0, 0, name))
+        }
+    }
+
+    @Test
+    fun `a phone or a computer stays one whatever its name says`() {
+        assertEquals(BluetoothDeviceIcon.Phone, bluetoothIconFor(524, 512, "Car phone"))
+        assertEquals(BluetoothDeviceIcon.Computer, bluetoothIconFor(268, 256, "Audi office"))
+    }
+
+    @Test
+    fun `the name given by the user comes before the advertised one`() {
+        assertEquals(BluetoothDeviceIcon.Car, bluetoothIconFor(1048, 1024, "Pixel Buds", alias = "Auto"))
+        assertEquals(BluetoothDeviceIcon.Earbuds, bluetoothIconFor(1048, 1024, "Pixel Buds", alias = "Moje"))
     }
 
     @Test

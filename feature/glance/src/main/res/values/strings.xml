@@ -227,6 +227,7 @@
   <string name="glance_bluetooth_icon_automatic">Automatic</string>
   <string name="glance_bluetooth_save">Save</string>
   <string name="glance_bluetooth_clear">Clear</string>
+  <string name="glance_bluetooth_edit_device">Edit %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">Earbuds</string>
   <string name="glance_bluetooth_icon_headphones">Headphones</string>
   <string name="glance_bluetooth_icon_headset">Headset</string>

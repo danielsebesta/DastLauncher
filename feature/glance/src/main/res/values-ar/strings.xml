@@ -244,6 +244,7 @@
   <string name="glance_bluetooth_icon_automatic">تلقائي</string>
   <string name="glance_bluetooth_save">حفظ</string>
   <string name="glance_bluetooth_clear">مسح</string>
+  <string name="glance_bluetooth_edit_device">تعديل %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">سماعات أذن لاسلكية</string>
   <string name="glance_bluetooth_icon_headphones">سماعات رأس</string>
   <string name="glance_bluetooth_icon_headset">سماعة بميكروفون</string>

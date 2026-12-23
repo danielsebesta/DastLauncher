@@ -13,6 +13,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Reply to a message right in its card, or send one of the suggested replies with one tap. Reactions, "Mark as read", "Archive" and the other actions of the app are there too, and the cards stay open.
 
 ### Changed
+- A connected Bluetooth device gets its icon from its name too, so a car, a band, or earbuds are recognized even when they report themselves as something else. The pencil next to a device sets your own name and icon.
 - Notifications are easier to read. Chats show the last messages and who sent them, emails keep the sender, the subject and the text apart, and a sent photo appears as a small picture. Apps with several accounts, such as Instagram, show which one it is about.
 - Today's steps have a shoe icon instead of a walking figure.
 - Settings are sorted into clear groups. Every item has its own icon and shows its current value, and long pages are split into shorter ones.

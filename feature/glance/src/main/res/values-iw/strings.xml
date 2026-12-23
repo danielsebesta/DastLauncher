@@ -229,6 +229,7 @@
   <string name="glance_bluetooth_icon_automatic">אוטומטי</string>
   <string name="glance_bluetooth_save">שמירה</string>
   <string name="glance_bluetooth_clear">ניקוי</string>
+  <string name="glance_bluetooth_edit_device">עריכת %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">אוזניות אלחוטיות</string>
   <string name="glance_bluetooth_icon_headphones">אוזניות</string>
   <string name="glance_bluetooth_icon_headset">דיבורית</string>

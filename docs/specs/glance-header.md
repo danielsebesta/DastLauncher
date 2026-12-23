@@ -91,9 +91,15 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 - **Battery:** the last broadcast percent, or on a reading `BluetoothDevice.getBatteryLevel()`. That
   method and `isConnected()` are not in the public SDK; they are called by reflection in one place and
   a missing or refused method counts as "unknown". A level of -1 means unknown and is never 0 %.
-- **Icon:** from the Bluetooth device class (earbuds and headphones apart when the name says so), with
-  a manual per-device choice from the full picker (earbuds, headphones, headset, speaker, watch,
-  smartwatch, phone, computer, keyboard, mouse, gamepad, car, generic) always winning over automatic.
+- **Icon:** automatic or chosen by hand; a chosen icon always wins. Automatic reads the name first, the user's own
+  name before the advertised one, because many cars and watches report themselves as a headset: buds, earbuds and
+  AirPods are earbuds; headphones in the languages of the app are headphones; watch and band are a watch; car, auto,
+  radio, a car make or its media unit is a car; a few names mark speakers, keyboards, mice and gamepads. Short words
+  count only as whole words ("Audio" is not Audi), accents do not matter. A name that says nothing leaves the
+  Bluetooth device class to decide, and a phone, computer, keyboard, mouse or gamepad keeps the icon of its class.
+- **Name and icon:** the pencil beside a device in the picker opens the editor with a name of up to 40 characters and
+  the icons (earbuds, headphones, headset, speaker, watch, smartwatch, phone, computer, keyboard, mouse, gamepad, car,
+  generic). It does not choose the device. Save, Clear and Cancel, like Back, return to the picker.
 - **Choice:** automatic (the first connected device that reports its battery, else the first in a stable order) or one pinned device; a pinned
   device that disconnects hides the line instead of silently swapping in another device.
 - **Privacy:** the advertised name and the device address are personal data. They live in memory and,

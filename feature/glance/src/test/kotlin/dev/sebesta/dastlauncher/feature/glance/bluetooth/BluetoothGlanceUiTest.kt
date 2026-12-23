@@ -20,6 +20,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -27,6 +28,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -191,12 +194,51 @@ class BluetoothGlanceUiTest {
         compose.onNodeWithText(context.getString(R.string.glance_bluetooth_automatic)).assertIsDisplayed()
         compose.onAllNodesWithText("Headphones").onFirst().performClick()
         assertEquals(listOf(BluetoothPickerEvent.Pinned("AA:BB")), events)
+        edit("Headphones").performClick()
 
         for (label in listOf("Earbuds", "Headphones", "Headset", "Speaker", "Watch", "Smartwatch")) {
             val expectedCount = if (label == "Headphones") 2 else 1
             compose.onAllNodesWithText(label).assertCountEquals(expectedCount)
         }
         assertCaptureNonBlank()
+    }
+
+    private fun edit(name: String) =
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_bluetooth_edit_device, name))
+
+    @Test
+    fun thePencilOpensTheEditorWithoutChoosingTheDevice() {
+        val events = showSheet(working(listOf(device(name = "MEDIA NAV", icon = BluetoothDeviceIcon.Car))))
+
+        edit("MEDIA NAV").performClick()
+
+        text(R.string.glance_bluetooth_edit_title).assertIsDisplayed()
+        assertEquals(emptyList<BluetoothPickerEvent>(), events)
+    }
+
+    @Test
+    fun aNewNameAndIconAreSavedForThatDevice() {
+        val events = showSheet(working(listOf(device(name = "MEDIA NAV", icon = BluetoothDeviceIcon.Car))))
+        edit("MEDIA NAV").performClick()
+
+        compose.onNode(hasSetTextAction()).performTextInput("Dacia")
+        text(R.string.glance_bluetooth_icon_speaker).performScrollTo().performClick()
+        text(R.string.glance_bluetooth_save).performScrollTo().performClick()
+
+        val saved = BluetoothDeviceOverride(alias = "Dacia", icon = BluetoothDeviceIcon.Speaker)
+        assertEquals(listOf(BluetoothPickerEvent.OverrideSaved("AA:BB", saved)), events)
+        text(R.string.glance_bluetooth_automatic).assertIsDisplayed()
+    }
+
+    @Test
+    fun cancelLeavesTheDeviceAsItWas() {
+        val events = showSheet(working(listOf(device())))
+        edit("Headphones").performClick()
+
+        text(R.string.glance_schedule_cancel).performScrollTo().performClick()
+
+        text(R.string.glance_bluetooth_automatic).assertIsDisplayed()
+        assertEquals(emptyList<BluetoothPickerEvent>(), events)
     }
 
     private fun working(devices: List<BluetoothGlanceDevice>) = BluetoothSheetState(

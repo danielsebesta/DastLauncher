@@ -219,6 +219,7 @@
   <string name="glance_bluetooth_icon_automatic">Automatikus</string>
   <string name="glance_bluetooth_save">Mentés</string>
   <string name="glance_bluetooth_clear">Törlés</string>
+  <string name="glance_bluetooth_edit_device">%1$s szerkesztése</string>
   <string name="glance_bluetooth_icon_earbuds">Fülhallgató</string>
   <string name="glance_bluetooth_icon_headphones">Fejhallgató</string>
   <string name="glance_bluetooth_icon_headset">Headset</string>

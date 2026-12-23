@@ -234,6 +234,7 @@
   <string name="glance_bluetooth_icon_automatic">Automaticky</string>
   <string name="glance_bluetooth_save">Uložiť</string>
   <string name="glance_bluetooth_clear">Vymazať</string>
+  <string name="glance_bluetooth_edit_device">Upraviť %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">Slúchadlá do uší</string>
   <string name="glance_bluetooth_icon_headphones">Slúchadlá</string>
   <string name="glance_bluetooth_icon_headset">Náhlavná súprava</string>

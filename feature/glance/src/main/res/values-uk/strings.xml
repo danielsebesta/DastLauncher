@@ -234,6 +234,7 @@
   <string name="glance_bluetooth_icon_automatic">Автоматично</string>
   <string name="glance_bluetooth_save">Зберегти</string>
   <string name="glance_bluetooth_clear">Очистити</string>
+  <string name="glance_bluetooth_edit_device">Змінити %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">Навушники-вкладиші</string>
   <string name="glance_bluetooth_icon_headphones">Навушники</string>
   <string name="glance_bluetooth_icon_headset">Гарнітура</string>

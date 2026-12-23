@@ -224,6 +224,7 @@
   <string name="glance_bluetooth_icon_automatic">Automatisch</string>
   <string name="glance_bluetooth_save">Opslaan</string>
   <string name="glance_bluetooth_clear">Wissen</string>
+  <string name="glance_bluetooth_edit_device">%1$s bewerken</string>
   <string name="glance_bluetooth_icon_earbuds">Oordopjes</string>
   <string name="glance_bluetooth_icon_headphones">Koptelefoon</string>
   <string name="glance_bluetooth_icon_headset">Headset</string>

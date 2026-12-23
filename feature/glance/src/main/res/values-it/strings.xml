@@ -224,6 +224,7 @@
   <string name="glance_bluetooth_icon_automatic">Automatica</string>
   <string name="glance_bluetooth_save">Salva</string>
   <string name="glance_bluetooth_clear">Cancella</string>
+  <string name="glance_bluetooth_edit_device">Modifica %1$s</string>
   <string name="glance_bluetooth_icon_earbuds">Auricolari</string>
   <string name="glance_bluetooth_icon_headphones">Cuffie</string>
   <string name="glance_bluetooth_icon_headset">Cuffie con microfono</string>

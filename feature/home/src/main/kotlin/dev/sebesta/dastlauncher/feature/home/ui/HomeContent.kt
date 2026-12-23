@@ -152,7 +152,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         preferences = state.preferences,
         headerHeight = headerHeight,
         blockOffsetDp = blockOffsetDp,
-        hasActionButton = state.dastButton != null,
+        hasActionButton = state.dastButton != null || column.showsList,
     )
     val forwardEvent = remember(column, entries, currentOnEvent) { forwardingEvents(column, entries, currentOnEvent) }
     val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent)

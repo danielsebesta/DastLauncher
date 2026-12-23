@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- In the open app list the Dast Button turns into Search, even when the button is turned off on Home. Back on Home it is your button again.
+
 ### Fixed
 - In the open app list, a swipe from the screen edge at the height of the alphabet goes back to Home, on either side. Tapping and sliding along the letters works as before.
 

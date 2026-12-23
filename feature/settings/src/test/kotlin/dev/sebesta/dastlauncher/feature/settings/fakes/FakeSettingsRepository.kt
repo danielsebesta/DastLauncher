@@ -37,12 +37,7 @@ class FakeSettingsRepository : SettingsRepository {
     }
 
     override suspend fun setPitchBlack(on: Boolean) {
-        val theme = when {
-            on -> ThemeMode.PureBlack
-            appearanceState.value.theme == ThemeMode.PureBlack -> ThemeMode.Dark
-            else -> appearanceState.value.theme
-        }
-        appearanceState.value = appearanceState.value.copy(theme = theme)
+        appearanceState.value = appearanceState.value.copy(pitchBlack = on)
     }
 
     override suspend fun setWallpaperDim(percent: Int) {

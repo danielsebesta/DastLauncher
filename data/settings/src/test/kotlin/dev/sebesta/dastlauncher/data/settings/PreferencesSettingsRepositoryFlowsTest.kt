@@ -61,7 +61,15 @@ class PreferencesSettingsRepositoryFlowsTest {
 
         override val iconPacks: Flow<List<String>> = MutableStateFlow(emptyList())
         override val respectDoNotDisturb: Flow<Boolean> = MutableStateFlow(true)
+        val black = MutableStateFlow(false)
+
         override val themeMode: Flow<ThemeMode> = theme
+        override val pitchBlack: Flow<Boolean> = black
+
+        override suspend fun setPitchBlack(on: Boolean) {
+            black.value = on
+        }
+
         override val iconShape: Flow<String?> = shapeKey
         override val useSystemFont: Flow<Boolean> = systemFont
         override val materialSymbolsDefault: Flow<Boolean> = symbolsDefault
@@ -231,20 +239,19 @@ class PreferencesSettingsRepositoryFlowsTest {
     }
 
     @Test
-    fun `pitch black on is pure black and off only demotes pure black`() = runTest {
-        val harness = Harness()
-        val repository = harness.repository
+    fun `pitch black leaves the theme alone`() = runTest {
+        val repository = Harness().repository
 
         repository.setPitchBlack(true)
-        assertEquals(ThemeMode.PureBlack, harness.launcher.theme.value)
+        assertEquals(ThemeMode.System, repository.appearance.first().theme)
+        assertTrue(repository.appearance.first().pitchBlack)
+
+        repository.setTheme(ThemeMode.Light)
         assertTrue(repository.appearance.first().pitchBlack)
 
         repository.setPitchBlack(false)
-        assertEquals(ThemeMode.Dark, harness.launcher.theme.value)
-
-        repository.setTheme(ThemeMode.Light)
-        repository.setPitchBlack(false)
-        assertEquals(ThemeMode.Light, harness.launcher.theme.value)
+        assertEquals(ThemeMode.Light, repository.appearance.first().theme)
+        assertFalse(repository.appearance.first().pitchBlack)
     }
 
     @Test

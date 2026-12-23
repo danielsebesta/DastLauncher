@@ -264,21 +264,6 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
-    fun theBlackBackgroundSwitchSelectsPureBlack() = runTest {
-        val launcherSettings = FakeLauncherSettingsStore()
-        val repository = repository(launcherSettings = launcherSettings)
-
-        repository.setPitchBlack(on = true)
-
-        assertEquals(ThemeMode.PureBlack, repository.appearance.first().theme)
-        assertEquals(true, repository.appearance.first().pitchBlack)
-
-        repository.setPitchBlack(on = false)
-
-        assertEquals(ThemeMode.Dark, repository.appearance.first().theme)
-    }
-
-    @Test
     fun anAccentStoredByAnEarlierVersionIsIgnored() = runTest {
         val store = store()
         val repository = repository(store)

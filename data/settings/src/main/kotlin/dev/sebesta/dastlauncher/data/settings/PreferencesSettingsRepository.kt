@@ -41,12 +41,14 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     private val launcherAppearance: Flow<AppearanceSettings> = combine(
         launcherSettings.themeMode,
+        launcherSettings.pitchBlack,
         launcherSettings.iconShape,
         launcherSettings.materialSymbolsDefault,
         launcherSettings.unknownAppIconFallbackKey,
-    ) { theme, iconShapeKey, symbolsDefault, unknownFallbackKey ->
+    ) { theme, pitchBlack, iconShapeKey, symbolsDefault, unknownFallbackKey ->
         AppearanceSettings(
             theme = theme,
+            pitchBlack = pitchBlack,
             iconShape = AppIconShape.fromKey(iconShapeKey),
             materialSymbolsDefault = symbolsDefault,
             unknownAppIconFallback = UnknownAppIconFallback.fromStorageKey(unknownFallbackKey),
@@ -132,11 +134,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
     }
 
     override suspend fun setPitchBlack(on: Boolean) {
-        if (on) {
-            launcherSettings.setThemeMode(ThemeMode.PureBlack)
-        } else if (launcherSettings.themeMode.first() == ThemeMode.PureBlack) {
-            launcherSettings.setThemeMode(ThemeMode.Dark)
-        }
+        launcherSettings.setPitchBlack(on)
     }
 
     override suspend fun setWallpaperDim(percent: Int) {

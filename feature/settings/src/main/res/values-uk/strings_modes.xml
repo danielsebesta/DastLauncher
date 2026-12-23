@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_modes_title">Режими</string>
-  <string name="settings_modes_summary_none">Автоматично</string>
-  <string name="settings_modes_summary_pinned">Режим %1$s закріплено</string>
   <string name="settings_modes_summary_active">Режим %1$s активний</string>
   <string name="settings_modes_add">Додати режим</string>
   <string name="settings_modes_limit">Можна мати до 16 режимів</string>
   <string name="settings_modes_empty">Режимів ще немає. Режим показує власне обране й ховає додатки за розкладом, за міткою NFC або коли ви його виберете.</string>
-  <string name="settings_modes_automatic">Автоматично (розклад і NFC)</string>
+  <string name="settings_modes_automatic">Автоматично</string>
   <string name="settings_modes_active">Активний</string>
-  <string name="settings_modes_active_manual">Активний, закріплено вами</string>
-  <string name="settings_modes_active_nfc">Активний, мітка NFC</string>
-  <string name="settings_modes_active_schedule">Активний, розклад</string>
   <string name="settings_modes_manual_only">Лише вручну</string>
   <string name="settings_modes_weekdays">Будні</string>
   <string name="settings_modes_weekend">Вихідні</string>
@@ -68,7 +63,7 @@
     <item quantity="many">%1$d додатків у режимах ще не встановлено. Вони залишаться в режимах.</item>
     <item quantity="other">%1$d додатка в режимах ще не встановлено. Вони залишаться в режимах.</item>
   </plurals>
-  <string name="settings_modes_intro">Режим дає головному екрану власне обране, приховані додатки й шпалери. Він вмикається за розкладом, міткою NFC або коли ви його виберете.</string>
+  <string name="settings_modes_intro">Режими змінюють обране, приховані додатки й шпалери.</string>
   <string name="settings_modes_group_current">Поточний режим</string>
   <string name="settings_modes_group_list">Ваші режими</string>
   <string name="settings_mode_group_home">На головному екрані</string>

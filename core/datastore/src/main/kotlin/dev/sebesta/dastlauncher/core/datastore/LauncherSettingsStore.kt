@@ -25,6 +25,10 @@ interface LauncherSettingsStore {
 
     suspend fun setThemeMode(mode: ThemeMode)
 
+    val pitchBlack: Flow<Boolean> get() = flowOf(false)
+
+    suspend fun setPitchBlack(on: Boolean) = Unit
+
     val iconShape: Flow<String?>
 
     suspend fun setIconShape(key: String)

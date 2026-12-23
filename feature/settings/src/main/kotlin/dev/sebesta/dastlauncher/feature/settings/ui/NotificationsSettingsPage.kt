@@ -38,37 +38,35 @@ internal fun NotificationsSettingsPage(
     }
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
-        SettingsGroup(stringResource(R.string.settings_notifications_group_previews)) {
-            SettingsCardGroup {
-                setting(SearchableSetting.NotificationAccess) {
-                    SettingsValueRow(
-                        title = stringResource(R.string.settings_notifications_access_title),
-                        value = stringResource(
-                            if (state.notificationAccessGranted) {
-                                R.string.settings_notifications_access_on
-                            } else {
-                                R.string.settings_notifications_access_off
-                            },
-                        ),
-                        onClick = {
-                            if (state.notificationAccessGranted) {
-                                context.startOrSettings(NotificationAccessPages.access(context))
-                            } else {
-                                showAccessExplanation = true
-                            }
+        SettingsCardGroup {
+            setting(SearchableSetting.NotificationAccess) {
+                SettingsValueRow(
+                    title = stringResource(R.string.settings_notifications_access_title),
+                    value = stringResource(
+                        if (state.notificationAccessGranted) {
+                            R.string.settings_notifications_access_on
+                        } else {
+                            R.string.settings_notifications_access_off
                         },
-                        enabled = enabled,
-                    )
-                }
-                setting(SearchableSetting.RespectDoNotDisturb) {
-                    SettingsSwitchRow(
-                        title = stringResource(R.string.settings_notifications_dnd_title),
-                        summary = stringResource(R.string.settings_notifications_dnd_summary),
-                        checked = state.respectDoNotDisturb,
-                        onCheckedChange = { onEvent(SettingsEvent.RespectDoNotDisturbChanged(it)) },
-                        enabled = enabled,
-                    )
-                }
+                    ),
+                    onClick = {
+                        if (state.notificationAccessGranted) {
+                            context.startOrSettings(NotificationAccessPages.access(context))
+                        } else {
+                            showAccessExplanation = true
+                        }
+                    },
+                    enabled = enabled,
+                )
+            }
+            setting(SearchableSetting.RespectDoNotDisturb) {
+                SettingsSwitchRow(
+                    title = stringResource(R.string.settings_notifications_dnd_title),
+                    summary = stringResource(R.string.settings_notifications_dnd_summary),
+                    checked = state.respectDoNotDisturb,
+                    onCheckedChange = { onEvent(SettingsEvent.RespectDoNotDisturbChanged(it)) },
+                    enabled = enabled,
+                )
             }
         }
         SummarySettingsGroup(

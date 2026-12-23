@@ -109,9 +109,9 @@ class DastLauncherThemeTest {
         assertEquals(tones.secondary30, scheme.onSecondaryContainer)
     }
 
-    private fun showMode(mode: ThemeMode) {
+    private fun showMode(mode: ThemeMode, pitchBlack: Boolean = false) {
         compose.setContent {
-            DastLauncherTheme(themeMode = mode) {
+            DastLauncherTheme(themeMode = mode, pitchBlack = pitchBlack) {
                 scheme = MaterialTheme.colorScheme
                 dynamic = dynamicDarkColorScheme(LocalContext.current)
                 reducedEffects = DastTheme.reducedEffects
@@ -123,7 +123,7 @@ class DastLauncherThemeTest {
 
     @Test
     fun `pure black paints the backgrounds black and keeps the dynamic tint on controls`() {
-        showMode(ThemeMode.PureBlack)
+        showMode(ThemeMode.Dark, pitchBlack = true)
 
         listOf(scheme.background, scheme.surface, scheme.surfaceContainerLow).forEach { assertEquals(Color.Black, it) }
         assertEquals(dynamic.primary, scheme.primary)

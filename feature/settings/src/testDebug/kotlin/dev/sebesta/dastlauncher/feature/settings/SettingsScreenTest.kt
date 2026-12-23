@@ -4,7 +4,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -23,33 +22,33 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
     fun aSectionWithNoPageOnThisDeviceIsNotListed() {
         show(SettingsPreviewData.root.copy(privateSpaceSupported = false))
 
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Backup and guide"))
-        composeRule.onNodeWithText("Profiles and privacy").assertDoesNotExist()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Setup guide"))
+        composeRule.onNodeWithText("Profiles & privacy").assertDoesNotExist()
         composeRule.onNodeWithText("Coming soon").assertDoesNotExist()
     }
 
     @Test
-    fun theRootListsEverySectionWithItsCurrentValue() {
+    fun theRootSaysWhatEverySectionIsFor() {
         show(SettingsPreviewData.root.copy(privateSpaceSupported = true))
 
         val rows = listOf(
-            "Theme and wallpaper" to "System \u00b7 Wallpaper dim 25%",
-            "Icons" to "Material You",
-            "Text and language" to "Allo",
-            "Home screen" to "DastLauncher is your home app",
-            "Alphabet rail" to "Thumb side",
-            "Clock and header" to "Clock style \u00b7 Default",
-            "Dast Button" to "Search",
-            "Modes" to "Automatic",
-            "Notifications" to "Notification access \u00b7 Off",
-            "Gestures" to "Swipe up",
-            "Search" to "",
-            "Backup and reset" to "Save to a file",
-            "Setup guide" to "again",
-            "Profiles and privacy" to "Private space",
-            "What's new" to "Version 0.1.0",
-            "Restart launcher" to "Nothing is deleted",
-            "About DastLauncher" to "source",
+            "Theme & wallpaper" to "Dark theme, dimming",
+            "Icons" to "Icon pack, shape",
+            "Text & language" to "Font, size, language",
+            "Home screen" to "Favorites, suggestions, rotation",
+            "Alphabet rail" to "Thumb side, vibration, sorting",
+            "Clock & header" to "Clock style, steps, Bluetooth",
+            "Dast Button" to "Tap and swipe actions",
+            "Modes" to "Schedules, NFC tags",
+            "Notifications" to "Badges, previews, summary",
+            "Gestures" to "Swipes, taps, screen lock",
+            "Search" to "Web search, contacts, calculator",
+            "Backup & reset" to "Export, import, reset",
+            "Setup guide" to "Tour and permissions",
+            "Profiles & privacy" to "Private space",
+            "What's new" to "Recent changes",
+            "Restart launcher" to "Your data stays",
+            "About DastLauncher" to "Version, license, source code",
         )
         rows.forEach { (title, value) ->
             val row = hasText(title) and hasText(value, substring = true, ignoreCase = true) and hasClickAction()
@@ -59,38 +58,9 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun aRemovedIconPackIsNotNamedByItsPackage() {
-        show(SettingsPreviewData.root.copy(selectedIconPacks = listOf("org.example.removed")))
-
-        composeRule.onNodeWithText("Global icon pack").assertIsDisplayed()
-        composeRule.onNodeWithText("org.example.removed", substring = true).assertDoesNotExist()
-    }
-
-    @Test
-    fun rootHeadersAreHeadings() {
-        show()
-
-        var node = composeRule.onNodeWithText("Appearance and icons", useUnmergedTree = true)
-            .fetchSemanticsNode()
-        var isHeading = false
-        repeat(6) {
-            if (!isHeading) {
-                isHeading = try {
-                    node.config[SemanticsProperties.Heading]
-                    true
-                } catch (_: IllegalStateException) {
-                    false
-                }
-                node = node.parent ?: return@repeat
-            }
-        }
-        assertEquals(true, isHeading)
-    }
-
-    @Test
     fun aSectionRowOpensItsPage() {
         show()
-        composeRule.onNodeWithText("Theme and wallpaper").performClick()
+        composeRule.onNodeWithText("Theme & wallpaper").performClick()
 
         assertEquals(listOf<SettingsEvent>(SettingsEvent.PageOpened(SettingsPage.Theme)), events)
     }
@@ -117,7 +87,7 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
     fun aPageShowsItsTitleAndTheWayBack() {
         show(SettingsPreviewData.theme)
 
-        composeRule.onNodeWithText("Theme and wallpaper").assertIsDisplayed()
+        composeRule.onNodeWithText("Theme & wallpaper").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
         assertEquals(SettingsEvent.PageClosed, events.single())
@@ -136,10 +106,10 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
         composeRule.mainClock.advanceTimeByFrame()
         composeRule.mainClock.advanceTimeByFrame()
         composeRule.onNodeWithText("About DastLauncher").assertExists()
-        composeRule.onNodeWithText("Appearance and icons").assertExists()
+        composeRule.onNodeWithText("Search settings").assertExists()
 
         composeRule.mainClock.autoAdvance = true
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Appearance and icons").assertIsDisplayed()
+        composeRule.onNodeWithText("Search settings").assertIsDisplayed()
     }
 }

@@ -51,7 +51,8 @@ internal class SettingsSearchTest {
 
     @Test
     fun aTitleMatchComesBeforeAMatchElsewhere() {
-        assertEquals(SearchableSetting.PitchBlack, search("dark").first())
+        assertEquals(SearchableSetting.IconContrast, search("contrast").first())
+        assertTrue(SearchableSetting.PitchBlack in search("dark"))
         assertTrue(SearchableSetting.Theme in search("dark"))
     }
 

@@ -30,13 +30,6 @@ class SettingsModelsDefaultsTest {
     }
 
     @Test
-    fun `pitch black is exactly the pure black theme`() {
-        assertTrue(AppearanceSettings(theme = ThemeMode.PureBlack).pitchBlack)
-        assertFalse(AppearanceSettings(theme = ThemeMode.Dark).pitchBlack)
-        assertFalse(AppearanceSettings(theme = ThemeMode.Light).pitchBlack)
-    }
-
-    @Test
     fun `home defaults keep labels rail suggestions and the button on`() {
         val home = HomeSettings()
 

@@ -223,7 +223,6 @@ private fun SegmentedCardGroupScope.actionRow(
             title = stringResource(titleRes),
             onClick = onClick,
             icon = rememberVectorPainter(icon),
-            showChevron = false,
             destructive = destructive,
         )
     }

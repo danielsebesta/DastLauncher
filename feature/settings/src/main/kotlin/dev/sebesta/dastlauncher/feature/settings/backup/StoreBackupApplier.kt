@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.BackupLayout
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
+import dev.sebesta.dastlauncher.data.backup.BackupTheme
 import dev.sebesta.dastlauncher.data.backup.ExportRequest
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.ImportCounts
@@ -180,6 +181,7 @@ internal class StoreBackupApplier @Inject constructor(
     private suspend fun applySettings(plan: ImportPlan) {
         val backupSettings = plan.applied.settings ?: return
         settings.setTheme(BackupSettingsMapping.themeOf(backupSettings))
+        settings.setPitchBlack(BackupTheme.blackBackground(backupSettings))
         backupSettings.numbers[SettingKey.HOME_DIM_PERCENT]?.let { settings.setWallpaperDim(it) }
         backupSettings.numbers[SettingKey.HOME_BLOCK_OFFSET_DP]?.let { settings.setHomeBlockOffset(it) }
         settings.setIconShape(AppIconShape.fromKey(backupSettings.texts[SettingKey.ICON_SHAPE]))

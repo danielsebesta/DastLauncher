@@ -41,7 +41,6 @@ internal fun HomeSettingsPage(
             setting(SearchableSetting.FavouriteNames) {
                 SettingsSwitchRow(
                     title = stringResource(R.string.settings_favourite_labels_title),
-                    summary = stringResource(R.string.settings_favourite_labels_summary),
                     checked = state.home.showFavouriteLabels,
                     onCheckedChange = { onEvent(SettingsEvent.ShowFavouriteLabelsChanged(it)) },
                     enabled = enabled,
@@ -96,7 +95,7 @@ private fun RotationDialog(selected: HomeRotation, onEvent: (SettingsEvent) -> U
 
 @StringRes
 internal fun homeAppStatus(isHomeApp: Boolean): Int =
-    if (isHomeApp) R.string.settings_home_app_is_home else R.string.settings_home_app_is_not_home
+    if (isHomeApp) R.string.onboarding_welcome_name else R.string.settings_home_app_is_not_home
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable

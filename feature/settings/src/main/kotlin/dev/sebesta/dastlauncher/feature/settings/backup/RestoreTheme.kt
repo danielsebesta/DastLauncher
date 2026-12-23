@@ -13,10 +13,9 @@ internal enum class RestoreTheme(@StringRes val label: Int) {
     ;
 
     companion object {
-        fun of(choice: String): RestoreTheme = when (choice) {
+        fun of(choice: String, blackBackground: Boolean): RestoreTheme = when (choice) {
             SettingKey.THEME_LIGHT -> Light
-            SettingKey.THEME_DARK -> Dark
-            SettingKey.THEME_PURE_BLACK -> PureBlack
+            SettingKey.THEME_DARK -> if (blackBackground) PureBlack else Dark
             else -> System
         }
     }

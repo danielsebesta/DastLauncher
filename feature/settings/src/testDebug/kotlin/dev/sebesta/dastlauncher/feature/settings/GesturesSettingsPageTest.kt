@@ -55,7 +55,7 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.gestures)
         composeRule.onNodeWithText("Off").performScrollTo()
         composeRule.onNodeWithText("Off").assertIsDisplayed()
-        composeRule.onNodeWithText("Turn on").performScrollTo().performClick()
+        composeRule.onNodeWithText("Lock screen service").performScrollTo().performClick()
 
         composeRule.onNodeWithText("Allow DastLauncher to lock the screen?").assertIsDisplayed()
         assertTrue(events.isEmpty())

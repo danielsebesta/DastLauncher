@@ -21,7 +21,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 
 ### 2.2 Choosing the source
 
-7. The page "Icons" has one list of icon sources and one choice. "Material You" and "Material Symbols" come first, then every installed pack in alphabetical order, by the collator of [app-index-and-profiles.md](app-index-and-profiles.md) rule 21. A themed pack carries the line "Themed icon pack". With "Material Symbols" chosen, the page also asks what an app without a symbol gets.
+7. The page "Icons" has one choice in two cards: "Icon style" with the built-in "Wallpaper colors" (called Material You elsewhere in this spec) and "Simple symbols" (Material Symbols), and below it "Icon packs" with every installed pack in alphabetical order, by the collator of [app-index-and-profiles.md](app-index-and-profiles.md) rule 21. With "Material Symbols" chosen, the page also asks what an app without a symbol gets.
 8. **Choice:** one source at a time, not an ordered list. Reason: the order of several packs was hard to explain and to predict, and an app the pack misses can be given any icon by hand (rule 45).
 9. A tap chooses the source at once and redraws Home; there is nothing to confirm.
 10. **Choice:** "Material You" is the default, and installing a pack never chooses it. Reason: restyling every row of Home because an app arrived is a surprise nobody asked for.

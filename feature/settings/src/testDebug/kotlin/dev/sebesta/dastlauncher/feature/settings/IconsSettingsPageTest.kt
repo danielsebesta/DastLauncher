@@ -36,10 +36,10 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
     fun listsPresetsBeforeInstalledPacks() {
         show(SettingsPreviewData.icons)
 
-        composeRule.onNodeWithText("Material You").assertIsDisplayed()
-        composeRule.onNodeWithText("Material Symbols").assertIsDisplayed()
-        composeRule.onNodeWithText("Basic icons").assertIsDisplayed()
-        composeRule.onNodeWithText("Themed icons").assertIsDisplayed()
+        composeRule.onNodeWithText("Wallpaper colors").assertIsDisplayed()
+        composeRule.onNodeWithText("Simple symbols").assertIsDisplayed()
+        composeRule.onNodeWithText("Outline").assertIsDisplayed()
+        composeRule.onNodeWithText("Retro").assertIsDisplayed()
 
         assertEquals(0, composeRule.onAllNodesWithText("System icons").fetchSemanticsNodes().size)
     }
@@ -49,10 +49,10 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.icons)
 
         val labels = listOf(
-            "Material You",
-            "Material Symbols",
-            "Basic icons",
-            "Themed icons",
+            "Wallpaper colors",
+            "Simple symbols",
+            "Outline",
+            "Retro",
         )
         val positions = labels.map { label ->
             composeRule.onNodeWithText(label).fetchSemanticsNode().positionInRoot.y
@@ -64,7 +64,7 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
     fun selectingMaterialYouEmitsThePresetEvent() {
         show(SettingsPreviewData.icons)
 
-        composeRule.onNodeWithText("Material You").performClick()
+        composeRule.onNodeWithText("Wallpaper colors").performClick()
 
         assertEquals(SettingsEvent.IconSourcePresetSelected(IconSourcePreset.MaterialYou), events.single())
     }
@@ -73,7 +73,7 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
     fun selectingAnInstalledPackStillEmitsIconPackSelected() {
         show(SettingsPreviewData.icons)
 
-        composeRule.onNodeWithText("Themed icons").performClick()
+        composeRule.onNodeWithText("Retro").performClick()
 
         assertEquals(SettingsEvent.IconPackSelected("org.example.themed"), events.single())
     }
@@ -109,7 +109,7 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
             ),
         )
 
-        composeRule.onNodeWithText("Material You").assertIsDisplayed()
+        composeRule.onNodeWithText("Wallpaper colors").assertIsDisplayed()
         assertEquals(
             IconSourcePreset.MaterialYou,
             selectedIconSourcePreset(emptyList()),
@@ -159,7 +159,7 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
                 selectedIconPacks = emptyList(),
             ),
         )
-        composeRule.onNodeWithText("Material Symbols").assertIsDisplayed()
+        composeRule.onNodeWithText("Simple symbols").assertIsDisplayed()
         assertEquals(
             IconSourcePreset.MaterialSymbols,
             selectedIconSourcePreset(emptyList(), materialSymbolsDefault = true),

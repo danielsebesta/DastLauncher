@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -49,42 +50,40 @@ internal fun SummarySettingsGroup(
         if (result) onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)))
     }
     val blocked = refused || (schedule.enabled && !permission.granted)
-    SettingsGroup(heading = stringResource(R.string.settings_summary_group_title), modifier = modifier) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-            SettingsCardGroup {
-                setting(SearchableSetting.NotificationSummary) {
-                    SettingsSwitchRow(
-                        title = stringResource(R.string.settings_summary_enabled_title),
-                        summary = stringResource(R.string.settings_summary_enabled_summary),
-                        checked = schedule.enabled,
-                        onCheckedChange = { on ->
-                            when {
-                                !on -> onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = false)))
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+        SettingsCardGroup {
+            setting(SearchableSetting.NotificationSummary) {
+                SettingsSwitchRow(
+                    title = stringResource(R.string.settings_summary_enabled_title),
+                    summary = stringResource(R.string.settings_summary_enabled_summary),
+                    checked = schedule.enabled,
+                    onCheckedChange = { on ->
+                        when {
+                            !on -> onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = false)))
 
-                                permission.granted -> onEvent(
-                                    SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)),
-                                )
+                            permission.granted -> onEvent(
+                                SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)),
+                            )
 
-                                else -> explaining = true
-                            }
-                        },
-                        enabled = !state.isLoading,
-                    )
-                }
-            }
-            if (blocked) {
-                SummaryBlockedBanner(onDismiss = { refused = false })
-            }
-            if (schedule.enabled && !state.notificationAccessGranted && !accessCardDismissed) {
-                NotificationAccessCard(
-                    onAllow = onAllowNotificationAccess,
-                    onNotNow = { accessCardDismissed = true },
-                    modifier = Modifier.padding(horizontal = Spacing.Large),
+                            else -> explaining = true
+                        }
+                    },
+                    enabled = !state.isLoading,
                 )
             }
-            if (schedule.enabled) {
-                SummaryTimesSection(schedule = schedule, enabled = !state.isLoading, onEvent = onEvent)
-            }
+        }
+        if (blocked) {
+            SummaryBlockedBanner(onDismiss = { refused = false })
+        }
+        if (schedule.enabled && !state.notificationAccessGranted && !accessCardDismissed) {
+            NotificationAccessCard(
+                onAllow = onAllowNotificationAccess,
+                onNotNow = { accessCardDismissed = true },
+                modifier = Modifier.padding(horizontal = Spacing.Large),
+            )
+        }
+        if (schedule.enabled) {
+            SummaryTimesSection(schedule = schedule, enabled = !state.isLoading, onEvent = onEvent)
         }
     }
     if (explaining) {
@@ -124,6 +123,7 @@ private fun SummaryTimesSection(
                 onChange = { onEvent(SettingsEvent.SummaryScheduleChanged(it)) },
                 modifier = Modifier.padding(horizontal = Spacing.Large),
                 enabled = enabled,
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
             )
         }
     }

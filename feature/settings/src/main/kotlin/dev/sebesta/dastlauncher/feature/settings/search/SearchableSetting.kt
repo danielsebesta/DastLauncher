@@ -67,8 +67,7 @@ enum class SearchableSetting(
     IconInvert(
         SettingsPage.Icons,
         R.string.settings_icon_invert_title,
-        listOf(R.string.settings_icon_invert_summary),
-        R.string.settings_search_synonyms_icon_invert,
+        synonyms = R.string.settings_search_synonyms_icon_invert,
     ),
     IconShape(
         SettingsPage.Icons,
@@ -105,7 +104,7 @@ enum class SearchableSetting(
     SetupGuide(
         SettingsPage.Root,
         R.string.settings_guide_title,
-        listOf(R.string.settings_guide_summary),
+        listOf(R.string.settings_root_guide),
         R.string.settings_search_synonyms_guide,
     ),
     HomeScreenApp(
@@ -144,14 +143,12 @@ enum class SearchableSetting(
     FavouriteNames(
         SettingsPage.Home,
         R.string.settings_favourite_labels_title,
-        listOf(R.string.settings_favourite_labels_summary),
-        R.string.settings_search_synonyms_favourite_names,
+        synonyms = R.string.settings_search_synonyms_favourite_names,
     ),
     ShowRail(
         SettingsPage.Rail,
         R.string.settings_rail_title,
-        listOf(R.string.settings_rail_summary),
-        R.string.settings_search_synonyms_rail,
+        synonyms = R.string.settings_search_synonyms_rail,
     ),
     BluetoothDevice(
         SettingsPage.Glance,
@@ -167,8 +164,7 @@ enum class SearchableSetting(
     TickPerLetter(
         SettingsPage.Rail,
         R.string.settings_tick_title,
-        listOf(R.string.settings_tick_summary),
-        R.string.settings_search_synonyms_tick,
+        synonyms = R.string.settings_search_synonyms_tick,
     ),
     Suggestions(
         SettingsPage.Home,
@@ -191,13 +187,13 @@ enum class SearchableSetting(
     DastButton(
         SettingsPage.DastButton,
         R.string.settings_dast_button_title,
-        listOf(R.string.settings_dast_button_group, R.string.settings_dast_button_summary),
+        listOf(R.string.settings_dast_button_group),
         R.string.settings_search_synonyms_dast_button,
     ),
     DastButtonLogo(
         SettingsPage.DastButton,
         R.string.settings_dast_button_logo_title,
-        listOf(R.string.settings_dast_button_group, R.string.settings_dast_button_logo_summary),
+        listOf(R.string.settings_dast_button_group),
         R.string.settings_search_synonyms_dast_button_logo,
     ),
     DastButtonTap(
@@ -357,13 +353,11 @@ enum class SearchableSetting(
     LockService(
         SettingsPage.Gestures,
         R.string.settings_gesture_lock_service_title,
-        listOf(R.string.settings_gesture_lock_service_summary_off),
-        R.string.settings_search_synonyms_lock,
+        synonyms = R.string.settings_search_synonyms_lock,
     ),
     ResetGestures(
         SettingsPage.Gestures,
         R.string.settings_gestures_reset,
-        listOf(R.string.settings_gestures_reset_summary),
     ),
     PrivateSpace(
         SettingsPage.Privacy,
@@ -378,10 +372,7 @@ enum class SearchableSetting(
     PrivateSpaceHideWhenLocked(
         SettingsPage.Privacy,
         R.string.settings_private_space_hide_title,
-        listOf(
-            R.string.settings_private_space_hide_summary,
-            R.string.settings_private_space_title,
-        ),
+        listOf(R.string.settings_private_space_title),
         R.string.settings_search_synonyms_private_space,
         requiresAndroid15 = true,
     ),
@@ -406,7 +397,7 @@ enum class SearchableSetting(
     Restart(
         SettingsPage.Root,
         R.string.settings_restart_title,
-        listOf(R.string.settings_restart_summary),
+        listOf(R.string.settings_root_restart),
         R.string.settings_search_synonyms_restart,
     ),
     Version(SettingsPage.About, R.string.settings_about_version),

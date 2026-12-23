@@ -11,7 +11,7 @@ internal object IconThemeConfiguration {
         val night = when (themeMode) {
             ThemeMode.System -> host.uiMode and Configuration.UI_MODE_NIGHT_MASK
             ThemeMode.Light -> Configuration.UI_MODE_NIGHT_NO
-            ThemeMode.Dark, ThemeMode.PureBlack -> Configuration.UI_MODE_NIGHT_YES
+            ThemeMode.Dark -> Configuration.UI_MODE_NIGHT_YES
         }
         return Configuration(host).apply {
             uiMode = uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or night

@@ -20,7 +20,8 @@ internal object SettingsPreviewData {
     val theme = SettingsUiState(
         page = SettingsPage.Theme,
         appearance = AppearanceSettings(
-            theme = ThemeMode.PureBlack,
+            theme = ThemeMode.Dark,
+            pitchBlack = true,
             homeDimPercent = 30,
             iconShape = AppIconShape.Circle,
         ),
@@ -30,8 +31,8 @@ internal object SettingsPreviewData {
     val icons = SettingsUiState(
         page = SettingsPage.Icons,
         installedIconPacks = listOf(
-            InstalledIconPackOption("org.example.basic", "Basic icons", themed = false),
-            InstalledIconPackOption("org.example.themed", "Themed icons", themed = true),
+            InstalledIconPackOption("org.example.basic", "Outline", themed = false),
+            InstalledIconPackOption("org.example.themed", "Retro", themed = true),
         ),
         isLoading = false,
     )

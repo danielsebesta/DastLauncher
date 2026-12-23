@@ -5,12 +5,14 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -28,17 +30,17 @@ fun SummaryTimesGroup(
     onChange: (SummarySchedule) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
 ) {
     var editing by remember { mutableStateOf<SummaryTime?>(null) }
     var adding by remember { mutableStateOf(false) }
-    SegmentedCardGroup(modifier = modifier) {
+    SegmentedCardGroup(modifier = modifier, containerColor = containerColor) {
         items(schedule.times) { time ->
             val label = rememberSummaryTimeLabel(time)
             SettingsNavigationRow(
                 title = label,
                 onClick = { editing = time },
                 enabled = enabled,
-                showChevron = false,
                 trailingContent = if (schedule.times.size > 1) {
                     {
                         IconButton(onClick = { onChange(schedule.withoutTime(time)) }, enabled = enabled) {
@@ -60,7 +62,6 @@ fun SummaryTimesGroup(
                     onClick = { adding = true },
                     icon = rememberVectorPainter(Icons.Outlined.Add),
                     enabled = enabled,
-                    showChevron = false,
                 )
             }
         }

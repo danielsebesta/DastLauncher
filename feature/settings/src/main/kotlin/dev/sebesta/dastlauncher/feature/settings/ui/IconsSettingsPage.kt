@@ -83,15 +83,21 @@ internal fun IconsSettingsPage(
                             )
                         }
                     }
-                    unindexed(state.installedIconPacks) { pack ->
-                        IconPackOptionRow(
-                            label = pack.label,
-                            summary = if (pack.themed) stringResource(R.string.settings_icon_pack_themed) else null,
-                            leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
-                            selected = selectedPack == pack.packageName,
-                            enabled = !state.isLoading,
-                            onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
-                        )
+                }
+            }
+            if (state.installedIconPacks.isNotEmpty()) {
+                SettingsGroup(stringResource(R.string.settings_icon_packs_heading)) {
+                    SettingsCardGroup {
+                        unindexed(state.installedIconPacks) { pack ->
+                            IconPackOptionRow(
+                                label = pack.label,
+                                summary = null,
+                                leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
+                                selected = selectedPack == pack.packageName,
+                                enabled = !state.isLoading,
+                                onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
+                            )
+                        }
                     }
                 }
             }

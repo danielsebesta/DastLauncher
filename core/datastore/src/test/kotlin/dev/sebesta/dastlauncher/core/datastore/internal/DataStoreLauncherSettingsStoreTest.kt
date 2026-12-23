@@ -132,6 +132,32 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
+    fun `the pure black theme of earlier versions reads as dark with black surfaces`() = runTest {
+        val fake = FakeStore()
+        fake.edit { it[stringPreferencesKey("theme_mode")] = "PureBlack" }
+        val store = DataStoreLauncherSettingsStore(fake)
+
+        assertEquals(ThemeMode.Dark, store.themeMode.first())
+        assertEquals(true, store.pitchBlack.first())
+
+        store.setThemeMode(ThemeMode.System)
+        assertEquals(ThemeMode.System, store.themeMode.first())
+        assertEquals(true, store.pitchBlack.first())
+    }
+
+    @Test
+    fun `turning black surfaces off after an upgrade keeps the dark theme`() = runTest {
+        val fake = FakeStore()
+        fake.edit { it[stringPreferencesKey("theme_mode")] = "PureBlack" }
+        val store = DataStoreLauncherSettingsStore(fake)
+
+        store.setPitchBlack(false)
+
+        assertEquals(ThemeMode.Dark, store.themeMode.first())
+        assertEquals(false, store.pitchBlack.first())
+    }
+
+    @Test
     fun `an unknown stored theme name reads as system`() = runTest {
         val fake = FakeStore()
         fake.edit { it[stringPreferencesKey("theme_mode")] = "Neon" }

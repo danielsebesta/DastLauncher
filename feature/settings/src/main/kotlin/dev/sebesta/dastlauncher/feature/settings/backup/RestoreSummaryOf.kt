@@ -20,7 +20,10 @@ internal fun restoreSummary(
             isSelected = section in selected,
         )
     },
-    theme = RestoreTheme.of(BackupTheme.effectiveChoice(document.settings)),
+    theme = RestoreTheme.of(
+        choice = BackupTheme.choice(document.settings),
+        blackBackground = BackupTheme.blackBackground(document.settings),
+    ),
     dimPercent = document.settings.numbers[SettingKey.HOME_DIM_PERCENT] ?: 0,
     invalidSections = BackupSection.entries.filter { it in plan.invalidSections },
     warnings = backupNotes(plan.warnings),

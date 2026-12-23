@@ -94,13 +94,12 @@ internal object BackupSettingsMapping {
                 SettingKey.NOTIFICATION_SUMMARY_TIMES to summarySchedule.times.map(SummaryTime::format),
             ),
         )
-        return BackupTheme.withChoice(base, themeWire(appearance.theme))
+        return BackupTheme.with(base, themeWire(appearance.theme), appearance.pitchBlack)
     }
 
-    fun themeOf(settings: BackupSettings): ThemeMode = when (BackupTheme.effectiveChoice(settings)) {
+    fun themeOf(settings: BackupSettings): ThemeMode = when (BackupTheme.choice(settings)) {
         SettingKey.THEME_LIGHT -> ThemeMode.Light
         SettingKey.THEME_DARK -> ThemeMode.Dark
-        SettingKey.THEME_PURE_BLACK -> ThemeMode.PureBlack
         else -> ThemeMode.System
     }
 
@@ -168,7 +167,6 @@ internal object BackupSettingsMapping {
         ThemeMode.System -> SettingKey.THEME_SYSTEM
         ThemeMode.Light -> SettingKey.THEME_LIGHT
         ThemeMode.Dark -> SettingKey.THEME_DARK
-        ThemeMode.PureBlack -> SettingKey.THEME_PURE_BLACK
     }
 
     private const val FONT_CUSTOM: String = "custom"

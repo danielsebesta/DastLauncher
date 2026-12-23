@@ -15,7 +15,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Changed
 - Notifications are easier to read. Chats show the last messages and who sent them, emails keep the sender, the subject and the text apart, and a sent photo appears as a small picture. Apps with several accounts, such as Instagram, show which one it is about.
 - Today's steps have a shoe icon instead of a walking figure.
-- Settings are sorted into clear groups. Every item has its own icon and shows its current value, and long pages are split into shorter ones.
+- Settings are shorter and easier to read: clear groups, plain names, one line under each item and no repeated values. Built-in icon styles and installed icon packs have their own lists.
+- "Pure black" is a switch of its own. It works with the system theme too, and no longer keeps the launcher dark all day.
 - Search opens only after a clear swipe up: a long pull, or a short quick flick. A small pull just stretches Home a little, and search no longer shows through.
 - Swiping up or down on Home vibrates once, when search or the notifications open. Pulling and letting go is silent.
 - The alphabet stays in its place when you touch it. The letters bow out in a smaller, rounder wave, and app names stay readable next to it.

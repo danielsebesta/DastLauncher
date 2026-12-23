@@ -95,15 +95,16 @@ W8. "What's new" in the About group of the settings root opens the same sheet wi
 ### Settings structure
 
 24. The settings root shows, from top: the search bar; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then the six groups of rule 25.
-25. The root lists the sections in six groups, each with a heading. Every row carries an icon and a second line: the current value where the section has one, otherwise what the section is for.
-    - **Appearance and icons:** Theme and wallpaper (theme, black background, wallpaper dim); Icons (icon pack, icon shape, apps the pack does not know); Text and language (font, font size, language).
-    - **Home screen and alphabet:** Home screen (home screen app, favourite names, suggestions, status bar, rotation); Alphabet rail (thumb side, show the rail, tick per letter, sorting); Clock and header (clock style, clock and date taps, Bluetooth, steps); Dast Button; Modes.
-    - **Notifications and media:** Notifications (access, previews, scheduled summary).
-    - **Gestures and search:** Gestures (actions, lock service); Search (sources, Enter, web search, usage learning).
-    - **Backup and guide:** Backup and reset; Setup guide; Profiles and privacy (work, Private Space), listed only where the phone supports Private Space.
+25. The root lists the sections in six groups, each one card without a heading. Every row carries an icon and a second line of two to four words that says what is inside, never a current value (maintainer decision, 2026-12-23).
+    - **Appearance:** Theme and wallpaper (theme, black background, wallpaper dim); Icons (icon pack, icon shape, apps the pack does not know); Text and language (font, font size, language).
+    - **Home:** Home screen (home screen app, favourite names, suggestions, status bar, rotation); Alphabet rail (thumb side, show the rail, tick per letter, sorting); Clock and header (clock style, clock and date taps, Bluetooth, steps); Dast Button; Modes.
+    - **Notifications:** Notifications (access, previews, scheduled summary).
+    - **Controls:** Gestures (actions, lock service); Search (sources, Enter, web search, usage learning).
+    - **Backup:** Backup and reset; Setup guide; Profiles and privacy (work, Private Space), listed only where the phone supports Private Space.
     - **About:** What's new, Restart launcher, About DastLauncher (version, app info, licence, source).
 25a. A setting has one place. A row that only runs an action (Setup guide, What's new, Restart launcher) sits on the root and runs at once, also from settings search.
 25b. "Restart launcher" ends the launcher's process and opens home in a new one. It writes and deletes nothing, needs no confirmation, and is an orderly exit, so the crash history that opens the recovery screen does not count it.
+25c. **Wording and rhythm** (maintainer decision, 2026-12-23). Settings read like those of the system: a title of one to four words, and under it at most one line, either the value of that one setting or a short note. A note that repeats the title is left out. No values joined with dots, no sentences, no sample text in a row. `SettingsRowRhythmTest` checks in every language that no text on a settings page takes more than one line at the default font size.
 26. Every change takes effect immediately and is saved; there is no Save button. A value that fails to save reverts and a snackbar says so.
 27. Controls: a switch row for on/off (the whole row toggles); a slider with its value shown for ranges; a connected button group for two to four short exclusive choices; a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices; a reorderable list with drag handles and move actions for ordered choices; the app picker for app targets. Destructive actions are error-coloured text buttons with a confirmation dialog.
 28. Theme and wallpaper, Icons, Text and language, and Home screen open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge.
@@ -209,7 +210,7 @@ W8. "What's new" in the About group of the settings root opens the same sheet wi
 | Theme and wallpaper | Black background in dark theme | Switch | Off | customisation |
 | Theme and wallpaper | Wallpaper dim | Slider, 0–80 % | 25 % | customisation |
 | Text and language | Font | List picker | Bundled font | customisation |
-| Icons | Icon pack | One choice from a list | Material You | icon packs |
+| Icons | Icon style or icon pack | One choice from two lists | Wallpaper colors | icon packs |
 | Icons | Icon shape | List picker | System shape | customisation |
 | Home screen | Show icons / Show labels | Switches (rule 37) | On / On | home |
 | Text and language | Language | Opens system page | Current app language | this spec |

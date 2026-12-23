@@ -31,7 +31,6 @@ internal fun RailSettingsPage(
             setting(SearchableSetting.ShowRail) {
                 SettingsSwitchRow(
                     title = stringResource(R.string.settings_rail_title),
-                    summary = stringResource(R.string.settings_rail_summary),
                     checked = state.home.showRail,
                     onCheckedChange = { onEvent(SettingsEvent.ShowRailChanged(it)) },
                     enabled = enabled,
@@ -48,7 +47,6 @@ internal fun RailSettingsPage(
             setting(SearchableSetting.TickPerLetter) {
                 SettingsSwitchRow(
                     title = stringResource(R.string.settings_tick_title),
-                    summary = stringResource(R.string.settings_tick_summary),
                     checked = state.home.tickPerLetter,
                     onCheckedChange = { onEvent(SettingsEvent.TickPerLetterChanged(it)) },
                     enabled = enabled && state.home.showRail,

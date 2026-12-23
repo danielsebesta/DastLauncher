@@ -16,9 +16,9 @@ internal class RailSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theRailSwitchesToggleAtOnce() {
         show(SettingsPreviewData.rail)
-        composeRule.onNode(hasText("Alphabet rail") and hasClickAction()).performScrollTo().performClick()
+        composeRule.onNode(hasText("Show alphabet rail") and hasClickAction()).performScrollTo().performClick()
         composeRule.onNodeWithText("Vibrate on each letter").performScrollTo().performClick()
-        composeRule.onNodeWithText("Sort each letter by usage").performScrollTo().performClick()
+        composeRule.onNodeWithText("Sort by usage").performScrollTo().performClick()
 
         assertEquals(
             listOf<SettingsEvent>(

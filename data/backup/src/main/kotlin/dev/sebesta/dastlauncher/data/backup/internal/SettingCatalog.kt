@@ -57,7 +57,7 @@ internal fun BackupSettings.resolved(): BackupSettings {
     migrateLegacyDim(numbers)
     migrateLegacyCornerActions(choices)
     val resolved = BackupSettings(flags, numbers, texts, choices, lists)
-    return BackupTheme.withChoice(resolved, BackupTheme.effectiveChoice(this))
+    return BackupTheme.with(resolved, BackupTheme.choice(this), BackupTheme.blackBackground(this))
 }
 
 private fun BackupSettings.migrateLegacyDim(numbers: MutableMap<String, Int>) {

@@ -221,7 +221,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s متصل، البطارية %2$d%%</string>
   <string name="glance_bluetooth_action_choose">اختيار جهاز بلوتوث</string>
   <string name="glance_menu_bluetooth">جهاز بلوتوث</string>
-  <string name="glance_menu_bluetooth_summary">عرض جهاز متصل وبطاريته</string>
+  <string name="glance_menu_bluetooth_summary">الاسم ومستوى البطارية</string>
   <string name="glance_menu_bluetooth_choose">اختيار جهاز</string>
   <string name="glance_bluetooth_title">جهاز بلوتوث</string>
   <string name="glance_bluetooth_show_on_home">العرض على الشاشة الرئيسية</string>
@@ -259,7 +259,7 @@
   <string name="glance_bluetooth_icon_generic">بلوتوث</string>
   <string name="glance_summary_just_now">الآن</string>
   <string name="glance_menu_steps">الخطوات</string>
-  <string name="glance_menu_steps_summary">خطوات اليوم من Health Connect</string>
+  <string name="glance_menu_steps_summary">من Health Connect</string>
   <string name="glance_action_open_steps">فتح Health Connect</string>
   <string name="glance_steps_privacy_title">تبقى خطواتك على هذا الهاتف</string>
   <string name="glance_steps_privacy_reads">يقرأ DastLauncher عدد خطوات اليوم ويعرضه بجانب التاريخ. لا يقرأ أي شيء آخر من Health Connect ولا يكتب فيه شيئًا.</string>

@@ -29,13 +29,6 @@ internal object ModesNavigation {
         else -> null
     }
 
-    fun rootSummary(state: ModesUiState): ModesRootSummary {
-        val pinned = state.modes.firstOrNull { it.id == state.manualModeId }
-        if (pinned != null) return ModesRootSummary.Pinned(pinned.name)
-        val active = state.active.mode
-        return if (active != null) ModesRootSummary.Active(active.name) else ModesRootSummary.Automatic
-    }
-
     fun sanitiseDraft(draft: LauncherMode): LauncherMode = draft.copy(
         favourites = draft.favourites.cleanEntries(),
         hidden = draft.hidden.cleanEntries(),
@@ -47,12 +40,4 @@ internal object ModesNavigation {
         filter { it.profileKind != ProfileKind.Private }
             .filter { it.packageName.isNotBlank() && it.activityName.isNotBlank() }
             .distinct()
-}
-
-internal sealed interface ModesRootSummary {
-    data object Automatic : ModesRootSummary
-
-    data class Pinned(val modeName: String) : ModesRootSummary
-
-    data class Active(val modeName: String) : ModesRootSummary
 }

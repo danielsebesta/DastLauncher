@@ -206,7 +206,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s מחובר, סוללה ב-%2$d%%</string>
   <string name="glance_bluetooth_action_choose">בחירת מכשיר Bluetooth</string>
   <string name="glance_menu_bluetooth">מכשיר Bluetooth</string>
-  <string name="glance_menu_bluetooth_summary">הצגת מכשיר מחובר והסוללה שלו</string>
+  <string name="glance_menu_bluetooth_summary">שם ורמת סוללה</string>
   <string name="glance_menu_bluetooth_choose">בחירת מכשיר</string>
   <string name="glance_bluetooth_title">מכשיר Bluetooth</string>
   <string name="glance_bluetooth_show_on_home">הצגה במסך הבית</string>
@@ -244,7 +244,7 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">עכשיו</string>
   <string name="glance_menu_steps">צעדים</string>
-  <string name="glance_menu_steps_summary">הצעדים של היום מ-Health Connect</string>
+  <string name="glance_menu_steps_summary">מ-Health Connect</string>
   <string name="glance_action_open_steps">פתיחת Health Connect</string>
   <string name="glance_steps_privacy_title">הצעדים שלכם נשארים בטלפון הזה</string>
   <string name="glance_steps_privacy_reads">DastLauncher קורא את מספר הצעדים של היום ומציג אותו ליד התאריך. הוא לא קורא שום דבר נוסף מ-Health Connect ולא כותב לשם דבר.</string>

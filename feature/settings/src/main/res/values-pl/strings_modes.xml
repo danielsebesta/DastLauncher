@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_modes_title">Tryby</string>
-  <string name="settings_modes_summary_none">Automatycznie</string>
-  <string name="settings_modes_summary_pinned">Tryb %1$s przypięty</string>
   <string name="settings_modes_summary_active">Tryb %1$s aktywny</string>
   <string name="settings_modes_add">Dodaj tryb</string>
   <string name="settings_modes_limit">Możesz mieć do 16 trybów</string>
   <string name="settings_modes_empty">Nie ma jeszcze trybów. Tryb pokazuje własne ulubione i ukrywa aplikacje według harmonogramu, według tagu NFC albo na Twoje życzenie.</string>
-  <string name="settings_modes_automatic">Automatycznie (harmonogram i NFC)</string>
+  <string name="settings_modes_automatic">Automatycznie</string>
   <string name="settings_modes_active">Aktywny</string>
-  <string name="settings_modes_active_manual">Aktywny, przypięty przez Ciebie</string>
-  <string name="settings_modes_active_nfc">Aktywny, tag NFC</string>
-  <string name="settings_modes_active_schedule">Aktywny, harmonogram</string>
   <string name="settings_modes_manual_only">Tylko ręcznie</string>
   <string name="settings_modes_weekdays">Dni powszednie</string>
   <string name="settings_modes_weekend">Weekend</string>
@@ -68,7 +63,7 @@
     <item quantity="many">%1$d aplikacji w trybach nie jest jeszcze zainstalowanych. Zostają w trybach.</item>
     <item quantity="other">%1$d aplikacji w trybach nie jest jeszcze zainstalowanych. Zostają w trybach.</item>
   </plurals>
-  <string name="settings_modes_intro">Tryb daje ekranowi głównemu własne ulubione, ukryte aplikacje i tapetę. Włącza się według harmonogramu, tagiem NFC albo gdy go wybierzesz.</string>
+  <string name="settings_modes_intro">Tryby zmieniają ulubione, ukryte aplikacje i tapetę.</string>
   <string name="settings_modes_group_current">Używany tryb</string>
   <string name="settings_modes_group_list">Twoje tryby</string>
   <string name="settings_mode_group_home">Na ekranie głównym</string>

@@ -6,17 +6,12 @@
   <string name="home_mode_pinned">%1$s è fissata. Scegli Automatica per usare pianificazione e NFC.</string>
   <string name="home_mode_switcher">Modalità: %1$s</string>
   <string name="settings_modes_title">Modalità</string>
-  <string name="settings_modes_summary_none">Automatica</string>
-  <string name="settings_modes_summary_pinned">%1$s fissata</string>
   <string name="settings_modes_summary_active">%1$s attiva</string>
   <string name="settings_modes_add">Aggiungi modalità</string>
   <string name="settings_modes_limit">Puoi avere fino a 16 modalità</string>
   <string name="settings_modes_empty">Nessuna modalità ancora. Una modalità mostra i propri preferiti e nasconde app, in base a una pianificazione, a un tag NFC o quando la scegli.</string>
-  <string name="settings_modes_automatic">Automatica (pianificazione e NFC)</string>
+  <string name="settings_modes_automatic">Automatica</string>
   <string name="settings_modes_active">Attiva</string>
-  <string name="settings_modes_active_manual">Attiva, fissata da te</string>
-  <string name="settings_modes_active_nfc">Attiva, tag NFC</string>
-  <string name="settings_modes_active_schedule">Attiva, pianificata</string>
   <string name="settings_modes_manual_only">Solo manuale</string>
   <string name="settings_modes_weekdays">Giorni feriali</string>
   <string name="settings_modes_weekend">Fine settimana</string>
@@ -66,7 +61,7 @@
     <item quantity="many">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
     <item quantity="other">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
   </plurals>
-  <string name="settings_modes_intro">Una modalità dà alla schermata Home preferiti, app nascoste e sfondo propri. Si attiva in base a una pianificazione, con un tag NFC o quando la scegli.</string>
+  <string name="settings_modes_intro">Le modalità cambiano preferiti, app nascoste e sfondo.</string>
   <string name="settings_modes_group_current">Modalità in uso</string>
   <string name="settings_modes_group_list">Le tue modalità</string>
   <string name="settings_mode_group_home">Nella Home</string>

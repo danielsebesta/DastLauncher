@@ -27,7 +27,6 @@ import dev.sebesta.dastlauncher.core.ui.back.BackPreviewHandler
 import dev.sebesta.dastlauncher.core.ui.back.rememberBackPreview
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
-import dev.sebesta.dastlauncher.feature.settings.modes.ModesRootSummary
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
@@ -45,7 +44,6 @@ internal fun SettingsScreen(
     clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
     clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
-    modes: ModesRootSummary = ModesRootSummary.Automatic,
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val backPreview = rememberBackPreview()
@@ -62,7 +60,7 @@ internal fun SettingsScreen(
                 label = "settings page",
             ) { page, pageState ->
                 if (page == SettingsPage.Root) {
-                    SettingsRootScaffold(state = pageState, onEvent = onEvent, clockStyle = clockStyle, modes = modes)
+                    SettingsRootScaffold(state = pageState, onEvent = onEvent)
                 } else {
                     SettingsSubPage(
                         state = pageState,
@@ -84,8 +82,6 @@ internal fun SettingsScreen(
 private fun SettingsRootScaffold(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
-    clockStyle: GlanceClockStyle,
-    modes: ModesRootSummary,
 ) {
     val scroll = rememberDastTopAppBarScroll()
     Column(
@@ -97,7 +93,7 @@ private fun SettingsRootScaffold(
             .nestedScroll(scroll.nestedScrollConnection),
     ) {
         SettingsHeader(title = stringResource(SettingsPage.Root.title), scroll = scroll)
-        SettingsRootList(state, onEvent, Modifier.weight(1f), clockStyle, modes)
+        SettingsRootList(state, onEvent, Modifier.weight(1f))
     }
 }
 

@@ -40,8 +40,8 @@ class HomeWithSearchTest {
         activity.get().setContent {
             DastLauncherTheme {
                 HomeWithSearch(
-                    home = { onOpenSearch, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
-                    search = { initialText, onClose, _, progress ->
+                    home = { onOpenSearch, _, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
+                    search = { initialText, onClose, progress ->
                         openProgress = progress
                         SearchStandIn(initialText, onClose)
                     },
@@ -55,8 +55,8 @@ class HomeWithSearchTest {
         homeActivity.get().setContent {
             DastLauncherTheme {
                 HomeWithSearch(
-                    home = { onOpenSearch, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
-                    search = { initialText, onClose, _, _ -> SearchStandIn(initialText, onClose) },
+                    home = { onOpenSearch, _, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
+                    search = { initialText, onClose, _ -> SearchStandIn(initialText, onClose) },
                 )
             }
         }

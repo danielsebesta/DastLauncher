@@ -42,6 +42,7 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.SPATIAL_PHASE_SCALE
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeIn
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeOut
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OverlayScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
@@ -56,6 +57,7 @@ import dev.sebesta.dastlauncher.feature.home.ui.HomeShortcutSheet
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
 import dev.sebesta.dastlauncher.feature.home.ui.PopupFallbackTick
 import dev.sebesta.dastlauncher.feature.home.ui.RowPopupHost
+import dev.sebesta.dastlauncher.feature.home.ui.leavesUnder
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerEvent
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerPause
 import kotlinx.coroutines.coroutineScope
@@ -75,6 +77,7 @@ fun HomeScreen(
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
+    cover: () -> Float = { 0f },
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -100,9 +103,11 @@ fun HomeScreen(
             label = "home screen phase",
         ) { phase, currentState ->
             when (phase) {
-                HomePhase.Loading -> LoadingContent()
+                HomePhase.Loading -> Covered(cover) { LoadingContent() }
 
-                HomePhase.Unavailable -> UnavailableContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
+                HomePhase.Unavailable -> Covered(cover) {
+                    UnavailableContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
+                }
 
                 HomePhase.Ready -> {
                     val readyState = currentState as? HomeUiState.Ready ?: return@AnimatedStateContent
@@ -116,6 +121,7 @@ fun HomeScreen(
                         widget = widget,
                         setupCards = setupCards,
                         loadShortcutRowIcon = loadShortcutRowIcon,
+                        cover = cover,
                     )
                     PopupFallbackTick(readyState.popupFallbacks)
                     HomeReadyOverlays(
@@ -138,6 +144,12 @@ fun HomeScreen(
         }
         SnackbarHost(snackbarHost, Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
     }
+}
+
+@Composable
+private fun Covered(cover: () -> Float, content: @Composable () -> Unit) {
+    OverlayScrim(progress = cover)
+    Box(Modifier.fillMaxSize().leavesUnder(cover)) { content() }
 }
 
 @Composable

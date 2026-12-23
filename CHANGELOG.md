@@ -8,6 +8,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Changed
 - Search opens only after a clear swipe up: a long pull, or a short quick flick. A small pull just stretches Home a little, and search no longer shows through.
 - Swiping up or down on Home vibrates once, when search or the notifications open. Pulling and letting go is silent.
+- The alphabet stays in its place when you touch it. The letters bow out in a smaller, rounder wave, and app names stay readable next to it.
+- The alphabet, the app list and search now share one background, so nothing changes color or flickers between them.
 
 ### Fixed
 - The launcher no longer crashes when an icon pack is installed or chosen.

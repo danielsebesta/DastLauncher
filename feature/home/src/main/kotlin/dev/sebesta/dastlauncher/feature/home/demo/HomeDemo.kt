@@ -43,7 +43,6 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailInput
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
-import dev.sebesta.dastlauncher.feature.home.rail.RailRoom
 import dev.sebesta.dastlauncher.feature.home.ui.AlphabetRail
 import dev.sebesta.dastlauncher.feature.home.ui.HomeTokens
 import dev.sebesta.dastlauncher.feature.home.ui.InDirection
@@ -135,18 +134,13 @@ private fun rememberDemoController(
         val layout = with(density) {
             RailLayout.compute(
                 windowWidth = width,
-                railTop = height * HomeTokens.SCRUB_RAIL_TOP_FRACTION,
+                railTop = Spacing.Large.toPx(),
                 columnBottom = height - Spacing.ExtraLarge.toPx(),
                 entryCount = entries.size,
                 stripWidth = Sizes.MinTouchTarget.toPx(),
                 minPitch = HomeTokens.MinPitch.toPx(),
                 maxPitch = HomeTokens.MaxPitch.toPx(),
                 thumbSide = ThumbSide.Right,
-                room = RailRoom(
-                    top = Spacing.Large.toPx(),
-                    bottom = height - Spacing.Large.toPx(),
-                    pitch = HomeTokens.ScrubPitch.toPx(),
-                ),
             )
         }
         RailController(

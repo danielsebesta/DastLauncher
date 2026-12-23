@@ -1,9 +1,6 @@
 package dev.sebesta.dastlauncher.home
 
 import android.content.Intent
-import android.os.Build
-import android.view.Window
-import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.Animatable
@@ -23,33 +20,25 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.HomeActivity
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
-import kotlinx.coroutines.delay
-import kotlin.math.roundToInt
 import androidx.core.util.Consumer as IntentConsumer
-import java.util.function.Consumer as BlurStateConsumer
 
 @Composable
 internal fun HomeWithSearch(
     home: @Composable (
         onOpenSearch: (String) -> Unit,
         covered: Boolean,
+        openProgress: () -> Float,
         modifier: Modifier,
     ) -> Unit,
     search: @Composable (
         initialText: String,
         onClose: (quietly: Boolean) -> Unit,
-        blurred: Boolean,
         openProgress: () -> Float,
     ) -> Unit,
     modifier: Modifier = Modifier,
@@ -69,7 +58,6 @@ internal fun HomeWithSearch(
     CloseOnHomeButton(enabled = searchOpen) { closeSearch(false) }
     ScreenOffEffect { if (searchOpen) closeSearch(true) }
     OpenOnSearchKey(openSearch)
-    val crossWindowBlurEnabled = rememberSearchBlur(searchOpen) { closingQuietly }
     val overlay = rememberSearchOverlay(searchOpen) { closingQuietly }
     val overlayShown by remember(overlay) { derivedStateOf { overlay.value > 0f } }
 
@@ -77,18 +65,11 @@ internal fun HomeWithSearch(
         home(
             openSearch,
             searchOpen,
-            (if (searchOpen) Modifier.clearAndSetSemantics {} else Modifier).graphicsLayer {
-                val progress = overlay.value
-                compositingStrategy = CompositingStrategy.ModulateAlpha
-                alpha = (1f - progress).coerceIn(0f, 1f)
-                translationY = -Sizes.SearchRevealHomeLift.toPx() * progress
-                val scale = 1f - HOME_SHRINK * progress
-                scaleX = scale
-                scaleY = scale
-            },
+            { overlay.value },
+            if (searchOpen) Modifier.clearAndSetSemantics {} else Modifier,
         )
         if (searchOpen || overlayShown) {
-            search(searchText, closeSearch, crossWindowBlurEnabled, { overlay.value })
+            search(searchText, closeSearch) { overlay.value }
         }
     }
 }
@@ -108,48 +89,6 @@ private fun rememberSearchOverlay(searchOpen: Boolean, closingQuietly: () -> Boo
         }
     }
     return overlay.asState()
-}
-
-@Composable
-private fun rememberSearchBlur(searchOpen: Boolean, closingQuietly: () -> Boolean): Boolean {
-    val currentClosingQuietly by rememberUpdatedState(closingQuietly)
-    var crossWindowBlurEnabled by remember { mutableStateOf(false) }
-    val context = LocalContext.current
-    val window = LocalActivity.current?.window
-    val windowManager = remember(context) { context.getSystemService(WindowManager::class.java) }
-    val blurRadiusPx = with(LocalDensity.current) { Sizes.SearchBackgroundBlurRadius.toPx().roundToInt() }
-    val blurAvailable = rememberBlurAvailable(window, windowManager)
-    LaunchedEffect(searchOpen, blurAvailable, blurRadiusPx) {
-        if (window == null) return@LaunchedEffect
-        if (searchOpen) {
-            crossWindowBlurEnabled = blurAvailable
-            window.setSearchBlur(if (blurAvailable) blurRadiusPx else 0)
-        } else if (crossWindowBlurEnabled) {
-            if (!currentClosingQuietly()) delay(BLUR_EXIT_MILLIS)
-            crossWindowBlurEnabled = false
-            window.setSearchBlur(0)
-        }
-    }
-    return crossWindowBlurEnabled
-}
-
-@Composable
-private fun rememberBlurAvailable(window: Window?, windowManager: WindowManager?): Boolean {
-    var available by remember { mutableStateOf(false) }
-    DisposableEffect(window, windowManager) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || window == null || windowManager == null) {
-            available = false
-            onDispose { }
-        } else {
-            val listener = BlurStateConsumer<Boolean> { enabled -> available = enabled }
-            windowManager.addCrossWindowBlurEnabledListener(listener)
-            onDispose {
-                windowManager.removeCrossWindowBlurEnabledListener(listener)
-                window.setSearchBlur(0)
-            }
-        }
-    }
-    return available
 }
 
 @Composable
@@ -180,16 +119,8 @@ internal fun CloseOnHomeButton(enabled: Boolean, onClose: () -> Unit) {
 private fun HomeWithSearchPreview() {
     DastLauncherTheme {
         HomeWithSearch(
-            home = { _, _, modifier -> Text("Home", modifier) },
-            search = { _, _, _, _ -> Text("Search") },
+            home = { _, _, _, modifier -> Text("Home", modifier) },
+            search = { _, _, _ -> Text("Search") },
         )
     }
 }
-
-private fun Window.setSearchBlur(radius: Int) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setBackgroundBlurRadius(radius)
-}
-
-private const val BLUR_EXIT_MILLIS = 400L
-
-private const val HOME_SHRINK = 0.04f

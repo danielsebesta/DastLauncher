@@ -12,7 +12,6 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
-import dev.sebesta.dastlauncher.feature.home.rail.RailRoom
 import kotlin.math.max
 import kotlin.math.min
 
@@ -222,11 +221,6 @@ private fun Density.railLayout(
     rightInset = window.rightInset,
     glyphHeight = railGlyphHeight(),
     topLimit = window.topInset,
-    room = RailRoom(
-        top = max(window.topInset, window.height * HomeTokens.SCRUB_RAIL_TOP_FRACTION),
-        bottom = window.height - window.bottomInset,
-        pitch = HomeTokens.ScrubPitch.toPx(),
-    ),
 )
 
 internal fun Density.railGlyphHeight(pitch: Float = Float.POSITIVE_INFINITY): Float = maxOf(

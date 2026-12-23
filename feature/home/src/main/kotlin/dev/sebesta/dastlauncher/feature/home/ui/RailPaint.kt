@@ -1,7 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -18,8 +21,8 @@ import dev.sebesta.dastlauncher.feature.home.rail.WaveShape
 import kotlin.math.roundToInt
 
 internal class RailPaint(
-    val color: Color,
-    val accent: Color,
+    color: State<Color>,
+    accent: State<Color>,
     val glyphInset: Float,
     val starSize: Float,
     val gearSize: Float,
@@ -27,6 +30,8 @@ internal class RailPaint(
     val glyphShadowDy: Float,
     val bubbleDiameter: Float = 0f,
 ) {
+    val color: Color by color
+    val accent: Color by accent
     val starPath = Path()
     val gearPath = Path()
 
@@ -46,8 +51,13 @@ private const val SHADOW_STEPS = 32
 @Composable
 internal fun rememberRailPaint(pitch: Float): RailPaint {
     val density = LocalDensity.current
-    val color = DastTheme.onWallpaperColors.onWallpaper
-    val accent = DastTheme.onWallpaperColors.accents.accent.takeOrElse { MaterialTheme.colorScheme.primary }
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
+    val color = animateColorAsState(DastTheme.onWallpaperColors.onWallpaper, effects, label = "rail letters")
+    val accent = animateColorAsState(
+        DastTheme.onWallpaperColors.accents.accent.takeOrElse { MaterialTheme.colorScheme.primary },
+        effects,
+        label = "rail accent",
+    )
     return remember(density, color, accent, pitch) {
         with(density) {
             RailPaint(
@@ -71,6 +81,7 @@ internal fun waveShape(density: Density): WaveShape = with(density) {
         margin = bubbleRoom(density).toPx(),
         give = HomeTokens.WaveGive.toPx(),
         tipRadius = HomeTokens.WaveTipRadius.toPx(),
+        reachShare = HomeTokens.WAVE_REACH_SHARE,
     )
 }
 

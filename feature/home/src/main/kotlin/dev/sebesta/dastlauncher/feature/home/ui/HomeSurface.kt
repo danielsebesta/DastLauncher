@@ -141,7 +141,6 @@ internal fun HomeSurface(
                 enabled = !scene.state.editingFavourites,
             ),
     ) {
-        SurfaceShades(scene)
         Box(Modifier.matchParentSize().pulledBy(pull)) {
             ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
                 ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection, pull)
@@ -401,11 +400,6 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 .onGloballyPositioned { coordinates.value = it },
         ) { header() }
     }
-}
-
-@Composable
-private fun SurfaceShades(scene: HomeScene) {
-    ListScrimLayer(scene.scrim)
 }
 
 @Composable

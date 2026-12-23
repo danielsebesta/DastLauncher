@@ -48,6 +48,4 @@ object Sizes {
     val Stroke = 1.dp
     val StrokeThick = 1.5.dp
     val ProfileBadgePadding = 2.dp
-
-    val SearchBackgroundBlurRadius = 24.dp
 }

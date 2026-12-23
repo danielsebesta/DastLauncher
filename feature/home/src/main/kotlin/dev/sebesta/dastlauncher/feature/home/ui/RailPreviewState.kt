@@ -12,7 +12,6 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
-import dev.sebesta.dastlauncher.feature.home.rail.RailRoom
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 
 private const val PREVIEW_WIDTH_DP = 360
@@ -44,11 +43,6 @@ internal fun rememberRailPreviewState(
                 minPitch = HomeTokens.MinPitch.toPx(),
                 maxPitch = HomeTokens.MaxPitch.toPx(),
                 thumbSide = thumbSide,
-                room = RailRoom(
-                    top = PREVIEW_HEIGHT_DP.dp.toPx() * HomeTokens.SCRUB_RAIL_TOP_FRACTION,
-                    bottom = PREVIEW_HEIGHT_DP.dp.toPx(),
-                    pitch = HomeTokens.ScrubPitch.toPx(),
-                ),
             )
         }
         val config = RailConfig(

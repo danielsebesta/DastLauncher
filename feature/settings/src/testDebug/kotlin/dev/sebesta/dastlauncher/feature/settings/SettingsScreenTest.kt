@@ -34,7 +34,7 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
 
         val rows = listOf(
             "Theme and wallpaper" to "System \u00b7 Wallpaper dim 25%",
-            "Icons" to "Material You \u00b7 Icon shape \u00b7 System",
+            "Icons" to "Material You",
             "Text and language" to "Allo",
             "Home screen" to "DastLauncher is your home app",
             "Alphabet rail" to "Thumb side",
@@ -56,6 +56,14 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
             composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(row)
             composeRule.onNode(row).assertIsDisplayed()
         }
+    }
+
+    @Test
+    fun aRemovedIconPackIsNotNamedByItsPackage() {
+        show(SettingsPreviewData.root.copy(selectedIconPacks = listOf("org.example.removed")))
+
+        composeRule.onNodeWithText("Global icon pack").assertIsDisplayed()
+        composeRule.onNodeWithText("org.example.removed", substring = true).assertDoesNotExist()
     }
 
     @Test

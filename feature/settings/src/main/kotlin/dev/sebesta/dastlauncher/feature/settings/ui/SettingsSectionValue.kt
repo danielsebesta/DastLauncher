@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
@@ -54,11 +55,11 @@ private fun SettingsSection.appearanceValue(state: SettingsUiState): String = wh
         ).joinToString(" "),
     )
 
-    SettingsSection.Icons -> joined(
-        iconSourceLabel(state),
-        stringResource(R.string.settings_icon_shape_title),
-        stringResource(state.appearance.iconShape.label()),
-    )
+    SettingsSection.Icons -> if (state.appearance.iconShape == AppIconShape.System) {
+        iconSourceLabel(state)
+    } else {
+        joined(iconSourceLabel(state), stringResource(state.appearance.iconShape.label()))
+    }
 
     else -> joined(currentFontLabel(state.appearance), currentLanguageName())
 }
@@ -96,8 +97,7 @@ internal fun iconSourceLabel(state: SettingsUiState): String {
     val selected = state.selectedIconPacks.firstOrNull()
     val preset = selectedIconSourcePreset(state.selectedIconPacks, state.appearance.materialSymbolsDefault)
     return state.installedIconPacks.firstOrNull { it.packageName == selected }?.label
-        ?: selected
-        ?: preset?.let { stringResource(it.labelRes) }.orEmpty()
+        ?: stringResource(preset?.labelRes ?: R.string.settings_icon_pack_picker_heading)
 }
 
 @Composable

@@ -148,7 +148,8 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
   return to home.
 - Predictive back for every own layer (list, search, popups).
 - No I/O or index recomputation on the resume path; the first frame after return must not wait for the list.
-- A true window-to-icon return morph needs the system recents component; out of reach for a third-party launcher.
+- A window-to-icon return morph drawn by the launcher itself needs the system recents component and is out of reach.
+  The gesture navigation contract (rule 50b) is the supported way: the system draws it with the icon we lend it.
 
 ## 10. Ordering
 

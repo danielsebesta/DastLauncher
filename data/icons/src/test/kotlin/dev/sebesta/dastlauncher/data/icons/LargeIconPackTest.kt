@@ -114,6 +114,17 @@ class LargeIconPackTest {
         assertEquals(revision, source.revision.value)
     }
 
+    @Test
+    fun `an update of a pack that only single apps use redraws the icons`() {
+        source.refreshNow()
+        val before = source.revision.value
+
+        platform.packs = platform.packs.map { it.copy(lastUpdateTime = 2) }
+        source.refreshNow()
+
+        assertEquals(before + 1, source.revision.value)
+    }
+
     private companion object {
         const val PACK = "com.example.whiteicons"
         const val ENTRIES = 36_000

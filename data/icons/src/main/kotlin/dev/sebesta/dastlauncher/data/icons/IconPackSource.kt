@@ -36,6 +36,7 @@ internal class IconPackSource @Inject constructor(
     private var knownPacks: Set<String> = emptySet()
     private val cache = mutableMapOf<String, CachedPack>()
     private var refreshJob: Job? = null
+    private var drawnBefore: List<String>? = null
 
     private val active = MutableStateFlow<List<IconPackCatalog>>(emptyList())
     private val discovered = MutableStateFlow<List<IconPackCatalog>>(emptyList())
@@ -142,9 +143,10 @@ internal class IconPackSource @Inject constructor(
             entries.firstOrNull { entry -> entry.catalog.packageName == packPackage }?.catalog
                 ?: IconPackCatalog(packageName = packPackage, installed = false, readable = false)
         }
-        val drawnBefore = active.value.map { it.drawnAs() }
         active.value = shown
-        if (changes.value == 0 || shown.map { it.drawnAs() } != drawnBefore) changes.update { it + 1 }
+        val drawn = (shown + entries.map { it.catalog }).map { it.drawnAs() }
+        if (drawn != drawnBefore) changes.update { it + 1 }
+        drawnBefore = drawn
     }
 
     private fun parsePack(pack: InstalledIconPack): CachedPack {

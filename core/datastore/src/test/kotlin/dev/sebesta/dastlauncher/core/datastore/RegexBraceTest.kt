@@ -30,19 +30,30 @@ class RegexBraceTest {
             """^\d{4}-\d{1,2}$""",
             """[^\p{L}\p{N}]+""",
             """\p{Nd}{2,}""",
-            "\${HOST}x",
         )
             .forEach { assertFalse(it, RegexBraceScanner.hasLooseBrace(it)) }
     }
 
     @Test
-    fun `both kinds of string are read`() {
-        val source = """Regex("\\s+") Regex(  'a}') Pattern.compile("b") Regex(name) 'c}'.toRegex()""".replace(
-            "'",
-            "\"".repeat(3),
-        )
+    fun `every way to write a pattern is read`() {
+        assertPatterns("""Regex("\\s+")""", """\s+""")
+        assertPatterns("""Regex(  'a}')""", "a}")
+        assertPatterns("""Pattern.compile("b")""", "b")
+        assertPatterns("""'c}'.toRegex()""", "c}")
+        assertPatterns("""Regex("d" + "e}" + 'f')""", "de}f")
+        assertPatterns("""Regex("g\"h}")""", """g\"h}""")
+        assertPatterns("""Regex("i${'$'}{escape("}")}j")""", "ij")
+    }
 
-        assertEquals(listOf("""\s+""", "a}", "b", "c}"), RegexBraceScanner.patternsOf(source))
+    @Test
+    fun `other strings, characters and comments are left out`() {
+        assertEquals(emptyList<String>(), RegexBraceScanner.patternsOf("""val a = "}" // Regex("}")"""))
+        assertEquals(emptyList<String>(), RegexBraceScanner.patternsOf("""val a = '}'; Regex(name)"""))
+    }
+
+    private fun assertPatterns(source: String, expected: String) {
+        val kotlin = source.replace("'", "\"".repeat(3))
+        assertEquals(source, listOf(expected), RegexBraceScanner.patternsOf(kotlin))
     }
 
     private fun productionSources() = StoreSourceScanner.mainSources(

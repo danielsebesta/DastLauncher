@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.shortcuts.AppShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupContentChoice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
@@ -22,7 +23,7 @@ internal fun RowPopupSession.toHomeRowPopup(
     app = app,
     bounds = bounds,
     ui = RowPopupUiState(
-        content = app.toSheetContent(shortcuts, isHomeApp, pinnedIds, sendingReplyKeys, popupContent),
+        content = app.toSheetContent(shortcuts, isHomeApp, pinnedIds, replies, popupContent),
         anchor = RowAnchor(bounds.left, bounds.top, bounds.right, bounds.bottom),
         notifications = notifications,
         thumbSide = thumbSide,
@@ -34,7 +35,7 @@ private fun AppEntry.toSheetContent(
     shortcuts: List<AppShortcut>,
     isHomeApp: Boolean,
     pinnedIds: Set<String>,
-    sendingReplyKeys: Set<String>,
+    replies: Map<String, ReplyStatus>,
     popupContent: PopupContentChoice,
 ) = AppSheetContent(
     entryId = rowId(id),
@@ -53,7 +54,7 @@ private fun AppEntry.toSheetContent(
         changeIcon = false,
     ),
     shortcuts = shortcuts.filter { it.isManifest || it.isDynamic }.map { it.toPopupShortcut(pinnedIds) },
-    sendingReplyKeys = sendingReplyKeys,
+    replies = replies,
     popupContent = popupContent,
 )
 

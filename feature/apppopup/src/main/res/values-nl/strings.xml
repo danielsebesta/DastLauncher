@@ -77,6 +77,8 @@
   <string name="apppopup_send_reply">Antwoord versturen</string>
   <string name="apppopup_reply_failed">Kon het antwoord niet versturen</string>
   <string name="apppopup_sending_reply">Verzenden…</string>
+  <string name="apppopup_reply_sent">Verzonden</string>
+  <string name="apppopup_action_failed">Actie mislukt. Probeer het opnieuw.</string>
   <string name="apppopup_screen_time">Schermtijd</string>
   <string name="apppopup_grant_usage_access">Gebruikstoegang geven</string>
   <string name="apppopup_music_app">Muziek-app</string>

@@ -37,6 +37,7 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.NotificationActionKind
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
@@ -44,6 +45,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
@@ -316,7 +318,7 @@ class RowPopupTest {
     @Test
     fun aSendingReplyShowsSendingInsteadOfTheField() {
         val base = state(notifications = listOf(card("a", reply = RowNotificationReply("reply-a", "Reply"))))
-        show(base.copy(content = base.content.copy(sendingReplyKeys = setOf("a"))))
+        show(base.copy(content = base.content.copy(replies = mapOf("a" to ReplyStatus.Sending))))
 
         compose.onNodeWithText(string(R.string.apppopup_sending_reply)).assertIsDisplayed()
         compose.onNode(hasSetTextAction()).assertDoesNotExist()
@@ -324,7 +326,7 @@ class RowPopupTest {
     }
 
     @Test
-    fun theDraftClearsWhenTheSendResolves() {
+    fun aSentReplySaysSoClearsTheDraftAndClosesTheField() {
         val base = state(notifications = listOf(card("a", reply = RowNotificationReply("reply-a", "Reply"))))
         show(base)
         compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
@@ -332,11 +334,73 @@ class RowPopupTest {
         compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply)).performClick()
         assertEquals(1, events.size)
 
-        show(base.copy(content = base.content.copy(sendingReplyKeys = setOf("a"))))
+        show(base.copy(content = base.content.copy(replies = mapOf("a" to ReplyStatus.Sending))))
         compose.onNodeWithText(string(R.string.apppopup_sending_reply)).assertIsDisplayed()
 
+        show(base.copy(content = base.content.copy(replies = mapOf("a" to ReplyStatus.Sent))))
+        compose.onNodeWithText(string(R.string.apppopup_reply_sent)).assertIsDisplayed()
+
         show(base)
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
         assertEquals("", draftText())
+    }
+
+    @Test
+    fun theDraftSurvivesANewMessageInTheSameChat() {
+        val reply = RowNotificationReply("reply-a", "Reply")
+        show(state(notifications = listOf(card("a", reply = reply))))
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput(SENTINEL_REPLY_TEXT)
+
+        show(state(notifications = listOf(card("b"), card("a", reply = reply.copy(id = "2")).copy(body = "Newer"))))
+
+        assertEquals(SENTINEL_REPLY_TEXT, draftText())
+    }
+
+    @Test
+    fun aChoiceTheAppWantsEditedOpensTheFieldInsteadOfSending() {
+        val reply = RowNotificationReply("reply-a", "Reply", choices = listOf("On my way"), editChoices = true)
+        show(state(notifications = listOf(card("a", reply = reply))))
+
+        compose.onNodeWithText("On my way").performClick()
+
+        assertEquals("On my way", draftText())
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun aReplyWithoutFreeTextOffersOnlyItsChoices() {
+        val reply = RowNotificationReply("reply-a", "React", choices = listOf("👍"), freeForm = false)
+        show(state(notifications = listOf(card("a", reply = reply))))
+
+        compose.onNodeWithText(string(R.string.apppopup_reply)).assertDoesNotExist()
+        compose.onNodeWithText("👍").performClick()
+
+        assertEquals(listOf(AppPopupEvent.ReplyNotification("a", "reply-a", "👍")), events)
+    }
+
+    @Test
+    fun anActionRunsOnceWhileItsConfirmationShows() {
+        val like = RowNotificationAction("0", "Like", NotificationActionKind.ThumbsUp)
+        show(state(notifications = listOf(card("a").copy(actions = listOf(like)))))
+        compose.mainClock.autoAdvance = false
+
+        compose.onNodeWithText("Like").performClick()
+        compose.mainClock.advanceTimeByFrame()
+        compose.onNodeWithText("Like").performClick()
+
+        assertEquals(listOf(AppPopupEvent.NotificationAction("a", "0")), events)
+    }
+
+    @Test
+    fun aCardTheAppTookAwayLeavesNoEmptyCardBehind() {
+        show(state(notifications = listOf(card("a"), card("b"))))
+
+        show(state(notifications = listOf(card("b"))))
+
+        compose.onNodeWithTag("notification-a").assertDoesNotExist()
+        compose.onNodeWithTag("notification-b").assertIsDisplayed()
     }
 
     @Test
@@ -347,8 +411,9 @@ class RowPopupTest {
         compose.onNode(hasSetTextAction()).performTextInput(SENTINEL_REPLY_TEXT)
         compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply)).performClick()
 
-        show(base.copy(content = base.content.copy(sendingReplyKeys = setOf("a"))))
-        show(base.copy(notice = PopupNotice.ReplyFailed))
+        show(base.copy(content = base.content.copy(replies = mapOf("a" to ReplyStatus.Sending))))
+        val failed = base.content.copy(replies = mapOf("a" to ReplyStatus.Failed))
+        show(base.copy(content = failed, notice = PopupNotice.ReplyFailed))
 
         assertEquals(SENTINEL_REPLY_TEXT, draftText())
     }

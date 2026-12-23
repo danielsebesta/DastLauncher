@@ -7,6 +7,8 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -14,7 +16,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlinx.coroutines.yield
 import kotlin.time.Duration.Companion.milliseconds
 
 private val ShortcutReadWait = 150.milliseconds
@@ -30,6 +31,15 @@ internal class RowPopupModel(
     private var openEntry: AppEntry? = null
     private var undoPinShortcut: String? = null
     private var pinnedWrites = 0
+    private var shown: List<RowNotification> = emptyList()
+    private val replies = NotificationReplies(data.notifications, scope) { key, status ->
+        publish {
+            it?.copy(
+                replies = it.replies.updated(key, status),
+                notice = if (status == ReplyStatus.Failed) PopupNotice.ReplyFailed else it.notice,
+            )
+        }
+    }
 
     fun open(app: AppEntry, bounds: SourceBounds) {
         job?.cancel()
@@ -60,6 +70,7 @@ internal class RowPopupModel(
                 onEmpty(app)
                 return@launch
             }
+            shown = firstCards.orEmpty()
             publish {
                 RowPopupSession(
                     app.id,
@@ -92,6 +103,7 @@ internal class RowPopupModel(
         openFor = null
         openEntry = null
         undoPinShortcut = null
+        shown = emptyList()
         publish { null }
     }
 
@@ -111,9 +123,9 @@ internal class RowPopupModel(
 
             is AppPopupEvent.OpenNotification -> leave { data.notifications.open(event.key) }
 
-            is AppPopupEvent.NotificationAction -> leave { data.notifications.perform(event.key, event.actionId) }
+            is AppPopupEvent.NotificationAction -> perform(event)
 
-            is AppPopupEvent.ReplyNotification -> reply(event.key, event.actionId, event.text)
+            is AppPopupEvent.ReplyNotification -> replies.send(event.key, event.actionId, event.text)
 
             is AppPopupEvent.DismissNotification -> data.notifications.dismiss(event.key)
 
@@ -130,7 +142,22 @@ internal class RowPopupModel(
 
     private suspend fun collectNotifications(app: AppEntry) {
         data.notifications.notifications(app.id.packageName, app.id.profileSerial).collect { cards ->
-            publish { it?.copy(notifications = cards) }
+            var nothingLeft = false
+            publish { session ->
+                nothingLeft = session != null && cards.isEmpty() && shown.isNotEmpty() && session.shortcuts.isEmpty()
+                session?.copy(notifications = cards)
+            }
+            shown = cards
+            if (nothingLeft) close()
+        }
+    }
+
+    private fun perform(event: AppPopupEvent.NotificationAction) {
+        when {
+            !data.notifications.perform(event.key, event.actionId) ->
+                publish { it?.copy(notice = PopupNotice.ActionFailed) }
+
+            shown.opensApp(event) -> close()
         }
     }
 
@@ -172,20 +199,6 @@ internal class RowPopupModel(
             pins.setPinned(entry, shortcutId, pinned = true)?.let { reported ->
                 undoPinShortcut = null
                 publish { it?.copy(pinnedIds = reported, undoPinShortcut = null, notice = null) }
-            }
-        }
-    }
-
-    private fun reply(key: String, actionId: String, text: String) {
-        publish { it?.copy(sendingReplyKeys = it.sendingReplyKeys + key) }
-        scope.launch {
-            yield()
-            val sent = data.notifications.reply(key, actionId, text)
-            publish { it?.copy(sendingReplyKeys = it.sendingReplyKeys - key) }
-            if (sent) {
-                close()
-            } else {
-                publish { it?.copy(notice = PopupNotice.ReplyFailed) }
             }
         }
     }

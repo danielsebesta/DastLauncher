@@ -77,6 +77,8 @@
   <string name="apppopup_send_reply">Envoyer la réponse</string>
   <string name="apppopup_reply_failed">Impossible d\'envoyer la réponse</string>
   <string name="apppopup_sending_reply">Envoi…</string>
+  <string name="apppopup_reply_sent">Envoyé</string>
+  <string name="apppopup_action_failed">Action impossible. Réessayez.</string>
   <string name="apppopup_screen_time">Temps d\'écran</string>
   <string name="apppopup_grant_usage_access">Autoriser l\'accès à l\'utilisation</string>
   <string name="apppopup_music_app">Appli de musique</string>

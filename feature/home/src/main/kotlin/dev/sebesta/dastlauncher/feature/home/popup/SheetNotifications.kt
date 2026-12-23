@@ -33,9 +33,7 @@ internal class SheetNotifications(private val store: NotificationStoreSource) : 
         store.dismissAll(keys)
     }
 
-    override fun perform(key: String, actionId: String) {
-        store.perform(key, actionId)
-    }
+    override fun perform(key: String, actionId: String): Boolean = store.perform(key, actionId)
 
     override fun reply(key: String, actionId: String, text: String): Boolean = store.reply(key, actionId, text)
 }
@@ -51,8 +49,10 @@ private fun SheetEntry.toCard(silent: Boolean): RowNotification {
         silent = silent,
         progress = bar?.fraction(),
         indeterminate = bar?.indeterminate == true,
-        actions = actions.map { RowNotificationAction(id = it.id, label = it.label, kind = it.kind) },
-        reply = reply?.let { RowNotificationReply(id = it.id, label = it.label, choices = it.choices) },
+        actions = actions.map {
+            RowNotificationAction(id = it.id, label = it.label, kind = it.kind, opensApp = it.opensApp)
+        },
+        reply = reply?.let { RowNotificationReply(it.id, it.label, it.choices, it.freeForm, it.editChoices) },
         subject = subject,
         conversation = conversation?.let { chat ->
             RowConversation(

@@ -9,6 +9,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "What's new" sits on the first page of Settings and shows the notes of this version and of the earlier ones.
 - "Restart launcher" in Settings starts the launcher again without touching your data.
 - Notifications show who wrote: the profile picture of the sender, or the initials when there is none, in the shape you chose for icons.
+- Reply to a message right in its card, or send one of the suggested replies with one tap. Reactions, "Mark as read", "Archive" and the other actions of the app are there too, and the cards stay open.
 
 ### Changed
 - Notifications are easier to read. Chats show the last messages and who sent them, emails keep the sender, the subject and the text apart, and a sent photo appears as a small picture.

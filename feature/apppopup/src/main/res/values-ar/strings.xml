@@ -77,6 +77,8 @@
   <string name="apppopup_send_reply">إرسال الرد</string>
   <string name="apppopup_reply_failed">تعذّر إرسال الرد</string>
   <string name="apppopup_sending_reply">جارٍ الإرسال…</string>
+  <string name="apppopup_reply_sent">تم الإرسال</string>
+  <string name="apppopup_action_failed">تعذّر تنفيذ الإجراء. حاول مرة أخرى.</string>
   <string name="apppopup_screen_time">وقت الشاشة</string>
   <string name="apppopup_grant_usage_access">منح إذن الوصول إلى بيانات الاستخدام</string>
   <string name="apppopup_music_app">تطبيق موسيقى</string>

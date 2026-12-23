@@ -27,7 +27,6 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibil
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
-import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
@@ -78,8 +77,7 @@ internal fun RowPopupContent(
                 notifications = notifications,
                 nowMillis = nowMillis,
                 onEvent = onEvent,
-                sendingKeys = state.content.sendingReplyKeys,
-                replyFailed = state.notice is PopupNotice.ReplyFailed,
+                replies = state.content.replies,
                 headingStyle = headingStyle,
                 notificationsOnly = only,
                 onToggleNotificationsOnly = { notificationsOnly = !notificationsOnly },

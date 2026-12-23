@@ -77,6 +77,8 @@
   <string name="apppopup_send_reply">Válasz küldése</string>
   <string name="apppopup_reply_failed">Nem sikerült elküldeni a választ</string>
   <string name="apppopup_sending_reply">Küldés…</string>
+  <string name="apppopup_reply_sent">Elküldve</string>
+  <string name="apppopup_action_failed">A művelet nem sikerült. Próbálja újra.</string>
   <string name="apppopup_screen_time">Képernyőidő</string>
   <string name="apppopup_grant_usage_access">Használati hozzáférés engedélyezése</string>
   <string name="apppopup_music_app">Zenealkalmazás</string>

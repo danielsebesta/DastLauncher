@@ -3,44 +3,30 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -48,19 +34,20 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
+import kotlinx.coroutines.flow.drop
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,9 +60,9 @@ internal fun RowNotificationCard(
     onArmDismiss: (String) -> Unit = { key -> onEvent(AppPopupEvent.DismissNotification(key)) },
     onRejectDismiss: () -> Unit = {},
     settled: Boolean = true,
-    sending: Boolean = false,
-    replyFailed: Boolean = false,
+    replyStatus: ReplyStatus? = null,
 ) {
+    val haptics = rememberDastHaptics()
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             when {
@@ -93,6 +80,13 @@ internal fun RowNotificationCard(
             }
         },
     )
+    LaunchedEffect(dismissState, notification.clearable) {
+        snapshotFlow { dismissState.targetValue }.drop(1).collect { target ->
+            if (notification.clearable && target != SwipeToDismissBoxValue.Settled) {
+                haptics.perform(DastHaptic.GestureThreshold)
+            }
+        }
+    }
     LaunchedEffect(settled) {
         if (settled && dismissState.currentValue != SwipeToDismissBoxValue.Settled) {
             dismissState.reset()
@@ -122,8 +116,7 @@ internal fun RowNotificationCard(
                 nowMillis = nowMillis,
                 onEvent = onEvent,
                 contained = contained,
-                sending = sending,
-                replyFailed = replyFailed,
+                replyStatus = replyStatus,
                 onDismiss = { onArmDismiss(notification.key) }.takeIf { notification.clearable },
             )
         }
@@ -171,18 +164,19 @@ private fun NotificationBody(
     nowMillis: Long,
     onEvent: (AppPopupEvent) -> Unit,
     contained: Boolean,
-    sending: Boolean,
-    replyFailed: Boolean,
+    replyStatus: ReplyStatus?,
     onDismiss: (() -> Unit)?,
 ) {
     val open = { onEvent(AppPopupEvent.OpenNotification(notification.key)) }
     val reply = notification.reply
-    var replyOpen by remember(notification.key, reply?.id) { mutableStateOf(false) }
+    val draft = remember(notification.key) { ReplyDraft() }
+    ReplyFeedback(replyStatus, draft)
     val textInset = if (notification.isFromSomeone) {
         Sizes.NotificationAvatar + Spacing.Medium
     } else {
         0.dp
     }
+    val padding = PaddingValues(start = textInset, end = Spacing.Large)
     Column(
         Modifier
             .fillMaxWidth()
@@ -199,12 +193,18 @@ private fun NotificationBody(
         NotificationActionChips(
             actions = notification.actions,
             onAction = { onEvent(AppPopupEvent.NotificationAction(notification.key, it.id)) },
-            onReply = { replyOpen = true }.takeIf { reply != null && !replyOpen && !sending },
-            contentPadding = PaddingValues(start = textInset, end = Spacing.Large),
+            onReply = draft::toggle.takeIf { reply?.freeForm == true && replyStatus != ReplyStatus.Sending },
+            contentPadding = padding,
             modifier = Modifier.padding(top = Spacing.Small),
         )
-        Box(Modifier.padding(start = textInset)) {
-            ReplySection(notification, onEvent, open = replyOpen, sending = sending, replyFailed = replyFailed)
+        if (reply != null) {
+            NotificationReplyArea(
+                reply = reply,
+                draft = draft,
+                status = replyStatus,
+                onSend = { onEvent(AppPopupEvent.ReplyNotification(notification.key, reply.id, it)) },
+                contentPadding = padding,
+            )
         }
     }
 }
@@ -220,94 +220,18 @@ private fun CardProgress(notification: RowNotification) {
 }
 
 @Composable
-private fun ReplySection(
-    notification: RowNotification,
-    onEvent: (AppPopupEvent) -> Unit,
-    open: Boolean,
-    sending: Boolean,
-    replyFailed: Boolean,
-) {
-    val reply = notification.reply ?: return
-    var draft by remember(notification.key, reply.id) { mutableStateOf("") }
-    var wasSending by remember(notification.key, reply.id) { mutableStateOf(false) }
-    LaunchedEffect(sending, replyFailed) {
-        if (wasSending && !sending && !replyFailed) draft = ""
-        wasSending = sending
-    }
-    if (sending) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(top = Spacing.Small),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(Sizes.RowIcon),
-                strokeWidth = Sizes.StrokeThick,
-            )
-            Text(
-                text = stringResource(R.string.apppopup_sending_reply),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        return
-    }
-    if (!open) {
-        if (reply.choices.isEmpty()) return
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
-            modifier = Modifier.padding(top = Spacing.ExtraSmall, end = Spacing.Large),
-        ) {
-            for (choice in reply.choices) {
-                AssistChip(
-                    onClick = { onEvent(AppPopupEvent.ReplyNotification(notification.key, reply.id, choice)) },
-                    label = { Text(text = choice, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                )
+private fun ReplyFeedback(status: ReplyStatus?, draft: ReplyDraft) {
+    val haptics = rememberDastHaptics()
+    LaunchedEffect(status) {
+        when (status) {
+            ReplyStatus.Sent -> {
+                draft.finish()
+                haptics.perform(DastHaptic.Success)
             }
-        }
-        return
-    }
-    ReplyField(
-        label = reply.label,
-        value = draft,
-        onValueChange = { draft = it },
-        onSend = {
-            if (draft.isNotBlank()) {
-                onEvent(AppPopupEvent.ReplyNotification(notification.key, reply.id, draft))
-            }
-        },
-    )
-}
 
-@Composable
-private fun ReplyField(label: String, value: String, onValueChange: (String) -> Unit, onSend: () -> Unit) {
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(end = Spacing.Small),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        OutlinedTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = Modifier.weight(1f).focusRequester(focus),
-            label = { Text(text = label.ifBlank { stringResource(R.string.apppopup_reply) }) },
-            placeholder = { Text(text = stringResource(R.string.apppopup_reply_hint)) },
-            keyboardOptions = KeyboardOptions(
-                capitalization = KeyboardCapitalization.Sentences,
-                imeAction = ImeAction.Send,
-            ),
-            keyboardActions = KeyboardActions(onSend = { onSend() }),
-        )
-        IconButton(
-            onClick = onSend,
-            enabled = value.isNotBlank(),
-            modifier = Modifier.size(Sizes.MinTouchTarget),
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.Send,
-                contentDescription = stringResource(R.string.apppopup_send_reply),
-            )
+            ReplyStatus.Failed -> haptics.perform(DastHaptic.Error)
+
+            ReplyStatus.Sending, null -> Unit
         }
     }
 }

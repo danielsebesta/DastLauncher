@@ -8,6 +8,7 @@ data class RowNotificationAction(
     val id: String,
     val label: String,
     val kind: NotificationActionKind = NotificationActionKind.Other,
+    val opensApp: Boolean = false,
 ) {
     override fun toString(): String = "RowNotificationAction(labelChars=${label.length}, kind=$kind)"
 }

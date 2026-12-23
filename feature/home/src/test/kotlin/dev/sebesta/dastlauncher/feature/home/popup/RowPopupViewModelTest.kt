@@ -21,7 +21,9 @@ import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource
 import dev.sebesta.dastlauncher.feature.home.FakeMediaPlaybackRepository
 import dev.sebesta.dastlauncher.feature.home.FakeSettingsRepository
@@ -365,7 +367,7 @@ class RowPopupViewModelTest {
     }
 
     @Test
-    fun aSentReplyClosesThePopupAndARefusedOneKeepsItWithANotice() = runTest {
+    fun aSentReplyIsConfirmedInThePopupAndARefusedOneKeepsItWithANotice() = runTest {
         shortcuts.cache = listOf(shortcut("navigate"))
         val card = RowNotification(key = "k", title = "Alice", body = "On my way", postedAtMillis = 0)
         val viewModel = viewModel()
@@ -381,8 +383,60 @@ class RowPopupViewModelTest {
 
             notifications.replyResult = true
             viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.ReplyNotification("k", "0", "Still typing")))
-            assertNull(expectMostRecentItem().popup())
+            assertEquals(mapOf("k" to ReplyStatus.Sent), expectMostRecentItem().popup()!!.ui.content.replies)
+
+            advanceTimeBy(2_000)
+            assertTrue(expectMostRecentItem().popup()!!.ui.content.replies.isEmpty())
             assertEquals(listOf("reply:k:0:9", "reply:k:0:12"), notifications.calls)
+        }
+    }
+
+    @Test
+    fun anActionKeepsThePopupUnlessItOpensTheAppAndAnExpiredOneSaysSo() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
+        val card = RowNotification(
+            key = "k",
+            title = "Alice",
+            body = "On my way",
+            postedAtMillis = 0,
+            actions = listOf(
+                RowNotificationAction("0", "Like"),
+                RowNotificationAction("1", "Call back", opensApp = true),
+            ),
+        )
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            notifications.cards.value = listOf(card)
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.NotificationAction("k", "0")))
+            assertNotNull(expectMostRecentItem().popup())
+
+            notifications.performResult = false
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.NotificationAction("k", "0")))
+            assertEquals(PopupNotice.ActionFailed, expectMostRecentItem().popup()!!.ui.notice)
+
+            notifications.performResult = true
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.NotificationAction("k", "1")))
+            assertNull(expectMostRecentItem().popup())
+        }
+    }
+
+    @Test
+    fun thePopupClosesWhenItsLastCardLeavesAndNothingElseIsInIt() = runTest {
+        notifications.cards.value = listOf(RowNotification(key = "k", title = "A", body = "B", postedAtMillis = 0))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            runCurrent()
+            assertNotNull(expectMostRecentItem().popup())
+
+            notifications.cards.value = emptyList()
+            runCurrent()
+
+            assertNull(expectMostRecentItem().popup())
         }
     }
 
@@ -492,6 +546,12 @@ class RowPopupViewModelTest {
         val cards = MutableStateFlow<List<RowNotification>>(emptyList())
         val calls = mutableListOf<String>()
         var replyResult = true
+        var performResult = true
+
+        override fun perform(key: String, actionId: String): Boolean {
+            calls += "perform:$key:$actionId"
+            return performResult
+        }
 
         override fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>> = cards
 

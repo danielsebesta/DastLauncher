@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
 import android.os.Build
@@ -21,7 +20,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
-import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeTriggers
@@ -104,9 +102,11 @@ import dev.sebesta.dastlauncher.feature.home.modes.modeHiddenExtra
 import dev.sebesta.dastlauncher.feature.home.modes.selectedSwitcherModeId
 import dev.sebesta.dastlauncher.feature.home.modes.spliceModeFavourites
 import dev.sebesta.dastlauncher.feature.home.modes.withoutModeHidden
+import dev.sebesta.dastlauncher.feature.home.popup.NotificationReplies
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
+import dev.sebesta.dastlauncher.feature.home.popup.opensApp
 import dev.sebesta.dastlauncher.feature.home.popup.toHomeRowPopup
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchSurface
@@ -136,7 +136,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.yield
 import java.text.Normalizer
 import java.time.LocalDateTime
 import java.util.concurrent.ConcurrentHashMap
@@ -215,6 +214,10 @@ class HomeViewModel @Inject internal constructor(
             sheet.open(app)
         },
     )
+
+    private val sheetReplies = NotificationReplies(rowPopupData.notifications, viewModelScope) { key, status ->
+        sheet.setReply(key, status)
+    }
 
     private val sheetNotificationCards = combine(
         local.map { it.sheet.entry },
@@ -1411,23 +1414,16 @@ class HomeViewModel @Inject internal constructor(
             }
 
             is AppPopupEvent.NotificationAction -> {
-                rowPopupData.notifications.perform(event.key, event.actionId)
-                sheet.close()
-            }
+                val shown = (uiState.value as? HomeUiState.Ready)?.optionsFor?.content?.activeNotifications.orEmpty()
+                when {
+                    !rowPopupData.notifications.perform(event.key, event.actionId) ->
+                        sheet.setNotice(OptionsNotice.ActionFailed)
 
-            is AppPopupEvent.ReplyNotification -> {
-                sheet.setSendingReply(event.key, sending = true)
-                viewModelScope.launch {
-                    yield()
-                    val sent = rowPopupData.notifications.reply(event.key, event.actionId, event.text)
-                    sheet.setSendingReply(event.key, sending = false)
-                    if (sent) {
-                        sheet.close()
-                    } else {
-                        sheet.setNotice(OptionsNotice.ReplyFailed)
-                    }
+                    shown.opensApp(event) -> sheet.close()
                 }
             }
+
+            is AppPopupEvent.ReplyNotification -> sheetReplies.send(event.key, event.actionId, event.text)
 
             is AppPopupEvent.DismissNotification -> rowPopupData.notifications.dismiss(event.key)
 
@@ -1802,7 +1798,7 @@ class HomeViewModel @Inject internal constructor(
             rows.library.listedShortcuts,
         ),
         screenTime = local.sheet.screenTime,
-        sendingReplyKeys = local.sheet.sendingReplyKeys,
+        replies = local.sheet.replies,
         isMusicApp = id.packageName in rows.switches.musicPackages,
         pauseBeforeOpening = id in rows.switches.flagged,
         popupContent = rows.switches.popupContent.choiceFor(this),

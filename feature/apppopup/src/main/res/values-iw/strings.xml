@@ -77,6 +77,8 @@
   <string name="apppopup_send_reply">שליחת תגובה</string>
   <string name="apppopup_reply_failed">לא ניתן לשלוח את התגובה</string>
   <string name="apppopup_sending_reply">שולח…</string>
+  <string name="apppopup_reply_sent">נשלח</string>
+  <string name="apppopup_action_failed">הפעולה נכשלה. יש לנסות שוב.</string>
   <string name="apppopup_screen_time">זמן מסך</string>
   <string name="apppopup_grant_usage_access">הענקת גישה לנתוני שימוש</string>
   <string name="apppopup_music_app">אפליקציית מוזיקה</string>

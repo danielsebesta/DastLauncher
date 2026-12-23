@@ -11,6 +11,7 @@ internal fun PopupNotice.offersUndo(): Boolean = when (this) {
     is PopupNotice.Unavailable,
     is PopupNotice.Failed,
     is PopupNotice.ShortcutDisabled,
+    PopupNotice.ActionFailed,
     PopupNotice.ReplyFailed,
     PopupNotice.PinFailed,
     -> false

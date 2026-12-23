@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppShortcut
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 
 internal data class SheetState(
@@ -9,5 +10,5 @@ internal data class SheetState(
     val shortcuts: List<AppShortcut> = emptyList(),
     val notice: OptionsNotice? = null,
     val screenTime: ScreenTimeInfo? = null,
-    val sendingReplyKeys: Set<String> = emptySet(),
+    val replies: Map<String, ReplyStatus> = emptyMap(),
 )

@@ -38,12 +38,14 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import kotlinx.coroutines.delay
@@ -72,8 +74,7 @@ internal fun RowNotificationsBlock(
     segmented: Boolean = false,
     showHeading: Boolean = true,
     headingStyle: TextStyle? = null,
-    sendingKeys: Set<String> = emptySet(),
-    replyFailed: Boolean = false,
+    replies: Map<String, ReplyStatus> = emptyMap(),
     notificationsOnly: Boolean = false,
     onToggleNotificationsOnly: (() -> Unit)? = null,
 ) {
@@ -91,8 +92,7 @@ internal fun RowNotificationsBlock(
         undo = undo,
         segmented = segmented,
         onReject = { cantDismiss = true },
-        sendingKeys = sendingKeys,
-        replyFailed = replyFailed,
+        replies = replies,
     )
     Column(modifier.fillMaxWidth()) {
         if (showHeading) {
@@ -105,7 +105,7 @@ internal fun RowNotificationsBlock(
             )
         }
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-        val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntSize>()
+        val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
         AnimatedVisibility(
             visible = cantDismiss,
             enter = fadeIn(effects) + expandVertically(spatial),
@@ -136,8 +136,7 @@ private data class CardParams(
     val undo: NotificationDismissUndo,
     val segmented: Boolean,
     val onReject: () -> Unit,
-    val sendingKeys: Set<String>,
-    val replyFailed: Boolean,
+    val replies: Map<String, ReplyStatus>,
 )
 
 @Composable
@@ -145,28 +144,21 @@ private fun NotificationCards(
     notifications: List<RowNotification>,
     params: CardParams,
 ) {
+    val presence = remember { NotificationPresence() }
+    val entries = remember(notifications, presence.departures) { presence.update(notifications) }
     Column(Modifier.fillMaxWidth()) {
-        if (notifications.isNotEmpty()) {
-            val contained = !params.segmented
-            if (!params.segmented) {
-                for (index in notifications.indices) {
-                    val notification = notifications[index]
-                    if (notification.silent && notifications.getOrNull(index - 1)?.silent != true) SilentHeading()
-                    NotificationEntry(notification, params, contained)
-                }
-            } else {
-                val normal = notifications.filterNot { it.silent }
-                val silent = notifications.filter { it.silent }
-                if (normal.isNotEmpty()) {
-                    SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
-                        normal.forEach { notification -> item { NotificationEntry(notification, params, contained) } }
+        if (params.segmented) {
+            val (silent, normal) = entries.partition { it.notification.silent }
+            CardGroup(normal, params, presence)
+            if (silent.isNotEmpty()) SilentHeading()
+            CardGroup(silent, params, presence)
+        } else {
+            entries.forEachIndexed { index, entry ->
+                key(entry.notification.key) {
+                    if (entry.notification.silent && entries.getOrNull(index - 1)?.notification?.silent != true) {
+                        SilentHeading()
                     }
-                }
-                if (silent.isNotEmpty()) {
-                    SilentHeading()
-                    SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
-                        silent.forEach { notification -> item { NotificationEntry(notification, params, contained) } }
-                    }
+                    NotificationEntry(entry, params, presence)
                 }
             }
         }
@@ -174,28 +166,47 @@ private fun NotificationCards(
 }
 
 @Composable
+private fun CardGroup(entries: List<NotificationPresence.Entry>, params: CardParams, presence: NotificationPresence) {
+    if (entries.isEmpty()) return
+    SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
+        entries.forEach { entry ->
+            item { key(entry.notification.key) { NotificationEntry(entry, params, presence) } }
+        }
+    }
+}
+
+@Composable
 private fun NotificationEntry(
-    notification: RowNotification,
+    entry: NotificationPresence.Entry,
     params: CardParams,
-    contained: Boolean,
+    presence: NotificationPresence,
 ) {
-    val pending = notification.key in params.undo.pending
-    Box(Modifier.fillMaxWidth()) {
-        if (notification.key !in params.undo.hidden) {
+    val notification = entry.notification
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
+    val gone = entry.visibility.isIdle && !entry.visibility.currentState
+    LaunchedEffect(gone) { if (gone) presence.forget(notification.key) }
+    AnimatedVisibility(
+        visibleState = entry.visibility,
+        enter = fadeIn(effects) + expandVertically(spatial),
+        exit = fadeOut(effects) + shrinkVertically(spatial),
+        label = "row notification",
+    ) {
+        val pending = notification.key in params.undo.pending
+        Box(Modifier.fillMaxWidth()) {
             RowNotificationCard(
                 notification = notification,
                 nowMillis = params.nowMillis,
                 onEvent = params.onEvent,
-                contained = contained,
+                contained = !params.segmented,
                 onArmDismiss = params.undo::arm,
                 onRejectDismiss = params.onReject,
-                settled = !pending,
-                sending = notification.key in params.sendingKeys,
-                replyFailed = params.replyFailed,
+                settled = !pending && notification.key !in params.undo.hidden,
+                replyStatus = params.replies[notification.key],
             )
-        }
-        if (pending) {
-            NotificationUndoRow(onUndo = { params.undo.undo(notification.key) })
+            if (pending) {
+                NotificationUndoRow(onUndo = { params.undo.undo(notification.key) })
+            }
         }
     }
 }

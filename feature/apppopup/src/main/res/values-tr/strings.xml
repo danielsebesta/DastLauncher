@@ -77,6 +77,8 @@
     <string name="apppopup_send_reply">Yanıtı gönder</string>
     <string name="apppopup_reply_failed">Yanıt gönderilemedi</string>
     <string name="apppopup_sending_reply">Gönderiliyor…</string>
+    <string name="apppopup_reply_sent">Gönderildi</string>
+    <string name="apppopup_action_failed">İşlem yapılamadı. Tekrar deneyin.</string>
     <string name="apppopup_screen_time">Ekran süresi</string>
     <string name="apppopup_grant_usage_access">Kullanım erişimine izin ver</string>
     <string name="apppopup_music_app">Müzik uygulaması</string>

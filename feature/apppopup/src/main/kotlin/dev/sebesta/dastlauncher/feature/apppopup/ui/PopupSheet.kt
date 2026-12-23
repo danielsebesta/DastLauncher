@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
@@ -26,7 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
+import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -53,14 +51,12 @@ internal fun PopupSheet(
     )
     val scroll = rememberScrollState()
     val layoutDirection = LocalLayoutDirection.current
-    ModalBottomSheet(
-        properties = sheetPropertiesOverScreen(MaterialTheme.colorScheme.surfaceContainer),
+    DastBottomSheet(
         onDismissRequest = onDismiss,
         modifier = placed,
         sheetState = sheetState,
         sheetMaxWidth = sheetWidth,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        dragHandle = { BottomSheetDefaults.DragHandle() },
         content = {
             CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
                 ApplyDialogLayoutDirection(layoutDirection)

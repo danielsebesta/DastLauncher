@@ -21,6 +21,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Times in modes and in the time zone search follow the 12- or 24-hour clock of the device.
 
 ### Fixed
+- Escape closes sheets and menus, or goes one page back inside them, like the Back button.
+- A tall menu ends below the status bar, so the time and the battery stay readable.
 - A widget on Home ends before the alphabet rail, like the rows and the player. Only "Full width" lets it reach the edges of the screen.
 - Bluetooth devices that are already connected are found, and a blocked access says how to allow it.
 - A dismissed player card stays hidden until something plays again, even when the launcher restarts.

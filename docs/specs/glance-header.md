@@ -67,7 +67,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 - **Off by default.** The home menu sheet carries a "Bluetooth device" switch; turning it on asks for
   `BLUETOOTH_CONNECT` on Android 12+ (below that the normal `BLUETOOTH` permission, capped at API 30,
   needs no prompt). No scanning, no location, no `INTERNET`: only already-connected devices are named.
-  The same sheet opens from Settings > Home.
+  The same sheet opens from Settings > Clock and header.
 - **Access.** The setup guide asks once and turns the switch on when access is granted. Later, while the switch is on and access is missing, line 4 reads "Allow
   Bluetooth access" and a tap asks for it. After a denial that Android no longer asks about, the tap and
   the sheet's access row open the app info instead.
@@ -106,7 +106,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 
 ### 2.7 Steps
 
-- **Off by default.** The home menu and Settings > Home carry a "Steps" switch with the line "Today's steps from Health
+- **Off by default.** The home menu and Settings > Clock and header carry a "Steps" switch with the line "Today's steps from Health
   Connect". It is offered only where Health Connect is part of the system (Android 14 and newer); elsewhere the switch,
   its search result and the item do not exist.
 - **Place.** The number follows the date on the same line, behind a walking figure: "Tue, Dec 22" and "6,240 steps". When the
@@ -142,12 +142,12 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 | Calendar permission missing (Next event On) | Inline outlined card in Line 3 with `"Allow"` and `"Turn off"` | Grant `READ_CALENDAR` or tap `"Turn off"` |
 | Weather enabled, no supported app installed | Line 2 shows Date without weather; Settings row states `"No supported weather app installed"` | Install supported weather app or turn Weather off |
 | Weather enabled, data missing or stale (> 6 h) | Line 2 omits weather; Glance sheet notes `"Weather outdated"` | Open weather app to refresh |
-| Tap target app uninstalled | The tap opens the line's default target; the choice stays saved | Reinstall the app or pick another in Settings > Home |
+| Tap target app uninstalled | The tap opens the line's default target; the choice stays saved | Reinstall the app or pick another in Settings > Clock and header |
 | Contrast below 4.5:1 on bright wallpaper | Adaptive translucent scrim behind header text | Automatic |
 
 ## 4. Settings
 
-All settings live in **Settings > Home > Glance header** (with quick toggles in the long-press Glance sheet). Changes take effect immediately.
+All settings live in **Settings > Clock and header** (with quick toggles in the long-press Glance sheet). Changes take effect immediately.
 
 | Setting | Control | Default |
 |---|---|---|

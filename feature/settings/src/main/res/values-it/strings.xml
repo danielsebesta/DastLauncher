@@ -1,10 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
   <string name="settings_title">Impostazioni</string>
-  <string name="settings_section_appearance">Aspetto</string>
-  <string name="settings_section_home">Home</string>
   <string name="settings_section_search">Ricerca</string>
-  <string name="settings_section_notifications">Notifiche e contenuti multimediali</string>
+  <string name="settings_section_notifications">Notifiche</string>
   <string name="settings_section_gestures">Gesti</string>
   <string name="settings_section_privacy">Profili e privacy</string>
   <string name="settings_section_backup">Backup e ripristino</string>
@@ -107,8 +105,6 @@
   <string name="settings_summary_blocked_dismiss">Ignora</string>
   <string name="settings_about_version">Versione</string>
   <string name="settings_about_app_info">Informazioni app</string>
-  <string name="settings_about_default_launcher">App Home predefinita</string>
-  <string name="settings_about_default_launcher_summary">Scegli la tua app Home predefinita</string>
   <string name="settings_about_licence">Licenza</string>
   <string name="settings_about_licence_summary">Licenza Apache 2.0</string>
   <string name="settings_about_source">Codice sorgente</string>
@@ -119,7 +115,7 @@
   <string name="onboarding_picker_suggestions">Suggerite</string>
   <string name="onboarding_picker_search">Cerca app</string>
   <string name="onboarding_setup_card_customisation_title">Personalizzalo</string>
-  <string name="onboarding_setup_card_customisation_message">Cambia tema e forma delle icone in Impostazioni › Aspetto.</string>
+  <string name="onboarding_setup_card_customisation_message">Cambia tema e forma delle icone in Impostazioni › Aspetto e icone.</string>
   <string name="onboarding_setup_card_features_title">Attiva le funzioni</string>
   <string name="onboarding_setup_card_features_message">Personalizza ricerca, widget, gesti e intestazione nelle Impostazioni.</string>
   <string name="onboarding_setup_card_accessibility_title">Servizio di accessibilità</string>
@@ -281,9 +277,6 @@
   <string name="backup_theme_light">Chiaro</string>
   <string name="backup_theme_dark">Scuro</string>
   <string name="backup_theme_pure_black">Nero</string>
-  <string name="appearance_group_theme">Tema</string>
-  <string name="appearance_group_text_icons">Testo e icone</string>
-  <string name="settings_icon_packs_title">Pacchetto di icone</string>
   <string name="settings_icon_pack_themed">Pacchetto di icone a tema</string>
   <string name="settings_icon_pack_preset_material_you_summary">Tutte le icone nei colori del tuo sfondo</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Icone Material Symbols minimali</string>
@@ -295,13 +288,9 @@
   <string name="settings_unknown_app_icon_monogram_summary">Iniziali del nome dell’app</string>
   <string name="settings_unknown_app_icon_ring">Anello</string>
   <string name="settings_unknown_app_icon_ring_summary">Icona con contorno semplice</string>
-  <string name="settings_group_personalisation">Personalizzazione</string>
-  <string name="settings_group_features">Ricerca e controlli</string>
-  <string name="settings_group_privacy">Privacy e informazioni</string>
   <string name="settings_search_hint">Cerca nelle impostazioni</string>
   <string name="settings_search_clear">Cancella ricerca</string>
   <string name="settings_search_no_match">Nessuna impostazione corrispondente</string>
-  <string name="settings_search_path">%1$s › %2$s</string>
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colours, modalità scura, modalità notte, aspetto, colori</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, modalità scura, modalità notte, nero assoluto, nero puro</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, scurisci, luminosità, sfondo, scuro</string>
@@ -482,4 +471,21 @@
   <string name="whats_new_close">Chiudi</string>
   <string name="whats_new_empty">Non ci sono note di rilascio per questa versione.</string>
   <string name="whats_new_earlier">Modifiche precedenti</string>
+  <string name="settings_group_appearance">Aspetto e icone</string>
+  <string name="settings_group_home">Schermata Home e alfabeto</string>
+  <string name="settings_group_notifications">Notifiche e contenuti multimediali</string>
+  <string name="settings_group_controls">Gesti e ricerca</string>
+  <string name="settings_group_backup">Backup e guida</string>
+  <string name="settings_section_theme">Tema e sfondo</string>
+  <string name="settings_section_icons">Icone</string>
+  <string name="settings_section_text">Testo e lingua</string>
+  <string name="settings_section_rail">Indice alfabetico</string>
+  <string name="settings_section_glance">Orologio e intestazione</string>
+  <string name="settings_icon_look_heading">Aspetto delle icone</string>
+  <string name="settings_backup_row_summary">Salva in un file, ripristina o reimposta</string>
+  <string name="settings_about_title">Informazioni su DastLauncher</string>
+  <string name="settings_about_row_summary">Licenza, codice sorgente e informazioni app</string>
+  <string name="settings_restart_title">Riavvia il launcher</string>
+  <string name="settings_restart_summary">Ricarica icone e widget. Non viene eliminato nulla.</string>
+  <string name="settings_search_synonyms_restart">ricaricare aggiornare riavvio restart reload</string>
 </resources>

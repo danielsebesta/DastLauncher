@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_title">Beállítások</string>
-  <string name="settings_section_appearance">Megjelenés</string>
-  <string name="settings_section_home">Kezdőképernyő</string>
   <string name="settings_section_search">Keresés</string>
-  <string name="settings_section_notifications">Értesítések és média</string>
+  <string name="settings_section_notifications">Értesítések</string>
   <string name="settings_section_gestures">Kézmozdulatok</string>
   <string name="settings_section_privacy">Profilok és adatvédelem</string>
   <string name="settings_section_backup">Biztonsági mentés és visszaállítás</string>
@@ -107,8 +105,6 @@
   <string name="settings_summary_blocked_dismiss">Elvetés</string>
   <string name="settings_about_version">Verzió</string>
   <string name="settings_about_app_info">Alkalmazásinformációk</string>
-  <string name="settings_about_default_launcher">Alapértelmezett kezdőképernyő-alkalmazás</string>
-  <string name="settings_about_default_launcher_summary">Válassza ki az alapértelmezett kezdőképernyő-alkalmazást</string>
   <string name="settings_about_licence">Licenc</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Forráskód</string>
@@ -119,7 +115,7 @@
   <string name="onboarding_picker_suggestions">Javasolt</string>
   <string name="onboarding_picker_search">Alkalmazások keresése</string>
   <string name="onboarding_setup_card_customisation_title">Szabja személyre</string>
-  <string name="onboarding_setup_card_customisation_message">Módosítsa a témát és az ikonformát a Beállítások › Megjelenés menüben.</string>
+  <string name="onboarding_setup_card_customisation_message">Módosítsa a témát és az ikonformát a Beállítások › Megjelenés és ikonok részben.</string>
   <string name="onboarding_setup_card_features_title">Funkciók bekapcsolása</string>
   <string name="onboarding_setup_card_features_message">Szabja testre a keresést, a widgeteket, a kézmozdulatokat és a fejlécet a Beállításokban.</string>
   <string name="onboarding_setup_card_accessibility_title">Kisegítő lehetőségek szolgáltatása</string>
@@ -281,9 +277,6 @@
   <string name="backup_theme_light">Világos</string>
   <string name="backup_theme_dark">Sötét</string>
   <string name="backup_theme_pure_black">Fekete</string>
-  <string name="appearance_group_theme">Téma</string>
-  <string name="appearance_group_text_icons">Szöveg és ikonok</string>
-  <string name="settings_icon_packs_title">Ikoncsomag</string>
   <string name="settings_icon_pack_themed">Témázott ikoncsomag</string>
   <string name="settings_icon_pack_preset_material_you_summary">Minden ikon a háttérkép színeiben</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Minimalista Material Symbols ikonok</string>
@@ -295,13 +288,9 @@
   <string name="settings_unknown_app_icon_monogram_summary">Az alkalmazásnév első betűi</string>
   <string name="settings_unknown_app_icon_ring">Gyűrű</string>
   <string name="settings_unknown_app_icon_ring_summary">Egyszerű körvonalas ikon</string>
-  <string name="settings_group_personalisation">Személyre szabás</string>
-  <string name="settings_group_features">Keresés és vezérlők</string>
-  <string name="settings_group_privacy">Adatvédelem és névjegy</string>
   <string name="settings_search_hint">Keresés a beállításokban</string>
   <string name="settings_search_clear">Keresés törlése</string>
   <string name="settings_search_no_match">Nincs egyező beállítás</string>
-  <string name="settings_search_path">%1$s › %2$s</string>
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colors, colours, sötét mód, éjszakai mód, megjelenés, színek</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, sötét mód, éjszakai mód, teljesen fekete, tiszta fekete</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, háttérkép sötétítése, fényerő, háttér, sötétítés</string>
@@ -474,4 +463,21 @@
   <string name="whats_new_close">Bezárás</string>
   <string name="whats_new_empty">Ehhez a verzióhoz nincsenek kiadási megjegyzések.</string>
   <string name="whats_new_earlier">Korábbi változások</string>
+  <string name="settings_group_appearance">Megjelenés és ikonok</string>
+  <string name="settings_group_home">Kezdőképernyő és betűsáv</string>
+  <string name="settings_group_notifications">Értesítések és média</string>
+  <string name="settings_group_controls">Kézmozdulatok és keresés</string>
+  <string name="settings_group_backup">Biztonsági mentés és útmutató</string>
+  <string name="settings_section_theme">Téma és háttérkép</string>
+  <string name="settings_section_icons">Ikonok</string>
+  <string name="settings_section_text">Szöveg és nyelv</string>
+  <string name="settings_section_rail">Betűsáv</string>
+  <string name="settings_section_glance">Óra és fejléc</string>
+  <string name="settings_icon_look_heading">Ikonok megjelenése</string>
+  <string name="settings_backup_row_summary">Mentés fájlba, visszaállítás vagy alaphelyzet</string>
+  <string name="settings_about_title">A DastLauncher névjegye</string>
+  <string name="settings_about_row_summary">Licenc, forráskód és alkalmazásinformációk</string>
+  <string name="settings_restart_title">Launcher újraindítása</string>
+  <string name="settings_restart_summary">Újratölti az ikonokat és a widgeteket. Semmi sem törlődik.</string>
+  <string name="settings_search_synonyms_restart">újratöltés frissítés újraindítás restart reload</string>
 </resources>

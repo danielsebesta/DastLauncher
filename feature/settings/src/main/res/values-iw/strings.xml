@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_title">הגדרות</string>
-  <string name="settings_section_appearance">מראה</string>
-  <string name="settings_section_home">מסך הבית</string>
   <string name="settings_section_search">חיפוש</string>
-  <string name="settings_section_notifications">התראות ומדיה</string>
+  <string name="settings_section_notifications">התראות</string>
   <string name="settings_section_gestures">מחוות</string>
   <string name="settings_section_privacy">פרופילים ופרטיות</string>
   <string name="settings_section_backup">גיבוי ואיפוס</string>
@@ -107,8 +105,6 @@
   <string name="settings_summary_blocked_dismiss">סגירה</string>
   <string name="settings_about_version">גרסה</string>
   <string name="settings_about_app_info">פרטי האפליקציה</string>
-  <string name="settings_about_default_launcher">אפליקציית הבית כברירת מחדל</string>
-  <string name="settings_about_default_launcher_summary">בחירת אפליקציית הבית כברירת מחדל</string>
   <string name="settings_about_licence">רישיון</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">קוד מקור</string>
@@ -119,7 +115,7 @@
   <string name="onboarding_picker_suggestions">מוצעות</string>
   <string name="onboarding_picker_search">חיפוש אפליקציות</string>
   <string name="onboarding_setup_card_customisation_title">התאמה אישית</string>
-  <string name="onboarding_setup_card_customisation_message">שינוי ערכת נושא וצורת סמלים בהגדרות › מראה.</string>
+  <string name="onboarding_setup_card_customisation_message">שינוי ערכת נושא וצורת סמלים בהגדרות › מראה וסמלים.</string>
   <string name="onboarding_setup_card_features_title">הפעלת תכונות</string>
   <string name="onboarding_setup_card_features_message">התאמה אישית של חיפוש, וידג׳טים, מחוות וכותרת בהגדרות.</string>
   <string name="onboarding_setup_card_accessibility_title">שירות נגישות</string>
@@ -281,9 +277,6 @@
   <string name="backup_theme_light">בהיר</string>
   <string name="backup_theme_dark">כהה</string>
   <string name="backup_theme_pure_black">שחור</string>
-  <string name="appearance_group_theme">ערכת נושא</string>
-  <string name="appearance_group_text_icons">טקסט וסמלים</string>
-  <string name="settings_icon_packs_title">חבילת סמלים</string>
   <string name="settings_icon_pack_themed">חבילת סמלים עם ערכת נושא</string>
   <string name="settings_icon_pack_preset_material_you_summary">כל הסמלים בצבעי הטפט שלכם</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">סמלי Material Symbols מינימליים</string>
@@ -295,13 +288,9 @@
   <string name="settings_unknown_app_icon_monogram_summary">האותיות הראשונות של שם האפליקציה</string>
   <string name="settings_unknown_app_icon_ring">טבעת</string>
   <string name="settings_unknown_app_icon_ring_summary">סמל מתאר פשוט</string>
-  <string name="settings_group_personalisation">התאמה אישית</string>
-  <string name="settings_group_features">חיפוש ושליטה</string>
-  <string name="settings_group_privacy">פרטיות ואודות</string>
   <string name="settings_search_hint">חיפוש בהגדרות</string>
   <string name="settings_search_clear">ניקוי חיפוש</string>
   <string name="settings_search_no_match">אין הגדרות מתאימות</string>
-  <string name="settings_search_path">%1$s › %2$s</string>
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colors, colours, מצב כהה, מצב לילה, מראה, צבעים</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, מצב כהה, מצב לילה, שחור אמיתי</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, החשכה, בהירות, רקע, כהה</string>
@@ -482,4 +471,21 @@
   <string name="whats_new_close">סגירה</string>
   <string name="whats_new_empty">אין הערות לגרסה הזו.</string>
   <string name="whats_new_earlier">שינויים קודמים</string>
+  <string name="settings_group_appearance">מראה וסמלים</string>
+  <string name="settings_group_home">מסך הבית והאלפבית</string>
+  <string name="settings_group_notifications">התראות ומדיה</string>
+  <string name="settings_group_controls">מחוות וחיפוש</string>
+  <string name="settings_group_backup">גיבוי ומדריך</string>
+  <string name="settings_section_theme">עיצוב וטפט</string>
+  <string name="settings_section_icons">סמלים</string>
+  <string name="settings_section_text">טקסט ושפה</string>
+  <string name="settings_section_rail">פס האלפבית</string>
+  <string name="settings_section_glance">שעון וכותרת</string>
+  <string name="settings_icon_look_heading">מראה הסמלים</string>
+  <string name="settings_backup_row_summary">שמירה לקובץ, שחזור או איפוס</string>
+  <string name="settings_about_title">מידע על DastLauncher</string>
+  <string name="settings_about_row_summary">רישיון, קוד מקור ופרטי האפליקציה</string>
+  <string name="settings_restart_title">הפעלת הלאנצ\'ר מחדש</string>
+  <string name="settings_restart_summary">טוען מחדש את הסמלים והווידג\'טים. שום דבר לא נמחק.</string>
+  <string name="settings_search_synonyms_restart">טעינה מחדש רענון אתחול restart reload</string>
 </resources>

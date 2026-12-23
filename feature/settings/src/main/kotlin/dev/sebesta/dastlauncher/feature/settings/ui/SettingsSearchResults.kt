@@ -18,7 +18,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRo
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.settings.R
-import dev.sebesta.dastlauncher.feature.settings.path
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 @Composable
@@ -49,7 +48,7 @@ internal fun SettingsSearchResults(
                     unindexed(shownResults) { entry ->
                         SettingsNavigationRow(
                             title = stringResource(entry.title),
-                            summary = pathText(entry),
+                            summary = stringResource(entry.page.title),
                             onClick = { onOpen(entry) },
                         )
                     }
@@ -57,12 +56,6 @@ internal fun SettingsSearchResults(
             }
         }
     }
-}
-
-@Composable
-private fun pathText(entry: SearchableSetting): String {
-    val names = entry.page.path().map { stringResource(it) }
-    return if (names.size == 1) names[0] else stringResource(R.string.settings_search_path, names[0], names[1])
 }
 
 @Preview(widthDp = 360)

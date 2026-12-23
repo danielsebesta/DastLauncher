@@ -10,21 +10,14 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
@@ -32,33 +25,20 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
-import dev.sebesta.dastlauncher.feature.settings.R
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
-import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesRootSummary
-import dev.sebesta.dastlauncher.data.icons.R as IconsR
+import dev.sebesta.dastlauncher.feature.settings.search.directEvent
 
 @Composable
 internal fun SettingsRootList(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
-    modesSummary: ModesRootSummary? = null,
+    clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
+    modes: ModesRootSummary = ModesRootSummary.Automatic,
 ) {
-    val groups = listOf(
-        R.string.settings_group_personalisation to
-            listOf(SettingsSection.Appearance, SettingsSection.Home, SettingsSection.Modes),
-        R.string.settings_group_features to listOf(
-            SettingsSection.Search,
-            SettingsSection.Notifications,
-            SettingsSection.Gestures,
-        ),
-        R.string.settings_group_privacy to
-            listOf(SettingsSection.Privacy, SettingsSection.Backup, SettingsSection.About),
-    )
-    val fontFamily = remember { FontFamily(Font(IconsR.font.material_symbols_rounded_subset)) }
     val query = rememberTextFieldState(state.searchQuery)
     SearchQuerySync(query, state.searchQuery, onEvent)
     val focus = LocalFocusManager.current
@@ -69,10 +49,10 @@ internal fun SettingsRootList(
     LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         item(key = "search") { SettingsSearchField(query) }
         if (state.searchQuery.isBlank()) {
-            groups.forEach { (heading, sections) ->
-                item(key = "group-$heading") {
+            SettingsRootGroup.entries.forEach { group ->
+                item(key = "group-${group.name}") {
                     Box(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) {
-                        SettingsSectionGroup(heading, sections, state, onEvent, fontFamily, modesSummary)
+                        SettingsSectionGroup(group, state, onEvent, clockStyle, modes)
                     }
                 }
             }
@@ -84,7 +64,7 @@ internal fun SettingsRootList(
                         results = state.searchResults,
                         onOpen = { entry ->
                             focus.clearFocus()
-                            onEvent(SettingsEvent.SearchResultOpened(entry))
+                            onEvent(entry.directEvent() ?: SettingsEvent.SearchResultOpened(entry))
                         },
                     )
                 }
@@ -111,61 +91,52 @@ private fun SearchQuerySync(field: TextFieldState, query: String, onEvent: (Sett
 
 @Composable
 private fun SettingsSectionGroup(
-    heading: Int,
-    sections: List<SettingsSection>,
+    group: SettingsRootGroup,
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
-    fontFamily: FontFamily,
-    modesSummary: ModesRootSummary?,
+    clockStyle: GlanceClockStyle,
+    modes: ModesRootSummary,
 ) {
-    SettingsGroup(stringResource(heading)) {
+    SettingsGroup(stringResource(group.heading)) {
         SettingsCardGroup {
-            unindexed(sections.filter { it.pageFor(state) != null }) { section ->
-                val page = section.pageFor(state)
-                val modesText = if (section == SettingsSection.Modes) modesSummary?.summaryText() else null
-                SettingsNavigationRow(
-                    title = stringResource(section.title),
-                    onClick = { page?.let { onEvent(SettingsEvent.PageOpened(it)) } },
-                    summary = modesText,
-                    enabled = page != null && !state.isLoading,
-                    showChevron = page != null,
-                    leadingContent = { SettingsSectionBadge(section, fontFamily) },
-                )
+            group.sections.filter { it != SettingsSection.Privacy || state.privateSpaceSupported }.forEach { section ->
+                val action = section.action
+                if (action == null) {
+                    unindexed { SettingsSectionRow(section, state, onEvent, clockStyle, modes) }
+                } else {
+                    setting(action) { SettingsSectionRow(section, state, onEvent, clockStyle, modes) }
+                }
             }
         }
     }
 }
 
-private fun SettingsSection.pageFor(state: SettingsUiState): SettingsPage? =
-    page.takeIf { this != SettingsSection.Privacy || state.privateSpaceSupported }
-
 @Composable
-private fun SettingsSectionBadge(section: SettingsSection, fontFamily: FontFamily) {
-    section.vector?.let { vector ->
-        Icon(
-            imageVector = vector,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(Sizes.RowIcon),
-        )
-        return
-    }
-    val codepoint = MaterialSymbolCatalog.codepointOf(section.symbol) ?: return
-    val iconSize = with(LocalDensity.current) { Sizes.RowIcon.toSp() }
-    Box(
-        modifier = Modifier
-            .size(Sizes.RowIcon)
-            .clearAndSetSemantics {},
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = String(Character.toChars(codepoint)),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontFamily = fontFamily,
-            fontSize = iconSize,
-            lineHeight = iconSize,
-        )
-    }
+private fun SettingsSectionRow(
+    section: SettingsSection,
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    clockStyle: GlanceClockStyle,
+    modes: ModesRootSummary,
+) {
+    SettingsNavigationRow(
+        title = stringResource(section.title),
+        onClick = {
+            val event = section.action?.directEvent() ?: section.page?.let(SettingsEvent::PageOpened)
+            event?.let(onEvent)
+        },
+        summary = section.value(state, clockStyle, modes),
+        enabled = !state.isLoading,
+        showChevron = section.page != null,
+        leadingContent = {
+            Icon(
+                imageVector = section.icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(Sizes.RowIcon),
+            )
+        },
+    )
 }
 
 @Preview(widthDp = 360, heightDp = 640)

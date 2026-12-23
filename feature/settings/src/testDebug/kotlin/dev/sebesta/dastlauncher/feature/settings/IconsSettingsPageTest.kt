@@ -10,7 +10,7 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
-import dev.sebesta.dastlauncher.feature.settings.ui.IconPackPickerPage
+import dev.sebesta.dastlauncher.feature.settings.ui.IconsSettingsPage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -18,7 +18,7 @@ import org.junit.Test
 import org.robolectric.annotation.Config
 
 @Config(qualifiers = "w360dp-h1200dp-xhdpi")
-internal class IconPackPickerPageTest : SettingsScreenTestBase() {
+internal class IconsSettingsPageTest : SettingsScreenTestBase() {
     @Before
     fun clearEvents() {
         events.clear()
@@ -27,14 +27,14 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
     private fun showPicker(state: SettingsUiState) {
         composeRule.setContent {
             SettingsPreviewTheme {
-                IconPackPickerPage(state = state, onEvent = { events += it })
+                IconsSettingsPage(state = state, onEvent = { events += it })
             }
         }
     }
 
     @Test
     fun listsPresetsBeforeInstalledPacks() {
-        show(SettingsPreviewData.iconPacks)
+        show(SettingsPreviewData.icons)
 
         composeRule.onNodeWithText("Material You").assertIsDisplayed()
         composeRule.onNodeWithText("Material Symbols").assertIsDisplayed()
@@ -46,7 +46,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
 
     @Test
     fun presetsAppearBeforeInstalledPacksInOrder() {
-        show(SettingsPreviewData.iconPacks)
+        show(SettingsPreviewData.icons)
 
         val labels = listOf(
             "Material You",
@@ -62,7 +62,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
 
     @Test
     fun selectingMaterialYouEmitsThePresetEvent() {
-        show(SettingsPreviewData.iconPacks)
+        show(SettingsPreviewData.icons)
 
         composeRule.onNodeWithText("Material You").performClick()
 
@@ -71,7 +71,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
 
     @Test
     fun selectingAnInstalledPackStillEmitsIconPackSelected() {
-        show(SettingsPreviewData.iconPacks)
+        show(SettingsPreviewData.icons)
 
         composeRule.onNodeWithText("Themed icons").performClick()
 
@@ -80,14 +80,14 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
 
     @Test
     fun failingExternalPackPreviewDoesNotCrashPickerComposition() {
-        val state = SettingsPreviewData.iconPacks.copy(
+        val state = SettingsPreviewData.icons.copy(
             installedIconPacks = listOf(
                 InstalledIconPackOption("org.example.broken", "Broken preview", themed = false),
             ),
         )
         composeRule.setContent {
             SettingsPreviewTheme {
-                IconPackPickerPage(
+                IconsSettingsPage(
                     state = state,
                     onEvent = {},
                     onLoadPreview = { throw SecurityException("pack was removed during preview") },
@@ -103,7 +103,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
     @Test
     fun materialYouPresetIsShownWithoutAPack() {
         show(
-            SettingsPreviewData.iconPacks.copy(
+            SettingsPreviewData.icons.copy(
                 appearance = AppearanceSettings(),
                 selectedIconPacks = emptyList(),
             ),
@@ -119,7 +119,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
     @Test
     fun unknownAppsChoicesShowForMaterialSymbols() {
         showPicker(
-            SettingsPreviewData.iconPacks.copy(
+            SettingsPreviewData.icons.copy(
                 appearance = AppearanceSettings(materialSymbolsDefault = true),
                 selectedIconPacks = emptyList(),
             ),
@@ -132,14 +132,14 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
 
     @Test
     fun unknownAppsChoicesHideWithoutMaterialSymbols() {
-        showPicker(SettingsPreviewData.iconPacks)
+        showPicker(SettingsPreviewData.icons)
         assertEquals(0, composeRule.onAllNodesWithText("Unknown apps").fetchSemanticsNodes().size)
     }
 
     @Test
     fun selectingRingEmitsUnknownAppFallbackEvent() {
         showPicker(
-            SettingsPreviewData.iconPacks.copy(
+            SettingsPreviewData.icons.copy(
                 appearance = AppearanceSettings(
                     materialSymbolsDefault = true,
                     unknownAppIconFallback = UnknownAppIconFallback.Monogram,
@@ -154,7 +154,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
     @Test
     fun materialSymbolsPresetIsShownWhenGlobalDefaultIsActive() {
         show(
-            SettingsPreviewData.iconPacks.copy(
+            SettingsPreviewData.icons.copy(
                 appearance = AppearanceSettings(materialSymbolsDefault = true),
                 selectedIconPacks = emptyList(),
             ),

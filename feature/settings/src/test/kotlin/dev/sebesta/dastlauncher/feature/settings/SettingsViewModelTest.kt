@@ -125,8 +125,8 @@ class SettingsViewModelTest {
         viewModel.uiState.test {
             awaitItem()
 
-            viewModel.onEvent(SettingsEvent.PageOpened(SettingsPage.Appearance))
-            assertEquals(SettingsPage.Appearance, awaitItem().page)
+            viewModel.onEvent(SettingsEvent.PageOpened(SettingsPage.Theme))
+            assertEquals(SettingsPage.Theme, awaitItem().page)
 
             viewModel.onEvent(SettingsEvent.PageClosed)
             assertEquals(SettingsPage.Root, awaitItem().page)

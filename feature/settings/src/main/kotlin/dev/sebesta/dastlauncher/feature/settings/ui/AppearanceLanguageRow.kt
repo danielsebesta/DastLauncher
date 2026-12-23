@@ -20,13 +20,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 internal fun AppearanceLanguageRow(enabled: Boolean) {
     val context = LocalContext.current
     val supported = languageSettingsSupported(Build.VERSION.SDK_INT)
-    val configuration = LocalConfiguration.current
-    val currentLocale = applicationLocale(context) ?: configuration.locales[0]
-    val summary = if (!supported) {
-        stringResource(R.string.settings_language_system_summary)
-    } else {
-        currentLocale.getDisplayLanguage(currentLocale).replaceFirstChar { it.titlecase(currentLocale) }
-    }
+    val summary = if (supported) currentLanguageName() else stringResource(R.string.settings_language_system_summary)
     SettingsNavigationRow(
         title = stringResource(R.string.settings_language_title),
         summary = summary,
@@ -41,6 +35,12 @@ internal fun AppearanceLanguageRow(enabled: Boolean) {
         },
         enabled = enabled && supported,
     )
+}
+
+@Composable
+internal fun currentLanguageName(): String {
+    val locale = applicationLocale(LocalContext.current) ?: LocalConfiguration.current.locales[0]
+    return locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)

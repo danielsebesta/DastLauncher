@@ -202,7 +202,7 @@ class SettingsViewModel @Inject internal constructor(
         highlight.value = null
         page.value = opened
         savedState[PAGE_KEY] = opened.name
-        if (opened == SettingsPage.IconPacks) {
+        if (opened == SettingsPage.Icons) {
             viewModelScope.launch { iconPackSettings.refreshCatalog() }
         }
     }

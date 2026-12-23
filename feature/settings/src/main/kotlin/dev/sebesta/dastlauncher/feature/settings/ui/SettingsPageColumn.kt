@@ -44,7 +44,7 @@ internal fun SettingsPageColumn(
 private fun SettingsPageColumnPreview() {
     DastLauncherTheme {
         SettingsPageColumn {
-            SectionHeader(stringResource(R.string.appearance_group_theme), backdrop = Backdrop.Surface)
+            SectionHeader(stringResource(R.string.settings_icon_look_heading), backdrop = Backdrop.Surface)
         }
     }
 }

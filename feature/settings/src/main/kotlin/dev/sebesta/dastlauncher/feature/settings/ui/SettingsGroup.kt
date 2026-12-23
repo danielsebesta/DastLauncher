@@ -29,7 +29,7 @@ internal fun SettingsGroup(
 @Composable
 private fun SettingsGroupPreview() {
     DastLauncherTheme {
-        SettingsGroup(heading = stringResource(R.string.appearance_group_theme)) {
+        SettingsGroup(heading = stringResource(R.string.settings_icon_look_heading)) {
             SettingsCardGroup {
                 setting(SearchableSetting.Version) {
                     SettingsInfoRow(title = stringResource(SearchableSetting.Version.title), value = "0.1.0")

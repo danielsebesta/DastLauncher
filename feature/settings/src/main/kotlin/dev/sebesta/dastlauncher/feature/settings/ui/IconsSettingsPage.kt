@@ -53,10 +53,10 @@ import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
 import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 import kotlin.coroutines.cancellation.CancellationException
 
-internal const val ICON_PACK_PICKER_LIST_TEST_TAG = "icon-pack-picker-list"
+internal const val ICONS_PAGE_LIST_TEST_TAG = "icons-page-list"
 
 @Composable
-internal fun IconPackPickerPage(
+internal fun IconsSettingsPage(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
@@ -68,7 +68,7 @@ internal fun IconPackPickerPage(
         state.appearance.materialSymbolsDefault,
     )
     Surface(modifier = modifier) {
-        SettingsPageColumn(modifier = Modifier.fillMaxSize().testTag(ICON_PACK_PICKER_LIST_TEST_TAG)) {
+        SettingsPageColumn(modifier = Modifier.fillMaxSize().testTag(ICONS_PAGE_LIST_TEST_TAG)) {
             SettingsGroup(stringResource(R.string.settings_icon_pack_picker_heading)) {
                 SettingsCardGroup {
                     IconSourcePreset.catalog.forEach { preset ->
@@ -109,6 +109,7 @@ internal fun IconPackPickerPage(
                     onEvent = onEvent,
                 )
             }
+            IconLookGroup(state, onEvent)
         }
     }
 }
@@ -184,9 +185,9 @@ private suspend fun loadPreviewSafely(load: (suspend (String) -> Drawable?)?, pa
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable
-private fun IconPackPickerPagePreview() {
+private fun IconsSettingsPagePreview() {
     DastLauncherTheme {
-        IconPackPickerPage(
+        IconsSettingsPage(
             state = SettingsUiState(
                 isLoading = false,
                 installedIconPacks = listOf(
@@ -201,9 +202,9 @@ private fun IconPackPickerPagePreview() {
 
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
-private fun IconPackPickerPageMaterialSymbolsPreview() {
+private fun IconsSettingsPageMaterialSymbolsPreview() {
     DastLauncherTheme {
-        IconPackPickerPage(
+        IconsSettingsPage(
             state = SettingsUiState(
                 isLoading = false,
                 appearance = AppearanceSettings(materialSymbolsDefault = true),
@@ -218,9 +219,9 @@ private fun IconPackPickerPageMaterialSymbolsPreview() {
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable
-private fun IconPackPickerPageMaterialYouPreview() {
+private fun IconsSettingsPageMaterialYouPreview() {
     DastLauncherTheme {
-        IconPackPickerPage(
+        IconsSettingsPage(
             state = SettingsUiState(
                 isLoading = false,
                 appearance = AppearanceSettings(),

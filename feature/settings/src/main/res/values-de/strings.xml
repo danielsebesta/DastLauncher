@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_title">Einstellungen</string>
-  <string name="settings_section_appearance">Darstellung</string>
-  <string name="settings_section_home">Startbildschirm</string>
   <string name="settings_section_search">Suche</string>
-  <string name="settings_section_notifications">Benachrichtigungen und Medien</string>
+  <string name="settings_section_notifications">Benachrichtigungen</string>
   <string name="settings_section_gestures">Gesten</string>
   <string name="settings_section_privacy">Profile und Datenschutz</string>
   <string name="settings_section_backup">Sicherung und Zurücksetzen</string>
@@ -107,8 +105,6 @@
   <string name="settings_summary_blocked_dismiss">Schließen</string>
   <string name="settings_about_version">Version</string>
   <string name="settings_about_app_info">App-Info</string>
-  <string name="settings_about_default_launcher">Start-App</string>
-  <string name="settings_about_default_launcher_summary">Öffnet die Systemseite zur Auswahl der Start-App</string>
   <string name="settings_about_licence">Lizenz</string>
   <string name="settings_about_licence_summary">Apache-Lizenz 2.0</string>
   <string name="settings_about_source">Quellcode</string>
@@ -119,7 +115,7 @@
   <string name="onboarding_picker_suggestions">Vorgeschlagen</string>
   <string name="onboarding_picker_search">Apps suchen</string>
   <string name="onboarding_setup_card_customisation_title">Persönlich gestalten</string>
-  <string name="onboarding_setup_card_customisation_message">Design und Symbolformen findest du in den Einstellungen unter „Darstellung“.</string>
+  <string name="onboarding_setup_card_customisation_message">Design und Symbolformen findest du in den Einstellungen unter „Darstellung und Symbole“.</string>
   <string name="onboarding_setup_card_features_title">Funktionen aktivieren</string>
   <string name="onboarding_setup_card_features_message">Suchquellen, Widgets, Gesten und die Überblicksleiste kannst du bei Bedarf in den Einstellungen anpassen.</string>
   <string name="onboarding_setup_card_accessibility_title">Bedienungshilfedienst</string>
@@ -281,9 +277,6 @@
   <string name="backup_theme_light">Hell</string>
   <string name="backup_theme_dark">Dunkel</string>
   <string name="backup_theme_pure_black">Schwarz</string>
-  <string name="appearance_group_theme">Design</string>
-  <string name="appearance_group_text_icons">Text und Symbole</string>
-  <string name="settings_icon_packs_title">Symbolpaket</string>
   <string name="settings_icon_pack_themed">Thematisches Symbolpaket</string>
   <string name="settings_icon_pack_preset_material_you_summary">Alle Symbole in den Farben deines Hintergrunds</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Enthaltene Material Symbols verwenden, sofern verfügbar</string>
@@ -295,13 +288,9 @@
   <string name="settings_unknown_app_icon_monogram_summary">Buchstaben aus dem App-Namen</string>
   <string name="settings_unknown_app_icon_ring">Ring</string>
   <string name="settings_unknown_app_icon_ring_summary">Einfache Kontur ohne Buchstaben</string>
-  <string name="settings_group_personalisation">Personalisierung</string>
-  <string name="settings_group_features">Suche und Steuerung</string>
-  <string name="settings_group_privacy">Datenschutz und Informationen</string>
   <string name="settings_search_hint">Einstellungen suchen</string>
   <string name="settings_search_clear">Suche löschen</string>
   <string name="settings_search_no_match">Keine passenden Einstellungen</string>
-  <string name="settings_search_path">%1$s › %2$s</string>
   <string name="settings_search_synonyms_theme">dunkelmodus, dunkler modus, nachtmodus, darstellung, farben, design, dark mode, night mode, appearance, colors, colours</string>
   <string name="settings_search_synonyms_pitch_black">dunkelmodus, dunkler modus, nachtmodus, amoled, oled, tiefschwarz, reines schwarz, schwarz, dark mode, night mode, true black</string>
   <string name="settings_search_synonyms_wallpaper_dim">abdunkeln, helligkeit, hintergrund, dunkel, darken, brightness, background, dark</string>
@@ -474,4 +463,21 @@
   <string name="whats_new_close">Schließen</string>
   <string name="whats_new_empty">Für diese Version gibt es keine Versionshinweise.</string>
   <string name="whats_new_earlier">Frühere Änderungen</string>
+  <string name="settings_group_appearance">Darstellung und Symbole</string>
+  <string name="settings_group_home">Startbildschirm und Alphabet</string>
+  <string name="settings_group_notifications">Benachrichtigungen und Medien</string>
+  <string name="settings_group_controls">Gesten und Suche</string>
+  <string name="settings_group_backup">Sicherung und Anleitung</string>
+  <string name="settings_section_theme">Design und Hintergrund</string>
+  <string name="settings_section_icons">Symbole</string>
+  <string name="settings_section_text">Text und Sprache</string>
+  <string name="settings_section_rail">Buchstabenleiste</string>
+  <string name="settings_section_glance">Uhr und Kopfbereich</string>
+  <string name="settings_icon_look_heading">Aussehen der Symbole</string>
+  <string name="settings_backup_row_summary">In Datei sichern, wiederherstellen oder zurücksetzen</string>
+  <string name="settings_about_title">Über DastLauncher</string>
+  <string name="settings_about_row_summary">Lizenz, Quellcode und App-Info</string>
+  <string name="settings_restart_title">Launcher neu starten</string>
+  <string name="settings_restart_summary">Lädt Symbole und Widgets neu. Nichts wird gelöscht.</string>
+  <string name="settings_search_synonyms_restart">neu laden aktualisieren neustart restart reload</string>
 </resources>

@@ -82,9 +82,13 @@ internal class SettingsScreenshotTest(
 
     internal enum class ScreenState(val state: SettingsUiState) {
         Root(SettingsPreviewData.root),
-        Appearance(SettingsPreviewData.appearance),
-        IconPacks(SettingsPreviewData.iconPacks),
+        Theme(SettingsPreviewData.theme),
+        Icons(SettingsPreviewData.icons),
+        Text(SettingsPreviewData.text),
         Home(SettingsPreviewData.home),
+        Rail(SettingsPreviewData.rail),
+        Glance(SettingsPreviewData.glance),
+        DastButton(SettingsPreviewData.dastButton),
         Search(SettingsPreviewData.search),
         Notifications(SettingsPreviewData.notifications),
         Gestures(SettingsPreviewData.gestures),

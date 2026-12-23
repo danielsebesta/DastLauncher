@@ -118,4 +118,6 @@ sealed interface SettingsEvent {
     data class OpenLinkRequested(val link: SettingsLink) : SettingsEvent
 
     data object WhatsNewRequested : SettingsEvent
+
+    data object RestartRequested : SettingsEvent
 }

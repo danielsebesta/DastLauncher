@@ -59,9 +59,9 @@ internal class SettingsSearchTest {
     fun thePagePathFindsItsRows() {
         assertEquals(listOf(SearchableSetting.Version), search("about version"))
         assertTrue(
-            search("icon pack").containsAll(
+            search("icons").containsAll(
                 SearchableSetting.entries.filter {
-                    it.page == SettingsPage.IconPacks
+                    it.page == SettingsPage.Icons
                 },
             ),
         )

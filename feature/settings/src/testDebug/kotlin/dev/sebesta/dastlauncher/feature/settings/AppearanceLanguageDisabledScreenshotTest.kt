@@ -46,7 +46,7 @@ internal class AppearanceLanguageDisabledScreenshotTest {
             DastLauncherTheme(darkTheme = false, wallpaper = WallpaperHint.NoColors, reducedMotion = false) {
                 Box(modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG)) {
                     SettingsScreen(
-                        state = SettingsPreviewData.appearance,
+                        state = SettingsPreviewData.text,
                         onEvent = {},
                         modifier = Modifier.fillMaxSize(),
                     )

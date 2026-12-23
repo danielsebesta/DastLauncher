@@ -27,8 +27,10 @@ import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
-import dev.sebesta.dastlauncher.feature.settings.ui.HomeSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.GlanceSettingsPage
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -66,12 +68,15 @@ internal class TapActionPickerScreenshotTest(
                     reducedMotion = false,
                 ) {
                     Box(modifier = Modifier.fillMaxSize().testTag(PAGE_TAG)) {
-                        HomeSettingsPage(
-                            state = SettingsPreviewData.home.copy(
+                        GlanceSettingsPage(
+                            state = SettingsPreviewData.glance.copy(
                                 lockServiceEnabled = true,
                                 gestureAppOptions = SettingsPreviewData.gestures.gestureAppOptions,
                             ),
                             onEvent = {},
+                            clockStyle = GlanceClockStyle.Default,
+                            clockTapAction = GlanceTapAction.ClockDefault,
+                            dateTapAction = GlanceTapAction.DateDefault,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }

@@ -94,7 +94,7 @@ class SettingsSearchViewModelTest {
         viewModel.onEvent(SettingsEvent.SearchResultOpened(SearchableSetting.ThumbSide))
 
         val opened = settled()
-        assertEquals(SettingsPage.Home, opened.page)
+        assertEquals(SettingsPage.Rail, opened.page)
         assertEquals(SearchableSetting.ThumbSide, opened.highlight)
 
         viewModel.onEvent(SettingsEvent.HighlightShown)

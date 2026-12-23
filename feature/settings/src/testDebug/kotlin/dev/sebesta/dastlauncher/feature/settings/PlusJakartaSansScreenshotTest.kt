@@ -97,7 +97,7 @@ internal class PlusJakartaSansScreenshotTest(
     }
 
     internal enum class Screen(val state: SettingsUiState, val fileName: String) {
-        Picker(SettingsPreviewData.appearance, "FontPicker"),
+        Picker(SettingsPreviewData.text, "FontPicker"),
         Privacy(SettingsPreviewData.privacy, "Privacy"),
     }
 

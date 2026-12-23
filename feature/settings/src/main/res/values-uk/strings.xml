@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_title">Налаштування</string>
-  <string name="settings_section_appearance">Вигляд</string>
-  <string name="settings_section_home">Головний екран</string>
   <string name="settings_section_search">Пошук</string>
-  <string name="settings_section_notifications">Сповіщення й медіа</string>
+  <string name="settings_section_notifications">Сповіщення</string>
   <string name="settings_section_gestures">Жести</string>
   <string name="settings_section_privacy">Профілі та конфіденційність</string>
   <string name="settings_section_backup">Резервне копіювання й скидання</string>
@@ -107,8 +105,6 @@
   <string name="settings_summary_blocked_dismiss">Відхилити</string>
   <string name="settings_about_version">Версія</string>
   <string name="settings_about_app_info">Про додаток</string>
-  <string name="settings_about_default_launcher">Змінити стандартний додаток головного екрана</string>
-  <string name="settings_about_default_launcher_summary">Відкриває системну сторінку, де ви вибираєте додаток головного екрана</string>
   <string name="settings_about_licence">Ліцензія</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Вихідний код</string>
@@ -119,7 +115,7 @@
   <string name="onboarding_picker_suggestions">Рекомендовані</string>
   <string name="onboarding_picker_search">Пошук додатків</string>
   <string name="onboarding_setup_card_customisation_title">Зробіть на свій смак</string>
-  <string name="onboarding_setup_card_customisation_message">Тема, затемнення шпалер і форми значків — у налаштуваннях, у розділі «Вигляд».</string>
+  <string name="onboarding_setup_card_customisation_message">Тема, затемнення шпалер і форми значків — у налаштуваннях, у розділі «Вигляд і значки».</string>
   <string name="onboarding_setup_card_features_title">Увімкніть функції</string>
   <string name="onboarding_setup_card_features_message">Джерела пошуку, віджети, жести й заголовок можна змінити в налаштуваннях, коли захочете.</string>
   <string name="onboarding_setup_card_accessibility_title">Служба спеціальних можливостей</string>
@@ -295,9 +291,6 @@
   <string name="backup_theme_light">Світла</string>
   <string name="backup_theme_dark">Темна</string>
   <string name="backup_theme_pure_black">Чорна</string>
-  <string name="appearance_group_theme">Тема</string>
-  <string name="appearance_group_text_icons">Текст і значки</string>
-  <string name="settings_icon_packs_title">Пакет значків</string>
   <string name="settings_icon_pack_themed">Пакет тематичних значків</string>
   <string name="settings_icon_pack_preset_material_you_summary">Усі значки в кольорах ваших шпалер</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Мінімалістичні значки Material Symbols</string>
@@ -309,13 +302,9 @@
   <string name="settings_unknown_app_icon_monogram_summary">Літери з назви додатка</string>
   <string name="settings_unknown_app_icon_ring">Кільце</string>
   <string name="settings_unknown_app_icon_ring_summary">Простий контур без літер</string>
-  <string name="settings_group_personalisation">Персоналізація</string>
-  <string name="settings_group_features">Пошук і керування</string>
-  <string name="settings_group_privacy">Конфіденційність та інформація</string>
   <string name="settings_search_hint">Пошук у налаштуваннях</string>
   <string name="settings_search_clear">Очистити пошук</string>
   <string name="settings_search_no_match">Немає відповідних налаштувань</string>
-  <string name="settings_search_path">%1$s › %2$s</string>
   <string name="settings_search_synonyms_theme">темний режим, нічний режим, вигляд, кольори, dark mode, night mode, appearance, colors, colours</string>
   <string name="settings_search_synonyms_pitch_black">темний режим, нічний режим, amoled, oled, справжній чорний, dark mode, night mode, true black</string>
   <string name="settings_search_synonyms_wallpaper_dim">затемнити, яскравість, тло, темні шпалери, darken, brightness, background, dark</string>
@@ -490,4 +479,21 @@
   <string name="whats_new_close">Закрити</string>
   <string name="whats_new_empty">Для цієї версії немає приміток до випуску.</string>
   <string name="whats_new_earlier">Попередні зміни</string>
+  <string name="settings_group_appearance">Вигляд і значки</string>
+  <string name="settings_group_home">Головний екран і алфавіт</string>
+  <string name="settings_group_notifications">Сповіщення й медіа</string>
+  <string name="settings_group_controls">Жести й пошук</string>
+  <string name="settings_group_backup">Резервна копія та посібник</string>
+  <string name="settings_section_theme">Тема й шпалери</string>
+  <string name="settings_section_icons">Значки</string>
+  <string name="settings_section_text">Текст і мова</string>
+  <string name="settings_section_rail">Літерна смуга</string>
+  <string name="settings_section_glance">Годинник і заголовок</string>
+  <string name="settings_icon_look_heading">Вигляд значків</string>
+  <string name="settings_backup_row_summary">Збереження у файл, відновлення або скидання</string>
+  <string name="settings_about_title">Про DastLauncher</string>
+  <string name="settings_about_row_summary">Ліцензія, вихідний код і відомості про додаток</string>
+  <string name="settings_restart_title">Перезапустити лаунчер</string>
+  <string name="settings_restart_summary">Перезавантажує значки й віджети. Нічого не видаляється.</string>
+  <string name="settings_search_synonyms_restart">перезавантажити оновити перезапуск restart reload</string>
 </resources>

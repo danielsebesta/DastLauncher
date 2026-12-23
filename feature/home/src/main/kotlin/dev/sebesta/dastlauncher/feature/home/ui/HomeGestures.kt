@@ -152,7 +152,6 @@ internal class HomeGestures(
     @Suppress("CyclomaticComplexMethod")
     fun classify(position: Offset): TouchTarget {
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
-        touchCaughtTheList = column.listState.isScrollInProgress
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
         val inWidget = widgetSlot.bounds?.contains(position) == true
@@ -182,6 +181,7 @@ internal class HomeGestures(
                 suggestions = suggestionsByKey.keys,
             )
         }
+        touchCaughtTheList = target != TouchTarget.Other && column.listState.isScrollInProgress
         if (target != TouchTarget.Other && target != TouchTarget.Gap) emptySpaceDoubleTap.clear()
         return target
     }

@@ -147,6 +147,42 @@ class HomeTouchArbiterTest {
     }
 
     @Test
+    fun aSecondFingerIsNeitherJudgedNorGivenTheTouch() {
+        var judged = 0
+        compose.setContent {
+            Box(
+                Modifier.homeTouchArbiter(
+                    config = ArbiterConfig(
+                        slop = 20f,
+                        swipeArmDistance = 100f,
+                        thumbSide = thumbSide,
+                        atRest = true,
+                    ),
+                    longPressMillis = 300L,
+                    classify = {
+                        judged++
+                        TouchTarget.Other
+                    },
+                    onEffect = { effects += it },
+                ).size(200.dp).testTag("zone"),
+            )
+        }
+
+        compose.onNodeWithTag("zone").performTouchInput {
+            down(0, center)
+            moveBy(0, Offset(0f, -60f), delayMillis = 100)
+            down(1, topLeft)
+            up(1)
+            moveBy(0, Offset(0f, -60f), delayMillis = 100)
+            up(0)
+        }
+        compose.waitForIdle()
+
+        assertEquals(1, judged)
+        assertEquals(ArbiterEffect.EmptySpaceSwipeUpCommitted, effects.last())
+    }
+
+    @Test
     fun aPlainTapStillClicks() {
         setContent(favourite = true)
 

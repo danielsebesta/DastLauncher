@@ -52,7 +52,6 @@ internal fun Modifier.homeTouchArbiter(
             transition.effects.forEach(currentOnEffect)
         }
 
-        val tracker = VelocityTracker()
         var longPress: Job? = null
         try {
             coroutineScope {
@@ -61,12 +60,13 @@ internal fun Modifier.homeTouchArbiter(
                         val event = awaitPointerEvent(PointerEventPass.Initial)
                         val consumedBefore = holder.state.consumesTouches
                         for (change in event.changes) {
-                            if (change.id.value == holder.state.pointer) tracker.addPointerInputChange(change)
+                            holder.follow(change)
                             when {
                                 change.changedToDownIgnoreConsumed() -> {
                                     currentOnPointerTime(change.uptimeMillis)
-                                    if (holder.state == ArbiterState.Idle) tracker.resetTracking()
-                                    feed(change.toDown(currentClassify(change.position)))
+                                    if (holder.state == ArbiterState.Idle) {
+                                        feed(change.toDown(currentClassify(change.position)))
+                                    }
                                     longPress?.cancel()
                                     longPress = launch {
                                         delay(longPressMillis)
@@ -77,7 +77,7 @@ internal fun Modifier.homeTouchArbiter(
                                 change.changedToUpIgnoreConsumed() -> {
                                     longPress?.cancel()
                                     currentOnPointerTime(change.uptimeMillis)
-                                    feed(ArbiterInput.Up(change.id.value, tracker.calculateVelocity().y))
+                                    holder.lift(change).forEach(::feed)
                                     currentOnTouchEnd()
                                 }
 
@@ -107,4 +107,15 @@ private fun PointerInputChange.toMove() = ArbiterInput.Move(id.value, position.x
 
 private class ArbiterHolder {
     var state: ArbiterState = ArbiterState.Idle
+    private val tracker = VelocityTracker()
+
+    fun follow(change: PointerInputChange) {
+        val starts = state == ArbiterState.Idle && change.changedToDownIgnoreConsumed()
+        if (starts || change.id.value == state.pointer) tracker.addPointerInputChange(change)
+    }
+
+    fun lift(change: PointerInputChange): List<ArbiterInput> = listOfNotNull(
+        change.toMove().takeIf { change.positionChangedIgnoreConsumed() },
+        ArbiterInput.Up(change.id.value, tracker.calculateVelocity().y),
+    )
 }

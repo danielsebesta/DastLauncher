@@ -97,6 +97,9 @@ Every item opens exactly one target of its own and vibrates lightly when it does
   A band that tells its battery only to Gadgetbridge gets it from there: with notification access, the percent is read
   from Gadgetbridge's ongoing connection notification and matched to the connected device by name, or to the only
   connected watch without a battery. It stays in memory, and what the device reports itself comes first.
+  A band that Android does not list at all, because Gadgetbridge talks to it over GATT, stands as a device of its own on
+  Home and in the picker, with its own name and icon like any other. Gadgetbridge drops the percent on disconnect, so a
+  percent means the band is connected. Its key in the store is a hash of the name, never the name.
 - **Icon:** automatic or chosen by hand; a chosen icon always wins. Automatic reads the name first, the user's own
   name before the advertised one, because many cars and watches report themselves as a headset: buds, earbuds and
   AirPods are earbuds; headphones in the languages of the app are headphones; watch and band are a watch; car, auto,

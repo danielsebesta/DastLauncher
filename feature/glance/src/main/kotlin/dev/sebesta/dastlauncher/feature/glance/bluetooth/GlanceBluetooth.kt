@@ -95,8 +95,11 @@ internal class GlanceBluetooth(
         pinnedAddress = preferences.pinnedAddress,
     )
 
-    private fun connected(): List<BluetoothDeviceSnapshot> =
-        source.devices.value.values.withCompanionBatteries(companions.levels.value, preferences.overrides)
+    private fun connected(): List<BluetoothDeviceSnapshot> {
+        val bluetoothWorks = source.permissionGranted() && source.adapterOn.value
+        val batteries = if (bluetoothWorks) companions.levels.value else emptyList()
+        return source.devices.value.values.withCompanions(batteries, preferences.overrides)
+    }
 
     private fun changeEnabled(enabled: Boolean) {
         scope.launch {

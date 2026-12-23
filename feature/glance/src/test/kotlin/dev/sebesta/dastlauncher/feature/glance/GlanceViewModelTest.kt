@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.notifications.CompanionBattery
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceOverride
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSnapshot
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import dev.sebesta.dastlauncher.feature.glance.steps.FakeStepsPreferences
@@ -375,6 +376,28 @@ internal class GlanceViewModelTest {
 
         assertEquals(GlanceSlot.Battery(percent = 99, kind = GlanceSlot.Battery.Kind.Saver), state.slot)
         assertEquals(80, state.bluetoothDevice?.batteryPercent)
+    }
+
+    @Test
+    fun aBandThatOnlyItsCompanionAppKnowsIsShownAndCanBeNamed() = runTest {
+        bluetoothPreferences.setEnabled(true)
+        val viewModel = viewModel()
+        companions.levels.value = listOf(CompanionBattery("HUAWEI Band 10-1A2", 80))
+        runCurrent()
+
+        val band = viewModel.uiState.value.bluetooth.devices.single()
+        viewModel.onEvent(GlanceEvent.BluetoothDevicePinned(band.address))
+        viewModel.onEvent(
+            GlanceEvent.BluetoothOverrideSaved(band.address, BluetoothDeviceOverride(alias = "Moje hodinky")),
+        )
+        runCurrent()
+
+        assertEquals("Moje hodinky", viewModel.uiState.value.bluetoothDevice?.displayName)
+        assertEquals(80, viewModel.uiState.value.bluetoothDevice?.batteryPercent)
+
+        companions.levels.value = emptyList()
+        runCurrent()
+        assertNull(viewModel.uiState.value.bluetoothDevice)
     }
 
     @Test

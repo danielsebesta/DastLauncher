@@ -34,24 +34,23 @@ class ListScrimTest {
     }
 
     @Test
-    fun scrubbingSwapsTheSolidScrimForTheLightVeil() = runTest {
+    fun contentTakesTheScrimColoursAsSoonAsTheListOpens() {
         val scrim = ListScrim()
-        scrim.fraction.snapTo(1f)
-        assertTrue(scrim.coversWallpaper)
+        assertFalse(scrim.carriesText)
 
-        scrim.scrubVeil.snapTo(1f)
+        scrim.opening = true
 
-        assertEquals(0f, scrim.solid, 0f)
-        assertEquals(1f, scrim.light, 0f)
-        assertFalse(scrim.coversWallpaper)
+        assertTrue(scrim.carriesText)
+        assertFalse("the system bars wait for the scrim", scrim.coversWallpaper)
     }
 
     @Test
-    fun theStarOpensTheVeilAsWell() = runTest {
+    fun aClosingListKeepsTheScrimColoursWhileTheScrimIsMostlyThere() = runTest {
         val scrim = ListScrim()
-        scrim.scrubVeil.snapTo(1f)
+        scrim.fraction.snapTo(0.8f)
+        assertTrue(scrim.carriesText)
 
-        assertEquals(0f, scrim.light, 0f)
-        assertEquals(0f, scrim.solid, 0f)
+        scrim.fraction.snapTo(0.4f)
+        assertFalse(scrim.carriesText)
     }
 }

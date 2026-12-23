@@ -40,7 +40,6 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibil
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OverlayScrim
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.overlayScrimColor
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
@@ -70,8 +69,8 @@ internal fun SearchScreen(
     imeVisible: Boolean? = null,
     contactPhotoLoader: ContactPhotoLoader? = null,
     onOpenAppOptions: (AppEntryId) -> Unit = {},
-    blurred: Boolean = false,
     openProgress: () -> Float = { 1f },
+    backdrop: @Composable () -> Unit = { OverlayScrim(progress = openProgress) },
 ) {
     val fieldState = remember { TextFieldState(state.text) }
     val latestOnEvent by rememberUpdatedState(onEvent)
@@ -110,10 +109,7 @@ internal fun SearchScreen(
         )
     }
     Box(modifier = modifier.fillMaxSize()) {
-        OverlayScrim(
-            scrim = overlayScrimColor(MaterialTheme.colorScheme, blurred),
-            progress = openProgress,
-        )
+        backdrop()
         SearchColumn(
             state = state,
             entries = entries,

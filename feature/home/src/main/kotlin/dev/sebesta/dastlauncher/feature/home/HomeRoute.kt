@@ -44,6 +44,7 @@ fun HomeRoute(
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
     popupWidgets: PopupWidgets? = null,
+    cover: () -> Float = { 0f },
     summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -84,6 +85,7 @@ fun HomeRoute(
         loadIconPackPreview = viewModel::loadIconPackPreview,
         loadShortcutIcon = viewModel::loadShortcutIcon,
         loadShortcutRowIcon = viewModel::loadShortcutRowIcon,
+        cover = cover,
     )
 }
 

@@ -35,30 +35,14 @@ internal class ListScrim {
 
     var opening by mutableStateOf(false)
 
-    val scrubVeil = Animatable(0f)
-
     val visible: Float get() = scrimVisibleDuringBack(fraction.value, backProgress)
 
     val listAlpha: Float get() = if (opening && backProgress == 0f) 1f else visible
 
-    val solid: Float get() = visible * (1f - scrubVeil.value)
+    val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
 
-    val light: Float get() = visible * scrubVeil.value
-
-    val coversWallpaper: Boolean by derivedStateOf { solid > ON_SCRIM_FROM }
-}
-
-@Composable
-internal fun LightenWhileScrubbing(scrim: ListScrim, scrubbing: Boolean, reducedMotion: Boolean) {
-    val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    LaunchedEffect(scrubbing, reducedMotion) {
-        val target = if (scrubbing) 1f else 0f
-        val nothingShownYet = scrubbing && scrim.visible < ON_SCRIM_FROM
-        if (reducedMotion || nothingShownYet || coroutineContext.motionDurationScale() <= 0f) {
-            scrim.scrubVeil.snapTo(target)
-        } else {
-            scrim.scrubVeil.animateTo(target, spec)
-        }
+    val carriesText: Boolean by derivedStateOf {
+        (opening && backProgress == 0f) || coversWallpaper
     }
 }
 
@@ -77,23 +61,6 @@ internal fun rememberListScrim(open: Boolean, reducedMotion: Boolean): ListScrim
     }
     return scrim
 }
-
-@Composable
-internal fun ListScrimLayer(scrim: ListScrim, modifier: Modifier = Modifier) {
-    val color = MaterialTheme.colorScheme.surfaceContainerLow
-    val scrubColor = DastTheme.onWallpaperColors.scrubScrim()
-    Box(
-        modifier.fillMaxSize().drawBehind {
-            val solid = scrim.solid * HomeTokens.LIST_SCRIM_ALPHA
-            if (solid > 0f) drawRect(color, alpha = solid)
-            val light = scrim.light
-            if (light > 0f) drawRect(scrubColor, alpha = light)
-        },
-    )
-}
-
-private fun OnWallpaperColors.scrubScrim(): Color =
-    scrim.copy(alpha = scrim.alpha.coerceAtLeast(HomeTokens.SCRUB_SCRIM_MIN_ALPHA))
 
 @Composable
 internal fun ListBackHandler(column: HomeColumnState, scrim: ListScrim) {
@@ -126,15 +93,5 @@ internal fun ListBackHandler(column: HomeColumnState, scrim: ListScrim) {
             scrim.backProgress = 0f
             previewing = false
         }
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 640)
-@Composable
-private fun ListScrimLayerPreview() {
-    DastLauncherTheme {
-        val scrim = remember { ListScrim() }
-        LaunchedEffect(scrim) { scrim.fraction.snapTo(1f) }
-        ListScrimLayer(scrim)
     }
 }

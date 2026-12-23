@@ -14,35 +14,19 @@ class OverlayScrimContrastTest {
     @Test
     fun `surface text keeps 4_5 to 1 over the scrim on any wallpaper`() {
         schemes().forEach { (label, scheme) ->
-            listOf(true, false).forEach { blurred ->
-                val worst = wallpapers.minOf { wallpaper ->
-                    minOf(
-                        contrast(scheme.onSurface, overlayScrimColor(scheme, blurred).compositeOver(wallpaper)),
-                        contrast(
-                            scheme.onSurfaceVariant,
-                            overlayScrimColor(scheme, blurred).compositeOver(wallpaper),
-                        ),
-                    )
-                }
-                assertTrue("$label blurred=$blurred worst=$worst", worst >= MIN_TEXT_CONTRAST)
+            val worst = wallpapers.minOf { wallpaper ->
+                val background = overlayScrimColor(scheme).compositeOver(wallpaper)
+                minOf(contrast(scheme.onSurface, background), contrast(scheme.onSurfaceVariant, background))
             }
+            assertTrue("$label worst=$worst", worst >= MIN_TEXT_CONTRAST)
         }
     }
 
     @Test
     fun `scrim alpha stays in the specified tonal range`() {
         schemes().forEach { (label, scheme) ->
-            listOf(true, false).forEach { blurred ->
-                val alpha = overlayScrimColor(scheme, blurred).alpha
-                assertTrue("$label blurred=$blurred alpha=$alpha", alpha in MIN_SCRIM_ALPHA..MAX_SCRIM_ALPHA)
-            }
-        }
-    }
-
-    @Test
-    fun `no blur uses a stronger scrim`() {
-        schemes().forEach { (label, scheme) ->
-            assertTrue(label, overlayScrimColor(scheme, blurred = false).alpha > overlayScrimColor(scheme, true).alpha)
+            val alpha = overlayScrimColor(scheme).alpha
+            assertTrue("$label alpha=$alpha", alpha in MIN_SCRIM_ALPHA..MAX_SCRIM_ALPHA)
         }
     }
 

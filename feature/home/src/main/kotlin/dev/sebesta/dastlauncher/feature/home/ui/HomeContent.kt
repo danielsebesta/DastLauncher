@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OverlayScrim
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
@@ -51,6 +52,7 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 import kotlinx.coroutines.flow.drop
+import kotlin.math.max
 
 @Composable
 internal fun HomeContent(
@@ -61,6 +63,7 @@ internal fun HomeContent(
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
+    cover: () -> Float = { 0f },
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val currentOnEvent by rememberUpdatedState(onEvent)
@@ -82,7 +85,6 @@ internal fun HomeContent(
         privateWasLocked = locked
     }
     val scrim = rememberListScrim(column.coversHome, reducedMotion)
-    LightenWhileScrubbing(scrim, scrubbing = column.scrubbingList, reducedMotion = reducedMotion)
     var headerHeight by rememberSaveable { mutableIntStateOf(0) }
     ListBackHandler(column, scrim)
     BackHandler(enabled = state.editingFavourites) { currentOnEvent(HomeEvent.EditFavouritesDismissed) }
@@ -114,6 +116,7 @@ internal fun HomeContent(
             header = header,
             widget = widget,
             setupCards = setupCards,
+            cover = cover,
             loadShortcutRowIcon = loadShortcutRowIcon,
         )
     }
@@ -133,6 +136,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     header: @Composable () -> Unit,
     widget: (@Composable (WidgetSlotState) -> Unit)?,
     setupCards: (@Composable () -> Unit)?,
+    cover: () -> Float,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     var blockOffsetDp by remember(state.preferences.blockOffsetDp) {
@@ -163,31 +167,34 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
             ApplyHomeSystemBars(
                 dim = state.preferences.homeDimPercent / PERCENT,
                 statusBarScrim = state.preferences.statusBarVisible,
-                cover = MaterialTheme.colorScheme.surfaceContainerLow.takeIf { scrim.coversWallpaper },
+                cover = MaterialTheme.colorScheme.surface.takeIf { scrim.coversWallpaper },
             )
             StatusBarScrim(visible = state.preferences.statusBarVisible)
-            HomeSurface(
-                scene = scene,
-                header = header,
-                widget = widget,
-                setupCards = setupCards,
-                contentDirection = contentDirection,
-                onHeaderHeight = onHeaderHeight,
-                onEvent = forwardEvent,
-            )
-            AnimatedBlockMoveOverlay(
-                visible = state.movingBlock,
-                metrics = metrics,
-                preferences = state.preferences,
-                offsetDp = { blockOffsetDp },
-                onOffsetChange = { blockOffsetDp = it },
-                onEvent = forwardEvent,
-            )
-            HomeOverlaySheets(
-                state = state,
-                contentDirection = contentDirection,
-                onEvent = forwardEvent,
-            )
+            OverlayScrim(progress = { max(scrim.visible, cover()) })
+            Box(Modifier.matchParentSize().leavesUnder(cover)) {
+                HomeSurface(
+                    scene = scene,
+                    header = header,
+                    widget = widget,
+                    setupCards = setupCards,
+                    contentDirection = contentDirection,
+                    onHeaderHeight = onHeaderHeight,
+                    onEvent = forwardEvent,
+                )
+                AnimatedBlockMoveOverlay(
+                    visible = state.movingBlock,
+                    metrics = metrics,
+                    preferences = state.preferences,
+                    offsetDp = { blockOffsetDp },
+                    onOffsetChange = { blockOffsetDp = it },
+                    onEvent = forwardEvent,
+                )
+                HomeOverlaySheets(
+                    state = state,
+                    contentDirection = contentDirection,
+                    onEvent = forwardEvent,
+                )
+            }
         }
     }
 }

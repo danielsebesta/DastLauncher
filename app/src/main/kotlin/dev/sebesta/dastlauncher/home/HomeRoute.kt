@@ -54,11 +54,12 @@ fun HomeRoute(
         CloseOnHomeButton(enabled = fillingWidget != null) { widgets.exitFillScreen() }
         Box(modifier.fillMaxSize()) {
             HomeWithSearch(
-                home = { onOpenSearch, covered, homeModifier ->
+                home = { onOpenSearch, covered, openProgress, homeModifier ->
                     FeatureHomeRoute(
                         onOpenSearch = { onOpenSearch("") },
                         onOpenSettings = openSettings,
                         modifier = homeModifier,
+                        cover = openProgress,
                         covered = covered || fillingWidget != null || newsShown,
                         header = { HomeHeader(widgets) },
                         onAddWidget = widgets.openPicker,
@@ -69,11 +70,10 @@ fun HomeRoute(
                         },
                     )
                 },
-                search = { initialText, onClose, blurred, openProgress ->
+                search = { initialText, onClose, openProgress ->
                     HomeSearchEntry(
                         initialText = initialText,
                         onClose = onClose,
-                        blurred = blurred,
                         openProgress = openProgress,
                         onCommand = { command -> searchCommands.onCommand(command, openSettings) },
                         onAppOptions = homeSearchAppOptions(homeViewModel) { onClose(false) },
@@ -138,7 +138,6 @@ private fun rememberOpenSettings(): () -> Unit {
 private fun HomeSearchEntry(
     initialText: String,
     onClose: (quietly: Boolean) -> Unit,
-    blurred: Boolean,
     openProgress: () -> Float,
     onCommand: (SearchCommand) -> Unit,
     onAppOptions: (AppEntryId) -> Unit,
@@ -149,7 +148,6 @@ private fun HomeSearchEntry(
         initialText = initialText,
         onCommand = onCommand,
         onOpenAppOptions = onAppOptions,
-        blurred = blurred,
         openProgress = openProgress,
     )
 }

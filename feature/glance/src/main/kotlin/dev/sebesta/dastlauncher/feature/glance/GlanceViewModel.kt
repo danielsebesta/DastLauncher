@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.glance
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.data.notifications.CompanionBatteries
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceSource
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.GlanceBluetooth
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.MutableBluetoothGlancePreferences
@@ -32,6 +33,7 @@ class GlanceViewModel @Inject internal constructor(
     private val battery: BatterySource,
     bluetoothSource: BluetoothGlanceSource,
     bluetoothPreferences: MutableBluetoothGlancePreferences,
+    companionBatteries: CompanionBatteries,
     stepsSource: StepsSource,
     stepsPreferences: StepsPreferences,
 ) : ViewModel() {
@@ -45,6 +47,7 @@ class GlanceViewModel @Inject internal constructor(
 
     private val bluetooth = GlanceBluetooth(
         source = bluetoothSource,
+        companions = companionBatteries,
         preferences = bluetoothPreferences,
         launcher = launcher,
         scope = viewModelScope,

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.glance.bluetooth
 
+import dev.sebesta.dastlauncher.data.notifications.CompanionBatteries
 import dev.sebesta.dastlauncher.feature.glance.GlanceEvent
 import dev.sebesta.dastlauncher.feature.glance.GlanceLauncher
 import kotlinx.coroutines.CoroutineScope
@@ -7,6 +8,7 @@ import kotlinx.coroutines.launch
 
 internal class GlanceBluetooth(
     private val source: BluetoothGlanceSource,
+    private val companions: CompanionBatteries,
     private val preferences: MutableBluetoothGlancePreferences,
     private val launcher: GlanceLauncher,
     private val scope: CoroutineScope,
@@ -33,6 +35,7 @@ internal class GlanceBluetooth(
         }
         scope.launch { source.devices.collect { onChanged() } }
         scope.launch { source.adapterOn.collect { onChanged() } }
+        scope.launch { companions.levels.collect { onChanged() } }
     }
 
     fun resume() {
@@ -71,7 +74,7 @@ internal class GlanceBluetooth(
 
     fun shownDevice(): BluetoothGlanceDevice? = bluetoothGlanceDevice(
         enabled = preferences.enabled,
-        connected = source.devices.value.values,
+        connected = connected(),
         overrides = preferences.overrides,
         pinnedAddress = preferences.pinnedAddress,
     )
@@ -85,12 +88,15 @@ internal class GlanceBluetooth(
         },
         adapterOn = source.adapterOn.value,
         devices = bluetoothGlanceDevices(
-            connected = source.devices.value.values,
+            connected = connected(),
             overrides = preferences.overrides,
             pinnedAddress = preferences.pinnedAddress,
         ),
         pinnedAddress = preferences.pinnedAddress,
     )
+
+    private fun connected(): List<BluetoothDeviceSnapshot> =
+        source.devices.value.values.withCompanionBatteries(companions.levels.value, preferences.overrides)
 
     private fun changeEnabled(enabled: Boolean) {
         scope.launch {

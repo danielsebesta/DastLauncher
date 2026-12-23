@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import dev.sebesta.dastlauncher.data.notifications.CompanionBatteries
+import dev.sebesta.dastlauncher.data.notifications.CompanionBattery
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceOverride
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSnapshot
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlancePreferences
@@ -249,6 +251,10 @@ internal class FakeBluetoothGlanceSource(
     override fun stop(owner: Any) {
         stops += 1
     }
+}
+
+internal class FakeCompanionBatteries : CompanionBatteries {
+    override val levels = MutableStateFlow<List<CompanionBattery>>(emptyList())
 }
 
 internal class FakeMutableBluetoothGlancePreferences(

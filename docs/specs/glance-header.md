@@ -94,6 +94,9 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 - **Battery:** the last broadcast percent, or on a reading `BluetoothDevice.getBatteryLevel()`. That
   method and `isConnected()` are not in the public SDK; they are called by reflection in one place and
   a missing or refused method counts as "unknown". A level of -1 means unknown and is never 0 %.
+  A band that tells its battery only to Gadgetbridge gets it from there: with notification access, the percent is read
+  from Gadgetbridge's ongoing connection notification and matched to the connected device by name, or to the only
+  connected watch without a battery. It stays in memory, and what the device reports itself comes first.
 - **Icon:** automatic or chosen by hand; a chosen icon always wins. Automatic reads the name first, the user's own
   name before the advertised one, because many cars and watches report themselves as a headset: buds, earbuds and
   AirPods are earbuds; headphones in the languages of the app are headphones; watch and band are a watch; car, auto,

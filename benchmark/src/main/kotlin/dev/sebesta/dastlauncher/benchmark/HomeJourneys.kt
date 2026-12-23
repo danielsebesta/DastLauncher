@@ -19,6 +19,7 @@ private const val SCRUB_REACH_PERCENT = 80
 
 internal fun MacrobenchmarkScope.becomeHomeApp() {
     device.executeShellCommand("cmd package set-home-activity ${TargetApp.PACKAGE}/.HomeActivity")
+    device.executeShellCommand("cmd role add-role-holder android.app.role.HOME ${TargetApp.PACKAGE}")
 }
 
 internal fun MacrobenchmarkScope.showHome() = startActivityAndWait(
@@ -27,10 +28,6 @@ internal fun MacrobenchmarkScope.showHome() = startActivityAndWait(
 
 internal fun MacrobenchmarkScope.openAppListSection() {
     awaitRail().click()
-}
-
-internal fun MacrobenchmarkScope.finishOnboardingIfShown() {
-    device.wait(Until.findObject(By.text(TargetApp.ONBOARDING_START_EMPTY)), TargetApp.WAIT_TIMEOUT_MILLIS)?.click()
 }
 
 internal fun MacrobenchmarkScope.scrollAppList() {

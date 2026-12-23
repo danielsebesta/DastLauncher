@@ -54,7 +54,13 @@ internal class AndroidIconPlatform @Inject constructor(
         } catch (_: SecurityException) {
             return null
         }
-        return activities.firstOrNull { it.componentName.className == id.activityName }?.getIcon(densityDpi)
+        return try {
+            activities.firstOrNull { it.componentName.className == id.activityName }?.getIcon(densityDpi)
+        } catch (_: RuntimeException) {
+            null
+        } catch (_: OutOfMemoryError) {
+            null
+        }
     }
 
     override fun applicationCategory(id: AppEntryId): Int = runCatching {
@@ -72,7 +78,11 @@ internal class AndroidIconPlatform @Inject constructor(
             } catch (_: SecurityException) {
                 return@monogramFor null
             }
-            activities.firstOrNull { it.componentName.className == id.activityName }?.label
+            try {
+                activities.firstOrNull { it.componentName.className == id.activityName }?.label
+            } catch (_: RuntimeException) {
+                null
+            }
         }
     }
 

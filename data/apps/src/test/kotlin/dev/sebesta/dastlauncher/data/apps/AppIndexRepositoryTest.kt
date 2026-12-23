@@ -658,6 +658,36 @@ class AppIndexRepositoryTest {
         assertEquals(ProfilePauseResult.Failed, repository.setProfilePaused(10, false))
     }
 
+    @Test
+    fun `a throwing command does not stop later snapshots`() = test {
+        platform.set(0, activity("maps", "Maps"))
+        val failingStore = object : AppCatalogSnapshotStore {
+            override fun read(): AppCatalogSnapshot? = throw IllegalStateException("corrupt")
+
+            override fun write(snapshot: AppCatalogSnapshot) = Unit
+
+            override fun invalidate() = Unit
+        }
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val scope = CoroutineScope(SupervisorJob() + dispatcher)
+        scopes += scope
+        val repository = PlatformAppIndexRepository(
+            platform,
+            homeApp,
+            RecordingAppIconLoader(),
+            customisation,
+            scope,
+            dispatcher,
+            FakeLaunchHistory(),
+            MutableStateFlow(false),
+            failingStore,
+        )
+        advanceUntilIdle()
+
+        assertEquals(AppIndexStatus.Ready, repository.index.value.status)
+        assertEquals(listOf("Maps"), repository.index.value.labels)
+    }
+
     private companion object {
         const val RETRY_FIRST_MS = 500L
         const val SENTINEL = "SENTINEL-LEAK"

@@ -109,7 +109,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 - **Off by default.** The home menu and Settings > Clock and header carry a "Steps" switch with the line "Today's steps from Health
   Connect". It is offered only where Health Connect is part of the system (Android 14 and newer); elsewhere the switch,
   its search result and the item do not exist.
-- **Place.** The number follows the date on the same line, behind a walking figure: "Tue, Dec 22" and "6,240 steps". When the
+- **Place.** The number follows the date on the same line, behind the Material Symbols "steps" shoe: "Tue, Dec 22" and "6,240 steps". When the
   line is too narrow it wraps under the date.
 - **Access.** Turning the switch on asks for `android.permission.health.READ_STEPS`, the only health permission the app
   declares. After a denial the switch stays off and Home shows nothing. When Android no longer asks, the switch opens the

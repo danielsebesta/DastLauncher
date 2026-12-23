@@ -12,6 +12,13 @@ Material Symbols Rounded (subset, material_symbols_rounded_subset.ttf in data/ic
   Copyright Google LLC
   Used in: data/icons (bundled launcher symbol glyphs; see data/icons/material_symbols_rounded_subset-ASSET-NOTES.md)
 
+Material Symbols "steps" (rounded, 24 px, glance_ic_steps.xml in feature/glance)
+  Licence: Apache-2.0
+  Source:  https://github.com/google/material-design-icons, commit e54a066555906f84d99d244319d01af52f9f9d2e,
+           symbols/android/steps/materialsymbolsrounded/steps_24px.xml
+  Copyright Google LLC
+  Used in: feature/glance (today's steps in the header, the home menu and the access explanation)
+
 Allo (variable font, AlloVariable.ttf bundled as allo.ttf in core/designsystem)
   Licence: SIL Open Font License 1.1 (see core/designsystem/licenses/allo-OFL.txt)
   Source:  https://allo.joshpuckett.me/downloads/Allo-1.2.4.zip and https://github.com/joshpuckett/allo

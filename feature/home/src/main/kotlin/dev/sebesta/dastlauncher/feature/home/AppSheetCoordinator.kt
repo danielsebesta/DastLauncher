@@ -83,6 +83,10 @@ internal class AppSheetCoordinator(
         }
     }
 
+    fun setPerformed(key: String, actionId: String?) {
+        change { it.copy(performed = it.performed.updated(key, actionId)) }
+    }
+
     fun setReply(key: String, status: ReplyStatus?) {
         val failed = status == ReplyStatus.Failed
         change {

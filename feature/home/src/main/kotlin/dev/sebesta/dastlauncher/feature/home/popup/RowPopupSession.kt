@@ -15,9 +15,20 @@ internal data class RowPopupSession(
     val notice: PopupNotice? = null,
     val pinnedIds: Set<String> = emptySet(),
     val replies: Map<String, ReplyStatus> = emptyMap(),
+    val performed: Map<String, String> = emptyMap(),
+    val shortcutsRead: Boolean = false,
+    val hadNotifications: Boolean = false,
     val undoPinShortcut: String? = null,
 ) {
     override fun toString(): String =
         "RowPopupSession(shortcuts=${shortcuts.size}, notifications=${notifications.size}, " +
             "replies=${replies.size}, notice=$notice)"
+
+    fun knows(notificationKey: String): Boolean =
+        notificationKey in replies || notificationKey in performed || notifications.any { it.key == notificationKey }
 }
+
+internal fun RowPopupSession?.changedFor(
+    notificationKey: String,
+    change: (RowPopupSession) -> RowPopupSession,
+): RowPopupSession? = if (this != null && knows(notificationKey)) change(this) else this

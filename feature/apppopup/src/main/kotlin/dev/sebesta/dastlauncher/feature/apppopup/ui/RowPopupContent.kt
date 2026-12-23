@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -41,6 +43,7 @@ internal fun RowPopupContent(
     state: RowPopupUiState,
     nowMillis: Long,
     onEvent: (AppPopupEvent) -> Unit,
+    onClose: () -> Unit,
     modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
@@ -48,6 +51,9 @@ internal fun RowPopupContent(
 ) {
     val content = state.content
     val blocks = state.blocks(hasWidgetSlot = widget != null)
+    val nothingLeft = state.outOfNotifications && blocks.isEmpty
+    val close by rememberUpdatedState(onClose)
+    LaunchedEffect(nothingLeft) { if (nothingLeft) close() }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
     var notificationsOnly by rememberSaveable { mutableStateOf(false) }
@@ -75,6 +81,7 @@ internal fun RowPopupContent(
                 nowMillis = nowMillis,
                 onEvent = onEvent,
                 replies = state.content.replies,
+                performed = state.content.performed,
                 headingStyle = headingStyle,
                 notificationsOnly = only,
                 onToggleNotificationsOnly = {
@@ -183,6 +190,7 @@ private fun RowPopupContentPreview() {
             state = samplePopupState(),
             nowMillis = 0,
             onEvent = {},
+            onClose = {},
         )
     }
 }

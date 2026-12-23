@@ -167,6 +167,7 @@ private fun AppSheetNotifications(
                     segmented = true,
                     showHeading = false,
                     replies = content.replies,
+                    performed = content.performed,
                 )
             }
             RetainedAnimatedVisibility(

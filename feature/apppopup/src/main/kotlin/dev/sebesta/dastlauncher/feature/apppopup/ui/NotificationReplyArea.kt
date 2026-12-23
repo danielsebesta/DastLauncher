@@ -89,7 +89,7 @@ internal fun NotificationReplyArea(
             return@Column
         }
         AnimatedVisibility(
-            visible = reply.choices.isNotEmpty() && (!draft.isOpen || draft.text.isEmpty()),
+            visible = reply.choices.isNotEmpty() && draft.text.isEmpty(),
             enter = fadeIn(effects) + expandVertically(spatial),
             exit = fadeOut(effects) + shrinkVertically(spatial),
             label = "notification quick replies",

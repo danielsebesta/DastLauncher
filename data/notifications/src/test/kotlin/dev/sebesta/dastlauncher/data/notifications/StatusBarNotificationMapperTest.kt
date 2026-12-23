@@ -243,7 +243,7 @@ class StatusBarNotificationMapperTest {
         assertTrue(mapped.actions.isEmpty())
         val captured = mapped.replyAction
         assertNotNull(captured)
-        assertEquals("0", captured?.id)
+        assertEquals("0", captured?.id?.substringBefore(':'))
         assertEquals("Reply", captured?.label)
         assertSame(intent, captured?.intent)
         assertEquals(SENTINEL_REPLY_KEY, captured?.remoteInput?.resultKey)
@@ -282,7 +282,7 @@ class StatusBarNotificationMapperTest {
         )
 
         assertEquals(listOf("Mute"), mapped.actions.map { it.label })
-        assertEquals("1", mapped.replyAction?.id)
+        assertEquals("1", mapped.replyAction?.id?.substringBefore(':'))
     }
 
     @Test

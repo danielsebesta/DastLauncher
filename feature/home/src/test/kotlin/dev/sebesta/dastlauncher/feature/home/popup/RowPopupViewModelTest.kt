@@ -385,6 +385,7 @@ class RowPopupViewModelTest {
             viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.ReplyNotification("k", "0", "Still typing")))
             assertEquals(mapOf("k" to ReplyStatus.Sent), expectMostRecentItem().popup()!!.ui.content.replies)
 
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.ReplyNotification("k", "0", "Still typing")))
             advanceTimeBy(2_000)
             assertTrue(expectMostRecentItem().popup()!!.ui.content.replies.isEmpty())
             assertEquals(listOf("reply:k:0:9", "reply:k:0:12"), notifications.calls)
@@ -413,6 +414,7 @@ class RowPopupViewModelTest {
             viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.NotificationAction("k", "0")))
             assertNotNull(expectMostRecentItem().popup())
 
+            advanceTimeBy(2_000)
             notifications.performResult = false
             viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.NotificationAction("k", "0")))
             assertEquals(PopupNotice.ActionFailed, expectMostRecentItem().popup()!!.ui.notice)
@@ -424,7 +426,7 @@ class RowPopupViewModelTest {
     }
 
     @Test
-    fun thePopupClosesWhenItsLastCardLeavesAndNothingElseIsInIt() = runTest {
+    fun thePopupKnowsWhenItsLastCardLeft() = runTest {
         notifications.cards.value = listOf(RowNotification(key = "k", title = "A", body = "B", postedAtMillis = 0))
         val viewModel = viewModel()
         viewModel.uiState.test {
@@ -436,7 +438,7 @@ class RowPopupViewModelTest {
             notifications.cards.value = emptyList()
             runCurrent()
 
-            assertNull(expectMostRecentItem().popup())
+            assertTrue(expectMostRecentItem().popup()!!.ui.outOfNotifications)
         }
     }
 

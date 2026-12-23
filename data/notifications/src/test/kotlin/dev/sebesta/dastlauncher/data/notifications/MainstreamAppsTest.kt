@@ -127,6 +127,14 @@ class MainstreamAppsTest {
     }
 
     @Test
+    fun `an action keeps its identity only while it is the same action`() {
+        val before = cards(apps.messengerChat()).single().actions
+        val after = cards(apps.whatsAppGroup()).single().actions
+
+        assertTrue(before.map { it.id }.intersect(after.map { it.id }.toSet()).isEmpty())
+    }
+
+    @Test
     fun `mark as read is known by its meaning in any language`() {
         assertEquals(
             listOf(NotificationActionKind.MarkAsRead),
@@ -213,7 +221,8 @@ class MainstreamAppsTest {
 
     private fun cards(vararg posted: StatusBarNotification): List<SheetEntry> {
         posted.forEach { store.post(mapper.map(it, NotificationImportance.HIGH, matchesInterruptionFilter = true)) }
-        return store.snapshot().sheets.single().primary
+        val packageName = posted.first().packageName
+        return store.snapshot().sheets.single { it.packageName == packageName }.primary
     }
 
     private fun preview(): HomePreview = store.snapshot().homePreviews.single()

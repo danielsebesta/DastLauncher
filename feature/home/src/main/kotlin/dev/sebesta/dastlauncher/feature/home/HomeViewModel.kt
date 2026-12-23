@@ -102,7 +102,7 @@ import dev.sebesta.dastlauncher.feature.home.modes.modeHiddenExtra
 import dev.sebesta.dastlauncher.feature.home.modes.selectedSwitcherModeId
 import dev.sebesta.dastlauncher.feature.home.modes.spliceModeFavourites
 import dev.sebesta.dastlauncher.feature.home.modes.withoutModeHidden
-import dev.sebesta.dastlauncher.feature.home.popup.NotificationReplies
+import dev.sebesta.dastlauncher.feature.home.popup.NotificationCommands
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
@@ -215,9 +215,12 @@ class HomeViewModel @Inject internal constructor(
         },
     )
 
-    private val sheetReplies = NotificationReplies(rowPopupData.notifications, viewModelScope) { key, status ->
-        sheet.setReply(key, status)
-    }
+    private val sheetCommands = NotificationCommands(
+        source = rowPopupData.notifications,
+        scope = viewModelScope,
+        onReply = { key, status -> if (sheetShows(key)) sheet.setReply(key, status) },
+        onPerformed = { key, actionId -> if (actionId == null || sheetShows(key)) sheet.setPerformed(key, actionId) },
+    )
 
     private val sheetNotificationCards = combine(
         local.map { it.sheet.entry },
@@ -1406,6 +1409,11 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
+    private fun sheetCards(): List<RowNotification> =
+        (uiState.value as? HomeUiState.Ready)?.optionsFor?.content?.activeNotifications.orEmpty()
+
+    private fun sheetShows(key: String): Boolean = sheetCards().any { it.key == key }
+
     private fun onAppSheetNotificationEvent(event: AppPopupEvent) {
         when (event) {
             is AppPopupEvent.OpenNotification -> {
@@ -1414,16 +1422,13 @@ class HomeViewModel @Inject internal constructor(
             }
 
             is AppPopupEvent.NotificationAction -> {
-                val shown = (uiState.value as? HomeUiState.Ready)?.optionsFor?.content?.activeNotifications.orEmpty()
                 when {
-                    !rowPopupData.notifications.perform(event.key, event.actionId) ->
-                        sheet.setNotice(OptionsNotice.ActionFailed)
-
-                    shown.opensApp(event) -> sheet.close()
+                    !sheetCommands.perform(event) -> sheet.setNotice(OptionsNotice.ActionFailed)
+                    sheetCards().opensApp(event) -> sheet.close()
                 }
             }
 
-            is AppPopupEvent.ReplyNotification -> sheetReplies.send(event.key, event.actionId, event.text)
+            is AppPopupEvent.ReplyNotification -> sheetCommands.reply(event)
 
             is AppPopupEvent.DismissNotification -> rowPopupData.notifications.dismiss(event.key)
 
@@ -1803,7 +1808,7 @@ class HomeViewModel @Inject internal constructor(
         pauseBeforeOpening = id in rows.switches.flagged,
         popupContent = rows.switches.popupContent.choiceFor(this),
         isSuggestion = id in suggestedIds,
-    ).copy(activeNotifications = notice.sheetNotifications)
+    ).copy(activeNotifications = notice.sheetNotifications, performed = local.sheet.performed)
 
     private fun changeIcon(event: HomeEvent.ChangeAppIcon) {
         val app = event.app

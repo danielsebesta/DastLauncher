@@ -32,14 +32,25 @@ internal class RowPopupModel(
     private var undoPinShortcut: String? = null
     private var pinnedWrites = 0
     private var shown: List<RowNotification> = emptyList()
-    private val replies = NotificationReplies(data.notifications, scope) { key, status ->
-        publish {
-            it?.copy(
-                replies = it.replies.updated(key, status),
-                notice = if (status == ReplyStatus.Failed) PopupNotice.ReplyFailed else it.notice,
-            )
-        }
-    }
+    private val commands = NotificationCommands(
+        source = data.notifications,
+        scope = scope,
+        onReply = { key, status ->
+            publish { session ->
+                session.changedFor(key) {
+                    it.copy(
+                        replies = it.replies.updated(key, status),
+                        notice = if (status == ReplyStatus.Failed) PopupNotice.ReplyFailed else it.notice,
+                    )
+                }
+            }
+        },
+        onPerformed = { key, actionId ->
+            publish { session ->
+                session.changedFor(key) { it.copy(performed = it.performed.updated(key, actionId)) }
+            }
+        },
+    )
 
     fun open(app: AppEntry, bounds: SourceBounds) {
         job?.cancel()
@@ -77,12 +88,14 @@ internal class RowPopupModel(
                     bounds,
                     shortcuts = first.orEmpty(),
                     notifications = firstCards.orEmpty(),
+                    shortcutsRead = first != null || !readShortcuts,
+                    hadNotifications = !firstCards.isNullOrEmpty(),
                 )
             }
             if (readNotifications) launch { collectNotifications(app) }
             if (read != null && first == null) {
                 val late = read.await()
-                publish { it?.copy(shortcuts = late) }
+                publish { it?.copy(shortcuts = late, shortcutsRead = true) }
             }
         }
         scope.launch {
@@ -125,7 +138,7 @@ internal class RowPopupModel(
 
             is AppPopupEvent.NotificationAction -> perform(event)
 
-            is AppPopupEvent.ReplyNotification -> replies.send(event.key, event.actionId, event.text)
+            is AppPopupEvent.ReplyNotification -> commands.reply(event)
 
             is AppPopupEvent.DismissNotification -> data.notifications.dismiss(event.key)
 
@@ -142,19 +155,16 @@ internal class RowPopupModel(
 
     private suspend fun collectNotifications(app: AppEntry) {
         data.notifications.notifications(app.id.packageName, app.id.profileSerial).collect { cards ->
-            var nothingLeft = false
-            publish { session ->
-                nothingLeft = session != null && cards.isEmpty() && shown.isNotEmpty() && session.shortcuts.isEmpty()
-                session?.copy(notifications = cards)
-            }
             shown = cards
-            if (nothingLeft) close()
+            publish {
+                it?.copy(notifications = cards, hadNotifications = it.hadNotifications || cards.isNotEmpty())
+            }
         }
     }
 
     private fun perform(event: AppPopupEvent.NotificationAction) {
         when {
-            !data.notifications.perform(event.key, event.actionId) ->
+            !commands.perform(event) ->
                 publish { it?.copy(notice = PopupNotice.ActionFailed) }
 
             shown.opensApp(event) -> close()

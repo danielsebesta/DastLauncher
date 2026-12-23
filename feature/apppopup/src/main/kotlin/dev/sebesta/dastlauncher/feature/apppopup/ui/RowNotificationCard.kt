@@ -66,6 +66,7 @@ internal fun RowNotificationCard(
     onRejectDismiss: () -> Unit = {},
     draft: ReplyDraft = remember(notification.key) { ReplyDraft() },
     replyStatus: ReplyStatus? = null,
+    performed: String? = null,
 ) {
     val haptics = rememberDastHaptics()
     val dismissState = rememberSwipeToDismissBoxState(
@@ -111,6 +112,7 @@ internal fun RowNotificationCard(
                 onEvent = onEvent,
                 contained = contained,
                 replyStatus = replyStatus,
+                performed = performed,
                 onDismiss = { onArmDismiss(notification.key) }.takeIf { notification.clearable },
                 draft = draft,
                 modifier = Modifier.fadeWhileSwiped(dismissState),
@@ -155,6 +157,7 @@ private fun NotificationBody(
     onEvent: (AppPopupEvent) -> Unit,
     contained: Boolean,
     replyStatus: ReplyStatus?,
+    performed: String?,
     onDismiss: (() -> Unit)?,
     draft: ReplyDraft,
     modifier: Modifier = Modifier,
@@ -196,6 +199,7 @@ private fun NotificationBody(
                 onReply = draft::open.takeIf { reply?.freeForm == true && replyStatus != ReplyStatus.Sending },
                 contentPadding = padding,
                 modifier = Modifier.padding(top = Spacing.Small),
+                performed = performed,
             )
         }
         if (reply != null) {

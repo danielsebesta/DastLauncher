@@ -26,8 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -42,7 +40,6 @@ import dev.sebesta.dastlauncher.core.model.NotificationActionKind
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
-import kotlinx.coroutines.delay
 
 @Composable
 internal fun NotificationActionChips(
@@ -51,20 +48,10 @@ internal fun NotificationActionChips(
     onReply: (() -> Unit)?,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
+    performed: String? = null,
 ) {
-    var confirmed by remember(actions) { mutableStateOf<String?>(null) }
     val haptics = rememberDastHaptics()
-    LaunchedEffect(confirmed) {
-        if (confirmed != null) {
-            delay(PopupMetrics.ACTION_CONFIRM_MILLIS)
-            confirmed = null
-        }
-    }
-    val run = { action: RowNotificationAction ->
-        confirmed = action.id
-        haptics.perform(DastHaptic.Success)
-        onAction(action)
-    }
+    LaunchedEffect(performed) { if (performed != null) haptics.perform(DastHaptic.Success) }
     val shown = actions.take(PopupMetrics.MAX_NOTIFICATION_ACTIONS)
     if (shown.isEmpty() && onReply == null) return
     val (reactions, others) = shown.partition { it.kind.isReaction() }
@@ -76,11 +63,11 @@ internal fun NotificationActionChips(
             .padding(contentPadding),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
     ) {
-        reactions.forEach { action -> AppActionChip(action, action.id == confirmed) { run(action) } }
+        reactions.forEach { action -> AppActionChip(action, action.id == performed) { onAction(action) } }
         if (onReply != null) {
             ActionChip(stringResource(R.string.apppopup_reply), Icons.AutoMirrored.Outlined.Reply, onReply)
         }
-        others.forEach { action -> AppActionChip(action, action.id == confirmed) { run(action) } }
+        others.forEach { action -> AppActionChip(action, action.id == performed) { onAction(action) } }
     }
 }
 

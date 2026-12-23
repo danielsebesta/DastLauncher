@@ -31,6 +31,7 @@ data class AppSheetContent(
     val activeNotifications: List<RowNotification> = emptyList(),
     val notificationAccessOff: Boolean = false,
     val replies: Map<String, ReplyStatus> = emptyMap(),
+    val performed: Map<String, String> = emptyMap(),
     val screenTime: ScreenTimeInfo? = null,
     val isMusicApp: Boolean = false,
     val pauseBeforeOpening: Boolean = false,

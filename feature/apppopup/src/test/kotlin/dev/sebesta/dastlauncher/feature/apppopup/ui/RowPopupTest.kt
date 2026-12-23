@@ -379,16 +379,53 @@ class RowPopupTest {
     }
 
     @Test
-    fun anActionRunsOnceWhileItsConfirmationShows() {
+    fun anActionShowsItsTickOnlyOnceItRanAndIgnoresTapsUntilThen() {
         val like = RowNotificationAction("0", "Like", NotificationActionKind.ThumbsUp)
-        show(state(notifications = listOf(card("a").copy(actions = listOf(like)))))
-        compose.mainClock.autoAdvance = false
-
+        val base = state(notifications = listOf(card("a").copy(actions = listOf(like))))
+        show(base)
         compose.onNodeWithText("Like").performClick()
-        compose.mainClock.advanceTimeByFrame()
+        assertEquals(1, events.size)
+
+        show(base.copy(content = base.content.copy(performed = mapOf("a" to "0"))))
         compose.onNodeWithText("Like").performClick()
 
         assertEquals(listOf(AppPopupEvent.NotificationAction("a", "0")), events)
+    }
+
+    @Test
+    fun thePopupClosesWhenItsLastCardLeftAndNothingElseIsInIt() {
+        val base = state(notifications = listOf(card("a")))
+        val bare = base.copy(content = base.content.copy(shortcuts = emptyList(), hasWidget = false))
+        show(bare)
+
+        show(bare.copy(notifications = emptyList(), outOfNotifications = true))
+        compose.waitForIdle()
+
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.Close), events)
+    }
+
+    @Test
+    fun thePopupStaysWithItsShortcutsWhenTheLastCardLeft() {
+        val base = state(notifications = listOf(card("a")))
+        show(base)
+
+        show(base.copy(notifications = emptyList(), outOfNotifications = true))
+        compose.waitForIdle()
+
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun aSavedDraftKeepsTheQuickRepliesAway() {
+        val reply = RowNotificationReply("reply-a", "Reply", choices = listOf("On my way"))
+        show(state(notifications = listOf(card("a", reply = reply))))
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput(SENTINEL_REPLY_TEXT)
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        compose.onNodeWithText("On my way").assertDoesNotExist()
     }
 
     @Test

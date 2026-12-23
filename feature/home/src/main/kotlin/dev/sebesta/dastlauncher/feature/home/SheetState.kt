@@ -11,4 +11,5 @@ internal data class SheetState(
     val notice: OptionsNotice? = null,
     val screenTime: ScreenTimeInfo? = null,
     val replies: Map<String, ReplyStatus> = emptyMap(),
+    val performed: Map<String, String> = emptyMap(),
 )

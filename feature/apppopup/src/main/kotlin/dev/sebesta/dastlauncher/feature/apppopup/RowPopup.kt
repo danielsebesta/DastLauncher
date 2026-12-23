@@ -41,11 +41,12 @@ fun RowPopup(
                 onClick = { onEvent(AppPopupEvent.MoreOptions) },
             )
         },
-    ) {
+    ) { requestClose ->
         RowPopupContent(
             state = state,
             nowMillis = nowMillis(),
             onEvent = onEvent,
+            onClose = requestClose,
             icon = icon,
             widget = widget,
             loadShortcutIcon = loadShortcutIcon,

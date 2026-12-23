@@ -79,6 +79,7 @@ internal fun RowNotificationsBlock(
     showHeading: Boolean = true,
     headingStyle: TextStyle? = null,
     replies: Map<String, ReplyStatus> = emptyMap(),
+    performed: Map<String, String> = emptyMap(),
     notificationsOnly: Boolean = false,
     onToggleNotificationsOnly: (() -> Unit)? = null,
 ) {
@@ -97,6 +98,7 @@ internal fun RowNotificationsBlock(
         segmented = segmented,
         onReject = { cantDismiss = true },
         replies = replies,
+        performed = performed,
     )
     Column(modifier.fillMaxWidth()) {
         if (showHeading) {
@@ -141,6 +143,7 @@ private data class CardParams(
     val segmented: Boolean,
     val onReject: () -> Unit,
     val replies: Map<String, ReplyStatus>,
+    val performed: Map<String, String>,
 )
 
 @Composable
@@ -220,6 +223,7 @@ private fun NotificationEntry(
                     onRejectDismiss = params.onReject,
                     draft = draft,
                     replyStatus = params.replies[notification.key],
+                    performed = params.performed[notification.key],
                 )
             }
         }

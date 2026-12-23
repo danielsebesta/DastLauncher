@@ -62,7 +62,6 @@ internal fun NotificationsSettingsPage(
             setting(SearchableSetting.RespectDoNotDisturb) {
                 SettingsSwitchRow(
                     title = stringResource(R.string.settings_notifications_dnd_title),
-                    summary = stringResource(R.string.settings_notifications_dnd_summary),
                     checked = state.respectDoNotDisturb,
                     onCheckedChange = { onEvent(SettingsEvent.RespectDoNotDisturbChanged(it)) },
                     enabled = enabled,

@@ -35,7 +35,7 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
     fun listsPresetsBeforeInstalledPacks() {
         show(SettingsPreviewData.icons)
 
-        composeRule.onNodeWithText("Wallpaper colors").assertIsDisplayed()
+        composeRule.onNodeWithText("Material You").assertIsDisplayed()
         composeRule.onNodeWithText("Default").assertIsDisplayed()
         composeRule.onNodeWithText("Outline").assertIsDisplayed()
         composeRule.onNodeWithText("Retro").assertIsDisplayed()
@@ -48,7 +48,7 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.icons)
 
         val labels = listOf(
-            "Wallpaper colors",
+            "Material You",
             "Default",
             "Outline",
             "Retro",
@@ -63,7 +63,7 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
     fun selectingMaterialYouEmitsThePresetEvent() {
         show(SettingsPreviewData.icons)
 
-        composeRule.onNodeWithText("Wallpaper colors").performClick()
+        composeRule.onNodeWithText("Material You").performClick()
 
         assertEquals(SettingsEvent.IconSourcePresetSelected(IconSourcePreset.MaterialYou), events.single())
     }
@@ -108,7 +108,7 @@ internal class IconsSettingsPageTest : SettingsScreenTestBase() {
             ),
         )
 
-        composeRule.onNodeWithText("Wallpaper colors").assertIsDisplayed()
+        composeRule.onNodeWithText("Material You").assertIsDisplayed()
         assertEquals(
             IconSourcePreset.MaterialYou,
             selectedIconSourcePreset(emptyList()),

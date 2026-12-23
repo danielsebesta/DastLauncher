@@ -55,7 +55,6 @@ internal fun SummarySettingsGroup(
             setting(SearchableSetting.NotificationSummary) {
                 SettingsSwitchRow(
                     title = stringResource(R.string.settings_summary_enabled_title),
-                    summary = stringResource(R.string.settings_summary_enabled_summary),
                     checked = schedule.enabled,
                     onCheckedChange = { on ->
                         when {

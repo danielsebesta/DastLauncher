@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">Clock app</string>
   <string name="settings_tap_calendar_app">Calendar app</string>
   <string name="settings_hide_status_bar_title">Hide status bar</string>
-  <string name="settings_hide_status_bar_summary">Swipe down to show it</string>
   <string name="settings_rotation_title">Rotation</string>
   <string name="settings_rotation_follow_system">Follow system</string>
   <string name="settings_rotation_portrait_only">Portrait only</string>
   <string name="settings_favourite_labels_title">Show favorite names</string>
   <string name="settings_rail_title">Show alphabet rail</string>
-  <string name="settings_tick_title">Vibrate on each letter</string>
+  <string name="settings_tick_title">Haptic feedback</string>
   <string name="settings_suggestions_title">Suggested apps</string>
-  <string name="settings_suggestions_summary">Below your favorites</string>
   <string name="settings_sort_by_usage_title">Sort by usage</string>
-  <string name="settings_sort_by_usage_summary">Most-used apps first</string>
   <string name="settings_web_engine_title">Web search engine</string>
   <string name="settings_web_engine_none">None</string>
   <string name="settings_web_engine_none_summary">Turn off web search</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">Off</string>
   <string name="settings_notifications_access_details">Previews, unread badges, and media controls</string>
   <string name="settings_notifications_dnd_title">Respect Do Not Disturb</string>
-  <string name="settings_notifications_dnd_summary">Hide badges and previews</string>
   <string name="settings_summary_enabled_title">Scheduled summary</string>
-  <string name="settings_summary_enabled_summary">Unread counts at set times</string>
   <string name="settings_summary_times_title">Summary times</string>
   <string name="settings_summary_permission_title">Allow notifications?</string>
   <string name="settings_summary_permission_message">Needed to post scheduled summaries with unread counts only.</string>
@@ -149,7 +144,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">Not now</string>
   <string name="settings_gestures_reset">Reset gestures</string>
   <string name="settings_private_space_title">Private space</string>
-  <string name="settings_private_space_summary">At the bottom of the app list</string>
   <string name="settings_private_space_needs_home">Set DastLauncher as home app</string>
   <string name="settings_private_space_hide_title">Hide when locked</string>
   <string name="settings_private_space_sheet_body">When unlocked, Private space apps appear at the bottom of your app list. When locked, they stay hidden.</string>
@@ -158,7 +152,6 @@
   <string name="settings_private_space_sheet_got_it">Got it</string>
   <string name="backup_note">Backups are unencrypted unless you set a password.</string>
   <string name="backup_export_title">Export backup</string>
-  <string name="backup_export_summary">Save to a file</string>
   <string name="backup_import_title">Import backup</string>
   <string name="backup_import_summary">Replaces current settings</string>
   <string name="backup_reset_title">Reset all settings</string>
@@ -258,7 +251,7 @@
   <string name="backup_theme_light">Light</string>
   <string name="backup_theme_dark">Dark</string>
   <string name="backup_theme_pure_black">Pure black</string>
-  <string name="settings_icon_pack_preset_material_you_summary">App icons tinted to match</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Colors from your wallpaper</string>
   <string name="settings_icon_pack_picker_heading">Icon style</string>
   <string name="settings_search_hint">Search settings</string>
   <string name="settings_search_clear">Clear search</string>
@@ -453,9 +446,7 @@
   <string name="settings_root_search">Web search, contacts, calculator</string>
   <string name="settings_root_backup">Export, import, reset</string>
   <string name="settings_root_guide">Tour and permissions</string>
-  <string name="settings_root_whats_new">Recent changes</string>
-  <string name="settings_root_restart">Your data stays</string>
-  <string name="settings_root_about">Version, license, source code</string>
+  <string name="settings_root_about">Version, what’s new, restart</string>
   <string name="settings_icon_packs_heading">Icon packs</string>
   <string name="settings_gesture_row_swipe_right">Swipe row right</string>
   <string name="settings_gesture_row_swipe_left">Swipe row left</string>

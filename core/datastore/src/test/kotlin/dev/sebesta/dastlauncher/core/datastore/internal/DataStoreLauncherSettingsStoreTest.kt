@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.core.datastore.internal
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -90,6 +91,17 @@ class DataStoreLauncherSettingsStoreTest {
         store.setOriginalIcons(false)
         assertFalse(store.originalIcons.first())
         assertTrue(fake.raw().asMap().isEmpty())
+    }
+
+    @Test
+    fun `an icon style that is gone reads as the wallpaper colours`() = runTest {
+        val fake = FakeStore()
+        fake.edit {
+            it[booleanPreferencesKey("material_symbols_default")] = true
+            it[stringPreferencesKey("unknown_app_icon_fallback")] = "ring"
+        }
+
+        assertFalse(DataStoreLauncherSettingsStore(fake).originalIcons.first())
     }
 
     @Test

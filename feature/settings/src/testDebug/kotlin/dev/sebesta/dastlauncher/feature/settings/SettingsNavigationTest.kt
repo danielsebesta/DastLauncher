@@ -105,7 +105,7 @@ internal class SettingsNavigationTest {
         composeRule.onNodeWithContentDescription("Back").performClick()
 
         composeRule.onNodeWithText("About DastLauncher").assertIsDisplayed()
-        composeRule.onNodeWithText("Restart launcher").assertIsDisplayed()
+        composeRule.onNodeWithText("Setup guide").assertIsDisplayed()
     }
 
     @Test
@@ -130,7 +130,7 @@ internal class SettingsNavigationTest {
 
         composeRule.onNode(hasSetTextAction()).performTextInput("thumb")
         composeRule.onNodeWithText("Position").performClick()
-        composeRule.onNodeWithText("Vibrate on each letter").assertExists()
+        composeRule.onNodeWithText("Haptic feedback").assertExists()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
         composeRule.onNodeWithText("Position").assertIsDisplayed()

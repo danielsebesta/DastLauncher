@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">Appli Horloge</string>
   <string name="settings_tap_calendar_app">Appli Agenda</string>
   <string name="settings_hide_status_bar_title">Masquer la barre d\'état</string>
-  <string name="settings_hide_status_bar_summary">Balayez vers le bas pour la voir</string>
   <string name="settings_rotation_title">Rotation</string>
   <string name="settings_rotation_follow_system">Suivre le système</string>
   <string name="settings_rotation_portrait_only">Portrait uniquement</string>
   <string name="settings_favourite_labels_title">Afficher le nom des favoris</string>
   <string name="settings_rail_title">Afficher l\'index alphabétique</string>
-  <string name="settings_tick_title">Vibration à chaque lettre</string>
+  <string name="settings_tick_title">Retour haptique</string>
   <string name="settings_suggestions_title">Applis suggérées</string>
-  <string name="settings_suggestions_summary">Sous vos favoris</string>
   <string name="settings_sort_by_usage_title">Trier par utilisation</string>
-  <string name="settings_sort_by_usage_summary">Applis les plus utilisées d’abord</string>
   <string name="settings_web_engine_title">Moteur de recherche Web</string>
   <string name="settings_web_engine_none">Aucun</string>
   <string name="settings_web_engine_none_summary">Désactiver la recherche Web</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">Désactivé</string>
   <string name="settings_notifications_access_details">Aperçus, badges de notifications non lues et commandes multimédias</string>
   <string name="settings_notifications_dnd_title">Respecter Ne pas déranger</string>
-  <string name="settings_notifications_dnd_summary">Masquer badges et aperçus</string>
   <string name="settings_summary_enabled_title">Résumé planifié</string>
-  <string name="settings_summary_enabled_summary">Non lues à heures fixes</string>
   <string name="settings_summary_times_title">Heures du résumé</string>
   <string name="settings_summary_permission_title">Autoriser les notifications\u00A0?</string>
   <string name="settings_summary_permission_message">Pour afficher le résumé, DastLauncher a besoin de l\'autorisation d\'afficher des notifications. Le résumé indique seulement combien de notifications sont en attente, jamais ce qu\'elles contiennent.</string>
@@ -150,7 +145,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">Plus tard</string>
   <string name="settings_gestures_reset">Réinitialiser les gestes</string>
   <string name="settings_private_space_title">Espace privé</string>
-  <string name="settings_private_space_summary">En bas de la liste des applis</string>
   <string name="settings_private_space_needs_home">Définissez DastLauncher par défaut</string>
   <string name="settings_private_space_hide_title">Masquer quand il est verrouillé</string>
   <string name="settings_private_space_sheet_body">L\'espace privé est l\'espace séparé d\'Android pour les applis. Tant qu\'il est déverrouillé, ses applis apparaissent dans leur propre section à la fin de la liste des applis\u00A0; tant qu\'il est verrouillé, aucune n\'apparaît.</string>
@@ -159,7 +153,6 @@
   <string name="settings_private_space_sheet_got_it">Compris</string>
   <string name="backup_note">Les sauvegardes ne sont pas chiffrées, sauf si vous protégez l\'export par un mot de passe.</string>
   <string name="backup_export_title">Exporter une sauvegarde</string>
-  <string name="backup_export_summary">Enregistrer dans un fichier</string>
   <string name="backup_import_title">Importer une sauvegarde</string>
   <string name="backup_import_summary">Remplace les paramètres actuels</string>
   <string name="backup_reset_title">Réinitialiser tous les paramètres</string>
@@ -258,7 +251,7 @@
   <string name="backup_theme_light">Clair</string>
   <string name="backup_theme_dark">Sombre</string>
   <string name="backup_theme_pure_black">Noir absolu</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Icônes assorties au fond d’écran</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Couleurs de votre fond d’écran</string>
   <string name="settings_icon_pack_picker_heading">Style des icônes</string>
   <string name="settings_search_hint">Rechercher dans les paramètres</string>
   <string name="settings_search_clear">Effacer la recherche</string>
@@ -461,9 +454,7 @@
   <string name="settings_root_search">Web, contacts, calculatrice</string>
   <string name="settings_root_backup">Exporter, importer, réinitialiser</string>
   <string name="settings_root_guide">Visite guidée et autorisations</string>
-  <string name="settings_root_whats_new">Dernières modifications</string>
-  <string name="settings_root_restart">Vos données sont conservées</string>
-  <string name="settings_root_about">Version, licence, code source</string>
+  <string name="settings_root_about">Version, nouveautés, redémarrage</string>
   <string name="settings_icon_packs_heading">Packs d’icônes</string>
   <string name="settings_gesture_row_swipe_right">Balayer une ligne à droite</string>
   <string name="settings_gesture_row_swipe_left">Balayer une ligne à gauche</string>

@@ -138,13 +138,11 @@ enum class SearchableSetting(
     BluetoothDevice(
         SettingsPage.Glance,
         GlanceR.string.glance_menu_bluetooth,
-        listOf(GlanceR.string.glance_menu_bluetooth_summary),
     ),
     Steps(
         SettingsPage.Glance,
         GlanceR.string.glance_menu_steps,
-        listOf(GlanceR.string.glance_menu_steps_summary),
-        R.string.settings_search_synonyms_steps,
+        synonyms = R.string.settings_search_synonyms_steps,
     ),
     TickPerLetter(
         SettingsPage.Rail,
@@ -154,20 +152,17 @@ enum class SearchableSetting(
     Suggestions(
         SettingsPage.Home,
         R.string.settings_suggestions_title,
-        listOf(R.string.settings_suggestions_summary),
-        R.string.settings_search_synonyms_suggestions,
+        synonyms = R.string.settings_search_synonyms_suggestions,
     ),
     SortByUsage(
         SettingsPage.Rail,
         R.string.settings_sort_by_usage_title,
-        listOf(R.string.settings_sort_by_usage_summary),
-        R.string.settings_search_synonyms_sort,
+        synonyms = R.string.settings_search_synonyms_sort,
     ),
     HideStatusBar(
         SettingsPage.Home,
         R.string.settings_hide_status_bar_title,
-        listOf(R.string.settings_hide_status_bar_summary),
-        R.string.settings_search_synonyms_hide_status_bar,
+        synonyms = R.string.settings_search_synonyms_hide_status_bar,
     ),
     DastButton(
         SettingsPage.DastButton,
@@ -298,14 +293,12 @@ enum class SearchableSetting(
     RespectDoNotDisturb(
         SettingsPage.Notifications,
         R.string.settings_notifications_dnd_title,
-        listOf(R.string.settings_notifications_dnd_summary),
-        R.string.settings_search_synonyms_do_not_disturb,
+        synonyms = R.string.settings_search_synonyms_do_not_disturb,
     ),
     NotificationSummary(
         SettingsPage.Notifications,
         R.string.settings_summary_enabled_title,
-        listOf(R.string.settings_summary_enabled_summary),
-        R.string.settings_search_synonyms_notification_summary,
+        synonyms = R.string.settings_search_synonyms_notification_summary,
     ),
     NotificationSummaryTimes(
         SettingsPage.Notifications,
@@ -347,10 +340,7 @@ enum class SearchableSetting(
     PrivateSpace(
         SettingsPage.Privacy,
         R.string.settings_private_space_title,
-        listOf(
-            R.string.settings_private_space_summary,
-            R.string.settings_private_space_needs_home,
-        ),
+        listOf(R.string.settings_private_space_needs_home),
         R.string.settings_search_synonyms_private_space,
         requiresAndroid15 = true,
     ),
@@ -364,8 +354,7 @@ enum class SearchableSetting(
     Export(
         SettingsPage.Backup,
         R.string.backup_export_title,
-        listOf(R.string.backup_export_summary),
-        R.string.settings_search_synonyms_export,
+        synonyms = R.string.settings_search_synonyms_export,
     ),
     Import(
         SettingsPage.Backup,
@@ -380,15 +369,14 @@ enum class SearchableSetting(
         R.string.settings_search_synonyms_reset,
     ),
     Restart(
-        SettingsPage.Root,
+        SettingsPage.About,
         R.string.settings_restart_title,
-        listOf(R.string.settings_root_restart),
-        R.string.settings_search_synonyms_restart,
+        synonyms = R.string.settings_search_synonyms_restart,
     ),
     Version(SettingsPage.About, R.string.settings_about_version),
     AppInfo(SettingsPage.About, R.string.settings_about_app_info),
     Changelog(
-        SettingsPage.Root,
+        SettingsPage.About,
         R.string.whats_new_title,
         synonyms = R.string.settings_search_synonyms_changelog,
     ),

@@ -46,9 +46,7 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
             "Backup & reset" to "Export, import, reset",
             "Setup guide" to "Tour and permissions",
             "Profiles & privacy" to "Private space",
-            "What's new" to "Recent changes",
-            "Restart launcher" to "Your data stays",
-            "About DastLauncher" to "Version, license, source code",
+            "About DastLauncher" to "Version, what\u2019s new, restart",
         )
         rows.forEach { (title, value) ->
             val row = hasText(title) and hasText(value, substring = true, ignoreCase = true) and hasClickAction()
@@ -66,21 +64,12 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theAboutGroupReopensWhatsNewAndRestartsTheLauncher() {
+    fun theSetupGuideStartsFromTheRoot() {
         show()
-        listOf("What's new", "Restart launcher", "Setup guide").forEach { title ->
-            composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(title))
-            composeRule.onNodeWithText(title).performClick()
-        }
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Setup guide"))
+        composeRule.onNodeWithText("Setup guide").performClick()
 
-        assertEquals(
-            listOf<SettingsEvent>(
-                SettingsEvent.WhatsNewRequested,
-                SettingsEvent.RestartRequested,
-                SettingsEvent.GuideRequested,
-            ),
-            events,
-        )
+        assertEquals(listOf<SettingsEvent>(SettingsEvent.GuideRequested), events)
     }
 
     @Test

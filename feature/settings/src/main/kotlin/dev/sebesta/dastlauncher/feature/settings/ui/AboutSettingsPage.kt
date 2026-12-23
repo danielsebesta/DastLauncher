@@ -36,6 +36,18 @@ internal fun AboutSettingsPage(
             setting(SearchableSetting.Version) {
                 SettingsInfoRow(title = stringResource(R.string.settings_about_version), value = state.appVersion)
             }
+            setting(SearchableSetting.Changelog) {
+                SettingsNavigationRow(
+                    title = stringResource(R.string.whats_new_title),
+                    onClick = { onEvent(SettingsEvent.WhatsNewRequested) },
+                )
+            }
+            setting(SearchableSetting.Restart) {
+                SettingsNavigationRow(
+                    title = stringResource(R.string.settings_restart_title),
+                    onClick = { onEvent(SettingsEvent.RestartRequested) },
+                )
+            }
             setting(SearchableSetting.AppInfo) {
                 SettingsNavigationRow(
                     title = stringResource(R.string.settings_about_app_info),

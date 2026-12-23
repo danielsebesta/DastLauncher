@@ -25,7 +25,6 @@ internal fun BackupActionsGroup(enabled: Boolean, onEvent: (BackupEvent) -> Unit
             BackupActionRow(
                 icon = Icons.Outlined.Upload,
                 title = stringResource(R.string.backup_export_title),
-                summary = stringResource(R.string.backup_export_summary),
                 enabled = enabled,
                 onClick = { onEvent(BackupEvent.ExportRequested) },
             )
@@ -55,9 +54,9 @@ internal fun BackupActionsGroup(enabled: Boolean, onEvent: (BackupEvent) -> Unit
 private fun BackupActionRow(
     icon: ImageVector,
     title: String,
-    summary: String,
     enabled: Boolean,
     onClick: () -> Unit,
+    summary: String? = null,
 ) {
     SettingsNavigationRow(
         title = title,

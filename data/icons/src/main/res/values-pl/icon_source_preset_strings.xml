@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="icon_source_preset_system">Ikony systemowe</string>
-  <string name="icon_source_preset_material_you">Kolory tapety</string>
+  <string name="icon_source_preset_material_you">Material You</string>
   <string name="icon_source_preset_original">Domyślne</string>
 </resources>

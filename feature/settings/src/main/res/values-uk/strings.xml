@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">Додаток годинника</string>
   <string name="settings_tap_calendar_app">Додаток календаря</string>
   <string name="settings_hide_status_bar_title">Сховати рядок стану</string>
-  <string name="settings_hide_status_bar_summary">Проведіть униз, щоб показати</string>
   <string name="settings_rotation_title">Обертання</string>
   <string name="settings_rotation_follow_system">Як у системі</string>
   <string name="settings_rotation_portrait_only">Лише вертикально</string>
   <string name="settings_favourite_labels_title">Показувати назви в обраному</string>
   <string name="settings_rail_title">Показувати літерну смугу</string>
-  <string name="settings_tick_title">Вібрація на кожній літері</string>
+  <string name="settings_tick_title">Тактильний відгук</string>
   <string name="settings_suggestions_title">Рекомендовані додатки</string>
-  <string name="settings_suggestions_summary">Під обраним</string>
   <string name="settings_sort_by_usage_title">Сортувати за використанням</string>
-  <string name="settings_sort_by_usage_summary">Спершу найуживаніші</string>
   <string name="settings_web_engine_title">Пошукова система</string>
   <string name="settings_web_engine_none">Немає</string>
   <string name="settings_web_engine_none_summary">Вимкнути пошук в інтернеті</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">Вимкнено</string>
   <string name="settings_notifications_access_details">Перегляди під рядками, лічильники на значках і керування медіа</string>
   <string name="settings_notifications_dnd_title">Зважати на «Не турбувати»</string>
-  <string name="settings_notifications_dnd_summary">Ховати лічильники й перегляди</string>
   <string name="settings_summary_enabled_title">Запланований підсумок</string>
-  <string name="settings_summary_enabled_summary">Непрочитані у визначений час</string>
   <string name="settings_summary_times_title">Час підсумків</string>
   <string name="settings_summary_permission_title">Дозволити сповіщення?</string>
   <string name="settings_summary_permission_message">Щоб показувати підсумок, DastLauncher потрібен дозвіл на сповіщення. Підсумок показує лише, скільки сповіщень чекає, і ніколи не передає їхній вміст.</string>
@@ -151,7 +146,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">Не зараз</string>
   <string name="settings_gestures_reset">Скинути жести</string>
   <string name="settings_private_space_title">Приватний простір</string>
-  <string name="settings_private_space_summary">Унизу списку додатків</string>
   <string name="settings_private_space_needs_home">Зробіть DastLauncher головним</string>
   <string name="settings_private_space_hide_title">Ховати, коли заблоковано</string>
   <string name="settings_private_space_sheet_body">Приватний простір — це окремий простір Android для додатків. Поки його розблоковано, його додатки видно в окремому розділі в кінці списку додатків; поки його заблоковано, жодного з них не видно.</string>
@@ -160,7 +154,6 @@
   <string name="settings_private_space_sheet_got_it">Зрозуміло</string>
   <string name="backup_note">Резервна копія не шифрується, якщо не встановити пароль.</string>
   <string name="backup_export_title">Експортувати копію</string>
-  <string name="backup_export_summary">Зберегти у файл</string>
   <string name="backup_import_title">Імпортувати копію</string>
   <string name="backup_import_summary">Замінює поточні налаштування</string>
   <string name="backup_reset_title">Скинути всі налаштування</string>
@@ -272,7 +265,7 @@
   <string name="backup_theme_light">Світла</string>
   <string name="backup_theme_dark">Темна</string>
   <string name="backup_theme_pure_black">Чорна</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Значки в кольорах шпалер</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Кольори шпалер</string>
   <string name="settings_icon_pack_picker_heading">Стиль значків</string>
   <string name="settings_search_hint">Пошук у налаштуваннях</string>
   <string name="settings_search_clear">Очистити пошук</string>
@@ -469,9 +462,7 @@
   <string name="settings_root_search">Інтернет, контакти, калькулятор</string>
   <string name="settings_root_backup">Експорт, імпорт, скидання</string>
   <string name="settings_root_guide">Огляд і дозволи</string>
-  <string name="settings_root_whats_new">Останні зміни</string>
-  <string name="settings_root_restart">Дані збережуться</string>
-  <string name="settings_root_about">Версія, ліцензія, код</string>
+  <string name="settings_root_about">Версія, новини, перезапуск</string>
   <string name="settings_icon_packs_heading">Пакети значків</string>
   <string name="settings_gesture_row_swipe_right">Проведення рядка вправо</string>
   <string name="settings_gesture_row_swipe_left">Проведення рядка вліво</string>

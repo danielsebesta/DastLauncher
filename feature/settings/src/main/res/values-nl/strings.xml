@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">Klok-app</string>
   <string name="settings_tap_calendar_app">Agenda-app</string>
   <string name="settings_hide_status_bar_title">Statusbalk verbergen</string>
-  <string name="settings_hide_status_bar_summary">Veeg omlaag om te tonen</string>
   <string name="settings_rotation_title">Draaien</string>
   <string name="settings_rotation_follow_system">Systeem volgen</string>
   <string name="settings_rotation_portrait_only">Alleen staand</string>
   <string name="settings_favourite_labels_title">Namen van favorieten tonen</string>
   <string name="settings_rail_title">Alfabetbalk tonen</string>
-  <string name="settings_tick_title">Trillen bij elke letter</string>
+  <string name="settings_tick_title">Haptische feedback</string>
   <string name="settings_suggestions_title">Voorgestelde apps</string>
-  <string name="settings_suggestions_summary">Onder je favorieten</string>
   <string name="settings_sort_by_usage_title">Sorteren op gebruik</string>
-  <string name="settings_sort_by_usage_summary">Meestgebruikte apps eerst</string>
   <string name="settings_web_engine_title">Zoekmachine op internet</string>
   <string name="settings_web_engine_none">Geen</string>
   <string name="settings_web_engine_none_summary">Zoeken op internet uitzetten</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">Uit</string>
   <string name="settings_notifications_access_details">Meldingsvoorbeelden onder rijen, badges op pictogrammen en mediabediening</string>
   <string name="settings_notifications_dnd_title">Niet storen respecteren</string>
-  <string name="settings_notifications_dnd_summary">Badges en voorbeelden verbergen</string>
   <string name="settings_summary_enabled_title">Gepland overzicht</string>
-  <string name="settings_summary_enabled_summary">Ongelezen op vaste tijden</string>
   <string name="settings_summary_times_title">Overzichtstijden</string>
   <string name="settings_summary_permission_title">Meldingen toestaan?</string>
   <string name="settings_summary_permission_message">Om het overzicht te plaatsen, heeft DastLauncher toestemming nodig om meldingen te tonen. Het overzicht zegt alleen hoeveel meldingen er wachten, nooit wat erin staat.</string>
@@ -149,7 +144,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">Niet nu</string>
   <string name="settings_gestures_reset">Gebaren resetten</string>
   <string name="settings_private_space_title">Privéruimte</string>
-  <string name="settings_private_space_summary">Onderaan de applijst</string>
   <string name="settings_private_space_needs_home">Stel DastLauncher in als startapp</string>
   <string name="settings_private_space_hide_title">Verbergen wanneer vergrendeld</string>
   <string name="settings_private_space_sheet_body">Privéruimte is de aparte app-ruimte van Android. Zolang hij ontgrendeld is, staan de apps in een eigen gedeelte aan het eind van de app-lijst; zolang hij vergrendeld is, verschijnt er geen enkele app.</string>
@@ -158,7 +152,6 @@
   <string name="settings_private_space_sheet_got_it">Begrepen</string>
   <string name="backup_note">Back-ups zijn niet versleuteld, tenzij je een export met een wachtwoord beveiligt.</string>
   <string name="backup_export_title">Back-up exporteren</string>
-  <string name="backup_export_summary">Opslaan in een bestand</string>
   <string name="backup_import_title">Back-up importeren</string>
   <string name="backup_import_summary">Vervangt huidige instellingen</string>
   <string name="backup_reset_title">Alle instellingen resetten</string>
@@ -258,7 +251,7 @@
   <string name="backup_theme_light">Licht</string>
   <string name="backup_theme_dark">Donker</string>
   <string name="backup_theme_pure_black">Zwart</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Afgestemd op je achtergrond</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Kleuren van je achtergrond</string>
   <string name="settings_icon_pack_picker_heading">Pictogramstijl</string>
   <string name="settings_search_hint">Instellingen zoeken</string>
   <string name="settings_search_clear">Zoekopdracht wissen</string>
@@ -453,9 +446,7 @@
   <string name="settings_root_search">Internet, contacten, rekenmachine</string>
   <string name="settings_root_backup">Exporteren, importeren, resetten</string>
   <string name="settings_root_guide">Rondleiding en rechten</string>
-  <string name="settings_root_whats_new">Recente wijzigingen</string>
-  <string name="settings_root_restart">Je gegevens blijven bewaard</string>
-  <string name="settings_root_about">Versie, licentie, broncode</string>
+  <string name="settings_root_about">Versie, nieuws, herstarten</string>
   <string name="settings_icon_packs_heading">Pictogrampakketten</string>
   <string name="settings_gesture_row_swipe_right">Rij naar rechts vegen</string>
   <string name="settings_gesture_row_swipe_left">Rij naar links vegen</string>

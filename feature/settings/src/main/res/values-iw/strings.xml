@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">אפליקציית שעון</string>
   <string name="settings_tap_calendar_app">אפליקציית יומן</string>
   <string name="settings_hide_status_bar_title">הסתרת שורת המצב</string>
-  <string name="settings_hide_status_bar_summary">החלקה למטה מציגה אותה</string>
   <string name="settings_rotation_title">סיבוב</string>
   <string name="settings_rotation_follow_system">לפי המערכת</string>
   <string name="settings_rotation_portrait_only">לאורך בלבד</string>
   <string name="settings_favourite_labels_title">הצגת שמות של מועדפים</string>
   <string name="settings_rail_title">הצגת פס האלפבית</string>
-  <string name="settings_tick_title">רטט בכל אות</string>
+  <string name="settings_tick_title">משוב רטט</string>
   <string name="settings_suggestions_title">אפליקציות מוצעות</string>
-  <string name="settings_suggestions_summary">מתחת למועדפים</string>
   <string name="settings_sort_by_usage_title">מיון לפי שימוש</string>
-  <string name="settings_sort_by_usage_summary">הנפוצות ביותר תחילה</string>
   <string name="settings_web_engine_title">מנוע חיפוש באינטרנט</string>
   <string name="settings_web_engine_none">ללא</string>
   <string name="settings_web_engine_none_summary">כיבוי החיפוש באינטרנט</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">כבוי</string>
   <string name="settings_notifications_access_details">תצוגות מקדימות, תגי התראות שלא נקראו ובקרי מדיה</string>
   <string name="settings_notifications_dnd_title">התחשבות במצב נא לא להפריע</string>
-  <string name="settings_notifications_dnd_summary">הסתרת תגים ותצוגות מקדימות</string>
   <string name="settings_summary_enabled_title">סיכום מתוזמן</string>
-  <string name="settings_summary_enabled_summary">מספר שלא נקראו בשעות קבועות</string>
   <string name="settings_summary_times_title">שעות הסיכום</string>
   <string name="settings_summary_permission_title">לאפשר התראות?</string>
   <string name="settings_summary_permission_message">נדרש לפרסום סיכומים מתוזמנים עם מספר ההתראות שלא נקראו בלבד.</string>
@@ -150,7 +145,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">לא עכשיו</string>
   <string name="settings_gestures_reset">איפוס המחוות</string>
   <string name="settings_private_space_title">מרחב פרטי</string>
-  <string name="settings_private_space_summary">בתחתית רשימת האפליקציות</string>
   <string name="settings_private_space_needs_home">צריך להגדיר כאפליקציית הבית</string>
   <string name="settings_private_space_hide_title">הסתרה כשנעול</string>
   <string name="settings_private_space_sheet_body">כשהוא פתוח, אפליקציות המרחב הפרטי מופיעות בתחתית רשימת האפליקציות. כשהוא נעול, הן נשארות מוסתרות.</string>
@@ -159,7 +153,6 @@
   <string name="settings_private_space_sheet_got_it">הבנתי</string>
   <string name="backup_note">הגיבויים לא מוצפנים אלא אם מוגדרת סיסמה.</string>
   <string name="backup_export_title">ייצוא גיבוי</string>
-  <string name="backup_export_summary">שמירה לקובץ</string>
   <string name="backup_import_title">ייבוא גיבוי</string>
   <string name="backup_import_summary">מחליף את ההגדרות הנוכחיות</string>
   <string name="backup_reset_title">איפוס כל ההגדרות</string>
@@ -258,7 +251,7 @@
   <string name="backup_theme_light">בהיר</string>
   <string name="backup_theme_dark">כהה</string>
   <string name="backup_theme_pure_black">שחור</string>
-  <string name="settings_icon_pack_preset_material_you_summary">סמלים בגווני הטפט</string>
+  <string name="settings_icon_pack_preset_material_you_summary">צבעים מהטפט</string>
   <string name="settings_icon_pack_picker_heading">סגנון סמלים</string>
   <string name="settings_search_hint">חיפוש בהגדרות</string>
   <string name="settings_search_clear">ניקוי חיפוש</string>
@@ -461,9 +454,7 @@
   <string name="settings_root_search">אינטרנט, אנשי קשר, מחשבון</string>
   <string name="settings_root_backup">ייצוא, ייבוא, איפוס</string>
   <string name="settings_root_guide">סיור והרשאות</string>
-  <string name="settings_root_whats_new">שינויים אחרונים</string>
-  <string name="settings_root_restart">הנתונים נשמרים</string>
-  <string name="settings_root_about">גרסה, רישיון, קוד מקור</string>
+  <string name="settings_root_about">גרסה, חידושים, הפעלה מחדש</string>
   <string name="settings_icon_packs_heading">חבילות סמלים</string>
   <string name="settings_gesture_row_swipe_right">החלקת שורה ימינה</string>
   <string name="settings_gesture_row_swipe_left">החלקת שורה שמאלה</string>

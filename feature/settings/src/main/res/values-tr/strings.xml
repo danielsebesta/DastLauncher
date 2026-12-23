@@ -62,17 +62,14 @@
     <string name="settings_tap_clock_app">Saat uygulaması</string>
     <string name="settings_tap_calendar_app">Takvim uygulaması</string>
     <string name="settings_hide_status_bar_title">Durum çubuğunu gizle</string>
-    <string name="settings_hide_status_bar_summary">Görmek için aşağı kaydırın</string>
     <string name="settings_rotation_title">Ekran yönü</string>
     <string name="settings_rotation_follow_system">Sistemi izle</string>
     <string name="settings_rotation_portrait_only">Yalnızca dikey</string>
     <string name="settings_favourite_labels_title">Favori adlarını göster</string>
     <string name="settings_rail_title">Alfabe çubuğunu göster</string>
-    <string name="settings_tick_title">Her harfte titreşim</string>
+    <string name="settings_tick_title">Dokunsal geri bildirim</string>
     <string name="settings_suggestions_title">Önerilen uygulamalar</string>
-    <string name="settings_suggestions_summary">Favorilerin altında</string>
     <string name="settings_sort_by_usage_title">Kullanıma göre sırala</string>
-    <string name="settings_sort_by_usage_summary">Önce en çok kullanılanlar</string>
     <string name="settings_web_engine_title">Web arama motoru</string>
     <string name="settings_web_engine_none">Yok</string>
     <string name="settings_web_engine_none_summary">Web aramasını kapat</string>
@@ -82,9 +79,7 @@
     <string name="settings_notifications_access_off">Kapalı</string>
     <string name="settings_notifications_access_details">Önizlemeler, okunmamış rozetleri ve medya denetimleri</string>
     <string name="settings_notifications_dnd_title">Rahatsız Etmeyin’e uy</string>
-    <string name="settings_notifications_dnd_summary">Rozetleri ve önizlemeleri gizle</string>
     <string name="settings_summary_enabled_title">Planlanmış özet</string>
-    <string name="settings_summary_enabled_summary">Belirli saatlerde okunmamışlar</string>
     <string name="settings_summary_times_title">Özet saatleri</string>
     <string name="settings_summary_permission_title">Bildirimlere izin verilsin mi?</string>
     <string name="settings_summary_permission_message">Yalnızca okunmamış sayılarını içeren planlanmış özetler göndermek için gerekli.</string>
@@ -149,7 +144,6 @@
     <string name="settings_gesture_lock_disclosure_not_now">Şimdi değil</string>
     <string name="settings_gestures_reset">Hareketleri sıfırla</string>
     <string name="settings_private_space_title">Özel Alan</string>
-    <string name="settings_private_space_summary">Uygulama listesinin en altında</string>
     <string name="settings_private_space_needs_home">DastLauncher’ı ana ekran yapın</string>
     <string name="settings_private_space_hide_title">Kilitliyken gizle</string>
     <string name="settings_private_space_sheet_body">Kilidi açıkken Özel Alan uygulamaları uygulama listenizin altında görünür. Kilitliyken gizli kalırlar.</string>
@@ -158,7 +152,6 @@
     <string name="settings_private_space_sheet_got_it">Anladım</string>
     <string name="backup_note">Parola belirlemezseniz yedekler şifrelenmez.</string>
     <string name="backup_export_title">Yedeği dışa aktar</string>
-    <string name="backup_export_summary">Dosyaya kaydet</string>
     <string name="backup_import_title">Yedeği içe aktar</string>
     <string name="backup_import_summary">Geçerli ayarların yerini alır</string>
     <string name="backup_reset_title">Tüm ayarları sıfırla</string>
@@ -252,7 +245,7 @@
     <string name="backup_theme_light">Açık</string>
     <string name="backup_theme_dark">Koyu</string>
     <string name="backup_theme_pure_black">Siyah</string>
-    <string name="settings_icon_pack_preset_material_you_summary">Duvar kâğıdına uyumlu simgeler</string>
+    <string name="settings_icon_pack_preset_material_you_summary">Duvar kâğıdınızın renkleri</string>
     <string name="settings_icon_pack_picker_heading">Simge stili</string>
     <string name="settings_search_hint">Ayarları ara</string>
     <string name="settings_search_clear">Aramayı temizle</string>
@@ -453,9 +446,7 @@
   <string name="settings_root_search">Web, kişiler, hesap makinesi</string>
   <string name="settings_root_backup">Dışa ve içe aktarma, sıfırlama</string>
   <string name="settings_root_guide">Tanıtım ve izinler</string>
-  <string name="settings_root_whats_new">Son değişiklikler</string>
-  <string name="settings_root_restart">Verileriniz korunur</string>
-  <string name="settings_root_about">Sürüm, lisans, kaynak kodu</string>
+  <string name="settings_root_about">Sürüm, yenilikler, yeniden başlatma</string>
   <string name="settings_icon_packs_heading">Simge paketleri</string>
   <string name="settings_gesture_row_swipe_right">Satırı sağa kaydır</string>
   <string name="settings_gesture_row_swipe_left">Satırı sola kaydır</string>

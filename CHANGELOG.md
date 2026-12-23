@@ -6,8 +6,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
-- "What's new" sits on the first page of Settings and shows the notes of this version and of the earlier ones.
-- "Restart launcher" in Settings starts the launcher again without touching your data.
+- "What's new" in Settings > About shows the notes of this version and of the earlier ones.
+- "Restart launcher" in Settings > About starts the launcher again without touching your data.
 - Notifications show who wrote: the profile picture of the sender, or the initials when there is none.
 - Notifications show calls with their answer and hang-up buttons, running timers, the steps of a delivery or a ride, and whether a message is a photo or a voice message.
 - Reply to a message right in its card, or send one of the suggested replies with one tap. Reactions, "Mark as read", "Archive" and the other actions of the app are there too, and the cards stay open.

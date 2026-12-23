@@ -44,13 +44,13 @@ internal fun PrivacySettingsPage(
                 setting(SearchableSetting.PrivateSpace) {
                     SettingsNavigationRow(
                         title = stringResource(R.string.settings_private_space_title),
-                        summary = stringResource(
-                            if (state.isHomeApp) {
-                                R.string.settings_private_space_summary
-                            } else {
-                                R.string.settings_private_space_needs_home
-                            },
-                        ),
+                        summary = if (state.isHomeApp) {
+                            null
+                        } else {
+                            stringResource(
+                                R.string.settings_private_space_needs_home,
+                            )
+                        },
                         onClick = { showPrivateSpaceExplanation = true },
                         enabled = enabled,
                     )

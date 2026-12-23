@@ -10,10 +10,8 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SortByAlpha
 import androidx.compose.material.icons.outlined.TextFields
@@ -48,12 +46,6 @@ internal enum class SettingsSection(
     Backup(MaterialIcons.Outlined.Backup, R.string.settings_root_backup, SettingsPage.Backup),
     Guide(MaterialIcons.Outlined.Explore, R.string.settings_root_guide, action = SearchableSetting.SetupGuide),
     Privacy(MaterialIcons.Outlined.Lock, R.string.settings_private_space_title, SettingsPage.Privacy),
-    WhatsNew(
-        MaterialIcons.Outlined.NewReleases,
-        R.string.settings_root_whats_new,
-        action = SearchableSetting.Changelog,
-    ),
-    Restart(MaterialIcons.Outlined.RestartAlt, R.string.settings_root_restart, action = SearchableSetting.Restart),
     About(MaterialIcons.Outlined.Info, R.string.settings_root_about, SettingsPage.About),
     ;
 

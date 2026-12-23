@@ -49,7 +49,6 @@ internal fun HomeSettingsPage(
             setting(SearchableSetting.Suggestions) {
                 SettingsSwitchRow(
                     title = stringResource(R.string.settings_suggestions_title),
-                    summary = stringResource(R.string.settings_suggestions_summary),
                     checked = state.home.showSuggestions,
                     onCheckedChange = { onEvent(SettingsEvent.ShowSuggestionsChanged(it)) },
                     enabled = enabled,
@@ -58,7 +57,6 @@ internal fun HomeSettingsPage(
             setting(SearchableSetting.HideStatusBar) {
                 SettingsSwitchRow(
                     title = stringResource(R.string.settings_hide_status_bar_title),
-                    summary = stringResource(R.string.settings_hide_status_bar_summary),
                     checked = state.home.hideStatusBar,
                     onCheckedChange = { onEvent(SettingsEvent.HideStatusBarChanged(it)) },
                     enabled = enabled,

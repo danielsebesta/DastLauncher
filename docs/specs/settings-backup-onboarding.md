@@ -47,7 +47,7 @@ W4. The sheet opens on the first calm moment on home after an update: home is re
 W5. The title names the installed version. When versions were skipped, their notes follow under "Earlier changes", newest first.
 W6. The cross, "Got it", Back, a tap outside, a swipe down and the Home button close it. The Home button only closes it and runs no Home action. Closing stores the version code, and the same version never opens it again.
 W7. A clean install stores its version code when the setup guide ends, so the guide is not followed by news. A user who installed before this feature sees the notes of the installed version once.
-W8. "What's new" in the About group of the settings root opens the same sheet with every version the APK carries.
+W8. "What's new" on the About page opens the same sheet with every version the APK carries.
 
 ### Without the home role
 
@@ -101,8 +101,8 @@ W8. "What's new" in the About group of the settings root opens the same sheet wi
     - **Notifications:** Notifications (access, previews, scheduled summary).
     - **Controls:** Gestures (actions, lock service); Search (sources, Enter, web search, usage learning).
     - **Backup:** Backup and reset; Setup guide; Profiles and privacy (work, Private Space), listed only where the phone supports Private Space.
-    - **About:** What's new, Restart launcher, About DastLauncher (version, app info, licence, source).
-25a. A setting has one place. A row that only runs an action (Setup guide, What's new, Restart launcher) sits on the root and runs at once, also from settings search.
+    - **About:** About DastLauncher (version, What's new, Restart launcher, app info, licence, source).
+25a. A setting has one place. A row that only runs an action (Setup guide on the root, What's new and Restart launcher on About) runs at once, also from settings search.
 25b. "Restart launcher" ends the launcher's process and opens home in a new one. It writes and deletes nothing, needs no confirmation, and is an orderly exit, so the crash history that opens the recovery screen does not count it.
 25c. **Wording and rhythm** (maintainer decision, 2026-12-23). Settings read like those of the system: a title of one to four words, and under it at most one line, either the value of that one setting or a short note. A note that repeats the title is left out. No values joined with dots, no sentences, no sample text in a row. `SettingsRowRhythmTest` checks in every language that no text on a settings page takes more than one line at the default font size.
 26. Every change takes effect immediately and is saved; there is no Save button. A value that fails to save reverts and a snackbar says so.
@@ -210,7 +210,7 @@ W8. "What's new" in the About group of the settings root opens the same sheet wi
 | Theme and wallpaper | Black background in dark theme | Switch | Off | customisation |
 | Theme and wallpaper | Wallpaper dim | Slider, 0–80 % | 25 % | customisation |
 | Text and language | Font | List picker | Bundled font | customisation |
-| Icons | Icon style or icon pack | One choice from two lists | Wallpaper colors | icon packs |
+| Icons | Icon style or icon pack | One choice from two lists | Material You | icon packs |
 | Icons | Icon shape | List picker | System shape | customisation |
 | Home screen | Show icons / Show labels | Switches (rule 37) | On / On | home |
 | Text and language | Language | Opens system page | Current app language | this spec |

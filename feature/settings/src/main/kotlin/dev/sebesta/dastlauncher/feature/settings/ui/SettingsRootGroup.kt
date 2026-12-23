@@ -19,6 +19,6 @@ internal enum class SettingsRootGroup(val sections: List<SettingsSection>) {
         listOf(SettingsSection.Backup, SettingsSection.Guide, SettingsSection.Privacy),
     ),
     About(
-        listOf(SettingsSection.WhatsNew, SettingsSection.Restart, SettingsSection.About),
+        listOf(SettingsSection.About),
     ),
 }

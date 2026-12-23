@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">تطبيق الساعة</string>
   <string name="settings_tap_calendar_app">تطبيق التقويم</string>
   <string name="settings_hide_status_bar_title">إخفاء شريط الحالة</string>
-  <string name="settings_hide_status_bar_summary">اسحب لأسفل لإظهاره</string>
   <string name="settings_rotation_title">التدوير</string>
   <string name="settings_rotation_follow_system">حسب النظام</string>
   <string name="settings_rotation_portrait_only">عمودي فقط</string>
   <string name="settings_favourite_labels_title">إظهار أسماء المفضلة</string>
   <string name="settings_rail_title">إظهار شريط الحروف</string>
-  <string name="settings_tick_title">اهتزاز عند كل حرف</string>
+  <string name="settings_tick_title">الاستجابة اللمسية</string>
   <string name="settings_suggestions_title">تطبيقات مقترحة</string>
-  <string name="settings_suggestions_summary">أسفل المفضلة</string>
   <string name="settings_sort_by_usage_title">الترتيب حسب الاستخدام</string>
-  <string name="settings_sort_by_usage_summary">الأكثر استخدامًا أولاً</string>
   <string name="settings_web_engine_title">محرك البحث على الويب</string>
   <string name="settings_web_engine_none">بدون</string>
   <string name="settings_web_engine_none_summary">إيقاف البحث على الويب</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">متوقف</string>
   <string name="settings_notifications_access_details">المعاينات وشارات غير المقروءة وأدوات التحكم في الوسائط</string>
   <string name="settings_notifications_dnd_title">مراعاة وضع عدم الإزعاج</string>
-  <string name="settings_notifications_dnd_summary">إخفاء الشارات والمعاينات</string>
   <string name="settings_summary_enabled_title">الملخص المجدول</string>
-  <string name="settings_summary_enabled_summary">أعداد غير المقروء بمواعيد محددة</string>
   <string name="settings_summary_times_title">أوقات الملخص</string>
   <string name="settings_summary_permission_title">السماح بالإشعارات؟</string>
   <string name="settings_summary_permission_message">يلزم لنشر الملخصات المجدولة بعدد الإشعارات غير المقروءة فقط.</string>
@@ -153,7 +148,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">ليس الآن</string>
   <string name="settings_gestures_reset">إعادة تعيين الإيماءات</string>
   <string name="settings_private_space_title">المساحة الخاصة</string>
-  <string name="settings_private_space_summary">في أسفل قائمة التطبيقات</string>
   <string name="settings_private_space_needs_home">عيّن DastLauncher كشاشة رئيسية</string>
   <string name="settings_private_space_hide_title">الإخفاء عند القفل</string>
   <string name="settings_private_space_sheet_body">عند إلغاء القفل، تظهر تطبيقات المساحة الخاصة أسفل قائمة التطبيقات. وعند القفل، تبقى مخفية.</string>
@@ -162,7 +156,6 @@
   <string name="settings_private_space_sheet_got_it">حسنًا</string>
   <string name="backup_note">النسخ الاحتياطية غير مشفّرة ما لم تعيّن كلمة مرور.</string>
   <string name="backup_export_title">تصدير النسخة الاحتياطية</string>
-  <string name="backup_export_summary">الحفظ في ملف</string>
   <string name="backup_import_title">استيراد من ملف</string>
   <string name="backup_import_summary">يستبدل الإعدادات الحالية</string>
   <string name="backup_reset_title">إعادة تعيين جميع الإعدادات</string>
@@ -276,7 +269,7 @@
   <string name="backup_theme_light">فاتح</string>
   <string name="backup_theme_dark">داكن</string>
   <string name="backup_theme_pure_black">أسود خالص</string>
-  <string name="settings_icon_pack_preset_material_you_summary">أيقونات بألوان خلفيتك</string>
+  <string name="settings_icon_pack_preset_material_you_summary">ألوان من خلفيتك</string>
   <string name="settings_icon_pack_picker_heading">نمط الأيقونات</string>
   <string name="settings_search_hint">البحث في الإعدادات</string>
   <string name="settings_search_clear">محو البحث</string>
@@ -485,9 +478,7 @@
   <string name="settings_root_search">بحث الويب وجهات الاتصال والحاسبة</string>
   <string name="settings_root_backup">التصدير والاستيراد وإعادة التعيين</string>
   <string name="settings_root_guide">جولة وأذونات</string>
-  <string name="settings_root_whats_new">آخر التغييرات</string>
-  <string name="settings_root_restart">تبقى بياناتك كما هي</string>
-  <string name="settings_root_about">الإصدار والترخيص والرمز المصدر</string>
+  <string name="settings_root_about">الإصدار والجديد وإعادة التشغيل</string>
   <string name="settings_icon_packs_heading">حزم الأيقونات</string>
   <string name="settings_gesture_row_swipe_right">سحب الصف لليمين</string>
   <string name="settings_gesture_row_swipe_left">سحب الصف لليسار</string>

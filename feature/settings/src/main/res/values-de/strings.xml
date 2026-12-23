@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">Uhr-App</string>
   <string name="settings_tap_calendar_app">Kalender-App</string>
   <string name="settings_hide_status_bar_title">Statusleiste ausblenden</string>
-  <string name="settings_hide_status_bar_summary">Zum Anzeigen nach unten wischen</string>
   <string name="settings_rotation_title">Bildschirmausrichtung</string>
   <string name="settings_rotation_follow_system">Systemeinstellung verwenden</string>
   <string name="settings_rotation_portrait_only">Nur Hochformat</string>
   <string name="settings_favourite_labels_title">Namen der Favoriten anzeigen</string>
   <string name="settings_rail_title">Buchstabenleiste anzeigen</string>
-  <string name="settings_tick_title">Bei jedem Buchstaben vibrieren</string>
+  <string name="settings_tick_title">Haptisches Feedback</string>
   <string name="settings_suggestions_title">Vorgeschlagene Apps</string>
-  <string name="settings_suggestions_summary">Unter den Favoriten</string>
   <string name="settings_sort_by_usage_title">Nach Nutzung sortieren</string>
-  <string name="settings_sort_by_usage_summary">Meistgenutzte Apps zuerst</string>
   <string name="settings_web_engine_title">Websuchmaschine</string>
   <string name="settings_web_engine_none">Keine</string>
   <string name="settings_web_engine_none_summary">Websuche deaktivieren</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">Aus</string>
   <string name="settings_notifications_access_details">Vorschauen unter App-Einträgen, Symbole mit Zähler und Mediensteuerung</string>
   <string name="settings_notifications_dnd_title">„Bitte nicht stören“ beachten</string>
-  <string name="settings_notifications_dnd_summary">Zähler und Vorschauen ausblenden</string>
   <string name="settings_summary_enabled_title">Geplante Übersicht</string>
-  <string name="settings_summary_enabled_summary">Ungelesene zu festen Zeiten</string>
   <string name="settings_summary_times_title">Zeiten der Übersicht</string>
   <string name="settings_summary_permission_title">Benachrichtigungen erlauben?</string>
   <string name="settings_summary_permission_message">DastLauncher benötigt die Berechtigung, Benachrichtigungen anzuzeigen. Die Übersicht enthält nur die Anzahl, nie den Inhalt.</string>
@@ -149,7 +144,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">Jetzt nicht</string>
   <string name="settings_gestures_reset">Gesten zurücksetzen</string>
   <string name="settings_private_space_title">Vertrauliches Profil</string>
-  <string name="settings_private_space_summary">Am Ende der App-Liste</string>
   <string name="settings_private_space_needs_home">DastLauncher als Start-App festlegen</string>
   <string name="settings_private_space_hide_title">Bei Sperrung ausblenden</string>
   <string name="settings_private_space_sheet_body">Das vertrauliche Profil ist ein separater Android-Bereich für Apps. Bei entsperrtem Profil erscheinen seine Apps in einem eigenen Abschnitt am Ende der App-Liste. Bei gesperrtem Profil werden sie nicht angezeigt.</string>
@@ -158,7 +152,6 @@
   <string name="settings_private_space_sheet_got_it">Verstanden</string>
   <string name="backup_note">Sicherungen sind unverschlüsselt, sofern du einen Export nicht mit einem Passwort schützt.</string>
   <string name="backup_export_title">Sicherung exportieren</string>
-  <string name="backup_export_summary">In einer Datei speichern</string>
   <string name="backup_import_title">Sicherung importieren</string>
   <string name="backup_import_summary">Ersetzt aktuelle Einstellungen</string>
   <string name="backup_reset_title">Alle Einstellungen zurücksetzen</string>
@@ -258,7 +251,7 @@
   <string name="backup_theme_light">Hell</string>
   <string name="backup_theme_dark">Dunkel</string>
   <string name="backup_theme_pure_black">Schwarz</string>
-  <string name="settings_icon_pack_preset_material_you_summary">App-Symbole farblich angepasst</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Farben deines Hintergrunds</string>
   <string name="settings_icon_pack_picker_heading">Symbolstil</string>
   <string name="settings_search_hint">Einstellungen suchen</string>
   <string name="settings_search_clear">Suche löschen</string>
@@ -453,9 +446,7 @@
   <string name="settings_root_search">Websuche, Kontakte, Rechner</string>
   <string name="settings_root_backup">Exportieren, Importieren, Zurücksetzen</string>
   <string name="settings_root_guide">Tour und Berechtigungen</string>
-  <string name="settings_root_whats_new">Letzte Änderungen</string>
-  <string name="settings_root_restart">Deine Daten bleiben erhalten</string>
-  <string name="settings_root_about">Version, Lizenz, Quellcode</string>
+  <string name="settings_root_about">Version, Neuerungen, Neustart</string>
   <string name="settings_icon_packs_heading">Symbolpakete</string>
   <string name="settings_gesture_row_swipe_right">Eintrag nach rechts wischen</string>
   <string name="settings_gesture_row_swipe_left">Eintrag nach links wischen</string>

@@ -55,7 +55,6 @@ internal fun RailSettingsPage(
             setting(SearchableSetting.SortByUsage) {
                 SettingsSwitchRow(
                     title = stringResource(R.string.settings_sort_by_usage_title),
-                    summary = stringResource(R.string.settings_sort_by_usage_summary),
                     checked = state.home.sortWithinSectionByUsage,
                     onCheckedChange = { onEvent(SettingsEvent.SortWithinSectionByUsageChanged(it)) },
                     enabled = enabled,

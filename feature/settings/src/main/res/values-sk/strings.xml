@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">Aplikácia hodín</string>
   <string name="settings_tap_calendar_app">Aplikácia kalendára</string>
   <string name="settings_hide_status_bar_title">Skryť stavový riadok</string>
-  <string name="settings_hide_status_bar_summary">Zobrazí sa potiahnutím nadol</string>
   <string name="settings_rotation_title">Otočenie</string>
   <string name="settings_rotation_follow_system">Podľa systému</string>
   <string name="settings_rotation_portrait_only">Len na výšku</string>
   <string name="settings_favourite_labels_title">Zobraziť názvy obľúbených</string>
   <string name="settings_rail_title">Zobraziť abecednú lištu</string>
-  <string name="settings_tick_title">Vibrovať pri každom písmene</string>
+  <string name="settings_tick_title">Haptická odozva</string>
   <string name="settings_suggestions_title">Navrhované aplikácie</string>
-  <string name="settings_suggestions_summary">Pod obľúbenými</string>
   <string name="settings_sort_by_usage_title">Zoradiť podľa používania</string>
-  <string name="settings_sort_by_usage_summary">Najpoužívanejšie najprv</string>
   <string name="settings_web_engine_title">Webový vyhľadávač</string>
   <string name="settings_web_engine_none">Žiadny</string>
   <string name="settings_web_engine_none_summary">Vypnúť vyhľadávanie na webe</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">Vypnuté</string>
   <string name="settings_notifications_access_details">Náhľady pod riadkami, odznaky na ikonách a ovládanie médií</string>
   <string name="settings_notifications_dnd_title">Rešpektovať režim Nerušiť</string>
-  <string name="settings_notifications_dnd_summary">Skryť odznaky a náhľady</string>
   <string name="settings_summary_enabled_title">Plánovaný súhrn</string>
-  <string name="settings_summary_enabled_summary">Neprečítané v určený čas</string>
   <string name="settings_summary_times_title">Časy súhrnu</string>
   <string name="settings_summary_permission_title">Povoliť oznámenia?</string>
   <string name="settings_summary_permission_message">Aby DastLauncher mohol súhrn zobraziť, potrebuje povolenie na oznámenia. Súhrn uvádza len počet čakajúcich oznámení, nikdy nie ich obsah.</string>
@@ -151,7 +146,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">Teraz nie</string>
   <string name="settings_gestures_reset">Obnoviť predvolené gestá</string>
   <string name="settings_private_space_title">Súkromný priestor</string>
-  <string name="settings_private_space_summary">Na konci zoznamu aplikácií</string>
   <string name="settings_private_space_needs_home">Nastavte DastLauncher ako domovskú</string>
   <string name="settings_private_space_hide_title">Skryť po uzamknutí</string>
   <string name="settings_private_space_sheet_body">Súkromný priestor je samostatný priestor Androidu pre aplikácie. Kým je odomknutý, jeho aplikácie sa zobrazujú vo vlastnej sekcii na konci zoznamu aplikácií; kým je uzamknutý, nezobrazí sa žiadna.</string>
@@ -160,7 +154,6 @@
   <string name="settings_private_space_sheet_got_it">Rozumiem</string>
   <string name="backup_note">Zálohy sú obyčajný text, ak export neochránite heslom.</string>
   <string name="backup_export_title">Exportovať zálohu</string>
-  <string name="backup_export_summary">Uložiť do súboru</string>
   <string name="backup_import_title">Importovať zálohu</string>
   <string name="backup_import_summary">Nahradí súčasné nastavenia</string>
   <string name="backup_reset_title">Obnoviť predvolené nastavenia</string>
@@ -272,7 +265,7 @@
   <string name="backup_theme_light">Svetlý</string>
   <string name="backup_theme_dark">Tmavý</string>
   <string name="backup_theme_pure_black">Čierny</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Ikony zladené s tapetou</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Farby podľa tapety</string>
   <string name="settings_icon_pack_picker_heading">Štýl ikon</string>
   <string name="settings_search_hint">Hľadať v nastaveniach</string>
   <string name="settings_search_clear">Vymazať vyhľadávanie</string>
@@ -469,9 +462,7 @@
   <string name="settings_root_search">Web, kontakty, kalkulačka</string>
   <string name="settings_root_backup">Export, import, reset</string>
   <string name="settings_root_guide">Prehliadka a povolenia</string>
-  <string name="settings_root_whats_new">Posledné zmeny</string>
-  <string name="settings_root_restart">Dáta zostanú zachované</string>
-  <string name="settings_root_about">Verzia, licencia, zdrojový kód</string>
+  <string name="settings_root_about">Verzia, novinky, reštart</string>
   <string name="settings_icon_packs_heading">Balíky ikon</string>
   <string name="settings_gesture_row_swipe_right">Potiahnutie riadku doprava</string>
   <string name="settings_gesture_row_swipe_left">Potiahnutie riadku doľava</string>

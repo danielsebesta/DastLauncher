@@ -44,11 +44,7 @@ class SettingsModesInsertionTest {
     fun `sections without a page run their action straight away`() {
         val direct = SettingsSection.entries.filter { it.page == null }.mapNotNull { it.action?.directEvent() }
         assertEquals(
-            listOf(
-                SettingsEvent.GuideRequested,
-                SettingsEvent.WhatsNewRequested,
-                SettingsEvent.RestartRequested,
-            ),
+            listOf<SettingsEvent?>(SettingsEvent.GuideRequested),
             direct,
         )
     }

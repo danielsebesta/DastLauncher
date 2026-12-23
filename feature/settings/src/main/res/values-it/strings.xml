@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">Orologio</string>
   <string name="settings_tap_calendar_app">Calendario</string>
   <string name="settings_hide_status_bar_title">Nascondi la barra di stato</string>
-  <string name="settings_hide_status_bar_summary">Scorri verso il basso per vederla</string>
   <string name="settings_rotation_title">Rotazione</string>
   <string name="settings_rotation_follow_system">Segui le impostazioni di sistema</string>
   <string name="settings_rotation_portrait_only">Solo verticale</string>
   <string name="settings_favourite_labels_title">Mostra i nomi dei preferiti</string>
   <string name="settings_rail_title">Mostra l’indice alfabetico</string>
-  <string name="settings_tick_title">Vibrazione a ogni lettera</string>
+  <string name="settings_tick_title">Feedback aptico</string>
   <string name="settings_suggestions_title">App suggerite</string>
-  <string name="settings_suggestions_summary">Sotto i preferiti</string>
   <string name="settings_sort_by_usage_title">Ordina per utilizzo</string>
-  <string name="settings_sort_by_usage_summary">Prima le app più usate</string>
   <string name="settings_web_engine_title">Motore di ricerca web</string>
   <string name="settings_web_engine_none">Nessuno</string>
   <string name="settings_web_engine_none_summary">Disattiva la ricerca web</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">Disattivato</string>
   <string name="settings_notifications_access_details">Anteprime, badge dei non letti e controlli multimediali</string>
   <string name="settings_notifications_dnd_title">Rispetta Non disturbare</string>
-  <string name="settings_notifications_dnd_summary">Nascondi badge e anteprime</string>
   <string name="settings_summary_enabled_title">Riepilogo programmato</string>
-  <string name="settings_summary_enabled_summary">Non lette a orari fissi</string>
   <string name="settings_summary_times_title">Orari del riepilogo</string>
   <string name="settings_summary_permission_title">Consentire le notifiche?</string>
   <string name="settings_summary_permission_message">Necessario per inviare riepiloghi programmati con il solo conteggio dei non letti.</string>
@@ -150,7 +145,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">Non ora</string>
   <string name="settings_gestures_reset">Reimposta i gesti</string>
   <string name="settings_private_space_title">Spazio privato</string>
-  <string name="settings_private_space_summary">In fondo all’elenco delle app</string>
   <string name="settings_private_space_needs_home">Imposta DastLauncher come app Home</string>
   <string name="settings_private_space_hide_title">Nascondi quando bloccato</string>
   <string name="settings_private_space_sheet_body">Quando è sbloccato, le app dello Spazio privato appaiono in fondo all’elenco. Quando è bloccato, restano nascoste.</string>
@@ -159,7 +153,6 @@
   <string name="settings_private_space_sheet_got_it">Ho capito</string>
   <string name="backup_note">I backup non sono crittografati, a meno che tu non imposti una password.</string>
   <string name="backup_export_title">Esporta backup</string>
-  <string name="backup_export_summary">Salva in un file</string>
   <string name="backup_import_title">Importa backup</string>
   <string name="backup_import_summary">Sostituisce le impostazioni attuali</string>
   <string name="backup_reset_title">Ripristina tutte le impostazioni</string>
@@ -258,7 +251,7 @@
   <string name="backup_theme_light">Chiaro</string>
   <string name="backup_theme_dark">Scuro</string>
   <string name="backup_theme_pure_black">Nero</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Icone abbinate allo sfondo</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Colori del tuo sfondo</string>
   <string name="settings_icon_pack_picker_heading">Stile delle icone</string>
   <string name="settings_search_hint">Cerca nelle impostazioni</string>
   <string name="settings_search_clear">Cancella ricerca</string>
@@ -461,9 +454,7 @@
   <string name="settings_root_search">Web, contatti, calcolatrice</string>
   <string name="settings_root_backup">Esporta, importa, reimposta</string>
   <string name="settings_root_guide">Tour e autorizzazioni</string>
-  <string name="settings_root_whats_new">Modifiche recenti</string>
-  <string name="settings_root_restart">I dati restano</string>
-  <string name="settings_root_about">Versione, licenza, codice sorgente</string>
+  <string name="settings_root_about">Versione, novità, riavvio</string>
   <string name="settings_icon_packs_heading">Pacchetti di icone</string>
   <string name="settings_gesture_row_swipe_right">Scorri riga a destra</string>
   <string name="settings_gesture_row_swipe_left">Scorri riga a sinistra</string>

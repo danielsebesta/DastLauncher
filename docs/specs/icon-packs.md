@@ -21,7 +21,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 
 ### 2.2 Choosing the source
 
-7. The page "Icons" has one choice in two cards: "Icon style" with "Wallpaper colors" (called Material You elsewhere in this spec) and "Default" (the apps' own icons), and below it "Icon packs" with every installed pack in alphabetical order, by the collator of [app-index-and-profiles.md](app-index-and-profiles.md) rule 21.
+7. The page "Icons" has one choice in two cards: "Icon style" with "Material You" and "Default" (the apps' own icons), and below it "Icon packs" with every installed pack in alphabetical order, by the collator of [app-index-and-profiles.md](app-index-and-profiles.md) rule 21.
 8. **Choice:** one source at a time, not an ordered list. Reason: the order of several packs was hard to explain and to predict, and an app the pack misses can be given any icon by hand (rule 45).
 9. A tap chooses the source at once and redraws Home; there is nothing to confirm.
 10. **Choice:** "Material You" is the default, and installing a pack never chooses it. Reason: restyling every row of Home because an app arrived is a surprise nobody asked for.
@@ -124,7 +124,7 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 
 | State | What shows | Way out |
 |---|---|---|
-| No icon pack installed | The page lists "Wallpaper colors" and "Default" | Install one from any source; DastLauncher does not link a store |
+| No icon pack installed | The page lists "Material You" and "Default" | Install one from any source; DastLauncher does not link a store |
 | Pack installed, not chosen | In the list, not selected | Tap it |
 | Pack being read | Home unchanged | It finishes (rule 29) |
 | Pack not readable | Its entries use the next source | Retry runs by itself (rule 55) |
@@ -195,7 +195,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 8. Acceptance criteria
 
-1. With two fake packs installed, the Icons page lists "Wallpaper colors", "Default" and both packs in alphabetical order, with "Wallpaper colors" selected. The manifest has no `QUERY_ALL_PACKAGES`.
+1. With two fake packs installed, the Icons page lists "Material You", "Default" and both packs in alphabetical order, with "Material You" selected. The manifest has no `QUERY_ALL_PACKAGES`.
 2. A tap on a source selects it and redraws Home without a confirmation; the previous source is no longer selected.
 3. An app mapped in the chosen pack shows its drawable; choosing the other pack swaps it. An app the chosen pack does not map shows its themed glyph even when the other pack maps it.
 4. An app mapped by no pack shows the platform icon with no pack background; a pack drawable is drawn with no plate and no mask, in every shape.

@@ -142,6 +142,17 @@ class BackupWidgetLayoutTest {
     }
 
     @Test
+    fun aFileWithTheIconStyleThatIsGoneReadsAsTheWallpaperColours() {
+        val ready = parseText(
+            """{"formatName":"dastlauncher-backup","formatVersion":1,"appVersion":"1","writtenOn":"2026-12-12",""" +
+                """"settings":{"material_symbols_default":true,"unknown_app_icon_fallback":"ring"}}""",
+        ) as BackupReady
+
+        assertEquals(false, ready.document.settings.flags.getValue(SettingKey.ORIGINAL_ICONS))
+        assertTrue(ready.invalidSections.isEmpty())
+    }
+
+    @Test
     fun originalIconsOfTheWrongTypeReadsAsOff() {
         val ready = parseText(
             """{"formatName":"dastlauncher-backup","formatVersion":1,"appVersion":"1","writtenOn":"2026-12-12",""" +

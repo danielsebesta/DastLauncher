@@ -62,17 +62,14 @@
   <string name="settings_tap_clock_app">Óraalkalmazás</string>
   <string name="settings_tap_calendar_app">Naptáralkalmazás</string>
   <string name="settings_hide_status_bar_title">Állapotsor elrejtése</string>
-  <string name="settings_hide_status_bar_summary">Lefelé csúsztatva megjelenik</string>
   <string name="settings_rotation_title">Forgatás</string>
   <string name="settings_rotation_follow_system">A rendszer követése</string>
   <string name="settings_rotation_portrait_only">Csak álló nézet</string>
   <string name="settings_favourite_labels_title">Kedvencek neve</string>
   <string name="settings_rail_title">Betűsáv megjelenítése</string>
-  <string name="settings_tick_title">Rezgés minden betűnél</string>
+  <string name="settings_tick_title">Haptikus visszajelzés</string>
   <string name="settings_suggestions_title">Javasolt alkalmazások</string>
-  <string name="settings_suggestions_summary">A kedvencek alatt</string>
   <string name="settings_sort_by_usage_title">Rendezés használat szerint</string>
-  <string name="settings_sort_by_usage_summary">Leggyakoribbak elöl</string>
   <string name="settings_web_engine_title">Webes keresőmotor</string>
   <string name="settings_web_engine_none">Egyik sem</string>
   <string name="settings_web_engine_none_summary">Webes keresés kikapcsolása</string>
@@ -82,9 +79,7 @@
   <string name="settings_notifications_access_off">Ki</string>
   <string name="settings_notifications_access_details">Előnézetek, olvasatlanjelvények és médiavezérlők</string>
   <string name="settings_notifications_dnd_title">Ne zavarjanak figyelembevétele</string>
-  <string name="settings_notifications_dnd_summary">Jelvények és előnézetek elrejtése</string>
   <string name="settings_summary_enabled_title">Ütemezett összefoglaló</string>
-  <string name="settings_summary_enabled_summary">Olvasatlanok adott időpontokban</string>
   <string name="settings_summary_times_title">Összefoglaló időpontjai</string>
   <string name="settings_summary_permission_title">Engedélyezi az értesítéseket?</string>
   <string name="settings_summary_permission_message">Az ütemezett összefoglalók küldéséhez szükséges, csak az olvasatlanok számával.</string>
@@ -149,7 +144,6 @@
   <string name="settings_gesture_lock_disclosure_not_now">Most nem</string>
   <string name="settings_gestures_reset">Kézmozdulatok visszaállítása</string>
   <string name="settings_private_space_title">Privát tér</string>
-  <string name="settings_private_space_summary">Az alkalmazáslista alján</string>
   <string name="settings_private_space_needs_home">Legyen a DastLauncher a kezdőapp</string>
   <string name="settings_private_space_hide_title">Elrejtés zároláskor</string>
   <string name="settings_private_space_sheet_body">Feloldva a Privát tér alkalmazásai az alkalmazáslista alján jelennek meg. Zárolva rejtve maradnak.</string>
@@ -158,7 +152,6 @@
   <string name="settings_private_space_sheet_got_it">Értem</string>
   <string name="backup_note">A biztonsági mentések titkosítatlanok, hacsak nem állít be jelszót.</string>
   <string name="backup_export_title">Biztonsági mentés exportálása</string>
-  <string name="backup_export_summary">Mentés fájlba</string>
   <string name="backup_import_title">Biztonsági mentés importálása</string>
   <string name="backup_import_summary">Lecseréli a jelenlegi beállításokat</string>
   <string name="backup_reset_title">Minden beállítás visszaállítása</string>
@@ -258,7 +251,7 @@
   <string name="backup_theme_light">Világos</string>
   <string name="backup_theme_dark">Sötét</string>
   <string name="backup_theme_pure_black">Fekete</string>
-  <string name="settings_icon_pack_preset_material_you_summary">A háttérképhez igazítva</string>
+  <string name="settings_icon_pack_preset_material_you_summary">A háttérképed színei</string>
   <string name="settings_icon_pack_picker_heading">Ikonstílus</string>
   <string name="settings_search_hint">Keresés a beállításokban</string>
   <string name="settings_search_clear">Keresés törlése</string>
@@ -453,9 +446,7 @@
   <string name="settings_root_search">Internet, névjegyek, számológép</string>
   <string name="settings_root_backup">Exportálás, importálás, visszaállítás</string>
   <string name="settings_root_guide">Bemutató és engedélyek</string>
-  <string name="settings_root_whats_new">Legutóbbi változások</string>
-  <string name="settings_root_restart">Az adatok megmaradnak</string>
-  <string name="settings_root_about">Verzió, licenc, forráskód</string>
+  <string name="settings_root_about">Verzió, újdonságok, újraindítás</string>
   <string name="settings_icon_packs_heading">Ikoncsomagok</string>
   <string name="settings_gesture_row_swipe_right">Sor húzása jobbra</string>
   <string name="settings_gesture_row_swipe_left">Sor húzása balra</string>

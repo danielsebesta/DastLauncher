@@ -79,6 +79,9 @@
   <string name="apppopup_sending_reply">Odosiela sa…</string>
   <string name="apppopup_reply_sent">Odoslané</string>
   <string name="apppopup_action_failed">Akciu sa nepodarilo vykonať. Skúste to znova.</string>
+  <string name="apppopup_call_answer">Prijať</string>
+  <string name="apppopup_call_decline">Odmietnuť</string>
+  <string name="apppopup_call_hang_up">Zložiť</string>
   <string name="apppopup_screen_time">Čas na obrazovke</string>
   <string name="apppopup_grant_usage_access">Udeliť prístup k používaniu</string>
   <string name="apppopup_music_app">Hudobná aplikácia</string>

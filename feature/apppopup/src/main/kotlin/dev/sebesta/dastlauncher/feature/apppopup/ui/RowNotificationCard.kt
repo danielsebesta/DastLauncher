@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxState
@@ -51,6 +50,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
+import dev.sebesta.dastlauncher.feature.apppopup.RowProgress
 import kotlinx.coroutines.flow.drop
 import kotlin.math.abs
 
@@ -186,7 +186,9 @@ private fun NotificationBody(
             .padding(start = Spacing.Large, top = Spacing.Medium, bottom = Spacing.Medium),
     ) {
         NotificationCardContent(notification, nowMillis, Modifier.fillMaxWidth())
-        CardProgress(notification)
+        notification.progress?.let {
+            NotificationProgress(it, Modifier.padding(start = textInset, end = Spacing.Large, top = Spacing.Small))
+        }
         AnimatedVisibility(
             visible = !draft.isOpen,
             enter = fadeIn(effects) + expandVertically(spatial),
@@ -211,16 +213,6 @@ private fun NotificationBody(
                 contentPadding = padding,
             )
         }
-    }
-}
-
-@Composable
-private fun CardProgress(notification: RowNotification) {
-    val bar = Modifier.fillMaxWidth().padding(end = Spacing.Medium, top = Spacing.Small)
-    val progress = notification.progress
-    when {
-        progress != null -> LinearProgressIndicator(progress = { progress.coerceIn(0f, 1f) }, modifier = bar)
-        notification.indeterminate -> LinearProgressIndicator(modifier = bar)
     }
 }
 
@@ -263,7 +255,7 @@ private fun RowNotificationCardPreview() {
                 title = "Alice",
                 body = "On my way",
                 postedAtMillis = 0,
-                progress = 0.4f,
+                progress = RowProgress(fraction = 0.4f),
                 actions = listOf(RowNotificationAction("mute", "Mute")),
                 reply = RowNotificationReply("reply", "Reply", choices = listOf("On my way", "Be there soon")),
             ),

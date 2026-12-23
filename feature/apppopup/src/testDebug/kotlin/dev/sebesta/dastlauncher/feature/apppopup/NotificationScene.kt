@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
+import dev.sebesta.dastlauncher.core.model.MessageAttachment
 import dev.sebesta.dastlauncher.core.model.NotificationActionKind
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 import dev.sebesta.dastlauncher.core.model.NotificationPictureKind
@@ -92,7 +93,57 @@ internal enum class NotificationScene(val notifications: List<RowNotification>) 
                 body = "Zálohuji fotky",
                 postedAtMillis = NOW - 3 * MINUTE,
                 clearable = false,
-                progress = 0.4f,
+                progress = RowProgress(fraction = 0.4f),
+            ),
+        ),
+    ),
+    Live(
+        listOf(
+            RowNotification(
+                key = "call",
+                title = "Alice Nováková",
+                body = "Příchozí hovor",
+                postedAtMillis = NOW,
+                clearable = false,
+                avatar = picture("alice", NotificationPictureKind.Caller, 0),
+                actions = listOf(
+                    RowNotificationAction("answer", "", NotificationActionKind.AnswerCall),
+                    RowNotificationAction("decline", "", NotificationActionKind.DeclineCall),
+                ),
+            ),
+            RowNotification(
+                key = "courier",
+                title = "Kurýr je na cestě",
+                body = "Zbývají 2 zastávky",
+                postedAtMillis = NOW,
+                clearable = false,
+                status = "5 min",
+                progress = RowProgress(
+                    fraction = 0.55f,
+                    segments = listOf(0.3f, 0.4f, 0.3f),
+                    points = listOf(0.3f, 0.7f),
+                ),
+            ),
+            RowNotification(
+                key = "timer",
+                title = "Těstoviny",
+                body = "Časovač",
+                postedAtMillis = NOW,
+                chronometer = RowChronometer(baseMillis = NOW + 8 * MINUTE, countsDown = true),
+            ),
+            RowNotification(
+                key = "voice",
+                title = "Petr",
+                body = "",
+                postedAtMillis = NOW - MINUTE,
+                conversation = RowConversation(
+                    group = false,
+                    messages = listOf(
+                        RowMessage("Petr", "", NOW - 2 * MINUTE, attachment = MessageAttachment.Image),
+                        RowMessage("Petr", "", NOW - MINUTE, attachment = MessageAttachment.Audio),
+                    ),
+                ),
+                image = picture("voice", NotificationPictureKind.Image, 2),
             ),
         ),
     ),

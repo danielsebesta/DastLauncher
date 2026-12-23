@@ -98,6 +98,7 @@ private fun SequencedNotification.toHomePreview(preview: PreviewText): HomePrevi
     title = preview.title,
     own = preview.own,
     avatar = notification.avatar(),
+    attachment = preview.attachment,
 )
 
 private fun SequencedNotification.toProgress(): AppProgress {

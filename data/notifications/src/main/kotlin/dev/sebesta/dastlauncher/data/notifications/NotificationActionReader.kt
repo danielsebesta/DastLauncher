@@ -1,37 +1,45 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import android.app.Notification
-import android.app.PendingIntent
 import android.app.RemoteInput
-import android.os.Build
 import dev.sebesta.dastlauncher.core.model.NotificationActionKind
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
 
 internal object NotificationActionReader {
-    fun actions(notification: Notification): List<IncomingAction> =
-        notification.actions.orEmpty().mapIndexedNotNull { index, action ->
-            val label = action.title?.toString().orEmpty()
-            val intent = action.actionIntent
-            if (label.isBlank() || intent == null || !action.remoteInputs.isNullOrEmpty()) {
-                null
-            } else {
-                IncomingAction(
-                    id = stableId(index, label),
-                    label = label,
-                    intent = intent,
-                    kind = kindOf(action.semanticAction),
-                    opensApp = intent.opensActivity(),
-                )
-            }
-        }.sortedBy { it.kind.ordinal }
+    fun actions(notification: Notification, suggested: List<Notification.Action> = emptyList()): List<IncomingAction> {
+        val calls = NotificationCallReader.actions(notification.extras)
+        val callIntents = calls.map { it.intent }.toSet()
+        val own = notification.actions.orEmpty()
+            .mapIndexedNotNull { index, action -> plainAction("$index", action) }
+            .filterNot { it.intent in callIntents }
+        val labels = own.map { it.label }.toSet()
+        val extra = suggested
+            .mapIndexedNotNull { index, action -> plainAction("$SUGGESTED_PREFIX$index", action) }
+            .filterNot { it.label in labels }
+            .take(MAX_SUGGESTED)
+        return (calls + own).sortedBy { it.kind.ordinal } + extra
+    }
+
+    private fun plainAction(position: String, action: Notification.Action): IncomingAction? {
+        val label = action.title?.toString().orEmpty()
+        val intent = action.actionIntent
+        if (label.isBlank() || intent == null || !action.remoteInputs.isNullOrEmpty()) return null
+        return IncomingAction(
+            id = stableId(position, label),
+            label = label,
+            intent = intent,
+            kind = kindOf(action.semanticAction),
+            opensApp = intent.opensActivity(),
+        )
+    }
 
     fun reply(notification: Notification, suggestions: List<CharSequence>): IncomingReplyAction? {
         val replies = notification.actions.orEmpty().mapIndexedNotNull { index, action ->
             val intent = action.actionIntent ?: return@mapIndexedNotNull null
             val input = action.remoteInputs?.firstOrNull { it.accepts() } ?: return@mapIndexedNotNull null
             IncomingReplyAction(
-                id = stableId(index, action.title?.toString().orEmpty()),
+                id = stableId("$index", action.title?.toString().orEmpty()),
                 label = action.title?.toString().orEmpty(),
                 intent = intent,
                 remoteInput = input,
@@ -41,7 +49,7 @@ internal object NotificationActionReader {
         return replies.firstOrNull { it.remoteInput.allowFreeFormInput } ?: replies.firstOrNull()
     }
 
-    private fun stableId(index: Int, label: String): String = "$index:${label.hashCode()}"
+    private fun stableId(position: String, label: String): String = "$position:${label.hashCode()}"
 
     private fun RemoteInput.accepts(): Boolean = allowFreeFormInput || !choices.isNullOrEmpty()
 
@@ -51,9 +59,6 @@ internal object NotificationActionReader {
         }
         return offered.map { it.toString().trim() }.filter { it.isNotEmpty() }.distinct()
     }
-
-    private fun PendingIntent.opensActivity(): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && runCatching { isActivity }.getOrDefault(false)
 
     private fun kindOf(semanticAction: Int): NotificationActionKind = when (semanticAction) {
         Notification.Action.SEMANTIC_ACTION_THUMBS_UP -> NotificationActionKind.ThumbsUp
@@ -65,4 +70,7 @@ internal object NotificationActionReader {
         Notification.Action.SEMANTIC_ACTION_MUTE -> NotificationActionKind.Mute
         else -> NotificationActionKind.Other
     }
+
+    private const val SUGGESTED_PREFIX = "suggested-"
+    private const val MAX_SUGGESTED = 2
 }

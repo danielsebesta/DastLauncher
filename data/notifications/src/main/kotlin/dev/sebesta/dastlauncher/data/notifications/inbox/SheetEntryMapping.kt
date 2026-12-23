@@ -18,7 +18,7 @@ internal fun IncomingNotification.toSheetEntry(): SheetEntry {
     val conversation = conversation()
     return SheetEntry(
         key = key,
-        title = content.heading(),
+        title = content.heading().ifEmpty { app.label.trim() },
         body = if (conversation == null) reading.detail else "",
         postedAtMillis = postedAtMillis,
         clearable = flags.clearable,
@@ -42,6 +42,10 @@ internal fun IncomingNotification.toSheetEntry(): SheetEntry {
         avatar = avatar(),
         writtenAtMillis = content.writtenAtMillis?.coerceAtMost(postedAtMillis) ?: postedAtMillis,
         account = account(),
+        status = content.status.trim(),
+        chronometer = content.chronometer,
+        imageDescription = content.imageDescription.trim(),
+        repliesSent = if (conversation == null) content.repliesSent else emptyList(),
         image = content.image.takeUnless { content.systemRedacted },
     )
 }
@@ -54,12 +58,16 @@ private fun IncomingNotification.account(): String {
 
 internal fun IncomingNotification.avatar(): NotificationPicture? {
     if (content.systemRedacted) return null
-    return content.messages.lastOrNull { !it.own && it.avatar != null }?.avatar ?: content.largeIcon
+    return content.messages.lastOrNull { !it.own && it.avatar != null }?.avatar
+        ?: content.callerIcon
+        ?: content.largeIcon
+        ?: content.conversationIcon.takeIf { content.messages.isNotEmpty() }
 }
 
 private fun IncomingNotification.conversation(): SheetConversation? {
-    val written = content.messages.filter { it.text.isNotBlank() }.takeLast(MAX_SHEET_MESSAGES)
-    if (written.isEmpty() || content.systemRedacted) return null
+    val written = content.messages.takeLast(MAX_SHEET_MESSAGES)
+    val nameless = written.none { it.own || it.sender.isNotBlank() }
+    if (nameless || content.systemRedacted) return null
     return SheetConversation(
         group = content.groupConversation,
         messages = written.map { line ->
@@ -69,6 +77,7 @@ private fun IncomingNotification.conversation(): SheetConversation? {
                 sentAtMillis = line.sentAtMillis.takeIf { it > 0L } ?: postedAtMillis,
                 own = line.own,
                 avatar = line.avatar,
+                attachment = line.attachment,
             )
         },
     )

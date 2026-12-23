@@ -20,11 +20,16 @@ data class SheetEntry(
     val image: NotificationPicture? = null,
     val writtenAtMillis: Long = postedAtMillis,
     val account: String = "",
+    val status: String = "",
+    val chronometer: SheetChronometer? = null,
+    val imageDescription: String = "",
+    val repliesSent: List<String> = emptyList(),
 ) {
     override fun toString(): String =
         "SheetEntry(keyHash=${key.hashCode()}, titleChars=${title.length}, bodyChars=${body.length}, " +
             "clearable=$clearable, actions=${actions.size}, hasReply=${reply != null}, " +
             "hasLockScreenTitle=${lockScreenTitle != null}, hasLockScreenText=${lockScreenText != null}, " +
             "subjectChars=${subject.length}, conversation=$conversation, lines=${lines.size}, " +
-            "hasAvatar=${avatar != null}, hasImage=${image != null}, accountChars=${account.length})"
+            "hasAvatar=${avatar != null}, hasImage=${image != null}, accountChars=${account.length}, " +
+            "statusChars=${status.length}, chronometer=$chronometer, repliesSent=${repliesSent.size})"
 }

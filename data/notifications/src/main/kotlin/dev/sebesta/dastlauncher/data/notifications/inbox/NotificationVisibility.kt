@@ -9,7 +9,7 @@ internal fun IncomingNotification.showsOnHome(
 internal fun IncomingNotification.countsForBadge(
     settings: NotificationSettings,
     filter: InterruptionFilter,
-): Boolean = !hiddenBySilent(settings) && !isOngoing() && !hiddenByDoNotDisturb(settings, filter)
+): Boolean = ranking.showsBadge && !hiddenBySilent(settings) && !isOngoing() && !hiddenByDoNotDisturb(settings, filter)
 
 internal fun IncomingNotification.isSilent(): Boolean = ranking.importance <= NotificationImportance.LOW
 

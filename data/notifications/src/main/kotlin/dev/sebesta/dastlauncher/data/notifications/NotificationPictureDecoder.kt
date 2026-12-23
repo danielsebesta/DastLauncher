@@ -20,12 +20,18 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 internal class NotificationPictureDecoder @Inject constructor(@ApplicationContext private val context: Context) {
-    @Suppress("TooGenericExceptionCaught")
-    fun decode(icon: Icon, sizePx: Int): Bitmap? = try {
+    fun decode(icon: Icon, sizePx: Int): Bitmap? = safely {
         when (icon.type) {
             Icon.TYPE_URI, Icon.TYPE_URI_ADAPTIVE_BITMAP -> decodeUri(icon.uri, sizePx)
             else -> icon.loadDrawable(context)?.let { squareOf(it, sizePx) }
         }
+    }
+
+    fun decode(drawable: Drawable, sizePx: Int): Bitmap? = safely { squareOf(drawable, sizePx) }
+
+    @Suppress("TooGenericExceptionCaught")
+    private inline fun safely(decode: () -> Bitmap?): Bitmap? = try {
+        decode()
     } catch (_: IOException) {
         null
     } catch (_: RuntimeException) {

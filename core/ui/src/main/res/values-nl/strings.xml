@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">Open de instelling opnieuw en zet Toegang tot meldingen aan.</string>
   <string name="ui_notification_access_restricted_note">Android doet dit bij apps die buiten een appwinkel om zijn geïnstalleerd. DastLauncher kan dit niet overslaan.</string>
   <string name="ui_notification_access_step_done">Gereed</string>
+  <string name="ui_attachment_photo">Foto</string>
+  <string name="ui_attachment_voice">Spraakbericht</string>
+  <string name="ui_attachment_file">Bijlage</string>
 </resources>

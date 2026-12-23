@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.notifications
 
+import dev.sebesta.dastlauncher.core.model.MessageAttachment
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 
 data class RowNotificationPreview(
@@ -10,6 +11,7 @@ data class RowNotificationPreview(
     val title: String = "",
     val own: Boolean = false,
     val avatar: NotificationPicture? = null,
+    val attachment: MessageAttachment? = null,
 ) {
     override fun toString(): String =
         "RowNotificationPreview(postedAtMillis=$postedAtMillis, clearable=$clearable, " +

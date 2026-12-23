@@ -4,4 +4,6 @@ enum class NotificationPictureKind {
     Sender,
     LargeIcon,
     Image,
+    Caller,
+    Conversation,
 }

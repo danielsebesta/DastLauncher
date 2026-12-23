@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">Поверніться й увімкніть доступ до сповіщень.</string>
   <string name="ui_notification_access_restricted_note">Android робить це для додатків, установлених поза магазином додатків. DastLauncher не може це оминути.</string>
   <string name="ui_notification_access_step_done">Готово</string>
+  <string name="ui_attachment_photo">Фото</string>
+  <string name="ui_attachment_voice">Голосове повідомлення</string>
+  <string name="ui_attachment_file">Вкладення</string>
 </resources>

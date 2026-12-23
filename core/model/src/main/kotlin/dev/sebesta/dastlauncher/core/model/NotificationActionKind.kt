@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.core.model
 
 enum class NotificationActionKind {
+    AnswerCall,
+    DeclineCall,
+    HangUpCall,
     ThumbsUp,
     ThumbsDown,
     MarkAsRead,

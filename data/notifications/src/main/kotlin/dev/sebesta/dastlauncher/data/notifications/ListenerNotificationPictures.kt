@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.data.notifications
 import android.graphics.Bitmap
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
+import dev.sebesta.dastlauncher.core.model.NotificationPictureKind
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -27,7 +28,11 @@ internal class ListenerNotificationPictures @Inject constructor(
     override fun trimMemory(level: Int) = cache.trimMemory(level)
 
     private fun read(picture: NotificationPicture, sizePx: Int): Bitmap? {
-        val notification = handlers.current()?.active(picture.notificationKey) ?: return null
+        val handler = handlers.current() ?: return null
+        if (picture.kind == NotificationPictureKind.Conversation) {
+            return handler.conversationIcon(picture.notificationKey)?.let { decoder.decode(it, sizePx) }
+        }
+        val notification = handler.active(picture.notificationKey) ?: return null
         return NotificationPictureFinder.find(notification, picture)?.let { decoder.decode(it, sizePx) }
     }
 

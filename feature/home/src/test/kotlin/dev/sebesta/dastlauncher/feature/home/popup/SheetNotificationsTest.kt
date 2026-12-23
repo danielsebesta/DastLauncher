@@ -35,7 +35,7 @@ class SheetNotificationsTest {
         assertEquals(listOf(RowNotificationAction("0", "Mute")), cards.first().actions)
         assertEquals(RowNotificationReply("1", "Reply", listOf("Yes", "No")), cards.first().reply)
         assertEquals(null, cards.last().reply)
-        assertEquals(0.4f, cards.first().progress)
+        assertEquals(0.4f, cards.first().progress?.fraction)
     }
 
     @Test

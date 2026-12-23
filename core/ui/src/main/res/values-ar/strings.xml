@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">ارجع وفعّل الوصول إلى الإشعارات.</string>
   <string name="ui_notification_access_restricted_note">مطلوب من Android للتطبيقات المثبّتة من خارج متجر التطبيقات.</string>
   <string name="ui_notification_access_step_done">تم</string>
+  <string name="ui_attachment_photo">صورة</string>
+  <string name="ui_attachment_voice">رسالة صوتية</string>
+  <string name="ui_attachment_file">مرفق</string>
 </resources>

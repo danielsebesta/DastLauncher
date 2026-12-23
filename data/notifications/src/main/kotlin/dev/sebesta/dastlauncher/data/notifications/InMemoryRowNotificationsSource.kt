@@ -183,6 +183,7 @@ internal fun HomePreview.toRowPreview() = RowNotificationPreview(
     title = title,
     own = own,
     avatar = avatar,
+    attachment = attachment,
 )
 
 private inline fun <T> List<T>.associateByApp(identity: (T) -> Pair<String, ProfileRef>): Map<NotificationAppKey, T> =

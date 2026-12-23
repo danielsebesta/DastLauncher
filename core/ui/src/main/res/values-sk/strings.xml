@@ -17,4 +17,7 @@
   <string name="ui_notification_access_step_try_body">Otvorte nastavenie znova a zapnite prístup k oznámeniam.</string>
   <string name="ui_notification_access_restricted_note">Android takto obmedzuje aplikácie nainštalované mimo obchodu s aplikáciami. DastLauncher to nemôže obísť.</string>
   <string name="ui_notification_access_step_done">Hotovo</string>
+  <string name="ui_attachment_photo">Fotka</string>
+  <string name="ui_attachment_voice">Hlasová správa</string>
+  <string name="ui_attachment_file">Príloha</string>
 </resources>

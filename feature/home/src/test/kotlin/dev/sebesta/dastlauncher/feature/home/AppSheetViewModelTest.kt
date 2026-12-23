@@ -188,8 +188,9 @@ class AppSheetViewModelTest {
             return cards.map { it[packageName to profileSerial].orEmpty() }
         }
 
-        override fun open(key: String) {
+        override fun open(key: String): Boolean {
             calls += "open:$key"
+            return true
         }
 
         override fun dismiss(key: String) {

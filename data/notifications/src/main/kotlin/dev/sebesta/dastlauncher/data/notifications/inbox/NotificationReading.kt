@@ -18,7 +18,7 @@ private fun NotificationContent.partnerOfAnsweredChat(): String? {
 
 internal fun NotificationContent.reading(): NotificationReading {
     val short = body.trim()
-    val long = bigText.trim()
+    val long = bigText.trim().ifEmpty { messages.joinToString("\n") { it.text.trim() }.trim() }
     val rest = if (short.isNotEmpty() && long.startsWith(short)) long.removePrefix(short) else ""
     return when {
         systemRedacted -> NotificationReading("", short)

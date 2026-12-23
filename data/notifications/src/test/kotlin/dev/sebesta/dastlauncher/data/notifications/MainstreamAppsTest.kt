@@ -25,7 +25,7 @@ import org.robolectric.annotation.Config
 class MainstreamAppsTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val apps = AppNotificationFixtures(context)
-    private val mapper = StatusBarNotificationMapper(context, FakeAppIndexRepository())
+    private val mapper = testMapper(context)
     private val store = NotificationStore("dev.sebesta.dastlauncher")
 
     @Test
@@ -197,8 +197,18 @@ class MainstreamAppsTest {
     fun `suggested replies of the system fill in only where the app has none`() {
         val suggested = listOf("Super", "Díky")
 
-        val withOwn = mapper.map(apps.messengerChat(), NotificationImportance.HIGH, true, smartReplies = suggested)
-        val without = mapper.map(apps.discordChannel(), NotificationImportance.HIGH, true, smartReplies = suggested)
+        val withOwn = mapper.map(
+            apps.messengerChat(),
+            NotificationImportance.HIGH,
+            true,
+            hints = NotificationHints(replies = suggested),
+        )
+        val without = mapper.map(
+            apps.discordChannel(),
+            NotificationImportance.HIGH,
+            true,
+            hints = NotificationHints(replies = suggested),
+        )
 
         assertEquals("👍", withOwn.replyAction?.choices?.first())
         assertEquals(suggested, without.replyAction?.choices)

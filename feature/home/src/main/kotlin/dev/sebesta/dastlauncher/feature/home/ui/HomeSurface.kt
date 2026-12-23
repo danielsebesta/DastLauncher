@@ -216,7 +216,7 @@ private fun ColumnPane(
     val actions = columnActions(scene, onEvent)
     val widgetSlot = scene.gestures.widgetSlot
     val profileRows = rememberProfileRows(state, onEvent)
-    val topPadding = metrics.columnTopPadding(column.listOpen, column.scrubbedEntry)
+    val topPadding = metrics.columnTopPadding(column.coversHome)
     column.landingLift = metrics.landingLift()
     val spare = with(density) { metrics.columnSpareHeight(column.listOpen, topPadding).toDp() }
     val mask = rememberColumnMask(scene)

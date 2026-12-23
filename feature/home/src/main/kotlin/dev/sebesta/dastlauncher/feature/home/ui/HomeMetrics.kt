@@ -58,8 +58,8 @@ internal class HomeMetrics(
         return max(restTop, target).coerceAtLeast(0f)
     }
 
-    fun columnTopPadding(listOpen: Boolean, scrubbedEntry: Int?): Float =
-        if (listOpen && scrubbedEntry != 0) sectionLandingTop() else topLine - columnStart
+    fun columnTopPadding(coversHome: Boolean): Float =
+        if (coversHome) sectionLandingTop() else topLine - columnStart
 
     fun columnSpareHeight(listOpen: Boolean, topPadding: Float): Float =
         if (listOpen) (windowHeight - columnStart - topPadding).coerceAtLeast(0f) + landingLift() else 0f

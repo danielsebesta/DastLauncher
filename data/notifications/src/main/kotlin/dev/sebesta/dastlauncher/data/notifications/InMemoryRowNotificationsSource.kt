@@ -33,6 +33,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     @NotificationsScope scope: CoroutineScope,
 ) : RowNotificationsSource {
     private val lock = Any()
+    private val summaries = GroupSummaries()
     private var storedKeys: Set<String> = emptySet()
     private var settings = NotificationSettings()
     private var unlockedPrivateSerial: Long? = null
@@ -49,6 +50,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
         if (!handler.fire(intent)) return@synchronized false
         if (store.onOpened(key)) {
             handler.cancel(key)
+            summaries.leftWithoutChildren(setOf(key)).forEach(handler::cancel)
             storedKeys = storedKeys - key
             publish()
         }
@@ -71,7 +73,9 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     override fun dismiss(key: String) = synchronized(lock) {
         val record = store.find(key) ?: return@synchronized
         if (!record.flags.clearable) return@synchronized
-        intentHandlers.current()?.cancel(key)
+        val handler = intentHandlers.current()
+        handler?.cancel(key)
+        summaries.leftWithoutChildren(setOf(key)).forEach { handler?.cancel(it) }
         store.remove(key)
         storedKeys = storedKeys - key
         publish()
@@ -80,7 +84,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     override fun dismissAll(keys: List<String>) = synchronized(lock) {
         val clearableKeys = keys.filter { store.find(it)?.flags?.clearable == true }
         if (clearableKeys.isEmpty()) return@synchronized
-        intentHandlers.current()?.cancelAll(clearableKeys)
+        intentHandlers.current()?.cancelAll(clearableKeys + summaries.leftWithoutChildren(clearableKeys.toSet()))
         clearableKeys.forEach(store::remove)
         storedKeys = storedKeys - clearableKeys.toSet()
         publish()
@@ -117,6 +121,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
 
     fun replaceAll(notifications: List<IncomingNotification>, filter: InterruptionFilter) = synchronized(lock) {
         store.setInterruptionFilter(filter)
+        summaries.read(notifications)
         val index = appIndex.index.value
         val groupChildren = notifications
             .filter { it.flags.group?.summary == false }
@@ -139,6 +144,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     }
 
     fun remove(key: String) = synchronized(lock) {
+        summaries.leftWithoutChildren(setOf(key))
         store.remove(key)
         storedKeys = storedKeys - key
         publish()
@@ -151,6 +157,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
 
     fun clear() = synchronized(lock) {
         store.revokeAccess()
+        summaries.clear()
         storedKeys = emptySet()
         publish()
     }
@@ -193,6 +200,3 @@ private inline fun <T> List<T>.associateByApp(identity: (T) -> Pair<String, Prof
     }.toMap()
 
 private fun ProfileRef.serialOrNull(): Long? = id.toLongOrNull()
-
-private fun IncomingNotification.groupIdentity(): String =
-    "${app.packageName}|${app.profile.id}|${flags.group?.key}"

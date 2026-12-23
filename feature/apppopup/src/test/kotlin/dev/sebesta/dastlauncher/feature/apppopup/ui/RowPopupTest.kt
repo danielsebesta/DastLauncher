@@ -267,6 +267,9 @@ class RowPopupTest {
         compose.onNodeWithText(string(R.string.apppopup_cant_dismiss)).assertIsDisplayed()
         compose.onNodeWithText("Title a").assertIsDisplayed()
         assertTrue(events.isEmpty())
+
+        compose.mainClock.advanceTimeBy(5_000)
+        compose.onNodeWithText(string(R.string.apppopup_cant_dismiss)).assertDoesNotExist()
     }
 
     @Test

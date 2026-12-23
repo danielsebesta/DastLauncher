@@ -52,6 +52,22 @@ class NotificationKindsTest {
     }
 
     @Test
+    fun `a call stands above newer cards`() {
+        val call = post(id = 1) {
+            setStyle(
+                Notification.CallStyle.forIncomingCall(
+                    AppNotificationFixtures.ALICE,
+                    apps.pendingIntent(),
+                    apps.pendingIntent(),
+                ),
+            )
+            setFullScreenIntent(apps.pendingIntent(), true)
+        }
+
+        assertEquals(listOf("Alice", "Newer"), titles(call, post(id = 2) { setContentTitle("Newer") }))
+    }
+
+    @Test
     fun `an ongoing call ticks up and can be hung up but not dismissed`() {
         val entry = card(ongoing = true) {
             setStyle(Notification.CallStyle.forOngoingCall(AppNotificationFixtures.ALICE, apps.pendingIntent()))

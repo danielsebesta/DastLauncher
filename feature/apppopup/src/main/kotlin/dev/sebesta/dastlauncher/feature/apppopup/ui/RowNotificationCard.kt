@@ -23,6 +23,7 @@ import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -42,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Durations
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
@@ -51,6 +53,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
 import dev.sebesta.dastlauncher.feature.apppopup.RowProgress
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlin.math.abs
 
@@ -63,12 +66,18 @@ internal fun RowNotificationCard(
     modifier: Modifier = Modifier,
     contained: Boolean = true,
     onArmDismiss: (String) -> Unit = { key -> onEvent(AppPopupEvent.DismissNotification(key)) },
-    onRejectDismiss: () -> Unit = {},
     draft: ReplyDraft = remember(notification.key) { ReplyDraft() },
     replyStatus: ReplyStatus? = null,
     performed: String? = null,
 ) {
     val haptics = rememberDastHaptics()
+    var refused by remember(notification.key) { mutableStateOf(false) }
+    LaunchedEffect(refused) {
+        if (refused) {
+            delay(Durations.Confirmation)
+            refused = false
+        }
+    }
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             when {
@@ -80,7 +89,7 @@ internal fun RowNotificationCard(
                 }
 
                 else -> {
-                    onRejectDismiss()
+                    refused = true
                     false
                 }
             }
@@ -115,6 +124,7 @@ internal fun RowNotificationCard(
                 performed = performed,
                 onDismiss = { onArmDismiss(notification.key) }.takeIf { notification.clearable },
                 draft = draft,
+                refused = refused,
                 modifier = Modifier.fadeWhileSwiped(dismissState),
             )
         }
@@ -160,6 +170,7 @@ private fun NotificationBody(
     performed: String?,
     onDismiss: (() -> Unit)?,
     draft: ReplyDraft,
+    refused: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val open = { onEvent(AppPopupEvent.OpenNotification(notification.key)) }
@@ -186,6 +197,7 @@ private fun NotificationBody(
             .padding(start = Spacing.Large, top = Spacing.Medium, bottom = Spacing.Medium),
     ) {
         NotificationCardContent(notification, nowMillis, Modifier.fillMaxWidth())
+        CantDismissHint(refused, Modifier.padding(start = textInset, end = Spacing.Large, top = Spacing.ExtraSmall))
         notification.progress?.let {
             NotificationProgress(it, Modifier.padding(start = textInset, end = Spacing.Large, top = Spacing.Small))
         }

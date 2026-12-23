@@ -84,7 +84,6 @@ internal fun RowNotificationsBlock(
     onToggleNotificationsOnly: (() -> Unit)? = null,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    var cantDismiss by remember { mutableStateOf(false) }
     val undo = rememberNotificationDismissUndo { key -> onEvent(AppPopupEvent.DismissNotification(key)) }
     val ordered = notifications.filterNot { it.silent } + notifications.filter { it.silent }
     LaunchedEffect(ordered) { undo.retain(ordered.map { it.key }.toSet()) }
@@ -96,7 +95,6 @@ internal fun RowNotificationsBlock(
         onEvent = onEvent,
         undo = undo,
         segmented = segmented,
-        onReject = { cantDismiss = true },
         replies = replies,
         performed = performed,
     )
@@ -108,21 +106,6 @@ internal fun RowNotificationsBlock(
                 trailing = onToggleNotificationsOnly?.let { toggle ->
                     { NotificationsOnlyArrow(notificationsOnly = notificationsOnly, onClick = toggle) }
                 },
-            )
-        }
-        val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-        val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
-        AnimatedVisibility(
-            visible = cantDismiss,
-            enter = fadeIn(effects) + expandVertically(spatial),
-            exit = fadeOut(effects) + shrinkVertically(spatial),
-            label = "row notification cant dismiss",
-        ) {
-            Text(
-                text = stringResource(R.string.apppopup_cant_dismiss),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Small),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.error,
             )
         }
         NotificationCards(notifications = visible, params = params)
@@ -141,7 +124,6 @@ private data class CardParams(
     val onEvent: (AppPopupEvent) -> Unit,
     val undo: NotificationDismissUndo,
     val segmented: Boolean,
-    val onReject: () -> Unit,
     val replies: Map<String, ReplyStatus>,
     val performed: Map<String, String>,
 )
@@ -220,7 +202,6 @@ private fun NotificationEntry(
                     onEvent = params.onEvent,
                     contained = !params.segmented,
                     onArmDismiss = params.undo::arm,
-                    onRejectDismiss = params.onReject,
                     draft = draft,
                     replyStatus = params.replies[notification.key],
                     performed = params.performed[notification.key],

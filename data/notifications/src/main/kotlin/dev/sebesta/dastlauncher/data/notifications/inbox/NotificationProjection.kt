@@ -35,6 +35,10 @@ internal fun List<SequencedNotification>.excludingCoveredSummaries(): List<Seque
 private val byRecency = compareBy<SequencedNotification> { it.notification.postedAtMillis }
     .thenBy { it.sequence }
 
+private val callsFirst = compareByDescending<SequencedNotification> { record ->
+    record.notification.actions.any { it.kind.isCall() }
+}
+
 private fun homePreviews(
     records: List<SequencedNotification>,
     settings: NotificationSettings,
@@ -70,7 +74,7 @@ private fun badges(
 private fun sheets(records: List<SequencedNotification>): List<AppSheet> = records
     .groupBy { it.notification.app.packageName to it.notification.app.profile.id }
     .map { (_, group) ->
-        val ordered = group.sortedWith(byRecency.reversed())
+        val ordered = group.sortedWith(callsFirst.then(byRecency.reversed()))
         val sample = ordered.first().notification
         AppSheet(
             packageName = sample.app.packageName,

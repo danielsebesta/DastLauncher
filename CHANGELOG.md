@@ -24,6 +24,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Fixed
 - Replies sent from the launcher now reach the app on Android 14 and newer.
 - An opened notification no longer comes back after a moment.
+- Dismissing the last notification of a group no longer leaves its summary behind.
 - A notification stays in the launcher after a reply as long as the app keeps it.
 - The launcher no longer crashes when an icon pack is installed or chosen.
 - Large icon packs such as Whicons apply at once: the pack is read one time instead of again for every app.

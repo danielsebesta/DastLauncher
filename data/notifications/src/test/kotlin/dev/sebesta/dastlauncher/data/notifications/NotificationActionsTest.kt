@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationContent
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationFlags
+import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationGroup
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationImportance
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationRanking
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationStore
@@ -147,6 +148,30 @@ class NotificationActionsTest {
         assertEquals(listOf(listOf("chat-1", "chat-2")), handler.cancelledAll)
         assertEquals(listOf("chat-3"), source.sheets.first()[CHAT]?.primary?.map { it.key })
     }
+
+    @Test
+    fun `the last child takes the summary of its group along`() = runTest {
+        source.replaceAll(group("mail-1", "mail-2"), InterruptionFilter.ALL)
+
+        source.dismiss("mail-1")
+        assertEquals(listOf("mail-1"), handler.cancelled)
+
+        source.dismiss("mail-2")
+        assertEquals(listOf("mail-1", "mail-2", "mail-summary"), handler.cancelled)
+    }
+
+    @Test
+    fun `clearing all takes the summary along only when no child is left`() = runTest {
+        source.replaceAll(group("mail-1", "mail-2"), InterruptionFilter.ALL)
+        source.dismissAll(listOf("mail-1"))
+        source.dismissAll(listOf("mail-2"))
+
+        assertEquals(listOf(listOf("mail-1"), listOf("mail-2", "mail-summary")), handler.cancelledAll)
+    }
+
+    private fun group(vararg children: String) =
+        listOf(message(key = "mail-summary", flags = NotificationFlags(group = NotificationGroup("mail", true)))) +
+            children.map { message(key = it, flags = NotificationFlags(group = NotificationGroup("mail"))) }
 
     @Test
     fun `performing an action fires that action's intent`() = runTest {

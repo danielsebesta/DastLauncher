@@ -12,4 +12,7 @@ enum class NotificationActionKind {
     Archive,
     Delete,
     Mute,
+    ;
+
+    fun isCall(): Boolean = this == AnswerCall || this == DeclineCall || this == HangUpCall
 }

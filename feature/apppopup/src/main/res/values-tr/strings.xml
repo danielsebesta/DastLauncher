@@ -117,4 +117,6 @@
         <item quantity="other">%1$d uygulama</item>
     </plurals>
   <string name="apppopup_notification_just_now">Şimdi</string>
+  <string name="apppopup_you">Siz</string>
+  <string name="apppopup_own_message">Siz: %1$s</string>
 </resources>

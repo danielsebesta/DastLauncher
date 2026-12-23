@@ -119,4 +119,6 @@
     <item quantity="many">%1$d app</item>
   </plurals>
   <string name="apppopup_notification_just_now">Adesso</string>
+  <string name="apppopup_you">Tu</string>
+  <string name="apppopup_own_message">Tu: %1$s</string>
 </resources>

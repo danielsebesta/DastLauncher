@@ -1,9 +1,6 @@
 package dev.sebesta.dastlauncher.data.notifications.inbox
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
-import dev.sebesta.dastlauncher.data.notifications.model.SheetAction
-import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
-import dev.sebesta.dastlauncher.data.notifications.model.SheetReply
 
 internal const val MAX_VISIBLE_BADGE_COUNT = 99
 
@@ -47,8 +44,7 @@ private fun homePreviews(
     .groupBy { it.notification.app.packageName to it.notification.app.profile.id }
     .mapNotNull { (_, group) ->
         val newest = group.maxWith(byRecency)
-        val text = homePreviewText(newest.notification)
-        if (text.isBlank()) null else newest.toHomePreview(text)
+        homePreviewText(newest.notification).takeUnless { it.isBlank }?.let(newest::toHomePreview)
     }
     .sortedWith(compareBy({ it.packageName }, { it.profile.id }))
 
@@ -79,8 +75,8 @@ private fun sheets(records: List<SequencedNotification>): List<AppSheet> = recor
         AppSheet(
             packageName = sample.app.packageName,
             profile = sample.app.profile,
-            primary = ordered.filter { !it.notification.isSilent() }.map { it.toSheetEntry() },
-            silent = ordered.filter { it.notification.isSilent() }.map { it.toSheetEntry() },
+            primary = ordered.filter { !it.notification.isSilent() }.map { it.notification.toSheetEntry() },
+            silent = ordered.filter { it.notification.isSilent() }.map { it.notification.toSheetEntry() },
         )
     }
     .filter { it.primary.isNotEmpty() || it.silent.isNotEmpty() }
@@ -92,32 +88,16 @@ private fun progress(records: List<SequencedNotification>): List<AppProgress> = 
     .map { (_, group) -> group.maxWith(byRecency).toProgress() }
     .sortedWith(compareBy({ it.packageName }, { it.profile.id }))
 
-private fun SequencedNotification.toHomePreview(text: String): HomePreview = HomePreview(
+private fun SequencedNotification.toHomePreview(preview: PreviewText): HomePreview = HomePreview(
     key = notification.key,
     packageName = notification.app.packageName,
     profile = notification.app.profile,
-    text = text,
+    text = preview.text,
     postedAtMillis = notification.postedAtMillis,
     clearable = notification.flags.clearable,
-)
-
-private fun SequencedNotification.toSheetEntry(): SheetEntry = SheetEntry(
-    key = notification.key,
-    title = notification.content.title.trim(),
-    body = sheetBody(notification),
-    postedAtMillis = notification.postedAtMillis,
-    clearable = notification.flags.clearable,
-    progress = notification.content.progress?.takeIf { it.isPresent() },
-    actions = notification.actions.map { SheetAction(id = it.id, label = it.label) },
-    reply = notification.replyAction?.let {
-        SheetReply(
-            id = it.id,
-            label = it.remoteInput.label?.toString().orEmpty(),
-            choices = it.remoteInput.choices?.map(CharSequence::toString).orEmpty(),
-        )
-    },
-    lockScreenTitle = notification.lockScreenTitle(),
-    lockScreenText = notification.lockScreenText(),
+    title = preview.title,
+    own = preview.own,
+    avatar = notification.avatar(),
 )
 
 private fun SequencedNotification.toProgress(): AppProgress {

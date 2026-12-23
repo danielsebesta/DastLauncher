@@ -10,7 +10,6 @@ internal object FolderPreviews {
             .maxWithOrNull(compareBy({ it.postedAtMillis }, { it.key }))
             ?: return null
         val label = byApp.getValue(newest.packageName to newest.profile.id).label.trim()
-        val text = if (label.isEmpty()) newest.text else "$label \u00B7 ${newest.text}"
-        return newest.copy(text = text)
+        return newest.copy(title = listOf(label, newest.title).filter { it.isNotEmpty() }.joinToString(" \u00B7 "))
     }
 }

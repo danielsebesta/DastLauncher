@@ -44,6 +44,8 @@ class NotificationActionsTest {
         NotificationStore(OWN_PACKAGE),
         FakeSettingsStore(),
         FakeAppIndexRepository(),
+        NotificationPictureCache(),
+        NotificationIntentHandlerRegistration(),
         CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
     ).also { it.intentHandlers.register(handler) }
 
@@ -58,6 +60,7 @@ class NotificationActionsTest {
         assertTrue(source.open("chat-1"))
 
         assertEquals(listOf(intent), handler.fired)
+        assertEquals(listOf("chat-1"), handler.cancelled)
         assertTrue(source.rows.first().isEmpty())
         assertTrue(source.sheets.first().isEmpty())
     }
@@ -170,7 +173,7 @@ class NotificationActionsTest {
     }
 
     @Test
-    fun `replying fires the reply intent with the captured input and drops an auto-cancel notification`() = runTest {
+    fun `replying fires the reply intent with the captured input and leaves the card to the app`() = runTest {
         val intent = pendingIntent(6)
         val input = replyInput()
         source.replaceAll(
@@ -187,8 +190,23 @@ class NotificationActionsTest {
         assertTrue(source.reply("chat-1", "0", SENTINEL_REPLY_TEXT))
 
         assertEquals(listOf(RecordedReply(intent, input, SENTINEL_REPLY_TEXT)), handler.replies)
-        assertTrue(source.rows.first().isEmpty())
-        assertTrue(source.sheets.first().isEmpty())
+        assertEquals(listOf("chat-1"), source.sheets.first()[CHAT]?.primary?.map { it.key })
+    }
+
+    @Test
+    fun `a blank reply is never sent`() = runTest {
+        source.replaceAll(
+            listOf(
+                message(
+                    key = "chat-1",
+                    replyAction = IncomingReplyAction("0", "Reply", pendingIntent(20), replyInput()),
+                ),
+            ),
+            InterruptionFilter.ALL,
+        )
+
+        assertFalse(source.reply("chat-1", "0", "  \n"))
+        assertTrue(handler.replies.isEmpty())
     }
 
     @Test
@@ -271,6 +289,8 @@ class NotificationActionsTest {
             NotificationStore(OWN_PACKAGE),
             FakeSettingsStore(),
             FakeAppIndexRepository(),
+            NotificationPictureCache(),
+            NotificationIntentHandlerRegistration(),
             CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
         )
         unhandled.replaceAll(
@@ -321,7 +341,10 @@ class NotificationActionsTest {
 
     @Test
     fun `the reply fill-in carries the text under the input's own key`() {
-        val intent = replyFillInIntent(replyInput(), SENTINEL_REPLY_TEXT)
+        val intent = replyFillInIntent(
+            IncomingReplyAction("0", "Reply", pendingIntent(21), replyInput()),
+            SENTINEL_REPLY_TEXT,
+        )
 
         val results = RemoteInput.getResultsFromIntent(intent)
         assertEquals(SENTINEL_REPLY_TEXT, results.getCharSequence(SENTINEL_REPLY_KEY)?.toString())
@@ -377,8 +400,8 @@ class NotificationActionsTest {
             return fireResult
         }
 
-        override fun fireReply(intent: PendingIntent, remoteInput: RemoteInput, text: CharSequence): Boolean {
-            replies += RecordedReply(intent, remoteInput, text.toString())
+        override fun fireReply(reply: IncomingReplyAction, text: String): Boolean {
+            replies += RecordedReply(reply.intent, reply.remoteInput, text)
             return replyResult
         }
 

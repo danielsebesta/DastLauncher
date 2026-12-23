@@ -1,56 +1,40 @@
 package dev.sebesta.dastlauncher.data.notifications.inbox
 
-internal fun homePreviewText(notification: IncomingNotification): String {
-    val title = notification.content.title.trim()
-    val label = notification.app.label.trim()
-    val messages = notification.content.messages.filter { it.text.isNotBlank() }.takeLast(2)
-    return if (messages.isNotEmpty()) {
-        messagingPreview(title, label, messages)
-    } else {
-        plainPreview(title, label, homeBody(notification.content))
-    }
+internal data class PreviewText(
+    val title: String,
+    val text: String,
+    val own: Boolean = false,
+) {
+    val isBlank: Boolean
+        get() = title.isBlank() && text.isBlank()
+
+    override fun toString(): String = "PreviewText(titleChars=${title.length}, textChars=${text.length}, own=$own)"
 }
 
-internal fun sheetBody(notification: IncomingNotification): String {
+internal fun homePreviewText(notification: IncomingNotification): PreviewText {
     val content = notification.content
-    val messages = content.messages.filter { it.text.isNotBlank() }
-    return when {
-        content.systemRedacted -> content.body.trim()
-        messages.isNotEmpty() -> sheetConversation(content.title.trim(), messages)
-        content.bigText.isNotBlank() -> content.bigText.trim()
-        else -> content.body.trim()
+    val label = notification.app.label.trim()
+    val newest = content.messages.lastOrNull { it.text.isNotBlank() }
+    val line = content.lines.firstOrNull()
+    val preview = when {
+        content.systemRedacted -> PreviewText(content.heading(), "")
+        newest != null -> messagePreview(content, newest, label)
+        line != null -> PreviewText(line.lead.ifEmpty { content.heading() }, line.text)
+        else -> content.reading().let { PreviewText(content.heading(), it.subject.ifEmpty { it.detail }) }
     }
+    return preview.withoutRepeats(label)
 }
 
-private fun sheetConversation(title: String, messages: List<ConversationLine>): String {
-    val senderIsTitle = title.isNotEmpty() && messages.all { it.sender.trim() == title }
-    return messages.joinToString("\n") { if (senderIsTitle) it.text.trim() else it.rendered() }
+private fun messagePreview(content: NotificationContent, newest: ConversationLine, label: String): PreviewText {
+    val sender = newest.sender.trim()
+    val heading = content.heading().takeUnless { it == label }.orEmpty().ifEmpty { sender }
+    val showsSender = content.groupConversation && !newest.own && sender.isNotEmpty() && sender != heading
+    val text = newest.text.trim()
+    return PreviewText(heading, if (showsSender) "$sender: $text" else text, newest.own)
 }
 
-private fun homeBody(content: NotificationContent): String {
-    if (content.systemRedacted) return ""
-    val big = content.bigText.trim()
-    return if (big.isNotEmpty()) big else content.body.trim()
-}
-
-private fun messagingPreview(title: String, label: String, messages: List<ConversationLine>): String {
-    val lines = messages.joinToString("\n") { it.rendered() }
-    val senderIsTitle = title.isNotEmpty() && messages.all { it.sender.trim() == title }
-    val omitTitle = title.isEmpty() || title == label || senderIsTitle
-    return if (omitTitle) lines else "$title\n$lines"
-}
-
-private fun plainPreview(title: String, label: String, body: String): String {
-    val omitTitle = title.isEmpty() || title == label
-    return when {
-        omitTitle -> body
-        body.isEmpty() || body == title -> title
-        else -> "$title\n$body"
-    }
-}
-
-private fun ConversationLine.rendered(): String {
-    val senderName = sender.trim()
-    val line = text.trim()
-    return if (senderName.isEmpty()) line else "$senderName: $line"
+private fun PreviewText.withoutRepeats(label: String): PreviewText = when {
+    title == text -> copy(text = "")
+    title == label && text.isNotEmpty() -> copy(title = "")
+    else -> this
 }

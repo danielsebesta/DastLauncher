@@ -3,9 +3,6 @@ package dev.sebesta.dastlauncher.data.notifications
 import android.app.Notification
 import android.content.Context
 import android.content.pm.LauncherApps
-import android.os.Build
-import android.os.Bundle
-import android.os.Parcelable
 import android.os.UserManager
 import android.service.notification.StatusBarNotification
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -13,17 +10,12 @@ import dev.sebesta.dastlauncher.core.model.AppDisplayName
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
-import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
-import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
-import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
-import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationContent
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationFlags
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationGroup
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationImportance
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationRanking
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
-import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
 import dev.sebesta.dastlauncher.data.notifications.notices.notificationPrivateFacts
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -41,6 +33,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
         importance: NotificationImportance,
         matchesInterruptionFilter: Boolean,
         labels: NotificationLabels = NotificationLabels(),
+        smartReplies: List<CharSequence> = emptyList(),
     ): IncomingNotification {
         val profile = profiles.of(notification.user)
         val index = appIndex.index.value
@@ -59,12 +52,12 @@ internal class StatusBarNotificationMapper @Inject constructor(
                 profile = profile,
             ),
             postedAtMillis = notification.postTime,
-            content = contentOf(notification.notification),
+            content = NotificationContentReader.read(notification),
             ranking = NotificationRanking(importance, matchesInterruptionFilter),
             flags = flagsOf(notification),
             contentIntent = notification.notification.contentIntent,
-            actions = actionsOf(notification.notification),
-            replyAction = replyActionOf(notification.notification),
+            actions = NotificationActionReader.actions(notification.notification),
+            replyAction = NotificationActionReader.reply(notification.notification, smartReplies),
         )
     }
 
@@ -77,64 +70,11 @@ internal class StatusBarNotificationMapper @Inject constructor(
         return AppDisplayName.of(label, packageName, info?.className)
     }
 
-    private fun contentOf(notification: Notification): NotificationContent {
-        val extras = runCatching { notification.extras }.getOrNull()
-        return NotificationContent(
-            title = extras.text(Notification.EXTRA_TITLE),
-            body = extras.text(Notification.EXTRA_TEXT),
-            bigText = extras.text(Notification.EXTRA_BIG_TEXT),
-            messages = messagesOf(extras),
-            progress = progressOf(extras),
-            publicTitle = runCatching { notification.publicVersion?.extras }.getOrNull()
-                .text(Notification.EXTRA_TITLE),
-            publicBody = runCatching { notification.publicVersion?.extras }.getOrNull()
-                .text(Notification.EXTRA_TEXT),
-        )
-    }
-
-    private fun messagesOf(extras: Bundle?): List<ConversationLine> {
-        val bundles = runCatching { extras?.getParcelableArray(Notification.EXTRA_MESSAGES) }.getOrNull()
-            ?: return emptyList()
-        return bundles.filterIsInstance<Bundle>().mapNotNull { message ->
-            runCatching {
-                val text = message.getCharSequence("text")?.toString().orEmpty()
-                if (text.isBlank()) {
-                    null
-                } else {
-                    val sender = message.getCharSequence("sender")?.toString().orEmpty().ifEmpty {
-                        message.getParcelableCompat<android.app.Person>("sender_person")?.name?.toString()
-                            .orEmpty()
-                    }
-                    ConversationLine(sender, text)
-                }
-            }.getOrNull()
-        }
-    }
-
-    private inline fun <reified T : Parcelable> Bundle.getParcelableCompat(key: String): T? =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            getParcelable(key, T::class.java)
-        } else {
-            @Suppress("DEPRECATION")
-            getParcelable(key) as? T
-        }
-
-    private fun progressOf(extras: Bundle?): ProgressReport? = runCatching {
-        val current = extras?.getInt(Notification.EXTRA_PROGRESS, ABSENT_PROGRESS) ?: ABSENT_PROGRESS
-        val max = extras?.getInt(Notification.EXTRA_PROGRESS_MAX, 0) ?: 0
-        val indeterminate = extras?.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false) ?: false
-        if (current == ABSENT_PROGRESS && max == 0 && !indeterminate) {
-            null
-        } else {
-            ProgressReport(current = current.coerceAtLeast(0), max = max, indeterminate = indeterminate)
-        }
-    }.getOrNull()
-
     private fun flagsOf(notification: StatusBarNotification): NotificationFlags {
         val posted = notification.notification
         val flags = posted.flags
         return NotificationFlags(
-            group = posted.group?.let {
+            group = notification.groupKey?.takeIf { notification.isGroup }?.let {
                 NotificationGroup(key = it, summary = flags and Notification.FLAG_GROUP_SUMMARY != 0)
             },
             ongoingEvent = flags and Notification.FLAG_ONGOING_EVENT != 0,
@@ -146,37 +86,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
             autoCancel = flags and Notification.FLAG_AUTO_CANCEL != 0,
         )
     }
-
-    private fun Bundle?.text(key: String): String =
-        this?.let { runCatching { it.getCharSequence(key)?.toString() }.getOrNull() }.orEmpty()
-
-    private companion object {
-        const val ABSENT_PROGRESS = -1
-    }
 }
-
-private fun actionsOf(notification: Notification): List<IncomingAction> =
-    notification.actions.orEmpty().mapIndexedNotNull { index, action ->
-        val label = action.title?.toString().orEmpty()
-        val intent = action.actionIntent
-        if (label.isBlank() || intent == null || !action.remoteInputs.isNullOrEmpty()) {
-            null
-        } else {
-            IncomingAction(id = index.toString(), label = label, intent = intent)
-        }
-    }
-
-private fun replyActionOf(notification: Notification): IncomingReplyAction? =
-    notification.actions.orEmpty().mapIndexedNotNull { index, action ->
-        val intent = action.actionIntent ?: return@mapIndexedNotNull null
-        val input = action.remoteInputs?.firstOrNull { it.allowFreeFormInput } ?: return@mapIndexedNotNull null
-        IncomingReplyAction(
-            id = index.toString(),
-            label = action.title?.toString().orEmpty(),
-            intent = intent,
-            remoteInput = input,
-        )
-    }.firstOrNull()
 
 internal fun profileKindForUserType(userType: String?): ProfileKind = when (userType) {
     UserManager.USER_TYPE_PROFILE_MANAGED -> ProfileKind.WORK

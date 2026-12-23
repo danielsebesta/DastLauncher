@@ -13,6 +13,7 @@
   <string name="home_action_open_app_list">Otevřít seznam aplikací</string>
   <string name="home_action_search">Hledat</string>
   <string name="home_action_notifications">Oznámení</string>
+  <string name="home_preview_own_message">Vy: %1$s</string>
   <string name="home_action_lock_screen">Zamknout obrazovku</string>
   <string name="home_screen_lock_unavailable">Zamknutí vyžaduje službu zámku DastLauncheru, která je vypnutá. Zapněte ji v Nastavení v části Gesta.</string>
   <string name="home_notification_shade_unavailable">Android na tomto telefonu neumožňuje DastLauncheru otevřít panel oznámení. Přejeďte prstem dolů od horního okraje.</string>

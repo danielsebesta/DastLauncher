@@ -117,4 +117,6 @@
   <item quantity="other">%1$d Apps</item>
 </plurals>
   <string name="apppopup_notification_just_now">Gerade eben</string>
+  <string name="apppopup_you">Du</string>
+  <string name="apppopup_own_message">Du: %1$s</string>
 </resources>

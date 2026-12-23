@@ -119,4 +119,6 @@
     <item quantity="other">%1$d פריטים</item>
   </plurals>
   <string name="apppopup_notification_just_now">עכשיו</string>
+  <string name="apppopup_you">ההודעה שלך</string>
+  <string name="apppopup_own_message">ההודעה שלך: %1$s</string>
 </resources>

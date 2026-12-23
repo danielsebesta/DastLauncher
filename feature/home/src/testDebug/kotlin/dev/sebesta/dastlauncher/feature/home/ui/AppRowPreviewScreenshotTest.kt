@@ -1,0 +1,160 @@
+package dev.sebesta.dastlauncher.feature.home.ui
+
+import android.view.View
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.Density
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.shape.ProvideAppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
+import dev.sebesta.dastlauncher.core.model.NotificationPicture
+import dev.sebesta.dastlauncher.core.model.NotificationPictureKind
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
+import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
+import dev.sebesta.dastlauncher.core.testing.screenshotOptions
+import dev.sebesta.dastlauncher.core.ui.notifications.LocalNotificationPictureLoader
+import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
+import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
+import dev.sebesta.dastlauncher.data.notifications.AppNotifications
+import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
+import dev.sebesta.dastlauncher.data.notifications.RowNotificationPreview
+import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "cs-w360dp-h1200dp-xhdpi")
+internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVariant) {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun matchesGolden() = capture("Previews", variant) {
+        val scope = rememberCoroutineScope()
+        val environment = remember(scope) {
+            previewEnvironment(scope, ThumbSide.Right).copy(notifications = mutableStateOf(notifications()))
+        }
+        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current)) {
+            Column(
+                modifier = Modifier.padding(vertical = Spacing.Large),
+                verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
+            ) {
+                APPS.forEach { app ->
+                    AppRow(app = app, layer = RowLayer.Favourites, environment = environment, alpha = { 1f })
+                }
+            }
+        }
+    }
+
+    private fun notifications() = RowNotifications(
+        APPS.zip(PREVIEWS).associate { (app, preview) ->
+            val key = NotificationAppKey(app.id.packageName, app.id.profileSerial)
+            key to AppNotifications(key = key, count = 2, exceedsCap = false, preview = preview)
+        },
+    )
+
+    private fun capture(name: String, variant: ScreenshotVariant, content: @Composable () -> Unit) {
+        var hostView: View? = null
+        composeRule.setContent {
+            val hostComposeView = LocalView.current
+            SideEffect { hostView = hostComposeView }
+            CompositionLocalProvider(
+                LocalDensity provides Density(LocalDensity.current.density, fontScale = variant.fontScale),
+                LocalLayoutDirection provides variant.layoutDirection,
+                LocalNotificationPictureLoader provides PortraitLoader,
+            ) {
+                DastLauncherTheme(
+                    darkTheme = variant.darkTheme,
+                    colorSource = ColorSource.Seed(DefaultSeedColor),
+                    wallpaper = WallpaperHint.NoColors,
+                    reducedMotion = true,
+                ) {
+                    ProvideAppIconShape(AppIconShape.Circle) {
+                        Box(
+                            Modifier.testTag(TAG).fillMaxWidth().background(Color(0xFF3B5368)),
+                        ) { content() }
+                    }
+                }
+            }
+        }
+        awaitFirstFrame(
+            waitForIdle = composeRule::waitForIdle,
+            capture = { composeRule.onNodeWithTag(TAG).captureToImage().asAndroidBitmap() },
+            redraw = { composeRule.runOnUiThread { hostView?.rootView?.invalidate() } },
+        )
+        composeRule.onNodeWithTag(TAG).captureRoboImageWhenSettled(
+            filePath = "src/test/screenshots/AppRow_${name}_${variant.name}.png",
+            roborazziOptions = screenshotOptions(),
+            waitForIdle = composeRule::waitForIdle,
+        )
+    }
+
+    companion object {
+        private const val TAG = "rows"
+
+        private val APPS = listOf("Messenger", "Gmail", "WhatsApp", "Instagram", "Kalendář", "Pinterest").map {
+            PreviewData.entry(it, it.take(1))
+        }
+
+        private val PREVIEWS = listOf(
+            preview("Alice Nováková", "V sedm u kina, lístky mám. Vezmi bundu, bude zima.", identity = 0),
+            preview("Jana Dvořáková", "Podklady na pondělí", identity = 1),
+            preview("Rodina", "Mamka: A mléko taky", identity = null),
+            preview("Tomáš", "Uvidíme se zítra", identity = 2, own = true),
+            preview("Porada", "", identity = null),
+            preview("", "alice a 99 dalších: To se mi líbí", identity = 1),
+        )
+
+        private fun preview(title: String, text: String, identity: Long?, own: Boolean = false) =
+            RowNotificationPreview(
+                key = title + text,
+                text = text,
+                postedAtMillis = 0,
+                title = title,
+                own = own,
+                avatar = identity?.let { NotificationPicture(title + text, NotificationPictureKind.Sender, it) },
+            )
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun parameters(): List<Array<Any>> = listOf(
+            ScreenshotVariant.Light,
+            ScreenshotVariant.Dark,
+            ScreenshotVariant.FontScale200,
+            ScreenshotVariant.Rtl,
+        ).map { variant -> arrayOf(variant) }
+    }
+}

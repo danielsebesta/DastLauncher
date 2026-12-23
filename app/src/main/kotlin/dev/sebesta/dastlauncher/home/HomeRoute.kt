@@ -32,6 +32,7 @@ import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewAfterUpdate
 import dev.sebesta.dastlauncher.feature.widgets.HomeWidgets
 import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
 import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
+import dev.sebesta.dastlauncher.notifications.ProvideNotificationPictures
 import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
 
 @Composable
@@ -53,33 +54,35 @@ fun HomeRoute(
         var newsShown by remember { mutableStateOf(false) }
         CloseOnHomeButton(enabled = fillingWidget != null) { widgets.exitFillScreen() }
         Box(modifier.fillMaxSize()) {
-            HomeWithSearch(
-                home = { onOpenSearch, covered, openProgress, homeModifier ->
-                    FeatureHomeRoute(
-                        onOpenSearch = { onOpenSearch("") },
-                        onOpenSettings = openSettings,
-                        modifier = homeModifier,
-                        cover = openProgress,
-                        covered = covered || fillingWidget != null || newsShown,
-                        header = { HomeHeader(widgets) },
-                        onAddWidget = widgets.openPicker,
-                        widget = { slot -> widgets.Slot(slot) },
-                        popupWidgets = popupWidgets,
-                        setupCards = {
-                            SetupCardsRoute(onOpenSettings = { _ -> openSettings() })
-                        },
-                    )
-                },
-                search = { initialText, onClose, openProgress ->
-                    HomeSearchEntry(
-                        initialText = initialText,
-                        onClose = onClose,
-                        openProgress = openProgress,
-                        onCommand = { command -> searchCommands.onCommand(command, openSettings) },
-                        onAppOptions = homeSearchAppOptions(homeViewModel) { onClose(false) },
-                    )
-                },
-            )
+            ProvideNotificationPictures {
+                HomeWithSearch(
+                    home = { onOpenSearch, covered, openProgress, homeModifier ->
+                        FeatureHomeRoute(
+                            onOpenSearch = { onOpenSearch("") },
+                            onOpenSettings = openSettings,
+                            modifier = homeModifier,
+                            cover = openProgress,
+                            covered = covered || fillingWidget != null || newsShown,
+                            header = { HomeHeader(widgets) },
+                            onAddWidget = widgets.openPicker,
+                            widget = { slot -> widgets.Slot(slot) },
+                            popupWidgets = popupWidgets,
+                            setupCards = {
+                                SetupCardsRoute(onOpenSettings = { _ -> openSettings() })
+                            },
+                        )
+                    },
+                    search = { initialText, onClose, openProgress ->
+                        HomeSearchEntry(
+                            initialText = initialText,
+                            onClose = onClose,
+                            openProgress = openProgress,
+                            onCommand = { command -> searchCommands.onCommand(command, openSettings) },
+                            onAppOptions = homeSearchAppOptions(homeViewModel) { onClose(false) },
+                        )
+                    },
+                )
+            }
             widgets.Messages(Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
         }
         WhatsNewAfterUpdate(isHomeCalm = rememberHomeCalm(homeViewModel, widgets)) { close ->

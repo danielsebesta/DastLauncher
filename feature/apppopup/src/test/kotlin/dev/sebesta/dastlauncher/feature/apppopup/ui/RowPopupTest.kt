@@ -7,13 +7,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
@@ -48,6 +50,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopup
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
+import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -380,14 +383,34 @@ class RowPopupTest {
     }
 
     @Test
-    fun aNonClearableCardHasNoDismissButton() {
-        show(state(notifications = listOf(card("a", clearable = false))))
+    fun aClearableCardIsDismissedByItsAccessibilityAction() {
+        show(state(notifications = listOf(card("a"))))
 
-        compose.onNodeWithContentDescription(string(R.string.apppopup_dismiss_notification)).assertDoesNotExist()
+        val action = dismissActions("Title a").single()
+        compose.runOnIdle { action.action() }
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(PopupMetrics.DISMISS_UNDO_MILLIS + 1)
+        compose.waitForIdle()
+
+        assertEquals(listOf(AppPopupEvent.DismissNotification("a")), events)
     }
 
     @Test
-    fun clearAllAppearsFromTwoClearableCardsAndClearsOnlyThose() {
+    fun aNonClearableCardOffersNoDismissAction() {
+        show(state(notifications = listOf(card("a", clearable = false))))
+
+        assertTrue(dismissActions("Title a").isEmpty())
+    }
+
+    private fun dismissActions(title: String): List<CustomAccessibilityAction> {
+        val label = string(R.string.apppopup_dismiss_notification)
+        return compose.onNodeWithText(title).fetchSemanticsNode().config
+            .getOrNull(SemanticsActions.CustomActions).orEmpty()
+            .filter { it.label == label }
+    }
+
+    @Test
+    fun clearAllClearsOnlyTheClearableCards() {
         show(state(notifications = listOf(card("a"), card("b"), card("c", clearable = false))))
 
         compose.onNodeWithText(string(R.string.apppopup_clear_all)).performScrollTo().performClick()
@@ -396,8 +419,17 @@ class RowPopupTest {
     }
 
     @Test
-    fun oneClearableCardOffersNoClearAll() {
+    fun aSingleClearableCardCanBeClearedWithoutAGesture() {
         show(state(notifications = listOf(card("a"))))
+
+        compose.onNodeWithText(string(R.string.apppopup_clear_all)).performScrollTo().performClick()
+
+        assertEquals(listOf(AppPopupEvent.ClearNotifications(listOf("a"))), events)
+    }
+
+    @Test
+    fun cardsThatCannotBeClearedOfferNoClearAll() {
+        show(state(notifications = listOf(card("a", clearable = false))))
 
         compose.onNodeWithText(string(R.string.apppopup_clear_all)).assertDoesNotExist()
     }

@@ -121,4 +121,6 @@
     <item quantity="other">%1$d додатка</item>
   </plurals>
   <string name="apppopup_notification_just_now">Щойно</string>
+  <string name="apppopup_you">Ви</string>
+  <string name="apppopup_own_message">Ви: %1$s</string>
 </resources>

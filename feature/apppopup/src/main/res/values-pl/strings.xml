@@ -121,4 +121,6 @@
     <item quantity="other">%1$d elementu</item>
 </plurals>
   <string name="apppopup_notification_just_now">Przed chwilą</string>
+  <string name="apppopup_you">Ty</string>
+  <string name="apppopup_own_message">Ty: %1$s</string>
 </resources>

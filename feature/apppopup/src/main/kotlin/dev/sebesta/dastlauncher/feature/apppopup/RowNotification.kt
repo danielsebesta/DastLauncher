@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.core.model.NotificationPicture
 
 @Immutable
 data class RowNotification(
@@ -14,8 +15,17 @@ data class RowNotification(
     val indeterminate: Boolean = false,
     val actions: List<RowNotificationAction> = emptyList(),
     val reply: RowNotificationReply? = null,
+    val subject: String = "",
+    val conversation: RowConversation? = null,
+    val lines: List<RowNotificationLine> = emptyList(),
+    val avatar: NotificationPicture? = null,
+    val image: NotificationPicture? = null,
 ) {
+    val isFromSomeone: Boolean
+        get() = avatar != null || conversation != null || subject.isNotEmpty()
+
     override fun toString(): String =
         "RowNotification(titleChars=${title.length}, bodyChars=${body.length}, actions=${actions.size}, " +
-            "hasReply=${reply != null})"
+            "hasReply=${reply != null}, subjectChars=${subject.length}, conversation=$conversation, " +
+            "lines=${lines.size}, hasAvatar=${avatar != null}, hasImage=${image != null})"
 }

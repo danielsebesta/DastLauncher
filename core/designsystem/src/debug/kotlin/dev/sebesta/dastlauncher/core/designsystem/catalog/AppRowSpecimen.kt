@@ -23,7 +23,9 @@ internal fun AppRowSpecimen() {
             label = "Messages",
             onClick = {},
             icon = { SpecimenIcon(red, "M") },
-            preview = { NotificationPreviewLine(text = "Anna: Running ten minutes late, sorry", unread = true) },
+            preview = {
+                NotificationPreviewLine(title = "Anna", text = "Running ten minutes late, sorry", unread = true)
+            },
             notificationCount = 3,
         )
         AppRow(

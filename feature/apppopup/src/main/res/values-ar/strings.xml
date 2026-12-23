@@ -125,4 +125,6 @@
   <item quantity="other">%1$d عنصر</item>
 </plurals>
   <string name="apppopup_notification_just_now">الآن</string>
+  <string name="apppopup_you">أنت</string>
+  <string name="apppopup_own_message">أنت: %1$s</string>
 </resources>

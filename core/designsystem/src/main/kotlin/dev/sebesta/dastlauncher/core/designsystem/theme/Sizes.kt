@@ -35,6 +35,11 @@ object Sizes {
 
     val MediaCoverGlowBlur = 12.dp
     val ProfileBadge = 16.dp
+    val NotificationAvatar = 40.dp
+
+    val NotificationAvatarSmall = 20.dp
+
+    val NotificationImage = 64.dp
     val UnreadMarker = 8.dp
     val LetterBubble = 80.dp
 

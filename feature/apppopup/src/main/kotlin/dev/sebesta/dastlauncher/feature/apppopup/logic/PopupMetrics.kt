@@ -10,7 +10,7 @@ internal object PopupMetrics {
     const val ROW_POPUP_WIDGET_FRACTION = 0.3f
     const val ROW_POPUP_BACK_SHRINK = 0.6f
     const val MAX_NOTIFICATION_CARDS = 5
-    const val MAX_NOTIFICATION_ACTIONS = 3
+    const val MAX_NOTIFICATION_ACTIONS = 4
     const val NOTIFICATION_BODY_LINES = 4
     const val MAX_SHORTCUTS = 5
     const val MAX_NAME_LENGTH = 50

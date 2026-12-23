@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.crash.CrashGuard
 import dev.sebesta.dastlauncher.data.apps.AppIconCatalog
 import dev.sebesta.dastlauncher.data.icons.AppIconLoader
 import dev.sebesta.dastlauncher.data.icons.AppIconPreloader
+import dev.sebesta.dastlauncher.data.notifications.NotificationPictures
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryScheduleArmer
 import kotlinx.coroutines.CoroutineScope
@@ -43,6 +44,9 @@ class DastLauncherApplication : Application() {
 
     @Inject
     lateinit var appIconLoader: AppIconLoader
+
+    @Inject
+    lateinit var notificationPictures: NotificationPictures
 
     @Inject
     lateinit var launcherSettingsStore: LauncherSettingsStore
@@ -86,6 +90,7 @@ class DastLauncherApplication : Application() {
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         if (::appIconLoader.isInitialized) appIconLoader.trimMemory(level)
+        if (::notificationPictures.isInitialized) notificationPictures.trimMemory(level)
     }
 
     override fun onTerminate() {

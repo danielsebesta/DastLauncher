@@ -119,4 +119,6 @@
     <item quantity="other">%1$d éléments</item>
   </plurals>
   <string name="apppopup_notification_just_now">À l\'instant</string>
+  <string name="apppopup_you">Vous</string>
+  <string name="apppopup_own_message">Vous : %1$s</string>
 </resources>

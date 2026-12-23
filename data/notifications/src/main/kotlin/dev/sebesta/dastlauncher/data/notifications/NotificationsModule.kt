@@ -25,6 +25,9 @@ internal interface NotificationsModule {
     fun rowNotificationsSource(source: InMemoryRowNotificationsSource): RowNotificationsSource
 
     @Binds
+    fun notificationPictures(pictures: ListenerNotificationPictures): NotificationPictures
+
+    @Binds
     fun listenerComponentProvider(provider: AppListenerComponent): ListenerComponentProvider
 
     @Binds

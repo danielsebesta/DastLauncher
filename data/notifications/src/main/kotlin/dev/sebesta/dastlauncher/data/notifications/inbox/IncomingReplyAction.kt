@@ -26,8 +26,9 @@ internal data class IncomingReplyAction(
     val label: String,
     val intent: PendingIntent,
     val remoteInput: RemoteInput,
+    val choices: List<String> = remoteInput.choices?.map(CharSequence::toString).orEmpty(),
 ) {
     override fun toString(): String =
         "IncomingReplyAction(labelChars=${label.length}, inputKeyChars=${remoteInput.resultKey?.length ?: 0}, " +
-            "inputLabelChars=${remoteInput.label?.length ?: 0}, choices=${remoteInput.choices?.size ?: 0})"
+            "inputLabelChars=${remoteInput.label?.length ?: 0}, choices=${choices.size})"
 }

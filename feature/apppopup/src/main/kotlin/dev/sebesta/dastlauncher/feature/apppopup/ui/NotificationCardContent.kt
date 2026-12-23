@@ -48,6 +48,7 @@ internal fun NotificationCardContent(
         if (notification.isFromSomeone) NotificationAvatar(notification.avatar, notification.title)
         Column(Modifier.weight(1f)) {
             CardTitle(notification, nowMillis)
+            if (notification.account.isNotEmpty()) AccountLine(notification.account)
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
                 Column(
                     modifier = Modifier.weight(1f).padding(
@@ -89,6 +90,18 @@ private fun CardTitle(notification: RowNotification, nowMillis: Long) {
             maxLines = 1,
         )
     }
+}
+
+@Composable
+private fun AccountLine(account: String) {
+    Text(
+        text = account,
+        modifier = Modifier.padding(end = Spacing.Large, bottom = Spacing.ExtraSmall),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 @Composable

@@ -19,11 +19,12 @@ data class SheetEntry(
     val avatar: NotificationPicture? = null,
     val image: NotificationPicture? = null,
     val writtenAtMillis: Long = postedAtMillis,
+    val account: String = "",
 ) {
     override fun toString(): String =
         "SheetEntry(keyHash=${key.hashCode()}, titleChars=${title.length}, bodyChars=${body.length}, " +
             "clearable=$clearable, actions=${actions.size}, hasReply=${reply != null}, " +
             "hasLockScreenTitle=${lockScreenTitle != null}, hasLockScreenText=${lockScreenText != null}, " +
             "subjectChars=${subject.length}, conversation=$conversation, lines=${lines.size}, " +
-            "hasAvatar=${avatar != null}, hasImage=${image != null})"
+            "hasAvatar=${avatar != null}, hasImage=${image != null}, accountChars=${account.length})"
 }

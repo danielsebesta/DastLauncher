@@ -63,6 +63,7 @@ private fun SheetEntry.toCard(silent: Boolean): RowNotification {
         lines = lines.map { RowNotificationLine(it.lead, it.text) },
         avatar = avatar,
         image = image,
+        account = account,
     )
 }
 

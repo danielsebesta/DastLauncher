@@ -94,12 +94,14 @@ internal class AppNotificationFixtures(private val context: Context) {
     }
 
     fun instagramDirect() = posted(INSTAGRAM, id = 31, postTime = 3_000L) {
+        setSubText("dast.official")
         setStyle(Notification.MessagingStyle(ME).addMessage("Viděl jsi to?", 3_000L, ALICE))
         addAction(replyAction("Odpovědět"))
     }
 
     fun instagramActivity() = posted(INSTAGRAM, id = 32, postTime = 2_000L) {
         setContentTitle("Instagram")
+        setSubText("dast.foto")
         setContentText("alice a 99 dalších: To se mi líbí")
         setLargeIcon(Icon.createWithBitmap(square(Color.MAGENTA)))
         setStyle(Notification.BigPictureStyle().bigPicture(square(Color.BLUE, WIDE_SIDE)))

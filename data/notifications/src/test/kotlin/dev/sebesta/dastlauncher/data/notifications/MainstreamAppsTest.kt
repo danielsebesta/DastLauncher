@@ -157,6 +157,27 @@ class MainstreamAppsTest {
     }
 
     @Test
+    fun `each card names the account it belongs to`() {
+        assertEquals(
+            listOf("dast.official", "dast.foto"),
+            cards(apps.instagramActivity(), apps.instagramDirect()).map { it.account },
+        )
+    }
+
+    @Test
+    fun `an account that only repeats the name is left out`() {
+        val entry = cards(
+            apps.posted(AppNotificationFixtures.INSTAGRAM, id = 33) {
+                setContentTitle("dast.official")
+                setContentText("Nový sledující")
+                setSubText("dast.official")
+            },
+        ).single()
+
+        assertEquals("", entry.account)
+    }
+
+    @Test
     fun `a channel shows its name and the author of each message`() {
         val entry = cards(apps.discordChannel()).single()
 

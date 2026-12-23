@@ -64,6 +64,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
 
 20. Inside the Row popup (`feature:apppopup`), active notifications for `(package, profile)` appear newest-first above shortcuts, showing up to 5 cards with a `"Show all (n)"` expander when more exist.
 21. Each card has the sender's avatar (rule 24a), the title in one line with a short localised age beside it (`"2m"`, `"1h"`; TalkBack reads the full form). The age is that of the newest message, else the time the app shows (`Notification.when`), else the post time; cards are still ordered by post time, and then:
+    - **Account:** when the app says which of its accounts the notification belongs to (`EXTRA_SUB_TEXT`, as Instagram and Gmail do), one quiet line under the title. A text that only repeats the title or the app name is left out. Home leaves it out.
     - **Chat:** the last three messages. They read from the oldest to the newest without ages of their own, because the age in the title is that of the newest one. In a group, and in a chat of two that holds a message of the user, each run of messages starts with its writer, `"Petr: "` or `"You: "`; a chat of two uses the given name, because the title has the full one. The newest message has up to 4 lines, the older ones 2.
     - **Email:** the subject in the semibold body style, then the snippet up to 4 lines. The snippet is the big text without the subject it repeats.
     - **Lone `InboxStyle` summary:** up to five lines, each with its sender above it in the semibold body style.

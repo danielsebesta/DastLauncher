@@ -1,13 +1,11 @@
 package dev.sebesta.dastlauncher.feature.settings.whatsnew
 
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
+import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -18,11 +16,9 @@ internal fun WhatsNewSheet(state: WhatsNewState, onClose: () -> Unit) {
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     val scope = rememberCoroutineScope()
-    ModalBottomSheet(
-        properties = sheetPropertiesOverScreen(),
+    DastBottomSheet(
         onDismissRequest = onClose,
         sheetState = sheetState,
-        shape = BottomSheetDefaults.ExpandedShape,
     ) {
         WhatsNewContent(
             state = state,

@@ -18,9 +18,9 @@ spotless {
 }
 
 dependencies {
+    implementation(libs.androidx.activity.compose)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.materialkolor)
 
-    debugImplementation(libs.androidx.activity.compose)
     testImplementation(project(":core:testing"))
 }

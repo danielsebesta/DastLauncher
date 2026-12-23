@@ -4,14 +4,12 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
+import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccessPages
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummarySchedulePickerDialog
 
@@ -26,11 +24,9 @@ internal fun NotificationSummarySheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
-    ModalBottomSheet(
-        properties = sheetPropertiesOverScreen(),
+    DastBottomSheet(
         onDismissRequest = { onEvent(NotificationSummaryEvent.Dismissed) },
         sheetState = sheetState,
-        shape = BottomSheetDefaults.ExpandedShape,
     ) {
         NotificationSummaryContent(
             state = state,

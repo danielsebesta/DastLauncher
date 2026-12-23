@@ -24,6 +24,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The alphabet, the app list and search now share one background, so nothing changes color or flickers between them.
 
 ### Fixed
+- The dot matrix clock and date draw their digits in languages with Arabic numerals too.
 - Replies sent from the launcher now reach the app on Android 14 and newer.
 - An opened notification no longer comes back after a moment.
 - Dismissing the last notification of a group no longer leaves its summary behind.

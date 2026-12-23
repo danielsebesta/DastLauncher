@@ -67,6 +67,12 @@ internal class DotMatrixClockTest {
     }
 
     @Test
+    fun digitsOfOtherScriptsAreDrawnLikeTheirWesternOnes() {
+        assertEquals(DotMatrixGlyphs.patternOf("14:30"), DotMatrixGlyphs.patternOf("١٤:٣٠"))
+        assertEquals(DotMatrixGlyphs.columnsOf("22/12/2026"), DotMatrixGlyphs.columnsOf("٢٢/١٢/٢٠٢٦"))
+    }
+
+    @Test
     fun talkBackHearsTheTimeInWords() {
         showClock()
         compose.onNodeWithContentDescription("14:30").assertExists()

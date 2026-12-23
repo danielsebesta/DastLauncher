@@ -1,0 +1,14 @@
+## Novinky
+- Oznámení ukazují odesílatele, konverzace, hovory i časovače. Odpovíte v kartě.
+- Aplikace vyrostou z ikony a na některých telefonech se do ní i vrátí.
+- Bluetooth zařízení má ikonu podle názvu i vlastní jméno. Umí i náramky z Gadgetbridge.
+- Styl ikon **Výchozí**.
+
+## Vylepšení
+- Každá položka pod hodinami otevře svou aplikaci.
+- Jednodušší Nastavení.
+- Ikony sedí ve středu tvaru.
+
+## Opravy
+- Launcher padal s balíčkem ikon.
+- Odpovědi dorazí i na Androidu 14 a novějším.

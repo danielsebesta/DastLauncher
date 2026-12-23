@@ -1,0 +1,14 @@
+## New
+- Notifications show senders, chats, calls and timers. Reply right in the card.
+- Apps open from their icon and, on some phones, close back into it.
+- Bluetooth devices get an icon by name and a name of your own. Gadgetbridge bands work too.
+- **Default** icon style.
+
+## Improved
+- Every item under the clock opens its own app.
+- Simpler Settings.
+- Icons sit centered in their shape.
+
+## Fixed
+- The launcher crashed with an icon pack installed.
+- Replies now arrive on Android 14 and newer.

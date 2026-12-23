@@ -5,6 +5,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-23
+
 ### Added
 - With gesture navigation on Pixel and other phones close to plain Android, a closing app shrinks back into its icon on Home.
 - "What's new" in Settings > About shows the notes of this version and of the earlier ones.

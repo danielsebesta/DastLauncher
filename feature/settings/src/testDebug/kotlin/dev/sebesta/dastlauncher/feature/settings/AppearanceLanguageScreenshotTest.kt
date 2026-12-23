@@ -66,7 +66,7 @@ internal class AppearanceLanguageScreenshotTest(private val variant: ScreenshotV
                 ) {
                     Box(modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG)) {
                         SettingsScreen(
-                            state = SettingsPreviewData.appearance,
+                            state = SettingsPreviewData.text,
                             onEvent = {},
                             modifier = Modifier.fillMaxSize(),
                         )

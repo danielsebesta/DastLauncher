@@ -1,10 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="settings_title">Ayarlar</string>
-    <string name="settings_section_appearance">Görünüm</string>
-    <string name="settings_section_home">Ana ekran</string>
     <string name="settings_section_search">Arama</string>
-    <string name="settings_section_notifications">Bildirimler ve medya</string>
+    <string name="settings_section_notifications">Bildirimler</string>
     <string name="settings_section_gestures">Hareketler</string>
     <string name="settings_section_privacy">Profiller ve gizlilik</string>
     <string name="settings_section_backup">Yedekleme ve sıfırlama</string>
@@ -107,8 +105,6 @@
     <string name="settings_summary_blocked_dismiss">Kapat</string>
     <string name="settings_about_version">Sürüm</string>
     <string name="settings_about_app_info">Uygulama bilgileri</string>
-    <string name="settings_about_default_launcher">Varsayılan ana ekran uygulaması</string>
-    <string name="settings_about_default_launcher_summary">Varsayılan ana ekran uygulamanızı seçin</string>
     <string name="settings_about_licence">Lisans</string>
     <string name="settings_about_licence_summary">Apache Lisansı 2.0</string>
     <string name="settings_about_source">Kaynak kodu</string>
@@ -119,7 +115,7 @@
     <string name="onboarding_picker_suggestions">Önerilenler</string>
     <string name="onboarding_picker_search">Uygulamalarda ara</string>
     <string name="onboarding_setup_card_customisation_title">Kişiselleştirin</string>
-    <string name="onboarding_setup_card_customisation_message">Ayarlar › Görünüm bölümünden tema ve simge şeklini değiştirin.</string>
+    <string name="onboarding_setup_card_customisation_message">Ayarlar › Görünüm ve simgeler bölümünden tema ve simge şeklini değiştirin.</string>
     <string name="onboarding_setup_card_features_title">Özellikleri açın</string>
     <string name="onboarding_setup_card_features_message">Arama, widget’lar, hareketler ve başlığı Ayarlar’dan özelleştirin.</string>
     <string name="onboarding_setup_card_accessibility_title">Erişilebilirlik hizmeti</string>
@@ -275,9 +271,6 @@
     <string name="backup_theme_light">Açık</string>
     <string name="backup_theme_dark">Koyu</string>
     <string name="backup_theme_pure_black">Siyah</string>
-    <string name="appearance_group_theme">Tema</string>
-    <string name="appearance_group_text_icons">Metin ve simgeler</string>
-    <string name="settings_icon_packs_title">Simge paketi</string>
     <string name="settings_icon_pack_themed">Temalı simge paketi</string>
     <string name="settings_icon_pack_preset_material_you_summary">Tüm simgeler duvar kâğıdınızın renklerinde</string>
     <string name="settings_icon_pack_preset_material_symbols_summary">Minimal Material Symbols simgeleri</string>
@@ -289,13 +282,9 @@
     <string name="settings_unknown_app_icon_monogram_summary">Uygulama adının ilk harfleri</string>
     <string name="settings_unknown_app_icon_ring">Halka</string>
     <string name="settings_unknown_app_icon_ring_summary">Basit ana hat simgesi</string>
-    <string name="settings_group_personalisation">Kişiselleştirme</string>
-    <string name="settings_group_features">Arama ve denetimler</string>
-    <string name="settings_group_privacy">Gizlilik ve bilgiler</string>
     <string name="settings_search_hint">Ayarları ara</string>
     <string name="settings_search_clear">Aramayı temizle</string>
     <string name="settings_search_no_match">Eşleşen ayar yok</string>
-    <string name="settings_search_path">%1$s › %2$s</string>
     <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colors, colours, koyu mod, gece modu, görünüm, renkler</string>
     <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, koyu mod, gece modu, tam siyah, saf siyah</string>
     <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, karartma, parlaklık, arka plan, koyu, duvar kâğıdı karartma</string>
@@ -474,4 +463,21 @@
   <string name="whats_new_close">Kapat</string>
   <string name="whats_new_empty">Bu sürüm için sürüm notu yok.</string>
   <string name="whats_new_earlier">Önceki değişiklikler</string>
+  <string name="settings_group_appearance">Görünüm ve simgeler</string>
+  <string name="settings_group_home">Ana ekran ve alfabe</string>
+  <string name="settings_group_notifications">Bildirimler ve medya</string>
+  <string name="settings_group_controls">Hareketler ve arama</string>
+  <string name="settings_group_backup">Yedekleme ve kılavuz</string>
+  <string name="settings_section_theme">Tema ve duvar kâğıdı</string>
+  <string name="settings_section_icons">Simgeler</string>
+  <string name="settings_section_text">Metin ve dil</string>
+  <string name="settings_section_rail">Alfabe çubuğu</string>
+  <string name="settings_section_glance">Saat ve başlık</string>
+  <string name="settings_icon_look_heading">Simge görünümü</string>
+  <string name="settings_backup_row_summary">Dosyaya kaydedin, geri yükleyin veya sıfırlayın</string>
+  <string name="settings_about_title">DastLauncher hakkında</string>
+  <string name="settings_about_row_summary">Lisans, kaynak kodu ve uygulama bilgileri</string>
+  <string name="settings_restart_title">Launcher\'ı yeniden başlat</string>
+  <string name="settings_restart_summary">Simgeleri ve widget\'ları yeniden yükler. Hiçbir şey silinmez.</string>
+  <string name="settings_search_synonyms_restart">yeniden yükle yenile tekrar başlat restart reload</string>
 </resources>

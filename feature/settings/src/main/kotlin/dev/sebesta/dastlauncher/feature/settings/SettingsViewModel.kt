@@ -146,6 +146,8 @@ class SettingsViewModel @Inject internal constructor(
         initialValue = SettingsUiState(appVersion = versionName),
     )
 
+    private val saves = PendingSaves(viewModelScope)
+
     fun onEvent(event: SettingsEvent) {
         when (event) {
             is SettingsEvent.PageOpened,
@@ -168,9 +170,11 @@ class SettingsViewModel @Inject internal constructor(
             is SettingsEvent.OpenLinkRequested,
             -> Unit
 
-            else -> saveChoice(event)
+            else -> saves.track { saveChoice(event) }
         }
     }
+
+    suspend fun awaitSaves() = saves.await()
 
     private fun navigate(event: SettingsEvent) {
         when (event) {
@@ -202,7 +206,7 @@ class SettingsViewModel @Inject internal constructor(
         highlight.value = null
         page.value = opened
         savedState[PAGE_KEY] = opened.name
-        if (opened == SettingsPage.IconPacks) {
+        if (opened == SettingsPage.Icons) {
             viewModelScope.launch { iconPackSettings.refreshCatalog() }
         }
     }

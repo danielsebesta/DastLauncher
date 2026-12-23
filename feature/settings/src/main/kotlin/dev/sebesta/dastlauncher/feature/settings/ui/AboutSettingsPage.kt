@@ -42,19 +42,6 @@ internal fun AboutSettingsPage(
                     onClick = { onEvent(SettingsEvent.OpenAppInfoRequested) },
                 )
             }
-            setting(SearchableSetting.DefaultLauncher) {
-                SettingsNavigationRow(
-                    title = stringResource(R.string.settings_about_default_launcher),
-                    summary = stringResource(R.string.settings_about_default_launcher_summary),
-                    onClick = { onEvent(SettingsEvent.OpenHomeSettingsRequested) },
-                )
-            }
-            setting(SearchableSetting.Changelog) {
-                SettingsNavigationRow(
-                    title = stringResource(R.string.whats_new_title),
-                    onClick = { onEvent(SettingsEvent.WhatsNewRequested) },
-                )
-            }
             setting(SearchableSetting.Licence) {
                 SettingsNavigationRow(
                     title = stringResource(R.string.settings_about_licence),

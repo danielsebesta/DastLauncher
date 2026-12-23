@@ -59,7 +59,7 @@ internal fun FontSettingsRow(
 }
 
 @Composable
-private fun currentFontLabel(appearance: AppearanceSettings): String {
+internal fun currentFontLabel(appearance: AppearanceSettings): String {
     val custom = appearance.customFont
     return when {
         custom != null -> custom.displayName ?: stringResource(R.string.settings_font_custom_fallback)

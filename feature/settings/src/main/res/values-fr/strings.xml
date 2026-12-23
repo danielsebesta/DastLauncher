@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_title">Paramètres</string>
-  <string name="settings_section_appearance">Apparence</string>
-  <string name="settings_section_home">Accueil</string>
   <string name="settings_section_search">Recherche</string>
-  <string name="settings_section_notifications">Notifications et multimédia</string>
+  <string name="settings_section_notifications">Notifications</string>
   <string name="settings_section_gestures">Gestes</string>
   <string name="settings_section_privacy">Profils et confidentialité</string>
   <string name="settings_section_backup">Sauvegarde et réinitialisation</string>
@@ -107,8 +105,6 @@
   <string name="settings_summary_blocked_dismiss">Ignorer</string>
   <string name="settings_about_version">Version</string>
   <string name="settings_about_app_info">Infos sur l\'appli</string>
-  <string name="settings_about_default_launcher">Appli d\'accueil par défaut</string>
-  <string name="settings_about_default_launcher_summary">Ouvre la page du système où vous choisissez l\'appli d\'accueil</string>
   <string name="settings_about_licence">Licence</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Code source</string>
@@ -119,7 +115,7 @@
   <string name="onboarding_picker_suggestions">Suggérées</string>
   <string name="onboarding_picker_search">Rechercher des applis</string>
   <string name="onboarding_setup_card_customisation_title">À votre image</string>
-  <string name="onboarding_setup_card_customisation_message">Le thème, l\'assombrissement du fond d\'écran et les formes d\'icônes se règlent dans Paramètres, sous Apparence.</string>
+  <string name="onboarding_setup_card_customisation_message">Le thème, l\'assombrissement du fond d\'écran et les formes d\'icônes se règlent dans Paramètres, sous Apparence et icônes.</string>
   <string name="onboarding_setup_card_features_title">Activez des fonctions</string>
   <string name="onboarding_setup_card_features_message">Les sources de recherche, les widgets, les gestes et l\'en-tête Glance se règlent dans Paramètres, quand vous le souhaitez.</string>
   <string name="onboarding_setup_card_accessibility_title">Service d\'accessibilité</string>
@@ -281,9 +277,6 @@
   <string name="backup_theme_light">Clair</string>
   <string name="backup_theme_dark">Sombre</string>
   <string name="backup_theme_pure_black">Noir absolu</string>
-  <string name="appearance_group_theme">Thème</string>
-  <string name="appearance_group_text_icons">Texte et icônes</string>
-  <string name="settings_icon_packs_title">Pack d\'icônes</string>
   <string name="settings_icon_pack_themed">Pack d\'icônes à thème</string>
   <string name="settings_icon_pack_preset_material_you_summary">Toutes les icônes aux couleurs de votre fond d\'écran</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Icônes Material Symbols minimalistes</string>
@@ -295,13 +288,9 @@
   <string name="settings_unknown_app_icon_monogram_summary">Premières lettres du nom de l\'appli</string>
   <string name="settings_unknown_app_icon_ring">Anneau</string>
   <string name="settings_unknown_app_icon_ring_summary">Un simple contour, sans lettres</string>
-  <string name="settings_group_personalisation">Personnalisation</string>
-  <string name="settings_group_features">Recherche et commandes</string>
-  <string name="settings_group_privacy">Confidentialité et informations</string>
   <string name="settings_search_hint">Rechercher dans les paramètres</string>
   <string name="settings_search_clear">Effacer la recherche</string>
   <string name="settings_search_no_match">Aucun paramètre ne correspond</string>
-  <string name="settings_search_path">%1$s › %2$s</string>
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colours, mode sombre, mode nuit, apparence, couleurs</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, mode sombre, mode nuit, noir absolu, noir pur, fond noir</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, assombrir, assombrissement, luminosité, arrière-plan, sombre</string>
@@ -482,4 +471,21 @@
   <string name="whats_new_close">Fermer</string>
   <string name="whats_new_empty">Aucune note de version pour cette version.</string>
   <string name="whats_new_earlier">Changements précédents</string>
+  <string name="settings_group_appearance">Apparence et icônes</string>
+  <string name="settings_group_home">Écran d\'accueil et alphabet</string>
+  <string name="settings_group_notifications">Notifications et multimédia</string>
+  <string name="settings_group_controls">Gestes et recherche</string>
+  <string name="settings_group_backup">Sauvegarde et guide</string>
+  <string name="settings_section_theme">Thème et fond d\'écran</string>
+  <string name="settings_section_icons">Icônes</string>
+  <string name="settings_section_text">Texte et langue</string>
+  <string name="settings_section_rail">Index alphabétique</string>
+  <string name="settings_section_glance">Horloge et en-tête</string>
+  <string name="settings_icon_look_heading">Aspect des icônes</string>
+  <string name="settings_backup_row_summary">Enregistrer dans un fichier, restaurer ou réinitialiser</string>
+  <string name="settings_about_title">À propos de DastLauncher</string>
+  <string name="settings_about_row_summary">Licence, code source et infos sur l\'appli</string>
+  <string name="settings_restart_title">Redémarrer le launcher</string>
+  <string name="settings_restart_summary">Recharge les icônes et les widgets. Rien n\'est supprimé.</string>
+  <string name="settings_search_synonyms_restart">recharger actualiser relancer restart reload</string>
 </resources>

@@ -37,7 +37,7 @@ Home is one surface over the wallpaper: empty wallpaper at the top, then the gla
 **Entries**
 
 18. The rail lists, from top to bottom: a **favourites entry** drawn as a star glyph (it jumps back to the favourites, at rest), then one entry per section that has at least one visible entry (a listed shortcut counts), in the list's order, then the "#" section, if it exists, drawn as "#", then a **Settings entry** drawn as a gear glyph (always present; last). The settings row has the icon shape the user chose, and it is the only Settings row. Home shows no recently installed apps, neither as a card nor as a section at the end of the list; they live in the empty search view (search rule 8). Scrubbing or tapping the gear jumps to the terminal Settings section of the column and lifting leaves it parked there, as for every other section. The Settings section is assembled only in home: a plain "Settings" / "Nastavení" heading (Niagara-style; not the favourites' no-heading precedent) and one row that looks like a normal app row (gear icon tile + the same short label). It is not an app-index entry, not in search, backup or favourites, not draggable, not dismissible and not counted in the favourites cap. The short home label stays "Settings" / "Nastavení"; search keeps the longer "DastLauncher settings" name so hits stay distinct. Sections that do not exist have no letter entry, so the rail is as long as the user's own alphabet plus the fixed favourites and Settings ends, not the full alphabet. Entries for the work apps row and for the private space are added by the profile work and sit after "#" and before Settings; this spec reserves their place.
-19. The rail can be hidden with the "Show the rail" switch in Settings > Home (settings spec rule 35); hidden, the column keeps scrolling and the "Open app list" action stays. While the index is loading, the rail is drawn at low emphasis and does not respond; when the index fails, the rail is hidden.
+19. The rail can be hidden with the "Show the rail" switch in Settings > Alphabet rail (settings spec rule 35); hidden, the column keeps scrolling and the "Open app list" action stays. While the index is loading, the rail is drawn at low emphasis and does not respond; when the index fails, the rail is hidden.
 20. Czech has up to 33 entries (Č, Ch, Ř, Š and Ž are sections of their own, app index spec rules 22 and 27). The rail must fit them (rules 21 and 22).
 
 **Geometry**
@@ -128,12 +128,12 @@ The owner of each setting's screen is the settings spec; the default here wins o
 
 | Setting | Where | Default |
 |---|---|---|
-| Thumb side: Left, Right | Settings > Home | Right |
-| Touch strip width | Settings > Home | 48 dp (40–96 dp) |
-| Show only the current letter while scrubbing | Settings > Home | On |
-| Haptic tick per letter | Settings > Home | On |
-| Lifting over an app opens it | Settings > Home | Off |
-| Show icons / Show labels | Settings > Appearance | On / On |
+| Thumb side: Left, Right | Settings > Alphabet rail | Right |
+| Touch strip width | Settings > Alphabet rail | 48 dp (40–96 dp) |
+| Show only the current letter while scrubbing | Settings > Alphabet rail | On |
+| Haptic tick per letter | Settings > Alphabet rail | On |
+| Lifting over an app opens it | Settings > Alphabet rail | Off |
+| Show icons / Show labels | Settings > Home screen | On / On |
 
 There is no setting for the landing line, the wave's size or the pitch in 1.0: these are tuned once. (Research: both Grace and Victoria expose raw physics values and they became a support burden.)
 

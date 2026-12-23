@@ -27,7 +27,7 @@ import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
-import dev.sebesta.dastlauncher.feature.settings.ui.IconPackPickerPage
+import dev.sebesta.dastlauncher.feature.settings.ui.IconsSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.UnknownAppRingPreview
 import org.junit.Rule
 import org.junit.Test
@@ -66,8 +66,8 @@ internal class UnknownAppIconScreenshotTest(
                 ) {
                     Box(modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG).padding(Spacing.Small)) {
                         when (scenario) {
-                            Scenario.PickerWithUnknownApps -> IconPackPickerPage(
-                                state = SettingsPreviewData.iconPacks.copy(
+                            Scenario.PickerWithUnknownApps -> IconsSettingsPage(
+                                state = SettingsPreviewData.icons.copy(
                                     appearance = AppearanceSettings(materialSymbolsDefault = true),
                                     selectedIconPacks = emptyList(),
                                 ),

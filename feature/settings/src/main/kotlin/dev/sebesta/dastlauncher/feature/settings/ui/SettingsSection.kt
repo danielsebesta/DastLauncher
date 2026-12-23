@@ -1,32 +1,63 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccessTime
+import androidx.compose.material.icons.outlined.Backup
+import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Gesture
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.RestartAlt
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SortByAlpha
+import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.ui.graphics.vector.ImageVector
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
+import androidx.compose.material.icons.Icons as MaterialIcons
 
 internal enum class SettingsSection(
-    @StringRes val title: Int,
-    val page: SettingsPage?,
-    val symbol: String,
-    val vector: ImageVector? = null,
+    val icon: ImageVector,
+    val page: SettingsPage? = null,
+    val action: SearchableSetting? = null,
+    @param:StringRes val summary: Int? = null,
 ) {
-    Appearance(R.string.settings_section_appearance, SettingsPage.Appearance, "image"),
-    Home(R.string.settings_section_home, SettingsPage.Home, "home"),
-
-    Modes(R.string.settings_modes_title, SettingsPage.Modes, "schedule"),
-    Search(R.string.settings_section_search, SettingsPage.Search, "search"),
-    Notifications(
-        R.string.settings_section_notifications,
-        SettingsPage.Notifications,
-        "music_note",
-        Icons.Outlined.Notifications,
+    Theme(MaterialIcons.Outlined.Palette, SettingsPage.Theme),
+    Icons(MaterialIcons.Outlined.Category, SettingsPage.Icons),
+    Text(MaterialIcons.Outlined.TextFields, SettingsPage.Text),
+    Home(MaterialIcons.Outlined.Home, SettingsPage.Home),
+    Rail(MaterialIcons.Outlined.SortByAlpha, SettingsPage.Rail),
+    Glance(MaterialIcons.Outlined.AccessTime, SettingsPage.Glance),
+    DastButton(MaterialIcons.Outlined.TouchApp, SettingsPage.DastButton),
+    Modes(MaterialIcons.Outlined.Layers, SettingsPage.Modes),
+    Notifications(MaterialIcons.Outlined.Notifications, SettingsPage.Notifications),
+    Gestures(MaterialIcons.Outlined.Gesture, SettingsPage.Gestures),
+    Search(MaterialIcons.Outlined.Search, SettingsPage.Search),
+    Backup(MaterialIcons.Outlined.Backup, SettingsPage.Backup, summary = R.string.settings_backup_row_summary),
+    Guide(
+        MaterialIcons.Outlined.Explore,
+        action = SearchableSetting.SetupGuide,
+        summary = R.string.settings_guide_summary,
     ),
-    Gestures(R.string.settings_section_gestures, SettingsPage.Gestures, "settings", Icons.Outlined.Gesture),
-    Privacy(R.string.settings_section_privacy, SettingsPage.Privacy, "lock"),
-    Backup(R.string.settings_section_backup, SettingsPage.Backup, "upload"),
-    About(R.string.settings_section_about, SettingsPage.About, "menu_book"),
+    Privacy(MaterialIcons.Outlined.Lock, SettingsPage.Privacy, summary = R.string.settings_private_space_title),
+    WhatsNew(MaterialIcons.Outlined.NewReleases, action = SearchableSetting.Changelog),
+    Restart(
+        MaterialIcons.Outlined.RestartAlt,
+        action = SearchableSetting.Restart,
+        summary = R.string.settings_restart_summary,
+    ),
+    About(MaterialIcons.Outlined.Info, SettingsPage.About, summary = R.string.settings_about_row_summary),
+    ;
+
+    @get:StringRes
+    val title: Int
+        get() = page?.title ?: checkNotNull(action).title
 }

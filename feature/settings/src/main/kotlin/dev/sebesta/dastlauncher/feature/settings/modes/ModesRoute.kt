@@ -2,7 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 
 import android.nfc.NfcAdapter
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -21,7 +21,9 @@ internal fun ModesRoute(
     viewModel: ModesViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
-    viewModel.nfcAvailable = remember(context) { NfcAdapter.getDefaultAdapter(context) != null }
+    LaunchedEffect(viewModel, context) {
+        viewModel.setNfcAvailable(NfcAdapter.getDefaultAdapter(context) != null)
+    }
     val state = viewModel.state.collectAsStateWithLifecycle().value
     ModesSettingsPage(
         state = state,

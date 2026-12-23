@@ -21,14 +21,18 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesRoute
 import dev.sebesta.dastlauncher.feature.settings.ui.AboutSettingsPage
-import dev.sebesta.dastlauncher.feature.settings.ui.AppearanceSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.DastButtonSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.GesturesSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.GlanceSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.HomeSettingsPage
-import dev.sebesta.dastlauncher.feature.settings.ui.IconPackPickerPage
+import dev.sebesta.dastlauncher.feature.settings.ui.IconsSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.NotificationsSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.PrivacySettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.RailSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
+import dev.sebesta.dastlauncher.feature.settings.ui.TextSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.ThemeSettingsPage
 
 @Composable
 internal fun SettingsSubPage(
@@ -58,7 +62,7 @@ internal fun SettingsSubPage(
             },
     ) {
         SettingsHeader(
-            title = stringResource(state.page.title()),
+            title = stringResource(state.page.title),
             scroll = scroll,
             onBack = { onEvent(SettingsEvent.PageClosed) },
         )
@@ -85,38 +89,42 @@ private fun SettingsSubPageBody(
     modifier: Modifier = Modifier,
 ) {
     when (state.page) {
-        SettingsPage.Root -> Unit
+        SettingsPage.Icons -> IconsSettingsPage(state, onEvent, modifier, onLoadPreview = onLoadIconPackPreview)
 
-        SettingsPage.Appearance -> AppearanceSettingsPage(state, onEvent, modifier)
-
-        SettingsPage.IconPacks -> IconPackPickerPage(
+        SettingsPage.Glance -> GlanceSettingsPage(
             state = state,
             onEvent = onEvent,
+            clockStyle = clockStyle,
+            clockTapAction = clockTapAction,
+            dateTapAction = dateTapAction,
             modifier = modifier,
-            onLoadPreview = onLoadIconPackPreview,
-        )
-
-        SettingsPage.Home -> HomeSettingsPage(
-            state,
-            onEvent,
-            modifier,
-            clockStyle,
-            clockTapAction,
-            dateTapAction,
         )
 
         SettingsPage.Modes -> ModesRoute(highlight = state.highlight, modifier = modifier)
 
-        SettingsPage.Search -> SearchSettingsPage(state, onEvent, modifier)
-
-        SettingsPage.Notifications -> NotificationsSettingsPage(state, onEvent, modifier)
-
-        SettingsPage.Gestures -> GesturesSettingsPage(state, onEvent, modifier)
-
-        SettingsPage.Privacy -> PrivacySettingsPage(state, onEvent, modifier)
-
         SettingsPage.Backup -> BackupRoute(viewModel = hiltViewModel(), modifier = modifier)
 
+        else -> SettingsRowsPage(state, onEvent, modifier)
+    }
+}
+
+@Composable
+private fun SettingsRowsPage(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    when (state.page) {
+        SettingsPage.Theme -> ThemeSettingsPage(state, onEvent, modifier)
+        SettingsPage.Text -> TextSettingsPage(state, onEvent, modifier)
+        SettingsPage.Home -> HomeSettingsPage(state, onEvent, modifier)
+        SettingsPage.Rail -> RailSettingsPage(state, onEvent, modifier)
+        SettingsPage.DastButton -> DastButtonSettingsPage(state, onEvent, modifier)
+        SettingsPage.Search -> SearchSettingsPage(state, onEvent, modifier)
+        SettingsPage.Notifications -> NotificationsSettingsPage(state, onEvent, modifier)
+        SettingsPage.Gestures -> GesturesSettingsPage(state, onEvent, modifier)
+        SettingsPage.Privacy -> PrivacySettingsPage(state, onEvent, modifier)
         SettingsPage.About -> AboutSettingsPage(state, onEvent, modifier)
+        else -> Unit
     }
 }

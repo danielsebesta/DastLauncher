@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_title">Ustawienia</string>
-  <string name="settings_section_appearance">Wygląd</string>
-  <string name="settings_section_home">Ekran główny</string>
   <string name="settings_section_search">Wyszukiwanie</string>
-  <string name="settings_section_notifications">Powiadomienia i multimedia</string>
+  <string name="settings_section_notifications">Powiadomienia</string>
   <string name="settings_section_gestures">Gesty</string>
   <string name="settings_section_privacy">Profile i prywatność</string>
   <string name="settings_section_backup">Kopia zapasowa i resetowanie</string>
@@ -107,8 +105,6 @@
   <string name="settings_summary_blocked_dismiss">Odrzuć</string>
   <string name="settings_about_version">Wersja</string>
   <string name="settings_about_app_info">Informacje o aplikacji</string>
-  <string name="settings_about_default_launcher">Zmień domyślną aplikację ekranu głównego</string>
-  <string name="settings_about_default_launcher_summary">Otwiera stronę systemową, na której wybierasz aplikację ekranu głównego</string>
   <string name="settings_about_licence">Licencja</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Kod źródłowy</string>
@@ -119,7 +115,7 @@
   <string name="onboarding_picker_suggestions">Sugerowane</string>
   <string name="onboarding_picker_search">Szukaj aplikacji</string>
   <string name="onboarding_setup_card_customisation_title">Dostosuj go</string>
-  <string name="onboarding_setup_card_customisation_message">Motyw, przyciemnienie tapety i kształty ikon znajdziesz w Ustawieniach, w sekcji Wygląd.</string>
+  <string name="onboarding_setup_card_customisation_message">Motyw, przyciemnienie tapety i kształty ikon znajdziesz w Ustawieniach, w sekcji Wygląd i ikony.</string>
   <string name="onboarding_setup_card_features_title">Włącz funkcje</string>
   <string name="onboarding_setup_card_features_message">Źródła wyszukiwania, widgety, gesty i nagłówek możesz dostroić w Ustawieniach, kiedy zechcesz.</string>
   <string name="onboarding_setup_card_accessibility_title">Usługa ułatwień dostępu</string>
@@ -295,9 +291,6 @@
   <string name="backup_theme_light">Jasny</string>
   <string name="backup_theme_dark">Ciemny</string>
   <string name="backup_theme_pure_black">Czarny</string>
-  <string name="appearance_group_theme">Motyw</string>
-  <string name="appearance_group_text_icons">Tekst i ikony</string>
-  <string name="settings_icon_packs_title">Pakiet ikon</string>
   <string name="settings_icon_pack_themed">Pakiet ikon z motywem</string>
   <string name="settings_icon_pack_preset_material_you_summary">Wszystkie ikony w kolorach tapety</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Dołączone minimalne ikony Material Symbols tam, gdzie jest dostępny domyślny symbol</string>
@@ -309,13 +302,9 @@
   <string name="settings_unknown_app_icon_monogram_summary">Litery z nazwy aplikacji</string>
   <string name="settings_unknown_app_icon_ring">Pierścień</string>
   <string name="settings_unknown_app_icon_ring_summary">Prosty kontur bez liter</string>
-  <string name="settings_group_personalisation">Personalizacja</string>
-  <string name="settings_group_features">Wyszukiwanie i sterowanie</string>
-  <string name="settings_group_privacy">Prywatność i informacje</string>
   <string name="settings_search_hint">Szukaj w ustawieniach</string>
   <string name="settings_search_clear">Wyczyść wyszukiwanie</string>
   <string name="settings_search_no_match">Brak pasujących ustawień</string>
-  <string name="settings_search_path">%1$s › %2$s</string>
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colors, colours, tryb ciemny, tryb nocny, wygląd, kolory, motyw</string>
 
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, tryb ciemny, tryb nocny, czysta czerń, czarne tło</string>
@@ -536,4 +525,21 @@
   <string name="whats_new_close">Zamknij</string>
   <string name="whats_new_empty">Brak informacji o zmianach w tej wersji.</string>
   <string name="whats_new_earlier">Wcześniejsze zmiany</string>
+  <string name="settings_group_appearance">Wygląd i ikony</string>
+  <string name="settings_group_home">Ekran główny i alfabet</string>
+  <string name="settings_group_notifications">Powiadomienia i multimedia</string>
+  <string name="settings_group_controls">Gesty i wyszukiwanie</string>
+  <string name="settings_group_backup">Kopia zapasowa i przewodnik</string>
+  <string name="settings_section_theme">Motyw i tapeta</string>
+  <string name="settings_section_icons">Ikony</string>
+  <string name="settings_section_text">Tekst i język</string>
+  <string name="settings_section_rail">Pasek alfabetu</string>
+  <string name="settings_section_glance">Zegar i nagłówek</string>
+  <string name="settings_icon_look_heading">Wygląd ikon</string>
+  <string name="settings_backup_row_summary">Zapis do pliku, przywracanie lub resetowanie</string>
+  <string name="settings_about_title">DastLauncher – informacje</string>
+  <string name="settings_about_row_summary">Licencja, kod źródłowy i informacje o aplikacji</string>
+  <string name="settings_restart_title">Uruchom launcher ponownie</string>
+  <string name="settings_restart_summary">Wczytuje ponownie ikony i widżety. Nic nie zostanie usunięte.</string>
+  <string name="settings_search_synonyms_restart">przeładuj odśwież restart reload</string>
 </resources>

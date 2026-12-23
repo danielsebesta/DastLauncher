@@ -27,6 +27,7 @@ import dev.sebesta.dastlauncher.core.ui.back.BackPreviewHandler
 import dev.sebesta.dastlauncher.core.ui.back.rememberBackPreview
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.settings.modes.ModesRootSummary
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
@@ -36,7 +37,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootList
 
 @Composable
-fun SettingsScreen(
+internal fun SettingsScreen(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
@@ -44,6 +45,7 @@ fun SettingsScreen(
     clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
     clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
+    modes: ModesRootSummary = ModesRootSummary.Automatic,
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val backPreview = rememberBackPreview()
@@ -60,7 +62,7 @@ fun SettingsScreen(
                 label = "settings page",
             ) { page, pageState ->
                 if (page == SettingsPage.Root) {
-                    SettingsRootScaffold(state = pageState, onEvent = onEvent)
+                    SettingsRootScaffold(state = pageState, onEvent = onEvent, clockStyle = clockStyle, modes = modes)
                 } else {
                     SettingsSubPage(
                         state = pageState,
@@ -79,7 +81,12 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SettingsRootScaffold(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
+private fun SettingsRootScaffold(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    clockStyle: GlanceClockStyle,
+    modes: ModesRootSummary,
+) {
     val scroll = rememberDastTopAppBarScroll()
     Column(
         Modifier
@@ -89,8 +96,8 @@ private fun SettingsRootScaffold(state: SettingsUiState, onEvent: (SettingsEvent
             )
             .nestedScroll(scroll.nestedScrollConnection),
     ) {
-        SettingsHeader(title = stringResource(SettingsPage.Root.title()), scroll = scroll)
-        SettingsRootList(state, onEvent, Modifier.weight(1f))
+        SettingsHeader(title = stringResource(SettingsPage.Root.title), scroll = scroll)
+        SettingsRootList(state, onEvent, Modifier.weight(1f), clockStyle, modes)
     }
 }
 
@@ -108,15 +115,15 @@ private fun SettingsScreenSearchResultsPreview() {
 
 @PreviewSettingsConditions
 @Composable
-private fun SettingsScreenAppearancePreview() {
-    SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.appearance, onEvent = {}) }
+private fun SettingsScreenThemePreview() {
+    SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.theme, onEvent = {}) }
 }
 
 @PreviewSettingsConditions
 @Composable
-private fun SettingsScreenIconPacksPreview() {
+private fun SettingsScreenIconsPreview() {
     SettingsPreviewTheme {
-        SettingsScreen(state = SettingsPreviewData.iconPacks, onEvent = {})
+        SettingsScreen(state = SettingsPreviewData.icons, onEvent = {})
     }
 }
 

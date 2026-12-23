@@ -10,9 +10,13 @@ import dev.sebesta.dastlauncher.core.model.ModeEditorRules
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.withManualOverride
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
@@ -33,11 +37,14 @@ class ModesViewModel @Inject constructor(
     private val modesStore: ModesStore,
     private val overrideStore: ModesOverrideStore,
 ) : ViewModel() {
-    var nfcAvailable: Boolean = false
+    private val nfcAvailable = MutableStateFlow(false)
 
-    val state: StateFlow<ModesUiState> = modesStore.modes
-        .withManualOverride(overrideStore.manualModeId)
-        .map { restored ->
+    val state: StateFlow<ModesUiState> =
+        combine(
+            modesStore.modes.withManualOverride(overrideStore.manualModeId),
+            nfcAvailable,
+            minutes(),
+        ) { restored, nfc, _ ->
             val now = LocalDateTime.now()
             ModesUiState(
                 modes = restored.modes,
@@ -49,9 +56,13 @@ class ModesViewModel @Inject constructor(
                     day = now.dayOfWeek.value,
                     minute = now.hour * MINUTES_PER_HOUR + now.minute,
                 ),
-                nfcAvailable = nfcAvailable,
+                nfcAvailable = nfc,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ModesUiState())
+
+    fun setNfcAvailable(available: Boolean) {
+        nfcAvailable.value = available
+    }
 
     fun addMode(onCreated: (String) -> Unit) {
         val current = state.value
@@ -102,7 +113,15 @@ class ModesViewModel @Inject constructor(
         viewModelScope.launch { modesStore.replaceAll(next) }
     }
 
+    private fun minutes(): Flow<Unit> = flow {
+        while (true) {
+            emit(Unit)
+            delay(MINUTE_MS - System.currentTimeMillis() % MINUTE_MS)
+        }
+    }
+
     private companion object {
+        const val MINUTE_MS: Long = 60_000L
         const val MINUTES_PER_HOUR: Int = 60
         const val STOP_TIMEOUT_MS: Long = 5_000L
     }

@@ -33,7 +33,7 @@ private fun SettingsHeaderPreview() {
 private fun SettingsHeaderWithBackPreview() {
     DastLauncherTheme {
         SettingsHeader(
-            title = stringResource(R.string.settings_section_appearance),
+            title = stringResource(R.string.settings_section_theme),
             scroll = rememberDastTopAppBarScroll(),
             onBack = {},
         )

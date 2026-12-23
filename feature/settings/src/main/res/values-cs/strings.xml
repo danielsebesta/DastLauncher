@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_title">Nastavení</string>
-  <string name="settings_section_appearance">Vzhled</string>
-  <string name="settings_section_home">Domovská obrazovka</string>
   <string name="settings_section_search">Hledání</string>
-  <string name="settings_section_notifications">Oznámení a média</string>
+  <string name="settings_section_notifications">Oznámení</string>
   <string name="settings_section_gestures">Gesta</string>
   <string name="settings_section_privacy">Profily a soukromí</string>
   <string name="settings_section_backup">Záloha a reset</string>
@@ -107,8 +105,6 @@
   <string name="settings_summary_blocked_dismiss">Zavřít</string>
   <string name="settings_about_version">Verze</string>
   <string name="settings_about_app_info">Informace o aplikaci</string>
-  <string name="settings_about_default_launcher">Výchozí domovská aplikace</string>
-  <string name="settings_about_default_launcher_summary">Otevře stránku systému, kde vyberete domovskou aplikaci</string>
   <string name="settings_about_licence">Licence</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Zdrojový kód</string>
@@ -119,7 +115,7 @@
   <string name="onboarding_picker_suggestions">Navrhované</string>
   <string name="onboarding_picker_search">Hledat aplikace</string>
   <string name="onboarding_setup_card_customisation_title">Přizpůsobte si vzhled</string>
-  <string name="onboarding_setup_card_customisation_message">Motiv, ztmavení tapety a tvary ikon najdete v Nastavení v části Vzhled.</string>
+  <string name="onboarding_setup_card_customisation_message">Motiv, ztmavení tapety a tvary ikon najdete v Nastavení v části Vzhled a ikony.</string>
   <string name="onboarding_setup_card_features_title">Zapněte funkce</string>
   <string name="onboarding_setup_card_features_message">Zdroje hledání, widgety, gesta a záhlaví přehledu si můžete upravit v Nastavení, až budete chtít.</string>
   <string name="onboarding_setup_card_accessibility_title">Služba Usnadnění</string>
@@ -295,9 +291,6 @@
   <string name="backup_theme_light">Světlý</string>
   <string name="backup_theme_dark">Tmavý</string>
   <string name="backup_theme_pure_black">Černý</string>
-  <string name="appearance_group_theme">Motiv</string>
-  <string name="appearance_group_text_icons">Text a ikony</string>
-  <string name="settings_icon_packs_title">Balíček ikon</string>
   <string name="settings_icon_pack_themed">Balíček tematických ikon</string>
   <string name="settings_icon_pack_preset_material_you_summary">Všechny ikony v barvách vaší tapety</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Vestavěné ikony Material Symbols, kde jsou k dispozici</string>
@@ -309,13 +302,9 @@
   <string name="settings_unknown_app_icon_monogram_summary">Písmena z názvu aplikace</string>
   <string name="settings_unknown_app_icon_ring">Kroužek</string>
   <string name="settings_unknown_app_icon_ring_summary">Jednoduchý obrys bez písmen</string>
-  <string name="settings_group_personalisation">Přizpůsobení</string>
-  <string name="settings_group_features">Hledání a ovládání</string>
-  <string name="settings_group_privacy">Soukromí a informace</string>
   <string name="settings_search_hint">Hledat v nastavení</string>
   <string name="settings_search_clear">Vymazat hledání</string>
   <string name="settings_search_no_match">Žádné nastavení neodpovídá</string>
-  <string name="settings_search_path">%1$s › %2$s</string>
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colours, tmavý režim, noční režim, vzhled, barvy, motiv</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, tmavý režim, noční režim, úplně černá, čistě černá</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, ztmavit, ztmavení, jas, pozadí, tapeta, tmavá tapeta</string>
@@ -490,5 +479,22 @@
   <string name="whats_new_close">Zavřít</string>
   <string name="whats_new_empty">K této verzi nejsou žádné poznámky k vydání.</string>
   <string name="whats_new_earlier">Předchozí změny</string>
+  <string name="settings_group_appearance">Vzhled a ikony</string>
+  <string name="settings_group_home">Domovská obrazovka a abeceda</string>
+  <string name="settings_group_notifications">Oznámení a média</string>
+  <string name="settings_group_controls">Gesta a hledání</string>
+  <string name="settings_group_backup">Záloha a průvodce</string>
+  <string name="settings_section_theme">Motiv a tapeta</string>
+  <string name="settings_section_icons">Ikony</string>
+  <string name="settings_section_text">Text a jazyk</string>
+  <string name="settings_section_rail">Abecední lišta</string>
+  <string name="settings_section_glance">Hodiny a záhlaví</string>
+  <string name="settings_icon_look_heading">Vzhled ikon</string>
+  <string name="settings_backup_row_summary">Uložení do souboru, obnovení nebo reset</string>
+  <string name="settings_about_title">O DastLauncheru</string>
+  <string name="settings_about_row_summary">Licence, zdrojový kód a informace o aplikaci</string>
+  <string name="settings_restart_title">Restartovat launcher</string>
+  <string name="settings_restart_summary">Znovu načte ikony a widgety. Nic se nesmaže.</string>
+  <string name="settings_search_synonyms_restart">znovu načíst obnovit spustit znovu restart reload</string>
 </resources>
 

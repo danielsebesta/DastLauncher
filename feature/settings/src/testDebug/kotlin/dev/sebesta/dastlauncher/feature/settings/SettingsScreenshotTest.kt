@@ -13,8 +13,11 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -73,6 +76,9 @@ internal class SettingsScreenshotTest(
             capture = { composeRule.onNodeWithTag(SCREEN_TAG).captureToImage().asAndroidBitmap() },
             redraw = { composeRule.runOnUiThread { hostView?.rootView?.invalidate() } },
         )
+        screen.scrollTo?.let { title ->
+            composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(title))
+        }
         composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/${screen.name}_${variant.name}.png",
             roborazziOptions = screenshotOptions(),
@@ -80,11 +86,16 @@ internal class SettingsScreenshotTest(
         )
     }
 
-    internal enum class ScreenState(val state: SettingsUiState) {
+    internal enum class ScreenState(val state: SettingsUiState, val scrollTo: String? = null) {
         Root(SettingsPreviewData.root),
-        Appearance(SettingsPreviewData.appearance),
-        IconPacks(SettingsPreviewData.iconPacks),
+        RootEnd(SettingsPreviewData.root, scrollTo = "About DastLauncher"),
+        Theme(SettingsPreviewData.theme),
+        Icons(SettingsPreviewData.icons),
+        Text(SettingsPreviewData.text),
         Home(SettingsPreviewData.home),
+        Rail(SettingsPreviewData.rail),
+        Glance(SettingsPreviewData.glance),
+        DastButton(SettingsPreviewData.dastButton),
         Search(SettingsPreviewData.search),
         Notifications(SettingsPreviewData.notifications),
         Gestures(SettingsPreviewData.gestures),

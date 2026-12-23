@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
   <string name="settings_title">Settings</string>
-  <string name="settings_section_appearance">Appearance</string>
-  <string name="settings_section_home">Home</string>
   <string name="settings_section_search">Search</string>
-  <string name="settings_section_notifications">Notifications and media</string>
+  <string name="settings_section_notifications">Notifications</string>
   <string name="settings_section_gestures">Gestures</string>
   <string name="settings_section_privacy">Profiles and privacy</string>
   <string name="settings_section_backup">Backup and reset</string>
@@ -107,8 +105,6 @@
   <string name="settings_summary_blocked_dismiss">Dismiss</string>
   <string name="settings_about_version">Version</string>
   <string name="settings_about_app_info">App info</string>
-  <string name="settings_about_default_launcher">Default home app</string>
-  <string name="settings_about_default_launcher_summary">Choose your default home app</string>
   <string name="settings_about_licence">License</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Source code</string>
@@ -119,7 +115,7 @@
   <string name="onboarding_picker_suggestions">Suggested</string>
   <string name="onboarding_picker_search">Search apps</string>
   <string name="onboarding_setup_card_customisation_title">Make it yours</string>
-  <string name="onboarding_setup_card_customisation_message">Change theme and icon shape in Settings › Appearance.</string>
+  <string name="onboarding_setup_card_customisation_message">Change theme and icon shape in Settings › Appearance and icons.</string>
   <string name="onboarding_setup_card_features_title">Turn features on</string>
   <string name="onboarding_setup_card_features_message">Customize search, widgets, gestures, and header in Settings.</string>
   <string name="onboarding_setup_card_accessibility_title">Accessibility service</string>
@@ -281,9 +277,6 @@
   <string name="backup_theme_light">Light</string>
   <string name="backup_theme_dark">Dark</string>
   <string name="backup_theme_pure_black">Pure black</string>
-  <string name="appearance_group_theme">Theme</string>
-  <string name="appearance_group_text_icons">Text and icons</string>
-  <string name="settings_icon_packs_title">Icon pack</string>
   <string name="settings_icon_pack_themed">Themed icon pack</string>
   <string name="settings_icon_pack_preset_material_you_summary">Every icon in the colors of your wallpaper</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Minimal Material Symbols icons</string>
@@ -295,13 +288,9 @@
   <string name="settings_unknown_app_icon_monogram_summary">First letters of the app name</string>
   <string name="settings_unknown_app_icon_ring">Ring</string>
   <string name="settings_unknown_app_icon_ring_summary">Simple outline icon</string>
-  <string name="settings_group_personalisation">Personalization</string>
-  <string name="settings_group_features">Search and controls</string>
-  <string name="settings_group_privacy">Privacy and about</string>
   <string name="settings_search_hint">Search settings</string>
   <string name="settings_search_clear">Clear search</string>
   <string name="settings_search_no_match">No settings match</string>
-  <string name="settings_search_path">%1$s › %2$s</string>
   <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colors, colours</string>
   <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black</string>
   <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark</string>
@@ -474,5 +463,22 @@
   <string name="whats_new_close">Close</string>
   <string name="whats_new_empty">There are no release notes for this version.</string>
   <string name="whats_new_earlier">Earlier changes</string>
+  <string name="settings_group_appearance">Appearance and icons</string>
+  <string name="settings_group_home">Home screen and alphabet</string>
+  <string name="settings_group_notifications">Notifications and media</string>
+  <string name="settings_group_controls">Gestures and search</string>
+  <string name="settings_group_backup">Backup and guide</string>
+  <string name="settings_section_theme">Theme and wallpaper</string>
+  <string name="settings_section_icons">Icons</string>
+  <string name="settings_section_text">Text and language</string>
+  <string name="settings_section_rail">Alphabet rail</string>
+  <string name="settings_section_glance">Clock and header</string>
+  <string name="settings_icon_look_heading">Icon appearance</string>
+  <string name="settings_backup_row_summary">Save to a file, restore, or reset</string>
+  <string name="settings_about_title">About DastLauncher</string>
+  <string name="settings_about_row_summary">License, source code, and app info</string>
+  <string name="settings_restart_title">Restart launcher</string>
+  <string name="settings_restart_summary">Reloads icons and widgets. Nothing is deleted.</string>
+  <string name="settings_search_synonyms_restart">reload refresh relaunch</string>
 </resources>
 

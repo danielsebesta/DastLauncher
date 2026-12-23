@@ -12,12 +12,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -27,8 +28,10 @@ import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
-import dev.sebesta.dastlauncher.feature.settings.ui.HomeSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.GlanceSettingsPage
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -66,19 +69,22 @@ internal class TapActionPickerScreenshotTest(
                     reducedMotion = false,
                 ) {
                     Box(modifier = Modifier.fillMaxSize().testTag(PAGE_TAG)) {
-                        HomeSettingsPage(
-                            state = SettingsPreviewData.home.copy(
+                        GlanceSettingsPage(
+                            state = SettingsPreviewData.glance.copy(
                                 lockServiceEnabled = true,
                                 gestureAppOptions = SettingsPreviewData.gestures.gestureAppOptions,
                             ),
                             onEvent = {},
+                            clockStyle = GlanceClockStyle.Default,
+                            clockTapAction = GlanceTapAction.ClockDefault,
+                            dateTapAction = GlanceTapAction.DateDefault,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
                 }
             }
         }
-        composeRule.onNodeWithText("Clock tap opens").performScrollTo().performClick()
+        composeRule.onNodeWithText("Clock tap opens").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         val node = composeRule.onNode(isDialog())
         awaitFirstFrame(

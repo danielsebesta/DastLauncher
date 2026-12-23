@@ -26,6 +26,7 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import dev.sebesta.dastlauncher.core.ui.launch.currentLaunchIcons
 import dev.sebesta.dastlauncher.feature.home.returning.GestureNavContract
+import dev.sebesta.dastlauncher.feature.home.returning.GestureProvider
 import dev.sebesta.dastlauncher.feature.home.returning.HomeReturnMotion
 import dev.sebesta.dastlauncher.feature.home.returning.IconSurface
 import kotlinx.coroutines.CoroutineStart
@@ -54,9 +55,11 @@ internal fun Modifier.homeArrival(reducedMotion: Boolean): Modifier {
         running[0]?.cancel()
         running[0] = scope.launch(start = CoroutineStart.UNDISPATCHED) { block() }
     }
-    ContractEffect(activity, motion)
+    ContractEffect(activity) { contract -> play { motion.onContract(contract, currentArrivalSpec) } }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { play { motion.onStopped(screenOff = activity.isScreenOff()) } }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { play { motion.onResumed(currentArrivalSpec) } }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (!motion.isLanding) play { motion.onResumed(currentArrivalSpec) }
+    }
     LaunchedEffect(icons) {
         snapshotFlow { icons.echo.request }.filterNotNull().collectLatest { request ->
             if (!motion.reducedMotion) icons.echo.play(request, currentEchoSpec)
@@ -70,9 +73,14 @@ internal fun Modifier.homeArrival(reducedMotion: Boolean): Modifier {
 }
 
 @Composable
-private fun ContractEffect(activity: ComponentActivity, motion: HomeReturnMotion) {
-    DisposableEffect(activity, motion) {
-        val listener = Consumer<Intent> { intent -> GestureNavContract.takeFrom(intent)?.let(motion::onContract) }
+private fun ContractEffect(activity: ComponentActivity, onContract: (GestureNavContract) -> Unit) {
+    val currentOnContract by rememberUpdatedState(onContract)
+    DisposableEffect(activity) {
+        val gestures = GestureProvider(activity)
+        val listener = Consumer<Intent> { intent ->
+            val contract = GestureNavContract.takeFrom(intent)
+            if (contract != null && gestures.sent(intent)) currentOnContract(contract)
+        }
         listener.accept(activity.intent)
         activity.addOnNewIntentListener(listener)
         onDispose { activity.removeOnNewIntentListener(listener) }

@@ -32,11 +32,13 @@ import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -72,8 +74,10 @@ class HomeReturnMotionTest {
     private val control = SurfaceControl.Builder().setName("icon").build()
     private val carrier = object : IconCarrier {
         override suspend fun carry(spot: LandingSpot, whileDrawn: suspend (SurfaceControl) -> Unit) =
-            whileDrawn(control)
+            if (carrierFails) error("no surface") else delay(carrierMillis).also { whileDrawn(control) }
     }
+    private var carrierMillis = 0L
+    private var carrierFails = false
     private lateinit var scope: CoroutineScope
     private var iconShown by mutableStateOf(true)
     private val spec = tween<Float>(durationMillis = 200)
@@ -109,8 +113,7 @@ class HomeReturnMotionTest {
     }
 
     private fun resume(contract: GestureNavContract? = null): Job = compose.runOnUiThread<Job> {
-        contract?.let(motion::onContract)
-        scope.launch { motion.onResumed(spec) }
+        scope.launch { if (contract == null) motion.onResumed(spec) else motion.onContract(contract, spec) }
     }
 
     private fun advance(millis: Long) {
@@ -120,6 +123,9 @@ class HomeReturnMotionTest {
 
     @Suppress("DEPRECATION")
     private fun Message.iconPosition(): RectF? = data.getParcelable(GestureNavContract.EXTRA_ICON_POSITION)
+
+    @Suppress("DEPRECATION")
+    private fun Message.iconSurface(): SurfaceControl? = data.getParcelable(GestureNavContract.EXTRA_ICON_SURFACE)
 
     @Suppress("DEPRECATION")
     private fun Message.finish() =
@@ -202,6 +208,7 @@ class HomeReturnMotionTest {
         resume(contract())
         advance(64)
         assertTrue(iconIsHidden())
+        assertSame(control, answers.last().iconSurface())
 
         val finish = answers.last().finish()
         finish.replyTo.send(finish)
@@ -224,6 +231,35 @@ class HomeReturnMotionTest {
         compose.runOnUiThread { landing.cancel() }
         advance(32)
         assertFalse(iconIsHidden())
+    }
+
+    @Test
+    fun `a picture that is ready too late leaves the icon in its row`() {
+        carrierMillis = 400
+        show()
+        stop()
+        resume(contract())
+        repeat(8) {
+            Thread.sleep(50)
+            advance(100)
+            assertFalse(iconIsHidden())
+        }
+        assertEquals(1, answers.size)
+    }
+
+    @Test
+    fun `a surface that cannot be made leaves the landing and the icon alone`() {
+        carrierFails = true
+        show()
+        stop()
+        resume(contract())
+        advance(64)
+        assertFalse(iconIsHidden())
+
+        val finish = answers.single().finish()
+        finish.replyTo.send(finish)
+        advance(64)
+        assertNotNull(icons.echo.request)
     }
 
     @Test

@@ -13,12 +13,14 @@ import android.os.UserHandle
 import android.os.UserManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.apps.LaunchOrigin
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 internal class AndroidShortcutPlatform @Inject constructor(
     @ApplicationContext context: Context,
+    private val origin: LaunchOrigin,
 ) : ShortcutPlatform {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val shortcutManager = context.getSystemService(ShortcutManager::class.java)
@@ -44,8 +46,10 @@ internal class AndroidShortcutPlatform @Inject constructor(
 
     override fun start(app: AppEntryId, shortcutId: String): Boolean {
         val user = user(app.profileSerial) ?: return false
+        val start = origin.startOf(app, near = null)
         return try {
-            launcherApps.startShortcut(app.packageName, shortcutId, null, null, user)
+            launcherApps.startShortcut(app.packageName, shortcutId, start.sourceRect, start.optionsBundle, user)
+            origin.onLaunched(app)
             true
         } catch (_: SecurityException) {
             false

@@ -7,9 +7,13 @@ import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.ui.launch.LandingSpot
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeSource
 
 internal class IconLanding(
     private val icons: LaunchIcons,
@@ -17,6 +21,7 @@ internal class IconLanding(
     private val profileSerial: Long,
     private val finish: LandingFinish,
 ) {
+    private val asked = TimeSource.Monotonic.markNow()
     private val launched = icons.lastLaunched
     private var sent: LandingSpot? = null
     private var surface: SurfaceControl? = null
@@ -26,28 +31,38 @@ internal class IconLanding(
         answer()
     }
 
-    suspend fun land(carrier: IconCarrier?): Any? {
+    suspend fun land(carrier: IconCarrier?): Any? = coroutineScope {
+        val riding = sent?.let { landing -> carrier?.let { launch { tryToRide(it, landing) } } }
         withTimeoutOrNull(FIND_ICON_MILLIS) { while (sent == null) nextFrame() }
-        val landing = sent ?: return null
-        withTimeoutOrNull(LANDING_MILLIS) {
-            coroutineScope {
+        if (sent != null) {
+            withTimeoutOrNull(LANDING_MILLIS) {
                 val following = launch { while (true) nextFrame() }
-                val riding = carrier?.let { launch { ride(it, landing) } }
                 finish.await()
                 following.cancel()
-                riding?.cancel()
             }
         }
-        return landing.target
+        riding?.cancel()
+        sent?.target
     }
 
-    private suspend fun ride(carrier: IconCarrier, landing: LandingSpot) = carrier.carry(landing) { control ->
-        surface = control
-        try {
-            landing.isCovered = contract.answer(landing.bounds.toRectF(), finish.message(), control)
-            finish.await()
-        } finally {
-            landing.isCovered = false
+    private suspend fun tryToRide(carrier: IconCarrier, landing: LandingSpot) = try {
+        ride(carrier, landing)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: RuntimeException) {
+        landing.isCovered = false
+    }
+
+    private suspend fun ride(carrier: IconCarrier, landing: LandingSpot) {
+        carrier.carry(landing) { control ->
+            if (asked.elapsedNow() > CARRY_DEADLINE) return@carry
+            surface = control
+            try {
+                landing.isCovered = contract.answer(landing.bounds.toRectF(), finish.message(), control)
+                finish.await()
+            } finally {
+                landing.isCovered = false
+            }
         }
     }
 
@@ -63,9 +78,10 @@ internal class IconLanding(
 
     private fun spot(): LandingSpot? {
         val component = contract.component
+        val shortcut = (launched as? String)?.takeIf { ShortcutKey.packageOf(it) == component.packageName }
         fun sameApp(target: Any) = target is AppEntryId && target.packageName == component.packageName &&
             target.profileSerial == profileSerial
-        return icons.landingSpot { it == launched && sameApp(it) }
+        return icons.landingSpot { it == launched && (it == shortcut || sameApp(it)) }
             ?: icons.landingSpot { sameApp(it) && (it as AppEntryId).activityName == component.className }
             ?: icons.landingSpot(::sameApp)
     }
@@ -73,5 +89,6 @@ internal class IconLanding(
 
 private fun Rect.toRectF() = RectF(left, top, right, bottom)
 
+private val CARRY_DEADLINE = 130.milliseconds
 private const val FIND_ICON_MILLIS = 120L
 private const val LANDING_MILLIS = 1_000L

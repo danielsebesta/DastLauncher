@@ -16,35 +16,38 @@ internal class HomeReturnMotion(
 
     var reducedMotion = false
 
+    var isLanding = false
+        private set
+
     private val finish = LandingFinish()
-    private var landing: IconLanding? = null
-
     private var stopped = false
-
-    fun onContract(contract: GestureNavContract) {
-        landing = IconLanding(icons, contract, serialOf(contract), finish)
-    }
 
     suspend fun onStopped(screenOff: Boolean) {
         stopped = true
-        landing = null
         if (screenOff) icons.forgetLaunch()
         arrival.snapTo(1f)
         icons.echo.rest()
     }
 
+    suspend fun onContract(contract: GestureNavContract, settle: FiniteAnimationSpec<Float>) {
+        isLanding = true
+        val landed = try {
+            IconLanding(icons, contract, serialOf(contract), finish).land(carrier.takeUnless { reducedMotion })
+        } finally {
+            isLanding = false
+        }
+        if (landed == null) return onResumed(settle)
+        stopped = false
+        icons.forgetLaunch()
+        bounce(landed)
+    }
+
     suspend fun onResumed(settle: FiniteAnimationSpec<Float>) {
         val launch = icons.takeLaunch()
-        val answered = landing?.also { landing = null }?.land(carrier.takeUnless { reducedMotion })
         val returned = stopped.also { stopped = false }
-        when {
-            answered != null -> bounce(answered)
-
-            launch != null && returned -> {
-                bounce(launch.target)
-                settle(settle)
-            }
-        }
+        if (launch == null || !returned) return
+        bounce(launch.target)
+        settle(settle)
     }
 
     private fun bounce(target: Any?) {

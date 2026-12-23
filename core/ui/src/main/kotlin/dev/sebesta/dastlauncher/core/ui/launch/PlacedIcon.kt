@@ -34,7 +34,7 @@ internal class PlacedIcon(
         try {
             return request.await().toImageBitmap()
         } finally {
-            wanted = null
+            if (wanted === request) wanted = null
             if (request.isCompleted && !request.isCancelled) graphics.releaseGraphicsLayer(request.await())
         }
     }

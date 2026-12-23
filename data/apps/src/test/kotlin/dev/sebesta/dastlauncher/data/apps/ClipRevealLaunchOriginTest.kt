@@ -15,11 +15,15 @@ class ClipRevealLaunchOriginTest {
     private val icon = SourceBounds(48, 618, 192, 762)
     private val root = Robolectric.buildActivity(Activity::class.java).setup().visible().get().window.decorView
     private val origin = ClipRevealLaunchOrigin()
+    private var asked: Pair<Any?, SourceBounds?>? = null
 
     private fun attach(found: SourceBounds?) = origin.attach(
         root,
         object : LaunchIconSource {
-            override fun boundsOf(target: Any?, near: SourceBounds?) = found
+            override fun boundsOf(target: Any?, near: SourceBounds?): SourceBounds? {
+                asked = target to near
+                return found
+            }
 
             override fun onLaunched(target: Any?) = Unit
         },
@@ -35,6 +39,7 @@ class ClipRevealLaunchOriginTest {
 
         val start = origin.startOf("maps", row)
 
+        assertEquals("maps" to row, asked)
         assertEquals(icon, start.bounds)
         val options = checkNotNull(start.optionsBundle)
         assertEquals(listOf(48, 618), options.start())
@@ -46,7 +51,11 @@ class ClipRevealLaunchOriginTest {
         listOf(null, SourceBounds(0, 0, 0, 0), SourceBounds(50, 50, 40, 90)).forEach { found ->
             attach(found)
 
-            assertEquals(row, origin.startOf("maps", row).bounds)
+            val start = origin.startOf("maps", row)
+            assertEquals(row, start.bounds)
+            val options = checkNotNull(start.optionsBundle)
+            assertEquals(listOf(0, 600), options.start())
+            assertEquals(listOf(1080, 180), options.extent())
         }
     }
 

@@ -363,7 +363,7 @@
   <string name="wizard_start">Commencer</string>
   <string name="wizard_continue">Continuer</string>
   <string name="wizard_finish">Aller à mon écran d\'accueil</string>
-  <string name="wizard_welcome_title">Toutes vos applis à portée de pouce</string>
+  <string name="wizard_welcome_title">Toutes vos applis en un seul geste</string>
   <string name="wizard_welcome_text">Faites glisser le doigt sur les lettres pour accéder directement à n\'importe quelle appli. Essayez ci-dessus.</string>
   <string name="wizard_welcome_offline">Fonctionne entièrement hors ligne. Sans compte, sans pub et sans accès à internet.</string>
   <string name="wizard_welcome_demo">Démo : un doigt glisse sur l\'alphabet et la liste saute à chaque lettre</string>

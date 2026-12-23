@@ -279,7 +279,7 @@
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, tvar ikon, maska, kulaté ikony, zaoblené ikony</string>
   <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, ikony, balíček ikon, motiv ikon</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, výchozí aplikace, spouštěč, domovská aplikace, plocha, přepnout zpět</string>
-  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, levák, pravák, levá ruka, pravá ruka, strana palce, zrcadlit</string>
+  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, levák, pravák, levá ruka, pravá ruka, strana, zrcadlit</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, čas, hodiny, ciferník, číslice, dvouřádkové, přehled</string>
   <string name="settings_search_synonyms_clock_tap">tap, click, header, time, glance, klepnutí, ťuknutí, hlavička, čas, hodiny, přehled</string>
   <string name="settings_search_synonyms_date_tap">tap, click, header, date, agenda, today, klepnutí, ťuknutí, hlavička, datum, kalendář, program, dnes</string>
@@ -370,7 +370,7 @@
   <string name="wizard_start">Začít</string>
   <string name="wizard_continue">Pokračovat</string>
   <string name="wizard_finish">Na domovskou obrazovku</string>
-  <string name="wizard_welcome_title">Každá aplikace na dosah palce</string>
+  <string name="wizard_welcome_title">Každá aplikace jedním tahem</string>
   <string name="wizard_welcome_text">Přejeďte po písmenech a skočte rovnou na aplikaci. Zkuste si to nahoře.</string>
   <string name="wizard_welcome_offline">Funguje zcela offline. Bez účtu, bez reklam a bez přístupu k internetu.</string>
   <string name="wizard_welcome_demo">Ukázka: prst jede po abecedě a seznam skáče na každé písmeno</string>

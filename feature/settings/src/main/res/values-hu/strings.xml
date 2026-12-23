@@ -265,7 +265,7 @@
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, ikonforma, szuperellipszis, maszk, kerek ikonok</string>
   <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, ikonok, ikontéma, ikoncsomag</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, alapértelmezett alkalmazás, indító, kezdőképernyő-alkalmazás, visszaváltás</string>
-  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, balkezes, jobbkezes, bal hüvelykujj, jobb hüvelykujj, tükrözés</string>
+  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, balkezes, jobbkezes, bal oldal, jobb oldal, tükrözés</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, idő, óra számlapja, számjegyek, kétsoros, fejléc</string>
   <string name="settings_search_synonyms_clock_tap">tap, click, header, time, glance, koppintás, érintés, fejléc, idő</string>
   <string name="settings_search_synonyms_date_tap">tap, click, header, date, agenda, today, koppintás, érintés, fejléc, dátum, napirend, ma</string>
@@ -356,7 +356,7 @@
   <string name="wizard_start">Kezdés</string>
   <string name="wizard_continue">Tovább</string>
   <string name="wizard_finish">Ugrás a kezdőképernyőre</string>
-  <string name="wizard_welcome_title">Minden alkalmazás egy hüvelykujjnyira</string>
+  <string name="wizard_welcome_title">Minden alkalmazás egyetlen húzással</string>
   <string name="wizard_welcome_text">Csúsztassa az ujját a betűk mentén, és ugorjon egyből bármelyik alkalmazásra. Próbálja ki fent.</string>
   <string name="wizard_welcome_offline">Teljesen offline működik. Nincs fiók, nincs reklám, nincs internet-hozzáférés.</string>
   <string name="wizard_welcome_demo">Bemutató: az ujj végigcsúszik az ábécén, és a lista minden betűhöz odaugrik</string>

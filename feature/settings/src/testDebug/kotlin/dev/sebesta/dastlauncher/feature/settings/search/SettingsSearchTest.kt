@@ -24,7 +24,7 @@ internal class SettingsSearchTest {
     @Test
     fun aQueryNothingMatchesFindsNothing() {
         assertEquals(emptyList<SearchableSetting>(), search("printer"))
-        assertEquals(emptyList<SearchableSetting>(), search("thumb printer"))
+        assertEquals(emptyList<SearchableSetting>(), search("position printer"))
     }
 
     @Test
@@ -34,8 +34,8 @@ internal class SettingsSearchTest {
 
     @Test
     fun caseAndWordOrderDoNotMatter() {
-        assertEquals(search("thumb side"), search("SIDE Thumb"))
-        assertEquals(SearchableSetting.ThumbSide, search("THUMB").first())
+        assertEquals(search("left handed"), search("HANDED Left"))
+        assertEquals(SearchableSetting.ThumbSide, search("POSITION").first())
     }
 
     @Test
@@ -97,7 +97,7 @@ internal class SettingsSearchTest {
     @Config(qualifiers = "cs")
     fun englishStillWorksInCzech() {
         assertTrue(SearchableSetting.PitchBlack in search("dark"))
-        assertEquals(SearchableSetting.ThumbSide, search("thumb").first())
+        assertEquals(SearchableSetting.ThumbSide, search("position").first())
     }
 
     @Test

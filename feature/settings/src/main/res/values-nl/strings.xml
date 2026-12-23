@@ -356,7 +356,7 @@
   <string name="wizard_start">Aan de slag</string>
   <string name="wizard_continue">Doorgaan</string>
   <string name="wizard_finish">Naar mijn startscherm</string>
-  <string name="wizard_welcome_title">Elke app binnen handbereik</string>
+  <string name="wizard_welcome_title">Elke app met één veeg</string>
   <string name="wizard_welcome_text">Schuif langs de letters en spring direct naar elke app. Probeer het hierboven.</string>
   <string name="wizard_welcome_offline">Werkt volledig offline. Geen account, geen advertenties, geen internettoegang.</string>
   <string name="wizard_welcome_demo">Demo: een vinger schuift langs het alfabet en de lijst springt naar elke letter</string>

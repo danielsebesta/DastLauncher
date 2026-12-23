@@ -363,7 +363,7 @@
   <string name="wizard_start">מתחילים</string>
   <string name="wizard_continue">המשך</string>
   <string name="wizard_finish">מעבר למסך הבית</string>
-  <string name="wizard_welcome_title">כל אפליקציה במרחק אגודל</string>
+  <string name="wizard_welcome_title">כל אפליקציה בהחלקה אחת</string>
   <string name="wizard_welcome_text">החליקו על האותיות וקפצו ישר לכל אפליקציה. אפשר לנסות למעלה.</string>
   <string name="wizard_welcome_offline">עובד לגמרי אופליין. בלי חשבון, בלי פרסומות ובלי גישה לאינטרנט.</string>
   <string name="wizard_welcome_demo">הדגמה: אצבע מחליקה על האלף-בית והרשימה קופצת לכל אות</string>

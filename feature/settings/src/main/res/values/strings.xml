@@ -265,7 +265,7 @@
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons</string>
   <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back</string>
-  <string name="settings_search_synonyms_thumb_side">thumb side, left-handed, right-handed, lefty, handedness, mirror</string>
+  <string name="settings_search_synonyms_thumb_side">position, side, left-handed, right-handed, lefty, handedness, mirror</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance</string>
   <string name="settings_search_synonyms_clock_tap">tap, click, header, time, glance</string>
   <string name="settings_search_synonyms_date_tap">tap, click, header, date, agenda, today</string>
@@ -355,7 +355,7 @@
   <string name="wizard_start">Get started</string>
   <string name="wizard_continue">Continue</string>
   <string name="wizard_finish">Go to my home screen</string>
-  <string name="wizard_welcome_title">Every app, one thumb away</string>
+  <string name="wizard_welcome_title">Every app, one swipe away</string>
   <string name="wizard_welcome_text">Slide along the letters and jump straight to any app. Try it above.</string>
   <string name="wizard_welcome_offline">Works fully offline. No account, no ads, no internet access.</string>
   <string name="wizard_welcome_demo">Demo: a finger slides along the alphabet and the list jumps to each letter</string>

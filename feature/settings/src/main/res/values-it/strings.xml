@@ -363,7 +363,7 @@
   <string name="wizard_start">Iniziamo</string>
   <string name="wizard_continue">Continua</string>
   <string name="wizard_finish">Vai alla schermata Home</string>
-  <string name="wizard_welcome_title">Tutte le app a portata di pollice</string>
+  <string name="wizard_welcome_title">Tutte le app con un solo gesto</string>
   <string name="wizard_welcome_text">Fai scorrere il dito sulle lettere e salta subito a qualsiasi app. Prova qui sopra.</string>
   <string name="wizard_welcome_offline">Funziona del tutto offline. Nessun account, nessuna pubblicità, nessun accesso a internet.</string>
   <string name="wizard_welcome_demo">Demo: un dito scorre lungo l’alfabeto e la lista salta a ogni lettera</string>

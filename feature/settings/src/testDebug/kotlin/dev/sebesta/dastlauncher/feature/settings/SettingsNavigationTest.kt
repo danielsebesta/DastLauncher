@@ -128,7 +128,7 @@ internal class SettingsNavigationTest {
     fun aSearchResultOpensItsPageAndBackReturnsToTheResults() {
         show()
 
-        composeRule.onNode(hasSetTextAction()).performTextInput("thumb")
+        composeRule.onNode(hasSetTextAction()).performTextInput("handed")
         composeRule.onNodeWithText("Position").performClick()
         composeRule.onNodeWithText("Haptic feedback").assertExists()
         composeRule.onNodeWithContentDescription("Back").performClick()

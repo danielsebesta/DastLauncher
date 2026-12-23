@@ -370,7 +370,7 @@
   <string name="wizard_start">Почати</string>
   <string name="wizard_continue">Продовжити</string>
   <string name="wizard_finish">Перейти на головний екран</string>
-  <string name="wizard_welcome_title">Кожен додаток — під великим пальцем</string>
+  <string name="wizard_welcome_title">Кожен додаток одним рухом</string>
   <string name="wizard_welcome_text">Проведіть пальцем уздовж літер і одразу переходьте до будь-якого додатка. Спробуйте вище.</string>
   <string name="wizard_welcome_offline">Працює повністю офлайн. Без облікового запису, реклами й доступу до інтернету.</string>
   <string name="wizard_welcome_demo">Демонстрація: палець рухається вздовж абетки, а список переходить до кожної літери</string>

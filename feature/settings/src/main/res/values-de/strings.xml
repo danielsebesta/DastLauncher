@@ -356,7 +356,7 @@
   <string name="wizard_start">Los geht\'s</string>
   <string name="wizard_continue">Weiter</string>
   <string name="wizard_finish">Zu meinem Startbildschirm</string>
-  <string name="wizard_welcome_title">Jede App, einen Daumen entfernt</string>
+  <string name="wizard_welcome_title">Jede App mit einem Wisch</string>
   <string name="wizard_welcome_text">Fahre über die Buchstaben und spring direkt zu jeder App. Probier es oben aus.</string>
   <string name="wizard_welcome_offline">Läuft komplett offline. Kein Konto, keine Werbung, kein Internetzugriff.</string>
   <string name="wizard_welcome_demo">Demo: Ein Finger fährt über das Alphabet und die Liste springt zu jedem Buchstaben</string>

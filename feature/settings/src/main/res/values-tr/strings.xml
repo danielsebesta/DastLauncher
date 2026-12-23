@@ -259,7 +259,7 @@
     <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, simge şekli, yuvarlatılmış kare, maske, yuvarlak simgeler</string>
     <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, simgeler, simge teması, simge paketi</string>
     <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, varsayılan uygulama, başlatıcı, ana ekran uygulaması, geri dön</string>
-    <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, solak, sağlak, sol el, sağ el, başparmak tarafı, ayna</string>
+    <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, solak, sağlak, sol el, sağ el, taraf, ayna</string>
     <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, saat, saat kadranı, rakamlar, iki satır, başlık</string>
     <string name="settings_search_synonyms_clock_tap">tap, click, header, time, glance, dokunma, tıklama, başlık, saat</string>
     <string name="settings_search_synonyms_date_tap">tap, click, header, date, agenda, today, dokunma, tıklama, başlık, tarih, ajanda, bugün</string>
@@ -356,7 +356,7 @@
   <string name="wizard_start">Başla</string>
   <string name="wizard_continue">Devam</string>
   <string name="wizard_finish">Ana ekranıma git</string>
-  <string name="wizard_welcome_title">Her uygulama bir başparmak uzağınızda</string>
+  <string name="wizard_welcome_title">Her uygulama tek kaydırmayla</string>
   <string name="wizard_welcome_text">Harfler boyunca kaydırın ve istediğiniz uygulamaya doğrudan geçin. Yukarıda deneyin.</string>
   <string name="wizard_welcome_offline">Tamamen çevrimdışı çalışır. Hesap yok, reklam yok, internet erişimi yok.</string>
   <string name="wizard_welcome_demo">Demo: bir parmak alfabe boyunca kayar ve liste her harfe atlar</string>

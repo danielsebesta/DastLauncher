@@ -363,7 +363,7 @@
   <string name="wizard_start">Começar</string>
   <string name="wizard_continue">Continuar</string>
   <string name="wizard_finish">Ir para a tela inicial</string>
-  <string name="wizard_welcome_title">Todos os apps ao alcance do polegar</string>
+  <string name="wizard_welcome_title">Todos os apps com um só gesto</string>
   <string name="wizard_welcome_text">Deslize pelas letras e pule direto para qualquer app. Experimente acima.</string>
   <string name="wizard_welcome_offline">Funciona totalmente offline. Sem conta, sem anúncios e sem acesso à internet.</string>
   <string name="wizard_welcome_demo">Demonstração: um dedo desliza pelo alfabeto e a lista pula para cada letra</string>

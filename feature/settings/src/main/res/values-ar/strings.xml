@@ -283,7 +283,7 @@
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, شكل الأيقونة, قناع, أيقونات مستديرة, أشكال الأيقونات</string>
   <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, أيقونات, حزمة الأيقونات, ثيم الأيقونات</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, التطبيق التلقائي, المشغّل الافتراضي, لانشر, تطبيق الشاشة الرئيسية, العودة</string>
-  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, الأيسر, الأيمن, جانب الإبهام, لليد اليسرى, لليد اليمنى</string>
+  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, الأيسر, الأيمن, الجانب, لليد اليسرى, لليد اليمنى</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, الوقت, نمط الساعة, أرقام, سطرين</string>
   <string name="settings_search_synonyms_clock_tap">tap, click, header, time, glance, نقر, لمس, ترويسة, وقت</string>
   <string name="settings_search_synonyms_date_tap">tap, click, header, date, agenda, today, نقر, لمس, ترويسة, التاريخ, جدول أعمال, اليوم</string>
@@ -384,7 +384,7 @@
   <string name="wizard_start">لنبدأ</string>
   <string name="wizard_continue">متابعة</string>
   <string name="wizard_finish">الانتقال إلى الشاشة الرئيسية</string>
-  <string name="wizard_welcome_title">كل التطبيقات على بُعد إبهامك</string>
+  <string name="wizard_welcome_title">كل التطبيقات بتمريرة واحدة</string>
   <string name="wizard_welcome_text">مرّر إصبعك على الأحرف وانتقل مباشرةً إلى أي تطبيق. جرّبه في الأعلى.</string>
   <string name="wizard_welcome_offline">يعمل دون اتصال بالكامل. بلا حساب، بلا إعلانات، وبلا وصول إلى الإنترنت.</string>
   <string name="wizard_welcome_demo">عرض توضيحي: إصبع يمرّ على الأبجدية والقائمة تنتقل إلى كل حرف</string>

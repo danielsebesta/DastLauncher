@@ -292,7 +292,7 @@
 
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, aplikacja domyślna, aplikacja ekranu głównego, ekran główny, poprzedni ekran główny</string>
 
-  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, leworęczność, praworęczność, leworęczny, praworęczny, lewa ręka, prawa ręka, kciuk, strona kciuka, lustrzane odbicie</string>
+  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, leworęczność, praworęczność, leworęczny, praworęczny, lewa ręka, prawa ręka, strona, lustrzane odbicie</string>
 
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, czas, zegar, tarcza zegara, cyfry, dwuliniowy, nagłówek</string>
 
@@ -416,7 +416,7 @@
   <string name="wizard_start">Zaczynamy</string>
   <string name="wizard_continue">Kontynuuj</string>
   <string name="wizard_finish">Przejdź do ekranu głównego</string>
-  <string name="wizard_welcome_title">Każda aplikacja na wyciągnięcie kciuka</string>
+  <string name="wizard_welcome_title">Każda aplikacja jednym ruchem</string>
   <string name="wizard_welcome_text">Przesuń palcem po literach i przejdź od razu do dowolnej aplikacji. Wypróbuj powyżej.</string>
   <string name="wizard_welcome_offline">Działa w pełni offline. Bez konta, reklam i dostępu do internetu.</string>
   <string name="wizard_welcome_demo">Demo: palec przesuwa się po alfabecie, a lista przeskakuje do każdej litery</string>

@@ -42,7 +42,7 @@ internal class HealthConnectStepsSource @Inject constructor(
         val health = reader ?: return@withContext null
         val start = today.atStartOfDay()
         val total = health.stepsBetween(start, now) ?: return@withContext null
-        val source = primarySource.of(today, total.sources) { health.stepsBetween(start, now, it)?.count }
+        val source = primarySource.of(now, total.sources) { health.stepsBetween(start, now, it)?.count }
         DailySteps(today, total.count, source)
     }
 

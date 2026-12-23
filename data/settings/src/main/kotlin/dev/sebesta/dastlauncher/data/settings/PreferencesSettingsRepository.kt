@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.settings
 
 import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
@@ -43,15 +44,13 @@ internal class PreferencesSettingsRepository @Inject constructor(
         launcherSettings.themeMode,
         launcherSettings.pitchBlack,
         launcherSettings.iconShape,
-        launcherSettings.materialSymbolsDefault,
-        launcherSettings.unknownAppIconFallbackKey,
-    ) { theme, pitchBlack, iconShapeKey, symbolsDefault, unknownFallbackKey ->
+        launcherSettings.originalIcons,
+    ) { theme, pitchBlack, iconShapeKey, originalIcons ->
         AppearanceSettings(
             theme = theme,
             pitchBlack = pitchBlack,
             iconShape = AppIconShape.fromKey(iconShapeKey),
-            materialSymbolsDefault = symbolsDefault,
-            unknownAppIconFallback = UnknownAppIconFallback.fromStorageKey(unknownFallbackKey),
+            originalIcons = originalIcons,
         )
     }
 
@@ -180,11 +179,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
         }
     }
 
-    override suspend fun setMaterialSymbolsDefault(on: Boolean) = launcherSettings.setMaterialSymbolsDefault(on)
-
-    override suspend fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
-        launcherSettings.setUnknownAppIconFallbackKey(fallback.storageKey)
-    }
+    override suspend fun setOriginalIcons(on: Boolean) = launcherSettings.setOriginalIcons(on)
 
     override suspend fun setHomeBlockOffset(offsetDp: Int) {
         launcherSettings.setHomeBlockOffsetDp(offsetDp)
@@ -212,7 +207,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {
-        dataStore.edit { it[StoredKeys.ThumbSide] = side.name.lowercase() }
+        dataStore.edit { preferences ->
+            if (preferences[StoredKeys.ThumbSide].toThumbSide() != side) preferences.swapRowSwipes()
+            preferences[StoredKeys.ThumbSide] = side.name.lowercase()
+        }
     }
 
     override suspend fun setShowFavouriteLabels(on: Boolean) {
@@ -258,6 +256,17 @@ internal fun Preferences.dastButton(): DastButtonSettings {
         swipeUp = DastButtonActionCodec.decode(this[StoredKeys.DastButtonSwipeUp], legacySwipe),
         useLogo = this[StoredKeys.DastButtonUseLogo] ?: defaults.useLogo,
     )
+}
+
+private fun MutablePreferences.swapRowSwipes() {
+    val toward = this[StoredKeys.GestureRowSwipeTowardThumb]
+    val other = this[StoredKeys.GestureRowSwipeTowardOther]
+    putOrRemove(StoredKeys.GestureRowSwipeTowardThumb, other)
+    putOrRemove(StoredKeys.GestureRowSwipeTowardOther, toward)
+}
+
+private fun MutablePreferences.putOrRemove(key: Preferences.Key<String>, value: String?) {
+    if (value == null) remove(key) else this[key] = value
 }
 
 private fun ConfigurableGesture.storedKey(): Preferences.Key<String> = when (this) {

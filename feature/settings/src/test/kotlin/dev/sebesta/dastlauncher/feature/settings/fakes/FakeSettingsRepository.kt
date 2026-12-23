@@ -13,7 +13,6 @@ import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
-import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -60,12 +59,8 @@ class FakeSettingsRepository : SettingsRepository {
         appearanceState.value = appearanceState.value.copy(iconTweaks = tweaks)
     }
 
-    override suspend fun setMaterialSymbolsDefault(on: Boolean) {
-        appearanceState.value = appearanceState.value.copy(materialSymbolsDefault = on)
-    }
-
-    override suspend fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
-        appearanceState.value = appearanceState.value.copy(unknownAppIconFallback = fallback)
+    override suspend fun setOriginalIcons(on: Boolean) {
+        appearanceState.value = appearanceState.value.copy(originalIcons = on)
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

@@ -53,7 +53,7 @@
     <string name="settings_home_app_title">Varsayılan ana ekran uygulaması</string>
     <string name="settings_home_group_screen">Ana ekran</string>
     <string name="settings_home_app_is_not_home">Varsayılan olarak ayarlanmadı</string>
-    <string name="settings_thumb_side_title">Başparmak tarafı</string>
+    <string name="settings_thumb_side_title">Konum</string>
     <string name="settings_thumb_side_left">Sol</string>
     <string name="settings_thumb_side_right">Sağ</string>
     <string name="settings_clock_style_title">Saat stili</string>
@@ -125,8 +125,6 @@
     <string name="settings_gesture_double_tap">Boş alana iki kez dokun</string>
     <string name="settings_gesture_long_press">Boş alana uzun bas</string>
     <string name="settings_gesture_home_while_home">Ana ekranda Ana ekran düğmesi</string>
-    <string name="settings_gesture_row_swipe_toward_thumb">Başparmağa doğru kaydır</string>
-    <string name="settings_gesture_row_swipe_toward_other">Başparmaktan uzağa kaydır</string>
     <string name="settings_action_nothing">Hiçbir şey</string>
     <string name="settings_action_open_search">Aramayı aç</string>
     <string name="settings_action_open_app_list">Uygulama listesini aç</string>
@@ -255,15 +253,7 @@
     <string name="backup_theme_dark">Koyu</string>
     <string name="backup_theme_pure_black">Siyah</string>
     <string name="settings_icon_pack_preset_material_you_summary">Duvar kâğıdına uyumlu simgeler</string>
-    <string name="settings_icon_pack_preset_material_symbols_summary">Genel uygulama simgeleri</string>
     <string name="settings_icon_pack_picker_heading">Simge stili</string>
-    <string name="settings_unknown_app_icons_heading">Bilinmeyen uygulamalar</string>
-    <string name="settings_unknown_app_icon_own">Varsayılan uygulama simgesi</string>
-    <string name="settings_unknown_app_icon_own_summary">Özgün simgeyi koru</string>
-    <string name="settings_unknown_app_icon_monogram">Monogram</string>
-    <string name="settings_unknown_app_icon_monogram_summary">Uygulama adının ilk harfleri</string>
-    <string name="settings_unknown_app_icon_ring">Halka</string>
-    <string name="settings_unknown_app_icon_ring_summary">Basit ana hat simgesi</string>
     <string name="settings_search_hint">Ayarları ara</string>
     <string name="settings_search_clear">Aramayı temizle</string>
     <string name="settings_search_no_match">Eşleşen ayar yok</string>
@@ -274,7 +264,7 @@
     <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, metin boyutu, büyük yazı, küçük yazı, yazı boyutu</string>
     <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, temalı simgeler, tek renk, simge teması</string>
     <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, simge şekli, yuvarlatılmış kare, maske, yuvarlak simgeler</string>
-    <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols, simgeler, simge teması, simge paketi</string>
+    <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, simgeler, simge teması, simge paketi</string>
     <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, varsayılan uygulama, başlatıcı, ana ekran uygulaması, geri dön</string>
     <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, solak, sağlak, sol el, sağ el, başparmak tarafı, ayna</string>
     <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, saat, saat kadranı, rakamlar, iki satır, başlık</string>
@@ -454,7 +444,7 @@
   <string name="settings_root_icons">Simge paketi, şekil</string>
   <string name="settings_root_text">Yazı tipi, boyut, dil</string>
   <string name="settings_root_home">Favoriler, öneriler, döndürme</string>
-  <string name="settings_root_rail">Başparmak tarafı, titreşim, sıralama</string>
+  <string name="settings_root_rail">Konum, titreşim, sıralama</string>
   <string name="settings_root_glance">Saat stili, adımlar, Bluetooth</string>
   <string name="settings_root_dast_button">Dokunma ve kaydırma işlemleri</string>
   <string name="settings_root_modes">Zamanlamalar, NFC etiketleri</string>
@@ -467,4 +457,8 @@
   <string name="settings_root_restart">Verileriniz korunur</string>
   <string name="settings_root_about">Sürüm, lisans, kaynak kodu</string>
   <string name="settings_icon_packs_heading">Simge paketleri</string>
+  <string name="settings_gesture_row_swipe_right">Satırı sağa kaydır</string>
+  <string name="settings_gesture_row_swipe_left">Satırı sola kaydır</string>
+  <string name="settings_gesture_group_other">Diğer</string>
+  <string name="settings_icon_pack_preset_original_summary">Orijinal uygulama simgeleri</string>
 </resources>

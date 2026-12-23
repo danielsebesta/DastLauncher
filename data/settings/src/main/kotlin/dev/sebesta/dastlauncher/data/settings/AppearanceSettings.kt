@@ -13,8 +13,7 @@ data class AppearanceSettings(
     val iconShape: AppIconShape = AppIconShape.System,
     val font: LauncherFont = LauncherFont.Allo,
     val fontSize: FontSize = FontSize.Default,
-    val materialSymbolsDefault: Boolean = false,
-    val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Default,
+    val originalIcons: Boolean = false,
     val iconTweaks: IconTweaks = IconTweaks(),
     val customFont: CustomFont? = null,
 ) {

@@ -36,7 +36,7 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
             "Icons" to "Icon pack, shape",
             "Text & language" to "Font, size, language",
             "Home screen" to "Favorites, suggestions, rotation",
-            "Alphabet rail" to "Thumb side, vibration, sorting",
+            "Alphabet rail" to "Position, haptics, sorting",
             "Clock & header" to "Clock style, steps, Bluetooth",
             "Dast Button" to "Tap and swipe actions",
             "Modes" to "Schedules, NFC tags",

@@ -53,7 +53,7 @@
   <string name="settings_home_app_title">Стандартний додаток головного екрана</string>
   <string name="settings_home_group_screen">Головний екран</string>
   <string name="settings_home_app_is_not_home">Не вибрано за умовчанням</string>
-  <string name="settings_thumb_side_title">Бік великого пальця</string>
+  <string name="settings_thumb_side_title">Положення</string>
   <string name="settings_thumb_side_left">Ліворуч</string>
   <string name="settings_thumb_side_right">Праворуч</string>
   <string name="settings_clock_style_title">Стиль годинника</string>
@@ -127,8 +127,6 @@
   <string name="settings_gesture_double_tap">Подвійне натискання</string>
   <string name="settings_gesture_long_press">Довге натискання</string>
   <string name="settings_gesture_home_while_home">Кнопка «Головна»</string>
-  <string name="settings_gesture_row_swipe_toward_thumb">Проведення рядка до великого пальця</string>
-  <string name="settings_gesture_row_swipe_toward_other">Проведення рядка від великого пальця</string>
   <string name="settings_action_nothing">Нічого</string>
   <string name="settings_action_open_search">Відкрити пошук</string>
   <string name="settings_action_open_app_list">Відкрити список додатків</string>
@@ -275,15 +273,7 @@
   <string name="backup_theme_dark">Темна</string>
   <string name="backup_theme_pure_black">Чорна</string>
   <string name="settings_icon_pack_preset_material_you_summary">Значки в кольорах шпалер</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">Загальні значки для додатків</string>
   <string name="settings_icon_pack_picker_heading">Стиль значків</string>
-  <string name="settings_unknown_app_icons_heading">Невідомі додатки</string>
-  <string name="settings_unknown_app_icon_own">Власний значок додатка</string>
-  <string name="settings_unknown_app_icon_own_summary">Значок, з яким додаток постачається</string>
-  <string name="settings_unknown_app_icon_monogram">Монограма</string>
-  <string name="settings_unknown_app_icon_monogram_summary">Літери з назви додатка</string>
-  <string name="settings_unknown_app_icon_ring">Кільце</string>
-  <string name="settings_unknown_app_icon_ring_summary">Простий контур без літер</string>
   <string name="settings_search_hint">Пошук у налаштуваннях</string>
   <string name="settings_search_clear">Очистити пошук</string>
   <string name="settings_search_no_match">Немає відповідних налаштувань</string>
@@ -294,7 +284,7 @@
   <string name="settings_search_synonyms_font_size">розмір тексту, більший шрифт, менший шрифт, масштаб шрифту, text size, larger text, smaller text, font scale</string>
   <string name="settings_search_synonyms_themed_icons">монохромні, одноколірні значки, material you, тема значків, monochrome, icon theme</string>
   <string name="settings_search_synonyms_icon_shape">сквіркл, маска, круглі значки, squircle, mask, round icons</string>
-  <string name="settings_search_synonyms_icon_pack">значки, пакет значків, тема значків, material you, material symbols, icons, icon theme</string>
+  <string name="settings_search_synonyms_icon_pack">значки, пакет значків, тема значків, material you, icons, icon theme</string>
   <string name="settings_search_synonyms_default_launcher">стандартний додаток, лаунчер, головний додаток, повернутися, default app, launcher, home app, switch back</string>
   <string name="settings_search_synonyms_thumb_side">шульга, правша, ліва рука, права рука, дзеркалити, left-handed, right-handed, lefty, handedness, mirror</string>
   <string name="settings_search_synonyms_clock_style">час, циферблат, цифри, дворядковий, glance, time, clock face, digits, two-line</string>
@@ -470,7 +460,7 @@
   <string name="settings_root_icons">Пакет значків, форма</string>
   <string name="settings_root_text">Шрифт, розмір, мова</string>
   <string name="settings_root_home">Обране, рекомендації, обертання</string>
-  <string name="settings_root_rail">Бік пальця, вібрація, сортування</string>
+  <string name="settings_root_rail">Положення, вібрація, сортування</string>
   <string name="settings_root_glance">Стиль годинника, кроки, Bluetooth</string>
   <string name="settings_root_dast_button">Дії для дотику й проведення</string>
   <string name="settings_root_modes">Розклади, мітки NFC</string>
@@ -483,4 +473,8 @@
   <string name="settings_root_restart">Дані збережуться</string>
   <string name="settings_root_about">Версія, ліцензія, код</string>
   <string name="settings_icon_packs_heading">Пакети значків</string>
+  <string name="settings_gesture_row_swipe_right">Проведення рядка вправо</string>
+  <string name="settings_gesture_row_swipe_left">Проведення рядка вліво</string>
+  <string name="settings_gesture_group_other">Інше</string>
+  <string name="settings_icon_pack_preset_original_summary">Оригінальні значки додатків</string>
 </resources>

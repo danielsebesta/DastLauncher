@@ -36,27 +36,13 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
-    override val materialSymbolsDefault: Flow<Boolean> = store.data.map { preferences ->
-        preferences[MATERIAL_SYMBOLS_DEFAULT] ?: false
+    override val originalIcons: Flow<Boolean> = store.data.map { preferences ->
+        preferences[ORIGINAL_ICONS] ?: false
     }
 
-    override suspend fun setMaterialSymbolsDefault(enabled: Boolean) {
+    override suspend fun setOriginalIcons(on: Boolean) {
         store.edit { preferences ->
-            if (enabled) preferences[MATERIAL_SYMBOLS_DEFAULT] = true else preferences.remove(MATERIAL_SYMBOLS_DEFAULT)
-        }
-    }
-
-    override val unknownAppIconFallbackKey: Flow<String> = store.data.map { preferences ->
-        preferences[UNKNOWN_APP_ICON_FALLBACK] ?: DEFAULT_UNKNOWN_APP_ICON_FALLBACK
-    }
-
-    override suspend fun setUnknownAppIconFallbackKey(key: String) {
-        store.edit { preferences ->
-            if (key == DEFAULT_UNKNOWN_APP_ICON_FALLBACK) {
-                preferences.remove(UNKNOWN_APP_ICON_FALLBACK)
-            } else {
-                preferences[UNKNOWN_APP_ICON_FALLBACK] = key
-            }
+            if (on) preferences[ORIGINAL_ICONS] = true else preferences.remove(ORIGINAL_ICONS)
         }
     }
 
@@ -133,9 +119,7 @@ internal class DataStoreLauncherSettingsStore(
         const val LEGACY_PURE_BLACK = "PureBlack"
         val PITCH_BLACK = booleanPreferencesKey("pitch_black")
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
-        val MATERIAL_SYMBOLS_DEFAULT = booleanPreferencesKey("material_symbols_default")
-        val UNKNOWN_APP_ICON_FALLBACK = stringPreferencesKey("unknown_app_icon_fallback")
-        const val DEFAULT_UNKNOWN_APP_ICON_FALLBACK = "app_icon"
+        val ORIGINAL_ICONS = booleanPreferencesKey("original_icons")
         val RESPECT_DO_NOT_DISTURB = booleanPreferencesKey("respect_do_not_disturb")
         const val DEFAULT_RESPECT_DO_NOT_DISTURB = true
         val ICON_SHAPE = stringPreferencesKey("icon_shape")

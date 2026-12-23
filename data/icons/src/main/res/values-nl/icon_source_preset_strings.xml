@@ -2,5 +2,5 @@
 <resources>
   <string name="icon_source_preset_system">Systeempictogrammen</string>
   <string name="icon_source_preset_material_you">Achtergrondkleuren</string>
-  <string name="icon_source_preset_material_symbols">Eenvoudige symbolen</string>
+  <string name="icon_source_preset_original">Standaard</string>
 </resources>

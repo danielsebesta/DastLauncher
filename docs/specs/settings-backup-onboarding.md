@@ -127,7 +127,7 @@ W8. "What's new" in the About group of the settings root opens the same sheet wi
 
 ### Thumb side, language, reset
 
-39. Thumb side is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors the rail and what hangs on it (the favourites and the list stay left-aligned, after the strip): rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live.
+39. The alphabet's "Position" (thumb side in these specs) is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors the rail and what hangs on it (the favourites and the list stay left-aligned, after the strip): rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live. The row swipes are named by their direction, "Swipe row right" and "Swipe row left", and keep their actions when the position changes. No setting names the thumb (maintainer decision, 2026-12-23).
 40. Text and language > Language opens the system's per-app language page on Android 13+, offering the languages DastLauncher is translated into. On Android 10–12 the row is disabled and says DastLauncher follows the system language.
 41. Backup and reset > "Reset all settings" restores every default in section 4. Favourites, folders, renames, hidden apps, icon choices, widgets and usage history stay; the confirmation dialog says so. A snackbar offers Undo for the rest of the session.
 42. Each section's overflow menu offers "Reset this section", with the same Undo.
@@ -215,7 +215,7 @@ W8. "What's new" in the About group of the settings root opens the same sheet wi
 | Home screen | Show icons / Show labels | Switches (rule 37) | On / On | home |
 | Text and language | Language | Opens system page | Current app language | this spec |
 | Home screen | Home screen app | Opens system page | Not applicable | this spec |
-| Alphabet rail | Thumb side | Button group: Left, Right | Right | this spec |
+| Alphabet rail | Position | Button group: Left, Right | Right | this spec |
 | Home screen | Favourites | Opens editor | None | home |
 | Clock and header | Glance slot: next event, alarm, battery | Switches | On, On, On | glance |
 | Clock and header | Clock tap opens / Date tap opens | App picker | Clock app / Calendar app | glance |
@@ -293,7 +293,7 @@ W8. "What's new" in the About group of the settings root opens the same sheet wi
 10. On Android 13+ with the APK installed from a file, the notification-access sheet shows the three-step guide, and completing it grants access.
 11. Denying contacts permanently routes "Continue" to the App info page.
 12. Every change in section 4 takes effect without leaving the screen; a screenshot test shows the sample pane after each change of theme, icons or text.
-13. Searching settings for "left-handed", "dark", "drawer", "export" and "jazyk" finds Thumb side, Theme, Home, Export and Language.
+13. Searching settings for "left-handed", "dark", "drawer", "export" and "jazyk" finds Position, Theme, Home, Export and Language.
 14. Post-1.0 (rule 29): at 840 dp and wider, settings show two panes; at 600 dp, one. In 1.0 settings show one pane at every width.
 15. Unbinding "Open search" from every gesture while the glance search button is off is refused with a dialog; the same holds for icons and labels.
 16. Importing a file with search fully disabled turns the glance search button on and adds a "Needs attention" entry.

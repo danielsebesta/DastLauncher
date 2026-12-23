@@ -53,9 +53,9 @@
   <string name="settings_home_app_title">تطبيق الشاشة الرئيسية الافتراضي</string>
   <string name="settings_home_group_screen">الشاشة الرئيسية</string>
   <string name="settings_home_app_is_not_home">غير معيّن كافتراضي</string>
-  <string name="settings_thumb_side_title">جانب الإبهام</string>
-  <string name="settings_thumb_side_left">الأيسر</string>
-  <string name="settings_thumb_side_right">الأيمن</string>
+  <string name="settings_thumb_side_title">الموضع</string>
+  <string name="settings_thumb_side_left">يسار</string>
+  <string name="settings_thumb_side_right">يمين</string>
   <string name="settings_clock_style_title">نمط الساعة</string>
   <string name="settings_clock_tap_title">عند النقر على الساعة</string>
   <string name="settings_date_tap_title">عند النقر على التاريخ</string>
@@ -129,8 +129,6 @@
   <string name="settings_gesture_double_tap">النقر مرتين على مساحة فارغة</string>
   <string name="settings_gesture_long_press">الضغط مطولًا على مساحة فارغة</string>
   <string name="settings_gesture_home_while_home">زر الشاشة الرئيسية</string>
-  <string name="settings_gesture_row_swipe_toward_thumb">سحب صف باتجاه إبهامك</string>
-  <string name="settings_gesture_row_swipe_toward_other">سحب صف بعيدًا عن إبهامك</string>
   <string name="settings_action_nothing">لا شيء</string>
   <string name="settings_action_open_search">فتح البحث</string>
   <string name="settings_action_open_app_list">فتح قائمة التطبيقات</string>
@@ -279,15 +277,7 @@
   <string name="backup_theme_dark">داكن</string>
   <string name="backup_theme_pure_black">أسود خالص</string>
   <string name="settings_icon_pack_preset_material_you_summary">أيقونات بألوان خلفيتك</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">أيقونات عامة للتطبيقات الشائعة</string>
   <string name="settings_icon_pack_picker_heading">نمط الأيقونات</string>
-  <string name="settings_unknown_app_icons_heading">التطبيقات غير المعروفة</string>
-  <string name="settings_unknown_app_icon_own">أيقونة التطبيق الأصلية</string>
-  <string name="settings_unknown_app_icon_own_summary">الاحتفاظ بالأيقونة الأصلية</string>
-  <string name="settings_unknown_app_icon_monogram">الحروف الأولى</string>
-  <string name="settings_unknown_app_icon_monogram_summary">الأحرف الأولى من اسم التطبيق</string>
-  <string name="settings_unknown_app_icon_ring">حلقة</string>
-  <string name="settings_unknown_app_icon_ring_summary">أيقونة إطار بسيطة</string>
   <string name="settings_search_hint">البحث في الإعدادات</string>
   <string name="settings_search_clear">محو البحث</string>
   <string name="settings_search_no_match">لا توجد إعدادات مطابقة</string>
@@ -298,7 +288,7 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, حجم الخط, حجم النص, تكبير النص, تصغير النص</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, أيقونات متناسقة مع المظهر, أيقونات متسقة مع المظهر, أيقونات أحادية, ثيم الأيقونات, أيقونات ملونة</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, شكل الأيقونة, قناع, أيقونات مستديرة, أشكال الأيقونات</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols, أيقونات, حزمة الأيقونات, ثيم الأيقونات</string>
+  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, أيقونات, حزمة الأيقونات, ثيم الأيقونات</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, التطبيق التلقائي, المشغّل الافتراضي, لانشر, تطبيق الشاشة الرئيسية, العودة</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, الأيسر, الأيمن, جانب الإبهام, لليد اليسرى, لليد اليمنى</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, الوقت, نمط الساعة, أرقام, سطرين</string>
@@ -486,7 +476,7 @@
   <string name="settings_root_icons">حزمة الأيقونات والشكل</string>
   <string name="settings_root_text">الخط والحجم واللغة</string>
   <string name="settings_root_home">المفضلة والاقتراحات والتدوير</string>
-  <string name="settings_root_rail">جانب الإبهام والاهتزاز والترتيب</string>
+  <string name="settings_root_rail">الموضع والاهتزاز والترتيب</string>
   <string name="settings_root_glance">نمط الساعة والخطوات والبلوتوث</string>
   <string name="settings_root_dast_button">إجراءات النقر والسحب</string>
   <string name="settings_root_modes">الجداول وبطاقات NFC</string>
@@ -499,4 +489,8 @@
   <string name="settings_root_restart">تبقى بياناتك كما هي</string>
   <string name="settings_root_about">الإصدار والترخيص والرمز المصدر</string>
   <string name="settings_icon_packs_heading">حزم الأيقونات</string>
+  <string name="settings_gesture_row_swipe_right">سحب الصف لليمين</string>
+  <string name="settings_gesture_row_swipe_left">سحب الصف لليسار</string>
+  <string name="settings_gesture_group_other">أخرى</string>
+  <string name="settings_icon_pack_preset_original_summary">أيقونات التطبيقات الأصلية</string>
 </resources>

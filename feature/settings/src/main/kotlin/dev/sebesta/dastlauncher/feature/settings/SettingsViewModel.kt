@@ -222,7 +222,7 @@ class SettingsViewModel @Inject internal constructor(
 
             is SettingsEvent.IconPackSelected -> viewModelScope.launch {
                 iconPackSettings.select(event.packageName)
-                settings.setMaterialSymbolsDefault(false)
+                settings.setOriginalIcons(false)
             }
 
             is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
@@ -279,11 +279,6 @@ class SettingsViewModel @Inject internal constructor(
 
         is SettingsEvent.IconTweaksChanged -> {
             save { setIconTweaks(event.tweaks) }
-            true
-        }
-
-        is SettingsEvent.UnknownAppIconFallbackSelected -> {
-            save { setUnknownAppIconFallback(event.fallback) }
             true
         }
 
@@ -430,12 +425,12 @@ class SettingsViewModel @Inject internal constructor(
         when (preset) {
             IconSourcePreset.MaterialYou -> {
                 iconPackSettings.select(null)
-                settings.setMaterialSymbolsDefault(false)
+                settings.setOriginalIcons(false)
             }
 
-            IconSourcePreset.MaterialSymbols -> {
+            IconSourcePreset.Original -> {
                 iconPackSettings.select(null)
-                settings.setMaterialSymbolsDefault(true)
+                settings.setOriginalIcons(true)
             }
         }
     }

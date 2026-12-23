@@ -67,27 +67,29 @@ private fun GesturesSettingsList(
         )
         GestureBindingGroup(
             heading = stringResource(R.string.settings_gesture_group_rows),
-            gestures = RowGestures,
+            gestures = listOf(rowSwipeRight(state.home.thumbSide), rowSwipeLeft(state.home.thumbSide)),
             state = state,
             enabled = enabled,
             onChoose = onChoose,
         )
-        SettingsCardGroup {
-            setting(SearchableSetting.LockService) {
-                LockStatusRow(state, enabled) {
-                    if (state.lockServiceEnabled) {
-                        onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
-                    } else {
-                        onShowDisclosure()
+        SettingsGroup(stringResource(R.string.settings_gesture_group_other)) {
+            SettingsCardGroup {
+                setting(SearchableSetting.LockService) {
+                    LockStatusRow(state, enabled) {
+                        if (state.lockServiceEnabled) {
+                            onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
+                        } else {
+                            onShowDisclosure()
+                        }
                     }
                 }
-            }
-            setting(SearchableSetting.ResetGestures) {
-                SettingsNavigationRow(
-                    title = stringResource(R.string.settings_gestures_reset),
-                    onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
-                    enabled = enabled,
-                )
+                setting(SearchableSetting.ResetGestures) {
+                    SettingsNavigationRow(
+                        title = stringResource(R.string.settings_gestures_reset),
+                        onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
+                        enabled = enabled,
+                    )
+                }
             }
         }
     }
@@ -104,7 +106,7 @@ private fun GestureBindingGroup(
     SettingsGroup(heading) {
         SettingsCardGroup {
             gestures.forEach { gesture ->
-                setting(gesture.searchEntry()) {
+                setting(gesture.searchEntry(state.home.thumbSide)) {
                     BindingRow(state, gesture, enabled) { onChoose(gesture) }
                 }
             }
@@ -188,11 +190,6 @@ private val HomeGestures = listOf(
     ConfigurableGesture.HomeWhileHome,
 )
 
-private val RowGestures = listOf(
-    ConfigurableGesture.RowSwipeTowardThumb,
-    ConfigurableGesture.RowSwipeTowardOther,
-)
-
 @Composable
 private fun BindingRow(
     state: SettingsUiState,
@@ -209,7 +206,7 @@ private fun BindingRow(
         else -> stringResource(action.labelRes() ?: R.string.settings_action_nothing)
     }
     SettingsValueRow(
-        title = stringResource(gesture.label()),
+        title = stringResource(gesture.label(state.home.thumbSide)),
         value = value,
         onClick = onClick,
         enabled = enabled,

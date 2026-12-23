@@ -53,9 +53,9 @@
   <string name="settings_home_app_title">Výchozí domovská aplikace</string>
   <string name="settings_home_group_screen">Domovská obrazovka</string>
   <string name="settings_home_app_is_not_home">Není nastavena jako výchozí</string>
-  <string name="settings_thumb_side_title">Strana palce</string>
-  <string name="settings_thumb_side_left">Levá</string>
-  <string name="settings_thumb_side_right">Pravá</string>
+  <string name="settings_thumb_side_title">Pozice</string>
+  <string name="settings_thumb_side_left">Vlevo</string>
+  <string name="settings_thumb_side_right">Vpravo</string>
   <string name="settings_clock_style_title">Styl hodin</string>
   <string name="settings_clock_tap_title">Klepnutí na hodiny otevře</string>
   <string name="settings_date_tap_title">Klepnutí na datum otevře</string>
@@ -127,8 +127,6 @@
   <string name="settings_gesture_double_tap">Dvojité klepnutí na prázdné místo</string>
   <string name="settings_gesture_long_press">Dlouhé stisknutí prázdného místa</string>
   <string name="settings_gesture_home_while_home">Tlačítko Domů na ploše</string>
-  <string name="settings_gesture_row_swipe_toward_thumb">Přejetí řádku směrem k palci</string>
-  <string name="settings_gesture_row_swipe_toward_other">Přejetí řádku směrem od palce</string>
   <string name="settings_action_nothing">Nic</string>
   <string name="settings_action_open_search">Otevřít hledání</string>
   <string name="settings_action_open_app_list">Otevřít seznam aplikací</string>
@@ -275,15 +273,7 @@
   <string name="backup_theme_dark">Tmavý</string>
   <string name="backup_theme_pure_black">Černý</string>
   <string name="settings_icon_pack_preset_material_you_summary">Ikony aplikací sladěné s tapetou</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">Obecné ikony pro běžné aplikace</string>
   <string name="settings_icon_pack_picker_heading">Styl ikon</string>
-  <string name="settings_unknown_app_icons_heading">Neznámé aplikace</string>
-  <string name="settings_unknown_app_icon_own">Vlastní ikona aplikace</string>
-  <string name="settings_unknown_app_icon_own_summary">Ikona, kterou aplikace obsahuje</string>
-  <string name="settings_unknown_app_icon_monogram">Monogram</string>
-  <string name="settings_unknown_app_icon_monogram_summary">Písmena z názvu aplikace</string>
-  <string name="settings_unknown_app_icon_ring">Kroužek</string>
-  <string name="settings_unknown_app_icon_ring_summary">Jednoduchý obrys bez písmen</string>
   <string name="settings_search_hint">Hledat v nastavení</string>
   <string name="settings_search_clear">Vymazat hledání</string>
   <string name="settings_search_no_match">Žádné nastavení neodpovídá</string>
@@ -294,7 +284,7 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, velikost písma, velikost textu, větší písmo, menší písmo, zvětšení</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, tematické ikony, tématické ikony, jednobarevné ikony, monochromatické ikony, motiv ikon</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, tvar ikon, maska, kulaté ikony, zaoblené ikony</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols, ikony, balíček ikon, motiv ikon</string>
+  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, ikony, balíček ikon, motiv ikon</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, výchozí aplikace, spouštěč, domovská aplikace, plocha, přepnout zpět</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, levák, pravák, levá ruka, pravá ruka, strana palce, zrcadlit</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, čas, hodiny, ciferník, číslice, dvouřádkové, přehled</string>
@@ -470,7 +460,7 @@
   <string name="settings_root_icons">Balíček ikon, tvar</string>
   <string name="settings_root_text">Písmo, velikost, jazyk</string>
   <string name="settings_root_home">Oblíbené, návrhy, otáčení</string>
-  <string name="settings_root_rail">Strana palce, vibrace, řazení</string>
+  <string name="settings_root_rail">Pozice, vibrace, řazení</string>
   <string name="settings_root_glance">Styl hodin, kroky, Bluetooth</string>
   <string name="settings_root_dast_button">Akce klepnutí a přejetí</string>
   <string name="settings_root_modes">Plány, štítky NFC</string>
@@ -483,5 +473,9 @@
   <string name="settings_root_restart">Data zůstanou zachována</string>
   <string name="settings_root_about">Verze, licence, zdrojový kód</string>
   <string name="settings_icon_packs_heading">Balíčky ikon</string>
+  <string name="settings_gesture_row_swipe_right">Přejetí řádku doprava</string>
+  <string name="settings_gesture_row_swipe_left">Přejetí řádku doleva</string>
+  <string name="settings_gesture_group_other">Ostatní</string>
+  <string name="settings_icon_pack_preset_original_summary">Původní ikony aplikací</string>
 </resources>
 

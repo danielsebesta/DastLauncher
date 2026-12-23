@@ -2,5 +2,5 @@
 <resources>
   <string name="icon_source_preset_system">Icônes du système</string>
   <string name="icon_source_preset_material_you">Couleurs du fond d’écran</string>
-  <string name="icon_source_preset_material_symbols">Symboles simples</string>
+  <string name="icon_source_preset_original">Par défaut</string>
 </resources>

@@ -36,8 +36,7 @@ class DataStoreLauncherSettingsStoreTest {
         val store = DataStoreLauncherSettingsStore(FakeStore())
 
         assertEquals(emptyList<String>(), store.iconPacks.first())
-        assertFalse(store.materialSymbolsDefault.first())
-        assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
+        assertFalse(store.originalIcons.first())
         assertTrue(store.respectDoNotDisturb.first())
         assertEquals(ThemeMode.System, store.themeMode.first())
         assertNull(store.iconShape.first())
@@ -81,28 +80,15 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
-    fun `material symbols default is stored only while on`() = runTest {
+    fun `original icons are stored only while on`() = runTest {
         val fake = FakeStore()
         val store = DataStoreLauncherSettingsStore(fake)
 
-        store.setMaterialSymbolsDefault(true)
-        assertTrue(store.materialSymbolsDefault.first())
+        store.setOriginalIcons(true)
+        assertTrue(store.originalIcons.first())
 
-        store.setMaterialSymbolsDefault(false)
-        assertFalse(store.materialSymbolsDefault.first())
-        assertTrue(fake.raw().asMap().isEmpty())
-    }
-
-    @Test
-    fun `the unknown app fallback default removes its stored value`() = runTest {
-        val fake = FakeStore()
-        val store = DataStoreLauncherSettingsStore(fake)
-
-        store.setUnknownAppIconFallbackKey("monogram")
-        assertEquals("monogram", store.unknownAppIconFallbackKey.first())
-
-        store.setUnknownAppIconFallbackKey("app_icon")
-        assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
+        store.setOriginalIcons(false)
+        assertFalse(store.originalIcons.first())
         assertTrue(fake.raw().asMap().isEmpty())
     }
 

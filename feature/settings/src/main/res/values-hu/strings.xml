@@ -53,9 +53,9 @@
   <string name="settings_home_app_title">Kezdőképernyő-alkalmazás</string>
   <string name="settings_home_group_screen">Kezdőképernyő</string>
   <string name="settings_home_app_is_not_home">Nincs alapértelmezettként beállítva</string>
-  <string name="settings_thumb_side_title">Hüvelykujj oldala</string>
-  <string name="settings_thumb_side_left">Bal</string>
-  <string name="settings_thumb_side_right">Jobb</string>
+  <string name="settings_thumb_side_title">Pozíció</string>
+  <string name="settings_thumb_side_left">Bal oldalon</string>
+  <string name="settings_thumb_side_right">Jobb oldalon</string>
   <string name="settings_clock_style_title">Órastílus</string>
   <string name="settings_clock_tap_title">Koppintás az órára</string>
   <string name="settings_date_tap_title">Koppintás a dátumra</string>
@@ -125,8 +125,6 @@
   <string name="settings_gesture_double_tap">Dupla koppintás üres területen</string>
   <string name="settings_gesture_long_press">Üres terület hosszan lenyomva tartása</string>
   <string name="settings_gesture_home_while_home">Kezdőlap gomb a kezdőképernyőn</string>
-  <string name="settings_gesture_row_swipe_toward_thumb">Húzás a hüvelykujj felé</string>
-  <string name="settings_gesture_row_swipe_toward_other">Húzás a hüvelykujjtól elfelé</string>
   <string name="settings_action_nothing">Nincs művelet</string>
   <string name="settings_action_open_search">Keresés megnyitása</string>
   <string name="settings_action_open_app_list">Alkalmazáslista megnyitása</string>
@@ -261,15 +259,7 @@
   <string name="backup_theme_dark">Sötét</string>
   <string name="backup_theme_pure_black">Fekete</string>
   <string name="settings_icon_pack_preset_material_you_summary">A háttérképhez igazítva</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">Általános ikonok</string>
   <string name="settings_icon_pack_picker_heading">Ikonstílus</string>
-  <string name="settings_unknown_app_icons_heading">Ismeretlen alkalmazások</string>
-  <string name="settings_unknown_app_icon_own">Az alkalmazás saját ikonja</string>
-  <string name="settings_unknown_app_icon_own_summary">Az eredeti ikon megtartása</string>
-  <string name="settings_unknown_app_icon_monogram">Monogram</string>
-  <string name="settings_unknown_app_icon_monogram_summary">Az alkalmazásnév első betűi</string>
-  <string name="settings_unknown_app_icon_ring">Gyűrű</string>
-  <string name="settings_unknown_app_icon_ring_summary">Egyszerű körvonalas ikon</string>
   <string name="settings_search_hint">Keresés a beállításokban</string>
   <string name="settings_search_clear">Keresés törlése</string>
   <string name="settings_search_no_match">Nincs egyező beállítás</string>
@@ -280,7 +270,7 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, szövegméret, nagyobb szöveg, kisebb szöveg, betűméret</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, témázott ikonok, monokróm, ikonstílus</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, ikonforma, szuperellipszis, maszk, kerek ikonok</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols, ikonok, ikontéma, ikoncsomag</string>
+  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, ikonok, ikontéma, ikoncsomag</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, alapértelmezett alkalmazás, indító, kezdőképernyő-alkalmazás, visszaváltás</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, balkezes, jobbkezes, bal hüvelykujj, jobb hüvelykujj, tükrözés</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, idő, óra számlapja, számjegyek, kétsoros, fejléc</string>
@@ -454,7 +444,7 @@
   <string name="settings_root_icons">Ikoncsomag, alakzat</string>
   <string name="settings_root_text">Betűtípus, méret, nyelv</string>
   <string name="settings_root_home">Kedvencek, javaslatok, forgatás</string>
-  <string name="settings_root_rail">Hüvelykujj oldala, rezgés, rendezés</string>
+  <string name="settings_root_rail">Pozíció, rezgés, rendezés</string>
   <string name="settings_root_glance">Órastílus, lépések, Bluetooth</string>
   <string name="settings_root_dast_button">Koppintás és csúsztatás művelete</string>
   <string name="settings_root_modes">Ütemezések, NFC-címkék</string>
@@ -467,4 +457,8 @@
   <string name="settings_root_restart">Az adatok megmaradnak</string>
   <string name="settings_root_about">Verzió, licenc, forráskód</string>
   <string name="settings_icon_packs_heading">Ikoncsomagok</string>
+  <string name="settings_gesture_row_swipe_right">Sor húzása jobbra</string>
+  <string name="settings_gesture_row_swipe_left">Sor húzása balra</string>
+  <string name="settings_gesture_group_other">Egyéb</string>
+  <string name="settings_icon_pack_preset_original_summary">Az alkalmazások eredeti ikonjai</string>
 </resources>

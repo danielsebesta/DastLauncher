@@ -2,5 +2,5 @@
 <resources>
   <string name="icon_source_preset_system">סמלי מערכת</string>
   <string name="icon_source_preset_material_you">צבעי הטפט</string>
-  <string name="icon_source_preset_material_symbols">סמלים פשוטים</string>
+  <string name="icon_source_preset_original">ברירת מחדל</string>
 </resources>

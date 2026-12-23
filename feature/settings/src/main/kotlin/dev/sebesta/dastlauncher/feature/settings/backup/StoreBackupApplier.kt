@@ -189,8 +189,7 @@ internal class StoreBackupApplier @Inject constructor(
         applyFontChoice(backupSettings)
         settings.setFontSize(BackupSettingsMapping.fontSizeOf(backupSettings))
         settings.setIconTweaks(BackupSettingsMapping.iconTweaksOf(backupSettings))
-        settings.setMaterialSymbolsDefault(backupSettings.materialSymbolsDefault())
-        settings.setUnknownAppIconFallback(BackupSettingsMapping.unknownAppIconFallbackOf(backupSettings))
+        settings.setOriginalIcons(BackupSettingsMapping.originalIconsOf(backupSettings))
         applyHomeChoices(backupSettings)
         backupSettings.lists[SettingKey.ICON_PACK_PACKAGES]?.let { launcherSettings.setIconPacks(it) }
         backupSettings.flags[SettingKey.NOTIFICATION_RESPECT_DND]?.let { launcherSettings.setRespectDoNotDisturb(it) }

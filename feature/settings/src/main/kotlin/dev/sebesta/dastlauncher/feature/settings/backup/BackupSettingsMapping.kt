@@ -15,7 +15,6 @@ import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.SummaryTime
-import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
@@ -58,7 +57,6 @@ internal object BackupSettingsMapping {
             else -> appearance.font.key
         }
         choices[SettingKey.FONT_SIZE] = appearance.fontSize.key
-        choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK] = appearance.unknownAppIconFallback.storageKey
         gestureEntries(gestures, choices, texts)
         GlanceTapBackupMapping.entries(clockTapAction, dateTapAction, choices, texts)
         choices[SettingKey.GLANCE_CLOCK_STYLE] = GlanceClockStyleBackupMapping.toWire(clockStyle)
@@ -70,7 +68,7 @@ internal object BackupSettingsMapping {
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,
                 SettingKey.RAIL_HAPTIC_TICK to home.tickPerLetter,
                 SettingKey.ICON_INVERT to appearance.iconTweaks.invert,
-                SettingKey.MATERIAL_SYMBOLS_DEFAULT to appearance.materialSymbolsDefault,
+                SettingKey.ORIGINAL_ICONS to appearance.originalIcons,
                 SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
                 SettingKey.NOTIFICATION_SUMMARY_ENABLED to summarySchedule.enabled,
                 SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to launchSingleMatch,
@@ -96,6 +94,8 @@ internal object BackupSettingsMapping {
         )
         return BackupTheme.with(base, themeWire(appearance.theme), appearance.pitchBlack)
     }
+
+    fun originalIconsOf(settings: BackupSettings): Boolean = settings.flags[SettingKey.ORIGINAL_ICONS] ?: false
 
     fun themeOf(settings: BackupSettings): ThemeMode = when (BackupTheme.choice(settings)) {
         SettingKey.THEME_LIGHT -> ThemeMode.Light
@@ -123,9 +123,6 @@ internal object BackupSettingsMapping {
     fun fontIsCustom(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_CUSTOM
 
     fun fontSizeOf(settings: BackupSettings): FontSize = FontSize.fromKey(settings.choices[SettingKey.FONT_SIZE])
-
-    fun unknownAppIconFallbackOf(settings: BackupSettings): UnknownAppIconFallback =
-        UnknownAppIconFallback.fromStorageKey(settings.choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK])
 
     fun summaryScheduleOf(settings: BackupSettings): SummarySchedule = SummarySchedule.fromStored(
         enabled = settings.flags[SettingKey.NOTIFICATION_SUMMARY_ENABLED],

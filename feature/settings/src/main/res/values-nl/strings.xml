@@ -53,7 +53,7 @@
   <string name="settings_home_app_title">Startapp</string>
   <string name="settings_home_group_screen">Startscherm</string>
   <string name="settings_home_app_is_not_home">Niet als standaard ingesteld</string>
-  <string name="settings_thumb_side_title">Duimzijde</string>
+  <string name="settings_thumb_side_title">Positie</string>
   <string name="settings_thumb_side_left">Links</string>
   <string name="settings_thumb_side_right">Rechts</string>
   <string name="settings_clock_style_title">Klokstijl</string>
@@ -125,8 +125,6 @@
   <string name="settings_gesture_double_tap">Dubbeltikken op een leeg gedeelte</string>
   <string name="settings_gesture_long_press">Lang indrukken op een leeg gedeelte</string>
   <string name="settings_gesture_home_while_home">Thuisknop op startscherm</string>
-  <string name="settings_gesture_row_swipe_toward_thumb">Rij naar je duim vegen</string>
-  <string name="settings_gesture_row_swipe_toward_other">Rij van je duim af vegen</string>
   <string name="settings_action_nothing">Niets</string>
   <string name="settings_action_open_search">Zoeken openen</string>
   <string name="settings_action_open_app_list">App-lijst openen</string>
@@ -261,15 +259,7 @@
   <string name="backup_theme_dark">Donker</string>
   <string name="backup_theme_pure_black">Zwart</string>
   <string name="settings_icon_pack_preset_material_you_summary">Afgestemd op je achtergrond</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">Algemene app-pictogrammen</string>
   <string name="settings_icon_pack_picker_heading">Pictogramstijl</string>
-  <string name="settings_unknown_app_icons_heading">Onbekende apps</string>
-  <string name="settings_unknown_app_icon_own">Eigen pictogram van de app</string>
-  <string name="settings_unknown_app_icon_own_summary">Het oorspronkelijke pictogram van de app</string>
-  <string name="settings_unknown_app_icon_monogram">Monogram</string>
-  <string name="settings_unknown_app_icon_monogram_summary">Eerste letters van de appnaam</string>
-  <string name="settings_unknown_app_icon_ring">Ring</string>
-  <string name="settings_unknown_app_icon_ring_summary">Een simpele omtrek, geen letters</string>
   <string name="settings_search_hint">Instellingen zoeken</string>
   <string name="settings_search_clear">Zoekopdracht wissen</string>
   <string name="settings_search_no_match">Geen instellingen gevonden</string>
@@ -280,7 +270,7 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, tekstgrootte, grotere tekst, kleinere tekst, letterschaal</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, monochroom, pictogramthema</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, squircle, masker, ronde pictogrammen</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols, pictogrammen, pictogramthema, material symbols</string>
+  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, pictogrammen, pictogramthema</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, standaardapp, launcher, startapp, terugschakelen</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, linkshandig, rechtshandig, handvoorkeur, spiegelen</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, tijd, wijzerplaat, cijfers, twee regels, glance</string>
@@ -454,7 +444,7 @@
   <string name="settings_root_icons">Pictogrampakket, vorm</string>
   <string name="settings_root_text">Lettertype, grootte, taal</string>
   <string name="settings_root_home">Favorieten, suggesties, draaien</string>
-  <string name="settings_root_rail">Duimzijde, trillen, sortering</string>
+  <string name="settings_root_rail">Positie, trillen, sortering</string>
   <string name="settings_root_glance">Klokstijl, stappen, bluetooth</string>
   <string name="settings_root_dast_button">Acties voor tikken en vegen</string>
   <string name="settings_root_modes">Schema’s, NFC-tags</string>
@@ -467,4 +457,8 @@
   <string name="settings_root_restart">Je gegevens blijven bewaard</string>
   <string name="settings_root_about">Versie, licentie, broncode</string>
   <string name="settings_icon_packs_heading">Pictogrampakketten</string>
+  <string name="settings_gesture_row_swipe_right">Rij naar rechts vegen</string>
+  <string name="settings_gesture_row_swipe_left">Rij naar links vegen</string>
+  <string name="settings_gesture_group_other">Overig</string>
+  <string name="settings_icon_pack_preset_original_summary">Originele app-pictogrammen</string>
 </resources>

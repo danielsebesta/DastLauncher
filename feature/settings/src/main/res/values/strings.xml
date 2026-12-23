@@ -53,7 +53,7 @@
   <string name="settings_home_app_title">Default home app</string>
   <string name="settings_home_group_screen">Home screen</string>
   <string name="settings_home_app_is_not_home">Not set as default</string>
-  <string name="settings_thumb_side_title">Thumb side</string>
+  <string name="settings_thumb_side_title">Position</string>
   <string name="settings_thumb_side_left">Left</string>
   <string name="settings_thumb_side_right">Right</string>
   <string name="settings_clock_style_title">Clock style</string>
@@ -125,8 +125,6 @@
   <string name="settings_gesture_double_tap">Double-tap on empty space</string>
   <string name="settings_gesture_long_press">Touch &amp; hold empty space</string>
   <string name="settings_gesture_home_while_home">Home button on home screen</string>
-  <string name="settings_gesture_row_swipe_toward_thumb">Swipe toward thumb</string>
-  <string name="settings_gesture_row_swipe_toward_other">Swipe away from thumb</string>
   <string name="settings_action_nothing">Nothing</string>
   <string name="settings_action_open_search">Open search</string>
   <string name="settings_action_open_app_list">Open app list</string>
@@ -261,15 +259,7 @@
   <string name="backup_theme_dark">Dark</string>
   <string name="backup_theme_pure_black">Pure black</string>
   <string name="settings_icon_pack_preset_material_you_summary">App icons tinted to match</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">Generic icons for common apps</string>
   <string name="settings_icon_pack_picker_heading">Icon style</string>
-  <string name="settings_unknown_app_icons_heading">Unknown apps</string>
-  <string name="settings_unknown_app_icon_own">Default app icon</string>
-  <string name="settings_unknown_app_icon_own_summary">Keep original icon</string>
-  <string name="settings_unknown_app_icon_monogram">Monogram</string>
-  <string name="settings_unknown_app_icon_monogram_summary">First letters of the app name</string>
-  <string name="settings_unknown_app_icon_ring">Ring</string>
-  <string name="settings_unknown_app_icon_ring_summary">Simple outline icon</string>
   <string name="settings_search_hint">Search settings</string>
   <string name="settings_search_clear">Clear search</string>
   <string name="settings_search_no_match">No settings match</string>
@@ -280,9 +270,9 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols</string>
+  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back</string>
-  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror</string>
+  <string name="settings_search_synonyms_thumb_side">thumb side, left-handed, right-handed, lefty, handedness, mirror</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance</string>
   <string name="settings_search_synonyms_clock_tap">tap, click, header, time, glance</string>
   <string name="settings_search_synonyms_date_tap">tap, click, header, date, agenda, today</string>
@@ -454,7 +444,7 @@
   <string name="settings_root_icons">Icon pack, shape</string>
   <string name="settings_root_text">Font, size, language</string>
   <string name="settings_root_home">Favorites, suggestions, rotation</string>
-  <string name="settings_root_rail">Thumb side, vibration, sorting</string>
+  <string name="settings_root_rail">Position, haptics, sorting</string>
   <string name="settings_root_glance">Clock style, steps, Bluetooth</string>
   <string name="settings_root_dast_button">Tap and swipe actions</string>
   <string name="settings_root_modes">Schedules, NFC tags</string>
@@ -467,5 +457,9 @@
   <string name="settings_root_restart">Your data stays</string>
   <string name="settings_root_about">Version, license, source code</string>
   <string name="settings_icon_packs_heading">Icon packs</string>
+  <string name="settings_gesture_row_swipe_right">Swipe row right</string>
+  <string name="settings_gesture_row_swipe_left">Swipe row left</string>
+  <string name="settings_gesture_group_other">Other</string>
+  <string name="settings_icon_pack_preset_original_summary">Original app icons</string>
 </resources>
 

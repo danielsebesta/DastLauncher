@@ -53,7 +53,7 @@
   <string name="settings_home_app_title">Appli d\'accueil par défaut</string>
   <string name="settings_home_group_screen">Écran d\'accueil</string>
   <string name="settings_home_app_is_not_home">Non définie par défaut</string>
-  <string name="settings_thumb_side_title">Côté du pouce</string>
+  <string name="settings_thumb_side_title">Position</string>
   <string name="settings_thumb_side_left">Gauche</string>
   <string name="settings_thumb_side_right">Droite</string>
   <string name="settings_clock_style_title">Style de l\'horloge</string>
@@ -126,8 +126,6 @@
   <string name="settings_gesture_double_tap">Double appui sur un espace vide</string>
   <string name="settings_gesture_long_press">Appui long sur un espace vide</string>
   <string name="settings_gesture_home_while_home">Touche Accueil sur l\'écran d\'accueil</string>
-  <string name="settings_gesture_row_swipe_toward_thumb">Balayer une ligne vers le pouce</string>
-  <string name="settings_gesture_row_swipe_toward_other">Balayer une ligne à l\'opposé du pouce</string>
   <string name="settings_action_nothing">Rien</string>
   <string name="settings_action_open_search">Ouvrir la recherche</string>
   <string name="settings_action_open_app_list">Ouvrir la liste des applis</string>
@@ -261,15 +259,7 @@
   <string name="backup_theme_dark">Sombre</string>
   <string name="backup_theme_pure_black">Noir absolu</string>
   <string name="settings_icon_pack_preset_material_you_summary">Icônes assorties au fond d’écran</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">Icônes génériques pour vos applis</string>
   <string name="settings_icon_pack_picker_heading">Style des icônes</string>
-  <string name="settings_unknown_app_icons_heading">Applis inconnues</string>
-  <string name="settings_unknown_app_icon_own">Icône par défaut de l\'appli</string>
-  <string name="settings_unknown_app_icon_own_summary">L\'icône fournie avec l\'appli</string>
-  <string name="settings_unknown_app_icon_monogram">Monogramme</string>
-  <string name="settings_unknown_app_icon_monogram_summary">Premières lettres du nom de l\'appli</string>
-  <string name="settings_unknown_app_icon_ring">Anneau</string>
-  <string name="settings_unknown_app_icon_ring_summary">Un simple contour, sans lettres</string>
   <string name="settings_search_hint">Rechercher dans les paramètres</string>
   <string name="settings_search_clear">Effacer la recherche</string>
   <string name="settings_search_no_match">Aucun paramètre ne correspond</string>
@@ -280,7 +270,7 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, taille du texte, taille de police, texte plus grand, texte plus petit, échelle de police</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, thème d\'icônes, icônes à thème</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, masque, icônes rondes, forme</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols, icônes, thème d\'icônes, pack d\'icônes</string>
+  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, icônes, thème d\'icônes, pack d\'icônes</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, appli par défaut, application par défaut, lanceur, appli d\'accueil, revenir en arrière</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, gaucher, droitier, main gauche, main droite, miroir</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, heure, cadran, chiffres, deux lignes, en-tête</string>
@@ -462,7 +452,7 @@
   <string name="settings_root_icons">Pack d’icônes, forme</string>
   <string name="settings_root_text">Police, taille, langue</string>
   <string name="settings_root_home">Favoris, suggestions, rotation</string>
-  <string name="settings_root_rail">Côté du pouce, vibration, tri</string>
+  <string name="settings_root_rail">Position, vibration, tri</string>
   <string name="settings_root_glance">Style d’horloge, pas, Bluetooth</string>
   <string name="settings_root_dast_button">Actions d’appui et de balayage</string>
   <string name="settings_root_modes">Plannings, tags NFC</string>
@@ -475,4 +465,8 @@
   <string name="settings_root_restart">Vos données sont conservées</string>
   <string name="settings_root_about">Version, licence, code source</string>
   <string name="settings_icon_packs_heading">Packs d’icônes</string>
+  <string name="settings_gesture_row_swipe_right">Balayer une ligne à droite</string>
+  <string name="settings_gesture_row_swipe_left">Balayer une ligne à gauche</string>
+  <string name="settings_gesture_group_other">Autres</string>
+  <string name="settings_icon_pack_preset_original_summary">Icônes d’origine des applis</string>
 </resources>

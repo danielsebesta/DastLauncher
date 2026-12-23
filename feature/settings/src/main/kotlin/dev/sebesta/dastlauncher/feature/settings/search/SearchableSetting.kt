@@ -80,26 +80,11 @@ enum class SearchableSetting(
         listOf(R.string.settings_icon_pack_picker_heading, R.string.settings_icon_pack_preset_material_you_summary),
         R.string.settings_search_synonyms_themed_icons,
     ),
-    IconsMaterialSymbols(
+    IconsOriginal(
         SettingsPage.Icons,
-        IconSourcePreset.MaterialSymbols.labelRes,
-        listOf(R.string.settings_icon_pack_preset_material_symbols_summary),
+        IconSourcePreset.Original.labelRes,
+        listOf(R.string.settings_icon_pack_preset_original_summary),
         R.string.settings_search_synonyms_icon_pack,
-    ),
-    UnknownAppOwnIcon(
-        SettingsPage.Icons,
-        R.string.settings_unknown_app_icon_own,
-        listOf(R.string.settings_unknown_app_icons_heading, R.string.settings_unknown_app_icon_own_summary),
-    ),
-    UnknownAppMonogram(
-        SettingsPage.Icons,
-        R.string.settings_unknown_app_icon_monogram,
-        listOf(R.string.settings_unknown_app_icons_heading, R.string.settings_unknown_app_icon_monogram_summary),
-    ),
-    UnknownAppRing(
-        SettingsPage.Icons,
-        R.string.settings_unknown_app_icon_ring,
-        listOf(R.string.settings_unknown_app_icons_heading, R.string.settings_unknown_app_icon_ring_summary),
     ),
     SetupGuide(
         SettingsPage.Root,
@@ -348,8 +333,8 @@ enum class SearchableSetting(
         R.string.settings_gesture_home_while_home,
         synonyms = R.string.settings_search_synonyms_home_button,
     ),
-    RowSwipeTowardThumb(SettingsPage.Gestures, R.string.settings_gesture_row_swipe_toward_thumb),
-    RowSwipeTowardOther(SettingsPage.Gestures, R.string.settings_gesture_row_swipe_toward_other),
+    RowSwipeRight(SettingsPage.Gestures, R.string.settings_gesture_row_swipe_right),
+    RowSwipeLeft(SettingsPage.Gestures, R.string.settings_gesture_row_swipe_left),
     LockService(
         SettingsPage.Gestures,
         R.string.settings_gesture_lock_service_title,

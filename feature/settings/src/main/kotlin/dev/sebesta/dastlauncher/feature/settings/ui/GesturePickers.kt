@@ -74,19 +74,15 @@ internal fun ActionPickerDialog(
     val needsLockTag = stringResource(R.string.settings_gesture_needs_lock_service)
     val choices = allowedActions(gesture).map { action ->
         val label = stringResource(action.labelRes() ?: R.string.settings_action_nothing)
-        val tagged = if (action == GestureAction.LockScreen && !state.lockServiceEnabled) {
-            "$label \u00b7 $needsLockTag"
-        } else {
-            label
-        }
-        SettingsChoice(GestureChoice.Fixed(action), tagged)
+        val needsLock = action == GestureAction.LockScreen && !state.lockServiceEnabled
+        SettingsChoice(GestureChoice.Fixed(action), label, summary = needsLockTag.takeIf { needsLock })
     } + if (gesture == ConfigurableGesture.RowSwipeTowardThumb || gesture == ConfigurableGesture.RowSwipeTowardOther) {
         emptyList()
     } else {
         listOf(SettingsChoice(GestureChoice.OpenApp, stringResource(R.string.settings_action_open_app)))
     }
     SettingsChoiceDialog(
-        title = stringResource(gesture.label()),
+        title = stringResource(gesture.label(state.home.thumbSide)),
         choices = choices,
         selected = selected,
         onSelect = onSelect,

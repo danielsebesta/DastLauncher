@@ -12,10 +12,9 @@ sealed interface CategoryFallbackGlyph {
     companion object {
         fun forCategory(
             category: Int?,
-            intentSymbol: String? = null,
             packageName: String = "",
         ): CategoryFallbackGlyph {
-            val symbol = MaterialSymbolCategoryDefaults.symbolFor(category, intentSymbol, packageName)
+            val symbol = MaterialSymbolCategoryDefaults.symbolFor(category, packageName)
                 ?: categorySymbol(category)
             return if (symbol != null && MaterialSymbolCatalog.contains(symbol)) {
                 Symbol(symbol, category ?: ApplicationInfo.CATEGORY_UNDEFINED)

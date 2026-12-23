@@ -129,11 +129,11 @@ internal class SettingsNavigationTest {
         show()
 
         composeRule.onNode(hasSetTextAction()).performTextInput("thumb")
-        composeRule.onNodeWithText("Thumb side").performClick()
+        composeRule.onNodeWithText("Position").performClick()
         composeRule.onNodeWithText("Vibrate on each letter").assertExists()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
-        composeRule.onNodeWithText("Thumb side").assertIsDisplayed()
+        composeRule.onNodeWithText("Position").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Clear search").performClick()
         composeRule.onNodeWithText("Theme & wallpaper").assertIsDisplayed()
     }

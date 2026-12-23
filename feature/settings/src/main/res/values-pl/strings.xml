@@ -53,9 +53,9 @@
   <string name="settings_home_app_title">Aplikacja ekranu głównego</string>
   <string name="settings_home_group_screen">Ekran główny</string>
   <string name="settings_home_app_is_not_home">Nie ustawiono jako domyślnej</string>
-  <string name="settings_thumb_side_title">Strona kciuka</string>
-  <string name="settings_thumb_side_left">Lewa</string>
-  <string name="settings_thumb_side_right">Prawa</string>
+  <string name="settings_thumb_side_title">Pozycja</string>
+  <string name="settings_thumb_side_left">Po lewej</string>
+  <string name="settings_thumb_side_right">Po prawej</string>
   <string name="settings_clock_style_title">Styl zegara</string>
   <string name="settings_clock_tap_title">Dotknięcie zegara otwiera</string>
   <string name="settings_date_tap_title">Dotknięcie daty otwiera</string>
@@ -127,8 +127,6 @@
   <string name="settings_gesture_double_tap">Podwójne dotknięcie pustego miejsca</string>
   <string name="settings_gesture_long_press">Długie przytrzymanie pustego miejsca</string>
   <string name="settings_gesture_home_while_home">Przycisk Home na ekranie</string>
-  <string name="settings_gesture_row_swipe_toward_thumb">Przesunięcie wiersza w stronę kciuka</string>
-  <string name="settings_gesture_row_swipe_toward_other">Przesunięcie wiersza od kciuka</string>
   <string name="settings_action_nothing">Nic</string>
   <string name="settings_action_open_search">Otwórz wyszukiwanie</string>
   <string name="settings_action_open_app_list">Otwórz listę aplikacji</string>
@@ -275,15 +273,7 @@
   <string name="backup_theme_dark">Ciemny</string>
   <string name="backup_theme_pure_black">Czarny</string>
   <string name="settings_icon_pack_preset_material_you_summary">Ikony dopasowane do tapety</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">Ogólne ikony aplikacji</string>
   <string name="settings_icon_pack_picker_heading">Styl ikon</string>
-  <string name="settings_unknown_app_icons_heading">Nieznane aplikacje</string>
-  <string name="settings_unknown_app_icon_own">Własna ikona aplikacji</string>
-  <string name="settings_unknown_app_icon_own_summary">Ikona dostarczana przez aplikację</string>
-  <string name="settings_unknown_app_icon_monogram">Monogram</string>
-  <string name="settings_unknown_app_icon_monogram_summary">Litery z nazwy aplikacji</string>
-  <string name="settings_unknown_app_icon_ring">Pierścień</string>
-  <string name="settings_unknown_app_icon_ring_summary">Prosty kontur bez liter</string>
   <string name="settings_search_hint">Szukaj w ustawieniach</string>
   <string name="settings_search_clear">Wyczyść wyszukiwanie</string>
   <string name="settings_search_no_match">Brak pasujących ustawień</string>
@@ -305,7 +295,7 @@
 
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, kształt ikon, maska, okrągłe ikony, zaokrąglone ikony</string>
 
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols, ikony, zestaw ikon, motyw ikon, pakiet ikon</string>
+  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, ikony, zestaw ikon, motyw ikon, pakiet ikon</string>
 
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, aplikacja domyślna, aplikacja ekranu głównego, ekran główny, poprzedni ekran główny</string>
 
@@ -516,7 +506,7 @@
   <string name="settings_root_icons">Pakiet ikon, kształt</string>
   <string name="settings_root_text">Czcionka, rozmiar, język</string>
   <string name="settings_root_home">Ulubione, sugestie, obracanie</string>
-  <string name="settings_root_rail">Strona kciuka, wibracje, sortowanie</string>
+  <string name="settings_root_rail">Pozycja, wibracje, sortowanie</string>
   <string name="settings_root_glance">Styl zegara, kroki, Bluetooth</string>
   <string name="settings_root_dast_button">Działanie dotknięcia i przesunięcia</string>
   <string name="settings_root_modes">Harmonogramy, tagi NFC</string>
@@ -529,4 +519,8 @@
   <string name="settings_root_restart">Dane zostaną zachowane</string>
   <string name="settings_root_about">Wersja, licencja, kod źródłowy</string>
   <string name="settings_icon_packs_heading">Pakiety ikon</string>
+  <string name="settings_gesture_row_swipe_right">Przesunięcie wiersza w prawo</string>
+  <string name="settings_gesture_row_swipe_left">Przesunięcie wiersza w lewo</string>
+  <string name="settings_gesture_group_other">Inne</string>
+  <string name="settings_icon_pack_preset_original_summary">Oryginalne ikony aplikacji</string>
 </resources>

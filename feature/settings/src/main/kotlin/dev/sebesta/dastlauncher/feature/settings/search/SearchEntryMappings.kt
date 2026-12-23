@@ -1,19 +1,21 @@
 package dev.sebesta.dastlauncher.feature.settings.search
 
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
+import dev.sebesta.dastlauncher.feature.settings.ui.rowSwipeRight
 
-internal fun ConfigurableGesture.searchEntry(): SearchableSetting = when (this) {
+internal fun ConfigurableGesture.searchEntry(railSide: ThumbSide): SearchableSetting = when (this) {
     ConfigurableGesture.SwipeUp -> SearchableSetting.SwipeUp
     ConfigurableGesture.SwipeDown -> SearchableSetting.SwipeDown
     ConfigurableGesture.DoubleTap -> SearchableSetting.DoubleTap
     ConfigurableGesture.LongPress -> SearchableSetting.LongPress
     ConfigurableGesture.HomeWhileHome -> SearchableSetting.HomeWhileHome
-    ConfigurableGesture.RowSwipeTowardThumb -> SearchableSetting.RowSwipeTowardThumb
-    ConfigurableGesture.RowSwipeTowardOther -> SearchableSetting.RowSwipeTowardOther
+    rowSwipeRight(railSide) -> SearchableSetting.RowSwipeRight
+    else -> SearchableSetting.RowSwipeLeft
 }
 
 internal fun IconSourcePreset.searchEntry(): SearchableSetting = when (this) {
     IconSourcePreset.MaterialYou -> SearchableSetting.IconsMaterialYou
-    IconSourcePreset.MaterialSymbols -> SearchableSetting.IconsMaterialSymbols
+    IconSourcePreset.Original -> SearchableSetting.IconsOriginal
 }

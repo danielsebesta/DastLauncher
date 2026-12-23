@@ -8,26 +8,17 @@ import org.junit.Test
 
 class MaterialSymbolCategoryDefaultsTest {
     @Test
-    fun `category precedes standard intent family`() {
-        assertEquals(
-            "sports_esports",
-            MaterialSymbolCategoryDefaults.symbolFor(ApplicationInfo.CATEGORY_GAME, "phone", "com.example.game"),
-        )
-        assertEquals("phone", MaterialSymbolCategoryDefaults.symbolFor(null, "phone", "com.example.unknown"))
-    }
-
-    @Test
     fun `a well-known package beats a wrong store category`() {
         assertEquals(
             "public",
-            MaterialSymbolCategoryDefaults.symbolFor(ApplicationInfo.CATEGORY_PRODUCTIVITY, null, "com.android.chrome"),
+            MaterialSymbolCategoryDefaults.symbolFor(ApplicationInfo.CATEGORY_PRODUCTIVITY, "com.android.chrome"),
         )
     }
 
     @Test
     fun `contacts apps keep their own icon instead of a phone glyph`() {
-        assertNull(MaterialSymbolCategoryDefaults.symbolFor(null, "phone", "com.google.android.contacts"))
-        assertNull(MaterialSymbolCategoryDefaults.symbolFor(null, "phone", "com.android.contacts"))
+        assertNull(MaterialSymbolCategoryDefaults.symbolFor(null, "com.google.android.contacts"))
+        assertNull(MaterialSymbolCategoryDefaults.symbolFor(null, "com.android.contacts"))
     }
 
     @Test
@@ -51,27 +42,15 @@ class MaterialSymbolCategoryDefaultsTest {
     @Test
     fun `calendar apps get the calendar glyph, not the productivity checklist`() {
         val productivity = ApplicationInfo.CATEGORY_PRODUCTIVITY
-        assertEquals("calendar_today", MaterialSymbolCategoryDefaults.symbolFor(productivity, null, CALENDAR))
-        assertEquals("calendar_today", MaterialSymbolCategoryDefaults.symbolFor(null, null, "com.android.calendar"))
+        assertEquals("calendar_today", MaterialSymbolCategoryDefaults.symbolFor(productivity, CALENDAR))
+        assertEquals("calendar_today", MaterialSymbolCategoryDefaults.symbolFor(null, "com.android.calendar"))
     }
 
     @Test
-    fun `a generic calendar app is recognised by its intent over the productivity category`() {
-        assertEquals(
-            "calendar_today",
-            MaterialSymbolCategoryDefaults.symbolFor(
-                ApplicationInfo.CATEGORY_PRODUCTIVITY,
-                "calendar_today",
-                "org.example.planner",
-            ),
-        )
-    }
-
-    @Test
-    fun `a productivity app with no standard intent still gets the checklist`() {
+    fun `a productivity app gets the checklist`() {
         assertEquals(
             "checklist",
-            MaterialSymbolCategoryDefaults.symbolFor(ApplicationInfo.CATEGORY_PRODUCTIVITY, null, "org.example.todo"),
+            MaterialSymbolCategoryDefaults.symbolFor(ApplicationInfo.CATEGORY_PRODUCTIVITY, "org.example.todo"),
         )
     }
 
@@ -89,7 +68,7 @@ class MaterialSymbolCategoryDefaultsTest {
             assertEquals(
                 packageName,
                 symbol,
-                MaterialSymbolCategoryDefaults.symbolFor(ApplicationInfo.CATEGORY_PRODUCTIVITY, null, packageName),
+                MaterialSymbolCategoryDefaults.symbolFor(ApplicationInfo.CATEGORY_PRODUCTIVITY, packageName),
             )
         }
     }

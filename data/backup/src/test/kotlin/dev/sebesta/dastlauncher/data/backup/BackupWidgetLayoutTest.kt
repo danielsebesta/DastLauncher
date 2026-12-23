@@ -124,31 +124,31 @@ class BackupWidgetLayoutTest {
     }
 
     @Test
-    fun theSymbolsSwitchRoundTripsBothWays() {
+    fun theOriginalIconsRoundTripsBothWays() {
         listOf(true, false).forEach { enabled ->
-            val json = exportJson(BackupSettings(flags = mapOf(SettingKey.MATERIAL_SYMBOLS_DEFAULT to enabled)))
+            val json = exportJson(BackupSettings(flags = mapOf(SettingKey.ORIGINAL_ICONS to enabled)))
             val parsed = BackupCodec.parse(json.encodeToByteArray()) as BackupReady
 
-            assertTrue(json.contains(""""material_symbols_default": $enabled"""))
-            assertEquals(enabled, parsed.document.settings.flags.getValue(SettingKey.MATERIAL_SYMBOLS_DEFAULT))
+            assertTrue(json.contains(""""original_icons": $enabled"""))
+            assertEquals(enabled, parsed.document.settings.flags.getValue(SettingKey.ORIGINAL_ICONS))
         }
     }
 
     @Test
-    fun aFileWithoutTheSymbolsSwitchReadsAsOff() {
+    fun aFileWithoutTheOriginalIconsReadsAsOff() {
         val ready = parseText(MINIMAL_BACKUP) as BackupReady
 
-        assertEquals(false, ready.document.settings.flags.getValue(SettingKey.MATERIAL_SYMBOLS_DEFAULT))
+        assertEquals(false, ready.document.settings.flags.getValue(SettingKey.ORIGINAL_ICONS))
     }
 
     @Test
-    fun aSymbolsSwitchOfTheWrongTypeReadsAsOff() {
+    fun originalIconsOfTheWrongTypeReadsAsOff() {
         val ready = parseText(
             """{"formatName":"dastlauncher-backup","formatVersion":1,"appVersion":"1","writtenOn":"2026-12-12",""" +
-                """"settings":{"material_symbols_default":"sparkles"}}""",
+                """"settings":{"original_icons":"sparkles"}}""",
         ) as BackupReady
 
-        assertEquals(false, ready.document.settings.flags.getValue(SettingKey.MATERIAL_SYMBOLS_DEFAULT))
+        assertEquals(false, ready.document.settings.flags.getValue(SettingKey.ORIGINAL_ICONS))
     }
 
     @Test

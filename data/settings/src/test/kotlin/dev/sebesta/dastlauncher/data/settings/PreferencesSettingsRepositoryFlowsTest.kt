@@ -55,8 +55,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         val theme = MutableStateFlow(ThemeMode.System)
         val shapeKey = MutableStateFlow<String?>(null)
         val systemFont = MutableStateFlow(false)
-        val symbolsDefault = MutableStateFlow(false)
-        val fallbackKey = MutableStateFlow("app_icon")
+        val originals = MutableStateFlow(false)
         val blockOffset = MutableStateFlow(0)
 
         override val iconPacks: Flow<List<String>> = MutableStateFlow(emptyList())
@@ -72,8 +71,7 @@ class PreferencesSettingsRepositoryFlowsTest {
 
         override val iconShape: Flow<String?> = shapeKey
         override val useSystemFont: Flow<Boolean> = systemFont
-        override val materialSymbolsDefault: Flow<Boolean> = symbolsDefault
-        override val unknownAppIconFallbackKey: Flow<String> = fallbackKey
+        override val originalIcons: Flow<Boolean> = originals
         override val homeBlockOffsetDp: Flow<Int> = blockOffset
 
         override suspend fun setIconPacks(ordered: List<String>) = Unit
@@ -92,12 +90,8 @@ class PreferencesSettingsRepositoryFlowsTest {
             systemFont.value = value
         }
 
-        override suspend fun setMaterialSymbolsDefault(enabled: Boolean) {
-            symbolsDefault.value = enabled
-        }
-
-        override suspend fun setUnknownAppIconFallbackKey(key: String) {
-            fallbackKey.value = key
+        override suspend fun setOriginalIcons(on: Boolean) {
+            originals.value = on
         }
 
         override suspend fun setHomeBlockOffsetDp(offsetDp: Int) {
@@ -211,8 +205,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         repository.setFont(LauncherFont.PlusJakartaSans)
         repository.setFontSize(FontSize.Large)
         repository.setIconTweaks(IconTweaks(contrastPercent = 250, invert = true))
-        repository.setMaterialSymbolsDefault(true)
-        repository.setUnknownAppIconFallback(UnknownAppIconFallback.Monogram)
+        repository.setOriginalIcons(true)
 
         val appearance = repository.appearance.first()
         assertEquals(ThemeMode.Dark, appearance.theme)
@@ -220,8 +213,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         assertEquals(LauncherFont.PlusJakartaSans, appearance.font)
         assertEquals(FontSize.Large, appearance.fontSize)
         assertEquals(IconTweaks(contrastPercent = 100, invert = true), appearance.iconTweaks)
-        assertTrue(appearance.materialSymbolsDefault)
-        assertEquals(UnknownAppIconFallback.Monogram, appearance.unknownAppIconFallback)
+        assertTrue(appearance.originalIcons)
     }
 
     @Test
@@ -236,6 +228,27 @@ class PreferencesSettingsRepositoryFlowsTest {
         repository.setFont(LauncherFont.PlusJakartaSans)
         assertEquals(LauncherFont.PlusJakartaSans, repository.appearance.first().font)
         assertFalse(harness.launcher.systemFont.value)
+    }
+
+    @Test
+    fun `row swipes keep their side when the alphabet moves to the other edge`() = runTest {
+        val repository = Harness().repository
+        repository.setGestures(
+            GestureBindings.Defaults.copy(
+                rowSwipeTowardThumb = GestureAction.OpenAppInfo,
+                rowSwipeTowardOther = GestureAction.Nothing,
+            ),
+        )
+
+        repository.setThumbSide(ThumbSide.Left)
+        assertEquals(GestureAction.Nothing, repository.gestures.first().rowSwipeTowardThumb)
+        assertEquals(GestureAction.OpenAppInfo, repository.gestures.first().rowSwipeTowardOther)
+
+        repository.setThumbSide(ThumbSide.Left)
+        assertEquals(GestureAction.OpenAppInfo, repository.gestures.first().rowSwipeTowardOther)
+
+        repository.setThumbSide(ThumbSide.Right)
+        assertEquals(GestureAction.OpenAppInfo, repository.gestures.first().rowSwipeTowardThumb)
     }
 
     @Test

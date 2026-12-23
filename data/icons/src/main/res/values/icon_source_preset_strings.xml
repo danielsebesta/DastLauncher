@@ -2,5 +2,5 @@
 <resources>
   <string name="icon_source_preset_system">System icons</string>
   <string name="icon_source_preset_material_you">Wallpaper colors</string>
-  <string name="icon_source_preset_material_symbols">Simple symbols</string>
+  <string name="icon_source_preset_original">Default</string>
 </resources>

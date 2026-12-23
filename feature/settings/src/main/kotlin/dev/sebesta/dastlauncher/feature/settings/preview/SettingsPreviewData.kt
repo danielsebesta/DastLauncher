@@ -109,7 +109,7 @@ internal object SettingsPreviewData {
         searchResults = listOf(
             SearchableSetting.IconShape,
             SearchableSetting.IconsMaterialYou,
-            SearchableSetting.UnknownAppOwnIcon,
+            SearchableSetting.IconsOriginal,
         ),
         isLoading = false,
     )

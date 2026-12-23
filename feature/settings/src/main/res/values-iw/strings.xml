@@ -53,7 +53,7 @@
   <string name="settings_home_app_title">אפליקציית הבית כברירת מחדל</string>
   <string name="settings_home_group_screen">מסך הבית</string>
   <string name="settings_home_app_is_not_home">לא הוגדר כברירת מחדל</string>
-  <string name="settings_thumb_side_title">צד האגודל</string>
+  <string name="settings_thumb_side_title">מיקום</string>
   <string name="settings_thumb_side_left">שמאל</string>
   <string name="settings_thumb_side_right">ימין</string>
   <string name="settings_clock_style_title">סגנון שעון</string>
@@ -126,8 +126,6 @@
   <string name="settings_gesture_double_tap">לחיצה כפולה על שטח ריק</string>
   <string name="settings_gesture_long_press">לחיצה ארוכה על שטח ריק</string>
   <string name="settings_gesture_home_while_home">לחיצה על כפתור הבית במסך הבית</string>
-  <string name="settings_gesture_row_swipe_toward_thumb">החלקת שורה לעבר האגודל</string>
-  <string name="settings_gesture_row_swipe_toward_other">החלקת שורה הרחק מהאגודל</string>
   <string name="settings_action_nothing">כלום</string>
   <string name="settings_action_open_search">פתיחת חיפוש</string>
   <string name="settings_action_open_app_list">פתיחת רשימת האפליקציות</string>
@@ -261,15 +259,7 @@
   <string name="backup_theme_dark">כהה</string>
   <string name="backup_theme_pure_black">שחור</string>
   <string name="settings_icon_pack_preset_material_you_summary">סמלים בגווני הטפט</string>
-  <string name="settings_icon_pack_preset_material_symbols_summary">סמלים כלליים לאפליקציות נפוצות</string>
   <string name="settings_icon_pack_picker_heading">סגנון סמלים</string>
-  <string name="settings_unknown_app_icons_heading">אפליקציות לא מוכרות</string>
-  <string name="settings_unknown_app_icon_own">הסמל של האפליקציה</string>
-  <string name="settings_unknown_app_icon_own_summary">שמירת הסמל המקורי</string>
-  <string name="settings_unknown_app_icon_monogram">מונוגרמה</string>
-  <string name="settings_unknown_app_icon_monogram_summary">האותיות הראשונות של שם האפליקציה</string>
-  <string name="settings_unknown_app_icon_ring">טבעת</string>
-  <string name="settings_unknown_app_icon_ring_summary">סמל מתאר פשוט</string>
   <string name="settings_search_hint">חיפוש בהגדרות</string>
   <string name="settings_search_clear">ניקוי חיפוש</string>
   <string name="settings_search_no_match">אין הגדרות מתאימות</string>
@@ -280,7 +270,7 @@
   <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, גודל טקסט, טקסט גדול יותר, טקסט קטן יותר, קנה מידה של גופן</string>
   <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, חד-גוני, ערכת נושא לסמלים, אייקונים</string>
   <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, סקוורקל, מסכה, סמלים עגולים, אייקונים עגולים</string>
-  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols, סמלים, ערכת נושא לסמלים, חבילת סמלים</string>
+  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, סמלים, ערכת נושא לסמלים, חבילת סמלים</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, אפליקציית ברירת מחדל, משגר, אפליקציית הבית, חזרה למסך הקודם</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, שמאלי, ימני, יד שמאל, יד ימין, מראה</string>
   <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, זמן, שעה, ספרות, שתי שורות</string>
@@ -462,7 +452,7 @@
   <string name="settings_root_icons">חבילת סמלים, צורה</string>
   <string name="settings_root_text">גופן, גודל, שפה</string>
   <string name="settings_root_home">מועדפים, הצעות, סיבוב</string>
-  <string name="settings_root_rail">צד האגודל, רטט, מיון</string>
+  <string name="settings_root_rail">מיקום, רטט, מיון</string>
   <string name="settings_root_glance">סגנון שעון, צעדים, Bluetooth</string>
   <string name="settings_root_dast_button">פעולות הקשה והחלקה</string>
   <string name="settings_root_modes">לוחות זמנים, תגי NFC</string>
@@ -475,4 +465,8 @@
   <string name="settings_root_restart">הנתונים נשמרים</string>
   <string name="settings_root_about">גרסה, רישיון, קוד מקור</string>
   <string name="settings_icon_packs_heading">חבילות סמלים</string>
+  <string name="settings_gesture_row_swipe_right">החלקת שורה ימינה</string>
+  <string name="settings_gesture_row_swipe_left">החלקת שורה שמאלה</string>
+  <string name="settings_gesture_group_other">אחר</string>
+  <string name="settings_icon_pack_preset_original_summary">הסמלים המקוריים</string>
 </resources>

@@ -54,6 +54,13 @@
       android:theme="@style/Theme.DastLauncher.Settings" />
 
     <activity
+      android:name=".crash.CrashRecoveryActivity"
+      android:excludeFromRecents="true"
+      android:exported="false"
+      android:process=":crash"
+      android:theme="@android:style/Theme.DeviceDefault.DayNight" />
+
+    <activity
       android:name=".pin.PinRequestActivity"
       android:excludeFromRecents="true"
       android:exported="true"

@@ -15,4 +15,13 @@
   <string name="pin_request_widget_title">Add widget to home screen?</string>
   <string name="pin_request_add_widget">Add widget</string>
   <string name="pin_request_widget_cannot_add">Can\'t add this widget</string>
+  <string name="crash_title">DastLauncher stopped unexpectedly</string>
+  <string name="crash_body">It closed twice in a row. You can try again, copy the technical log without personal text, or reset app data.</string>
+  <string name="crash_copy">Copy log</string>
+  <string name="crash_copied">Log copied</string>
+  <string name="crash_retry">Try again</string>
+  <string name="crash_reset">Reset cache and data</string>
+  <string name="crash_reset_confirm_title">Reset cache and data?</string>
+  <string name="crash_reset_confirm_body">This deletes DastLauncher\'s settings, favorites, and cache on this device. Your installed apps stay untouched.</string>
+  <string name="crash_reset_confirm">Reset</string>
 </resources>

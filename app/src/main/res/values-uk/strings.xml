@@ -15,4 +15,13 @@
   <string name="pin_request_widget_title">Додати цей віджет на головний екран?</string>
   <string name="pin_request_add_widget">Додати віджет</string>
   <string name="pin_request_widget_cannot_add">Цей віджет не можна додати</string>
+  <string name="crash_title">DastLauncher несподівано зупинився</string>
+  <string name="crash_body">Додаток двічі поспіль закрився. Можете спробувати ще раз, скопіювати технічний журнал без особистих текстів або скинути дані додатка.</string>
+  <string name="crash_copy">Копіювати журнал</string>
+  <string name="crash_copied">Журнал скопійовано</string>
+  <string name="crash_retry">Спробувати ще раз</string>
+  <string name="crash_reset">Скинути кеш і дані</string>
+  <string name="crash_reset_confirm_title">Скинути кеш і дані?</string>
+  <string name="crash_reset_confirm_body">Це видалить налаштування, обране та кеш DastLauncher на цьому пристрої. Установлені додатки залишаться без змін.</string>
+  <string name="crash_reset_confirm">Скинути</string>
 </resources>

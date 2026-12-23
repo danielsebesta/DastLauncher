@@ -15,4 +15,13 @@
   <string name="pin_request_widget_title">Adicionar widget à tela inicial?</string>
   <string name="pin_request_add_widget">Adicionar widget</string>
   <string name="pin_request_widget_cannot_add">Não foi possível adicionar este widget</string>
+  <string name="crash_title">O DastLauncher parou inesperadamente</string>
+  <string name="crash_body">O app fechou duas vezes seguidas. Você pode tentar novamente, copiar o registro técnico sem texto pessoal ou redefinir os dados do app.</string>
+  <string name="crash_copy">Copiar registro</string>
+  <string name="crash_copied">Registro copiado</string>
+  <string name="crash_retry">Tentar novamente</string>
+  <string name="crash_reset">Redefinir cache e dados</string>
+  <string name="crash_reset_confirm_title">Redefinir cache e dados?</string>
+  <string name="crash_reset_confirm_body">Isso apaga as configurações, os favoritos e o cache do DastLauncher neste dispositivo. Seus apps instalados continuam intactos.</string>
+  <string name="crash_reset_confirm">Redefinir</string>
 </resources>

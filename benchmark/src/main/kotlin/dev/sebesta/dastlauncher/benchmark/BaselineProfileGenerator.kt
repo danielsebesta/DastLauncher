@@ -12,13 +12,16 @@ class BaselineProfileGenerator {
     val baselineProfileRule = BaselineProfileRule()
 
     @Test
-    fun startup() = baselineProfileRule.collect(
-        packageName = TargetApp.PACKAGE,
-        includeInStartupProfile = true,
-    ) {
-        becomeHomeApp()
-        showHome()
-        finishSetupIfShown()
+    fun startup() {
+        prepareCompletedHome()
+        baselineProfileRule.collect(
+            packageName = TargetApp.PACKAGE,
+            includeInStartupProfile = true,
+        ) {
+            becomeHomeApp()
+            showHome()
+            await(TargetApp.RAIL)
+        }
     }
 
     @Test

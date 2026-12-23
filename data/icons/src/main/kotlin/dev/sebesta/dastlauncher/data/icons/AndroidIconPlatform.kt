@@ -51,10 +51,18 @@ internal class AndroidIconPlatform @Inject constructor(
         val user = userOf(id.profileSerial) ?: return null
         val activities = try {
             launcherApps.getActivityList(id.packageName, user)
-        } catch (_: SecurityException) {
+        } catch (_: RuntimeException) {
+            return null
+        } catch (_: OutOfMemoryError) {
             return null
         }
-        return activities.firstOrNull { it.componentName.className == id.activityName }?.getIcon(densityDpi)
+        return try {
+            activities.firstOrNull { it.componentName.className == id.activityName }?.getIcon(densityDpi)
+        } catch (_: RuntimeException) {
+            null
+        } catch (_: OutOfMemoryError) {
+            null
+        }
     }
 
     override fun applicationCategory(id: AppEntryId): Int = runCatching {
@@ -69,10 +77,18 @@ internal class AndroidIconPlatform @Inject constructor(
         return labelCache.monogramFor(id) {
             val activities = try {
                 launcherApps.getActivityList(id.packageName, user)
-            } catch (_: SecurityException) {
+            } catch (_: RuntimeException) {
+                return@monogramFor null
+            } catch (_: OutOfMemoryError) {
                 return@monogramFor null
             }
-            activities.firstOrNull { it.componentName.className == id.activityName }?.label
+            try {
+                activities.firstOrNull { it.componentName.className == id.activityName }?.label
+            } catch (_: RuntimeException) {
+                null
+            } catch (_: OutOfMemoryError) {
+                null
+            }
         }
     }
 

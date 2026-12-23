@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -168,7 +169,7 @@ internal class PlatformAppIconLoader @Inject constructor(
     override suspend fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? {
         pipeline.cachedKindOf(id, style)?.let { return it }
         return withContext(dispatcher) {
-            pipeline.kindOf(id, style, shape = currentShape.get())
+            attemptIconLoad { pipeline.kindOf(id, style, shape = currentShape.get()) }
         }
     }
 
@@ -191,7 +192,7 @@ internal class PlatformAppIconLoader @Inject constructor(
     }
 
     override suspend fun profileBadge(profileSerial: Long): Bitmap? =
-        withContext(dispatcher) { pipeline.profileBadge(profileSerial) }
+        withContext(dispatcher) { attemptIconLoad { pipeline.profileBadge(profileSerial) } }
 
     override fun invalidatePackage(packageName: String) {
         pipeline.forgetPackage(packageName)
@@ -230,16 +231,18 @@ internal class PlatformAppIconLoader @Inject constructor(
             val kept = mutableMapOf<MemoryCache.Key, Bitmap>()
             for (id in ids.distinct()) {
                 ensureActive()
-                val shown = prefetchSingle(
-                    id,
-                    privateSerial,
-                    requestedStyle,
-                    resolvedSize,
-                    shape,
-                    mask,
-                    palette,
-                    revisionOf(id.packageName),
-                )
+                val shown = attemptIconLoad {
+                    prefetchSingle(
+                        id,
+                        privateSerial,
+                        requestedStyle,
+                        resolvedSize,
+                        shape,
+                        mask,
+                        palette,
+                        revisionOf(id.packageName),
+                    )
+                }
                 if (shown != null) kept[shown.first] = shown.second
             }
             if (keepForFirstScreen) firstScreenIcons.replaceWith(kept)
@@ -312,5 +315,16 @@ internal class PlatformAppIconLoader @Inject constructor(
             if (fallbackKind != null) return IconStyle.Colour
         }
         return null
+    }
+
+    @Suppress("TooGenericExceptionCaught")
+    private inline fun <T> attemptIconLoad(block: () -> T): T? = try {
+        block()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: RuntimeException) {
+        null
+    } catch (_: OutOfMemoryError) {
+        null
     }
 }

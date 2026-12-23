@@ -236,6 +236,27 @@ class AppIconLoaderTest {
     }
 
     @Test
+    fun `a throwing icon is isolated during kind lookup and prefetch`() = runTest {
+        val broken = AppEntryId("com.example.broken", "com.example.broken.Main", 0)
+        platform.icons[broken] = { throw IllegalStateException("corrupt drawable") }
+        platform.icons[personal] = { ColorDrawable(Color.RED) }
+
+        assertNull(loader.kindOf(broken, IconStyle.Monochrome))
+
+        loader.prefetchAsShown(
+            ids = listOf(broken, personal),
+            sizePx = 48,
+            shape = AppIconShape.Circle,
+            palette = IconGlyphTintPalette.Untinted,
+            keepForFirstScreen = true,
+        )
+
+        assertNotNull(
+            loader.cachedBitmap(personal, 48, AppIconShape.Circle, IconStyle.Monochrome, IconGlyphTintPalette.Untinted),
+        )
+    }
+
+    @Test
     fun `the kind and the badge come from the pipeline`() = runTest {
         platform.icons[work] = { ColorDrawable(Color.RED) }
         platform.badgedProfiles += 10

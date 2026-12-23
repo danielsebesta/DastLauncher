@@ -110,7 +110,7 @@ internal class PlatformAppIndexRepository(
     override val packageChanges: Flow<PackageChange> = changes
 
     init {
-        scope.launch { for (command in commands) handle(command) }
+        scope.launch { for (command in commands) attempt { handle(command) } }
         scope.launch { platform.events().collect(::onPlatformEvent) }
         scope.launch { homeApp.distinctUntilChanged().collect { commands.send(Command.HomeApp(it)) } }
         scope.launch { customisations.collect { commands.send(Command.Customisation(it)) } }

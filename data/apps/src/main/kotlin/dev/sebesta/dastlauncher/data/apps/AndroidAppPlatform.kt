@@ -58,19 +58,23 @@ internal class AndroidAppPlatform @Inject constructor(
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
 
     override fun profiles(): List<PlatformProfile> = launcherApps.profiles.mapNotNull { user ->
-        val serial = userManager.getSerialNumberForUser(user).takeIf { it >= 0 } ?: return@mapNotNull null
-        val kind = kindOf(user) ?: return@mapNotNull null
-        users[serial] = user
-        PlatformProfile(
-            serial = serial,
-            kind = kind,
-            isQuietModeEnabled = userManager.isQuietModeEnabled(user),
-            isHiddenWhenLocked = if (kind == ProfileKind.Private) hiddenWhenLocked(user) else null,
-        )
+        runCatching {
+            val serial = userManager.getSerialNumberForUser(user).takeIf { it >= 0 } ?: return@mapNotNull null
+            val kind = kindOf(user) ?: return@mapNotNull null
+            users[serial] = user
+            PlatformProfile(
+                serial = serial,
+                kind = kind,
+                isQuietModeEnabled = userManager.isQuietModeEnabled(user),
+                isHiddenWhenLocked = if (kind == ProfileKind.Private) hiddenWhenLocked(user) else null,
+            )
+        }.getOrNull()
     }
 
     override fun activities(profileSerial: Long, packageName: String?): List<PlatformActivity> =
-        launcherApps.getActivityList(packageName, user(profileSerial)).map { it.toPlatformActivity() }
+        launcherApps.getActivityList(packageName, user(profileSerial)).mapNotNull { info ->
+            runCatching { info.toPlatformActivity() }.getOrNull()
+        }
 
     override fun locales(): List<Locale> {
         val list = Resources.getSystem().configuration.locales

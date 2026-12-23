@@ -36,7 +36,7 @@ internal object AppFilterParser {
         while (event != XmlPullParser.END_DOCUMENT) {
             if (event == XmlPullParser.START_TAG) {
                 when (parser.name) {
-                    "item" -> item(parser)?.let(items::add)
+                    "item" -> if (items.size < MAX_ITEMS) item(parser)?.let(items::add)
                     "calendar" -> calendar(parser)?.let(calendars::add)
                     "iconback" -> back = imageNames(parser)
                     "iconmask" -> mask = imageNames(parser).firstOrNull()
@@ -71,6 +71,8 @@ internal object AppFilterParser {
         val trimmed = raw?.trim().orEmpty()
         return trimmed.takeIf { ComponentInfoText.isWellFormed(it) }
     }
+
+    const val MAX_ITEMS = 100_000
 }
 
 internal data class ParsedAppFilter(

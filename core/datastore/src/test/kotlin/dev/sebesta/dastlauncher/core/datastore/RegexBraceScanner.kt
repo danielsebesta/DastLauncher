@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.core.datastore
 internal object RegexBraceScanner {
     private val calls = listOf("Regex(", "Pattern.compile(")
     private const val RAW_QUOTE = "\"\"\""
+    private const val CONVERSION = ".toRegex("
     private const val NAMED_ESCAPES = "pPxN"
 
     fun problems(sources: Map<String, String>): List<String> = sources.flatMap { (path, text) ->
@@ -13,6 +14,19 @@ internal object RegexBraceScanner {
         generateSequence(text.indexOf(call)) { text.indexOf(call, it + 1) }
             .takeWhile { it >= 0 }
             .mapNotNull { start -> literalAt(text, start + call.length) }
+    } + convertedLiterals(text)
+
+    private fun convertedLiterals(text: String): List<String> =
+        generateSequence(text.indexOf(CONVERSION)) { text.indexOf(CONVERSION, it + 1) }
+            .takeWhile { it >= 0 }
+            .mapNotNull { end -> literalBefore(text, end) }
+            .toList()
+
+    private fun literalBefore(text: String, end: Int): String? {
+        val quote = if (text.startsWith(RAW_QUOTE, end - RAW_QUOTE.length)) RAW_QUOTE else "\""
+        if (!text.startsWith(quote, end - quote.length)) return null
+        val start = text.lastIndexOf(quote, end - quote.length - 1)
+        return if (start < 0) null else literalAt(text, start)
     }
 
     private fun literalAt(text: String, from: Int): String? {

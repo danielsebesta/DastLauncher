@@ -103,11 +103,15 @@ class LargeIconPackTest {
     @Test
     fun `looking the packs up again leaves the shown icons alone`() {
         source.setActivePacks(listOf(PACK))
-        val shown = source.revision.value
+        val revision = source.revision.value
+        val shown = source.activeCatalogs.value.single()
+        val lookUps = platform.lookUps
 
         source.refreshNow()
 
-        assertEquals(shown, source.revision.value)
+        assertEquals(lookUps + 1, platform.lookUps)
+        assertSame(shown, source.activeCatalogs.value.single())
+        assertEquals(revision, source.revision.value)
     }
 
     private companion object {

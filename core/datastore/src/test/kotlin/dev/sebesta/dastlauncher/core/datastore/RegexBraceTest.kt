@@ -37,9 +37,12 @@ class RegexBraceTest {
 
     @Test
     fun `both kinds of string are read`() {
-        val source = """Regex("\\s+") Regex(  'a}') Pattern.compile("b") Regex(name)""".replace("'", "\"".repeat(3))
+        val source = """Regex("\\s+") Regex(  'a}') Pattern.compile("b") Regex(name) 'c}'.toRegex()""".replace(
+            "'",
+            "\"".repeat(3),
+        )
 
-        assertEquals(listOf("""\s+""", "a}", "b"), RegexBraceScanner.patternsOf(source))
+        assertEquals(listOf("""\s+""", "a}", "b", "c}"), RegexBraceScanner.patternsOf(source))
     }
 
     private fun productionSources() = StoreSourceScanner.mainSources(

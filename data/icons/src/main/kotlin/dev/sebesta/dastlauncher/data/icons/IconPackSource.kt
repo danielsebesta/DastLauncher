@@ -119,7 +119,6 @@ internal class IconPackSource @Inject constructor(
         } catch (_: RuntimeException) {
             return
         }
-        val activeSnapshot = synchronized(lock) { activePacks }
         val entries = installed.map { pack ->
             val cached = synchronized(lock) { cache[pack.packageName] }
             if (cached != null && cached.stamp == pack.stamp()) {
@@ -129,6 +128,7 @@ internal class IconPackSource @Inject constructor(
             }
         }
         filterCache?.keepOnly(installed.map { it.packageName }.toSet())
+        val activeSnapshot = synchronized(lock) { activePacks }
         synchronized(lock) {
             cache.clear()
             entries.forEach { entry -> cache[entry.catalog.packageName] = entry }
@@ -187,7 +187,7 @@ internal class IconPackSource @Inject constructor(
         val catalog: IconPackCatalog,
     )
 
-    private fun IconPackCatalog.drawnAs() = "$packageName@$stamp:$installed:$readable"
+    private fun IconPackCatalog.drawnAs() = "$packageName@$stamp:$installed:$readable:$themed"
 
     private fun InstalledIconPack.stamp(): String = "$versionCode:$lastUpdateTime"
 }

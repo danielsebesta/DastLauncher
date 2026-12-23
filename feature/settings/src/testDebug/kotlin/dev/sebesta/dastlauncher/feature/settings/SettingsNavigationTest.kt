@@ -97,6 +97,18 @@ internal class SettingsNavigationTest {
     }
 
     @Test
+    fun backFromAPageKeepsTheListWhereItWas() {
+        show()
+
+        openSection("About DastLauncher")
+        composeRule.onNodeWithText("Version").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        composeRule.onNodeWithText("About DastLauncher").assertIsDisplayed()
+        composeRule.onNodeWithText("Restart launcher").assertIsDisplayed()
+    }
+
+    @Test
     fun theGroupsOpenOneAfterAnother() {
         show()
 

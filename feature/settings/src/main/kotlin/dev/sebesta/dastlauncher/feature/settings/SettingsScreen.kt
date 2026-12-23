@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -51,6 +53,7 @@ internal fun SettingsScreen(
     LaunchedEffect(state.page) { backPreview.reset() }
     val highlight = SettingHighlight(state.highlight) { onEvent(SettingsEvent.HighlightShown) }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val rootList = rememberLazyListState()
     CompositionLocalProvider(LocalSettingHighlight provides highlight) {
         Surface(modifier = modifier.fillMaxSize()) {
             AnimatedStateContent(
@@ -60,7 +63,7 @@ internal fun SettingsScreen(
                 label = "settings page",
             ) { page, pageState ->
                 if (page == SettingsPage.Root) {
-                    SettingsRootScaffold(state = pageState, onEvent = onEvent)
+                    SettingsRootScaffold(state = pageState, onEvent = onEvent, list = rootList)
                 } else {
                     SettingsSubPage(
                         state = pageState,
@@ -82,6 +85,7 @@ internal fun SettingsScreen(
 private fun SettingsRootScaffold(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
+    list: LazyListState,
 ) {
     val scroll = rememberDastTopAppBarScroll()
     Column(
@@ -93,7 +97,7 @@ private fun SettingsRootScaffold(
             .nestedScroll(scroll.nestedScrollConnection),
     ) {
         SettingsHeader(title = stringResource(SettingsPage.Root.title), scroll = scroll)
-        SettingsRootList(state, onEvent, Modifier.weight(1f))
+        SettingsRootList(state, onEvent, Modifier.weight(1f), list)
     }
 }
 

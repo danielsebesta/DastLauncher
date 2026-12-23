@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -34,6 +36,7 @@ internal fun SettingsRootList(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
+    list: LazyListState = rememberLazyListState(),
 ) {
     val query = rememberTextFieldState(state.searchQuery)
     SearchQuerySync(query, state.searchQuery, onEvent)
@@ -42,7 +45,7 @@ internal fun SettingsRootList(
     val itemPlacement = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeUnless {
         DastTheme.reducedMotion
     }
-    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
+    LazyColumn(modifier = modifier, state = list, verticalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
         item(key = "search") { SettingsSearchField(query) }
         if (state.searchQuery.isBlank()) {
             SettingsRootGroup.entries.forEach { group ->

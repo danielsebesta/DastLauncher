@@ -494,6 +494,7 @@
   <string name="settings_icon_look_heading">Kształt i kolor</string>
   <string name="settings_about_title">DastLauncher – informacje</string>
   <string name="settings_restart_title">Uruchom launcher ponownie</string>
+  <string name="settings_restart_summary">Może pomoże wyłączyć i włączyć?</string>
   <string name="settings_search_synonyms_restart">przeładuj odśwież restart reload</string>
   <string name="settings_root_theme">Ciemny motyw, przyciemnienie</string>
   <string name="settings_root_icons">Pakiet ikon, kształt</string>

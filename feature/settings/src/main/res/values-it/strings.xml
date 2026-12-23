@@ -440,6 +440,7 @@
   <string name="settings_icon_look_heading">Forma e colore</string>
   <string name="settings_about_title">Informazioni su DastLauncher</string>
   <string name="settings_restart_title">Riavvia il launcher</string>
+  <string name="settings_restart_summary">Hai provato a spegnere e riaccendere?</string>
   <string name="settings_search_synonyms_restart">ricaricare aggiornare riavvio restart reload</string>
   <string name="settings_root_theme">Tema scuro, attenuazione</string>
   <string name="settings_root_icons">Pacchetto di icone, forma</string>

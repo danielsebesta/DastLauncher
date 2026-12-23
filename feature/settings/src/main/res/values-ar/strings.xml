@@ -464,6 +464,7 @@
   <string name="settings_icon_look_heading">الشكل واللون</string>
   <string name="settings_about_title">حول DastLauncher</string>
   <string name="settings_restart_title">إعادة تشغيل اللانشر</string>
+  <string name="settings_restart_summary">هل جربت إيقافه وتشغيله من جديد؟</string>
   <string name="settings_search_synonyms_restart">إعادة تحميل تحديث إعادة تشغيل restart reload</string>
   <string name="settings_root_theme">المظهر الداكن والتعتيم</string>
   <string name="settings_root_icons">حزمة الأيقونات والشكل</string>

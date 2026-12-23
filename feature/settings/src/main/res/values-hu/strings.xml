@@ -432,6 +432,7 @@
   <string name="settings_icon_look_heading">Alakzat és szín</string>
   <string name="settings_about_title">A DastLauncher névjegye</string>
   <string name="settings_restart_title">Launcher újraindítása</string>
+  <string name="settings_restart_summary">Próbálta már ki- és bekapcsolni?</string>
   <string name="settings_search_synonyms_restart">újratöltés frissítés újraindítás restart reload</string>
   <string name="settings_root_theme">Sötét téma, sötétítés</string>
   <string name="settings_root_icons">Ikoncsomag, alakzat</string>

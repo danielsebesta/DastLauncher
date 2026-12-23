@@ -440,6 +440,7 @@
   <string name="settings_icon_look_heading">צורה וצבע</string>
   <string name="settings_about_title">מידע על DastLauncher</string>
   <string name="settings_restart_title">הפעלת הלאנצ\'ר מחדש</string>
+  <string name="settings_restart_summary">ניסית לכבות ולהדליק מחדש?</string>
   <string name="settings_search_synonyms_restart">טעינה מחדש רענון אתחול restart reload</string>
   <string name="settings_root_theme">עיצוב כהה, עמעום</string>
   <string name="settings_root_icons">חבילת סמלים, צורה</string>

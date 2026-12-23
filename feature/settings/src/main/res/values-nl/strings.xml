@@ -432,6 +432,7 @@
   <string name="settings_icon_look_heading">Vorm en kleur</string>
   <string name="settings_about_title">Over DastLauncher</string>
   <string name="settings_restart_title">Launcher opnieuw starten</string>
+  <string name="settings_restart_summary">Al geprobeerd uit en weer aan te zetten?</string>
   <string name="settings_search_synonyms_restart">herladen vernieuwen herstarten restart reload</string>
   <string name="settings_root_theme">Donker thema, dimmen</string>
   <string name="settings_root_icons">Pictogrampakket, vorm</string>

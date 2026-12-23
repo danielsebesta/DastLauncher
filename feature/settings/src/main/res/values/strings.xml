@@ -432,6 +432,7 @@
   <string name="settings_icon_look_heading">Shape and color</string>
   <string name="settings_about_title">About DastLauncher</string>
   <string name="settings_restart_title">Restart launcher</string>
+  <string name="settings_restart_summary">Have you tried turning it off and on again?</string>
   <string name="settings_search_synonyms_restart">reload refresh relaunch</string>
   <string name="settings_root_theme">Dark theme, dimming</string>
   <string name="settings_root_icons">Icon pack, shape</string>

@@ -448,6 +448,7 @@
   <string name="settings_icon_look_heading">Форма й колір</string>
   <string name="settings_about_title">Про DastLauncher</string>
   <string name="settings_restart_title">Перезапустити лаунчер</string>
+  <string name="settings_restart_summary">Пробували вимкнути й увімкнути?</string>
   <string name="settings_search_synonyms_restart">перезавантажити оновити перезапуск restart reload</string>
   <string name="settings_root_theme">Темна тема, затемнення</string>
   <string name="settings_root_icons">Пакет значків, форма</string>

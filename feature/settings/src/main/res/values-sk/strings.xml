@@ -448,6 +448,7 @@
   <string name="settings_icon_look_heading">Tvar a farba</string>
   <string name="settings_about_title">O DastLauncheri</string>
   <string name="settings_restart_title">Reštartovať launcher</string>
+  <string name="settings_restart_summary">Skúsili ste to vypnúť a zapnúť?</string>
   <string name="settings_search_synonyms_restart">znova načítať obnoviť spustiť znova reštart reload</string>
   <string name="settings_root_theme">Tmavý motív, stmavenie</string>
   <string name="settings_root_icons">Balík ikon, tvar</string>

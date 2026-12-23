@@ -45,6 +45,7 @@ internal fun AboutSettingsPage(
             setting(SearchableSetting.Restart) {
                 SettingsNavigationRow(
                     title = stringResource(R.string.settings_restart_title),
+                    summary = stringResource(R.string.settings_restart_summary),
                     onClick = { onEvent(SettingsEvent.RestartRequested) },
                 )
             }

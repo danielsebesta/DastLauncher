@@ -432,6 +432,7 @@
   <string name="settings_icon_look_heading">Şekil ve renk</string>
   <string name="settings_about_title">DastLauncher hakkında</string>
   <string name="settings_restart_title">Launcher\'ı yeniden başlat</string>
+  <string name="settings_restart_summary">Kapatıp açmayı denediniz mi?</string>
   <string name="settings_search_synonyms_restart">yeniden yükle yenile tekrar başlat restart reload</string>
   <string name="settings_root_theme">Koyu tema, karartma</string>
   <string name="settings_root_icons">Simge paketi, şekil</string>

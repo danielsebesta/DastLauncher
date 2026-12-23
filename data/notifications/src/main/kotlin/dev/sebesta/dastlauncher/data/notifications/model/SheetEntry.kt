@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.data.notifications.model
 
+import dev.sebesta.dastlauncher.core.model.NotificationPicture
+
 data class SheetEntry(
     val key: String,
     val title: String,
@@ -11,9 +13,16 @@ data class SheetEntry(
     val reply: SheetReply? = null,
     val lockScreenTitle: String? = null,
     val lockScreenText: String? = null,
+    val subject: String = "",
+    val conversation: SheetConversation? = null,
+    val lines: List<SheetLine> = emptyList(),
+    val avatar: NotificationPicture? = null,
+    val image: NotificationPicture? = null,
 ) {
     override fun toString(): String =
         "SheetEntry(keyHash=${key.hashCode()}, titleChars=${title.length}, bodyChars=${body.length}, " +
             "clearable=$clearable, actions=${actions.size}, hasReply=${reply != null}, " +
-            "hasLockScreenTitle=${lockScreenTitle != null}, hasLockScreenText=${lockScreenText != null})"
+            "hasLockScreenTitle=${lockScreenTitle != null}, hasLockScreenText=${lockScreenText != null}, " +
+            "subjectChars=${subject.length}, conversation=$conversation, lines=${lines.size}, " +
+            "hasAvatar=${avatar != null}, hasImage=${image != null})"
 }

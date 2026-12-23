@@ -3,8 +3,11 @@ package dev.sebesta.dastlauncher.feature.home.popup
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
+import dev.sebesta.dastlauncher.feature.apppopup.RowConversation
+import dev.sebesta.dastlauncher.feature.apppopup.RowMessage
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationLine
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource
 import kotlinx.coroutines.flow.Flow
@@ -48,8 +51,18 @@ private fun SheetEntry.toCard(silent: Boolean): RowNotification {
         silent = silent,
         progress = bar?.fraction(),
         indeterminate = bar?.indeterminate == true,
-        actions = actions.map { RowNotificationAction(id = it.id, label = it.label) },
+        actions = actions.map { RowNotificationAction(id = it.id, label = it.label, kind = it.kind) },
         reply = reply?.let { RowNotificationReply(id = it.id, label = it.label, choices = it.choices) },
+        subject = subject,
+        conversation = conversation?.let { chat ->
+            RowConversation(
+                group = chat.group,
+                messages = chat.messages.map { RowMessage(it.sender, it.text, it.sentAtMillis, it.own) },
+            )
+        },
+        lines = lines.map { RowNotificationLine(it.lead, it.text) },
+        avatar = avatar,
+        image = image,
     )
 }
 

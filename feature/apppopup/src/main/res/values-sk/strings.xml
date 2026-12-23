@@ -121,4 +121,6 @@
     <item quantity="other">%1$d aplikácií</item>
   </plurals>
   <string name="apppopup_notification_just_now">Práve teraz</string>
+  <string name="apppopup_you">Vy</string>
+  <string name="apppopup_own_message">Vy: %1$s</string>
 </resources>

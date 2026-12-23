@@ -27,7 +27,12 @@ internal fun OnWallpaperRolesSpecimen() {
                         }
                     },
                     preview = {
-                        NotificationPreviewLine(text = "Contrast stays at 4.5:1 or more", unread = index % 2 == 0)
+                        NotificationPreviewLine(
+                            title = "Anna",
+                            text = "Contrast stays at 4.5:1 or more",
+                            unread =
+                            index % 2 == 0,
+                        )
                     },
                 )
             }

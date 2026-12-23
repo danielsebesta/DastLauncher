@@ -13,6 +13,7 @@
   <string name="home_action_open_app_list">Alkalmazáslista megnyitása</string>
   <string name="home_action_search">Keresés</string>
   <string name="home_action_notifications">Értesítések</string>
+  <string name="home_preview_own_message">Ön: %1$s</string>
   <string name="home_action_lock_screen">Képernyő lezárása</string>
   <string name="home_screen_lock_unavailable">Kapcsolja be a Képernyőzár szolgáltatást a Beállítások › Kézmozdulatok menüben.</string>
   <string name="home_notification_shade_unavailable">Ezen az eszközön nem támogatott. Húzza lefelé a képernyő tetejéről.</string>

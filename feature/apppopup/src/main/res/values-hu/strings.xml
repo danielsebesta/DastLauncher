@@ -117,4 +117,6 @@
     <item quantity="other">%1$d alkalmazás</item>
   </plurals>
   <string name="apppopup_notification_just_now">Épp most</string>
+  <string name="apppopup_you">Ön</string>
+  <string name="apppopup_own_message">Ön: %1$s</string>
 </resources>

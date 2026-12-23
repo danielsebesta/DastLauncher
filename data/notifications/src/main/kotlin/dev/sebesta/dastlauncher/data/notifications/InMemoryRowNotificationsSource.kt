@@ -28,6 +28,8 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     private val store: NotificationStore,
     settingsStore: LauncherSettingsStore,
     private val appIndex: AppIndexRepository,
+    private val pictures: NotificationPictureCache,
+    internal val intentHandlers: NotificationIntentHandlerRegistration,
     @NotificationsScope scope: CoroutineScope,
 ) : RowNotificationsSource {
     private val lock = Any()
@@ -36,8 +38,6 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     private var unlockedPrivateSerial: Long? = null
     private val rowsState = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
     private val sheetsState = MutableStateFlow<Map<NotificationAppKey, AppSheet>>(emptyMap())
-
-    internal val intentHandlers = NotificationIntentHandlerRegistration()
 
     override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = rowsState.asStateFlow()
 
@@ -48,6 +48,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
         val handler = intentHandlers.current() ?: return@synchronized false
         if (!handler.fire(intent)) return@synchronized false
         if (store.onOpened(key)) {
+            handler.cancel(key)
             storedKeys = storedKeys - key
             publish()
         }
@@ -61,15 +62,10 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     }
 
     override fun reply(key: String, actionId: String, text: String): Boolean = synchronized(lock) {
+        if (text.isBlank()) return@synchronized false
         val replyAction = store.find(key)?.replyAction?.takeIf { it.id == actionId }
             ?: return@synchronized false
-        val handler = intentHandlers.current() ?: return@synchronized false
-        if (!handler.fireReply(replyAction.intent, replyAction.remoteInput, text)) return@synchronized false
-        if (store.onOpened(key)) {
-            storedKeys = storedKeys - key
-            publish()
-        }
-        true
+        intentHandlers.current()?.fireReply(replyAction, text) ?: false
     }
 
     override fun dismiss(key: String) = synchronized(lock) {
@@ -160,6 +156,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     }
 
     private fun publish() {
+        pictures.retain(storedKeys)
         val snapshot = store.snapshot()
         val previews = snapshot.homePreviews.associateByApp { it.packageName to it.profile }
         val counts = (snapshot.badges + snapshot.privateSpaceBadges).associateByApp { it.packageName to it.profile }
@@ -183,6 +180,9 @@ internal fun HomePreview.toRowPreview() = RowNotificationPreview(
     text = text,
     postedAtMillis = postedAtMillis,
     clearable = clearable,
+    title = title,
+    own = own,
+    avatar = avatar,
 )
 
 private inline fun <T> List<T>.associateByApp(identity: (T) -> Pair<String, ProfileRef>): Map<NotificationAppKey, T> =

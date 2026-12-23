@@ -6,7 +6,7 @@ import org.junit.Test
 
 class PreviewDedupTest {
     @Test
-    fun messagingPreviewDropsTheDuplicateSender() {
+    fun messagingPreviewShowsTheNewestMessageUnderItsSender() {
         val store = notificationStore()
         store.post(
             sampleNotification(
@@ -21,7 +21,8 @@ class PreviewDedupTest {
             ),
         )
 
-        assertEquals("Alice: Two\nAlice: Three", store.snapshot().homePreviews.single().text)
+        val preview = store.snapshot().homePreviews.single()
+        assertEquals("Alice" to "Three", preview.title to preview.text)
     }
 
     @Test
@@ -41,7 +42,8 @@ class PreviewDedupTest {
 
         val entry = store.snapshot().sheets.single().primary.single()
         assertEquals("Alex", entry.title)
-        assertEquals("Sent you the photos\nFrom Saturday", entry.body)
+        assertEquals(listOf("Sent you the photos", "From Saturday"), entry.conversation?.messages?.map { it.text })
+        assertEquals(false, entry.conversation?.group)
     }
 
     @Test
@@ -51,6 +53,7 @@ class PreviewDedupTest {
             sampleNotification(
                 content = NotificationContent(
                     title = "Family",
+                    groupConversation = true,
                     messages = listOf(
                         ConversationLine(sender = "Alice", text = "On my way"),
                         ConversationLine(sender = "Bob", text = "Me too"),
@@ -59,7 +62,9 @@ class PreviewDedupTest {
             ),
         )
 
-        assertEquals("Alice: On my way\nBob: Me too", store.snapshot().sheets.single().primary.single().body)
+        val conversation = store.snapshot().sheets.single().primary.single().conversation
+        assertEquals(true, conversation?.group)
+        assertEquals(listOf("Alice", "Bob"), conversation?.messages?.map { it.sender })
     }
 
     @Test
@@ -70,12 +75,14 @@ class PreviewDedupTest {
                 app = sampleApp(label = "Signal"),
                 content = NotificationContent(
                     title = "Family",
+                    groupConversation = true,
                     messages = listOf(ConversationLine(sender = "Alice", text = "On my way")),
                 ),
             ),
         )
 
-        assertEquals("Family\nAlice: On my way", store.snapshot().homePreviews.single().text)
+        val preview = store.snapshot().homePreviews.single()
+        assertEquals("Family" to "Alice: On my way", preview.title to preview.text)
     }
 
     @Test
@@ -88,7 +95,8 @@ class PreviewDedupTest {
             ),
         )
 
-        assertEquals("Standup at 9", store.snapshot().homePreviews.single().text)
+        val preview = store.snapshot().homePreviews.single()
+        assertEquals("Standup at 9" to "", preview.title to preview.text)
     }
 
     @Test
@@ -96,7 +104,8 @@ class PreviewDedupTest {
         val store = notificationStore()
         store.post(sampleNotification(content = NotificationContent(title = "Done", body = "Done")))
 
-        assertEquals("Done", store.snapshot().homePreviews.single().text)
+        val preview = store.snapshot().homePreviews.single()
+        assertEquals("Done" to "", preview.title to preview.text)
     }
 
     @Test
@@ -114,7 +123,7 @@ class PreviewDedupTest {
         )
 
         val snapshot = store.snapshot()
-        assertEquals("Bank", snapshot.homePreviews.single().text)
+        assertEquals("Bank" to "", snapshot.homePreviews.single().let { it.title to it.text })
         assertEquals("Sensitive notification", snapshot.sheets.single().primary.single().body)
         assertFalse(snapshot.homePreviews.single().text.contains("otp-sentinel"))
         assertFalse(snapshot.sheets.single().primary.single().body.contains("otp-sentinel"))
@@ -161,7 +170,7 @@ class PreviewDedupTest {
         val folder = FolderPreviews.from(store.snapshot().homePreviews, listOf(signal, maps, vault))
 
         assertEquals("signal", folder?.key)
-        assertEquals("Signal \u00B7 Alice: On my way", folder?.text)
+        assertEquals("Signal \u00B7 Alice" to "On my way", folder?.title to folder?.text)
         assertFalse(store.snapshot().homePreviews.any { it.key == "vault" })
     }
 }

@@ -27,7 +27,7 @@ class NotificationStoreTest {
         val snapshot = store.snapshot()
 
         assertEquals("newer", snapshot.homePreviews.single().key)
-        assertEquals("New\nSecond", snapshot.homePreviews.single().text)
+        assertEquals("Second", snapshot.homePreviews.single().text)
         assertEquals(2, snapshot.badges.single().count)
         assertEquals(listOf("newer", "older"), snapshot.sheets.single().primary.map { it.key })
     }
@@ -40,7 +40,7 @@ class NotificationStoreTest {
 
         val updated = store.snapshot()
         assertEquals(1, updated.badges.single().count)
-        assertEquals("Hello\nSecond", updated.homePreviews.single().text)
+        assertEquals("Second", updated.homePreviews.single().text)
         assertEquals(listOf("a"), updated.sheets.single().primary.map { it.key })
 
         store.replace(sampleNotification(key = "a", content = NotificationContent()))

@@ -230,7 +230,7 @@ private fun NotificationListActions(
     onToggleExpand: () -> Unit,
     onClear: () -> Unit,
 ) {
-    if (orderedSize <= PopupMetrics.MAX_NOTIFICATION_CARDS && clearable.size < 2) return
+    if (orderedSize <= PopupMetrics.MAX_NOTIFICATION_CARDS && clearable.isEmpty()) return
     Row(
         Modifier.fillMaxWidth().padding(horizontal = Spacing.Small),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -246,7 +246,7 @@ private fun NotificationListActions(
                 )
             }
         }
-        if (clearable.size >= 2) {
+        if (clearable.isNotEmpty()) {
             TextButton(onClick = onClear) {
                 Text(text = stringResource(R.string.apppopup_clear_all))
             }

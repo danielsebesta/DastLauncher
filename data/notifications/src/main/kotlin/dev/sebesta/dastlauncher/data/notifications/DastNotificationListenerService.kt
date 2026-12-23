@@ -145,6 +145,7 @@ class DastNotificationListenerService : NotificationListenerService() {
                     importance = notificationImportanceOf(scratch.importance.takeIf { ranked }),
                     matchesInterruptionFilter = !ranked || scratch.matchesInterruptionFilter(),
                     labels = labels,
+                    smartReplies = if (ranked) scratch.smartReplies else emptyList(),
                 )
             }
             synchronized(lifecycleLock) {

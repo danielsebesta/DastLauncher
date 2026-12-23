@@ -16,8 +16,8 @@ internal fun NotificationPreviewLineSpecimen() {
             modifier = Modifier.padding(Spacing.Large),
             verticalArrangement = Arrangement.spacedBy(Spacing.Small),
         ) {
-            NotificationPreviewLine(text = "Parcel arrives today between 2 and 4 pm", unread = true)
-            NotificationPreviewLine(text = "Backup finished", unread = false)
+            NotificationPreviewLine(title = "Anna", text = "Parcel arrives today between 2 and 4 pm", unread = true)
+            NotificationPreviewLine(title = "Anna", text = "Backup finished", unread = false)
         }
     }
 }

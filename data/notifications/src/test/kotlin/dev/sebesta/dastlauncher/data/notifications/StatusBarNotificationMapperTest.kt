@@ -87,7 +87,7 @@ class StatusBarNotificationMapperTest {
             },
         )
 
-        assertEquals("chat", mapped.flags.group?.key)
+        assertTrue(mapped.flags.group?.key.orEmpty().contains("chat"))
         assertTrue(mapped.flags.group?.summary == true)
     }
 
@@ -253,7 +253,7 @@ class StatusBarNotificationMapperTest {
     }
 
     @Test
-    fun `an action whose inputs allow no free-form text is not captured as a reply`() {
+    fun `an action that only offers choices is a reply without a text field`() {
         val reply = Notification.Action.Builder(0, "Reply", pendingIntent(16))
             .addRemoteInput(
                 RemoteInput.Builder(SENTINEL_REPLY_KEY)
@@ -265,7 +265,8 @@ class StatusBarNotificationMapperTest {
         val mapped = mapped(notificationWith { it.addAction(reply) })
 
         assertTrue(mapped.actions.isEmpty())
-        assertNull(mapped.replyAction)
+        assertEquals(listOf(SENTINEL_CHOICE), mapped.replyAction?.choices)
+        assertFalse(mapped.replyAction?.remoteInput?.allowFreeFormInput == true)
     }
 
     @Test

@@ -41,12 +41,13 @@ When a notification arrives or updates, it passes through these rules in order:
 12. **Where Previews appear:** under app rows on Home, favourites and the app list alike, and on folders (maintainer decision, 2026-12-19).
 13. **Newest only:** each Favourite row displays at most **one** Preview — the newest eligible notification for `(package, profile)` ordered by `postTime` descending. Previews never cycle or stack multiple cards on Home.
 14. **Folder Previews:** a closed folder displays the newest eligible notification across its visible member apps, prefixed with that app's name (`"Signal · Alice: On my way"`).
-15. **De-duplication:**
-    - For `MessagingStyle` notifications (`EXTRA_MESSAGES`), show up to the two latest messages formatted as `"Sender: text"`.
-    - If the sender name matches the notification title (common in one-to-one chats), drop the duplicate prefix so `"Alice"` + `"Alice: Hey"` renders as `"Alice: Hey"`.
-    - If the notification title matches the app row's shown label (for example `"Calendar"`), omit the redundant title and show the body directly.
-    - If body text equals the title, render one line instead of repeating it.
-16. **Appearance and updates:** title on one line with a short relative timestamp (`"now"`, `"5m"`, `"2h"`) at the trailing end, plus up to two body lines in `onWallpaperVariant` over the adaptive wallpaper contrast scrim (`PLAN.md` §4). Updating an existing notification key replaces the Preview in place with no re-entry animation.
+15. **What a Preview says** (maintainer decision, 2026-12-23): a bold first line and up to two lines of text, never one run-together sentence.
+    - **Chat of two** (`MessagingStyle`): the other person's name, then the newest message. The user's own message starts with `"You: "`.
+    - **Group chat** (`EXTRA_IS_GROUP_CONVERSATION`, or a conversation title that differs from the sender): the group's name, then `"Sender: message"`.
+    - **Email** (`CATEGORY_EMAIL`): the sender, then the subject.
+    - **Lone `InboxStyle` summary:** the first line, split into its emphasised start and the rest.
+    - **Anything else:** the title, then the body. If the title matches the app row's shown label, or equals the body, only one of them is shown.
+16. **Appearance and updates:** the first line uses the semibold body style in `onWallpaper`, the text `onWallpaperVariant`, over the adaptive wallpaper contrast scrim (`PLAN.md` §4). A Preview whose notification carries a picture of the sender shows it as a 20 dp avatar before the name (rule 24a); it scales with the font size. A Preview without one shows no placeholder. The time is in the Row popup, not on Home. Updating an existing notification key replaces the Preview in place with no re-entry animation.
 17. **Tap behaviour:** a tap anywhere on the row, the Preview text included, opens the app. An arrow button at the end of a row with a Preview opens the Row popup with the app's notifications (maintainer decision, 2026-12-19).
 
 ### 2.4 Badges and progress indicators
@@ -62,10 +63,19 @@ When a notification arrives or updates, it passes through these rules in order:
 The Row popup is the popup that grows out of an app row on a row swipe ([app-popup.md](app-popup.md) rules 53 to 59). It, and not the long-press App sheet, holds an app's notifications.
 
 20. Inside the Row popup (`feature:apppopup`), active notifications for `(package, profile)` appear newest-first above shortcuts, showing up to 5 cards with a `"Show all (n)"` expander when more exist.
-21. Each card displays: title, full body up to 4 lines, relative timestamp, determinate/indeterminate progress bar if present, up to 3 standard action buttons from `notification.actions`, and a Dismiss icon button (for clearable notifications).
-22. **Tap card:** fires `notification.contentIntent` (using `ActivityOptions` with `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` on API 34+ so target apps launch cleanly). Auto-cancel notifications are removed from memory immediately.
+21. Each card has the sender's avatar (rule 24a), the title in one line with a short localised age beside it (`"2m"`, `"1h"`; TalkBack reads the full form), and then:
+    - **Chat:** the last three messages. They read from the oldest to the newest without ages of their own, because the age in the title is that of the newest one. A group names each sender above their messages; in a chat of two only the user's own messages are marked, `"You: "`. The newest message has up to 4 lines, the older ones 2.
+    - **Email:** the subject in the semibold body style, then the snippet up to 4 lines. The snippet is the big text without the subject it repeats.
+    - **Lone `InboxStyle` summary:** up to five lines, each with its sender above it in the semibold body style.
+    - **Anything else:** the body up to 4 lines.
+    - **Picture** (`BigPictureStyle`, or an image sent with the newest message): a 64 dp rounded thumbnail at the end of the text. It never widens the card.
+    - A progress bar if present, and the actions as one row of chips that starts under the text column and scrolls sideways: reactions, `"Reply"`, `"Mark as read"`, the app's other actions, then archive, delete and mute. The order comes from the meaning the app gives an action, never from its label.
+    - No dismiss button (maintainer decision, 2026-12-23): a card is dismissed by a swipe, by its TalkBack action `"Dismiss"`, or with `"Clear all"`.
+22. **Tap card:** fires `notification.contentIntent` (using `ActivityOptions` with `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` on API 34+ so target apps launch cleanly). The system cancels an auto-cancel notification only when its own shade opens it, so DastLauncher cancels it itself and removes it from memory at once.
 23. **Inline reply:** any `Notification.Action` whose `getRemoteInputs()` is non-empty renders a `"Reply"` action chip plus any `remoteInput.getChoices()` quick-reply chips. Tapping `"Reply"` reveals an inline text field and a `"Send"` icon button inside the card. Submitting packs the reply into an `Intent` via `RemoteInput.addResultsToIntent()`, fires `action.actionIntent`, shows `"Sending…"` briefly, and clears the field on success. If `actionIntent` fails, the typed text stays in the field and a snackbar reports `"Couldn't send reply"`.
-24. **Dismiss and Clear all:** tapping Dismiss or swiping a clearable card past the dismiss threshold calls `cancelNotification(key)` and removes it optimistically; if `onNotificationRemoved` does not confirm within 1 second (or the notification is non-clearable), the card restores and shows `"Can't be dismissed"` for non-clearable items. Non-clearable (`!sbn.isClearable()`) cards show no Dismiss button and resist swipe-to-dismiss with a spring return. When 2 or more clearable cards are present in the sheet, a `"Clear all"` text button cancels every clearable key for that app.
+24. **Dismiss and Clear all:** swiping a clearable card past the dismiss threshold, or its TalkBack action, removes it from the list and offers Undo for one second, then calls `cancelNotification(key)`. Non-clearable (`!sbn.isClearable()`) cards offer no dismiss action and spring back from a swipe with `"Can't be dismissed"`. When at least one clearable card is present, a `"Clear all"` text button cancels every clearable key for that app; with one card it is the way to clear it without a gesture.
+24a. **Avatars** (maintainer decision, 2026-12-23): the picture is the `Person` icon of the newest message that is not the user's, then `getLargeIcon()`. Without either, a chat or an email shows the initials of the name in a container tone picked from the name; other notifications show none, because the popup's header already carries the app's icon. The avatar has the icon shape chosen in Settings > Icons.
+24b. **Reading pictures:** the inbox keeps only a reference, never the bitmap. A card on screen asks the listener for the notification again, decodes the picture off the main thread, two at a time, centre-crops it to the size on screen and keeps it in a 4 MB in-memory cache. The cache drops a picture with its notification, halves itself when the launcher is hidden and empties itself in the background. Only bitmaps, resources and `content://` pictures are read; a refused, missing, broken or oversized one falls back to the initials without a log line.
 
 ### 2.6 Media controls on Home
 
@@ -125,7 +135,7 @@ The summary answers "what is waiting for me?" in one calm list, on request. It i
 | Zero eligible notifications | No Previews or badges on Home; the Row popup leaves out its Notifications block | Normal state |
 | Silent notifications only | Hidden on Home by default; Row popup shows them under `"Silent"` | Open Row popup, or turn on `"Show silent notifications on home"` |
 | System-redacted sensitive notification (Android 15+) | Row popup shows system placeholder text; Home Preview omits body | Grant `ROLE_HOME`, or open the notification directly |
-| Non-clearable notification | Dismiss button absent in Row popup; swipe snaps back with `"Can't be dismissed"` | Handle in owning app |
+| Non-clearable notification | No dismiss action in Row popup; swipe snaps back with `"Can't be dismissed"` | Handle in owning app |
 | Media paused | Card stays for 15 minutes (when `"Keep paused player briefly"` is On) | Tap Play, swipe it away (hides it until the player plays again), or wait 15 minutes |
 | Media session ended | Card collapses and space is freed | Normal state |
 | Work paused / Private Space locked | Work and private notifications and sessions purged from memory within 1 second | Turn work profile on / unlock Private Space |
@@ -150,8 +160,8 @@ All rows live in **Settings > Notifications and media**. Every switch takes effe
 
 ## 5. Accessibility
 
-- **TalkBack:** a Favourite row announces app name, badge state (`"3 unread notifications"` or `"downloading 45 percent"`), and Preview (`"Notification from Signal: Alice, On my way"`). Custom actions on the row: `"Open notification"` and (when clearable) `"Dismiss preview"`. Row popup notification cards group title, body, actions, `"Reply"`, and `"Dismiss"` in reading order. Media card buttons have explicit content descriptions (`"Previous track"`, `"Play"` / `"Pause"`, `"Next track"`, `"Open Spotify"`).
-- **Switch Access:** the arrow button is a separate focus stop from the app row launch target. Every Row popup action, `"Reply"`, `"Send"`, `"Dismiss"`, `"Clear all"`, and every media button is a `>= 48 dp` focus stop with no swipe required.
+- **TalkBack:** a Favourite row announces app name, badge state (`"3 unread notifications"` or `"downloading 45 percent"`), and Preview (`"Notification from Signal: Alice, On my way"`). Custom actions on the row: `"Open notification"` and (when clearable) `"Dismiss preview"`. Row popup notification cards group title and body in reading order and offer `"Dismiss"` as a custom action; the action chips and `"Reply"` follow. Media card buttons have explicit content descriptions (`"Previous track"`, `"Play"` / `"Pause"`, `"Next track"`, `"Open Spotify"`).
+- **Switch Access:** the arrow button is a separate focus stop from the app row launch target. Every Row popup action, `"Reply"`, `"Send"`, `"Clear all"`, and every media button is a `>= 48 dp` focus stop with no swipe required.
 - **Large text (200 %):** Previews wrap cleanly to 2 lines without horizontal clipping; badge shapes scale cleanly without covering row labels; media card artwork and `ButtonGroup` stack vertically if buttons do not fit on one row.
 - **Reduced motion:** Preview appearances, badge updates, swipe-to-dismiss snap-backs, and media card appearance/collapse snap or crossfade without spring overshoot.
 - **RTL:** Previews, badges, relative timestamps, and Row popup actions mirror for RTL layout direction. Playback transport buttons (`Previous`, `Play/Pause`, `Next`) remain left-to-right per Android media convention.
@@ -184,15 +194,16 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 4. Revoking listener access in system settings and returning to Home clears all Previews, counts, and Media controls, shows `"Needs access"` in Settings, and causes zero crashes.
 5. Simulated `onListenerDisconnected()` while permission remains granted triggers `requestRebind()` on resume and surfaces `"Notification access disconnected"` in Needs attention if still unbound after 5 seconds.
 6. Posting a group summary with two child notifications shows count `2` (not `3`) and displays the newest child's Preview; posting a lone summary shows `1`.
-7. Posting a `MessagingStyle` notification where title and sender are both `"Alice"` displays `"Alice: <text>"` without duplicating `"Alice"`; posting a notification whose title equals the app label omits the duplicate title.
+7. Posting a `MessagingStyle` notification where title and sender are both `"Alice"` displays `"Alice"` once, above the newest text; posting a notification whose title equals the app label omits the duplicate title.
 8. Tapping a Home Preview launches that notification's `contentIntent` (and clears auto-cancel notifications immediately), while tapping the app icon launches the app.
 9. With `"Show silent notifications on home"` Off, an `IMPORTANCE_LOW` notification shows no Home Preview and `0` badge count, yet appears under `"Silent"` inside the Row popup.
 10. Submitting an inline reply via `RemoteInput` inside the Row popup delivers the typed text to the test receiver's `PendingIntent` and clears the input field; a failing `PendingIntent` preserves the draft and shows a snackbar.
-11. Swiping or tapping Dismiss on a clearable card removes it via `cancelNotification(key)`; attempting to swipe a non-clearable card springs it back with `"Can't be dismissed"`.
+11. Swiping a clearable card, or its TalkBack action, removes it via `cancelNotification(key)`; attempting to swipe a non-clearable card springs it back with `"Can't be dismissed"`.
 12. Progress notifications (`EXTRA_PROGRESS_MAX = 100`) render a progress ring around the app icon and update live as progress advances.
 13. Media card appears when a test `MediaSession` enters `STATE_PLAYING`, updates on track metadata change, hides and pauses on a swipe and comes back when that player plays again (maintainer decision, 2026-12-20), stays 15 minutes when `STATE_PAUSED` (or hides immediately if setting is Off), and collapses immediately on `STATE_STOPPED` or session release.
 14. Locking Private Space or pausing the work profile clears all notifications and media sessions for that `UserHandle` from memory within 1 second.
 15. After a scripted session receiving notifications with distinctive sentinel strings and playing media with album art, inspecting the app's data directory (`Room`, `DataStore`, `cache/`, `files/`, `logcat`) finds zero occurrences of any notification text, sender, package notification key, or media title.
+15a. Fixtures shaped like Gmail, Messenger, WhatsApp, Instagram and Discord notifications give the cards of rules 15 and 21: no summary beside its children, sender, subject and snippet apart, the right sender on each message, and a refused `content://` avatar falls back to initials.
 16. `toString()` of every type in rule 36 contains none of its sentinel strings (one unit test each), and no image file exists in the cache or files directory after a session with avatars and album art (rule 35).
 17. The home menu's `"Notification summary"` row opens the summary; with access off it shows the access banner and no rows; with access on and nothing waiting it shows the empty state.
 18. Three notifications from one app and one from another give two rows, counts `3` and `1`, ordered by their newest notification; a silent or Private Space notification adds no row and no count.

@@ -8,8 +8,10 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Added
 - "What's new" sits on the first page of Settings and shows the notes of this version and of the earlier ones.
 - "Restart launcher" in Settings starts the launcher again without touching your data.
+- Notifications show who wrote: the profile picture of the sender, or the initials when there is none, in the shape you chose for icons.
 
 ### Changed
+- Notifications are easier to read. Chats show the last messages and who sent them, emails keep the sender, the subject and the text apart, and a sent photo appears as a small picture.
 - Settings are sorted into clear groups. Every item has its own icon and shows its current value, and long pages are split into shorter ones.
 - Search opens only after a clear swipe up: a long pull, or a short quick flick. A small pull just stretches Home a little, and search no longer shows through.
 - Swiping up or down on Home vibrates once, when search or the notifications open. Pulling and letting go is silent.
@@ -17,6 +19,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The alphabet, the app list and search now share one background, so nothing changes color or flickers between them.
 
 ### Fixed
+- An opened notification no longer comes back after a moment.
+- A notification stays in the launcher after a reply as long as the app keeps it.
 - The launcher no longer crashes when an icon pack is installed or chosen.
 - Large icon packs such as Whicons apply at once: the pack is read one time instead of again for every app.
 - Opening the icon pack settings no longer redraws every icon on Home.

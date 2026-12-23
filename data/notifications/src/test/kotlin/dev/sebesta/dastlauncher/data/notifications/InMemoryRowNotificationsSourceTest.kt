@@ -29,8 +29,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class InMemoryRowNotificationsSourceTest {
     private val chat = NotificationAppKey("com.example.chat", PERSONAL_SERIAL)
     private val settings = FakeLauncherSettingsStore()
@@ -39,6 +44,8 @@ class InMemoryRowNotificationsSourceTest {
         NotificationStore(OWN_PACKAGE),
         settings,
         appIndex,
+        NotificationPictureCache(),
+        NotificationIntentHandlerRegistration(),
         CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
     )
 

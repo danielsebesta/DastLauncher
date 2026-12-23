@@ -32,7 +32,6 @@ internal fun GlanceEndingText(title: String, ending: String, style: TextStyle, m
             modifier = modifier,
             style = style,
             color = DastTheme.onWallpaperColors.onWallpaperVariant,
-            maxLines = GLANCE_MAX_LINES,
         )
     }
 }

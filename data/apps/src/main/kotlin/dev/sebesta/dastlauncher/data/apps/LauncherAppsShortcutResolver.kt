@@ -4,7 +4,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
-import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
@@ -29,7 +28,7 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 internal class LauncherAppsShortcutResolver @Inject constructor(
     @ApplicationContext context: Context,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
-    private val origin: ClipRevealLaunchOrigin,
+    private val origin: LaunchOrigin,
 ) : ShortcutResolver {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
@@ -68,25 +67,29 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
         key: ShortcutKey,
         profiles: List<AppProfile>,
         sourceBounds: SourceBounds?,
-    ): ShortcutStartResult = withContext(dispatcher) {
-        val cached = cached(key, profiles)
-        when (val state = cached.resolved.state) {
-            is ResolvedShortcut.State.Disabled -> ShortcutStartResult.Disabled(state.message)
-            ResolvedShortcut.State.Missing, ResolvedShortcut.State.OwnerMissing -> ShortcutStartResult.Missing
-            ResolvedShortcut.State.Unavailable -> ShortcutStartResult.Refused
-            ResolvedShortcut.State.Ready -> startReady(key, cached.user, sourceBounds)
+    ): ShortcutStartResult {
+        val start = origin.startOf(key.stableId, sourceBounds)
+        val result = withContext(dispatcher) {
+            val cached = cached(key, profiles)
+            when (val state = cached.resolved.state) {
+                is ResolvedShortcut.State.Disabled -> ShortcutStartResult.Disabled(state.message)
+                ResolvedShortcut.State.Missing, ResolvedShortcut.State.OwnerMissing -> ShortcutStartResult.Missing
+                ResolvedShortcut.State.Unavailable -> ShortcutStartResult.Refused
+                ResolvedShortcut.State.Ready -> startReady(key, cached.user, start)
+            }
         }
+        if (result == ShortcutStartResult.Started) origin.onLaunched(key.stableId)
+        return result
     }
 
     override fun invalidateAll() {
         cache.clear()
     }
 
-    private fun startReady(key: ShortcutKey, user: UserHandle?, sourceBounds: SourceBounds?): ShortcutStartResult {
+    private fun startReady(key: ShortcutKey, user: UserHandle?, start: LaunchStart): ShortcutStartResult {
         if (user == null) return ShortcutStartResult.Refused
-        val bounds = sourceBounds?.let { Rect(it.left, it.top, it.right, it.bottom) }
         return try {
-            launcherApps.startShortcut(key.packageName, key.shortcutId, bounds, origin.options(sourceBounds), user)
+            launcherApps.startShortcut(key.packageName, key.shortcutId, start.sourceRect, start.optionsBundle, user)
             ShortcutStartResult.Started
         } catch (_: ActivityNotFoundException) {
             cache.remove(key)

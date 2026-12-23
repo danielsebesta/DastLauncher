@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -15,6 +16,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
@@ -88,10 +90,18 @@ private fun FolderMemberIcon(member: FolderMember) {
         ProfileKind.Personal -> null
     }
     if (id != null) {
-        AppIcon(id = id, label = member.name, size = Sizes.AppIcon, badge = badge, desaturated = member.suspended)
+        AppIcon(
+            id = id,
+            label = member.name,
+            modifier = Modifier.launchIcon(id, isLandingSpot = false),
+            size = Sizes.AppIcon,
+            badge = badge,
+            desaturated = member.suspended,
+        )
     } else {
         PlainAppIcon(
             label = member.name,
+            modifier = Modifier.launchIcon(member.id, isLandingSpot = false),
             size = Sizes.AppIcon,
             badge = badge,
             desaturated = member.suspended,

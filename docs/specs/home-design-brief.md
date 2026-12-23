@@ -139,9 +139,9 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 
 - Launch: every icon tracks its window bounds; launches pass those `sourceBounds` to
   `LauncherApps.startMainActivity` with `ActivityOptions.makeClipRevealAnimation` (or scale-up) anchored on the icon.
-- Return from an app (resume after really leaving the window, not after closing our own sheet): a short expressive
-  settle of home (scale 0.96 → 1, alpha 0.85 → 1, about 220 ms) and, if the last launched app's row is visible, a
-  spring pulse on its icon (1.12 → 1). Reduced motion: none.
+- Return from an app: rules 50a and 50b of [home-and-rail.md](home-and-rail.md). Where the system offers the gesture
+  navigation contract the window lands in the icon; elsewhere home settles from 97.5 % and the icon bounces once.
+  Reduced motion: none.
 - If the app was launched from the A–Z list, reset home to rest in `onStop()`, never in `onResume()`, so nothing jumps
   on return.
 - API 30+: `WallpaperManager.setWallpaperZoomOut` slightly zoomed while the list/search is open and released to 0 on

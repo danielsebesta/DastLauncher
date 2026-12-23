@@ -31,6 +31,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.input.onContextMenuKey
 import dev.sebesta.dastlauncher.core.ui.input.onSecondaryClick
+import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
@@ -210,7 +211,9 @@ private fun RowIcon(app: AppEntry, states: AppRowStates) {
     AppIcon(
         id = app.id,
         label = app.label,
-        modifier = if (states.dimmed) Modifier.graphicsLayer { alpha = DIMMED_ICON_ALPHA } else Modifier,
+        modifier = Modifier
+            .launchIcon(app.id, isLandingSpot = app.profileKind != ProfileKind.Private)
+            .then(if (states.dimmed) Modifier.graphicsLayer { alpha = DIMMED_ICON_ALPHA } else Modifier),
         size = Sizes.HomeRowIcon,
         desaturated = states.suspended,
         badge = when {

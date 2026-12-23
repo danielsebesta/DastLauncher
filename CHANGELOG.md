@@ -5,7 +5,12 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- With gesture navigation on Pixel and other phones close to plain Android, a closing app shrinks back into its icon on Home.
+
 ### Changed
+- Apps open out of their icon, also from folders and from search. The icon answers the tap with a short dip.
+- Coming back from an app you opened, Home settles gently and the icon bounces once. This no longer plays after a visit to Settings.
 - Search opens only after a clear swipe up: a long pull, or a short quick flick. A small pull just stretches Home a little, and search no longer shows through.
 - Swiping up or down on Home vibrates once, when search or the notifications open. Pulling and letting go is silent.
 

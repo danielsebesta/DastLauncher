@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppRow
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
@@ -50,6 +51,7 @@ internal fun AppResultRow(
             AppIcon(
                 id = row.appId,
                 label = row.label,
+                modifier = Modifier.launchIcon(row.appId, isLandingSpot = false),
                 badge = row.profile.badge(),
                 desaturated = suspended,
             )

@@ -150,7 +150,7 @@ private fun WizardPagePreview() {
     DastLauncherTheme {
         Surface {
             WizardPage(
-                title = "Your apps, one thumb away",
+                title = "Every app, one swipe away",
                 text = "All your apps in one list.",
                 actions = { Button(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("Continue") } },
                 demo = { WallpaperSample(Modifier.fillMaxSize()) {} },

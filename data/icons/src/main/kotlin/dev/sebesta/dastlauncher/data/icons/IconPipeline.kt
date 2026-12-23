@@ -24,7 +24,6 @@ import dev.sebesta.dastlauncher.data.icons.resolve.ResolvedIcon
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
-import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import java.util.Calendar
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -42,12 +41,6 @@ internal class IconPipeline @Inject constructor(
     private val diskCache: IconDiskCache? = null,
     private val privateProfileGuard: PrivateProfileGuard = PrivateProfileGuard(platform),
 ) {
-    @Volatile
-    private var materialSymbolsDefault = false
-
-    @Volatile
-    private var unknownAppIconFallback = UnknownAppIconFallback.Default
-
     @Volatile
     private var tweaks = IconTweaks()
     private val kinds = LruCache<String, AppIconKind>(KIND_CACHE_ENTRIES)
@@ -86,10 +79,6 @@ internal class IconPipeline @Inject constructor(
                 append(":tweaks=")
                 append(tweaks.contrastPercent)
                 append(tweaks.invert)
-            }
-            if (materialSymbolsDefault) {
-                append(":symbols=1:")
-                append(unknownAppIconFallback.name)
             }
         }
         return IconDiskCacheKey.of(
@@ -169,12 +158,6 @@ internal class IconPipeline @Inject constructor(
         platform.forgetPackage(packageName)
         kinds.snapshot().keys.filter { it.isKeyOfPackage(packageName) }.forEach(kinds::remove)
         diskCache?.evictPackage(packageName)
-    }
-
-    fun setMaterialSymbolsDefault(enabled: Boolean) {
-        if (materialSymbolsDefault == enabled) return
-        materialSymbolsDefault = enabled
-        forgetAllKinds()
     }
 
     fun setTweaks(next: IconTweaks) {
@@ -269,12 +252,6 @@ internal class IconPipeline @Inject constructor(
             is CategoryFallbackGlyph.Symbol -> AppIconKind.Symbol
             CategoryFallbackGlyph.NeutralRing -> AppIconKind.Monogram
         }
-    }
-
-    fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
-        if (unknownAppIconFallback == fallback) return
-        unknownAppIconFallback = fallback
-        forgetAllKinds()
     }
 
     fun forgetProfile(profileSerial: Long) {
@@ -561,21 +538,6 @@ internal class IconPipeline @Inject constructor(
                 platformHasMonochrome = platformHasMonochrome,
                 packs = packs,
                 dayOfMonth = Calendar.getInstance().get(Calendar.DAY_OF_MONTH),
-                applicationCategory = if (materialSymbolsDefault) {
-                    platform.applicationCategory(id).takeIf {
-                        it >= 0
-                    }
-                } else {
-                    null
-                },
-                materialSymbolsDefault = materialSymbolsDefault,
-                intentSymbol = if (materialSymbolsDefault) platform.symbolForIntents(id) else null,
-                unknownAppIconFallback = unknownAppIconFallback,
-                unknownAppMonogram = if (materialSymbolsDefault) {
-                    platform.monogramForLauncherActivity(id)
-                } else {
-                    "?"
-                },
             ),
         )
     }

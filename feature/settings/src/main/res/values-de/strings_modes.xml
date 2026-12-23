@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_modes_title">Modi</string>
-    <string name="settings_modes_summary_none">Automatisch</string>
-    <string name="settings_modes_summary_pinned">%1$s angeheftet</string>
     <string name="settings_modes_summary_active">%1$s aktiv</string>
     <string name="settings_modes_add">Modus hinzufügen</string>
     <string name="settings_modes_limit">Bis zu 16 Modi möglich</string>
     <string name="settings_modes_empty">Noch keine Modi. Ein Modus zeigt eigene Favoriten und blendet Apps aus – per Zeitplan, per NFC-Tag oder wenn du ihn wählst.</string>
-    <string name="settings_modes_automatic">Automatisch (Zeitplan und NFC)</string>
+    <string name="settings_modes_automatic">Automatisch</string>
     <string name="settings_modes_active">Aktiv</string>
-    <string name="settings_modes_active_manual">Aktiv, von dir angeheftet</string>
-    <string name="settings_modes_active_nfc">Aktiv, NFC-Tag</string>
-    <string name="settings_modes_active_schedule">Aktiv, Zeitplan</string>
     <string name="settings_modes_manual_only">Nur manuell</string>
     <string name="settings_modes_weekdays">Wochentags</string>
     <string name="settings_modes_weekend">Am Wochenende</string>
@@ -64,7 +59,7 @@
         <item quantity="one">%1$d App in einem Modus ist noch nicht installiert und bleibt im Modus.</item>
         <item quantity="other">%1$d Apps in Modi sind noch nicht installiert und bleiben in ihren Modi.</item>
     </plurals>
-    <string name="settings_modes_intro">Ein Modus gibt dem Startbildschirm eigene Favoriten, ausgeblendete Apps und ein eigenes Hintergrundbild. Er schaltet sich per Zeitplan, per NFC-Tag oder auf deine Wahl ein.</string>
+    <string name="settings_modes_intro">Modi ändern Favoriten, ausgeblendete Apps und Hintergrund.</string>
     <string name="settings_modes_group_current">Aktiver Modus</string>
     <string name="settings_modes_group_list">Deine Modi</string>
     <string name="settings_mode_group_home">Auf dem Startbildschirm</string>

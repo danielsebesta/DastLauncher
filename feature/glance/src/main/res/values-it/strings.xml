@@ -201,7 +201,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s connesso, batteria al %2$d%%</string>
   <string name="glance_bluetooth_action_choose">Scegli dispositivo Bluetooth</string>
   <string name="glance_menu_bluetooth">Dispositivo Bluetooth</string>
-  <string name="glance_menu_bluetooth_summary">Mostra un dispositivo connesso e la sua batteria</string>
+  <string name="glance_menu_bluetooth_summary">Nome e livello batteria</string>
   <string name="glance_menu_bluetooth_choose">Scegli dispositivo</string>
   <string name="glance_bluetooth_title">Dispositivo Bluetooth</string>
   <string name="glance_bluetooth_show_on_home">Mostra nella schermata Home</string>
@@ -239,7 +239,7 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Adesso</string>
   <string name="glance_menu_steps">Passi</string>
-  <string name="glance_menu_steps_summary">I passi di oggi da Connessione Salute</string>
+  <string name="glance_menu_steps_summary">Da Health Connect</string>
   <string name="glance_action_open_steps">Apri i passi</string>
   <string name="glance_steps_privacy_title">I tuoi passi restano su questo telefono</string>
   <string name="glance_steps_privacy_reads">DastLauncher legge i passi di oggi e li mostra accanto alla data. Non legge altro da Connessione Salute e non vi scrive nulla.</string>

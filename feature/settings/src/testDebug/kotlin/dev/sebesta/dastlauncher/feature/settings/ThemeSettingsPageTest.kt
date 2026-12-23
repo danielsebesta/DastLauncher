@@ -1,11 +1,13 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -31,9 +33,16 @@ internal class ThemeSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theBlackBackgroundRowTogglesAtOnce() {
         show(SettingsPreviewData.theme)
-        composeRule.onNodeWithText("Pure black dark theme").performClick()
+        composeRule.onNodeWithText("Pure black").performClick()
 
         assertEquals(SettingsEvent.PitchBlackChanged(on = false), events.single())
+    }
+
+    @Test
+    fun theBlackBackgroundRowRestsWhileTheThemeIsLight() {
+        show(SettingsPreviewData.theme.copy(appearance = AppearanceSettings(theme = ThemeMode.Light)))
+
+        composeRule.onNode(hasText("Pure black") and hasClickAction()).assertIsNotEnabled()
     }
 
     @Test

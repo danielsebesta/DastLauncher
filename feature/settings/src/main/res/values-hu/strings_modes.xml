@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_modes_title">Módok</string>
-    <string name="settings_modes_summary_none">Automatikus</string>
-    <string name="settings_modes_summary_pinned">%1$s rögzítve</string>
     <string name="settings_modes_summary_active">%1$s aktív</string>
     <string name="settings_modes_add">Mód hozzáadása</string>
     <string name="settings_modes_limit">Legfeljebb 16 mód lehet</string>
     <string name="settings_modes_empty">Még nincsenek módok. Egy mód saját kedvenceket mutat és alkalmazásokat rejt el: ütemezés szerint, NFC-címkével vagy amikor kiválasztja.</string>
-    <string name="settings_modes_automatic">Automatikus (ütemezés és NFC)</string>
+    <string name="settings_modes_automatic">Automatikus</string>
     <string name="settings_modes_active">Aktív</string>
-    <string name="settings_modes_active_manual">Aktív, kézzel rögzítve</string>
-    <string name="settings_modes_active_nfc">Aktív, NFC-címke</string>
-    <string name="settings_modes_active_schedule">Aktív, ütemezés</string>
     <string name="settings_modes_manual_only">Csak kézi</string>
     <string name="settings_modes_weekdays">Hétköznapok</string>
     <string name="settings_modes_weekend">Hétvége</string>
@@ -64,7 +59,7 @@
         <item quantity="one">%1$d módban lévő alkalmazás még nincs telepítve. A módban marad.</item>
         <item quantity="other">%1$d módban lévő alkalmazás még nincs telepítve. A módokban maradnak.</item>
     </plurals>
-    <string name="settings_modes_intro">Egy mód saját kedvenceket, rejtett alkalmazásokat és háttérképet ad a kezdőképernyőnek. Ütemezés szerint, NFC-címkével vagy a választására kapcsol be.</string>
+    <string name="settings_modes_intro">A módok módosítják a kedvenceket, a rejtett appokat és a háttérképet.</string>
     <string name="settings_modes_group_current">Használt mód</string>
     <string name="settings_modes_group_list">Módjai</string>
     <string name="settings_mode_group_home">A kezdőképernyőn</string>

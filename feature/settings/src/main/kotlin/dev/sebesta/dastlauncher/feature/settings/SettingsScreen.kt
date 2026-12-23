@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -27,7 +29,6 @@ import dev.sebesta.dastlauncher.core.ui.back.BackPreviewHandler
 import dev.sebesta.dastlauncher.core.ui.back.rememberBackPreview
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
-import dev.sebesta.dastlauncher.feature.settings.modes.ModesRootSummary
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
@@ -45,7 +46,6 @@ internal fun SettingsScreen(
     clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
     clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
-    modes: ModesRootSummary = ModesRootSummary.Automatic,
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val backPreview = rememberBackPreview()
@@ -53,6 +53,7 @@ internal fun SettingsScreen(
     LaunchedEffect(state.page) { backPreview.reset() }
     val highlight = SettingHighlight(state.highlight) { onEvent(SettingsEvent.HighlightShown) }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val rootList = rememberLazyListState()
     CompositionLocalProvider(LocalSettingHighlight provides highlight) {
         Surface(modifier = modifier.fillMaxSize()) {
             AnimatedStateContent(
@@ -62,7 +63,7 @@ internal fun SettingsScreen(
                 label = "settings page",
             ) { page, pageState ->
                 if (page == SettingsPage.Root) {
-                    SettingsRootScaffold(state = pageState, onEvent = onEvent, clockStyle = clockStyle, modes = modes)
+                    SettingsRootScaffold(state = pageState, onEvent = onEvent, list = rootList)
                 } else {
                     SettingsSubPage(
                         state = pageState,
@@ -84,8 +85,7 @@ internal fun SettingsScreen(
 private fun SettingsRootScaffold(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
-    clockStyle: GlanceClockStyle,
-    modes: ModesRootSummary,
+    list: LazyListState,
 ) {
     val scroll = rememberDastTopAppBarScroll()
     Column(
@@ -97,7 +97,7 @@ private fun SettingsRootScaffold(
             .nestedScroll(scroll.nestedScrollConnection),
     ) {
         SettingsHeader(title = stringResource(SettingsPage.Root.title), scroll = scroll)
-        SettingsRootList(state, onEvent, Modifier.weight(1f), clockStyle, modes)
+        SettingsRootList(state, onEvent, Modifier.weight(1f), list)
     }
 }
 

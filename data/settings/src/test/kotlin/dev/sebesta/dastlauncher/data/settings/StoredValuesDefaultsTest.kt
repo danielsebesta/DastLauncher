@@ -104,18 +104,6 @@ class StoredValuesDefaultsTest {
     }
 
     @Test
-    fun `unknown app icon fallback reads its storage key and defaults`() {
-        assertEquals(UnknownAppIconFallback.AppIcon, UnknownAppIconFallback.fromStorageKey("app_icon"))
-        assertEquals(UnknownAppIconFallback.Monogram, UnknownAppIconFallback.fromStorageKey("monogram"))
-        assertEquals(UnknownAppIconFallback.Ring, UnknownAppIconFallback.fromStorageKey("ring"))
-        assertEquals(UnknownAppIconFallback.Default, UnknownAppIconFallback.fromStorageKey(null))
-        assertEquals(UnknownAppIconFallback.Default, UnknownAppIconFallback.fromStorageKey("sparkles"))
-        for (fallback in UnknownAppIconFallback.entries) {
-            assertEquals(fallback, UnknownAppIconFallback.fromStorageKey(fallback.storageKey))
-        }
-    }
-
-    @Test
     fun `return position window defaults to thirty seconds`() {
         assertEquals(ReturnPositionWindow.ThirtySeconds, ReturnPositionWindow.default)
         assertEquals(Duration.ofSeconds(30), ReturnPositionWindow.default.duration)

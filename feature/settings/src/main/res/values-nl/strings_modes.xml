@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_modes_title">Modi</string>
-    <string name="settings_modes_summary_none">Automatisch</string>
-    <string name="settings_modes_summary_pinned">%1$s vastgezet</string>
     <string name="settings_modes_summary_active">%1$s actief</string>
     <string name="settings_modes_add">Modus toevoegen</string>
     <string name="settings_modes_limit">Je kunt maximaal 16 modi hebben</string>
     <string name="settings_modes_empty">Nog geen modi. Een modus toont eigen favorieten en verbergt apps, volgens een schema, via een NFC-tag of wanneer je de modus kiest.</string>
-    <string name="settings_modes_automatic">Automatisch (schema en NFC)</string>
+    <string name="settings_modes_automatic">Automatisch</string>
     <string name="settings_modes_active">Actief</string>
-    <string name="settings_modes_active_manual">Actief, door jou vastgezet</string>
-    <string name="settings_modes_active_nfc">Actief, NFC-tag</string>
-    <string name="settings_modes_active_schedule">Actief, schema</string>
     <string name="settings_modes_manual_only">Alleen handmatig</string>
     <string name="settings_modes_weekdays">Weekdagen</string>
     <string name="settings_modes_weekend">Weekend</string>
@@ -64,7 +59,7 @@
         <item quantity="one">%1$d app in een modus is nog niet geïnstalleerd. De app blijft in de modus.</item>
         <item quantity="other">%1$d apps in modi zijn nog niet geïnstalleerd. Ze blijven in hun modus.</item>
     </plurals>
-    <string name="settings_modes_intro">Een modus geeft je startscherm eigen favorieten, verborgen apps en achtergrond. Hij gaat aan volgens een schema, met een NFC-tag of wanneer je hem kiest.</string>
+    <string name="settings_modes_intro">Modi wijzigen je favorieten, verborgen apps en achtergrond.</string>
     <string name="settings_modes_group_current">Modus in gebruik</string>
     <string name="settings_modes_group_list">Je modi</string>
     <string name="settings_mode_group_home">Op het startscherm</string>

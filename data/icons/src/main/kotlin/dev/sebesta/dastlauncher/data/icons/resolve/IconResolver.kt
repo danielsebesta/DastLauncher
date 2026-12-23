@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
-import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 
 internal object IconResolver {
     const val CALENDAR_DAY_COUNT = 31
@@ -11,36 +10,7 @@ internal object IconResolver {
         chosenDrawable(request)
             ?: forcedPlatform(request)
             ?: SpecificIconLookup.find(request)
-            ?: globalSymbol(request)
             ?: platformIcon(request)
-
-    private fun globalSymbol(request: IconResolveRequest): ResolvedIcon? {
-        if (!request.materialSymbolsDefault || request.choice !is PerAppIconChoice.Automatic) return null
-        val symbol = dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCategoryDefaults.symbolFor(
-            request.applicationCategory,
-            request.intentSymbol,
-            request.packageName,
-        )
-        val glyph = symbol?.let { name ->
-            MaterialSymbolCatalog.codepointOf(name)?.let { codepoint ->
-                ResolvedIcon.BundledSymbol(
-                    name,
-                    codepoint,
-                    dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole.Primary,
-                )
-            }
-        }
-        val tint = dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole.Primary
-        return glyph ?: when (request.unknownAppIconFallback) {
-            UnknownAppIconFallback.AppIcon -> null
-
-            UnknownAppIconFallback.Ring ->
-                ResolvedIcon.BundledMonogram(text = "", tintRole = tint, ring = true)
-
-            UnknownAppIconFallback.Monogram ->
-                ResolvedIcon.BundledMonogram(request.unknownAppMonogram, tint)
-        }
-    }
 
     private fun chosenDrawable(request: IconResolveRequest): ResolvedIcon? {
         val choice = request.choice

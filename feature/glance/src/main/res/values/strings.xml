@@ -201,7 +201,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s connected, battery at %2$d%%</string>
   <string name="glance_bluetooth_action_choose">Choose Bluetooth device</string>
   <string name="glance_menu_bluetooth">Bluetooth device</string>
-  <string name="glance_menu_bluetooth_summary">Show a connected device and its battery</string>
+  <string name="glance_menu_bluetooth_summary">Name and battery level</string>
   <string name="glance_menu_bluetooth_choose">Choose device</string>
   <string name="glance_bluetooth_title">Bluetooth device</string>
   <string name="glance_bluetooth_show_on_home">Show on Home</string>
@@ -240,7 +240,7 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Just now</string>
   <string name="glance_menu_steps">Steps</string>
-  <string name="glance_menu_steps_summary">Today\'s steps from Health Connect</string>
+  <string name="glance_menu_steps_summary">From Health Connect</string>
   <string name="glance_action_open_steps">Open steps</string>
   <string name="glance_steps_privacy_title">Your steps stay on this phone</string>
   <string name="glance_steps_privacy_reads">DastLauncher reads today\'s number of steps and shows it next to the date. It reads nothing else from Health Connect and writes nothing to it.</string>

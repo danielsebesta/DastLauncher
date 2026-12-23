@@ -81,7 +81,7 @@ internal class TextSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theFontSizeRowShowsTheCurrentStepAndALivePreview() {
+    fun theFontSizeRowShowsTheCurrentStep() {
         show(
             SettingsPreviewData.text.copy(
                 appearance = AppearanceSettings(fontSize = FontSize.Small),
@@ -90,6 +90,5 @@ internal class TextSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Font size").performScrollTo()
 
         composeRule.onNodeWithText("Small").assertIsDisplayed()
-        composeRule.onAllNodesWithText("The quick brown fox jumps over the lazy dog").onFirst().assertIsDisplayed()
     }
 }

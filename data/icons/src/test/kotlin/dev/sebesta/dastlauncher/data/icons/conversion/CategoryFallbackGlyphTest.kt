@@ -38,16 +38,7 @@ class CategoryFallbackGlyphTest {
     }
 
     @Test
-    fun `intent and known package refine the category as the symbols default does`() {
-        val calendar = CategoryFallbackGlyph.forCategory(
-            ApplicationInfo.CATEGORY_PRODUCTIVITY,
-            intentSymbol = "calendar_today",
-            packageName = "com.example.calendar",
-        )
-        assertEquals(
-            CategoryFallbackGlyph.Symbol("calendar_today", ApplicationInfo.CATEGORY_PRODUCTIVITY),
-            calendar,
-        )
+    fun `a known package refines the category`() {
         val contacts = CategoryFallbackGlyph.forCategory(
             ApplicationInfo.CATEGORY_SOCIAL,
             packageName = "com.google.android.contacts",

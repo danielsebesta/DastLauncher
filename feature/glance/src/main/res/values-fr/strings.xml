@@ -206,7 +206,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s connecté, batterie à %2$d\u00A0%%</string>
   <string name="glance_bluetooth_action_choose">Choisir un appareil Bluetooth</string>
   <string name="glance_menu_bluetooth">Appareil Bluetooth</string>
-  <string name="glance_menu_bluetooth_summary">Afficher un appareil connecté et sa batterie</string>
+  <string name="glance_menu_bluetooth_summary">Nom et niveau de batterie</string>
   <string name="glance_menu_bluetooth_choose">Choisir un appareil</string>
   <string name="glance_bluetooth_title">Appareil Bluetooth</string>
   <string name="glance_bluetooth_show_on_home">Afficher sur l\'écran d\'accueil</string>
@@ -244,7 +244,7 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">À l\'instant</string>
   <string name="glance_menu_steps">Pas</string>
-  <string name="glance_menu_steps_summary">Vos pas du jour depuis Santé Connect</string>
+  <string name="glance_menu_steps_summary">Depuis Health Connect</string>
   <string name="glance_action_open_steps">Ouvrir les pas</string>
   <string name="glance_steps_privacy_title">Vos pas restent sur ce téléphone</string>
   <string name="glance_steps_privacy_reads">DastLauncher lit le nombre de pas du jour et l\'affiche à côté de la date. Il ne lit rien d\'autre dans Santé Connect et n\'y écrit rien.</string>

@@ -48,35 +48,6 @@ class ModesNavigationTest {
     }
 
     @Test
-    fun `the root summary says pinned, then active, then automatic`() {
-        val work = LauncherMode(id = "work", name = "Work")
-        assertEquals(
-            ModesRootSummary.Automatic,
-            ModesNavigation.rootSummary(ModesUiState()),
-        )
-        assertEquals(
-            ModesRootSummary.Active("Work"),
-            ModesNavigation.rootSummary(
-                ModesUiState(modes = listOf(work), active = ActiveMode(work, ModeActivation.Schedule)),
-            ),
-        )
-        assertEquals(
-            ModesRootSummary.Pinned("Work"),
-            ModesNavigation.rootSummary(
-                ModesUiState(
-                    modes = listOf(work),
-                    manualModeId = "work",
-                    active = ActiveMode(work, ModeActivation.Manual),
-                ),
-            ),
-        )
-        assertEquals(
-            ModesRootSummary.Automatic,
-            ModesNavigation.rootSummary(ModesUiState(modes = listOf(work), manualModeId = "gone")),
-        )
-    }
-
-    @Test
     fun `a picker cannot hand the editor a private entry`() {
         val draft = LauncherMode(
             id = "work",

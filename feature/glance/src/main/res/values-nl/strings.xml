@@ -201,7 +201,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s verbonden, accu op %2$d %%</string>
   <string name="glance_bluetooth_action_choose">Bluetooth-apparaat kiezen</string>
   <string name="glance_menu_bluetooth">Bluetooth-apparaat</string>
-  <string name="glance_menu_bluetooth_summary">Een verbonden apparaat en de accu ervan tonen</string>
+  <string name="glance_menu_bluetooth_summary">Naam en batterijniveau</string>
   <string name="glance_menu_bluetooth_choose">Apparaat kiezen</string>
   <string name="glance_bluetooth_title">Bluetooth-apparaat</string>
   <string name="glance_bluetooth_show_on_home">Tonen op het startscherm</string>
@@ -239,7 +239,7 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Zojuist</string>
   <string name="glance_menu_steps">Stappen</string>
-  <string name="glance_menu_steps_summary">Je stappen van vandaag uit Health Connect</string>
+  <string name="glance_menu_steps_summary">Uit Health Connect</string>
   <string name="glance_action_open_steps">Stappen openen</string>
   <string name="glance_steps_privacy_title">Je stappen blijven op deze telefoon</string>
   <string name="glance_steps_privacy_reads">DastLauncher leest je aantal stappen van vandaag en toont het naast de datum. Verder leest de app niets uit Health Connect en schrijft er niets naartoe.</string>

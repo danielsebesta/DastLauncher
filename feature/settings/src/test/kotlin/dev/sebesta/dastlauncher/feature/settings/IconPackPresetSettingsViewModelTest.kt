@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
-import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeCustomFontStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
@@ -55,9 +54,9 @@ class IconPackPresetSettingsViewModelTest {
     )
 
     @Test
-    fun selectingMaterialYouClearsThePackAndTheSymbols() = runTest {
+    fun selectingTheWallpaperColoursClearsThePackAndTheOriginalIcons() = runTest {
         iconPackSettings.select("org.example.themed")
-        settings.setMaterialSymbolsDefault(true)
+        settings.setOriginalIcons(true)
         val viewModel = viewModel()
 
         viewModel.uiState.test {
@@ -68,7 +67,7 @@ class IconPackPresetSettingsViewModelTest {
         }
 
         assertEquals(emptyList<String>(), iconPackSettings.selectedValue)
-        assertFalse(settings.appearance.value.materialSymbolsDefault)
+        assertFalse(settings.appearance.value.originalIcons)
         val state = viewModel.uiState.value
         assertEquals(emptyList<String>(), state.selectedIconPacks)
         assertEquals(
@@ -78,45 +77,26 @@ class IconPackPresetSettingsViewModelTest {
     }
 
     @Test
-    fun selectingMaterialSymbolsEnablesDistinctGlobalDefault() = runTest {
+    fun selectingTheOriginalIconsClearsThePack() = runTest {
         iconPackSettings.select("org.example.basic")
         val viewModel = viewModel()
 
         viewModel.uiState.test {
             awaitItem()
-            viewModel.onEvent(SettingsEvent.IconSourcePresetSelected(IconSourcePreset.MaterialSymbols))
+            viewModel.onEvent(SettingsEvent.IconSourcePresetSelected(IconSourcePreset.Original))
             advanceUntilIdle()
             cancelAndIgnoreRemainingEvents()
         }
 
         assertEquals(emptyList<String>(), iconPackSettings.selectedValue)
-        assertTrue(settings.appearance.value.materialSymbolsDefault)
+        assertTrue(settings.appearance.value.originalIcons)
         val state = viewModel.uiState.value
         assertEquals(
-            IconSourcePreset.MaterialSymbols,
+            IconSourcePreset.Original,
             selectedIconSourcePreset(
                 state.selectedIconPacks,
-                state.appearance.materialSymbolsDefault,
+                state.appearance.originalIcons,
             ),
-        )
-    }
-
-    @Test
-    fun selectingRingFallbackUpdatesAppearance() = runTest {
-        settings.setMaterialSymbolsDefault(true)
-        val viewModel = viewModel()
-
-        viewModel.uiState.test {
-            awaitItem()
-            viewModel.onEvent(SettingsEvent.UnknownAppIconFallbackSelected(UnknownAppIconFallback.Ring))
-            advanceUntilIdle()
-            cancelAndIgnoreRemainingEvents()
-        }
-
-        assertEquals(UnknownAppIconFallback.Ring, settings.appearance.value.unknownAppIconFallback)
-        assertEquals(
-            UnknownAppIconFallback.Ring,
-            viewModel.uiState.value.appearance.unknownAppIconFallback,
         )
     }
 
@@ -133,7 +113,7 @@ class IconPackPresetSettingsViewModelTest {
 
         val state = viewModel.uiState.value
         assertEquals(listOf("org.example.basic"), state.selectedIconPacks)
-        assertFalse(state.appearance.materialSymbolsDefault)
+        assertFalse(state.appearance.originalIcons)
         assertNull(selectedIconSourcePreset(state.selectedIconPacks))
     }
 }

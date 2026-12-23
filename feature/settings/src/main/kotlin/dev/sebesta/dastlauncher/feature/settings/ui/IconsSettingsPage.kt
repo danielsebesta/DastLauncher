@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Android
-import androidx.compose.material.icons.outlined.EmojiSymbols
+import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.Icon
@@ -49,6 +49,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.pickerSummaryRes
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
 import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 import kotlin.coroutines.cancellation.CancellationException
@@ -65,7 +66,7 @@ internal fun IconsSettingsPage(
     val selectedPack = state.selectedIconPacks.firstOrNull()
     val selectedPreset = selectedIconSourcePreset(
         state.selectedIconPacks,
-        state.appearance.materialSymbolsDefault,
+        state.appearance.originalIcons,
     )
     Surface(modifier = modifier) {
         SettingsPageColumn(modifier = Modifier.fillMaxSize().testTag(ICONS_PAGE_LIST_TEST_TAG)) {
@@ -83,31 +84,25 @@ internal fun IconsSettingsPage(
                             )
                         }
                     }
-                    unindexed(state.installedIconPacks) { pack ->
-                        IconPackOptionRow(
-                            label = pack.label,
-                            summary = if (pack.themed) stringResource(R.string.settings_icon_pack_themed) else null,
-                            leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
-                            selected = selectedPack == pack.packageName,
-                            enabled = !state.isLoading,
-                            onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
-                        )
-                    }
                 }
             }
-            val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-            val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
-            AnimatedVisibility(
-                visible = selectedPreset == IconSourcePreset.MaterialSymbols,
-                enter = fadeIn(effects) + expandVertically(spatial),
-                exit = fadeOut(effects) + shrinkVertically(spatial),
-                label = "unknown app icon fallback",
-            ) {
-                UnknownAppIconFallbackSection(
-                    selected = state.appearance.unknownAppIconFallback,
-                    enabled = !state.isLoading,
-                    onEvent = onEvent,
-                )
+            if (state.installedIconPacks.isNotEmpty()) {
+                SettingAnchor(SearchableSetting.IconPacks) {
+                    SettingsGroup(stringResource(R.string.settings_icon_packs_heading)) {
+                        SettingsCardGroup {
+                            unindexed(state.installedIconPacks) { pack ->
+                                IconPackOptionRow(
+                                    label = pack.label,
+                                    summary = null,
+                                    leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
+                                    selected = selectedPack == pack.packageName,
+                                    enabled = !state.isLoading,
+                                    onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
+                                )
+                            }
+                        }
+                    }
+                }
             }
             IconLookGroup(state, onEvent)
         }
@@ -116,7 +111,7 @@ internal fun IconsSettingsPage(
 
 private fun IconSourcePreset.leadingIcon(): ImageVector = when (this) {
     IconSourcePreset.MaterialYou -> Icons.Outlined.Palette
-    IconSourcePreset.MaterialSymbols -> Icons.Outlined.EmojiSymbols
+    IconSourcePreset.Original -> Icons.Outlined.Apps
 }
 
 @Composable
@@ -202,12 +197,12 @@ private fun IconsSettingsPagePreview() {
 
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
-private fun IconsSettingsPageMaterialSymbolsPreview() {
+private fun IconsSettingsPageOriginalPreview() {
     DastLauncherTheme {
         IconsSettingsPage(
             state = SettingsUiState(
                 isLoading = false,
-                appearance = AppearanceSettings(materialSymbolsDefault = true),
+                appearance = AppearanceSettings(originalIcons = true),
                 installedIconPacks = listOf(
                     InstalledIconPackOption("example.pack", "Sample icons", themed = false),
                 ),

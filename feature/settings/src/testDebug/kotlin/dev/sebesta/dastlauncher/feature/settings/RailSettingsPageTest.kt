@@ -16,9 +16,9 @@ internal class RailSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theRailSwitchesToggleAtOnce() {
         show(SettingsPreviewData.rail)
-        composeRule.onNode(hasText("Alphabet rail") and hasClickAction()).performScrollTo().performClick()
-        composeRule.onNodeWithText("Vibrate on each letter").performScrollTo().performClick()
-        composeRule.onNodeWithText("Sort each letter by usage").performScrollTo().performClick()
+        composeRule.onNode(hasText("Show alphabet rail") and hasClickAction()).performScrollTo().performClick()
+        composeRule.onNodeWithText("Haptic feedback").performScrollTo().performClick()
+        composeRule.onNodeWithText("Sort by usage").performScrollTo().performClick()
 
         assertEquals(
             listOf<SettingsEvent>(
@@ -33,7 +33,7 @@ internal class RailSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theThumbSideRowAppliesTheChoiceItOffers() {
         show(SettingsPreviewData.rail)
-        composeRule.onNodeWithText("Thumb side").performClick()
+        composeRule.onNodeWithText("Position").performClick()
         composeRule.onAllNodesWithText("Right").onFirst().performClick()
 
         assertEquals(SettingsEvent.ThumbSideSelected(ThumbSide.Right), events.single())

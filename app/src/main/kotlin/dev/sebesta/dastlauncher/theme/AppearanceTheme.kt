@@ -11,6 +11,7 @@ internal fun AppearanceTheme(
 ) {
     DastLauncherTheme(
         themeMode = appearance.theme,
+        pitchBlack = appearance.pitchBlack,
         font = appearance.font,
         fontSize = appearance.fontSize,
         content = content,

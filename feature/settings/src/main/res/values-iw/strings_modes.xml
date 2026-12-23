@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_modes_title">מצבים</string>
-    <string name="settings_modes_summary_none">אוטומטי</string>
-    <string name="settings_modes_summary_pinned">%1$s מוצמד</string>
     <string name="settings_modes_summary_active">%1$s פעיל</string>
     <string name="settings_modes_add">הוספת מצב</string>
     <string name="settings_modes_limit">אפשר להגדיר עד 16 מצבים</string>
     <string name="settings_modes_empty">אין מצבים עדיין. מצב מציג מועדפים משלו ומסתיר אפליקציות, לפי לוח זמנים, לפי תג NFC, או כשבוחרים בו.</string>
-    <string name="settings_modes_automatic">אוטומטי (לוח זמנים ו-NFC)</string>
+    <string name="settings_modes_automatic">אוטומטי</string>
     <string name="settings_modes_active">פעיל</string>
-    <string name="settings_modes_active_manual">פעיל, הוצמד ידנית</string>
-    <string name="settings_modes_active_nfc">פעיל, תג NFC</string>
-    <string name="settings_modes_active_schedule">פעיל, לפי לוח זמנים</string>
     <string name="settings_modes_manual_only">ידני בלבד</string>
     <string name="settings_modes_weekdays">ימי חול</string>
     <string name="settings_modes_weekend">סוף שבוע</string>
@@ -66,7 +61,7 @@
         <item quantity="two">שתי אפליקציות במצבים עדיין לא מותקנות. הן נשארות במצביהן.</item>
         <item quantity="other">%1$d אפליקציות במצבים עדיין לא מותקנות. הן נשארות במצביהן.</item>
     </plurals>
-    <string name="settings_modes_intro">מצב נותן למסך הבית מועדפים, אפליקציות מוסתרות וטפט משלו. הוא מופעל לפי לוח זמנים, לפי תג NFC או כשבוחרים בו.</string>
+    <string name="settings_modes_intro">מצבים משנים את המועדפים, האפליקציות המוסתרות והטפט.</string>
     <string name="settings_modes_group_current">המצב הפעיל</string>
     <string name="settings_modes_group_list">המצבים שלכם</string>
     <string name="settings_mode_group_home">במסך הבית</string>

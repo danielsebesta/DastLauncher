@@ -196,7 +196,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s bağlı, pil %%%2$d</string>
   <string name="glance_bluetooth_action_choose">Bluetooth cihazı seç</string>
   <string name="glance_menu_bluetooth">Bluetooth cihazı</string>
-  <string name="glance_menu_bluetooth_summary">Bağlı bir cihazı ve pilini göster</string>
+  <string name="glance_menu_bluetooth_summary">Ad ve pil düzeyi</string>
   <string name="glance_menu_bluetooth_choose">Cihaz seç</string>
   <string name="glance_bluetooth_title">Bluetooth cihazı</string>
   <string name="glance_bluetooth_show_on_home">Ana ekranda göster</string>
@@ -234,7 +234,7 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Şimdi</string>
   <string name="glance_menu_steps">Adımlar</string>
-  <string name="glance_menu_steps_summary">Health Connect uygulamasından bugünkü adımlar</string>
+  <string name="glance_menu_steps_summary">Health Connect’ten</string>
   <string name="glance_action_open_steps">Adımları aç</string>
   <string name="glance_steps_privacy_title">Adımlarınız bu telefonda kalır</string>
   <string name="glance_steps_privacy_reads">DastLauncher bugünkü adım sayısını okur ve tarihin yanında gösterir. Health Connect uygulamasından başka hiçbir şey okumaz ve oraya hiçbir şey yazmaz.</string>

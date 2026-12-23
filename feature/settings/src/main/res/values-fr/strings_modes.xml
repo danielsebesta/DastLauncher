@@ -6,17 +6,12 @@
   <string name="home_mode_pinned">%1$s est épinglé. Choisissez Automatique pour utiliser la planification et le NFC.</string>
   <string name="home_mode_switcher">Mode\u00A0: %1$s</string>
   <string name="settings_modes_title">Modes</string>
-  <string name="settings_modes_summary_none">Automatique</string>
-  <string name="settings_modes_summary_pinned">%1$s épinglé</string>
   <string name="settings_modes_summary_active">%1$s actif</string>
   <string name="settings_modes_add">Ajouter un mode</string>
   <string name="settings_modes_limit">Vous pouvez avoir jusqu\'à 16 modes</string>
   <string name="settings_modes_empty">Aucun mode pour l\'instant. Un mode affiche ses propres favoris et masque des applis, selon une planification, par tag NFC ou quand vous le choisissez.</string>
-  <string name="settings_modes_automatic">Automatique (planification et NFC)</string>
+  <string name="settings_modes_automatic">Automatique</string>
   <string name="settings_modes_active">Actif</string>
-  <string name="settings_modes_active_manual">Actif, épinglé par vous</string>
-  <string name="settings_modes_active_nfc">Actif, tag NFC</string>
-  <string name="settings_modes_active_schedule">Actif, planifié</string>
   <string name="settings_modes_manual_only">Manuel uniquement</string>
   <string name="settings_modes_weekdays">Jours de semaine</string>
   <string name="settings_modes_weekend">Week-end</string>
@@ -66,7 +61,7 @@
     <item quantity="many">%1$d applis de modes ne sont pas encore installées. Elles restent dans leurs modes.</item>
     <item quantity="other">%1$d applis de modes ne sont pas encore installées. Elles restent dans leurs modes.</item>
   </plurals>
-  <string name="settings_modes_intro">Un mode donne à l\'écran d\'accueil ses propres favoris, applis masquées et fond d\'écran. Il s\'active selon un horaire, avec un tag NFC ou quand vous le choisissez.</string>
+  <string name="settings_modes_intro">Les modes changent vos favoris, applis masquées et fond d’écran.</string>
   <string name="settings_modes_group_current">Mode utilisé</string>
   <string name="settings_modes_group_list">Vos modes</string>
   <string name="settings_mode_group_home">Sur l\'écran d\'accueil</string>

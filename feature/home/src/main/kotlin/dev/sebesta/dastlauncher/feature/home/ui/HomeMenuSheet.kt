@@ -134,7 +134,6 @@ private fun SegmentedCardGroupScope.homeMenuRows(
             summary = stringResource(R.string.home_menu_edit_favourites_summary),
             onClick = { onChoose(HomeEvent.EditFavouritesRequested) },
             icon = menuIcon(Icons.Outlined.FavoriteBorder),
-            showChevron = false,
         )
     }
     if (wallpaperAvailable) {
@@ -161,7 +160,6 @@ private fun SegmentedCardGroupScope.menuRow(
             title = stringResource(titleRes),
             onClick = onClick,
             icon = menuIcon(icon),
-            showChevron = false,
         )
     }
 }

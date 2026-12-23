@@ -42,6 +42,7 @@ class BaselineProfileGenerator {
         finishSetupIfShown()
         showSettings()
         openAppearanceSettings()
+        openHomeSettings()
     }
 
     @Test

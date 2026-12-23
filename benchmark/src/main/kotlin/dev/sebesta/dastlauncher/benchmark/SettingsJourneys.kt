@@ -16,9 +16,13 @@ internal fun MacrobenchmarkScope.showSettings() = startActivityAndWait(
         .setClassName(TargetApp.PACKAGE, "${TargetApp.PACKAGE}.LauncherEntryPoint"),
 )
 
-internal fun MacrobenchmarkScope.openAppearanceSettings() {
-    val section = device.wait(Until.findObject(By.text(TargetApp.APPEARANCE)), TargetApp.WAIT_TIMEOUT_MILLIS)
-    checkNotNull(section) { "Settings does not list ${TargetApp.APPEARANCE}" }.click()
+internal fun MacrobenchmarkScope.openAppearanceSettings() = openSettingsSection(TargetApp.APPEARANCE)
+
+internal fun MacrobenchmarkScope.openHomeSettings() = openSettingsSection(TargetApp.HOME)
+
+private fun MacrobenchmarkScope.openSettingsSection(title: String) {
+    val section = device.wait(Until.findObject(By.text(title)), TargetApp.WAIT_TIMEOUT_MILLIS)
+    checkNotNull(section) { "Settings does not list $title" }.click()
     device.waitForIdle()
     val x = device.displayWidth / 2
     val from = device.displayHeight * SWIPE_FROM_PERCENT / PERCENT

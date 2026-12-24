@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.rail.RailLayout
+import dev.sebesta.dastlauncher.core.ui.rail.RailRoom
 import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
 import dev.sebesta.dastlauncher.core.ui.rail.railGlyphHeight
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -99,6 +100,7 @@ internal fun rememberHomeMetrics(
         entryCount,
         stripWidth,
         thumbSide,
+        preferences.railFollowsFinger,
         headerHeight,
         requestedOffset,
         density,
@@ -150,13 +152,19 @@ internal fun homeMetrics(
     val blockRange = blockRange(window.height, window.topInset, headerMargin, topLine, bottomClearance)
     val blockOffset = blockRange.clamp(requestedOffset)
     val movedTopLine = topLine + blockOffset
+    val follows = preferences.railFollowsFinger
     val layout = railLayout(
         window = window,
-        top = railSpanTop(railBottom, window.height, usableHeight, compact),
+        top = if (follows) {
+            railSpanTop(railBottom, window.height, usableHeight, compact)
+        } else {
+            window.topInset + HomeTokens.RailTopGap.toPx()
+        },
         bottom = railBottom,
         entryCount = entryCount,
         stripWidth = stripWidth,
         thumbSide = preferences.thumbSide,
+        room = if (follows) scrubRoom(window) else null,
     )
     HomeMetrics(
         layout = layout,
@@ -210,6 +218,7 @@ private fun Density.railLayout(
     entryCount: Int,
     stripWidth: Float,
     thumbSide: ThumbSide,
+    room: RailRoom?,
 ) = RailLayout.compute(
     windowWidth = window.width,
     railTop = top,
@@ -217,10 +226,17 @@ private fun Density.railLayout(
     entryCount = entryCount,
     stripWidth = stripWidth,
     minPitch = RailTokens.MinPitch.toPx(),
-    maxPitch = RailTokens.MaxPitch.toPx(),
+    maxPitch = (if (room == null) RailTokens.MaxPitch else RailTokens.CompactMaxPitch).toPx(),
     thumbSide = thumbSide,
     leftInset = window.leftInset,
     rightInset = window.rightInset,
     glyphHeight = railGlyphHeight(),
     topLimit = window.topInset,
+    room = room,
+)
+
+private fun Density.scrubRoom(window: HomeWindow) = RailRoom(
+    top = max(window.topInset, window.height * HomeTokens.SCRUB_RAIL_TOP_FRACTION),
+    bottom = window.height - window.bottomInset,
+    pitch = RailTokens.ScrubPitch.toPx(),
 )

@@ -137,11 +137,12 @@ private fun DrawScope.drawRail(
     val scrubbing = strength > 0f
     val frame = controller.frame()
     val top = layout.strip.top
+    val drop = controller.railDrop()
     val baseX = if (layout.thumbSide == ThumbSide.Right) size.width - paint.glyphInset else paint.glyphInset
 
     entries.forEachIndexed { index, entry ->
         val shift = if (active) frame.glyphOffset(index) else 0f
-        val centerY = layout.geometry.centerY(index) - top
+        val centerY = frame.glyphY(index) - top + drop
         val isCurrent = index == if (scrubbing) controller.selectedEntry.intValue else committedEntry
         val isHighlighted = !scrubbing && isCurrent
         val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)

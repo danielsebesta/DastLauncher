@@ -11,6 +11,7 @@ data class RailLayout(
     val thumbSide: ThumbSide,
     val leftInset: Float = 0f,
     val rightInset: Float = 0f,
+    val room: RailRoom? = null,
 ) {
     val safeLeft: Float get() = leftInset
 
@@ -36,6 +37,7 @@ data class RailLayout(
             rightInset: Float = 0f,
             glyphHeight: Float = 0f,
             topLimit: Float = Float.NEGATIVE_INFINITY,
+            room: RailRoom? = null,
         ): RailLayout {
             val count = max(entryCount, 1)
             val span = max(columnBottom - railTop, 0f)
@@ -52,7 +54,7 @@ data class RailLayout(
             val flush = if (thumbSide == ThumbSide.Right) windowWidth - rightInset - stripWidth else leftInset
             val left = flush.coerceAtLeast(leftInset)
             val strip = PxRect(left, top - pitch / 2, left + stripWidth, bottom + pitch / 2)
-            return RailLayout(windowWidth, geometry, strip, thumbSide, leftInset, rightInset)
+            return RailLayout(windowWidth, geometry, strip, thumbSide, leftInset, rightInset, room)
         }
     }
 }

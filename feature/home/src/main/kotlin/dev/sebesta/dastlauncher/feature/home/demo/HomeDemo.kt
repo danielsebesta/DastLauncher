@@ -140,7 +140,7 @@ private fun rememberDemoController(
                 entryCount = entries.size,
                 stripWidth = Sizes.MinTouchTarget.toPx(),
                 minPitch = RailTokens.MinPitch.toPx(),
-                maxPitch = RailTokens.MaxPitch.toPx(),
+                maxPitch = RailTokens.CompactMaxPitch.toPx(),
                 thumbSide = ThumbSide.Right,
             )
         }

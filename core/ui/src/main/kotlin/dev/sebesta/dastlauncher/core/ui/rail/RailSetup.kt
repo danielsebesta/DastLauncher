@@ -4,4 +4,8 @@ import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 @Immutable
-data class RailSetup(val thumbSide: ThumbSide = ThumbSide.Right, val ticks: Boolean = true)
+data class RailSetup(
+    val thumbSide: ThumbSide = ThumbSide.Right,
+    val ticks: Boolean = true,
+    val followsFinger: Boolean = false,
+)

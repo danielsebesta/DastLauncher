@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">Len na výšku</string>
   <string name="settings_favourite_labels_title">Zobraziť názvy obľúbených</string>
   <string name="settings_rail_title">Zobraziť abecednú lištu</string>
+  <string name="settings_rail_follows_title">Lišta sa hýbe s prstom</string>
+  <string name="settings_rail_follows_summary">Kratšia, posúva sa hore a dole</string>
   <string name="settings_tick_title">Haptická odozva</string>
   <string name="settings_suggestions_title">Navrhované aplikácie</string>
   <string name="settings_sort_by_usage_title">Zoradiť podľa používania</string>

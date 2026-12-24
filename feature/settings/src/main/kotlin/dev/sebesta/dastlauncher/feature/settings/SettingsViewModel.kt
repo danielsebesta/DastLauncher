@@ -330,6 +330,11 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
+        is SettingsEvent.RailFollowsFingerChanged -> {
+            save { setRailFollowsFinger(event.on) }
+            true
+        }
+
         is SettingsEvent.TickPerLetterChanged -> {
             save { setTickPerLetter(event.on) }
             true

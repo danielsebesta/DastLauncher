@@ -95,6 +95,10 @@ class FakeSettingsRepository : SettingsRepository {
         homeState.value = homeState.value.copy(showRail = on)
     }
 
+    override suspend fun setRailFollowsFinger(on: Boolean) {
+        homeState.value = homeState.value.copy(railFollowsFinger = on)
+    }
+
     override suspend fun setTickPerLetter(on: Boolean) {
         homeState.value = homeState.value.copy(tickPerLetter = on)
     }

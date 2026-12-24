@@ -29,7 +29,9 @@ internal object HomeTokens {
 
     val BottomFade = 24.dp
 
+    val RailTopGap = 16.dp
     const val RAIL_SPAN_FRACTION = 0.49f
+    const val SCRUB_RAIL_TOP_FRACTION = 0.2f
     const val RAIL_SPAN_FRACTION_COMPACT = 0.72f
 
     const val LANDING_WINDOW_FRACTION = 0.15f

@@ -87,6 +87,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             thumbSide = preferences[StoredKeys.ThumbSide].toThumbSide(),
             showFavouriteLabels = preferences[StoredKeys.ShowLabels] ?: true,
             showRail = preferences[StoredKeys.ShowRail] ?: true,
+            railFollowsFinger = preferences[StoredKeys.RailFollowsFinger] ?: false,
             tickPerLetter = preferences[StoredKeys.TickPerLetter] ?: true,
             showSuggestions = preferences[StoredKeys.ShowSuggestions] ?: true,
             sortWithinSectionByUsage = preferences[StoredKeys.SortWithinSectionByUsage] ?: false,
@@ -219,6 +220,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setShowRail(on: Boolean) {
         dataStore.edit { it[StoredKeys.ShowRail] = on }
+    }
+
+    override suspend fun setRailFollowsFinger(on: Boolean) {
+        dataStore.edit { it[StoredKeys.RailFollowsFinger] = on }
     }
 
     override suspend fun setTickPerLetter(on: Boolean) {

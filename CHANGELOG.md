@@ -10,6 +10,10 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - In the open app list the Dast Button turns into Search, even when the button is turned off on Home. Back on Home it is your button again.
 - Choosing a widget has the same alphabet as Home, with the bow, the letter bubble and the dimmed neighbours. It sits on the side you chose for Home.
 - Every widget you can add shows a larger preview, also widgets that only bring a live layout instead of a picture.
+- "Rail moves with your finger" in the alphabet rail settings: a shorter rail that opens around your finger and goes up and down with it.
+
+### Changed
+- The alphabet rail runs from the top of the screen down to the button instead of ending halfway.
 
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.

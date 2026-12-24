@@ -8,4 +8,5 @@
   <string name="settings_gestures_reset_confirm">Sıfırla</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, ertesi gün</string>
   <string name="settings_rail_preview_description">Seçilen harf boyutu ve aralıkla alfabe çubuğunun önizlemesi</string>
+  <string name="backup_reset_undo_failed">Ayarlar geri getirilemedi. Geri al\'ı tekrar deneyin.</string>
 </resources>

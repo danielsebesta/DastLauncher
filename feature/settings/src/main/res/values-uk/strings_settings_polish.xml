@@ -8,4 +8,5 @@
   <string name="settings_gestures_reset_confirm">Скинути</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, наступного дня</string>
   <string name="settings_rail_preview_description">Попередній перегляд абеткової смуги з вибраним розміром літер і відступом</string>
+  <string name="backup_reset_undo_failed">Не вдалося повернути налаштування. Спробуйте Повернути ще раз.</string>
 </resources>

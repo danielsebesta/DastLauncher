@@ -337,7 +337,7 @@ internal class BackupViewModel @Inject constructor(
         val bytes = resetUndoBytes ?: return
         viewModelScope.launch {
             machine.update { it.copy(step = BackupStep.Applying, notice = null) }
-            guarded {
+            val undone = guarded {
                 when (val read = BackupCodec.parse(bytes)) {
                     is BackupRefused -> error("undo snapshot unreadable")
 
@@ -351,8 +351,10 @@ internal class BackupViewModel @Inject constructor(
                     }
                 }
             }
-            resetUndoBytes = null
-            machine.update { it.copy(step = BackupStep.Idle, notice = null) }
+            if (undone.isSuccess) resetUndoBytes = null
+            machine.update {
+                it.copy(step = BackupStep.Idle, notice = if (undone.isSuccess) null else BackupNotice.UndoFailed)
+            }
         }
     }
 

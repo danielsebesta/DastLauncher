@@ -8,4 +8,5 @@
   <string name="settings_gestures_reset_confirm">Obnoviť</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, nasledujúci deň</string>
   <string name="settings_rail_preview_description">Náhľad abecednej lišty so zvolenou veľkosťou písmen a rozostupom</string>
+  <string name="backup_reset_undo_failed">Nastavenia sa nepodarilo vrátiť. Skúste Vrátiť znova.</string>
 </resources>

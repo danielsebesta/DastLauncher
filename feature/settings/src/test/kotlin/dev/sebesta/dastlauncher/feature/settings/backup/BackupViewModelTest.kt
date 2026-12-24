@@ -351,6 +351,25 @@ class BackupViewModelTest {
     }
 
     @Test
+    fun aFailedUndoSaysSoAndCanBeTriedAgain() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(BackupEvent.ResetRequested)
+        viewModel.onEvent(BackupEvent.ResetConfirmed)
+        advanceUntilIdle()
+        applier.failure = IllegalStateException("store refused")
+
+        viewModel.onEvent(BackupEvent.UndoResetRequested)
+        advanceUntilIdle()
+
+        assertEquals(BackupNotice.UndoFailed, viewModel.uiState.value.notice)
+        applier.failure = null
+        viewModel.onEvent(BackupEvent.UndoResetRequested)
+        advanceUntilIdle()
+
+        assertNull(viewModel.uiState.value.notice)
+    }
+
+    @Test
     fun cancellingResetLeavesStoresAlone() = runTest {
         val viewModel = viewModel()
 

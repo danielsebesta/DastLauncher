@@ -9,4 +9,5 @@
   <string name="settings_mode_schedule_end_next_day">%1$s, next day</string>
   <string name="settings_rail_letter_size_value" translatable="false">%1$d sp</string>
   <string name="settings_rail_preview_description">Preview of the alphabet rail with the chosen letter size and spacing</string>
+  <string name="backup_reset_undo_failed">Settings could not be put back. Try Undo again.</string>
 </resources>

@@ -54,11 +54,19 @@ internal sealed interface WidgetsEvent {
 
     data class WidgetMoveDownRequested(val uuid: String) : WidgetsEvent
 
-    data object AddToStackRequested : WidgetsEvent
+    data object StackEditorRequested : WidgetsEvent
+
+    data object StackEditorClosed : WidgetsEvent
+
+    data object StackWidgetPickerOpened : WidgetsEvent
 
     data object RemoveFromStackRequested : WidgetsEvent
 
-    data class WidgetAddToStackRequested(val uuid: String) : WidgetsEvent
+    data class WidgetStackEditorRequested(val uuid: String) : WidgetsEvent
+
+    data class StackPageAdded(val uuid: String) : WidgetsEvent
+
+    data class StackPageMoved(val uuid: String, val delta: Int) : WidgetsEvent
 
     data class WidgetRemoveFromStackRequested(val uuid: String) : WidgetsEvent
 

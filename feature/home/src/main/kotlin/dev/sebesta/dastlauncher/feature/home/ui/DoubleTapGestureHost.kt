@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.ui.rail.RailController
+import dev.sebesta.dastlauncher.core.ui.rail.RailInput
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.gesture.toHomeEvent
@@ -10,7 +12,6 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapInput
 import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapMachine
 import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapState
 import dev.sebesta.dastlauncher.feature.home.rail.RailFirstTap
-import dev.sebesta.dastlauncher.feature.home.rail.RailInput
 import kotlin.math.hypot
 
 internal class RailDoubleTapHost(

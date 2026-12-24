@@ -229,7 +229,7 @@ private fun SingleInlineWidgetItem(
         onBoundsChange = onBoundsChange,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(widgetSidePadding(placement, view))
+            .widgetSides(placement, view)
             .padding(vertical = Spacing.Small),
     )
 }

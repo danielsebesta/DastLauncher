@@ -3,12 +3,15 @@ package dev.sebesta.dastlauncher.feature.widgets
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -27,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.feature.widgets.ui.BOTTOM_HANDLE_TAG
+import dev.sebesta.dastlauncher.feature.widgets.ui.TOP_HANDLE_TAG
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetOptionsContent
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetResizeFrame
 import org.junit.Assert.assertEquals
@@ -227,6 +231,48 @@ class WidgetOptionsUiTest {
         compose.mainClock.advanceTimeBy(ONE_SECOND_MS + HALF_A_SECOND_MS)
 
         assertEquals(listOf(TWICE_DRAGGED_DP), heights)
+    }
+
+    @Test
+    fun `the top edge follows the finger while the bottom edge and the row below stay`() {
+        compose.setContent {
+            DastLauncherTheme {
+                Column {
+                    Spacer(Modifier.height(200.dp))
+                    WidgetResizeFrame(
+                        currentHeightDp = CURRENT_DP,
+                        bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
+                        onHeightChange = {},
+                        onDone = {},
+                    ) { heightDp -> Box(Modifier.fillMaxWidth().height(heightDp.dp).testTag("widget")) }
+                    Box(Modifier.fillMaxWidth().height(48.dp).testTag("below"))
+                }
+            }
+        }
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(FIRST_FRAMES_MS)
+        fun bounds(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+        val widget = bounds("widget")
+        val below = bounds("below")
+        val stepPx = with(compose.density) { STEP_DP.dp.toPx() }
+
+        compose.onNodeWithTag(TOP_HANDLE_TAG).performTouchInput {
+            down(center)
+            moveBy(Offset(0f, -stepPx))
+        }
+        Snapshot.sendApplyNotifications()
+        compose.mainClock.advanceTimeByFrame()
+        assertEquals(widget.top - stepPx, bounds("widget").top, 1f)
+        assertEquals(widget.bottom, bounds("widget").bottom, 1f)
+        assertEquals(below, bounds("below"))
+
+        compose.onNodeWithTag(TOP_HANDLE_TAG).performTouchInput { up() }
+        Snapshot.sendApplyNotifications()
+        compose.mainClock.advanceTimeBy(ONE_SECOND_MS)
+        assertEquals(widget.top, bounds("widget").top, 1f)
+        val grownPx = with(compose.density) { (DRAGGED_DP - CURRENT_DP).dp.toPx() }
+        assertEquals(widget.height + grownPx, bounds("widget").height, 1f)
+        assertEquals(below.top + grownPx, bounds("below").top, 1f)
     }
 
     @Test

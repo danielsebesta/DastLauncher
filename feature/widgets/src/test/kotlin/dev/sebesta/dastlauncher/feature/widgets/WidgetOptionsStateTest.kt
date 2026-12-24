@@ -82,12 +82,15 @@ class WidgetOptionsStateTest {
     }
 
     @Test
-    fun `add to stack appears only when another eligible widget can page with it`() {
+    fun `a widget outside a stack can start one unless it covers the clock or the screen`() {
         val lone = placement(uuid = "lone")
         val partner = placement(uuid = "partner")
         val stacked = placement(uuid = "stacked").copy(stackId = "s", stackOrder = 0)
 
-        assertFalse(WidgetOptionsState.from(lone, listOf(lone), providerInfo()).canAddToStack)
+        val asClock = placement(uuid = "clock").copy(replacesClock = true)
+
+        assertTrue(WidgetOptionsState.from(lone, listOf(lone), providerInfo()).canAddToStack)
+        assertFalse(WidgetOptionsState.from(asClock, listOf(asClock), providerInfo()).canAddToStack)
         assertTrue(WidgetOptionsState.from(lone, listOf(lone, partner), providerInfo()).canAddToStack)
         assertTrue(WidgetOptionsState.from(lone, listOf(lone, stacked), providerInfo()).canAddToStack)
         assertFalse(WidgetOptionsState.from(stacked, listOf(stacked, partner), providerInfo()).canAddToStack)

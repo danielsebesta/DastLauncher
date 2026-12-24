@@ -6,6 +6,8 @@ data class HomeSettings(
     val thumbSide: ThumbSide = ThumbSide.Right,
     val showFavouriteLabels: Boolean = true,
     val showRail: Boolean = true,
+    val railFollowsFinger: Boolean = false,
+    val showRailLettersOnHome: Boolean = true,
     val tickPerLetter: Boolean = true,
     val showSuggestions: Boolean = true,
     val sortWithinSectionByUsage: Boolean = false,

@@ -15,8 +15,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -28,10 +30,12 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.R
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -230,5 +234,16 @@ class MaterialComponentsTest {
 
         composeRule.onNodeWithText("App hidden").assertIsDisplayed()
         composeRule.onNodeWithText("Undo").assertIsDisplayed()
+    }
+
+    @Test
+    fun emptySnackbarHostTakesNoRoom() {
+        composeRule.setContent {
+            DastLauncherTheme {
+                DastSnackbarHost(hostState = remember { SnackbarHostState() }, modifier = Modifier.testTag("host"))
+            }
+        }
+
+        composeRule.onNodeWithTag("host").assertHeightIsEqualTo(0.dp)
     }
 }

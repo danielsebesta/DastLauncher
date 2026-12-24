@@ -90,7 +90,7 @@ internal fun CenteredPopup(
             PopupNoticeHost(
                 notice = environment.notice,
                 onEvent = onEvent,
-                modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(Spacing.Large),
+                modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding(),
             )
         }
     }

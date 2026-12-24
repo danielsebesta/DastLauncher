@@ -117,6 +117,9 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 - A sheet always leaves the way it came: also when an item in it was chosen, it slides down while what was chosen
   begins, and takes no touch on the way (maintainer request, 2026-12-24; a sheet that vanished in one frame cut every
   action off from what it did).
+- Snackbars all come from `DastSnackbarHost`: 16 dp from the edges, `large` corners, at most 560 dp wide, the action on
+  its own line from 130 % font. On home they sit above the Dast Button and the gesture bar, in search between the
+  results and the field, in a popup or sheet at its bottom above the gesture bar.
 - Settings use M3 Expressive grouped lists: each group is a column of `surfaceContainerHigh` items with 2 dp gaps; the
   first and last item get 20 dp outer corners, inner corners 4 dp.
 - Motion: `MotionScheme.expressive()` everywhere (rail wave, search sheet, action button, glance slot changes);

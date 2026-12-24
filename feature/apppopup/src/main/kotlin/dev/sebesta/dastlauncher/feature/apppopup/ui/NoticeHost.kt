@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -11,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.R
@@ -39,7 +39,7 @@ internal fun PopupNoticeHost(
             currentEvent(AppPopupEvent.DismissNotice)
         }
     }
-    SnackbarHost(hostState = host, modifier = modifier)
+    DastSnackbarHost(hostState = host, modifier = modifier)
 }
 
 @Composable

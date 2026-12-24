@@ -5,7 +5,7 @@ import java.util.Locale
 
 class Calculator(
     locale: Locale,
-    private val angleUnit: AngleUnit = AngleUnit.Degrees,
+    angleUnit: AngleUnit = AngleUnit.Degrees,
 ) {
     private val numberLocale = NumberLocale.of(locale)
     private val numbers = NumberScanner(numberLocale)
@@ -13,6 +13,7 @@ class Calculator(
     private val formatter = NumberFormatter(numberLocale)
     private val echo = ExpressionEcho(numbers, numberLocale, formatter)
     private val baseTargets = BaseTarget.Finder()
+    private val evaluator = ExpressionEvaluator(angleUnit)
 
     fun evaluate(text: String): CalculatorResult? {
         if (text.length > MAX_LENGTH) return null
@@ -22,7 +23,7 @@ class Calculator(
         val parsed = parse(shown)?.takeIf { it.isCalculation || target != null } ?: return null
         val expression = echo.of(shown)
         return try {
-            when (val value = ExpressionEvaluator(angleUnit).evaluate(parsed.tree)) {
+            when (val value = evaluator.evaluate(parsed.tree)) {
                 is ExpressionEvaluator.Value.Number -> when {
                     target != null -> inAskedBase(expression, value.value, target.radix)
                     parsed.isProgrammer -> inEveryBase(expression, value.value) ?: plain(expression, value.value)

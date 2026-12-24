@@ -139,7 +139,7 @@ internal fun WidgetPickerContent(
             Modifier
                 .fillMaxWidth()
                 .weight(1f, fill = false)
-                .heightIn(max = WidgetTokens.PreviewHeight * 5)
+                .heightIn(max = WidgetTokens.PickerListHeight)
                 .padding(top = Spacing.Small),
         ) {
             PickerList(
@@ -174,7 +174,7 @@ private fun Modifier.clearOfRail(railSide: ThumbSide?): Modifier = absolutePaddi
 
 @Composable
 private fun PickerHeading(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.heightIn(max = WidgetTokens.PreviewHeight * 2).verticalScroll(rememberScrollState())) {
+    Column(modifier.heightIn(max = WidgetTokens.PickerHeadingHeight).verticalScroll(rememberScrollState())) {
         Text(
             text = stringResource(R.string.widgets_picker_title),
             style = MaterialTheme.typography.titleLarge,
@@ -249,7 +249,12 @@ private fun PickerList(
                         onToggle = { onToggleGroup(entry.group.pickerGroupKey()) },
                     )
 
-                    is WidgetPickerListEntry.Provider -> WidgetProviderRow(entry.item, loadPreview, onSelect)
+                    is WidgetPickerListEntry.Provider -> WidgetProviderRow(
+                        item = entry.item,
+                        loadPreview = loadPreview,
+                        onSelect = onSelect,
+                        fallback = { AppPickerIcon(entry.group) },
+                    )
                 }
             }
         }

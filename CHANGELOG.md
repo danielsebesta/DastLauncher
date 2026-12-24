@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- Adjust the icon of a single app: invert it, change its size or thickness, remove more or less of its background, or keep its original colors. Long-press an app, then Edit.
+
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.
 

@@ -68,6 +68,17 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
+    fun resetGesturesAsksBeforeItResets() {
+        show(SettingsPreviewData.gestures)
+        composeRule.onNodeWithText("Reset gestures").performScrollTo().performClick()
+        assertTrue(events.isEmpty())
+
+        composeRule.onNodeWithText("Reset").performClick()
+
+        assertEquals(listOf<SettingsEvent>(SettingsEvent.GesturesResetRequested), events)
+    }
+
+    @Test
     fun theLockServiceRowTurnsOnThroughTheDisclosure() {
         show(SettingsPreviewData.gestures)
         composeRule.onNodeWithText("Off").performScrollTo()

@@ -88,6 +88,8 @@ class HomeReturnMotionTest {
     private val home = object : LandingHome {
         override var isAtRest = true
 
+        override var keepsPlace = false
+
         override fun rest() {
             isAtRest = true
             iconTop = 300
@@ -380,6 +382,52 @@ class HomeReturnMotionTest {
             returnAfterLaunch()
             assertNothingLanded()
         }
+    }
+
+    @Test
+    fun `a kept list or folder stays and takes the window back into its own icon`() {
+        show()
+        home.isAtRest = false
+        home.keepsPlace = true
+        listOf(IconPlace.AppList to 100, IconPlace.Folder to 220).forEach { (place, top) ->
+            answers.clear()
+            change {
+                iconPlace = place
+                iconTop = top
+            }
+            returnAfterLaunch()
+            val spot = checkNotNull(icons.landingSpot(setOf(place)) { it == maps })
+            assertEquals(spot.bounds.top, checkNotNull(answers.first().iconPosition()).top)
+            assertFalse(home.isAtRest)
+        }
+    }
+
+    @Test
+    fun `an open list that closes on the way home never gives away the place of its icon`() {
+        show()
+        change { iconPlace = IconPlace.AppList }
+        home.isAtRest = false
+
+        returnAfterLaunch()
+
+        assertTrue(home.isAtRest)
+        assertNothingLanded()
+    }
+
+    @Test
+    fun `a kept list takes in only the app that was opened from it`() {
+        show()
+        change { iconPlace = IconPlace.AppList }
+        home.isAtRest = false
+        home.keepsPlace = true
+        compose.runOnUiThread { icons.onLaunched(AppEntryId("com.camera", "com.camera.Main", 0L)) }
+        stop()
+
+        resume(contract())
+        advance(400)
+
+        assertTrue(answers.isEmpty())
+        assertFalse(home.isAtRest)
     }
 
     @Test

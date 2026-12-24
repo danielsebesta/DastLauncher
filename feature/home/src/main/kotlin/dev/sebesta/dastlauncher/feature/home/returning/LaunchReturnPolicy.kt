@@ -19,6 +19,10 @@ internal class LaunchReturnPolicy(
         @Synchronized
         get() = pending?.surface?.keepsPlace == true
 
+    val keepsPlaceNow: Boolean
+        @Synchronized
+        get() = pending?.let { it.surface.keepsPlace && it.isRecent() } == true
+
     @Synchronized
     fun onLaunched(packageName: String?, surface: LaunchSurface) {
         pending = PendingLaunch(packageName, surface, elapsedClock(), wallClock())
@@ -30,7 +34,7 @@ internal class LaunchReturnPolicy(
         pending = null
         return when {
             !launch.surface.keepsPlace -> ReturnDecision.Home
-            elapsedClock() - launch.atElapsedMillis > windowMillis -> ReturnDecision.Home
+            !launch.isRecent() -> ReturnDecision.Home
             otherAppCameUp(launch) -> ReturnDecision.Home
             else -> ReturnDecision.KeepPlace
         }
@@ -43,10 +47,17 @@ internal class LaunchReturnPolicy(
     }
 
     @Synchronized
+    fun forget() {
+        pending = null
+    }
+
+    @Synchronized
     fun onScreenOff(): ReturnDecision {
         pending = null
         return ReturnDecision.Home
     }
+
+    private fun PendingLaunch.isRecent(): Boolean = elapsedClock() - atElapsedMillis <= windowMillis
 
     private fun otherAppCameUp(launch: PendingLaunch): Boolean {
         val launched = launch.packageName ?: return false

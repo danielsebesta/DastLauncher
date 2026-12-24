@@ -37,11 +37,16 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 @Composable
-internal fun Modifier.homeArrival(column: HomeColumnState, scrim: ListScrim): Modifier {
+internal fun Modifier.homeArrival(
+    column: HomeColumnState,
+    scrim: ListScrim,
+    keepsPlace: () -> Boolean,
+): Modifier {
     val activity = LocalActivity.current as? ComponentActivity ?: return this
     val icons = currentLaunchIcons() ?: return this
+    val currentKeepsPlace by rememberUpdatedState(keepsPlace)
     val motion = remember(activity, icons, column, scrim) {
-        homeReturnMotion(activity, icons, ColumnHome(column, scrim))
+        homeReturnMotion(activity, icons, ColumnHome(column, scrim) { currentKeepsPlace() })
     }
     motion.reducedMotion = column.reducedMotion
     var arrivalSpec: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultSpatialSpec()
@@ -101,7 +106,13 @@ private fun homeReturnMotion(
     }
 }
 
-private class ColumnHome(private val column: HomeColumnState, private val scrim: ListScrim) : LandingHome {
+private class ColumnHome(
+    private val column: HomeColumnState,
+    private val scrim: ListScrim,
+    private val keepsPlaceNow: () -> Boolean,
+) : LandingHome {
+    override val keepsPlace: Boolean get() = keepsPlaceNow()
+
     override val isAtRest: Boolean get() = !column.listOpen && column.atRest
 
     override fun rest() {

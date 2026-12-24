@@ -198,6 +198,8 @@ sealed interface HomeEvent {
 
     data object Started : HomeEvent
 
+    data object Resumed : HomeEvent
+
     data object Stopped : HomeEvent
 
     data object ScreenTurnedOff : HomeEvent

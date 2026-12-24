@@ -139,7 +139,7 @@
   <string name="settings_action_quick_settings">Réglages rapides</string>
   <string name="settings_action_lock_screen">Verrouiller l\'écran</string>
   <string name="settings_action_open_settings">Ouvrir les paramètres</string>
-  <string name="settings_action_open_app_sheet">Ouvrir le menu de la ligne</string>
+  <string name="settings_action_open_app_sheet">Notifications et raccourcis</string>
   <string name="settings_action_open_app_info">Ouvrir «\u00A0Infos sur l\'appli\u00A0»</string>
   <string name="settings_action_open_app">Ouvrir une appli</string>
   <string name="settings_gesture_needs_lock_service">Nécessite le service de verrouillage</string>

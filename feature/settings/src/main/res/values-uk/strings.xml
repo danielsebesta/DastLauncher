@@ -140,7 +140,7 @@
   <string name="settings_action_quick_settings">Швидкі налаштування</string>
   <string name="settings_action_lock_screen">Заблокувати екран</string>
   <string name="settings_action_open_settings">Відкрити налаштування</string>
-  <string name="settings_action_open_app_sheet">Відкрити меню додатка</string>
+  <string name="settings_action_open_app_sheet">Сповіщення та ярлики</string>
   <string name="settings_action_open_app_info">Відкрити «Про додаток»</string>
   <string name="settings_action_open_app">Відкрити додаток</string>
   <string name="settings_gesture_needs_lock_service">Потрібна служба блокування</string>

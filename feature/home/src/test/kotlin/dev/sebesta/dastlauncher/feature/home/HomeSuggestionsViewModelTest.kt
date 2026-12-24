@@ -149,6 +149,25 @@ class HomeSuggestionsViewModelTest {
     }
 
     @Test
+    fun aDismissedSuggestionComesBackWithUndo() = runTest {
+        seedHistory(app("Spotify") to 9.0)
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            assertEquals("Spotify", awaitReady().suggestedApps.first().label)
+
+            viewModel.onEvent(HomeEvent.SuggestionDismissed(app("Spotify")))
+            runCurrent()
+            assertEquals(setOf(app("Spotify").libraryKey()), suggestionDismissals.dismissed.value)
+
+            viewModel.onEvent(HomeEvent.UndoTapped)
+            runCurrent()
+            assertTrue(suggestionDismissals.dismissed.value.isEmpty())
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
     fun theAppSheetOffersDontSuggestOnlyWhileTheAppIsASuggestion() = runTest {
         seedHistory(app("Spotify") to 9.0)
         val viewModel = viewModel()

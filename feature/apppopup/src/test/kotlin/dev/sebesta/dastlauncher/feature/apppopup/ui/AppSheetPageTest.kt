@@ -355,7 +355,9 @@ class AppSheetPageTest {
     fun theDontSuggestRowIsOfferedForASuggestedAppAndDismissesIt() {
         show(app().copy(isSuggestion = true))
 
-        compose.onNodeWithText(context.getString(R.string.apppopup_dont_suggest)).performClick()
+        val dontSuggest = context.getString(R.string.apppopup_dont_suggest)
+        assertTrue(top(dontSuggest) < top(context.getString(R.string.apppopup_change_icon)))
+        compose.onNodeWithText(dontSuggest).performClick()
 
         assertEquals(listOf<AppPopupEvent>(AppPopupEvent.DismissSuggestion), events)
     }

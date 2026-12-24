@@ -138,7 +138,7 @@
   <string name="settings_action_quick_settings">Quick settings</string>
   <string name="settings_action_lock_screen">Lock screen</string>
   <string name="settings_action_open_settings">Open settings</string>
-  <string name="settings_action_open_app_sheet">Open app menu</string>
+  <string name="settings_action_open_app_sheet">Notifications and shortcuts</string>
   <string name="settings_action_open_app_info">Open app info</string>
   <string name="settings_action_open_app">Open an app</string>
   <string name="settings_gesture_needs_lock_service">Needs Lock screen service</string>

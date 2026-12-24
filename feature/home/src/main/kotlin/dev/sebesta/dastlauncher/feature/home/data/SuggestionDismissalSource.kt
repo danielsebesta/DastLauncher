@@ -7,4 +7,6 @@ internal interface SuggestionDismissalSource {
     val dismissed: Flow<Set<AppKey>>
 
     suspend fun dismiss(key: AppKey)
+
+    suspend fun restore(key: AppKey)
 }

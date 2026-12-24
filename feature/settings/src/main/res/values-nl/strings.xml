@@ -138,7 +138,7 @@
   <string name="settings_action_quick_settings">Snelle instellingen</string>
   <string name="settings_action_lock_screen">Scherm vergrendelen</string>
   <string name="settings_action_open_settings">Instellingen openen</string>
-  <string name="settings_action_open_app_sheet">Rijmenu openen</string>
+  <string name="settings_action_open_app_sheet">Meldingen en snelkoppelingen</string>
   <string name="settings_action_open_app_info">App-info openen</string>
   <string name="settings_action_open_app">App openen</string>
   <string name="settings_gesture_needs_lock_service">Vergrendeldienst nodig</string>

@@ -139,7 +139,7 @@
   <string name="settings_action_quick_settings">Impostazioni rapide</string>
   <string name="settings_action_lock_screen">Blocca schermo</string>
   <string name="settings_action_open_settings">Apri impostazioni</string>
-  <string name="settings_action_open_app_sheet">Apri menu app</string>
+  <string name="settings_action_open_app_sheet">Notifiche e scorciatoie</string>
   <string name="settings_action_open_app_info">Apri informazioni app</string>
   <string name="settings_action_open_app">Apri un’app</string>
   <string name="settings_gesture_needs_lock_service">Richiede il servizio di blocco schermo</string>

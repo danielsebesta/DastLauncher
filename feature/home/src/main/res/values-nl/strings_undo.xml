@@ -6,6 +6,8 @@
   <string name="home_undo_favourite_removed">%1$s verwijderd uit favorieten</string>
   <string name="home_undo_folder_restored">Map %1$s hersteld</string>
   <string name="home_undo_hidden_restored">%1$s weer zichtbaar</string>
+  <string name="home_undo_suggestion_dismissed">%1$s wordt niet meer voorgesteld</string>
+  <string name="home_undo_suggestion_restored">%1$s kan weer worden voorgesteld</string>
   <string name="home_undo_favourite_restored">%1$s weer bij favorieten</string>
   <string name="home_undo_restore_failed">Ongedaan maken is mislukt. Er is niets gewijzigd.</string>
   <string name="home_undo_shortcut_restored">%1$s is terug</string>

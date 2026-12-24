@@ -6,6 +6,8 @@
   <string name="home_undo_favourite_removed">%1$s removed from favorites</string>
   <string name="home_undo_folder_restored">Folder %1$s restored</string>
   <string name="home_undo_hidden_restored">%1$s shown again</string>
+  <string name="home_undo_suggestion_dismissed">%1$s will no longer be suggested</string>
+  <string name="home_undo_suggestion_restored">%1$s can be suggested again</string>
   <string name="home_undo_favourite_restored">%1$s back in favorites</string>
   <string name="home_undo_restore_failed">Couldn\'t undo. Nothing was restored.</string>
   <string name="home_undo_shortcut_restored" tools:ignore="MissingTranslation">%1$s is back</string>

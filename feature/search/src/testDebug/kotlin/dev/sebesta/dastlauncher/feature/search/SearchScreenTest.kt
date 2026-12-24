@@ -16,10 +16,12 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -78,6 +80,26 @@ internal class SearchScreenTest {
         composeRule.onNodeWithText("ma").performImeAction()
 
         assertTrue(SearchEvent.EnterPressed in events)
+    }
+
+    @Test
+    fun aPullDownOnTheFieldOrOnResultsAtTheirStartClosesSearch() {
+        show(SearchPreviewData.empty)
+        composeRule.onNode(hasSetTextAction()).performTouchInput { swipeDown(startY = centerY, endY = centerY + 700f) }
+        composeRule.waitForIdle()
+
+        assertTrue(SearchEvent.CloseRequested in events)
+    }
+
+    @Test
+    fun aShortPullKeepsSearchOpen() {
+        show(SearchPreviewData.empty)
+        composeRule.onRoot().performTouchInput {
+            swipeDown(startY = centerY, endY = centerY + 40f, durationMillis = 600)
+        }
+        composeRule.waitForIdle()
+
+        assertTrue(SearchEvent.CloseRequested !in events)
     }
 
     @Test

@@ -365,6 +365,9 @@ private fun undoOfferText(
     UndoAnnouncementKind.FavouriteRemoved ->
         stringResource(R.string.home_undo_favourite_removed, label)
 
+    UndoAnnouncementKind.SuggestionDismissed ->
+        stringResource(R.string.home_undo_suggestion_dismissed, label)
+
     UndoAnnouncementKind.ShortcutRemoved -> when (shortcutRemoval) {
         is ShortcutRemovalKind.FromFavourites -> if (shortcutRemoval.listed) {
             stringResource(R.string.home_shortcut_still_in_list, label)
@@ -384,6 +387,7 @@ private fun undoOfferText(
     UndoAnnouncementKind.FolderRestored,
     UndoAnnouncementKind.HiddenLevelRestored,
     UndoAnnouncementKind.FavouriteRestored,
+    UndoAnnouncementKind.SuggestionRestored,
     UndoAnnouncementKind.ShortcutRestored,
     -> undoRestoredText(kind, label)
 }
@@ -398,12 +402,16 @@ private fun undoRestoredText(kind: UndoAnnouncementKind, label: String): String 
     UndoAnnouncementKind.FavouriteRestored ->
         stringResource(R.string.home_undo_favourite_restored, label)
 
+    UndoAnnouncementKind.SuggestionRestored ->
+        stringResource(R.string.home_undo_suggestion_restored, label)
+
     UndoAnnouncementKind.ShortcutRestored ->
         stringResource(R.string.home_undo_shortcut_restored, label)
 
     UndoAnnouncementKind.FolderDeleted,
     UndoAnnouncementKind.AppHidden,
     UndoAnnouncementKind.FavouriteRemoved,
+    UndoAnnouncementKind.SuggestionDismissed,
     UndoAnnouncementKind.ShortcutRemoved,
     -> undoOfferText(kind, label, shortcutRemoval = null)
 }

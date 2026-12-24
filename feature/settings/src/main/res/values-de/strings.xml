@@ -138,7 +138,7 @@
   <string name="settings_action_quick_settings">Schnelleinstellungen</string>
   <string name="settings_action_lock_screen">Bildschirm sperren</string>
   <string name="settings_action_open_settings">Einstellungen öffnen</string>
-  <string name="settings_action_open_app_sheet">App-Menü öffnen</string>
+  <string name="settings_action_open_app_sheet">Benachrichtigungen und Verknüpfungen</string>
   <string name="settings_action_open_app_info">App-Info öffnen</string>
   <string name="settings_action_open_app">App öffnen</string>
   <string name="settings_gesture_needs_lock_service">Bildschirmsperrdienst erforderlich</string>

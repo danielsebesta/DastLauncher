@@ -39,6 +39,12 @@ internal class DataStoreSuggestionDismissalSource internal constructor(
         }
     }
 
+    override suspend fun restore(key: AppKey) {
+        store.edit { preferences ->
+            preferences[DISMISSED_KEY] = preferences[DISMISSED_KEY].orEmpty() - encode(key)
+        }
+    }
+
     private companion object {
         val DISMISSED_KEY = stringSetPreferencesKey("dismissed_suggestions")
     }

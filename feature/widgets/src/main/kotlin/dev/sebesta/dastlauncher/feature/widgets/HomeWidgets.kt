@@ -19,6 +19,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
@@ -104,7 +105,7 @@ fun rememberHomeWidgets(
     onFillScreen: (uuid: String, fillsScreen: Boolean) -> Unit = { _, _ -> },
     onAddAnother: () -> Unit = {},
     onRemove: (uuid: String) -> Unit = {},
-    railSetup: RailSetup = RailSetup(),
+    railSetup: RailSetup? = null,
 ): HomeWidgets {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
@@ -150,10 +151,11 @@ fun rememberHomeWidgets(
                 HomeInlineSlotContent(viewModel.uiState, viewModel.session, viewModel::onEvent, slot)
             },
             clockContent = { slot, modifier ->
+                val current by viewModel.uiState.collectAsStateWithLifecycle()
                 ClockReplacementContent(
                     uiState = viewModel.uiState,
                     session = viewModel.session,
-                    actions = placedActions(viewModel::onEvent),
+                    actions = placedActions(viewModel::onEvent, current.resizingUuid, current.resizeBounds),
                     slot = slot,
                     modifier = modifier,
                 )
@@ -274,9 +276,9 @@ private fun WidgetSheets(
     session: WidgetHostSession,
     onEvent: (WidgetsEvent) -> Unit,
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
-    railSetup: RailSetup,
+    railSetup: RailSetup?,
 ) {
-    state.picker?.let { picker ->
+    RetainedSheet(state.picker) { picker ->
         WidgetPickerSheet(
             state = picker,
             onQueryChange = { onEvent(WidgetsEvent.QueryChanged(it)) },
@@ -287,10 +289,10 @@ private fun WidgetSheets(
             railSetup = railSetup,
         )
     }
-    state.stackEditor?.takeIf { state.picker == null }?.let { editor ->
+    RetainedSheet(state.stackEditor?.takeIf { state.picker == null }) { editor ->
         StackEditorSheet(state = editor, infoFor = session::infoFor, onEvent = onEvent)
     }
-    state.options?.let { options ->
+    RetainedSheet(state.options) { options ->
         WidgetOptionsSheet(
             state = options,
             onEvent = onEvent,

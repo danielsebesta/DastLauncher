@@ -17,7 +17,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.model.RailSize
+import dev.sebesta.dastlauncher.core.model.RailLook
 import kotlin.math.roundToInt
 
 class RailPaint(
@@ -54,7 +54,7 @@ private const val SHADOW_STEPS = 32
 fun rememberRailPaint(
     pitch: Float,
     backdrop: Backdrop = Backdrop.Wallpaper,
-    size: RailSize = RailSize.Default,
+    look: RailLook = RailLook(),
 ): RailPaint {
     val density = LocalDensity.current
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
@@ -68,19 +68,19 @@ fun rememberRailPaint(
         effects,
         label = "rail accent",
     )
-    return remember(density, color, accent, pitch, onWallpaper, size) {
+    return remember(density, color, accent, pitch, onWallpaper, look) {
         with(density) {
             RailPaint(
                 color = color,
                 accent = accent,
                 glyphInset = RailTokens.GlyphEdgeInset.toPx(),
-                starSize = railSymbolPx(RailTokens.StarGlyphSize * size.glyphScale, pitch),
-                gearSize = railSymbolPx(RailTokens.GearGlyphSize * size.glyphScale, pitch),
+                starSize = railSymbolPx(RailTokens.StarGlyphSize * look.glyphScale, pitch),
+                gearSize = railSymbolPx(RailTokens.GearGlyphSize * look.glyphScale, pitch),
                 glyphShadowRadius = RailTokens.GlyphShadowRadius.toPx(),
                 glyphShadowDy = RailTokens.GlyphShadowDy.toPx(),
                 shadowAlpha = if (onWallpaper) RailTokens.GLYPH_SHADOW_ALPHA else 0f,
                 bubbleDiameter = Sizes.LetterBubbleCompact.toPx(),
-                dotRadius = RailTokens.DotSize.toPx() * size.glyphScale / 2f,
+                dotRadius = RailTokens.DotSize.toPx() * look.glyphScale / 2f,
             )
         }
     }

@@ -4,7 +4,8 @@ import androidx.compose.ui.unit.dp
 
 internal object WidgetTokens {
     val PreviewHeight = 144.dp
-    val PickerListHeight = 480.dp
+    val SheetHandle = 4.dp
+    val SheetHandlePadding = 22.dp
     val PickerHeadingHeight = 192.dp
     val CellWidth = 80.dp
     val ThumbnailWidth = 72.dp

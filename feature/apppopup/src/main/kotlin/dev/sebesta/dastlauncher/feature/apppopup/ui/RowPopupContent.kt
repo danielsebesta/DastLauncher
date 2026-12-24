@@ -47,6 +47,7 @@ internal fun RowPopupContent(
     modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
+    header: @Composable (content: @Composable () -> Unit) -> Unit = { it() },
     loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     val content = state.content
@@ -59,15 +60,18 @@ internal fun RowPopupContent(
     var notificationsOnly by rememberSaveable { mutableStateOf(false) }
     val only = notificationsOnly && blocks.notifications.isNotEmpty()
     Column(modifier) {
-        val header = content.toHeader(LocalContext.current.packageName)
+        val model = content.toHeader(LocalContext.current.packageName)
         val onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) }
         val headingStyle = MaterialTheme.typography.labelMedium
-        SheetHeader(
-            header = header,
-            onClose = null,
-            onActivate = onActivate,
-            icon = icon ?: { LetterIcon(label = header.title, profile = header.profile) },
-        )
+        header {
+            SheetHeader(
+                header = model,
+                onClose = null,
+                onActivate = onActivate,
+                iconGap = Spacing.Large,
+                icon = icon ?: { LetterIcon(label = model.title, profile = model.profile) },
+            )
+        }
         StateLineAndWidget(blocks = blocks, widget = widget.takeUnless { only }, onEvent = onEvent)
         RowPopupAccessPrompt(visible = blocks.accessPrompt, onEvent = onEvent)
         RetainedAnimatedVisibility(

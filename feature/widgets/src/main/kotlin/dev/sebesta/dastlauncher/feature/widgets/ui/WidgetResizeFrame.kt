@@ -1,48 +1,41 @@
 package dev.sebesta.dastlauncher.feature.widgets.ui
 
-import androidx.compose.foundation.background
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
+import dev.sebesta.dastlauncher.core.designsystem.shape.systemWidgetShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
@@ -53,165 +46,164 @@ import kotlin.math.roundToInt
 
 @Composable
 internal fun WidgetResizeFrame(
-    currentHeightDp: Int,
-    bounds: WidgetHeightBounds,
+    resizing: Boolean,
+    heightDp: Int,
+    bounds: WidgetHeightBounds?,
     onHeightChange: (Int) -> Unit,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
+    outlinePadding: PaddingValues = PaddingValues(),
     onBoundsChange: (Rect?) -> Unit = {},
-    content: @Composable (heightDp: Int) -> Unit,
+    content: @Composable () -> Unit,
 ) {
-    var previewHeightDp by remember(currentHeightDp, bounds) {
-        mutableIntStateOf(bounds.clamp(currentHeightDp))
-    }
-    var dragBaseDp by remember { mutableIntStateOf(previewHeightDp) }
-    var dragAccumPx by remember { mutableFloatStateOf(0f) }
-    var activeSign by remember { mutableIntStateOf(0) }
-    val lift = rememberUpwardLift()
-    var liftBasePx by remember { mutableFloatStateOf(0f) }
-    var interactions by remember { mutableIntStateOf(0) }
-    val density = LocalDensity.current.density
-    val haptics = rememberDastHaptics()
-    val increaseLabel = stringResource(R.string.widgets_resize_increase)
-    val decreaseLabel = stringResource(R.string.widgets_resize_decrease)
-
-    val saveHeight by rememberUpdatedState(onHeightChange)
-    val finish by rememberUpdatedState(onDone)
-    LaunchedEffect(interactions, activeSign) {
-        if (activeSign != 0) return@LaunchedEffect
-        delay(if (interactions == 0) IDLE_BEFORE_TOUCH_MS else IDLE_AFTER_RELEASE_MS)
-        if (previewHeightDp != currentHeightDp) saveHeight(previewHeightDp)
-        finish()
-    }
-
-    fun settle() {
-        val snapped = WidgetHeightResize.snap(previewHeightDp, bounds)
-        if (snapped != previewHeightDp) haptics.perform(DastHaptic.Snap)
-        previewHeightDp = snapped
-        val grownPx = if (activeSign == TOP_HANDLE_SIGN) (snapped - dragBaseDp) * density else 0f
-        lift.settleFrom(liftBasePx + grownPx)
-        activeSign = 0
-        interactions++
-    }
-    fun onDragStart(sign: Int) {
-        activeSign = sign
-        dragBaseDp = previewHeightDp
-        dragAccumPx = 0f
-        liftBasePx = lift.hold()
-    }
-    val onDragTo: (Float) -> Unit = { travelPx ->
-        dragAccumPx = travelPx
-        previewHeightDp = bounds.clamp(dragBaseDp + (dragAccumPx / density).roundToInt())
-        if (activeSign == TOP_HANDLE_SIGN) lift.holdAt(liftBasePx + (previewHeightDp - dragBaseDp) * density)
-    }
-    fun stepBy(deltaSteps: Int): Boolean {
-        val next = WidgetHeightResize.step(previewHeightDp, deltaSteps, bounds)
-        if (next == previewHeightDp) return false
-        previewHeightDp = next
-        saveHeight(next)
-        interactions++
-        return true
-    }
-    val handle: @Composable BoxScope.(Int, Modifier) -> Unit = { sign, handleModifier ->
-        ResizeHandle(
-            modifier = handleModifier,
-            sign = sign,
-            active = activeSign == sign,
-            onDragStart = { onDragStart(sign) },
-            onDragTo = onDragTo,
-            onDragEnd = ::settle,
-        )
-    }
-
+    val state = rememberWidgetResizeState()
+    val limits = bounds.takeIf { resizing }
+    val presence by animateFloatAsState(
+        targetValue = if (limits != null) 1f else 0f,
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        label = "resize outline",
+    )
+    ResizeSession(state, limits != null, heightDp, onHeightChange, onDone)
     val reportBounds by rememberUpdatedState(onBoundsChange)
-    DisposableEffect(Unit) { onDispose { reportBounds(null) } }
+    DisposableEffect(limits != null) { onDispose { reportBounds(null) } }
+    val reach = with(LocalDensity.current) { (Sizes.MinTouchTarget / 2).toPx() }
     Box(
-        modifier
-            .growsUpwardsBy(lift)
-            .onGloballyPositioned { reportBounds(it.boundsInWindow()) }
-            .padding(vertical = Sizes.MinTouchTarget / 2)
-            .semantics {
-                customActions = listOf(
-                    CustomAccessibilityAction(increaseLabel) { stepBy(1) },
-                    CustomAccessibilityAction(decreaseLabel) { stepBy(-1) },
-                )
-            },
+        modifier = Modifier
+            .zIndex(if (state.holdsHeight) 1f else 0f)
+            .then(modifier)
+            .then(with(state) { Modifier.heldHeight() })
+            .onGloballyPositioned {
+                if (limits != null) {
+                    val shown = it.boundsInWindow()
+                    reportBounds(shown.copy(top = shown.top - reach, bottom = shown.bottom + reach))
+                }
+            }
+            .then(if (limits != null) Modifier.resizeActions(state, limits, onHeightChange) else Modifier),
+        propagateMinConstraints = true,
     ) {
-        val outline = MaterialTheme.shapes.large
-        Box(Modifier.clip(outline).border(Sizes.StrokeThick * 2, MaterialTheme.colorScheme.primary, outline)) {
-            content(previewHeightDp)
+        content()
+        if (presence > 0f || limits != null) {
+            Box(
+                Modifier.matchParentSize().padding(outlinePadding).graphicsLayer {
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                    alpha = presence
+                },
+            ) {
+                Box(
+                    Modifier.fillMaxSize().border(
+                        width = Sizes.StrokeThick * 2,
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = systemWidgetShape(),
+                    ),
+                )
+                if (limits != null) Handles(state, limits)
+            }
         }
-        handle(TOP_HANDLE_SIGN, Modifier.align(Alignment.TopCenter).offset(y = -Sizes.MinTouchTarget / 2))
-        handle(BOTTOM_HANDLE_SIGN, Modifier.align(Alignment.BottomCenter).offset(y = Sizes.MinTouchTarget / 2))
     }
 }
 
 @Composable
-private fun ResizeHandle(
-    sign: Int,
-    active: Boolean,
-    onDragStart: () -> Unit,
-    onDragTo: (Float) -> Unit,
-    onDragEnd: () -> Unit,
-    modifier: Modifier = Modifier,
+private fun ResizeSession(
+    state: WidgetResizeState,
+    resizing: Boolean,
+    heightDp: Int,
+    onHeightChange: (Int) -> Unit,
+    onDone: () -> Unit,
 ) {
-    var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
-    Box(
-        modifier = modifier
-            .size(width = Sizes.MinTouchTarget * 2, height = Sizes.MinTouchTarget)
-            .onGloballyPositioned { coordinates = it }
-            .clearAndSetSemantics { testTag = if (sign == TOP_HANDLE_SIGN) TOP_HANDLE_TAG else BOTTOM_HANDLE_TAG }
-            .pointerInput(sign) {
-                fun windowY(local: Offset): Float =
-                    coordinates?.takeIf { it.isAttached }?.localToWindow(local)?.y ?: local.y
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false)
-                    down.consume()
-                    val startY = windowY(down.position)
-                    onDragStart()
-                    while (true) {
-                        val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
-                        if (change == null || !change.pressed) break
-                        change.consume()
-                        onDragTo(sign * (windowY(change.position) - startY))
-                    }
-                    onDragEnd()
-                }
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            Modifier
-                .size(if (active) Sizes.RowIcon else Sizes.ProfileBadge)
-                .background(MaterialTheme.colorScheme.primary, CircleShape),
+    val savedDp by rememberUpdatedState(heightDp)
+    val save by rememberUpdatedState(onHeightChange)
+    val finish by rememberUpdatedState(onDone)
+    fun end() {
+        if (state.chosenDp != savedDp) save(state.chosenDp)
+        finish()
+    }
+    LaunchedEffect(resizing) { if (resizing) state.begin() }
+    LaunchedEffect(resizing, heightDp) {
+        if (resizing) {
+            if (state.grip == null) state.hold(heightDp)
+        } else if (state.holdsHeight) {
+            if (state.chosenDp != heightDp) delay(SAVE_WAIT_MS)
+            state.letGo()
+        }
+    }
+    LaunchedEffect(resizing, state.touches, state.grip) {
+        if (!resizing || state.grip != null) return@LaunchedEffect
+        delay(if (state.touches == 0) IDLE_BEFORE_TOUCH_MS else IDLE_AFTER_RELEASE_MS)
+        end()
+    }
+    BackHandler(enabled = resizing) { end() }
+}
+
+@Composable
+private fun Modifier.resizeActions(
+    state: WidgetResizeState,
+    bounds: WidgetHeightBounds,
+    onHeightChange: (Int) -> Unit,
+): Modifier {
+    val increaseLabel = stringResource(R.string.widgets_resize_increase)
+    val decreaseLabel = stringResource(R.string.widgets_resize_decrease)
+    val density = LocalDensity.current
+    fun stepBy(steps: Int): Boolean {
+        val next = WidgetHeightResize.step(state.chosenDp, steps, bounds)
+        if (next == state.chosenDp) return false
+        state.settleAt(next, with(density) { next.dp.toPx() })
+        onHeightChange(next)
+        return true
+    }
+    return semantics {
+        customActions = listOf(
+            CustomAccessibilityAction(increaseLabel) { stepBy(1) },
+            CustomAccessibilityAction(decreaseLabel) { stepBy(-1) },
         )
     }
 }
 
-internal const val TOP_HANDLE_TAG = "widget-resize-top"
-internal const val BOTTOM_HANDLE_TAG = "widget-resize-bottom"
-private const val TOP_HANDLE_SIGN = -1
-private const val BOTTOM_HANDLE_SIGN = 1
+@Composable
+private fun BoxScope.Handles(state: WidgetResizeState, bounds: WidgetHeightBounds) {
+    val density = LocalDensity.current
+    val haptics = rememberDastHaptics()
+    val limitsPx = with(density) { bounds.minDp.dp.toPx()..bounds.maxDp.dp.toPx() }
+    fun release() {
+        val exactDp = with(density) { state.heightPx.toDp().value }
+        val snapped = WidgetHeightResize.snap(exactDp.roundToInt(), bounds)
+        if (snapped != state.chosenDp) haptics.perform(DastHaptic.Snap)
+        state.settleAt(snapped, with(density) { snapped.dp.toPx() })
+    }
+    ResizeGrip.entries.forEach { grip ->
+        ResizeHandle(
+            grip = grip,
+            active = state.grip == grip,
+            onGrab = { state.grab(grip) },
+            onDrag = { travel -> state.drag(travel, limitsPx) },
+            onRelease = ::release,
+            modifier = Modifier
+                .align(if (grip == ResizeGrip.Top) Alignment.TopCenter else Alignment.BottomCenter)
+                .offset(y = Sizes.MinTouchTarget / 2 * grip.sign),
+        )
+    }
+}
 
 private const val IDLE_BEFORE_TOUCH_MS = 8000L
 private const val IDLE_AFTER_RELEASE_MS = 1000L
+private const val SAVE_WAIT_MS = 1000L
 
-@Preview(widthDp = 360)
+@Preview(widthDp = 360, heightDp = 240)
 @Composable
 private fun WidgetResizeFramePreview() {
     DastLauncherTheme {
-        WidgetResizeFrame(
-            currentHeightDp = 120,
-            bounds = WidgetHeightBounds(minDp = 64, maxDp = 240),
-            onHeightChange = {},
-            onDone = {},
-        ) { heightDp ->
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(heightDp.dp)
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
-            )
+        Box(contentAlignment = Alignment.Center) {
+            WidgetResizeFrame(
+                resizing = true,
+                heightDp = 120,
+                bounds = WidgetHeightBounds(minDp = 64, maxDp = 240),
+                onHeightChange = {},
+                onDone = {},
+            ) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth().height(120.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                ) {}
+            }
         }
     }
 }

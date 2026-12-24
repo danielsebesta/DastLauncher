@@ -33,7 +33,7 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 - Fixed strip **40 dp** wide at the thumb edge; transparent, no background.
 - Glyphs: only sections that exist, a star at the top (favourites) and a small circle at the bottom (`#`).
 - The rail spans from under the status bar to above the action button (section 3). With few
-  entries, or with "Rail moves with your finger" on, it is shorter (home-and-rail.md rule 21).
+  entries or less letter spacing it is shorter and keeps its lower end (home-and-rail.md rule 21).
 - Scrubbing: glyphs move sideways only, in a bell curve whose peak keeps **72 dp** ahead of the finger; the letter
   bubble sits level with the finger, **11 dp** beyond the peak, so the thumb never covers it (home-and-rail.md rules 28
   and 29); haptic tick per section change.
@@ -114,6 +114,9 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 - Themed (monochrome) icons on API 33+ when the user enables them, tinted to `secondaryContainer` /
   `onSecondaryContainer`; one shared icon mask for adaptive icons; legacy icons without a white plate.
 - Sheets and the search surface: 28 dp corners, `surfaceContainer`.
+- A sheet always leaves the way it came: also when an item in it was chosen, it slides down while what was chosen
+  begins, and takes no touch on the way (maintainer request, 2026-12-24; a sheet that vanished in one frame cut every
+  action off from what it did).
 - Settings use M3 Expressive grouped lists: each group is a column of `surfaceContainerHigh` items with 2 dp gaps; the
   first and last item get 20 dp outer corners, inner corners 4 dp.
 - Motion: `MotionScheme.expressive()` everywhere (rail wave, search sheet, action button, glance slot changes);

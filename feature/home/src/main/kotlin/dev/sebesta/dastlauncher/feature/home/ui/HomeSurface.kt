@@ -1,6 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.OverscrollEffect
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
@@ -40,14 +44,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.motion.rememberExpressiveOverscrollEffect
-import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideInHorizontally
-import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideOutHorizontally
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
@@ -392,7 +393,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
             )
             .graphicsLayer {
                 compositingStrategy = CompositingStrategy.ModulateAlpha
-                translationY = -scene.headerShift()
+                translationY = scene.column.closeFade.arrivalShift - scene.headerShift()
                 this.alpha = scene.headerAlpha()
             },
         contentAlignment = Alignment.TopStart,
@@ -410,23 +411,20 @@ private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (Hom
     ProvideScrimContentColors(onScrim = scene.scrim.carriesText) {
         BottomCornerPanes(scene, onEvent)
         val railEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-        val railSpatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
-        val railTravel = if (scene.state.preferences.thumbSide == ThumbSide.Right) 1 else -1
         AnimatedVisibility(
             visible = !scene.state.sheetOpen && !scene.state.editingFavourites && scene.state.preferences.showRail,
-            enter = spatialSlideInHorizontally(railEffects, railSpatial) { fullWidth ->
-                railTravel * fullWidth /
-                    RAIL_SLIDE_DIVISOR
-            },
-            exit = spatialSlideOutHorizontally(railEffects, railSpatial) { fullWidth ->
-                railTravel * fullWidth /
-                    RAIL_SLIDE_DIVISOR
-            },
+            enter = EnterTransition.None,
+            exit = ExitTransition.None,
             label = "rail pane",
         ) {
-            RailPane(scene, backIsIdle = atRest && !scene.covered && !scene.state.backLeavesOverlay)
+            val presence = transition.animateFloat({ railEffects }, label = "rail presence") { state ->
+                if (state == EnterExitState.Visible) 1f else 0f
+            }
+            RailPane(
+                scene = scene,
+                backIsIdle = atRest && !scene.covered && !scene.state.backLeavesOverlay,
+                presence = { presence.value },
+            )
         }
     }
 }
-
-private const val RAIL_SLIDE_DIVISOR = 12

@@ -67,13 +67,10 @@
   <string name="settings_rotation_portrait_only">לאורך בלבד</string>
   <string name="settings_favourite_labels_title">הצגת שמות של מועדפים</string>
   <string name="settings_rail_title">הצגת פס האלפבית</string>
-  <string name="settings_rail_size_title">גודל</string>
-  <string name="settings_rail_size_compact">קומפקטי</string>
-  <string name="settings_rail_size_default">ברירת מחדל</string>
-  <string name="settings_rail_size_large">גדול</string>
+  <string name="settings_rail_letter_size_title">גודל האותיות</string>
+  <string name="settings_rail_spacing_title">מרווח בין האותיות</string>
   <string name="settings_search_synonyms_rail_size">אותיות גדולות יותר, הגדלה, אגודל, אזור מגע</string>
-  <string name="settings_rail_follows_title">הפס נע עם האצבע</string>
-  <string name="settings_rail_follows_summary">קצר יותר, עולה ויורד</string>
+  <string name="settings_search_synonyms_rail_spacing">צפוף יותר, מרווח יותר, רווחים, גובה, מתיחה</string>
   <string name="settings_rail_letters_on_home_title">אותיות במסך הבית</string>
   <string name="settings_rail_letters_on_home_summary">אחרת רק בנגיעה בקצה</string>
   <string name="settings_tick_title">משוב רטט</string>
@@ -456,7 +453,7 @@
   <string name="settings_root_icons">חבילת סמלים, צורה</string>
   <string name="settings_root_text">גופן, גודל, שפה</string>
   <string name="settings_root_home">מועדפים, הצעות, סיבוב</string>
-  <string name="settings_root_rail">מיקום, רטט, מיון</string>
+  <string name="settings_root_rail">גודל, מרווח, מיקום</string>
   <string name="settings_root_glance">סגנון שעון, צעדים, Bluetooth</string>
   <string name="settings_root_dast_button">פעולות הקשה והחלקה</string>
   <string name="settings_root_modes">לוחות זמנים, תגי NFC</string>

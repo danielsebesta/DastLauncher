@@ -5,7 +5,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
-import dev.sebesta.dastlauncher.core.model.RailSize
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -67,9 +67,7 @@ interface SettingsRepository {
 
     suspend fun setShowRail(on: Boolean)
 
-    suspend fun setRailFollowsFinger(on: Boolean) = Unit
-
-    suspend fun setRailSize(size: RailSize) = Unit
+    suspend fun setRailLook(look: RailLook) = Unit
 
     suspend fun setShowRailLettersOnHome(on: Boolean) = Unit
 

@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetCatalog
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
+import dev.sebesta.dastlauncher.feature.widgets.resize.sharingHeightWith
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
@@ -86,7 +87,10 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun resizeHeight(heightDp: Int) {
             val uuid = state.value.resizingUuid ?: state.value.homeInline?.uuid ?: return
-            viewModelScope.launch { actions.resizeHeight(uuid, heightDp, windowHeightDp, windowDensity) }
+            val together = state.value.homeWidgets.sharingHeightWith(uuid).map { it.uuid }.ifEmpty { listOf(uuid) }
+            viewModelScope.launch {
+                together.forEach { actions.resizeHeight(it, heightDp, windowHeightDp, windowDensity) }
+            }
         }
 
         override fun finishResize() = state.update { it.copy(resizingUuid = null, resizeBounds = null) }
@@ -304,7 +308,14 @@ class WidgetsViewModel @Inject internal constructor(
         val info = session.infoFor(placement)
         val bounds = info?.takeIf(WidgetResizePolicy::isVerticallyResizable)
             ?.takeUnless { popup }
-            ?.let { WidgetResizePolicy.bounds(it, windowHeightDp, windowDensity) }
+            ?.let {
+                WidgetResizePolicy.sharedBounds(
+                    placements = widgets.sharingHeightWith(uuid),
+                    infoFor = session::infoFor,
+                    windowHeightDp = windowHeightDp,
+                    density = windowDensity,
+                )
+            }
         state.update { current ->
             if (enterResize) {
                 current.copy(

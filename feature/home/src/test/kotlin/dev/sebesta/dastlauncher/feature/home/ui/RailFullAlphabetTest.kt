@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.ui.rail.RailWindow
 import dev.sebesta.dastlauncher.core.ui.rail.railGlyphHeight
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
@@ -18,7 +19,7 @@ class RailFullAlphabetTest {
         val density = Density(DENSITY, fontScale)
         val metrics = with(density) {
             homeMetrics(
-                window = HomeWindow(
+                window = RailWindow(
                     width = widthDp * DENSITY,
                     height = heightDp * DENSITY,
                     leftInset = 0f,
@@ -27,7 +28,6 @@ class RailFullAlphabetTest {
                     bottomInset = GESTURE_BAR_DP * DENSITY,
                 ),
                 entryCount = fullAlphabet.size,
-                stripWidth = HomePreferences().railWidthDp * DENSITY,
                 preferences = HomePreferences(),
                 headerHeight = (HEADER_DP * DENSITY).toInt(),
                 requestedOffset = 0f,

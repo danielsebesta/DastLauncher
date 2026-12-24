@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
@@ -115,14 +116,14 @@ internal fun GlanceHomeMenuContent(
             onOpenNotificationSummary = onOpenNotificationSummary,
         )
     }
-    if (choosingBluetoothDevice) {
+    RetainedSheet(visible = choosingBluetoothDevice) {
         BluetoothDeviceSheet(
             state = state.bluetooth,
             onEvent = { onEvent(it.toGlanceEvent()) },
             onDismiss = { choosingBluetoothDevice = false },
         )
     }
-    if (choosingClockStyle) {
+    RetainedSheet(visible = choosingClockStyle) {
         ClockStyleSheet(
             selected = state.clockStyle,
             clock = state.clock,

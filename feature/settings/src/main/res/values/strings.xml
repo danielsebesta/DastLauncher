@@ -67,13 +67,10 @@
   <string name="settings_rotation_portrait_only">Portrait only</string>
   <string name="settings_favourite_labels_title">Show favorite names</string>
   <string name="settings_rail_title">Show alphabet rail</string>
-  <string name="settings_rail_size_title">Size</string>
-  <string name="settings_rail_size_compact">Compact</string>
-  <string name="settings_rail_size_default">Default</string>
-  <string name="settings_rail_size_large">Large</string>
+  <string name="settings_rail_letter_size_title">Letter size</string>
+  <string name="settings_rail_spacing_title">Letter spacing</string>
   <string name="settings_search_synonyms_rail_size">bigger letters, larger, thumb, touch area, easier to hit</string>
-  <string name="settings_rail_follows_title">Rail moves with your finger</string>
-  <string name="settings_rail_follows_summary">Shorter, goes up and down</string>
+  <string name="settings_search_synonyms_rail_spacing">tighter, looser, gaps, height, stretch, distance</string>
   <string name="settings_rail_letters_on_home_title">Show letters on Home</string>
   <string name="settings_rail_letters_on_home_summary">Otherwise after touching the edge</string>
   <string name="settings_tick_title">Haptic feedback</string>
@@ -448,7 +445,7 @@
   <string name="settings_root_icons">Icon pack, shape</string>
   <string name="settings_root_text">Font, size, language</string>
   <string name="settings_root_home">Favorites, suggestions, rotation</string>
-  <string name="settings_root_rail">Position, haptics, sorting</string>
+  <string name="settings_root_rail">Size, spacing, position</string>
   <string name="settings_root_glance">Clock style, steps, Bluetooth</string>
   <string name="settings_root_dast_button">Tap and swipe actions</string>
   <string name="settings_root_modes">Schedules, NFC tags</string>

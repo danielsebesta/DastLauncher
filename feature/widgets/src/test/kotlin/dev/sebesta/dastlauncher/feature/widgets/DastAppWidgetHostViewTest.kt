@@ -123,13 +123,17 @@ class DastAppWidgetHostViewTest {
     }
 
     @Test
-    fun `it reports its size in dp whenever it changes`() {
+    fun `it reports its first size at once and later ones only now and then`() {
         val reports = mutableListOf<Pair<Float, Float>>()
         val host = DastAppWidgetHostView(context).also { it.sizeReporter = { _, w, h -> reports += w to h } }
 
         host.layout(0, 0, 400, 200)
-        host.layout(0, 0, 400, 300)
+        assertEquals(listOf(400f to 200f), reports)
 
+        (210..300 step 10).forEach { host.layout(0, 0, 400, it) }
+        assertEquals(listOf(400f to 200f), reports)
+
+        host.reportSizeNow()
         assertEquals(listOf(400f to 200f, 400f to 300f), reports)
     }
 

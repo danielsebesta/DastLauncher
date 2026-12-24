@@ -47,6 +47,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -64,6 +65,7 @@ internal fun SheetHeader(
     onActivate: (() -> Unit)? = null,
     takeFocus: Boolean = true,
     closeTint: Color = MaterialTheme.colorScheme.onSurface,
+    iconGap: Dp = Spacing.Medium,
     icon: (@Composable () -> Unit)? = null,
 ) {
     val focus = remember { FocusRequester() }
@@ -100,7 +102,7 @@ internal fun SheetHeader(
                     if (spoken.isNotEmpty()) stateDescription = spoken.joinToString(", ")
                 }
                 .padding(vertical = Spacing.Small),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
+            horizontalArrangement = Arrangement.spacedBy(iconGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             icon?.invoke()

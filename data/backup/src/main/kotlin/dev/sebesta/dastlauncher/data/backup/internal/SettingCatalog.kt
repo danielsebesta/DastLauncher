@@ -55,15 +55,10 @@ internal fun BackupSettings.resolved(): BackupSettings {
         }
     }
     migrateLegacyDim(numbers)
+    migrateLegacyRailSize(numbers)
     migrateLegacyCornerActions(choices)
     val resolved = BackupSettings(flags, numbers, texts, choices, lists)
     return BackupTheme.with(resolved, BackupTheme.choice(this), BackupTheme.blackBackground(this))
-}
-
-private fun BackupSettings.migrateLegacyDim(numbers: MutableMap<String, Int>) {
-    if (SettingKey.HOME_DIM_PERCENT in this.numbers) return
-    val legacy = this.numbers[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT] ?: return
-    numbers[SettingKey.HOME_DIM_PERCENT] = legacy.coerceIn(0, HOME_DIM_MAX)
 }
 
 private fun BackupSettings.wholeOrDefault(definition: NumberDef): Int {
@@ -169,11 +164,8 @@ private fun searchDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.RAIL_LIFT_OPENS_APP, false),
     FlagDef(SettingKey.RAIL_SHOW_CURRENT_LETTER, true),
     FlagDef(SettingKey.RAIL_HAPTIC_TICK, true),
-    ChoiceDef(
-        SettingKey.RAIL_SIZE,
-        SettingKey.RAIL_SIZE_DEFAULT,
-        setOf(SettingKey.RAIL_SIZE_COMPACT, SettingKey.RAIL_SIZE_DEFAULT, SettingKey.RAIL_SIZE_LARGE),
-    ),
+    NumberDef(SettingKey.RAIL_LETTER_SP, RAIL_LETTER_SP_DEFAULT, RAIL_LETTER_SP_MIN..RAIL_LETTER_SP_MAX),
+    NumberDef(SettingKey.RAIL_SPACING_PERCENT, RAIL_SPACING_FULL_PERCENT, 0..RAIL_SPACING_FULL_PERCENT),
     ChoiceDef(
         SettingKey.SEARCH_FIELD_POSITION,
         SettingKey.SEARCH_POSITION_BOTTOM,
@@ -244,8 +236,12 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
 ) + gesturePayloadDefinitions()
 
 private const val MAX_LIST_ENTRIES: Int = 1_000
-private const val HOME_DIM_MAX: Int = 80
+internal const val HOME_DIM_MAX: Int = 80
 private const val ICON_CONTRAST_MAX: Int = 100
+internal const val RAIL_LETTER_SP_DEFAULT: Int = 18
+private const val RAIL_LETTER_SP_MIN: Int = 10
+private const val RAIL_LETTER_SP_MAX: Int = 24
+private const val RAIL_SPACING_FULL_PERCENT: Int = 100
 private const val HOME_BLOCK_OFFSET_MIN: Int = -32
 private const val HOME_BLOCK_OFFSET_MAX: Int = 600
 private const val TOUCH_STRIP_DEFAULT: Int = 48

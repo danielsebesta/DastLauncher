@@ -21,6 +21,8 @@ internal class ListCloseFade(private val scope: CoroutineScope) {
     var closing by mutableStateOf(false)
         private set
 
+    val arrivalShift: Float get() = if (closing) 0f else shift.value
+
     private var job: Job? = null
 
     fun start(motion: ListCloseMotion, close: () -> Unit) {

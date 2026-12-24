@@ -19,26 +19,27 @@ import dev.sebesta.dastlauncher.core.ui.rail.RailLetterBubble
 import kotlin.math.max
 
 @Composable
-internal fun RailPane(scene: HomeScene, backIsIdle: Boolean) {
+internal fun RailPane(scene: HomeScene, backIsIdle: Boolean, presence: () -> Float = { 1f }) {
     ExpressiveMotion {
-        CommittedRail(scene, backIsIdle)
+        CommittedRail(scene, backIsIdle, presence)
         SelectedEntryBubble(scene)
     }
 }
 
 @Composable
-private fun CommittedRail(scene: HomeScene, backIsIdle: Boolean) {
+private fun CommittedRail(scene: HomeScene, backIsIdle: Boolean, presence: () -> Float) {
+    val alwaysShown = scene.state.preferences.showAlphabetOnHome
+    val outward = -scene.metrics.layout.thumbSide.inwardSign
     HomeRail(
         entries = scene.entries,
         layout = scene.metrics.layout,
         controller = scene.gestures.controller,
         committedEntry = scene.column.shownEntry,
         onJump = scene.column::jumpTo,
-        restVisibility = if (scene.state.preferences.showAlphabetOnHome) {
-            { 1f }
-        } else {
-            { scene.scrim.visible }
+        modifier = Modifier.graphicsLayer {
+            translationX = outward * HomeTokens.RailLeaveShift.toPx() * (1f - presence())
         },
+        restVisibility = { presence() * if (alwaysShown) 1f else scene.scrim.visible },
         keepsBackAway = backIsIdle && backStartsAt(scene.state.preferences.thumbSide),
     )
 }

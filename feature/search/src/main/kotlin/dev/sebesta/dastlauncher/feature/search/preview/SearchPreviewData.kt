@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.settings.LauncherSettingsEntry
+import dev.sebesta.dastlauncher.data.search.tools.BaseLine
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
@@ -119,6 +120,49 @@ internal object SearchPreviewData {
         chips = listOf(duckDuckGo),
         bestMatchKey = SearchRow.CONVERTER_KEY,
         filters = listOf(SearchSource.Tools),
+    )
+
+    val bases = SearchUiState(
+        text = "0xF0 | 0x0F",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(
+                    SearchSource.Tools,
+                    listOf(
+                        SearchRow.Calculation(
+                            CalculatorResult.Bases(
+                                "0xF0 | 0x0F",
+                                listOf(
+                                    BaseLine(radix = 10, digits = "255"),
+                                    BaseLine(radix = 16, digits = "FF"),
+                                    BaseLine(radix = 2, digits = "11111111"),
+                                    BaseLine(radix = 8, digits = "377"),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = SearchRow.CALCULATOR_KEY,
+        filters = listOf(SearchSource.Tools),
+    )
+
+    val toolAboveApps = SearchUiState(
+        text = "20*4",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(
+                    SearchSource.Tools,
+                    listOf(SearchRow.Calculation(CalculatorResult.Value("20*4", "80"))),
+                ),
+                SearchBlock.Rows(SearchSource.Apps, listOf(app("2048"))),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = SearchRow.CALCULATOR_KEY,
+        filters = listOf(SearchSource.Tools, SearchSource.Apps),
     )
 
     val timeZone = SearchUiState(

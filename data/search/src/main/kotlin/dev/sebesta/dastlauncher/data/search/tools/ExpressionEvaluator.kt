@@ -22,14 +22,28 @@ internal class ExpressionEvaluator(private val angle: AngleUnit) {
 
     private fun composite(node: Node): Value = when (node) {
         is Node.Negate -> Value.Number(checked(numeric(node.operand).negate()))
+
         is Node.Not -> Value.Bool(!boolean(node.operand))
+
         is Node.Binary -> Value.Number(checked(binary(node)))
+
+        is Node.Bitwise ->
+            Value.Number(BitwiseEvaluator.evaluate(node.operation, numeric(node.left), numeric(node.right)))
+
+        is Node.Complement -> Value.Number(BitwiseEvaluator.complement(numeric(node.operand)))
+
         is Node.Comparison -> Value.Bool(comparison(node))
+
         is Node.And -> Value.Bool(boolean(node.left) && boolean(node.right))
+
         is Node.Or -> Value.Bool(boolean(node.left) || boolean(node.right))
+
         is Node.Factorial -> Value.Number(checked(factorial(numeric(node.operand))))
+
         is Node.Percent -> Value.Number(checked(numeric(node.operand).movePointLeft(2)))
+
         is Node.Call -> Value.Number(checked(functions.call(node.function, node.arguments)))
+
         is Node.Number, is Node.Constant, is Node.BooleanLiteral -> evaluate(node)
     }
 
@@ -57,6 +71,7 @@ internal class ExpressionEvaluator(private val angle: AngleUnit) {
             '-' -> left.subtract(rightValue)
             '*' -> left.multiply(rightValue)
             '/' -> divide(left, rightValue)
+            '%' -> remainder(left, rightValue)
             else -> power(left, rightValue)
         }
     }
@@ -90,6 +105,11 @@ internal class ExpressionEvaluator(private val angle: AngleUnit) {
 private fun divide(left: BigDecimal, right: BigDecimal): BigDecimal {
     if (right.signum() == 0) throw CalculationException(CalculationError.DivisionByZero)
     return left.divide(right, PRECISION)
+}
+
+private fun remainder(left: BigDecimal, right: BigDecimal): BigDecimal {
+    if (right.signum() == 0) throw CalculationException(CalculationError.DivisionByZero)
+    return left.remainder(right)
 }
 
 private fun power(base: BigDecimal, exponent: BigDecimal): BigDecimal {

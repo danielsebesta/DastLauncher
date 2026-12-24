@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.search.tools
 
+import java.math.BigDecimal
 import java.util.Locale
 
 class Calculator(
@@ -9,19 +10,24 @@ class Calculator(
     private val numberLocale = NumberLocale.of(locale)
     private val numbers = NumberScanner(numberLocale)
     private val tokenizer = Tokenizer(numbers, numberLocale)
-    private val names = NameScanner()
     private val formatter = NumberFormatter(numberLocale)
+    private val echo = ExpressionEcho(numbers, numberLocale, formatter)
+    private val baseTargets = BaseTarget.Finder()
 
     fun evaluate(text: String): CalculatorResult? {
         if (text.length > MAX_LENGTH) return null
         val trimmed = text.trim()
-        val tokens = tokenizer.tokenize(trimmed)?.takeIf { it.isNotEmpty() } ?: return null
-        val parsed = ExpressionParser(tokens).parse()?.takeIf { it.isCalculation } ?: return null
-        val expression = echoExpression(trimmed)
+        val target = baseTargets.find(trimmed)
+        val shown = target?.expression ?: trimmed
+        val parsed = parse(shown)?.takeIf { it.isCalculation || target != null } ?: return null
+        val expression = echo.of(shown)
         return try {
             when (val value = ExpressionEvaluator(angleUnit).evaluate(parsed.tree)) {
-                is ExpressionEvaluator.Value.Number ->
-                    CalculatorResult.Value(expression, formatter.format(value.value, SIGNIFICANT_DIGITS))
+                is ExpressionEvaluator.Value.Number -> when {
+                    target != null -> inAskedBase(expression, value.value, target.radix)
+                    parsed.isProgrammer -> inEveryBase(expression, value.value) ?: plain(expression, value.value)
+                    else -> plain(expression, value.value)
+                }
 
                 is ExpressionEvaluator.Value.Bool -> CalculatorResult.BooleanValue(expression, value.value)
             }
@@ -32,68 +38,26 @@ class Calculator(
         }
     }
 
-    private fun echoExpression(text: String): String {
-        val echoed = StringBuilder(text.length)
-        val functionBrackets = ArrayList<Boolean>()
-        var functionPending = false
-        var i = 0
-        while (i < text.length) {
-            val c = text[i]
-            val separatedCall = numberLocale.decimal != ',' && functionBrackets.lastOrNull() == true
-            when {
-                c == ',' && separatedCall -> {
-                    echoed.append(c)
-                    functionPending = false
-                    i++
-                }
-
-                c.isLetter() -> {
-                    val end = letterRunEnd(text, i)
-                    echoed.append(text, i, end)
-                    functionPending = endsWithFunction(text.substring(i, end).lowercase())
-                    i = end
-                }
-
-                else -> {
-                    val step = echoOther(text, i, echoed, functionBrackets, functionPending, separatedCall)
-                    functionPending = step.second
-                    i = step.first
-                }
-            }
-        }
-        return echoed.toString()
+    private fun parse(text: String): ExpressionParser.Parsed? {
+        val tokens = tokenizer.tokenize(text)?.takeIf { it.isNotEmpty() } ?: return null
+        return ExpressionParser(tokens).parse()
     }
 
-    private fun echoOther(
-        text: String,
-        at: Int,
-        echoed: StringBuilder,
-        functionBrackets: MutableList<Boolean>,
-        functionPending: Boolean,
-        separatedCall: Boolean,
-    ): Pair<Int, Boolean> {
-        val c = text[at]
-        val startsNumber = c.isDigit() || ((c == '.' || c == ',') && text.getOrNull(at + 1)?.isDigit() == true)
-        val scanned = if (startsNumber) numbers.scan(text, at, separatedCall) else null
-        if (scanned != null) {
-            echoed.append(formatter.formatExact(scanned.value))
-            return scanned.end to false
-        }
-        echoed.append(c)
-        return (at + 1) to echoBracket(c, functionBrackets, functionPending)
+    private fun plain(expression: String, value: BigDecimal) =
+        CalculatorResult.Value(expression, formatter.format(value, SIGNIFICANT_DIGITS))
+
+    private fun inEveryBase(expression: String, value: BigDecimal): CalculatorResult? {
+        val word = IntegerInBases.wordOf(value) ?: return null
+        return CalculatorResult.Bases(expression, IntegerInBases.lines(word, lead = NumberBase.Decimal.radix))
     }
 
-    private fun echoBracket(c: Char, functionBrackets: MutableList<Boolean>, functionPending: Boolean): Boolean {
-        when (c) {
-            '(' -> functionBrackets += functionPending
-            ')' -> if (functionBrackets.isNotEmpty()) functionBrackets.removeAt(functionBrackets.lastIndex)
+    private fun inAskedBase(expression: String, value: BigDecimal, radix: Int): CalculatorResult {
+        if (!IntegerInBases.isWhole(value)) {
+            return CalculatorResult.Failure(expression, CalculationError.InvalidArguments)
         }
-        return false
-    }
-
-    private fun endsWithFunction(word: String): Boolean {
-        val scanned = ArrayList<Token>()
-        return names.scan(word, scanned) && scanned.lastOrNull() is Token.Function
+        val word = IntegerInBases.wordOf(value)
+            ?: return CalculatorResult.Failure(expression, CalculationError.TooLarge)
+        return CalculatorResult.Bases(expression, IntegerInBases.lines(word, lead = radix))
     }
 
     private companion object {

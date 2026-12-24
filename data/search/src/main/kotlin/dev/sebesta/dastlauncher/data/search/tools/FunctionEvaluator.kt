@@ -25,7 +25,11 @@ internal class FunctionEvaluator(
                 squareRoot(argument)
             }
 
+            "cbrt" -> cubeRoot(argument)
+
             "abs" -> argument.abs()
+
+            "rad" -> if (angle == AngleUnit.Degrees) argument.multiply(DEGREES_IN_RADIAN, PRECISION) else argument
 
             "ln" -> logarithm(argument, base10 = false)
 
@@ -103,6 +107,17 @@ private fun squareRoot(value: BigDecimal): BigDecimal {
     return root.round(PRECISION)
 }
 
+private fun cubeRoot(value: BigDecimal): BigDecimal {
+    if (value.signum() == 0) return BigDecimal.ZERO
+    val exponent = Math.floorDiv(value.precision() - value.scale() - 1, CUBE)
+    val mantissa = value.scaleByPowerOfTen(-exponent * CUBE)
+    var root = BigDecimal(Math.cbrt(mantissa.toDouble()))
+    repeat(NEWTON_STEPS) {
+        root = root.multiply(TWO).add(mantissa.divide(root.multiply(root), PRECISION)).divide(THREE, PRECISION)
+    }
+    return root.scaleByPowerOfTen(exponent).round(CUBE_ROOT_PRECISION)
+}
+
 private fun logarithm(value: BigDecimal, base10: Boolean): BigDecimal {
     if (value.signum() <= 0) throw CalculationException(CalculationError.OutsideDomain)
     val exponent = value.precision() - value.scale() - 1
@@ -137,5 +152,9 @@ internal fun fromDouble(value: Double): BigDecimal {
 }
 
 private val TRIGONOMETRIC_PRECISION = MathContext(15)
+private val CUBE_ROOT_PRECISION = MathContext(30)
+private val THREE = BigDecimal(3)
+private const val CUBE = 3
+private val DEGREES_IN_RADIAN = BigDecimal("57.295779513082320876798154814105170332405")
 private const val NOISE = 1e-15
 private const val TANGENT_POLE = 1e-15

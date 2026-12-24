@@ -5,7 +5,15 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- Search calculates more: powers with `**`, the remainder (`10 % 3`), `cbrt()`, angles in radians with `rad()`, and percentages in words (`20% of 150`, `20 % z 150`).
+- Search is a programmer's calculator too: numbers with `0x`, `0b` and `0o`, the operators `&`, `|`, `xor`, `~`, `<<` and `>>`, and conversions such as `255 to hex` or `42 base 2`. One card shows the decimal, hexadecimal, binary and octal form, and a tap copies the one you want.
+
+### Changed
+- Answers in Search are a card right by the search field, above the apps. A tap copies the answer and confirms it with a check mark.
+
 ### Fixed
+- `512 KB` in Search means kilobytes, not kilobits, and large conversions no longer round their whole digits (`1 TiB to B`).
 - A player card you swipe away stays away for that song or video. It came back on its own when the player, YouTube for one, reported its pause. The next song or video shows it again.
 
 ## [0.1.7] - 2026-12-24

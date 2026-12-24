@@ -47,8 +47,9 @@ internal class Tokenizer(
 
     private fun numberEnd(text: String, at: Int, into: MutableList<Token>): Int? {
         val stopAtComma = argumentSeparator == ',' && functionBrackets.lastOrNull() == true
-        val scanned = numbers.scan(text, at, stopAtComma) ?: return null
-        into += Token.Number(scanned.value)
+        val prefixed = PrefixedInteger.scan(text, at)
+        val scanned = prefixed ?: numbers.scan(text, at, stopAtComma) ?: return null
+        into += Token.Number(scanned.value, hasBasePrefix = prefixed != null)
         functionPending = false
         return scanned.end
     }
@@ -89,7 +90,9 @@ internal class Tokenizer(
     private fun symbol(text: String, at: Int): Pair<Token, Int>? {
         val c = text[at]
         return when (c) {
-            '!', '<', '>' -> signedSymbol(text, at)
+            '<', '>' -> shiftSymbol(text, at) ?: signedSymbol(text, at)
+            '!' -> signedSymbol(text, at)
+            '*' -> if (text.getOrNull(at + 1) == '*') Token.Operator('^') to 2 else Token.Operator('*') to 1
             '=' -> if (text.getOrNull(at + 1) == '=') Token.Comparison("==") to 2 else null
             '&', '|' -> logicalSymbol(text, at)
             ';' -> if (argumentSeparator == ';') Token.ArgumentSeparator to 1 else null
@@ -107,20 +110,28 @@ internal class Tokenizer(
         return token to if (hasEquals) 2 else 1
     }
 
-    private fun logicalSymbol(text: String, at: Int): Pair<Token, Int>? {
+    private fun shiftSymbol(text: String, at: Int): Pair<Token, Int>? {
         if (text.getOrNull(at + 1) != text[at]) return null
-        return (if (text[at] == '&') Token.And else Token.Or) to 2
+        val operation = if (text[at] == '<') BitwiseOperation.ShiftLeft else BitwiseOperation.ShiftRight
+        return Token.Bitwise(operation) to 2
+    }
+
+    private fun logicalSymbol(text: String, at: Int): Pair<Token, Int> {
+        val isAnd = text[at] == '&'
+        if (text.getOrNull(at + 1) == text[at]) return (if (isAnd) Token.And else Token.Or) to 2
+        return Token.Bitwise(if (isAnd) BitwiseOperation.And else BitwiseOperation.Or) to 1
     }
 
     private fun single(c: Char): Token? = when (c) {
         '+' -> Token.Operator('+')
         '-', '−', '–' -> Token.Operator('-')
-        '*', '×', '·' -> Token.Operator('*')
+        '×', '·' -> Token.Operator('*')
         '/', '÷' -> Token.Operator('/')
         '^' -> Token.Operator('^')
         '(' -> Token.Open
         ')' -> Token.Close
         '%' -> Token.Percent
+        '~' -> Token.Complement
         else -> null
     }
 }

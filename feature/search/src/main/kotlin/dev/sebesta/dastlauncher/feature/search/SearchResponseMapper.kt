@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.data.search.Availability
+import dev.sebesta.dastlauncher.data.search.BlockOrder
 import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.HiddenLevel
@@ -34,8 +35,9 @@ internal class SearchResponseMapper(private val index: AppIndex) {
     fun map(response: SearchResponse?, banners: List<SearchBanner>, selectedFilter: SearchSource?): Mapped {
         val rowBlocks = response?.blocks.orEmpty().mapNotNull { rowsOf(it, selectedFilter) }
         val chips = response?.let(::chipsOf).orEmpty()
+        val order = BlockOrder.of(response)
         val blocks = (rowBlocks + bannerBlocks(response?.text.orEmpty(), banners, rowBlocks))
-            .sortedBy { it.source.ordinal }
+            .sortedBy { order.positionOf(it.source) }
         val appsLoading = index.status == AppIndexStatus.Loading
         val body = if (blocks.isEmpty() && !appsLoading && response != null) {
             SearchBody.NoResults
@@ -138,10 +140,7 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         is CommandResult -> SearchRow.Command(result.command).key
 
         is ToolResult.Calculation ->
-            SearchRow.CALCULATOR_KEY.takeIf {
-                result.result is CalculatorResult.Value ||
-                    result.result is CalculatorResult.BooleanValue
-            }
+            SearchRow.CALCULATOR_KEY.takeIf { result.result !is CalculatorResult.Failure }
 
         is ToolResult.Conversion -> SearchRow.CONVERTER_KEY
 

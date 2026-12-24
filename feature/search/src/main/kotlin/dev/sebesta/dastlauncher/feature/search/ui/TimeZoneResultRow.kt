@@ -1,14 +1,9 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.data.search.tools.TimeZoneResult
 import dev.sebesta.dastlauncher.feature.search.R
@@ -29,22 +24,13 @@ internal fun TimeZoneResultRow(
     } else {
         stringResource(R.string.search_timezone_value, result.time, offset)
     }
-    val answer = stringResource(R.string.search_timezone_result, value)
-    val description = stringResource(R.string.search_timezone_description, result.echo, value)
-    val copyTime = stringResource(R.string.search_action_copy_number, result.time)
-    ToolListItem(
-        headline = answer,
-        overline = result.echo,
-        highlighted = highlighted,
-        modifier = modifier
-            .semantics { contentDescription = description }
-            .clip(MaterialTheme.shapes.extraLarge)
-            .combinedClickable(
-                onClickLabel = copyTime,
-                onClick = { onCopy(result.time) },
-                onLongClick = { onCopy(value) },
-            ),
+    val line = ToolLine(
+        text = stringResource(R.string.search_timezone_result, value),
+        description = stringResource(R.string.search_timezone_description, result.echo, value),
+        copied = result.time,
+        copiedInFull = value,
     )
+    ToolCard(result.echo, listOf(line), highlighted, onCopy, modifier)
 }
 
 @Composable

@@ -38,6 +38,7 @@
   <string name="search_action_copy_number">Copia %1$s</string>
   <string name="search_calculation_description">%1$s è uguale a %2$s</string>
   <string name="search_calculation_result">= %1$s</string>
+  <string name="search_base_other">Base %1$d</string>
   <string name="search_conversion_description">%1$s è uguale a %2$s</string>
   <string name="search_conversion_result">= %1$s</string>
   <string name="search_timezone_description">%1$s: %2$s</string>

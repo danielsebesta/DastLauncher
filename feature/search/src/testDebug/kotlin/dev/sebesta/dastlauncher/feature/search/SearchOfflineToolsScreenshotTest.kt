@@ -87,6 +87,8 @@ internal class SearchOfflineToolsScreenshotTest(
 
     internal enum class Screen(val state: SearchUiState) {
         ZoneTool(SearchPreviewData.timeZone),
+        Bases(SearchPreviewData.bases),
+        ToolAboveApps(SearchPreviewData.toolAboveApps),
         BangChip(SearchPreviewData.bang),
         HiddenBadge(SearchPreviewData.hiddenApp),
     }

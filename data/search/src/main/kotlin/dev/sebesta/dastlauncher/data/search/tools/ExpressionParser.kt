@@ -1,20 +1,27 @@
 package dev.sebesta.dastlauncher.data.search.tools
 
 internal class ExpressionParser(private val tokens: List<Token>) {
-    class Parsed(val tree: Node, val isCalculation: Boolean)
+    class Parsed(val tree: Node, val isCalculation: Boolean, val isProgrammer: Boolean)
 
     private class Failure : Exception(null, null, false, false)
 
-    private data class Operator(val symbol: String, val leftBinding: Int, val rightBinding: Int, val implicit: Boolean)
+    private data class Operator(
+        val symbol: String,
+        val leftBinding: Int,
+        val rightBinding: Int,
+        val implicit: Boolean,
+        val bitwise: BitwiseOperation? = null,
+    )
 
     private var position = 0
     private var hasOperator = false
+    private var isProgrammer = false
     private var depth = 0
 
     fun parse(): Parsed? = try {
         val tree = expression(TOP_BINDING)
         if (position != tokens.size) throw Failure()
-        Parsed(tree, hasOperator)
+        Parsed(tree, hasOperator || isProgrammer, isProgrammer)
     } catch (_: Failure) {
         null
     }
@@ -38,7 +45,8 @@ internal class ExpressionParser(private val tokens: List<Token>) {
             } else {
                 if (!operator.implicit) position++
                 hasOperator = true
-                left = combine(operator.symbol, left, expression(operator.rightBinding))
+                if (operator.bitwise != null) isProgrammer = true
+                left = combine(operator, left, expression(operator.rightBinding))
             }
         }
         return left
@@ -56,6 +64,12 @@ internal class ExpressionParser(private val tokens: List<Token>) {
             Node.Negate(expression(UNARY_MINUS_BINDING))
         }
 
+        Token.Complement -> {
+            position++
+            isProgrammer = true
+            Node.Complement(expression(UNARY_MINUS_BINDING))
+        }
+
         else -> postfix()
     }
 
@@ -64,7 +78,7 @@ internal class ExpressionParser(private val tokens: List<Token>) {
         while (true) {
             node = when (peek()) {
                 Token.Exclamation -> Node.Factorial(node)
-                Token.Percent -> Node.Percent(node)
+                Token.Percent if !startsOperand(tokens.getOrNull(position + 1)) -> Node.Percent(node)
                 else -> break
             }
             position++
@@ -77,7 +91,10 @@ internal class ExpressionParser(private val tokens: List<Token>) {
         val token = peek() ?: throw Failure()
         position++
         return when (token) {
-            is Token.Number -> Node.Number(token.value)
+            is Token.Number -> {
+                if (token.hasBasePrefix) isProgrammer = true
+                Node.Number(token.value)
+            }
 
             is Token.Constant -> Node.Constant(token.name)
 
@@ -125,10 +142,19 @@ internal class ExpressionParser(private val tokens: List<Token>) {
 
         is Token.Operator -> when (next.symbol) {
             '+', '-' -> Operator(next.symbol.toString(), ADDITIVE_BINDING, ADDITIVE_BINDING + 1, implicit = false)
-            '*', '/' -> Operator(next.symbol.toString(), MULTIPLICATIVE_BINDING, MULTIPLICATIVE_BINDING + 1, false)
+            '*', '/', '%' -> Operator(next.symbol.toString(), MULTIPLICATIVE_BINDING, MULTIPLICATIVE_BINDING + 1, false)
             '^' -> Operator("^", POWER_BINDING, POWER_BINDING - 1, implicit = false)
             else -> null
         }
+
+        is Token.Bitwise -> next.operation.let {
+            Operator(it.name, it.binding, it.binding + 1, implicit = false, bitwise = it)
+        }
+
+        Token.Percent -> Operator("%", MULTIPLICATIVE_BINDING, MULTIPLICATIVE_BINDING + 1, implicit = false)
+
+        Token.Of -> Operator("*", MULTIPLICATIVE_BINDING, MULTIPLICATIVE_BINDING + 1, implicit = false)
+            .takeIf { tokens.getOrNull(position - 1) == Token.Percent }
 
         else -> if (isImplicit(next)) {
             Operator("*", MULTIPLICATIVE_BINDING, MULTIPLICATIVE_BINDING + 1, implicit = true)
@@ -137,11 +163,16 @@ internal class ExpressionParser(private val tokens: List<Token>) {
         }
     }
 
+    private fun startsOperand(token: Token?): Boolean =
+        token is Token.Number || token == Token.Complement || startsFactor(token)
+
+    private fun startsFactor(token: Token?): Boolean =
+        token is Token.Open || token is Token.Function || token is Token.Constant
+
     private fun isImplicit(token: Token?): Boolean {
-        val starts = token is Token.Open || token is Token.Function || token is Token.Constant
         val previous = tokens.getOrNull(position - 1)
         val ends = previous is Token.Number || previous is Token.Close || previous is Token.Constant
-        return starts && ends
+        return startsFactor(token) && ends
     }
 
     private fun peek(): Token? = tokens.getOrNull(position)
@@ -159,12 +190,13 @@ internal class ExpressionParser(private val tokens: List<Token>) {
         const val UNARY_MINUS_BINDING = 51
         const val POWER_BINDING = 60
         const val MAX_DEPTH = 64
-    }
-}
 
-private fun combine(symbol: String, left: Node, right: Node): Node = when (symbol) {
-    "or" -> Node.Or(left, right)
-    "and" -> Node.And(left, right)
-    "<", "<=", ">", ">=", "==", "!=" -> Node.Comparison(symbol, left, right)
-    else -> Node.Binary(symbol.first(), left, right)
+        fun combine(operator: Operator, left: Node, right: Node): Node = when {
+            operator.bitwise != null -> Node.Bitwise(operator.bitwise, left, right)
+            operator.symbol == "or" -> Node.Or(left, right)
+            operator.symbol == "and" -> Node.And(left, right)
+            operator.leftBinding == COMPARISON_BINDING -> Node.Comparison(operator.symbol, left, right)
+            else -> Node.Binary(operator.symbol.first(), left, right)
+        }
+    }
 }

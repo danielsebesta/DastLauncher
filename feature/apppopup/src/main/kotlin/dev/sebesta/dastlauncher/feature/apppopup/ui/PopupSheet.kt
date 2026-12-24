@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
@@ -56,7 +55,6 @@ internal fun PopupSheet(
         modifier = placed,
         sheetState = sheetState,
         sheetMaxWidth = sheetWidth,
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         content = {
             CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
                 ApplyDialogLayoutDirection(layoutDirection)

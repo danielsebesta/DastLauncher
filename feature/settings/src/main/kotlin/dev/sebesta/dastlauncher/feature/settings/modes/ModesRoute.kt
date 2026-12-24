@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -23,10 +24,8 @@ internal fun ModesRoute(
     appsOf: @Composable () -> List<ModeAppOption> = { modeApps() },
 ) {
     val context = LocalContext.current
-    LaunchedEffect(viewModel, context) {
-        viewModel.setNfcAvailable(NfcAdapter.getDefaultAdapter(context) != null)
-    }
-    val state = viewModel.state.collectAsStateWithLifecycle().value
+    val nfcAvailable = remember(context) { NfcAdapter.getDefaultAdapter(context) != null }
+    val state = viewModel.state.collectAsStateWithLifecycle().value.copy(nfcAvailable = nfcAvailable)
     var draft by rememberSaveable(stateSaver = LauncherModeSaver) { mutableStateOf(null) }
     var picking by rememberSaveable { mutableStateOf<ModeAppList?>(null) }
     var bindingTag by rememberSaveable { mutableStateOf(false) }

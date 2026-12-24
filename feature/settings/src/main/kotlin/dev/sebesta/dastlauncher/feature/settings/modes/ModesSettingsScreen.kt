@@ -65,6 +65,7 @@ fun ModesSettingsContent(
     highlight: SearchableSetting? = null,
 ) {
     SettingsPageColumn(modifier = modifier) {
+        if (!state.isLoaded) return@SettingsPageColumn
         if (state.showsIntro) {
             ModesIntro(IntroCard.shown(withTag = state.nfcAvailable))
         } else {

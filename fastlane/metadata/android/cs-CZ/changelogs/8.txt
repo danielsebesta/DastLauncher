@@ -1,0 +1,15 @@
+## Novinky
+- Přejetím po aplikaci otevřete její oznámení a zkratky.
+- Tři velikosti abecedy, editor stohu widgetů a úprava ikon.
+- Režimy s hotovými návrhy, vlastními aplikacemi a tapetou.
+- Složka ukazuje nejnovější zprávu.
+- Oficiální tapety: Nastavení > O DastLauncheru.
+
+## Vylepšení
+- Aplikace se otevírají z ikony a vrátí vás tam, kde jste byli.
+- Abeceda využívá celou výšku.
+
+## Opravy
+- K režimu lze přiřadit NFC štítek.
+- Webové aplikace mají váš styl ikon.
+- Úprava aplikace už nepadá.

@@ -1,0 +1,15 @@
+## New
+- Swipe an app: notifications and shortcuts open under your finger.
+- Three alphabet sizes, a widget stack editor, icon editing per app.
+- Modes with ready ideas, their own apps and wallpaper.
+- Folders show the newest message.
+- Official wallpapers: Settings > About.
+
+## Improved
+- Apps open from their icon and return to where you were.
+- The alphabet uses the full height.
+
+## Fixed
+- NFC tags can be bound to modes.
+- Web apps match your icon style.
+- Editing apps no longer crashes.

@@ -332,6 +332,26 @@ class AppSheetPageTest {
     }
 
     @Test
+    fun theBigIconOpensChangeIconAndTheNameStillOpensTheApp() {
+        val app = app()
+        show(app)
+
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_change_icon)).performClick()
+        assertEquals(listOf<AppOverlay>(AppOverlay.ChangeIcon), overlays)
+        assertTrue(events.isEmpty())
+
+        compose.onNodeWithText(app.shownName).performClick()
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.LaunchApp(app.entryId)), events)
+    }
+
+    @Test
+    fun aPrivateAppHasNoIconToChange() {
+        show(app().copy(profile = ProfileKind.Private))
+
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_change_icon)).assertDoesNotExist()
+    }
+
+    @Test
     fun theDontSuggestRowIsOfferedForASuggestedAppAndDismissesIt() {
         show(app().copy(isSuggestion = true))
 

@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">Лише вертикально</string>
   <string name="settings_favourite_labels_title">Показувати назви в обраному</string>
   <string name="settings_rail_title">Показувати літерну смугу</string>
+  <string name="settings_rail_size_title">Розмір</string>
+  <string name="settings_rail_size_compact">Компактний</string>
+  <string name="settings_rail_size_default">Стандартний</string>
+  <string name="settings_rail_size_large">Великий</string>
+  <string name="settings_search_synonyms_rail_size">більші літери, збільшити, великий палець, область дотику</string>
   <string name="settings_rail_follows_title">Смуга рухається за пальцем</string>
   <string name="settings_rail_follows_summary">Коротша, їде вгору й вниз</string>
   <string name="settings_rail_letters_on_home_title">Літери на головному екрані</string>

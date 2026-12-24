@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">عمودي فقط</string>
   <string name="settings_favourite_labels_title">إظهار أسماء المفضلة</string>
   <string name="settings_rail_title">إظهار شريط الحروف</string>
+  <string name="settings_rail_size_title">الحجم</string>
+  <string name="settings_rail_size_compact">صغير</string>
+  <string name="settings_rail_size_default">الافتراضي</string>
+  <string name="settings_rail_size_large">كبير</string>
+  <string name="settings_search_synonyms_rail_size">أحرف أكبر، حجم الأحرف، إبهام، منطقة اللمس</string>
   <string name="settings_rail_follows_title">الشريط يتحرك مع إصبعك</string>
   <string name="settings_rail_follows_summary">أقصر ويصعد وينزل</string>
   <string name="settings_rail_letters_on_home_title">الحروف على الشاشة الرئيسية</string>

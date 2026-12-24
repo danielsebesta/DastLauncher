@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">Alleen staand</string>
   <string name="settings_favourite_labels_title">Namen van favorieten tonen</string>
   <string name="settings_rail_title">Alfabetbalk tonen</string>
+  <string name="settings_rail_size_title">Grootte</string>
+  <string name="settings_rail_size_compact">Compact</string>
+  <string name="settings_rail_size_default">Standaard</string>
+  <string name="settings_rail_size_large">Groot</string>
+  <string name="settings_search_synonyms_rail_size">grotere letters, vergroten, duim, aanraakgebied</string>
   <string name="settings_rail_follows_title">Balk volgt je vinger</string>
   <string name="settings_rail_follows_summary">Korter, gaat op en neer</string>
   <string name="settings_rail_letters_on_home_title">Letters op startscherm</string>

@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.model.RailSize
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
@@ -77,6 +78,8 @@ sealed interface SettingsEvent {
     data class ShowRailChanged(val on: Boolean) : SettingsEvent
 
     data class RailFollowsFingerChanged(val on: Boolean) : SettingsEvent
+
+    data class RailSizeSelected(val size: RailSize) : SettingsEvent
 
     data class ShowRailLettersOnHomeChanged(val on: Boolean) : SettingsEvent
 

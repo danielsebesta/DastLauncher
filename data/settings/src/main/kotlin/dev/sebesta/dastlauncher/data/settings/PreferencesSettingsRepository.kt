@@ -17,6 +17,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.model.RailSize
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -89,6 +90,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
                 showFavouriteLabels = preferences[StoredKeys.ShowLabels] ?: true,
                 showRail = preferences[StoredKeys.ShowRail] ?: true,
                 railFollowsFinger = preferences[StoredKeys.RailFollowsFinger] ?: false,
+                railSize = preferences[StoredKeys.RailSize].toRailSize(),
                 showRailLettersOnHome = stored.showAlphabetOnHome,
                 tickPerLetter = preferences[StoredKeys.TickPerLetter] ?: true,
                 showSuggestions = preferences[StoredKeys.ShowSuggestions] ?: true,
@@ -226,6 +228,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setRailFollowsFinger(on: Boolean) {
         dataStore.edit { it[StoredKeys.RailFollowsFinger] = on }
+    }
+
+    override suspend fun setRailSize(size: RailSize) {
+        dataStore.edit { it[StoredKeys.RailSize] = size.name.lowercase() }
     }
 
     override suspend fun setShowRailLettersOnHome(on: Boolean) = homeSettings.setShowAlphabetOnHome(on)

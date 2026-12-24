@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -124,6 +125,7 @@ internal fun AppSheetHeader(
     onAppInfo: () -> Unit,
     modifier: Modifier = Modifier,
     onUninstall: (() -> Unit)? = null,
+    onChangeIcon: (() -> Unit)? = null,
     icon: (@Composable () -> Unit)? = null,
 ) {
     val focus = remember { FocusRequester() }
@@ -135,8 +137,10 @@ internal fun AppSheetHeader(
     val spoken = listOfNotNull(profileText) + tagTexts
     Row(
         modifier = modifier.padding(start = Spacing.Large, end = Spacing.Large, bottom = Spacing.Small),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        HeaderIcon(header = header, onChangeIcon = onChangeIcon, icon = icon)
         Row(
             modifier = Modifier
                 .weight(1f)
@@ -146,19 +150,9 @@ internal fun AppSheetHeader(
                 .semantics(mergeDescendants = true) {
                     if (spoken.isNotEmpty()) stateDescription = spoken.joinToString(", ")
                 }
-                .padding(vertical = Spacing.Small),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
+                .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.Small),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (icon != null) {
-                Box(Modifier.size(AppSheetTokens.HeaderIcon), contentAlignment = Alignment.Center) { icon() }
-            } else {
-                LetterIcon(
-                    label = header.title,
-                    profile = header.profile,
-                    size = AppSheetTokens.HeaderIcon,
-                )
-            }
             HeaderCopy(
                 header = header,
                 profileText = profileText,
@@ -167,6 +161,26 @@ internal fun AppSheetHeader(
             )
         }
         HeaderActions(onAppInfo = onAppInfo, onUninstall = onUninstall)
+    }
+}
+
+@Composable
+private fun HeaderIcon(header: HeaderModel, onChangeIcon: (() -> Unit)?, icon: (@Composable () -> Unit)?) {
+    val changeIcon = stringResource(R.string.apppopup_change_icon)
+    val button = if (onChangeIcon == null) {
+        Modifier
+    } else {
+        Modifier
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(role = Role.Button, onClick = onChangeIcon)
+            .semantics { contentDescription = changeIcon }
+    }
+    Box(button.size(AppSheetTokens.HeaderIcon), contentAlignment = Alignment.Center) {
+        if (icon != null) {
+            icon()
+        } else {
+            LetterIcon(label = header.title, profile = header.profile, size = AppSheetTokens.HeaderIcon)
+        }
     }
 }
 

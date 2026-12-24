@@ -58,14 +58,14 @@ internal fun FolderSheetHost(
         onEvent = onEvent,
         visible = visible,
         onExit = onExit,
-    ) { requestClose ->
+    ) { reveal ->
         FolderPage(
             content = content,
             editing = editing,
             widget = widget,
             memberIcon = memberIcon,
             controls = FolderControls(
-                onDismiss = requestClose,
+                onDismiss = reveal::close,
                 onEvent = onEvent,
                 onEditMembers = { editing = true },
                 onDone = { editing = false },

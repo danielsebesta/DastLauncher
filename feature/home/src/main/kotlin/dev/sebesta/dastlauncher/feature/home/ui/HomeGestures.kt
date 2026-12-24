@@ -133,7 +133,11 @@ internal class HomeGestures(
 
     private var touchedRow: RowRef? = null
     private val popup = HeldRowPopup(
-        requestFor = { key, held -> rowPopupRequest(appsById[key], touchedRow?.takeIf { it.id == key }, bounds, held) },
+        requestFor = { key, held ->
+            val row = touchedRow?.takeIf { it.id == key }
+            val place = row?.let { bounds.boundsOf(it.layer, it.id) }?.translate(-swipe.offsetOf(key), 0f)
+            rowPopupRequest(appsById[key], place, held)
+        },
         onEvent = { onEvent(it) },
     )
     private var touchedWidgetSlot: WidgetSlotState? = null
@@ -363,10 +367,8 @@ internal class HomeGestures(
 
 private fun ThumbSide.signOf(towardThumb: Boolean): Float = if (towardThumb) edgeSign else -edgeSign
 
-private fun rowPopupRequest(app: AppEntry?, row: RowRef?, bounds: RowBoundsRegistry, held: Boolean): HomeEvent? {
-    val place = row?.let { bounds.boundsOf(it.layer, it.id) }
-    return if (app == null || place == null) null else HomeEvent.RowPopupRequested(app, place.toSourceBounds(), held)
-}
+private fun rowPopupRequest(app: AppEntry?, place: Rect?, held: Boolean): HomeEvent? =
+    if (app == null || place == null) null else HomeEvent.RowPopupRequested(app, place.toSourceBounds(), held)
 
 internal fun HomeGestures.reorder(fromIndex: Int, toIndex: Int) {
     val shown = drag.order(favouriteKeys)

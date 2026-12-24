@@ -2,7 +2,8 @@ package dev.sebesta.dastlauncher.feature.home.returning
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.graphics.Bitmap
+import android.graphics.BlendMode
+import android.graphics.Color
 import android.graphics.PixelFormat
 import android.view.Gravity
 import android.view.SurfaceControl
@@ -10,10 +11,14 @@ import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import androidx.compose.animation.core.animate
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.asAndroidBitmap
 import dev.sebesta.dastlauncher.core.ui.launch.LandingSpot
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 internal class IconSurface(private val activity: Activity) : IconCarrier {
@@ -26,12 +31,33 @@ internal class IconSurface(private val activity: Activity) : IconCarrier {
         }
         val root = activity.window.decorView as ViewGroup
         root.addView(view, layoutOf(spot.bounds, root))
+        var icon: FlyingIcon? = null
         try {
             val picture = spot.picture().asAndroidBitmap()
-            if (painter.paint(picture)) whileDrawn(view.surfaceControl)
+            if (painter.clear()) {
+                icon = FlyingIcon(view.surfaceControl, picture).apply { paint() }
+                val flight = IconFlight(spot.bounds, Size(root.width.toFloat(), root.height.toFloat()))
+                fly(icon, flight) { whileDrawn(view.surfaceControl) }
+            }
         } finally {
-            view.postOnAnimation { view.postOnAnimation { root.removeView(view) } }
+            view.postOnAnimation {
+                view.postOnAnimation {
+                    icon?.close()
+                    root.removeView(view)
+                }
+            }
         }
+    }
+
+    private suspend fun fly(icon: FlyingIcon, flight: IconFlight, whileFlying: suspend () -> Unit) = coroutineScope {
+        icon.place(flight.boundsAt(progress = 0f))
+        val flying = launch {
+            animate(initialValue = 0f, targetValue = 1f, animationSpec = IconFlight.Spec) { progress, _ ->
+                icon.place(flight.boundsAt(progress))
+            }
+        }
+        whileFlying()
+        flying.cancel()
     }
 
     @SuppressLint("RtlHardcoded")
@@ -47,10 +73,10 @@ internal class IconSurface(private val activity: Activity) : IconCarrier {
     private class Painter : SurfaceHolder.Callback {
         private val sized = CompletableDeferred<SurfaceHolder>()
 
-        suspend fun paint(picture: Bitmap): Boolean {
+        suspend fun clear(): Boolean {
             val holder = sized.await()
             val canvas = holder.lockHardwareCanvas() ?: return false
-            canvas.drawBitmap(picture, null, holder.surfaceFrame, null)
+            canvas.drawColor(Color.TRANSPARENT, BlendMode.CLEAR)
             holder.unlockCanvasAndPost(canvas)
             return true
         }

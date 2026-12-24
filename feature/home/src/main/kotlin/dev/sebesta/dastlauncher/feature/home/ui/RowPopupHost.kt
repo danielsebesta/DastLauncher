@@ -7,8 +7,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.ui.launch.currentLaunchIcons
+import dev.sebesta.dastlauncher.core.ui.launch.iconInRow
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
@@ -55,8 +58,16 @@ internal fun RowPopupHost(
         } else {
             null
         },
+        rowIcon = rememberRowIcon(active),
         loadShortcutIcon = rememberShortcutIcons(app, loadShortcutIcon),
     )
+}
+
+@Composable
+private fun rememberRowIcon(popup: HomeRowPopup): () -> Rect? {
+    val icons = currentLaunchIcons()
+    val row = with(popup.bounds) { Rect(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat()) }
+    return remember(icons, popup.app.id, row) { { icons?.iconInRow(popup.app.id, row) } }
 }
 
 private fun AppPopupEvent.toHomeEvent(popup: HomeRowPopup): HomeEvent? = when (this) {

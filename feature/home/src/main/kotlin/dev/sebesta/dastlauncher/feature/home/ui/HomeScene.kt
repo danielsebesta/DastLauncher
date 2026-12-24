@@ -13,6 +13,7 @@ internal class HomeScene(
     val gestures: HomeGestures,
     val column: HomeColumnState,
     val scrim: ListScrim,
+    val covered: Boolean = false,
     val loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 )
 

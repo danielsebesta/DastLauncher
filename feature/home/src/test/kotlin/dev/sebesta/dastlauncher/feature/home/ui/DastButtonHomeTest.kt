@@ -2,19 +2,27 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
@@ -23,6 +31,7 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -40,6 +49,8 @@ class DastButtonHomeTest {
     private val events = mutableListOf<HomeEvent>()
 
     private var state by mutableStateOf(ready(DastButtonState()))
+
+    private var direction by mutableStateOf(LayoutDirection.Ltr)
 
     private fun string(id: Int) = context.getString(id)
 
@@ -70,7 +81,9 @@ class DastButtonHomeTest {
         state = ready(button)
         events.clear()
         compose.setContent {
-            DastLauncherTheme { HomeScreen(state, onEvent = ::record) }
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                DastLauncherTheme { HomeScreen(state, onEvent = ::record) }
+            }
         }
     }
 
@@ -133,5 +146,77 @@ class DastButtonHomeTest {
 
         compose.onNodeWithTag(HomeTestTags.DAST_CHOOSER).assertIsDisplayed()
         assertEquals(listOf(HomeEvent.DastButtonChooserRequested), events)
+    }
+
+    private fun jumpTo(entry: Int) {
+        compose.onNodeWithTag(HomeTestTags.RAIL)
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(entry.toFloat()) }
+        compose.waitForIdle()
+    }
+
+    private fun assertIsListSearch() {
+        button().assertIsDisplayed().assertContentDescriptionEquals(string(R.string.home_action_search))
+        val config = button().fetchSemanticsNode().config
+        assertFalse(SemanticsActions.OnLongClick in config)
+        assertTrue(config[SemanticsActions.CustomActions].isEmpty())
+        events.clear()
+        button().performClick()
+        assertEquals(listOf(HomeEvent.OpenSearchRequested), events)
+    }
+
+    @Test
+    fun theOpenListTurnsTheButtonIntoSearchAndHomeTurnsItBack() {
+        show(DastButtonState(tap = DastButtonAction.Camera, showLogo = true))
+        button().assertContentDescriptionEquals(string(R.string.home_action_camera))
+
+        jumpTo(2)
+        assertIsListSearch()
+
+        jumpTo(0)
+        button().assertContentDescriptionEquals(string(R.string.home_action_camera))
+        events.clear()
+        button().performClick()
+        assertEquals(listOf(HomeEvent.CameraRequested), events)
+    }
+
+    @Test
+    fun theListOffersSearchWhenTheButtonIsTurnedOffOnHome() {
+        show(button = null)
+
+        jumpTo(2)
+        assertIsListSearch()
+
+        jumpTo(0)
+        button().assertDoesNotExist()
+    }
+
+    @Test
+    fun aTurnedOffButtonWaitsForTheFingerToLeaveTheRail() {
+        show(button = null)
+        val rail = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode().boundsInRoot
+
+        compose.onRoot().performTouchInput { down(rail.center) }
+        compose.waitForIdle()
+        button().assertDoesNotExist()
+
+        compose.onRoot().performTouchInput { up() }
+        compose.waitForIdle()
+        assertIsListSearch()
+    }
+
+    @Test
+    fun theSearchButtonKeepsToTheThumbSideInBothDirections() {
+        show(button = null)
+        jumpTo(2)
+        val window = compose.onRoot().fetchSemanticsNode().boundsInRoot
+        for (side in ThumbSide.entries) {
+            for (layout in LayoutDirection.entries) {
+                state = state.copy(preferences = state.preferences.copy(thumbSide = side))
+                direction = layout
+                compose.waitForIdle()
+                val onTheRight = button().fetchSemanticsNode().boundsInRoot.center.x > window.center.x
+                assertEquals("$side $layout", side == ThumbSide.Right, onTheRight)
+            }
+        }
     }
 }

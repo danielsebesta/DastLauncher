@@ -20,15 +20,15 @@ import kotlin.math.max
 private const val BUBBLE_HIDDEN_SCALE = 0.5f
 
 @Composable
-internal fun RailPane(scene: HomeScene) {
+internal fun RailPane(scene: HomeScene, backIsIdle: Boolean) {
     ExpressiveMotion {
-        CommittedRail(scene)
+        CommittedRail(scene, backIsIdle)
         SelectedEntryBubble(scene)
     }
 }
 
 @Composable
-private fun CommittedRail(scene: HomeScene) {
+private fun CommittedRail(scene: HomeScene, backIsIdle: Boolean) {
     AlphabetRail(
         entries = scene.entries,
         layout = scene.metrics.layout,
@@ -40,6 +40,7 @@ private fun CommittedRail(scene: HomeScene) {
         } else {
             { scene.scrim.visible }
         },
+        keepsBackAway = backIsIdle && backStartsAt(scene.state.preferences.thumbSide),
     )
 }
 

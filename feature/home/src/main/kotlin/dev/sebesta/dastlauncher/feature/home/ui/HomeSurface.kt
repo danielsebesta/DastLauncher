@@ -420,7 +420,7 @@ private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (Hom
             },
             label = "rail pane",
         ) {
-            RailPane(scene)
+            RailPane(scene, backIsIdle = atRest && !scene.covered && !scene.state.backLeavesOverlay)
         }
     }
 }

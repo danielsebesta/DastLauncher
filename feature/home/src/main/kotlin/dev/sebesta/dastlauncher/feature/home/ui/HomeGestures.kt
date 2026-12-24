@@ -434,7 +434,6 @@ internal fun rememberHomeGestures(
         longPressTimeoutMs = viewConfiguration.longPressTimeoutMillis,
     )
     gestures.onEvent = onEvent
-    if (state.dastButton == null) gestures.actionButtonBounds = Rect.Zero
     gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset
     gestures.usableBottom = metrics.topInset + metrics.usableHeight

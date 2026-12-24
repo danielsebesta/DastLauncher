@@ -2,11 +2,9 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemGestures
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -23,7 +21,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -63,6 +60,7 @@ internal fun AlphabetRail(
     onJump: (Int) -> Unit,
     modifier: Modifier = Modifier,
     restVisibility: () -> Float = { 1f },
+    keepsBackAway: Boolean = false,
 ) {
     val density = LocalDensity.current
     val glyphs = rememberGlyphs(entries, layout.geometry.pitch)
@@ -71,17 +69,12 @@ internal fun AlphabetRail(
     val state = railState(entries, committedEntry)
     val actions = railActions(entries.lastIndex, committedEntry, onJump)
     val strip = layout.strip
-    val layoutDirection = LocalLayoutDirection.current
-    val systemGestureLeft = WindowInsets.systemGestures.getLeft(density, layoutDirection)
-    val systemGestureRight = WindowInsets.systemGestures.getRight(density, layoutDirection)
 
     Box(
         modifier = modifier
             .offset { IntOffset(strip.left.roundToInt(), strip.top.roundToInt()) }
             .size(with(density) { strip.width.toDp() }, with(density) { strip.height.toDp() })
-            .systemGestureExclusion { coordinates ->
-                plannedExclusionRect(coordinates, layout.thumbSide, systemGestureLeft, systemGestureRight)
-            }
+            .then(if (keepsBackAway) Modifier.systemGestureExclusion() else Modifier)
             .semantics {
                 testTag = HomeTestTags.RAIL
                 contentDescription = railName

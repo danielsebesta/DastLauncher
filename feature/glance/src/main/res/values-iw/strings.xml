@@ -62,7 +62,6 @@
   <string name="glance_summary_open">פתיחה</string>
   <string name="glance_summary_work">עבודה</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">התוכן מוסתר</string>
   <string name="glance_summary_open_failed">לא ניתן לפתוח את ההתראה</string>
   <string name="glance_summary_empty_title">אין התראות</string>
   <string name="glance_summary_empty_message">הכול מעודכן.</string>

@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">Ouvrir la liste des applis</string>
   <string name="home_action_search">Rechercher</string>
   <string name="home_action_notifications">Notifications</string>
-  <string name="home_preview_own_message">Vous : %1$s</string>
   <string name="home_action_lock_screen">Verrouiller l\'écran</string>
   <string name="home_screen_lock_unavailable">Activez le service de verrouillage d\'écran dans Paramètres › Gestes.</string>
   <string name="home_notification_shade_unavailable">Android ne permet pas à DastLauncher d\'ouvrir le panneau de notifications sur cet appareil. Balayez plutôt vers le bas depuis le haut de l\'écran.</string>
@@ -26,7 +25,7 @@
   <string name="home_menu_title">Menu Accueil</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Réorganiser les favoris</string>
-  <string name="home_menu_edit_favourites_summary">Faites glisser les lignes</string>
+  <string name="home_menu_edit_favourites_summary">Ajoutez des applis ou faites glisser les lignes</string>
   <string name="home_menu_wallpaper">Fond d\'écran</string>
   <string name="home_settings_row">Paramètres</string>
   <string name="home_app_action_open">Ouvrir</string>
@@ -89,6 +88,10 @@
   <string name="home_suggestion_dismiss">Ignorer la suggestion</string>
   <string name="home_suggestions_heading">Applis suggérées</string>
   <string name="home_edit_favourites_done">Terminé</string>
+  <string name="home_edit_favourites_add">Ajouter des applis</string>
+  <string name="home_add_favourites_title">Choisir les favoris</string>
+  <string name="home_add_favourites_search">Rechercher des applis</string>
+  <string name="home_add_favourites_no_match">Aucune appli correspondante</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d élément</item>
     <item quantity="many">%1$d éléments</item>

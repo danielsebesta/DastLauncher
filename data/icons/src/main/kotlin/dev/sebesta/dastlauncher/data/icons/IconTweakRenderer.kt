@@ -9,6 +9,7 @@ import android.graphics.Paint
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import dev.sebesta.dastlauncher.core.designsystem.shape.GlyphSafeZone
+import dev.sebesta.dastlauncher.data.icons.conversion.GlyphInversion
 import dev.sebesta.dastlauncher.data.icons.conversion.GlyphNormalizer
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
@@ -154,6 +155,20 @@ internal object IconTweakRenderer {
             safeZone = safeZone,
         )
         return scaledGlyph(alpha, working.width, working.height, source.width, source.height)
+    }
+
+    fun invertGlyph(source: Bitmap, conversion: IconConversion, safeZone: GlyphSafeZone): Bitmap {
+        val working = workingBitmap(source)
+        val pixels = pixelsOf(working)
+        val alpha = FloatArray(pixels.size) { ((pixels[it] ushr 24) and 0xFF) / CHANNEL_MAX.toFloat() }
+        val inverted = GlyphNormalizer.normalize(
+            GlyphInversion.invert(alpha, working.width, working.height),
+            working.width,
+            working.height,
+            glyphScalePercent = conversion.glyphScalePercent,
+            safeZone = safeZone,
+        )
+        return scaledGlyph(inverted, working.width, working.height, source.width, source.height)
     }
 
     private fun workingBitmap(source: Bitmap): Bitmap =

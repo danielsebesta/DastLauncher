@@ -89,7 +89,7 @@ class SummaryDigestTest {
         notifications.show(
             sheet(
                 chat.id.packageName,
-                listOf(entry(SENTINEL_KEY, 3, title = SENTINEL_TITLE, lockScreenTitle = SENTINEL_TITLE)),
+                listOf(entry(SENTINEL_KEY, 3, title = SENTINEL_TITLE)),
             ),
         )
 

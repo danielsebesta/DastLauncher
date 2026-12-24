@@ -36,7 +36,9 @@ interface WidgetPlacementStore {
 
     suspend fun stacks(): List<WidgetStackRecord> = emptyList()
 
-    suspend fun addToStack(uuid: String): Boolean = false
+    suspend fun stackTogether(anchorUuid: String, uuid: String): Boolean = false
+
+    suspend fun moveInStack(uuid: String, delta: Int): Boolean = false
 
     suspend fun removeFromStack(uuid: String): Boolean = false
 

@@ -5,7 +5,29 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- Adjust the icon of a single app: invert it, change its size or thickness, remove more or less of its background, or keep its original colors. Long-press an app, then Edit.
+- In the open app list the Dast Button turns into Search, even when the button is turned off on Home. Back on Home it is your button again.
+- Choosing a widget has the same alphabet as Home, with the bow, the letter bubble and the dimmed neighbours. It sits on the side you chose for Home.
+- Every widget you can add shows a larger preview, also widgets that only bring a live layout instead of a picture.
+- "Rail moves with your finger" in the alphabet rail settings: a shorter rail that opens around your finger and goes up and down with it.
+- Alphabet rail settings have "Show letters on Home". Turn it off for a clean home screen: the letters appear when you touch the edge and stay in the app list.
+- A stack editor for widgets: see every page, change the order, add widgets from Home or new ones, and take pages out. A stack holds up to six widgets.
+- "Reorder favorites" can add apps too: tap "Add apps", tick the ones you want, and drag them into place.
+
+### Changed
+- The alphabet rail runs from the top of the screen down to the button instead of ending halfway.
+- Widget stacks flip with a smooth transition and show small page dots below instead of arrows, so the widgets keep their full height.
+- Sliding along the alphabet keeps the other apps visible, dimmed, so you see where in the list you are. They brighten again when you lift your finger.
+- The search bar in Settings has a little space above it.
+
 ### Fixed
+- Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.
+- In the open app list, a swipe from the screen edge at the height of the alphabet goes back to Home, on either side. Tapping and sliding along the letters works as before.
+- A widget set to full width reaches both edges of the screen; a thin gap used to stay at the sides.
+- Pulling the top edge of a widget no longer stretches it at the bottom. The bottom edge stays put while you drag.
+- Going Home with a swipe from an app that has no icon on Home no longer leaves a stray icon on the wallpaper. The app just closes.
+- The notification summary shows what your notifications say instead of "Contents hidden".
 - Apps open sooner. Home no longer switches the NFC reader off first; it reads tags only when one of your modes uses a tag, which also keeps contactless payments working on Home.
 
 ## [0.1.6] - 2026-12-23

@@ -4,10 +4,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
+import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 
-internal enum class RowLayer {
-    Favourites,
-    AppList,
+internal enum class RowLayer(val iconPlace: IconPlace) {
+    Favourites(IconPlace.Home),
+    AppList(IconPlace.AppList),
 }
 
 internal data class RowRef(val layer: RowLayer, val id: String)

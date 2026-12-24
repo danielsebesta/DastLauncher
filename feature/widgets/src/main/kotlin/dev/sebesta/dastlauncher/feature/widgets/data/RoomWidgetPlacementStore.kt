@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import java.util.UUID
-import kotlin.math.abs
 
 @Suppress("TooManyFunctions")
 internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : WidgetPlacementStore {
@@ -93,35 +92,36 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
             WidgetCommit(committed.toPlacement(), distinctReplaced.map { it.toPlacement() })
         }
 
-    override suspend fun addToStack(uuid: String): Boolean = database.withWriteTransaction {
-        val placement = dao.get(uuid)?.takeIf { !it.isPendingConfig } ?: return@withWriteTransaction false
-        if (placement.hostAppKey != null || placement.stackId != null) {
-            return@withWriteTransaction false
+    override suspend fun stackTogether(anchorUuid: String, uuid: String): Boolean {
+        val stackId = dao.get(anchorUuid)?.stackId ?: return createStack(listOf(anchorUuid, uuid)) != null
+        return database.withWriteTransaction {
+            val placement = dao.get(uuid)?.takeIf { canJoinStack(it) && it.stackId == null }
+            val stack = stackDao.get(stackId)
+            if (placement == null || stack == null || placement.surface != stack.surface) {
+                return@withWriteTransaction false
+            }
+            val committed = dao.committed(stack.surface, null)
+            if (committed.count { it.stackId == stackId } >= WidgetStackLimits.MAX_WIDGETS) {
+                return@withWriteTransaction false
+            }
+            addToExistingStack(placement, stack, committed)
+            normalizeSurface(stack.surface, null)
+            true
         }
-        if (placement.fillsScreen || placement.replacesClock) {
-            return@withWriteTransaction false
-        }
-        val surface = placement.surface
-        val committed = dao.committed(surface, placement.hostAppKey)
-        val stacks = stackDao.list().filter { it.surface == surface }
-        val stackWithRoom = stacks.firstOrNull { stack ->
-            committed.count { it.stackId == stack.stackId } < WidgetStackLimits.MAX_WIDGETS
-        }
-        if (stackWithRoom != null) {
-            addToExistingStack(placement, stackWithRoom, committed)
-            normalizeSurface(surface, placement.hostAppKey)
-            return@withWriteTransaction true
-        }
+    }
 
-        val partner = committed
-            .filter { it.uuid != uuid && it.stackId == null && !it.fillsScreen && !it.replacesClock }
-            .minWithOrNull(
-                compareBy<WidgetPlacementEntity> { abs(it.sortOrder - placement.sortOrder) }
-                    .thenBy { it.sortOrder }
-                    .thenBy { it.uuid },
-            ) ?: return@withWriteTransaction false
-        createPartnerStack(placement, partner, surface)
-        normalizeSurface(surface, placement.hostAppKey)
+    override suspend fun moveInStack(uuid: String, delta: Int): Boolean = database.withWriteTransaction {
+        val placement = dao.get(uuid) ?: return@withWriteTransaction false
+        val stackId = placement.stackId ?: return@withWriteTransaction false
+        val pages = dao.committed(placement.surface, null)
+            .filter { it.stackId == stackId }
+            .sortedBy { it.stackOrder }
+            .toMutableList()
+        val from = pages.indexOfFirst { it.uuid == uuid }
+        val to = from + delta
+        if (from < 0 || to !in pages.indices) return@withWriteTransaction false
+        pages.add(to, pages.removeAt(from))
+        pages.forEachIndexed { page, member -> dao.upsert(member.copy(stackOrder = page)) }
         true
     }
 
@@ -138,39 +138,6 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
                 stackId = stack.stackId,
                 stackOrder = nextPage,
                 sortOrder = stack.sortOrder,
-            ),
-        )
-    }
-
-    private suspend fun createPartnerStack(
-        placement: WidgetPlacementEntity,
-        partner: WidgetPlacementEntity,
-        surface: String,
-    ) {
-        val stackId = UUID.randomUUID().toString()
-        val stackSortOrder = minOf(placement.sortOrder, partner.sortOrder)
-        val placementFirst = placement.sortOrder < partner.sortOrder ||
-            (placement.sortOrder == partner.sortOrder && placement.uuid < partner.uuid)
-        stackDao.upsert(
-            WidgetStackEntity(
-                stackId = stackId,
-                surface = surface,
-                sortOrder = stackSortOrder,
-                selectedPage = 0,
-            ),
-        )
-        dao.upsert(
-            placement.copy(
-                stackId = stackId,
-                stackOrder = if (placementFirst) 0 else 1,
-                sortOrder = stackSortOrder,
-            ),
-        )
-        dao.upsert(
-            partner.copy(
-                stackId = stackId,
-                stackOrder = if (placementFirst) 1 else 0,
-                sortOrder = stackSortOrder,
             ),
         )
     }

@@ -54,4 +54,9 @@
   <string name="widgets_stack_previous">Vorige widget</string>
   <string name="widgets_stack_next">Volgende widget</string>
   <string name="widgets_stack_page">Pagina %1$d van %2$d</string>
+  <string name="widgets_action_edit_stack">Stapel bewerken</string>
+  <string name="widgets_stack_title">Widgetstapel</string>
+  <string name="widgets_stack_summary">Veeg opzij op het startscherm om door de pagina’s te bladeren.</string>
+  <string name="widgets_stack_others">Al op het startscherm</string>
+  <string name="widgets_stack_add_new">Nieuwe widget toevoegen</string>
 </resources>

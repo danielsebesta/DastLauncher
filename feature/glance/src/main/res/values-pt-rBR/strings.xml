@@ -65,7 +65,6 @@
   <string name="glance_summary_open">Abrir</string>
   <string name="glance_summary_work">Trabalho</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">Conteúdo oculto</string>
   <string name="glance_summary_open_failed">Não foi possível abrir a notificação</string>
   <string name="glance_summary_empty_title">Nenhuma notificação</string>
   <string name="glance_summary_empty_message">Tudo em dia.</string>

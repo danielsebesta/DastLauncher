@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.notifications.model.SheetSummary
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -9,19 +10,14 @@ import org.junit.Test
 internal class SummaryModelRedactionTest {
     private fun notification(
         key: String = "secret-key",
-        title: String? = "Secret title",
-        text: String? = "Secret text",
         postedAtMillis: Long = 1_000L,
         clearable: Boolean = true,
-    ) = SummaryNotification(key, title, text, postedAtMillis, clearable)
-
-    @Test
-    fun `contents are hidden only when title and text are both absent`() {
-        assertTrue(notification(title = null, text = null).contentsHidden)
-        assertFalse(notification(title = "T", text = null).contentsHidden)
-        assertFalse(notification(title = null, text = "x").contentsHidden)
-        assertFalse(notification().contentsHidden)
-    }
+    ) = SummaryNotification(
+        key = key,
+        contents = SheetSummary("Secret title", "Secret text", sender = "Secret sender"),
+        postedAtMillis = postedAtMillis,
+        clearable = clearable,
+    )
 
     @Test
     fun `a notification never prints its key title or text`() {
@@ -30,19 +26,9 @@ internal class SummaryModelRedactionTest {
         assertFalse(printed.contains("secret-key"))
         assertFalse(printed.contains("Secret title"))
         assertFalse(printed.contains("Secret text"))
-        assertTrue(printed.contains("hasTitle=true"))
-        assertTrue(printed.contains("hasText=true"))
+        assertFalse(printed.contains("Secret sender"))
         assertTrue(printed.contains("clearable=true"))
         assertTrue(printed.contains("postedAtMillis=1000"))
-    }
-
-    @Test
-    fun `a hidden notification prints only that it has neither`() {
-        val printed = notification(title = null, text = null, clearable = false).toString()
-
-        assertTrue(printed.contains("hasTitle=false"))
-        assertTrue(printed.contains("hasText=false"))
-        assertTrue(printed.contains("clearable=false"))
     }
 
     private fun group(notifications: List<SummaryNotification>) = NotificationSummaryGroup(

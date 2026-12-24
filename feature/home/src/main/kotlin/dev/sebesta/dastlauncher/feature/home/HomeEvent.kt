@@ -143,6 +143,8 @@ sealed interface HomeEvent {
 
     data class RemoveFavourite(val app: AppEntry) : HomeEvent
 
+    data class UntickFavourite(val app: AppEntry) : HomeEvent
+
     data class Hide(val app: AppEntry, val level: HiddenLevel) : HomeEvent
 
     data class Rename(val app: AppEntry, val label: String) : HomeEvent

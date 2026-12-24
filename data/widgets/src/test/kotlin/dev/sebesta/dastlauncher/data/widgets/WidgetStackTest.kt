@@ -9,26 +9,23 @@ import org.junit.Test
 
 class WidgetStackTest {
     @Test
-    fun holdsAtMostFourWidgetsAndRefusesAFifthUnchanged() {
-        val full = WidgetStack(listOf(PAGE_A, PAGE_B, PAGE_C, PAGE_D))
-        val refused = full.withAdded(PAGE_E)
+    fun aFullStackRefusesAnotherWidgetUnchanged() {
+        val full = WidgetStack(pages(WidgetStackLimits.MAX_WIDGETS))
 
-        assertEquals(WidgetStackLimits.MAX_WIDGETS, full.size)
         assertTrue(full.isFull)
-        assertNull(refused)
-        assertEquals(listOf(PAGE_A, PAGE_B, PAGE_C, PAGE_D), full.memberKeys)
+        assertNull(full.withAdded("one more"))
+        assertEquals(pages(WidgetStackLimits.MAX_WIDGETS), full.memberKeys)
     }
 
     @Test
-    fun addsUntilTheFourthPage() {
-        val two = WidgetStack(listOf(PAGE_A, PAGE_B))
-        val three = checkNotNull(two.withAdded(PAGE_C))
-        val four = checkNotNull(three.withAdded(PAGE_D))
+    fun addsUntilTheLastPage() {
+        val almost = WidgetStack(pages(WidgetStackLimits.MAX_WIDGETS - 1))
+        assertFalse(almost.isFull)
 
-        assertEquals(listOf(PAGE_A, PAGE_B, PAGE_C), three.memberKeys)
-        assertEquals(listOf(PAGE_A, PAGE_B, PAGE_C, PAGE_D), four.memberKeys)
-        assertFalse(three.isFull)
-        assertTrue(four.isFull)
+        val full = checkNotNull(almost.withAdded("last"))
+
+        assertEquals(pages(WidgetStackLimits.MAX_WIDGETS - 1) + "last", full.memberKeys)
+        assertTrue(full.isFull)
     }
 
     @Test
@@ -44,7 +41,7 @@ class WidgetStackTest {
             WidgetStack(emptyList())
         }
         assertThrows(IllegalArgumentException::class.java) {
-            WidgetStack(listOf(PAGE_A, PAGE_B, PAGE_C, PAGE_D, PAGE_E))
+            WidgetStack(pages(WidgetStackLimits.MAX_WIDGETS + 1))
         }
         assertThrows(IllegalArgumentException::class.java) {
             WidgetStack(listOf(PAGE_A, PAGE_A))
@@ -53,10 +50,9 @@ class WidgetStackTest {
             WidgetStack(listOf(" "))
         }
     }
+
+    private fun pages(count: Int) = List(count) { "page $it" }
 }
 
 private const val PAGE_A = "a"
 private const val PAGE_B = "b"
-private const val PAGE_C = "c"
-private const val PAGE_D = "d"
-private const val PAGE_E = "e"

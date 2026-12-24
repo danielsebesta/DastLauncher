@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+- The font picker in Settings shows every font in its own typeface.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

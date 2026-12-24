@@ -51,6 +51,7 @@ internal object BackupSettingsMapping {
             ThumbSide.Left -> SettingKey.THUMB_LEFT
             ThumbSide.Right -> SettingKey.THUMB_RIGHT
         }
+        choices[SettingKey.RAIL_SIZE] = RailSizeBackupMapping.toWire(home.railSize)
         texts[SettingKey.ICON_SHAPE] = appearance.iconShape.key
         texts[SettingKey.FONT] = when {
             appearance.customFont != null -> FONT_CUSTOM

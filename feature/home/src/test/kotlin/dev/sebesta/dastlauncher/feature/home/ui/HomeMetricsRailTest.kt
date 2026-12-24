@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.ui.unit.Density
+import dev.sebesta.dastlauncher.core.model.RailSize
 import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
 import dev.sebesta.dastlauncher.core.ui.rail.railFontPx
 import dev.sebesta.dastlauncher.core.ui.rail.railGlyphHeight
@@ -73,16 +74,41 @@ class HomeMetricsRailTest {
     }
 
     @Test
+    fun aLargeRailIsWiderToTouchAndNoSizeFallsUnderTheMinimum() {
+        val widths = RailSize.entries.map { HomePreferences(railSize = it).railWidthDp }
+
+        assertTrue(widths.all { it >= 48 })
+        assertEquals(HomePreferences().railWidthDp + 16, HomePreferences(railSize = RailSize.Large).railWidthDp)
+        assertEquals(0, HomePreferences(railSize = RailSize.Large, showRail = false).railWidthDp)
+    }
+
+    @Test
+    fun everySizeKeepsTheFullHeight() {
+        val spans = RailSize.entries.map { size ->
+            val rail = metrics(393f, 852f, entries = FULL_ALPHABET, size = size).layout.geometry
+            rail.top to rail.bottom
+        }
+
+        assertEquals(1, spans.distinct().size)
+    }
+
+    @Test
     fun aWindowWithoutRoomStillGivesAFiniteSpan() {
         assertEquals(400f, railSpanTop(400f, windowHeight = 0f, usableHeight = 0f, compact = true), 0.001f)
         assertEquals(400f, railSpanTop(400f, windowHeight = 0f, usableHeight = -10f, compact = true), 0.001f)
     }
 
-    private fun metrics(width: Float, height: Float, entries: Int, follows: Boolean = false) = homeMetrics(
+    private fun metrics(
+        width: Float,
+        height: Float,
+        entries: Int,
+        follows: Boolean = false,
+        size: RailSize = RailSize.Default,
+    ) = homeMetrics(
         window = HomeWindow(width, height, 0f, 0f, STATUS_BAR, GESTURE_BAR),
         entryCount = entries,
         stripWidth = HomePreferences().railWidthDp.toFloat(),
-        preferences = HomePreferences(railFollowsFinger = follows),
+        preferences = HomePreferences(railFollowsFinger = follows, railSize = size),
         headerHeight = 120,
         requestedOffset = 0f,
         density = DENSITY,

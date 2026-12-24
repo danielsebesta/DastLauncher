@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.model.RailSize
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
@@ -93,6 +94,10 @@ class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setShowRail(on: Boolean) {
         homeState.value = homeState.value.copy(showRail = on)
+    }
+
+    override suspend fun setRailSize(size: RailSize) {
+        homeState.value = homeState.value.copy(railSize = size)
     }
 
     override suspend fun setRailFollowsFinger(on: Boolean) {

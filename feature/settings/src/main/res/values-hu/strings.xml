@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">Csak álló nézet</string>
   <string name="settings_favourite_labels_title">Kedvencek neve</string>
   <string name="settings_rail_title">Betűsáv megjelenítése</string>
+  <string name="settings_rail_size_title">Méret</string>
+  <string name="settings_rail_size_compact">Kompakt</string>
+  <string name="settings_rail_size_default">Alapértelmezett</string>
+  <string name="settings_rail_size_large">Nagy</string>
+  <string name="settings_search_synonyms_rail_size">nagyobb betűk, nagyítás, hüvelykujj, érintési terület</string>
   <string name="settings_rail_follows_title">A sáv követi az ujját</string>
   <string name="settings_rail_follows_summary">Rövidebb, fel-le mozog</string>
   <string name="settings_rail_letters_on_home_title">Betűk a kezdőképernyőn</string>

@@ -67,6 +67,11 @@
     <string name="settings_rotation_portrait_only">Yalnızca dikey</string>
     <string name="settings_favourite_labels_title">Favori adlarını göster</string>
     <string name="settings_rail_title">Alfabe çubuğunu göster</string>
+    <string name="settings_rail_size_title">Boyut</string>
+    <string name="settings_rail_size_compact">Kompakt</string>
+    <string name="settings_rail_size_default">Varsayılan</string>
+    <string name="settings_rail_size_large">Büyük</string>
+    <string name="settings_search_synonyms_rail_size">daha büyük harfler, büyütme, başparmak, dokunma alanı</string>
     <string name="settings_rail_follows_title">Çubuk parmağınızı izler</string>
     <string name="settings_rail_follows_summary">Daha kısa, yukarı aşağı gider</string>
     <string name="settings_rail_letters_on_home_title">Ana ekranda harfler</string>

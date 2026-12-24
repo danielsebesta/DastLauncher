@@ -11,6 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.RailSize
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
@@ -25,6 +26,7 @@ internal fun RailSettingsPage(
     modifier: Modifier = Modifier,
 ) {
     var choosingThumbSide by rememberSaveable { mutableStateOf(false) }
+    var choosingSize by rememberSaveable { mutableStateOf(false) }
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
         SettingsCardGroup {
@@ -35,6 +37,14 @@ internal fun RailSettingsPage(
                     value = stringResource(state.home.thumbSide.label()),
                     onClick = { choosingThumbSide = true },
                     enabled = enabled,
+                )
+            }
+            setting(SearchableSetting.RailSize) {
+                SettingsValueRow(
+                    title = stringResource(R.string.settings_rail_size_title),
+                    value = stringResource(state.home.railSize.label()),
+                    onClick = { choosingSize = true },
+                    enabled = enabled && state.home.showRail,
                 )
             }
             setting(SearchableSetting.RailFollowsFinger) {
@@ -67,6 +77,7 @@ internal fun RailSettingsPage(
     if (choosingThumbSide) {
         ThumbSideDialog(state.home.thumbSide, onEvent) { choosingThumbSide = false }
     }
+    if (choosingSize) RailSizeDialog(state.home.railSize, onEvent) { choosingSize = false }
 }
 
 private fun SettingsCardGroupScope.railVisibility(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
@@ -99,6 +110,20 @@ private fun ThumbSideDialog(selected: ThumbSide, onEvent: (SettingsEvent) -> Uni
         onSelect = { side ->
             onClose()
             onEvent(SettingsEvent.ThumbSideSelected(side))
+        },
+        onDismiss = onClose,
+    )
+}
+
+@Composable
+private fun RailSizeDialog(selected: RailSize, onEvent: (SettingsEvent) -> Unit, onClose: () -> Unit) {
+    SettingsChoiceDialog(
+        title = stringResource(R.string.settings_rail_size_title),
+        choices = RailSize.entries.map { SettingsChoice(it, stringResource(it.label())) },
+        selected = selected,
+        onSelect = { size ->
+            onClose()
+            onEvent(SettingsEvent.RailSizeSelected(size))
         },
         onDismiss = onClose,
     )

@@ -325,6 +325,11 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
+        is SettingsEvent.RailSizeSelected -> {
+            save { setRailSize(event.size) }
+            true
+        }
+
         is SettingsEvent.ShowRailLettersOnHomeChanged -> {
             save { setShowRailLettersOnHome(event.on) }
             true

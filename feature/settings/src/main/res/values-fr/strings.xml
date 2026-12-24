@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">Portrait uniquement</string>
   <string name="settings_favourite_labels_title">Afficher le nom des favoris</string>
   <string name="settings_rail_title">Afficher l\'index alphabétique</string>
+  <string name="settings_rail_size_title">Taille</string>
+  <string name="settings_rail_size_compact">Compacte</string>
+  <string name="settings_rail_size_default">Par défaut</string>
+  <string name="settings_rail_size_large">Grande</string>
+  <string name="settings_search_synonyms_rail_size">lettres plus grandes, agrandir, pouce, zone tactile</string>
   <string name="settings_rail_follows_title">L’index suit votre doigt</string>
   <string name="settings_rail_follows_summary">Plus court, monte et descend</string>
   <string name="settings_rail_letters_on_home_title">Lettres sur l’écran d’accueil</string>

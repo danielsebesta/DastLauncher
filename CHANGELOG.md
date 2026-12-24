@@ -15,6 +15,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - A stack editor for widgets: see every page, change the order, add widgets from Home or new ones, and take pages out. A stack holds up to six widgets.
 - "Reorder favorites" can add apps too: tap "Add apps", tick the ones you want, and drag them into place.
 - Modes introduce themselves on four illustrated cards in the colors of your wallpaper. "Work" and "Evening" are ready to start from.
+- The alphabet rail comes in three sizes: Compact, Default and Large, with larger letters and a wider area to touch. When there are too many letters for the height, some turn into dots; touching a dot still picks its letter.
 
 ### Changed
 - When you come back straight from an app you opened from the app list, scrolled favorites or a folder, you are where you left off, no matter how long the app was open, unless the screen turned off. On phones that support it, the home gesture closes the app into the very icon you tapped. The next press of Home takes you to your favorites.
@@ -28,6 +29,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The favorites sit closer to the clock and the lines under it.
 - The logo in Settings > About takes the colors of your wallpaper.
 - The setup guide and the backup page no longer name another launcher. The quick way to move your favorites over is still there.
+- Tap the big icon at the top of an app's menu to change it.
 
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.

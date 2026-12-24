@@ -50,6 +50,7 @@ internal fun AppSheetPage(
             onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) },
             onAppInfo = { onEvent(AppPopupEvent.AppInfo) },
             onUninstall = { onEvent(AppPopupEvent.Uninstall) }.takeIf { offered.contains(SheetAction.Uninstall) },
+            onChangeIcon = { onOverlay(AppOverlay.ChangeIcon) }.takeIf { SheetAction.ChangeIcon in offered },
             icon = icon,
         )
         AppSheetFeedbackBlocks(

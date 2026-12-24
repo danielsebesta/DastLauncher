@@ -25,6 +25,8 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
+import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.RailSize
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
@@ -35,6 +37,7 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceSlot
 import dev.sebesta.dastlauncher.feature.glance.GlanceUiState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -107,6 +110,22 @@ internal class HomeScreenshotTest(
             interact = { rule -> rule.jumpTo(entry = (PreviewData.sections.size + 1).toFloat()) },
         ),
 
+        RailCompact(ready().copy(preferences = HomePreferences(railSize = RailSize.Compact))),
+        RailLarge(ready().copy(preferences = HomePreferences(railSize = RailSize.Large))),
+        RailLargeLeft(
+            ready().copy(preferences = HomePreferences(railSize = RailSize.Large, thumbSide = ThumbSide.Left)),
+            interact = { rule -> rule.jumpTo(entry = 3f) },
+        ),
+        RailDots(
+            ready().copy(
+                sections = ('A'..'Z').map { letter ->
+                    AppSection("$letter", listOf(PreviewData.entry("$letter app", "$letter")))
+                }.toHomeSections(),
+                preferences = HomePreferences(railSize = RailSize.Large),
+            ),
+            interact = { rule -> rule.jumpTo(entry = 9f) },
+        ),
+
         Scrubbing(ready(), interact = { rule -> rule.touchRail() }),
 
         ScrubbingDeep(ready(), interact = { rule -> rule.touchRailAndPullDeep() }),
@@ -171,6 +190,10 @@ internal class HomeScreenshotTest(
 
         private val CORE_VARIANT_SCREENS =
             setOf(
+                ScreenState.RailCompact,
+                ScreenState.RailLarge,
+                ScreenState.RailLargeLeft,
+                ScreenState.RailDots,
                 ScreenState.AlphabetHidden,
                 ScreenState.AlphabetHiddenListOpen,
                 ScreenState.MovingBlock,

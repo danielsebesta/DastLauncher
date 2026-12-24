@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">Portrait only</string>
   <string name="settings_favourite_labels_title">Show favorite names</string>
   <string name="settings_rail_title">Show alphabet rail</string>
+  <string name="settings_rail_size_title">Size</string>
+  <string name="settings_rail_size_compact">Compact</string>
+  <string name="settings_rail_size_default">Default</string>
+  <string name="settings_rail_size_large">Large</string>
+  <string name="settings_search_synonyms_rail_size">bigger letters, larger, thumb, touch area, easier to hit</string>
   <string name="settings_rail_follows_title">Rail moves with your finger</string>
   <string name="settings_rail_follows_summary">Shorter, goes up and down</string>
   <string name="settings_rail_letters_on_home_title">Show letters on Home</string>

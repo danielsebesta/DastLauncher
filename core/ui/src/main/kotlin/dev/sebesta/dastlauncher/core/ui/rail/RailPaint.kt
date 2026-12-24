@@ -17,6 +17,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.model.RailSize
 import kotlin.math.roundToInt
 
 class RailPaint(
@@ -29,6 +30,7 @@ class RailPaint(
     val glyphShadowDy: Float,
     val shadowAlpha: Float = RailTokens.GLYPH_SHADOW_ALPHA,
     val bubbleDiameter: Float = 0f,
+    val dotRadius: Float = 0f,
 ) {
     val color: Color by color
     val accent: Color by accent
@@ -49,7 +51,11 @@ class RailPaint(
 private const val SHADOW_STEPS = 32
 
 @Composable
-fun rememberRailPaint(pitch: Float, backdrop: Backdrop = Backdrop.Wallpaper): RailPaint {
+fun rememberRailPaint(
+    pitch: Float,
+    backdrop: Backdrop = Backdrop.Wallpaper,
+    size: RailSize = RailSize.Default,
+): RailPaint {
     val density = LocalDensity.current
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
     val onWallpaper = backdrop == Backdrop.Wallpaper
@@ -62,18 +68,19 @@ fun rememberRailPaint(pitch: Float, backdrop: Backdrop = Backdrop.Wallpaper): Ra
         effects,
         label = "rail accent",
     )
-    return remember(density, color, accent, pitch, onWallpaper) {
+    return remember(density, color, accent, pitch, onWallpaper, size) {
         with(density) {
             RailPaint(
                 color = color,
                 accent = accent,
                 glyphInset = RailTokens.GlyphEdgeInset.toPx(),
-                starSize = railSymbolPx(RailTokens.StarGlyphSize, pitch),
-                gearSize = railSymbolPx(RailTokens.GearGlyphSize, pitch),
+                starSize = railSymbolPx(RailTokens.StarGlyphSize * size.glyphScale, pitch),
+                gearSize = railSymbolPx(RailTokens.GearGlyphSize * size.glyphScale, pitch),
                 glyphShadowRadius = RailTokens.GlyphShadowRadius.toPx(),
                 glyphShadowDy = RailTokens.GlyphShadowDy.toPx(),
                 shadowAlpha = if (onWallpaper) RailTokens.GLYPH_SHADOW_ALPHA else 0f,
                 bubbleDiameter = Sizes.LetterBubbleCompact.toPx(),
+                dotRadius = RailTokens.DotSize.toPx() * size.glyphScale / 2f,
             )
         }
     }

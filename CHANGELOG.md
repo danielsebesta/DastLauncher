@@ -33,6 +33,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The notification summary shows what your notifications say instead of "Contents hidden".
 - Apps open sooner as long as none of your modes uses an NFC tag: Home then leaves the NFC reader off, so there is nothing to switch off first, and contactless payments keep working on Home.
 - Dismissing the music card no longer leaves an empty space above your favorites when the player reports the same song again.
+- Catching the edge of a widget again right after resizing it no longer makes it jump.
 
 ## [0.1.6] - 2026-12-23
 

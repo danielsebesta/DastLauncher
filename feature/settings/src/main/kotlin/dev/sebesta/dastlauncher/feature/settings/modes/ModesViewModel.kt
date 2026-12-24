@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -78,18 +79,20 @@ class ModesViewModel @Inject constructor(
 
     fun saveMode(mode: LauncherMode) {
         if (!ModeEditorRules.isSaveableName(mode.name)) return
-        val current = state.value.modes.map { it.withoutTagOf(mode) }
-        val next = if (current.any { it.id == mode.id }) {
-            current.map { if (it.id == mode.id) mode else it }
-        } else {
-            current + mode
+        viewModelScope.launch {
+            val current = loadedState().modes.map { it.withoutTagOf(mode) }
+            val next = if (current.any { it.id == mode.id }) {
+                current.map { if (it.id == mode.id) mode else it }
+            } else {
+                current + mode
+            }
+            modesStore.replaceAll(next)
         }
-        viewModelScope.launch { modesStore.replaceAll(next) }
     }
 
     fun deleteMode(modeId: String) {
-        val current = state.value
         viewModelScope.launch {
+            val current = loadedState()
             modesStore.replaceAll(current.modes.filterNot { it.id == modeId })
             val override = ModeEditorRules.overrideAfterDelete(current.manualModeId, modeId)
             if (override != current.manualModeId) overrideStore.setManualModeId(override)
@@ -99,6 +102,8 @@ class ModesViewModel @Inject constructor(
     fun setManualMode(modeId: String?) {
         viewModelScope.launch { overrideStore.setManualModeId(modeId) }
     }
+
+    private suspend fun loadedState(): ModesUiState = state.first { it.isLoaded }
 
     private fun minutes(): Flow<Unit> = flow {
         while (true) {

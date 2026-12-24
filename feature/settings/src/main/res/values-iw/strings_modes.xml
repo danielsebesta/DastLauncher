@@ -70,6 +70,7 @@
         <item quantity="other">%1$d אפליקציות במצבים עדיין לא מותקנות. הן נשארות במצביהן.</item>
     </plurals>
     <string name="settings_modes_intro">מצבים משנים את המועדפים, האפליקציות המוסתרות והטפט.</string>
+    <string name="settings_mode_app_work">עבודה</string>
     <string name="settings_modes_scene_work">עבודה</string>
     <string name="settings_modes_scene_evening">ערב</string>
     <string name="settings_modes_intro_title">מסך בית לכל חלק של היום</string>

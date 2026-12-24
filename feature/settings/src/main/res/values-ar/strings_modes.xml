@@ -76,6 +76,7 @@
         <item quantity="other">%1$d تطبيق في الأوضاع غير مثبت بعد. يبقى في أوضاعه.</item>
     </plurals>
     <string name="settings_modes_intro">تغيّر الأوضاع المفضلة والتطبيقات المخفية والخلفية.</string>
+    <string name="settings_mode_app_work">العمل</string>
     <string name="settings_modes_scene_work">العمل</string>
     <string name="settings_modes_scene_evening">المساء</string>
     <string name="settings_modes_intro_title">شاشة رئيسية لكل جزء من يومك</string>

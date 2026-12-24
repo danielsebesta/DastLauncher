@@ -72,6 +72,7 @@
     <item quantity="other">%1$d aplikací v režimech zatím není nainstalovaných. Zůstanou v režimech.</item>
   </plurals>
   <string name="settings_modes_intro">Režimy mění oblíbené, skryté aplikace a tapetu.</string>
+  <string name="settings_mode_app_work">Pracovní</string>
   <string name="settings_modes_scene_work">Práce</string>
   <string name="settings_modes_scene_evening">Večer</string>
   <string name="settings_modes_intro_title">Plocha pro každou část dne</string>

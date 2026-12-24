@@ -68,6 +68,7 @@
         <item quantity="other">%1$d apps in modes are not installed yet. They stay in their modes.</item>
     </plurals>
     <string name="settings_modes_intro" tools:ignore="MissingTranslation">Modes change your favorites, hidden apps, and wallpaper.</string>
+    <string name="settings_mode_app_work" tools:ignore="MissingTranslation">Work</string>
     <string name="settings_modes_scene_work" tools:ignore="MissingTranslation">Work</string>
     <string name="settings_modes_scene_evening" tools:ignore="MissingTranslation">Evening</string>
     <string name="settings_modes_intro_title" tools:ignore="MissingTranslation">A Home for every part of your day</string>

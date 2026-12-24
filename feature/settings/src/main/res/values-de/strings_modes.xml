@@ -68,6 +68,7 @@
         <item quantity="other">%1$d Apps in Modi sind noch nicht installiert und bleiben in ihren Modi.</item>
     </plurals>
     <string name="settings_modes_intro">Modi ändern Favoriten, ausgeblendete Apps und Hintergrund.</string>
+    <string name="settings_mode_app_work">Arbeit</string>
     <string name="settings_modes_scene_work">Arbeit</string>
     <string name="settings_modes_scene_evening">Abend</string>
     <string name="settings_modes_intro_title">Ein Startbildschirm für jede Tageszeit</string>

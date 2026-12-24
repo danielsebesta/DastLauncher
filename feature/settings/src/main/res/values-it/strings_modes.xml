@@ -70,6 +70,7 @@
     <item quantity="other">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
   </plurals>
   <string name="settings_modes_intro">Le modalità cambiano preferiti, app nascoste e sfondo.</string>
+  <string name="settings_mode_app_work">Lavoro</string>
   <string name="settings_modes_scene_work">Lavoro</string>
   <string name="settings_modes_scene_evening">Sera</string>
   <string name="settings_modes_intro_title">Una Home per ogni momento della giornata</string>

@@ -68,6 +68,7 @@
         <item quantity="other">%1$d apps in modi zijn nog niet geïnstalleerd. Ze blijven in hun modus.</item>
     </plurals>
     <string name="settings_modes_intro">Modi wijzigen je favorieten, verborgen apps en achtergrond.</string>
+    <string name="settings_mode_app_work">Werk</string>
     <string name="settings_modes_scene_work">Werk</string>
     <string name="settings_modes_scene_evening">Avond</string>
     <string name="settings_modes_intro_title">Een startscherm voor elk deel van je dag</string>

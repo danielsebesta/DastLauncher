@@ -15,6 +15,8 @@ object RailTokens {
     const val SYMBOL_PITCH_FILL = 0.92f
     val StarGlyphSize = 15.dp
     val GearGlyphSize = 15.dp
+    val DotSize = 4.dp
+    const val CURRENT_DOT_STRETCH = 1.5f
     val GlyphShadowRadius = 2.dp
     val GlyphShadowDy = 1.dp
     const val GLYPH_SHADOW_ALPHA = 0.35f

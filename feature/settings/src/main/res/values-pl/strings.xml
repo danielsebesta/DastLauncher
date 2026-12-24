@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">Tylko pionowa</string>
   <string name="settings_favourite_labels_title">Pokazuj nazwy ulubionych</string>
   <string name="settings_rail_title">Pokaż pasek alfabetu</string>
+  <string name="settings_rail_size_title">Rozmiar</string>
+  <string name="settings_rail_size_compact">Kompaktowy</string>
+  <string name="settings_rail_size_default">Domyślny</string>
+  <string name="settings_rail_size_large">Duży</string>
+  <string name="settings_search_synonyms_rail_size">większe litery, powiększ, kciuk, obszar dotyku</string>
   <string name="settings_rail_follows_title">Pasek podąża za palcem</string>
   <string name="settings_rail_follows_summary">Krótszy, jeździ w górę i w dół</string>
   <string name="settings_rail_letters_on_home_title">Litery na ekranie głównym</string>

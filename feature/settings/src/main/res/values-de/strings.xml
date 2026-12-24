@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">Nur Hochformat</string>
   <string name="settings_favourite_labels_title">Namen der Favoriten anzeigen</string>
   <string name="settings_rail_title">Buchstabenleiste anzeigen</string>
+  <string name="settings_rail_size_title">Größe</string>
+  <string name="settings_rail_size_compact">Kompakt</string>
+  <string name="settings_rail_size_default">Standard</string>
+  <string name="settings_rail_size_large">Groß</string>
+  <string name="settings_search_synonyms_rail_size">größere Buchstaben, vergrößern, Daumen, Berührungsfläche</string>
   <string name="settings_rail_follows_title">Leiste folgt dem Finger</string>
   <string name="settings_rail_follows_summary">Kürzer, geht nach oben und unten</string>
   <string name="settings_rail_letters_on_home_title">Buchstaben auf Startbildschirm</string>

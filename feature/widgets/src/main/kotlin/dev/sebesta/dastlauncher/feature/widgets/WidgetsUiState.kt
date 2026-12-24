@@ -13,12 +13,15 @@ internal data class WidgetsUiState(
     val providerOwners: Set<String> = emptySet(),
     val picker: WidgetPickerState? = null,
     val options: WidgetOptionsState? = null,
+    val stackEditorUuid: String? = null,
     val resizingUuid: String? = null,
     val resizeBounds: WidgetHeightBounds? = null,
     val message: WidgetsMessage? = null,
     val windowHeightDp: Int = WidgetsViewModel.DEFAULT_HEIGHT_DP,
 ) {
     val homeInline: WidgetPlacement? get() = homeWidgets.firstOrNull()
+    val stackEditor: StackEditorState?
+        get() = stackEditorUuid?.let { StackEditorState.of(it, homeWidgets, homeStacks) }
     val optionsOpen: Boolean get() = options != null
     val canResize: Boolean get() = options?.canResize == true
     val canReconfigure: Boolean get() = options?.canReconfigure == true

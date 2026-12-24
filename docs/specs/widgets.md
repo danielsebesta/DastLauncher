@@ -19,11 +19,11 @@ The user hosts real Android app widgets on a list-first, one-handed launcher tha
 
 ### 2.2 Widget stacks
 
-4. Widget stacks are supported in the **Home inline slot** and as items on the **Widget page**. A stack holds **2 to 4** widgets (max 4). Row popup widgets do not stack.
-5. A stack renders as a horizontal pager (`HorizontalPager`) with small page-indicator dots below the stack while 2 or more pages exist.
+4. Widget stacks are supported in the **Home inline slot** and as items on the **Widget page**. A stack holds **2 to 6** widgets. Row popup widgets do not stack.
+5. A stack renders as a horizontal pager (`HorizontalPager`). The page that leaves shrinks to 92 % and fades while the next one grows in; with reduced motion pages only slide. Under the stack, outside the height of the widgets, a 24 dp row shows one dot per page: the current one is a pill that stretches from dot to dot as the page moves. Tapping a dot opens its page, and TalkBack also has "Next widget" and "Previous widget" (maintainer request, 2026-12-24, replacing the arrow buttons that took 48 dp of the widgets' height).
 6. **Uniform height:** a stack's height equals the largest member height (or the user's explicit stack height), clamped to viewport bounds, so paging between widgets never shifts Favourites or widgets below it.
 7. **Touch arbitration:** horizontal drags inside a stack page the stack (except drags starting inside the Rail's touch strip, which belong to the Rail). Vertical drags inside a scrollable widget (`ListView` / `GridView` / collection widget) pass to the widget when it can scroll vertically in that direction, and otherwise scroll the Widget page or trigger Home vertical gestures.
-8. **Stack management:** long-pressing a stack (or opening Edit mode on the Widget page) opens a toolbar with: `"Add to stack"`, `"Reorder pages"`, `"Resize"`, `"Reconfigure"` (when current page supports it), `"Unstack"` (moves current page out to the Widget page), and `"Remove page"`. Removing down to 1 item turns the stack back into a single widget.
+8. **Stack management:** "Add to stack" (a single widget) and "Edit stack" (a stacked one) in the widget's options open the stack editor, a sheet with the pages in their order, each with a picture, its name and its position. A page moves up or down or leaves the stack with its buttons. Below them are the other widgets on Home, which join with a tap, and "Add a new widget", which opens the picker and puts the chosen widget straight into the stack. Nothing joins a stack by itself. Removing down to 1 item turns the stack back into a single widget.
 
 ### 2.3 Adding, binding and configuration
 
@@ -126,7 +126,7 @@ All settings live in **Settings > Widgets**.
 ## 5. Accessibility
 
 - **TalkBack:** each widget container announces its widget label and profile (`"Weather, work"`), plus custom accessibility actions: `"Resize"`, `"Reconfigure"` (if supported), `"Move up"` / `"Move down"` (on Widget page), `"Next widget"` / `"Previous widget"` (in stacks), and `"Remove"`. Placeholder cards announce their state and expose `"Set up"`, `"Reload"`, `"Replace"`, and `"Remove"` buttons in reading order.
-- **Switch Access:** resizing uses the custom accessibility actions "Increase height" and "Decrease height" on the resize outline (`16 dp` per action, saved at once); reordering uses `"Move up"` / `"Move down"`; stack paging uses focusable `"Previous"` / `"Next"` controls in Edit/focus mode. Zero drag-only or swipe-only widget operations exist (`PLAN.md` §4).
+- **Switch Access:** resizing uses the custom accessibility actions "Increase height" and "Decrease height" on the resize outline (`16 dp` per action, saved at once); reordering uses `"Move up"` / `"Move down"`; stack paging uses the focusable page dots. Zero drag-only or swipe-only widget operations exist (`PLAN.md` §4).
 - **Large text (200 %):** picker rows, stack indicators, edit toolbars, and placeholder cards grow and wrap without clipping. Users can increase widget height by dragging an edge, or with the "Increase height" action, if provider `RemoteViews` wrap onto more lines.
 - **Reduced motion:** stack paging, edit outlines, and resize adjustments snap or crossfade without spring bounce.
 - **RTL:** picker, edit toolbars, and stack paging mirror for RTL. Home inline horizontal exclusion margin follows `Thumb side` so the Rail always stays clear.
@@ -160,7 +160,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 3. Adding a widget with `WIDGET_FEATURE_CONFIGURATION_OPTIONAL` on API 31+ places it immediately without forcing configuration, while `"Reconfigure"` remains available in its edit menu.
 4. Process death simulation: start configuration, kill the DastLauncher process (`am kill`), return `RESULT_OK` from configure — the widget finishes binding and appears; repeat and return `RESULT_CANCELED` — no slot appears and the ID is deleted; force-stop without finishing — cold start sweeps the orphan ID.
 5. Resizing updates `heightDp`, snapped to the 16 dp grid on release and clamped to `minResizeHeight` / `maxResizeHeight`, calls `updateAppWidgetSize` with `OPTION_APPWIDGET_SIZES` on API 31+, and survives configuration change and process restart.
-6. A stack holds up to 4 widgets, maintains uniform height across pages without shifting Favourites below it, lets scrollable inner `RemoteViews` scroll vertically, and unstacks cleanly when reduced to 1 item.
+6. A stack holds up to 6 widgets, maintains uniform height across pages without shifting Favourites below it, lets scrollable inner `RemoteViews` scroll vertically, and unstacks cleanly when reduced to 1 item.
 7. On API 31+, a widget without its own rounded background is clipped cleanly to `system_app_widget_background_radius`.
 8. Sending `ACTION_CONFIRM_PIN_APPWIDGET` while DastLauncher holds `ROLE_HOME` shows the confirmation sheet with preview; accepting binds and places the widget, declining cleans up the ID.
 9. Uninstalling a placed widget's provider turns the slot into `"Widget unavailable"` (not a crash and not silently vanished); updating the provider retains the slot and refreshes the view.
@@ -178,7 +178,7 @@ Free-form 2D widget grid; horizontal resizing; custom built-in launcher widgets 
 
 ## 10. Open questions
 
-1. **Home inline capacity.** *Recommended:* cap the Home inline slot at 1 widget or 1 stack (max 4 pages) so Favourites remain within lower-screen thumb reach; additional widgets live on the Widget page.
+1. **Home inline capacity.** *Recommended:* cap the Home inline slot at 1 widget or 1 stack (max 6 pages) so Favourites remain within lower-screen thumb reach; additional widgets live on the Widget page.
 2. **Widget page entry gesture.** *Recommended:* swipe toward the non-thumb side on Home (plus Home menu `"Widgets"`), keeping swipe-up for Search, swipe-down for notifications, and the Rail side for the App list; confirm alignment with the gestures spec.
 
 ## Platform references

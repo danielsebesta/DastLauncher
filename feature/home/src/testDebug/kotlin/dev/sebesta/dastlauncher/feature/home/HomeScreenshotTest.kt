@@ -95,6 +95,11 @@ internal class HomeScreenshotTest(
         NoFavourites(ready().copy(favouriteItems = emptyList())),
 
         AlphabetShown(ready().copy(preferences = HomePreferences(showAlphabetOnHome = true))),
+        AlphabetHidden(ready().copy(preferences = HomePreferences(showAlphabetOnHome = false))),
+        AlphabetHiddenListOpen(
+            ready().copy(preferences = HomePreferences(showAlphabetOnHome = false)),
+            interact = { rule -> rule.jumpTo(entry = 3f) },
+        ),
         ScrolledToC(ready(), interact = { rule -> rule.jumpTo(entry = 3f) }),
 
         ListBottom(
@@ -166,6 +171,8 @@ internal class HomeScreenshotTest(
 
         private val CORE_VARIANT_SCREENS =
             setOf(
+                ScreenState.AlphabetHidden,
+                ScreenState.AlphabetHiddenListOpen,
                 ScreenState.MovingBlock,
                 ScreenState.TallHeader,
                 ScreenState.FolderRowSingle,

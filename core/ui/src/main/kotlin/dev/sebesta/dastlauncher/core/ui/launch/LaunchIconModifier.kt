@@ -14,9 +14,10 @@ import androidx.compose.ui.platform.LocalGraphicsContext
 fun currentLaunchIcons(): LaunchIcons? = (LocalActivity.current as? LaunchIconOwner)?.launchIcons
 
 @Composable
-fun Modifier.launchIcon(target: Any, isLandingSpot: Boolean = true): Modifier {
+fun Modifier.launchIcon(target: Any, place: IconPlace, isPrivate: Boolean = false): Modifier {
     val icons = currentLaunchIcons() ?: return this
     val graphics = LocalGraphicsContext.current
+    val isLandingSpot = place.isLandingSpot && !isPrivate
     val icon = remember(icons, target, isLandingSpot, graphics) { PlacedIcon(target, isLandingSpot, graphics) }
     DisposableEffect(icons, icon) {
         icons.add(icon)

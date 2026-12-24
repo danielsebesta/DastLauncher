@@ -66,6 +66,10 @@ interface SettingsRepository {
 
     suspend fun setShowRail(on: Boolean)
 
+    suspend fun setRailFollowsFinger(on: Boolean) = Unit
+
+    suspend fun setShowRailLettersOnHome(on: Boolean) = Unit
+
     suspend fun setTickPerLetter(on: Boolean)
 
     suspend fun setUsageBasedHomeOrder(showSuggestions: Boolean, sortWithinSectionByUsage: Boolean)

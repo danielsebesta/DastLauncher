@@ -184,11 +184,11 @@ private fun SegmentedCardGroupScope.placementRows(
     state: WidgetOptionsState,
     onEvent: (WidgetsEvent) -> Unit,
 ) {
-    if (state.canAddToStack) {
+    if (state.canAddToStack || state.inStack) {
         actionRow(
-            titleRes = R.string.widgets_action_add_to_stack,
+            titleRes = if (state.inStack) R.string.widgets_action_edit_stack else R.string.widgets_action_add_to_stack,
             icon = Icons.Outlined.Layers,
-            onClick = { onEvent(WidgetsEvent.AddToStackRequested) },
+            onClick = { onEvent(WidgetsEvent.StackEditorRequested) },
         )
     }
     if (state.canRemoveFromStack) {

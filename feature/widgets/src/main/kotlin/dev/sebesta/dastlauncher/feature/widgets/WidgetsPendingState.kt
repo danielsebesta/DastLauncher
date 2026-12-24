@@ -39,6 +39,11 @@ internal class WidgetsPendingState(private val savedState: SavedStateHandle) {
                 savedState[KEY_PENDING_REPLACE_UUID] = mode.targetUuid
                 savedState[KEY_PENDING_MODE] = MODE_REPLACE
             }
+
+            is WidgetPlacementMode.StackWith -> {
+                savedState[KEY_PENDING_REPLACE_UUID] = mode.anchorUuid
+                savedState[KEY_PENDING_MODE] = MODE_STACK
+            }
         }
     }
 
@@ -47,6 +52,10 @@ internal class WidgetsPendingState(private val savedState: SavedStateHandle) {
 
         MODE_REPLACE -> savedState.get<String>(KEY_PENDING_REPLACE_UUID)
             ?.let(WidgetPlacementMode::Replace)
+            ?: WidgetPlacementMode.Append
+
+        MODE_STACK -> savedState.get<String>(KEY_PENDING_REPLACE_UUID)
+            ?.let(WidgetPlacementMode::StackWith)
             ?: WidgetPlacementMode.Append
 
         else -> WidgetPlacementMode.Append
@@ -64,5 +73,6 @@ internal class WidgetsPendingState(private val savedState: SavedStateHandle) {
         const val MODE_REPLACE_ALL = "replace_all"
         const val MODE_APPEND = "append"
         const val MODE_REPLACE = "replace"
+        const val MODE_STACK = "stack"
     }
 }

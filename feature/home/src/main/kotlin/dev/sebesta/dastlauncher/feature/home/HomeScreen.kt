@@ -78,6 +78,7 @@ fun HomeScreen(
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
     cover: () -> Float = { 0f },
+    covered: Boolean = false,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -122,6 +123,7 @@ fun HomeScreen(
                         setupCards = setupCards,
                         loadShortcutRowIcon = loadShortcutRowIcon,
                         cover = cover,
+                        covered = covered,
                     )
                     Box(Modifier.fillMaxSize().leavesUnder(cover)) {
                         PopupFallbackTick(readyState.popupFallbacks)

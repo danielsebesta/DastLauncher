@@ -83,11 +83,11 @@ internal fun OriginStep(
             )
             ChoiceCard(
                 icon = Icons.Outlined.MoveDown,
-                title = stringResource(R.string.wizard_origin_niagara),
-                text = stringResource(R.string.wizard_origin_niagara_text),
-                selected = origin == WizardOrigin.Niagara,
-                onClick = { onChoose(WizardOrigin.Niagara) },
-                details = stringResource(R.string.wizard_origin_niagara_details),
+                title = stringResource(R.string.wizard_origin_other),
+                text = stringResource(R.string.wizard_origin_other_text),
+                selected = origin == WizardOrigin.OtherLauncher,
+                onClick = { onChoose(WizardOrigin.OtherLauncher) },
+                details = stringResource(R.string.wizard_origin_other_details),
             )
             ChoiceCard(
                 icon = Icons.Outlined.Restore,
@@ -173,7 +173,7 @@ private fun WelcomeStepPreview() {
 @Preview(widthDp = 360, heightDp = 760)
 @Composable
 private fun OriginStepPreview() {
-    DastLauncherTheme { Surface { OriginStep(WizardOrigin.Niagara, false, {}, {}, {}) } }
+    DastLauncherTheme { Surface { OriginStep(WizardOrigin.OtherLauncher, false, {}, {}, {}) } }
 }
 
 @Preview(widthDp = 360, heightDp = 760)

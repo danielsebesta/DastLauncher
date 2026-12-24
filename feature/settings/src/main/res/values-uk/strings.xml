@@ -381,9 +381,9 @@
   <string name="wizard_origin_text">Виберіть найшвидший шлях до нового головного екрана.</string>
   <string name="wizard_origin_fresh">Почати з нуля</string>
   <string name="wizard_origin_fresh_text">Виберіть кілька обраних і починайте</string>
-  <string name="wizard_origin_niagara">З Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">Відтворіть свій список за хвилину</string>
-  <string name="wizard_origin_niagara_details">Niagara шифрує свої резервні копії, тож жоден інший додаток не може їх прочитати. Натомість ми пропонуємо додатки, якими ви користуєтеся найчастіше, а ви позначаєте обрані.</string>
+  <string name="wizard_origin_other">З іншого лаунчера</string>
+  <string name="wizard_origin_other_text">Відтворіть свій список за хвилину</string>
+  <string name="wizard_origin_other_details">Ми пропонуємо додатки, якими ви користуєтеся найчастіше, а ви позначаєте обрані.</string>
   <string name="wizard_origin_backup">Відновити резервну копію DastLauncher</string>
   <string name="wizard_origin_backup_text">Ви бачите, що в ній є, перш ніж щось зміниться</string>
   <string name="wizard_origin_nothing_restored">Нічого не відновлено. Це можна зробити пізніше в налаштуваннях › Резервне копіювання й скидання.</string>
@@ -433,10 +433,10 @@
     <item quantity="many">Залишилось %1$d рішень</item>
     <item quantity="other">Залишилось %1$d рішення</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Позначте те, що було на вашому головному екрані Niagara. Найуживаніші додатки йдуть першими.</string>
+  <string name="wizard_favourites_other">Позначте те, що було на вашому попередньому головному екрані. Найуживаніші додатки йдуть першими.</string>
   <string name="settings_guide_title">Посібник з налаштування</string>
-  <string name="settings_search_synonyms_guide">onboarding майстер огляд вступ імпорт Niagara дозволи</string>
-  <string name="backup_error_niagara">Це резервна копія Niagara Launcher. Niagara її шифрує, тож жоден інший додаток не може її прочитати. У посібнику з налаштування виберіть «З Niagara Launcher», щоб швидко відтворити список.</string>
+  <string name="settings_search_synonyms_guide">onboarding майстер огляд вступ імпорт launcher дозволи</string>
+  <string name="backup_error_other_launcher">Це зашифрована резервна копія іншого лаунчера, тож тут її не можна прочитати. У посібнику з налаштування виберіть «З іншого лаунчера», щоб швидко відтворити список.</string>
   <string name="whats_new_title">Що нового</string>
   <string name="whats_new_in">Що нового в %1$s</string>
   <string name="whats_new_done">Зрозуміло</string>

@@ -374,9 +374,9 @@
   <string name="wizard_origin_text">בחרו את הדרך המהירה ביותר למסך הבית החדש.</string>
   <string name="wizard_origin_fresh">התחלה מאפס</string>
   <string name="wizard_origin_fresh_text">בחרו כמה מועדפים וצאו לדרך</string>
-  <string name="wizard_origin_niagara">מ-Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">בונים את הרשימה מחדש בדקה</string>
-  <string name="wizard_origin_niagara_details">Niagara מצפין את הגיבויים שלו, כך שאף אפליקציה אחרת לא יכולה לקרוא אותם. במקום זה אנחנו מציעים את האפליקציות שבהן אתם משתמשים הכי הרבה, ואתם מסמנים את המועדפים.</string>
+  <string name="wizard_origin_other">מלאנצ׳ר אחר</string>
+  <string name="wizard_origin_other_text">בונים את הרשימה מחדש בדקה</string>
+  <string name="wizard_origin_other_details">אנחנו מציעים את האפליקציות שבהן אתם משתמשים הכי הרבה, ואתם מסמנים את המועדפים.</string>
   <string name="wizard_origin_backup">שחזור גיבוי של DastLauncher</string>
   <string name="wizard_origin_backup_text">רואים מה יש בו לפני שמשהו משתנה</string>
   <string name="wizard_origin_nothing_restored">שום דבר לא שוחזר. אפשר לעשות את זה גם מאוחר יותר בהגדרות › גיבוי ואיפוס.</string>
@@ -425,10 +425,10 @@
     <item quantity="two">נותרו שתי החלטות</item>
     <item quantity="other">נותרו %1$d החלטות</item>
   </plurals>
-  <string name="wizard_favourites_niagara">סמנו מה שהיה במסך הבית של Niagara. האפליקציות שבהן אתם משתמשים הכי הרבה מופיעות ראשונות.</string>
+  <string name="wizard_favourites_other">סמנו מה שהיה במסך הבית הקודם שלכם. האפליקציות שבהן אתם משתמשים הכי הרבה מופיעות ראשונות.</string>
   <string name="settings_guide_title">מדריך ההגדרה</string>
-  <string name="settings_search_synonyms_guide">הגדרה מדריך סיור היכרות ייבוא niagara הרשאות onboarding wizard setup guide tour permissions</string>
-  <string name="backup_error_niagara">זהו גיבוי של Niagara Launcher. Niagara מצפין אותו, כך שאף אפליקציה אחרת לא יכולה לקרוא אותו. במדריך ההגדרה בחרו ״מ-Niagara Launcher״ כדי לבנות את הרשימה מחדש במהירות.</string>
+  <string name="settings_search_synonyms_guide">הגדרה מדריך סיור היכרות ייבוא launcher הרשאות onboarding wizard setup guide tour permissions</string>
+  <string name="backup_error_other_launcher">זהו גיבוי מוצפן של לאנצ׳ר אחר, ולכן אי אפשר לקרוא אותו כאן. במדריך ההגדרה בחרו ״מלאנצ׳ר אחר״ כדי לבנות את הרשימה מחדש במהירות.</string>
   <string name="whats_new_title">מה חדש</string>
   <string name="whats_new_in">מה חדש ב-%1$s</string>
   <string name="whats_new_done">הבנתי</string>

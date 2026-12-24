@@ -131,7 +131,7 @@ labels and the icon pack.
    from the plan.
 2. A Lawnchair fixture yields the same five outputs.
 3. A Kvaesitso fixture yields favourites, hidden apps and folders.
-4. A file with Niagara's header, whole or cut short, is refused with the sentence that names Niagara, and the layout
+4. A file with Niagara's header, whole or cut short, is refused with the sentence for an encrypted backup of another launcher, and the layout
    stays untouched.
 5. An entry named `../../escape` refuses the archive; so does a 100 MB entry, a 1 000-entry archive, a non-database
    SQLite file and XML that declares a DTD.

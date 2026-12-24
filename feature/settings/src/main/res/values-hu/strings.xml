@@ -367,9 +367,9 @@
   <string name="wizard_origin_text">Válassza a leggyorsabb utat az új kezdőképernyőjéhez.</string>
   <string name="wizard_origin_fresh">Új kezdés</string>
   <string name="wizard_origin_fresh_text">Válasszon ki néhány kedvencet, és kész</string>
-  <string name="wizard_origin_niagara">Niagara Launcherről</string>
-  <string name="wizard_origin_niagara_text">Építse újra a listáját egy perc alatt</string>
-  <string name="wizard_origin_niagara_details">A Niagara titkosítja a biztonsági mentéseit, így más alkalmazás nem tudja elolvasni őket. Ezért felajánljuk a leggyakrabban használt alkalmazásokat, és bejelölheti a kedvenceit.</string>
+  <string name="wizard_origin_other">Másik indítóról</string>
+  <string name="wizard_origin_other_text">Építse újra a listáját egy perc alatt</string>
+  <string name="wizard_origin_other_details">Felajánljuk a leggyakrabban használt alkalmazásokat, és bejelölheti a kedvenceit.</string>
   <string name="wizard_origin_backup">DastLauncher-mentés visszaállítása</string>
   <string name="wizard_origin_backup_text">Még a változtatások előtt látja, mi van benne</string>
   <string name="wizard_origin_nothing_restored">Semmi nem állt vissza. Később a Beállítások › Biztonsági mentés és visszaállítás menüben is megteheti.</string>
@@ -417,10 +417,10 @@
     <item quantity="one">%1$d döntés van hátra</item>
     <item quantity="other">%1$d döntés van hátra</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Jelölje be, ami a Niagara kezdőképernyőjén volt. A leggyakrabban használt alkalmazások jönnek előre.</string>
+  <string name="wizard_favourites_other">Jelölje be, ami az előző kezdőképernyőjén volt. A leggyakrabban használt alkalmazások jönnek előre.</string>
   <string name="settings_guide_title">Beállítási útmutató</string>
-  <string name="settings_search_synonyms_guide">beállítás útmutató bemutató körbevezetés import niagara engedélyek onboarding wizard setup guide tour permissions</string>
-  <string name="backup_error_niagara">Ez egy Niagara Launcher-mentés. A Niagara titkosítja, így más alkalmazás nem tudja elolvasni. A beállítási útmutatóban válassza a „Niagara Launcherről” lehetőséget a lista gyors újraépítéséhez.</string>
+  <string name="settings_search_synonyms_guide">beállítás útmutató bemutató körbevezetés import launcher engedélyek onboarding wizard setup guide tour permissions</string>
+  <string name="backup_error_other_launcher">Ez egy másik indító titkosított mentése, ezért itt nem olvasható. A beállítási útmutatóban válassza a „Másik indítóról” lehetőséget a lista gyors újraépítéséhez.</string>
   <string name="whats_new_title">Újdonságok</string>
   <string name="whats_new_in">Újdonságok: %1$s</string>
   <string name="whats_new_done">Értem</string>

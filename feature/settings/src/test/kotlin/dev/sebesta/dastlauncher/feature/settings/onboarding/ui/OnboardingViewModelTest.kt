@@ -46,14 +46,14 @@ class OnboardingViewModelTest {
     fun theWizardGoesOnWhereItWasLeft() = runTest {
         progress.saved = WizardProgress(
             step = WizardStep.Access,
-            origin = WizardOrigin.Niagara,
+            origin = WizardOrigin.OtherLauncher,
             decisions = mapOf(AccessKind.Calendar to AccessDecision.NotNow),
         )
 
         val state = viewModel(home = FakeHomeRoleRepository(isHomeAppOnDevice = true)).wizard()
 
         assertEquals(WizardStep.Access, state.step)
-        assertEquals(WizardOrigin.Niagara, state.origin)
+        assertEquals(WizardOrigin.OtherLauncher, state.origin)
         assertTrue(state.access.first { it.kind == AccessKind.Calendar }.settled)
     }
 
@@ -138,7 +138,7 @@ class OnboardingViewModelTest {
         assertTrue(viewModel.wizard().revisit)
         assertEquals(WizardStep.Welcome, viewModel.wizard().step)
 
-        viewModel.onEvent(WizardEvent.OriginChosen(WizardOrigin.Niagara))
+        viewModel.onEvent(WizardEvent.OriginChosen(WizardOrigin.OtherLauncher))
         viewModel.finish()
         advanceUntilIdle()
         assertEquals(OnboardingUiState.Settings, viewModel.uiState.value)

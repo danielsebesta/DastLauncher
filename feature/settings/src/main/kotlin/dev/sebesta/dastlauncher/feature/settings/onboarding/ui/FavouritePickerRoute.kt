@@ -12,7 +12,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 
 @Composable
 internal fun FavouritePickerRoute(
-    fromNiagara: Boolean,
+    fromOtherLauncher: Boolean,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: FavouritePickerViewModel = hiltViewModel(),
@@ -29,7 +29,7 @@ internal fun FavouritePickerRoute(
         state = state,
         onEvent = viewModel::onEvent,
         text = stringResource(
-            if (fromNiagara) R.string.wizard_favourites_niagara else R.string.onboarding_picker_message,
+            if (fromOtherLauncher) R.string.wizard_favourites_other else R.string.onboarding_picker_message,
         ),
         modifier = modifier,
     )

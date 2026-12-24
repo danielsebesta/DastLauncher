@@ -374,9 +374,9 @@
   <string name="wizard_origin_text">Elige la vía más rápida a tu nueva pantalla principal.</string>
   <string name="wizard_origin_fresh">Empezar de cero</string>
   <string name="wizard_origin_fresh_text">Elige unos favoritos y listo</string>
-  <string name="wizard_origin_niagara">Desde Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">Rehaz tu lista en un minuto</string>
-  <string name="wizard_origin_niagara_details">Niagara cifra sus copias de seguridad, así que ninguna otra app puede leerlas. En su lugar te sugerimos las apps que más usas y tú marcas tus favoritos.</string>
+  <string name="wizard_origin_other">Desde otro launcher</string>
+  <string name="wizard_origin_other_text">Rehaz tu lista en un minuto</string>
+  <string name="wizard_origin_other_details">Te sugerimos las apps que más usas y tú marcas tus favoritos.</string>
   <string name="wizard_origin_backup">Restaurar una copia de DastLauncher</string>
   <string name="wizard_origin_backup_text">Ves lo que contiene antes de que cambie nada</string>
   <string name="wizard_origin_nothing_restored">No se ha restaurado nada. También puedes hacerlo más tarde en Ajustes › Copia de seguridad y restablecimiento.</string>
@@ -425,10 +425,10 @@
     <item quantity="many">Quedan %1$d decisiones</item>
     <item quantity="other">Quedan %1$d decisiones</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Marca lo que tenías en tu pantalla principal de Niagara. Tus apps más usadas aparecen primero.</string>
+  <string name="wizard_favourites_other">Marca lo que tenías en tu pantalla principal anterior. Tus apps más usadas aparecen primero.</string>
   <string name="settings_guide_title">Guía de configuración</string>
-  <string name="settings_search_synonyms_guide">configuración guía tutorial presentación importar niagara permisos asistente onboarding wizard setup guide tour permissions</string>
-  <string name="backup_error_niagara">Esta es una copia de Niagara Launcher. Niagara la cifra, así que ninguna otra app puede leerla. En la guía de configuración elige «Desde Niagara Launcher» para rehacer tu lista rápidamente.</string>
+  <string name="settings_search_synonyms_guide">configuración guía tutorial presentación importar launcher permisos asistente onboarding wizard setup guide tour permissions</string>
+  <string name="backup_error_other_launcher">Esta es una copia cifrada de otro launcher, así que no se puede leer aquí. En la guía de configuración elige «Desde otro launcher» para rehacer tu lista rápidamente.</string>
   <string name="whats_new_title">Novedades</string>
   <string name="whats_new_in">Novedades de %1$s</string>
   <string name="whats_new_done">Entendido</string>

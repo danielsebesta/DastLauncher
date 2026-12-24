@@ -1,6 +1,6 @@
 ## New
 - **Setup guide** with live demos.
-- **From Niagara Launcher** in a minute.
+- **From another launcher** in a minute.
 - **Steps** from Health Connect next to the date (Android 14+).
 - **What's new** after every update.
 

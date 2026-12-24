@@ -427,9 +427,9 @@
   <string name="wizard_origin_text">Wybierz najszybszą drogę do nowego ekranu głównego.</string>
   <string name="wizard_origin_fresh">Zacznij od zera</string>
   <string name="wizard_origin_fresh_text">Wybierz kilka ulubionych i ruszaj</string>
-  <string name="wizard_origin_niagara">Z Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">Odbuduj listę w minutę</string>
-  <string name="wizard_origin_niagara_details">Niagara szyfruje swoje kopie zapasowe, więc żadna inna aplikacja nie może ich odczytać. Zamiast tego proponujemy aplikacje, których używasz najczęściej, a Ty zaznaczasz ulubione.</string>
+  <string name="wizard_origin_other">Z innego launchera</string>
+  <string name="wizard_origin_other_text">Odbuduj listę w minutę</string>
+  <string name="wizard_origin_other_details">Proponujemy aplikacje, których używasz najczęściej, a Ty zaznaczasz ulubione.</string>
   <string name="wizard_origin_backup">Przywróć kopię zapasową DastLauncher</string>
   <string name="wizard_origin_backup_text">Zobaczysz, co zawiera, zanim cokolwiek się zmieni</string>
   <string name="wizard_origin_nothing_restored">Nic nie zostało przywrócone. Możesz to zrobić później w Ustawieniach › Kopia zapasowa i resetowanie.</string>
@@ -479,10 +479,10 @@
     <item quantity="many">Zostało %1$d decyzji</item>
     <item quantity="other">Zostało %1$d decyzji</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Zaznacz to, co było na Twoim ekranie głównym Niagara. Najczęściej używane aplikacje są na początku.</string>
+  <string name="wizard_favourites_other">Zaznacz to, co było na Twoim poprzednim ekranie głównym. Najczęściej używane aplikacje są na początku.</string>
   <string name="settings_guide_title">Przewodnik po konfiguracji</string>
-  <string name="settings_search_synonyms_guide">onboarding kreator samouczek wprowadzenie import Niagara uprawnienia</string>
-  <string name="backup_error_niagara">To kopia zapasowa Niagara Launcher. Niagara ją szyfruje, więc żadna inna aplikacja nie może jej odczytać. W przewodniku po konfiguracji wybierz „Z Niagara Launcher”, aby szybko odbudować listę.</string>
+  <string name="settings_search_synonyms_guide">onboarding kreator samouczek wprowadzenie import launcher uprawnienia</string>
+  <string name="backup_error_other_launcher">To zaszyfrowana kopia zapasowa innego launchera, więc nie można jej tu odczytać. W przewodniku po konfiguracji wybierz „Z innego launchera”, aby szybko odbudować listę.</string>
   <string name="whats_new_title">Co nowego</string>
   <string name="whats_new_in">Co nowego w %1$s</string>
   <string name="whats_new_done">Rozumiem</string>

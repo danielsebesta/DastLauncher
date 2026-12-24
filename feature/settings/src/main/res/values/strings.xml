@@ -366,9 +366,9 @@
   <string name="wizard_origin_text">Pick the quickest way to your new home screen.</string>
   <string name="wizard_origin_fresh">Start fresh</string>
   <string name="wizard_origin_fresh_text">Pick a few favorites and go</string>
-  <string name="wizard_origin_niagara">From Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">Rebuild your list in a minute</string>
-  <string name="wizard_origin_niagara_details">Niagara encrypts its backups, so no other app can read them. Instead, we suggest the apps you use most and you select your favorites.</string>
+  <string name="wizard_origin_other">From another launcher</string>
+  <string name="wizard_origin_other_text">Rebuild your list in a minute</string>
+  <string name="wizard_origin_other_details">We suggest the apps you use most and you select your favorites.</string>
   <string name="wizard_origin_backup">Restore a DastLauncher backup</string>
   <string name="wizard_origin_backup_text">You see what it contains before anything changes</string>
   <string name="wizard_origin_nothing_restored">Nothing was restored. You can also do it later in Settings › Backup and reset.</string>
@@ -416,10 +416,10 @@
     <item quantity="one">%1$d decision left</item>
     <item quantity="other">%1$d decisions left</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Select what was on your Niagara home screen. Your most-used apps come first.</string>
+  <string name="wizard_favourites_other">Select what was on your previous home screen. Your most-used apps come first.</string>
   <string name="settings_guide_title">Setup guide</string>
-  <string name="settings_search_synonyms_guide">onboarding wizard tour introduction import Niagara permissions</string>
-  <string name="backup_error_niagara">This is a Niagara Launcher backup. Niagara encrypts it, so no other app can read it. In the setup guide, choose “From Niagara Launcher” to rebuild your list quickly.</string>
+  <string name="settings_search_synonyms_guide">onboarding wizard tour introduction import launcher permissions</string>
+  <string name="backup_error_other_launcher">This is an encrypted backup of another launcher, so it cannot be read here. In the setup guide, choose “From another launcher” to rebuild your list quickly.</string>
   <string name="onboarding_welcome_set_as_home">Set as home app</string>
   <string name="whats_new_title">What\'s new</string>
   <string name="whats_new_in">What\'s new in %1$s</string>

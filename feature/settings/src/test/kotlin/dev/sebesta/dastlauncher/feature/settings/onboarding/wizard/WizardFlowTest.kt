@@ -34,7 +34,7 @@ class WizardFlowTest {
         assertEquals(WizardStep.Origin, state.on(WizardEvent.Continued).step)
         assertEquals(
             WizardStep.Gestures,
-            state.on(WizardEvent.OriginChosen(WizardOrigin.Niagara), WizardEvent.Continued).step,
+            state.on(WizardEvent.OriginChosen(WizardOrigin.OtherLauncher), WizardEvent.Continued).step,
         )
     }
 
@@ -118,7 +118,7 @@ class WizardFlowTest {
 
         assertTrue(revisit.canContinue)
         assertFalse(WizardStep.Favourites in revisit.steps)
-        assertTrue(WizardStep.Favourites in revisit.copy(origin = WizardOrigin.Niagara).steps)
+        assertTrue(WizardStep.Favourites in revisit.copy(origin = WizardOrigin.OtherLauncher).steps)
         assertEquals(
             WizardStep.Access,
             revisit.copy(step = WizardStep.Access).on(WizardEvent.HomeChecked(false)).step,

@@ -18,7 +18,7 @@ S2. The guide is one screen per step, with a segmented progress bar and Back at 
 | Step | What it does | Continue is enabled |
 |---|---|---|
 | Welcome | A live demo of home and the alphabet rail; says that there is no account, no ads and no internet access | Always |
-| Origin | "Start fresh", "From Niagara Launcher", "Restore a DastLauncher backup" | After a choice |
+| Origin | "Start fresh", "From another launcher", "Restore a DastLauncher backup" | After a choice |
 | Gestures | A looped demo of tap, swipe, hold and reorder; each can be chosen | Always |
 | Look | The icon shape on the wallpaper's own colours; the choice is saved at once | Always |
 | Home app | Makes DastLauncher the home app | Only with the home role |
@@ -26,7 +26,7 @@ S2. The guide is one screen per step, with a segmented progress bar and Back at 
 | Favourites | The app picker with suggestions | With at least one favourite |
 
 S3. **Demos are the real thing.** The home demo draws the real rail and bubble with the phone's own personal, visible apps, and answers to the user's finger; the look demo shows the real icons. Work, hidden and Private Space apps never appear. Each demo is one TalkBack stop with a sentence that says what it shows.
-S4. **Coming from Niagara.** Niagara encrypts its backup, so no other app can read it ([launcher-import.md](launcher-import.md) rule 11). The step says so and offers the quick way instead: the favourites step then lists the default apps, already ticked, and the most used apps first, and tells the user to tick what was on their Niagara home screen.
+S4. **Coming from another launcher.** The step offers a quick way to rebuild the list: the favourites step lists the default apps, already ticked, and the most used apps first, and tells the user to tick what was on their previous home screen. No text in the app names another launcher (maintainer decision, 2026-12-24).
 S5. **Restoring a backup** uses the import flow (rules 51–62) without leaving the guide. The report is shown as in Settings. After it is closed the Look and Favourites steps are left out, because the backup decided them. A cancelled restore, or one that changed nothing, stays on the step.
 S6. **The home app step cannot be skipped.** The button opens the system's home-role dialog. If the role is unavailable, or was declined twice in a row, it opens the system's default-home-app screen, because the system may stop showing the dialog. After a decline a card explains what to choose and where. Losing the role before the guide ends brings the user back to this step.
 S7. **Access.** Each access has a card with what it is for and two answers, "Allow" and "Don't use now"; the answer can be changed until access is granted; a granted access is taken back in Android or in the settings of its feature. "Allow" opens the system dialog or page. An access is settled when it is granted or put off, never by itself, and the line above the button counts what is left. Putting the calendar or Bluetooth off turns its line in the header off, and granting it turns the line on. Notifications and app usage have no switch: what needs them stays hidden until access is granted. Access that Android already granted is shown as allowed.
@@ -35,7 +35,7 @@ S9. On Android 13+ notification access, and on Android 15+ usage access, can be 
 S10. **Favourites.** The phone, messages, camera and browser apps are ticked at the top. They are the ones the system itself uses for a call, a text message, a photo and a web link, read without any permission; where the system would ask which app to use, an app that came with the phone goes first. An app that serves two of them is listed once. With usage access, the most used apps of the last 28 days follow unticked, up to eight suggestions in all, other launchers left out. Search finds every other app.
 S11. The guide keeps its place and answers through a rotation, a restart and a trip to Settings; ticked favourites are kept until the guide is closed from Recents. Pressing Home before it ends opens it again, because home would be empty.
 S12. Finishing marks the guide as done, dismisses the setup tips and opens home, which appears finished and holds the chosen favourites. Android covers a starting home screen with a plain window and does not allow a transparent one, so on Android 12+ that window has a dark tone of the wallpaper instead of white. No further hint follows: the live demo replaces the rail hint that home used to show. The guide never comes back by itself; resetting settings does not bring it back.
-S13. "Setup guide" in the Backup and guide group of the settings root opens it again as a tour. There it can be closed at any time, the home app step can be passed, and the favourites step appears only for "From Niagara Launcher".
+S13. "Setup guide" in the Backup and guide group of the settings root opens it again as a tour. There it can be closed at any time, the home app step can be passed, and the favourites step appears only for "From another launcher".
 S14. **Moving between steps:** a step slides a quarter of the width and fades, forwards towards the end edge and back the other way. With reduced motion, or with the system's animations off, steps change at once and each demo is a still picture.
 
 ### What's new after an update

@@ -12,7 +12,7 @@ internal enum class BackupRefusal(@StringRes val message: Int) {
 
     TOO_LARGE(R.string.backup_error_too_large),
 
-    NIAGARA(R.string.backup_error_niagara),
+    OTHER_LAUNCHER(R.string.backup_error_other_launcher),
 
     APP_LIST_NOT_LOADED(R.string.backup_error_app_list_not_loaded),
 
@@ -31,7 +31,7 @@ internal enum class BackupRefusal(@StringRes val message: Int) {
         get() = this == INVALID_FILE ||
             this == WRONG_FORMAT ||
             this == TOO_LARGE ||
-            this == NIAGARA ||
+            this == OTHER_LAUNCHER ||
             this == APP_LIST_NOT_LOADED ||
             this == READ_FAILED ||
             this == ENCRYPTION_UNSUPPORTED

@@ -95,7 +95,7 @@ internal class WizardScreenshotTest(
 
     internal enum class ScreenState(val state: WizardState) {
         Welcome(WizardState()),
-        OriginNiagara(WizardState(step = WizardStep.Origin, origin = WizardOrigin.Niagara)),
+        OriginOther(WizardState(step = WizardStep.Origin, origin = WizardOrigin.OtherLauncher)),
         Gestures(WizardState(step = WizardStep.Gestures, origin = WizardOrigin.Fresh)),
         Look(WizardState(step = WizardStep.Look, origin = WizardOrigin.Fresh)),
         HomeRefused(WizardState(step = WizardStep.HomeApp, origin = WizardOrigin.Fresh, homeDeclines = 1)),

@@ -381,9 +381,9 @@
   <string name="wizard_origin_text">Vyberte nejrychlejší cestu k nové domovské obrazovce.</string>
   <string name="wizard_origin_fresh">Začít od nuly</string>
   <string name="wizard_origin_fresh_text">Vyberete pár oblíbených a je hotovo</string>
-  <string name="wizard_origin_niagara">Z Niagara Launcheru</string>
-  <string name="wizard_origin_niagara_text">Svůj seznam obnovíte za minutu</string>
-  <string name="wizard_origin_niagara_details">Niagara své zálohy šifruje, takže je žádná jiná aplikace nepřečte. Místo toho nabídneme aplikace, které používáte nejčastěji, a vy zaškrtnete své oblíbené.</string>
+  <string name="wizard_origin_other">Z jiného launcheru</string>
+  <string name="wizard_origin_other_text">Svůj seznam obnovíte za minutu</string>
+  <string name="wizard_origin_other_details">Nabídneme aplikace, které používáte nejčastěji, a vy zaškrtnete své oblíbené.</string>
   <string name="wizard_origin_backup">Obnovit zálohu DastLauncheru</string>
   <string name="wizard_origin_backup_text">Než se cokoli změní, uvidíte, co obsahuje</string>
   <string name="wizard_origin_nothing_restored">Nic se neobnovilo. Můžete to udělat i později v Nastavení › Záloha a reset.</string>
@@ -433,10 +433,10 @@
     <item quantity="many">Zbývá %1$d rozhodnutí</item>
     <item quantity="other">Zbývá %1$d rozhodnutí</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Zaškrtněte, co jste měli na domovské obrazovce Niagary. Nejpoužívanější aplikace jsou první.</string>
+  <string name="wizard_favourites_other">Zaškrtněte, co jste měli na předchozí domovské obrazovce. Nejpoužívanější aplikace jsou první.</string>
   <string name="settings_guide_title">Průvodce nastavením</string>
-  <string name="settings_search_synonyms_guide">onboarding průvodce úvod prohlídka ukázka import Niagara oprávnění</string>
-  <string name="backup_error_niagara">Toto je záloha Niagara Launcheru. Niagara ji šifruje, takže ji žádná jiná aplikace nepřečte. V průvodci nastavením zvolte „Z Niagara Launcheru“ a seznam rychle obnovíte.</string>
+  <string name="settings_search_synonyms_guide">onboarding průvodce úvod prohlídka ukázka import launcher oprávnění</string>
+  <string name="backup_error_other_launcher">Toto je zašifrovaná záloha jiného launcheru, takže ji tady nejde přečíst. V průvodci nastavením zvolte „Z jiného launcheru“ a seznam rychle obnovíte.</string>
   <string name="whats_new_title">Co je nového</string>
   <string name="whats_new_in">Co je nového ve verzi %1$s</string>
   <string name="whats_new_done">Rozumím</string>

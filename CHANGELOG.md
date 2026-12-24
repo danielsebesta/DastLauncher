@@ -24,6 +24,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Rows on Home and in the app list light up under your finger right away, even on a quick tap, and the icon gives a little.
 - The favorites sit closer to the clock and the lines under it.
 - The logo in Settings > About takes the colors of your wallpaper.
+- The setup guide and the backup page no longer name another launcher. The quick way to move your favorites over is still there.
 
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.

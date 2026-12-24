@@ -1,6 +1,6 @@
 ## Novinky
 - **Průvodce nastavením** s živými ukázkami.
-- **Z Niagara Launcheru** za minutu.
+- **Z jiného launcheru** za minutu.
 - **Kroky** z Health Connect vedle data (Android 14+).
 - **Co je nového** po každé aktualizaci.
 

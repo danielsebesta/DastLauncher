@@ -367,9 +367,9 @@
   <string name="wizard_origin_text">Wähle den schnellsten Weg zu deinem neuen Startbildschirm.</string>
   <string name="wizard_origin_fresh">Neu anfangen</string>
   <string name="wizard_origin_fresh_text">Ein paar Favoriten wählen und los</string>
-  <string name="wizard_origin_niagara">Von Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">Deine Liste in einer Minute neu aufbauen</string>
-  <string name="wizard_origin_niagara_details">Niagara verschlüsselt seine Sicherungen, sodass keine andere App sie lesen kann. Stattdessen schlagen wir dir die Apps vor, die du am meisten nutzt, und du wählst deine Favoriten aus.</string>
+  <string name="wizard_origin_other">Von einem anderen Launcher</string>
+  <string name="wizard_origin_other_text">Deine Liste in einer Minute neu aufbauen</string>
+  <string name="wizard_origin_other_details">Wir schlagen dir die Apps vor, die du am meisten nutzt, und du wählst deine Favoriten aus.</string>
   <string name="wizard_origin_backup">DastLauncher-Sicherung wiederherstellen</string>
   <string name="wizard_origin_backup_text">Du siehst, was drin ist, bevor sich etwas ändert</string>
   <string name="wizard_origin_nothing_restored">Es wurde nichts wiederhergestellt. Das geht auch später unter Einstellungen › Sicherung und Zurücksetzen.</string>
@@ -417,10 +417,10 @@
     <item quantity="one">Noch %1$d Entscheidung</item>
     <item quantity="other">Noch %1$d Entscheidungen</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Hake an, was auf deinem Niagara-Startbildschirm war. Deine meistgenutzten Apps stehen oben.</string>
+  <string name="wizard_favourites_other">Hake an, was auf deinem bisherigen Startbildschirm war. Deine meistgenutzten Apps stehen oben.</string>
   <string name="settings_guide_title">Einrichtungsanleitung</string>
-  <string name="settings_search_synonyms_guide">einrichtung anleitung tour rundgang einführung import niagara berechtigungen onboarding wizard setup guide introduction permissions</string>
-  <string name="backup_error_niagara">Das ist eine Sicherung von Niagara Launcher. Niagara verschlüsselt sie, sodass keine andere App sie lesen kann. Wähle in der Einrichtungsanleitung „Von Niagara Launcher“, um deine Liste schnell neu aufzubauen.</string>
+  <string name="settings_search_synonyms_guide">einrichtung anleitung tour rundgang einführung import launcher berechtigungen onboarding wizard setup guide introduction permissions</string>
+  <string name="backup_error_other_launcher">Das ist eine verschlüsselte Sicherung eines anderen Launchers, sie kann hier nicht gelesen werden. Wähle in der Einrichtungsanleitung „Von einem anderen Launcher“, um deine Liste schnell neu aufzubauen.</string>
   <string name="whats_new_title">Neuerungen</string>
   <string name="whats_new_in">Neuerungen in %1$s</string>
   <string name="whats_new_done">Verstanden</string>

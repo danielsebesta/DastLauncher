@@ -395,9 +395,9 @@
   <string name="wizard_origin_text">اختر أسرع طريق إلى شاشتك الرئيسية الجديدة.</string>
   <string name="wizard_origin_fresh">البدء من الصفر</string>
   <string name="wizard_origin_fresh_text">اختر بضعة تطبيقات مفضلة وانطلق</string>
-  <string name="wizard_origin_niagara">من Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">أعد بناء قائمتك في دقيقة</string>
-  <string name="wizard_origin_niagara_details">يشفّر Niagara نسخه الاحتياطية، لذا لا يمكن لأي تطبيق آخر قراءتها. بدلًا من ذلك، نقترح التطبيقات التي تستخدمها أكثر وتضع أنت علامة على مفضلتك.</string>
+  <string name="wizard_origin_other">من مشغّل آخر</string>
+  <string name="wizard_origin_other_text">أعد بناء قائمتك في دقيقة</string>
+  <string name="wizard_origin_other_details">نقترح التطبيقات التي تستخدمها أكثر وتضع أنت علامة على مفضلتك.</string>
   <string name="wizard_origin_backup">استعادة نسخة احتياطية من DastLauncher</string>
   <string name="wizard_origin_backup_text">ترى ما تحتويه قبل أن يتغيّر أي شيء</string>
   <string name="wizard_origin_nothing_restored">لم تتم استعادة أي شيء. يمكنك فعل ذلك لاحقًا أيضًا من الإعدادات › النسخ الاحتياطي وإعادة التعيين.</string>
@@ -449,10 +449,10 @@
     <item quantity="many">بقي %1$d قرارًا</item>
     <item quantity="other">بقي %1$d قرار</item>
   </plurals>
-  <string name="wizard_favourites_niagara">ضع علامة على ما كان على شاشتك الرئيسية في Niagara. تظهر التطبيقات الأكثر استخدامًا أولًا.</string>
+  <string name="wizard_favourites_other">ضع علامة على ما كان على شاشتك الرئيسية السابقة. تظهر التطبيقات الأكثر استخدامًا أولًا.</string>
   <string name="settings_guide_title">دليل الإعداد</string>
-  <string name="settings_search_synonyms_guide">الإعداد دليل جولة تقديم استيراد niagara أذونات إذن onboarding wizard setup guide tour permissions</string>
-  <string name="backup_error_niagara">هذه نسخة احتياطية من Niagara Launcher. يشفّرها Niagara، لذا لا يمكن لأي تطبيق آخر قراءتها. في دليل الإعداد اختر «من Niagara Launcher» لإعادة بناء قائمتك بسرعة.</string>
+  <string name="settings_search_synonyms_guide">الإعداد دليل جولة تقديم استيراد launcher أذونات إذن onboarding wizard setup guide tour permissions</string>
+  <string name="backup_error_other_launcher">هذه نسخة احتياطية مشفّرة من مشغّل آخر، لذا لا يمكن قراءتها هنا. في دليل الإعداد اختر «من مشغّل آخر» لإعادة بناء قائمتك بسرعة.</string>
   <string name="whats_new_title">ما الجديد</string>
   <string name="whats_new_in">ما الجديد في %1$s</string>
   <string name="whats_new_done">حسنًا</string>

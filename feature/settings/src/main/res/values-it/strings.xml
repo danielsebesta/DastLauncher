@@ -374,9 +374,9 @@
   <string name="wizard_origin_text">Scegli la via più rapida per la tua nuova schermata Home.</string>
   <string name="wizard_origin_fresh">Parti da zero</string>
   <string name="wizard_origin_fresh_text">Scegli qualche preferito e vai</string>
-  <string name="wizard_origin_niagara">Da Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">Ricostruisci la lista in un minuto</string>
-  <string name="wizard_origin_niagara_details">Niagara crittografa i suoi backup, quindi nessun’altra app può leggerli. Al loro posto ti suggeriamo le app che usi di più e sei tu a spuntare i preferiti.</string>
+  <string name="wizard_origin_other">Da un altro launcher</string>
+  <string name="wizard_origin_other_text">Ricostruisci la lista in un minuto</string>
+  <string name="wizard_origin_other_details">Ti suggeriamo le app che usi di più e sei tu a spuntare i preferiti.</string>
   <string name="wizard_origin_backup">Ripristina un backup di DastLauncher</string>
   <string name="wizard_origin_backup_text">Vedi cosa contiene prima che cambi qualcosa</string>
   <string name="wizard_origin_nothing_restored">Non è stato ripristinato nulla. Puoi farlo anche più tardi in Impostazioni › Backup e ripristino.</string>
@@ -425,10 +425,10 @@
     <item quantity="many">Restano %1$d decisioni</item>
     <item quantity="other">Restano %1$d decisioni</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Spunta quello che avevi sulla schermata Home di Niagara. Le app che usi di più vengono prima.</string>
+  <string name="wizard_favourites_other">Spunta quello che avevi sulla schermata Home precedente. Le app che usi di più vengono prima.</string>
   <string name="settings_guide_title">Guida alla configurazione</string>
-  <string name="settings_search_synonyms_guide">configurazione guida tour presentazione import niagara permessi onboarding wizard setup guide introduction permissions</string>
-  <string name="backup_error_niagara">Questo è un backup di Niagara Launcher. Niagara lo crittografa, quindi nessun’altra app può leggerlo. Nella guida alla configurazione scegli «Da Niagara Launcher» per ricostruire la lista in fretta.</string>
+  <string name="settings_search_synonyms_guide">configurazione guida tour presentazione import launcher permessi onboarding wizard setup guide introduction permissions</string>
+  <string name="backup_error_other_launcher">Questo è un backup crittografato di un altro launcher, quindi qui non si può leggere. Nella guida alla configurazione scegli «Da un altro launcher» per ricostruire la lista in fretta.</string>
   <string name="whats_new_title">Novità</string>
   <string name="whats_new_in">Novità di %1$s</string>
   <string name="whats_new_done">Ho capito</string>

@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
-internal object NiagaraBackup {
+internal object OtherLauncherBackup {
     private val signature = "nlb".encodeToByteArray()
 
     fun isOne(bytes: ByteArray): Boolean =

@@ -381,9 +381,9 @@
   <string name="wizard_origin_text">Vyberte najrýchlejšiu cestu k novej domovskej obrazovke.</string>
   <string name="wizard_origin_fresh">Začať od nuly</string>
   <string name="wizard_origin_fresh_text">Vyberte si pár obľúbených a môžete ísť</string>
-  <string name="wizard_origin_niagara">Z Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">Zostavte si zoznam za minútu</string>
-  <string name="wizard_origin_niagara_details">Niagara svoje zálohy šifruje, takže ich nemôže prečítať žiadna iná aplikácia. Namiesto toho vám navrhneme aplikácie, ktoré používate najčastejšie, a vy si označíte obľúbené.</string>
+  <string name="wizard_origin_other">Z iného launchera</string>
+  <string name="wizard_origin_other_text">Zostavte si zoznam za minútu</string>
+  <string name="wizard_origin_other_details">Navrhneme vám aplikácie, ktoré používate najčastejšie, a vy si označíte obľúbené.</string>
   <string name="wizard_origin_backup">Obnoviť zálohu DastLauncher</string>
   <string name="wizard_origin_backup_text">Uvidíte, čo obsahuje, skôr než sa čokoľvek zmení</string>
   <string name="wizard_origin_nothing_restored">Nič sa neobnovilo. Môžete to urobiť aj neskôr v Nastaveniach › Záloha a obnovenie.</string>
@@ -433,10 +433,10 @@
     <item quantity="many">Zostáva %1$d rozhodnutia</item>
     <item quantity="other">Zostáva %1$d rozhodnutí</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Označte, čo bolo na vašej domovskej obrazovke Niagara. Aplikácie, ktoré používate najčastejšie, sú na začiatku.</string>
+  <string name="wizard_favourites_other">Označte, čo bolo na vašej predchádzajúcej domovskej obrazovke. Aplikácie, ktoré používate najčastejšie, sú na začiatku.</string>
   <string name="settings_guide_title">Sprievodca nastavením</string>
-  <string name="settings_search_synonyms_guide">onboarding sprievodca prehliadka úvod import Niagara povolenia</string>
-  <string name="backup_error_niagara">Toto je záloha Niagara Launcher. Niagara ju šifruje, takže ju nemôže prečítať žiadna iná aplikácia. V sprievodcovi nastavením vyberte „Z Niagara Launcher“, aby ste si zoznam rýchlo zostavili znova.</string>
+  <string name="settings_search_synonyms_guide">onboarding sprievodca prehliadka úvod import launcher povolenia</string>
+  <string name="backup_error_other_launcher">Toto je zašifrovaná záloha iného launchera, takže sa tu nedá prečítať. V sprievodcovi nastavením vyberte „Z iného launchera“, aby ste si zoznam rýchlo zostavili znova.</string>
   <string name="whats_new_title">Čo je nové</string>
   <string name="whats_new_in">Čo je nové v %1$s</string>
   <string name="whats_new_done">Rozumiem</string>

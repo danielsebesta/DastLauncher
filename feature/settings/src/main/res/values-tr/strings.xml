@@ -367,9 +367,9 @@
   <string name="wizard_origin_text">Yeni ana ekranınıza en hızlı yolu seçin.</string>
   <string name="wizard_origin_fresh">Sıfırdan başla</string>
   <string name="wizard_origin_fresh_text">Birkaç favori seçin ve başlayın</string>
-  <string name="wizard_origin_niagara">Niagara Launcher’dan</string>
-  <string name="wizard_origin_niagara_text">Listenizi bir dakikada yeniden oluşturun</string>
-  <string name="wizard_origin_niagara_details">Niagara yedeklerini şifreler, bu yüzden başka hiçbir uygulama bunları okuyamaz. Bunun yerine en çok kullandığınız uygulamaları öneririz ve siz favorilerinizi işaretlersiniz.</string>
+  <string name="wizard_origin_other">Başka bir başlatıcıdan</string>
+  <string name="wizard_origin_other_text">Listenizi bir dakikada yeniden oluşturun</string>
+  <string name="wizard_origin_other_details">En çok kullandığınız uygulamaları öneririz ve siz favorilerinizi işaretlersiniz.</string>
   <string name="wizard_origin_backup">DastLauncher yedeğini geri yükle</string>
   <string name="wizard_origin_backup_text">Herhangi bir şey değişmeden önce içeriğini görürsünüz</string>
   <string name="wizard_origin_nothing_restored">Hiçbir şey geri yüklenmedi. Bunu daha sonra Ayarlar › Yedekleme ve sıfırlama bölümünden de yapabilirsiniz.</string>
@@ -417,10 +417,10 @@
     <item quantity="one">%1$d karar kaldı</item>
     <item quantity="other">%1$d karar kaldı</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Niagara ana ekranınızda olanları işaretleyin. En çok kullandığınız uygulamalar önce gelir.</string>
+  <string name="wizard_favourites_other">Önceki ana ekranınızda olanları işaretleyin. En çok kullandığınız uygulamalar önce gelir.</string>
   <string name="settings_guide_title">Kurulum kılavuzu</string>
-  <string name="settings_search_synonyms_guide">onboarding sihirbaz tur tanıtım içe aktarma Niagara izinler</string>
-  <string name="backup_error_niagara">Bu bir Niagara Launcher yedeği. Niagara bunu şifreler, bu yüzden başka hiçbir uygulama okuyamaz. Listenizi hızlıca yeniden oluşturmak için kurulum kılavuzunda “Niagara Launcher’dan” seçeneğini seçin.</string>
+  <string name="settings_search_synonyms_guide">onboarding sihirbaz tur tanıtım içe aktarma launcher izinler</string>
+  <string name="backup_error_other_launcher">Bu, başka bir başlatıcının şifreli yedeği, bu yüzden burada okunamaz. Listenizi hızlıca yeniden oluşturmak için kurulum kılavuzunda “Başka bir başlatıcıdan” seçeneğini seçin.</string>
   <string name="whats_new_title">Yenilikler</string>
   <string name="whats_new_in">%1$s sürümündeki yenilikler</string>
   <string name="whats_new_done">Anladım</string>

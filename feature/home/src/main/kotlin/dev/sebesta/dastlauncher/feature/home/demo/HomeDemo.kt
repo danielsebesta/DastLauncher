@@ -38,19 +38,20 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
-import dev.sebesta.dastlauncher.feature.home.rail.RailInput
-import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
-import dev.sebesta.dastlauncher.feature.home.ui.AlphabetRail
+import dev.sebesta.dastlauncher.core.ui.rail.RailConfig
+import dev.sebesta.dastlauncher.core.ui.rail.RailController
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntryKind
+import dev.sebesta.dastlauncher.core.ui.rail.RailInput
+import dev.sebesta.dastlauncher.core.ui.rail.RailLayout
+import dev.sebesta.dastlauncher.core.ui.rail.RailLetterBubble
+import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
+import dev.sebesta.dastlauncher.core.ui.rail.bubblePath
+import dev.sebesta.dastlauncher.core.ui.rail.rememberRailHaptics
+import dev.sebesta.dastlauncher.core.ui.rail.waveShape
+import dev.sebesta.dastlauncher.feature.home.ui.HomeRail
 import dev.sebesta.dastlauncher.feature.home.ui.HomeTokens
 import dev.sebesta.dastlauncher.feature.home.ui.InDirection
-import dev.sebesta.dastlauncher.feature.home.ui.RailController
-import dev.sebesta.dastlauncher.feature.home.ui.RailLetterBubble
-import dev.sebesta.dastlauncher.feature.home.ui.bubblePath
-import dev.sebesta.dastlauncher.feature.home.ui.rememberRailHaptics
-import dev.sebesta.dastlauncher.feature.home.ui.waveShape
 import kotlinx.coroutines.delay
 
 private const val LOOP_MILLIS = 5_200
@@ -88,7 +89,7 @@ internal fun HomeDemoCard(
                             .scrubbedBy(controller, touch),
                     ) {
                         HomeDemoList(sections, entries, controller, direction)
-                        AlphabetRail(
+                        HomeRail(
                             entries = entries,
                             layout = controller.layout,
                             controller = controller,
@@ -138,8 +139,8 @@ private fun rememberDemoController(
                 columnBottom = height - Spacing.ExtraLarge.toPx(),
                 entryCount = entries.size,
                 stripWidth = Sizes.MinTouchTarget.toPx(),
-                minPitch = HomeTokens.MinPitch.toPx(),
-                maxPitch = HomeTokens.MaxPitch.toPx(),
+                minPitch = RailTokens.MinPitch.toPx(),
+                maxPitch = RailTokens.CompactMaxPitch.toPx(),
                 thumbSide = ThumbSide.Right,
             )
         }

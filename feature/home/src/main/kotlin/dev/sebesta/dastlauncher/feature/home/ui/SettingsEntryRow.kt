@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.rail.drawGearGlyph
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.rail.SETTINGS_RAIL_KEY
 

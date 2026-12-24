@@ -14,22 +14,21 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.util.lerp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
+import dev.sebesta.dastlauncher.core.ui.rail.RailLetterBubble
 import kotlin.math.max
 
-private const val BUBBLE_HIDDEN_SCALE = 0.5f
-
 @Composable
-internal fun RailPane(scene: HomeScene) {
+internal fun RailPane(scene: HomeScene, backIsIdle: Boolean) {
     ExpressiveMotion {
-        CommittedRail(scene)
+        CommittedRail(scene, backIsIdle)
         SelectedEntryBubble(scene)
     }
 }
 
 @Composable
-private fun CommittedRail(scene: HomeScene) {
-    AlphabetRail(
+private fun CommittedRail(scene: HomeScene, backIsIdle: Boolean) {
+    HomeRail(
         entries = scene.entries,
         layout = scene.metrics.layout,
         controller = scene.gestures.controller,
@@ -40,6 +39,7 @@ private fun CommittedRail(scene: HomeScene) {
         } else {
             { scene.scrim.visible }
         },
+        keepsBackAway = backIsIdle && backStartsAt(scene.state.preferences.thumbSide),
     )
 }
 
@@ -54,34 +54,6 @@ private fun SelectedEntryBubble(scene: HomeScene) {
         controller = controller,
         top = WindowInsets.statusBars.getTop(density).toFloat(),
         bottom = windowHeight - WindowInsets.navigationBars.getBottom(density),
+        modifier = Modifier.testTag(HomeTestTags.RAIL_BUBBLE),
     )
 }
-
-@Composable
-internal fun RailLetterBubble(entry: RailEntry, controller: RailController, top: Float, bottom: Float) {
-    val glyphColor = MaterialTheme.colorScheme.onPrimary
-    LetterBubble(
-        letter = entry.label,
-        compact = true,
-        glyph = railEntryGlyph(entry.kind, glyphColor),
-        modifier = Modifier
-            .onSizeChanged { controller.bubbleDiameter.floatValue = max(it.width, it.height).toFloat() }
-            .graphicsLayer {
-                val reveal = controller.strength.value.coerceIn(0f, 1f)
-                alpha = reveal
-                if (reveal <= 0f) return@graphicsLayer
-                val hop = controller.bubble.path.arc(controller.bubble.hop.value)
-                val scale =
-                    lerp(BUBBLE_HIDDEN_SCALE, 1f, reveal) + POP_GROWTH * controller.bubble.pop.value + HOP_GROWTH * hop
-                translationX = controller.bubbleX() - size.width / 2f
-                translationY = controller.bubbleY(top, bottom, scale) - size.height / 2f
-                scaleX = scale
-                scaleY = scale
-            }
-            .testTag(HomeTestTags.RAIL_BUBBLE),
-    )
-}
-
-private const val POP_GROWTH = 0.07f
-
-private const val HOP_GROWTH = 0.18f

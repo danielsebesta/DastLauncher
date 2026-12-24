@@ -37,8 +37,7 @@ internal fun IncomingNotification.toSheetEntry(): SheetEntry {
                     RemoteInput.EDIT_CHOICES_BEFORE_SENDING_ENABLED,
             )
         },
-        lockScreenTitle = lockScreenTitle(),
-        lockScreenText = lockScreenText(),
+        summary = summary(),
         subject = if (conversation == null) reading.subject else "",
         conversation = conversation,
         lines = lines(),

@@ -94,7 +94,7 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 
 ### Settings structure
 
-24. The settings root shows, from top: the search bar; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then the six groups of rule 25.
+24. The settings root shows, from top: the search bar, 8 dp below the title; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then the six groups of rule 25.
 25. The root lists the sections in six groups, each one card without a heading. Every row carries an icon and a second line of two to four words that says what is inside, never a current value (maintainer decision, 2026-12-23).
     - **Appearance:** Theme and wallpaper (theme, black background, wallpaper dim); Icons (icon pack, icon shape, apps the pack does not know); Text and language (font, font size, language).
     - **Home:** Home screen (home screen app, favourite names, suggestions, status bar, rotation); Alphabet rail (thumb side, show the rail, tick per letter, sorting); Clock and header (clock style, clock and date taps, Bluetooth, steps); Dast Button; Modes.
@@ -224,7 +224,7 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 | Alphabet rail | Show the rail | Switch (rule 35) | On | rail |
 | Alphabet rail | Touch strip width | Slider | Rail spec | rail |
 | Alphabet rail | Lifting over an app opens it | Switch | Off | rail |
-| Alphabet rail | Show only the current letter while scrubbing | Switch | On | rail |
+| Alphabet rail | Dim the other letters while scrubbing | Switch | On | rail |
 | Alphabet rail | Haptic tick per letter | Switch | On | rail |
 | Home screen | Hidden apps | Opens list with levels | None hidden | app list |
 | Search | Sources: apps, shortcuts, contacts, calendar, launcher settings, files, calculator, unit converter | Switch each | All on | search |

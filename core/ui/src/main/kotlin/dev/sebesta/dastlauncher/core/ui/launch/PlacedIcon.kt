@@ -24,8 +24,14 @@ internal class PlacedIcon(
 
     private var wanted: CompletableDeferred<GraphicsLayer>? by mutableStateOf(null)
 
-    fun visibleScreenBounds(): Rect? = runCatching {
-        coordinates?.takeIf { it.isAttached }?.screenBoundsWhenVisible()
+    fun visibleScreenBounds(): Rect? = screenBounds { shown, whole -> shown.area >= whole.area * MIN_VISIBLE_SHARE }
+
+    fun wholeScreenBounds(): Rect? = screenBounds { shown, whole ->
+        shown.width >= whole.width - ROUNDING && shown.height >= whole.height - ROUNDING
+    }
+
+    private fun screenBounds(accepts: (shown: Rect, whole: Rect) -> Boolean): Rect? = runCatching {
+        coordinates?.takeIf { it.isAttached }?.screenBoundsWhen(accepts)
     }.getOrNull()
 
     suspend fun picture(): ImageBitmap {
@@ -50,11 +56,10 @@ internal class PlacedIcon(
     }
 }
 
-private fun LayoutCoordinates.screenBoundsWhenVisible(): Rect? {
+private fun LayoutCoordinates.screenBoundsWhen(accepts: (shown: Rect, whole: Rect) -> Boolean): Rect? {
     val end = Offset(size.width.toFloat(), size.height.toFloat())
     val inWindow = Rect(localToWindow(Offset.Zero), localToWindow(end))
-    val shown = boundsInWindow()
-    val visible = inWindow.area > 0f && shown.area >= inWindow.area * MIN_VISIBLE_SHARE
+    val visible = inWindow.area > 0f && accepts(boundsInWindow(), inWindow)
     return if (visible) Rect(localToScreen(Offset.Zero), localToScreen(end)) else null
 }
 
@@ -62,3 +67,4 @@ internal val Rect.area: Float
     get() = if (isEmpty) 0f else width * height
 
 private const val MIN_VISIBLE_SHARE = 0.5f
+private const val ROUNDING = 1f

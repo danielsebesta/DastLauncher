@@ -72,7 +72,6 @@
   <string name="glance_summary_open">Otwórz</string>
   <string name="glance_summary_work">Służbowy</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">Treść ukryta</string>
   <string name="glance_summary_open_failed">Nie można otworzyć powiadomienia</string>
   <string name="glance_summary_empty_title">Brak powiadomień</string>
   <string name="glance_summary_empty_message">Wszystko na bieżąco.</string>

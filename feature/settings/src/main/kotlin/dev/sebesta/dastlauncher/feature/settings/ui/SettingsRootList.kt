@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -45,7 +46,12 @@ internal fun SettingsRootList(
     val itemPlacement = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeUnless {
         DastTheme.reducedMotion
     }
-    LazyColumn(modifier = modifier, state = list, verticalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
+    LazyColumn(
+        modifier = modifier,
+        state = list,
+        contentPadding = PaddingValues(top = Spacing.Small),
+        verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
+    ) {
         item(key = "search") { SettingsSearchField(query) }
         if (state.searchQuery.isBlank()) {
             SettingsRootGroup.entries.forEach { group ->

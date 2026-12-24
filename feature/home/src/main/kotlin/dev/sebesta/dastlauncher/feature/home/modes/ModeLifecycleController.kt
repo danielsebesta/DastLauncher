@@ -54,6 +54,10 @@ class ModeLifecycleController @Inject constructor(
 
     val activeMode: StateFlow<ActiveMode> = _activeMode.asStateFlow()
 
+    private val _waitsForTags = MutableStateFlow(false)
+
+    val waitsForTags: StateFlow<Boolean> = _waitsForTags.asStateFlow()
+
     private val _announcements = MutableSharedFlow<ModeAnnouncement>(extraBufferCapacity = 4)
 
     val announcements: SharedFlow<ModeAnnouncement> = _announcements.asSharedFlow()
@@ -137,6 +141,7 @@ class ModeLifecycleController @Inject constructor(
             modes = nextModes.orEmpty()
             manualModeId = nextManualModeId
             snapshotLoaded = true
+            _waitsForTags.value = modes.any { it.nfcTagId != null }
         }
         val now = LocalDateTime.now()
         val transition = ModeLifecycle.transition(

@@ -435,6 +435,46 @@ class WidgetsViewModelTest {
     }
 
     @Test
+    fun `the stack editor takes a widget picked for it, moves pages and outlives its first page`() =
+        runTest(dispatcher) {
+            val firstInfo = providerInfo(ComponentName("dev.example", "dev.example.First"))
+            val secondInfo = providerInfo(ComponentName("dev.example", "dev.example.Second"))
+            val thirdInfo = providerInfo(ComponentName("dev.example", "dev.example.Third"))
+            val viewModel = viewModel()
+            advanceUntilIdle()
+            listOf(firstInfo, secondInfo, thirdInfo).forEach(manager::offer)
+            fun pages() = viewModel.uiState.value.stackEditor?.pages?.map { it.savedLabel }
+
+            viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(firstInfo).copy(label = "First")))
+            advanceUntilIdle()
+            val first = viewModel.uiState.value.homeWidgets.single().uuid
+            viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(first))
+            viewModel.onEvent(WidgetsEvent.StackEditorRequested)
+            assertNull(viewModel.uiState.value.options)
+            assertEquals(listOf("First"), pages())
+
+            listOf(secondInfo to "Second", thirdInfo to "Third").forEach { (info, label) ->
+                viewModel.onEvent(WidgetsEvent.StackWidgetPickerOpened)
+                viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info).copy(label = label)))
+                advanceUntilIdle()
+            }
+            assertEquals(listOf("First", "Second", "Third"), pages())
+
+            viewModel.onEvent(WidgetsEvent.StackPageMoved(first, 1))
+            advanceUntilIdle()
+            assertEquals(listOf("Second", "First", "Third"), pages())
+
+            viewModel.onEvent(WidgetsEvent.WidgetRemoveFromStackRequested(first))
+            advanceUntilIdle()
+            assertEquals(listOf("Second", "Third"), pages())
+            assertEquals(listOf(first), viewModel.uiState.value.stackEditor?.others?.map { it.uuid })
+
+            viewModel.onEvent(WidgetsEvent.StackPageAdded(first))
+            advanceUntilIdle()
+            assertEquals(listOf("Second", "Third", "First"), pages())
+        }
+
+    @Test
     fun `fill screen is exclusive and replace clock add and remove notify the host`() = runTest(dispatcher) {
         val firstInfo = providerInfo(ComponentName("dev.example", "dev.example.First"))
         val secondInfo = providerInfo(ComponentName("dev.example", "dev.example.Second"))

@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">Alkalmazáslista megnyitása</string>
   <string name="home_action_search">Keresés</string>
   <string name="home_action_notifications">Értesítések</string>
-  <string name="home_preview_own_message">Ön: %1$s</string>
   <string name="home_action_lock_screen">Képernyő lezárása</string>
   <string name="home_screen_lock_unavailable">Kapcsolja be a Képernyőzár szolgáltatást a Beállítások › Kézmozdulatok menüben.</string>
   <string name="home_notification_shade_unavailable">Ezen az eszközön nem támogatott. Húzza lefelé a képernyő tetejéről.</string>
@@ -26,7 +25,7 @@
   <string name="home_menu_title">Főmenü</string>
   <string name="home_menu_widgets">Widgetek</string>
   <string name="home_menu_edit_favourites">Kedvencek átrendezése</string>
-  <string name="home_menu_edit_favourites_summary">Húzza a sorokat a helyükre</string>
+  <string name="home_menu_edit_favourites_summary">Adjon hozzá alkalmazásokat, vagy húzza a sorokat a helyükre</string>
   <string name="home_menu_wallpaper">Háttérkép</string>
   <string name="home_settings_row">Beállítások</string>
   <string name="home_app_action_open">Megnyitás</string>
@@ -93,6 +92,10 @@
   <string name="home_suggestion_dismiss">Javaslat elvetése</string>
   <string name="home_suggestions_heading">Javasolt alkalmazások</string>
   <string name="home_edit_favourites_done">Kész</string>
+  <string name="home_edit_favourites_add">Alkalmazások hozzáadása</string>
+  <string name="home_add_favourites_title">Kedvencek kiválasztása</string>
+  <string name="home_add_favourites_search">Alkalmazások keresése</string>
+  <string name="home_add_favourites_no_match">Nincs egyező alkalmazás</string>
   <string name="home_shortcut_state">Parancsikon</string>
   <string name="home_shortcut_work_state">Munkahelyi, parancsikon</string>
   <string name="home_shortcut_paused_state">Parancsikon, szüneteltetve</string>

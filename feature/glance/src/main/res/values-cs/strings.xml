@@ -72,7 +72,6 @@
   <string name="glance_summary_open">Otevřít</string>
   <string name="glance_summary_work">Pracovní</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">Obsah je skrytý</string>
   <string name="glance_summary_open_failed">Oznámení nelze otevřít</string>
   <string name="glance_summary_empty_title">Žádná oznámení</string>
   <string name="glance_summary_empty_message">Máte vše vyřízeno.</string>

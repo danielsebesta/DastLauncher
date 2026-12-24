@@ -26,6 +26,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.theme.customFontFamily
+import dev.sebesta.dastlauncher.core.designsystem.theme.launcherFontFamily
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.feature.settings.R
@@ -87,12 +89,16 @@ private fun FontOptionRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
         RadioButton(selected = selected, onClick = null)
+        val family = option.font?.let(::launcherFontFamily) ?: customFontFamily()
         Column {
-            Text(text = fontChoiceLabel(option, appearance), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = fontChoiceLabel(option, appearance),
+                style = MaterialTheme.typography.titleLarge.copy(fontFamily = family),
+            )
             fontChoiceSummary(option)?.let { summary ->
                 Text(
                     text = stringResource(summary),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontFamily = family),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

@@ -30,6 +30,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ModeAnnouncement
@@ -69,17 +71,13 @@ fun ModeLifecycleEffect(
         controller.boundaryFired.collect { currentOnScheduleReevaluate() }
     }
 
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        controller.onForegrounded()
-        reader?.start()
+    val waitsForTags by controller.waitsForTags.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(reader, waitsForTags) {
+        if (waitsForTags) reader?.start()
+        onPauseOrDispose { reader?.stop() }
     }
-    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
-        reader?.stop()
-        controller.onBackgrounded()
-    }
-    DisposableEffect(reader) {
-        onDispose { reader?.stop() }
-    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { controller.onForegrounded() }
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { controller.onBackgrounded() }
 
     DisposableEffect(context, controller) {
         val receiver = object : BroadcastReceiver() {

@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -18,11 +19,15 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.assertHasRole
 import dev.sebesta.dastlauncher.core.testing.assertMinTouchTargetHeight
+import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
@@ -132,6 +137,68 @@ class WidgetPickerUiTest {
             }
         compose.onNodeWithText("C").assertIsDisplayed()
         compose.onAllNodesWithText("Calendar").assertCountEquals(2)
+    }
+
+    private fun showAlphabet(thumbSide: ThumbSide = ThumbSide.Right) {
+        compose.setContent {
+            DastLauncherTheme {
+                WidgetPickerContent(
+                    state = WidgetPickerState(
+                        groups = ('A'..'Z').map { letter ->
+                            group("$letter app", "com.$letter", listOf(item("com.$letter", "$letter widget")))
+                        },
+                    ),
+                    onQueryChange = {},
+                    onToggleGroup = {},
+                    loadPreview = { WidgetPreview.None },
+                    onSelect = {},
+                    railSetup = RailSetup(thumbSide = thumbSide),
+                )
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun railBounds() = compose.onNodeWithTag(WidgetPickerTestTags.RAIL).fetchSemanticsNode().boundsInRoot
+
+    private fun bubble() = compose.onNodeWithTag(WidgetPickerTestTags.RAIL_BUBBLE, useUnmergedTree = true)
+
+    @Test
+    fun `scrubbing the rail moves the list, pulls the bubble ahead and keeps the letter`() {
+        showAlphabet()
+        val rail = railBounds()
+
+        compose.onRoot().performTouchInput { down(Offset(rail.center.x, rail.center.y)) }
+        compose.waitForIdle()
+        val resting = bubble().fetchSemanticsNode().boundsInRoot
+        compose.onRoot().performTouchInput { moveTo(Offset(rail.left - rail.width, rail.center.y)) }
+        compose.waitForIdle()
+        assertTrue(bubble().fetchSemanticsNode().boundsInRoot.right < resting.left)
+
+        compose.onRoot().performTouchInput { up() }
+        compose.waitForIdle()
+        compose.onNodeWithText("A app").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a touch the system takes away puts the list back`() {
+        showAlphabet()
+        val rail = railBounds()
+
+        compose.onRoot().performTouchInput { down(Offset(rail.center.x, rail.center.y)) }
+        compose.waitForIdle()
+        compose.onNodeWithText("A app").assertDoesNotExist()
+        compose.onRoot().performTouchInput { cancel() }
+        compose.waitForIdle()
+
+        compose.onNodeWithText("A app").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the rail stands on the side set for Home`() {
+        showAlphabet(thumbSide = ThumbSide.Left)
+
+        assertEquals(0f, railBounds().left, 1f)
     }
 
     @Test

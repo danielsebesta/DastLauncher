@@ -23,6 +23,8 @@ internal class UpwardLift(private val scope: CoroutineScope) {
 
     val value: Int get() = px.value.roundToInt()
 
+    fun hold(): Float = px.value.also(::holdAt)
+
     fun holdAt(grownPx: Float) {
         scope.launch(start = CoroutineStart.UNDISPATCHED) { px.snapTo(grownPx) }
     }

@@ -233,8 +233,7 @@ class WidgetOptionsUiTest {
         assertEquals(listOf(TWICE_DRAGGED_DP), heights)
     }
 
-    @Test
-    fun `the top edge follows the finger while the bottom edge and the row below stay`() {
+    private fun showResizeFrameAboveARow() {
         compose.setContent {
             DastLauncherTheme {
                 Column {
@@ -251,7 +250,13 @@ class WidgetOptionsUiTest {
         }
         compose.mainClock.autoAdvance = false
         compose.mainClock.advanceTimeBy(FIRST_FRAMES_MS)
-        fun bounds(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+    }
+
+    private fun bounds(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+
+    @Test
+    fun `the top edge follows the finger while the bottom edge and the row below stay`() {
+        showResizeFrameAboveARow()
         val widget = bounds("widget")
         val below = bounds("below")
         val stepPx = with(compose.density) { STEP_DP.dp.toPx() }
@@ -273,6 +278,33 @@ class WidgetOptionsUiTest {
         val grownPx = with(compose.density) { (DRAGGED_DP - CURRENT_DP).dp.toPx() }
         assertEquals(widget.height + grownPx, bounds("widget").height, 1f)
         assertEquals(below.top + grownPx, bounds("below").top, 1f)
+    }
+
+    @Test
+    fun `an edge touched again before the widget settles does not jump`() {
+        showResizeFrameAboveARow()
+        val stepPx = with(compose.density) { STEP_DP.dp.toPx() }
+        listOf(TOP_HANDLE_TAG, BOTTOM_HANDLE_TAG).forEach { next ->
+            compose.onNodeWithTag(TOP_HANDLE_TAG).performTouchInput {
+                down(center)
+                moveBy(Offset(0f, -stepPx))
+                up()
+            }
+            Snapshot.sendApplyNotifications()
+            repeat(2) { compose.mainClock.advanceTimeByFrame() }
+            val widget = bounds("widget")
+            val below = bounds("below")
+
+            compose.onNodeWithTag(next).performTouchInput { down(center) }
+            Snapshot.sendApplyNotifications()
+            compose.mainClock.advanceTimeByFrame()
+            assertEquals(widget.top, bounds("widget").top, SETTLING_FRAME_PX)
+            assertEquals(below.top, bounds("below").top, SETTLING_FRAME_PX)
+
+            compose.onNodeWithTag(next).performTouchInput { up() }
+            Snapshot.sendApplyNotifications()
+            compose.mainClock.advanceTimeBy(HALF_A_SECOND_MS)
+        }
     }
 
     @Test
@@ -348,6 +380,7 @@ class WidgetOptionsUiTest {
         const val MAX_DP = 200
         const val CURRENT_DP = 120
         const val STEP_DP = 16
+        const val SETTLING_FRAME_PX = 12f
 
         const val DRAGGED_DP = 144
         const val TWICE_DRAGGED_DP = 160

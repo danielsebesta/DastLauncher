@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.core.designsystem.component
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -29,23 +28,8 @@ fun DastMark(
     )
 }
 
-@Composable
-fun DastLogo(modifier: Modifier = Modifier, size: Dp = Sizes.BrandLogo) {
-    Image(
-        painter = painterResource(R.drawable.designsystem_img_dast_logo),
-        contentDescription = null,
-        modifier = modifier.size(size),
-    )
-}
-
 @Preview
 @Composable
 private fun DastMarkPreview() {
     DastLauncherTheme { DastMark(size = Sizes.EmptyStateIcon) }
-}
-
-@Preview
-@Composable
-private fun DastLogoPreview() {
-    DastLauncherTheme { DastLogo() }
 }

@@ -20,9 +20,7 @@
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="80" alt="Get it on Obtainium"></a>
 </p>
 
-<p align="center">
-  <video src="assets/promo.mp4" width="720" controls muted loop playsinline></video>
-</p>
+[Download the 8-second promo video (MP4)](assets/promo.mp4?raw=true)
 
 | Home | App list | Search |
 |---|---|---|

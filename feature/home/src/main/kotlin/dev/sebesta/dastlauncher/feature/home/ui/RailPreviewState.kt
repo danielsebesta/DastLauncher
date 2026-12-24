@@ -41,12 +41,12 @@ internal fun rememberRailPreviewState(
         val layout = with(density) {
             RailLayout.compute(
                 windowWidth = PREVIEW_WIDTH_DP.dp.toPx(),
-                railTop = PREVIEW_RAIL_TOP_DP.dp.toPx(),
-                columnBottom = PREVIEW_HEIGHT_DP.dp.toPx() - HomeTokens.ActionButtonZone.toPx(),
+                top = PREVIEW_RAIL_TOP_DP.dp.toPx(),
+                bottom = PREVIEW_HEIGHT_DP.dp.toPx() - HomeTokens.ActionButtonZone.toPx(),
                 entryCount = entries.size,
                 stripWidth = HomePreferences().stripWidthDp.dp.toPx(),
-                minPitch = RailTokens.MinPitch.toPx(),
-                maxPitch = RailTokens.CompactMaxPitch.toPx(),
+                closestPitch = RailTokens.MinPitch.toPx(),
+                widestPitch = RailTokens.CompactMaxPitch.toPx(),
                 thumbSide = thumbSide,
             )
         }

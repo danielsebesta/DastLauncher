@@ -67,13 +67,10 @@
   <string name="settings_rotation_portrait_only">Лише вертикально</string>
   <string name="settings_favourite_labels_title">Показувати назви в обраному</string>
   <string name="settings_rail_title">Показувати літерну смугу</string>
-  <string name="settings_rail_size_title">Розмір</string>
-  <string name="settings_rail_size_compact">Компактний</string>
-  <string name="settings_rail_size_default">Стандартний</string>
-  <string name="settings_rail_size_large">Великий</string>
+  <string name="settings_rail_letter_size_title">Розмір літер</string>
+  <string name="settings_rail_spacing_title">Відстань між літерами</string>
   <string name="settings_search_synonyms_rail_size">більші літери, збільшити, великий палець, область дотику</string>
-  <string name="settings_rail_follows_title">Смуга рухається за пальцем</string>
-  <string name="settings_rail_follows_summary">Коротша, їде вгору й вниз</string>
+  <string name="settings_search_synonyms_rail_spacing">щільніше, рідше, проміжки, висота, розтягнути</string>
   <string name="settings_rail_letters_on_home_title">Літери на головному екрані</string>
   <string name="settings_rail_letters_on_home_summary">Інакше після дотику до краю</string>
   <string name="settings_tick_title">Тактильний відгук</string>
@@ -464,7 +461,7 @@
   <string name="settings_root_icons">Пакет значків, форма</string>
   <string name="settings_root_text">Шрифт, розмір, мова</string>
   <string name="settings_root_home">Обране, рекомендації, обертання</string>
-  <string name="settings_root_rail">Положення, вібрація, сортування</string>
+  <string name="settings_root_rail">Розмір, відстань, положення</string>
   <string name="settings_root_glance">Стиль годинника, кроки, Bluetooth</string>
   <string name="settings_root_dast_button">Дії для дотику й проведення</string>
   <string name="settings_root_modes">Розклади, мітки NFC</string>

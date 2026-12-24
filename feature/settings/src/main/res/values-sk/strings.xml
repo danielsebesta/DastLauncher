@@ -67,13 +67,10 @@
   <string name="settings_rotation_portrait_only">Len na výšku</string>
   <string name="settings_favourite_labels_title">Zobraziť názvy obľúbených</string>
   <string name="settings_rail_title">Zobraziť abecednú lištu</string>
-  <string name="settings_rail_size_title">Veľkosť</string>
-  <string name="settings_rail_size_compact">Kompaktná</string>
-  <string name="settings_rail_size_default">Predvolená</string>
-  <string name="settings_rail_size_large">Veľká</string>
+  <string name="settings_rail_letter_size_title">Veľkosť písmen</string>
+  <string name="settings_rail_spacing_title">Rozostup písmen</string>
   <string name="settings_search_synonyms_rail_size">väčšie písmená, zväčšiť, palec, dotyková plocha</string>
-  <string name="settings_rail_follows_title">Lišta sa hýbe s prstom</string>
-  <string name="settings_rail_follows_summary">Kratšia, posúva sa hore a dole</string>
+  <string name="settings_search_synonyms_rail_spacing">medzery, výška, roztiahnuť, hustejšie, redšie, vzdialenosť</string>
   <string name="settings_rail_letters_on_home_title">Písmená na ploche</string>
   <string name="settings_rail_letters_on_home_summary">Inak až po dotyku okraja</string>
   <string name="settings_tick_title">Haptická odozva</string>
@@ -464,7 +461,7 @@
   <string name="settings_root_icons">Balík ikon, tvar</string>
   <string name="settings_root_text">Písmo, veľkosť, jazyk</string>
   <string name="settings_root_home">Obľúbené, návrhy, otáčanie</string>
-  <string name="settings_root_rail">Pozícia, vibrácie, zoradenie</string>
+  <string name="settings_root_rail">Veľkosť, rozostup, pozícia</string>
   <string name="settings_root_glance">Štýl hodín, kroky, Bluetooth</string>
   <string name="settings_root_dast_button">Akcie klepnutia a potiahnutia</string>
   <string name="settings_root_modes">Plány, štítky NFC</string>

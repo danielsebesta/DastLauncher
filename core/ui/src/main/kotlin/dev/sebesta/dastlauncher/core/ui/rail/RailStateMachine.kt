@@ -7,10 +7,9 @@ object RailStateMachine {
         state: RailState,
         input: RailInput,
         config: RailConfig,
-        geometry: RailGeometry = config.geometry,
     ): RailTransition = when (input) {
-        is RailInput.Down -> down(state, input, config, geometry)
-        is RailInput.Move -> move(state, input, config, geometry)
+        is RailInput.Down -> down(state, input, config)
+        is RailInput.Move -> move(state, input, config)
         RailInput.Up -> up(state)
         RailInput.Cancel -> cancel(state)
     }
@@ -19,8 +18,8 @@ object RailStateMachine {
         state: RailState,
         input: RailInput.Down,
         config: RailConfig,
-        geometry: RailGeometry,
     ): RailTransition {
+        val geometry = config.geometry
         if (state != RailState.Idle || geometry.count == 0) return RailTransition(state)
         val selected = nearestSlot(geometry.position(input.y), geometry)
         return RailTransition(RailState.Scrubbing(selected, choosing = false), selectionEffects(selected, config))
@@ -30,13 +29,12 @@ object RailStateMachine {
         state: RailState,
         input: RailInput.Move,
         config: RailConfig,
-        geometry: RailGeometry,
     ): RailTransition {
         if (state !is RailState.Scrubbing) return RailTransition(state)
         val choosing = nextChoosing(state.choosing, input.inward, config)
         val effects = mutableListOf<RailEffect>()
         if (choosing != state.choosing) effects += RailEffect.ChoosingChanged(choosing)
-        val selected = if (choosing) state.selected else nextSelection(state.selected, input.y, config, geometry)
+        val selected = if (choosing) state.selected else nextSelection(state.selected, input.y, config)
         if (selected != state.selected) effects += selectionEffects(selected, config)
         return RailTransition(RailState.Scrubbing(selected, choosing), effects)
     }
@@ -51,10 +49,10 @@ object RailStateMachine {
         return RailTransition(RailState.Idle, listOf(RailEffect.Cancelled))
     }
 
-    private fun nextSelection(selected: Int, y: Float, config: RailConfig, geometry: RailGeometry): Int {
-        val position = geometry.position(y)
+    private fun nextSelection(selected: Int, y: Float, config: RailConfig): Int {
+        val position = config.geometry.position(y)
         val staysInside = position >= selected - config.hysteresis && position < selected + 1 + config.hysteresis
-        return if (staysInside) selected else nearestSlot(position, geometry)
+        return if (staysInside) selected else nearestSlot(position, config.geometry)
     }
 
     private fun nearestSlot(position: Float, geometry: RailGeometry): Int =

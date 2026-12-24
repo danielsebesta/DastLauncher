@@ -119,6 +119,7 @@ class SettingsViewModel @Inject internal constructor(
         base.copy(
             gestures = gestures,
             gestureAppOptions = index.toGestureAppOptions(),
+            railLetters = index.sections.map { it.label },
             lockServiceEnabled = lockEnabled,
             selectedIconPacks = packState.selected,
             installedIconPacks = packState.installed,
@@ -320,13 +321,8 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
-        is SettingsEvent.RailFollowsFingerChanged -> {
-            save { setRailFollowsFinger(event.on) }
-            true
-        }
-
-        is SettingsEvent.RailSizeSelected -> {
-            save { setRailSize(event.size) }
+        is SettingsEvent.RailLookChanged -> {
+            save { setRailLook(event.look) }
             true
         }
 

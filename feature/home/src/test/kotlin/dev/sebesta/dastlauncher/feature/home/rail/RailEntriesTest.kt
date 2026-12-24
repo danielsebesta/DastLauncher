@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.home.rail
 
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntryKind
+import dev.sebesta.dastlauncher.core.ui.rail.TickStrength
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

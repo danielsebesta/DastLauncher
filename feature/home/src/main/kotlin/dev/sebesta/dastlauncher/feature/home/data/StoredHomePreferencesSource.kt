@@ -24,6 +24,7 @@ internal class StoredHomePreferencesSource @Inject constructor(
             homeDimPercent = stored.homeDimPercent,
             dastButton = home.dastButton,
             showRail = home.showRail,
+            railFollowsFinger = home.railFollowsFinger,
             showFavouriteLabels = home.showFavouriteLabels,
             showSuggestions = home.showSuggestions,
             sortWithinSectionByUsage = home.sortWithinSectionByUsage,

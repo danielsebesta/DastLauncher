@@ -79,6 +79,8 @@ internal class HomeColumnState(
 
     val coversHome: Boolean by derivedStateOf { listOpen && scrubbedEntry != 0 }
 
+    val showsList: Boolean by derivedStateOf { coversHome && !closeFade.closing }
+
     val scrubbingList: Boolean by derivedStateOf { listOpen && scrubbedEntry != null }
 
     val atRest: Boolean by derivedStateOf {

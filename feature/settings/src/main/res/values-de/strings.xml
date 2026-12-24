@@ -67,6 +67,10 @@
   <string name="settings_rotation_portrait_only">Nur Hochformat</string>
   <string name="settings_favourite_labels_title">Namen der Favoriten anzeigen</string>
   <string name="settings_rail_title">Buchstabenleiste anzeigen</string>
+  <string name="settings_rail_follows_title">Leiste folgt dem Finger</string>
+  <string name="settings_rail_follows_summary">Kürzer, geht nach oben und unten</string>
+  <string name="settings_rail_letters_on_home_title">Buchstaben auf Startbildschirm</string>
+  <string name="settings_rail_letters_on_home_summary">Sonst erst nach Randberührung</string>
   <string name="settings_tick_title">Haptisches Feedback</string>
   <string name="settings_suggestions_title">Vorgeschlagene Apps</string>
   <string name="settings_sort_by_usage_title">Nach Nutzung sortieren</string>

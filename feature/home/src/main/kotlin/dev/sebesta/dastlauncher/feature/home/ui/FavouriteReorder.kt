@@ -1,7 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.lazy.LazyListState
-import dev.sebesta.dastlauncher.feature.home.rail.TickStrength
+import dev.sebesta.dastlauncher.core.ui.rail.RailHaptics
+import dev.sebesta.dastlauncher.core.ui.rail.TickStrength
 
 internal class FavouriteReorder(
     private val bounds: RowBoundsRegistry,

@@ -1,0 +1,211 @@
+package dev.sebesta.dastlauncher.feature.home.ui
+
+import android.graphics.Rect
+import android.view.View
+import android.view.ViewGroup
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.feature.home.BreakerPause
+import dev.sebesta.dastlauncher.feature.home.HomeScreen
+import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
+import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w640dp-h640dp-xxhdpi")
+class HomeBackEdgeTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private var state by mutableStateOf(HomeUiState.Ready(emptyList(), emptyList()))
+    private var window by mutableStateOf(DpSize(360.dp, 640.dp))
+    private var covered by mutableStateOf(false)
+
+    private fun show(thumbSide: ThumbSide, gestureNavigation: Boolean = true) {
+        state = HomeUiState.Ready(
+            favouriteItems = PreviewData.favouriteItems,
+            sections = PreviewData.homeSections,
+            preferences = HomePreferences(thumbSide = thumbSide, showAlphabetOnHome = true),
+        )
+        compose.setContent {
+            DastLauncherTheme(reducedMotion = true) {
+                HomeScreen(
+                    state = state,
+                    onEvent = {},
+                    modifier = Modifier.requiredSize(window).testTag(WINDOW),
+                    covered = covered,
+                )
+            }
+        }
+        dispatchBackEdges(if (gestureNavigation) BACK_EDGE_PX else 0)
+    }
+
+    private fun dispatchBackEdges(width: Int) {
+        compose.runOnUiThread {
+            val insets = WindowInsetsCompat.Builder()
+                .setInsets(WindowInsetsCompat.Type.systemGestures(), Insets.of(width, 0, width, 0))
+                .build()
+            ViewCompat.dispatchApplyWindowInsets(compose.activity.window.decorView, insets)
+        }
+        compose.waitForIdle()
+    }
+
+    private fun exclusions(): List<Rect> {
+        compose.waitForIdle()
+        return compose.runOnUiThread { compose.activity.window.decorView.allExclusions() }
+    }
+
+    private fun View.allExclusions(): List<Rect> = systemGestureExclusionRects.map(::Rect) +
+        if (this is ViewGroup) (0 until childCount).flatMap { getChildAt(it).allExclusions() } else emptyList()
+
+    private fun assertRailShielded(thumbSide: ThumbSide) {
+        val rail = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode().boundsInRoot
+        val excluded = exclusions().single()
+        val window = compose.onNodeWithTag(WINDOW).fetchSemanticsNode().boundsInRoot
+        assertEquals(rail.top, excluded.top.toFloat(), 1f)
+        assertEquals(rail.bottom, excluded.bottom.toFloat(), 1f)
+        if (thumbSide == ThumbSide.Right) {
+            assertEquals(window.right, excluded.right.toFloat(), 1f)
+        } else {
+            assertEquals(window.left, excluded.left.toFloat(), 1f)
+        }
+    }
+
+    private fun assertBackFree() = assertEquals(emptyList<Rect>(), exclusions())
+
+    private fun jumpTo(entry: Int) {
+        compose.onNodeWithTag(HomeTestTags.RAIL)
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(entry.toFloat()) }
+        compose.waitForIdle()
+    }
+
+    private fun assertOnlyHomeIsShielded(thumbSide: ThumbSide) {
+        show(thumbSide)
+        assertRailShielded(thumbSide)
+        jumpTo(2)
+        assertBackFree()
+        jumpTo(0)
+        assertRailShielded(thumbSide)
+    }
+
+    @Test
+    fun theOpenListFreesTheRightEdge() = assertOnlyHomeIsShielded(ThumbSide.Right)
+
+    @Test
+    fun theOpenListFreesTheLeftEdge() = assertOnlyHomeIsShielded(ThumbSide.Left)
+
+    @Test
+    fun searchFreesTheEdgeUntilItCloses() {
+        show(ThumbSide.Right)
+        covered = true
+        assertBackFree()
+        covered = false
+        assertRailShielded(ThumbSide.Right)
+    }
+
+    @Test
+    fun everythingBackClosesFreesTheEdge() {
+        show(ThumbSide.Right)
+        val home = state
+        listOf(
+            home.copy(homeMenuOpen = true),
+            home.copy(editingFavourites = true),
+            home.copy(movingBlock = true),
+            home.copy(pausedPrompt = PreviewData.favourites.first()),
+            home.copy(breakerPause = BreakerPause("App")),
+        ).forEach { overlay ->
+            state = overlay
+            assertBackFree()
+            state = home
+            assertRailShielded(ThumbSide.Right)
+        }
+    }
+
+    @Test
+    fun theShieldFollowsTheThumbSide() {
+        show(ThumbSide.Right)
+        state = state.copy(preferences = state.preferences.copy(thumbSide = ThumbSide.Left))
+        assertRailShielded(ThumbSide.Left)
+    }
+
+    @Test
+    fun rotationMovesTheShield() {
+        show(ThumbSide.Right)
+        val upright = exclusions().single()
+        window = DpSize(640.dp, 360.dp)
+        assertNotEquals(upright, exclusions().single())
+        assertRailShielded(ThumbSide.Right)
+    }
+
+    @Test
+    fun buttonNavigationNeedsNoShield() {
+        show(ThumbSide.Right, gestureNavigation = false)
+        assertBackFree()
+        dispatchBackEdges(BACK_EDGE_PX)
+        assertRailShielded(ThumbSide.Right)
+    }
+
+    @Test
+    fun aSwipeTheSystemTakesForBackLeavesTheListWhereItWas() {
+        show(ThumbSide.Right)
+        jumpTo(2)
+        val rail = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode()
+        val place = rail.config[SemanticsProperties.StateDescription]
+        val bounds = rail.boundsInRoot
+
+        compose.onRoot().performTouchInput {
+            down(Offset(bounds.right - 1f, bounds.top + bounds.height * LOW_ON_THE_RAIL))
+            moveBy(Offset(-BACK_EDGE_PX.toFloat(), 0f))
+            cancel()
+        }
+        compose.waitForIdle()
+
+        val after = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode()
+        assertEquals(place, after.config[SemanticsProperties.StateDescription])
+    }
+
+    @Test
+    fun aScrubThatOpensTheListOutlivesTheShield() {
+        show(ThumbSide.Right)
+        val bounds = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode().boundsInRoot
+        compose.onRoot().performTouchInput { down(Offset(bounds.right - 1f, bounds.center.y)) }
+        assertBackFree()
+        compose.onRoot().performTouchInput { moveTo(Offset(bounds.left - BACK_EDGE_PX, bounds.center.y)) }
+        compose.onNodeWithTag(HomeTestTags.RAIL_BUBBLE, useUnmergedTree = true).assertExists()
+        compose.onRoot().performTouchInput { up() }
+        assertBackFree()
+    }
+
+    private companion object {
+        const val WINDOW = "window"
+        const val BACK_EDGE_PX = 90
+        const val LOW_ON_THE_RAIL = 0.8f
+    }
+}

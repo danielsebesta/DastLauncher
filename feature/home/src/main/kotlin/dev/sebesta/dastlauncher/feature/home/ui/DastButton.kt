@@ -9,7 +9,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -26,15 +25,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
-import dev.sebesta.dastlauncher.core.designsystem.component.DastMark
 import dev.sebesta.dastlauncher.core.designsystem.focus.focusRing
 import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
@@ -44,9 +37,7 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.chosenIconShapeOrNull
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.ui.input.onContextMenuKey
-import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
@@ -61,7 +52,7 @@ internal fun DastButton(
     val interactions = remember { MutableInteractionSource() }
     val pressed = interactions.collectIsPressedAsState()
     val currentOnAction by rememberUpdatedState(onAction)
-    val currentOnChoose by rememberUpdatedState(onChoose)
+    val choose = onChoose.takeIf { state.canBeChanged }
     val currentSwipeUp by rememberUpdatedState(state.swipeUp)
     val name = state.tap.label(state.tapApp)
     val tapState = state.tap.flashlightState(state.torchOn)
@@ -75,7 +66,7 @@ internal fun DastButton(
         Box(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
-                .dastButtonFocus(onChoose)
+                .dastButtonFocus(choose)
                 .graphicsLayer {
                     scaleX = look.pressScale.value
                     scaleY = look.pressScale.value
@@ -88,8 +79,8 @@ internal fun DastButton(
                     indication = ripple(),
                     role = Role.Button,
                     onClickLabel = name,
-                    onLongClickLabel = chooseLabel,
-                    onLongClick = onChoose,
+                    onLongClickLabel = chooseLabel.takeIf { choose != null },
+                    onLongClick = choose,
                     onClick = { onAction(state.tap) },
                 )
                 .swipeUpToRun(
@@ -105,7 +96,7 @@ internal fun DastButton(
                     swipes,
                     currentOnAction,
                     currentSwipeUp,
-                    currentOnChoose,
+                    choose,
                 )
                 .testTag(HomeTestTags.ACTION_BUTTON),
             contentAlignment = Alignment.Center,
@@ -144,35 +135,14 @@ private fun rememberDastButtonLook(isPressed: () -> Boolean): DastButtonLook {
 }
 
 @Composable
-private fun Modifier.dastButtonFocus(onChoose: () -> Unit): Modifier =
-    focusRing(rememberFocusRingColors(onWallpaper = true), HomeTokens.ActionButtonCorner)
-        .onContextMenuKey(onChoose)
+private fun Modifier.dastButtonFocus(onChoose: (() -> Unit)?): Modifier {
+    val focusable = focusRing(rememberFocusRingColors(onWallpaper = true), HomeTokens.ActionButtonCorner)
+    return if (onChoose == null) focusable else focusable.onContextMenuKey(onChoose)
+}
 
 @Composable
 private fun dastButtonContainer(): Color =
     DastTheme.onWallpaperColors.accents.container.takeOrElse { MaterialTheme.colorScheme.primaryContainer }
-
-@Composable
-private fun dastButtonContent(): Color = DastTheme.onWallpaperColors.accents.onContainer.takeOrElse {
-    MaterialTheme.colorScheme.onPrimaryContainer
-}
-
-@Composable
-private fun DastButtonGlyph(state: DastButtonState, modifier: Modifier = Modifier) {
-    val app = state.tapApp
-    if (state.showLogo) {
-        DastMark(modifier = modifier, tint = dastButtonContent())
-    } else if (app != null) {
-        AppIcon(id = app.id, label = app.label, modifier = modifier, size = Sizes.RowIcon)
-    } else {
-        Icon(
-            imageVector = state.tap.icon(state.torchOn),
-            contentDescription = null,
-            tint = dastButtonContent(),
-            modifier = modifier.size(Sizes.RowIcon),
-        )
-    }
-}
 
 @Composable
 private fun Modifier.swipeUpToRun(enabled: Boolean, onProgress: (Float) -> Unit, onSwipe: () -> Unit): Modifier {

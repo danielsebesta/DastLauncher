@@ -11,7 +11,7 @@ internal class FlyingIcon(parent: SurfaceControl, private val picture: Bitmap) :
         .setName("DastLauncher landing icon")
         .setParent(parent)
         .setBufferSize(picture.width, picture.height)
-        .setFormat(PixelFormat.TRANSLUCENT)
+        .setFormat(PixelFormat.RGBA_8888)
         .build()
     private val surface = Surface(control)
     private val whole = Rect(0, 0, picture.width, picture.height)

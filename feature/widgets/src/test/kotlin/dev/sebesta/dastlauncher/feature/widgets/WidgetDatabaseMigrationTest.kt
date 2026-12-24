@@ -200,7 +200,7 @@ class WidgetDatabaseMigrationTest {
             assertEquals(0, loaded.getValue("a").stackOrder)
             assertTrue(store.stacks().isEmpty())
 
-            assertTrue(store.addToStack("a"))
+            assertTrue(store.stackTogether("a", "b"))
             val stack = store.stacks().single()
             assertEquals(2, stack.size)
             assertEquals(setOf("a", "b"), stack.memberUuids.toSet())

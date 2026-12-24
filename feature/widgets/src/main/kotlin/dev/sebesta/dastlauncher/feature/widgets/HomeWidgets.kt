@@ -33,6 +33,7 @@ import dev.sebesta.dastlauncher.feature.widgets.ui.FillScreenWidget
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineSlotActions
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetsSlot
 import dev.sebesta.dastlauncher.feature.widgets.ui.PopupWidgetSlot
+import dev.sebesta.dastlauncher.feature.widgets.ui.StackEditorSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetFillHost
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetOptionsSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetPickerSheet
@@ -126,7 +127,7 @@ fun rememberHomeWidgets(
         viewModel.hostSignals.collect { deliverHostSignal(it, hooks) }
     }
 
-    WidgetSheets(state, viewModel::onEvent, viewModel::preview)
+    WidgetSheets(state, viewModel.session, viewModel::onEvent, viewModel::preview)
     FillScreenOverlay(state, viewModel.session, viewModel::onEvent)
     val snackbarHost = rememberWidgetMessages(state, viewModel)
     val popupSignals = rememberPopupWidgetSignals(viewModel)
@@ -268,6 +269,7 @@ private fun HomeInlineSlotContent(
 @Composable
 private fun WidgetSheets(
     state: WidgetsUiState,
+    session: WidgetHostSession,
     onEvent: (WidgetsEvent) -> Unit,
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
 ) {
@@ -280,6 +282,9 @@ private fun WidgetSheets(
             onSelect = { onEvent(WidgetsEvent.ProviderSelected(it)) },
             onDismiss = { onEvent(WidgetsEvent.PickerClosed) },
         )
+    }
+    state.stackEditor?.takeIf { state.picker == null }?.let { editor ->
+        StackEditorSheet(state = editor, infoFor = session::infoFor, onEvent = onEvent)
     }
     state.options?.let { options ->
         WidgetOptionsSheet(
@@ -304,7 +309,7 @@ private fun placedActions(
     onAddAnother = { onEvent(WidgetsEvent.AddAnotherRequested) },
     onMoveUp = { uuid -> onEvent(WidgetsEvent.WidgetMoveUpRequested(uuid)) },
     onMoveDown = { uuid -> onEvent(WidgetsEvent.WidgetMoveDownRequested(uuid)) },
-    onAddToStack = { uuid -> onEvent(WidgetsEvent.WidgetAddToStackRequested(uuid)) },
+    onAddToStack = { uuid -> onEvent(WidgetsEvent.WidgetStackEditorRequested(uuid)) },
     onRemoveFromStack = { uuid -> onEvent(WidgetsEvent.WidgetRemoveFromStackRequested(uuid)) },
     onStackPageSelected = { stackId, page -> onEvent(WidgetsEvent.StackPageSelected(stackId, page)) },
     resizingUuid = resizingUuid,

@@ -5,6 +5,12 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- A stack editor for widgets: see every page, change the order, add widgets from Home or new ones, and take pages out. A stack holds up to six widgets.
+
+### Changed
+- Widget stacks flip with a smooth transition and show small page dots below instead of arrows, so the widgets keep their full height.
+
 ### Fixed
 - A widget set to full width reaches both edges of the screen; a thin gap used to stay at the sides.
 

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,7 +46,7 @@ fun LetterBubble(
                     Modifier.defaultMinSize(minSize, minSize)
                 },
             )
-            .background(container, if (compact) CircleShape else letterBubbleShape())
+            .background(container, letterBubbleShape())
             .padding(if (compact) 0.dp else Spacing.Large),
         contentAlignment = Alignment.Center,
     ) {

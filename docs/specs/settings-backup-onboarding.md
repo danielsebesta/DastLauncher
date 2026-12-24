@@ -226,9 +226,10 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 | Clock and header | Weather from an installed app | Switch and app picker | Off | glance |
 | Clock and header | Search button in glance header | Switch (rule 36) | On | this spec |
 | Alphabet rail | Show the rail | Switch (rule 35) | On | rail |
-| Alphabet rail | Touch strip width | Slider | Rail spec | rail |
-| Alphabet rail | Lifting over an app opens it | Switch | Off | rail |
-| Alphabet rail | Dim the other letters while scrubbing | Switch | On | rail |
+| Alphabet rail | Show letters on Home | Switch | On | rail |
+| Alphabet rail | Position | List picker | Right | rail |
+| Alphabet rail | Size | List picker: Compact, Default, Large | Default | rail rule 22 |
+| Alphabet rail | Rail moves with your finger | Switch | Off | rail rule 21 |
 | Alphabet rail | Haptic tick per letter | Switch | On | rail |
 | Home screen | Hidden apps | Opens list with levels | None hidden | app list |
 | Search | Sources: apps, shortcuts, contacts, calendar, launcher settings, files, calculator, unit converter | Switch each | All on | search |

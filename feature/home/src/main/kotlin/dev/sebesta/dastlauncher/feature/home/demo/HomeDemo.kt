@@ -139,6 +139,7 @@ private fun rememberDemoController(
                 columnBottom = height - Spacing.ExtraLarge.toPx(),
                 entryCount = entries.size,
                 stripWidth = Sizes.MinTouchTarget.toPx(),
+                usesDots = false,
                 minPitch = RailTokens.MinPitch.toPx(),
                 maxPitch = RailTokens.CompactMaxPitch.toPx(),
                 thumbSide = ThumbSide.Right,

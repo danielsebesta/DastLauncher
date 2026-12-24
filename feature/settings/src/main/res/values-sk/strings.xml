@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">Len na výšku</string>
   <string name="settings_favourite_labels_title">Zobraziť názvy obľúbených</string>
   <string name="settings_rail_title">Zobraziť abecednú lištu</string>
+  <string name="settings_rail_size_title">Veľkosť</string>
+  <string name="settings_rail_size_compact">Kompaktná</string>
+  <string name="settings_rail_size_default">Predvolená</string>
+  <string name="settings_rail_size_large">Veľká</string>
+  <string name="settings_search_synonyms_rail_size">väčšie písmená, zväčšiť, palec, dotyková plocha</string>
   <string name="settings_rail_follows_title">Lišta sa hýbe s prstom</string>
   <string name="settings_rail_follows_summary">Kratšia, posúva sa hore a dole</string>
   <string name="settings_rail_letters_on_home_title">Písmená na ploche</string>

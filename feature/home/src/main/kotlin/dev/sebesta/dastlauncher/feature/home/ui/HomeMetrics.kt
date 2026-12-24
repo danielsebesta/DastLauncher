@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.model.RailSize
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.rail.RailLayout
 import dev.sebesta.dastlauncher.core.ui.rail.RailRoom
@@ -101,6 +102,7 @@ internal fun rememberHomeMetrics(
         stripWidth,
         thumbSide,
         preferences.railFollowsFinger,
+        preferences.railSize,
         headerHeight,
         requestedOffset,
         density,
@@ -164,6 +166,7 @@ internal fun homeMetrics(
         entryCount = entryCount,
         stripWidth = stripWidth,
         thumbSide = preferences.thumbSide,
+        size = preferences.railSize,
         room = if (follows) scrubRoom(window) else null,
     )
     HomeMetrics(
@@ -218,6 +221,7 @@ private fun Density.railLayout(
     entryCount: Int,
     stripWidth: Float,
     thumbSide: ThumbSide,
+    size: RailSize,
     room: RailRoom?,
 ) = RailLayout.compute(
     windowWidth = window.width,
@@ -230,9 +234,10 @@ private fun Density.railLayout(
     thumbSide = thumbSide,
     leftInset = window.leftInset,
     rightInset = window.rightInset,
-    glyphHeight = railGlyphHeight(),
+    glyphHeight = railGlyphHeight(size = size),
     topLimit = window.topInset,
     room = room,
+    size = size,
 )
 
 private fun Density.scrubRoom(window: HomeWindow) = RailRoom(

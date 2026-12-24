@@ -67,6 +67,11 @@
   <string name="settings_rotation_portrait_only">Solo verticale</string>
   <string name="settings_favourite_labels_title">Mostra i nomi dei preferiti</string>
   <string name="settings_rail_title">Mostra l’indice alfabetico</string>
+  <string name="settings_rail_size_title">Dimensione</string>
+  <string name="settings_rail_size_compact">Compatta</string>
+  <string name="settings_rail_size_default">Predefinita</string>
+  <string name="settings_rail_size_large">Grande</string>
+  <string name="settings_search_synonyms_rail_size">lettere più grandi, ingrandire, pollice, area di tocco</string>
   <string name="settings_rail_follows_title">L’indice segue il dito</string>
   <string name="settings_rail_follows_summary">Più corto, sale e scende</string>
   <string name="settings_rail_letters_on_home_title">Lettere nella schermata Home</string>

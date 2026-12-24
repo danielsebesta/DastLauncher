@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">Remover arquivo de fonte?</string>
   <string name="settings_font_remove_body">%1$s será apagada do launcher. Para usá-la de novo, adicione o arquivo novamente.</string>
   <string name="settings_font_remove_confirm">Remover</string>
+  <string name="settings_gestures_reset_title">Redefinir gestos?</string>
+  <string name="settings_gestures_reset_body">Todos os gestos voltam para a ação padrão, incluindo os apps que você escolheu.</string>
+  <string name="settings_gestures_reset_confirm">Redefinir</string>
 </resources>

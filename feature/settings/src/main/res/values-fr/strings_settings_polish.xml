@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">Retirer le fichier de police ?</string>
   <string name="settings_font_remove_body">%1$s sera supprimée du lanceur. Pour l’utiliser à nouveau, ajoutez de nouveau le fichier.</string>
   <string name="settings_font_remove_confirm">Retirer</string>
+  <string name="settings_gestures_reset_title">Réinitialiser les gestes ?</string>
+  <string name="settings_gestures_reset_body">Chaque geste retrouve son action par défaut, y compris les applis choisies.</string>
+  <string name="settings_gestures_reset_confirm">Réinitialiser</string>
 </resources>

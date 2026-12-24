@@ -29,13 +29,27 @@ internal fun GesturesSettingsPage(
     var choosing by rememberSaveable { mutableStateOf<ConfigurableGesture?>(null) }
     var pickingAppFor by rememberSaveable { mutableStateOf<ConfigurableGesture?>(null) }
     var showDisclosure by rememberSaveable { mutableStateOf(false) }
+    var confirmingReset by rememberSaveable { mutableStateOf(false) }
     GesturesSettingsList(
         state = state,
         onEvent = onEvent,
         onChoose = { choosing = it },
         onShowDisclosure = { showDisclosure = true },
+        onReset = { confirmingReset = true },
         modifier = modifier,
     )
+    if (confirmingReset) {
+        DestructiveConfirmDialog(
+            title = stringResource(R.string.settings_gestures_reset_title),
+            body = stringResource(R.string.settings_gestures_reset_body),
+            confirmLabel = stringResource(R.string.settings_gestures_reset_confirm),
+            onConfirm = {
+                confirmingReset = false
+                onEvent(SettingsEvent.GesturesResetRequested)
+            },
+            onDismiss = { confirmingReset = false },
+        )
+    }
     GestureDialogHost(
         state = state,
         onEvent = onEvent,
@@ -54,6 +68,7 @@ private fun GesturesSettingsList(
     onEvent: (SettingsEvent) -> Unit,
     onChoose: (ConfigurableGesture) -> Unit,
     onShowDisclosure: () -> Unit,
+    onReset: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val enabled = !state.isLoading
@@ -86,8 +101,9 @@ private fun GesturesSettingsList(
                 setting(SearchableSetting.ResetGestures) {
                     SettingsNavigationRow(
                         title = stringResource(R.string.settings_gestures_reset),
-                        onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
+                        onClick = onReset,
                         enabled = enabled,
+                        destructive = true,
                     )
                 }
             }

@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">Eltávolítod a betűtípusfájlt?</string>
   <string name="settings_font_remove_body">A(z) %1$s törlődik az indítóból. Újbóli használatához add hozzá újra a fájlt.</string>
   <string name="settings_font_remove_confirm">Eltávolítás</string>
+  <string name="settings_gestures_reset_title">Visszaállítod a kézmozdulatokat?</string>
+  <string name="settings_gestures_reset_body">Minden kézmozdulat visszakapja az alapértelmezett műveletét, a kiválasztott alkalmazásokat is beleértve.</string>
+  <string name="settings_gestures_reset_confirm">Visszaállítás</string>
 </resources>

@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">Usunąć plik czcionki?</string>
   <string name="settings_font_remove_body">%1$s zostanie usunięta z launchera. Aby jej znów użyć, dodaj plik ponownie.</string>
   <string name="settings_font_remove_confirm">Usuń</string>
+  <string name="settings_gestures_reset_title">Zresetować gesty?</string>
+  <string name="settings_gestures_reset_body">Każdy gest wróci do domyślnej akcji, także wybrane aplikacje.</string>
+  <string name="settings_gestures_reset_confirm">Zresetuj</string>
 </resources>

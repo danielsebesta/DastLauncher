@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">Remove font file?</string>
   <string name="settings_font_remove_body">%1$s is deleted from the launcher. To use it again, add the file again.</string>
   <string name="settings_font_remove_confirm">Remove</string>
+  <string name="settings_gestures_reset_title">Reset gestures?</string>
+  <string name="settings_gestures_reset_body">Every gesture goes back to its default action, including the apps you chose.</string>
+  <string name="settings_gestures_reset_confirm">Reset</string>
 </resources>

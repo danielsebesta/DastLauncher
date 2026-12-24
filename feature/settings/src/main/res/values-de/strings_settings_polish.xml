@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">Schriftdatei entfernen?</string>
   <string name="settings_font_remove_body">%1$s wird aus dem Launcher gelöscht. Um sie wieder zu verwenden, füge die Datei erneut hinzu.</string>
   <string name="settings_font_remove_confirm">Entfernen</string>
+  <string name="settings_gestures_reset_title">Gesten zurücksetzen?</string>
+  <string name="settings_gestures_reset_body">Alle Gesten erhalten wieder ihre Standardaktion, auch die ausgewählten Apps.</string>
+  <string name="settings_gestures_reset_confirm">Zurücksetzen</string>
 </resources>

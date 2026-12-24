@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">Odobrať súbor písma?</string>
   <string name="settings_font_remove_body">%1$s sa z launchera vymaže. Ak ho chcete znova použiť, pridajte súbor znova.</string>
   <string name="settings_font_remove_confirm">Odobrať</string>
+  <string name="settings_gestures_reset_title">Obnoviť predvolené gestá?</string>
+  <string name="settings_gestures_reset_body">Všetky gestá sa vrátia k predvolenej akcii vrátane aplikácií, ktoré ste vybrali.</string>
+  <string name="settings_gestures_reset_confirm">Obnoviť</string>
 </resources>

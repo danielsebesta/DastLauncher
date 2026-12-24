@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">Yazı tipi dosyası kaldırılsın mı?</string>
   <string name="settings_font_remove_body">%1$s başlatıcıdan silinir. Tekrar kullanmak için dosyayı yeniden ekleyin.</string>
   <string name="settings_font_remove_confirm">Kaldır</string>
+  <string name="settings_gestures_reset_title">Hareketler sıfırlansın mı?</string>
+  <string name="settings_gestures_reset_body">Seçtiğiniz uygulamalar dahil her hareket varsayılan eylemine döner.</string>
+  <string name="settings_gestures_reset_confirm">Sıfırla</string>
 </resources>

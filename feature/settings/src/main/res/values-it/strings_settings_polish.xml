@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">Rimuovere il file del carattere?</string>
   <string name="settings_font_remove_body">%1$s verrà eliminato dal launcher. Per usarlo di nuovo, aggiungi di nuovo il file.</string>
   <string name="settings_font_remove_confirm">Rimuovi</string>
+  <string name="settings_gestures_reset_title">Reimpostare i gesti?</string>
+  <string name="settings_gestures_reset_body">Ogni gesto torna all’azione predefinita, incluse le app che hai scelto.</string>
+  <string name="settings_gestures_reset_confirm">Reimposta</string>
 </resources>

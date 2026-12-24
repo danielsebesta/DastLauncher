@@ -3,4 +3,7 @@
   <string name="settings_font_remove_title">להסיר את קובץ הגופן?</string>
   <string name="settings_font_remove_body">%1$s יימחק מהמשגר. כדי להשתמש בו שוב, יש להוסיף את הקובץ מחדש.</string>
   <string name="settings_font_remove_confirm">הסרה</string>
+  <string name="settings_gestures_reset_title">לאפס את המחוות?</string>
+  <string name="settings_gestures_reset_body">כל מחווה חוזרת לפעולת ברירת המחדל שלה, כולל האפליקציות שבחרת.</string>
+  <string name="settings_gestures_reset_confirm">איפוס</string>
 </resources>

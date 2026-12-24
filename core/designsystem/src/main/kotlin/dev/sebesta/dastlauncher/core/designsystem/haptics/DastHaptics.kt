@@ -9,6 +9,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 enum class DastHaptic {
     GestureThreshold,
 
+    LongPress,
+
     Snap,
 
     Success,
@@ -34,6 +36,7 @@ internal fun dastHaptics(enabled: Boolean, perform: (HapticFeedbackType) -> Unit
 
 internal fun DastHaptic.toFeedbackType(): HapticFeedbackType = when (this) {
     DastHaptic.GestureThreshold -> HapticFeedbackType.GestureThresholdActivate
+    DastHaptic.LongPress -> HapticFeedbackType.LongPress
     DastHaptic.Snap -> HapticFeedbackType.SegmentTick
     DastHaptic.Success -> HapticFeedbackType.Confirm
     DastHaptic.Error -> HapticFeedbackType.Reject

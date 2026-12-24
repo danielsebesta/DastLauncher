@@ -58,7 +58,9 @@ internal fun MediaCardSurface(
                 alpha = mediaSwipeAlpha(offset.value, widthPx)
             }
             .pointerInput(Unit) {
+                var travelled = 0f
                 detectHorizontalDragGestures(
+                    onDragStart = { travelled = offset.value },
                     onDragEnd = {
                         scope.launch {
                             if (offset.settle(widthPx, reducedMotion, settleSpec)) {
@@ -72,13 +74,12 @@ internal fun MediaCardSurface(
                     onDragCancel = { scope.launch { offset.moveTo(0f, reducedMotion, settleSpec) } },
                 ) { change, amount ->
                     change.consume()
-                    scope.launch {
-                        val wasPast = mediaSwipeDismisses(offset.value, widthPx)
-                        offset.snapTo(offset.value + amount)
-                        if (!wasPast && mediaSwipeDismisses(offset.value, widthPx)) {
-                            haptics.perform(DastHaptic.GestureThreshold)
-                        }
+                    val wasPast = mediaSwipeDismisses(travelled, widthPx)
+                    travelled += amount
+                    if (!wasPast && mediaSwipeDismisses(travelled, widthPx)) {
+                        haptics.perform(DastHaptic.GestureThreshold)
                     }
+                    scope.launch { offset.snapTo(offset.value + amount) }
                 }
             },
         shape = MaterialTheme.shapes.large.copy(

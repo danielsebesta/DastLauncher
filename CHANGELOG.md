@@ -9,6 +9,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed
+- Vibrations follow one rule everywhere. A long press feels like a long press on Home too, sliders and widget stacks tick at every step, closing Search or a card by a swipe is felt once, and nothing vibrates twice for one gesture.
 - Going home with the gesture, the window of the app turns into its icon: the icon grows out of the middle of the window, shrinks with it and settles in its place.
 - Every letter of the alphabet rail stays at the same height: at rest, under your finger, in the app list and when you choose a widget. Under the finger the letters only bow sideways. The sliders replace the three sizes and "Rail moves with your finger"; your choice carries over.
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.

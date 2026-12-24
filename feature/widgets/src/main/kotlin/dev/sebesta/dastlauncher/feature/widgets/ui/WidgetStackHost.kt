@@ -32,6 +32,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
@@ -71,8 +73,12 @@ internal fun WidgetStackHost(
     val pageLabel = stringResource(R.string.widgets_stack_page, currentPage + 1, members.size)
     val currentOnBoundsChange by rememberUpdatedState(onBoundsChange)
 
+    val haptics by rememberUpdatedState(rememberDastHaptics())
     LaunchedEffect(stack.id) {
+        var settled = pagerState.settledPage
         snapshotFlow { pagerState.settledPage }.collect { page ->
+            if (page != settled) haptics.perform(DastHaptic.Snap)
+            settled = page
             actions.onStackPageSelected?.invoke(stack.id, page)
         }
     }

@@ -217,7 +217,7 @@ Settings search finds these by their titles and these hidden synonyms: swipe, fl
 - **Reduced motion.** The row's follow-the-finger resistance stays, because it is direct manipulation. The spring-back and the sheet's entrance are instant or a fade. Haptics do not change.
 - **RTL.** "Toward the thumb side" is physical and does not flip with the language; the order of rows and text in settings follows the layout direction. Up and down never flip.
 - **Keyboard.** The context-menu key or Shift+F10 on home opens the home menu. Esc closes any sheet. Tab and arrows move in the home menu and the failure sheet; Enter chooses.
-- **Haptics.** Every haptic in this spec has no spoken equivalent and carries no information that is not on screen.
+- **Haptics.** Every haptic in this spec has no spoken equivalent and carries no information that is not on screen. One rule for the whole app: a tap is silent and answers with a visible press; a gesture gives one haptic per beat and never two. A long-press gives the platform's long-press haptic. Crossing the distance at which something will happen gives the gesture-threshold one, also when a swipe closes Search, the Row popup or the player card. A step gives a tick: a letter of the rail, a step of a slider, a swapped row, a new widget height, the next page of a widget stack. A failure without Undo gives the reject haptic, a finished reply or action the confirm one. Folding back, cancelling and Undo are silent.
 
 ## 6. Platform notes
 

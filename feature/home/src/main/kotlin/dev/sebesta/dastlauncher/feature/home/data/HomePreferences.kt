@@ -16,6 +16,7 @@ data class HomePreferences(
     val homeDimPercent: Int = HomeSettings.DEFAULT_DIM_PERCENT,
     val dastButton: DastButtonSettings = DastButtonSettings(),
     val showRail: Boolean = true,
+    val railFollowsFinger: Boolean = false,
     val showFavouriteLabels: Boolean = true,
     val showSuggestions: Boolean = true,
     val sortWithinSectionByUsage: Boolean = false,

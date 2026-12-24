@@ -139,6 +139,12 @@ enum class SearchableSetting(
         R.string.settings_rail_title,
         synonyms = R.string.settings_search_synonyms_rail,
     ),
+    RailLettersOnHome(
+        SettingsPage.Rail,
+        R.string.settings_rail_letters_on_home_title,
+        listOf(R.string.settings_rail_letters_on_home_summary),
+        R.string.settings_search_synonyms_rail,
+    ),
     BluetoothDevice(
         SettingsPage.Glance,
         GlanceR.string.glance_menu_bluetooth,
@@ -147,6 +153,12 @@ enum class SearchableSetting(
         SettingsPage.Glance,
         GlanceR.string.glance_menu_steps,
         synonyms = R.string.settings_search_synonyms_steps,
+    ),
+    RailFollowsFinger(
+        SettingsPage.Rail,
+        R.string.settings_rail_follows_title,
+        listOf(R.string.settings_rail_follows_summary),
+        R.string.settings_search_synonyms_rail,
     ),
     TickPerLetter(
         SettingsPage.Rail,

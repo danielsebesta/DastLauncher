@@ -128,7 +128,9 @@ class HomeInlineWidgetSlotTest {
 
         fullWidth = true
         compose.waitForIdle()
-        assertEquals(360, hostView.width)
+        assertEquals("the visible part reaches both edges", 360, hostView.width - 16)
+        val onScreen = IntArray(2).also(hostView::getLocationInWindow)
+        assertEquals("the system's own padding stays outside the window", -8, onScreen.first())
     }
 
     @Test

@@ -83,7 +83,7 @@ private fun ClockReplacementItem(
     }
     val itemModifier = Modifier
         .fillMaxWidth()
-        .padding(widgetSidePadding(placement, view, PaddingValues(horizontal = Spacing.Small)))
+        .widgetSides(placement, view, PaddingValues(horizontal = Spacing.Small))
         .then(modifier)
     when {
         info == null || appWidgetId == null -> WidgetStatusCard(

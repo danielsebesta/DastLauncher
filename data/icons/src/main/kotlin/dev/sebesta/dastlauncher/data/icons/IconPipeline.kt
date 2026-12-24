@@ -104,7 +104,7 @@ internal class IconPipeline @Inject constructor(
                 is RenderStep.Retry -> excludedPacks += step.packPackage
             }
         }
-        val tweaked = rendered?.let { recoloured(it, stored.conversion) }
+        val tweaked = rendered?.let { recoloured(it, stored.conversion, request.appIconShape) }
         tweaked?.let { kinds.put(kindCacheKey(request.id, request.style), it.kind) }
         return tweaked
     }
@@ -166,7 +166,14 @@ internal class IconPipeline @Inject constructor(
         forgetAllKinds()
     }
 
-    private fun recoloured(icon: RenderedIcon, conversion: IconConversion): RenderedIcon = when {
+    private fun recoloured(
+        icon: RenderedIcon,
+        conversion: IconConversion,
+        shape: AppIconShape,
+    ): RenderedIcon = when {
+        icon.kind == AppIconKind.Monochrome && conversion.invert ->
+            RenderedIcon(IconTweakRenderer.invertGlyph(icon.bitmap, conversion, shape.glyphSafeZone()), icon.kind)
+
         !IconTweakRenderer.changesColour(tweaks, conversion) -> icon
 
         icon.kind == AppIconKind.Adaptive || icon.kind == AppIconKind.Legacy || icon.kind == AppIconKind.PackArt ->

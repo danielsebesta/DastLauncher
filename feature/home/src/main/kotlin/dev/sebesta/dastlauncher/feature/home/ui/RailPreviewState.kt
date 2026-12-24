@@ -7,11 +7,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.rail.RailConfig
+import dev.sebesta.dastlauncher.core.ui.rail.RailController
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
+import dev.sebesta.dastlauncher.core.ui.rail.RailHaptics
+import dev.sebesta.dastlauncher.core.ui.rail.RailLayout
+import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
+import dev.sebesta.dastlauncher.core.ui.rail.bubblePath
+import dev.sebesta.dastlauncher.core.ui.rail.waveShape
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
-import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
-import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 
 private const val PREVIEW_WIDTH_DP = 360
@@ -40,8 +45,8 @@ internal fun rememberRailPreviewState(
                 columnBottom = PREVIEW_HEIGHT_DP.dp.toPx() - HomeTokens.ActionButtonZone.toPx(),
                 entryCount = entries.size,
                 stripWidth = HomePreferences().stripWidthDp.dp.toPx(),
-                minPitch = HomeTokens.MinPitch.toPx(),
-                maxPitch = HomeTokens.MaxPitch.toPx(),
+                minPitch = RailTokens.MinPitch.toPx(),
+                maxPitch = RailTokens.CompactMaxPitch.toPx(),
                 thumbSide = thumbSide,
             )
         }

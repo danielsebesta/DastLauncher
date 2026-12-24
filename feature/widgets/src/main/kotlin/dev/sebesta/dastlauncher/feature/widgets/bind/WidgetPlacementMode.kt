@@ -6,4 +6,6 @@ internal sealed interface WidgetPlacementMode {
     data object Append : WidgetPlacementMode
 
     data class Replace(val targetUuid: String) : WidgetPlacementMode
+
+    data class StackWith(val anchorUuid: String) : WidgetPlacementMode
 }

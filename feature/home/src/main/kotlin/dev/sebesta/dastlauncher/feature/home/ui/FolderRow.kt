@@ -36,7 +36,9 @@ import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.data.FolderNotifications
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.ofFolder
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
 
 @Composable
@@ -62,6 +64,9 @@ internal fun FolderRow(
     val dragged by remember(environment, key) {
         derivedStateOf { environment.drag.isDragged(key) }
     }
+    val notifications by remember(environment, folder.members) {
+        derivedStateOf { environment.notifications.value.ofFolder(folder.members) }
+    }
     val customActions = favouriteMoveActions(environment, favouriteIndex, favouriteCount)
     DisposableEffect(key) { onDispose { bounds.remove(RowLayer.Favourites, key) } }
 
@@ -77,8 +82,10 @@ internal fun FolderRow(
             .onPlaced { bounds.update(RowLayer.Favourites, key, it) }
             .testTag(HomeTestTags.folderRow(folder.id))
             .reorderPlate(reorderable, lifted = environment.drag.isDragged(key)),
-        preview = { FolderCount(count) },
+        preview = { FolderDetail(count, notifications) },
         trailing = reorderHandle(reorderable, key),
+        notificationCount = notifications?.count ?: 0,
+        notificationCountExceedsCap = notifications?.exceedsCap ?: false,
         customActions = customActions,
         profileLabel = count,
         onClickLabel = stringResource(R.string.home_folder_action_open),
@@ -86,6 +93,17 @@ internal fun FolderRow(
         contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
         active = inUse || reorderable,
     )
+}
+
+@Composable
+private fun FolderDetail(count: String, notifications: FolderNotifications?) {
+    val preview = notifications?.preview ?: return FolderCount(count)
+    val title = if (preview.title.isBlank()) {
+        notifications.appLabel
+    } else {
+        stringResource(R.string.home_folder_preview_title, notifications.appLabel, preview.title)
+    }
+    AppRowPreview(preview.copy(title = title))
 }
 
 @Composable

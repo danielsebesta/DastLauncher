@@ -45,6 +45,8 @@ import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationPreview
+import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import org.junit.Rule
@@ -76,6 +78,18 @@ internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVarian
                     AppRow(app = app, layer = RowLayer.Favourites, environment = environment, alpha = { 1f })
                 }
             }
+        }
+    }
+
+    @Test
+    fun aFolderShowsItsNewestMessage() = capture("FolderPreview", variant) {
+        val scope = rememberCoroutineScope()
+        val environment = remember(scope) {
+            previewEnvironment(scope, ThumbSide.Right).copy(notifications = mutableStateOf(notifications()))
+        }
+        val folder = HomeFavourite.Folder(1, "Zprávy", APPS.take(FOLDER_SIZE).map(HomeFolderMember::App))
+        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current)) {
+            FolderRow(folder = folder, environment = environment, alpha = { 1f })
         }
     }
 
@@ -124,6 +138,7 @@ internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVarian
 
     companion object {
         private const val TAG = "rows"
+        private const val FOLDER_SIZE = 4
 
         private val APPS = listOf("Messenger", "Gmail", "WhatsApp", "Instagram", "Kalendář", "Pinterest").map {
             PreviewData.entry(it, it.take(1))

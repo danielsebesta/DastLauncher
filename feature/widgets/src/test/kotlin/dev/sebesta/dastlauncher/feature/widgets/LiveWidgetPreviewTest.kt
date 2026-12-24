@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetSizeHint
-import dev.sebesta.dastlauncher.feature.widgets.ui.naturalWidth
+import dev.sebesta.dastlauncher.feature.widgets.ui.naturalSize
 import dev.sebesta.dastlauncher.feature.widgets.ui.scaledDownFrom
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -54,16 +54,16 @@ class LiveWidgetPreviewTest {
     }
 
     @Test
-    fun aWidgetThatDeclaresAnImpossibleWidthCanStillBeMeasured() {
-        val width = naturalWidth(WidgetSizeHint.Cells(columns = 4_000, rows = 1))
+    fun aWidgetThatDeclaresAnImpossibleSizeCanStillBeMeasured() {
+        val size = naturalSize(WidgetSizeHint.Cells(columns = 4_000, rows = 4_000), heightDp = 320_000)
 
-        assertEquals(960.dp, width)
-        assertEquals(200f, show(DpSize(width, 80.dp)).boundsInRoot.width)
+        assertEquals(DpSize(960.dp, 960.dp), size)
+        assertEquals(Size(100f, 100f), show(size).boundsInRoot.size)
     }
 
     @Test
     fun aWidgetWithoutAWidthIsShownOneCellWide() {
-        assertEquals(80.dp, naturalWidth(WidgetSizeHint.Dp(width = 0, height = 40)))
-        assertEquals(110.dp, naturalWidth(WidgetSizeHint.Dp(width = 110, height = 40)))
+        assertEquals(DpSize(80.dp, 40.dp), naturalSize(WidgetSizeHint.Dp(width = 0, height = 40), heightDp = 40))
+        assertEquals(DpSize(110.dp, 40.dp), naturalSize(WidgetSizeHint.Dp(width = 110, height = 40), heightDp = 40))
     }
 }

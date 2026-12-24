@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -81,7 +80,7 @@ private fun PreviewContent(preview: WidgetPreview, item: WidgetProviderItem, fal
 
         preview is WidgetPreview.Live -> LiveWidgetPreview(
             preview = preview,
-            naturalSize = item.naturalSize(),
+            naturalSize = naturalSize(item.sizeHint, item.selection.heightDp),
             onFail = { failed = true },
         )
 
@@ -93,14 +92,15 @@ private fun PreviewContent(preview: WidgetPreview, item: WidgetProviderItem, fal
     }
 }
 
-private fun WidgetProviderItem.naturalSize(): DpSize = DpSize(naturalWidth(sizeHint), selection.heightDp.dp)
-
-internal fun naturalWidth(hint: WidgetSizeHint): Dp {
-    val declared = when (hint) {
+internal fun naturalSize(hint: WidgetSizeHint, heightDp: Int): DpSize {
+    val width = when (hint) {
         is WidgetSizeHint.Cells -> WidgetTokens.CellWidth * hint.columns
         is WidgetSizeHint.Dp -> hint.width.dp
     }
-    return if (declared > 0.dp) declared.coerceAtMost(WidestPreview) else WidgetTokens.CellWidth
+    return DpSize(
+        width = if (width > 0.dp) width.coerceAtMost(LargestPreviewSide) else WidgetTokens.CellWidth,
+        height = heightDp.dp.coerceAtMost(LargestPreviewSide),
+    )
 }
 
 @Composable
@@ -109,4 +109,4 @@ private fun sizeText(hint: WidgetSizeHint): String = when (hint) {
     is WidgetSizeHint.Dp -> stringResource(R.string.widgets_picker_size_dp, hint.width, hint.height)
 }
 
-private val WidestPreview = 960.dp
+private val LargestPreviewSide = 960.dp

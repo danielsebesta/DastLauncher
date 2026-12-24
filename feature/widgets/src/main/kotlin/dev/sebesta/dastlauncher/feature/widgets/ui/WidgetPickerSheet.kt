@@ -54,9 +54,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
+import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.FilledSearchFieldDefaults
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -231,10 +233,12 @@ private fun PickerList(
     modifier: Modifier = Modifier,
 ) {
     if (model.entries.isEmpty()) {
-        Text(
-            text = stringResource(R.string.widgets_picker_empty),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(vertical = Spacing.Large),
+        EmptyState(
+            title = stringResource(R.string.widgets_picker_empty),
+            modifier = modifier,
+            backdrop = Backdrop.Surface,
+            announce = true,
+            illustration = Illustration.NothingFound,
         )
         return
     }

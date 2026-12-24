@@ -30,6 +30,7 @@ import dev.sebesta.dastlauncher.core.ui.rail.RailLetterBubble
 import dev.sebesta.dastlauncher.core.ui.rail.RailRoom
 import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
+import dev.sebesta.dastlauncher.core.ui.rail.extraTouchWidth
 import dev.sebesta.dastlauncher.core.ui.rail.railGlyphHeight
 import dev.sebesta.dastlauncher.core.ui.rail.railScrub
 import dev.sebesta.dastlauncher.core.ui.rail.rememberRailController
@@ -97,13 +98,14 @@ private fun Density.pickerRailLayout(width: Float, bottom: Float, count: Int, se
         railTop = 0f,
         columnBottom = bottom,
         entryCount = count,
-        stripWidth = Sizes.MinTouchTarget.toPx(),
+        stripWidth = (Sizes.MinTouchTarget + setup.size.extraTouchWidth).toPx(),
         minPitch = RailTokens.MinPitch.toPx(),
         maxPitch = (if (setup.followsFinger) RailTokens.CompactMaxPitch else RailTokens.MaxPitch).toPx(),
         thumbSide = setup.thumbSide,
-        glyphHeight = railGlyphHeight(),
+        glyphHeight = railGlyphHeight(size = setup.size),
         topLimit = 0f,
         room = if (setup.followsFinger) RailRoom(0f, bottom, RailTokens.ScrubPitch.toPx()) else null,
+        size = setup.size,
     )
 
 @Preview

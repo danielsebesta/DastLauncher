@@ -170,6 +170,11 @@ private fun searchDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.RAIL_SHOW_CURRENT_LETTER, true),
     FlagDef(SettingKey.RAIL_HAPTIC_TICK, true),
     ChoiceDef(
+        SettingKey.RAIL_SIZE,
+        SettingKey.RAIL_SIZE_DEFAULT,
+        setOf(SettingKey.RAIL_SIZE_COMPACT, SettingKey.RAIL_SIZE_DEFAULT, SettingKey.RAIL_SIZE_LARGE),
+    ),
+    ChoiceDef(
         SettingKey.SEARCH_FIELD_POSITION,
         SettingKey.SEARCH_POSITION_BOTTOM,
         setOf(SettingKey.SEARCH_POSITION_BOTTOM, SettingKey.SEARCH_POSITION_TOP),

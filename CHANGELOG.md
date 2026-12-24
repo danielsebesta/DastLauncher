@@ -16,6 +16,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "Reorder favorites" can add apps too: tap "Add apps", tick the ones you want, and drag them into place.
 - Modes introduce themselves on four illustrated cards in the colors of your wallpaper. "Work" and "Evening" are ready to start from.
 - The same illustrations accompany the setup guide, What's new, Backup, the steps page, and empty screens such as a search without results.
+- The alphabet rail comes in three sizes: Compact, Default and Large, with larger letters and a wider area to touch. When there are too many letters for the height, some turn into dots; touching a dot still picks its letter.
 
 ### Changed
 - After a short look into an app you opened from the app list or a folder, the list is still where you left it, also with the home gesture. The next press of Home takes you to your favorites.
@@ -28,6 +29,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The favorites sit closer to the clock and the lines under it.
 - The logo in Settings > About takes the colors of your wallpaper.
 - The setup guide and the backup page no longer name another launcher. The quick way to move your favorites over is still there.
+- Tap the big icon at the top of an app's menu to change it.
 
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.

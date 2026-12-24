@@ -3,10 +3,14 @@ package dev.sebesta.dastlauncher.data.settings
 import androidx.datastore.preferences.core.Preferences
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.model.RailSize
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 internal fun String?.toThumbSide(): ThumbSide =
     ThumbSide.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: ThumbSide.Right
+
+internal fun String?.toRailSize(): RailSize =
+    RailSize.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: RailSize.Default
 
 internal fun HomeRotation.toStoredValue(): String = when (this) {
     HomeRotation.FollowSystem -> "follow_system"

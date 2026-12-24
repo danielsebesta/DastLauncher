@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.focus.focusRing
 import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
+import dev.sebesta.dastlauncher.core.model.RailSize
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.input.RailKeys
 import kotlin.math.max
@@ -55,8 +56,13 @@ fun AlphabetRail(
     backdrop: Backdrop = Backdrop.Wallpaper,
 ) {
     val density = LocalDensity.current
-    val glyphs = rememberGlyphs(entries, layout.geometry.pitch)
-    val paint = rememberRailPaint(layout.geometry.pitch, backdrop)
+    val dots = remember(entries, layout, density) {
+        val comfortable = with(density) { layout.size.comfortablePitch.toPx() }
+            .takeIf { layout.usesDots && layout.room == null }
+        RailDots.of(entries.map { it.kind }, layout.geometry.pitch, comfortable ?: 0f)
+    }
+    val glyphs = rememberGlyphs(entries, dots.letterPitch, layout.size)
+    val paint = rememberRailPaint(dots.symbolPitch, backdrop, layout.size)
     val strip = layout.strip
 
     Box(
@@ -86,7 +92,11 @@ fun AlphabetRail(
             .graphicsLayer { }
             .drawBehind {
                 val visibility = max(restVisibility(), controller.strength.value)
-                if (visibility > 0f) drawRail(entries, glyphs, layout, controller, committedEntry, paint, visibility)
+                if (visibility >
+                    0f
+                ) {
+                    drawRail(entries, glyphs, dots, layout, controller, committedEntry, paint, visibility)
+                }
             },
     )
 }
@@ -97,10 +107,10 @@ private class Glyphs(
 )
 
 @Composable
-private fun rememberGlyphs(entries: List<RailEntry>, pitch: Float): Glyphs {
+private fun rememberGlyphs(entries: List<RailEntry>, pitch: Float, size: RailSize): Glyphs {
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
-    val fontSize = with(density) { (railFontPx(pitch) / this.density).sp }
+    val fontSize = with(density) { (railFontPx(pitch, size) / this.density).sp }
     val style = MaterialTheme.typography.labelLarge.copy(
         fontSize = fontSize,
         lineHeight = fontSize,
@@ -126,6 +136,7 @@ private fun keyJump(key: Key, last: Int, current: Int, onJump: (Int) -> Unit): B
 private fun DrawScope.drawRail(
     entries: List<RailEntry>,
     glyphs: Glyphs,
+    dots: RailDots,
     layout: RailLayout,
     controller: RailController,
     committedEntry: Int,
@@ -147,6 +158,10 @@ private fun DrawScope.drawRail(
         val isHighlighted = !scrubbing && isCurrent
         val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
         val glyphColor = if (isCurrent) paint.accent else paint.color
+        if (dots.isDot(index)) {
+            drawDot(center, visibility, isHighlighted, glyphColor, paint)
+            return@forEachIndexed
+        }
         val text = if (entry.kind == RailEntryKind.Section || entry.kind == RailEntryKind.Symbols) {
             if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
         } else {
@@ -154,6 +169,18 @@ private fun DrawScope.drawRail(
         }
         drawEntry(entry, center, visibility, isHighlighted, glyphColor, paint, text)
     }
+}
+
+private fun DrawScope.drawDot(
+    center: Offset,
+    alpha: Float,
+    highlighted: Boolean,
+    color: Color,
+    paint: RailPaint,
+) {
+    val radius = if (highlighted) paint.dotRadius * RailTokens.CURRENT_DOT_STRETCH else paint.dotRadius
+    drawCircle(Color.Black, radius, center + Offset(0f, paint.glyphShadowDy), alpha * paint.shadowAlpha)
+    drawCircle(color, radius, center, alpha)
 }
 
 private fun DrawScope.drawEntry(

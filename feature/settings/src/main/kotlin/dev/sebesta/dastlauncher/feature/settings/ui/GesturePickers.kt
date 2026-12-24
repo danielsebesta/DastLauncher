@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -141,7 +141,7 @@ private fun AppPickerRow(option: GestureAppOption, onSelect: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
-            .selectable(selected = false, role = Role.Button) { onSelect() }
+            .clickable(role = Role.Button, onClick = onSelect)
             .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -20,6 +20,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.feature.widgets.bind.BackgroundActivityOptions
@@ -102,6 +103,7 @@ fun rememberHomeWidgets(
     onFillScreen: (uuid: String, fillsScreen: Boolean) -> Unit = { _, _ -> },
     onAddAnother: () -> Unit = {},
     onRemove: (uuid: String) -> Unit = {},
+    railSetup: RailSetup = RailSetup(),
 ): HomeWidgets {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
@@ -126,7 +128,7 @@ fun rememberHomeWidgets(
         viewModel.hostSignals.collect { deliverHostSignal(it, hooks) }
     }
 
-    WidgetSheets(state, viewModel::onEvent, viewModel::preview)
+    WidgetSheets(state, viewModel::onEvent, viewModel::preview, railSetup)
     FillScreenOverlay(state, viewModel.session, viewModel::onEvent)
     val snackbarHost = rememberWidgetMessages(state, viewModel)
     val popupSignals = rememberPopupWidgetSignals(viewModel)
@@ -270,6 +272,7 @@ private fun WidgetSheets(
     state: WidgetsUiState,
     onEvent: (WidgetsEvent) -> Unit,
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
+    railSetup: RailSetup,
 ) {
     state.picker?.let { picker ->
         WidgetPickerSheet(
@@ -279,6 +282,7 @@ private fun WidgetSheets(
             loadPreview = loadPreview,
             onSelect = { onEvent(WidgetsEvent.ProviderSelected(it)) },
             onDismiss = { onEvent(WidgetsEvent.PickerClosed) },
+            railSetup = railSetup,
         )
     }
     state.options?.let { options ->

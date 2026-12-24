@@ -10,8 +10,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.rail.RailLayout
+import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
+import dev.sebesta.dastlauncher.core.ui.rail.railGlyphHeight
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import kotlin.math.max
 import kotlin.math.min
 
@@ -214,25 +216,11 @@ private fun Density.railLayout(
     columnBottom = bottom,
     entryCount = entryCount,
     stripWidth = stripWidth,
-    minPitch = HomeTokens.MinPitch.toPx(),
-    maxPitch = HomeTokens.MaxPitch.toPx(),
+    minPitch = RailTokens.MinPitch.toPx(),
+    maxPitch = RailTokens.MaxPitch.toPx(),
     thumbSide = thumbSide,
     leftInset = window.leftInset,
     rightInset = window.rightInset,
     glyphHeight = railGlyphHeight(),
     topLimit = window.topInset,
-)
-
-internal fun Density.railGlyphHeight(pitch: Float = Float.POSITIVE_INFINITY): Float = maxOf(
-    railFontPx(pitch) * HomeTokens.GLYPH_CAP_SHARE,
-    railSymbolPx(HomeTokens.StarGlyphSize, pitch),
-    railSymbolPx(HomeTokens.GearGlyphSize, pitch),
-)
-
-internal fun Density.railSymbolPx(size: Dp, pitch: Float): Float =
-    min(size.toPx(), pitch * HomeTokens.SYMBOL_PITCH_FILL)
-
-internal fun Density.railFontPx(pitch: Float = Float.POSITIVE_INFINITY): Float = min(
-    HomeTokens.GlyphFontSize.value * min(fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE) * density,
-    pitch * HomeTokens.GLYPH_PITCH_FILL / HomeTokens.GLYPH_CAP_SHARE,
 )

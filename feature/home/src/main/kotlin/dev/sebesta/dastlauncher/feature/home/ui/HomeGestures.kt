@@ -29,6 +29,15 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.core.ui.rail.RailConfig
+import dev.sebesta.dastlauncher.core.ui.rail.RailController
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
+import dev.sebesta.dastlauncher.core.ui.rail.RailHaptics
+import dev.sebesta.dastlauncher.core.ui.rail.RailLayout
+import dev.sebesta.dastlauncher.core.ui.rail.TickStrength
+import dev.sebesta.dastlauncher.core.ui.rail.bubblePath
+import dev.sebesta.dastlauncher.core.ui.rail.rememberRailHaptics
+import dev.sebesta.dastlauncher.core.ui.rail.rememberWaveShape
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
@@ -41,11 +50,7 @@ import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.gesture.toHomeEvent
-import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapConfig
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
-import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
-import dev.sebesta.dastlauncher.feature.home.rail.TickStrength
 
 internal class HomeGestures(
     val controller: RailController,

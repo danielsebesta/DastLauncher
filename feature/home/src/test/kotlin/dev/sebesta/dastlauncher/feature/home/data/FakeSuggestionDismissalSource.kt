@@ -12,4 +12,8 @@ internal class FakeSuggestionDismissalSource : SuggestionDismissalSource {
     override suspend fun dismiss(key: AppKey) {
         stored.value += key
     }
+
+    override suspend fun restore(key: AppKey) {
+        stored.value -= key
+    }
 }

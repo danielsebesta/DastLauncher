@@ -82,7 +82,7 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Swipe row right").performScrollTo()
         composeRule.onNodeWithText("Swipe row right").performClick()
 
-        composeRule.onAllNodesWithText("Open app menu").assertCountEquals(3)
+        composeRule.onAllNodesWithText("Notifications and shortcuts").assertCountEquals(3)
         composeRule.onNodeWithText("Open app info").assertIsDisplayed()
         composeRule.onAllNodesWithText("Open an app").assertCountEquals(0)
     }

@@ -100,8 +100,13 @@ fun pendingUndoTracker(windowMs: Long = UndoTracker.DEFAULT_WINDOW_MS): UndoTrac
 
 fun PendingUndoAction.undoRefusalOrNull(): UndoRefusal? = when (this) {
     is PendingUndoAction.FolderDeleted -> refusalOrNull()
+
     is PendingUndoAction.AppHidden -> refusalOrNull()
+
     is PendingUndoAction.FavouriteRemoved -> refusalOrNull()
+
+    is PendingUndoAction.SuggestionDismissed ->
+        UndoRefusal.PrivateEntry.takeIf { entry.profileKind == ProfileKind.Private }
 }
 
 private fun PendingUndoAction.FolderDeleted.refusalOrNull(): UndoRefusal? = when {

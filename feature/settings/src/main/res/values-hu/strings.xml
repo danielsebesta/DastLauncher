@@ -138,7 +138,7 @@
   <string name="settings_action_quick_settings">Gyorsbeállítások</string>
   <string name="settings_action_lock_screen">Képernyő lezárása</string>
   <string name="settings_action_open_settings">Beállítások megnyitása</string>
-  <string name="settings_action_open_app_sheet">Alkalmazásmenü megnyitása</string>
+  <string name="settings_action_open_app_sheet">Értesítések és parancsikonok</string>
   <string name="settings_action_open_app_info">Alkalmazásinformációk megnyitása</string>
   <string name="settings_action_open_app">Alkalmazás megnyitása</string>
   <string name="settings_gesture_needs_lock_service">Képernyőzár-szolgáltatás szükséges</string>

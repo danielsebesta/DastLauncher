@@ -51,6 +51,7 @@ import dev.sebesta.dastlauncher.feature.search.ui.ResultsList
 import dev.sebesta.dastlauncher.feature.search.ui.SearchField
 import dev.sebesta.dastlauncher.feature.search.ui.SearchKeyboardButton
 import dev.sebesta.dastlauncher.feature.search.ui.WebPrivacyDialog
+import dev.sebesta.dastlauncher.feature.search.ui.pullToClose
 import dev.sebesta.dastlauncher.feature.search.ui.resultEntries
 import dev.sebesta.dastlauncher.feature.search.ui.searchEngineLabel
 import dev.sebesta.dastlauncher.feature.search.ui.text
@@ -121,7 +122,9 @@ internal fun SearchScreen(
             imeVisible = imeVisible ?: WindowInsets.isImeVisible,
             contactPhotoLoader = contactPhotoLoader,
             onOpenAppOptions = onOpenAppOptions,
-            modifier = Modifier.searchEntrance(openProgress),
+            modifier = Modifier
+                .searchEntrance(openProgress)
+                .pullToClose { onEvent(SearchEvent.CloseRequested) },
         )
     }
 }

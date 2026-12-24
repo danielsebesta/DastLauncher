@@ -16,6 +16,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "Reorder favorites" can add apps too: tap "Add apps", tick the ones you want, and drag them into place.
 - Modes introduce themselves on four illustrated cards in the colors of your wallpaper. "Work" and "Evening" are ready to start from.
 - The alphabet rail comes in three sizes: Compact, Default and Large, with larger letters and a wider area to touch. When there are too many letters for the height, some turn into dots; touching a dot still picks its letter.
+- Pulling down on Search closes it, from the field or when the results are at their start.
 
 ### Changed
 - After a short look into an app you opened from the app list or a folder, the list is still where you left it, also with the home gesture. The next press of Home takes you to your favorites.
@@ -29,6 +30,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The logo in Settings > About takes the colors of your wallpaper.
 - The setup guide and the backup page no longer name another launcher. The quick way to move your favorites over is still there.
 - Tap the big icon at the top of an app's menu to change it.
+- Swiping a suggested app away can be undone, and "Don't suggest this app" is the first choice in its menu.
 
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.
@@ -43,6 +45,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The letter bubble of the alphabet has the shape of your icons again, and the star for the favorites is always an outline.
 - "Bind tag" in a mode works now: hold an NFC tag to your phone and tapping it turns the mode on. The phone listens only while it asks for the tag.
 - Modes can be set up now: choose the favorites and hidden apps of a mode from a list, and its wallpaper from your photos. A mode without favorites of its own keeps the ones on Home.
+- The arrow that opens the notifications of a favorite is there also when app names are hidden.
+- Settings > Gestures says what a swipe on an app row really opens: its notifications and shortcuts.
 
 ## [0.1.6] - 2026-12-23
 

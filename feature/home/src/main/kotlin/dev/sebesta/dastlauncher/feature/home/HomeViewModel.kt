@@ -89,6 +89,7 @@ import dev.sebesta.dastlauncher.feature.home.data.homeListSections
 import dev.sebesta.dastlauncher.feature.home.data.homeShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.pinnedShortcutIds
 import dev.sebesta.dastlauncher.feature.home.data.toFolderDeletedAction
+import dev.sebesta.dastlauncher.feature.home.data.undoModeEntry
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
@@ -268,7 +269,7 @@ class HomeViewModel @Inject internal constructor(
     private var pendingUndoKind: UndoAnnouncementKind? = null
 
     private val undoCoordinator = UndoCoordinator(
-        port = LibraryUndoRestore(library),
+        port = LibraryUndoRestore(library, restoreSuggestion = suggestedAppsHolder::restore),
         shortcutPort = object : ShortcutUndoPort {
             override suspend fun restore(
                 key: ShortcutKey,
@@ -920,7 +921,12 @@ class HomeViewModel @Inject internal constructor(
         }
 
         is HomeEvent.SuggestionDismissed -> {
-            viewModelScope.launch { suggestedAppsHolder.dismiss(event.app) }
+            viewModelScope.launch {
+                val entry = event.app.undoModeEntry()
+                if (suggestedAppsHolder.dismiss(event.app) && entry != null) {
+                    offerUndo(PendingUndoAction.SuggestionDismissed(entry), event.app.label)
+                }
+            }
             true
         }
 

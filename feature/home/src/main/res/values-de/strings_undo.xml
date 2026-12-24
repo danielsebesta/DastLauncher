@@ -6,6 +6,8 @@
   <string name="home_undo_favourite_removed">%1$s aus den Favoriten entfernt</string>
   <string name="home_undo_folder_restored">Ordner %1$s wiederhergestellt</string>
   <string name="home_undo_hidden_restored">%1$s wird wieder angezeigt</string>
+  <string name="home_undo_suggestion_dismissed">%1$s wird nicht mehr vorgeschlagen</string>
+  <string name="home_undo_suggestion_restored">%1$s kann wieder vorgeschlagen werden</string>
   <string name="home_undo_favourite_restored">%1$s wieder in den Favoriten</string>
   <string name="home_undo_restore_failed">Rückgängig machen nicht möglich. Es wurde nichts geändert.</string>
   <string name="home_undo_shortcut_restored">%1$s ist zurück</string>

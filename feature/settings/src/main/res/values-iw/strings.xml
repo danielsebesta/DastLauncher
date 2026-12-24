@@ -139,7 +139,7 @@
   <string name="settings_action_quick_settings">הגדרות מהירות</string>
   <string name="settings_action_lock_screen">נעילת המסך</string>
   <string name="settings_action_open_settings">פתיחת הגדרות</string>
-  <string name="settings_action_open_app_sheet">פתיחת תפריט האפליקציה</string>
+  <string name="settings_action_open_app_sheet">התראות וקיצורי דרך</string>
   <string name="settings_action_open_app_info">פתיחת פרטי האפליקציה</string>
   <string name="settings_action_open_app">פתיחת אפליקציה</string>
   <string name="settings_gesture_needs_lock_service">דורש שירות נעילה</string>

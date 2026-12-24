@@ -142,7 +142,7 @@
   <string name="settings_action_quick_settings">الإعدادات السريعة</string>
   <string name="settings_action_lock_screen">قفل الشاشة</string>
   <string name="settings_action_open_settings">فتح الإعدادات</string>
-  <string name="settings_action_open_app_sheet">فتح قائمة التطبيق</string>
+  <string name="settings_action_open_app_sheet">الإشعارات والاختصارات</string>
   <string name="settings_action_open_app_info">فتح معلومات التطبيق</string>
   <string name="settings_action_open_app">فتح تطبيق</string>
   <string name="settings_gesture_needs_lock_service">يتطلب خدمة قفل الشاشة</string>

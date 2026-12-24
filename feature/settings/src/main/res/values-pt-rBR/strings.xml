@@ -139,7 +139,7 @@
   <string name="settings_action_quick_settings">Configurações rápidas</string>
   <string name="settings_action_lock_screen">Bloquear tela</string>
   <string name="settings_action_open_settings">Abrir configurações</string>
-  <string name="settings_action_open_app_sheet">Abrir o menu do app</string>
+  <string name="settings_action_open_app_sheet">Notificações e atalhos</string>
   <string name="settings_action_open_app_info">Abrir informações do app</string>
   <string name="settings_action_open_app">Abrir um app</string>
   <string name="settings_gesture_needs_lock_service">Precisa do serviço de bloqueio</string>

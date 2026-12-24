@@ -55,6 +55,9 @@ internal fun AppSheetOptionGroups(
         modifier.padding(horizontal = Spacing.Large).padding(top = Spacing.Small),
         verticalArrangement = Arrangement.spacedBy(Spacing.Small),
     ) {
+        if (content.isSuggestion) {
+            SegmentedCardGroup { item { DontSuggestRow(onEvent) } }
+        }
         if (showsRows) {
             SegmentedCardGroup {
                 if (SheetAction.ReorderFavourites in offered) item { ReorderFavouritesRow(onEvent) }
@@ -66,9 +69,6 @@ internal fun AppSheetOptionGroups(
         }
         if (showsSwitches) {
             SegmentedCardGroup { appSheetSwitches(content = content, onEvent = onEvent) }
-        }
-        if (content.isSuggestion) {
-            SegmentedCardGroup { item { DontSuggestRow(onEvent) } }
         }
     }
 }

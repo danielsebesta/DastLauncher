@@ -20,8 +20,11 @@ internal class SuggestedAppsHolder @Inject constructor(
 
     val dismissed: Flow<Set<AppKey>> get() = dismissals.dismissed
 
-    suspend fun dismiss(entry: AppEntry) {
-        if (entry.profileKind == ProfileKind.Private) return
+    suspend fun dismiss(entry: AppEntry): Boolean {
+        if (entry.profileKind == ProfileKind.Private) return false
         dismissals.dismiss(entry.libraryKey())
+        return true
     }
+
+    suspend fun restore(key: AppKey) = dismissals.restore(key)
 }

@@ -106,6 +106,7 @@ private fun FavouriteItem.matches(target: LibraryTarget): Boolean = when {
 
 class LibraryUndoRestore(
     private val store: HomeLibrarySource,
+    private val restoreSuggestion: suspend (AppKey) -> Unit = {},
     private val onCommitted: suspend (PendingUndoAction) -> Unit = {},
 ) : UndoRestorePort {
     override suspend fun restore(action: PendingUndoAction): Boolean = when (action) {
@@ -115,6 +116,11 @@ class LibraryUndoRestore(
             members = action.members.map { it.toLibraryTarget() },
             favouriteIndex = action.favouritePosition,
         )
+
+        is PendingUndoAction.SuggestionDismissed -> {
+            restoreSuggestion(action.entry.toAppKey())
+            true
+        }
 
         is PendingUndoAction.AppHidden ->
             store.setHiddenLevel(action.entry.toAppKey(), action.previousLevel.toStoredLevel())

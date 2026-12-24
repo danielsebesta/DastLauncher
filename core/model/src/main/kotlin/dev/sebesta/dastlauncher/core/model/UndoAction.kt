@@ -27,11 +27,13 @@ enum class UndoAnnouncementKind {
     FolderDeleted,
     AppHidden,
     FavouriteRemoved,
+    SuggestionDismissed,
 
     ShortcutRemoved,
     FolderRestored,
     HiddenLevelRestored,
     FavouriteRestored,
+    SuggestionRestored,
     ShortcutRestored,
 }
 
@@ -85,5 +87,12 @@ sealed interface PendingUndoAction {
         override fun toString(): String =
             "PendingUndoAction.FavouriteRemoved(profileKind=${target.profileKind}, " +
                 "slotPosition=$slotPosition, folderMemberships=${folderMemberships.size})"
+    }
+
+    data class SuggestionDismissed(val entry: ModeEntry) : PendingUndoAction {
+        override val announcementKind: UndoAnnouncementKind = UndoAnnouncementKind.SuggestionDismissed
+        override val restoredAnnouncementKind: UndoAnnouncementKind = UndoAnnouncementKind.SuggestionRestored
+
+        override fun toString(): String = "PendingUndoAction.SuggestionDismissed(profileKind=${entry.profileKind})"
     }
 }

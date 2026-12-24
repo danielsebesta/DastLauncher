@@ -140,7 +140,7 @@
   <string name="settings_action_quick_settings">Rychlé nastavení</string>
   <string name="settings_action_lock_screen">Zamknout obrazovku</string>
   <string name="settings_action_open_settings">Otevřít nastavení</string>
-  <string name="settings_action_open_app_sheet">Otevřít nabídku aplikace</string>
+  <string name="settings_action_open_app_sheet">Oznámení a zkratky</string>
   <string name="settings_action_open_app_info">Otevřít informace o aplikaci</string>
   <string name="settings_action_open_app">Otevřít aplikaci</string>
   <string name="settings_gesture_needs_lock_service">Vyžaduje službu zámku</string>

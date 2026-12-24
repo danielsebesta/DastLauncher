@@ -140,7 +140,7 @@
   <string name="settings_action_quick_settings">Szybkie ustawienia</string>
   <string name="settings_action_lock_screen">Zablokuj ekran</string>
   <string name="settings_action_open_settings">Otwórz ustawienia</string>
-  <string name="settings_action_open_app_sheet">Otwórz menu aplikacji</string>
+  <string name="settings_action_open_app_sheet">Powiadomienia i skróty</string>
   <string name="settings_action_open_app_info">Otwórz informacje o aplikacji</string>
   <string name="settings_action_open_app">Otwórz aplikację</string>
   <string name="settings_gesture_needs_lock_service">Wymaga usługi blokady ekranu</string>

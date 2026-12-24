@@ -62,21 +62,21 @@ internal fun dastTypography(
     }
 }
 
-private class RoleFamilies(
+internal class RoleFamilies(
     val display: FontFamily,
     val clock: FontFamily,
     val label: FontFamily,
     val body: FontFamily,
 )
 
-private val AlloFamilies = RoleFamilies(
+internal val AlloFamilies = RoleFamilies(
     display = alloFamily(weight = 600f, opticalSize = 32f, roundness = 90f),
     clock = alloFamily(weight = 800f, opticalSize = 32f, roundness = 90f),
     label = alloFamily(weight = 500f, opticalSize = 14f, roundness = 50f),
     body = alloFamily(weight = 400f, opticalSize = 14f, roundness = 50f),
 )
 
-private val PlusJakartaFamilies = RoleFamilies(
+internal val PlusJakartaFamilies = RoleFamilies(
     display = plusJakartaSansFamily(weight = 600f),
     clock = plusJakartaSansFamily(weight = 800f),
     label = plusJakartaSansFamily(weight = 500f),

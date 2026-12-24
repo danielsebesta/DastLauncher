@@ -20,6 +20,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Widget stacks flip with a smooth transition and show small page dots below instead of arrows, so the widgets keep their full height.
 - Sliding along the alphabet keeps the other apps visible, dimmed, so you see where in the list you are. They brighten again when you lift your finger.
 - The search bar in Settings has a little space above it.
+- The font picker in Settings shows every font in its own typeface.
 
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.

@@ -55,7 +55,7 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 
 ### 2.5 Fonts
 
-26. "Font" is a list picker that previews each option in its own typeface: **Roboto Flex** (bundled, default), **Atkinson Hyperlegible Next** (bundled, made for legibility) and **System font**.
+26. "Font" is a list picker that previews each option in its own typeface, name and summary: **Allo** (bundled, default), **Plus Jakarta Sans** (bundled), **System font** and, once one was added, the user's own font file.
 27. The font applies to all of DastLauncher's own text: home, sheets, search and settings. Hosted widgets are drawn by their own apps and are not changed. A glyph missing from the chosen font is drawn from the system font, per character, so app names in any script stay readable.
 28. Only the weight axis of a bundled variable font is used. The emphasised styles (the type notes in `docs/design/type-shape-motion.md`) pick heavier weights from the same family. With "System font" the same roles ask the family for those weights and take the nearest the family has.
 29. **Choice:** bundled and system fonts only. There is no "pick a font file" and nothing is downloaded: no font catalogue and no theme catalogue either. Reason: the app has no network (the ban stays, decided 2026-12-12), a user file can be a broken or unlicensed font that breaks every screen, and each bundled font has its licence recorded in `NOTICE`.

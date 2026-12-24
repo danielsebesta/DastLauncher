@@ -71,6 +71,7 @@ internal fun PopupLayout(
             card.placeWithLayer(x, y) {
                 this.alpha = alpha()
                 clip = true
+                if (anchor != null) shadowElevation = PopupSizes.RowShadow.toPx() * reveal().coerceIn(0f, 1f)
                 shape = RevealShape(
                     start = if (anchor != null) {
                         Rect(

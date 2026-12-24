@@ -1114,7 +1114,9 @@ class HomeViewModel @Inject internal constructor(
                 sheet.open(event.app)
             }
 
-            is HomeEvent.RowPopupRequested -> rowPopups.open(event.app, event.bounds)
+            is HomeEvent.RowPopupRequested -> rowPopups.open(event.app, event.bounds, event.held)
+
+            HomeEvent.RowPopupReleased -> rowPopups.onReleased()
 
             HomeEvent.RowPopupDismissed -> rowPopups.close()
 

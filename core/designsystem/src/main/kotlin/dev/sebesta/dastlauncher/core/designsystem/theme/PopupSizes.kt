@@ -10,4 +10,6 @@ object PopupSizes {
     val ComfortableHeight = 280.dp
 
     val VerticalMargin = 16.dp
+
+    val RowShadow = 6.dp
 }

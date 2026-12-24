@@ -30,6 +30,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The font picker in Settings shows every font in its own typeface.
 - Rows on Home and in the app list light up under your finger right away, even on a quick tap, and the icon gives a little.
 - The favorites sit closer to the clock and the lines under it.
+- Swipe an app sideways and its notifications and shortcuts open right under your finger. Move back to fold them into the row. Your home screen no longer goes dark behind them.
 - The logo in Settings > About takes the colors of your wallpaper.
 - The setup guide and the backup page no longer name another launcher. The quick way to move your favorites over is still there.
 - Tap the big icon at the top of an app's menu to change it.

@@ -451,7 +451,7 @@ class HomeScreenTest {
     fun aShortSwipeTowardTheThumbEdgeSpringsBackAndAsksForNothing() {
         show(ready(thumbSide = ThumbSide.Right))
 
-        swipeRow("Phone", dxPx = 120f)
+        swipeRow("Phone", dxPx = 72f)
 
         assertTrue(events.isEmpty())
     }

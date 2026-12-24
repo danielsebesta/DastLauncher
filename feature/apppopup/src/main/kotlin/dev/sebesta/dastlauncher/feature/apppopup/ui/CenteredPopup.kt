@@ -53,7 +53,8 @@ internal fun CenteredPopup(
     content: @Composable (requestClose: () -> Unit) -> Unit,
 ) {
     ExpressiveMotion {
-        val reveal = rememberPopupReveal(onClose = onClose, visible = visible, onExit = onExit)
+        val growsFromRow = anchor != null
+        val reveal = rememberPopupReveal(onClose = onClose, visible = visible, onExit = onExit, quick = growsFromRow)
         Box(
             modifier
                 .fillMaxSize()
@@ -63,7 +64,7 @@ internal fun CenteredPopup(
                     escape
                 },
         ) {
-            PopupScrim(alpha = { reveal.progress }, onDismiss = reveal::close)
+            PopupScrim(alpha = { reveal.progress }, onDismiss = reveal::close, dims = !growsFromRow)
             PopupLayout(
                 anchor = anchor,
                 thumbSide = environment.thumbSide,
@@ -72,7 +73,12 @@ internal fun CenteredPopup(
                 reveal = { reveal.growth },
                 alpha = { reveal.opacity },
             ) {
-                PopupCard(title = title, onDismiss = reveal::close, footer = footer) { content(reveal::close) }
+                PopupCard(
+                    title = title,
+                    onDismiss = reveal::close,
+                    footer = footer,
+                    modifier = if (growsFromRow) Modifier.closesOnSideSwipe(reveal::close) else Modifier,
+                ) { content(reveal::close) }
             }
             PopupNoticeHost(
                 notice = environment.notice,

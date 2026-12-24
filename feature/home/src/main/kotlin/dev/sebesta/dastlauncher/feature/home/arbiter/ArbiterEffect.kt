@@ -11,13 +11,17 @@ internal sealed interface ArbiterEffect {
 
     data class SwipeMoved(val key: String, val pull: Float, val towardThumb: Boolean = true) : ArbiterEffect
 
-    data class SwipeArmed(val key: String) : ArbiterEffect
+    data class SwipeArmed(val key: String, val opensPopup: Boolean = false) : ArbiterEffect
 
-    data class SwipeDisarmed(val key: String) : ArbiterEffect
+    data class SwipeDisarmed(val key: String, val opensPopup: Boolean = false) : ArbiterEffect
 
-    data class SwipeCommitted(val key: String, val towardThumb: Boolean = true) : ArbiterEffect
+    data class SwipeCommitted(
+        val key: String,
+        val towardThumb: Boolean = true,
+        val opensPopup: Boolean = false,
+    ) : ArbiterEffect
 
-    data class SwipeCancelled(val key: String) : ArbiterEffect
+    data class SwipeCancelled(val key: String, val opensPopup: Boolean = false) : ArbiterEffect
 
     data class EmptySpaceSwipePulled(val distance: Float) : ArbiterEffect
 

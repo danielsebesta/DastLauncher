@@ -50,6 +50,7 @@ import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.gesture.toHomeEvent
+import dev.sebesta.dastlauncher.feature.home.popup.HeldRowPopup
 import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapConfig
 
 internal class HomeGestures(
@@ -131,6 +132,10 @@ internal class HomeGestures(
     var favouriteKeys: List<String> = emptyList()
 
     private var touchedRow: RowRef? = null
+    private val popup = HeldRowPopup(
+        requestFor = { key, held -> rowPopupRequest(appsById[key], touchedRow?.takeIf { it.id == key }, bounds, held) },
+        onEvent = { onEvent(it) },
+    )
     private var touchedWidgetSlot: WidgetSlotState? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
@@ -184,6 +189,7 @@ internal class HomeGestures(
                 touchedRow = touchedRow,
                 topLine = topLine,
                 suggestions = suggestionsByKey.keys,
+                apps = appsById.keys,
             )
         }
         touchCaughtTheList = target != TouchTarget.Other && column.listState.isScrollInProgress
@@ -244,16 +250,26 @@ internal class HomeGestures(
 
     private fun handleRow(effect: ArbiterEffect) {
         when (effect) {
-            is ArbiterEffect.SwipeMoved -> {
-                val edgeSign = if (effect.towardThumb) thumbSide.edgeSign else -thumbSide.edgeSign
-                swipe.pull(effect.key, effect.pull * edgeSign)
+            is ArbiterEffect.SwipeMoved -> if (!popup.held) {
+                swipe.pull(effect.key, effect.pull * thumbSide.signOf(effect.towardThumb))
             }
 
-            is ArbiterEffect.SwipeArmed -> haptics.tick(TickStrength.Boundary)
+            is ArbiterEffect.SwipeArmed -> if (effect.opensPopup) {
+                haptics.tick(TickStrength.Letter)
+                swipe.release(animated = !reducedMotion, spec = spatialSpec)
+                popup.open(effect.key, held = true)
+            } else {
+                haptics.tick(TickStrength.Boundary)
+            }
 
-            is ArbiterEffect.SwipeDisarmed -> haptics.tick(TickStrength.Letter)
+            is ArbiterEffect.SwipeDisarmed -> if (effect.opensPopup) {
+                popup.fold()
+            } else {
+                haptics.tick(TickStrength.Letter)
+            }
 
             is ArbiterEffect.SwipeCommitted -> {
+                if (effect.opensPopup) return popup.release()
                 swipe.release(animated = !reducedMotion, spec = spatialSpec)
                 val suggestion = suggestionsByKey[effect.key]
                 if (suggestion != null) {
@@ -264,7 +280,10 @@ internal class HomeGestures(
                 runRowSwipe(effect.key, action)
             }
 
-            is ArbiterEffect.SwipeCancelled -> swipe.release(animated = !reducedMotion, spec = spatialSpec)
+            is ArbiterEffect.SwipeCancelled -> {
+                popup.fold()
+                swipe.release(animated = !reducedMotion, spec = spatialSpec)
+            }
 
             is ArbiterEffect.LongPressed -> {
                 haptics.tick(TickStrength.Boundary)
@@ -288,19 +307,10 @@ internal class HomeGestures(
         val shortcut = shortcutsByKey[key]
         when {
             action == GestureAction.Nothing -> Unit
-
             key.isFolderKey() -> requestFolder(key)
-
             shortcut != null -> onEvent(HomeEvent.ShortcutOptionsRequested(shortcut))
-
             app == null -> Unit
-
-            action == GestureAction.OpenAppSheet ->
-                touchedRow
-                    ?.takeIf { it.id == key }
-                    ?.let { bounds.boundsOf(it.layer, it.id) }
-                    ?.let { onEvent(HomeEvent.RowPopupRequested(app, it.toSourceBounds())) }
-
+            action == GestureAction.OpenAppSheet -> popup.open(key, held = false)
             else -> rowSwipeEvent(action, app)?.let(onEvent)
         }
     }
@@ -349,6 +359,13 @@ internal class HomeGestures(
             if (!choosing) highlighted = null
         }
     }
+}
+
+private fun ThumbSide.signOf(towardThumb: Boolean): Float = if (towardThumb) edgeSign else -edgeSign
+
+private fun rowPopupRequest(app: AppEntry?, row: RowRef?, bounds: RowBoundsRegistry, held: Boolean): HomeEvent? {
+    val place = row?.let { bounds.boundsOf(it.layer, it.id) }
+    return if (app == null || place == null) null else HomeEvent.RowPopupRequested(app, place.toSourceBounds(), held)
 }
 
 internal fun HomeGestures.reorder(fromIndex: Int, toIndex: Int) {
@@ -479,6 +496,7 @@ private fun touchTargetAt(
     touchedRow: RowRef?,
     topLine: Float,
     suggestions: Set<String>,
+    apps: Set<String>,
 ): TouchTarget = when {
     actionButtonBounds.contains(position) -> TouchTarget.ActionButton
 
@@ -497,6 +515,7 @@ private fun touchTargetAt(
             row.id,
             favourite = row.layer == RowLayer.Favourites,
             suggestion = row.id in suggestions,
+            hasPopup = row.id in apps && row.id !in suggestions,
         )
     } ?: if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
 }

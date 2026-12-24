@@ -210,7 +210,9 @@ private fun BindingRow(
     val action = state.gestures[gesture]
     val value = when (action) {
         is GestureAction.OpenApp -> state.gestureAppOptions.firstOrNull { option ->
-            option.packageName == action.packageName && option.activityName == action.activityName
+            option.packageName == action.packageName &&
+                option.activityName == action.activityName &&
+                option.profile == action.profile
         }?.label ?: action.packageName
 
         else -> stringResource(action.labelRes() ?: R.string.settings_action_nothing)

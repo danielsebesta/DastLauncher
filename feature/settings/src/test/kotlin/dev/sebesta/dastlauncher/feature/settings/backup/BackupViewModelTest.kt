@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallOrigin
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -257,6 +258,22 @@ class BackupViewModelTest {
         val plan = applier.applied.single()
         assertNull(plan.applied.hiddenApps)
         assertEquals(BackupSection.entries.toSet() - BackupSection.HIDDEN_APPS, importRequests.selected)
+    }
+
+    @Test
+    fun tickingASectionKeepsTheConfirmationOpenWhileThePlanIsUpdated() = runTest {
+        importableViewModel()
+        val viewModel = viewModel()
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        viewModel.onEvent(BackupEvent.SectionToggled(BackupSection.HIDDEN_APPS))
+
+        val shown = (viewModel.uiState.value.step as BackupStep.Confirm).summary
+        assertFalse(BackupSection.HIDDEN_APPS in shown.selectedSections)
+        advanceUntilIdle()
+        val planned = (viewModel.uiState.value.step as BackupStep.Confirm).summary
+        assertFalse(BackupSection.HIDDEN_APPS in planned.selectedSections)
     }
 
     @Test

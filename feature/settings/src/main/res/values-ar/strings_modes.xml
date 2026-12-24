@@ -18,6 +18,7 @@
     <string name="settings_mode_name_counter">%1$d من %2$d</string>
     <string name="settings_mode_favourites">المفضلة في هذا الوضع</string>
     <string name="settings_mode_hidden">مخفي في هذا الوضع</string>
+    <string name="settings_mode_favourites_same">كما في الشاشة الرئيسية</string>
     <plurals name="settings_mode_apps_count">
       <item quantity="zero">لا تطبيقات</item>
       <item quantity="one">تطبيق واحد</item>
@@ -29,6 +30,7 @@
     <string name="settings_mode_wallpaper">الخلفية</string>
     <string name="settings_mode_wallpaper_none">لا شيء</string>
     <string name="settings_mode_wallpaper_set">مختارة، تُطبَّق أثناء نشاط هذا الوضع</string>
+    <string name="settings_mode_wallpaper_stays">تبقى بعد انتهاء الوضع</string>
     <string name="settings_mode_wallpaper_clear">إزالة</string>
     <string name="settings_mode_schedule">الجدول</string>
     <string name="settings_mode_schedule_none">يدوي فقط</string>

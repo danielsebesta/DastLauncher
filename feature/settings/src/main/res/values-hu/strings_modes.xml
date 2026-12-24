@@ -18,6 +18,7 @@
     <string name="settings_mode_name_counter">%1$d / %2$d</string>
     <string name="settings_mode_favourites">Kedvencek ebben a módban</string>
     <string name="settings_mode_hidden">Ebben a módban rejtett</string>
+    <string name="settings_mode_favourites_same">Ugyanaz, mint a kezdőlapon</string>
     <plurals name="settings_mode_apps_count">
       <item quantity="one">%1$d alkalmazás</item>
       <item quantity="other">%1$d alkalmazás</item>
@@ -25,6 +26,7 @@
     <string name="settings_mode_wallpaper">Háttérkép</string>
     <string name="settings_mode_wallpaper_none">Nincs</string>
     <string name="settings_mode_wallpaper_set">Kiválasztva, amíg ez a mód aktív</string>
+    <string name="settings_mode_wallpaper_stays">A mód végén is megmarad</string>
     <string name="settings_mode_wallpaper_clear">Eltávolítás</string>
     <string name="settings_mode_schedule">Ütemezés</string>
     <string name="settings_mode_schedule_none">Csak kézi</string>

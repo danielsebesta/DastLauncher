@@ -18,6 +18,7 @@
   <string name="settings_mode_name_counter">%1$d z %2$d</string>
   <string name="settings_mode_favourites">Ulubione w tym trybie</string>
   <string name="settings_mode_hidden">Ukryte w tym trybie</string>
+  <string name="settings_mode_favourites_same">Takie jak na ekranie głównym</string>
   <plurals name="settings_mode_apps_count">
     <item quantity="one">%1$d aplikacja</item>
     <item quantity="few">%1$d aplikacje</item>
@@ -27,6 +28,7 @@
   <string name="settings_mode_wallpaper">Tapeta</string>
   <string name="settings_mode_wallpaper_none">Brak</string>
   <string name="settings_mode_wallpaper_set">Wybrana, stosowana, gdy tryb jest aktywny</string>
+  <string name="settings_mode_wallpaper_stays">Zostaje po zakończeniu trybu</string>
   <string name="settings_mode_wallpaper_clear">Usuń</string>
   <string name="settings_mode_schedule">Harmonogram</string>
   <string name="settings_mode_schedule_none">Tylko ręcznie</string>

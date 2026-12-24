@@ -55,7 +55,7 @@ object ModeTriggers {
 }
 
 fun overlayFavourites(userFavourites: List<ModeEntry>, mode: LauncherMode?): List<ModeEntry> =
-    mode?.sanitised()?.favourites ?: userFavourites
+    mode?.sanitised()?.favourites.orEmpty().ifEmpty { userFavourites }
 
 fun overlayHiddenExtra(userHidden: List<ModeEntry>, mode: LauncherMode?): List<ModeEntry> {
     val extra = mode?.sanitised()?.hidden.orEmpty()

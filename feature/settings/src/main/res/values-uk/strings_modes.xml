@@ -18,6 +18,7 @@
   <string name="settings_mode_name_counter">%1$d з %2$d</string>
   <string name="settings_mode_favourites">Обране в цьому режимі</string>
   <string name="settings_mode_hidden">Приховане в цьому режимі</string>
+  <string name="settings_mode_favourites_same">Як на головному екрані</string>
   <plurals name="settings_mode_apps_count">
     <item quantity="one">%1$d додаток</item>
     <item quantity="few">%1$d додатки</item>
@@ -27,6 +28,7 @@
   <string name="settings_mode_wallpaper">Шпалери</string>
   <string name="settings_mode_wallpaper_none">Немає</string>
   <string name="settings_mode_wallpaper_set">Вибрано, застосовується, поки режим активний</string>
+  <string name="settings_mode_wallpaper_stays">Лишається після режиму</string>
   <string name="settings_mode_wallpaper_clear">Вилучити</string>
   <string name="settings_mode_schedule">Розклад</string>
   <string name="settings_mode_schedule_none">Лише вручну</string>

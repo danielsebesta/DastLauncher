@@ -18,6 +18,7 @@
     <string name="settings_mode_name_counter">%1$d / %2$d</string>
     <string name="settings_mode_favourites">Bu moddaki favoriler</string>
     <string name="settings_mode_hidden">Bu modda gizli</string>
+    <string name="settings_mode_favourites_same">Ana ekrandakiyle aynı</string>
     <plurals name="settings_mode_apps_count">
       <item quantity="one">%1$d uygulama</item>
       <item quantity="other">%1$d uygulama</item>
@@ -25,6 +26,7 @@
     <string name="settings_mode_wallpaper">Duvar kâğıdı</string>
     <string name="settings_mode_wallpaper_none">Yok</string>
     <string name="settings_mode_wallpaper_set">Seçildi, bu mod etkinken uygulanır</string>
+    <string name="settings_mode_wallpaper_stays">Mod bitince de kalır</string>
     <string name="settings_mode_wallpaper_clear">Kaldır</string>
     <string name="settings_mode_schedule">Zamanlama</string>
     <string name="settings_mode_schedule_none">Yalnızca elle</string>

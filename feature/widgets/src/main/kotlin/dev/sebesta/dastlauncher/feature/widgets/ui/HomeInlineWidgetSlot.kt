@@ -252,6 +252,7 @@ internal fun InlineItemBody(
     optionActionsOverride: HostedWidgetOptionActions? = null,
     heightDpOverride: Int? = null,
     maxHeightDpOverride: Int? = null,
+    resizesItself: Boolean = true,
 ) {
     val appWidgetId = placement.appWidgetId
     when {
@@ -282,7 +283,7 @@ internal fun InlineItemBody(
             optionActions = optionActionsOverride ?: hostedWidgetOptionActions(placement, actions),
             onTouchDown = onTouchDown,
             onBoundsChange = onBoundsChange,
-            resizing = actions.resizingUuid == placement.uuid,
+            resizing = resizesItself && actions.resizingUuid == placement.uuid,
             resizeBounds = actions.resizeBounds,
             onResizeHeight = actions.onResizeHeight,
             onResizeEnd = actions.onResizeEnd,
@@ -343,32 +344,27 @@ internal fun PlacedWidgetContent(
         resolvedHeightDp
     }
 
-    val hosted: @Composable (Int, Int, Modifier) -> Unit = { minHeightDp, maxAllowedDp, hostedModifier ->
+    WidgetResizeFrame(
+        resizing = resizing,
+        heightDp = resolvedHeightDp,
+        bounds = resizeBounds,
+        onHeightChange = onResizeHeight,
+        onDone = onResizeEnd,
+        modifier = modifier,
+        onBoundsChange = onEditorBounds,
+    ) {
         HostedWidgetView(
             view = view,
             label = hostedLabel,
-            minHeightDp = minHeightDp,
-            maxHeightDp = maxAllowedDp,
+            minHeightDp = resolvedHeightDp,
+            maxHeightDp = maxHeightDp,
             optionsActionLabel = optionsLabel,
             onOptions = onOptions,
             onTouchDown = onTouchDown,
             onBoundsChange = onBoundsChange,
-            modifier = hostedModifier,
             moveActions = moveActions,
             optionActions = optionActions,
         )
-    }
-    if (resizing && resizeBounds != null) {
-        WidgetResizeFrame(
-            currentHeightDp = resolvedHeightDp,
-            bounds = resizeBounds,
-            onHeightChange = onResizeHeight,
-            onDone = onResizeEnd,
-            modifier = modifier,
-            onBoundsChange = onEditorBounds,
-        ) { previewHeightDp -> hosted(previewHeightDp, previewHeightDp, Modifier) }
-    } else {
-        hosted(resolvedHeightDp, maxHeightDp, modifier)
     }
 }
 

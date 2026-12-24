@@ -142,16 +142,25 @@ private fun ClockWidgetHost(
     } else {
         placement.savedLabel
     }
-    HostedWidgetView(
-        view = view,
-        label = hostedLabel,
-        minHeightDp = resolvedHeightDp,
-        maxHeightDp = maxHeightDp,
-        optionsActionLabel = stringResource(R.string.widgets_options),
-        onOptions = { actions.onOptions(placement.uuid) },
-        onTouchDown = {},
-        onBoundsChange = { rect -> slot.bounds = rect },
+    WidgetResizeFrame(
+        resizing = actions.resizingUuid == placement.uuid,
+        heightDp = resolvedHeightDp,
+        bounds = actions.resizeBounds,
+        onHeightChange = actions.onResizeHeight,
+        onDone = actions.onResizeEnd,
         modifier = modifier,
-        optionActions = hostedWidgetOptionActions(placement, actions),
-    )
+        onBoundsChange = { slot.editorBounds = it },
+    ) {
+        HostedWidgetView(
+            view = view,
+            label = hostedLabel,
+            minHeightDp = resolvedHeightDp,
+            maxHeightDp = maxHeightDp,
+            optionsActionLabel = stringResource(R.string.widgets_options),
+            onOptions = { actions.onOptions(placement.uuid) },
+            onTouchDown = {},
+            onBoundsChange = { rect -> slot.bounds = rect },
+            optionActions = hostedWidgetOptionActions(placement, actions),
+        )
+    }
 }

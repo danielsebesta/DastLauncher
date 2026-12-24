@@ -78,7 +78,9 @@ class WidgetOptionsStateTest {
         assertEquals("Agenda", options.label)
         assertTrue(options.fullWidth)
         assertTrue(options.fillsScreen)
-        assertTrue(options.canResize)
+        assertFalse(options.canResize)
+        val inColumn = widget.copy(fillsScreen = false)
+        assertTrue(WidgetOptionsState.from(inColumn, listOf(inColumn), resizable).canResize)
     }
 
     @Test

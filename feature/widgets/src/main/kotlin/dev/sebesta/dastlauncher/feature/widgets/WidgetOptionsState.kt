@@ -40,7 +40,7 @@ internal data class WidgetOptionsState(
             return WidgetOptionsState(
                 uuid = placement.uuid,
                 label = placement.savedLabel,
-                canResize = !popup && WidgetResizePolicy.isVerticallyResizable(info),
+                canResize = !popup && !placement.fillsScreen && WidgetResizePolicy.isVerticallyResizable(info),
                 canReconfigure = WidgetReconfigurePolicy.canReconfigure(info),
                 canOpenSettings = WidgetSettingsPolicy.hasSettings(info),
                 fullWidth = !popup && placement.fullWidth,

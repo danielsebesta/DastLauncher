@@ -28,6 +28,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewOutlineProvider
 import androidx.annotation.RequiresApi
+import androidx.annotation.VisibleForTesting
 
 internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(context) {
     private var claimed = false
@@ -38,6 +39,15 @@ internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(conte
     internal var sizeReporter: (AppWidgetHostView, Float, Float) -> Unit = WidgetSizeReport::sendSafely
 
     internal var onTouchDown: (() -> Unit)? = null
+
+    private var reportPending = false
+
+    @VisibleForTesting
+    internal fun reportSizeNow() {
+        reportPending = false
+        val density = resources.displayMetrics.density
+        sizeReporter(this, width / density, height / density)
+    }
 
     init {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) clipToSystemRadius()
@@ -80,8 +90,12 @@ internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(conte
     override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
         super.onSizeChanged(width, height, oldWidth, oldHeight)
         if (width > 0 && height > 0) {
-            val density = resources.displayMetrics.density
-            sizeReporter(this, width / density, height / density)
+            if (oldWidth == 0 || oldHeight == 0) {
+                reportSizeNow()
+            } else if (!reportPending) {
+                reportPending = true
+                postDelayed(::reportSizeNow, REPORT_EVERY_MILLIS)
+            }
         }
         invalidateOutline()
     }
@@ -97,3 +111,5 @@ internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(conte
         clipToOutline = true
     }
 }
+
+private const val REPORT_EVERY_MILLIS = 100L

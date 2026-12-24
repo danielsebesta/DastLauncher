@@ -150,10 +150,11 @@ fun rememberHomeWidgets(
                 HomeInlineSlotContent(viewModel.uiState, viewModel.session, viewModel::onEvent, slot)
             },
             clockContent = { slot, modifier ->
+                val current by viewModel.uiState.collectAsStateWithLifecycle()
                 ClockReplacementContent(
                     uiState = viewModel.uiState,
                     session = viewModel.session,
-                    actions = placedActions(viewModel::onEvent),
+                    actions = placedActions(viewModel::onEvent, current.resizingUuid, current.resizeBounds),
                     slot = slot,
                     modifier = modifier,
                 )

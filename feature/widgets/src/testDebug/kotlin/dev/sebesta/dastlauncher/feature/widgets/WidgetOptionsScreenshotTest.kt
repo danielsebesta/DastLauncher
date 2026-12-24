@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -23,6 +24,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureNodeImageWhenSettled
@@ -131,18 +133,21 @@ internal class WidgetOptionsScreenshotTest(
                 onEvent = {},
             )
 
-            OptionsScene.ResizeFrame -> WidgetResizeFrame(
-                currentHeightDp = CURRENT_DP,
-                bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
-                onHeightChange = {},
-                onDone = {},
-            ) { heightDp ->
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(heightDp.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant),
-                )
+            OptionsScene.ResizeFrame -> Box(Modifier.padding(vertical = Sizes.MinTouchTarget)) {
+                WidgetResizeFrame(
+                    resizing = true,
+                    heightDp = CURRENT_DP,
+                    bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
+                    onHeightChange = {},
+                    onDone = {},
+                ) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(CURRENT_DP.dp)
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                    )
+                }
             }
         }
     }

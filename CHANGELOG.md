@@ -9,10 +9,17 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed
+- Going home with the gesture, the window of the app turns into its icon: the icon grows out of the middle of the window, shrinks with it and settles in its place.
 - Every letter of the alphabet rail stays at the same height: at rest, under your finger, in the app list and when you choose a widget. Under the finger the letters only bow sideways. The sliders replace the three sizes and "Rail moves with your finger"; your choice carries over.
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
+- Touching the alphabet opens the app list right at the letter. For an instant the favorites used to flash in the wrong place.
+- Opening and closing Search no longer draws your home screen and the results over each other.
+- Swiping an app opens its card without a jump: the icon and name stay under your finger while the card appears around them, and fold back into the row the same way. The alphabet fades away beside it instead of vanishing.
+- Closing the app list no longer slides the favorites over the lines under the clock; they come in together.
+- Menus and sheets slide away when you pick something in them, instead of vanishing at once.
+- Resizing a widget is smooth: your home screen no longer jumps when you start or finish, the edge follows your finger exactly and then glides into place, and the new height no longer flashes back. It also works for a stack and for a widget in place of the clock.
 - A player card you swipe away stays away for that song or video. It came back on its own when the player, YouTube for one, reported its pause. The next song or video shows it again.
 
 ## [0.1.7] - 2026-12-24

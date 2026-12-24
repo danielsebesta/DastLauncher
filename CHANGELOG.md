@@ -17,6 +17,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Changed
 - The alphabet rail runs from the top of the screen down to the button instead of ending halfway.
 - Widget stacks flip with a smooth transition and show small page dots below instead of arrows, so the widgets keep their full height.
+- Sliding along the alphabet keeps the other apps visible, dimmed, so you see where in the list you are. They brighten again when you lift your finger.
 
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.

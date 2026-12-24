@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
+import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.motion.expressiveSpatialSpec
 import dev.sebesta.dastlauncher.feature.home.HomeSection
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -46,7 +47,7 @@ internal class HomeColumnState(
     var entryItemIndexes: List<Int> = listOf(0)
 
     var reducedMotion = false
-    var maskWhileScrubbing = true
+    var maskWhileScrubbing by mutableStateOf(true)
 
     var landingLift = 0
 
@@ -73,9 +74,14 @@ internal class HomeColumnState(
 
     val scrubbedEntry: Int? get() = position.scrubbedEntry
 
-    val masked: Boolean get() = maskWhileScrubbing && scrubbedEntry != null
+    val masked: Boolean by derivedStateOf { maskWhileScrubbing && scrubbedEntry != null }
 
-    val maskShare: Float get() = if (masked) 1f else mask.value
+    val maskShare: Float
+        get() = when {
+            masked -> 1f
+            reducedMotion -> 0f
+            else -> mask.value
+        }
 
     val coversHome: Boolean by derivedStateOf { listOpen && scrubbedEntry != 0 }
 
@@ -244,11 +250,13 @@ internal fun rememberHomeColumnState(
         spatial = expressiveSpatialSpec(),
         distance = closeShift,
     )
+    var liftSpec = effectsSpec
+    ExpressiveMotion { liftSpec = MaterialTheme.motionScheme.defaultEffectsSpec() }
     LaunchedEffect(column.masked, reducedMotion) {
         when {
             column.masked -> column.mask.snapTo(1f)
             reducedMotion -> column.mask.snapTo(0f)
-            else -> column.mask.animateTo(0f, effectsSpec)
+            else -> column.mask.animateTo(0f, liftSpec)
         }
     }
 

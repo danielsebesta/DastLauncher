@@ -110,7 +110,7 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 | Wallpaper accent uses the platform scheme on API 31+ | Our own extraction everywhere | Matches the rest of the phone; one path for seeds below 31 |
 | Presets are named seeds | Hand-picked tonal palettes | One generator, so contrast is guaranteed |
 | Typographic clock styles | A clock designer or face gallery | Out of scope in the glance spec; no new accessibility work |
-| Bundled and system fonts only | Importing font files | Offline, safe and licensed |
+| Bundled fonts, the system font and one checked font file from the phone | Downloading fonts, a font catalogue | Offline, safe and licensed |
 | Three densities with a 48 dp floor | A free row-height slider | The touch target rule cannot be broken |
 | Sample pane built from real composables | A static screenshot | It cannot drift from the real screen |
 | Icon packs defer to icon-packs.md | A second description here | One owner for the rules |
@@ -203,7 +203,7 @@ Checked against developer.android.com on 2026-12-12.
 9. A table test of the on-wallpaper pair covers: a light wallpaper with the dark-text hint at 0 % dim gives dark text; the same wallpaper at 60 % dim gives light text; a dark wallpaper gives light text at every dim; a null colour gives light text and a fixed scrim; dimming never turns light text dark.
 10. At 80 % dim a screenshot pixel on bare wallpaper is 80 % darker than at 0 %; rows and widgets are not dimmed; a sheet's own scrim is unchanged.
 11. The three fonts render differently in a screenshot of the same sample; with a system font, a font scale of 2.0 and bold text on, no label in the sample is truncated; a glyph from a script the bundled fonts lack (for example Japanese) still draws.
-12. A manifest test shows no `INTERNET` permission, and the font list has exactly two bundled files and the system font.
+12. A manifest test shows no `INTERNET` permission, and the font list has exactly two bundled files, the system font and, once added, the user's own file.
 13. The one-line clock styles stay on one line at font scale 2.0 on a 360 dp wide window, the two-line styles on two; "Bold and light" uses a heavier weight for the hour than for the minutes; the digits read left to right in an Arabic locale.
 14. Density measured on rows gives minimum heights of 48, 56 and 64 dp at font scale 1.0 and never under 48 dp; a row grows at font scale 2.0; search results, the rail and sheets are unchanged by the setting.
 15. With Left selected, the rail strip and letter bubble are on the physical left, the favourites stay left-aligned (rows start after the strip), and "toward the thumb side" in a gesture test means leftward; with a right-to-left locale and Right selected, the rail is on the physical right.
@@ -218,7 +218,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 9. Out of scope for 1.0
 
-A theme store or catalogue, whether downloaded or bundled as a feed, sharing or importing theme files; paid or locked options; imported or downloaded fonts; a text-size slider; analogue clocks, clock faces and a clock designer; a theme that follows the wallpaper's brightness or a schedule; per-app colours or themes; wallpaper blur and a wallpaper picker; custom icon shapes and per-app shapes; generated monochrome icons; icon sizes or label sizes set apart from density; a free row-height slider; scheme style pickers; sound and haptic themes.
+A theme store or catalogue, whether downloaded or bundled as a feed, sharing or importing theme files; paid or locked options; downloaded fonts, more than one imported font file; a text-size slider; analogue clocks, clock faces and a clock designer; a theme that follows the wallpaper's brightness or a schedule; per-app colours or themes; wallpaper blur and a wallpaper picker; custom icon shapes and per-app shapes; generated monochrome icons; icon sizes or label sizes set apart from density; a free row-height slider; scheme style pickers; sound and haptic themes.
 
 ## 10. Open questions
 

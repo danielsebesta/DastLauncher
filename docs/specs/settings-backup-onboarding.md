@@ -228,7 +228,6 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 | Alphabet rail | Show the rail | Switch (rule 35) | On | rail |
 | Alphabet rail | Touch strip width | Slider | Rail spec | rail |
 | Alphabet rail | Lifting over an app opens it | Switch | Off | rail |
-| Alphabet rail | Dim the other letters while scrubbing | Switch | On | rail |
 | Alphabet rail | Haptic tick per letter | Switch | On | rail |
 | Home screen | Hidden apps | Opens list with levels | None hidden | app list |
 | Search | Sources: apps, shortcuts, contacts, calendar, launcher settings, files, calculator, unit converter | Switch each | All on | search |

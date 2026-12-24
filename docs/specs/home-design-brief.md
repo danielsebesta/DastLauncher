@@ -32,7 +32,8 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 
 - Fixed strip **40 dp** wide at the thumb edge; transparent, no background.
 - Glyphs: only sections that exist, a star at the top (favourites) and a small circle at the bottom (`#`).
-- The rail spans from under the status bar to above the action button (section 3).
+- The rail spans from under the status bar to above the action button (section 3). With few
+  entries, or with "Rail moves with your finger" on, it is shorter (home-and-rail.md rule 21).
 - Scrubbing: glyphs move sideways only, in a bell curve whose peak keeps **72 dp** ahead of the finger; the letter
   bubble sits level with the finger, **11 dp** beyond the peak, so the thumb never covers it (home-and-rail.md rules 28
   and 29); haptic tick per section change.

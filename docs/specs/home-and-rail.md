@@ -213,7 +213,7 @@ Compose tests (JVM, Robolectric):
 16. The list shows a header node marked as a heading for every section, and each row has "Open", "App options" and "Notifications and shortcuts" actions.
 17. With thumb side Left the rail strip is at the left edge and the rail's exclusion rectangle is on the left; with Right, on the right. It is there only with home at rest: it goes when the list, search or any overlay opens, comes back when they close, and follows a rotation. Rows, headers and the glance header are left-aligned with the same start margin in both (with Left, after the strip).
 18. A simulated touch-down on a letter moves the column to that section before the touch is lifted; a lift keeps it; lifting on the favourites entry leaves the column at rest.
-19. With the dimming on, a simulated scrub keeps the selected section at full opacity and every other section above 0 and under 1; after the lift all of them return to 1, at once under reduced motion.
+19. A simulated scrub keeps the selected section at full opacity and every other section above 0 and under 1; after the lift all of them return to 1, at once under reduced motion.
 20. Previews exist for every composable.
 
 Scripted scenario on a phone or emulator (maintainer checks, not automated in this change):

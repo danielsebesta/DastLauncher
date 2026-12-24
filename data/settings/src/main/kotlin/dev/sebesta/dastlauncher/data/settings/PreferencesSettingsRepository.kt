@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -252,6 +253,18 @@ internal class PreferencesSettingsRepository @Inject constructor(
             it[StoredKeys.ShowSuggestions] = showSuggestions
             it[StoredKeys.SortWithinSectionByUsage] = sortWithinSectionByUsage
         }
+    }
+
+    override suspend fun setShowSuggestions(on: Boolean) {
+        dataStore.edit { it[StoredKeys.ShowSuggestions] = on }
+    }
+
+    override suspend fun setSortWithinSectionByUsage(on: Boolean) {
+        dataStore.edit { it[StoredKeys.SortWithinSectionByUsage] = on }
+    }
+
+    override suspend fun setGesture(gesture: ConfigurableGesture, action: GestureAction) {
+        dataStore.edit { it[gesture.storedKey()] = action.toStoredValue() }
     }
 
     override suspend fun setGestures(bindings: GestureBindings) {

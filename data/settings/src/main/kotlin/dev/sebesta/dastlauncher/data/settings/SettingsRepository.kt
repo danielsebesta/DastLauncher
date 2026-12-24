@@ -4,10 +4,13 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 
 @Suppress("TooManyFunctions")
@@ -77,5 +80,17 @@ interface SettingsRepository {
 
     suspend fun setUsageBasedHomeOrder(showSuggestions: Boolean, sortWithinSectionByUsage: Boolean)
 
+    suspend fun setShowSuggestions(on: Boolean) {
+        setUsageBasedHomeOrder(showSuggestions = on, sortWithinSectionByUsage = home.first().sortWithinSectionByUsage)
+    }
+
+    suspend fun setSortWithinSectionByUsage(on: Boolean) {
+        setUsageBasedHomeOrder(showSuggestions = home.first().showSuggestions, sortWithinSectionByUsage = on)
+    }
+
     suspend fun setGestures(bindings: GestureBindings)
+
+    suspend fun setGesture(gesture: ConfigurableGesture, action: GestureAction) {
+        setGestures(gestures.first().with(gesture, action))
+    }
 }

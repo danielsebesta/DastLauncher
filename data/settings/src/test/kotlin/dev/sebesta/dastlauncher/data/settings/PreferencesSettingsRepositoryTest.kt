@@ -26,10 +26,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -79,6 +81,32 @@ class PreferencesSettingsRepositoryTest {
 
         assertEquals(action, repository.gestures.first().doubleTap)
         assertEquals(GestureBindings.Defaults.swipeUp, repository.gestures.first().swipeUp)
+    }
+
+    @Test
+    fun twoGesturesWrittenAtOnceBothStay() = runTest {
+        val repository = repository(InMemoryPreferencesStore())
+
+        coroutineScope {
+            launch { repository.setGesture(ConfigurableGesture.DoubleTap, GestureAction.LockScreen) }
+            launch { repository.setGesture(ConfigurableGesture.LongPress, GestureAction.OpenSearch) }
+        }
+
+        assertEquals(GestureAction.LockScreen, repository.gestures.first().doubleTap)
+        assertEquals(GestureAction.OpenSearch, repository.gestures.first().longPress)
+    }
+
+    @Test
+    fun theTwoUsageSwitchesWrittenAtOnceBothStay() = runTest {
+        val repository = repository(InMemoryPreferencesStore())
+
+        coroutineScope {
+            launch { repository.setShowSuggestions(false) }
+            launch { repository.setSortWithinSectionByUsage(true) }
+        }
+
+        assertEquals(false, repository.home.first().showSuggestions)
+        assertEquals(true, repository.home.first().sortWithinSectionByUsage)
     }
 
     @Test

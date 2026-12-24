@@ -28,7 +28,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -356,22 +355,12 @@ class SettingsViewModel @Inject internal constructor(
         }
 
         is SettingsEvent.ShowSuggestionsChanged -> {
-            save {
-                setUsageBasedHomeOrder(
-                    showSuggestions = event.on,
-                    sortWithinSectionByUsage = uiState.value.home.sortWithinSectionByUsage,
-                )
-            }
+            save { setShowSuggestions(event.on) }
             true
         }
 
         is SettingsEvent.SortWithinSectionByUsageChanged -> {
-            save {
-                setUsageBasedHomeOrder(
-                    showSuggestions = uiState.value.home.showSuggestions,
-                    sortWithinSectionByUsage = event.on,
-                )
-            }
+            save { setSortWithinSectionByUsage(event.on) }
             true
         }
 
@@ -424,16 +413,10 @@ class SettingsViewModel @Inject internal constructor(
     }
 
     private fun saveGestureChoice(event: SettingsEvent) {
-        viewModelScope.launch {
-            val bindings = when (event) {
-                is SettingsEvent.GestureActionSelected ->
-                    settings.gestures.first().with(event.gesture, event.action)
-
-                SettingsEvent.GesturesResetRequested -> GestureBindings.Defaults
-
-                else -> return@launch
-            }
-            settings.setGestures(bindings)
+        when (event) {
+            is SettingsEvent.GestureActionSelected -> save { setGesture(event.gesture, event.action) }
+            SettingsEvent.GesturesResetRequested -> save { setGestures(GestureBindings.Defaults) }
+            else -> Unit
         }
     }
 

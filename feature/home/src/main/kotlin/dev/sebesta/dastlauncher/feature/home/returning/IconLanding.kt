@@ -38,8 +38,8 @@ internal class IconLanding(
     }
 
     suspend fun land(carrier: IconCarrier?): Any? = coroutineScope {
-        val riding = sent?.let { landing -> carrier?.let { launch { tryToRide(it, landing) } } }
         withTimeoutOrNull(FIND_ICON_MILLIS) { while (sent == null) nextFrame() }
+        val riding = sent?.let { landing -> carrier?.let { launch { tryToRide(it, landing) } } }
         if (sent != null) {
             withTimeoutOrNull(LANDING_MILLIS) {
                 val following = launch { while (true) nextFrame() }

@@ -16,7 +16,7 @@ internal fun Modifier.dastButtonSemantics(
     swipes: Boolean,
     onAction: (DastButtonAction) -> Unit,
     swipeUp: DastButtonAction,
-    onChoose: () -> Unit,
+    onChoose: (() -> Unit)?,
 ): Modifier = semantics {
     contentDescription = name
     tapState?.let { stateDescription = it }
@@ -25,9 +25,11 @@ internal fun Modifier.dastButtonSemantics(
             onAction(swipeUp)
             true
         }.takeIf { swipes },
-        CustomAccessibilityAction(chooseLabel) {
-            onChoose()
-            true
+        onChoose?.let { choose ->
+            CustomAccessibilityAction(chooseLabel) {
+                choose()
+                true
+            }
         },
     )
 }

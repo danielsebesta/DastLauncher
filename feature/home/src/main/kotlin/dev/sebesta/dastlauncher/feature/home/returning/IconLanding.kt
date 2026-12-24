@@ -20,6 +20,7 @@ import kotlin.time.TimeSource
 
 internal class IconLanding(
     private val icons: LaunchIcons,
+    private val home: LandingHome,
     private val contract: GestureNavContract,
     private val profileSerial: Long,
     private val finish: LandingFinish,
@@ -28,9 +29,11 @@ internal class IconLanding(
     private val launched = icons.lastLaunched
     private var sent: LandingSpot? = null
     private var surface: SurfaceControl? = null
+    private var framesAtRest = if (home.isAtRest) FRAMES_TO_LAY_OUT else 0
 
     init {
         finish.expect()
+        if (!home.isAtRest) home.rest()
         answer()
     }
 
@@ -71,10 +74,12 @@ internal class IconLanding(
 
     private suspend fun nextFrame() {
         withFrameNanos {}
+        framesAtRest = if (home.isAtRest) framesAtRest + 1 else 0
         answer()
     }
 
     private fun answer() {
+        if (framesAtRest < FRAMES_TO_LAY_OUT) return
         val spot = spot()?.takeIf { it.bounds != sent?.bounds } ?: return
         if (contract.answer(spot.bounds.toRectF(), finish.message(), surface)) sent = spot
     }
@@ -98,5 +103,6 @@ internal class IconLanding(
 private fun Rect.toRectF() = RectF(left, top, right, bottom)
 
 private val CARRY_DEADLINE = 130.milliseconds
+private const val FRAMES_TO_LAY_OUT = 2
 private const val FIND_ICON_MILLIS = 120L
 private const val LANDING_MILLIS = 1_000L

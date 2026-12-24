@@ -40,6 +40,7 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.glance.GlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.HomeBlockEvent
@@ -49,7 +50,6 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 import kotlinx.coroutines.flow.drop
 import kotlin.math.max
@@ -64,6 +64,7 @@ internal fun HomeContent(
     setupCards: (@Composable () -> Unit)? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
     cover: () -> Float = { 0f },
+    covered: Boolean = false,
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val currentOnEvent by rememberUpdatedState(onEvent)
@@ -117,6 +118,7 @@ internal fun HomeContent(
             widget = widget,
             setupCards = setupCards,
             cover = cover,
+            covered = covered,
             loadShortcutRowIcon = loadShortcutRowIcon,
         )
     }
@@ -137,6 +139,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     widget: (@Composable (WidgetSlotState) -> Unit)?,
     setupCards: (@Composable () -> Unit)?,
     cover: () -> Float,
+    covered: Boolean,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     var blockOffsetDp by remember(state.preferences.blockOffsetDp) {
@@ -149,7 +152,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         preferences = state.preferences,
         headerHeight = headerHeight,
         blockOffsetDp = blockOffsetDp,
-        hasActionButton = state.dastButton != null,
+        hasActionButton = state.dastButton != null || column.showsList,
     )
     val forwardEvent = remember(column, entries, currentOnEvent) { forwardingEvents(column, entries, currentOnEvent) }
     val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent)
@@ -158,7 +161,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     val menuHost = remember(gestures, column, forwardEvent, contentDirection, widgetPlaced) {
         glanceMenuHost(gestures, column, forwardEvent, contentDirection, widgetPlaced)
     }
-    val scene = HomeScene(state, metrics, entries, gestures, column, scrim, loadShortcutRowIcon)
+    val scene = HomeScene(state, metrics, entries, gestures, column, scrim, covered, loadShortcutRowIcon)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Ltr,
         LocalGlanceHomeMenuHost provides menuHost,

@@ -8,6 +8,8 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntryKind
+import dev.sebesta.dastlauncher.core.ui.rail.railGlyphHeight
 import dev.sebesta.dastlauncher.feature.glance.GlanceHeader
 import dev.sebesta.dastlauncher.feature.glance.GlanceSlot
 import dev.sebesta.dastlauncher.feature.glance.GlanceUiState
@@ -17,7 +19,6 @@ import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 import org.junit.Assert.assertTrue
 import org.junit.Rule

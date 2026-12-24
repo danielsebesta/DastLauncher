@@ -137,9 +137,13 @@ internal class WidgetBindCoordinator @Inject constructor(
     private suspend fun place(pending: WidgetPlacement, mode: WidgetPlacementMode): WidgetBindStep {
         val commit = when (mode) {
             WidgetPlacementMode.ReplaceAll -> store.commit(pending.uuid)
-            WidgetPlacementMode.Append -> store.commitIncremental(pending.uuid, replaceTargetUuid = null)
+
+            WidgetPlacementMode.Append, is WidgetPlacementMode.StackWith ->
+                store.commitIncremental(pending.uuid, replaceTargetUuid = null)
+
             is WidgetPlacementMode.Replace -> store.commitIncremental(pending.uuid, replaceTargetUuid = mode.targetUuid)
         } ?: return WidgetBindStep.Cancelled(CancelReason.Unknown)
+        if (mode is WidgetPlacementMode.StackWith) store.stackTogether(mode.anchorUuid, pending.uuid)
         commit.replaced.forEach { old -> old.appWidgetId?.let(::deleteIdBestEffort) }
         return WidgetBindStep.Placed(commit)
     }

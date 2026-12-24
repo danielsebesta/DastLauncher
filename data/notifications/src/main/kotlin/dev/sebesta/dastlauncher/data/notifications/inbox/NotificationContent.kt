@@ -11,8 +11,6 @@ internal data class NotificationContent(
     val messages: List<ConversationLine> = emptyList(),
     val progress: ProgressReport? = null,
     val systemRedacted: Boolean = false,
-    val publicTitle: String = "",
-    val publicBody: String = "",
     val conversationTitle: String = "",
     val groupConversation: Boolean = false,
     val lines: List<InboxLine> = emptyList(),
@@ -32,7 +30,6 @@ internal data class NotificationContent(
     override fun toString(): String =
         "NotificationContent(hasTitle=${title.isNotEmpty()}, hasBody=${body.isNotEmpty()}, " +
             "hasBigText=${bigText.isNotEmpty()}, messages=${messages.size}, systemRedacted=$systemRedacted, " +
-            "hasPublicTitle=${publicTitle.isNotEmpty()}, hasPublicBody=${publicBody.isNotEmpty()}, " +
             "group=$groupConversation, lines=${lines.size}, email=$email, hasLargeIcon=${largeIcon != null}, " +
             "hasImage=${image != null}, hasAccount=${account.isNotEmpty()}, " +
             "hasStatus=${status.isNotEmpty()}, chronometer=$chronometer, repliesSent=${repliesSent.size}, " +

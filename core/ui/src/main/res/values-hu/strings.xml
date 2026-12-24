@@ -20,4 +20,5 @@
   <string name="ui_attachment_photo">Fotó</string>
   <string name="ui_attachment_voice">Hangüzenet</string>
   <string name="ui_attachment_file">Melléklet</string>
+  <string name="ui_preview_own_message">Ön: %1$s</string>
 </resources>

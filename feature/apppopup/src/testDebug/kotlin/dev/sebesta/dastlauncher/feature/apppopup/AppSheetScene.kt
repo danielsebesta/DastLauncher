@@ -3,10 +3,12 @@ package dev.sebesta.dastlauncher.feature.apppopup
 import androidx.compose.runtime.Composable
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AddAppsPage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.AdjustIconPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AppSheetOptionGroups
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AppSheetPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.CreateShortcutPage
@@ -16,6 +18,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.FolderMemberBlock
 import dev.sebesta.dastlauncher.feature.apppopup.ui.FolderPickerPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.HidePage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.IconPickerPage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.LetterIcon
 import dev.sebesta.dastlauncher.feature.apppopup.ui.NewFolderPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.PopupContentPage
 
@@ -160,6 +163,15 @@ internal enum class AppSheetScene(val render: @Composable () -> Unit) {
             ),
             onChoose = {},
             onCancel = {},
+            onAdjust = {},
+        )
+    }),
+    AdjustIcon({
+        AdjustIconPage(
+            adjustment = IconConversion(invert = true, glyphScalePercent = 120),
+            onAdjust = {},
+            onCancel = {},
+            icon = { LetterIcon(label = "Maps", profile = ProfileKind.Personal) },
         )
     }),
     CreateShortcut({

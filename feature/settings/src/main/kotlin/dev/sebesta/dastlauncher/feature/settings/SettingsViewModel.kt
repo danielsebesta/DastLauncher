@@ -212,7 +212,7 @@ class SettingsViewModel @Inject internal constructor(
     }
 
     private fun saveChoice(event: SettingsEvent) {
-        if (saveHomeChoice(event)) return
+        if (saveHomeChoice(event) || saveRailChoice(event)) return
         if (saveAppearanceChoice(event)) return
         if (saveFontChoice(event)) return
         if (saveNotificationsChoice(event)) return
@@ -314,6 +314,30 @@ class SettingsViewModel @Inject internal constructor(
         else -> false
     }
 
+    private fun saveRailChoice(event: SettingsEvent): Boolean = when (event) {
+        is SettingsEvent.ShowRailChanged -> {
+            save { setShowRail(event.on) }
+            true
+        }
+
+        is SettingsEvent.RailFollowsFingerChanged -> {
+            save { setRailFollowsFinger(event.on) }
+            true
+        }
+
+        is SettingsEvent.ShowRailLettersOnHomeChanged -> {
+            save { setShowRailLettersOnHome(event.on) }
+            true
+        }
+
+        is SettingsEvent.TickPerLetterChanged -> {
+            save { setTickPerLetter(event.on) }
+            true
+        }
+
+        else -> false
+    }
+
     private fun saveHomeChoice(event: SettingsEvent): Boolean = when (event) {
         is SettingsEvent.ThumbSideSelected -> {
             save { setThumbSide(event.side) }
@@ -322,16 +346,6 @@ class SettingsViewModel @Inject internal constructor(
 
         is SettingsEvent.ShowFavouriteLabelsChanged -> {
             save { setShowFavouriteLabels(event.on) }
-            true
-        }
-
-        is SettingsEvent.ShowRailChanged -> {
-            save { setShowRail(event.on) }
-            true
-        }
-
-        is SettingsEvent.TickPerLetterChanged -> {
-            save { setTickPerLetter(event.on) }
             true
         }
 

@@ -7,7 +7,7 @@ import org.junit.Test
 
 class ColumnMaskShareTest {
     @Test
-    fun theOtherRowsHideInTheVeryFrameTheRailIsTouched() {
+    fun theOtherRowsDimInTheVeryFrameTheRailIsTouched() {
         val column = HomeColumnState(LazyListState(), TestScope())
         assertEquals(0f, column.maskShare, 0f)
 

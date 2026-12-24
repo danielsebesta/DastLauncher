@@ -54,4 +54,9 @@
   <string name="widgets_stack_previous">Previous widget</string>
   <string name="widgets_stack_next">Next widget</string>
   <string name="widgets_stack_page">Page %1$d of %2$d</string>
+  <string name="widgets_action_edit_stack">Edit stack</string>
+  <string name="widgets_stack_title">Widget stack</string>
+  <string name="widgets_stack_summary">Swipe sideways on Home to flip through the pages.</string>
+  <string name="widgets_stack_others">Already on Home</string>
+  <string name="widgets_stack_add_new">Add a new widget</string>
 </resources>

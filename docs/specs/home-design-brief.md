@@ -76,6 +76,10 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 - Long-press: choose the button's actions (jumps to the setting).
 - M3 Expressive shape morph: rounded shape at rest (20 dp corners), springs to a different corner radius on press with
   the expressive fast spatial spec.
+- In the open A–Z list the button is always **Search**: the glyph changes with a short expressive scale and fade, a tap
+  opens search, and the swipe up and the long-press rest, because they belong to the user's own button. It is there even
+  when the button is turned off on Home, in the same corner, and turns back as the list closes (maintainer request,
+  2026-12-23).
 - When the action is Search, the lone search icon in the top corner is removed.
 
 ## 4. Gestures (muscle memory; all of them must work on home)

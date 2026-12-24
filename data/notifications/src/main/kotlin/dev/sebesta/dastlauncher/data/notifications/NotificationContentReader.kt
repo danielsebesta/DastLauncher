@@ -13,7 +13,6 @@ internal class NotificationContentReader @Inject constructor(private val progres
     fun read(posted: StatusBarNotification, conversationShortcutId: String? = null): NotificationContent {
         val notification = posted.notification
         val extras = runCatching { notification.extras }.getOrNull()
-        val publicExtras = runCatching { notification.publicVersion?.extras }.getOrNull()
         val messages = ConversationReader.messages(posted.key, extras)
         val conversationTitle = extras.text(Notification.EXTRA_CONVERSATION_TITLE)
         return NotificationContent(
@@ -22,8 +21,6 @@ internal class NotificationContentReader @Inject constructor(private val progres
             bigText = extras.text(Notification.EXTRA_BIG_TEXT),
             messages = messages,
             progress = progress.read(notification),
-            publicTitle = publicExtras.text(Notification.EXTRA_TITLE),
-            publicBody = publicExtras.text(Notification.EXTRA_TEXT),
             conversationTitle = conversationTitle,
             groupConversation = ConversationReader.isGroup(extras, conversationTitle, messages),
             lines = InboxLineReader.read(extras),

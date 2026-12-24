@@ -6,11 +6,13 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
-- Every widget you can add shows a larger preview, also widgets that only bring a live layout instead of a picture.
-- Choosing a widget has the same alphabet as Home, with the bow, the letter bubble and the dimmed neighbours. It sits on the side you chose for Home.
+- Adjust the icon of a single app: invert it, change its size or thickness, remove more or less of its background, or keep its original colors. Long-press an app, then Edit.
 - In the open app list the Dast Button turns into Search, even when the button is turned off on Home. Back on Home it is your button again.
+- Choosing a widget has the same alphabet as Home, with the bow, the letter bubble and the dimmed neighbours. It sits on the side you chose for Home.
+- Every widget you can add shows a larger preview, also widgets that only bring a live layout instead of a picture.
 
 ### Fixed
+- Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.
 - In the open app list, a swipe from the screen edge at the height of the alphabet goes back to Home, on either side. Tapping and sliding along the letters works as before.
 
 ## [0.1.6] - 2026-12-23

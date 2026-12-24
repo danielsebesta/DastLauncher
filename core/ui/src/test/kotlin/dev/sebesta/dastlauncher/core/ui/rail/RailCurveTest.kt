@@ -25,7 +25,7 @@ class RailCurveTest {
 
     private fun frame(layout: RailLayout, finger: Int, pull: Float): RailWaveFrame {
         val y = layout.geometry.centerY(finger)
-        return RailWaveFrame().apply { update(layout, shape, y, pull, strength = 1f) }
+        return RailWaveFrame().apply { update(layout, layout.geometry, shape, y, pull, strength = 1f) }
     }
 
     @Test
@@ -127,7 +127,9 @@ class RailCurveTest {
     @Test
     fun atRestNoLetterLeavesTheEdge() {
         val layout = layout(entries = 16)
-        val frame = RailWaveFrame().apply { update(layout, shape, layout.geometry.centerY(5), 300f, strength = 0f) }
+        val frame = RailWaveFrame().apply {
+            update(layout, layout.geometry, shape, layout.geometry.centerY(5), 300f, strength = 0f)
+        }
 
         (0 until 16).forEach { index -> assertEquals(0f, frame.glyphOffset(index), 0f) }
     }

@@ -16,7 +16,8 @@ internal fun rememberRailSetup(homeViewModel: HomeViewModel): RailSetup {
     val setups = remember(homeViewModel) {
         homeViewModel.uiState
             .filterIsInstance<HomeUiState.Ready>()
-            .map { RailSetup(it.preferences.thumbSide, it.preferences.tickPerLetter) }
+            .map { it.preferences }
+            .map { RailSetup(it.thumbSide, it.tickPerLetter, it.railFollowsFinger) }
             .distinctUntilChanged()
     }
     val setup by setups.collectAsStateWithLifecycle(RailSetup())

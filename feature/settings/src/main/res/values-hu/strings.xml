@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">Csak álló nézet</string>
   <string name="settings_favourite_labels_title">Kedvencek neve</string>
   <string name="settings_rail_title">Betűsáv megjelenítése</string>
+  <string name="settings_rail_follows_title">A sáv követi az ujját</string>
+  <string name="settings_rail_follows_summary">Rövidebb, fel-le mozog</string>
   <string name="settings_tick_title">Haptikus visszajelzés</string>
   <string name="settings_suggestions_title">Javasolt alkalmazások</string>
   <string name="settings_sort_by_usage_title">Rendezés használat szerint</string>

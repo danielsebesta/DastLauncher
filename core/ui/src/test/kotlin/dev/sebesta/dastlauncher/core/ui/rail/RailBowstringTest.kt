@@ -22,7 +22,9 @@ class RailBowstringTest {
     private val geometry = layout.geometry
 
     private fun frame(edgeDistance: Float, finger: Int = 14, strength: Float = 1f) =
-        RailWaveFrame().apply { update(layout, shape, geometry.centerY(finger), edgeDistance, strength) }
+        RailWaveFrame().apply {
+            update(layout, layout.geometry, shape, geometry.centerY(finger), edgeDistance, strength)
+        }
 
     @Test
     fun thePeakNeverTurnsBack() {

@@ -46,7 +46,7 @@ internal fun rememberRailPreviewState(
                 entryCount = entries.size,
                 stripWidth = HomePreferences().stripWidthDp.dp.toPx(),
                 minPitch = RailTokens.MinPitch.toPx(),
-                maxPitch = RailTokens.MaxPitch.toPx(),
+                maxPitch = RailTokens.CompactMaxPitch.toPx(),
                 thumbSide = thumbSide,
             )
         }

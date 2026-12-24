@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">Solo vertical</string>
   <string name="settings_favourite_labels_title">Mostrar nombres de favoritos</string>
   <string name="settings_rail_title">Mostrar la barra alfabética</string>
+  <string name="settings_rail_follows_title">La barra sigue al dedo</string>
+  <string name="settings_rail_follows_summary">Más corta, sube y baja</string>
   <string name="settings_tick_title">Respuesta táctil</string>
   <string name="settings_suggestions_title">Apps sugeridas</string>
   <string name="settings_sort_by_usage_title">Ordenar por uso</string>

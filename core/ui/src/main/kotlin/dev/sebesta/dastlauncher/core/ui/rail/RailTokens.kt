@@ -5,7 +5,9 @@ import androidx.compose.ui.unit.sp
 
 object RailTokens {
     val MinPitch = 14.dp
-    val MaxPitch = 20.dp
+    val MaxPitch = 48.dp
+    val CompactMaxPitch = 20.dp
+    val ScrubPitch = 27.dp
     val GlyphEdgeInset = 24.dp
     val GlyphFontSize = 18.sp
     const val GLYPH_CAP_SHARE = 0.72f

@@ -21,13 +21,13 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppSection
-import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.rail.AlphabetRail
 import dev.sebesta.dastlauncher.core.ui.rail.RailController
 import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
 import dev.sebesta.dastlauncher.core.ui.rail.RailEntryKind
 import dev.sebesta.dastlauncher.core.ui.rail.RailLayout
 import dev.sebesta.dastlauncher.core.ui.rail.RailLetterBubble
+import dev.sebesta.dastlauncher.core.ui.rail.RailRoom
 import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
 import dev.sebesta.dastlauncher.core.ui.rail.railGlyphHeight
@@ -49,8 +49,8 @@ internal fun WidgetPickerRail(
             val width = constraints.maxWidth.toFloat()
             val bottom = (constraints.maxHeight - WindowInsets.navigationBars.getBottom(density)).toFloat()
             val entries = remember(letters) { letters.map(::pickerRailEntry) }
-            val layout = remember(width, bottom, letters.size, setup.thumbSide, density) {
-                density.pickerRailLayout(width, bottom, letters.size, setup.thumbSide)
+            val layout = remember(width, bottom, letters.size, setup, density) {
+                density.pickerRailLayout(width, bottom, letters.size, setup)
             }
             val controller = rememberRailController(entries, layout, setup.ticks)
             SideEffect {
@@ -91,7 +91,7 @@ private fun pickerRailEntry(letter: String): RailEntry {
     return RailEntry(letter, letter, if (isLetter) RailEntryKind.Section else RailEntryKind.Symbols)
 }
 
-private fun Density.pickerRailLayout(width: Float, bottom: Float, count: Int, thumbSide: ThumbSide) =
+private fun Density.pickerRailLayout(width: Float, bottom: Float, count: Int, setup: RailSetup) =
     RailLayout.compute(
         windowWidth = width,
         railTop = 0f,
@@ -99,10 +99,11 @@ private fun Density.pickerRailLayout(width: Float, bottom: Float, count: Int, th
         entryCount = count,
         stripWidth = Sizes.MinTouchTarget.toPx(),
         minPitch = RailTokens.MinPitch.toPx(),
-        maxPitch = RailTokens.MaxPitch.toPx(),
-        thumbSide = thumbSide,
+        maxPitch = (if (setup.followsFinger) RailTokens.CompactMaxPitch else RailTokens.MaxPitch).toPx(),
+        thumbSide = setup.thumbSide,
         glyphHeight = railGlyphHeight(),
         topLimit = 0f,
+        room = if (setup.followsFinger) RailRoom(0f, bottom, RailTokens.ScrubPitch.toPx()) else null,
     )
 
 @Preview

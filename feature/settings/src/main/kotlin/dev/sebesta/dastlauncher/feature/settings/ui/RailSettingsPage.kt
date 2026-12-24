@@ -44,6 +44,15 @@ internal fun RailSettingsPage(
                     enabled = enabled,
                 )
             }
+            setting(SearchableSetting.RailFollowsFinger) {
+                SettingsSwitchRow(
+                    title = stringResource(R.string.settings_rail_follows_title),
+                    summary = stringResource(R.string.settings_rail_follows_summary),
+                    checked = state.home.railFollowsFinger,
+                    onCheckedChange = { onEvent(SettingsEvent.RailFollowsFingerChanged(it)) },
+                    enabled = enabled && state.home.showRail,
+                )
+            }
             setting(SearchableSetting.TickPerLetter) {
                 SettingsSwitchRow(
                     title = stringResource(R.string.settings_tick_title),
@@ -63,17 +72,22 @@ internal fun RailSettingsPage(
         }
     }
     if (choosingThumbSide) {
-        SettingsChoiceDialog(
-            title = stringResource(R.string.settings_thumb_side_title),
-            choices = ThumbSide.entries.map { SettingsChoice(it, stringResource(it.label())) },
-            selected = state.home.thumbSide,
-            onSelect = { side ->
-                choosingThumbSide = false
-                onEvent(SettingsEvent.ThumbSideSelected(side))
-            },
-            onDismiss = { choosingThumbSide = false },
-        )
+        ThumbSideDialog(state.home.thumbSide, onEvent) { choosingThumbSide = false }
     }
+}
+
+@Composable
+private fun ThumbSideDialog(selected: ThumbSide, onEvent: (SettingsEvent) -> Unit, onClose: () -> Unit) {
+    SettingsChoiceDialog(
+        title = stringResource(R.string.settings_thumb_side_title),
+        choices = ThumbSide.entries.map { SettingsChoice(it, stringResource(it.label())) },
+        selected = selected,
+        onSelect = { side ->
+            onClose()
+            onEvent(SettingsEvent.ThumbSideSelected(side))
+        },
+        onDismiss = onClose,
+    )
 }
 
 @Preview(widthDp = 360, heightDp = 640)

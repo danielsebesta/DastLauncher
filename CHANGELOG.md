@@ -7,7 +7,11 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Added
 - Choosing a widget has the same alphabet as Home, with the bow, the letter bubble and the dimmed neighbours. It sits on the side you chose for Home.
+- "Rail moves with your finger" in the alphabet rail settings: a shorter rail that opens around your finger and goes up and down with it.
 - In the open app list the Dast Button turns into Search, even when the button is turned off on Home. Back on Home it is your button again.
+
+### Changed
+- The alphabet rail runs from the top of the screen down to the button instead of ending halfway.
 
 ### Fixed
 - In the open app list, a swipe from the screen edge at the height of the alphabet goes back to Home, on either side. Tapping and sliding along the letters works as before.

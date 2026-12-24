@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -20,11 +21,11 @@ internal fun DeleteFolderDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(
-                    text = stringResource(R.string.apppopup_delete),
-                    color = MaterialTheme.colorScheme.error,
-                )
+            TextButton(
+                onClick = onConfirm,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            ) {
+                Text(text = stringResource(R.string.apppopup_delete))
             }
         },
         modifier = modifier,

@@ -87,11 +87,17 @@ fun HomeRoute(
         popupWidgets = popupWidgets,
         loadIconPackPreview = viewModel::loadIconPackPreview,
         loadShortcutIcon = viewModel::loadShortcutIcon,
-        loadShortcutRowIcon = viewModel::loadShortcutRowIcon,
+        loadShortcutRowIcon = rememberShortcutRowIcons(viewModel),
         cover = cover,
         covered = covered,
         returnLayer = viewModel::returnLayer,
     )
+}
+
+@Composable
+private fun rememberShortcutRowIcons(viewModel: HomeViewModel): suspend (HomeShortcut, Int) -> ShortcutRowIcon? {
+    val look by viewModel.shortcutLook.collectAsStateWithLifecycle()
+    return remember(viewModel, look) { { shortcut, sizePx -> viewModel.loadShortcutRowIcon(shortcut, sizePx) } }
 }
 
 @Composable

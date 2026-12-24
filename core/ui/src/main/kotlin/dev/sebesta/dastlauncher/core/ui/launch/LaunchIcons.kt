@@ -5,7 +5,7 @@ import androidx.compose.ui.geometry.Rect
 
 @Stable
 class LaunchIcons {
-    private val placed = mutableListOf<PlacedIcon>()
+    internal val placed = mutableListOf<PlacedIcon>()
 
     val echo = LaunchEcho()
 

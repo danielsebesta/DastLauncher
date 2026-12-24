@@ -201,13 +201,12 @@ internal class HomeColumnState(
 
     fun showItem(item: Int, offset: Int = 0) {
         val ticket = ++showTicket
-        if (item < listState.layoutInfo.totalItemsCount) {
-            listState.requestScrollToItem(item, offset)
-            return
-        }
+        listState.requestScrollToItem(item, offset)
+        if (item < listState.layoutInfo.totalItemsCount) return
         scope.launch {
             snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > item }
-            if (ticket == showTicket) listState.requestScrollToItem(item, offset)
+            val missed = listState.firstVisibleItemIndex < item
+            if (ticket == showTicket && missed) listState.requestScrollToItem(item, offset)
         }
     }
 

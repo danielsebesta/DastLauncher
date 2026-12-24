@@ -25,6 +25,8 @@ import kotlin.coroutines.coroutineContext
 internal class PopupReveal(
     initialVisible: Boolean,
     initialReducedMotion: Boolean,
+    private val fadesAtRow: Boolean,
+    private val staysUntilExit: Boolean,
     private val scope: CoroutineScope,
     private val onClose: () -> Unit,
     private val onExit: () -> Unit,
@@ -46,8 +48,15 @@ internal class PopupReveal(
     val growth: Float
         get() = if (reducedMotion) 1f else shown.value
 
+    val settled: Float
+        get() = if (reducedMotion) 1f else ((shown.value - FADE_SHARE) / (1f - FADE_SHARE)).coerceIn(0f, 1f)
+
     val opacity: Float
-        get() = if (reducedMotion) shown.value.coerceIn(0f, 1f) else 1f
+        get() = when {
+            reducedMotion -> shown.value.coerceIn(0f, 1f)
+            fadesAtRow -> (shown.value / FADE_SHARE).coerceIn(0f, 1f)
+            else -> 1f
+        }
 
     suspend fun syncVisibility(visible: Boolean) {
         val instant = reducedMotion || coroutineContext.motionDurationScale() <= 0f
@@ -67,6 +76,10 @@ internal class PopupReveal(
     fun close() {
         if (closing) return
         closing = true
+        if (staysUntilExit) {
+            onClose()
+            return
+        }
         scope.launch {
             val instant = reducedMotion || coroutineContext.motionDurationScale() <= 0f
             val spec = if (reducedMotion) fadeSpec else foldSpec
@@ -88,12 +101,15 @@ internal class PopupReveal(
     }
 }
 
+private const val FADE_SHARE = 0.2f
+
 @Composable
 internal fun rememberPopupReveal(
     onClose: () -> Unit,
     visible: Boolean = true,
     onExit: () -> Unit = {},
     quick: Boolean = false,
+    staysUntilExit: Boolean = false,
 ): PopupReveal {
     val reducedMotion = DastTheme.reducedMotion
     val scope = rememberCoroutineScope()
@@ -106,6 +122,8 @@ internal fun rememberPopupReveal(
         PopupReveal(
             initialVisible = visible,
             initialReducedMotion = reducedMotion,
+            fadesAtRow = quick,
+            staysUntilExit = staysUntilExit,
             scope = scope,
             onClose = { currentOnClosed() },
             onExit = { currentOnExit() },

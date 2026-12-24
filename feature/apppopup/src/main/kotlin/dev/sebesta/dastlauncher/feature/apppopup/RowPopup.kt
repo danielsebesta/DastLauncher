@@ -2,12 +2,14 @@ package dev.sebesta.dastlauncher.feature.apppopup
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import dev.sebesta.dastlauncher.feature.apppopup.ui.CenteredPopup
+import dev.sebesta.dastlauncher.feature.apppopup.ui.ComesFromRow
 import dev.sebesta.dastlauncher.feature.apppopup.ui.PopupFooterAction
 import dev.sebesta.dastlauncher.feature.apppopup.ui.RowPopupContent
 import dev.sebesta.dastlauncher.feature.apppopup.ui.SheetEnvironment
@@ -22,6 +24,7 @@ fun RowPopup(
     onExit: () -> Unit = {},
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
+    rowIcon: () -> Rect? = { null },
     nowMillis: () -> Long = System::currentTimeMillis,
     loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
@@ -35,18 +38,20 @@ fun RowPopup(
         maxHeightFraction = PopupMetrics.ROW_POPUP_HEIGHT_FRACTION,
         visible = visible,
         onExit = onExit,
+        staysUntilExit = true,
         footer = {
             PopupFooterAction(
                 text = stringResource(R.string.apppopup_more_options),
                 onClick = { onEvent(AppPopupEvent.MoreOptions) },
             )
         },
-    ) { requestClose ->
+    ) { reveal ->
         RowPopupContent(
             state = state,
             nowMillis = nowMillis(),
             onEvent = onEvent,
-            onClose = requestClose,
+            onClose = reveal::close,
+            header = { header -> ComesFromRow(rowIcon, settled = { reveal.settled }) { header() } },
             icon = icon,
             widget = widget,
             loadShortcutIcon = loadShortcutIcon,

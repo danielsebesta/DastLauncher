@@ -22,6 +22,7 @@ internal object HomeTokens {
     val ListGap = 24.dp
 
     val ListCloseShift = 56.dp
+    val RailLeaveShift = 16.dp
 
     val SectionHeaderHeight = 40.dp
 

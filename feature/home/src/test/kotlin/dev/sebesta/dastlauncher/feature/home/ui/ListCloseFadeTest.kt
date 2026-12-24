@@ -53,6 +53,18 @@ class ListCloseFadeTest {
         assertEquals(0f, fade.shift.value, 0f)
     }
 
+    @Test
+    fun theHeaderComesInWithTheFavouritesAndNotWithTheListThatLeaves() {
+        fade.start(motion) {}
+        test.advanceTimeBy(50)
+        assertTrue(fade.shift.value > 0f)
+        assertEquals(0f, fade.arrivalShift, 0f)
+
+        test.advanceTimeBy(250)
+        assertTrue(fade.arrivalShift < 0f)
+        assertEquals(fade.shift.value, fade.arrivalShift, 0f)
+    }
+
     private companion object {
         const val FRAME_MILLIS = 16L
         const val NANOS_PER_MILLI = 1_000_000L

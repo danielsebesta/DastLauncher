@@ -19,6 +19,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
@@ -277,7 +278,7 @@ private fun WidgetSheets(
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
     railSetup: RailSetup?,
 ) {
-    state.picker?.let { picker ->
+    RetainedSheet(state.picker) { picker ->
         WidgetPickerSheet(
             state = picker,
             onQueryChange = { onEvent(WidgetsEvent.QueryChanged(it)) },
@@ -288,10 +289,10 @@ private fun WidgetSheets(
             railSetup = railSetup,
         )
     }
-    state.stackEditor?.takeIf { state.picker == null }?.let { editor ->
+    RetainedSheet(state.stackEditor?.takeIf { state.picker == null }) { editor ->
         StackEditorSheet(state = editor, infoFor = session::infoFor, onEvent = onEvent)
     }
-    state.options?.let { options ->
+    RetainedSheet(state.options) { options ->
         WidgetOptionsSheet(
             state = options,
             onEvent = onEvent,

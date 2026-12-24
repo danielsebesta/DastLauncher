@@ -95,6 +95,7 @@ Compose:
       - LocalNotificationPictureLoader
       - LocalAppIconShape
       - LocalInsideWallpaperCard
+      - LocalSheetExit
       - LocalSettingHighlight
       - LocalSettingsPageScroll
       - LocalSystemBarIconsHost

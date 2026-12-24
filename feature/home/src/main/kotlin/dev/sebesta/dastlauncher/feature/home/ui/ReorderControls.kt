@@ -32,6 +32,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeIn
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeOut
@@ -56,7 +57,7 @@ internal fun BoxScope.ReorderControls(
         onAdd = { adding = true },
         onDone = { onEvent(HomeEvent.EditFavouritesDismissed) },
     )
-    if (reordering && adding) {
+    RetainedSheet(visible = reordering && adding) {
         InDirection(contentDirection) {
             AddFavouritesSheet(
                 sections = state.sections,

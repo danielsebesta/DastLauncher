@@ -114,6 +114,9 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 - Themed (monochrome) icons on API 33+ when the user enables them, tinted to `secondaryContainer` /
   `onSecondaryContainer`; one shared icon mask for adaptive icons; legacy icons without a white plate.
 - Sheets and the search surface: 28 dp corners, `surfaceContainer`.
+- A sheet always leaves the way it came: also when an item in it was chosen, it slides down while what was chosen
+  begins, and takes no touch on the way (maintainer request, 2026-12-24; a sheet that vanished in one frame cut every
+  action off from what it did).
 - Settings use M3 Expressive grouped lists: each group is a column of `surfaceContainerHigh` items with 2 dp gaps; the
   first and last item get 20 dp outer corners, inner corners 4 dp.
 - Motion: `MotionScheme.expressive()` everywhere (rail wave, search sheet, action button, glance slot changes);

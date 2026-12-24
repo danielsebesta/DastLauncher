@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.widgets.ui
 
 import android.appwidget.AppWidgetHostView
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -148,29 +149,41 @@ private fun StackPager(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
-        HorizontalPager(
-            state = pagerState,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(stackHeightDp.dp),
-            pageSpacing = Spacing.Small,
-            key = { page -> members.getOrNull(page)?.uuid ?: page },
-        ) { page ->
-            val placement = members.getOrNull(page) ?: return@HorizontalPager
-            StackedWidgetPage(
-                placement = placement,
-                pageIndex = page,
-                pageCount = members.size,
-                session = session,
-                windowHeightDp = windowHeightDp,
-                density = density,
-                stackHeightDp = stackHeightDp,
-                actions = actions,
-                onPage = onPage,
-                onViewReady = onViewReady,
-                onTouchDown = onTouchDown,
-                modifier = Modifier.passing { pagerState.getOffsetDistanceInPages(page) },
-            )
+        val resizing = members.any { it.uuid == actions.resizingUuid }
+        WidgetResizeFrame(
+            resizing = resizing,
+            heightDp = stackHeightDp,
+            bounds = actions.resizeBounds,
+            onHeightChange = actions.onResizeHeight,
+            onDone = actions.onResizeEnd,
+            outlinePadding = LocalWidgetColumnPadding.current,
+            onBoundsChange = actions.onEditorBounds,
+        ) {
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(stackHeightDp.dp),
+                userScrollEnabled = !resizing,
+                pageSpacing = Spacing.Small,
+                key = { page -> members.getOrNull(page)?.uuid ?: page },
+            ) { page ->
+                val placement = members.getOrNull(page) ?: return@HorizontalPager
+                StackedWidgetPage(
+                    placement = placement,
+                    pageIndex = page,
+                    pageCount = members.size,
+                    session = session,
+                    windowHeightDp = windowHeightDp,
+                    density = density,
+                    stackHeightDp = stackHeightDp,
+                    actions = actions,
+                    onPage = onPage,
+                    onViewReady = onViewReady,
+                    onTouchDown = onTouchDown,
+                    modifier = Modifier.passing { pagerState.getOffsetDistanceInPages(page) },
+                )
+            }
         }
         StackIndicator(
             pageCount = members.size,
@@ -239,12 +252,13 @@ private fun StackedWidgetPage(
         moveActionsOverride = HostedWidgetMoveActions(),
         optionActionsOverride = optionActions,
         heightDpOverride = stackHeightDp,
+        resizesItself = false,
         maxHeightDpOverride = if (LocalDensity.current.fontScale > 1f) {
             maxOf(stackHeightDp, memberMaxHeightDp)
         } else {
             stackHeightDp
         },
-        modifier = modifier.fillMaxWidth().widgetSides(placement, view),
+        modifier = modifier.fillMaxSize().widgetSides(placement, view),
     )
 }
 

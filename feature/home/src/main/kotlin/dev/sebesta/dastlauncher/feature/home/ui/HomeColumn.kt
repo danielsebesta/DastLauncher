@@ -104,7 +104,7 @@ internal fun HomeColumn(
         content.widget?.let { widget ->
             item(key = "widget", contentType = "widget") {
                 PinnedInList()
-                Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() }
+                Box(Modifier.zIndex(1f).graphicsLayer { alpha = mask.alphaOf(0) }) { widget() }
             }
         }
         content.card?.let { card ->

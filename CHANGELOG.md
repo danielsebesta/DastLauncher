@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Fixed
+- Resizing a widget is smooth: your home screen no longer jumps when you start or finish, the edge follows your finger exactly and then glides into place, and the new height no longer flashes back. It also works for a stack and for a widget in place of the clock.
 - A player card you swipe away stays away for that song or video. It came back on its own when the player, YouTube for one, reported its pause. The next song or video shows it again.
 
 ## [0.1.7] - 2026-12-24

@@ -35,6 +35,12 @@
     <string name="settings_mode_nfc_bound">Tag zugewiesen</string>
     <string name="settings_mode_nfc_replace">Tag ersetzen…</string>
     <string name="settings_mode_nfc_unbind">Zuweisung aufheben</string>
+    <string name="settings_mode_nfc_hold_title">Halte den Tag ans Telefon</string>
+    <string name="settings_mode_nfc_hold_text">Lege einen beliebigen NFC-Tag an die Rückseite des Telefons. Es wird nichts darauf geschrieben.</string>
+    <string name="settings_mode_nfc_changing_text">Dieser Tag ändert seine Nummer bei jedem Lesen, wie Telefone und Bankkarten. Versuche einen anderen.</string>
+    <string name="settings_mode_nfc_off_title">NFC ist aus</string>
+    <string name="settings_mode_nfc_off_text">Schalte NFC ein, um den Tag zu lesen.</string>
+    <string name="settings_mode_nfc_open">NFC-Einstellungen</string>
     <string name="settings_mode_delete">Modus löschen</string>
     <string name="settings_mode_delete_active">%1$s ist aktiv. Beim Löschen kehrt der Startbildschirm zu Automatisch zurück.</string>
     <string name="settings_mode_delete_scheduled">%1$s hat einen Zeitplan oder NFC-Tag. Beim Löschen wird beides entfernt.</string>

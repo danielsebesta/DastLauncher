@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ModeAnnouncement
+import dev.sebesta.dastlauncher.core.ui.nfc.TagReader
 import dev.sebesta.dastlauncher.feature.home.R
 import javax.inject.Inject
 
@@ -60,7 +61,7 @@ fun ModeLifecycleEffect(
 
     val reader = remember(activity, controller) {
         activity?.let { host ->
-            ModeNfcReader(host) { tagId ->
+            TagReader(host) { tagId ->
                 controller.onTagDiscovered(tagId)
                 currentOnTagDiscover(tagId)
             }

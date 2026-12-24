@@ -35,6 +35,12 @@
     <string name="settings_mode_nfc_bound">Címke hozzárendelve</string>
     <string name="settings_mode_nfc_replace">Címke cseréje…</string>
     <string name="settings_mode_nfc_unbind">Hozzárendelés megszüntetése</string>
+    <string name="settings_mode_nfc_hold_title">Érintse a címkét a telefonhoz</string>
+    <string name="settings_mode_nfc_hold_text">Tegyen egy tetszőleges NFC-címkét a telefon hátuljához. Semmit sem írunk rá.</string>
+    <string name="settings_mode_nfc_changing_text">Ez a címke minden olvasáskor más számot ad, mint a telefonok és a bankkártyák. Próbáljon másikat.</string>
+    <string name="settings_mode_nfc_off_title">Az NFC ki van kapcsolva</string>
+    <string name="settings_mode_nfc_off_text">Kapcsolja be az NFC-t a címke olvasásához.</string>
+    <string name="settings_mode_nfc_open">NFC-beállítások</string>
     <string name="settings_mode_delete">Mód törlése</string>
     <string name="settings_mode_delete_active">A(z) %1$s aktív. Törléskor a kezdőképernyő visszatér az automatikushoz.</string>
     <string name="settings_mode_delete_scheduled">A(z) %1$s ütemezéssel vagy NFC-címkével rendelkezik. Törléskor mindkettő megszűnik.</string>

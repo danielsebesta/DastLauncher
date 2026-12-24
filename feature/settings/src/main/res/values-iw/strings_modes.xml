@@ -36,6 +36,12 @@
     <string name="settings_mode_nfc_bound">התג משויך</string>
     <string name="settings_mode_nfc_replace">החלפת תג…</string>
     <string name="settings_mode_nfc_unbind">ביטול שיוך</string>
+    <string name="settings_mode_nfc_hold_title">יש להצמיד את התג לטלפון</string>
+    <string name="settings_mode_nfc_hold_text">מצמידים תג NFC כלשהו לגב הטלפון. לא נכתב עליו דבר.</string>
+    <string name="settings_mode_nfc_changing_text">המספר של התג הזה משתנה בכל קריאה, כמו בטלפונים ובכרטיסי בנק. כדאי לנסות תג אחר.</string>
+    <string name="settings_mode_nfc_off_title">ה-NFC כבוי</string>
+    <string name="settings_mode_nfc_off_text">יש להפעיל NFC כדי לקרוא את התג.</string>
+    <string name="settings_mode_nfc_open">הגדרות NFC</string>
     <string name="settings_mode_delete">מחיקת מצב</string>
     <string name="settings_mode_delete_active">%1$s פעיל. מחיקתו מחזירה את מסך הבית למצב אוטומטי.</string>
     <string name="settings_mode_delete_scheduled">ל-%1$s יש לוח זמנים או תג NFC. מחיקתו מסירה את שניהם.</string>

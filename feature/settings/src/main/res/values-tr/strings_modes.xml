@@ -35,6 +35,12 @@
     <string name="settings_mode_nfc_bound">Etiket bağlı</string>
     <string name="settings_mode_nfc_replace">Etiketi değiştir…</string>
     <string name="settings_mode_nfc_unbind">Bağlantıyı kaldır</string>
+    <string name="settings_mode_nfc_hold_title">Etiketi telefona yaklaştırın</string>
+    <string name="settings_mode_nfc_hold_text">Herhangi bir NFC etiketini telefonun arkasına koyun. Etikete hiçbir şey yazılmaz.</string>
+    <string name="settings_mode_nfc_changing_text">Bu etiketin numarası, telefonlar ve banka kartları gibi her seferinde değişiyor. Başka bir etiket deneyin.</string>
+    <string name="settings_mode_nfc_off_title">NFC kapalı</string>
+    <string name="settings_mode_nfc_off_text">Etiketi okumak için NFC’yi açın.</string>
+    <string name="settings_mode_nfc_open">NFC ayarları</string>
     <string name="settings_mode_delete">Modu sil</string>
     <string name="settings_mode_delete_active">%1$s etkin. Silince ana ekran otomatik moda döner.</string>
     <string name="settings_mode_delete_scheduled">%1$s için bir zamanlama veya NFC etiketi var. Silince ikisi de kaldırılır.</string>

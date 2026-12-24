@@ -41,6 +41,12 @@
   <string name="settings_mode_nfc_bound">Etiqueta vinculada</string>
   <string name="settings_mode_nfc_replace">Reemplazar etiqueta…</string>
   <string name="settings_mode_nfc_unbind">Desvincular</string>
+  <string name="settings_mode_nfc_hold_title">Acerca la etiqueta al teléfono</string>
+  <string name="settings_mode_nfc_hold_text">Pon cualquier etiqueta NFC en la parte trasera del teléfono. No se escribe nada en ella.</string>
+  <string name="settings_mode_nfc_changing_text">Esta etiqueta cambia de número cada vez, como los teléfonos y las tarjetas bancarias. Prueba con otra.</string>
+  <string name="settings_mode_nfc_off_title">El NFC está desactivado</string>
+  <string name="settings_mode_nfc_off_text">Activa el NFC para leer la etiqueta.</string>
+  <string name="settings_mode_nfc_open">Ajustes de NFC</string>
   <string name="settings_mode_delete">Eliminar modo</string>
   <string name="settings_mode_delete_active">%1$s está activo. Eliminarlo devuelve la pantalla principal al modo automático.</string>
   <string name="settings_mode_delete_scheduled">%1$s tiene una programación o una etiqueta NFC. Eliminarlo quita ambas cosas.</string>

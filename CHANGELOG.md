@@ -38,6 +38,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Dismissing the music card no longer leaves an empty space above your favorites when the player reports the same song again.
 - Catching the edge of a widget again right after resizing it no longer makes it jump.
 - The letter bubble of the alphabet has the shape of your icons again, and the star for the favorites is always an outline.
+- "Bind tag" in a mode works now: hold an NFC tag to your phone and tapping it turns the mode on. The phone listens only while it asks for the tag.
 
 ## [0.1.6] - 2026-12-23
 

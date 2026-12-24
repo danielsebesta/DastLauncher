@@ -35,6 +35,12 @@
     <string name="settings_mode_nfc_bound">Tag gekoppeld</string>
     <string name="settings_mode_nfc_replace">Tag vervangen…</string>
     <string name="settings_mode_nfc_unbind">Ontkoppelen</string>
+    <string name="settings_mode_nfc_hold_title">Houd de tag tegen je telefoon</string>
+    <string name="settings_mode_nfc_hold_text">Leg een NFC-tag tegen de achterkant van je telefoon. Er wordt niets op geschreven.</string>
+    <string name="settings_mode_nfc_changing_text">Deze tag verandert elke keer van nummer, net als telefoons en bankpassen. Probeer een andere.</string>
+    <string name="settings_mode_nfc_off_title">NFC staat uit</string>
+    <string name="settings_mode_nfc_off_text">Zet NFC aan om de tag te lezen.</string>
+    <string name="settings_mode_nfc_open">NFC-instellingen</string>
     <string name="settings_mode_delete">Modus verwijderen</string>
     <string name="settings_mode_delete_active">%1$s is actief. Bij verwijderen gaat het startscherm terug naar automatisch.</string>
     <string name="settings_mode_delete_scheduled">%1$s heeft een schema of NFC-tag. Bij verwijderen verdwijnen beide.</string>

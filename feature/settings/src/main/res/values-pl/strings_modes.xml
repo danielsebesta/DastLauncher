@@ -37,6 +37,12 @@
   <string name="settings_mode_nfc_bound">Tag przypisany</string>
   <string name="settings_mode_nfc_replace">Zmień tag…</string>
   <string name="settings_mode_nfc_unbind">Odepnij</string>
+  <string name="settings_mode_nfc_hold_title">Zbliż tag do telefonu</string>
+  <string name="settings_mode_nfc_hold_text">Przyłóż dowolny tag NFC do tyłu telefonu. Nic nie zostanie na nim zapisane.</string>
+  <string name="settings_mode_nfc_changing_text">Ten tag za każdym razem zmienia numer, tak jak telefony i karty płatnicze. Spróbuj innego.</string>
+  <string name="settings_mode_nfc_off_title">NFC jest wyłączone</string>
+  <string name="settings_mode_nfc_off_text">Włącz NFC, aby odczytać tag.</string>
+  <string name="settings_mode_nfc_open">Ustawienia NFC</string>
   <string name="settings_mode_delete">Usuń tryb</string>
   <string name="settings_mode_delete_active">Tryb %1$s jest aktywny. Usunięcie go przywróci Automatycznie na ekranie głównym.</string>
   <string name="settings_mode_delete_scheduled">%1$s ma harmonogram lub tag NFC. Usunięcie go usunie oba.</string>

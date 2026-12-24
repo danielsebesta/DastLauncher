@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.modes
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.app.WallpaperManager
@@ -11,10 +10,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
-import android.nfc.NfcAdapter
-import android.nfc.Tag
 import android.os.Build
-import android.os.Bundle
 import android.system.Os
 import android.system.OsConstants
 import androidx.core.net.toUri
@@ -22,57 +18,6 @@ import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeTriggers
 import java.time.LocalDateTime
 import java.time.ZoneId
-
-fun nfcAvailable(context: Context): Boolean = NfcAdapter.getDefaultAdapter(context) != null
-
-class ModeNfcReader(
-    private val activity: Activity,
-    private val onTag: (String) -> Unit,
-) : NfcAdapter.ReaderCallback {
-    private val adapter: NfcAdapter? = NfcAdapter.getDefaultAdapter(activity)
-
-    var isRunning: Boolean = false
-        private set
-
-    fun start(): Boolean {
-        if (isRunning) return true
-        val adapter = adapter ?: return false
-        if (!adapter.isEnabled) return false
-        val options = Bundle().apply {
-            putInt(NfcAdapter.EXTRA_READER_PRESENCE_CHECK_DELAY, PRESENCE_CHECK_DELAY_MS)
-        }
-        val started = runCatching {
-            adapter.enableReaderMode(
-                activity,
-                this,
-                NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or
-                    NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_NFC_V or
-                    NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK,
-                options,
-            )
-        }.isSuccess
-        isRunning = started
-        return started
-    }
-
-    fun stop() {
-        if (!isRunning) return
-        isRunning = false
-        try {
-            adapter?.disableReaderMode(activity)
-        } catch (_: IllegalStateException) {
-        }
-    }
-
-    override fun onTagDiscovered(tag: Tag) {
-        val id = tag.id?.joinToString(separator = "") { byte -> "%02x".format(byte) }
-        if (!id.isNullOrBlank()) onTag(id)
-    }
-
-    private companion object {
-        const val PRESENCE_CHECK_DELAY_MS: Int = 1_000
-    }
-}
 
 object ModeBoundaryAlarm {
     const val ACTION: String = "dev.sebesta.dastlauncher.action.MODE_BOUNDARY"

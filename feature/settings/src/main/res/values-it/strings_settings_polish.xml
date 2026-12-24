@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">Reimpostare i gesti?</string>
   <string name="settings_gestures_reset_body">Ogni gesto torna all’azione predefinita, incluse le app che hai scelto.</string>
   <string name="settings_gestures_reset_confirm">Reimposta</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, il giorno dopo</string>
 </resources>

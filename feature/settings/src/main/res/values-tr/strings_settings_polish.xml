@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">Hareketler sıfırlansın mı?</string>
   <string name="settings_gestures_reset_body">Seçtiğiniz uygulamalar dahil her hareket varsayılan eylemine döner.</string>
   <string name="settings_gestures_reset_confirm">Sıfırla</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, ertesi gün</string>
 </resources>

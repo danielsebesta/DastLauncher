@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">Réinitialiser les gestes ?</string>
   <string name="settings_gestures_reset_body">Chaque geste retrouve son action par défaut, y compris les applis choisies.</string>
   <string name="settings_gestures_reset_confirm">Réinitialiser</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, le lendemain</string>
 </resources>

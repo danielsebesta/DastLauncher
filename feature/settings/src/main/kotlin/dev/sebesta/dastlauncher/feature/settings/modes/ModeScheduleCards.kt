@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
+import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -14,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -88,7 +90,7 @@ internal fun ModeScheduleCards(
             },
             confirmLabel = stringResource(R.string.settings_mode_save),
             dismissLabel = stringResource(android.R.string.cancel),
-            is24Hour = true,
+            is24Hour = DateFormat.is24HourFormat(LocalContext.current),
         )
     }
 }
@@ -97,7 +99,7 @@ internal fun ModeScheduleCards(
 private fun endValue(schedule: ModeSchedule): String {
     val end = formatMinute(schedule.endMinute)
     return if (schedule.endMinute <= schedule.startMinute) {
-        stringResource(R.string.settings_modes_schedule_overnight, "", formatMinute(schedule.startMinute), end).trim()
+        stringResource(R.string.settings_mode_schedule_end_next_day, end)
     } else {
         end
     }

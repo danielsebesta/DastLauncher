@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">Gesten zurücksetzen?</string>
   <string name="settings_gestures_reset_body">Alle Gesten erhalten wieder ihre Standardaktion, auch die ausgewählten Apps.</string>
   <string name="settings_gestures_reset_confirm">Zurücksetzen</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, am nächsten Tag</string>
 </resources>

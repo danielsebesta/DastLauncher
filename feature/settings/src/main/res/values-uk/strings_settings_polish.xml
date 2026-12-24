@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">Скинути жести?</string>
   <string name="settings_gestures_reset_body">Усі жести повернуться до типових дій, зокрема вибрані вами застосунки.</string>
   <string name="settings_gestures_reset_confirm">Скинути</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, наступного дня</string>
 </resources>

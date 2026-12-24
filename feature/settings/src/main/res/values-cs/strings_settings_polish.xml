@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">Obnovit výchozí gesta?</string>
   <string name="settings_gestures_reset_body">Všechna gesta se vrátí k výchozí akci, včetně aplikací, které jste vybrali.</string>
   <string name="settings_gestures_reset_confirm">Obnovit</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, následující den</string>
 </resources>

@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">Reset gestures?</string>
   <string name="settings_gestures_reset_body">Every gesture goes back to its default action, including the apps you chose.</string>
   <string name="settings_gestures_reset_confirm">Reset</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, next day</string>
 </resources>

@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">Gebaren resetten?</string>
   <string name="settings_gestures_reset_body">Elk gebaar krijgt weer zijn standaardactie, ook de apps die je hebt gekozen.</string>
   <string name="settings_gestures_reset_confirm">Resetten</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, volgende dag</string>
 </resources>

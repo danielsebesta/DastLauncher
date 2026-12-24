@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">¿Restablecer gestos?</string>
   <string name="settings_gestures_reset_body">Todos los gestos vuelven a su acción predeterminada, incluidas las apps que elegiste.</string>
   <string name="settings_gestures_reset_confirm">Restablecer</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, al día siguiente</string>
 </resources>

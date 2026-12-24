@@ -6,4 +6,5 @@
   <string name="settings_gestures_reset_title">Visszaállítod a kézmozdulatokat?</string>
   <string name="settings_gestures_reset_body">Minden kézmozdulat visszakapja az alapértelmezett műveletét, a kiválasztott alkalmazásokat is beleértve.</string>
   <string name="settings_gestures_reset_confirm">Visszaállítás</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, másnap</string>
 </resources>

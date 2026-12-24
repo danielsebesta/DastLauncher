@@ -13,7 +13,6 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
-- Menus and sheets slide away when you pick something in them, instead of vanishing at once.
 - A player card you swipe away stays away for that song or video. It came back on its own when the player, YouTube for one, reported its pause. The next song or video shows it again.
 
 ## [0.1.7] - 2026-12-24

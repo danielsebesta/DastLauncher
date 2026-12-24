@@ -401,6 +401,11 @@ enum class SearchableSetting(
         R.string.whats_new_title,
         synonyms = R.string.settings_search_synonyms_changelog,
     ),
+    Wallpapers(
+        SettingsPage.About,
+        R.string.settings_about_wallpapers,
+        listOf(R.string.settings_about_wallpapers_summary),
+    ),
     Licence(
         SettingsPage.About,
         R.string.settings_about_licence,

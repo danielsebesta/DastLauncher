@@ -99,6 +99,8 @@
   <string name="settings_summary_blocked_dismiss">Zavrieť</string>
   <string name="settings_about_version">Verzia</string>
   <string name="settings_about_app_info">Informácie o aplikácii</string>
+  <string name="settings_about_wallpapers">Tapety</string>
+  <string name="settings_about_wallpapers_summary">Oficiálna galéria na webe</string>
   <string name="settings_about_licence">Licencia</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Zdrojový kód</string>

@@ -101,7 +101,7 @@ W8. "What's new" on the About page opens the same sheet with every version the A
     - **Notifications:** Notifications (access, previews, scheduled summary).
     - **Controls:** Gestures (actions, lock service); Search (sources, Enter, web search, usage learning).
     - **Backup:** Backup and reset; Setup guide; Profiles and privacy (work, Private Space), listed only where the phone supports Private Space.
-    - **About:** About DastLauncher (version, What's new, Restart launcher, app info, licence, source). The logo on top is drawn in the theme's colours, so it follows the wallpaper.
+    - **About:** About DastLauncher (version, What's new, Wallpapers, Restart launcher, app info, licence, source; Wallpapers opens the official gallery in the browser). The logo on top is drawn in the theme's colours, so it follows the wallpaper.
 25a. A setting has one place. A row that only runs an action (Setup guide on the root, What's new and Restart launcher on About) runs at once, also from settings search.
 25b. "Restart launcher" ends the launcher's process and opens home in a new one. It writes and deletes nothing, needs no confirmation, and is an orderly exit, so the crash history that opens the recovery screen does not count it.
 25c. **Wording and rhythm** (maintainer decision, 2026-12-23). Settings read like those of the system: a title of one to four words, and under it at most one line, either the value of that one setting or a short note. A note that repeats the title is left out. No values joined with dots, no sentences, no sample text in a row. `SettingsRowRhythmTest` checks in every language that no text on a settings page takes more than one line at the default font size.

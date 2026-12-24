@@ -19,6 +19,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The same illustrations accompany the setup guide, What's new, Backup, the steps page, and empty screens such as a search without results.
 - The alphabet rail comes in three sizes: Compact, Default and Large, with larger letters and a wider area to touch. When there are too many letters for the height, some turn into dots; touching a dot still picks its letter.
 - Pulling down on Search closes it, from the field or when the results are at their start.
+- "Wallpapers" in Settings > About opens the official wallpaper gallery in your browser. DastLauncher itself still never goes online.
 
 ### Changed
 - When you come back straight from an app you opened from the app list, scrolled favorites or a folder, you are where you left off, no matter how long the app was open, unless the screen turned off. On phones that support it, the home gesture closes the app into the very icon you tapped. The next press of Home takes you to your favorites.

@@ -99,6 +99,8 @@
   <string name="settings_summary_blocked_dismiss">Ignorer</string>
   <string name="settings_about_version">Version</string>
   <string name="settings_about_app_info">Infos sur l\'appli</string>
+  <string name="settings_about_wallpapers">Fonds d\'écran</string>
+  <string name="settings_about_wallpapers_summary">Galerie officielle sur le Web</string>
   <string name="settings_about_licence">Licence</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">Code source</string>

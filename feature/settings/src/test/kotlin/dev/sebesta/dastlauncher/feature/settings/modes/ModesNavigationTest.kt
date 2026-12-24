@@ -48,6 +48,23 @@ class ModesNavigationTest {
     }
 
     @Test
+    fun `an editor search result opens the active mode or else the first one`() {
+        val home = LauncherMode(id = "home", name = "Home")
+        val work = LauncherMode(id = "work", name = "Work")
+        val idle = ModesUiState(modes = listOf(home, work))
+        val working = idle.copy(active = ActiveMode(work, ModeActivation.Manual))
+
+        assertEquals(home, ModesNavigation.modeToOpenFor(SearchableSetting.ModeNfc, idle, editing = false))
+        assertEquals(work, ModesNavigation.modeToOpenFor(SearchableSetting.ModeNfc, working, editing = false))
+        assertNull(ModesNavigation.modeToOpenFor(SearchableSetting.ModeNfc, working, editing = true))
+        assertNull(ModesNavigation.modeToOpenFor(SearchableSetting.ModesAutomatic, working, editing = false))
+        assertNull(ModesNavigation.modeToOpenFor(SearchableSetting.ModeNfc, ModesUiState(), editing = false))
+        assertNull(
+            ModesNavigation.modeToOpenFor(SearchableSetting.ModeNfc, idle.copy(isLoaded = false), editing = false),
+        )
+    }
+
+    @Test
     fun `a picker cannot hand the editor a private entry`() {
         val draft = LauncherMode(
             id = "work",

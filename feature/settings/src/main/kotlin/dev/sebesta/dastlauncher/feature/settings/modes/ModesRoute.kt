@@ -33,6 +33,9 @@ internal fun ModesRoute(
     fun edit(change: (LauncherMode) -> LauncherMode) {
         draft = draft?.let { ModesNavigation.sanitiseDraft(change(it)) }
     }
+    LaunchedEffect(highlight, state.isLoaded) {
+        ModesNavigation.modeToOpenFor(highlight, state, editing = draft != null)?.let { draft = it }
+    }
     val pickWallpaper = rememberWallpaperPicker { picture -> edit { it.copy(wallpaperRef = picture) } }
     ModesSettingsPage(
         state = state,

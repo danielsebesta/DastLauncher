@@ -119,7 +119,7 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 
 31. One search bar covers every row of every section. It matches row titles, summaries, section names and hidden synonyms, ignoring case and accents, in the current UI language plus English, so "dark" works in Czech.
 32. Synonyms cover the words people bring from other launchers: left-handed, drawer, dock, badges, dots, night mode, wallpaper, lock, double tap, export, restore, language, jazyk and similar.
-33. Results show the row title and its section path. Choosing one opens the section, scrolls to the row and highlights it for a moment. No match shows "No settings match" and the query.
+33. Results show the row title and its section path. Choosing one opens the section, scrolls to the row and highlights it for a moment. A row of the mode editor opens the editor of the active mode, or else of the first mode, and highlights the row there; with no mode yet it highlights "Add mode". No match shows "No settings match" and the query.
 34. The same index feeds the launcher's own settings results in global search (search spec).
 
 ### Lock-out detection

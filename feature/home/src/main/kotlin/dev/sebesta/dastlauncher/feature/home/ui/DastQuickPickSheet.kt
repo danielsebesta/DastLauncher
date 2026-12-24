@@ -45,6 +45,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupSc
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideInHorizontally
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideOutHorizontally
+import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -105,14 +106,16 @@ internal fun DastQuickPickContent(
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.semantics { heading() },
         )
-        ConnectedButtonGroup(
-            options = DastButtonSlot.entries,
-            selected = slot,
-            onSelect = { slot = it },
-            label = { stringResource(it.nameRes()) },
-            icon = { option, _ -> Icon(imageVector = option.icon(), contentDescription = null) },
-            compact = true,
-        )
+        ExpressiveMotion {
+            ConnectedButtonGroup(
+                options = DastButtonSlot.entries,
+                selected = slot,
+                onSelect = { slot = it },
+                label = { stringResource(it.nameRes()) },
+                icon = { option, _ -> Icon(imageVector = option.icon(), contentDescription = null) },
+                compact = true,
+            )
+        }
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
         val towardsEnd = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1

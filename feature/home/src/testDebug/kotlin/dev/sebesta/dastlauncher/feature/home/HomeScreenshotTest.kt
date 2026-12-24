@@ -26,7 +26,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.model.AppSection
-import dev.sebesta.dastlauncher.core.model.RailSize
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
@@ -110,18 +110,22 @@ internal class HomeScreenshotTest(
             interact = { rule -> rule.jumpTo(entry = (PreviewData.sections.size + 1).toFloat()) },
         ),
 
-        RailCompact(ready().copy(preferences = HomePreferences(railSize = RailSize.Compact))),
-        RailLarge(ready().copy(preferences = HomePreferences(railSize = RailSize.Large))),
-        RailLargeLeft(
-            ready().copy(preferences = HomePreferences(railSize = RailSize.Large, thumbSide = ThumbSide.Left)),
+        RailCompact(ready().copy(preferences = HomePreferences(railLook = RailLook(letterSp = 15)))),
+        RailTight(
+            ready().copy(preferences = HomePreferences(railLook = RailLook(spacingPercent = 0))),
             interact = { rule -> rule.jumpTo(entry = 3f) },
         ),
-        RailDots(
+        RailLarge(ready().copy(preferences = HomePreferences(railLook = RailLook(letterSp = 23)))),
+        RailLargeLeft(
+            ready().copy(preferences = HomePreferences(railLook = RailLook(letterSp = 23), thumbSide = ThumbSide.Left)),
+            interact = { rule -> rule.jumpTo(entry = 3f) },
+        ),
+        RailLargeFullAlphabet(
             ready().copy(
                 sections = ('A'..'Z').map { letter ->
                     AppSection("$letter", listOf(PreviewData.entry("$letter app", "$letter")))
                 }.toHomeSections(),
-                preferences = HomePreferences(railSize = RailSize.Large),
+                preferences = HomePreferences(railLook = RailLook(letterSp = 23)),
             ),
             interact = { rule -> rule.jumpTo(entry = 9f) },
         ),
@@ -191,9 +195,10 @@ internal class HomeScreenshotTest(
         private val CORE_VARIANT_SCREENS =
             setOf(
                 ScreenState.RailCompact,
+                ScreenState.RailTight,
                 ScreenState.RailLarge,
                 ScreenState.RailLargeLeft,
-                ScreenState.RailDots,
+                ScreenState.RailLargeFullAlphabet,
                 ScreenState.AlphabetHidden,
                 ScreenState.AlphabetHiddenListOpen,
                 ScreenState.MovingBlock,

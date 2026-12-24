@@ -18,6 +18,7 @@ data class SettingsUiState(
     val home: HomeSettings = HomeSettings(),
     val gestures: GestureBindings = GestureBindings.Defaults,
     val gestureAppOptions: List<GestureAppOption> = emptyList(),
+    val railLetters: List<String> = emptyList(),
     val lockServiceEnabled: Boolean = false,
     val notificationAccessGranted: Boolean = false,
     val notificationAccessOutsideStore: Boolean = false,

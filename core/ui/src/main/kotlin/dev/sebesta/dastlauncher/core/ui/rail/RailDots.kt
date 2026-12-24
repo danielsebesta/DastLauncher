@@ -11,8 +11,8 @@ internal class RailDots private constructor(
     fun isDot(index: Int): Boolean = dotted.getOrElse(index) { false }
 
     companion object {
-        fun of(kinds: List<RailEntryKind>, pitch: Float, comfortablePitch: Float): RailDots {
-            val step = ceil(comfortablePitch / pitch).toInt()
+        fun of(kinds: List<RailEntryKind>, pitch: Float, tightestPitch: Float, letterPitch: Float): RailDots {
+            val step = if (pitch < tightestPitch) ceil(letterPitch / pitch).toInt() else 1
             val letters = kinds.indices.filter { kinds[it].isLetter }
             val dotted = BooleanArray(kinds.size)
             if (step <= 1 || letters.size <= 2) return RailDots(dotted, pitch, pitch)

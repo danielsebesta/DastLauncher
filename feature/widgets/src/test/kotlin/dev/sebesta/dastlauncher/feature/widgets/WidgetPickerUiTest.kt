@@ -24,6 +24,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.assertHasRole
 import dev.sebesta.dastlauncher.core.testing.assertMinTouchTargetHeight
@@ -36,6 +37,7 @@ import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderItem
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetSizeHint
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetPickerContent
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetPickerTestTags
+import dev.sebesta.dastlauncher.feature.widgets.ui.pickerPreviewRail
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -127,6 +129,7 @@ class WidgetPickerUiTest {
                     onToggleGroup = {},
                     loadPreview = { WidgetPreview.None },
                     onSelect = {},
+                    railSetup = pickerPreviewRail(),
                 )
             }
         }
@@ -139,7 +142,13 @@ class WidgetPickerUiTest {
         compose.onAllNodesWithText("Calendar").assertCountEquals(2)
     }
 
-    private fun showAlphabet(thumbSide: ThumbSide = ThumbSide.Right) {
+    private lateinit var home: RailSetup
+
+    private fun showAlphabet(
+        thumbSide: ThumbSide = ThumbSide.Right,
+        look: RailLook = RailLook(),
+        contentTop: Int = 0,
+    ) {
         compose.setContent {
             DastLauncherTheme {
                 WidgetPickerContent(
@@ -152,7 +161,8 @@ class WidgetPickerUiTest {
                     onToggleGroup = {},
                     loadPreview = { WidgetPreview.None },
                     onSelect = {},
-                    railSetup = RailSetup(thumbSide = thumbSide),
+                    railSetup = pickerPreviewRail(thumbSide, look).also { home = it },
+                    topInWindow = contentTop,
                 )
             }
         }
@@ -192,6 +202,22 @@ class WidgetPickerUiTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("A app").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the letters stand where they stand on Home, at rest and while scrubbing`() {
+        showAlphabet(look = RailLook(letterSp = 14, spacingPercent = 60), contentTop = CONTENT_TOP)
+        val top = home.layout.strip.top - CONTENT_TOP
+        val atRest = railBounds()
+
+        assertEquals(top, atRest.top, 1f)
+        assertEquals(home.layout.geometry.pitch * (home.entries.size + 1), atRest.height, 1f)
+        assertEquals(home.layout.strip.left, atRest.left, 1f)
+
+        compose.onRoot().performTouchInput { down(atRest.center) }
+        compose.onRoot().performTouchInput { moveTo(Offset(atRest.left - 80f, atRest.bottom - 20f)) }
+        compose.waitForIdle()
+        assertEquals(atRest, railBounds())
     }
 
     @Test
@@ -239,6 +265,10 @@ class WidgetPickerUiTest {
         compose.onNodeWithText("Alza weather").assertIsDisplayed()
         compose.waitForIdle()
         assertTrue(loads >= 2)
+    }
+
+    private companion object {
+        const val CONTENT_TOP = 80
     }
 
     private fun group(

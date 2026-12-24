@@ -154,16 +154,15 @@ enum class SearchableSetting(
         GlanceR.string.glance_menu_steps,
         synonyms = R.string.settings_search_synonyms_steps,
     ),
-    RailSize(
+    RailLetterSize(
         SettingsPage.Rail,
-        R.string.settings_rail_size_title,
+        R.string.settings_rail_letter_size_title,
         synonyms = R.string.settings_search_synonyms_rail_size,
     ),
-    RailFollowsFinger(
+    RailSpacing(
         SettingsPage.Rail,
-        R.string.settings_rail_follows_title,
-        listOf(R.string.settings_rail_follows_summary),
-        R.string.settings_search_synonyms_rail,
+        R.string.settings_rail_spacing_title,
+        synonyms = R.string.settings_search_synonyms_rail_spacing,
     ),
     TickPerLetter(
         SettingsPage.Rail,

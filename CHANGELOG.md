@@ -5,6 +5,13 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
+
+### Changed
+- Every letter of the alphabet rail stays at the same height: at rest, under your finger, in the app list and when you choose a widget. Under the finger the letters only bow sideways. The sliders replace the three sizes and "Rail moves with your finger"; your choice carries over.
+- Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
+
 ### Fixed
 - Menus and sheets slide away when you pick something in them, instead of vanishing at once.
 - A player card you swipe away stays away for that song or video. It came back on its own when the player, YouTube for one, reported its pause. The next song or video shows it again.

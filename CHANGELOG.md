@@ -21,7 +21,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Pulling down on Search closes it, from the field or when the results are at their start.
 
 ### Changed
-- After a short look into an app you opened from the app list or a folder, the list is still where you left it, also with the home gesture. The next press of Home takes you to your favorites.
+- When you come back straight from an app you opened from the app list, scrolled favorites or a folder, you are where you left off, no matter how long the app was open, unless the screen turned off. On phones that support it, the home gesture closes the app into the very icon you tapped. The next press of Home takes you to your favorites.
+- Apps grow out of the icon you tapped, also when they are already running. A second tap while an app opens no longer interrupts it.
 - The alphabet rail runs from the top of the screen down to the button instead of ending halfway.
 - Widget stacks flip with a smooth transition and show small page dots below instead of arrows, so the widgets keep their full height.
 - Sliding along the alphabet keeps the other apps visible, dimmed, so you see where in the list you are. They brighten again when you lift your finger.

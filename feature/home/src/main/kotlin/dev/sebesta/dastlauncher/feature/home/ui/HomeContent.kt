@@ -52,6 +52,7 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
+import dev.sebesta.dastlauncher.feature.home.returning.ReturnLayer
 import kotlinx.coroutines.flow.drop
 import kotlin.math.max
 
@@ -66,7 +67,7 @@ internal fun HomeContent(
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
     cover: () -> Float = { 0f },
     covered: Boolean = false,
-    keepsPlaceOnArrival: () -> Boolean = { false },
+    returnLayer: () -> ReturnLayer = { ReturnLayer.Home },
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val currentOnEvent by rememberUpdatedState(onEvent)
@@ -121,7 +122,7 @@ internal fun HomeContent(
             setupCards = setupCards,
             cover = cover,
             covered = covered,
-            keepsPlaceOnArrival = keepsPlaceOnArrival,
+            returnLayer = returnLayer,
             loadShortcutRowIcon = loadShortcutRowIcon,
         )
     }
@@ -147,7 +148,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     setupCards: (@Composable () -> Unit)?,
     cover: () -> Float,
     covered: Boolean,
-    keepsPlaceOnArrival: () -> Boolean,
+    returnLayer: () -> ReturnLayer,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     var blockOffsetDp by rememberBlockOffset(state.preferences.blockOffsetDp)
@@ -168,7 +169,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         glanceMenuHost(gestures, column, forwardEvent, contentDirection, widgetPlaced)
     }
     val scene =
-        HomeScene(state, metrics, entries, gestures, column, scrim, covered, loadShortcutRowIcon, keepsPlaceOnArrival)
+        HomeScene(state, metrics, entries, gestures, column, scrim, covered, loadShortcutRowIcon, returnLayer)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Ltr,
         LocalGlanceHomeMenuHost provides menuHost,

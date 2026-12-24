@@ -23,6 +23,7 @@ import androidx.core.util.Consumer
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import dev.sebesta.dastlauncher.core.ui.launch.currentLaunchIcons
 import dev.sebesta.dastlauncher.feature.home.returning.GestureNavContract
@@ -30,6 +31,8 @@ import dev.sebesta.dastlauncher.feature.home.returning.GestureProvider
 import dev.sebesta.dastlauncher.feature.home.returning.HomeReturnMotion
 import dev.sebesta.dastlauncher.feature.home.returning.IconSurface
 import dev.sebesta.dastlauncher.feature.home.returning.LandingHome
+import dev.sebesta.dastlauncher.feature.home.returning.ReturnLayer
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
@@ -40,13 +43,14 @@ import kotlinx.coroutines.launch
 internal fun Modifier.homeArrival(
     column: HomeColumnState,
     scrim: ListScrim,
-    keepsPlace: () -> Boolean,
+    layer: () -> ReturnLayer,
 ): Modifier {
     val activity = LocalActivity.current as? ComponentActivity ?: return this
     val icons = currentLaunchIcons() ?: return this
-    val currentKeepsPlace by rememberUpdatedState(keepsPlace)
-    val motion = remember(activity, icons, column, scrim) {
-        homeReturnMotion(activity, icons, ColumnHome(column, scrim) { currentKeepsPlace() })
+    val currentLayer by rememberUpdatedState(layer)
+    val scope = rememberCoroutineScope()
+    val motion = remember(activity, icons, column, scrim, scope) {
+        homeReturnMotion(activity, icons, ColumnHome(column, scrim, icons, scope) { currentLayer() })
     }
     motion.reducedMotion = column.reducedMotion
     var arrivalSpec: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultSpatialSpec()
@@ -57,7 +61,6 @@ internal fun Modifier.homeArrival(
     }
     val currentArrivalSpec by rememberUpdatedState(arrivalSpec)
     val currentEchoSpec by rememberUpdatedState(echoSpec)
-    val scope = rememberCoroutineScope()
     val running = remember { arrayOfNulls<Job>(1) }
     fun play(block: suspend () -> Unit) {
         running[0]?.cancel()
@@ -87,7 +90,8 @@ private fun ContractEffect(activity: ComponentActivity, onContract: (GestureNavC
         val gestures = GestureProvider(activity)
         val listener = Consumer<Intent> { intent ->
             val contract = GestureNavContract.takeFrom(intent)
-            if (contract != null && gestures.sent(intent)) currentOnContract(contract)
+            val leavesAnApp = contract != null && contract.component != activity.componentName
+            if (leavesAnApp && gestures.sent(intent)) currentOnContract(contract)
         }
         listener.accept(activity.intent)
         activity.addOnNewIntentListener(listener)
@@ -109,14 +113,16 @@ private fun homeReturnMotion(
 private class ColumnHome(
     private val column: HomeColumnState,
     private val scrim: ListScrim,
-    private val keepsPlaceNow: () -> Boolean,
+    private val icons: LaunchIcons,
+    private val scope: CoroutineScope,
+    private val layerNow: () -> ReturnLayer,
 ) : LandingHome {
-    override val keepsPlace: Boolean get() = keepsPlaceNow()
+    override val layer: ReturnLayer get() = layerNow()
 
-    override val isAtRest: Boolean get() = !column.listOpen && column.atRest
+    override val isAtRest: Boolean get() = !column.listOpen && column.atRest && !icons.shows(IconPlace.Folder)
 
     override fun rest() {
-        scrim.closesAtOnce = column.coversHome
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { scrim.close() }
         column.returnToRest(animated = false)
     }
 }

@@ -26,6 +26,7 @@ internal class LaunchCoordinator(
     private val onUnavailable: (AppEntry) -> Unit,
     private val onPausedAppTapped: (AppEntryId) -> Unit,
     private val onBreakerPause: (AppEntry, SourceBounds?) -> Unit,
+    private val onStarted: (AppEntry) -> Unit = {},
 ) {
     fun launch(app: AppEntry, bounds: SourceBounds?) {
         val index = appIndex.index.value
@@ -68,7 +69,12 @@ internal class LaunchCoordinator(
     }
 
     private fun start(entry: AppEntry, bounds: SourceBounds?) {
-        if (launcher.launch(entry.id, bounds)) appIndex.markLaunched(entry.id) else unavailable(entry)
+        if (launcher.launch(entry.id, bounds)) {
+            onStarted(entry)
+            appIndex.markLaunched(entry.id)
+        } else {
+            unavailable(entry)
+        }
     }
 
     private fun unavailable(entry: AppEntry) {

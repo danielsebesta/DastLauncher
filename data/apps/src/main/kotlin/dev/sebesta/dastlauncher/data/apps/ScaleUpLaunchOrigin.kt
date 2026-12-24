@@ -7,7 +7,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-internal class ClipRevealLaunchOrigin @Inject constructor() : LaunchOrigin {
+internal class ScaleUpLaunchOrigin @Inject constructor() : LaunchOrigin {
     private var attached: Attached? = null
 
     override fun attach(root: View, icons: LaunchIconSource) {
@@ -32,7 +32,7 @@ internal class ClipRevealLaunchOrigin @Inject constructor() : LaunchOrigin {
     private fun View.optionsFrom(bounds: SourceBounds?): ActivityOptions {
         if (bounds == null) return ActivityOptions.makeScaleUpAnimation(this, width / 2, height / 2, 0, 0)
         val origin = IntArray(2).also(::getLocationOnScreen)
-        return ActivityOptions.makeClipRevealAnimation(
+        return ActivityOptions.makeScaleUpAnimation(
             this,
             bounds.left - origin[0],
             bounds.top - origin[1],

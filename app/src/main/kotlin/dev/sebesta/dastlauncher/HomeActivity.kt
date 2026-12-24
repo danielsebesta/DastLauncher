@@ -26,6 +26,7 @@ import dev.sebesta.dastlauncher.feature.search.SearchKey
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.home.FirstRunGate
 import dev.sebesta.dastlauncher.home.HomeRoute
+import dev.sebesta.dastlauncher.home.LaunchTouchGuard
 import dev.sebesta.dastlauncher.home.PlacedIconSource
 import dev.sebesta.dastlauncher.home.applyHomeWindowPolicy
 import dev.sebesta.dastlauncher.home.drawFirstFrameOnlyWhenFinished
@@ -64,10 +65,15 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
 
     override val launchIcons = LaunchIcons()
 
+    private val touchGuard = LaunchTouchGuard()
+
     private val inputBridge by lazy { launcherInputBridge(keyHost, closesAtRoot = false) }
 
     @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean = super.dispatchKeyEvent(inputBridge.translate(event))
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean =
+        touchGuard.swallows(event.actionMasked) || super.dispatchTouchEvent(event)
 
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean =
         inputBridge.onGenericMotion(event) || super.dispatchGenericMotionEvent(event)
@@ -98,10 +104,11 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
         super.onCreate(savedInstanceState)
         onBackPressedDispatcher.addCallback(this) {}
         enableLauncherEdgeToEdge(darkTheme = true)
-        launchOrigin.attach(window.decorView, PlacedIconSource(launchIcons))
+        lifecycle.addObserver(touchGuard)
+        launchOrigin.attach(window.decorView, PlacedIconSource(launchIcons, touchGuard))
         if (savedInstanceState == null) {
             openSetupWhenPending()
-            openSummaryWhenAsked(intent)
+            summaryOpenRequests.requestWhenAsked(intent)
         }
         setContent {
             AppTheme {
@@ -119,11 +126,7 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
         if (intent.hasCategory(Intent.CATEGORY_HOME)) {
             openSetupWhenPending()
         }
-        openSummaryWhenAsked(intent)
-    }
-
-    private fun openSummaryWhenAsked(intent: Intent) {
-        if (intent.action == SummaryDigestIntents.ACTION_OPEN) summaryOpenRequests.request()
+        summaryOpenRequests.requestWhenAsked(intent)
     }
 
     private fun openSetupWhenPending() {
@@ -142,4 +145,8 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
         super.onActivityResult(requestCode, resultCode, data)
         widgetResults.dispatch(requestCode, resultCode)
     }
+}
+
+private fun SummaryOpenRequests.requestWhenAsked(intent: Intent) {
+    if (intent.action == SummaryDigestIntents.ACTION_OPEN) request()
 }

@@ -43,7 +43,7 @@ internal interface AppsModule {
     fun pendingIntentOpener(opener: VisiblePendingIntentOpener): PendingIntentOpener
 
     @Binds
-    fun launchOrigin(origin: ClipRevealLaunchOrigin): LaunchOrigin
+    fun launchOrigin(origin: ScaleUpLaunchOrigin): LaunchOrigin
 
     @Binds
     fun launcherSettingsOpener(opener: AndroidLauncherSettingsOpener): LauncherSettingsOpener

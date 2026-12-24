@@ -10,11 +10,11 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class ClipRevealLaunchOriginTest {
+class ScaleUpLaunchOriginTest {
     private val row = SourceBounds(0, 600, 1080, 780)
     private val icon = SourceBounds(48, 618, 192, 762)
     private val root = Robolectric.buildActivity(Activity::class.java).setup().visible().get().window.decorView
-    private val origin = ClipRevealLaunchOrigin()
+    private val origin = ScaleUpLaunchOrigin()
     private var asked: Pair<Any?, SourceBounds?>? = null
 
     private fun attach(found: SourceBounds?) = origin.attach(

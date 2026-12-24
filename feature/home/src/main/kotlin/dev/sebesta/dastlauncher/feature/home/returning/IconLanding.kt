@@ -6,7 +6,6 @@ import android.view.SurfaceControl
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.model.AppEntryId
-import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 import dev.sebesta.dastlauncher.core.ui.launch.LandingSpot
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import dev.sebesta.dastlauncher.data.library.ProfileKind
@@ -21,41 +20,38 @@ import kotlin.time.TimeSource
 
 internal class IconLanding(
     private val icons: LaunchIcons,
-    private val home: LandingHome,
+    home: LandingHome,
     private val contract: GestureNavContract,
     private val profileSerial: Long,
     private val finish: LandingFinish,
 ) {
     private val asked = TimeSource.Monotonic.markNow()
     private val launched = icons.lastLaunched
+    private val places = setOf(home.layer.place)
     private var sent: LandingSpot? = null
     private var surface: SurfaceControl? = null
-    private val staysInPlace = home.keepsPlace
-    private val places = when {
-        !staysInPlace -> setOf(IconPlace.Home)
-        closesTheLaunchedApp() -> KEPT_PLACES
-        else -> emptySet()
-    }
-    private var framesAtRest = if (isSettled()) FRAMES_TO_LAY_OUT else 0
 
     init {
         finish.expect()
-        if (!isSettled()) home.rest()
-        answer()
+        if (home.layer.isKept) {
+            (icons.originSpot().takeIf { closesTheLaunchedApp() } ?: spot())?.let(::answer)
+        } else if (home.isAtRest) {
+            spot()?.let(::answer)
+        } else {
+            home.rest()
+        }
     }
 
     suspend fun land(carrier: IconCarrier?): Any? = coroutineScope {
-        withTimeoutOrNull(FIND_ICON_MILLIS) { while (sent == null) nextFrame() }
-        val riding = sent?.let { landing -> carrier?.let { launch { tryToRide(it, landing) } } }
-        if (sent != null) {
-            withTimeoutOrNull(LANDING_MILLIS) {
-                val following = launch { while (true) nextFrame() }
-                finish.await()
-                following.cancel()
-            }
+        val landing = sent ?: return@coroutineScope null
+        val riding = carrier?.let { launch { tryToRide(it, landing) } }
+        withTimeoutOrNull(LANDING_MILLIS) {
+            val following = launch { while (true) follow(landing) }
+            finish.await()
+            following.cancel()
         }
         riding?.cancel()
-        sent?.target
+        landing.target
     }
 
     private suspend fun tryToRide(carrier: IconCarrier, landing: LandingSpot) = try {
@@ -79,27 +75,23 @@ internal class IconLanding(
         }
     }
 
-    private suspend fun nextFrame() {
+    private suspend fun follow(landing: LandingSpot) {
         withFrameNanos {}
-        framesAtRest = if (isSettled()) framesAtRest + 1 else 0
-        answer()
+        icons.sameSpot(landing)?.takeIf { it.bounds != sent?.bounds }?.let(::answer)
     }
 
-    private fun isSettled() = staysInPlace || home.isAtRest
-
-    private fun answer() {
-        if (framesAtRest < FRAMES_TO_LAY_OUT) return
-        val spot = spot()?.takeIf { it.bounds != sent?.bounds } ?: return
+    private fun answer(spot: LandingSpot) {
         if (contract.answer(spot.bounds.toRectF(), finish.message(), surface)) sent = spot
     }
 
     private fun spot(): LandingSpot? {
         val component = contract.component
-        val shortcut = (launched as? String)?.takeIf { ShortcutKey.ownerOf(it)?.isClosing() == true }
         fun sameApp(target: Any) = target is AppEntryId && target.packageName == component.packageName &&
             target.profileSerial == profileSerial
-        return icons.landingSpot(places) { it == launched && (it == shortcut || sameApp(it)) }
+        val shortcut = (launched as? String)?.takeIf { closesTheLaunchedApp() }
+        return shortcut?.let { icons.landingSpot(places) { target -> target == it } }
             ?: icons.landingSpot(places) { sameApp(it) && (it as AppEntryId).activityName == component.className }
+            ?: icons.landingSpot(places) { it == launched && sameApp(it) }
             ?: icons.landingSpot(places, ::sameApp)
     }
 
@@ -121,7 +113,4 @@ internal class IconLanding(
 private fun Rect.toRectF() = RectF(left, top, right, bottom)
 
 private val CARRY_DEADLINE = 130.milliseconds
-private val KEPT_PLACES = setOf(IconPlace.AppList, IconPlace.Folder)
-private const val FRAMES_TO_LAY_OUT = 2
-private const val FIND_ICON_MILLIS = 120L
 private const val LANDING_MILLIS = 1_000L

@@ -8,5 +8,7 @@ class LandingSpot internal constructor(private val icon: PlacedIcon, val bounds:
 
     var isCovered: Boolean by icon::covered
 
+    internal fun isOn(other: PlacedIcon): Boolean = other === icon
+
     suspend fun picture(): ImageBitmap = icon.picture()
 }

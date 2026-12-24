@@ -17,7 +17,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [29, 34, 36])
 class VisiblePendingIntentOpenerTest {
     private val application = ApplicationProvider.getApplicationContext<Application>()
-    private val opener = VisiblePendingIntentOpener(application, ClipRevealLaunchOrigin())
+    private val opener = VisiblePendingIntentOpener(application, ScaleUpLaunchOrigin())
 
     private fun screen(flags: Int = 0): PendingIntent = PendingIntent.getActivity(
         application,

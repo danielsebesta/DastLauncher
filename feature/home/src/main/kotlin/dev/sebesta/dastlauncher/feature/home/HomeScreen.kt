@@ -50,6 +50,7 @@ import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.returning.ReturnLayer
 import dev.sebesta.dastlauncher.feature.home.ui.HomeAppSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
 import dev.sebesta.dastlauncher.feature.home.ui.HomeFolderSheet
@@ -66,7 +67,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 @Suppress("LongMethod")
-fun HomeScreen(
+internal fun HomeScreen(
     state: HomeUiState,
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
@@ -79,7 +80,7 @@ fun HomeScreen(
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
     cover: () -> Float = { 0f },
     covered: Boolean = false,
-    keepsPlaceOnArrival: () -> Boolean = { false },
+    returnLayer: () -> ReturnLayer = { ReturnLayer.Home },
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -125,7 +126,7 @@ fun HomeScreen(
                         loadShortcutRowIcon = loadShortcutRowIcon,
                         cover = cover,
                         covered = covered,
-                        keepsPlaceOnArrival = keepsPlaceOnArrival,
+                        returnLayer = returnLayer,
                     )
                     Box(Modifier.fillMaxSize().leavesUnder(cover)) {
                         PopupFallbackTick(readyState.popupFallbacks)

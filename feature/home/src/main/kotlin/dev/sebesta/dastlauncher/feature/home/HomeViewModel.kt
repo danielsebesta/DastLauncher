@@ -109,9 +109,10 @@ import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
 import dev.sebesta.dastlauncher.feature.home.popup.opensApp
 import dev.sebesta.dastlauncher.feature.home.popup.toHomeRowPopup
+import dev.sebesta.dastlauncher.feature.home.returning.ClosingApp
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
-import dev.sebesta.dastlauncher.feature.home.returning.LaunchSurface
-import dev.sebesta.dastlauncher.feature.home.returning.ReturnDecision
+import dev.sebesta.dastlauncher.feature.home.returning.LaunchedApp
+import dev.sebesta.dastlauncher.feature.home.returning.ReturnLayer
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import dev.sebesta.dastlauncher.feature.home.suggestions.launchScores
 import dev.sebesta.dastlauncher.feature.home.suggestions.suggestedApps
@@ -259,10 +260,6 @@ class HomeViewModel @Inject internal constructor(
     private var columnAtRest = true
     private var appListOpen = false
     private var searchCovered = false
-
-    private var columnKeptForReturn = false
-
-    private var arrivesInPlace = false
 
     private val libraryWrites = LibraryController(library, viewModelScope)
 
@@ -640,6 +637,7 @@ class HomeViewModel @Inject internal constructor(
         onBreakerPause = { entry, bounds ->
             local.update { it.copy(breakerPause = PendingBreakerPause(entry, bounds)) }
         },
+        onStarted = { entry -> returnPolicy.onLaunched(entry.id.launchedApp(), shownLayer()) },
     )
 
     private val sheet = AppSheetCoordinator(
@@ -721,11 +719,10 @@ class HomeViewModel @Inject internal constructor(
         openFolder = { local.value.folderSheet },
         show = { id -> local.update { it.copy(folderSheet = id) } },
         shortcutMember = { id -> lastShortcuts.values.firstOrNull { it.stableKey == id } },
-        launchShortcut = { shortcut -> launchShortcut(shortcut, bounds = null, surface = LaunchSurface.Folder) },
+        launchShortcut = { shortcut -> launchShortcut(shortcut, bounds = null, from = ReturnLayer.Folder) },
         onDeleteFolder = ::deleteFolderWithUndo,
-        onLaunchingMember = { app ->
+        onLaunchingMember = {
             rowPopups.close()
-            returnPolicy.onLaunched(app.id.packageName, LaunchSurface.Folder)
         },
         openShortcutSheet = { shortcut, folderId ->
             local.update {
@@ -860,7 +857,6 @@ class HomeViewModel @Inject internal constructor(
                 sheet.close()
                 folders.close()
                 local.update { it.copy(shortcutSheet = null) }
-                returnPolicy.onLaunched(event.app.id.packageName, launchSurface())
                 launches.launch(event.app, event.bounds)
             }
 
@@ -1011,15 +1007,14 @@ class HomeViewModel @Inject internal constructor(
         modeAnnouncements.onForeground()?.let(::announceMode)
         homePress.onUnsettled()
         start()
-        if (columnKeptForReturn) {
-            arrivesInPlace = returnPolicy.keepsPlaceNow
-            settleReturn()
-        }
     }
 
     private fun onArrived() {
-        if (!columnKeptForReturn) returnPolicy.forget()
-        arrivesInPlace = false
+        val wasAway = returnPolicy.isAway
+        val layer = returnPolicy.onResumed()
+        if (wasAway && !layer.isKept && local.value.folderSheet != null) {
+            local.update { it.afterStop(keepPlace = false) }
+        }
     }
 
     private fun onStopped() {
@@ -1028,10 +1023,8 @@ class HomeViewModel @Inject internal constructor(
         inForeground = false
         homePress.onUnsettled()
         sheet.cancelOpening()
-        if (searchCovered) returnPolicy.onLaunched(packageName = null, surface = LaunchSurface.Search)
-        val keepPlace = returnPolicy.keepsPlaceWhileAway
-        columnKeptForReturn = keepPlace
-        arrivesInPlace = false
+        if (searchCovered) returnPolicy.forget()
+        val keepPlace = returnPolicy.onLeft()
         local.update { it.afterStop(keepPlace = keepPlace) }
     }
 
@@ -1052,8 +1045,7 @@ class HomeViewModel @Inject internal constructor(
         }
 
         HomeEvent.ScreenTurnedOff -> {
-            returnPolicy.onScreenOff()
-            columnKeptForReturn = false
+            returnPolicy.forget()
             dismissPendingUndo()
             rowPopups.close()
             sheet.cancelOpening()
@@ -1062,7 +1054,6 @@ class HomeViewModel @Inject internal constructor(
         }
 
         HomeEvent.TouchEnded -> {
-            columnKeptForReturn = false
             homePress.onUnsettled()
             true
         }
@@ -1228,7 +1219,7 @@ class HomeViewModel @Inject internal constructor(
     private fun launchShortcut(
         shortcut: HomeShortcut,
         bounds: SourceBounds?,
-        surface: LaunchSurface = launchSurface(),
+        from: ReturnLayer = shownLayer(),
     ) {
         if (shortcut.isProfilePaused) {
             showMessage(HomeMessage.ShortcutPaused(shortcut.label))
@@ -1239,9 +1230,9 @@ class HomeViewModel @Inject internal constructor(
                 ShortcutStartResult.Started -> {
                     rowPopups.close()
                     sheet.close()
-                    if (surface != LaunchSurface.Folder) folders.close()
+                    if (from != ReturnLayer.Folder) folders.close()
                     local.update { it.copy(shortcutSheet = null) }
-                    returnPolicy.onLaunched(shortcut.key.packageName, surface)
+                    returnPolicy.onLaunched(shortcut.launchedApp(), from)
                 }
 
                 is ShortcutStartResult.Disabled ->
@@ -1867,28 +1858,27 @@ class HomeViewModel @Inject internal constructor(
         val bounds: SourceBounds?,
     )
 
-    private fun launchSurface(): LaunchSurface =
-        if (appListOpen || !columnAtRest) LaunchSurface.AppList else LaunchSurface.Home
-
-    private fun settleReturn() {
-        viewModelScope.launch {
-            val decision = withContext(derivationDispatcher) { returnPolicy.onReturned() }
-            if (decision == ReturnDecision.Home && columnKeptForReturn) {
-                columnKeptForReturn = false
-                local.update { it.copy(folderSheet = null, restRequests = it.restRequests + 1) }
-            }
-        }
+    private fun shownLayer(): ReturnLayer = when {
+        local.value.folderSheet != null -> ReturnLayer.Folder
+        appListOpen -> ReturnLayer.AppList
+        columnAtRest -> ReturnLayer.Home
+        else -> ReturnLayer.ScrolledHome
     }
+
+    private fun AppEntryId.launchedApp() = LaunchedApp(packageName, profileSerial, activityName)
+
+    private fun HomeShortcut.launchedApp() = LaunchedApp(key.packageName, ownerEntry?.id?.profileSerial)
+
+    private fun hasOwnIcon(app: ClosingApp): Boolean =
+        appIndex.index.value.entryOf(AppEntryId(app.packageName, app.activityName, app.profileSerial)) != null
 
     val isAtRest: Boolean
         get() = !local.value.coversHome && !searchCovered && columnAtRest && !appListOpen
 
-    fun keepsPlaceOnArrival(): Boolean = arrivesInPlace || returnPolicy.keepsPlaceNow
+    internal fun returnLayer(): ReturnLayer = returnPolicy.layer
 
-    private fun onHomePressed() {
-        if (keepsPlaceOnArrival()) return
-        returnPolicy.onHomePressed()
-        columnKeptForReturn = false
+    internal fun onHomePressed(closing: ClosingApp? = null) {
+        if (returnPolicy.onHomeIntent(closing, ::hasOwnIcon).isKept) return
         val situation = when {
             !isAtRest -> HomePressSituation.OverlayOpen
             !inForeground -> HomePressSituation.ReturningFromElsewhere

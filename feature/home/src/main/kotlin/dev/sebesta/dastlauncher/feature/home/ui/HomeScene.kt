@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
+import dev.sebesta.dastlauncher.feature.home.returning.ReturnLayer
 
 internal class HomeScene(
     val state: HomeUiState.Ready,
@@ -15,7 +16,7 @@ internal class HomeScene(
     val scrim: ListScrim,
     val covered: Boolean = false,
     val loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
-    val keepsPlaceOnArrival: () -> Boolean = { false },
+    val returnLayer: () -> ReturnLayer = { ReturnLayer.Home },
 )
 
 internal fun HomeScene.headerShift(): Float = column.scrolledFromRest.coerceAtMost(metrics.topLine)

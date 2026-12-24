@@ -43,10 +43,10 @@ fun ModeEditorContent(
     onDraftChange: (LauncherMode) -> Unit,
     activeModeId: String?,
     nfcAvailable: Boolean,
-    onPickFavourites: (LauncherMode) -> Unit,
-    onPickHide: (LauncherMode) -> Unit,
-    onChooseWallpaper: (LauncherMode) -> Unit,
-    onBindTag: (LauncherMode) -> Unit,
+    onPickFavourites: () -> Unit,
+    onPickHide: () -> Unit,
+    onChooseWallpaper: () -> Unit,
+    onBindTag: () -> Unit,
     onSave: (LauncherMode) -> Unit,
     onDelete: (LauncherMode) -> Unit,
     modifier: Modifier = Modifier,
@@ -65,9 +65,9 @@ fun ModeEditorContent(
             ModeHomeCards(
                 draft = draft,
                 highlight = highlight,
-                onPickFavourites = { onPickFavourites(draft) },
-                onPickHide = { onPickHide(draft) },
-                onChooseWallpaper = { onChooseWallpaper(draft) },
+                onPickFavourites = onPickFavourites,
+                onPickHide = onPickHide,
+                onChooseWallpaper = onChooseWallpaper,
                 onClearWallpaper = { update(draft.copy(wallpaperRef = null)) },
             )
         }
@@ -82,7 +82,7 @@ fun ModeEditorContent(
                 ModeNfcCards(
                     bound = draft.nfcTagId != null,
                     highlighted = highlight == SearchableSetting.ModeNfc,
-                    onBind = { onBindTag(draft) },
+                    onBind = onBindTag,
                     onUnbind = { update(draft.copy(nfcTagId = null)) },
                 )
             }

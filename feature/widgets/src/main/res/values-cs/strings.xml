@@ -58,7 +58,7 @@
   <string name="widgets_stack_page">Stránka %1$d z %2$d</string>
   <string name="widgets_action_edit_stack">Upravit stoh</string>
   <string name="widgets_stack_title">Stoh widgetů</string>
-  <string name="widgets_stack_summary">Na domovské obrazovce mezi stránkami listuješ přejetím do strany.</string>
+  <string name="widgets_stack_summary">Na domovské obrazovce mezi stránkami listujete přejetím do strany.</string>
   <string name="widgets_stack_others">Už na domovské obrazovce</string>
   <string name="widgets_stack_add_new">Přidat nový widget</string>
 </resources>

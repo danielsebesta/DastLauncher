@@ -138,13 +138,21 @@ private fun ModeAppRow(app: ModeAppOption, chosen: Boolean, onToggle: (Boolean) 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AppIcon(id = app.id, label = app.label, size = Sizes.AppIconSmall)
-        Text(
-            text = app.label,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyLarge,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = app.label,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (app.entry.profileKind == ProfileKind.Work) {
+                Text(
+                    text = stringResource(R.string.settings_mode_app_work),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         Checkbox(checked = chosen, onCheckedChange = null)
     }
 }

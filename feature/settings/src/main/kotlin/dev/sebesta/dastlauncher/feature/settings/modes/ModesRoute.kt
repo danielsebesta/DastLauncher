@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -27,42 +27,45 @@ internal fun ModesRoute(
         viewModel.setNfcAvailable(NfcAdapter.getDefaultAdapter(context) != null)
     }
     val state = viewModel.state.collectAsStateWithLifecycle().value
-    var picking by remember { mutableStateOf<ModeAppsPicking?>(null) }
-    val pickWallpaper = rememberWallpaperPicker()
-    var bindTag by remember { mutableStateOf<((String) -> Unit)?>(null) }
+    var draft by rememberSaveable(stateSaver = LauncherModeSaver) { mutableStateOf(null) }
+    var picking by rememberSaveable { mutableStateOf<ModeAppList?>(null) }
+    var bindingTag by rememberSaveable { mutableStateOf(false) }
+    fun edit(change: (LauncherMode) -> LauncherMode) {
+        draft = draft?.let { ModesNavigation.sanitiseDraft(change(it)) }
+    }
+    val pickWallpaper = rememberWallpaperPicker { picture -> edit { it.copy(wallpaperRef = picture) } }
     ModesSettingsPage(
         state = state,
+        draft = draft,
+        onDraftChange = { draft = it },
         onAutomatic = { viewModel.setManualMode(null) },
         onPinMode = viewModel::setManualMode,
         onSaveMode = viewModel::saveMode,
         onDeleteMode = viewModel::deleteMode,
-        onPickFavourites = { mode, onPicked -> picking = ModeAppsPicking(ModeAppList.Favourites, mode, onPicked) },
-        onPickHide = { mode, onPicked -> picking = ModeAppsPicking(ModeAppList.Hidden, mode, onPicked) },
-        onChooseWallpaper = { mode, onChosen -> pickWallpaper { onChosen(mode.copy(wallpaperRef = it)) } },
-        onBindTag = { mode, onBound -> bindTag = { tagId -> onBound(mode.copy(nfcTagId = tagId)) } },
+        onPickFavourites = { picking = ModeAppList.Favourites },
+        onPickHide = { picking = ModeAppList.Hidden },
+        onChooseWallpaper = pickWallpaper,
+        onBindTag = { bindingTag = true },
         modifier = modifier,
         highlight = highlight,
     )
-    picking?.let { current ->
+    val editing = draft ?: return
+    picking?.let { list ->
         ModeAppsSheet(
-            title = stringResource(current.list.title),
+            title = stringResource(list.title),
             apps = appsOf(),
-            chosen = current.list.of(current.mode),
-            onToggle = { app, chosen ->
-                val mode = current.list.toggled(current.mode, app, chosen)
-                picking = current.next(mode)
-                current.onPicked(mode)
-            },
+            chosen = list.of(editing),
+            onToggle = { app, chosen -> edit { list.toggled(it, app, chosen) } },
             onDismiss = { picking = null },
         )
     }
-    bindTag?.let { bind ->
+    if (bindingTag) {
         BindTagDialog(
             onBind = { tagId ->
-                bindTag = null
-                bind(tagId)
+                bindingTag = false
+                edit { it.copy(nfcTagId = tagId) }
             },
-            onDismiss = { bindTag = null },
+            onDismiss = { bindingTag = false },
         )
     }
 }

@@ -72,6 +72,7 @@
     <item quantity="other">%1$d aplikacji w trybach nie jest jeszcze zainstalowanych. Zostają w trybach.</item>
   </plurals>
   <string name="settings_modes_intro">Tryby zmieniają ulubione, ukryte aplikacje i tapetę.</string>
+  <string name="settings_mode_app_work">Służbowy</string>
   <string name="settings_modes_scene_work">Praca</string>
   <string name="settings_modes_scene_evening">Wieczór</string>
   <string name="settings_modes_intro_title">Ekran główny na każdą porę dnia</string>

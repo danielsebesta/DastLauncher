@@ -41,6 +41,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The letter bubble of the alphabet has the shape of your icons again, and the star for the favorites is always an outline.
 - "Bind tag" in a mode works now: hold an NFC tag to your phone and tapping it turns the mode on. The phone listens only while it asks for the tag.
 - Modes can be set up now: choose the favorites and hidden apps of a mode from a list, and its wallpaper from your photos. A mode without favorites of its own keeps the ones on Home.
+- Turning the phone while you set up a mode no longer throws away what you entered, and a wallpaper chosen meanwhile is kept. Work apps are labeled in the lists of a mode.
 
 ## [0.1.6] - 2026-12-23
 
@@ -84,7 +85,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Added
 - A new setup guide with live demos of the alphabet rail, the gestures and the icon shapes. It makes DastLauncher the home app, asks for a clear yes or no to notifications, app usage, the calendar and Bluetooth, and ends on a home screen that is ready to use. It can be opened again in Settings > Home.
-- A quick way to move from Niagara Launcher: its encrypted backup cannot be read, so the guide suggests the default and most used apps to tick instead.
+- A quick way to move from another launcher: its encrypted backup cannot be read, so the guide suggests the default and most used apps to tick instead.
 - "What's new" after an update and in Settings > About, from the same text as the release notes, without internet access.
 - Today's steps from Health Connect next to the date, on Android 14 and newer. Off until you turn them on in the home menu or in Settings > Home; the number stays in memory.
 - A recovery screen after two crashes within a minute: try again, copy a technical log without personal text, or reset the app. It works offline and without the rest of the launcher.

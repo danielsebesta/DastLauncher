@@ -68,6 +68,7 @@
         <item quantity="other">%1$d módban lévő alkalmazás még nincs telepítve. A módokban maradnak.</item>
     </plurals>
     <string name="settings_modes_intro">A módok módosítják a kedvenceket, a rejtett appokat és a háttérképet.</string>
+    <string name="settings_mode_app_work">Munkahelyi</string>
     <string name="settings_modes_scene_work">Munka</string>
     <string name="settings_modes_scene_evening">Este</string>
     <string name="settings_modes_intro_title">Kezdőlap a nap minden részére</string>

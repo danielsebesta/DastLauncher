@@ -70,6 +70,7 @@
     <item quantity="other">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
   </plurals>
   <string name="settings_modes_intro">Os modos mudam seus favoritos, apps ocultos e plano de fundo.</string>
+  <string name="settings_mode_app_work">Trabalho</string>
   <string name="settings_modes_scene_work">Trabalho</string>
   <string name="settings_modes_scene_evening">Noite</string>
   <string name="settings_modes_intro_title">Uma tela inicial para cada parte do dia</string>

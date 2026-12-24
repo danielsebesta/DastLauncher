@@ -72,6 +72,7 @@
     <item quantity="other">%1$d додатка в режимах ще не встановлено. Вони залишаться в режимах.</item>
   </plurals>
   <string name="settings_modes_intro">Режими змінюють обране, приховані додатки й шпалери.</string>
+  <string name="settings_mode_app_work">Робочий</string>
   <string name="settings_modes_scene_work">Робота</string>
   <string name="settings_modes_scene_evening">Вечір</string>
   <string name="settings_modes_intro_title">Головний екран для кожної частини дня</string>

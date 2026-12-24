@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">Somente retrato</string>
   <string name="settings_favourite_labels_title">Mostrar nomes dos favoritos</string>
   <string name="settings_rail_title">Mostrar índice alfabético</string>
+  <string name="settings_rail_follows_title">O índice segue o dedo</string>
+  <string name="settings_rail_follows_summary">Mais curto, sobe e desce</string>
   <string name="settings_rail_letters_on_home_title">Letras na tela inicial</string>
   <string name="settings_rail_letters_on_home_summary">Senão, ao tocar na borda</string>
   <string name="settings_tick_title">Retorno tátil</string>

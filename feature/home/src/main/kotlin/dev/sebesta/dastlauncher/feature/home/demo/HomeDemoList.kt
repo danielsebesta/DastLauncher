@@ -28,10 +28,10 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.ui.rail.RailController
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
 import dev.sebesta.dastlauncher.data.icons.AppIcon
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.ui.InDirection
-import dev.sebesta.dastlauncher.feature.home.ui.RailController
 
 private const val FINGER_ALPHA = 0.28f
 private const val RESTING_ROWS = 3

@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">Portrait only</string>
   <string name="settings_favourite_labels_title">Show favorite names</string>
   <string name="settings_rail_title">Show alphabet rail</string>
+  <string name="settings_rail_follows_title">Rail moves with your finger</string>
+  <string name="settings_rail_follows_summary">Shorter, goes up and down</string>
   <string name="settings_rail_letters_on_home_title">Show letters on Home</string>
   <string name="settings_rail_letters_on_home_summary">Otherwise after touching the edge</string>
   <string name="settings_tick_title">Haptic feedback</string>

@@ -13,4 +13,13 @@ data class DastButtonState(
     val swipeApp: AppEntry? = null,
     val choices: List<DastButtonAction> = DastButtonAction.Fixed,
     val showLogo: Boolean = false,
-)
+    val canBeChanged: Boolean = true,
+) {
+    companion object {
+        val SearchInList = DastButtonState(
+            tap = DastButtonAction.Search,
+            swipeUp = DastButtonAction.Nothing,
+            canBeChanged = false,
+        )
+    }
+}

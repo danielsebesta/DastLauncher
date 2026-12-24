@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">Pouze na výšku</string>
   <string name="settings_favourite_labels_title">Zobrazit názvy oblíbených</string>
   <string name="settings_rail_title">Zobrazit abecední lištu</string>
+  <string name="settings_rail_follows_title">Lišta jezdí s prstem</string>
+  <string name="settings_rail_follows_summary">Kratší, posouvá se nahoru a dolů</string>
   <string name="settings_rail_letters_on_home_title">Písmena na ploše</string>
   <string name="settings_rail_letters_on_home_summary">Jinak až po dotyku okraje</string>
   <string name="settings_tick_title">Haptická odezva</string>

@@ -155,6 +155,9 @@ private fun AppPopupEvent.toLibraryEvent(app: AppEntry): HomeEvent? = when (this
 
     is AppPopupEvent.ChooseIcon -> app.iconChange(choice)
 
+    is AppPopupEvent.AdjustIcon ->
+        if (app.allowsIconChange()) HomeEvent.ChangeAppIcon(app, adjustment.toStoredChoice()) else null
+
     AppPopupEvent.ResetIcon -> app.iconChange(IconChoice.System)
 
     else -> null

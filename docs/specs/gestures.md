@@ -156,11 +156,11 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 
 ### 2.11 System gestures and exclusion
 
-50. DastLauncher adds no system-gesture exclusion of its own. The only region it excludes from the back gesture is the rail's touch strip, which [home-and-rail.md](home-and-rail.md) owns and sizes.
+50. DastLauncher adds no system-gesture exclusion of its own. The only region it excludes from the back gesture is the rail's touch strip while home is at rest, which [home-and-rail.md](home-and-rail.md) owns and sizes.
 51. The bottom edge is the system's: the home and quick-switch gestures cannot be opted out of, so a swipe that starts inside the bottom system gesture region is the system's and no binding runs. The same holds for the top status-bar region, which pulls down the system's own shade, and for the side regions in which the system recognises Back. The regions are read at run time from the window insets, so they change with the user's navigation mode, back-gesture sensitivity and screen shape.
 52. With three-button navigation there are no back or home swipes, and the regions shrink to what the insets report. Nothing here is switched off for it.
 53. A swipe toward the thumb side that starts inside the opposite edge's back region is the system's Back gesture. On home at rest that does nothing, and no row swipe runs. This is the platform's, not a defect.
-54. The platform limits how much of a screen edge an app may exclude, but its reference says the limit "does not apply to the input method and home activity". The system decides this when the activity is created, from the intent that created it (home and rail spec, section 6), not from holding the role. The rail excludes its whole strip; before the home role is held the system keeps only the lowest 200 dp of it, and a touch lost to Back is a cancel.
+54. The platform limits how much of a screen edge an app may exclude, but its reference says the limit "does not apply to the input method and home activity". The system decides this when the activity is created, from the intent that created it (home and rail spec, section 6), not from holding the role. At rest the rail excludes its whole strip, and nothing while Back has something to close; before the home role is held the system keeps only the lowest 200 dp of it, and a touch lost to Back is a cancel.
 55. **Dependencies on other systems.** The system launcher owns recents and the home animation; DastLauncher cannot change them (PLAN.md section 10). The system may cancel a touch when its own gesture starts (rule 11).
 
 ### 2.12 Choices made

@@ -2,8 +2,6 @@ package dev.sebesta.dastlauncher.feature.widgets.ui
 
 import android.appwidget.AppWidgetHostView
 import android.view.ViewGroup
-import android.widget.FrameLayout
-import android.widget.RemoteViews
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
@@ -110,17 +108,5 @@ private fun MutableList<CustomAccessibilityAction>.addAction(label: String, onAc
             action()
             true
         },
-    )
-}
-
-@Composable
-internal fun GeneratedWidgetPreview(views: RemoteViews, modifier: Modifier = Modifier) {
-    AndroidView(
-        factory = { context ->
-            FrameLayout(context).also { parent ->
-                runCatching { parent.addView(views.apply(context, parent)) }
-            }
-        },
-        modifier = modifier,
     )
 }

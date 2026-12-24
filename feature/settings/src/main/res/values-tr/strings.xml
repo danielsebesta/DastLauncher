@@ -69,6 +69,8 @@
     <string name="settings_rail_title">Alfabe çubuğunu göster</string>
     <string name="settings_rail_follows_title">Çubuk parmağınızı izler</string>
     <string name="settings_rail_follows_summary">Daha kısa, yukarı aşağı gider</string>
+    <string name="settings_rail_letters_on_home_title">Ana ekranda harfler</string>
+    <string name="settings_rail_letters_on_home_summary">Aksi hâlde kenara dokununca</string>
     <string name="settings_tick_title">Dokunsal geri bildirim</string>
     <string name="settings_suggestions_title">Önerilen uygulamalar</string>
     <string name="settings_sort_by_usage_title">Kullanıma göre sırala</string>

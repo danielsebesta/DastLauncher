@@ -18,6 +18,7 @@ internal class RailSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.rail)
         composeRule.onNode(hasText("Show alphabet rail") and hasClickAction()).performScrollTo().performClick()
         composeRule.onNodeWithText("Rail moves with your finger").performScrollTo().performClick()
+        composeRule.onNodeWithText("Show letters on Home").performScrollTo().performClick()
         composeRule.onNodeWithText("Haptic feedback").performScrollTo().performClick()
         composeRule.onNodeWithText("Sort by usage").performScrollTo().performClick()
 
@@ -25,6 +26,7 @@ internal class RailSettingsPageTest : SettingsScreenTestBase() {
             listOf<SettingsEvent>(
                 SettingsEvent.ShowRailChanged(on = false),
                 SettingsEvent.RailFollowsFingerChanged(on = true),
+                SettingsEvent.ShowRailLettersOnHomeChanged(on = false),
                 SettingsEvent.TickPerLetterChanged(on = false),
                 SettingsEvent.SortWithinSectionByUsageChanged(on = true),
             ),

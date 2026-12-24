@@ -69,6 +69,8 @@
   <string name="settings_rail_title">إظهار شريط الحروف</string>
   <string name="settings_rail_follows_title">الشريط يتحرك مع إصبعك</string>
   <string name="settings_rail_follows_summary">أقصر ويصعد وينزل</string>
+  <string name="settings_rail_letters_on_home_title">الحروف على الشاشة الرئيسية</string>
+  <string name="settings_rail_letters_on_home_summary">وإلا تظهر بعد لمس الحافة</string>
   <string name="settings_tick_title">الاستجابة اللمسية</string>
   <string name="settings_suggestions_title">تطبيقات مقترحة</string>
   <string name="settings_sort_by_usage_title">الترتيب حسب الاستخدام</string>

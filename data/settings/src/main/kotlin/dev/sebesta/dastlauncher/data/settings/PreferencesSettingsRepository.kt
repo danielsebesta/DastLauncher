@@ -82,22 +82,24 @@ internal class PreferencesSettingsRepository @Inject constructor(
         if (cause is IOException || cause is CorruptionException) emit(0) else throw cause
     }
 
-    override val home: Flow<HomeSettings> = combine(values, blockOffset) { preferences, offsetDp ->
-        HomeSettings(
-            thumbSide = preferences[StoredKeys.ThumbSide].toThumbSide(),
-            showFavouriteLabels = preferences[StoredKeys.ShowLabels] ?: true,
-            showRail = preferences[StoredKeys.ShowRail] ?: true,
-            railFollowsFinger = preferences[StoredKeys.RailFollowsFinger] ?: false,
-            tickPerLetter = preferences[StoredKeys.TickPerLetter] ?: true,
-            showSuggestions = preferences[StoredKeys.ShowSuggestions] ?: true,
-            sortWithinSectionByUsage = preferences[StoredKeys.SortWithinSectionByUsage] ?: false,
-            blockOffsetDp = offsetDp,
-            hideStatusBar = preferences[StoredKeys.HideStatusBar] ?: false,
-            rotation = preferences[StoredKeys.HomeRotation].toHomeRotation(),
-            dastButton = preferences.dastButton(),
-            privateSpaceHideWhenLocked = preferences[StoredKeys.PrivateSpaceHideWhenLocked] ?: false,
-        )
-    }
+    override val home: Flow<HomeSettings> =
+        combine(values, blockOffset, homeSettings.settings) { preferences, offsetDp, stored ->
+            HomeSettings(
+                thumbSide = preferences[StoredKeys.ThumbSide].toThumbSide(),
+                showFavouriteLabels = preferences[StoredKeys.ShowLabels] ?: true,
+                showRail = preferences[StoredKeys.ShowRail] ?: true,
+                railFollowsFinger = preferences[StoredKeys.RailFollowsFinger] ?: false,
+                showRailLettersOnHome = stored.showAlphabetOnHome,
+                tickPerLetter = preferences[StoredKeys.TickPerLetter] ?: true,
+                showSuggestions = preferences[StoredKeys.ShowSuggestions] ?: true,
+                sortWithinSectionByUsage = preferences[StoredKeys.SortWithinSectionByUsage] ?: false,
+                blockOffsetDp = offsetDp,
+                hideStatusBar = preferences[StoredKeys.HideStatusBar] ?: false,
+                rotation = preferences[StoredKeys.HomeRotation].toHomeRotation(),
+                dastButton = preferences.dastButton(),
+                privateSpaceHideWhenLocked = preferences[StoredKeys.PrivateSpaceHideWhenLocked] ?: false,
+            )
+        }
 
     override val summarySchedule: Flow<SummarySchedule> = values.map { preferences ->
         SummarySchedule.fromStored(
@@ -225,6 +227,8 @@ internal class PreferencesSettingsRepository @Inject constructor(
     override suspend fun setRailFollowsFinger(on: Boolean) {
         dataStore.edit { it[StoredKeys.RailFollowsFinger] = on }
     }
+
+    override suspend fun setShowRailLettersOnHome(on: Boolean) = homeSettings.setShowAlphabetOnHome(on)
 
     override suspend fun setTickPerLetter(on: Boolean) {
         dataStore.edit { it[StoredKeys.TickPerLetter] = on }

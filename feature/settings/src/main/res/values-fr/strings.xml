@@ -69,6 +69,8 @@
   <string name="settings_rail_title">Afficher l\'index alphabétique</string>
   <string name="settings_rail_follows_title">L’index suit votre doigt</string>
   <string name="settings_rail_follows_summary">Plus court, monte et descend</string>
+  <string name="settings_rail_letters_on_home_title">Lettres sur l’écran d’accueil</string>
+  <string name="settings_rail_letters_on_home_summary">Sinon, en touchant le bord</string>
   <string name="settings_tick_title">Retour haptique</string>
   <string name="settings_suggestions_title">Applis suggérées</string>
   <string name="settings_sort_by_usage_title">Trier par utilisation</string>

@@ -69,6 +69,8 @@
   <string name="settings_rail_title">Alfabetbalk tonen</string>
   <string name="settings_rail_follows_title">Balk volgt je vinger</string>
   <string name="settings_rail_follows_summary">Korter, gaat op en neer</string>
+  <string name="settings_rail_letters_on_home_title">Letters op startscherm</string>
+  <string name="settings_rail_letters_on_home_summary">Anders na aanraken van de rand</string>
   <string name="settings_tick_title">Haptische feedback</string>
   <string name="settings_suggestions_title">Voorgestelde apps</string>
   <string name="settings_sort_by_usage_title">Sorteren op gebruik</string>

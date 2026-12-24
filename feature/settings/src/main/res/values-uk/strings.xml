@@ -69,6 +69,8 @@
   <string name="settings_rail_title">Показувати літерну смугу</string>
   <string name="settings_rail_follows_title">Смуга рухається за пальцем</string>
   <string name="settings_rail_follows_summary">Коротша, їде вгору й вниз</string>
+  <string name="settings_rail_letters_on_home_title">Літери на головному екрані</string>
+  <string name="settings_rail_letters_on_home_summary">Інакше після дотику до краю</string>
   <string name="settings_tick_title">Тактильний відгук</string>
   <string name="settings_suggestions_title">Рекомендовані додатки</string>
   <string name="settings_sort_by_usage_title">Сортувати за використанням</string>

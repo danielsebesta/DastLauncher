@@ -11,6 +11,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Choosing a widget has the same alphabet as Home, with the bow, the letter bubble and the dimmed neighbours. It sits on the side you chose for Home.
 - Every widget you can add shows a larger preview, also widgets that only bring a live layout instead of a picture.
 - "Rail moves with your finger" in the alphabet rail settings: a shorter rail that opens around your finger and goes up and down with it.
+- Alphabet rail settings have "Show letters on Home". Turn it off for a clean home screen: the letters appear when you touch the edge and stay in the app list.
 
 ### Changed
 - The alphabet rail runs from the top of the screen down to the button instead of ending halfway.

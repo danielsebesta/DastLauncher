@@ -28,14 +28,7 @@ internal fun RailSettingsPage(
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
         SettingsCardGroup {
-            setting(SearchableSetting.ShowRail) {
-                SettingsSwitchRow(
-                    title = stringResource(R.string.settings_rail_title),
-                    checked = state.home.showRail,
-                    onCheckedChange = { onEvent(SettingsEvent.ShowRailChanged(it)) },
-                    enabled = enabled,
-                )
-            }
+            railVisibility(state, onEvent)
             setting(SearchableSetting.ThumbSide) {
                 SettingsValueRow(
                     title = stringResource(R.string.settings_thumb_side_title),
@@ -73,6 +66,27 @@ internal fun RailSettingsPage(
     }
     if (choosingThumbSide) {
         ThumbSideDialog(state.home.thumbSide, onEvent) { choosingThumbSide = false }
+    }
+}
+
+private fun SettingsCardGroupScope.railVisibility(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
+    val enabled = !state.isLoading
+    setting(SearchableSetting.ShowRail) {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_rail_title),
+            checked = state.home.showRail,
+            onCheckedChange = { onEvent(SettingsEvent.ShowRailChanged(it)) },
+            enabled = enabled,
+        )
+    }
+    setting(SearchableSetting.RailLettersOnHome) {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_rail_letters_on_home_title),
+            summary = stringResource(R.string.settings_rail_letters_on_home_summary),
+            checked = state.home.showRailLettersOnHome,
+            onCheckedChange = { onEvent(SettingsEvent.ShowRailLettersOnHomeChanged(it)) },
+            enabled = enabled && state.home.showRail,
+        )
     }
 }
 

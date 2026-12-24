@@ -69,6 +69,8 @@
   <string name="settings_rail_title">Mostrar índice alfabético</string>
   <string name="settings_rail_follows_title">O índice segue o dedo</string>
   <string name="settings_rail_follows_summary">Mais curto, sobe e desce</string>
+  <string name="settings_rail_letters_on_home_title">Letras na tela inicial</string>
+  <string name="settings_rail_letters_on_home_summary">Senão, ao tocar na borda</string>
   <string name="settings_tick_title">Retorno tátil</string>
   <string name="settings_suggestions_title">Apps sugeridos</string>
   <string name="settings_sort_by_usage_title">Ordenar por uso</string>

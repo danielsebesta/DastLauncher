@@ -20,6 +20,10 @@
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="80" alt="Get it on Obtainium"></a>
 </p>
 
+<p align="center">
+  <video src="assets/promo.mp4" width="720" controls muted loop playsinline></video>
+</p>
+
 | Home | App list | Search |
 |---|---|---|
 | ![Home with the clock, today's steps, the next event, the media card and favourites](fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png) | ![Scrubbing the alphabet rail through the app list](fastlane/metadata/android/en-US/images/phoneScreenshots/2_list.png) | ![Search across apps, settings and tools](fastlane/metadata/android/en-US/images/phoneScreenshots/3_search.png) |

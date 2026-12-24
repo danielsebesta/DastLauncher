@@ -1,18 +1,16 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.data.notifications.model.SheetSummary
 
 @Immutable
 data class SummaryNotification(
     val key: String,
-    val title: String?,
-    val text: String?,
+    val contents: SheetSummary,
     val postedAtMillis: Long,
     val clearable: Boolean,
 ) {
-    val contentsHidden: Boolean get() = title == null && text == null
-
     override fun toString(): String =
-        "SummaryNotification(hasTitle=${title != null}, hasText=${text != null}, clearable=$clearable, " +
+        "SummaryNotification(contents=$contents, clearable=$clearable, " +
             "postedAtMillis=$postedAtMillis)"
 }

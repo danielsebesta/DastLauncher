@@ -28,8 +28,7 @@ private fun AppSheet.toGroup(index: AppIndex): NotificationSummaryGroup? {
 
 private fun SheetEntry.toSummaryNotification() = SummaryNotification(
     key = key,
-    title = lockScreenTitle,
-    text = lockScreenText,
+    contents = summary,
     postedAtMillis = postedAtMillis,
     clearable = clearable,
 )

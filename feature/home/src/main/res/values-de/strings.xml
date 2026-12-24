@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">App-Liste öffnen</string>
   <string name="home_action_search">Suchen</string>
   <string name="home_action_notifications">Benachrichtigungen</string>
-  <string name="home_preview_own_message">Du: %1$s</string>
   <string name="home_action_lock_screen">Bildschirm sperren</string>
   <string name="home_screen_lock_unavailable">Zum Sperren ist der Bildschirmsperrdienst erforderlich. Aktiviere ihn in den Einstellungen unter „Gesten“.</string>
   <string name="home_notification_shade_unavailable">Android erlaubt DastLauncher auf diesem Smartphone nicht, die Benachrichtigungsleiste zu öffnen. Wische stattdessen vom oberen Rand nach unten.</string>

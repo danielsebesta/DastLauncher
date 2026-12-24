@@ -55,7 +55,6 @@
     <string name="glance_summary_open">Aç</string>
     <string name="glance_summary_work">İş</string>
     <string name="glance_summary_age_suffix">" · %1$s"</string>
-    <string name="glance_summary_contents_hidden">İçerik gizli</string>
     <string name="glance_summary_open_failed">Bildirim açılamıyor</string>
     <string name="glance_summary_empty_title">Bildirim yok</string>
     <string name="glance_summary_empty_message">Her şey güncel.</string>

@@ -13,7 +13,6 @@
     <string name="home_action_open_app_list">Uygulama listesini aç</string>
     <string name="home_action_search">Ara</string>
     <string name="home_action_notifications">Bildirimler</string>
-    <string name="home_preview_own_message">Siz: %1$s</string>
     <string name="home_action_lock_screen">Ekranı kilitle</string>
     <string name="home_screen_lock_unavailable">Ayarlar › Hareketler’den Ekran kilidi hizmetini açın.</string>
     <string name="home_notification_shade_unavailable">Bu cihazda desteklenmiyor. Bunun yerine üstten aşağı kaydırın.</string>

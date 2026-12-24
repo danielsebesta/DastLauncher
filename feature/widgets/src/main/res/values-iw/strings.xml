@@ -55,4 +55,9 @@
   <string name="widgets_stack_previous">הווידג׳ט הקודם</string>
   <string name="widgets_stack_next">הווידג׳ט הבא</string>
   <string name="widgets_stack_page">עמוד %1$d מתוך %2$d</string>
+  <string name="widgets_action_edit_stack">עריכת המקבץ</string>
+  <string name="widgets_stack_title">מקבץ ווידג׳טים</string>
+  <string name="widgets_stack_summary">החליקו הצידה במסך הבית כדי לדפדף בין הדפים.</string>
+  <string name="widgets_stack_others">כבר במסך הבית</string>
+  <string name="widgets_stack_add_new">הוספת ווידג׳ט חדש</string>
 </resources>

@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.glance.summary
 
 import android.text.format.DateUtils
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.notifications.model.SheetSummary
 
 internal object NotificationSummaryPreviewData {
     const val NOW_MILLIS: Long = 10 * DateUtils.HOUR_IN_MILLIS
@@ -23,7 +24,11 @@ internal object NotificationSummaryPreviewData {
                 note("Weekly report from the planning team", "Part ${index + 1} of the report", 45L + index)
             },
         ),
-        group("dev.example.bank", "Bank", note(null, null, minutesAgo = 90, clearable = false)),
+        group(
+            "dev.example.bank",
+            "Bank",
+            note("Payment received", "250 CZK from Alice", minutesAgo = 90, clearable = false),
+        ),
         group(
             "dev.example.tasks",
             "Tasks",
@@ -36,8 +41,7 @@ internal object NotificationSummaryPreviewData {
     private fun note(title: String?, text: String?, minutesAgo: Long, clearable: Boolean = true) =
         SummaryNotification(
             key = "$title|$text|$minutesAgo",
-            title = title,
-            text = text,
+            contents = SheetSummary(title.orEmpty(), text.orEmpty()),
             postedAtMillis = NOW_MILLIS - minutesAgo * DateUtils.MINUTE_IN_MILLIS,
             clearable = clearable,
         )

@@ -8,6 +8,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
+import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 
 @Composable
@@ -85,7 +86,9 @@ private fun AppSheetOverlay(
     PopupSheet(
         environment = environment.copy(notice = overlayNotice),
         onDismiss = {
-            if (overlay == AppOverlay.ChangeIcon && iconOpenedFromEdit) {
+            if (overlay == AppOverlay.AdjustIcon) {
+                onOverlay(if (iconOpenedFromEdit) AppOverlay.Edit else AppOverlay.ChangeIcon)
+            } else if (overlay == AppOverlay.ChangeIcon && iconOpenedFromEdit) {
                 onOverlay(AppOverlay.Edit)
             } else {
                 onOverlay(null)
@@ -105,11 +108,16 @@ private fun AppSheetOverlay(
                 onIconFromEdit(true)
                 onOverlay(AppOverlay.ChangeIcon)
             },
+            onAdjustIcon = {
+                if (overlay == AppOverlay.Edit) onIconFromEdit(true)
+                onOverlay(AppOverlay.AdjustIcon)
+            },
             onCloseIconPicker = {
                 val backToEdit = iconOpenedFromEdit
                 onIconFromEdit(backToEdit)
                 onOverlay(if (backToEdit) AppOverlay.Edit else null)
             },
+            onCloseAdjusting = { onOverlay(if (iconOpenedFromEdit) AppOverlay.Edit else AppOverlay.ChangeIcon) },
             loadIconPackPreview = loadIconPackPreview,
             icon = icon,
         )
@@ -124,7 +132,9 @@ private fun OverlayPage(
     onCancel: () -> Unit,
     onNewFolder: () -> Unit,
     onOpenIconPicker: () -> Unit,
+    onAdjustIcon: () -> Unit,
     onCloseIconPicker: () -> Unit,
+    onCloseAdjusting: () -> Unit,
     loadIconPackPreview: (suspend (String) -> Drawable?)?,
     icon: (@Composable () -> Unit)?,
 ) {
@@ -135,6 +145,7 @@ private fun OverlayPage(
                 if (event == AppPopupEvent.ChangeIcon) onOpenIconPicker() else onEvent(event)
             },
             onCancel = onCancel,
+            onAdjustIcon = onAdjustIcon,
         )
 
         AppOverlay.Hide -> HidePage(
@@ -153,13 +164,13 @@ private fun OverlayPage(
             onCancel = onCancel,
         )
 
-        AppOverlay.ChangeIcon -> IconPickerPage(
+        AppOverlay.ChangeIcon, AppOverlay.AdjustIcon -> IconOverlayPage(
+            adjusting = overlay == AppOverlay.AdjustIcon,
             model = content.iconPicker,
-            onChoose = { choice ->
-                onEvent(AppPopupEvent.ChooseIcon(choice))
-                onCloseIconPicker()
-            },
-            onCancel = onCloseIconPicker,
+            onEvent = onEvent,
+            onAdjust = onAdjustIcon,
+            onClosePicker = onCloseIconPicker,
+            onCloseAdjusting = onCloseAdjusting,
             loadPreview = loadIconPackPreview,
             icon = icon,
         )
@@ -180,6 +191,39 @@ private fun OverlayPage(
         )
 
         null -> Unit
+    }
+}
+
+@Composable
+private fun IconOverlayPage(
+    adjusting: Boolean,
+    model: IconPickerModel,
+    onEvent: (AppPopupEvent) -> Unit,
+    onAdjust: () -> Unit,
+    onClosePicker: () -> Unit,
+    onCloseAdjusting: () -> Unit,
+    loadPreview: (suspend (String) -> Drawable?)?,
+    icon: (@Composable () -> Unit)?,
+) {
+    if (adjusting) {
+        AdjustIconPage(
+            adjustment = model.adjustment,
+            onAdjust = { onEvent(AppPopupEvent.AdjustIcon(it)) },
+            onCancel = onCloseAdjusting,
+            icon = icon,
+        )
+    } else {
+        IconPickerPage(
+            model = model,
+            onChoose = { choice ->
+                onEvent(AppPopupEvent.ChooseIcon(choice))
+                onClosePicker()
+            },
+            onCancel = onClosePicker,
+            onAdjust = onAdjust,
+            loadPreview = loadPreview,
+            icon = icon,
+        )
     }
 }
 

@@ -20,4 +20,5 @@
   <string name="ui_attachment_photo">Fotka</string>
   <string name="ui_attachment_voice">Hlasová zpráva</string>
   <string name="ui_attachment_file">Příloha</string>
+  <string name="ui_preview_own_message">Vy: %1$s</string>
 </resources>

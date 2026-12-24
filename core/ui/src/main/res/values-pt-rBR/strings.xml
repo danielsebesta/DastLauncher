@@ -20,4 +20,5 @@
   <string name="ui_attachment_photo">Foto</string>
   <string name="ui_attachment_voice">Mensagem de voz</string>
   <string name="ui_attachment_file">Anexo</string>
+  <string name="ui_preview_own_message">Você: %1$s</string>
 </resources>

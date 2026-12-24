@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">Open app list</string>
   <string name="home_action_search">Search</string>
   <string name="home_action_notifications">Notifications</string>
-  <string name="home_preview_own_message">You: %1$s</string>
   <string name="home_action_lock_screen">Lock screen</string>
   <string name="home_screen_lock_unavailable">Turn on Lock screen service in Settings › Gestures.</string>
   <string name="home_notification_shade_unavailable">Not supported on this device. Swipe down from the top instead.</string>

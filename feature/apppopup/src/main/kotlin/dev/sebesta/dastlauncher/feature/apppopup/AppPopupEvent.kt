@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
+import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
+
 sealed interface AppPopupEvent {
     data object Close : AppPopupEvent
 
@@ -24,6 +26,8 @@ sealed interface AppPopupEvent {
     data object ChangeIcon : AppPopupEvent
 
     data class ChooseIcon(val choice: IconChoice) : AppPopupEvent
+
+    data class AdjustIcon(val adjustment: IconConversion) : AppPopupEvent
 
     data object ResetIcon : AppPopupEvent
 

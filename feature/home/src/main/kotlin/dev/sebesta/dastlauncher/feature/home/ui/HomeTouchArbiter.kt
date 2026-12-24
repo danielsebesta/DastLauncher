@@ -77,7 +77,11 @@ internal fun Modifier.homeTouchArbiter(
                                 change.changedToUpIgnoreConsumed() -> {
                                     longPress?.cancel()
                                     currentOnPointerTime(change.uptimeMillis)
-                                    holder.lift(change).forEach(::feed)
+                                    if (change.takenBySystem()) {
+                                        feed(ArbiterInput.Cancel)
+                                    } else {
+                                        holder.lift(change).forEach(::feed)
+                                    }
                                     currentOnTouchEnd()
                                 }
 
@@ -102,6 +106,8 @@ internal fun Modifier.homeTouchArbiter(
 
 private fun PointerInputChange.toDown(target: TouchTarget) =
     ArbiterInput.Down(id.value, position.x, position.y, target)
+
+private fun PointerInputChange.takenBySystem(): Boolean = isConsumed
 
 private fun PointerInputChange.toMove() = ArbiterInput.Move(id.value, position.x, position.y)
 

@@ -1,9 +1,9 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.notifications.model.SheetSummary
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind as NotificationProfileKind
@@ -28,21 +28,18 @@ class SummarizeNotificationsTest {
     }
 
     @Test
-    fun `an app shows the lock-screen title and text of each of its notifications`() {
+    fun `an app shows the title and text of each of its notifications`() {
         val groups = summarizeNotifications(
             listOf(
                 sheet(
                     chat.id.packageName,
-                    listOf(entry("a", 2, title = "Alice", lockScreenText = "On my way")),
+                    listOf(entry("a", 2, title = "Alice", text = "On my way")),
                 ),
             ),
             indexOf(chat),
         )
 
-        val notification = groups.single().notifications.single()
-        assertEquals("Alice", notification.title)
-        assertEquals("On my way", notification.text)
-        assertFalse(notification.contentsHidden)
+        assertEquals(SheetSummary("Alice", "On my way"), groups.single().notifications.single().contents)
     }
 
     @Test
@@ -83,45 +80,6 @@ class SummarizeNotificationsTest {
         )
 
         assertEquals(listOf("Chat", "Mail"), groups.map { it.label })
-    }
-
-    @Test
-    fun `a secret or private notification keeps its place but shows no contents`() {
-        val groups = summarizeNotifications(
-            listOf(
-                sheet(
-                    chat.id.packageName,
-                    listOf(
-                        entry("hidden", 9, lockScreenTitle = null, lockScreenText = null),
-                        entry("public", 1, title = "Shown", lockScreenText = "Also shown"),
-                    ),
-                ),
-            ),
-            indexOf(chat),
-        )
-
-        val group = groups.single()
-        assertEquals(2, group.count)
-        assertTrue(group.notifications.first().contentsHidden)
-        assertNull(group.notifications.first().title)
-        assertNull(group.notifications.first().text)
-    }
-
-    @Test
-    fun `a private notification with a public version shows only the public title`() {
-        val groups = summarizeNotifications(
-            listOf(
-                sheet(
-                    chat.id.packageName,
-                    listOf(entry("p", 1, title = "Alice", lockScreenTitle = "New message", lockScreenText = "1 new")),
-                ),
-            ),
-            indexOf(chat),
-        )
-
-        val notification = groups.single().notifications.single()
-        assertEquals("New message", notification.title)
-        assertEquals("1 new", notification.text)
     }
 
     @Test
@@ -210,7 +168,7 @@ class SummarizeNotificationsTest {
             listOf(
                 sheet(
                     labelled.id.packageName,
-                    listOf(entry(SENTINEL_KEY, 1, title = SENTINEL_TITLE, lockScreenText = SENTINEL_BODY)),
+                    listOf(entry(SENTINEL_KEY, 1, title = SENTINEL_TITLE, text = SENTINEL_BODY)),
                 ),
             ),
             indexOf(labelled),

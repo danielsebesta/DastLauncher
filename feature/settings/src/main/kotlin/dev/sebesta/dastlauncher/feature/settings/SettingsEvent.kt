@@ -76,6 +76,10 @@ sealed interface SettingsEvent {
 
     data class ShowRailChanged(val on: Boolean) : SettingsEvent
 
+    data class RailFollowsFingerChanged(val on: Boolean) : SettingsEvent
+
+    data class ShowRailLettersOnHomeChanged(val on: Boolean) : SettingsEvent
+
     data class TickPerLetterChanged(val on: Boolean) : SettingsEvent
 
     data class ShowSuggestionsChanged(val on: Boolean) : SettingsEvent

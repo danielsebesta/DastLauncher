@@ -37,7 +37,7 @@ class AlphabetRailKeysTest {
             DastLauncherTheme {
                 val preview = rememberRailPreviewState()
                 Box(Modifier.fillMaxSize()) {
-                    AlphabetRail(
+                    HomeRail(
                         entries = preview.entries,
                         layout = preview.layout,
                         controller = preview.controller,

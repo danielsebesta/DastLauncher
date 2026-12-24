@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.rail
 
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
+import dev.sebesta.dastlauncher.core.ui.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.HomeSection
 
 internal fun railEntries(sections: List<HomeSection>): List<RailEntry> =

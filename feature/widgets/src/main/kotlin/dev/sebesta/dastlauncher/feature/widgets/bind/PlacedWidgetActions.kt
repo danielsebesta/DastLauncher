@@ -76,10 +76,13 @@ internal class PlacedWidgetActions @Inject constructor(
         return true
     }
 
-    suspend fun addToStack(uuid: String): Boolean {
+    suspend fun stackTogether(anchorUuid: String, uuid: String): Boolean {
+        committedRow(anchorUuid) ?: return false
         committedRow(uuid) ?: return false
-        return store.addToStack(uuid)
+        return store.stackTogether(anchorUuid, uuid)
     }
+
+    suspend fun moveInStack(uuid: String, delta: Int): Boolean = store.moveInStack(uuid, delta)
 
     suspend fun removeFromStack(uuid: String): Boolean {
         committedRow(uuid) ?: return false

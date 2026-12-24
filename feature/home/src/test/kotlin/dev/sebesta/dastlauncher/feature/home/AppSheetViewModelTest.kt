@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
+import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
@@ -828,6 +829,21 @@ class AppSheetViewModelTest {
         assertEquals(PerAppIconChoice.Monogram("AB"), choices.set.last().second)
 
         viewModel.onEvent(AppPopupEvent.ChooseIcon(IconChoice.System).toHomeEvent(maps)!!)
+        runCurrent()
+        assertEquals(listOf(maps.id), choices.cleared)
+    }
+
+    @Test
+    fun anAdjustedIconIsStoredAndANeutralOneIsForgotten() = runTest {
+        val choices = RecordingIconChoices()
+        val viewModel = started(iconChoices = choices)
+        val inverted = IconConversion(invert = true)
+
+        viewModel.onEvent(AppPopupEvent.AdjustIcon(inverted).toHomeEvent(maps)!!)
+        runCurrent()
+        assertEquals(listOf(maps.id to PerAppIconChoice.ConvertedAppIcon(inverted)), choices.set)
+
+        viewModel.onEvent(AppPopupEvent.AdjustIcon(IconConversion.NEUTRAL).toHomeEvent(maps)!!)
         runCurrent()
         assertEquals(listOf(maps.id), choices.cleared)
     }

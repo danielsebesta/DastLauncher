@@ -68,7 +68,6 @@
   <string name="glance_summary_open">فتح</string>
   <string name="glance_summary_work">العمل</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">المحتوى مخفي</string>
   <string name="glance_summary_open_failed">تعذّر فتح الإشعار</string>
   <string name="glance_summary_empty_title">لا توجد إشعارات</string>
   <string name="glance_summary_empty_message">لقد اطّلعت على كل شيء.</string>

@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">Otwórz listę aplikacji</string>
   <string name="home_action_search">Szukaj</string>
   <string name="home_action_notifications">Powiadomienia</string>
-  <string name="home_preview_own_message">Ty: %1$s</string>
   <string name="home_action_lock_screen">Zablokuj ekran</string>
   <string name="home_screen_lock_unavailable">Blokowanie ekranu wymaga usługi blokady ekranu DastLaunchera, która jest wyłączona. Włącz ją w Ustawieniach w sekcji Gesty.</string>
   <string name="home_notification_shade_unavailable">Android nie pozwala DastLauncherowi otwierać panelu powiadomień na tym telefonie. Przesuń palcem w dół od górnej krawędzi.</string>

@@ -28,6 +28,7 @@ import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureNodeImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
+import dev.sebesta.dastlauncher.feature.widgets.ui.StackEditorContent
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetOptionsContent
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetResizeFrame
 import org.junit.Rule
@@ -86,6 +87,7 @@ internal class WidgetOptionsScreenshotTest(
         Full("Weather"),
         FixedHeight("Clock"),
         ResizeFrame("Weather"),
+        StackEditor("Weather"),
     }
 
     @Composable
@@ -120,6 +122,15 @@ internal class WidgetOptionsScreenshotTest(
                 onEvent = {},
             )
 
+            OptionsScene.StackEditor -> StackEditorContent(
+                state = StackEditorState(
+                    pages = listOf("Weather", "Agenda", "Notes").map(::named),
+                    others = listOf(named("Battery")),
+                ),
+                infoFor = { null },
+                onEvent = {},
+            )
+
             OptionsScene.ResizeFrame -> WidgetResizeFrame(
                 currentHeightDp = CURRENT_DP,
                 bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
@@ -135,6 +146,8 @@ internal class WidgetOptionsScreenshotTest(
             }
         }
     }
+
+    private fun named(name: String) = placement(uuid = name).copy(savedLabel = name)
 
     private companion object {
         const val SCREEN_TAG = "screen"

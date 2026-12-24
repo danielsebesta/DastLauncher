@@ -22,6 +22,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The search bar in Settings has a little space above it.
 - The font picker in Settings shows every font in its own typeface.
 - Rows on Home and in the app list light up under your finger right away, even on a quick tap, and the icon gives a little.
+- The favorites sit closer to the clock and the lines under it.
 
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.

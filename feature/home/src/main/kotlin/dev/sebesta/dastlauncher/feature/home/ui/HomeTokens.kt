@@ -57,11 +57,11 @@ internal object HomeTokens {
 
     val HeaderTopMargin = 32.dp
 
-    val HeaderGap = 16.dp
+    val HeaderGap = 4.dp
 
     val CompactHeight = 480.dp
     val HeaderTopMarginCompact = 8.dp
-    val HeaderGapCompact = 8.dp
+    val HeaderGapCompact = 2.dp
 
     val BlockMinTopGap = 4.dp
 

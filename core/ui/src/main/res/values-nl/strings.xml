@@ -20,4 +20,5 @@
   <string name="ui_attachment_photo">Foto</string>
   <string name="ui_attachment_voice">Spraakbericht</string>
   <string name="ui_attachment_file">Bijlage</string>
+  <string name="ui_preview_own_message">Jij: %1$s</string>
 </resources>

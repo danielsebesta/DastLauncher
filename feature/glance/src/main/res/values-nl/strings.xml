@@ -68,7 +68,6 @@
   <string name="glance_summary_open">Openen</string>
   <string name="glance_summary_work">Werk</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">Inhoud verborgen</string>
   <string name="glance_summary_open_failed">Kan melding niet openen</string>
   <string name="glance_summary_empty_title">Geen meldingen</string>
   <string name="glance_summary_empty_message">Je bent helemaal bij.</string>

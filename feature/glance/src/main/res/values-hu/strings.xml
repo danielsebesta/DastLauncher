@@ -63,7 +63,6 @@
   <string name="glance_summary_open">Megnyitás</string>
   <string name="glance_summary_work">Munkahelyi</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">A tartalom elrejtve</string>
   <string name="glance_summary_open_failed">Az értesítés nem nyitható meg</string>
   <string name="glance_summary_empty_title">Nincsenek értesítések</string>
   <string name="glance_summary_empty_message">Minden naprakész.</string>

@@ -68,7 +68,6 @@
   <string name="glance_summary_open">Öffnen</string>
   <string name="glance_summary_work">Arbeit</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">Inhalte ausgeblendet</string>
   <string name="glance_summary_open_failed">Benachrichtigung kann nicht geöffnet werden</string>
   <string name="glance_summary_empty_title">Keine Benachrichtigungen</string>
   <string name="glance_summary_empty_message">Du bist auf dem Laufenden.</string>

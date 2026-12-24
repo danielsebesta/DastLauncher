@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">פתיחת רשימת האפליקציות</string>
   <string name="home_action_search">חיפוש</string>
   <string name="home_action_notifications">התראות</string>
-  <string name="home_preview_own_message">ההודעה שלך: %1$s</string>
   <string name="home_action_lock_screen">נעילת המסך</string>
   <string name="home_screen_lock_unavailable">יש להפעיל את שירות נעילת המסך בהגדרות › מחוות.</string>
   <string name="home_notification_shade_unavailable">לא נתמך במכשיר הזה. יש להחליק למטה מהחלק העליון במקום זאת.</string>

@@ -20,4 +20,5 @@
   <string name="ui_attachment_photo">Photo</string>
   <string name="ui_attachment_voice">Message vocal</string>
   <string name="ui_attachment_file">Pièce jointe</string>
+  <string name="ui_preview_own_message">Vous : %1$s</string>
 </resources>

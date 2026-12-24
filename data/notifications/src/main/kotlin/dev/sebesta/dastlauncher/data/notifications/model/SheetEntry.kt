@@ -12,8 +12,7 @@ data class SheetEntry(
     val progress: ProgressReport?,
     val actions: List<SheetAction> = emptyList(),
     val reply: SheetReply? = null,
-    val lockScreenTitle: String? = null,
-    val lockScreenText: String? = null,
+    val summary: SheetSummary = SheetSummary(),
     val subject: String = "",
     val conversation: SheetConversation? = null,
     val lines: List<SheetLine> = emptyList(),
@@ -30,7 +29,7 @@ data class SheetEntry(
     override fun toString(): String =
         "SheetEntry(keyHash=${key.hashCode()}, titleChars=${title.length}, bodyChars=${body.length}, " +
             "clearable=$clearable, actions=${actions.size}, hasReply=${reply != null}, " +
-            "hasLockScreenTitle=${lockScreenTitle != null}, hasLockScreenText=${lockScreenText != null}, " +
+            "summary=$summary, " +
             "subjectChars=${subject.length}, conversation=$conversation, lines=${lines.size}, " +
             "hasAvatar=${avatar != null}, hasImage=${image != null}, accountChars=${account.length}, " +
             "statusChars=${status.length}, chronometer=$chronometer, repliesSent=${repliesSent.size})"

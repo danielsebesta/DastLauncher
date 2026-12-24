@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">App-lijst openen</string>
   <string name="home_action_search">Zoeken</string>
   <string name="home_action_notifications">Meldingen</string>
-  <string name="home_preview_own_message">Jij: %1$s</string>
   <string name="home_action_lock_screen">Scherm vergrendelen</string>
   <string name="home_screen_lock_unavailable">Vergrendelen heeft de vergrendeldienst van DastLauncher nodig, en die staat uit. Zet hem aan in Instellingen, onder Gebaren.</string>
   <string name="home_notification_shade_unavailable">Android laat DastLauncher op deze telefoon het meldingenpaneel niet openen. Veeg in plaats daarvan vanaf de bovenrand omlaag.</string>

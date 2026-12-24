@@ -20,4 +20,5 @@
     <string name="ui_attachment_photo">Fotoğraf</string>
     <string name="ui_attachment_voice">Sesli mesaj</string>
     <string name="ui_attachment_file">Ek</string>
+    <string name="ui_preview_own_message">Siz: %1$s</string>
 </resources>

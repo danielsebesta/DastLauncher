@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">Ouvrir la liste des applis</string>
   <string name="home_action_search">Rechercher</string>
   <string name="home_action_notifications">Notifications</string>
-  <string name="home_preview_own_message">Vous : %1$s</string>
   <string name="home_action_lock_screen">Verrouiller l\'écran</string>
   <string name="home_screen_lock_unavailable">Activez le service de verrouillage d\'écran dans Paramètres › Gestes.</string>
   <string name="home_notification_shade_unavailable">Android ne permet pas à DastLauncher d\'ouvrir le panneau de notifications sur cet appareil. Balayez plutôt vers le bas depuis le haut de l\'écran.</string>

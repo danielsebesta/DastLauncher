@@ -48,6 +48,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "Bind tag" in a mode works now: hold an NFC tag to your phone and tapping it turns the mode on. The phone listens only while it asks for the tag.
 - Modes can be set up now: choose the favorites and hidden apps of a mode from a list, and its wallpaper from your photos. A mode without favorites of its own keeps the ones on Home.
 - The arrow that opens the notifications of a favorite is there also when app names are hidden.
+- Web apps and other shortcuts pinned from a browser take the icon shape and style you chose, instead of a small shape inside another one.
 - Settings > Gestures says what a swipe on an app row really opens: its notifications and shortcuts.
 
 ## [0.1.6] - 2026-12-23

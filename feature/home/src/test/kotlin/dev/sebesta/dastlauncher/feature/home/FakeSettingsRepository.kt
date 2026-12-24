@@ -15,7 +15,9 @@ import kotlinx.coroutines.flow.StateFlow
 internal class FakeSettingsRepository : SettingsRepository {
     val gesturesState = MutableStateFlow(GestureBindings.Defaults)
 
-    override val appearance: StateFlow<AppearanceSettings> = MutableStateFlow(AppearanceSettings())
+    val appearanceState = MutableStateFlow(AppearanceSettings())
+
+    override val appearance: StateFlow<AppearanceSettings> = appearanceState
     val homeState = MutableStateFlow(HomeSettings())
 
     override val home: StateFlow<HomeSettings> = homeState

@@ -2,15 +2,12 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Canvas
 import android.graphics.drawable.Drawable
 import android.os.Build
-import androidx.core.graphics.createBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
@@ -42,7 +39,7 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
-import dev.sebesta.dastlauncher.data.icons.ThemedIconGlyph
+import dev.sebesta.dastlauncher.data.icons.ShortcutPicture
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.library.AppKey
@@ -189,7 +186,8 @@ class HomeViewModel @Inject internal constructor(
 
     private val resolverEpoch = MutableStateFlow(0)
 
-    private val appearance = MutableStateFlow(AppearanceSettings())
+    private val mutableShortcutLook = MutableStateFlow(ShortcutLook(AppearanceSettings()))
+    val shortcutLook: StateFlow<ShortcutLook> = mutableShortcutLook
 
     private val shortcutIconCache = ConcurrentHashMap<ShortcutIconCacheKey, ShortcutRowIcon>()
 
@@ -403,14 +401,9 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch { appIndex.index.collect(rowPopups::onIndex) }
         viewModelScope.launch { settings.gestures.collect { currentGestures.value = it } }
         viewModelScope.launch {
-            settings.appearance.collect { next ->
-                val current = appearance.value
-                if (next.iconTweaks != current.iconTweaks || next.iconShape != current.iconShape ||
-                    next.originalIcons != current.originalIcons
-                ) {
-                    shortcutIconCache.clear()
-                }
-                appearance.value = next
+            settings.appearance.map(::ShortcutLook).distinctUntilChanged().collect { look ->
+                shortcutIconCache.clear()
+                mutableShortcutLook.value = look
             }
         }
         viewModelScope.launch {
@@ -595,13 +588,11 @@ class HomeViewModel @Inject internal constructor(
 
     suspend fun loadShortcutRowIcon(shortcut: HomeShortcut, sizePx: Int): ShortcutRowIcon? {
         if (sizePx <= 0) return null
-        val current = appearance.value
+        val look = shortcutLook.value
         val cacheKey = ShortcutIconCacheKey(
             key = shortcut.key,
             sizePx = sizePx,
-            contrastPercent = current.iconTweaks.contrastPercent,
-            iconShape = current.iconShape,
-            original = current.originalIcons,
+            look = look,
         )
         shortcutIconCache[cacheKey]?.let { return it }
         val densityDpi = (sizePx * DENSITY_DPI_PER_ROW_ICON).toInt().coerceAtLeast(1)
@@ -611,23 +602,18 @@ class HomeViewModel @Inject internal constructor(
             densityDpi,
         ) ?: return null
         val resolved = withContext(derivationDispatcher) {
-            val glyph = if (current.originalIcons) {
-                null
-            } else {
-                ThemedIconGlyph.of(drawable, sizePx, current.iconShape, current.iconTweaks)
-            }
-            if (glyph != null) {
-                ShortcutRowIcon(glyph, themed = true)
-            } else {
-                val bitmap = createBitmap(sizePx, sizePx)
-                drawable.setBounds(0, 0, sizePx, sizePx)
-                drawable.draw(Canvas(bitmap))
-                ShortcutRowIcon(bitmap, themed = false)
-            }
+            ShortcutPicture.of(
+                drawable = drawable,
+                sizePx = sizePx,
+                shape = look.shape,
+                tweaks = look.tweaks,
+                ownColours = look.ownColours,
+            )?.let { ShortcutRowIcon(it.bitmap, it.themed, it.needsPlate) }
         }
-        if (shortcutIconCache.size >= MAX_CACHED_SHORTCUT_ICONS) shortcutIconCache.clear()
-        shortcutIconCache[cacheKey] = resolved
-        return resolved
+        return resolved?.also { icon ->
+            if (shortcutIconCache.size >= MAX_CACHED_SHORTCUT_ICONS) shortcutIconCache.clear()
+            shortcutIconCache[cacheKey] = icon
+        }
     }
 
     private val launches = LaunchCoordinator(
@@ -2096,7 +2082,5 @@ private const val MAX_CACHED_SHORTCUT_ICONS = 256
 private data class ShortcutIconCacheKey(
     val key: ShortcutKey,
     val sizePx: Int,
-    val contrastPercent: Int,
-    val iconShape: AppIconShape,
-    val original: Boolean,
+    val look: ShortcutLook,
 )

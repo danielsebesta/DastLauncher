@@ -158,7 +158,7 @@ internal fun ShortcutIcon(
             size = Sizes.HomeRowIcon,
             badge = badge,
             desaturated = shortcut.isDimmed,
-            legacy = !shown.themed,
+            legacy = shown.needsPlate,
             themed = shown.themed,
             icon = {
                 Image(

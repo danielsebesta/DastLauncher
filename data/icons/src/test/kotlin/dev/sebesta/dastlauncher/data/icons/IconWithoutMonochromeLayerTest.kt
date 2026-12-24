@@ -8,6 +8,7 @@ import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -125,6 +126,36 @@ class IconWithoutMonochromeLayerTest {
         assertEquals("the glyph's own colour survives", Color.MAGENTA, glyph.bitmap.getPixel(SIZE / 2, SIZE / 2))
         assertEquals(AppIconKind.Monochrome, pipeline.kindOf(entry, IconStyle.Monochrome))
     }
+
+    @Test
+    fun `invert colors turns an app's own monochrome glyph inside out`() {
+        platform.icons[entry] = {
+            AdaptiveIconDrawable(ColorDrawable(Color.BLUE), ColorDrawable(Color.RED), centredMark())
+        }
+        val pipeline = IconPipeline(platform)
+        val plain = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
+
+        pipeline.setTweaks(IconTweaks(invert = true))
+        val inverted = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
+
+        assertEquals(AppIconKind.Monochrome, inverted.kind)
+        assertTrue("the mark is drawn", Color.alpha(plain.bitmap.getPixel(SIZE / 2, SIZE / 2)) > HALF_ALPHA)
+        assertTrue("the mark is cut out", Color.alpha(inverted.bitmap.getPixel(SIZE / 2, SIZE / 2)) < HALF_ALPHA)
+    }
+
+    private fun centredMark() = BitmapDrawable(
+        null,
+        Bitmap.createBitmap(LAYER_SIZE, LAYER_SIZE, Bitmap.Config.ARGB_8888).apply {
+            val centre = LAYER_SIZE / 2f
+            Canvas(this).drawRect(
+                centre - GLYPH_HALF_SIDE,
+                centre - GLYPH_HALF_SIDE,
+                centre + GLYPH_HALF_SIDE,
+                centre + GLYPH_HALF_SIDE,
+                Paint().apply { color = Color.WHITE },
+            )
+        },
+    )
 
     @Test
     fun `pack art still beats the platform icon in themed mode`() {

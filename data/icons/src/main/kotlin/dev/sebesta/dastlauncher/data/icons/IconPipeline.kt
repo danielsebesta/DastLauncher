@@ -171,7 +171,7 @@ internal class IconPipeline @Inject constructor(
         conversion: IconConversion,
         shape: AppIconShape,
     ): RenderedIcon = when {
-        icon.kind == AppIconKind.Monochrome && conversion.invert ->
+        icon.kind == AppIconKind.Monochrome && (conversion.invert xor tweaks.invert) ->
             RenderedIcon(IconTweakRenderer.invertGlyph(icon.bitmap, conversion, shape.glyphSafeZone()), icon.kind)
 
         !IconTweakRenderer.changesColour(tweaks, conversion) -> icon

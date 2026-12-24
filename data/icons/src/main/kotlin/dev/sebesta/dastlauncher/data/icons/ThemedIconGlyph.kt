@@ -8,8 +8,17 @@ import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
 
 object ThemedIconGlyph {
-    @Suppress("ReturnCount")
     fun of(drawable: Drawable, sizePx: Int, shape: AppIconShape, tweaks: IconTweaks): Bitmap? {
+        val glyph = plainGlyph(drawable, sizePx, shape, tweaks) ?: return null
+        return if (tweaks.invert) {
+            IconTweakRenderer.invertGlyph(glyph, IconConversion.NEUTRAL, shape.glyphSafeZone())
+        } else {
+            glyph
+        }
+    }
+
+    @Suppress("ReturnCount")
+    private fun plainGlyph(drawable: Drawable, sizePx: Int, shape: AppIconShape, tweaks: IconTweaks): Bitmap? {
         if (sizePx <= 0) return null
         IconRenderer.renderMonochrome(drawable, sizePx, shape.glyphSafeZone())?.let { monochrome ->
             return monochrome.bitmap

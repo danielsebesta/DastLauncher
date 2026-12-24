@@ -201,7 +201,6 @@ private fun DrawScope.drawKindGlyph(
             paint.starSize,
             color,
             alpha,
-            highlighted,
             path = paint.starPath,
         )
 

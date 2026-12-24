@@ -85,6 +85,6 @@ fun chosenIconShapeOrNull(): Shape? {
 }
 
 @Composable
-fun letterBubbleShape(): Shape = chosenIconShapeOrNull() ?: MaterialShapes.Cookie9Sided.toShape()
+fun letterBubbleShape(): Shape = LocalAppIconShape.current.toShape()
 
 fun roundedCornerShape(corner: Dp): Shape = RoundedCornerShape(corner)

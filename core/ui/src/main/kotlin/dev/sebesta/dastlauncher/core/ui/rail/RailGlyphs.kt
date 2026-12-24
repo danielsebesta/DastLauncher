@@ -34,7 +34,6 @@ fun DrawScope.drawStarGlyph(
     size: Float,
     color: Color,
     alpha: Float,
-    filled: Boolean,
     path: Path = Path(),
 ) {
     val outer = size / 2f
@@ -48,7 +47,7 @@ fun DrawScope.drawStarGlyph(
         if (step == 0) path.moveTo(pointX, pointY) else path.lineTo(pointX, pointY)
     }
     path.close()
-    drawPath(path, color, alpha, glyphStyle(size, filled))
+    drawPath(path, color, alpha, outline(size))
 }
 
 fun DrawScope.drawGearGlyph(
@@ -81,7 +80,9 @@ fun DrawScope.drawGearGlyph(
     drawPath(path, color, alpha, glyphStyle(size, filled))
 }
 
-private fun glyphStyle(size: Float, filled: Boolean): DrawStyle = if (filled) Fill else Stroke(size * OUTLINE_SHARE)
+private fun glyphStyle(size: Float, filled: Boolean): DrawStyle = if (filled) Fill else outline(size)
+
+private fun outline(size: Float) = Stroke(size * OUTLINE_SHARE)
 
 @Composable
 fun StarGlyph(color: Color, modifier: Modifier = Modifier) {
@@ -92,7 +93,6 @@ fun StarGlyph(color: Color, modifier: Modifier = Modifier) {
             size.width,
             color,
             alpha = 1f,
-            filled = true,
             path = path,
         )
     }

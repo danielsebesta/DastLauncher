@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Rimuovere il file del carattere?</string>
+  <string name="settings_font_remove_body">%1$s verrà eliminato dal launcher. Per usarlo di nuovo, aggiungi di nuovo il file.</string>
+  <string name="settings_font_remove_confirm">Rimuovi</string>
+</resources>

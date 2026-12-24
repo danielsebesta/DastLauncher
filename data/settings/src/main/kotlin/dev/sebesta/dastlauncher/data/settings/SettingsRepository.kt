@@ -47,6 +47,8 @@ interface SettingsRepository {
 
     suspend fun setCustomFont(font: CustomFont?) = Unit
 
+    suspend fun setCustomFontActive(active: Boolean) = Unit
+
     suspend fun setIconTweaks(tweaks: IconTweaks) = Unit
 
     suspend fun setOriginalIcons(on: Boolean) = Unit

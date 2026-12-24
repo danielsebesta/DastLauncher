@@ -211,8 +211,7 @@ internal class StoreBackupApplier @Inject constructor(
     }
 
     private suspend fun applyFontChoice(backupSettings: BackupSettings) {
-        val keep = BackupSettingsMapping.fontIsCustom(backupSettings)
-        settings.setCustomFont(if (keep) settings.appearance.first().customFont else null)
+        settings.setCustomFontActive(BackupSettingsMapping.fontIsCustom(backupSettings))
     }
 
     private suspend fun applyHomeChoices(backupSettings: BackupSettings) {

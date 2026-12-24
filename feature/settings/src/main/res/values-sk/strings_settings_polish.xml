@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Odobrať súbor písma?</string>
+  <string name="settings_font_remove_body">%1$s sa z launchera vymaže. Ak ho chcete znova použiť, pridajte súbor znova.</string>
+  <string name="settings_font_remove_confirm">Odobrať</string>
+</resources>

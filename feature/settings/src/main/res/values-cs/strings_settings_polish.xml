@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Odebrat soubor písma?</string>
+  <string name="settings_font_remove_body">%1$s se z launcheru smaže. Chcete-li ho znovu použít, přidejte soubor znovu.</string>
+  <string name="settings_font_remove_confirm">Odebrat</string>
+</resources>

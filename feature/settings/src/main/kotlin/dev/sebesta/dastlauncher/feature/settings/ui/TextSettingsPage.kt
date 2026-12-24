@@ -10,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
@@ -47,24 +48,7 @@ internal fun TextSettingsPage(
             setting(SearchableSetting.Language) { AppearanceLanguageRow(enabled) }
         }
     }
-    if (choosingFont) {
-        FontChoiceDialog(
-            appearance = appearance,
-            onSelect = { choice ->
-                choosingFont = false
-                choice.font?.let { onEvent(SettingsEvent.FontSelected(it)) }
-            },
-            onAddFile = {
-                choosingFont = false
-                onEvent(SettingsEvent.FontFilePickRequested)
-            },
-            onRemoveFile = {
-                choosingFont = false
-                onEvent(SettingsEvent.CustomFontRemoved)
-            },
-            onDismiss = { choosingFont = false },
-        )
-    }
+    FontDialogs(appearance = appearance, open = choosingFont, onClose = { choosingFont = false }, onEvent = onEvent)
     if (choosingSize) {
         FontSizeChoiceDialog(
             selected = appearance.fontSize,
@@ -77,6 +61,44 @@ internal fun TextSettingsPage(
     }
     state.fontImportError?.let { reason ->
         FontImportErrorDialog(reason = reason) { onEvent(SettingsEvent.FontImportErrorDismissed) }
+    }
+}
+
+@Composable
+private fun FontDialogs(
+    appearance: AppearanceSettings,
+    open: Boolean,
+    onClose: () -> Unit,
+    onEvent: (SettingsEvent) -> Unit,
+) {
+    var confirmingRemoval by rememberSaveable { mutableStateOf(false) }
+    if (open) {
+        FontChoiceDialog(
+            appearance = appearance,
+            onSelect = { choice ->
+                onClose()
+                onEvent(choice.font?.let(SettingsEvent::FontSelected) ?: SettingsEvent.CustomFontSelected)
+            },
+            onAddFile = {
+                onClose()
+                onEvent(SettingsEvent.FontFilePickRequested)
+            },
+            onRemoveFile = {
+                onClose()
+                confirmingRemoval = true
+            },
+            onDismiss = onClose,
+        )
+    }
+    if (confirmingRemoval) {
+        FontRemoveDialog(
+            fontName = appearance.importedFont?.displayName ?: stringResource(R.string.settings_font_custom_fallback),
+            onConfirm = {
+                confirmingRemoval = false
+                onEvent(SettingsEvent.CustomFontRemoved)
+            },
+            onDismiss = { confirmingRemoval = false },
+        )
     }
 }
 

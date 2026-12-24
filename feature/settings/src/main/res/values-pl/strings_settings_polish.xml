@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Usunąć plik czcionki?</string>
+  <string name="settings_font_remove_body">%1$s zostanie usunięta z launchera. Aby jej znów użyć, dodaj plik ponownie.</string>
+  <string name="settings_font_remove_confirm">Usuń</string>
+</resources>

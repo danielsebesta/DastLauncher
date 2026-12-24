@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
@@ -48,7 +50,7 @@ internal fun FontChoiceDialog(
         add(FontChoice.Allo)
         add(FontChoice.PlusJakartaSans)
         add(FontChoice.System)
-        if (appearance.customFont != null) add(FontChoice.Custom)
+        if (appearance.importedFont != null) add(FontChoice.Custom)
     }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -60,8 +62,12 @@ internal fun FontChoiceDialog(
                 }
                 HorizontalDivider()
                 FontActionRow(stringResource(R.string.settings_font_add_file), onAddFile)
-                if (appearance.customFont != null) {
-                    FontActionRow(stringResource(R.string.settings_font_remove_file), onRemoveFile)
+                if (appearance.importedFont != null) {
+                    FontActionRow(
+                        label = stringResource(R.string.settings_font_remove_file),
+                        color = MaterialTheme.colorScheme.error,
+                        onClick = onRemoveFile,
+                    )
                 }
             }
         },
@@ -115,7 +121,7 @@ private fun fontChoiceLabel(option: FontChoice, appearance: AppearanceSettings):
     FontChoice.System -> stringResource(R.string.settings_system_font_title)
 
     FontChoice.Custom ->
-        appearance.customFont?.displayName
+        appearance.importedFont?.displayName
             ?: stringResource(R.string.settings_font_custom_fallback)
 }
 
@@ -128,17 +134,17 @@ private fun fontChoiceSummary(option: FontChoice): Int? = when (option) {
 }
 
 @Composable
-private fun FontActionRow(label: String, onClick: () -> Unit) {
+private fun FontActionRow(label: String, onClick: () -> Unit, color: Color = Color.Unspecified) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)
-            .selectable(selected = false, role = Role.Button, onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = Sizes.MinTouchTarget)
             .padding(vertical = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = label, style = MaterialTheme.typography.bodyLarge)
+        Text(text = label, style = MaterialTheme.typography.bodyLarge, color = color)
     }
 }
 

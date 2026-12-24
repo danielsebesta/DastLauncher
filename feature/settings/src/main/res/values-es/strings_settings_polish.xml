@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">¿Quitar archivo de fuente?</string>
+  <string name="settings_font_remove_body">%1$s se borrará del launcher. Para volver a usarla, añade el archivo de nuevo.</string>
+  <string name="settings_font_remove_confirm">Quitar</string>
+</resources>

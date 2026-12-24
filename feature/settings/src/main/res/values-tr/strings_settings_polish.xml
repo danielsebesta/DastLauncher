@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Yazı tipi dosyası kaldırılsın mı?</string>
+  <string name="settings_font_remove_body">%1$s başlatıcıdan silinir. Tekrar kullanmak için dosyayı yeniden ekleyin.</string>
+  <string name="settings_font_remove_confirm">Kaldır</string>
+</resources>

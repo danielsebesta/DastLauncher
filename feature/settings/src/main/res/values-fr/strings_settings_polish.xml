@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Retirer le fichier de police ?</string>
+  <string name="settings_font_remove_body">%1$s sera supprimée du lanceur. Pour l’utiliser à nouveau, ajoutez de nouveau le fichier.</string>
+  <string name="settings_font_remove_confirm">Retirer</string>
+</resources>

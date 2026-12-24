@@ -71,8 +71,9 @@ internal class PreferencesSettingsRepository @Inject constructor(
             homeDimPercent = stored.homeDimPercent,
             iconTweaks = preferences.iconTweaks(),
             fontSize = preferences[StoredKeys.FontSize].toFontSize(),
-            customFont = preferences.customFont()
-                ?.takeIf { reference -> customFonts.file(reference) != null },
+        ).withImportedFont(
+            preferences.customFont()?.takeIf { reference -> customFonts.file(reference) != null },
+            active = preferences[StoredKeys.CustomFontInactive] != true,
         )
     }.onEach { appearance ->
         CustomFontState.file = appearance.customFont?.let(customFonts::file)
@@ -161,6 +162,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
         if (font != null && !font.fileName.isStoredCustomFontFileName()) return
         val previous = values.first().customFont()
         dataStore.edit { preferences ->
+            preferences.remove(StoredKeys.CustomFontInactive)
             if (font == null) {
                 preferences.remove(StoredKeys.CustomFontFile)
                 preferences.remove(StoredKeys.CustomFontName)
@@ -173,6 +175,16 @@ internal class PreferencesSettingsRepository @Inject constructor(
         }
         if (previous != null && previous.fileName != font?.fileName) {
             customFonts.delete(previous)
+        }
+    }
+
+    override suspend fun setCustomFontActive(active: Boolean) {
+        dataStore.edit { preferences ->
+            if (active) {
+                preferences.remove(StoredKeys.CustomFontInactive)
+            } else {
+                preferences[StoredKeys.CustomFontInactive] = true
+            }
         }
     }
 

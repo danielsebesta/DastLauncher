@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Вилучити файл шрифту?</string>
+  <string name="settings_font_remove_body">%1$s буде видалено з лаунчера. Щоб використати його знову, додайте файл ще раз.</string>
+  <string name="settings_font_remove_confirm">Вилучити</string>
+</resources>

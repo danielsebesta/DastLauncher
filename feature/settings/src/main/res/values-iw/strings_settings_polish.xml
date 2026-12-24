@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">להסיר את קובץ הגופן?</string>
+  <string name="settings_font_remove_body">%1$s יימחק מהמשגר. כדי להשתמש בו שוב, יש להוסיף את הקובץ מחדש.</string>
+  <string name="settings_font_remove_confirm">הסרה</string>
+</resources>

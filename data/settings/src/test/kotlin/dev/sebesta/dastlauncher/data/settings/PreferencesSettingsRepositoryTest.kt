@@ -431,6 +431,28 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
+    fun anInactiveCustomFontKeepsItsFileAndStaysOffered() = runTest {
+        val fontsDir = File(temporaryFolder.root, "fonts").apply { mkdirs() }
+        val fonts = FakeCustomFontStore(fontsDir)
+        val fontFile = File(fontsDir, "font-1").apply { writeBytes(byteArrayOf(1)) }
+        val repository = repository(InMemoryPreferencesStore(), fonts = fonts)
+        repository.setCustomFont(CustomFont("font-1", "Inter"))
+
+        repository.setCustomFontActive(false)
+
+        val parked = repository.appearance.first()
+        assertNull(parked.customFont)
+        assertEquals(CustomFont("font-1", "Inter"), parked.importedFont)
+        assertNull(CustomFontState.file)
+        assertTrue(fontFile.isFile)
+
+        repository.setCustomFontActive(true)
+
+        assertEquals(CustomFont("font-1", "Inter"), repository.appearance.first().customFont)
+        assertEquals(fontFile, CustomFontState.file)
+    }
+
+    @Test
     fun anEmptyFileReadsTheSummaryScheduleAsOffWithTheDefaultTimes() = runTest {
         assertEquals(SummarySchedule(), repository().summarySchedule.first())
         assertEquals(false, SummarySchedule().enabled)

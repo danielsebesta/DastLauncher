@@ -268,7 +268,7 @@ class SettingsViewModel @Inject internal constructor(
         is SettingsEvent.FontSelected -> {
             save {
                 setFont(event.font)
-                setCustomFont(null)
+                setCustomFontActive(false)
             }
             true
         }
@@ -287,6 +287,11 @@ class SettingsViewModel @Inject internal constructor(
     }
 
     private fun saveFontChoice(event: SettingsEvent): Boolean = when (event) {
+        SettingsEvent.CustomFontSelected -> {
+            save { setCustomFontActive(true) }
+            true
+        }
+
         is SettingsEvent.CustomFontRemoved -> {
             save { setCustomFont(null) }
             true

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Lettertypebestand verwijderen?</string>
+  <string name="settings_font_remove_body">%1$s wordt uit de launcher verwijderd. Voeg het bestand opnieuw toe om het weer te gebruiken.</string>
+  <string name="settings_font_remove_confirm">Verwijderen</string>
+</resources>

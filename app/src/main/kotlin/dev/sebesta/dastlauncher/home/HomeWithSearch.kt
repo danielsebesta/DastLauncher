@@ -43,7 +43,7 @@ internal fun HomeWithSearch(
     ) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var searchOpen by rememberSaveable { mutableStateOf(false) }
+    var searchOpen by rememberSaveable(saver = searchOpenSaver()) { mutableStateOf(false) }
     var searchText by remember { mutableStateOf("") }
     var closingQuietly by remember { mutableStateOf(false) }
     val openSearch: (String) -> Unit = { text ->

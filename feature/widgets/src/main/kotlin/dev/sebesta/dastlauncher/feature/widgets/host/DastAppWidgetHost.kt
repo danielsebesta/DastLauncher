@@ -23,7 +23,12 @@ import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
 
-internal class DastAppWidgetHost(context: Context) : AppWidgetHost(context.applicationContext, WidgetHostIds.HOST_ID) {
+internal class DastAppWidgetHost(
+    context: Context,
+    private val onProvidersChange: () -> Unit = {},
+) : AppWidgetHost(context.applicationContext, WidgetHostIds.HOST_ID) {
+    override fun onProvidersChanged() = onProvidersChange()
+
     override fun onCreateView(
         context: Context,
         appWidgetId: Int,

@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -92,12 +93,14 @@ private fun PreviewContent(preview: WidgetPreview, item: WidgetProviderItem, fal
     }
 }
 
-private fun WidgetProviderItem.naturalSize(): DpSize {
-    val width = when (val hint = sizeHint) {
+private fun WidgetProviderItem.naturalSize(): DpSize = DpSize(naturalWidth(sizeHint), selection.heightDp.dp)
+
+internal fun naturalWidth(hint: WidgetSizeHint): Dp {
+    val declared = when (hint) {
         is WidgetSizeHint.Cells -> WidgetTokens.CellWidth * hint.columns
         is WidgetSizeHint.Dp -> hint.width.dp
     }
-    return DpSize(width, selection.heightDp.dp)
+    return if (declared > 0.dp) declared.coerceAtMost(WidestPreview) else WidgetTokens.CellWidth
 }
 
 @Composable
@@ -105,3 +108,5 @@ private fun sizeText(hint: WidgetSizeHint): String = when (hint) {
     is WidgetSizeHint.Cells -> stringResource(R.string.widgets_picker_size_cells, hint.columns, hint.rows)
     is WidgetSizeHint.Dp -> stringResource(R.string.widgets_picker_size_dp, hint.width, hint.height)
 }
+
+private val WidestPreview = 960.dp

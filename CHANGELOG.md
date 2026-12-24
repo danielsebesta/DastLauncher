@@ -28,7 +28,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Pulling the top edge of a widget no longer stretches it at the bottom. The bottom edge stays put while you drag.
 - Going Home with a swipe from an app that has no icon on Home no longer leaves a stray icon on the wallpaper. The app just closes.
 - The notification summary shows what your notifications say instead of "Contents hidden".
-- Apps open sooner. Home no longer switches the NFC reader off first; it reads tags only when one of your modes uses a tag, which also keeps contactless payments working on Home.
+- Apps open sooner as long as none of your modes uses an NFC tag: Home then leaves the NFC reader off, so there is nothing to switch off first, and contactless payments keep working on Home.
 
 ## [0.1.6] - 2026-12-23
 

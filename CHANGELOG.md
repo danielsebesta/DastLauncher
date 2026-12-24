@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+- Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

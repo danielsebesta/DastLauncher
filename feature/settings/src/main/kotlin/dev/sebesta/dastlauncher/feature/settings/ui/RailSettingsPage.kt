@@ -36,6 +36,15 @@ internal fun RailSettingsPage(
                     enabled = enabled,
                 )
             }
+            setting(SearchableSetting.RailLettersOnHome) {
+                SettingsSwitchRow(
+                    title = stringResource(R.string.settings_rail_letters_on_home_title),
+                    summary = stringResource(R.string.settings_rail_letters_on_home_summary),
+                    checked = state.home.showRailLettersOnHome,
+                    onCheckedChange = { onEvent(SettingsEvent.ShowRailLettersOnHomeChanged(it)) },
+                    enabled = enabled && state.home.showRail,
+                )
+            }
             setting(SearchableSetting.ThumbSide) {
                 SettingsValueRow(
                     title = stringResource(R.string.settings_thumb_side_title),
@@ -63,17 +72,22 @@ internal fun RailSettingsPage(
         }
     }
     if (choosingThumbSide) {
-        SettingsChoiceDialog(
-            title = stringResource(R.string.settings_thumb_side_title),
-            choices = ThumbSide.entries.map { SettingsChoice(it, stringResource(it.label())) },
-            selected = state.home.thumbSide,
-            onSelect = { side ->
-                choosingThumbSide = false
-                onEvent(SettingsEvent.ThumbSideSelected(side))
-            },
-            onDismiss = { choosingThumbSide = false },
-        )
+        ThumbSideDialog(state.home.thumbSide, onEvent) { choosingThumbSide = false }
     }
+}
+
+@Composable
+private fun ThumbSideDialog(selected: ThumbSide, onEvent: (SettingsEvent) -> Unit, onClose: () -> Unit) {
+    SettingsChoiceDialog(
+        title = stringResource(R.string.settings_thumb_side_title),
+        choices = ThumbSide.entries.map { SettingsChoice(it, stringResource(it.label())) },
+        selected = selected,
+        onSelect = { side ->
+            onClose()
+            onEvent(SettingsEvent.ThumbSideSelected(side))
+        },
+        onDismiss = onClose,
+    )
 }
 
 @Preview(widthDp = 360, heightDp = 640)

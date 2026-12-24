@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- Alphabet rail settings have "Show letters on Home". Turn it off for a clean home screen: the letters appear when you touch the edge and stay in the app list.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

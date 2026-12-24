@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">Tylko pionowa</string>
   <string name="settings_favourite_labels_title">Pokazuj nazwy ulubionych</string>
   <string name="settings_rail_title">Pokaż pasek alfabetu</string>
+  <string name="settings_rail_letters_on_home_title">Litery na ekranie głównym</string>
+  <string name="settings_rail_letters_on_home_summary">Inaczej po dotknięciu krawędzi</string>
   <string name="settings_tick_title">Reakcja haptyczna</string>
   <string name="settings_suggestions_title">Sugerowane aplikacje</string>
   <string name="settings_sort_by_usage_title">Sortuj według użycia</string>

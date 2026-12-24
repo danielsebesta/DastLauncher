@@ -171,6 +171,9 @@ class SettingsViewModelTest {
             viewModel.onEvent(SettingsEvent.ShowRailChanged(on = false))
             assertEquals(false, awaitItem().home.showRail)
 
+            viewModel.onEvent(SettingsEvent.ShowRailLettersOnHomeChanged(on = false))
+            assertEquals(false, awaitItem().home.showRailLettersOnHome)
+
             viewModel.onEvent(SettingsEvent.TickPerLetterChanged(on = false))
             assertEquals(false, awaitItem().home.tickPerLetter)
 

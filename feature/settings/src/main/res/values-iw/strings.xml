@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">לאורך בלבד</string>
   <string name="settings_favourite_labels_title">הצגת שמות של מועדפים</string>
   <string name="settings_rail_title">הצגת פס האלפבית</string>
+  <string name="settings_rail_letters_on_home_title">אותיות במסך הבית</string>
+  <string name="settings_rail_letters_on_home_summary">אחרת רק בנגיעה בקצה</string>
   <string name="settings_tick_title">משוב רטט</string>
   <string name="settings_suggestions_title">אפליקציות מוצעות</string>
   <string name="settings_sort_by_usage_title">מיון לפי שימוש</string>

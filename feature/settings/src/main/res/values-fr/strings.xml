@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">Portrait uniquement</string>
   <string name="settings_favourite_labels_title">Afficher le nom des favoris</string>
   <string name="settings_rail_title">Afficher l\'index alphabétique</string>
+  <string name="settings_rail_letters_on_home_title">Lettres sur l’écran d’accueil</string>
+  <string name="settings_rail_letters_on_home_summary">Sinon, en touchant le bord</string>
   <string name="settings_tick_title">Retour haptique</string>
   <string name="settings_suggestions_title">Applis suggérées</string>
   <string name="settings_sort_by_usage_title">Trier par utilisation</string>

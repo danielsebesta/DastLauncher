@@ -67,6 +67,8 @@
   <string name="settings_rotation_portrait_only">Лише вертикально</string>
   <string name="settings_favourite_labels_title">Показувати назви в обраному</string>
   <string name="settings_rail_title">Показувати літерну смугу</string>
+  <string name="settings_rail_letters_on_home_title">Літери на головному екрані</string>
+  <string name="settings_rail_letters_on_home_summary">Інакше після дотику до краю</string>
   <string name="settings_tick_title">Тактильний відгук</string>
   <string name="settings_suggestions_title">Рекомендовані додатки</string>
   <string name="settings_sort_by_usage_title">Сортувати за використанням</string>

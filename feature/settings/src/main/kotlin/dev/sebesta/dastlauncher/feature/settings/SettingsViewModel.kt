@@ -330,6 +330,11 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
+        is SettingsEvent.ShowRailLettersOnHomeChanged -> {
+            save { setShowRailLettersOnHome(event.on) }
+            true
+        }
+
         is SettingsEvent.TickPerLetterChanged -> {
             save { setTickPerLetter(event.on) }
             true

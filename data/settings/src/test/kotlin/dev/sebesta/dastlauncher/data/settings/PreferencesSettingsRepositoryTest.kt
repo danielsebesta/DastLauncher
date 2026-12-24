@@ -314,6 +314,15 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
+    fun theRailLettersOnHomeSwitchIsReadBack() = runTest {
+        val repository = repository(store())
+
+        repository.setShowRailLettersOnHome(on = false)
+
+        assertEquals(HomeSettings(showRailLettersOnHome = false), repository.home.first())
+    }
+
+    @Test
     fun theHiddenStatusBarSwitchIsStoredUnderItsBackupName() = runTest {
         val store = store()
         val repository = repository(store)

@@ -15,7 +15,7 @@ import kotlinx.coroutines.CompletableDeferred
 
 internal class PlacedIcon(
     val target: Any,
-    val isLandingSpot: Boolean,
+    val landingPlace: IconPlace?,
     private val graphics: GraphicsContext,
 ) {
     var coordinates: LayoutCoordinates? = null

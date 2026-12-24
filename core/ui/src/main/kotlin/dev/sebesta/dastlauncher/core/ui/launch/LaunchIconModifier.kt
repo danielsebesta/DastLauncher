@@ -17,8 +17,8 @@ fun currentLaunchIcons(): LaunchIcons? = (LocalActivity.current as? LaunchIconOw
 fun Modifier.launchIcon(target: Any, place: IconPlace, isPrivate: Boolean = false): Modifier {
     val icons = currentLaunchIcons() ?: return this
     val graphics = LocalGraphicsContext.current
-    val isLandingSpot = place.isLandingSpot && !isPrivate
-    val icon = remember(icons, target, isLandingSpot, graphics) { PlacedIcon(target, isLandingSpot, graphics) }
+    val landingPlace = place.takeUnless { isPrivate }
+    val icon = remember(icons, target, landingPlace, graphics) { PlacedIcon(target, landingPlace, graphics) }
     DisposableEffect(icons, icon) {
         icons.add(icon)
         onDispose { icons.remove(icon) }

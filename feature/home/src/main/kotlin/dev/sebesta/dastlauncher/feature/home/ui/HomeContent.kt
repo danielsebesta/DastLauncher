@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -65,6 +66,7 @@ internal fun HomeContent(
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
     cover: () -> Float = { 0f },
     covered: Boolean = false,
+    keepsPlaceOnArrival: () -> Boolean = { false },
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val currentOnEvent by rememberUpdatedState(onEvent)
@@ -119,10 +121,15 @@ internal fun HomeContent(
             setupCards = setupCards,
             cover = cover,
             covered = covered,
+            keepsPlaceOnArrival = keepsPlaceOnArrival,
             loadShortcutRowIcon = loadShortcutRowIcon,
         )
     }
 }
+
+@Composable
+private fun rememberBlockOffset(storedDp: Int): MutableFloatState =
+    remember(storedDp) { mutableFloatStateOf(storedDp.toFloat()) }
 
 @Composable
 private fun BoxWithConstraintsScope.HomeReadySurface(
@@ -140,11 +147,10 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     setupCards: (@Composable () -> Unit)?,
     cover: () -> Float,
     covered: Boolean,
+    keepsPlaceOnArrival: () -> Boolean,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
-    var blockOffsetDp by remember(state.preferences.blockOffsetDp) {
-        mutableFloatStateOf(state.preferences.blockOffsetDp.toFloat())
-    }
+    var blockOffsetDp by rememberBlockOffset(state.preferences.blockOffsetDp)
     val metrics = rememberHomeMetrics(
         width = constraints.maxWidth.toFloat(),
         height = constraints.maxHeight.toFloat(),
@@ -161,7 +167,8 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     val menuHost = remember(gestures, column, forwardEvent, contentDirection, widgetPlaced) {
         glanceMenuHost(gestures, column, forwardEvent, contentDirection, widgetPlaced)
     }
-    val scene = HomeScene(state, metrics, entries, gestures, column, scrim, covered, loadShortcutRowIcon)
+    val scene =
+        HomeScene(state, metrics, entries, gestures, column, scrim, covered, loadShortcutRowIcon, keepsPlaceOnArrival)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Ltr,
         LocalGlanceHomeMenuHost provides menuHost,

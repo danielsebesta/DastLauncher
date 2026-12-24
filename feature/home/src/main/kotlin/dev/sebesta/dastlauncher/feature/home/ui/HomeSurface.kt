@@ -123,7 +123,7 @@ internal fun HomeSurface(
     Box(
         modifier
             .fillMaxSize()
-            .homeArrival(scene.column, scene.scrim)
+            .homeArrival(scene.column, scene.scrim, scene.keepsPlaceOnArrival)
             .openListOnWheel(enabled = atRest && !scene.state.editingFavourites) {
                 column.jumpTo(1.coerceAtMost(scene.entries.lastIndex))
             }

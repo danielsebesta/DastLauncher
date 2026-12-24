@@ -15,6 +15,7 @@ internal class HomeScene(
     val scrim: ListScrim,
     val covered: Boolean = false,
     val loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
+    val keepsPlaceOnArrival: () -> Boolean = { false },
 )
 
 internal fun HomeScene.headerShift(): Float = column.scrolledFromRest.coerceAtMost(metrics.topLine)

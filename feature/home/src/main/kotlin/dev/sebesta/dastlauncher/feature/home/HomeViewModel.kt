@@ -261,6 +261,8 @@ class HomeViewModel @Inject internal constructor(
 
     private var columnKeptForReturn = false
 
+    private var arrivesInPlace = false
+
     private val libraryWrites = LibraryController(library, viewModelScope)
 
     private var pendingUndoKind: UndoAnnouncementKind? = null
@@ -997,27 +999,49 @@ class HomeViewModel @Inject internal constructor(
         else -> false
     }
 
+    private fun onStarted() {
+        inForeground = true
+        modeTick.update { it + 1 }
+        modeAnnouncements.onForeground()?.let(::announceMode)
+        homePress.onUnsettled()
+        start()
+        if (columnKeptForReturn) {
+            arrivesInPlace = returnPolicy.keepsPlaceNow
+            settleReturn()
+        }
+    }
+
+    private fun onArrived() {
+        if (!columnKeptForReturn) returnPolicy.forget()
+        arrivesInPlace = false
+    }
+
+    private fun onStopped() {
+        dismissPendingUndo()
+        rowPopups.close()
+        inForeground = false
+        homePress.onUnsettled()
+        sheet.cancelOpening()
+        if (searchCovered) returnPolicy.onLaunched(packageName = null, surface = LaunchSurface.Search)
+        val keepPlace = returnPolicy.keepsPlaceWhileAway
+        columnKeptForReturn = keepPlace
+        arrivesInPlace = false
+        local.update { it.afterStop(keepPlace = keepPlace) }
+    }
+
     private fun onForegroundEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.Started -> {
-            inForeground = true
-            modeTick.update { it + 1 }
-            modeAnnouncements.onForeground()?.let(::announceMode)
-            homePress.onUnsettled()
-            start()
-            if (columnKeptForReturn) settleReturn()
+            onStarted()
+            true
+        }
+
+        HomeEvent.Resumed -> {
+            onArrived()
             true
         }
 
         HomeEvent.Stopped -> {
-            dismissPendingUndo()
-            rowPopups.close()
-            inForeground = false
-            homePress.onUnsettled()
-            sheet.cancelOpening()
-            if (searchCovered) returnPolicy.onLaunched(packageName = null, surface = LaunchSurface.Search)
-            val keepPlace = returnPolicy.keepsPlaceWhileAway
-            columnKeptForReturn = keepPlace
-            local.update { it.afterStop(keepPlace = keepPlace) }
+            onStopped()
             true
         }
 
@@ -1853,7 +1877,10 @@ class HomeViewModel @Inject internal constructor(
     val isAtRest: Boolean
         get() = !local.value.coversHome && !searchCovered && columnAtRest && !appListOpen
 
+    fun keepsPlaceOnArrival(): Boolean = arrivesInPlace || returnPolicy.keepsPlaceNow
+
     private fun onHomePressed() {
+        if (keepsPlaceOnArrival()) return
         returnPolicy.onHomePressed()
         columnKeptForReturn = false
         val situation = when {

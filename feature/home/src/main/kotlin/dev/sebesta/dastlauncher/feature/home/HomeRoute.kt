@@ -52,6 +52,7 @@ fun HomeRoute(
     FirstFrameReadyWhen(uiState !is HomeUiState.Loading)
     val activity = LocalActivity.current as? ComponentActivity
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onEvent(HomeEvent.Resumed) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) viewModel.onEvent(HomeEvent.Stopped)
     }
@@ -87,6 +88,7 @@ fun HomeRoute(
         loadShortcutRowIcon = viewModel::loadShortcutRowIcon,
         cover = cover,
         covered = covered,
+        keepsPlaceOnArrival = viewModel::keepsPlaceOnArrival,
     )
 }
 

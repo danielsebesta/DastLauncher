@@ -6,6 +6,7 @@ import android.view.SurfaceControl
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 import dev.sebesta.dastlauncher.core.ui.launch.LandingSpot
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import dev.sebesta.dastlauncher.data.library.ProfileKind
@@ -29,11 +30,17 @@ internal class IconLanding(
     private val launched = icons.lastLaunched
     private var sent: LandingSpot? = null
     private var surface: SurfaceControl? = null
-    private var framesAtRest = if (home.isAtRest) FRAMES_TO_LAY_OUT else 0
+    private val staysInPlace = home.keepsPlace
+    private val places = when {
+        !staysInPlace -> setOf(IconPlace.Home)
+        closesTheLaunchedApp() -> KEPT_PLACES
+        else -> emptySet()
+    }
+    private var framesAtRest = if (isSettled()) FRAMES_TO_LAY_OUT else 0
 
     init {
         finish.expect()
-        if (!home.isAtRest) home.rest()
+        if (!isSettled()) home.rest()
         answer()
     }
 
@@ -74,9 +81,11 @@ internal class IconLanding(
 
     private suspend fun nextFrame() {
         withFrameNanos {}
-        framesAtRest = if (home.isAtRest) framesAtRest + 1 else 0
+        framesAtRest = if (isSettled()) framesAtRest + 1 else 0
         answer()
     }
+
+    private fun isSettled() = staysInPlace || home.isAtRest
 
     private fun answer() {
         if (framesAtRest < FRAMES_TO_LAY_OUT) return
@@ -89,9 +98,18 @@ internal class IconLanding(
         val shortcut = (launched as? String)?.takeIf { ShortcutKey.ownerOf(it)?.isClosing() == true }
         fun sameApp(target: Any) = target is AppEntryId && target.packageName == component.packageName &&
             target.profileSerial == profileSerial
-        return icons.landingSpot { it == launched && (it == shortcut || sameApp(it)) }
-            ?: icons.landingSpot { sameApp(it) && (it as AppEntryId).activityName == component.className }
-            ?: icons.landingSpot(::sameApp)
+        return icons.landingSpot(places) { it == launched && (it == shortcut || sameApp(it)) }
+            ?: icons.landingSpot(places) { sameApp(it) && (it as AppEntryId).activityName == component.className }
+            ?: icons.landingSpot(places, ::sameApp)
+    }
+
+    private fun closesTheLaunchedApp(): Boolean = when (launched) {
+        is AppEntryId ->
+            launched.packageName == contract.component.packageName && launched.profileSerial == profileSerial
+
+        is String -> ShortcutKey.ownerOf(launched)?.isClosing() == true
+
+        else -> false
     }
 
     private fun ShortcutOwner.isClosing(): Boolean {
@@ -103,6 +121,7 @@ internal class IconLanding(
 private fun Rect.toRectF() = RectF(left, top, right, bottom)
 
 private val CARRY_DEADLINE = 130.milliseconds
+private val KEPT_PLACES = setOf(IconPlace.AppList, IconPlace.Folder)
 private const val FRAMES_TO_LAY_OUT = 2
 private const val FIND_ICON_MILLIS = 120L
 private const val LANDING_MILLIS = 1_000L

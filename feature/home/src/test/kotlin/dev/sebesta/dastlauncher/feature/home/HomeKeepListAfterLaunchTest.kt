@@ -10,6 +10,8 @@ import dev.sebesta.dastlauncher.feature.home.returning.RETURN_WINDOW_MILLIS
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -36,11 +38,22 @@ class HomeKeepListAfterLaunchTest {
 
     private fun HomeViewModel.ready(): HomeUiState.Ready = uiState.value as HomeUiState.Ready
 
-    private fun HomeViewModel.launchFromTheOpenList() {
+    private fun HomeViewModel.openTheListAndLaunch() {
         onEvent(HomeEvent.Started)
+        onEvent(HomeEvent.Resumed)
         onEvent(HomeEvent.AppListOpenChanged(open = true))
         onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
+    }
+
+    private fun HomeViewModel.launchFromTheOpenList() {
+        openTheListAndLaunch()
         onEvent(HomeEvent.Stopped)
+    }
+
+    private fun HomeViewModel.returnWithTheHomeGesture() {
+        onEvent(HomeEvent.Started)
+        onEvent(HomeEvent.HomePressed)
+        onEvent(HomeEvent.Resumed)
     }
 
     @Test
@@ -92,18 +105,68 @@ class HomeKeepListAfterLaunchTest {
     }
 
     @Test
-    fun theHomeButtonAlwaysReturnsHomeToRest() = runTest {
+    fun theHomeGestureWithinTheWindowKeepsTheListToo() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.launchFromTheOpenList()
+            elapsed += RETURN_WINDOW_MILLIS - 1
+
+            viewModel.returnWithTheHomeGesture()
+
+            assertEquals(0, viewModel.ready().restRequests)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun theHomeGestureKeepsTheListEvenBeforeTheAppCoversHome() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.openTheListAndLaunch()
+            elapsed += 300
+
+            assertTrue(viewModel.keepsPlaceOnArrival())
+            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onEvent(HomeEvent.Resumed)
+
+            assertEquals(0, viewModel.ready().restRequests)
+            assertFalse(viewModel.keepsPlaceOnArrival())
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun pressingHomeOnceMoreOnTheKeptListReturnsHomeToRest() = runTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitReady()
             viewModel.launchFromTheOpenList()
             elapsed += 500
+            viewModel.returnWithTheHomeGesture()
 
-            viewModel.onEvent(HomeEvent.Started)
             viewModel.onEvent(HomeEvent.HomePressed)
 
             while (awaitReady().restRequests < 1) Unit
             assertEquals(1, viewModel.ready().restRequests)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun theHomeGestureAfterTheWindowReturnsHomeToRest() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.launchFromTheOpenList()
+            elapsed += RETURN_WINDOW_MILLIS + 1
+
+            viewModel.onEvent(HomeEvent.Started)
+            assertFalse(viewModel.keepsPlaceOnArrival())
+            viewModel.onEvent(HomeEvent.HomePressed)
+
+            while (awaitReady().restRequests < 1) Unit
             cancelAndIgnoreRemainingEvents()
         }
     }

@@ -138,7 +138,11 @@ internal fun AppSheetHeader(
     for (tag in header.tags) tagTexts += tag.label()
     val spoken = listOfNotNull(profileText) + tagTexts
     Row(
-        modifier = modifier.padding(start = Spacing.Large, end = Spacing.Large, bottom = Spacing.Small),
+        modifier = modifier.padding(
+            start = Spacing.Large - AppSheetTokens.HeaderIconInset,
+            end = Spacing.Large,
+            bottom = Spacing.Small,
+        ),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -177,11 +181,13 @@ private fun HeaderIcon(header: HeaderModel, onChangeIcon: (() -> Unit)?, icon: (
             .clickable(role = Role.Button, onClick = onChangeIcon)
             .semantics { contentDescription = changeIcon }
     }
-    Box(button.size(AppSheetTokens.HeaderIcon), contentAlignment = Alignment.Center) {
-        if (icon != null) {
-            icon()
-        } else {
-            LetterIcon(label = header.title, profile = header.profile, size = AppSheetTokens.HeaderIcon)
+    Box(button.size(AppSheetTokens.HeaderAction), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(AppSheetTokens.HeaderIcon), contentAlignment = Alignment.Center) {
+            if (icon != null) {
+                icon()
+            } else {
+                LetterIcon(label = header.title, profile = header.profile, size = AppSheetTokens.HeaderIcon)
+            }
         }
     }
 }

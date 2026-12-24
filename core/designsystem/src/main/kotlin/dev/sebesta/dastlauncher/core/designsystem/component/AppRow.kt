@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.core.designsystem.component
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -34,6 +35,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.dipsWhenTouched
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.rememberRowTouch
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.wallpaperRowContainer
 
 @Composable
@@ -63,6 +66,7 @@ fun AppRow(
 ) {
     val states = listOfNotNull(profileLabel) + spokenStates + statusTags
     val interactionSource = remember { MutableInteractionSource() }
+    val touch = rememberRowTouch()
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -77,7 +81,7 @@ fun AppRow(
                 if (backdrop ==
                     Backdrop.Wallpaper
                 ) {
-                    Modifier.wallpaperRowContainer(interactionSource, active)
+                    Modifier.wallpaperRowContainer(interactionSource, active, touch = touch)
                 } else {
                     Modifier
                 },
@@ -92,7 +96,7 @@ fun AppRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        icon()
+        Box(Modifier.dipsWhenTouched(touch)) { icon() }
         if (showLabel) {
             Column(
                 modifier = Modifier

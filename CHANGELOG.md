@@ -21,6 +21,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Sliding along the alphabet keeps the other apps visible, dimmed, so you see where in the list you are. They brighten again when you lift your finger.
 - The search bar in Settings has a little space above it.
 - The font picker in Settings shows every font in its own typeface.
+- Rows on Home and in the app list light up under your finger right away, even on a quick tap, and the icon gives a little.
 
 ### Fixed
 - Choosing Edit in the menu of an app or a shortcut no longer crashes the launcher.

@@ -23,6 +23,7 @@
   <string name="settings_mode_name_counter">%1$d di %2$d</string>
   <string name="settings_mode_favourites">Preferiti in questa modalità</string>
   <string name="settings_mode_hidden">Nascoste in questa modalità</string>
+  <string name="settings_mode_favourites_same">Come nella schermata Home</string>
   <plurals name="settings_mode_apps_count">
     <item quantity="one">%1$d app</item>
     <item quantity="many">%1$d app</item>
@@ -31,6 +32,7 @@
   <string name="settings_mode_wallpaper">Sfondo</string>
   <string name="settings_mode_wallpaper_none">Nessuno</string>
   <string name="settings_mode_wallpaper_set">Scelto, applicato mentre questa modalità è attiva</string>
+  <string name="settings_mode_wallpaper_stays">Resta anche a modalità finita</string>
   <string name="settings_mode_wallpaper_clear">Rimuovi</string>
   <string name="settings_mode_schedule">Pianificazione</string>
   <string name="settings_mode_schedule_none">Solo manuale</string>

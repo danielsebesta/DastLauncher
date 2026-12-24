@@ -8,32 +8,10 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.model.matchesModeEntry
 import dev.sebesta.dastlauncher.core.model.overlayFavourites
 import dev.sebesta.dastlauncher.core.model.overlayHiddenExtra
-
-fun AppEntry.toModeEntryOrNull(): ModeEntry? =
-    if (profileKind == ProfileKind.Private) {
-        null
-    } else {
-        ModeEntry(
-            packageName = id.packageName,
-            activityName = id.activityName,
-            profileKind = if (profileKind == ProfileKind.Clone) ProfileKind.Work else profileKind,
-        )
-    }
-
-fun AppEntry.matchesModeEntry(modeEntry: ModeEntry): Boolean {
-    if (profileKind == ProfileKind.Private || modeEntry.profileKind == ProfileKind.Private) return false
-    if (id.packageName != modeEntry.packageName || id.activityName != modeEntry.activityName) return false
-    return when (modeEntry.profileKind) {
-        ProfileKind.Personal -> profileKind == ProfileKind.Personal
-
-        ProfileKind.Work, ProfileKind.Clone ->
-            profileKind == ProfileKind.Work || profileKind == ProfileKind.Clone
-
-        ProfileKind.Private -> false
-    }
-}
+import dev.sebesta.dastlauncher.core.model.toModeEntryOrNull
 
 fun resolveModeEntries(entries: List<AppEntry>, wanted: List<ModeEntry>): List<AppEntry> {
     val visible = entries.filter { it.profileKind != ProfileKind.Private }

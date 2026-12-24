@@ -18,6 +18,7 @@
     <string name="settings_mode_name_counter">%1$d מתוך %2$d</string>
     <string name="settings_mode_favourites">מועדפים במצב הזה</string>
     <string name="settings_mode_hidden">מוסתר במצב הזה</string>
+    <string name="settings_mode_favourites_same">כמו במסך הבית</string>
     <plurals name="settings_mode_apps_count">
       <item quantity="one">אפליקציה אחת</item>
       <item quantity="two">שתי אפליקציות</item>
@@ -26,6 +27,7 @@
     <string name="settings_mode_wallpaper">טפט</string>
     <string name="settings_mode_wallpaper_none">ללא</string>
     <string name="settings_mode_wallpaper_set">נבחר, מוחל בזמן שהמצב פעיל</string>
+    <string name="settings_mode_wallpaper_stays">נשאר גם אחרי שהמצב מסתיים</string>
     <string name="settings_mode_wallpaper_clear">הסרה</string>
     <string name="settings_mode_schedule">לוח זמנים</string>
     <string name="settings_mode_schedule_none">ידני בלבד</string>

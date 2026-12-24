@@ -68,6 +68,13 @@ class ModeTriggersTest {
     }
 
     @Test
+    fun `a mode without favourites of its own keeps those of home`() {
+        val mine = listOf(entry("com.example.mine"))
+
+        assertEquals(mine, overlayFavourites(mine, work.copy(favourites = emptyList())))
+    }
+
+    @Test
     fun `overlay is lossless and never surfaces a private entry`() {
         val mine = listOf(entry("com.example.mine"))
         assertEquals(mine, overlayFavourites(mine, null))

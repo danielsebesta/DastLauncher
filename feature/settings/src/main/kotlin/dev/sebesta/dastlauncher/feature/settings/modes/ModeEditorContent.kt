@@ -144,11 +144,7 @@ private fun ModeHomeCards(
         unindexed {
             SettingsNavigationRow(
                 title = stringResource(R.string.settings_mode_favourites),
-                summary = pluralStringResource(
-                    R.plurals.settings_mode_apps_count,
-                    draft.favourites.size,
-                    draft.favourites.size,
-                ),
+                summary = favouritesSummary(draft.favourites.size),
                 highlighted = highlight == SearchableSetting.ModeFavourites,
                 onClick = onPickFavourites,
             )
@@ -170,7 +166,11 @@ private fun ModeHomeCards(
             SettingsNavigationRow(
                 title = stringResource(R.string.settings_mode_wallpaper),
                 summary = stringResource(
-                    if (chosen) R.string.settings_mode_wallpaper_set else R.string.settings_mode_wallpaper_none,
+                    when {
+                        !chosen -> R.string.settings_mode_wallpaper_none
+                        ModeWallpaperReturn.isPossible -> R.string.settings_mode_wallpaper_set
+                        else -> R.string.settings_mode_wallpaper_stays
+                    },
                 ),
                 highlighted = highlight == SearchableSetting.ModeWallpaper,
                 trailingContent = if (chosen) {
@@ -188,6 +188,14 @@ private fun ModeHomeCards(
         }
     }
 }
+
+@Composable
+private fun favouritesSummary(count: Int): String =
+    if (count == 0) {
+        stringResource(R.string.settings_mode_favourites_same)
+    } else {
+        pluralStringResource(R.plurals.settings_mode_apps_count, count, count)
+    }
 
 @Composable
 private fun ModeNfcCards(bound: Boolean, highlighted: Boolean, onBind: () -> Unit, onUnbind: () -> Unit) {

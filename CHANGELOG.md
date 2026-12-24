@@ -39,6 +39,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Catching the edge of a widget again right after resizing it no longer makes it jump.
 - The letter bubble of the alphabet has the shape of your icons again, and the star for the favorites is always an outline.
 - "Bind tag" in a mode works now: hold an NFC tag to your phone and tapping it turns the mode on. The phone listens only while it asks for the tag.
+- Modes can be set up now: choose the favorites and hidden apps of a mode from a list, and its wallpaper from your photos. A mode without favorites of its own keeps the ones on Home.
 
 ## [0.1.6] - 2026-12-23
 

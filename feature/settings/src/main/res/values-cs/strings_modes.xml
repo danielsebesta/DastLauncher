@@ -18,6 +18,7 @@
   <string name="settings_mode_name_counter">%1$d z %2$d</string>
   <string name="settings_mode_favourites">Oblíbené v tomto režimu</string>
   <string name="settings_mode_hidden">Skryté v tomto režimu</string>
+  <string name="settings_mode_favourites_same">Stejné jako na ploše</string>
   <plurals name="settings_mode_apps_count">
     <item quantity="one">%1$d aplikace</item>
     <item quantity="few">%1$d aplikace</item>
@@ -27,6 +28,7 @@
   <string name="settings_mode_wallpaper">Tapeta</string>
   <string name="settings_mode_wallpaper_none">Žádná</string>
   <string name="settings_mode_wallpaper_set">Vybrána, použije se, když je režim aktivní</string>
+  <string name="settings_mode_wallpaper_stays">Zůstane i po konci režimu</string>
   <string name="settings_mode_wallpaper_clear">Odebrat</string>
   <string name="settings_mode_schedule">Plán</string>
   <string name="settings_mode_schedule_none">Jen ručně</string>

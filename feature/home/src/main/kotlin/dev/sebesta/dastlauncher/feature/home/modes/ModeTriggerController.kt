@@ -10,7 +10,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
-import android.os.Build
 import android.system.Os
 import android.system.OsConstants
 import androidx.core.net.toUri
@@ -125,9 +124,5 @@ class ModeWallpaperApplier(private val context: Context) {
         if (runCatching { Os.lseek(descriptor, 0L, OsConstants.SEEK_SET) }.isFailure) return null
         val options = BitmapFactory.Options().apply { inSampleSize = sample }
         return BitmapFactory.decodeFileDescriptor(descriptor, null, options)
-    }
-
-    companion object {
-        val captureMayBeUnavailable: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     }
 }

@@ -18,6 +18,7 @@
     <string name="settings_mode_name_counter" tools:ignore="MissingTranslation">%1$d of %2$d</string>
     <string name="settings_mode_favourites" tools:ignore="MissingTranslation">Favorites in this mode</string>
     <string name="settings_mode_hidden" tools:ignore="MissingTranslation">Hidden in this mode</string>
+    <string name="settings_mode_favourites_same" tools:ignore="MissingTranslation">Same as on Home</string>
     <plurals name="settings_mode_apps_count">
       <item quantity="one">%1$d app</item>
       <item quantity="other">%1$d apps</item>
@@ -25,6 +26,7 @@
     <string name="settings_mode_wallpaper" tools:ignore="MissingTranslation">Wallpaper</string>
     <string name="settings_mode_wallpaper_none" tools:ignore="MissingTranslation">None</string>
     <string name="settings_mode_wallpaper_set" tools:ignore="MissingTranslation">Chosen, applied while this mode is active</string>
+    <string name="settings_mode_wallpaper_stays" tools:ignore="MissingTranslation">Stays after the mode ends</string>
     <string name="settings_mode_wallpaper_clear" tools:ignore="MissingTranslation">Remove</string>
     <string name="settings_mode_schedule" tools:ignore="MissingTranslation">Schedule</string>
     <string name="settings_mode_schedule_none" tools:ignore="MissingTranslation">Manual only</string>

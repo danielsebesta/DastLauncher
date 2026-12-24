@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OverlayScrim
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
@@ -247,7 +248,7 @@ private fun HomeOverlaySheets(
     contentDirection: LayoutDirection,
     onEvent: (HomeEvent) -> Unit,
 ) {
-    if (state.homeMenuOpen) {
+    RetainedSheet(visible = state.homeMenuOpen) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
             HomeMenuSheet(
                 showWidgetsRow = true,
@@ -258,7 +259,7 @@ private fun HomeOverlaySheets(
             )
         }
     }
-    if (state.modeSwitcher.open) {
+    RetainedSheet(visible = state.modeSwitcher.open) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
             ModeSwitcherSheet(
                 state = state.modeSwitcher,
@@ -267,7 +268,7 @@ private fun HomeOverlaySheets(
             )
         }
     }
-    if (state.cornerActionsOpen) {
+    RetainedSheet(visible = state.cornerActionsOpen) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
             CornerActionsSheet(
                 onEvent = onEvent,
@@ -275,8 +276,7 @@ private fun HomeOverlaySheets(
             )
         }
     }
-    val button = state.dastButton
-    if (state.dastChooserOpen && button != null) {
+    RetainedSheet(state.dastButton.takeIf { state.dastChooserOpen }) { button ->
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
             DastButtonChooserSheet(state = button, onEvent = onEvent)
         }

@@ -11,6 +11,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSheet
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothPermissionEffect
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothPickerEvent
@@ -103,7 +104,7 @@ private fun GlanceOverlays(
 ) {
     val sheetDirection = host.sheetLayoutDirection ?: LocalLayoutDirection.current
     CompositionLocalProvider(LocalLayoutDirection provides sheetDirection) {
-        if (state.menuOpen) {
+        RetainedSheet(visible = state.menuOpen) {
             GlanceHomeMenuSheet(
                 state = state.menu,
                 onEvent = actions.onGlanceEvent,
@@ -112,10 +113,10 @@ private fun GlanceOverlays(
                 onOpenNotificationSummary = { actions.onSummaryEvent(NotificationSummaryEvent.Opened) },
             )
         }
-        if (summary.open) {
+        RetainedSheet(summary.takeIf { it.open }) { summary ->
             NotificationSummarySheet(state = summary, onEvent = actions.onSummaryEvent)
         }
-        if (state.bluetoothSheetOpen) {
+        RetainedSheet(visible = state.bluetoothSheetOpen) {
             BluetoothDeviceSheet(
                 state = state.bluetooth,
                 onEvent = actions.onBluetoothEvent,

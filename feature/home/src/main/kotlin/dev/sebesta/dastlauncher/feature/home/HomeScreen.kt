@@ -33,6 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.DastLoadingIndicator
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
@@ -185,14 +186,14 @@ private fun HomeReadyOverlays(
             onEvent = onEvent,
             popupWidgets = popupWidgets,
         )
-        readyState.shortcutSheet?.let { shortcutSheet ->
+        RetainedSheet(readyState.shortcutSheet) { shortcutSheet ->
             HomeShortcutSheet(
                 state = shortcutSheet,
                 loadShortcutRowIcon = loadShortcutRowIcon,
                 onEvent = onEvent,
             )
         }
-        readyState.optionsFor?.let { options ->
+        RetainedSheet(readyState.optionsFor) { options ->
             HomeAppSheet(
                 options = options,
                 thumbSide = readyState.preferences.thumbSide,

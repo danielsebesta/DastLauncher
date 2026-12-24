@@ -27,6 +27,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.core.ui.input.onContextMenuKey
 import dev.sebesta.dastlauncher.core.ui.input.onSecondaryClick
+import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.R
@@ -70,7 +71,7 @@ internal fun ShortcutRow(
         onClick = onClick,
         onLongClick = onOptions.takeUnless { environment.reorderMode },
         onLongClickLabel = optionsLabel,
-        icon = { ShortcutIcon(shortcut, environment.loadShortcutIcon) },
+        icon = { ShortcutIcon(shortcut, environment.loadShortcutIcon, layer.iconPlace) },
         modifier = modifier
             .reorderRow(reorderable, id, environment)
             .rowPlateBleed(bleed)
@@ -126,6 +127,7 @@ private fun Modifier.rowMenuKeys(enabled: Boolean, onMenu: () -> Unit): Modifier
 internal fun ShortcutIcon(
     shortcut: HomeShortcut,
     load: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
+    place: IconPlace,
 ) {
     val density = LocalDensity.current
     val sizePx = with(density) { Sizes.HomeRowIcon.roundToPx() }
@@ -138,7 +140,7 @@ internal fun ShortcutIcon(
         } else {
             null
         }
-    val placed = Modifier.launchIcon(shortcut.stableKey)
+    val placed = Modifier.launchIcon(shortcut.stableKey, place)
     val shown = icon
     if (shown == null) {
         AppIcon(

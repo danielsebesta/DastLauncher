@@ -30,7 +30,7 @@ class LaunchIcons {
 
     fun landingSpot(matches: (Any) -> Boolean): LandingSpot? = placed
         .filter { it.isLandingSpot && matches(it.target) }
-        .mapNotNull { icon -> icon.visibleScreenBounds()?.let { LandingSpot(icon, it) } }
+        .mapNotNull { icon -> icon.wholeScreenBounds()?.let { LandingSpot(icon, it) } }
         .maxByOrNull { it.bounds.area }
 
     fun onLaunched(target: Any?) {

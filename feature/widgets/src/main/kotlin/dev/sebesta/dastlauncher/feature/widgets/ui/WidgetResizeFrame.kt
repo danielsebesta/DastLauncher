@@ -67,6 +67,7 @@ internal fun WidgetResizeFrame(
     var dragBaseDp by remember { mutableIntStateOf(previewHeightDp) }
     var dragAccumPx by remember { mutableFloatStateOf(0f) }
     var activeSign by remember { mutableIntStateOf(0) }
+    val lift = rememberUpwardLift()
     var interactions by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current.density
     val haptics = rememberDastHaptics()
@@ -86,6 +87,7 @@ internal fun WidgetResizeFrame(
         val snapped = WidgetHeightResize.snap(previewHeightDp, bounds)
         if (snapped != previewHeightDp) haptics.perform(DastHaptic.Snap)
         previewHeightDp = snapped
+        if (activeSign == TOP_HANDLE_SIGN) lift.settleFrom((snapped - dragBaseDp) * density)
         activeSign = 0
         interactions++
     }
@@ -93,10 +95,12 @@ internal fun WidgetResizeFrame(
         activeSign = sign
         dragBaseDp = previewHeightDp
         dragAccumPx = 0f
+        lift.holdAt(0f)
     }
     val onDragTo: (Float) -> Unit = { travelPx ->
         dragAccumPx = travelPx
         previewHeightDp = bounds.clamp(dragBaseDp + (dragAccumPx / density).roundToInt())
+        if (activeSign == TOP_HANDLE_SIGN) lift.holdAt((previewHeightDp - dragBaseDp) * density)
     }
     fun stepBy(deltaSteps: Int): Boolean {
         val next = WidgetHeightResize.step(previewHeightDp, deltaSteps, bounds)
@@ -121,6 +125,7 @@ internal fun WidgetResizeFrame(
     DisposableEffect(Unit) { onDispose { reportBounds(null) } }
     Box(
         modifier
+            .growsUpwardsBy(lift)
             .onGloballyPositioned { reportBounds(it.boundsInWindow()) }
             .padding(vertical = Sizes.MinTouchTarget / 2)
             .semantics {

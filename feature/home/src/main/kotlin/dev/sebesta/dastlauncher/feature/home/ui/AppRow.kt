@@ -30,6 +30,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.input.onContextMenuKey
 import dev.sebesta.dastlauncher.core.ui.input.onSecondaryClick
+import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
@@ -90,7 +91,7 @@ internal fun AppRow(
     DesignSystemAppRow(
         label = app.label,
         onClick = onClick,
-        icon = { RowIcon(app, states) },
+        icon = { RowIcon(app, states, layer.iconPlace) },
         modifier = modifier
             .reorderRow(reorderable, id, environment)
             .rowPlateBleed(bleed)
@@ -206,12 +207,12 @@ private fun Modifier.rowChrome(
 }
 
 @Composable
-private fun RowIcon(app: AppEntry, states: AppRowStates) {
+private fun RowIcon(app: AppEntry, states: AppRowStates, place: IconPlace) {
     AppIcon(
         id = app.id,
         label = app.label,
         modifier = Modifier
-            .launchIcon(app.id, isLandingSpot = app.profileKind != ProfileKind.Private)
+            .launchIcon(app.id, place, isPrivate = app.profileKind == ProfileKind.Private)
             .then(if (states.dimmed) Modifier.graphicsLayer { alpha = DIMMED_ICON_ALPHA } else Modifier),
         size = Sizes.HomeRowIcon,
         desaturated = states.suspended,

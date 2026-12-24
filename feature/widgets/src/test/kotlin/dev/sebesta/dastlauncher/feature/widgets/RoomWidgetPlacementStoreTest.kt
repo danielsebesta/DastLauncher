@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
@@ -234,14 +235,14 @@ class RoomWidgetPlacementStoreTest {
     }
 
     @Test
-    fun `addToStack pairs the nearest widget and keeps page order`() = runTest {
+    fun `widgets stack together in the order they join`() = runTest {
         val database = inMemoryDatabase()
         val store = RoomWidgetPlacementStore(database)
         store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
         store.save(placement(uuid = "b", appWidgetId = 2).copy(sortOrder = 1))
         store.save(placement(uuid = "c", appWidgetId = 3).copy(sortOrder = 2))
 
-        assertTrue(store.addToStack("b"))
+        assertTrue(store.stackTogether("a", "b"))
 
         val stack = store.stacks().single()
         assertEquals(listOf("a", "b"), stack.memberUuids)
@@ -253,8 +254,24 @@ class RoomWidgetPlacementStoreTest {
         store.selectStackPage(stack.id, 1)
         assertEquals(1, store.stacks().single().selectedPage)
 
-        assertTrue(store.addToStack("c"))
+        assertTrue(store.stackTogether("b", "c"))
         assertEquals(listOf("a", "b", "c"), store.stacks().single().memberUuids)
+        database.close()
+    }
+
+    @Test
+    fun `a page moves inside its stack and stops at the ends`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        listOf("a", "b", "c").forEachIndexed { index, uuid ->
+            store.save(placement(uuid = uuid, appWidgetId = index + 1).copy(sortOrder = index))
+        }
+        store.createStack(listOf("a", "b", "c"))
+
+        assertTrue(store.moveInStack("c", -1))
+        assertEquals(listOf("a", "c", "b"), store.stacks().single().memberUuids)
+        assertFalse(store.moveInStack("a", -1))
+        assertFalse(store.moveInStack("b", 1))
         database.close()
     }
 
@@ -265,8 +282,8 @@ class RoomWidgetPlacementStoreTest {
         store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
         store.save(placement(uuid = "b", appWidgetId = 2).copy(sortOrder = 1))
         store.save(placement(uuid = "c", appWidgetId = 3).copy(sortOrder = 2))
-        store.addToStack("a")
-        store.addToStack("c")
+        store.stackTogether("a", "b")
+        store.stackTogether("a", "c")
         assertEquals(listOf("a", "b", "c"), store.stacks().single().memberUuids)
 
         assertTrue(store.removeFromStack("b"))
@@ -285,7 +302,7 @@ class RoomWidgetPlacementStoreTest {
         val store = RoomWidgetPlacementStore(database)
         store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
         store.save(placement(uuid = "b", appWidgetId = 2).copy(sortOrder = 1))
-        store.addToStack("a")
+        store.stackTogether("a", "b")
         assertEquals(2, store.stacks().single().size)
 
         store.setFillsScreen("a", true)
@@ -447,10 +464,10 @@ class RoomWidgetPlacementStoreTest {
     }
 
     @Test
-    fun `createStack stacks at most four pages and leaves the rest alone`() = runTest {
+    fun `createStack stacks at most six pages and leaves the rest alone`() = runTest {
         val database = inMemoryDatabase()
         val store = RoomWidgetPlacementStore(database)
-        val uuids = listOf("a", "b", "c", "d", "e")
+        val uuids = listOf("a", "b", "c", "d", "e", "f", "g")
         uuids.forEachIndexed { index, uuid ->
             store.save(placement(uuid = uuid, appWidgetId = index + 1).copy(sortOrder = index))
         }
@@ -458,8 +475,9 @@ class RoomWidgetPlacementStoreTest {
         store.createStack(uuids)
 
         val stack = store.stacks().single()
-        assertEquals(listOf("a", "b", "c", "d"), stack.memberUuids)
-        assertNull(store.get("e")?.stackId)
+        assertEquals(uuids.dropLast(1), stack.memberUuids)
+        assertNull(store.get("g")?.stackId)
+        assertFalse(store.stackTogether("a", "g"))
         database.close()
     }
 }

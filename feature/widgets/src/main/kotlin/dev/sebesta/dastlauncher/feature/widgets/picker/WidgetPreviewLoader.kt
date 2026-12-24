@@ -13,7 +13,7 @@ import javax.inject.Singleton
 @Singleton
 internal class WidgetPreviewLoader @Inject constructor(@ApplicationContext private val context: Context) {
     fun load(selection: ProviderSelection): WidgetPreview = runCatching {
-        generated(selection) ?: image(selection.info)
+        generated(selection) ?: layout(selection.info) ?: image(selection.info)
     }.getOrDefault(WidgetPreview.None)
 
     private fun generated(selection: ProviderSelection): WidgetPreview? {
@@ -22,7 +22,12 @@ internal class WidgetPreviewLoader @Inject constructor(@ApplicationContext priva
         if (info.generatedPreviewCategories and AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN == 0) return null
         val views = AppWidgetManager.getInstance(context)
             .getWidgetPreview(info.provider, selection.profile, AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN)
-        return views?.let(WidgetPreview::Generated)
+        return views?.let { WidgetPreview.Live(info, it) }
+    }
+
+    private fun layout(info: AppWidgetProviderInfo): WidgetPreview? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || info.previewLayout == 0) return null
+        return WidgetPreview.Live(info.clone().apply { initialLayout = info.previewLayout })
     }
 
     private fun image(info: AppWidgetProviderInfo): WidgetPreview {

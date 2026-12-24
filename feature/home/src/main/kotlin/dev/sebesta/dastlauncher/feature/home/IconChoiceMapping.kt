@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
+import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
@@ -57,6 +58,9 @@ internal fun IconChoice.toStoredChoice(): PerAppIconChoice? = when (this) {
     is IconChoice.Monogram -> text.asMonogram()?.let { PerAppIconChoice.Monogram(it) }
 }
 
+internal fun IconConversion.toStoredChoice(): PerAppIconChoice =
+    if (isNeutral) PerAppIconChoice.Automatic else PerAppIconChoice.ConvertedAppIcon(coerced())
+
 internal fun iconPickerModel(
     entry: AppEntry,
     choices: Map<AppEntryId, PerAppIconChoice>,
@@ -77,6 +81,7 @@ internal fun iconPickerModel(
         selection = stored.toIconSelection(),
         packs = offered,
         monogram = (stored as? PerAppIconChoice.Monogram)?.text.orEmpty(),
+        adjustment = (stored as? PerAppIconChoice.ConvertedAppIcon)?.conversion ?: IconConversion.NEUTRAL,
     )
 }
 

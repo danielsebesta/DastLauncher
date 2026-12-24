@@ -43,6 +43,9 @@ internal fun dispatchWidgetsEvent(
         is WidgetsEvent.ProviderSelected,
         -> dispatchPickerEvent(event, state, target)
 
+        WidgetsEvent.StackWidgetPickerOpened ->
+            state.stackEditorUuid?.let { target.openPicker(WidgetPlacementMode.StackWith(it)) }
+
         else -> dispatchPlacedEvent(event, state, target.placement)
     }
 }
@@ -129,9 +132,12 @@ private fun dispatchStackEvent(
     target: WidgetsPlacementTarget,
 ) {
     when (event) {
-        WidgetsEvent.AddToStackRequested -> target.addToStack(activeUuid)
+        WidgetsEvent.StackEditorRequested -> target.openStackEditor(activeUuid)
+        WidgetsEvent.StackEditorClosed -> target.closeStackEditor()
         WidgetsEvent.RemoveFromStackRequested -> target.removeFromStack(activeUuid)
-        is WidgetsEvent.WidgetAddToStackRequested -> target.addToStack(event.uuid)
+        is WidgetsEvent.WidgetStackEditorRequested -> target.openStackEditor(event.uuid)
+        is WidgetsEvent.StackPageAdded -> target.addToStack(event.uuid)
+        is WidgetsEvent.StackPageMoved -> target.moveInStack(event.uuid, event.delta)
         is WidgetsEvent.WidgetRemoveFromStackRequested -> target.removeFromStack(event.uuid)
         is WidgetsEvent.StackPageSelected -> target.selectStackPage(event.stackId, event.page)
         else -> Unit

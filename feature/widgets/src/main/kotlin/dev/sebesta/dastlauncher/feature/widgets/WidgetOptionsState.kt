@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
 import android.appwidget.AppWidgetProviderInfo
-import dev.sebesta.dastlauncher.data.widgets.WidgetStackLimits
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetReconfigurePolicy
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetSettingsPolicy
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
@@ -37,7 +36,7 @@ internal data class WidgetOptionsState(
             val hasMultiple = allWidgets.size > 1 && index >= 0
             val inStack = placement.stackId != null
             val popup = placement.hostAppKey != null
-            val canAddToStack = !popup && !inStack && canJoinStack(placement, allWidgets)
+            val canAddToStack = !popup && !inStack && !placement.fillsScreen && !placement.replacesClock
             return WidgetOptionsState(
                 uuid = placement.uuid,
                 label = placement.savedLabel,
@@ -54,19 +53,6 @@ internal data class WidgetOptionsState(
                 canRemoveFromStack = inStack,
                 popup = popup,
             )
-        }
-
-        private fun canJoinStack(placement: WidgetPlacement, allWidgets: List<WidgetPlacement>): Boolean {
-            if (placement.fillsScreen || placement.replacesClock) return false
-            val stackHasRoom = allWidgets
-                .filter { it.stackId != null }
-                .groupBy { it.stackId }
-                .values
-                .any { it.size < WidgetStackLimits.MAX_WIDGETS }
-            val hasStackPartner = allWidgets.any {
-                it.uuid != placement.uuid && it.stackId == null && !it.fillsScreen && !it.replacesClock
-            }
-            return stackHasRoom || hasStackPartner
         }
     }
 }

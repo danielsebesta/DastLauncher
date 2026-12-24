@@ -54,4 +54,9 @@
     <string name="widgets_stack_previous">Önceki widget</string>
     <string name="widgets_stack_next">Sonraki widget</string>
     <string name="widgets_stack_page">%2$d sayfadan %1$d. sayfa</string>
+    <string name="widgets_action_edit_stack">Yığını düzenle</string>
+    <string name="widgets_stack_title">Widget yığını</string>
+    <string name="widgets_stack_summary">Sayfalar arasında geçmek için ana ekranda yana kaydırın.</string>
+    <string name="widgets_stack_others">Zaten ana ekranda</string>
+    <string name="widgets_stack_add_new">Yeni widget ekle</string>
 </resources>

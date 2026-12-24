@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.feature.home.returning.GestureNavContract
 import dev.sebesta.dastlauncher.feature.home.returning.GestureProvider
 import dev.sebesta.dastlauncher.feature.home.returning.HomeReturnMotion
 import dev.sebesta.dastlauncher.feature.home.returning.IconSurface
+import dev.sebesta.dastlauncher.feature.home.returning.LandingHome
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
@@ -36,11 +37,13 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 @Composable
-internal fun Modifier.homeArrival(reducedMotion: Boolean): Modifier {
+internal fun Modifier.homeArrival(column: HomeColumnState, scrim: ListScrim): Modifier {
     val activity = LocalActivity.current as? ComponentActivity ?: return this
     val icons = currentLaunchIcons() ?: return this
-    val motion = remember(activity, icons) { homeReturnMotion(activity, icons) }
-    motion.reducedMotion = reducedMotion
+    val motion = remember(activity, icons, column, scrim) {
+        homeReturnMotion(activity, icons, ColumnHome(column, scrim))
+    }
+    motion.reducedMotion = column.reducedMotion
     var arrivalSpec: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultSpatialSpec()
     var echoSpec = arrivalSpec
     ExpressiveMotion {
@@ -87,9 +90,24 @@ private fun ContractEffect(activity: ComponentActivity, onContract: (GestureNavC
     }
 }
 
-private fun homeReturnMotion(activity: ComponentActivity, icons: LaunchIcons): HomeReturnMotion {
+private fun homeReturnMotion(
+    activity: ComponentActivity,
+    icons: LaunchIcons,
+    home: LandingHome,
+): HomeReturnMotion {
     val users = activity.getSystemService(Context.USER_SERVICE) as UserManager
-    return HomeReturnMotion(icons, IconSurface(activity)) { contract -> users.getSerialNumberForUser(contract.user) }
+    return HomeReturnMotion(icons, home, IconSurface(activity)) { contract ->
+        users.getSerialNumberForUser(contract.user)
+    }
+}
+
+private class ColumnHome(private val column: HomeColumnState, private val scrim: ListScrim) : LandingHome {
+    override val isAtRest: Boolean get() = !column.listOpen && column.atRest
+
+    override fun rest() {
+        scrim.closesAtOnce = column.coversHome
+        column.returnToRest(animated = false)
+    }
 }
 
 private fun Context.isScreenOff(): Boolean =

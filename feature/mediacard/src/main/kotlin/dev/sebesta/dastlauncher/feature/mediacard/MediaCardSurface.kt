@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
@@ -25,12 +26,15 @@ import androidx.compose.ui.layout.onSizeChanged
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.sign
 
 @Composable
 internal fun MediaCardSurface(
     resetKey: Any,
+    shown: Boolean,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
@@ -42,7 +46,8 @@ internal fun MediaCardSurface(
     val dismiss by rememberUpdatedState(onDismiss)
     val reducedMotion by rememberUpdatedState(DastTheme.reducedMotion)
     val settleSpec by rememberUpdatedState(MaterialTheme.motionScheme.fastSpatialSpec<Float>())
-    LaunchedEffect(resetKey) { offset.snapTo(0f) }
+    val currentShown by rememberUpdatedState(shown)
+    LaunchedEffect(resetKey, shown) { if (shown) offset.snapTo(0f) }
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -56,7 +61,12 @@ internal fun MediaCardSurface(
                 detectHorizontalDragGestures(
                     onDragEnd = {
                         scope.launch {
-                            if (offset.settle(widthPx, reducedMotion, settleSpec)) dismiss()
+                            if (offset.settle(widthPx, reducedMotion, settleSpec)) {
+                                dismiss()
+                                val hidden =
+                                    withTimeoutOrNull(HIDE_MILLIS) { snapshotFlow { currentShown }.first { !it } }
+                                if (hidden == null) offset.moveTo(0f, reducedMotion, settleSpec)
+                            }
                         }
                     },
                     onDragCancel = { scope.launch { offset.moveTo(0f, reducedMotion, settleSpec) } },
@@ -81,6 +91,8 @@ internal fun MediaCardSurface(
         Box(content = content)
     }
 }
+
+private const val HIDE_MILLIS = 500L
 
 private suspend fun Animatable<Float, AnimationVector1D>.settle(
     widthPx: Float,

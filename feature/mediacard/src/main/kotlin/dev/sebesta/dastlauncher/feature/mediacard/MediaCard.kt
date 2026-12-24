@@ -69,6 +69,7 @@ private fun MediaCardBody(
     )
     MediaCardSurface(
         resetKey = snapshot.key,
+        shown = state.motion != MediaCardMotion.Collapsing,
         onDismiss = { onEvent(MediaCardEvent.Dismiss) },
         modifier = Modifier.padding(vertical = Spacing.Small),
     ) {

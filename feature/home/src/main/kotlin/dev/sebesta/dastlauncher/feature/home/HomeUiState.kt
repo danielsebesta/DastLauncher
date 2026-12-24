@@ -71,6 +71,13 @@ sealed interface HomeUiState {
                 cornerActionsOpen ||
                 dastChooserOpen ||
                 modeSwitcher.open
+
+        val backLeavesOverlay: Boolean
+            get() = sheetOpen ||
+                editingFavourites ||
+                movingBlock ||
+                pausedPrompt != null ||
+                breakerPause != null
     }
 }
 

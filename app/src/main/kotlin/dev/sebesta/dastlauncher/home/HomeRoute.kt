@@ -48,6 +48,7 @@ fun HomeRoute(
             onFillScreen = { _, _ -> },
             onAddAnother = {},
             onRemove = {},
+            railSetup = rememberRailSetup(homeViewModel),
         )
         val popupWidgets = rememberPopupWidgets(widgets)
         val fillingWidget = widgets.fillingWidget()

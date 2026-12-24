@@ -3,8 +3,10 @@ package dev.sebesta.dastlauncher.feature.widgets.ui
 import androidx.compose.ui.unit.dp
 
 internal object WidgetTokens {
-    val PreviewHeight = 96.dp
-    val PreviewWidth = 128.dp
+    val PreviewHeight = 144.dp
+    val PickerListHeight = 480.dp
+    val PickerHeadingHeight = 192.dp
+    val CellWidth = 80.dp
     val ThumbnailWidth = 72.dp
     val ThumbnailHeight = 56.dp
     val IndicatorHeight = 24.dp

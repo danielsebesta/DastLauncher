@@ -6,6 +6,8 @@ internal object HomeTestTags {
     const val RAIL_BUBBLE = "home_rail_bubble"
     const val ACTION_BUTTON = "home_action_button"
     const val DAST_CHOOSER = "home_dast_chooser"
+    const val REORDER_ADD = "home_reorder_add"
+    const val ADD_FAVOURITES = "home_add_favourites"
     const val REORDER_DONE = "home_reorder_done"
     const val PRIVATE_SETTINGS = "home_private_settings"
 

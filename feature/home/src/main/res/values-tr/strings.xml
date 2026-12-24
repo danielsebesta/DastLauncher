@@ -26,7 +26,7 @@
     <string name="home_menu_title">Ana ekran menüsü</string>
     <string name="home_menu_widgets">Widget’lar</string>
     <string name="home_menu_edit_favourites">Favorileri yeniden sırala</string>
-    <string name="home_menu_edit_favourites_summary">Satırları yerlerine sürükleyin</string>
+    <string name="home_menu_edit_favourites_summary">Uygulama ekleyin veya satırları yerlerine sürükleyin</string>
     <string name="home_menu_wallpaper">Duvar kâğıdı</string>
     <string name="home_settings_row">Ayarlar</string>
     <string name="home_app_action_open">Aç</string>
@@ -89,6 +89,10 @@
     <string name="home_suggestion_dismiss">Öneriyi kapat</string>
     <string name="home_suggestions_heading">Önerilen uygulamalar</string>
   <string name="home_edit_favourites_done">Bitti</string>
+  <string name="home_edit_favourites_add">Uygulama ekle</string>
+  <string name="home_add_favourites_title">Favorileri seç</string>
+  <string name="home_add_favourites_search">Uygulamalarda ara</string>
+  <string name="home_add_favourites_no_match">Eşleşen uygulama yok</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d öğe</item>
     <item quantity="other">%1$d öğe</item>

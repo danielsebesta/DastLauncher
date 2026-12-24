@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- "Reorder favorites" can add apps too: tap "Add apps", tick the ones you want, and drag them into place.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

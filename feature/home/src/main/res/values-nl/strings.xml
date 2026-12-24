@@ -26,7 +26,7 @@
   <string name="home_menu_title">Startschermmenu</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Favorieten herordenen</string>
-  <string name="home_menu_edit_favourites_summary">Sleep rijen naar hun plek</string>
+  <string name="home_menu_edit_favourites_summary">Voeg apps toe of sleep rijen naar hun plek</string>
   <string name="home_menu_wallpaper">Achtergrond</string>
   <string name="home_settings_row">Instellingen</string>
   <string name="home_app_action_open">Openen</string>
@@ -93,6 +93,10 @@
   <string name="home_suggestion_dismiss">Suggestie afwijzen</string>
   <string name="home_suggestions_heading">Voorgestelde apps</string>
   <string name="home_edit_favourites_done">Klaar</string>
+  <string name="home_edit_favourites_add">Apps toevoegen</string>
+  <string name="home_add_favourites_title">Favorieten kiezen</string>
+  <string name="home_add_favourites_search">Apps zoeken</string>
+  <string name="home_add_favourites_no_match">Geen app gevonden</string>
   <string name="home_shortcut_state">Snelkoppeling</string>
   <string name="home_shortcut_work_state">Werk, snelkoppeling</string>
   <string name="home_shortcut_paused_state">Snelkoppeling, gepauzeerd</string>

@@ -1064,6 +1064,8 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.RemoveFavourite -> removeFavouriteWithUndo(event.app)
 
+            is HomeEvent.UntickFavourite -> libraryWrites.removeFavourite(event.app)
+
             is HomeEvent.Hide -> sheet.hide(event.app, event.level)
 
             is HomeEvent.Rename -> sheet.rename(event.app, event.label)

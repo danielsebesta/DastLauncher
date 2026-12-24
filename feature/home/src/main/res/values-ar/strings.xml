@@ -26,7 +26,7 @@
   <string name="home_menu_title">قائمة الشاشة الرئيسية</string>
   <string name="home_menu_widgets">الأدوات</string>
   <string name="home_menu_edit_favourites">إعادة ترتيب المفضلة</string>
-  <string name="home_menu_edit_favourites_summary">اسحب الصفوف إلى مكانها</string>
+  <string name="home_menu_edit_favourites_summary">أضف تطبيقات أو اسحب الصفوف إلى مكانها</string>
   <string name="home_menu_wallpaper">الخلفية</string>
   <string name="home_settings_row">الإعدادات</string>
   <string name="home_app_action_open">فتح</string>
@@ -89,6 +89,10 @@
   <string name="home_suggestion_dismiss">تجاهل الاقتراح</string>
   <string name="home_suggestions_heading">تطبيقات مقترحة</string>
   <string name="home_edit_favourites_done">تم</string>
+  <string name="home_edit_favourites_add">إضافة تطبيقات</string>
+  <string name="home_add_favourites_title">اختيار المفضلة</string>
+  <string name="home_add_favourites_search">البحث في التطبيقات</string>
+  <string name="home_add_favourites_no_match">لا توجد تطبيقات مطابقة</string>
   <plurals name="home_folder_item_count">
     <item quantity="zero">لا عناصر</item>
     <item quantity="one">عنصر واحد</item>

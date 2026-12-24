@@ -26,7 +26,7 @@
   <string name="home_menu_title">Menu ekranu głównego</string>
   <string name="home_menu_widgets">Widgety</string>
   <string name="home_menu_edit_favourites">Zmień kolejność ulubionych</string>
-  <string name="home_menu_edit_favourites_summary">Przeciągnij wiersze na miejsce</string>
+  <string name="home_menu_edit_favourites_summary">Dodaj aplikacje lub przeciągnij wiersze na miejsce</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Ustawienia</string>
   <string name="home_app_action_open">Otwórz</string>
@@ -95,6 +95,10 @@
   <string name="home_suggestion_dismiss">Odrzuć sugestię</string>
   <string name="home_suggestions_heading">Sugerowane aplikacje</string>
   <string name="home_edit_favourites_done">Gotowe</string>
+  <string name="home_edit_favourites_add">Dodaj aplikacje</string>
+  <string name="home_add_favourites_title">Wybierz ulubione</string>
+  <string name="home_add_favourites_search">Szukaj aplikacji</string>
+  <string name="home_add_favourites_no_match">Brak pasujących aplikacji</string>
   <string name="home_shortcut_state">Skrót</string>
   <string name="home_shortcut_work_state">Służbowy, skrót</string>
   <string name="home_shortcut_paused_state">Skrót, wstrzymany</string>

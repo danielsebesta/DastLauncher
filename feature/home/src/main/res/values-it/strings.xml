@@ -26,7 +26,7 @@
   <string name="home_menu_title">Menu Home</string>
   <string name="home_menu_widgets">Widget</string>
   <string name="home_menu_edit_favourites">Riordina preferiti</string>
-  <string name="home_menu_edit_favourites_summary">Trascina le righe al loro posto</string>
+  <string name="home_menu_edit_favourites_summary">Aggiungi app o trascina le righe al loro posto</string>
   <string name="home_menu_wallpaper">Sfondo</string>
   <string name="home_settings_row">Impostazioni</string>
   <string name="home_app_action_open">Apri</string>
@@ -89,6 +89,10 @@
   <string name="home_suggestion_dismiss">Ignora suggerimento</string>
   <string name="home_suggestions_heading">App suggerite</string>
   <string name="home_edit_favourites_done">Fine</string>
+  <string name="home_edit_favourites_add">Aggiungi app</string>
+  <string name="home_add_favourites_title">Scegli i preferiti</string>
+  <string name="home_add_favourites_search">Cerca app</string>
+  <string name="home_add_favourites_no_match">Nessuna app corrispondente</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d elemento</item>
     <item quantity="many">%1$d elementi</item>

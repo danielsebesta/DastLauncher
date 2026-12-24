@@ -26,7 +26,7 @@
   <string name="home_menu_title">תפריט הבית</string>
   <string name="home_menu_widgets">וידג׳טים</string>
   <string name="home_menu_edit_favourites">שינוי סדר המועדפים</string>
-  <string name="home_menu_edit_favourites_summary">גוררים את השורות למקומן</string>
+  <string name="home_menu_edit_favourites_summary">מוסיפים אפליקציות או גוררים את השורות למקומן</string>
   <string name="home_menu_wallpaper">טפט</string>
   <string name="home_settings_row">הגדרות</string>
   <string name="home_app_action_open">פתיחה</string>
@@ -89,6 +89,10 @@
   <string name="home_suggestion_dismiss">התעלמות מההצעה</string>
   <string name="home_suggestions_heading">אפליקציות מוצעות</string>
   <string name="home_edit_favourites_done">סיום</string>
+  <string name="home_edit_favourites_add">הוספת אפליקציות</string>
+  <string name="home_add_favourites_title">בחירת מועדפים</string>
+  <string name="home_add_favourites_search">חיפוש אפליקציות</string>
+  <string name="home_add_favourites_no_match">אין אפליקציה מתאימה</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">פריט אחד</item>
     <item quantity="two">שני פריטים</item>

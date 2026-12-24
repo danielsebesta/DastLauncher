@@ -26,7 +26,7 @@
   <string name="home_menu_title">Меню головного екрана</string>
   <string name="home_menu_widgets">Віджети</string>
   <string name="home_menu_edit_favourites">Змінити порядок обраного</string>
-  <string name="home_menu_edit_favourites_summary">Перетягніть рядки на місце</string>
+  <string name="home_menu_edit_favourites_summary">Додайте додатки або перетягніть рядки на місце</string>
   <string name="home_menu_wallpaper">Шпалери</string>
   <string name="home_settings_row">Налаштування</string>
   <string name="home_app_action_open">Відкрити</string>
@@ -95,6 +95,10 @@
   <string name="home_suggestion_dismiss">Відхилити рекомендацію</string>
   <string name="home_suggestions_heading">Рекомендовані додатки</string>
   <string name="home_edit_favourites_done">Готово</string>
+  <string name="home_edit_favourites_add">Додати додатки</string>
+  <string name="home_add_favourites_title">Вибрати обране</string>
+  <string name="home_add_favourites_search">Пошук додатків</string>
+  <string name="home_add_favourites_no_match">Немає відповідних додатків</string>
   <string name="home_shortcut_state">Ярлик</string>
   <string name="home_shortcut_work_state">Робочий, ярлик</string>
   <string name="home_shortcut_paused_state">Ярлик, призупинено</string>

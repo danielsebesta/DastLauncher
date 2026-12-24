@@ -547,6 +547,17 @@ class AppSheetViewModelTest {
     }
 
     @Test
+    fun untickingAFavouriteRemovesItWithoutAnUndoMessage() = runTest {
+        val viewModel = started()
+        viewModel.onEvent(HomeEvent.AddFavourite(maps))
+
+        viewModel.onEvent(HomeEvent.UntickFavourite(maps))
+
+        assertEquals(listOf(maps), library.removed)
+        assertEquals(null, (viewModel.uiState.value as HomeUiState.Ready).message)
+    }
+
+    @Test
     fun renamingWritesTheLabelAndAnEmptyLabelResetsTheName() = runTest {
         val viewModel = started()
         viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))

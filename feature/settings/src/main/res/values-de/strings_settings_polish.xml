@@ -9,4 +9,5 @@
   <string name="settings_mode_schedule_end_next_day">%1$s, am nächsten Tag</string>
   <string name="settings_rail_preview_description">Vorschau der Buchstabenleiste mit der gewählten Buchstabengröße und dem gewählten Abstand</string>
   <string name="backup_reset_undo_failed">Die Einstellungen konnten nicht zurückgeholt werden. Tippe noch einmal auf Rückgängig.</string>
+  <string name="settings_search_contacts_needs_access">Benötigt Zugriff auf Kontakte</string>
 </resources>

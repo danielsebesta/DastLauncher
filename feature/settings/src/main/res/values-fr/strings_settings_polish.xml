@@ -9,4 +9,5 @@
   <string name="settings_mode_schedule_end_next_day">%1$s, le lendemain</string>
   <string name="settings_rail_preview_description">Aperçu de la barre alphabétique avec la taille des lettres et l’espacement choisis</string>
   <string name="backup_reset_undo_failed">Impossible de rétablir les paramètres. Réessayez Annuler.</string>
+  <string name="settings_search_contacts_needs_access">Nécessite l’accès aux contacts</string>
 </resources>

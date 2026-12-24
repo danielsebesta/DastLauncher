@@ -9,4 +9,5 @@
   <string name="settings_mode_schedule_end_next_day">%1$s, al día siguiente</string>
   <string name="settings_rail_preview_description">Vista previa de la barra alfabética con el tamaño de letra y el espaciado elegidos</string>
   <string name="backup_reset_undo_failed">No se pudieron recuperar los ajustes. Vuelve a tocar Deshacer.</string>
+  <string name="settings_search_contacts_needs_access">Necesita acceso a los contactos</string>
 </resources>

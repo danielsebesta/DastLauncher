@@ -9,4 +9,5 @@
   <string name="settings_mode_schedule_end_next_day">%1$s، في اليوم التالي</string>
   <string name="settings_rail_preview_description">معاينة شريط الحروف بحجم الحروف والتباعد المختارين</string>
   <string name="backup_reset_undo_failed">تعذّرت استعادة الإعدادات. جرّب تراجع مرة أخرى.</string>
+  <string name="settings_search_contacts_needs_access">يحتاج إلى الوصول إلى جهات الاتصال</string>
 </resources>

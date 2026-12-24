@@ -35,6 +35,7 @@
   <string name="home_app_action_dismiss_preview">Dismiss preview</string>
   <string name="home_app_action_move_up">Move up</string>
   <string name="home_app_action_move_down">Move down</string>
+  <string name="home_folder_preview_title" translatable="false">%1$s · %2$s</string>
   <string name="home_folder_action_open">Open folder</string>
   <plurals name="home_folder_item_count" tools:ignore="MissingTranslation">
     <item quantity="one">%1$d item</item>

@@ -21,7 +21,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -47,6 +46,8 @@ import dev.sebesta.dastlauncher.feature.settings.pickerSummaryRes
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
 import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
 
 internal const val ICONS_PAGE_LIST_TEST_TAG = "icons-page-list"
@@ -135,16 +136,14 @@ private fun InstalledPackIcon(
 ) {
     val context = LocalContext.current
     val loadPreview by rememberUpdatedState(onLoadPreview)
-    val packPreview by produceState<Drawable?>(null, packageName) {
-        value = loadPreviewSafely(loadPreview, packageName)
-    }
-    val appIcon = remember(packageName) {
-        runCatching { context.packageManager.getApplicationIcon(packageName) }.getOrNull()
-    }
     val iconSizePx = with(LocalDensity.current) { Sizes.AppIconSmall.roundToPx() }
-    val painter = remember(packPreview, appIcon, iconSizePx) {
-        (packPreview ?: appIcon)?.let { icon ->
-            runCatching { BitmapPainter(icon.toBitmap(iconSizePx, iconSizePx).asImageBitmap()) }.getOrNull()
+    val painter by produceState<BitmapPainter?>(null, packageName, iconSizePx) {
+        val preview = loadPreviewSafely(loadPreview, packageName)
+        value = withContext(Dispatchers.Default) {
+            val icon = preview ?: runCatching { context.packageManager.getApplicationIcon(packageName) }.getOrNull()
+            icon?.let { found ->
+                runCatching { BitmapPainter(found.toBitmap(iconSizePx, iconSizePx).asImageBitmap()) }.getOrNull()
+            }
         }
     }
     Crossfade(

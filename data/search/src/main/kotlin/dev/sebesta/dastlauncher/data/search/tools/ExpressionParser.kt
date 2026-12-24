@@ -43,8 +43,12 @@ internal class ExpressionParser(private val tokens: List<Token>) {
     }
 
     private fun note(operator: InfixOperator) {
-        if (!operator.implicit) position++
-        hasOperator = true
+        if (operator.implicit) {
+            if (tokens[position - 1] is Token.Number) hasOperator = true
+        } else {
+            position++
+            hasOperator = true
+        }
         if (operator.bitwise != null) isProgrammer = true
     }
 

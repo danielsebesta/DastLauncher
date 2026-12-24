@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+- Apps open sooner. Home no longer switches the NFC reader off first; it reads tags only when one of your modes uses a tag, which also keeps contactless payments working on Home.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

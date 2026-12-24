@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import kotlin.math.roundToInt
@@ -34,6 +35,7 @@ fun SettingsSliderRow(
 ) {
     var dragged by remember(value) { mutableFloatStateOf(value.toFloat()) }
     val shown = dragged.roundToInt()
+    val shownLabel = valueLabel(shown)
     ListItem(
         modifier = modifier,
         enabled = enabled,
@@ -45,7 +47,10 @@ fun SettingsSliderRow(
                     onValueChange(it.roundToInt())
                 },
                 onValueChangeFinished = { onValueChangeFinished(dragged.roundToInt()) },
-                modifier = Modifier.semantics { contentDescription = title },
+                modifier = Modifier.semantics {
+                    contentDescription = title
+                    stateDescription = shownLabel
+                },
                 enabled = enabled,
                 valueRange = valueRange.first.toFloat()..valueRange.last.toFloat(),
                 steps = (valueRange.last - valueRange.first) / step - 1,
@@ -61,7 +66,7 @@ fun SettingsSliderRow(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text = title, modifier = Modifier.weight(1f))
-            Text(text = valueLabel(shown), style = MaterialTheme.typography.labelLarge)
+            Text(text = shownLabel, style = MaterialTheme.typography.labelLarge)
         }
     }
 }

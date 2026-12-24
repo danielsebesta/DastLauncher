@@ -7,4 +7,5 @@
   <string name="settings_gestures_reset_body">Todos os gestos voltam para a ação padrão, incluindo os apps que você escolheu.</string>
   <string name="settings_gestures_reset_confirm">Redefinir</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, no dia seguinte</string>
+  <string name="settings_rail_preview_description">Prévia da barra alfabética com o tamanho de letra e o espaçamento escolhidos</string>
 </resources>

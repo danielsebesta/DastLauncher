@@ -7,4 +7,5 @@
   <string name="settings_gestures_reset_body">Všetky gestá sa vrátia k predvolenej akcii vrátane aplikácií, ktoré ste vybrali.</string>
   <string name="settings_gestures_reset_confirm">Obnoviť</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, nasledujúci deň</string>
+  <string name="settings_rail_preview_description">Náhľad abecednej lišty so zvolenou veľkosťou písmen a rozostupom</string>
 </resources>

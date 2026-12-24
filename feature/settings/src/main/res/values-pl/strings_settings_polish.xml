@@ -7,4 +7,5 @@
   <string name="settings_gestures_reset_body">Każdy gest wróci do domyślnej akcji, także wybrane aplikacje.</string>
   <string name="settings_gestures_reset_confirm">Zresetuj</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, następnego dnia</string>
+  <string name="settings_rail_preview_description">Podgląd paska alfabetu z wybranym rozmiarem liter i odstępem</string>
 </resources>

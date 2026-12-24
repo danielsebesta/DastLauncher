@@ -79,7 +79,7 @@ internal fun WizardRoute(
             )
 
             WizardStep.Favourites ->
-                FavouritePickerRoute(fromNiagara = state.origin == WizardOrigin.Niagara, onDone = advance)
+                FavouritePickerRoute(fromOtherLauncher = state.origin == WizardOrigin.OtherLauncher, onDone = advance)
         }
     }
 }

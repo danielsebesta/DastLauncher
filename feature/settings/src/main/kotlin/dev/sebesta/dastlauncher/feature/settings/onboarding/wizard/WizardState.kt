@@ -15,7 +15,11 @@ internal data class WizardState(
         get() = WizardStep.entries.filter { step ->
             when (step) {
                 WizardStep.Look -> origin != WizardOrigin.Restored
-                WizardStep.Favourites -> origin != WizardOrigin.Restored && (!revisit || origin == WizardOrigin.Niagara)
+
+                WizardStep.Favourites ->
+                    origin != WizardOrigin.Restored &&
+                        (!revisit || origin == WizardOrigin.OtherLauncher)
+
                 else -> true
             }
         }

@@ -374,9 +374,9 @@
   <string name="wizard_origin_text">Choisissez le chemin le plus rapide vers votre nouvel écran d\'accueil.</string>
   <string name="wizard_origin_fresh">Partir de zéro</string>
   <string name="wizard_origin_fresh_text">Choisissez quelques favoris et c\'est parti</string>
-  <string name="wizard_origin_niagara">Depuis Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">Reconstruisez votre liste en une minute</string>
-  <string name="wizard_origin_niagara_details">Niagara chiffre ses sauvegardes, aucune autre appli ne peut donc les lire. Nous vous proposons plutôt les applis que vous utilisez le plus, et vous cochez vos favoris.</string>
+  <string name="wizard_origin_other">Depuis un autre launcher</string>
+  <string name="wizard_origin_other_text">Reconstruisez votre liste en une minute</string>
+  <string name="wizard_origin_other_details">Nous vous proposons les applis que vous utilisez le plus, et vous cochez vos favoris.</string>
   <string name="wizard_origin_backup">Restaurer une sauvegarde DastLauncher</string>
   <string name="wizard_origin_backup_text">Vous voyez son contenu avant que quoi que ce soit ne change</string>
   <string name="wizard_origin_nothing_restored">Rien n\'a été restauré. Vous pouvez aussi le faire plus tard dans Paramètres › Sauvegarde et réinitialisation.</string>
@@ -425,10 +425,10 @@
     <item quantity="many">%1$d décisions restantes</item>
     <item quantity="other">%1$d décisions restantes</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Cochez ce qui figurait sur votre écran d\'accueil Niagara. Vos applis les plus utilisées apparaissent en premier.</string>
+  <string name="wizard_favourites_other">Cochez ce qui figurait sur votre écran d\'accueil précédent. Vos applis les plus utilisées apparaissent en premier.</string>
   <string name="settings_guide_title">Guide de configuration</string>
-  <string name="settings_search_synonyms_guide">configuration guide visite présentation import niagara autorisations onboarding wizard setup guide tour permissions</string>
-  <string name="backup_error_niagara">Ceci est une sauvegarde Niagara Launcher. Niagara la chiffre, aucune autre appli ne peut donc la lire. Dans le guide de configuration, choisissez « Depuis Niagara Launcher » pour reconstruire votre liste rapidement.</string>
+  <string name="settings_search_synonyms_guide">configuration guide visite présentation import launcher autorisations onboarding wizard setup guide tour permissions</string>
+  <string name="backup_error_other_launcher">Ceci est une sauvegarde chiffrée d’un autre launcher, elle ne peut pas être lue ici. Dans le guide de configuration, choisissez « Depuis un autre launcher » pour reconstruire votre liste rapidement.</string>
   <string name="whats_new_title">Nouveautés</string>
   <string name="whats_new_in">Nouveautés de %1$s</string>
   <string name="whats_new_done">Compris</string>

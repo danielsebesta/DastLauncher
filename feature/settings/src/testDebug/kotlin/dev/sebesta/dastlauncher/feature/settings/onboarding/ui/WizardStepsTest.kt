@@ -61,18 +61,18 @@ internal class WizardStepsTest {
         }
 
         button(R.string.wizard_continue).assertIsNotEnabled()
-        button(R.string.wizard_origin_niagara).performClick()
+        button(R.string.wizard_origin_other).performClick()
         button(R.string.wizard_origin_backup).performClick()
 
-        assertEquals(listOf("Niagara", "restore"), calls)
+        assertEquals(listOf("OtherLauncher", "restore"), calls)
     }
 
     @Test
-    fun theNiagaraChoiceSaysPlainlyThatItsBackupCannotBeRead() {
-        compose.setContent { DastLauncherTheme { OriginStep(WizardOrigin.Niagara, false, {}, {}, {}) } }
+    fun theOtherLauncherChoiceSaysWhatHappensNext() {
+        compose.setContent { DastLauncherTheme { OriginStep(WizardOrigin.OtherLauncher, false, {}, {}, {}) } }
 
-        button(R.string.wizard_origin_niagara).assertIsSelected()
-        button(R.string.wizard_origin_niagara_details).assertExists()
+        button(R.string.wizard_origin_other).assertIsSelected()
+        button(R.string.wizard_origin_other_details).assertExists()
         button(R.string.wizard_continue).assertIsEnabled()
     }
 

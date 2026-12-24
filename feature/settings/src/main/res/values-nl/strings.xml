@@ -367,9 +367,9 @@
   <string name="wizard_origin_text">Kies de snelste weg naar je nieuwe startscherm.</string>
   <string name="wizard_origin_fresh">Vanaf nul beginnen</string>
   <string name="wizard_origin_fresh_text">Kies een paar favorieten en ga</string>
-  <string name="wizard_origin_niagara">Vanaf Niagara Launcher</string>
-  <string name="wizard_origin_niagara_text">Bouw je lijst in een minuut weer op</string>
-  <string name="wizard_origin_niagara_details">Niagara versleutelt zijn back-ups, dus geen enkele andere app kan ze lezen. In plaats daarvan stellen we de apps voor die je het meest gebruikt, en vink jij je favorieten aan.</string>
+  <string name="wizard_origin_other">Vanaf een andere launcher</string>
+  <string name="wizard_origin_other_text">Bouw je lijst in een minuut weer op</string>
+  <string name="wizard_origin_other_details">We stellen de apps voor die je het meest gebruikt, en jij vinkt je favorieten aan.</string>
   <string name="wizard_origin_backup">Een back-up van DastLauncher herstellen</string>
   <string name="wizard_origin_backup_text">Je ziet wat erin zit voordat er iets verandert</string>
   <string name="wizard_origin_nothing_restored">Er is niets hersteld. Je kunt dit ook later doen via Instellingen › Back-up en resetten.</string>
@@ -417,10 +417,10 @@
     <item quantity="one">Nog %1$d beslissing</item>
     <item quantity="other">Nog %1$d beslissingen</item>
   </plurals>
-  <string name="wizard_favourites_niagara">Vink aan wat op je Niagara-startscherm stond. Je meest gebruikte apps staan bovenaan.</string>
+  <string name="wizard_favourites_other">Vink aan wat op je vorige startscherm stond. Je meest gebruikte apps staan bovenaan.</string>
   <string name="settings_guide_title">Installatiegids</string>
-  <string name="settings_search_synonyms_guide">onboarding wizard rondleiding introductie importeren Niagara toestemmingen</string>
-  <string name="backup_error_niagara">Dit is een back-up van Niagara Launcher. Niagara versleutelt hem, dus geen enkele andere app kan hem lezen. Kies in de installatiegids ‘Vanaf Niagara Launcher’ om je lijst snel weer op te bouwen.</string>
+  <string name="settings_search_synonyms_guide">onboarding wizard rondleiding introductie importeren launcher toestemmingen</string>
+  <string name="backup_error_other_launcher">Dit is een versleutelde back-up van een andere launcher, die kan hier niet worden gelezen. Kies in de installatiegids ‘Vanaf een andere launcher’ om je lijst snel weer op te bouwen.</string>
   <string name="whats_new_title">Wat is er nieuw</string>
   <string name="whats_new_in">Wat is er nieuw in %1$s</string>
   <string name="whats_new_done">Begrepen</string>

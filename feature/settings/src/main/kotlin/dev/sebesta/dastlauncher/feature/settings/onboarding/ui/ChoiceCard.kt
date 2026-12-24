@@ -87,11 +87,11 @@ private fun ChoiceCardPreview() {
     DastLauncherTheme {
         ChoiceCard(
             icon = Icons.Outlined.History,
-            title = "From Niagara Launcher",
+            title = "From another launcher",
             text = "Rebuild your list in a minute",
             selected = true,
             onClick = {},
-            details = "Niagara encrypts its backup, so no other app can read it.",
+            details = "We suggest the apps you use most.",
         )
     }
 }

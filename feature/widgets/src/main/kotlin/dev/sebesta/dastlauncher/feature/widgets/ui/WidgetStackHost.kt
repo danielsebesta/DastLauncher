@@ -255,7 +255,7 @@ private fun StackedWidgetPage(
         } else {
             stackHeightDp
         },
-        modifier = Modifier.fillMaxWidth().padding(widgetSidePadding(placement, view)),
+        modifier = Modifier.fillMaxWidth().widgetSides(placement, view),
     )
 }
 

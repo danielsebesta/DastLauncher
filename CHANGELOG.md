@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+- A widget set to full width reaches both edges of the screen; a thin gap used to stay at the sides.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

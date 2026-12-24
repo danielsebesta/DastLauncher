@@ -2,28 +2,32 @@ package dev.sebesta.dastlauncher.data.media
 
 internal data class CardHiding(
     val hidden: Boolean,
-    val track: MediaTrackIdentity?,
-    val pausedSinceHidden: Boolean,
+    val track: MediaTrackIdentity? = null,
+    val pausedSinceHidden: Boolean = false,
+    val sessionEnded: Boolean = false,
 ) {
+    fun inNewSession(): CardHiding = if (hidden) copy(sessionEnded = true) else this
+
+    fun after(playbackState: MediaPlaybackState, current: MediaTrackIdentity): CardHiding {
+        if (!hidden) return Shown
+        val anotherTrack = track != null && current.isAnotherThan(track)
+        val startedAgain = sessionEnded && pausedSinceHidden
+        if (playbackState == MediaPlaybackState.Playing && (anotherTrack || startedAgain)) return Shown
+        return copy(
+            track = if (anotherTrack) track else current.filledFrom(track),
+            pausedSinceHidden = pausedSinceHidden || !playbackState.isActive,
+        )
+    }
+
     companion object {
-        private val Shown = CardHiding(hidden = false, track = null, pausedSinceHidden = false)
+        val Shown = CardHiding(hidden = false)
 
-        val UntilPlayedAgain = CardHiding(hidden = true, track = null, pausedSinceHidden = true)
+        val UntilPlayedAgain = CardHiding(hidden = true, pausedSinceHidden = true, sessionEnded = true)
 
-        fun of(state: SessionState): CardHiding =
-            CardHiding(state.locallyHidden, state.hiddenTrack, state.pausedSinceHidden)
+        fun byUser(track: MediaTrackIdentity, playbackState: MediaPlaybackState): CardHiding =
+            CardHiding(hidden = true, track = track, pausedSinceHidden = !playbackState.isActive)
 
-        fun after(previous: CardHiding?, playbackState: MediaPlaybackState, track: MediaTrackIdentity): CardHiding {
-            if (previous == null || !previous.hidden) return Shown
-            val anotherTrack = previous.track != null && track.isAnotherThan(previous.track)
-            val playsAgain = playbackState == MediaPlaybackState.Playing && (anotherTrack || previous.pausedSinceHidden)
-            if (playsAgain) return Shown
-            val active = playbackState == MediaPlaybackState.Playing || playbackState == MediaPlaybackState.Buffering
-            return CardHiding(
-                hidden = true,
-                track = previous.track?.takeIf { anotherTrack } ?: track.filledFrom(previous.track),
-                pausedSinceHidden = previous.pausedSinceHidden || !active,
-            )
-        }
+        private val MediaPlaybackState.isActive: Boolean
+            get() = this == MediaPlaybackState.Playing || this == MediaPlaybackState.Buffering
     }
 }

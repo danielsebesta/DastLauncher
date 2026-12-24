@@ -17,18 +17,13 @@ internal data class SessionState(
     val positionMs: Long,
     val artwork: android.graphics.Bitmap?,
     val pausedAt: Instant?,
-    val locallyHidden: Boolean = false,
-    val hiddenTrack: MediaTrackIdentity? = null,
-    val pausedSinceHidden: Boolean = false,
+    val hiding: CardHiding = CardHiding.Shown,
 ) {
-    fun hiddenByUser(): SessionState = copy(
-        locallyHidden = true,
-        hiddenTrack = track,
-        pausedSinceHidden = playbackState != MediaPlaybackState.Playing &&
-            playbackState != MediaPlaybackState.Buffering,
-    )
+    val locallyHidden: Boolean get() = hiding.hidden
 
-    fun shownAgain(): SessionState = copy(locallyHidden = false, hiddenTrack = null, pausedSinceHidden = false)
+    fun hiddenByUser(): SessionState = copy(hiding = CardHiding.byUser(track, playbackState))
+
+    fun shownAgain(): SessionState = copy(hiding = CardHiding.Shown)
 
     fun toSnapshot() = MediaSessionSnapshot(
         packageName = controller.packageName,

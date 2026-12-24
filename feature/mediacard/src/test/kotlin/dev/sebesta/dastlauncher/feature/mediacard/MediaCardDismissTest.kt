@@ -44,6 +44,21 @@ class MediaCardDismissTest {
     }
 
     @Test
+    fun aHiddenCardTakesNoRoomWhileItsPlayerKeepsReporting() {
+        onDismiss = { state = state.copy(motion = MediaCardMotion.Collapsing) }
+        swipeAway()
+        compose.waitForIdle()
+
+        state = state.copy(transport = state.transport.copy(isPlaying = false))
+        compose.waitForIdle()
+        state = state.copy(title = "Midnight City (live)")
+        compose.waitForIdle()
+
+        assertEquals(1, dismissals)
+        assertEquals(0, roomTaken())
+    }
+
+    @Test
     fun aCardThatComesBackWhileItClosesIsSeenAgain() {
         onDismiss = {
             state = state.copy(motion = MediaCardMotion.Collapsing)

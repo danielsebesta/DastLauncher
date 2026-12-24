@@ -42,6 +42,13 @@ internal fun AboutSettingsPage(
                     onClick = { onEvent(SettingsEvent.WhatsNewRequested) },
                 )
             }
+            setting(SearchableSetting.Wallpapers) {
+                SettingsNavigationRow(
+                    title = stringResource(R.string.settings_about_wallpapers),
+                    summary = stringResource(R.string.settings_about_wallpapers_summary),
+                    onClick = { onEvent(SettingsEvent.OpenLinkRequested(SettingsLink.Wallpapers)) },
+                )
+            }
             setting(SearchableSetting.Restart) {
                 SettingsNavigationRow(
                     title = stringResource(R.string.settings_restart_title),

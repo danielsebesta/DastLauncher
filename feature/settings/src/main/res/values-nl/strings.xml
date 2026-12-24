@@ -99,6 +99,8 @@
   <string name="settings_summary_blocked_dismiss">Sluiten</string>
   <string name="settings_about_version">Versie</string>
   <string name="settings_about_app_info">App-info</string>
+  <string name="settings_about_wallpapers">Achtergronden</string>
+  <string name="settings_about_wallpapers_summary">Officiële galerij op internet</string>
   <string name="settings_about_licence">Licentie</string>
   <string name="settings_about_licence_summary">Apache-licentie 2.0</string>
   <string name="settings_about_source">Broncode</string>

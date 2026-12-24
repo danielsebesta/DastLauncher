@@ -99,6 +99,8 @@
   <string name="settings_summary_blocked_dismiss">Dispensar</string>
   <string name="settings_about_version">Versão</string>
   <string name="settings_about_app_info">Informações do app</string>
+  <string name="settings_about_wallpapers">Papéis de parede</string>
+  <string name="settings_about_wallpapers_summary">Galeria oficial na web</string>
   <string name="settings_about_licence">Licença</string>
   <string name="settings_about_licence_summary">Licença Apache 2.0</string>
   <string name="settings_about_source">Código-fonte</string>

@@ -99,6 +99,8 @@
   <string name="settings_summary_blocked_dismiss">סגירה</string>
   <string name="settings_about_version">גרסה</string>
   <string name="settings_about_app_info">פרטי האפליקציה</string>
+  <string name="settings_about_wallpapers">טפטים</string>
+  <string name="settings_about_wallpapers_summary">הגלריה הרשמית באינטרנט</string>
   <string name="settings_about_licence">רישיון</string>
   <string name="settings_about_licence_summary">Apache License 2.0</string>
   <string name="settings_about_source">קוד מקור</string>

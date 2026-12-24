@@ -37,7 +37,8 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.about)
 
         composeRule.onNodeWithText("0.1.0").assertIsDisplayed()
-        composeRule.onNodeWithText("App info").performClick()
+        composeRule.onNodeWithText("Wallpapers").performScrollTo().performClick()
+        composeRule.onNodeWithText("App info").performScrollTo().performClick()
         composeRule.onNodeWithText("License").performScrollTo()
         composeRule.onNodeWithText("License").performClick()
         composeRule.onNodeWithText("Source code").performScrollTo()
@@ -45,6 +46,7 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
 
         assertEquals(
             listOf(
+                SettingsEvent.OpenLinkRequested(SettingsLink.Wallpapers),
                 SettingsEvent.OpenAppInfoRequested,
                 SettingsEvent.OpenLinkRequested(SettingsLink.Licence),
                 SettingsEvent.OpenLinkRequested(SettingsLink.SourceCode),

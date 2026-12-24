@@ -41,6 +41,7 @@ internal fun EditPage(
     onEvent: (AppPopupEvent) -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
+    onAdjustIcon: (() -> Unit)? = null,
 ) {
     val initial = request.name.take(request.maxLength)
     var field by remember(request.name) {
@@ -59,7 +60,7 @@ internal fun EditPage(
             onClose = onCancel,
             takeFocus = false,
         )
-        EditIcon(request = request, onEvent = onEvent)
+        EditIcon(request = request, onEvent = onEvent, onAdjustIcon = onAdjustIcon)
         NameField(
             value = field,
             onValueChange = { field = it },
@@ -89,7 +90,7 @@ internal fun EditPage(
 }
 
 @Composable
-private fun EditIcon(request: EditRequest, onEvent: (AppPopupEvent) -> Unit) {
+private fun EditIcon(request: EditRequest, onEvent: (AppPopupEvent) -> Unit, onAdjustIcon: (() -> Unit)?) {
     val changeIcon = stringResource(R.string.apppopup_change_icon)
     val iconModifier = if (request.canChangeIcon) {
         Modifier
@@ -108,6 +109,9 @@ private fun EditIcon(request: EditRequest, onEvent: (AppPopupEvent) -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             LetterIcon(label = request.iconLabel, profile = request.profile)
+        }
+        if (request.canChangeIcon && onAdjustIcon != null) {
+            TextButton(onClick = onAdjustIcon) { Text(text = stringResource(R.string.apppopup_adjust_icon)) }
         }
         if (request.hasCustomIcon) {
             TextButton(onClick = { onEvent(AppPopupEvent.ResetIcon) }) {

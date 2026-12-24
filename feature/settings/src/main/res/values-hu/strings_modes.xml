@@ -68,6 +68,18 @@
         <item quantity="other">%1$d módban lévő alkalmazás még nincs telepítve. A módokban maradnak.</item>
     </plurals>
     <string name="settings_modes_intro">A módok módosítják a kedvenceket, a rejtett appokat és a háttérképet.</string>
+    <string name="settings_modes_scene_work">Munka</string>
+    <string name="settings_modes_scene_evening">Este</string>
+    <string name="settings_modes_intro_title">Kezdőlap a nap minden részére</string>
+    <string name="settings_modes_intro_text">A mód lecseréli a kedvenceket, elrejti a most felesleges appokat, és a háttérképet is módosíthatja.</string>
+    <string name="settings_modes_card_calm">Kevesebb zavaró tényező</string>
+    <string name="settings_modes_card_calm_text">Este nincs munka, munkában nincs játék. A rejtett appok telepítve maradnak.</string>
+    <string name="settings_modes_card_schedule">A napja szerint</string>
+    <string name="settings_modes_card_schedule_text">A kiválasztott napokon és órákban. A mód végén visszatérnek a kedvencek és az összes app.</string>
+    <string name="settings_modes_card_tag">Vagy egy érintéssel</string>
+    <string name="settings_modes_card_tag_text">Ragasszon NFC-címkét az autóba vagy az ágy mellé, és érintse hozzá a telefont. Újabb érintésre visszaáll az Automatikus.</string>
+    <string name="settings_modes_intro_next">Tovább</string>
+    <string name="settings_modes_group_start">Kezdje ezzel</string>
     <string name="settings_modes_group_current">Használt mód</string>
     <string name="settings_modes_group_list">Módjai</string>
     <string name="settings_mode_group_home">A kezdőképernyőn</string>

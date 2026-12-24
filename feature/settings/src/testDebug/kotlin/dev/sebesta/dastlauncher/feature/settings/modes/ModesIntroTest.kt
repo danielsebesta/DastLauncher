@@ -1,0 +1,82 @@
+package dev.sebesta.dastlauncher.feature.settings.modes
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.LauncherMode
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+internal class ModesIntroTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private val opened = mutableListOf<LauncherMode>()
+
+    @Test
+    fun nextWalksThroughTheCardsAndStartsOver() {
+        show(ModesUiState(nfcAvailable = true))
+        val titles = listOf(OVERVIEW, "Fewer distractions", "Runs by your day", TAG)
+
+        (titles + titles.first()).forEach { title ->
+            composeRule.onNodeWithText(title).assertIsDisplayed()
+            composeRule.onNodeWithText("Next").performScrollTo().performClick()
+            composeRule.waitForIdle()
+        }
+    }
+
+    @Test
+    fun aPhoneWithoutNfcHasNoCardAboutTags() {
+        show(ModesUiState(nfcAvailable = false))
+
+        composeRule.onNodeWithText(OVERVIEW).assertIsDisplayed()
+        composeRule.onNodeWithText(TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun aStarterOpensTheEditorWithItsNameAndSchedule() {
+        show(ModesUiState())
+
+        composeRule.onNodeWithText("Work").performScrollTo().performClick()
+
+        val draft = opened.single()
+        assertEquals("Work", draft.name)
+        assertEquals(setOf(1, 2, 3, 4, 5), draft.schedule?.days)
+        assertEquals(9 * 60 to 17 * 60, draft.schedule?.let { it.startMinute to it.endMinute })
+    }
+
+    @Test
+    fun theIntroWaitsForTheStoredModes() {
+        show(ModesUiState(isLoaded = false))
+        composeRule.onNodeWithText(OVERVIEW).assertDoesNotExist()
+    }
+
+    @Test
+    fun aSavedModeTakesThePlaceOfTheIntro() {
+        show(ModesUiState(modes = listOf(LauncherMode("work", "Work"))))
+        composeRule.onNodeWithText(OVERVIEW).assertDoesNotExist()
+    }
+
+    private fun show(state: ModesUiState) {
+        composeRule.setContent {
+            DastLauncherTheme {
+                ModesSettingsContent(state, onAutomatic = {}, onPinMode = {}, onAddMode = {}, onEditMode = {
+                    opened +=
+                        it
+                })
+            }
+        }
+    }
+
+    private companion object {
+        const val OVERVIEW = "A Home for every part of your day"
+        const val TAG = "Or with a tap"
+    }
+}

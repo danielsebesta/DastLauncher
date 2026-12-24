@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,6 +39,9 @@ import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ScheduleDaysKind
 import dev.sebesta.dastlauncher.core.model.summaryTokens
 import dev.sebesta.dastlauncher.feature.settings.R
+import dev.sebesta.dastlauncher.feature.settings.modes.intro.IntroCard
+import dev.sebesta.dastlauncher.feature.settings.modes.intro.ModeStarter
+import dev.sebesta.dastlauncher.feature.settings.modes.intro.ModesIntro
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsCardGroup
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsGroup
@@ -48,6 +52,7 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
+import java.util.UUID
 
 @Composable
 fun ModesSettingsContent(
@@ -60,19 +65,30 @@ fun ModesSettingsContent(
     highlight: SearchableSetting? = null,
 ) {
     SettingsPageColumn(modifier = modifier) {
-        Text(
-            text = stringResource(R.string.settings_modes_intro),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = Spacing.Large),
-        )
+        if (state.showsIntro) {
+            ModesIntro(IntroCard.shown(withTag = state.nfcAvailable))
+        } else {
+            Text(
+                text = stringResource(R.string.settings_modes_intro),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = Spacing.Large),
+            )
+        }
         if (state.modes.isNotEmpty()) {
             SettingsGroup(stringResource(R.string.settings_modes_group_current)) {
                 ModeInUseCards(state = state, onAutomatic = onAutomatic, onPinMode = onPinMode, highlight = highlight)
             }
         }
-        SettingsGroup(stringResource(R.string.settings_modes_group_list)) {
+        SettingsGroup(
+            stringResource(
+                if (state.showsIntro) R.string.settings_modes_group_start else R.string.settings_modes_group_list,
+            ),
+        ) {
             SettingsCardGroup {
+                if (state.showsIntro) {
+                    unindexed(ModeStarter.entries) { starter -> StarterRow(starter, onEditMode) }
+                }
                 unindexed(state.modes) { mode ->
                     SettingsNavigationRow(
                         title = mode.name,
@@ -93,6 +109,18 @@ fun ModesSettingsContent(
             }
         }
     }
+}
+
+@Composable
+private fun StarterRow(starter: ModeStarter, onStart: (LauncherMode) -> Unit) {
+    val name = stringResource(starter.title)
+    val draft = remember(starter, name) { starter.draft(UUID.randomUUID().toString(), name) }
+    SettingsNavigationRow(
+        title = name,
+        summary = modeSummary(draft),
+        leadingContent = { Icon(imageVector = starter.icon, contentDescription = null) },
+        onClick = { onStart(draft) },
+    )
 }
 
 @Composable

@@ -68,6 +68,18 @@
         <item quantity="other">%1$d apps in modes are not installed yet. They stay in their modes.</item>
     </plurals>
     <string name="settings_modes_intro" tools:ignore="MissingTranslation">Modes change your favorites, hidden apps, and wallpaper.</string>
+    <string name="settings_modes_scene_work" tools:ignore="MissingTranslation">Work</string>
+    <string name="settings_modes_scene_evening" tools:ignore="MissingTranslation">Evening</string>
+    <string name="settings_modes_intro_title" tools:ignore="MissingTranslation">A Home for every part of your day</string>
+    <string name="settings_modes_intro_text" tools:ignore="MissingTranslation">A mode swaps your favorites, hides apps you don’t need right now, and can change the wallpaper.</string>
+    <string name="settings_modes_card_calm" tools:ignore="MissingTranslation">Fewer distractions</string>
+    <string name="settings_modes_card_calm_text" tools:ignore="MissingTranslation">Work out of sight in the evening, games out of sight at work. Hidden apps stay installed.</string>
+    <string name="settings_modes_card_schedule" tools:ignore="MissingTranslation">Runs by your day</string>
+    <string name="settings_modes_card_schedule_text" tools:ignore="MissingTranslation">On the days and hours you choose. When the mode ends, your own favorites and all apps are back.</string>
+    <string name="settings_modes_card_tag" tools:ignore="MissingTranslation">Or with a tap</string>
+    <string name="settings_modes_card_tag_text" tools:ignore="MissingTranslation">Stick an NFC tag in the car or by the bed and touch it with your phone. Touch it again to go back to Automatic.</string>
+    <string name="settings_modes_intro_next" tools:ignore="MissingTranslation">Next</string>
+    <string name="settings_modes_group_start" tools:ignore="MissingTranslation">Start with</string>
     <string name="settings_modes_group_current" tools:ignore="MissingTranslation">Mode in use</string>
     <string name="settings_modes_group_list" tools:ignore="MissingTranslation">Your modes</string>
     <string name="settings_mode_group_home" tools:ignore="MissingTranslation">On Home</string>

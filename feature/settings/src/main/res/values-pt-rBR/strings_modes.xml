@@ -70,6 +70,18 @@
     <item quantity="other">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
   </plurals>
   <string name="settings_modes_intro">Os modos mudam seus favoritos, apps ocultos e plano de fundo.</string>
+  <string name="settings_modes_scene_work">Trabalho</string>
+  <string name="settings_modes_scene_evening">Noite</string>
+  <string name="settings_modes_intro_title">Uma tela inicial para cada parte do dia</string>
+  <string name="settings_modes_intro_text">Um modo troca seus favoritos, oculta apps que você não precisa agora e pode mudar o plano de fundo.</string>
+  <string name="settings_modes_card_calm">Menos distrações</string>
+  <string name="settings_modes_card_calm_text">À noite sem trabalho, no trabalho sem jogos. Os apps ocultos continuam instalados.</string>
+  <string name="settings_modes_card_schedule">De acordo com o seu dia</string>
+  <string name="settings_modes_card_schedule_text">Nos dias e horários que você escolher. Quando o modo termina, seus favoritos e todos os apps voltam.</string>
+  <string name="settings_modes_card_tag">Ou com um toque</string>
+  <string name="settings_modes_card_tag_text">Cole uma tag NFC no carro ou ao lado da cama e aproxime o telefone. Aproxime de novo para voltar ao Automático.</string>
+  <string name="settings_modes_intro_next">Avançar</string>
+  <string name="settings_modes_group_start">Comece com</string>
   <string name="settings_modes_group_current">Modo em uso</string>
   <string name="settings_modes_group_list">Seus modos</string>
   <string name="settings_mode_group_home">Na tela inicial</string>

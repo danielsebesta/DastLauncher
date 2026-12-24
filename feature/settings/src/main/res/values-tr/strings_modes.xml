@@ -68,6 +68,18 @@
         <item quantity="other">Modlardaki %1$d uygulama henüz yüklü değil. Modlarında kalır.</item>
     </plurals>
     <string name="settings_modes_intro">Modlar favorileri, gizli uygulamaları ve duvar kâğıdını değiştirir.</string>
+    <string name="settings_modes_scene_work">İş</string>
+    <string name="settings_modes_scene_evening">Akşam</string>
+    <string name="settings_modes_intro_title">Günün her bölümü için bir ana ekran</string>
+    <string name="settings_modes_intro_text">Bir mod favorilerinizi değiştirir, şu an gerekmeyen uygulamaları gizler ve duvar kâğıdını da değiştirebilir.</string>
+    <string name="settings_modes_card_calm">Daha az dikkat dağıtıcı</string>
+    <string name="settings_modes_card_calm_text">Akşam iş yok, işte oyun yok. Gizlenen uygulamalar yüklü kalır.</string>
+    <string name="settings_modes_card_schedule">Gününüze göre</string>
+    <string name="settings_modes_card_schedule_text">Seçtiğiniz gün ve saatlerde. Mod bitince favorileriniz ve tüm uygulamalar geri gelir.</string>
+    <string name="settings_modes_card_tag">Ya da tek dokunuşla</string>
+    <string name="settings_modes_card_tag_text">Arabaya veya yatağın yanına bir NFC etiketi yapıştırın ve telefonunuzu yaklaştırın. Tekrar yaklaştırınca Otomatik seçeneğine dönülür.</string>
+    <string name="settings_modes_intro_next">İleri</string>
+    <string name="settings_modes_group_start">Şununla başlayın</string>
     <string name="settings_modes_group_current">Kullanılan mod</string>
     <string name="settings_modes_group_list">Modlarınız</string>
     <string name="settings_mode_group_home">Ana ekranda</string>

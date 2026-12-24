@@ -76,6 +76,18 @@
         <item quantity="other">%1$d تطبيق في الأوضاع غير مثبت بعد. يبقى في أوضاعه.</item>
     </plurals>
     <string name="settings_modes_intro">تغيّر الأوضاع المفضلة والتطبيقات المخفية والخلفية.</string>
+    <string name="settings_modes_scene_work">العمل</string>
+    <string name="settings_modes_scene_evening">المساء</string>
+    <string name="settings_modes_intro_title">شاشة رئيسية لكل جزء من يومك</string>
+    <string name="settings_modes_intro_text">يبدّل الوضع تطبيقاتك المفضلة ويخفي ما لا تحتاجه الآن، ويمكنه تغيير الخلفية.</string>
+    <string name="settings_modes_card_calm">تشتيت أقل</string>
+    <string name="settings_modes_card_calm_text">مساء بلا عمل، وعمل بلا ألعاب. تبقى التطبيقات المخفية مثبّتة.</string>
+    <string name="settings_modes_card_schedule">حسب يومك</string>
+    <string name="settings_modes_card_schedule_text">في الأيام والساعات التي تختارها. عندما ينتهي الوضع، تعود مفضلتك وكل التطبيقات.</string>
+    <string name="settings_modes_card_tag">أو بلمسة واحدة</string>
+    <string name="settings_modes_card_tag_text">ألصق بطاقة NFC في السيارة أو بجانب السرير وقرّب هاتفك منها. قرّبه مرة أخرى للعودة إلى «تلقائي».</string>
+    <string name="settings_modes_intro_next">التالي</string>
+    <string name="settings_modes_group_start">ابدأ بـ</string>
     <string name="settings_modes_group_current">الوضع المستخدم</string>
     <string name="settings_modes_group_list">أوضاعك</string>
     <string name="settings_mode_group_home">على الشاشة الرئيسية</string>

@@ -68,6 +68,18 @@
         <item quantity="other">%1$d apps in modi zijn nog niet geïnstalleerd. Ze blijven in hun modus.</item>
     </plurals>
     <string name="settings_modes_intro">Modi wijzigen je favorieten, verborgen apps en achtergrond.</string>
+    <string name="settings_modes_scene_work">Werk</string>
+    <string name="settings_modes_scene_evening">Avond</string>
+    <string name="settings_modes_intro_title">Een startscherm voor elk deel van je dag</string>
+    <string name="settings_modes_intro_text">Een modus wisselt je favorieten, verbergt apps die je nu niet nodig hebt en kan de achtergrond wijzigen.</string>
+    <string name="settings_modes_card_calm">Minder afleiding</string>
+    <string name="settings_modes_card_calm_text">’s Avonds geen werk, op het werk geen spellen. Verborgen apps blijven geïnstalleerd.</string>
+    <string name="settings_modes_card_schedule">Volgens je dag</string>
+    <string name="settings_modes_card_schedule_text">Op de dagen en uren die je kiest. Als de modus eindigt, zijn je favorieten en alle apps terug.</string>
+    <string name="settings_modes_card_tag">Of met één aanraking</string>
+    <string name="settings_modes_card_tag_text">Plak een NFC-tag in de auto of naast je bed en houd je telefoon ertegen. Nog een keer en je bent terug bij Automatisch.</string>
+    <string name="settings_modes_intro_next">Volgende</string>
+    <string name="settings_modes_group_start">Begin met</string>
     <string name="settings_modes_group_current">Modus in gebruik</string>
     <string name="settings_modes_group_list">Je modi</string>
     <string name="settings_mode_group_home">Op het startscherm</string>

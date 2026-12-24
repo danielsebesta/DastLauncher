@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+- Rows on Home and in the app list light up under your finger right away, even on a quick tap, and the icon gives a little.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

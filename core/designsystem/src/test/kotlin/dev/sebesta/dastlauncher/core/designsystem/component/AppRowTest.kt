@@ -6,12 +6,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
@@ -19,6 +22,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -30,6 +34,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -207,7 +212,102 @@ class AppRowTest {
         assertEquals(WALLPAPER, after)
     }
 
+    @Test
+    fun `a tap shorter than the platform press delay shows the plate and lets it go`() {
+        showRowOnWallpaper()
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithText("Phone").performTouchInput {
+            down(center)
+            advanceEventTime(QUICK_TAP_MS)
+            up()
+        }
+        composeRule.mainClock.advanceTimeBy(HALFWAY_MS)
+        assertNotEquals(WALLPAPER, plateColor())
+
+        composeRule.mainClock.advanceTimeBy(SETTLED_MS)
+        assertEquals(WALLPAPER, plateColor())
+    }
+
+    @Test
+    fun `the icon dips under the finger and comes back`() {
+        showRowOnWallpaper()
+        val rest = iconWidth()
+
+        composeRule.onNodeWithText("Phone").performTouchInput { down(center) }
+        composeRule.mainClock.advanceTimeBy(SETTLED_MS)
+        assertTrue(iconWidth() < rest)
+
+        composeRule.onNodeWithText("Phone").performTouchInput { up() }
+        composeRule.mainClock.advanceTimeBy(SETTLED_MS)
+        assertEquals(rest, iconWidth(), 0.5f)
+    }
+
+    @Test
+    fun `the icon keeps its size with reduced motion`() {
+        showRowOnWallpaper(reducedMotion = true)
+        val rest = iconWidth()
+
+        composeRule.onNodeWithText("Phone").performTouchInput { down(center) }
+        composeRule.mainClock.advanceTimeBy(SETTLED_MS)
+
+        assertEquals(rest, iconWidth(), 0.5f)
+    }
+
+    @Test
+    fun `a finger that starts to scroll lights nothing`() {
+        composeRule.setContent {
+            DastLauncherTheme {
+                LazyColumn(Modifier.fillMaxSize().background(WALLPAPER)) {
+                    items(30) { index ->
+                        AppRow(label = "App $index", onClick = {}, icon = { Box(Modifier.size(Sizes.RowIcon)) })
+                    }
+                }
+            }
+        }
+        val row = composeRule.onNodeWithText("App 5").fetchSemanticsNode().boundsInRoot
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onRoot().performTouchInput {
+            down(row.center)
+            moveBy(Offset(0f, -viewConfiguration.touchSlop * 2), delayMillis = 8)
+            moveBy(Offset(0f, -viewConfiguration.touchSlop), delayMillis = 8)
+        }
+        composeRule.mainClock.advanceTimeBy(HALFWAY_MS)
+
+        val pixels = composeRule.onRoot().captureToImage().toPixelMap()
+        val edge = pixels.width - 8
+        assertTrue((0 until pixels.height).all { y -> pixels[edge, y] == WALLPAPER })
+    }
+
+    private fun showRowOnWallpaper(reducedMotion: Boolean = false) {
+        composeRule.setContent {
+            DastLauncherTheme(reducedMotion = reducedMotion) {
+                Box(Modifier.fillMaxSize().background(WALLPAPER)) {
+                    AppRow(
+                        label = "Phone",
+                        onClick = {},
+                        icon = { Box(Modifier.size(Sizes.RowIcon).testTag(ICON)) },
+                    )
+                }
+            }
+        }
+    }
+
+    private fun plateColor(): Color {
+        val row = composeRule.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot
+        val pixels = composeRule.onRoot().captureToImage().toPixelMap()
+        return pixels[(row.right - 8f).toInt(), row.center.y.toInt()]
+    }
+
+    private fun iconWidth(): Float =
+        composeRule.onNodeWithTag(ICON, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.width
+
     private companion object {
+        const val ICON = "icon"
+        const val QUICK_TAP_MS = 60L
+        const val HALFWAY_MS = 100L
+        const val SETTLED_MS = 1_000L
         val WALLPAPER = Color(0xFF3FA34D)
     }
 }

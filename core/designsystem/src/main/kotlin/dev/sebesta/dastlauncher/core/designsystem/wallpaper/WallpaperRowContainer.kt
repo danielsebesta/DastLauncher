@@ -32,6 +32,7 @@ fun Modifier.wallpaperRowContainer(
     interactionSource: MutableInteractionSource,
     active: Boolean = false,
     shape: Shape = roundedCornerShape(CornerRadius.RowPlate),
+    touch: RowTouch = rememberRowTouch(),
 ): Modifier {
     val outstandingPress = remember { OutstandingPress() }
     TrackOutstandingPress(interactionSource, outstandingPress)
@@ -40,15 +41,17 @@ fun Modifier.wallpaperRowContainer(
     val focused by interactionSource.collectIsFocusedAsState()
     val inputMode = LocalInputModeManager.current
     val ring = rememberFocusRingColors(onWallpaper = true)
-    val touched = pressed || hovered || focused
+    val touched = touch.isShown || pressed || hovered || focused
+    val lit = active || touched
+    val motion = MaterialTheme.motionScheme
     val progress = animateFloatAsState(
-        targetValue = if (active || touched) 1f else 0f,
-        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        targetValue = if (lit) 1f else 0f,
+        animationSpec = if (lit) motion.fastEffectsSpec() else motion.defaultEffectsSpec(),
         label = "wallpaperRowContainer",
     )
     val onWallpaper = DastTheme.onWallpaperColors.container
     val container = if (onWallpaper.alpha > 0f) onWallpaper else MaterialTheme.colorScheme.secondaryContainer
-    return cancelPressWhenClaimed(interactionSource, outstandingPress).drawWithCache {
+    return cancelPressWhenClaimed(interactionSource, outstandingPress).followedBy(touch).drawWithCache {
         val outline = shape.createOutline(size, layoutDirection, this)
         onDrawBehind {
             if (focused && inputMode.inputMode == InputMode.Keyboard) drawFocusRing(ring, CornerRadius.RowPlate)
@@ -88,6 +91,12 @@ private fun TrackOutstandingPress(interactionSource: MutableInteractionSource, o
                 )
             }
         }
+    }
+}
+
+private fun Modifier.followedBy(touch: RowTouch): Modifier = pointerInput(touch) {
+    awaitPointerEventScope {
+        while (true) with(touch) { follow() }
     }
 }
 

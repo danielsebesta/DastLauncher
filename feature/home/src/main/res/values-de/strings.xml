@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">App-Liste öffnen</string>
   <string name="home_action_search">Suchen</string>
   <string name="home_action_notifications">Benachrichtigungen</string>
-  <string name="home_preview_own_message">Du: %1$s</string>
   <string name="home_action_lock_screen">Bildschirm sperren</string>
   <string name="home_screen_lock_unavailable">Zum Sperren ist der Bildschirmsperrdienst erforderlich. Aktiviere ihn in den Einstellungen unter „Gesten“.</string>
   <string name="home_notification_shade_unavailable">Android erlaubt DastLauncher auf diesem Smartphone nicht, die Benachrichtigungsleiste zu öffnen. Wische stattdessen vom oberen Rand nach unten.</string>
@@ -26,7 +25,7 @@
   <string name="home_menu_title">Startmenü</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Favoriten neu anordnen</string>
-  <string name="home_menu_edit_favourites_summary">Zeilen an ihren Platz ziehen</string>
+  <string name="home_menu_edit_favourites_summary">Apps hinzufügen oder Zeilen an ihren Platz ziehen</string>
   <string name="home_menu_wallpaper">Hintergrund</string>
   <string name="home_settings_row">Einstellungen</string>
   <string name="home_app_action_open">Öffnen</string>
@@ -93,6 +92,10 @@
   <string name="home_suggestion_dismiss">Vorschlag schließen</string>
   <string name="home_suggestions_heading">Vorgeschlagene Apps</string>
   <string name="home_edit_favourites_done">Fertig</string>
+  <string name="home_edit_favourites_add">Apps hinzufügen</string>
+  <string name="home_add_favourites_title">Favoriten auswählen</string>
+  <string name="home_add_favourites_search">Apps suchen</string>
+  <string name="home_add_favourites_no_match">Keine passende App</string>
   <string name="home_shortcut_state">Verknüpfung</string>
   <string name="home_shortcut_work_state">Arbeit, Verknüpfung</string>
   <string name="home_shortcut_paused_state">Verknüpfung, pausiert</string>

@@ -20,4 +20,5 @@
   <string name="ui_attachment_photo">صورة</string>
   <string name="ui_attachment_voice">رسالة صوتية</string>
   <string name="ui_attachment_file">مرفق</string>
+  <string name="ui_preview_own_message">أنت: %1$s</string>
 </resources>

@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">Abrir lista de apps</string>
   <string name="home_action_search">Pesquisar</string>
   <string name="home_action_notifications">Notificações</string>
-  <string name="home_preview_own_message">Você: %1$s</string>
   <string name="home_action_lock_screen">Bloquear tela</string>
   <string name="home_screen_lock_unavailable">Ative o serviço de bloqueio de tela em Configurações › Gestos.</string>
   <string name="home_notification_shade_unavailable">Não é compatível com este dispositivo. Deslize para baixo a partir do topo.</string>
@@ -26,7 +25,7 @@
   <string name="home_menu_title">Menu inicial</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Reordenar favoritos</string>
-  <string name="home_menu_edit_favourites_summary">Arraste as linhas para o lugar</string>
+  <string name="home_menu_edit_favourites_summary">Adicione apps ou arraste as linhas para o lugar</string>
   <string name="home_menu_wallpaper">Papel de parede</string>
   <string name="home_settings_row">Configurações</string>
   <string name="home_app_action_open">Abrir</string>
@@ -89,6 +88,10 @@
   <string name="home_suggestion_dismiss">Dispensar sugestão</string>
   <string name="home_suggestions_heading">Apps sugeridos</string>
   <string name="home_edit_favourites_done">Concluído</string>
+  <string name="home_edit_favourites_add">Adicionar apps</string>
+  <string name="home_add_favourites_title">Escolher favoritos</string>
+  <string name="home_add_favourites_search">Pesquisar apps</string>
+  <string name="home_add_favourites_no_match">Nenhum app encontrado</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d item</item>
     <item quantity="many">%1$d itens</item>

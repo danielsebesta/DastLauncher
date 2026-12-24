@@ -72,7 +72,6 @@
   <string name="glance_summary_open">Відкрити</string>
   <string name="glance_summary_work">Робочий</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">Вміст приховано</string>
   <string name="glance_summary_open_failed">Не вдалося відкрити сповіщення</string>
   <string name="glance_summary_empty_title">Немає сповіщень</string>
   <string name="glance_summary_empty_message">Ви нічого не пропустили.</string>

@@ -426,7 +426,7 @@ private fun HomeColumnScrubbingPreview() {
                     privateSpace = PrivateSpace(PreviewData.PRIVATE_SERIAL, false, null, listOf(vault)),
                 ),
             ),
-            mask = ColumnMask(entry = { 1 }, othersAlpha = { 0f }),
+            mask = ColumnMask(entry = { 1 }, othersAlpha = { HomeTokens.SCRUB_DIMMED_ALPHA }),
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
             contentPadding = PaddingValues(),

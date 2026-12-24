@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
@@ -93,7 +94,7 @@ private fun FolderMemberIcon(member: FolderMember) {
         AppIcon(
             id = id,
             label = member.name,
-            modifier = Modifier.launchIcon(id, isLandingSpot = false),
+            modifier = Modifier.launchIcon(id, IconPlace.Folder),
             size = Sizes.AppIcon,
             badge = badge,
             desaturated = member.suspended,
@@ -101,7 +102,7 @@ private fun FolderMemberIcon(member: FolderMember) {
     } else {
         PlainAppIcon(
             label = member.name,
-            modifier = Modifier.launchIcon(member.id, isLandingSpot = false),
+            modifier = Modifier.launchIcon(member.id, IconPlace.Folder),
             size = Sizes.AppIcon,
             badge = badge,
             desaturated = member.suspended,

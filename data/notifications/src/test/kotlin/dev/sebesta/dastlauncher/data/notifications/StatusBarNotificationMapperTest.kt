@@ -99,7 +99,7 @@ class StatusBarNotificationMapperTest {
     }
 
     @Test
-    fun `a private notification carries its public version's title`() {
+    fun `a private notification keeps its own title, not its public version's`() {
         val publicVersion = notificationWith { it.setContentTitle("New message") }
         val mapped = mapped(
             notificationWith {
@@ -109,16 +109,8 @@ class StatusBarNotificationMapperTest {
             },
         )
 
-        assertTrue(mapped.flags.privateVisibility)
-        assertEquals("New message", mapped.content.publicTitle)
-    }
-
-    @Test
-    fun `a public notification is not marked private`() {
-        val mapped = mapped(notificationWith { it.setVisibility(Notification.VISIBILITY_PUBLIC) })
-
-        assertFalse(mapped.flags.privateVisibility)
-        assertEquals("", mapped.content.publicTitle)
+        assertEquals("Alice", mapped.content.title)
+        assertFalse(mapped.flags.secret)
     }
 
     @Test

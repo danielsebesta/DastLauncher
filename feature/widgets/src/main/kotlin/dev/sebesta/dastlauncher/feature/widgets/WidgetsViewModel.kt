@@ -130,13 +130,24 @@ class WidgetsViewModel @Inject internal constructor(
             viewModelScope.launch { actions.move(uuid, delta) }
         }
 
-        override fun addToStack(uuid: String?) {
-            if (uuid == null) return
-            viewModelScope.launch { actions.addToStack(uuid) }
+        override fun openStackEditor(uuid: String?) {
+            if (uuid != null) state.update { it.copy(stackEditorUuid = uuid, options = null) }
+        }
+
+        override fun closeStackEditor() = state.update { it.copy(stackEditorUuid = null) }
+
+        override fun addToStack(uuid: String) {
+            val anchor = state.value.stackEditorUuid ?: return
+            viewModelScope.launch { actions.stackTogether(anchor, uuid) }
+        }
+
+        override fun moveInStack(uuid: String, delta: Int) {
+            viewModelScope.launch { actions.moveInStack(uuid, delta) }
         }
 
         override fun removeFromStack(uuid: String?) {
             if (uuid == null) return
+            state.update { it.copy(stackEditorUuid = it.editorAnchorWithout(uuid)) }
             viewModelScope.launch { actions.removeFromStack(uuid) }
         }
 
@@ -253,6 +264,12 @@ class WidgetsViewModel @Inject internal constructor(
 
     internal fun onEvent(event: WidgetsEvent) = dispatchWidgetsEvent(event, state.value, eventTarget)
 
+    private fun WidgetsUiState.editorAnchorWithout(uuid: String): String? = if (stackEditorUuid == uuid) {
+        stackEditor?.pages?.firstOrNull { it.uuid != uuid }?.uuid
+    } else {
+        stackEditorUuid
+    }
+
     private fun signal(hostSignal: WidgetHostSignal) {
         hostSignalFlow.tryEmit(hostSignal)
     }
@@ -272,6 +289,7 @@ class WidgetsViewModel @Inject internal constructor(
             val currentResizing = current.resizingUuid?.takeIf { id -> widgets.any { it.uuid == id } }
             current.copy(
                 homeWidgets = widgets,
+                stackEditorUuid = current.stackEditorUuid?.takeIf { id -> widgets.any { it.uuid == id } },
                 options = currentOptions,
                 resizingUuid = currentResizing,
                 resizeBounds = if (currentResizing != null) current.resizeBounds else null,

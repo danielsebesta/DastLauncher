@@ -20,4 +20,5 @@
   <string name="ui_attachment_photo">תמונה</string>
   <string name="ui_attachment_voice">הודעה קולית</string>
   <string name="ui_attachment_file">קובץ מצורף</string>
+  <string name="ui_preview_own_message">ההודעה שלך: %1$s</string>
 </resources>

@@ -1,26 +1,14 @@
 package dev.sebesta.dastlauncher.feature.widgets.ui
 
 import android.appwidget.AppWidgetHostView
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -33,19 +21,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import androidx.compose.ui.util.lerp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
@@ -56,6 +42,7 @@ import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 @Composable
 internal fun WidgetStackHost(
@@ -119,9 +106,7 @@ internal fun WidgetStackHost(
             onPage = { page -> goToPage(page) },
             onViewReady = onViewReady,
             onTouchDown = onTouchDown,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(stackHeightDp.dp),
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -167,7 +152,9 @@ private fun StackPager(
             state = pagerState,
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
+                .height(stackHeightDp.dp),
+            pageSpacing = Spacing.Small,
+            key = { page -> members.getOrNull(page)?.uuid ?: page },
         ) { page ->
             val placement = members.getOrNull(page) ?: return@HorizontalPager
             StackedWidgetPage(
@@ -182,16 +169,17 @@ private fun StackPager(
                 onPage = onPage,
                 onViewReady = onViewReady,
                 onTouchDown = onTouchDown,
+                modifier = Modifier.passing { pagerState.getOffsetDistanceInPages(page) },
             )
         }
-        StackPageControls(
+        StackIndicator(
             pageCount = members.size,
             currentPage = pagerState.settledPage.coerceIn(0, members.lastIndex),
+            position = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
             onPage = onPage,
             modifier = Modifier
-                .fillMaxWidth()
                 .padding(LocalWidgetColumnPadding.current)
-                .padding(vertical = Spacing.ExtraSmall),
+                .align(Alignment.CenterHorizontally),
         )
     }
 }
@@ -209,6 +197,7 @@ private fun StackedWidgetPage(
     onPage: (Int) -> Unit,
     onViewReady: (String, AppWidgetHostView?) -> Unit,
     onTouchDown: (String) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val currentOnViewReady by rememberUpdatedState(onViewReady)
     val currentOnTouchDown by rememberUpdatedState(onTouchDown)
@@ -255,79 +244,18 @@ private fun StackedWidgetPage(
         } else {
             stackHeightDp
         },
-        modifier = Modifier.fillMaxWidth().padding(widgetSidePadding(placement, view)),
+        modifier = modifier.fillMaxWidth().widgetSides(placement, view),
     )
 }
 
 @Composable
-private fun StackPageControls(
-    pageCount: Int,
-    currentPage: Int,
-    onPage: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val previousLabel = stringResource(R.string.widgets_stack_previous)
-    val nextLabel = stringResource(R.string.widgets_stack_next)
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(
-            onClick = { onPage(currentPage - 1) },
-            enabled = currentPage > 0,
-            modifier = Modifier
-                .sizeIn(minWidth = Sizes.MinTouchTarget, minHeight = Sizes.MinTouchTarget)
-                .semantics { contentDescription = previousLabel },
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
-                contentDescription = null,
-                modifier = Modifier.size(Sizes.RowIcon),
-            )
-        }
-        StackPageDots(pageCount = pageCount, currentPage = currentPage)
-        IconButton(
-            onClick = { onPage(currentPage + 1) },
-            enabled = currentPage < pageCount - 1,
-            modifier = Modifier
-                .sizeIn(minWidth = Sizes.MinTouchTarget, minHeight = Sizes.MinTouchTarget)
-                .semantics { contentDescription = nextLabel },
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = null,
-                modifier = Modifier.size(Sizes.RowIcon),
-            )
-        }
+private fun Modifier.passing(distanceInPages: () -> Float): Modifier {
+    if (DastTheme.reducedMotion) return this
+    return graphicsLayer {
+        val away = abs(distanceInPages()).coerceIn(0f, 1f)
+        val scale = lerp(1f, WidgetTokens.PASSING_PAGE_SCALE, away)
+        scaleX = scale
+        scaleY = scale
+        alpha = lerp(1f, WidgetTokens.PASSING_PAGE_ALPHA, away)
     }
 }
-
-@Composable
-private fun StackPageDots(pageCount: Int, currentPage: Int) {
-    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-        repeat(pageCount) { page ->
-            val color = if (page == currentPage) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = INACTIVE_DOT_ALPHA)
-            }
-            Box(
-                modifier = Modifier
-                    .size(Sizes.UnreadMarker)
-                    .clip(CircleShape)
-                    .background(color),
-            )
-        }
-    }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun StackPageControlsPreview() {
-    DastLauncherTheme {
-        StackPageControls(pageCount = 3, currentPage = 1, onPage = {})
-    }
-}
-
-private const val INACTIVE_DOT_ALPHA = 0.4f

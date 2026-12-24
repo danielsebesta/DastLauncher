@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -28,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -39,6 +42,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -60,6 +64,7 @@ internal fun IconPickerPage(
     onChoose: (IconChoice) -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
+    onAdjust: (() -> Unit)? = null,
     loadPreview: (suspend (String) -> Drawable?)? = null,
     icon: (@Composable () -> Unit)? = null,
 ) {
@@ -81,6 +86,7 @@ internal fun IconPickerPage(
             selected = model.selection is IconSelection.System,
             onClick = { onChoose(IconChoice.System) },
         )
+        onAdjust?.let { AdjustRow(it) }
         if (model.packs.isNotEmpty()) {
             BlockHeading(text = stringResource(R.string.apppopup_heading_icon_packs))
             for (pack in model.packs) {
@@ -114,6 +120,16 @@ internal fun IconPickerPage(
             onChoose = onChoose,
         )
     }
+}
+
+@Composable
+private fun AdjustRow(onAdjust: () -> Unit) {
+    SettingsNavigationRow(
+        title = stringResource(R.string.apppopup_adjust_icon),
+        summary = stringResource(R.string.apppopup_adjust_icon_summary),
+        onClick = onAdjust,
+        icon = rememberVectorPainter(Icons.Outlined.Tune),
+    )
 }
 
 @Composable

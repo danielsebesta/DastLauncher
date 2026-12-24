@@ -13,7 +13,6 @@
   <string name="home_action_open_app_list">Otvoriť zoznam aplikácií</string>
   <string name="home_action_search">Hľadať</string>
   <string name="home_action_notifications">Oznámenia</string>
-  <string name="home_preview_own_message">Vy: %1$s</string>
   <string name="home_action_lock_screen">Zamknúť obrazovku</string>
   <string name="home_screen_lock_unavailable">Zamknutie obrazovky vyžaduje službu zámku DastLauncher, ktorá je vypnutá. Zapnite ju v Nastaveniach v časti Gesty.</string>
   <string name="home_notification_shade_unavailable">Android na tomto telefóne nedovoľuje DastLauncheru otvoriť panel oznámení. Potiahnite prstom nadol od horného okraja.</string>
@@ -26,7 +25,7 @@
   <string name="home_menu_title">Ponuka domovskej obrazovky</string>
   <string name="home_menu_widgets">Widgety</string>
   <string name="home_menu_edit_favourites">Upraviť poradie</string>
-  <string name="home_menu_edit_favourites_summary">Potiahnite riadky na miesto</string>
+  <string name="home_menu_edit_favourites_summary">Pridajte aplikácie alebo potiahnite riadky na miesto</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Nastavenia</string>
   <string name="home_app_action_open">Otvoriť</string>
@@ -95,6 +94,10 @@
   <string name="home_suggestion_dismiss">Zamietnuť návrh</string>
   <string name="home_suggestions_heading">Navrhované aplikácie</string>
   <string name="home_edit_favourites_done">Hotovo</string>
+  <string name="home_edit_favourites_add">Pridať aplikácie</string>
+  <string name="home_add_favourites_title">Vybrať obľúbené</string>
+  <string name="home_add_favourites_search">Hľadať aplikácie</string>
+  <string name="home_add_favourites_no_match">Žiadna aplikácia nevyhovuje</string>
   <string name="home_shortcut_state">Skratka</string>
   <string name="home_shortcut_work_state">Pracovné, skratka</string>
   <string name="home_shortcut_paused_state">Skratka, pozastavená</string>

@@ -1,5 +1,5 @@
 package dev.sebesta.dastlauncher.data.widgets
 
 object WidgetStackLimits {
-    const val MAX_WIDGETS = 4
+    const val MAX_WIDGETS = 6
 }

@@ -123,7 +123,7 @@ internal fun HomeSurface(
     Box(
         modifier
             .fillMaxSize()
-            .homeArrival(scene.column.reducedMotion)
+            .homeArrival(scene.column, scene.scrim)
             .openListOnWheel(enabled = atRest && !scene.state.editingFavourites) {
                 column.jumpTo(1.coerceAtMost(scene.entries.lastIndex))
             }
@@ -147,10 +147,7 @@ internal fun HomeSurface(
             InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
         }
         ScrimPanes(scene, atRest, onEvent)
-        ReorderDonePill(
-            visible = scene.state.editingFavourites,
-            onDone = { onEvent(HomeEvent.EditFavouritesDismissed) },
-        )
+        ReorderControls(scene.state, contentDirection, onEvent)
     }
 }
 
@@ -216,7 +213,7 @@ private fun ColumnPane(
     val actions = columnActions(scene, onEvent)
     val widgetSlot = scene.gestures.widgetSlot
     val profileRows = rememberProfileRows(state, onEvent)
-    val topPadding = metrics.columnTopPadding(column.listOpen, column.scrubbedEntry)
+    val topPadding = metrics.columnTopPadding(column.coversHome)
     column.landingLift = metrics.landingLift()
     val spare = with(density) { metrics.columnSpareHeight(column.listOpen, topPadding).toDp() }
     val mask = rememberColumnMask(scene)
@@ -420,7 +417,7 @@ private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (Hom
             },
             label = "rail pane",
         ) {
-            RailPane(scene)
+            RailPane(scene, backIsIdle = atRest && !scene.covered && !scene.state.backLeavesOverlay)
         }
     }
 }

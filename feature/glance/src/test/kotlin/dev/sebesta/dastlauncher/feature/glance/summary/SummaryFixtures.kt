@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
+import dev.sebesta.dastlauncher.data.notifications.model.SheetSummary
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind as NotificationProfileKind
 
 internal const val SENTINEL_TITLE = "SENTINEL-title-4711"
@@ -46,8 +47,7 @@ internal fun entry(
     key: String,
     postedAtMillis: Long,
     title: String = "Title $key",
-    lockScreenTitle: String? = title,
-    lockScreenText: String? = "Text $key",
+    text: String = "Text $key",
     clearable: Boolean = true,
 ) = SheetEntry(
     key = key,
@@ -56,8 +56,7 @@ internal fun entry(
     postedAtMillis = postedAtMillis,
     clearable = clearable,
     progress = null,
-    lockScreenTitle = lockScreenTitle,
-    lockScreenText = lockScreenText,
+    summary = SheetSummary(title, text),
 )
 
 internal fun sheet(

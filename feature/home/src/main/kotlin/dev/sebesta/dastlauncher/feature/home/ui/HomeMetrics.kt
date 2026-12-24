@@ -10,8 +10,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.rail.RailLayout
+import dev.sebesta.dastlauncher.core.ui.rail.RailRoom
+import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
+import dev.sebesta.dastlauncher.core.ui.rail.railGlyphHeight
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import kotlin.math.max
 import kotlin.math.min
 
@@ -58,8 +61,8 @@ internal class HomeMetrics(
         return max(restTop, target).coerceAtLeast(0f)
     }
 
-    fun columnTopPadding(listOpen: Boolean, scrubbedEntry: Int?): Float =
-        if (listOpen && scrubbedEntry != 0) sectionLandingTop() else topLine - columnStart
+    fun columnTopPadding(coversHome: Boolean): Float =
+        if (coversHome) sectionLandingTop() else topLine - columnStart
 
     fun columnSpareHeight(listOpen: Boolean, topPadding: Float): Float =
         if (listOpen) (windowHeight - columnStart - topPadding).coerceAtLeast(0f) + landingLift() else 0f
@@ -97,6 +100,7 @@ internal fun rememberHomeMetrics(
         entryCount,
         stripWidth,
         thumbSide,
+        preferences.railFollowsFinger,
         headerHeight,
         requestedOffset,
         density,
@@ -148,13 +152,19 @@ internal fun homeMetrics(
     val blockRange = blockRange(window.height, window.topInset, headerMargin, topLine, bottomClearance)
     val blockOffset = blockRange.clamp(requestedOffset)
     val movedTopLine = topLine + blockOffset
+    val follows = preferences.railFollowsFinger
     val layout = railLayout(
         window = window,
-        top = railSpanTop(railBottom, window.height, usableHeight, compact),
+        top = if (follows) {
+            railSpanTop(railBottom, window.height, usableHeight, compact)
+        } else {
+            window.topInset + HomeTokens.RailTopGap.toPx()
+        },
         bottom = railBottom,
         entryCount = entryCount,
         stripWidth = stripWidth,
         thumbSide = preferences.thumbSide,
+        room = if (follows) scrubRoom(window) else null,
     )
     HomeMetrics(
         layout = layout,
@@ -208,31 +218,25 @@ private fun Density.railLayout(
     entryCount: Int,
     stripWidth: Float,
     thumbSide: ThumbSide,
+    room: RailRoom?,
 ) = RailLayout.compute(
     windowWidth = window.width,
     railTop = top,
     columnBottom = bottom,
     entryCount = entryCount,
     stripWidth = stripWidth,
-    minPitch = HomeTokens.MinPitch.toPx(),
-    maxPitch = HomeTokens.MaxPitch.toPx(),
+    minPitch = RailTokens.MinPitch.toPx(),
+    maxPitch = (if (room == null) RailTokens.MaxPitch else RailTokens.CompactMaxPitch).toPx(),
     thumbSide = thumbSide,
     leftInset = window.leftInset,
     rightInset = window.rightInset,
     glyphHeight = railGlyphHeight(),
     topLimit = window.topInset,
+    room = room,
 )
 
-internal fun Density.railGlyphHeight(pitch: Float = Float.POSITIVE_INFINITY): Float = maxOf(
-    railFontPx(pitch) * HomeTokens.GLYPH_CAP_SHARE,
-    railSymbolPx(HomeTokens.StarGlyphSize, pitch),
-    railSymbolPx(HomeTokens.GearGlyphSize, pitch),
-)
-
-internal fun Density.railSymbolPx(size: Dp, pitch: Float): Float =
-    min(size.toPx(), pitch * HomeTokens.SYMBOL_PITCH_FILL)
-
-internal fun Density.railFontPx(pitch: Float = Float.POSITIVE_INFINITY): Float = min(
-    HomeTokens.GlyphFontSize.value * min(fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE) * density,
-    pitch * HomeTokens.GLYPH_PITCH_FILL / HomeTokens.GLYPH_CAP_SHARE,
+private fun Density.scrubRoom(window: HomeWindow) = RailRoom(
+    top = max(window.topInset, window.height * HomeTokens.SCRUB_RAIL_TOP_FRACTION),
+    bottom = window.height - window.bottomInset,
+    pitch = RailTokens.ScrubPitch.toPx(),
 )

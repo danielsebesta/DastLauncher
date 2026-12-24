@@ -55,4 +55,9 @@
   <string name="widgets_stack_previous">Widget anterior</string>
   <string name="widgets_stack_next">Próximo widget</string>
   <string name="widgets_stack_page">Página %1$d de %2$d</string>
+  <string name="widgets_action_edit_stack">Editar pilha</string>
+  <string name="widgets_stack_title">Pilha de widgets</string>
+  <string name="widgets_stack_summary">Deslize para o lado na tela inicial para passar as páginas.</string>
+  <string name="widgets_stack_others">Já na tela inicial</string>
+  <string name="widgets_stack_add_new">Adicionar um novo widget</string>
 </resources>

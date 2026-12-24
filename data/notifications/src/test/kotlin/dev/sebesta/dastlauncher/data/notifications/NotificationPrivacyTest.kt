@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 import dev.sebesta.dastlauncher.data.notifications.model.SheetLine
 import dev.sebesta.dastlauncher.data.notifications.model.SheetMessage
 import dev.sebesta.dastlauncher.data.notifications.model.SheetReply
+import dev.sebesta.dastlauncher.data.notifications.model.SheetSummary
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -36,8 +37,7 @@ class NotificationPrivacyTest {
             clearable = true,
             progress = null,
             actions = listOf(SheetAction(id = "0", label = SENTINEL_BODY)),
-            lockScreenTitle = SENTINEL_TITLE,
-            lockScreenText = SENTINEL_BODY,
+            summary = SheetSummary(title = SENTINEL_TITLE, text = SENTINEL_BODY, sender = SENTINEL_TITLE),
             subject = SENTINEL_BODY,
             account = SENTINEL_TITLE,
             conversation = SheetConversation(

@@ -9,3 +9,9 @@ internal fun ArbiterState.RowSwipe.pullAt(x: Float, config: ArbiterConfig): Floa
     val sign = if (towardThumb) config.thumbSide.edgeSign else -config.thumbSide.edgeSign
     return max(0f, (x - downX) * sign - config.slop)
 }
+
+internal fun ArbiterState.RowSwipe.isArmedAt(pull: Float, config: ArbiterConfig): Boolean {
+    if (!opensPopup) return pull >= config.swipeArmDistance
+    val distance = (config.popupDistance - config.slop).coerceAtLeast(0f)
+    return pull >= if (armed) distance * ArbiterConfig.POPUP_FOLD_SHARE else distance
+}

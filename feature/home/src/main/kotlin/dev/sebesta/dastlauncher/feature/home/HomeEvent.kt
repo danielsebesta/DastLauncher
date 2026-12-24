@@ -127,7 +127,13 @@ sealed interface HomeEvent {
 
     data class AppOptionsRequestedById(val appId: AppEntryId) : HomeEvent
 
-    data class RowPopupRequested(val app: AppEntry, val bounds: SourceBounds) : HomeEvent
+    data class RowPopupRequested(
+        val app: AppEntry,
+        val bounds: SourceBounds,
+        val held: Boolean = false,
+    ) : HomeEvent
+
+    data object RowPopupReleased : HomeEvent
 
     data object RowPopupDismissed : HomeEvent
 

@@ -31,6 +31,7 @@ internal class PopupReveal(
 ) {
     var reducedMotion: Boolean = initialReducedMotion
     lateinit var growSpec: FiniteAnimationSpec<Float>
+    lateinit var foldSpec: FiniteAnimationSpec<Float>
     lateinit var fadeSpec: FiniteAnimationSpec<Float>
 
     private val shown = Animatable(if (initialVisible && initialReducedMotion) 1f else 0f)
@@ -56,7 +57,7 @@ internal class PopupReveal(
         } else {
             if (shown.value > 0f) {
                 closing = true
-                val spec = if (reducedMotion) fadeSpec else growSpec
+                val spec = if (reducedMotion) fadeSpec else foldSpec
                 if (instant) shown.snapTo(0f) else shown.animateTo(0f, spec)
             }
             onExit()
@@ -68,7 +69,7 @@ internal class PopupReveal(
         closing = true
         scope.launch {
             val instant = reducedMotion || coroutineContext.motionDurationScale() <= 0f
-            val spec = if (reducedMotion) fadeSpec else growSpec
+            val spec = if (reducedMotion) fadeSpec else foldSpec
             if (instant) shown.snapTo(0f) else shown.animateTo(0f, spec)
             onClose()
             onExit()
@@ -92,11 +93,13 @@ internal fun rememberPopupReveal(
     onClose: () -> Unit,
     visible: Boolean = true,
     onExit: () -> Unit = {},
+    quick: Boolean = false,
 ): PopupReveal {
     val reducedMotion = DastTheme.reducedMotion
     val scope = rememberCoroutineScope()
-    val growSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+    val spring = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     val fadeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val growSpec = if (quick) MaterialTheme.motionScheme.fastEffectsSpec<Float>() else spring
     val currentOnClosed by rememberUpdatedState(onClose)
     val currentOnExit by rememberUpdatedState(onExit)
     val reveal = remember {
@@ -110,6 +113,7 @@ internal fun rememberPopupReveal(
     }
     reveal.reducedMotion = reducedMotion
     reveal.growSpec = growSpec
+    reveal.foldSpec = if (quick) fadeSpec else spring
     reveal.fadeSpec = fadeSpec
     LaunchedEffect(reveal, visible) { reveal.syncVisibility(visible) }
     PredictiveBackHandler(enabled = visible && !reveal.isClosing) { backEvents ->

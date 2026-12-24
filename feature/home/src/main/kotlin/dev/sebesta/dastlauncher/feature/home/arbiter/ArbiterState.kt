@@ -28,6 +28,7 @@ internal sealed interface ArbiterState {
         val pull: Float,
         val armed: Boolean,
         val towardThumb: Boolean = true,
+        val opensPopup: Boolean = false,
     ) : ArbiterState {
         override val consumesTouches: Boolean get() = true
     }

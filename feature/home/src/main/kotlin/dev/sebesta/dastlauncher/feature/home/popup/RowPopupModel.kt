@@ -31,6 +31,8 @@ internal class RowPopupModel(
     private var openFor: AppEntryId? = null
     private var openEntry: AppEntry? = null
     private var undoPinShortcut: String? = null
+    private var held = false
+    private var emptyWhileHeld: AppEntry? = null
     private var pinnedWrites = 0
     private var shown: List<RowNotification> = emptyList()
     private val commands = NotificationCommands(
@@ -53,8 +55,10 @@ internal class RowPopupModel(
         },
     )
 
-    fun open(app: AppEntry, bounds: SourceBounds) {
+    fun open(app: AppEntry, bounds: SourceBounds, held: Boolean = false) {
         job?.cancel()
+        this.held = held
+        emptyWhileHeld = null
         openFor = app.id
         openEntry = app
         undoPinShortcut = null
@@ -79,7 +83,7 @@ internal class RowPopupModel(
             if (popupOpensToSheet(app, data.shortcuts.isHost(), readShortcuts, first, firstCards)) {
                 openFor = null
                 openEntry = null
-                onEmpty(app)
+                if (this@RowPopupModel.held) emptyWhileHeld = app else onEmpty(app)
                 return@launch
             }
             shown = firstCards.orEmpty()
@@ -100,18 +104,20 @@ internal class RowPopupModel(
             }
         }
         scope.launch {
-            val ids = pinsAwait(app, pinsAtOpen)
-            if (ids != null) publish { it?.copy(pinnedIds = ids) }
+            val ids = data.pins?.pinnedIds(app)
+            if (ids != null && pinnedWrites == pinsAtOpen) publish { it?.copy(pinnedIds = ids) }
         }
     }
 
-    private suspend fun pinsAwait(app: AppEntry, pinsAtOpen: Int): Set<String>? {
-        val deferred = data.pins ?: return null
-        val ids = deferred.pinnedIds(app)
-        return ids.takeIf { pinnedWrites == pinsAtOpen }
+    fun onReleased() {
+        held = false
+        emptyWhileHeld?.let(onEmpty)
+        emptyWhileHeld = null
     }
 
     fun close() {
+        held = false
+        emptyWhileHeld = null
         job?.cancel()
         job = null
         openFor = null

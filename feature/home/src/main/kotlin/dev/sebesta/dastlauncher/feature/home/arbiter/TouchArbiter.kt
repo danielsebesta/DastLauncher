@@ -68,13 +68,15 @@ internal object TouchArbiter {
             target == TouchTarget.Card -> ArbiterTransition(ArbiterState.ButtonOwned(state.pointer))
 
             target is TouchTarget.Row && (target.suggestion || rowSwipeClaimed(dx, config)) -> {
+                val towardThumb = dx * config.thumbSide.edgeSign > 0f
                 val started = ArbiterState.RowSwipe(
                     state.pointer,
                     target.key,
                     state.downX,
                     pull = 0f,
                     armed = false,
-                    towardThumb = dx * config.thumbSide.edgeSign > 0f,
+                    towardThumb = towardThumb,
+                    opensPopup = config.opensPopup(target, towardThumb),
                 )
                 swipe(started, started.pullAt(input.x, config), config)
             }
@@ -91,11 +93,11 @@ internal object TouchArbiter {
     }
 
     private fun swipe(state: ArbiterState.RowSwipe, pull: Float, config: ArbiterConfig): ArbiterTransition {
-        val armed = pull >= config.swipeArmDistance
+        val armed = state.isArmedAt(pull, config)
         val effects = buildList {
             if (pull != state.pull) add(ArbiterEffect.SwipeMoved(state.key, pull, state.towardThumb))
-            if (armed && !state.armed) add(ArbiterEffect.SwipeArmed(state.key))
-            if (!armed && state.armed) add(ArbiterEffect.SwipeDisarmed(state.key))
+            if (armed && !state.armed) add(ArbiterEffect.SwipeArmed(state.key, state.opensPopup))
+            if (!armed && state.armed) add(ArbiterEffect.SwipeDisarmed(state.key, state.opensPopup))
         }
         return ArbiterTransition(state.copy(pull = pull, armed = armed), effects)
     }
@@ -113,9 +115,9 @@ internal object TouchArbiter {
 
         is ArbiterState.RowSwipe -> {
             val effect = if (state.armed) {
-                ArbiterEffect.SwipeCommitted(state.key, state.towardThumb)
+                ArbiterEffect.SwipeCommitted(state.key, state.towardThumb, state.opensPopup)
             } else {
-                ArbiterEffect.SwipeCancelled(state.key)
+                ArbiterEffect.SwipeCancelled(state.key, state.opensPopup)
             }
             ArbiterTransition(ArbiterState.Idle, listOf(effect))
         }
@@ -160,7 +162,7 @@ internal object TouchArbiter {
         is ArbiterState.RailOwned -> ArbiterTransition(ArbiterState.Idle, listOf(ArbiterEffect.RailCancel))
 
         is ArbiterState.RowSwipe ->
-            ArbiterTransition(ArbiterState.Idle, listOf(ArbiterEffect.SwipeCancelled(state.key)))
+            ArbiterTransition(ArbiterState.Idle, listOf(ArbiterEffect.SwipeCancelled(state.key, state.opensPopup)))
 
         is ArbiterState.RowLongPress -> ArbiterTransition(ArbiterState.Idle)
 

@@ -131,6 +131,40 @@ class RowPopupViewModelTest {
     }
 
     @Test
+    fun anAppWithNothingToShowWaitsForTheFingerToLift() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds, held = true))
+            runCurrent()
+            val held = viewModel.uiState.value
+            assertNull(held.popup())
+            assertNull((held as HomeUiState.Ready).optionsFor)
+
+            viewModel.onEvent(HomeEvent.RowPopupReleased)
+            runCurrent()
+            assertEquals(maps, (viewModel.uiState.value as HomeUiState.Ready).optionsFor?.app)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun aFoldedPopupOpensNothingWhenTheFingerLifts() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds, held = true))
+            runCurrent()
+            viewModel.onEvent(HomeEvent.RowPopupDismissed)
+            viewModel.onEvent(HomeEvent.RowPopupReleased)
+            runCurrent()
+
+            assertNull((viewModel.uiState.value as HomeUiState.Ready).optionsFor)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
     fun aColdShortcutCacheWaitsAtMost150msThenAddsTheShortcutsWithoutClosing() = runTest {
         shortcuts.read = listOf(shortcut("navigate"))
         shortcuts.readTime = 1_000

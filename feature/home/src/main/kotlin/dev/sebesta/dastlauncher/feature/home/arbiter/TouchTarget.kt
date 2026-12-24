@@ -9,6 +9,7 @@ internal sealed interface TouchTarget {
         val key: String,
         val favourite: Boolean = false,
         val suggestion: Boolean = false,
+        val hasPopup: Boolean = false,
     ) : TouchTarget
 
     data object Widget : TouchTarget

@@ -13,6 +13,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -28,11 +29,12 @@ internal fun PopupScrim(
     alpha: () -> Float,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    dims: Boolean = true,
 ) {
     val currentDismiss by rememberUpdatedState(onDismiss)
     val closeLabel = stringResource(R.string.apppopup_close)
-    val color = BottomSheetDefaults.ScrimColor
-    registerSystemBarOverlay(SystemBarOverlay.scrim(color))
+    val color = if (dims) BottomSheetDefaults.ScrimColor else Color.Transparent
+    if (dims) registerSystemBarOverlay(SystemBarOverlay.scrim(color))
     Box(
         modifier
             .fillMaxSize()

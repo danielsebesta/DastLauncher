@@ -89,6 +89,8 @@ internal fun HomeSurface(
     val emptySpaceDoubleTapEnabled = scene.state.gestures.doubleTap != GestureAction.Nothing
     val rowSwipeTowardThumb = scene.state.gestures.rowSwipeTowardThumb != GestureAction.Nothing
     val rowSwipeTowardOther = scene.state.gestures.rowSwipeTowardOther != GestureAction.Nothing
+    val popupTowardThumb = scene.state.gestures.rowSwipeTowardThumb == GestureAction.OpenAppSheet
+    val popupTowardOther = scene.state.gestures.rowSwipeTowardOther == GestureAction.OpenAppSheet
     val arbiterConfig = remember(
         viewConfiguration,
         density,
@@ -99,6 +101,8 @@ internal fun HomeSurface(
         emptySpaceDoubleTapEnabled,
         rowSwipeTowardThumb,
         rowSwipeTowardOther,
+        popupTowardThumb,
+        popupTowardOther,
     ) {
         ArbiterConfig(
             viewConfiguration.touchSlop,
@@ -109,6 +113,9 @@ internal fun HomeSurface(
             emptySpaceDoubleTapEnabled = emptySpaceDoubleTapEnabled,
             rowSwipeTowardThumb = rowSwipeTowardThumb,
             rowSwipeTowardOther = rowSwipeTowardOther,
+            popupTowardThumb = popupTowardThumb,
+            popupTowardOther = popupTowardOther,
+            popupDistance = with(density) { HomeTokens.PopupSwipe.toPx() },
             listClosed = listClosed,
             flingDistance = with(density) { HomeTokens.SwipeFling.toPx() },
             flingVelocity = with(density) { HomeTokens.SwipeFlingVelocity.toPx() },

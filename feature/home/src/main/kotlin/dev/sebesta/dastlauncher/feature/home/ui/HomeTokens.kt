@@ -52,6 +52,7 @@ internal object HomeTokens {
     val ChooseEngage = 72.dp
     val ChooseDisengage = 48.dp
     val SwipeArm = ArbiterConfig.DEFAULT_ARM_DISTANCE_DP.dp
+    val PopupSwipe = ArbiterConfig.DEFAULT_POPUP_DISTANCE_DP.dp
     val SwipeFling = ArbiterConfig.DEFAULT_FLING_DISTANCE_DP.dp
     val SwipeFlingVelocity = ArbiterConfig.DEFAULT_FLING_VELOCITY_DP.dp
 

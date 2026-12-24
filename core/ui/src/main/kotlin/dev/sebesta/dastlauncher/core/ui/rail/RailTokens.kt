@@ -7,7 +7,13 @@ object RailTokens {
     val MinPitch = 14.dp
     val MaxPitch = 48.dp
     val CompactMaxPitch = 20.dp
-    val ScrubPitch = 27.dp
+    val DottedLetterPitch = 22.dp
+    val TopGap = 16.dp
+    val BottomZone = 88.dp
+    val ShortWindowHeight = 480.dp
+    val TouchWidth = 48.dp
+    val TouchWidthPerLetterSp = 4.dp
+    val MaxExtraTouchWidth = 16.dp
     val GlyphEdgeInset = 24.dp
     val GlyphFontSize = 18.sp
     const val GLYPH_CAP_SHARE = 0.72f

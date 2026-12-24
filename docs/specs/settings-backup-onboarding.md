@@ -111,9 +111,9 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 25g. **Illustrations** are drawn in code with the theme's colours (`Illustration` in `:core:designsystem`): strong blue is `primary`, light blue `primaryContainer`, cream `tertiaryContainer`, outlines `onSurface`. They show only what says something: the phone on its backdrop and symbols from the Material icons, no sparkles, loose lines or dots (maintainer decision, 2026-12-24). They follow the wallpaper, stay legible in the light, dark and pure black themes, and are decorative, so TalkBack skips them. The flower behind the phone turns slowly, once a minute, only while at least half of the picture is on screen; with animations turned off in the system it stands still (maintainer request, 2026-12-24). The dialog that asks for a tag (rule 25d) shows the one with the back of the phone, or only an NFC icon in a window lower than 480 dp or with a font scale of 1.5 or more, so the instructions keep their room. Others stand on the origin, home app, and access steps of the setup guide, the guide to restricted settings, What's new, Backup, the steps privacy page, the notification summary without notifications, a folder without visible apps, and a search without results. The origin and access steps of the setup guide leave their picture out under the same conditions as the tag dialog, so the choices stay in reach. The first step of the setup guide keeps its live demo (maintainer request, 2026-12-24).
 26. Every change takes effect immediately and is saved; there is no Save button. A value that fails to save reverts and a snackbar says so.
 27. Controls: a switch row for on/off (the whole row toggles); a slider with its value shown for ranges; a connected button group for two to four short exclusive choices; a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices; a reorderable list with drag handles and move actions for ordered choices; the app picker for app targets. Destructive actions are error-coloured text buttons with a confirmation dialog.
-28. Theme and wallpaper, Icons, Text and language, and Home screen open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge.
+28. Theme and wallpaper, Icons, Text and language, and Home screen open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge. Alphabet rail opens with a card that shows the upper part of the rail in its real size, with the letters the user has, on the chosen side; it follows the "Letter size" and "Letter spacing" sliders while they move, and the choice is saved when the finger lifts.
 29. **Post-1.0** (PLAN section 3; 1.0 settings are one pane at every width). On windows 840 dp and wider, settings use list-detail: sections on the start side, the open section beside them; neither pane spans a hinge. Narrower windows show one pane at a time. Settings follow the layout direction and are not mirrored by thumb side, because they are read, not thumbed.
-30. Settings stay calm: standard motion only, no expressive shapes.
+30. Settings stay calm: standard motion only, no expressive shapes. The one exception is the rail in the Alphabet rail preview, which spreads on the expressive spring as the rail on Home does, and at once with animations off.
 
 ### Settings search
 
@@ -228,8 +228,8 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 | Alphabet rail | Show the rail | Switch (rule 35) | On | rail |
 | Alphabet rail | Show letters on Home | Switch | On | rail |
 | Alphabet rail | Position | List picker | Right | rail |
-| Alphabet rail | Size | List picker: Compact, Default, Large | Default | rail rule 22 |
-| Alphabet rail | Rail moves with your finger | Switch | Off | rail rule 21 |
+| Alphabet rail | Letter size | Slider, 10–24 sp | 18 sp | rail rule 22 |
+| Alphabet rail | Letter spacing | Slider, 0–100 % | 100 % | rail rule 21 |
 | Alphabet rail | Haptic tick per letter | Switch | On | rail |
 | Home screen | Hidden apps | Opens list with levels | None hidden | app list |
 | Search | Sources: apps, shortcuts, contacts, calendar, launcher settings, files, calculator, unit converter | Switch each | All on | search |

@@ -21,6 +21,7 @@ private fun settingsFrom(obj: JsonValue.Obj): SettingsRead {
         accumulator.accept(key, json)
     }
     legacyDim(obj)?.let { accumulator.numbers[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT] = it }
+    legacyRailSize(obj)?.let { accumulator.choices[SettingKey.LEGACY_RAIL_SIZE] = it }
     return SettingsRead(accumulator.snapshot(), accumulator.valid)
 }
 
@@ -28,7 +29,7 @@ private class SettingsAccumulator {
     val flags = linkedMapOf<String, Boolean>()
     val numbers = linkedMapOf<String, Int>()
     private val texts = linkedMapOf<String, String>()
-    private val choices = linkedMapOf<String, String>()
+    val choices = linkedMapOf<String, String>()
     private val lists = linkedMapOf<String, List<String>>()
     var valid = true
         private set
@@ -53,6 +54,9 @@ private class SettingsAccumulator {
 
 private fun legacyDim(obj: JsonValue.Obj): Int? =
     obj.fields[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT]?.asInt()
+
+private fun legacyRailSize(obj: JsonValue.Obj): String? =
+    obj.fields[SettingKey.LEGACY_RAIL_SIZE]?.asText()
 
 private fun JsonValue.asBool(): Boolean? = (this as? JsonValue.Bool)?.value
 

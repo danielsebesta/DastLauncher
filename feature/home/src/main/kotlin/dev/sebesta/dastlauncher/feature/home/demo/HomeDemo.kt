@@ -135,13 +135,12 @@ private fun rememberDemoController(
         val layout = with(density) {
             RailLayout.compute(
                 windowWidth = width,
-                railTop = Spacing.Large.toPx(),
-                columnBottom = height - Spacing.ExtraLarge.toPx(),
+                top = Spacing.Large.toPx(),
+                bottom = height - Spacing.ExtraLarge.toPx(),
                 entryCount = entries.size,
                 stripWidth = Sizes.MinTouchTarget.toPx(),
-                usesDots = false,
-                minPitch = RailTokens.MinPitch.toPx(),
-                maxPitch = RailTokens.CompactMaxPitch.toPx(),
+                closestPitch = RailTokens.MinPitch.toPx(),
+                widestPitch = RailTokens.CompactMaxPitch.toPx(),
                 thumbSide = ThumbSide.Right,
             )
         }

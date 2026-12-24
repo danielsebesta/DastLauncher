@@ -31,12 +31,12 @@ class HomeGesturesTest {
 
     private val layout = RailLayout.compute(
         windowWidth = 1080f,
-        railTop = 1500f,
-        columnBottom = 1900f,
+        top = 1500f,
+        bottom = 1900f,
         entryCount = 5,
         stripWidth = 144f,
-        minPitch = 42f,
-        maxPitch = 78f,
+        closestPitch = 42f,
+        widestPitch = 78f,
         thumbSide = ThumbSide.Right,
     )
     private val column = HomeColumnState(LazyListState(), scope)

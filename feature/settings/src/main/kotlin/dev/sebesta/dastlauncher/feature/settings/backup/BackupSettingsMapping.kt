@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.BackupTheme
@@ -51,7 +52,6 @@ internal object BackupSettingsMapping {
             ThumbSide.Left -> SettingKey.THUMB_LEFT
             ThumbSide.Right -> SettingKey.THUMB_RIGHT
         }
-        choices[SettingKey.RAIL_SIZE] = RailSizeBackupMapping.toWire(home.railSize)
         texts[SettingKey.ICON_SHAPE] = appearance.iconShape.key
         texts[SettingKey.FONT] = when {
             appearance.customFont != null -> FONT_CUSTOM
@@ -83,6 +83,8 @@ internal object BackupSettingsMapping {
                 SettingKey.HOME_DIM_PERCENT to appearance.homeDimPercent,
                 SettingKey.ICON_CONTRAST to appearance.iconTweaks.contrastPercent,
                 SettingKey.HOME_BLOCK_OFFSET_DP to home.blockOffsetDp,
+                SettingKey.RAIL_LETTER_SP to home.railLook.letterSp,
+                SettingKey.RAIL_SPACING_PERCENT to home.railLook.spacingPercent,
                 SettingKey.USAGE_BREAKER_PAUSE_SECONDS to usageBreakerPauseSeconds,
             ),
             texts = texts,
@@ -128,6 +130,11 @@ internal object BackupSettingsMapping {
     fun summaryScheduleOf(settings: BackupSettings): SummarySchedule = SummarySchedule.fromStored(
         enabled = settings.flags[SettingKey.NOTIFICATION_SUMMARY_ENABLED],
         times = settings.lists[SettingKey.NOTIFICATION_SUMMARY_TIMES],
+    )
+
+    fun railLookOf(settings: BackupSettings): RailLook = RailLook(
+        letterSp = settings.numbers[SettingKey.RAIL_LETTER_SP] ?: RailLook.DEFAULT_LETTER_SP,
+        spacingPercent = settings.numbers[SettingKey.RAIL_SPACING_PERCENT] ?: RailLook.FULL_SPACING_PERCENT,
     )
 
     fun iconTweaksOf(settings: BackupSettings): IconTweaks = IconTweaks(

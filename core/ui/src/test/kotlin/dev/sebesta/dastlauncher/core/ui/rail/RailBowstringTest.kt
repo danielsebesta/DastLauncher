@@ -11,19 +11,19 @@ class RailBowstringTest {
         WaveShape(restInset = 24f, lead = 72f, margin = 61f, give = 56f, tipRadius = 60f, reachShare = 0.6f)
     private val layout = RailLayout.compute(
         windowWidth = WIDTH,
-        railTop = 330f,
-        columnBottom = 740f,
+        top = 330f,
+        bottom = 740f,
         entryCount = 28,
         stripWidth = 48f,
-        minPitch = 14f,
-        maxPitch = 20f,
+        closestPitch = 14f,
+        widestPitch = 20f,
         thumbSide = ThumbSide.Right,
     )
     private val geometry = layout.geometry
 
     private fun frame(edgeDistance: Float, finger: Int = 14, strength: Float = 1f) =
         RailWaveFrame().apply {
-            update(layout, layout.geometry, shape, geometry.centerY(finger), edgeDistance, strength)
+            update(layout, shape, geometry.centerY(finger), edgeDistance, strength)
         }
 
     @Test

@@ -26,6 +26,7 @@ import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
+import dev.sebesta.dastlauncher.feature.home.rememberHomeRailSetup
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewAfterUpdate
@@ -48,7 +49,7 @@ fun HomeRoute(
             onFillScreen = { _, _ -> },
             onAddAnother = {},
             onRemove = {},
-            railSetup = rememberRailSetup(homeViewModel),
+            railSetup = rememberHomeRailSetup(homeViewModel),
         )
         val popupWidgets = rememberPopupWidgets(widgets)
         val fillingWidget = widgets.fillingWidget()

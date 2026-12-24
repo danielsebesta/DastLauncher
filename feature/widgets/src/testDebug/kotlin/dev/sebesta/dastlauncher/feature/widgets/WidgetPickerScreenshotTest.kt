@@ -30,6 +30,7 @@ import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderItem
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetSizeHint
 import dev.sebesta.dastlauncher.feature.widgets.picker.pickerGroupKey
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetPickerContent
+import dev.sebesta.dastlauncher.feature.widgets.ui.pickerPreviewRail
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -94,6 +95,7 @@ internal class WidgetPickerScreenshotTest(
                     onToggleGroup = {},
                     loadPreview = { preview },
                     onSelect = {},
+                    railSetup = pickerPreviewRail(),
                 )
             }
 
@@ -106,6 +108,7 @@ internal class WidgetPickerScreenshotTest(
                 onToggleGroup = {},
                 loadPreview = { preview },
                 onSelect = {},
+                railSetup = pickerPreviewRail(),
             )
         }
     }

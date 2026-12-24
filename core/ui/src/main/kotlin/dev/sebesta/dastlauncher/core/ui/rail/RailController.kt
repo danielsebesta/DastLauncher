@@ -46,7 +46,6 @@ class RailController(
     private val tickGate = TickGate()
     private val waveFrame = RailWaveFrame()
     private val follower = FingerFollower(scope)
-    private val travel = RailTravel()
     private var strengthJob: Job? = null
 
     val selectedEntry = mutableIntStateOf(NO_ENTRY)
@@ -74,10 +73,8 @@ class RailController(
     private val liveSpec: AnimationSpec<Float>? get() = motionSpec.takeUnless { reducedMotion }
 
     fun frame(): RailWaveFrame = waveFrame.also {
-        it.update(layout, travel.open(layout), wave, follower.y - travel.shift, follower.edgeDistance, strength.value)
+        it.update(layout, wave, follower.y, follower.edgeDistance, strength.value)
     }
-
-    fun railDrop(): Float = travel.shift * strength.value.coerceIn(0f, 1f)
 
     fun bubbleX(): Float {
         val edgeDistance = follower.edgeDistance
@@ -89,22 +86,17 @@ class RailController(
 
     fun bubbleY(minY: Float, maxY: Float, scale: Float = 1f): Float {
         val radius = diameter * scale.coerceAtLeast(1f) / 2f
-        val onRail = travel.open(layout).onRail(follower.y - travel.shift) + travel.shift
-        val wanted = onRail - bubble.path.lift(bubble.hop.value)
+        val wanted = layout.geometry.onRail(follower.y) - bubble.path.lift(bubble.hop.value)
         return wanted.coerceIn(minY + radius, (maxY - radius).coerceAtLeast(minY + radius))
     }
 
-    fun place(edgeDistance: Float, y: Float) {
-        travel.openAround(y)
-        follower.snapTo(edgeDistance, y)
-    }
+    fun place(edgeDistance: Float, y: Float) = follower.snapTo(edgeDistance, y)
 
     fun onDown(x: Float, y: Float) {
         tickGate.reset()
         bubble.start()
         place(layout.edgeDistance(x), y)
-        travel.begin(y, layout)
-        apply(RailInput.Down(y - travel.shift, layout.inwardBeyondStrip(x)))
+        apply(RailInput.Down(y, layout.inwardBeyondStrip(x)))
         hasBubble.value = true
         animateStrength(to = 1f, spec = settleSpec)
     }
@@ -112,8 +104,7 @@ class RailController(
     fun onMove(x: Float, y: Float) {
         val edgeDistance = layout.edgeDistance(x)
         follower.follow(edgeDistance, y, followSpec, instant = reducedMotion)
-        travel.follow(y, layout)
-        apply(RailInput.Move(y - travel.shift, layout.inwardBeyondStrip(x)))
+        apply(RailInput.Move(y, layout.inwardBeyondStrip(x)))
         if (wave.isActive) bubble.follow(edgeDistance, wave.peak(layout.safeWidth, edgeDistance), liveSpec)
     }
 
@@ -126,7 +117,7 @@ class RailController(
     }
 
     private fun apply(input: RailInput) {
-        val transition = RailStateMachine.reduce(state, input, config, travel.open(layout))
+        val transition = RailStateMachine.reduce(state, input, config)
         state = transition.state
         transition.effects.forEach(::handle)
     }

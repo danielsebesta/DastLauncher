@@ -14,7 +14,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
-import dev.sebesta.dastlauncher.core.model.RailSize
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -163,8 +163,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         repository.setThumbSide(ThumbSide.Left)
         repository.setShowFavouriteLabels(false)
         repository.setShowRail(false)
-        repository.setRailFollowsFinger(true)
-        repository.setRailSize(RailSize.Large)
+        repository.setRailLook(RailLook(letterSp = 21, spacingPercent = 35))
         repository.setTickPerLetter(false)
         repository.setUsageBasedHomeOrder(showSuggestions = false, sortWithinSectionByUsage = true)
         repository.setHideStatusBar(true)
@@ -175,8 +174,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         assertEquals(ThumbSide.Left, home.thumbSide)
         assertFalse(home.showFavouriteLabels)
         assertFalse(home.showRail)
-        assertTrue(home.railFollowsFinger)
-        assertEquals(RailSize.Large, home.railSize)
+        assertEquals(RailLook(letterSp = 21, spacingPercent = 35), home.railLook)
         assertFalse(home.tickPerLetter)
         assertFalse(home.showSuggestions)
         assertTrue(home.sortWithinSectionByUsage)

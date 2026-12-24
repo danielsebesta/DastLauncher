@@ -10,13 +10,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -40,6 +40,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -61,6 +62,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.rail.RailLayout
 import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.R
@@ -83,7 +85,7 @@ internal fun WidgetPickerSheet(
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
     onSelect: (ProviderSelection) -> Unit,
     onDismiss: () -> Unit,
-    railSetup: RailSetup = RailSetup(),
+    railSetup: RailSetup? = null,
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -100,8 +102,15 @@ internal fun WidgetPickerSheet(
             loadPreview = loadPreview,
             onSelect = onSelect,
             railSetup = railSetup,
+            topInWindow = expandedContentTop(),
         )
     }
+}
+
+@Composable
+private fun expandedContentTop(): Int = with(LocalDensity.current) {
+    WindowInsets.statusBars.getTop(this) +
+        WidgetTokens.SheetHandle.roundToPx() + WidgetTokens.SheetHandlePadding.roundToPx() * 2
 }
 
 @Composable
@@ -112,36 +121,24 @@ internal fun WidgetPickerContent(
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
     onSelect: (ProviderSelection) -> Unit,
     modifier: Modifier = Modifier,
-    railSetup: RailSetup = RailSetup(),
+    railSetup: RailSetup? = null,
+    topInWindow: Int = 0,
 ) {
     val searching = state.query.isNotBlank()
-    val locale = LocalLocale.current.platformLocale
-    val suggestions = remember(state.groups, searching) {
-        if (searching) emptyList() else suggestWidgetGroups(state.groups)
-    }
     val expandedKeys = remember(state.groups, state.expandedGroupKey, searching) {
         if (searching) state.groups.map { it.pickerGroupKey() }.toSet() else setOfNotNull(state.expandedGroupKey)
     }
-    val model = remember(state.groups, suggestions, expandedKeys, locale) {
-        widgetPickerListModel(state.groups, suggestions, expandedKeys, locale)
-    }
+    val model = rememberListModel(state.groups, expandedKeys, searching)
     val listState = rememberLazyListState()
-    val firstIndexes = remember(model) { model.letters.mapNotNull(model::firstIndexFor) }
-    val rail = rememberPickerRailState(listState, firstIndexes)
-    Column(modifier) {
-        PickerHeading(
-            query = state.query,
-            onQueryChange = onQueryChange,
-            modifier = Modifier.padding(horizontal = Spacing.Large),
-        )
-        val showRail = !searching && model.letters.isNotEmpty()
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .weight(1f, fill = false)
-                .heightIn(max = WidgetTokens.PickerListHeight)
-                .padding(top = Spacing.Small),
-        ) {
+    val rail = rememberPickerRailState(model, listState, railSetup)
+    val shownRail = railSetup.takeIf { !searching && model.letters.isNotEmpty() }
+    Box(modifier.fillMaxSize()) {
+        Column {
+            PickerHeading(
+                query = state.query,
+                onQueryChange = onQueryChange,
+                modifier = Modifier.clearOfRail(railSetup?.layout),
+            )
             PickerList(
                 model = model,
                 expandedKeys = expandedKeys,
@@ -151,26 +148,45 @@ internal fun WidgetPickerContent(
                 onSelect = onSelect,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .fillMaxHeight()
-                    .clearOfRail(railSetup.thumbSide.takeIf { showRail }),
+                    .weight(1f)
+                    .padding(top = Spacing.Small)
+                    .clearOfRail(shownRail?.layout),
                 alphaOf = { index -> rail.alphaOf(rail.sectionOf(index)) },
             )
-            if (showRail) {
-                WidgetPickerRail(
-                    letters = model.letters,
-                    state = rail,
-                    setup = railSetup,
-                    modifier = Modifier.matchParentSize(),
-                )
-            }
+        }
+        if (shownRail != null) {
+            WidgetPickerRail(
+                letters = model.letters,
+                state = rail,
+                setup = shownRail,
+                topInWindow = topInWindow,
+                modifier = Modifier.matchParentSize(),
+            )
         }
     }
 }
 
-private fun Modifier.clearOfRail(railSide: ThumbSide?): Modifier = absolutePadding(
-    left = if (railSide == ThumbSide.Left) Sizes.MinTouchTarget else Spacing.Large,
-    right = if (railSide == ThumbSide.Right) Sizes.MinTouchTarget else Spacing.Large,
-)
+@Composable
+private fun rememberListModel(
+    groups: List<WidgetProviderGroup>,
+    expandedKeys: Set<String>,
+    searching: Boolean,
+): WidgetPickerListModel {
+    val locale = LocalLocale.current.platformLocale
+    return remember(groups, expandedKeys, searching, locale) {
+        val suggestions = if (searching) emptyList() else suggestWidgetGroups(groups)
+        widgetPickerListModel(groups, suggestions, expandedKeys, locale)
+    }
+}
+
+@Composable
+private fun Modifier.clearOfRail(rail: RailLayout?): Modifier {
+    val strip = with(LocalDensity.current) { (rail?.strip?.width ?: 0f).toDp() }
+    return absolutePadding(
+        left = if (rail?.thumbSide == ThumbSide.Left) strip else Spacing.Large,
+        right = if (rail?.thumbSide == ThumbSide.Right) strip else Spacing.Large,
+    )
+}
 
 @Composable
 private fun PickerHeading(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {

@@ -67,13 +67,10 @@
     <string name="settings_rotation_portrait_only">Yalnızca dikey</string>
     <string name="settings_favourite_labels_title">Favori adlarını göster</string>
     <string name="settings_rail_title">Alfabe çubuğunu göster</string>
-    <string name="settings_rail_size_title">Boyut</string>
-    <string name="settings_rail_size_compact">Kompakt</string>
-    <string name="settings_rail_size_default">Varsayılan</string>
-    <string name="settings_rail_size_large">Büyük</string>
+    <string name="settings_rail_letter_size_title">Harf boyutu</string>
+  <string name="settings_rail_spacing_title">Harf aralığı</string>
     <string name="settings_search_synonyms_rail_size">daha büyük harfler, büyütme, başparmak, dokunma alanı</string>
-    <string name="settings_rail_follows_title">Çubuk parmağınızı izler</string>
-    <string name="settings_rail_follows_summary">Daha kısa, yukarı aşağı gider</string>
+  <string name="settings_search_synonyms_rail_spacing">daha sık, daha seyrek, boşluk, yükseklik, uzatma</string>
     <string name="settings_rail_letters_on_home_title">Ana ekranda harfler</string>
     <string name="settings_rail_letters_on_home_summary">Aksi hâlde kenara dokununca</string>
     <string name="settings_tick_title">Dokunsal geri bildirim</string>
@@ -448,7 +445,7 @@
   <string name="settings_root_icons">Simge paketi, şekil</string>
   <string name="settings_root_text">Yazı tipi, boyut, dil</string>
   <string name="settings_root_home">Favoriler, öneriler, döndürme</string>
-  <string name="settings_root_rail">Konum, titreşim, sıralama</string>
+  <string name="settings_root_rail">Boyut, aralık, konum</string>
   <string name="settings_root_glance">Saat stili, adımlar, Bluetooth</string>
   <string name="settings_root_dast_button">Dokunma ve kaydırma işlemleri</string>
   <string name="settings_root_modes">Zamanlamalar, NFC etiketleri</string>

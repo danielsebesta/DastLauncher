@@ -67,13 +67,10 @@
   <string name="settings_rotation_portrait_only">Csak álló nézet</string>
   <string name="settings_favourite_labels_title">Kedvencek neve</string>
   <string name="settings_rail_title">Betűsáv megjelenítése</string>
-  <string name="settings_rail_size_title">Méret</string>
-  <string name="settings_rail_size_compact">Kompakt</string>
-  <string name="settings_rail_size_default">Alapértelmezett</string>
-  <string name="settings_rail_size_large">Nagy</string>
+  <string name="settings_rail_letter_size_title">Betűk mérete</string>
+  <string name="settings_rail_spacing_title">Betűk távolsága</string>
   <string name="settings_search_synonyms_rail_size">nagyobb betűk, nagyítás, hüvelykujj, érintési terület</string>
-  <string name="settings_rail_follows_title">A sáv követi az ujját</string>
-  <string name="settings_rail_follows_summary">Rövidebb, fel-le mozog</string>
+  <string name="settings_search_synonyms_rail_spacing">szorosabb, tágabb, köz, magasság, nyújtás</string>
   <string name="settings_rail_letters_on_home_title">Betűk a kezdőképernyőn</string>
   <string name="settings_rail_letters_on_home_summary">Különben a szél érintésekor</string>
   <string name="settings_tick_title">Haptikus visszajelzés</string>
@@ -448,7 +445,7 @@
   <string name="settings_root_icons">Ikoncsomag, alakzat</string>
   <string name="settings_root_text">Betűtípus, méret, nyelv</string>
   <string name="settings_root_home">Kedvencek, javaslatok, forgatás</string>
-  <string name="settings_root_rail">Pozíció, rezgés, rendezés</string>
+  <string name="settings_root_rail">Méret, távolság, pozíció</string>
   <string name="settings_root_glance">Órastílus, lépések, Bluetooth</string>
   <string name="settings_root_dast_button">Koppintás és csúsztatás művelete</string>
   <string name="settings_root_modes">Ütemezések, NFC-címkék</string>

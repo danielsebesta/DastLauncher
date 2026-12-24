@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets.picker
 
 import dev.sebesta.dastlauncher.core.model.AppSection
+import java.text.Normalizer
 import java.util.Locale
 
 internal data class WidgetPickerListModel(
@@ -38,7 +39,8 @@ internal fun widgetPickerListModel(
     val sorted = groups.distinctBy { it.pickerGroupKey() }.sortedWith(
         compareBy<WidgetProviderGroup> { group ->
             if (sectionLetter(group.appLabel, locale) == AppSection.OTHER) 1 else 0
-        }.thenBy { collator.getCollationKey(it.appLabel) }
+        }.thenBy { collator.getCollationKey(sectionLetter(it.appLabel, locale)) }
+            .thenBy { collator.getCollationKey(it.appLabel) }
             .thenBy { it.packageName },
     )
     val entries = mutableListOf<WidgetPickerListEntry>()
@@ -88,5 +90,7 @@ internal fun sectionLetter(label: String, locale: Locale): String {
     val first = trimmed.codePointAt(0)
     if (!Character.isLetter(first)) return AppSection.OTHER
     val letter = String(Character.toChars(first))
+    val base = Normalizer.normalize(letter, Normalizer.Form.NFD).first().uppercaseChar()
+    if (base in 'A'..'Z') return base.toString()
     return letter.lowercase(locale).replaceFirstChar { it.titlecase(locale) }
 }

@@ -86,7 +86,8 @@ class WidgetPickerSectionsTest {
     @Test
     fun `sectionLetter titlecases letters and maps symbols to other`() {
         assertEquals("A", sectionLetter("alza", Locale.ENGLISH))
-        assertEquals("Č", sectionLetter("červená", Locale.forLanguageTag("cs")))
+        assertEquals("C", sectionLetter("červená", Locale.forLanguageTag("cs")))
+        assertEquals("Ж", sectionLetter("журнал", Locale.forLanguageTag("uk")))
         assertEquals(AppSection.OTHER, sectionLetter("123 Photos", Locale.ENGLISH))
         assertEquals(AppSection.OTHER, sectionLetter("", Locale.ENGLISH))
     }

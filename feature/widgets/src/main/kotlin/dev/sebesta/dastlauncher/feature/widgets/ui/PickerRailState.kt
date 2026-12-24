@@ -12,11 +12,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.util.lerp
 import dev.sebesta.dastlauncher.core.ui.rail.RailController
+import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
+import dev.sebesta.dastlauncher.feature.widgets.picker.PickerRailSections
+import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPickerListModel
 
 @Stable
-internal class PickerRailState(private val listState: LazyListState, private val firstIndexes: List<Int>) :
-    RailController.Listener {
+internal class PickerRailState(
+    private val listState: LazyListState,
+    private val firstIndexes: List<Int>,
+    val sections: PickerRailSections,
+) : RailController.Listener {
     var controller: RailController? by mutableStateOf(null)
 
     private var jumpedTo: Int? by mutableStateOf(null)
@@ -25,11 +31,13 @@ internal class PickerRailState(private val listState: LazyListState, private val
 
     val shownSection: Int by derivedStateOf { jumpedTo ?: sectionOf(listState.firstVisibleItemIndex) }
 
+    val shownEntry: Int get() = sections.entryOf(shownSection)
+
     fun sectionOf(item: Int): Int = firstIndexes.indexOfLast { it <= item }.coerceAtLeast(0)
 
     fun alphaOf(section: Int): Float {
         val rail = controller ?: return 1f
-        if (section == rail.selectedEntry.intValue) return 1f
+        if (section == sections.sectionOf(rail.selectedEntry.intValue)) return 1f
         return lerp(1f, RailTokens.DIMMED_ALPHA, rail.strength.value.coerceIn(0f, 1f))
     }
 
@@ -37,6 +45,8 @@ internal class PickerRailState(private val listState: LazyListState, private val
         jumpedTo = section
         firstIndexes.getOrNull(section)?.let(listState::requestScrollToItem)
     }
+
+    fun jumpToEntry(entry: Int) = jumpTo(sections.sectionToward(entry, from = shownEntry))
 
     fun onDragged() {
         jumpedTo = null
@@ -46,7 +56,7 @@ internal class PickerRailState(private val listState: LazyListState, private val
         if (beforeTouch == null) {
             beforeTouch = listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset
         }
-        jumpTo(entry)
+        jumpTo(sections.sectionOf(entry))
     }
 
     override fun onReleased(entry: Int, launchHighlighted: Boolean) {
@@ -63,8 +73,18 @@ internal class PickerRailState(private val listState: LazyListState, private val
 }
 
 @Composable
-internal fun rememberPickerRailState(listState: LazyListState, firstIndexes: List<Int>): PickerRailState {
-    val state = remember(listState, firstIndexes) { PickerRailState(listState, firstIndexes) }
+internal fun rememberPickerRailState(
+    model: WidgetPickerListModel,
+    listState: LazyListState,
+    setup: RailSetup?,
+): PickerRailState {
+    val state = remember(model, listState, setup?.entries) {
+        PickerRailState(
+            listState = listState,
+            firstIndexes = model.letters.mapNotNull(model::firstIndexFor),
+            sections = PickerRailSections(setup?.entries.orEmpty(), model.letters),
+        )
+    }
     LaunchedEffect(state) {
         listState.interactionSource.interactions.collect { if (it is DragInteraction.Start) state.onDragged() }
     }

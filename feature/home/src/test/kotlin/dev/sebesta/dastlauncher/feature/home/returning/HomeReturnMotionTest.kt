@@ -18,15 +18,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
 import dev.sebesta.dastlauncher.core.ui.launch.LandingSpot
+import dev.sebesta.dastlauncher.core.ui.launch.LaunchEcho
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIconOwner
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
@@ -72,7 +76,7 @@ class HomeReturnMotionTest {
     )
 
     private val icons get() = activity.launchIcons
-    private val motion by lazy { HomeReturnMotion(icons, carrier) { 0L } }
+    private val motion by lazy { HomeReturnMotion(icons, home, carrier) { 0L } }
     private val control = SurfaceControl.Builder().setName("icon").build()
     private val carrier = object : IconCarrier {
         override suspend fun carry(spot: LandingSpot, whileDrawn: suspend (SurfaceControl) -> Unit) =
@@ -81,6 +85,16 @@ class HomeReturnMotionTest {
     private var carrierMillis = 0L
     private var carrierFails = false
     private lateinit var scope: CoroutineScope
+    private val home = object : LandingHome {
+        override var isAtRest = true
+
+        override fun rest() {
+            isAtRest = true
+            iconTop = 300
+        }
+    }
+    private var iconTop by mutableIntStateOf(300)
+    private var iconPlace by mutableStateOf(IconPlace.Home)
     private var iconShown by mutableStateOf(true)
     private var shortcut: ShortcutKey? by mutableStateOf(null)
     private val spec = tween<Float>(durationMillis = 200)
@@ -89,8 +103,10 @@ class HomeReturnMotionTest {
         activity.setContent {
             scope = rememberCoroutineScope()
             Box(Modifier.fillMaxSize()) {
-                if (iconShown) Box(Modifier.offset(20.dp, 300.dp).launchIcon(maps).size(48.dp))
-                shortcut?.let { Box(Modifier.offset(20.dp, 400.dp).launchIcon(it.stableId).size(48.dp)) }
+                if (iconShown) Box(Modifier.offset(20.dp, iconTop.dp).launchIcon(maps, iconPlace).size(48.dp))
+                shortcut?.let {
+                    Box(Modifier.offset(20.dp, 400.dp).launchIcon(it.stableId, IconPlace.Home).size(48.dp))
+                }
             }
         }
         compose.waitForIdle()
@@ -329,5 +345,73 @@ class HomeReturnMotionTest {
         resume(contract())
         advance(400)
         assertTrue(answers.isEmpty())
+    }
+
+    private fun change(block: () -> Unit) {
+        compose.runOnUiThread {
+            block()
+            Snapshot.sendApplyNotifications()
+        }
+        advance(64)
+    }
+
+    private fun returnAfterLaunch() {
+        compose.runOnUiThread { icons.onLaunched(maps) }
+        stop()
+        compose.runOnUiThread { scope.launch { icons.echo.rest() } }
+        launchEcho = icons.echo.request
+        resume(contract())
+        advance(400)
+    }
+
+    private var launchEcho: LaunchEcho.Request? = null
+
+    private fun assertNothingLanded() {
+        assertTrue(answers.isEmpty())
+        assertSame("no icon bounces", launchEcho, icons.echo.request)
+        assertFalse(motion.isLanding)
+    }
+
+    @Test
+    fun `an icon outside Home is no place to land and does not bounce`() {
+        show()
+        listOf(IconPlace.AppList, IconPlace.Search, IconPlace.Folder).forEach { place ->
+            change { iconPlace = place }
+            returnAfterLaunch()
+            assertNothingLanded()
+        }
+    }
+
+    @Test
+    fun `a favourite scrolled out of the window or cut by its edge is no place to land`() {
+        show()
+        listOf(-60, -4, 700, 900).forEach { top ->
+            change { iconTop = top }
+            returnAfterLaunch()
+            assertNothingLanded()
+        }
+    }
+
+    @Test
+    fun `home comes to rest first and only the resting place is sent`() {
+        show()
+        change { iconTop = 100 }
+        assertEquals(200f, checkNotNull(icons.boundsOf(maps)).top)
+        home.isAtRest = false
+
+        returnAfterLaunch()
+
+        assertEquals(setOf(RectF(40f, 600f, 136f, 696f)), answers.map { it.iconPosition() }.toSet())
+    }
+
+    @Test
+    fun `an icon that is gone or has moved leaves no old place behind`() {
+        show()
+        change { iconTop = 200 }
+        assertEquals(400f, checkNotNull(icons.landingSpot { it == maps }).bounds.top)
+
+        change { iconShown = false }
+        assertNull(icons.landingSpot { true })
+        assertNull(icons.boundsOf(maps))
     }
 }

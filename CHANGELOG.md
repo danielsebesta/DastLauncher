@@ -23,6 +23,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - In the open app list, a swipe from the screen edge at the height of the alphabet goes back to Home, on either side. Tapping and sliding along the letters works as before.
 - A widget set to full width reaches both edges of the screen; a thin gap used to stay at the sides.
 - Pulling the top edge of a widget no longer stretches it at the bottom. The bottom edge stays put while you drag.
+- Going Home with a swipe from an app that has no icon on Home no longer leaves a stray icon on the wallpaper. The app just closes.
 
 ## [0.1.6] - 2026-12-23
 

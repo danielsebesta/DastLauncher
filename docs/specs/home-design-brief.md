@@ -144,7 +144,7 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 ## 9. Launch and return animations
 
 - Launch: every icon tracks its window bounds; launches pass those `sourceBounds` to
-  `LauncherApps.startMainActivity` with `ActivityOptions.makeClipRevealAnimation` (or scale-up) anchored on the icon.
+  `LauncherApps.startMainActivity` with `ActivityOptions.makeScaleUpAnimation` anchored on the icon.
 - Return from an app: rules 50a and 50b of [home-and-rail.md](home-and-rail.md). Where the system offers the gesture
   navigation contract the window lands in the icon; elsewhere home settles from 97.5 % and the icon bounces once.
   Reduced motion: none.

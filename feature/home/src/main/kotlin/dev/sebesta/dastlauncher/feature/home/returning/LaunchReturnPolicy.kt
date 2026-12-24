@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.returning
 
+import android.content.Context
 import android.os.SystemClock
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import javax.inject.Inject
 
@@ -8,72 +10,79 @@ internal class LaunchReturnPolicy(
     private val resumedApps: ResumedApps,
     private val elapsedClock: () -> Long,
     private val wallClock: () -> Long,
-    private val windowMillis: Long = RETURN_WINDOW_MILLIS,
+    private val recentsPackage: () -> String? = { null },
 ) {
     @Inject
-    constructor(resumedApps: ResumedApps) : this(resumedApps, SystemClock::elapsedRealtime, System::currentTimeMillis)
+    constructor(resumedApps: ResumedApps, @ApplicationContext context: Context) : this(
+        resumedApps,
+        SystemClock::elapsedRealtime,
+        System::currentTimeMillis,
+        context.resources::recentsPackage,
+    )
 
-    private var pending: PendingLaunch? = null
+    private var launch: Launch? = null
 
-    val keepsPlaceWhileAway: Boolean
-        @Synchronized
-        get() = pending?.surface?.keepsPlace == true
+    var isAway = false
+        private set
 
-    val keepsPlaceNow: Boolean
-        @Synchronized
-        get() = pending?.let { it.surface.keepsPlace && it.isRecent() } == true
+    var layer = ReturnLayer.Home
+        private set
 
-    @Synchronized
-    fun onLaunched(packageName: String?, surface: LaunchSurface) {
-        pending = PendingLaunch(packageName, surface, elapsedClock(), wallClock())
+    val isReturning: Boolean
+        get() = isAway || launch?.isFresh() == true
+
+    fun onLaunched(app: LaunchedApp, from: ReturnLayer) {
+        launch = Launch(app, from, elapsedClock(), wallClock())
     }
 
-    @Synchronized
-    fun onReturned(): ReturnDecision? {
-        val launch = pending ?: return null
-        pending = null
-        return when {
-            !launch.surface.keepsPlace -> ReturnDecision.Home
-            !launch.isRecent() -> ReturnDecision.Home
-            otherAppCameUp(launch) -> ReturnDecision.Home
-            else -> ReturnDecision.KeepPlace
-        }
+    fun onLeft(): Boolean {
+        if (!isAway && launch?.isFresh() == false) launch = null
+        isAway = true
+        return launch?.layer?.isKept == true
     }
 
-    @Synchronized
-    fun onHomePressed(): ReturnDecision {
-        pending = null
-        return ReturnDecision.Home
+    fun onHomeIntent(closing: ClosingApp?, hasOwnIcon: (ClosingApp) -> Boolean): ReturnLayer {
+        layer = if (isReturning) layerAfter(closing, hasOwnIcon) else ReturnLayer.Home
+        launch = null
+        isAway = false
+        return layer
     }
 
-    @Synchronized
+    fun onResumed(): ReturnLayer {
+        if (isAway) layer = layerAfter(closing = null) { false }
+        launch = null
+        isAway = false
+        return layer
+    }
+
     fun forget() {
-        pending = null
+        launch = null
+        layer = ReturnLayer.Home
     }
 
-    @Synchronized
-    fun onScreenOff(): ReturnDecision {
-        pending = null
-        return ReturnDecision.Home
+    private fun layerAfter(closing: ClosingApp?, hasOwnIcon: (ClosingApp) -> Boolean): ReturnLayer {
+        val launch = launch?.takeIf { it.layer.isKept } ?: return ReturnLayer.Home
+        val isDirectReturn = closing?.let { launch.app.isClosing(it, hasOwnIcon) } ?: !otherAppCameLast(launch)
+        return if (isDirectReturn) launch.layer else ReturnLayer.Home
     }
 
-    private fun PendingLaunch.isRecent(): Boolean = elapsedClock() - atElapsedMillis <= windowMillis
-
-    private fun otherAppCameUp(launch: PendingLaunch): Boolean {
-        val launched = launch.packageName ?: return false
-        val resumed = resumedApps.resumedBetween(launch.atWallMillis, wallClock()) ?: return false
-        return resumed.any { it != launched && it !in PASSING_SYSTEM_SCREENS }
+    private fun otherAppCameLast(launch: Launch): Boolean {
+        val passing = PASSING_SYSTEM_SCREENS + setOfNotNull(recentsPackage())
+        val last = resumedApps.resumedBetween(launch.atWallMillis, wallClock())?.lastOrNull { it !in passing }
+        return last != null && last != launch.app.packageName
     }
 
-    private class PendingLaunch(
-        val packageName: String?,
-        val surface: LaunchSurface,
+    private fun Launch.isFresh(): Boolean = elapsedClock() - atElapsedMillis <= LEAVING_MILLIS
+
+    private class Launch(
+        val app: LaunchedApp,
+        val layer: ReturnLayer,
         val atElapsedMillis: Long,
         val atWallMillis: Long,
     )
 }
 
-internal const val RETURN_WINDOW_MILLIS: Long = 6_000L
+internal const val LEAVING_MILLIS: Long = 5_000L
 
 internal val PASSING_SYSTEM_SCREENS: Set<String> = setOf(
     "android",

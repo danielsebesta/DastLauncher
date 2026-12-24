@@ -31,6 +31,8 @@ import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
 import dev.sebesta.dastlauncher.feature.home.modes.ModeLifecycleEffect
+import dev.sebesta.dastlauncher.feature.home.returning.ClosingApp
+import dev.sebesta.dastlauncher.feature.home.returning.ClosingAppReader
 
 @Composable
 fun HomeRoute(
@@ -74,7 +76,7 @@ fun HomeRoute(
     )
 
     val onEvent = rememberHostEvents(viewModel, summaryViewModel, onOpenSearch, onOpenSettings, onAddWidget)
-    HomePressEffect(activity) { viewModel.onEvent(HomeEvent.HomePressed) }
+    HomePressEffect(activity, viewModel::onHomePressed)
     HomeScreen(
         state = uiState,
         onEvent = onEvent,
@@ -88,7 +90,7 @@ fun HomeRoute(
         loadShortcutRowIcon = viewModel::loadShortcutRowIcon,
         cover = cover,
         covered = covered,
-        keepsPlaceOnArrival = viewModel::keepsPlaceOnArrival,
+        returnLayer = viewModel::returnLayer,
     )
 }
 
@@ -212,11 +214,12 @@ private fun Context.startActivityOrFalse(intent: Intent): Boolean = try {
 }
 
 @Composable
-private fun HomePressEffect(activity: ComponentActivity?, onHomePress: () -> Unit) {
+private fun HomePressEffect(activity: ComponentActivity?, onHomePress: (ClosingApp?) -> Unit) {
     val currentOnHomePress by rememberUpdatedState(onHomePress)
     DisposableEffect(activity) {
+        val closingApps = activity?.let(::ClosingAppReader)
         val listener = Consumer<Intent> { intent ->
-            if (intent.hasCategory(Intent.CATEGORY_HOME)) currentOnHomePress()
+            if (intent.hasCategory(Intent.CATEGORY_HOME)) currentOnHomePress(closingApps?.closingApp(intent))
         }
         activity?.addOnNewIntentListener(listener)
         onDispose { activity?.removeOnNewIntentListener(listener) }

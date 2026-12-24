@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -37,6 +38,7 @@ import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.data.library.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -88,7 +90,7 @@ class HomeReturnMotionTest {
     private val home = object : LandingHome {
         override var isAtRest = true
 
-        override var keepsPlace = false
+        override var layer = ReturnLayer.Home
 
         override fun rest() {
             isAtRest = true
@@ -98,6 +100,7 @@ class HomeReturnMotionTest {
     private var iconTop by mutableIntStateOf(300)
     private var iconPlace by mutableStateOf(IconPlace.Home)
     private var iconShown by mutableStateOf(true)
+    private var favouriteShown by mutableStateOf(false)
     private var shortcut: ShortcutKey? by mutableStateOf(null)
     private val spec = tween<Float>(durationMillis = 200)
 
@@ -106,6 +109,7 @@ class HomeReturnMotionTest {
             scope = rememberCoroutineScope()
             Box(Modifier.fillMaxSize()) {
                 if (iconShown) Box(Modifier.offset(20.dp, iconTop.dp).launchIcon(maps, iconPlace).size(48.dp))
+                if (favouriteShown) Box(Modifier.offset(20.dp, 60.dp).launchIcon(maps, IconPlace.Home).size(48.dp))
                 shortcut?.let {
                     Box(Modifier.offset(20.dp, 400.dp).launchIcon(it.stableId, IconPlace.Home).size(48.dp))
                 }
@@ -388,8 +392,10 @@ class HomeReturnMotionTest {
     fun `a kept list or folder stays and takes the window back into its own icon`() {
         show()
         home.isAtRest = false
-        home.keepsPlace = true
-        listOf(IconPlace.AppList to 100, IconPlace.Folder to 220).forEach { (place, top) ->
+        val kept = listOf(ReturnLayer.AppList to 100, ReturnLayer.Folder to 220, ReturnLayer.ScrolledHome to 160)
+        kept.forEach { (layer, top) ->
+            val place = layer.place
+            home.layer = layer
             answers.clear()
             change {
                 iconPlace = place
@@ -415,19 +421,33 @@ class HomeReturnMotionTest {
     }
 
     @Test
-    fun `a kept list takes in only the app that was opened from it`() {
+    fun `a kept list without the icon of the closing app takes nothing in`() {
         show()
         change { iconPlace = IconPlace.AppList }
         home.isAtRest = false
-        home.keepsPlace = true
-        compose.runOnUiThread { icons.onLaunched(AppEntryId("com.camera", "com.camera.Main", 0L)) }
+        home.layer = ReturnLayer.AppList
+        compose.runOnUiThread { icons.onLaunched(maps) }
         stop()
 
-        resume(contract())
+        resume(contract(packageName = "com.camera"))
         advance(400)
 
         assertTrue(answers.isEmpty())
         assertFalse(home.isAtRest)
+    }
+
+    @Test
+    fun `an app that home opened in another way still lands in its own row`() {
+        show()
+        change { iconPlace = IconPlace.AppList }
+        home.isAtRest = false
+        home.layer = ReturnLayer.AppList
+        stop()
+
+        resume(contract())
+        advance(64)
+
+        assertEquals(600f, checkNotNull(answers.first().iconPosition()).top)
     }
 
     @Test
@@ -441,28 +461,104 @@ class HomeReturnMotionTest {
     }
 
     @Test
-    fun `home comes to rest first and only the resting place is sent`() {
+    fun `a home that has to come to rest first is no place to land`() {
         show()
         change { iconTop = 100 }
-        assertEquals(200f, checkNotNull(icons.boundsOf(maps)).top)
         home.isAtRest = false
 
         returnAfterLaunch()
 
-        assertEquals(setOf(RectF(40f, 600f, 136f, 696f)), answers.map { it.iconPosition() }.toSet())
+        assertTrue(home.isAtRest)
+        assertNothingLanded()
     }
 
     @Test
-    fun `the icon rides in the window also when home had to come to rest first`() {
+    fun `a favourite opened from the kept list lands in the list although home has it too`() {
         show()
+        change { iconPlace = IconPlace.AppList }
         home.isAtRest = false
+        home.layer = ReturnLayer.AppList
+        change { favouriteShown = true }
+
+        returnAfterLaunch()
+
+        assertEquals(setOf(600f), answers.map { checkNotNull(it.iconPosition()).top }.toSet())
+    }
+
+    @Test
+    fun `of two rows of one app the window lands in the one that was tapped`() {
+        show()
+        change { favouriteShown = true }
+        home.isAtRest = false
+        home.layer = ReturnLayer.AppList
+        compose.runOnUiThread {
+            icons.boundsOf(maps, near = Rect(0f, 100f, 720f, 240f))
+            icons.onLaunched(maps)
+        }
         stop()
 
         resume(contract())
         advance(64)
 
-        assertTrue(iconIsHidden())
-        assertSame(control, answers.last().iconSurface())
+        assertEquals(120f, checkNotNull(answers.first().iconPosition()).top)
+    }
+
+    @Test
+    fun `a lookup for a launch that failed leaves no wrong icon behind`() {
+        show()
+        change { shortcut = ShortcutKey("com.maps", "home", ProfileKind.Personal) }
+        home.isAtRest = false
+        home.layer = ReturnLayer.ScrolledHome
+        compose.runOnUiThread {
+            icons.boundsOf(shortcut?.stableId)
+            icons.onLaunched(maps)
+        }
+        stop()
+
+        resume(contract())
+        advance(64)
+
+        assertEquals(600f, checkNotNull(answers.first().iconPosition()).top)
+    }
+
+    @Test
+    fun `an icon that leaves the screen while the window lands is followed by no other icon`() {
+        show()
+        change { iconPlace = IconPlace.AppList }
+        home.layer = ReturnLayer.AppList
+        compose.runOnUiThread { icons.onLaunched(maps) }
+        stop()
+        resume(contract())
+        advance(32)
+        val sent = answers.size
+
+        change { iconTop = 900 }
+
+        assertEquals(sent, answers.size)
+    }
+
+    @Test
+    fun `home without a contract is at rest before its first frame`() {
+        show()
+        home.isAtRest = false
+        stop()
+
+        compose.runOnUiThread { scope.launch(start = CoroutineStart.UNDISPATCHED) { motion.onResumed(spec) } }
+
+        assertTrue(home.isAtRest)
+    }
+
+    @Test
+    fun `a kept list is left alone without a contract`() {
+        show()
+        home.isAtRest = false
+        home.layer = ReturnLayer.AppList
+        stop()
+
+        resume()
+        advance(64)
+
+        assertFalse(home.isAtRest)
     }
 
     @Test

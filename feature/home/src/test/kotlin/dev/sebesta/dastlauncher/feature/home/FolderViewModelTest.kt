@@ -24,8 +24,9 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
+import dev.sebesta.dastlauncher.feature.home.returning.ClosingApp
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
-import dev.sebesta.dastlauncher.feature.home.returning.RETURN_WINDOW_MILLIS
+import dev.sebesta.dastlauncher.feature.home.returning.ReturnLayer
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -178,7 +179,7 @@ class FolderViewModelTest {
     }
 
     @Test
-    fun anAppOpenedFromAFolderLeavesItOpenForAQuickWayBack() = runTest {
+    fun anAppOpenedFromAFolderLeavesItOpenForTheWayBack() = runTest {
         val (viewModel, id) = withFolder(maps)
         viewModel.onEvent(HomeEvent.Started)
         viewModel.onEvent(HomeFolderEvent.Opened(id))
@@ -186,23 +187,58 @@ class FolderViewModelTest {
         viewModel.sheetEvent(AppPopupEvent.LaunchMember("${maps.id.packageName}/Main/0"))
         assertEquals("Travel", viewModel.ready().folderSheet?.name)
         viewModel.onEvent(HomeEvent.Stopped)
-        elapsed += RETURN_WINDOW_MILLIS - 1
+        elapsed += 30_000
         viewModel.onEvent(HomeEvent.Started)
+        viewModel.onEvent(HomeEvent.Resumed)
         runCurrent()
 
         assertEquals("Travel", viewModel.ready().folderSheet?.name)
     }
 
     @Test
-    fun aFolderClosesWhenTheWayBackTookTooLong() = runTest {
+    fun aCoverThatNeverStopsHomeLeavesTheFolderOpen() = runTest {
+        val (viewModel, id) = withFolder(maps)
+        viewModel.onEvent(HomeEvent.Started)
+        viewModel.onEvent(HomeEvent.Resumed)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.onEvent(HomeEvent.Resumed)
+        runCurrent()
+
+        assertEquals("Travel", viewModel.ready().folderSheet?.name)
+    }
+
+    @Test
+    fun anAppOpenedAfterTheFolderWasClosedReturnsToItsOwnLayer() = runTest {
+        val (viewModel, id) = withFolder(maps)
+        viewModel.onEvent(HomeEvent.Started)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+        viewModel.sheetEvent(AppPopupEvent.LaunchMember("${maps.id.packageName}/Main/0"))
+        viewModel.onEvent(HomeEvent.Stopped)
+        viewModel.onEvent(HomeEvent.Started)
+        viewModel.onEvent(HomeEvent.Resumed)
+        assertEquals(ReturnLayer.Folder, viewModel.returnLayer())
+
+        viewModel.sheetEvent(AppPopupEvent.Close)
+        viewModel.onEvent(HomeEvent.AppListOpenChanged(open = true))
+        viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
+        viewModel.onEvent(HomeEvent.Stopped)
+        viewModel.onEvent(HomeEvent.Resumed)
+
+        assertEquals(ReturnLayer.AppList, viewModel.returnLayer())
+    }
+
+    @Test
+    fun aFolderClosesOnTheWayBackFromAnotherApp() = runTest {
         val (viewModel, id) = withFolder(maps)
         viewModel.onEvent(HomeEvent.Started)
         viewModel.onEvent(HomeFolderEvent.Opened(id))
         viewModel.sheetEvent(AppPopupEvent.LaunchMember("${maps.id.packageName}/Main/0"))
         viewModel.onEvent(HomeEvent.Stopped)
 
-        elapsed += RETURN_WINDOW_MILLIS + 1
         viewModel.onEvent(HomeEvent.Started)
+        viewModel.onHomePressed(ClosingApp("com.example.chat", "com.example.chat.Main", 0L))
+        viewModel.onEvent(HomeEvent.Resumed)
         runCurrent()
 
         assertNull(viewModel.ready().folderSheet)

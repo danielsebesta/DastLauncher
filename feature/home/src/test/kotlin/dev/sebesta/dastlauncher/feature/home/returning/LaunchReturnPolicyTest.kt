@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.home.returning
 import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -12,6 +11,7 @@ class LaunchReturnPolicyTest {
     private var wall = 1_700_000_000_000L
     private var resumed: List<String>? = null
     private var asked: Pair<Long, Long>? = null
+    private var iconsOf = emptySet<String>()
 
     private val policy = LaunchReturnPolicy(
         resumedApps = ResumedApps { from, to ->
@@ -20,6 +20,7 @@ class LaunchReturnPolicyTest {
         },
         elapsedClock = { elapsed },
         wallClock = { wall },
+        recentsPackage = { RECENTS },
     )
 
     private fun pass(millis: Long) {
@@ -27,137 +28,174 @@ class LaunchReturnPolicyTest {
         wall += millis
     }
 
-    @Test
-    fun backFromTheAppListWithinTheWindowKeepsThePlace() {
-        policy.onLaunched(MAPS, LaunchSurface.AppList)
-        pass(RETURN_WINDOW_MILLIS - 1)
+    private fun openMaps(from: ReturnLayer = ReturnLayer.AppList) {
+        policy.onLaunched(LaunchedApp(MAPS, profileSerial = 0L, activityName = MAPS_MAIN), from)
+        pass(300)
+        policy.onLeft()
+    }
 
-        assertEquals(ReturnDecision.KeepPlace, policy.onReturned())
+    private fun homeFrom(packageName: String, activityName: String = "$packageName.Main", serial: Long = 0L) =
+        policy.onHomeIntent(ClosingApp(packageName, activityName, serial)) { it.activityName in iconsOf }
+
+    private fun homeWithoutAContract() = policy.onHomeIntent(closing = null) { false }
+
+    @Test
+    fun theHomeGestureReturnsToTheLayerTheAppWasOpenedFrom() {
+        ReturnLayer.entries.forEach { layer ->
+            openMaps(from = layer)
+            pass(2_000)
+
+            assertEquals(layer, homeFrom(MAPS, MAPS_MAIN))
+            assertEquals(layer, policy.layer)
+        }
     }
 
     @Test
-    fun backFromAFolderWithinTheWindowKeepsThePlace() {
-        policy.onLaunched(MAPS, LaunchSurface.Folder)
+    fun halfAMinuteOrAnHourInTheAppChangesNothing() {
+        listOf(30_000L, 3_600_000L).forEach { stay ->
+            openMaps()
+            pass(stay)
+
+            assertEquals(ReturnLayer.AppList, homeFrom(MAPS, MAPS_MAIN))
+        }
+    }
+
+    @Test
+    fun backAndTheHomeButtonReturnToTheListToo() {
+        openMaps()
+        pass(30_000)
+        assertEquals(ReturnLayer.AppList, policy.onResumed())
+
+        openMaps()
+        pass(30_000)
+        assertEquals(ReturnLayer.AppList, homeWithoutAContract())
+    }
+
+    @Test
+    fun theHomeGestureFromAnotherAppGoesHome() {
+        openMaps()
         pass(2_000)
 
-        assertEquals(ReturnDecision.KeepPlace, policy.onReturned())
+        assertEquals(ReturnLayer.Home, homeFrom(CHAT))
+        assertEquals(ReturnLayer.Home, policy.onResumed())
     }
 
     @Test
-    fun backAfterTheWindowGoesHome() {
-        policy.onLaunched(MAPS, LaunchSurface.AppList)
-        pass(RETURN_WINDOW_MILLIS + 1)
+    fun theSameAppInAnotherProfileIsAnotherApp() {
+        openMaps()
 
-        assertEquals(ReturnDecision.Home, policy.onReturned())
+        assertEquals(ReturnLayer.Home, homeFrom(MAPS, MAPS_MAIN, serial = 10L))
     }
 
     @Test
-    fun theWindowFollowsTheElapsedClockNotTheWallClock() {
-        policy.onLaunched(MAPS, LaunchSurface.AppList)
-        elapsed += 1_000
-        wall -= 3_600_000
+    fun anotherIconOfTheSamePackageIsAnotherApp() {
+        iconsOf = setOf("$MAPS.Timeline")
+        openMaps()
 
-        assertEquals(ReturnDecision.KeepPlace, policy.onReturned())
+        assertEquals(ReturnLayer.Home, homeFrom(MAPS, "$MAPS.Timeline"))
     }
 
     @Test
-    fun anotherAppSeenInBetweenGoesHome() {
-        policy.onLaunched(MAPS, LaunchSurface.AppList)
-        pass(3_000)
-        resumed = listOf(MAPS, "com.example.chat", MAPS)
+    fun aScreenWithoutAnIconBelongsToTheAppThatWasOpened() {
+        openMaps()
 
-        assertEquals(ReturnDecision.Home, policy.onReturned())
+        assertEquals(ReturnLayer.AppList, homeFrom(MAPS, "$MAPS.Navigation"))
     }
 
     @Test
-    fun usageEventsAreAskedForTheTimeSinceTheLaunch() {
-        val launchedAt = wall
-        policy.onLaunched(MAPS, LaunchSurface.AppList)
-        pass(3_000)
+    fun theDecisionIsMadeOnceAndResumingDoesNotChangeIt() {
+        openMaps()
+        homeFrom(MAPS, MAPS_MAIN)
+        resumed = listOf(CHAT)
 
-        policy.onReturned()
-
-        assertEquals(launchedAt to wall, asked)
+        assertEquals(ReturnLayer.AppList, policy.onResumed())
     }
 
     @Test
-    fun onlyTheLaunchedAppAndPassingSystemScreensKeepThePlace() {
-        policy.onLaunched(MAPS, LaunchSurface.AppList)
-        pass(3_000)
-        resumed = listOf(MAPS, "com.android.systemui", "com.google.android.permissioncontroller", MAPS)
+    fun theNextPressOfHomeGoesHome() {
+        openMaps()
+        homeFrom(MAPS, MAPS_MAIN)
+        policy.onResumed()
 
-        assertEquals(ReturnDecision.KeepPlace, policy.onReturned())
+        assertEquals(ReturnLayer.Home, homeWithoutAContract())
     }
 
     @Test
-    fun withoutUsageAccessOnlyTheWindowDecides() {
-        policy.onLaunched(MAPS, LaunchSurface.AppList)
-        pass(3_000)
-        resumed = null
+    fun aGlimpseOfHomeDuringTheBackGestureForgetsNothing() {
+        openMaps()
+        assertTrue(policy.onLeft())
 
-        assertEquals(ReturnDecision.KeepPlace, policy.onReturned())
+        assertEquals(ReturnLayer.AppList, policy.onResumed())
     }
 
     @Test
-    fun aLaunchFromSearchAlwaysGoesHome() {
-        policy.onLaunched(MAPS, LaunchSurface.Search)
-        pass(500)
+    fun aLaterStopWithoutALaunchLeavesFromHome() {
+        openMaps()
+        policy.onResumed()
 
-        assertFalse(policy.keepsPlaceWhileAway)
-        assertEquals(ReturnDecision.Home, policy.onReturned())
+        assertFalse(policy.onLeft())
+        assertEquals(ReturnLayer.Home, policy.onResumed())
     }
 
     @Test
-    fun aLaunchFromHomeAtRestGoesHome() {
-        policy.onLaunched(MAPS, LaunchSurface.Home)
+    fun aLaunchThatNeverCoveredHomeIsForgottenByTheTimeOfALaterStop() {
+        policy.onLaunched(LaunchedApp(MAPS, 0L, MAPS_MAIN), ReturnLayer.AppList)
+        pass(LEAVING_MILLIS + 1)
 
-        assertEquals(ReturnDecision.Home, policy.onReturned())
+        assertFalse(policy.isReturning)
+        assertFalse(policy.onLeft())
     }
 
     @Test
-    fun theHomeButtonGoesHomeWhateverTheTimeAndForgetsTheLaunch() {
-        policy.onLaunched(MAPS, LaunchSurface.AppList)
-        pass(100)
+    fun theHomeGestureWhileTheAppIsStillOpeningKeepsTheList() {
+        policy.onLaunched(LaunchedApp(MAPS, 0L, MAPS_MAIN), ReturnLayer.AppList)
+        pass(200)
 
-        assertEquals(ReturnDecision.Home, policy.onHomePressed())
-        assertNull(policy.onReturned())
+        assertTrue(policy.isReturning)
+        assertEquals(ReturnLayer.AppList, homeFrom(MAPS, MAPS_MAIN))
     }
 
     @Test
-    fun turningTheScreenOffGoesHomeAndForgetsTheLaunch() {
-        policy.onLaunched(MAPS, LaunchSurface.Folder)
+    fun turningTheScreenOffGoesHome() {
+        openMaps()
+        policy.forget()
 
-        assertEquals(ReturnDecision.Home, policy.onScreenOff())
-        assertFalse(policy.keepsPlaceWhileAway)
-        assertNull(policy.onReturned())
+        assertEquals(ReturnLayer.Home, homeFrom(MAPS, MAPS_MAIN))
     }
 
     @Test
-    fun theLaunchIsForgottenAfterTheFirstReturn() {
-        policy.onLaunched(MAPS, LaunchSurface.AppList)
-        assertTrue(policy.keepsPlaceWhileAway)
+    fun withUsageAccessTheAppSeenLastDecidesWhereNoContractNamesIt() {
+        openMaps()
+        resumed = listOf(MAPS, CHAT)
+        assertEquals(ReturnLayer.Home, policy.onResumed())
 
-        policy.onReturned()
-
-        assertFalse(policy.keepsPlaceWhileAway)
-        assertNull(policy.onReturned())
+        openMaps()
+        resumed = listOf(MAPS, CHAT, RECENTS, MAPS, "com.android.systemui")
+        assertEquals(ReturnLayer.AppList, policy.onResumed())
     }
 
     @Test
-    fun nothingToDecideWithoutALaunch() {
-        assertNull(policy.onReturned())
+    fun theContractNeedsNoUsageEvents() {
+        openMaps()
+
+        homeFrom(MAPS, MAPS_MAIN)
+
+        assertEquals(null, asked)
     }
 
     @Test
-    fun aShortcutWithoutAKnownPackageIsDecidedByTheWindowAlone() {
-        policy.onLaunched(packageName = null, surface = LaunchSurface.AppList)
-        pass(3_000)
-        resumed = listOf("com.example.chat")
+    fun aShortcutReturnsWithItsOwnerFromAnyOfItsScreens() {
+        iconsOf = setOf(MAPS_MAIN)
+        policy.onLaunched(LaunchedApp(MAPS, profileSerial = 0L), ReturnLayer.AppList)
+        policy.onLeft()
 
-        assertEquals(ReturnDecision.KeepPlace, policy.onReturned())
+        assertEquals(ReturnLayer.AppList, homeFrom(MAPS, MAPS_MAIN))
     }
 
     private companion object {
         const val MAPS = "com.example.maps"
+        const val MAPS_MAIN = "com.example.maps.Main"
+        const val CHAT = "com.example.chat"
+        const val RECENTS = "com.example.recents"
     }
 }

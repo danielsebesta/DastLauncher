@@ -20,7 +20,7 @@ internal class GestureProvider(private val activity: Activity) {
 }
 
 @SuppressLint("DiscouragedApi")
-private fun Resources.recentsPackage(): String? {
+internal fun Resources.recentsPackage(): String? {
     val id = getIdentifier("config_recentsComponentName", "string", "android")
     return if (id == 0) null else ComponentName.unflattenFromString(getString(id))?.packageName
 }

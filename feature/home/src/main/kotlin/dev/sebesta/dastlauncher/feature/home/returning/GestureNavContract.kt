@@ -43,13 +43,18 @@ internal class GestureNavContract private constructor(
         const val EXTRA_ICON_SURFACE = "gesture_nav_contract_surface_control"
         const val EXTRA_FINISH_CALLBACK = "gesture_nav_contract_finish_callback"
 
-        fun takeFrom(intent: Intent): GestureNavContract? = try {
-            intent.getBundleExtra(EXTRA_CONTRACT)?.let { extras ->
-                intent.removeExtra(EXTRA_CONTRACT)
-                contractOf(extras)
-            }
+        fun readFrom(intent: Intent): GestureNavContract? = try {
+            intent.getBundleExtra(EXTRA_CONTRACT)?.let(::contractOf)
         } catch (_: RuntimeException) {
             null
+        }
+
+        fun takeFrom(intent: Intent): GestureNavContract? = readFrom(intent).also {
+            try {
+                intent.removeExtra(EXTRA_CONTRACT)
+            } catch (_: RuntimeException) {
+                return null
+            }
         }
 
         private fun contractOf(extras: Bundle): GestureNavContract? {

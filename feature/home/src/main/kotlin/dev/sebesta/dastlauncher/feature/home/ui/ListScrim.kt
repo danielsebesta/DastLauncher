@@ -35,11 +35,11 @@ internal class ListScrim {
 
     var opening by mutableStateOf(false)
 
-    var closesAtOnce = false
-
     val visible: Float get() = scrimVisibleDuringBack(fraction.value, backProgress)
 
     val listAlpha: Float get() = if (opening && backProgress == 0f) 1f else visible
+
+    suspend fun close() = fraction.snapTo(0f)
 
     val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
 
@@ -55,9 +55,7 @@ internal fun rememberListScrim(open: Boolean, reducedMotion: Boolean): ListScrim
     SideEffect { scrim.opening = open }
     LaunchedEffect(open, reducedMotion) {
         val target = if (open) 1f else 0f
-        val atOnce = !open && scrim.closesAtOnce
-        scrim.closesAtOnce = false
-        if (atOnce || reducedMotion || coroutineContext.motionDurationScale() <= 0f) {
+        if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) {
             scrim.fraction.snapTo(target)
         } else {
             scrim.fraction.animateTo(target, spec)

@@ -17,34 +17,27 @@ internal class ExpressionEvaluator(private val angle: AngleUnit) {
         is Node.Number -> Value.Number(checked(node.value))
         is Node.Constant -> Value.Number(checked(if (node.name == "e") E else PI))
         is Node.BooleanLiteral -> Value.Bool(node.value)
-        else -> composite(node)
+        is Node.Not, is Node.Comparison, is Node.And, is Node.Or -> Value.Bool(logical(node))
+        else -> Value.Number(arithmetic(node))
     }
 
-    private fun composite(node: Node): Value = when (node) {
-        is Node.Negate -> Value.Number(checked(numeric(node.operand).negate()))
+    private fun logical(node: Node): Boolean = when (node) {
+        is Node.Not -> !boolean(node.operand)
+        is Node.Comparison -> comparison(node)
+        is Node.And -> boolean(node.left) && boolean(node.right)
+        is Node.Or -> boolean(node.left) || boolean(node.right)
+        else -> throw CalculationException(CalculationError.InvalidArguments)
+    }
 
-        is Node.Not -> Value.Bool(!boolean(node.operand))
-
-        is Node.Binary -> Value.Number(checked(binary(node)))
-
-        is Node.Bitwise ->
-            Value.Number(BitwiseEvaluator.evaluate(node.operation, numeric(node.left), numeric(node.right)))
-
-        is Node.Complement -> Value.Number(BitwiseEvaluator.complement(numeric(node.operand)))
-
-        is Node.Comparison -> Value.Bool(comparison(node))
-
-        is Node.And -> Value.Bool(boolean(node.left) && boolean(node.right))
-
-        is Node.Or -> Value.Bool(boolean(node.left) || boolean(node.right))
-
-        is Node.Factorial -> Value.Number(checked(factorial(numeric(node.operand))))
-
-        is Node.Percent -> Value.Number(checked(numeric(node.operand).movePointLeft(2)))
-
-        is Node.Call -> Value.Number(checked(functions.call(node.function, node.arguments)))
-
-        is Node.Number, is Node.Constant, is Node.BooleanLiteral -> evaluate(node)
+    private fun arithmetic(node: Node): BigDecimal = when (node) {
+        is Node.Negate -> checked(numeric(node.operand).negate())
+        is Node.Binary -> checked(binary(node))
+        is Node.Bitwise -> BitwiseEvaluator.evaluate(node.operation, numeric(node.left), numeric(node.right))
+        is Node.Complement -> BitwiseEvaluator.complement(numeric(node.operand))
+        is Node.Factorial -> checked(factorial(numeric(node.operand)))
+        is Node.Percent -> checked(numeric(node.operand).movePointLeft(2))
+        is Node.Call -> checked(functions.call(node.function, node.arguments))
+        else -> throw CalculationException(CalculationError.InvalidArguments)
     }
 
     private fun numeric(node: Node): BigDecimal = when (val value = evaluate(node)) {

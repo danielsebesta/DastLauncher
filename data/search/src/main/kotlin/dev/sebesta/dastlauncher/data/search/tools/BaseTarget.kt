@@ -9,11 +9,15 @@ internal class BaseTarget private constructor(val expression: String, val radix:
         fun find(text: String): BaseTarget? {
             val (before, word) = splitLastWord(text) ?: return null
             val folded = normalizer.foldText(word)
-            ADVERBS[folded]?.let { return BaseTarget(before, it.radix) }
-            NAMES[folded]?.let { return afterSeparator(before, it.radix) }
+            return ADVERBS[folded]?.let { BaseTarget(before, it.radix) }
+                ?: NAMES[folded]?.let { afterSeparator(before, it.radix) }
+                ?: counted(before, folded)
+        }
+
+        private fun counted(before: String, folded: String): BaseTarget? {
             val radix = folded.toIntOrNull()?.takeIf { it in RADIXES } ?: return null
-            val (counted, base) = splitLastWord(before) ?: return null
-            if (normalizer.foldText(base) !in BASE_WORDS) return null
+            val counted = splitLastWord(before)?.takeIf { normalizer.foldText(it.second) in BASE_WORDS }?.first
+                ?: return null
             return afterSeparator(counted, radix) ?: BaseTarget(counted, radix)
         }
 

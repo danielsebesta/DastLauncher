@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.data.search.tools.CalculationError
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
+import dev.sebesta.dastlauncher.data.search.tools.NumberBase
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
@@ -119,7 +120,11 @@ private fun BasesResultRowPreview() {
             row = SearchRow.Calculation(
                 CalculatorResult.Bases(
                     "0xFF",
-                    listOf(BaseLine(10, "255"), BaseLine(16, "FF"), BaseLine(2, "11111111")),
+                    listOf(
+                        BaseLine(NumberBase.Decimal.radix, "255"),
+                        BaseLine(NumberBase.Hexadecimal.radix, "FF"),
+                        BaseLine(NumberBase.Binary.radix, "11111111"),
+                    ),
                 ),
             ),
             highlighted = true,

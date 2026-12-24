@@ -19,6 +19,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.sebesta.dastlauncher.core.designsystem.component.rememberDastTopAppBarScroll
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesRoute
 import dev.sebesta.dastlauncher.feature.settings.ui.AboutSettingsPage
@@ -45,6 +46,7 @@ internal fun SettingsSubPage(
     clockStyle: GlanceClockStyle,
     clockTapAction: GlanceTapAction,
     dateTapAction: GlanceTapAction,
+    bluetooth: BluetoothSheetState,
 ) {
     val scroll = key(state.page) { rememberDastTopAppBarScroll() }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
@@ -77,6 +79,7 @@ internal fun SettingsSubPage(
             clockStyle = clockStyle,
             clockTapAction = clockTapAction,
             dateTapAction = dateTapAction,
+            bluetooth = bluetooth,
             modifier = Modifier.weight(1f),
         )
     }
@@ -90,6 +93,7 @@ private fun SettingsSubPageBody(
     clockStyle: GlanceClockStyle,
     clockTapAction: GlanceTapAction,
     dateTapAction: GlanceTapAction,
+    bluetooth: BluetoothSheetState,
     modifier: Modifier = Modifier,
 ) {
     when (state.page) {
@@ -101,6 +105,7 @@ private fun SettingsSubPageBody(
             clockStyle = clockStyle,
             clockTapAction = clockTapAction,
             dateTapAction = dateTapAction,
+            bluetooth = bluetooth,
             modifier = modifier,
         )
 

@@ -14,6 +14,8 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
@@ -30,6 +32,7 @@ internal fun GlanceSettingsPage(
     clockTapAction: GlanceTapAction,
     dateTapAction: GlanceTapAction,
     modifier: Modifier = Modifier,
+    bluetooth: BluetoothSheetState = BluetoothSheetState(),
 ) {
     var choosingClockStyle by rememberSaveable { mutableStateOf(false) }
     var choosingTap by rememberSaveable { mutableStateOf<TapTarget?>(null) }
@@ -62,12 +65,10 @@ internal fun GlanceSettingsPage(
                     enabled = enabled,
                 )
             }
-            headerExtras(state, onEvent)
+            headerExtras(state, bluetooth, onEvent)
         }
     }
-    if (choosingClockStyle) {
-        ClockStyleDialog(clockStyle, onEvent, onClose = { choosingClockStyle = false })
-    }
+    if (choosingClockStyle) ClockStyleDialog(clockStyle, onEvent, onClose = { choosingClockStyle = false })
     TapActionDialogs(
         state = state,
         choosing = choosingTap,
@@ -101,7 +102,11 @@ private fun SettingsEvent.bindsLockWithoutService(lockServiceEnabled: Boolean): 
     return action == GlanceTapAction.LockScreen && !lockServiceEnabled
 }
 
-private fun SettingsCardGroupScope.headerExtras(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
+private fun SettingsCardGroupScope.headerExtras(
+    state: SettingsUiState,
+    bluetooth: BluetoothSheetState,
+    onEvent: (SettingsEvent) -> Unit,
+) {
     if (state.steps.available) {
         setting(SearchableSetting.Steps) {
             SettingsSwitchRow(
@@ -115,9 +120,22 @@ private fun SettingsCardGroupScope.headerExtras(state: SettingsUiState, onEvent:
     setting(SearchableSetting.BluetoothDevice) {
         SettingsNavigationRow(
             title = stringResource(GlanceR.string.glance_menu_bluetooth),
+            summary = bluetooth.summary(),
             onClick = { onEvent(SettingsEvent.BluetoothDeviceRequested) },
             enabled = !state.isLoading,
         )
+    }
+}
+
+@Composable
+private fun BluetoothSheetState.summary(): String {
+    val pinned = devices.firstOrNull { it.address == pinnedAddress }
+    return when {
+        !enabled -> stringResource(GlanceR.string.glance_bluetooth_off)
+        access == BluetoothAccess.Missing -> stringResource(GlanceR.string.glance_bluetooth_access_missing)
+        access == BluetoothAccess.Blocked -> stringResource(GlanceR.string.glance_bluetooth_access_blocked)
+        pinnedAddress == null -> stringResource(GlanceR.string.glance_bluetooth_automatic)
+        else -> pinned?.displayName ?: stringResource(GlanceR.string.glance_bluetooth_device)
     }
 }
 

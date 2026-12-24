@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.core.ui.back.BackPreviewHandler
 import dev.sebesta.dastlauncher.core.ui.back.rememberBackPreview
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
@@ -46,6 +47,7 @@ internal fun SettingsScreen(
     clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
     clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
+    bluetooth: BluetoothSheetState = BluetoothSheetState(),
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val backPreview = rememberBackPreview()
@@ -74,6 +76,7 @@ internal fun SettingsScreen(
                         clockStyle = clockStyle,
                         clockTapAction = clockTapAction,
                         dateTapAction = dateTapAction,
+                        bluetooth = bluetooth,
                     )
                 }
             }

@@ -72,6 +72,18 @@
     <item quantity="other">%1$d aplikací v režimech zatím není nainstalovaných. Zůstanou v režimech.</item>
   </plurals>
   <string name="settings_modes_intro">Režimy mění oblíbené, skryté aplikace a tapetu.</string>
+  <string name="settings_modes_scene_work">Práce</string>
+  <string name="settings_modes_scene_evening">Večer</string>
+  <string name="settings_modes_intro_title">Plocha pro každou část dne</string>
+  <string name="settings_modes_intro_text">Režim vymění oblíbené, skryje aplikace, které teď nepotřebujete, a může změnit i tapetu.</string>
+  <string name="settings_modes_card_calm">Méně rozptylování</string>
+  <string name="settings_modes_card_calm_text">Večer bez práce, v práci bez her. Skryté aplikace zůstávají nainstalované.</string>
+  <string name="settings_modes_card_schedule">Podle vašeho dne</string>
+  <string name="settings_modes_card_schedule_text">Ve dnech a hodinách, které si zvolíte. Když režim skončí, máte zpět své oblíbené i všechny aplikace.</string>
+  <string name="settings_modes_card_tag">Nebo jedním přiložením</string>
+  <string name="settings_modes_card_tag_text">Nalepte NFC štítek do auta nebo k posteli a přiložte k němu telefon. Dalším přiložením se vrátíte na Automaticky.</string>
+  <string name="settings_modes_intro_next">Další</string>
+  <string name="settings_modes_group_start">Začněte s</string>
   <string name="settings_modes_group_current">Aktuální režim</string>
   <string name="settings_modes_group_list">Vaše režimy</string>
   <string name="settings_mode_group_home">Na domovské obrazovce</string>

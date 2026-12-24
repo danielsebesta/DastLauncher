@@ -14,6 +14,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Alphabet rail settings have "Show letters on Home". Turn it off for a clean home screen: the letters appear when you touch the edge and stay in the app list.
 - A stack editor for widgets: see every page, change the order, add widgets from Home or new ones, and take pages out. A stack holds up to six widgets.
 - "Reorder favorites" can add apps too: tap "Add apps", tick the ones you want, and drag them into place.
+- Modes introduce themselves on four illustrated cards in the colors of your wallpaper. "Work" and "Evening" are ready to start from.
 
 ### Changed
 - After a short look into an app you opened from the app list or a folder, the list is still where you left it, also with the home gesture. The next press of Home takes you to your favorites.

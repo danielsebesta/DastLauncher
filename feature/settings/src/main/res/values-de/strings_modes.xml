@@ -68,6 +68,18 @@
         <item quantity="other">%1$d Apps in Modi sind noch nicht installiert und bleiben in ihren Modi.</item>
     </plurals>
     <string name="settings_modes_intro">Modi ändern Favoriten, ausgeblendete Apps und Hintergrund.</string>
+    <string name="settings_modes_scene_work">Arbeit</string>
+    <string name="settings_modes_scene_evening">Abend</string>
+    <string name="settings_modes_intro_title">Ein Startbildschirm für jede Tageszeit</string>
+    <string name="settings_modes_intro_text">Ein Modus tauscht deine Favoriten, blendet gerade unnötige Apps aus und kann den Hintergrund ändern.</string>
+    <string name="settings_modes_card_calm">Weniger Ablenkung</string>
+    <string name="settings_modes_card_calm_text">Abends keine Arbeit, bei der Arbeit keine Spiele. Ausgeblendete Apps bleiben installiert.</string>
+    <string name="settings_modes_card_schedule">Nach deinem Tag</string>
+    <string name="settings_modes_card_schedule_text">An den Tagen und Stunden, die du wählst. Endet der Modus, sind deine Favoriten und alle Apps wieder da.</string>
+    <string name="settings_modes_card_tag">Oder mit einer Berührung</string>
+    <string name="settings_modes_card_tag_text">Klebe einen NFC-Tag ins Auto oder ans Bett und halte dein Telefon daran. Beim nächsten Mal gilt wieder „Automatisch“.</string>
+    <string name="settings_modes_intro_next">Weiter</string>
+    <string name="settings_modes_group_start">Beginne mit</string>
     <string name="settings_modes_group_current">Aktiver Modus</string>
     <string name="settings_modes_group_list">Deine Modi</string>
     <string name="settings_mode_group_home">Auf dem Startbildschirm</string>

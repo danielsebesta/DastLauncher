@@ -70,6 +70,18 @@
     <item quantity="other">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
   </plurals>
   <string name="settings_modes_intro">Le modalità cambiano preferiti, app nascoste e sfondo.</string>
+  <string name="settings_modes_scene_work">Lavoro</string>
+  <string name="settings_modes_scene_evening">Sera</string>
+  <string name="settings_modes_intro_title">Una Home per ogni momento della giornata</string>
+  <string name="settings_modes_intro_text">Una modalità cambia i preferiti, nasconde le app che ora non servono e può cambiare lo sfondo.</string>
+  <string name="settings_modes_card_calm">Meno distrazioni</string>
+  <string name="settings_modes_card_calm_text">La sera niente lavoro, al lavoro niente giochi. Le app nascoste restano installate.</string>
+  <string name="settings_modes_card_schedule">Segue la tua giornata</string>
+  <string name="settings_modes_card_schedule_text">Nei giorni e nelle ore che scegli. Quando la modalità finisce, tornano i tuoi preferiti e tutte le app.</string>
+  <string name="settings_modes_card_tag">O con un tocco</string>
+  <string name="settings_modes_card_tag_text">Attacca un tag NFC in auto o vicino al letto e avvicina il telefono. Avvicinalo di nuovo per tornare ad Automatica.</string>
+  <string name="settings_modes_intro_next">Avanti</string>
+  <string name="settings_modes_group_start">Inizia con</string>
   <string name="settings_modes_group_current">Modalità in uso</string>
   <string name="settings_modes_group_list">Le tue modalità</string>
   <string name="settings_mode_group_home">Nella Home</string>

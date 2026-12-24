@@ -72,6 +72,18 @@
     <item quantity="other">%1$d додатка в режимах ще не встановлено. Вони залишаться в режимах.</item>
   </plurals>
   <string name="settings_modes_intro">Режими змінюють обране, приховані додатки й шпалери.</string>
+  <string name="settings_modes_scene_work">Робота</string>
+  <string name="settings_modes_scene_evening">Вечір</string>
+  <string name="settings_modes_intro_title">Головний екран для кожної частини дня</string>
+  <string name="settings_modes_intro_text">Режим змінює обране, ховає непотрібні зараз додатки й може змінити шпалери.</string>
+  <string name="settings_modes_card_calm">Менше відволікань</string>
+  <string name="settings_modes_card_calm_text">Увечері без роботи, на роботі без ігор. Приховані додатки залишаються встановленими.</string>
+  <string name="settings_modes_card_schedule">За вашим днем</string>
+  <string name="settings_modes_card_schedule_text">У вибрані дні й години. Коли режим завершується, повертаються ваше обране й усі додатки.</string>
+  <string name="settings_modes_card_tag">Або одним дотиком</string>
+  <string name="settings_modes_card_tag_text">Наклейте мітку NFC в авто чи біля ліжка й піднесіть до неї телефон. Ще один дотик поверне «Автоматично».</string>
+  <string name="settings_modes_intro_next">Далі</string>
+  <string name="settings_modes_group_start">Почніть із</string>
   <string name="settings_modes_group_current">Поточний режим</string>
   <string name="settings_modes_group_list">Ваші режими</string>
   <string name="settings_mode_group_home">На головному екрані</string>

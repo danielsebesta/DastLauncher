@@ -28,7 +28,10 @@ data class ModesUiState(
     val manualModeId: String? = null,
     val active: ActiveMode = ActiveMode(null, dev.sebesta.dastlauncher.core.model.ModeActivation.None),
     val nfcAvailable: Boolean = false,
+    val isLoaded: Boolean = true,
 ) {
+    val showsIntro: Boolean get() = isLoaded && modes.isEmpty()
+
     val canAddMode: Boolean get() = ModeEditorRules.canAddMode(modes.size)
 }
 
@@ -58,7 +61,7 @@ class ModesViewModel @Inject constructor(
                 ),
                 nfcAvailable = nfc,
             )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ModesUiState())
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ModesUiState(isLoaded = false))
 
     fun setNfcAvailable(available: Boolean) {
         nfcAvailable.value = available

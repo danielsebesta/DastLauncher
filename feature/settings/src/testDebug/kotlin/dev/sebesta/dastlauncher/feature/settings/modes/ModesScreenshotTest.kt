@@ -90,7 +90,8 @@ internal class ModesScreenshotTest(
     }
 
     internal enum class ModesScreen(val content: @Composable () -> Unit) {
-        Empty({ ModesSettingsContent(ModesUiState(), {}, {}, {}, {}) }),
+        Empty({ ModesSettingsContent(ModesUiState(nfcAvailable = true), {}, {}, {}, {}) }),
+        BindTag({ BindTagPrompt(BindTagStep.Waiting, onOpenNfcSettings = {}, onDismiss = {}) }),
         List({ ModesSettingsContent(listState, {}, {}, {}, {}) }),
         Editor({
             ModeEditorContent(

@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material3.AlertDialog
@@ -27,7 +28,11 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
+import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
+import dev.sebesta.dastlauncher.core.designsystem.illustration.hasRoomForIllustration
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.ui.nfc.TagReader
 import dev.sebesta.dastlauncher.core.ui.nfc.rememberNfcSwitchedOn
@@ -74,7 +79,13 @@ private fun ReadTags(switchedOn: Boolean, onTag: (String) -> Unit) {
 internal fun BindTagPrompt(step: BindTagStep, onOpenNfcSettings: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(imageVector = Icons.Outlined.Nfc, contentDescription = null) },
+        icon = {
+            if (step == BindTagStep.SwitchedOff || !hasRoomForIllustration()) {
+                Icon(imageVector = Icons.Outlined.Nfc, contentDescription = null)
+            } else {
+                IllustrationImage(Illustration.ModesNfc, Modifier.size(PictureSize))
+            }
+        },
         title = { Text(stringResource(step.title)) },
         text = {
             Text(
@@ -106,3 +117,5 @@ private fun openNfcSettings(context: Context) {
 private fun BindTagPromptPreview() {
     DastLauncherTheme { BindTagPrompt(BindTagStep.Waiting, onOpenNfcSettings = {}, onDismiss = {}) }
 }
+
+private val PictureSize = 176.dp

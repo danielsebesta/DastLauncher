@@ -72,6 +72,18 @@
     <item quantity="other">%1$d aplikacji w trybach nie jest jeszcze zainstalowanych. Zostają w trybach.</item>
   </plurals>
   <string name="settings_modes_intro">Tryby zmieniają ulubione, ukryte aplikacje i tapetę.</string>
+  <string name="settings_modes_scene_work">Praca</string>
+  <string name="settings_modes_scene_evening">Wieczór</string>
+  <string name="settings_modes_intro_title">Ekran główny na każdą porę dnia</string>
+  <string name="settings_modes_intro_text">Tryb zmienia ulubione, ukrywa zbędne teraz aplikacje i może zmienić tapetę.</string>
+  <string name="settings_modes_card_calm">Mniej rozpraszania</string>
+  <string name="settings_modes_card_calm_text">Wieczorem bez pracy, w pracy bez gier. Ukryte aplikacje pozostają zainstalowane.</string>
+  <string name="settings_modes_card_schedule">Według Twojego dnia</string>
+  <string name="settings_modes_card_schedule_text">W wybrane dni i godziny. Gdy tryb się kończy, wracają Twoje ulubione i wszystkie aplikacje.</string>
+  <string name="settings_modes_card_tag">Albo jednym zbliżeniem</string>
+  <string name="settings_modes_card_tag_text">Naklej tag NFC w samochodzie lub przy łóżku i zbliż do niego telefon. Kolejne zbliżenie przywraca ustawienie Automatycznie.</string>
+  <string name="settings_modes_intro_next">Dalej</string>
+  <string name="settings_modes_group_start">Zacznij od</string>
   <string name="settings_modes_group_current">Używany tryb</string>
   <string name="settings_modes_group_list">Twoje tryby</string>
   <string name="settings_mode_group_home">Na ekranie głównym</string>

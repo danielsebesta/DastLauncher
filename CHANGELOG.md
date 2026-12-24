@@ -16,6 +16,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - A closed folder shows the newest notification of its apps, with the name of the app, and the sum of their counts.
 - "Reorder favorites" can add apps too: tap "Add apps", tick the ones you want, and drag them into place.
 - Modes introduce themselves on four illustrated cards in the colors of your wallpaper. "Work" and "Evening" are ready to start from.
+- The same illustrations accompany the setup guide, What's new, Backup, the steps page, and empty screens such as a search without results.
 - The alphabet rail comes in three sizes: Compact, Default and Large, with larger letters and a wider area to touch. When there are too many letters for the height, some turn into dots; touching a dot still picks its letter.
 - Pulling down on Search closes it, from the field or when the results are at their start.
 

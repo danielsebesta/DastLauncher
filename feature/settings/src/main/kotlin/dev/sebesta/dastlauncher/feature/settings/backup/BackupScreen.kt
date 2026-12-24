@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -23,8 +25,11 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
+import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
@@ -44,6 +49,10 @@ internal fun BackupScreen(
     Surface(modifier = modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             SettingsPageColumn(modifier = Modifier.weight(1f)) {
+                IllustrationImage(
+                    Illustration.Backup,
+                    Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
+                )
                 BackupActionsGroup(enabled = !state.isBusy, onEvent = onEvent)
                 BackupFileNote()
                 RetainedAnimatedVisibility(

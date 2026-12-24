@@ -21,6 +21,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
+import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -38,6 +40,7 @@ fun EmptyState(
     secondaryActionLabel: String? = null,
     onSecondaryAction: () -> Unit = {},
     announce: Boolean = false,
+    illustration: Illustration? = null,
 ) {
     val (titleColor, messageColor) = emptyStateColors(backdrop)
     Column(
@@ -63,6 +66,7 @@ fun EmptyState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.Small),
         ) {
+            if (illustration != null) IllustrationImage(illustration, Modifier.size(Sizes.Illustration))
             if (icon != null) {
                 Icon(
                     painter = icon,

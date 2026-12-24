@@ -29,6 +29,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
+import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -40,10 +42,17 @@ fun RestrictedSettingsGuide(
     onOpenAppInfo: () -> Unit,
     modifier: Modifier = Modifier,
     accessGranted: Boolean = false,
+    pictured: Boolean = true,
 ) {
     var openedAccess by rememberSaveable { mutableStateOf(false) }
     var openedAppInfo by rememberSaveable { mutableStateOf(false) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+        if (pictured) {
+            IllustrationImage(
+                Illustration.RestrictedSettings,
+                Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
+            )
+        }
         Text(
             text = stringResource(R.string.ui_notification_access_restricted_title),
             style = MaterialTheme.typography.titleMedium,

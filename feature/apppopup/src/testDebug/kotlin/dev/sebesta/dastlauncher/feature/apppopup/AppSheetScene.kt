@@ -101,6 +101,9 @@ internal enum class AppSheetScene(val render: @Composable () -> Unit) {
     FolderMembers({
         FolderMemberBlock(members = folderMembers(), editing = false, onEvent = {}, onAddApps = {}, onDone = {})
     }),
+    FolderEmpty({
+        FolderMemberBlock(members = emptyList(), editing = false, onEvent = {}, onAddApps = {}, onDone = {})
+    }),
     FolderEditing({
         FolderMemberBlock(members = folderMembers(), editing = true, onEvent = {}, onAddApps = {}, onDone = {})
     }),

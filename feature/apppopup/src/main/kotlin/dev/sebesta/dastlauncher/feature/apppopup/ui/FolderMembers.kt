@@ -50,6 +50,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
+import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -104,6 +106,12 @@ internal fun FolderMemberBlock(
                     Text(text = stringResource(R.string.apppopup_done))
                 }
             } else {
+                if (shown.isEmpty()) {
+                    IllustrationImage(
+                        Illustration.EmptyFolder,
+                        Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
+                    )
+                }
                 for (member in shown) MemberRow(member = member, onEvent = onEvent, icon = icon)
             }
         }

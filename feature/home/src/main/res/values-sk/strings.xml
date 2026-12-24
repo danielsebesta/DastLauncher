@@ -25,7 +25,7 @@
   <string name="home_menu_title">Ponuka domovskej obrazovky</string>
   <string name="home_menu_widgets">Widgety</string>
   <string name="home_menu_edit_favourites">Upraviť poradie</string>
-  <string name="home_menu_edit_favourites_summary">Potiahnite riadky na miesto</string>
+  <string name="home_menu_edit_favourites_summary">Pridajte aplikácie alebo potiahnite riadky na miesto</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Nastavenia</string>
   <string name="home_app_action_open">Otvoriť</string>
@@ -94,6 +94,10 @@
   <string name="home_suggestion_dismiss">Zamietnuť návrh</string>
   <string name="home_suggestions_heading">Navrhované aplikácie</string>
   <string name="home_edit_favourites_done">Hotovo</string>
+  <string name="home_edit_favourites_add">Pridať aplikácie</string>
+  <string name="home_add_favourites_title">Vybrať obľúbené</string>
+  <string name="home_add_favourites_search">Hľadať aplikácie</string>
+  <string name="home_add_favourites_no_match">Žiadna aplikácia nevyhovuje</string>
   <string name="home_shortcut_state">Skratka</string>
   <string name="home_shortcut_work_state">Pracovné, skratka</string>
   <string name="home_shortcut_paused_state">Skratka, pozastavená</string>

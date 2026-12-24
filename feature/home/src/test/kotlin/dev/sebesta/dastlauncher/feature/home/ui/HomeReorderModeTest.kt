@@ -9,17 +9,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeListRow
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.ModeSwitcherState
@@ -67,6 +73,12 @@ class HomeReorderModeTest {
             HomeEvent.EditFavouritesDismissed -> state = state.copy(editingFavourites = false)
 
             HomeEvent.HomeMenuDismissed -> state = state.copy(homeMenuOpen = false)
+
+            is HomeEvent.AddFavourite ->
+                state = state.copy(favouriteItems = state.favouriteItems + HomeFavourite.App(event.app))
+
+            is HomeEvent.UntickFavourite ->
+                state = state.copy(favouriteItems = state.favouriteItems - HomeFavourite.App(event.app))
 
             is HomeEvent.Reorder -> state = state.copy(favouriteItems = moved(state.favouriteItems, event))
 
@@ -232,5 +244,29 @@ class HomeReorderModeTest {
 
         assertFalse(state.editingFavourites)
         compose.onNodeWithContentDescription(string(R.string.home_rail_name)).assertIsDisplayed()
+    }
+
+    @Test
+    fun appsAreAddedAndRemovedWithoutLeavingReorderMode() {
+        val taken = PreviewData.favourites.map { it.id }.toSet()
+        val added = PreviewData.homeSections.flatMap { it.rows }.filterIsInstance<HomeListRow.App>()
+            .first { it.entry.id !in taken }.entry
+        show(ready().copy(editingFavourites = true))
+
+        compose.onNodeWithTag(HomeTestTags.REORDER_ADD).performClick()
+        compose.waitForIdle()
+        val row = isToggleable() and hasText(added.label)
+        compose.onNodeWithTag(HomeTestTags.ADD_FAVOURITES).performScrollToNode(row)
+        compose.onNode(row).assertIsOff().performClick()
+        compose.waitForIdle()
+
+        assertTrue(HomeEvent.AddFavourite(added) in events)
+        assertEquals(HomeFavourite.App(added), state.favouriteItems.last())
+        compose.onNode(row).assertIsOn().performClick()
+        compose.waitForIdle()
+
+        assertTrue(HomeEvent.UntickFavourite(added) in events)
+        assertEquals(PreviewData.favouriteItems, state.favouriteItems)
+        assertTrue(state.editingFavourites)
     }
 }

@@ -13,6 +13,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "Rail moves with your finger" in the alphabet rail settings: a shorter rail that opens around your finger and goes up and down with it.
 - Alphabet rail settings have "Show letters on Home". Turn it off for a clean home screen: the letters appear when you touch the edge and stay in the app list.
 - A stack editor for widgets: see every page, change the order, add widgets from Home or new ones, and take pages out. A stack holds up to six widgets.
+- "Reorder favorites" can add apps too: tap "Add apps", tick the ones you want, and drag them into place.
 
 ### Changed
 - The alphabet rail runs from the top of the screen down to the button instead of ending halfway.

@@ -25,7 +25,7 @@
   <string name="home_menu_title">Főmenü</string>
   <string name="home_menu_widgets">Widgetek</string>
   <string name="home_menu_edit_favourites">Kedvencek átrendezése</string>
-  <string name="home_menu_edit_favourites_summary">Húzza a sorokat a helyükre</string>
+  <string name="home_menu_edit_favourites_summary">Adjon hozzá alkalmazásokat, vagy húzza a sorokat a helyükre</string>
   <string name="home_menu_wallpaper">Háttérkép</string>
   <string name="home_settings_row">Beállítások</string>
   <string name="home_app_action_open">Megnyitás</string>
@@ -92,6 +92,10 @@
   <string name="home_suggestion_dismiss">Javaslat elvetése</string>
   <string name="home_suggestions_heading">Javasolt alkalmazások</string>
   <string name="home_edit_favourites_done">Kész</string>
+  <string name="home_edit_favourites_add">Alkalmazások hozzáadása</string>
+  <string name="home_add_favourites_title">Kedvencek kiválasztása</string>
+  <string name="home_add_favourites_search">Alkalmazások keresése</string>
+  <string name="home_add_favourites_no_match">Nincs egyező alkalmazás</string>
   <string name="home_shortcut_state">Parancsikon</string>
   <string name="home_shortcut_work_state">Munkahelyi, parancsikon</string>
   <string name="home_shortcut_paused_state">Parancsikon, szüneteltetve</string>

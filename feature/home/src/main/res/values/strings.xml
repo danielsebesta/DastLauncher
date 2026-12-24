@@ -25,7 +25,7 @@
   <string name="home_menu_title">Home menu</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Reorder favorites</string>
-  <string name="home_menu_edit_favourites_summary">Drag rows into place</string>
+  <string name="home_menu_edit_favourites_summary">Add apps or drag rows into place</string>
   <string name="home_menu_wallpaper">Wallpaper</string>
   <string name="home_settings_row">Settings</string>
   <string name="home_app_action_open">Open</string>
@@ -92,6 +92,10 @@
   <string name="home_suggestion_dismiss">Dismiss suggestion</string>
   <string name="home_suggestions_heading">Suggested apps</string>
   <string name="home_edit_favourites_done">Done</string>
+  <string name="home_edit_favourites_add">Add apps</string>
+  <string name="home_add_favourites_title">Pick favorites</string>
+  <string name="home_add_favourites_search">Search apps</string>
+  <string name="home_add_favourites_no_match">No matching apps</string>
   <string name="home_shortcut_state" tools:ignore="MissingTranslation">Shortcut</string>
   <string name="home_shortcut_work_state" tools:ignore="MissingTranslation">Work, shortcut</string>
   <string name="home_shortcut_paused_state" tools:ignore="MissingTranslation">Shortcut, paused</string>

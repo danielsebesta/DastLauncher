@@ -27,6 +27,7 @@ dependencies {
     implementation(project(":data:icons"))
     implementation(project(":data:library"))
     implementation(project(":data:notifications"))
+    implementation(project(":data:search"))
     implementation(project(":data:usage"))
     implementation(project(":data:usagebreaker"))
     implementation(project(":feature:usagebreaker"))

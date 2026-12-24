@@ -147,10 +147,7 @@ internal fun HomeSurface(
             InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
         }
         ScrimPanes(scene, atRest, onEvent)
-        ReorderDonePill(
-            visible = scene.state.editingFavourites,
-            onDone = { onEvent(HomeEvent.EditFavouritesDismissed) },
-        )
+        ReorderControls(scene.state, contentDirection, onEvent)
     }
 }
 

@@ -459,12 +459,12 @@
   <string name="settings_root_theme">Темна тема, затемнення</string>
   <string name="settings_root_icons">Пакет значків, форма</string>
   <string name="settings_root_text">Шрифт, розмір, мова</string>
-  <string name="settings_root_home">Обране, рекомендації, обертання</string>
+  <string name="settings_root_home">Головний екран, поради, обертання</string>
   <string name="settings_root_rail">Розмір, відстань, положення</string>
   <string name="settings_root_glance">Стиль годинника, кроки, Bluetooth</string>
   <string name="settings_root_dast_button">Дії для дотику й проведення</string>
   <string name="settings_root_modes">Розклади, мітки NFC</string>
-  <string name="settings_root_notifications">Лічильники, перегляди, зведення</string>
+  <string name="settings_root_notifications">Доступ, Не турбувати, зведення</string>
   <string name="settings_root_gestures">Проведення, дотики, блокування</string>
   <string name="settings_root_search">Інтернет, контакти, калькулятор</string>
   <string name="settings_root_backup">Експорт, імпорт, скидання</string>

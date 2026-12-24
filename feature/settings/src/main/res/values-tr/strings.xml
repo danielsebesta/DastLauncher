@@ -443,12 +443,12 @@
   <string name="settings_root_theme">Koyu tema, karartma</string>
   <string name="settings_root_icons">Simge paketi, şekil</string>
   <string name="settings_root_text">Yazı tipi, boyut, dil</string>
-  <string name="settings_root_home">Favoriler, öneriler, döndürme</string>
+  <string name="settings_root_home">Ana ekran, öneriler, döndürme</string>
   <string name="settings_root_rail">Boyut, aralık, konum</string>
   <string name="settings_root_glance">Saat stili, adımlar, Bluetooth</string>
   <string name="settings_root_dast_button">Dokunma ve kaydırma işlemleri</string>
   <string name="settings_root_modes">Zamanlamalar, NFC etiketleri</string>
-  <string name="settings_root_notifications">Rozetler, önizlemeler, özet</string>
+  <string name="settings_root_notifications">Erişim, Rahatsız Etmeyin, özet</string>
   <string name="settings_root_gestures">Kaydırma, dokunma, ekran kilidi</string>
   <string name="settings_root_search">Web, kişiler, hesap makinesi</string>
   <string name="settings_root_backup">Dışa ve içe aktarma, sıfırlama</string>

@@ -443,12 +443,12 @@
   <string name="settings_root_theme">Dark theme, dimming</string>
   <string name="settings_root_icons">Icon pack, shape</string>
   <string name="settings_root_text">Font, size, language</string>
-  <string name="settings_root_home">Favorites, suggestions, rotation</string>
+  <string name="settings_root_home">Home app, suggestions, rotation</string>
   <string name="settings_root_rail">Size, spacing, position</string>
   <string name="settings_root_glance">Clock style, steps, Bluetooth</string>
   <string name="settings_root_dast_button">Tap and swipe actions</string>
   <string name="settings_root_modes">Schedules, NFC tags</string>
-  <string name="settings_root_notifications">Badges, previews, summary</string>
+  <string name="settings_root_notifications">Access, Do Not Disturb, summary</string>
   <string name="settings_root_gestures">Swipes, taps, screen lock</string>
   <string name="settings_root_search">Web search, contacts, calculator</string>
   <string name="settings_root_backup">Export, import, reset</string>

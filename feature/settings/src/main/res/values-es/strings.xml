@@ -451,12 +451,12 @@
   <string name="settings_root_theme">Tema oscuro, atenuación</string>
   <string name="settings_root_icons">Paquete de iconos, forma</string>
   <string name="settings_root_text">Fuente, tamaño, idioma</string>
-  <string name="settings_root_home">Favoritos, sugerencias, rotación</string>
+  <string name="settings_root_home">App de inicio, sugerencias, rotación</string>
   <string name="settings_root_rail">Tamaño, separación, posición</string>
   <string name="settings_root_glance">Estilo del reloj, pasos, Bluetooth</string>
   <string name="settings_root_dast_button">Acciones al tocar y deslizar</string>
   <string name="settings_root_modes">Horarios, etiquetas NFC</string>
-  <string name="settings_root_notifications">Puntos, vistas previas, resumen</string>
+  <string name="settings_root_notifications">Acceso, No molestar, resumen</string>
   <string name="settings_root_gestures">Deslizar, tocar, bloqueo de pantalla</string>
   <string name="settings_root_search">Web, contactos, calculadora</string>
   <string name="settings_root_backup">Exportar, importar, restablecer</string>

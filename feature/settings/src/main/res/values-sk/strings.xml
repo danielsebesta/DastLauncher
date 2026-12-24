@@ -459,12 +459,12 @@
   <string name="settings_root_theme">Tmavý motív, stmavenie</string>
   <string name="settings_root_icons">Balík ikon, tvar</string>
   <string name="settings_root_text">Písmo, veľkosť, jazyk</string>
-  <string name="settings_root_home">Obľúbené, návrhy, otáčanie</string>
+  <string name="settings_root_home">Domovská aplikácia, návrhy, otáčanie</string>
   <string name="settings_root_rail">Veľkosť, rozostup, pozícia</string>
   <string name="settings_root_glance">Štýl hodín, kroky, Bluetooth</string>
   <string name="settings_root_dast_button">Akcie klepnutia a potiahnutia</string>
   <string name="settings_root_modes">Plány, štítky NFC</string>
-  <string name="settings_root_notifications">Odznaky, náhľady, súhrn</string>
+  <string name="settings_root_notifications">Prístup, Nerušiť, súhrn</string>
   <string name="settings_root_gestures">Potiahnutia, klepnutia, zámka</string>
   <string name="settings_root_search">Web, kontakty, kalkulačka</string>
   <string name="settings_root_backup">Export, import, reset</string>

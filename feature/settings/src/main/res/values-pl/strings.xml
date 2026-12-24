@@ -505,12 +505,12 @@
   <string name="settings_root_theme">Ciemny motyw, przyciemnienie</string>
   <string name="settings_root_icons">Pakiet ikon, kształt</string>
   <string name="settings_root_text">Czcionka, rozmiar, język</string>
-  <string name="settings_root_home">Ulubione, sugestie, obracanie</string>
+  <string name="settings_root_home">Aplikacja główna, sugestie, obrót</string>
   <string name="settings_root_rail">Rozmiar, odstępy, pozycja</string>
   <string name="settings_root_glance">Styl zegara, kroki, Bluetooth</string>
   <string name="settings_root_dast_button">Działanie dotknięcia i przesunięcia</string>
   <string name="settings_root_modes">Harmonogramy, tagi NFC</string>
-  <string name="settings_root_notifications">Plakietki, podglądy, podsumowanie</string>
+  <string name="settings_root_notifications">Dostęp, Nie przeszkadzać, skrót</string>
   <string name="settings_root_gestures">Przesunięcia, dotyk, blokada ekranu</string>
   <string name="settings_root_search">Internet, kontakty, kalkulator</string>
   <string name="settings_root_backup">Eksport, import, resetowanie</string>

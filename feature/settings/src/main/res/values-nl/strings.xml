@@ -443,12 +443,12 @@
   <string name="settings_root_theme">Donker thema, dimmen</string>
   <string name="settings_root_icons">Pictogrampakket, vorm</string>
   <string name="settings_root_text">Lettertype, grootte, taal</string>
-  <string name="settings_root_home">Favorieten, suggesties, draaien</string>
+  <string name="settings_root_home">Startscherm-app, suggesties, draaien</string>
   <string name="settings_root_rail">Grootte, afstand, positie</string>
   <string name="settings_root_glance">Klokstijl, stappen, bluetooth</string>
   <string name="settings_root_dast_button">Acties voor tikken en vegen</string>
   <string name="settings_root_modes">Schema’s, NFC-tags</string>
-  <string name="settings_root_notifications">Badges, voorbeelden, overzicht</string>
+  <string name="settings_root_notifications">Toegang, Niet storen, overzicht</string>
   <string name="settings_root_gestures">Vegen, tikken, schermvergrendeling</string>
   <string name="settings_root_search">Internet, contacten, rekenmachine</string>
   <string name="settings_root_backup">Exporteren, importeren, resetten</string>

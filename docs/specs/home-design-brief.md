@@ -125,7 +125,8 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
   its own line from 130 % font. On home they sit above the Dast Button and the gesture bar, in search between the
   results and the field, in a popup or sheet at its bottom above the gesture bar.
 - Settings use M3 Expressive grouped lists: each group is a column of `surfaceContainerHigh` items with 2 dp gaps; the
-  first and last item get 20 dp outer corners, inner corners 4 dp.
+  first and last item get 20 dp outer corners, inner corners 4 dp. A single choice in such a list is a
+  `SettingsRadioRow`, with the radio button at the end of the row, in Settings and in sheets alike.
 - Motion: `MotionScheme.expressive()` everywhere (rail wave, search sheet, action button, glance slot changes);
   reduced motion swaps to the reduced scheme.
 

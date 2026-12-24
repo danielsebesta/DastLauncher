@@ -5,6 +5,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-24
+
 ### Added
 - Adjust the icon of a single app: invert it, change its size or thickness, remove more or less of its background, or keep its original colors. Long-press an app, then Edit.
 - In the open app list the Dast Button turns into Search, even when the button is turned off on Home. Back on Home it is your button again.

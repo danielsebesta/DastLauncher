@@ -67,13 +67,10 @@
   <string name="settings_rotation_portrait_only">Solo vertical</string>
   <string name="settings_favourite_labels_title">Mostrar nombres de favoritos</string>
   <string name="settings_rail_title">Mostrar la barra alfabética</string>
-  <string name="settings_rail_size_title">Tamaño</string>
-  <string name="settings_rail_size_compact">Compacto</string>
-  <string name="settings_rail_size_default">Predeterminado</string>
-  <string name="settings_rail_size_large">Grande</string>
+  <string name="settings_rail_letter_size_title">Tamaño de las letras</string>
+  <string name="settings_rail_spacing_title">Separación entre letras</string>
   <string name="settings_search_synonyms_rail_size">letras más grandes, ampliar, pulgar, zona táctil</string>
-  <string name="settings_rail_follows_title">La barra sigue al dedo</string>
-  <string name="settings_rail_follows_summary">Más corta, sube y baja</string>
+  <string name="settings_search_synonyms_rail_spacing">más juntas, más separadas, espacio, altura, estirar</string>
   <string name="settings_rail_letters_on_home_title">Letras en la pantalla de inicio</string>
   <string name="settings_rail_letters_on_home_summary">Si no, al tocar el borde</string>
   <string name="settings_tick_title">Respuesta táctil</string>
@@ -456,7 +453,7 @@
   <string name="settings_root_icons">Paquete de iconos, forma</string>
   <string name="settings_root_text">Fuente, tamaño, idioma</string>
   <string name="settings_root_home">Favoritos, sugerencias, rotación</string>
-  <string name="settings_root_rail">Posición, vibración, orden</string>
+  <string name="settings_root_rail">Tamaño, separación, posición</string>
   <string name="settings_root_glance">Estilo del reloj, pasos, Bluetooth</string>
   <string name="settings_root_dast_button">Acciones al tocar y deslizar</string>
   <string name="settings_root_modes">Horarios, etiquetas NFC</string>

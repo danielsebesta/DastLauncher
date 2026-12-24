@@ -8,7 +8,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
-import dev.sebesta.dastlauncher.core.model.RailSize
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
@@ -172,10 +172,9 @@ class SettingsViewModelTest {
             viewModel.onEvent(SettingsEvent.ShowRailChanged(on = false))
             assertEquals(false, awaitItem().home.showRail)
 
-            viewModel.onEvent(SettingsEvent.RailFollowsFingerChanged(on = true))
-            assertEquals(true, awaitItem().home.railFollowsFinger)
-            viewModel.onEvent(SettingsEvent.RailSizeSelected(RailSize.Large))
-            assertEquals(RailSize.Large, awaitItem().home.railSize)
+            val look = RailLook(letterSp = 21, spacingPercent = 40)
+            viewModel.onEvent(SettingsEvent.RailLookChanged(look))
+            assertEquals(look, awaitItem().home.railLook)
 
             viewModel.onEvent(SettingsEvent.ShowRailLettersOnHomeChanged(on = false))
             assertEquals(false, awaitItem().home.showRailLettersOnHome)

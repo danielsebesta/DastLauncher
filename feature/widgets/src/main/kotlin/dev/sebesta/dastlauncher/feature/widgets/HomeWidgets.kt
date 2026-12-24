@@ -104,7 +104,7 @@ fun rememberHomeWidgets(
     onFillScreen: (uuid: String, fillsScreen: Boolean) -> Unit = { _, _ -> },
     onAddAnother: () -> Unit = {},
     onRemove: (uuid: String) -> Unit = {},
-    railSetup: RailSetup = RailSetup(),
+    railSetup: RailSetup? = null,
 ): HomeWidgets {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
@@ -275,7 +275,7 @@ private fun WidgetSheets(
     session: WidgetHostSession,
     onEvent: (WidgetsEvent) -> Unit,
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
-    railSetup: RailSetup,
+    railSetup: RailSetup?,
 ) {
     state.picker?.let { picker ->
         WidgetPickerSheet(

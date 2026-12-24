@@ -224,7 +224,7 @@ internal class StoreBackupApplier @Inject constructor(
         )
         backupSettings.flags[SettingKey.SHOW_LABELS]?.let { settings.setShowFavouriteLabels(it) }
         backupSettings.flags[SettingKey.RAIL_HAPTIC_TICK]?.let { settings.setTickPerLetter(it) }
-        settings.setRailSize(RailSizeBackupMapping.fromWire(backupSettings.choices[SettingKey.RAIL_SIZE]))
+        settings.setRailLook(BackupSettingsMapping.railLookOf(backupSettings))
         backupSettings.flags[SettingKey.HIDE_STATUS_BAR]?.let { settings.setHideStatusBar(it) }
         settings.setDastButton(DastButtonBackupMapping.fromBackup(backupSettings))
         backupSettings.choices[SettingKey.HOME_ROTATION]?.let { wire ->

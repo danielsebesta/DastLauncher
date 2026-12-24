@@ -216,7 +216,7 @@ class AndroidMediaPlaybackRepositoryTest {
     }
 
     @Test
-    fun dismissingPausesAndHidesTheCardUntilPlaybackResumes() = runTest {
+    fun dismissingPausesAndHidesTheCardUntilAnotherTrackPlays() = runTest {
         val controller = playing("music.app", "Song")
         gateway.controllers = listOf(controller)
         val repository = repository(backgroundScope)
@@ -231,7 +231,10 @@ class AndroidMediaPlaybackRepositoryTest {
         assertNull(repository.card.value)
 
         controller.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
-        assertEquals("Song", repository.card.value?.title)
+        assertNull(repository.card.value)
+
+        controller.emitMetadata(mediaMetadata("Next Song"))
+        assertEquals("Next Song", repository.card.value?.title)
     }
 
     @Test
@@ -347,7 +350,7 @@ class AndroidMediaPlaybackRepositoryTest {
         }
 
     @Test
-    fun aCardDismissedWhilePausedReturnsWhenThePlayerPlays() = runTest {
+    fun aCardDismissedWhilePausedReturnsWithTheNextTrack() = runTest {
         val controller = playing("music.app", "Song")
         gateway.controllers = listOf(controller)
         val repository = repository(backgroundScope)
@@ -357,8 +360,10 @@ class AndroidMediaPlaybackRepositoryTest {
         assertNull(repository.card.value)
 
         controller.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
+        assertNull(repository.card.value)
 
-        assertEquals("Song", repository.card.value?.title)
+        controller.emitMetadata(mediaMetadata("Next Song"))
+        assertEquals("Next Song", repository.card.value?.title)
     }
 
     @Test

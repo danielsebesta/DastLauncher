@@ -39,7 +39,7 @@ class MediaCardBuilderTest {
             positionMs = 0,
             artwork = null,
             pausedAt = pausedAt,
-            locallyHidden = locallyHidden,
+            hiding = CardHiding(hidden = locallyHidden),
         ).also { sessions[packageName] = it }
 
     private fun builder() = MediaCardBuilder(

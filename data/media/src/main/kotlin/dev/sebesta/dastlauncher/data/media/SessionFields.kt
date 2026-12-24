@@ -61,10 +61,12 @@ internal object SessionFields {
 
     fun trackOf(metadata: MediaMetadata?, title: String?, artist: String?): MediaTrackIdentity =
         MediaTrackIdentity(
-            mediaId = metadata?.getString(MediaMetadata.METADATA_KEY_MEDIA_ID),
-            title = title,
-            artist = artist,
+            mediaId = metadata?.getString(MediaMetadata.METADATA_KEY_MEDIA_ID).orNullIfBlank(),
+            title = title.orNullIfBlank(),
+            artist = artist.orNullIfBlank(),
         )
+
+    private fun String?.orNullIfBlank(): String? = takeUnless { it.isNullOrBlank() }
 
     fun artworkOf(metadata: MediaMetadata?): Bitmap? =
         metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)

@@ -9,7 +9,7 @@ internal class AndroidSessionController(
     private val controller: MediaController,
 ) : SessionController {
     override val packageName: String = controller.packageName
-    override val key: String = "$packageName#${controller.hashCode().toString(16)}"
+    override val key: String = "$packageName#${controller.sessionToken.hashCode().toString(16)}"
 
     override fun playbackState(): PlaybackState? = controller.playbackState
 

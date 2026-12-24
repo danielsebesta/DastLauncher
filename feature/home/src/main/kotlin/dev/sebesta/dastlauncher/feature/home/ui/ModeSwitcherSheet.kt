@@ -34,6 +34,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -109,10 +110,8 @@ internal fun ModeSwitcherContent(
             .selectableGroup(),
         verticalArrangement = Arrangement.spacedBy(Spacing.Small),
     ) {
-        Text(
+        SheetTitle(
             text = stringResource(R.string.home_mode_switcher_title),
-            modifier = Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleMedium,
         )
         ModeRadioRow(
             title = stringResource(R.string.home_mode_automatic_option),

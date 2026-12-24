@@ -44,7 +44,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -163,7 +162,7 @@ internal fun AppSheetHeader(
                 header = header,
                 profileText = profileText,
                 tagTexts = tagTexts,
-                titleStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                titleStyle = MaterialTheme.typography.titleLarge,
             )
         }
         HeaderActions(onAppInfo = onAppInfo, onUninstall = onUninstall)

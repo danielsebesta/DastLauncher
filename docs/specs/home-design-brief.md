@@ -114,6 +114,10 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 - Themed (monochrome) icons on API 33+ when the user enables them, tinted to `secondaryContainer` /
   `onSecondaryContainer`; one shared icon mask for adaptive icons; legacy icons without a white plate.
 - Sheets and the search surface: 28 dp corners, `surfaceContainer`.
+- A sheet's title is `SheetTitle`: `titleLarge` with heading semantics, 16 dp from the sides and 12 dp below the drag
+  handle, its content 16 dp below it (a subtitle or a search field that belongs to the title sits closer). The name in
+  the header of the App sheet and the Shortcut sheet uses the same role. Compact popups that grow out of a row (Row
+  popup, Folder sheet) title their header in `titleMedium`.
 - A sheet always leaves the way it came: also when an item in it was chosen, it slides down while what was chosen
   begins, and takes no touch on the way (maintainer request, 2026-12-24; a sheet that vanished in one frame cut every
   action off from what it did).

@@ -405,6 +405,19 @@ class HomeReturnMotionTest {
     }
 
     @Test
+    fun `the icon rides in the window also when home had to come to rest first`() {
+        show()
+        home.isAtRest = false
+        stop()
+
+        resume(contract())
+        advance(64)
+
+        assertTrue(iconIsHidden())
+        assertSame(control, answers.last().iconSurface())
+    }
+
+    @Test
     fun `an icon that is gone or has moved leaves no old place behind`() {
         show()
         change { iconTop = 200 }

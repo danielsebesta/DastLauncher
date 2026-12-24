@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import kotlin.math.roundToInt
 
 @Composable
 fun SettingsSliderRow(
@@ -29,17 +30,21 @@ fun SettingsSliderRow(
     onValueChangeFinished: (Int) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    onValueChange: (Int) -> Unit = {},
 ) {
     var dragged by remember(value) { mutableFloatStateOf(value.toFloat()) }
-    val shown = dragged.toInt()
+    val shown = dragged.roundToInt()
     ListItem(
         modifier = modifier,
         enabled = enabled,
         supportingContent = {
             Slider(
                 value = dragged,
-                onValueChange = { dragged = it },
-                onValueChangeFinished = { onValueChangeFinished(dragged.toInt()) },
+                onValueChange = {
+                    dragged = it
+                    onValueChange(it.roundToInt())
+                },
+                onValueChangeFinished = { onValueChangeFinished(dragged.roundToInt()) },
                 modifier = Modifier.semantics { contentDescription = title },
                 enabled = enabled,
                 valueRange = valueRange.first.toFloat()..valueRange.last.toFloat(),

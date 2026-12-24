@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.rail.RailWindow
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -11,7 +12,7 @@ import org.junit.Test
 class HomeMetricsTest {
     private val metrics = { thumbSide: ThumbSide, leftInset: Float, rightInset: Float ->
         homeMetrics(
-            window = HomeWindow(
+            window = RailWindow(
                 width = WIDTH,
                 height = HEIGHT,
                 leftInset = leftInset,
@@ -20,7 +21,6 @@ class HomeMetricsTest {
                 bottomInset = 0f,
             ),
             entryCount = ENTRIES,
-            stripWidth = STRIP_WIDTH,
             preferences = HomePreferences(thumbSide = thumbSide),
             headerHeight = 0,
             requestedOffset = 0f,
@@ -77,9 +77,8 @@ class HomeMetricsTest {
     }
 
     private fun inWindow(height: Float, hasActionButton: Boolean = true) = homeMetrics(
-        window = HomeWindow(WIDTH, height, 0f, 0f, topInset = 0f, bottomInset = NAV),
+        window = RailWindow(WIDTH, height, 0f, 0f, topInset = 0f, bottomInset = NAV),
         entryCount = ENTRIES,
-        stripWidth = STRIP_WIDTH,
         preferences = HomePreferences(),
         headerHeight = 0,
         requestedOffset = 0f,

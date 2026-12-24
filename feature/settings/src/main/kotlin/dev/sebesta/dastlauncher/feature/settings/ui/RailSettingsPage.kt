@@ -3,15 +3,17 @@ package dev.sebesta.dastlauncher.feature.settings.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.model.RailSize
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
@@ -26,9 +28,20 @@ internal fun RailSettingsPage(
     modifier: Modifier = Modifier,
 ) {
     var choosingThumbSide by rememberSaveable { mutableStateOf(false) }
-    var choosingSize by rememberSaveable { mutableStateOf(false) }
+    var look by remember(state.home.railLook) { mutableStateOf(state.home.railLook) }
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
+        RailPreviewCard(
+            letters = state.railLetters,
+            thumbSide = state.home.thumbSide,
+            look = look,
+            shown = state.home.showRail,
+        )
+        SettingsCardGroup {
+            railLook(state.home.railLook, enabled && state.home.showRail, onPreview = { look = it }) {
+                onEvent(SettingsEvent.RailLookChanged(it))
+            }
+        }
         SettingsCardGroup {
             railVisibility(state, onEvent)
             setting(SearchableSetting.ThumbSide) {
@@ -37,23 +50,6 @@ internal fun RailSettingsPage(
                     value = stringResource(state.home.thumbSide.label()),
                     onClick = { choosingThumbSide = true },
                     enabled = enabled,
-                )
-            }
-            setting(SearchableSetting.RailSize) {
-                SettingsValueRow(
-                    title = stringResource(R.string.settings_rail_size_title),
-                    value = stringResource(state.home.railSize.label()),
-                    onClick = { choosingSize = true },
-                    enabled = enabled && state.home.showRail,
-                )
-            }
-            setting(SearchableSetting.RailFollowsFinger) {
-                SettingsSwitchRow(
-                    title = stringResource(R.string.settings_rail_follows_title),
-                    summary = stringResource(R.string.settings_rail_follows_summary),
-                    checked = state.home.railFollowsFinger,
-                    onCheckedChange = { onEvent(SettingsEvent.RailFollowsFingerChanged(it)) },
-                    enabled = enabled && state.home.showRail,
                 )
             }
             setting(SearchableSetting.TickPerLetter) {
@@ -77,7 +73,38 @@ internal fun RailSettingsPage(
     if (choosingThumbSide) {
         ThumbSideDialog(state.home.thumbSide, onEvent) { choosingThumbSide = false }
     }
-    if (choosingSize) RailSizeDialog(state.home.railSize, onEvent) { choosingSize = false }
+}
+
+private fun SettingsCardGroupScope.railLook(
+    look: RailLook,
+    enabled: Boolean,
+    onPreview: (RailLook) -> Unit,
+    onChange: (RailLook) -> Unit,
+) {
+    setting(SearchableSetting.RailLetterSize) {
+        SettingsSliderRow(
+            title = stringResource(R.string.settings_rail_letter_size_title),
+            value = look.letterSp,
+            valueRange = RailLook.LetterRange,
+            step = RailLook.LETTER_STEP_SP,
+            valueLabel = { "$it" },
+            onValueChangeFinished = { onChange(look.copy(letterSp = it)) },
+            enabled = enabled,
+            onValueChange = { onPreview(look.copy(letterSp = it)) },
+        )
+    }
+    setting(SearchableSetting.RailSpacing) {
+        SettingsSliderRow(
+            title = stringResource(R.string.settings_rail_spacing_title),
+            value = look.spacingPercent,
+            valueRange = RailLook.SpacingRange,
+            step = RailLook.SPACING_STEP_PERCENT,
+            valueLabel = { stringResource(R.string.settings_wallpaper_dim_value, it) },
+            onValueChangeFinished = { onChange(look.copy(spacingPercent = it)) },
+            enabled = enabled,
+            onValueChange = { onPreview(look.copy(spacingPercent = it)) },
+        )
+    }
 }
 
 private fun SettingsCardGroupScope.railVisibility(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
@@ -110,20 +137,6 @@ private fun ThumbSideDialog(selected: ThumbSide, onEvent: (SettingsEvent) -> Uni
         onSelect = { side ->
             onClose()
             onEvent(SettingsEvent.ThumbSideSelected(side))
-        },
-        onDismiss = onClose,
-    )
-}
-
-@Composable
-private fun RailSizeDialog(selected: RailSize, onEvent: (SettingsEvent) -> Unit, onClose: () -> Unit) {
-    SettingsChoiceDialog(
-        title = stringResource(R.string.settings_rail_size_title),
-        choices = RailSize.entries.map { SettingsChoice(it, stringResource(it.label())) },
-        selected = selected,
-        onSelect = { size ->
-            onClose()
-            onEvent(SettingsEvent.RailSizeSelected(size))
         },
         onDismiss = onClose,
     )

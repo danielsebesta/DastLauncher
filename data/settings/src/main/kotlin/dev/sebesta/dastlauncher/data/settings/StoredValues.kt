@@ -1,16 +1,33 @@
 package dev.sebesta.dastlauncher.data.settings
 
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
-import dev.sebesta.dastlauncher.core.model.RailSize
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 internal fun String?.toThumbSide(): ThumbSide =
     ThumbSide.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: ThumbSide.Right
 
-internal fun String?.toRailSize(): RailSize =
-    RailSize.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: RailSize.Default
+internal fun Preferences.railLook(): RailLook {
+    val earlier = RailLook.ofNamedSize(
+        name = get(StoredKeys.LegacyRailSize),
+        movedWithFinger = get(StoredKeys.LegacyRailFollowsFinger) ?: false,
+    )
+    return RailLook(
+        letterSp = get(StoredKeys.RailLetterSp) ?: earlier.letterSp,
+        spacingPercent = get(StoredKeys.RailSpacing) ?: earlier.spacingPercent,
+    ).inRange()
+}
+
+internal fun MutablePreferences.setRailLook(look: RailLook) {
+    val stored = look.inRange()
+    set(StoredKeys.RailLetterSp, stored.letterSp)
+    set(StoredKeys.RailSpacing, stored.spacingPercent)
+    remove(StoredKeys.LegacyRailSize)
+    remove(StoredKeys.LegacyRailFollowsFinger)
+}
 
 internal fun HomeRotation.toStoredValue(): String = when (this) {
     HomeRotation.FollowSystem -> "follow_system"

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.core.ui.rail
 
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -8,31 +9,64 @@ import org.junit.Test
 class RailLayoutTest {
     private fun layout(
         count: Int,
-        railTop: Float = 300f,
-        columnBottom: Float = 624f,
+        top: Float = 300f,
+        spacingPercent: Int = 100,
         side: ThumbSide = ThumbSide.Right,
         leftInset: Float = 0f,
         rightInset: Float = 0f,
-        topLimit: Float = Float.NEGATIVE_INFINITY,
     ) = RailLayout.compute(
         windowWidth = 360f,
-        railTop = railTop,
-        columnBottom = columnBottom,
+        top = top,
+        bottom = 624f,
         entryCount = count,
         stripWidth = 48f,
-        minPitch = 14f,
-        maxPitch = 40f,
+        closestPitch = 14f,
+        widestPitch = 40f,
         thumbSide = side,
         leftInset = leftInset,
         rightInset = rightInset,
-        topLimit = topLimit,
+        look = RailLook(spacingPercent = spacingPercent),
     )
 
     @Test
-    fun theSlotHeightStaysBetweenTheMinimumAndTheMaximumForAnyEntryCount() {
-        (5..40).forEach { count ->
-            assertTrue(layout(count).geometry.pitch in 14f..40f)
+    fun fullSpacingFillsTheHeightForAnyEntryCount() {
+        (9..60).forEach { count ->
+            assertEquals(300f, layout(count).geometry.top, 0.01f)
+            assertEquals(624f, layout(count).geometry.bottom, 0.01f)
         }
+    }
+
+    @Test
+    fun moreSpacingOnlyMovesTheUpperEnd() {
+        val rails = (0..100 step 5).map { layout(16, spacingPercent = it).geometry }
+
+        rails.forEach { assertEquals(624f, it.bottom, 0.01f) }
+        rails.zipWithNext { before, after -> assertTrue(after.top < before.top && after.pitch > before.pitch) }
+        assertEquals(14f, rails.first().pitch, 0.001f)
+        assertEquals(300f, rails.last().top, 0.01f)
+    }
+
+    @Test
+    fun noSpacingLeavesTheRoomThatThereIs() {
+        (0..100 step 25).forEach { spacing ->
+            val rail = layout(60, spacingPercent = spacing).geometry
+
+            assertEquals(300f, rail.top, 0.01f)
+            assertEquals(624f, rail.bottom, 0.01f)
+        }
+    }
+
+    @Test
+    fun inASheetEveryLetterKeepsItsPlaceInTheWindow() {
+        val home = layout(20, rightInset = 48f)
+        val sheet = home.inside(width = 312f, top = 72f)
+
+        (0 until 20).forEach { index ->
+            assertEquals(home.geometry.centerY(index), sheet.geometry.centerY(index) + 72f, 0.001f)
+        }
+        assertEquals(home.strip.top, sheet.strip.top + 72f, 0.001f)
+        assertEquals(312f, sheet.strip.right, 0.001f)
+        assertEquals(312f, sheet.safeRight, 0f)
     }
 
     @Test
@@ -51,23 +85,6 @@ class RailLayoutTest {
         assertEquals(27f, layout.geometry.pitch, 0f)
         assertEquals(300f, layout.geometry.top, 0.001f)
         assertEquals(624f, layout.geometry.bottom, 0.001f)
-    }
-
-    @Test
-    fun theCzechAlphabetOnASmallWindowGetsTheMinimumAndGrowsUpwardFromTheBottom() {
-        val layout = layout(33)
-
-        assertEquals(14f, layout.geometry.pitch, 0f)
-        assertEquals(624f, layout.geometry.bottom, 0.001f)
-        assertTrue(layout.geometry.top < 300f)
-    }
-
-    @Test
-    fun aFullRailInALandscapeWindowShrinksItsSlotsToStayBelowTheStatusBar() {
-        val layout = layout(28, railTop = 60f, columnBottom = 260f, topLimit = 28f)
-
-        assertEquals(28f, layout.geometry.top, 0.001f)
-        assertEquals(260f, layout.geometry.bottom, 0.001f)
     }
 
     @Test

@@ -11,16 +11,14 @@ class RailWaveFrame {
 
     fun update(
         layout: RailLayout,
-        open: RailGeometry,
         shape: WaveShape,
         fingerY: Float,
         edgeDistance: Float,
         strength: Float,
     ) {
         val rest = layout.geometry
-        val unfolded = strength.coerceIn(0f, 1f)
-        top = rest.top + (open.top - rest.top) * unfolded
-        pitch = rest.pitch + (open.pitch - rest.pitch) * unfolded
+        top = rest.top
+        pitch = rest.pitch
         val height = pitch * rest.count
         this.fingerY = fingerY.coerceIn(top, top + height)
         this.strength = strength

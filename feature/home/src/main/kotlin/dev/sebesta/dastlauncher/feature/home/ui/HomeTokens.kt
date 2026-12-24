@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.sebesta.dastlauncher.core.ui.rail.RailTokens
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 
 internal object HomeTokens {
@@ -29,11 +30,6 @@ internal object HomeTokens {
 
     val BottomFade = 24.dp
 
-    val RailTopGap = 16.dp
-    const val RAIL_SPAN_FRACTION = 0.49f
-    const val SCRUB_RAIL_TOP_FRACTION = 0.2f
-    const val RAIL_SPAN_FRACTION_COMPACT = 0.72f
-
     const val LANDING_WINDOW_FRACTION = 0.15f
 
     const val SCRUB_LANDING_WINDOW_FRACTION = 0.285f
@@ -60,7 +56,7 @@ internal object HomeTokens {
 
     val HeaderGap = 4.dp
 
-    val CompactHeight = 480.dp
+    val CompactHeight = RailTokens.ShortWindowHeight
     val HeaderTopMarginCompact = 8.dp
     val HeaderGapCompact = 2.dp
 
@@ -78,7 +74,7 @@ internal object HomeTokens {
     val ActionButtonCorner = 20.dp
     val ActionButtonPressedCorner = 12.dp
 
-    val ActionButtonZone = 88.dp
+    val ActionButtonZone = RailTokens.BottomZone
 
     val ActionButtonSideZone = 96.dp
 

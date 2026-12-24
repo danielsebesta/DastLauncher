@@ -143,7 +143,7 @@ internal class SettingsNavigationTest {
         show()
 
         openSection("Alphabet rail")
-        composeRule.onNode(hasText("Show alphabet rail") and hasClickAction()).performClick()
+        composeRule.onNode(hasText("Show alphabet rail") and hasClickAction()).performScrollTo().performClick()
 
         composeRule.waitForIdle()
         assertEquals(false, settings.home.value.showRail)

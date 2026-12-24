@@ -67,13 +67,10 @@
   <string name="settings_rotation_portrait_only">Alleen staand</string>
   <string name="settings_favourite_labels_title">Namen van favorieten tonen</string>
   <string name="settings_rail_title">Alfabetbalk tonen</string>
-  <string name="settings_rail_size_title">Grootte</string>
-  <string name="settings_rail_size_compact">Compact</string>
-  <string name="settings_rail_size_default">Standaard</string>
-  <string name="settings_rail_size_large">Groot</string>
+  <string name="settings_rail_letter_size_title">Grootte van de letters</string>
+  <string name="settings_rail_spacing_title">Afstand tussen letters</string>
   <string name="settings_search_synonyms_rail_size">grotere letters, vergroten, duim, aanraakgebied</string>
-  <string name="settings_rail_follows_title">Balk volgt je vinger</string>
-  <string name="settings_rail_follows_summary">Korter, gaat op en neer</string>
+  <string name="settings_search_synonyms_rail_spacing">dichter, ruimer, tussenruimte, hoogte, uitrekken</string>
   <string name="settings_rail_letters_on_home_title">Letters op startscherm</string>
   <string name="settings_rail_letters_on_home_summary">Anders na aanraken van de rand</string>
   <string name="settings_tick_title">Haptische feedback</string>
@@ -448,7 +445,7 @@
   <string name="settings_root_icons">Pictogrampakket, vorm</string>
   <string name="settings_root_text">Lettertype, grootte, taal</string>
   <string name="settings_root_home">Favorieten, suggesties, draaien</string>
-  <string name="settings_root_rail">Positie, trillen, sortering</string>
+  <string name="settings_root_rail">Grootte, afstand, positie</string>
   <string name="settings_root_glance">Klokstijl, stappen, bluetooth</string>
   <string name="settings_root_dast_button">Acties voor tikken en vegen</string>
   <string name="settings_root_modes">Schema’s, NFC-tags</string>

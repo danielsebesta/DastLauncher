@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.core.ui.rail
 
-import dev.sebesta.dastlauncher.core.model.RailSize
+import androidx.compose.ui.util.lerp
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlin.math.max
 import kotlin.math.min
@@ -12,9 +13,7 @@ data class RailLayout(
     val thumbSide: ThumbSide,
     val leftInset: Float = 0f,
     val rightInset: Float = 0f,
-    val room: RailRoom? = null,
-    val size: RailSize = RailSize.Default,
-    val usesDots: Boolean = true,
+    val look: RailLook = RailLook(),
 ) {
     val safeLeft: Float get() = leftInset
 
@@ -26,40 +25,43 @@ data class RailLayout(
 
     fun inwardBeyondStrip(x: Float): Float = max(0f, edgeDistance(x) - strip.width)
 
+    fun inside(width: Float, top: Float, entryCount: Int = geometry.count): RailLayout {
+        val left = if (thumbSide == ThumbSide.Right) width - strip.width else 0f
+        return copy(
+            windowWidth = width,
+            geometry = geometry.copy(top = geometry.top - top, count = entryCount),
+            strip = PxRect(left, strip.top - top, left + strip.width, strip.bottom - top),
+            leftInset = 0f,
+            rightInset = 0f,
+        )
+    }
+
     companion object {
         fun compute(
             windowWidth: Float,
-            railTop: Float,
-            columnBottom: Float,
+            top: Float,
+            bottom: Float,
             entryCount: Int,
             stripWidth: Float,
-            minPitch: Float,
-            maxPitch: Float,
+            closestPitch: Float,
+            widestPitch: Float,
             thumbSide: ThumbSide,
             leftInset: Float = 0f,
             rightInset: Float = 0f,
-            glyphHeight: Float = 0f,
-            topLimit: Float = Float.NEGATIVE_INFINITY,
-            room: RailRoom? = null,
-            size: RailSize = RailSize.Default,
-            usesDots: Boolean = true,
+            look: RailLook = RailLook(),
         ): RailLayout {
             val count = max(entryCount, 1)
-            val span = max(columnBottom - railTop, 0f)
-            val fittingPitch = ((columnBottom - topLimit) / count).coerceAtLeast(1f)
-            val pitch = (span / count).coerceIn(minPitch, maxPitch).coerceAtMost(fittingPitch)
-            val end = columnBottom - max(0f, (glyphHeight - pitch) / 2)
-            val top = if (pitch >= maxPitch) {
-                end - pitch * count
-            } else {
-                min(railTop, end - pitch * count).coerceAtLeast(topLimit)
-            }
-            val geometry = RailGeometry(top, pitch, entryCount)
-            val bottom = top + pitch * count
+            val full = ((bottom - top) / count).coerceIn(1f, widestPitch)
+            val pitch = lerp(
+                min(closestPitch, full),
+                full,
+                look.spacingPercent / RailLook.FULL_SPACING_PERCENT.toFloat(),
+            )
+            val geometry = RailGeometry(bottom - pitch * count, pitch, entryCount)
             val flush = if (thumbSide == ThumbSide.Right) windowWidth - rightInset - stripWidth else leftInset
             val left = flush.coerceAtLeast(leftInset)
-            val strip = PxRect(left, top - pitch / 2, left + stripWidth, bottom + pitch / 2)
-            return RailLayout(windowWidth, geometry, strip, thumbSide, leftInset, rightInset, room, size, usesDots)
+            val strip = PxRect(left, geometry.top - pitch / 2, left + stripWidth, bottom + pitch / 2)
+            return RailLayout(windowWidth, geometry, strip, thumbSide, leftInset, rightInset, look)
         }
     }
 }

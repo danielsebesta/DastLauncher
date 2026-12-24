@@ -37,6 +37,12 @@
   <string name="settings_mode_nfc_bound">Štítek přiřazen</string>
   <string name="settings_mode_nfc_replace">Nahradit štítek…</string>
   <string name="settings_mode_nfc_unbind">Odpojit</string>
+  <string name="settings_mode_nfc_hold_title">Přiložte štítek k telefonu</string>
+  <string name="settings_mode_nfc_hold_text">Přiložte libovolný NFC štítek na zadní stranu telefonu. Nic se na něj nezapíše.</string>
+  <string name="settings_mode_nfc_changing_text">Tento štítek při každém čtení mění své číslo, jako telefony a platební karty. Zkuste jiný.</string>
+  <string name="settings_mode_nfc_off_title">NFC je vypnuté</string>
+  <string name="settings_mode_nfc_off_text">Zapněte NFC, aby šel štítek přečíst.</string>
+  <string name="settings_mode_nfc_open">Nastavení NFC</string>
   <string name="settings_mode_delete">Smazat režim</string>
   <string name="settings_mode_delete_active">%1$s je aktivní. Po smazání přejde domovská obrazovka na Automaticky.</string>
   <string name="settings_mode_delete_scheduled">%1$s má plán nebo NFC štítek. Smazáním se odebere obojí.</string>

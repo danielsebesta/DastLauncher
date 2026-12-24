@@ -75,7 +75,7 @@ class ModesViewModel @Inject constructor(
 
     fun saveMode(mode: LauncherMode) {
         if (!ModeEditorRules.isSaveableName(mode.name)) return
-        val current = state.value.modes
+        val current = state.value.modes.map { it.withoutTagOf(mode) }
         val next = if (current.any { it.id == mode.id }) {
             current.map { if (it.id == mode.id) mode else it }
         } else {
@@ -97,22 +97,6 @@ class ModesViewModel @Inject constructor(
         viewModelScope.launch { overrideStore.setManualModeId(modeId) }
     }
 
-    fun bindTag(modeId: String, tagId: String) {
-        val next = state.value.modes.map { mode ->
-            when {
-                mode.id == modeId -> mode.copy(nfcTagId = tagId)
-                mode.nfcTagId == tagId -> mode.copy(nfcTagId = null)
-                else -> mode
-            }
-        }
-        viewModelScope.launch { modesStore.replaceAll(next) }
-    }
-
-    fun unbindTag(modeId: String) {
-        val next = state.value.modes.map { if (it.id == modeId) it.copy(nfcTagId = null) else it }
-        viewModelScope.launch { modesStore.replaceAll(next) }
-    }
-
     private fun minutes(): Flow<Unit> = flow {
         while (true) {
             emit(Unit)
@@ -126,3 +110,6 @@ class ModesViewModel @Inject constructor(
         const val STOP_TIMEOUT_MS: Long = 5_000L
     }
 }
+
+private fun LauncherMode.withoutTagOf(other: LauncherMode): LauncherMode =
+    if (id != other.id && nfcTagId != null && nfcTagId == other.nfcTagId) copy(nfcTagId = null) else this

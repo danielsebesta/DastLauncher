@@ -35,6 +35,12 @@
     <string name="settings_mode_nfc_bound" tools:ignore="MissingTranslation">Tag bound</string>
     <string name="settings_mode_nfc_replace" tools:ignore="MissingTranslation">Replace tag…</string>
     <string name="settings_mode_nfc_unbind" tools:ignore="MissingTranslation">Unbind</string>
+    <string name="settings_mode_nfc_hold_title" tools:ignore="MissingTranslation">Hold the tag to your phone</string>
+    <string name="settings_mode_nfc_hold_text" tools:ignore="MissingTranslation">Put any NFC tag against the back of your phone. Nothing is written to it.</string>
+    <string name="settings_mode_nfc_changing_text" tools:ignore="MissingTranslation">This tag changes its number every time, as phones and bank cards do. Try another one.</string>
+    <string name="settings_mode_nfc_off_title" tools:ignore="MissingTranslation">NFC is off</string>
+    <string name="settings_mode_nfc_off_text" tools:ignore="MissingTranslation">Turn on NFC to read the tag.</string>
+    <string name="settings_mode_nfc_open" tools:ignore="MissingTranslation">NFC settings</string>
     <string name="settings_mode_delete" tools:ignore="MissingTranslation">Delete mode</string>
     <string name="settings_mode_delete_active" tools:ignore="MissingTranslation">%1$s is active. Deleting it returns Home to Automatic.</string>
     <string name="settings_mode_delete_scheduled" tools:ignore="MissingTranslation">%1$s has a schedule or NFC tag. Deleting it removes both.</string>

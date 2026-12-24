@@ -3,6 +3,10 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 import android.nfc.NfcAdapter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -17,7 +21,6 @@ internal fun ModesRoute(
     onPickFavourites: (LauncherMode, (LauncherMode) -> Unit) -> Unit = { _, _ -> },
     onPickHide: (LauncherMode, (LauncherMode) -> Unit) -> Unit = { _, _ -> },
     onChooseWallpaper: (LauncherMode, (LauncherMode) -> Unit) -> Unit = { _, _ -> },
-    onBindTag: (LauncherMode, (LauncherMode) -> Unit) -> Unit = { _, _ -> },
     viewModel: ModesViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -25,6 +28,7 @@ internal fun ModesRoute(
         viewModel.setNfcAvailable(NfcAdapter.getDefaultAdapter(context) != null)
     }
     val state = viewModel.state.collectAsStateWithLifecycle().value
+    var bindTag by remember { mutableStateOf<((String) -> Unit)?>(null) }
     ModesSettingsPage(
         state = state,
         onAutomatic = { viewModel.setManualMode(null) },
@@ -34,8 +38,17 @@ internal fun ModesRoute(
         onPickFavourites = onPickFavourites,
         onPickHide = onPickHide,
         onChooseWallpaper = onChooseWallpaper,
-        onBindTag = onBindTag,
+        onBindTag = { mode, onBound -> bindTag = { tagId -> onBound(mode.copy(nfcTagId = tagId)) } },
         modifier = modifier,
         highlight = highlight,
     )
+    bindTag?.let { bind ->
+        BindTagDialog(
+            onBind = { tagId ->
+                bindTag = null
+                bind(tagId)
+            },
+            onDismiss = { bindTag = null },
+        )
+    }
 }

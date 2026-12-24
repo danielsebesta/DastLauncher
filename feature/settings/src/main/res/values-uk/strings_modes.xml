@@ -37,6 +37,12 @@
   <string name="settings_mode_nfc_bound">Мітку прив\'язано</string>
   <string name="settings_mode_nfc_replace">Замінити мітку…</string>
   <string name="settings_mode_nfc_unbind">Відв\'язати</string>
+  <string name="settings_mode_nfc_hold_title">Піднесіть мітку до телефона</string>
+  <string name="settings_mode_nfc_hold_text">Прикладіть будь-яку мітку NFC до задньої панелі телефона. На неї нічого не записується.</string>
+  <string name="settings_mode_nfc_changing_text">Ця мітка щоразу змінює свій номер, як телефони й банківські картки. Спробуйте іншу.</string>
+  <string name="settings_mode_nfc_off_title">NFC вимкнено</string>
+  <string name="settings_mode_nfc_off_text">Увімкніть NFC, щоб зчитати мітку.</string>
+  <string name="settings_mode_nfc_open">Налаштування NFC</string>
   <string name="settings_mode_delete">Видалити режим</string>
   <string name="settings_mode_delete_active">Режим %1$s активний. Після видалення головний екран перейде на «Автоматично».</string>
   <string name="settings_mode_delete_scheduled">%1$s має розклад або мітку NFC. Після видалення зникне й те, й те.</string>

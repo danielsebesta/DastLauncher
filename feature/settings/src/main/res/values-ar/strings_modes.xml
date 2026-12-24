@@ -39,6 +39,12 @@
     <string name="settings_mode_nfc_bound">البطاقة مرتبطة</string>
     <string name="settings_mode_nfc_replace">استبدال البطاقة…</string>
     <string name="settings_mode_nfc_unbind">إلغاء الربط</string>
+    <string name="settings_mode_nfc_hold_title">قرّب البطاقة من هاتفك</string>
+    <string name="settings_mode_nfc_hold_text">ضع أي بطاقة NFC على ظهر الهاتف. لن يُكتب عليها شيء.</string>
+    <string name="settings_mode_nfc_changing_text">يتغير رقم هذه البطاقة في كل مرة، مثل الهواتف والبطاقات المصرفية. جرّب بطاقة أخرى.</string>
+    <string name="settings_mode_nfc_off_title">خاصية NFC متوقفة</string>
+    <string name="settings_mode_nfc_off_text">شغّل NFC لقراءة البطاقة.</string>
+    <string name="settings_mode_nfc_open">إعدادات NFC</string>
     <string name="settings_mode_delete">حذف الوضع</string>
     <string name="settings_mode_delete_active">وضع %1$s نشط. حذفه يعيد الشاشة الرئيسية إلى الوضع التلقائي.</string>
     <string name="settings_mode_delete_scheduled">لوضع %1$s جدول أو بطاقة NFC. حذفه يزيل كليهما.</string>

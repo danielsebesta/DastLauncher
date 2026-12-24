@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+- The search bar in Settings has a little space above it.
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

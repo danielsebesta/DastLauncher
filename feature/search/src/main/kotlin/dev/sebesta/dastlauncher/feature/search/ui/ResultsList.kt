@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -33,6 +34,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
+import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -289,17 +292,21 @@ private fun NoResultsMessage(text: String) {
             .fillMaxWidth()
             .padding(horizontal = SearchLayout.ContentStart, vertical = Spacing.Large),
         verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        IllustrationImage(Illustration.NothingFound, Modifier.size(Sizes.Illustration))
         Text(
             text = stringResource(R.string.search_no_results, text),
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
         )
         Text(
             text = stringResource(R.string.search_no_results_hint),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
     }
 }

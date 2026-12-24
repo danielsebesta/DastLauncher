@@ -11,17 +11,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
+import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -35,11 +36,9 @@ fun StepsPrivacyScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
                 modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(Spacing.Large),
             ) {
-                Icon(
-                    painter = painterResource(R.drawable.glance_ic_steps),
-                    contentDescription = null,
-                    modifier = Modifier.size(Sizes.AppIconLarge),
-                    tint = MaterialTheme.colorScheme.primary,
+                IllustrationImage(
+                    Illustration.Steps,
+                    Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
                 )
                 Text(
                     text = stringResource(R.string.glance_steps_privacy_title),

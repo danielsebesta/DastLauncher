@@ -45,6 +45,7 @@ object Sizes {
 
     val LetterBubbleCompact = 40.dp
     val EmptyStateIcon = 48.dp
+    val Illustration = 160.dp
 
     val BrandLogo = 96.dp
     val RowIcon = 24.dp

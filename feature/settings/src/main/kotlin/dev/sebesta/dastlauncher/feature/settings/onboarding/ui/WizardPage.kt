@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -18,6 +19,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.LocalDensity
@@ -30,7 +32,11 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.WallpaperSample
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
+import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
+import dev.sebesta.dastlauncher.core.designsystem.illustration.hasRoomForIllustration
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
 @Composable
@@ -40,11 +46,16 @@ internal fun WizardPage(
     actions: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
     demo: (@Composable () -> Unit)? = null,
+    picture: Illustration? = null,
     textLines: Int = 1,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
+    val roomForPicture = hasRoomForIllustration()
     val page: @Composable ColumnScope.() -> Unit = {
         if (demo != null) Box(Modifier.fillMaxWidth().height(demoHeight())) { demo() }
+        if (picture != null && roomForPicture) {
+            IllustrationImage(picture, Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration))
+        }
         WizardHeading(title, text, textLines)
         content()
     }

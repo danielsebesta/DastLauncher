@@ -17,19 +17,15 @@ import androidx.compose.ui.geometry.Rect
 internal fun IllustrationScope.modesOverview() {
     backdrop()
     launcherPhone()
-    circle(151f, 307f, 95f, colors.strong)
-    icon(Icons.Filled.WbSunny, 151f, 307f, 134f, colors.warm)
-    circle(843f, 742f, 95f, colors.line)
-    icon(Icons.Filled.Bedtime, 843f, 742f, 122f, colors.soft)
+    startBadge(Icons.Filled.WbSunny, 134f)
+    endBadge(Icons.Filled.Bedtime)
 }
 
 internal fun IllustrationScope.modesCustomize() {
     backdrop()
     launcherPhone()
-    circle(151f, 307f, 95f, colors.strong)
-    icon(Icons.Filled.Wallpaper, 151f, 307f, 122f, colors.warm)
-    circle(843f, 742f, 95f, colors.line)
-    icon(Icons.Outlined.VisibilityOff, 843f, 742f, 126f, colors.soft)
+    startBadge(Icons.Filled.Wallpaper)
+    endBadge(Icons.Outlined.VisibilityOff, 126f)
 }
 
 internal fun IllustrationScope.modesSchedule() {
@@ -40,10 +36,8 @@ internal fun IllustrationScope.modesSchedule() {
         rail()
         searchButton()
     }
-    circle(828f, 208f, 95f, colors.warm)
-    icon(Icons.Outlined.Schedule, 828f, 208f, 150f, colors.line)
-    circle(843f, 742f, 95f, colors.line)
-    icon(Icons.Filled.Bedtime, 843f, 742f, 122f, colors.soft)
+    topBadge(Icons.Outlined.Schedule, 150f)
+    endBadge(Icons.Filled.Bedtime)
 }
 
 internal fun IllustrationScope.modesNfc() {

@@ -1,8 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.whatsnew
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,8 +28,8 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
-import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
+import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -51,6 +48,10 @@ internal fun WhatsNewContent(state: WhatsNewState, onClose: () -> Unit, modifier
                 .padding(vertical = Spacing.Small),
             verticalArrangement = Arrangement.spacedBy(Spacing.Large),
         ) {
+            IllustrationImage(
+                Illustration.WhatsNew,
+                Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
+            )
             if (state.latest.isEmpty()) EmptyNotes()
             Sections(state.latest)
             if (state.earlier.isNotEmpty()) {
@@ -79,19 +80,6 @@ private fun WhatsNewHeader(versionName: String, onClose: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier
-                .size(Sizes.AppIconLarge)
-                .background(MaterialTheme.colorScheme.primary, AppIconShape.SoftBurst.toShape()),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.AutoAwesome,
-                contentDescription = null,
-                modifier = Modifier.size(Sizes.RowIcon),
-                tint = MaterialTheme.colorScheme.onPrimary,
-            )
-        }
         Text(
             text = stringResource(R.string.whats_new_in, versionName),
             modifier = Modifier.weight(1f).semantics { heading() },

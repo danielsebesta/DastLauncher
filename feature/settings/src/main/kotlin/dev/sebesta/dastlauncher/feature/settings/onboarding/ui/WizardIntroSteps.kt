@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.ConnectedButtonGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.WallpaperSample
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -69,6 +70,7 @@ internal fun OriginStep(
         title = stringResource(R.string.wizard_origin_title),
         text = stringResource(R.string.wizard_origin_text),
         modifier = modifier,
+        picture = Illustration.Welcome,
         actions = {
             WizardPrimaryAction(stringResource(R.string.wizard_continue), onContinue, enabled = origin != null)
         },

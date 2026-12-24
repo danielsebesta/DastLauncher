@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
@@ -37,6 +38,7 @@ internal fun AccessStep(
         title = stringResource(R.string.wizard_access_title),
         text = stringResource(R.string.wizard_access_text),
         modifier = modifier,
+        picture = Illustration.Permissions,
         actions = {
             if (state.undecided > 0) {
                 Text(

@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.settings.R
@@ -41,6 +42,7 @@ internal fun SettingsSearchResults(
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 message = shownQuery,
                 backdrop = Backdrop.Surface,
+                illustration = Illustration.NothingFound,
             )
         } else {
             Box {

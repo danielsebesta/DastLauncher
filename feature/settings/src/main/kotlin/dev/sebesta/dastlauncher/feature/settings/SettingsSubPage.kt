@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import android.graphics.drawable.Drawable
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -46,6 +47,7 @@ internal fun SettingsSubPage(
     dateTapAction: GlanceTapAction,
 ) {
     val scroll = key(state.page) { rememberDastTopAppBarScroll() }
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     Column(
         Modifier
             .fillMaxSize()
@@ -64,7 +66,9 @@ internal fun SettingsSubPage(
         SettingsHeader(
             title = stringResource(state.page.title),
             scroll = scroll,
-            onBack = { onEvent(SettingsEvent.PageClosed) },
+            onBack = {
+                if (backDispatcher != null) backDispatcher.onBackPressed() else onEvent(SettingsEvent.PageClosed)
+            },
         )
         SettingsSubPageBody(
             state = state,

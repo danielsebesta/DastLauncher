@@ -53,6 +53,32 @@ class RailStaysPutTest {
         assertEquals(COUNT - 1, rail.selectedEntry.intValue)
     }
 
+    @Test
+    fun `the bubble opens beside its letter and never over it`() {
+        val rail = controller(RailLook()).apply {
+            bubble.path = BubblePath(letterGap = 11f, fingerGap = 44f, edgePadding = 10f, tremble = 4f)
+            fallbackBubbleDiameter = 40f
+        }
+        rail.place(edgeDistance = 24f, y = rail.layout.geometry.centerY(FINGER))
+
+        val letterAtRest = rail.layout.safeRight - 24f
+        val radius = 40f * RailTokens.BUBBLE_HIDDEN_SCALE / 2f
+
+        assertEquals(letterAtRest - 11f, rail.bubbleX() + radius, 0.01f)
+    }
+
+    @Test
+    fun `the letter gains its weight as the wave settles, not while the finger is down`() {
+        val rail = controller(RailLook())
+        assertEquals(1f, rail.emphasis, 0f)
+
+        rail.onDown(x = 390f, y = 500f)
+        assertEquals(0f, rail.emphasis, 0f)
+
+        rail.onEnd(RailInput.Up)
+        assertEquals(1f, rail.emphasis, 0f)
+    }
+
     private fun heights(rail: RailController): List<Float> = rail.frame().let { frame -> List(COUNT, frame::glyphY) }
 
     private fun controller(look: RailLook): RailController {

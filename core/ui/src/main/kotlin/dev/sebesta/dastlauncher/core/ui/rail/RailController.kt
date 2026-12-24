@@ -72,6 +72,8 @@ class RailController(
 
     private val liveSpec: AnimationSpec<Float>? get() = motionSpec.takeUnless { reducedMotion }
 
+    val emphasis: Float get() = if (hasBubble.value) 0f else (1f - strength.value).coerceIn(0f, 1f)
+
     fun frame(): RailWaveFrame = waveFrame.also {
         it.update(layout, wave, follower.y, follower.edgeDistance, strength.value)
     }
@@ -80,7 +82,8 @@ class RailController(
         val edgeDistance = follower.edgeDistance
         val peak = wave.peak(layout.safeWidth, edgeDistance)
         val pulled = bubble.path.centre(peak, edgeDistance, diameter, bubble.hop.value, layout.safeWidth)
-        val distance = lerp(wave.restInset, pulled, strength.value.coerceIn(0f, 1f))
+        val hidden = bubble.path.ahead(wave.restInset, diameter * RailTokens.BUBBLE_HIDDEN_SCALE)
+        val distance = lerp(hidden, pulled, strength.value.coerceIn(0f, 1f))
         return if (layout.thumbSide == ThumbSide.Right) layout.safeRight - distance else layout.safeLeft + distance
     }
 

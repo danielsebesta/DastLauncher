@@ -29,8 +29,8 @@ fun RailLetterBubble(
                 alpha = reveal
                 if (reveal <= 0f) return@graphicsLayer
                 val hop = controller.bubble.path.arc(controller.bubble.hop.value)
-                val scale =
-                    lerp(BUBBLE_HIDDEN_SCALE, 1f, reveal) + POP_GROWTH * controller.bubble.pop.value + HOP_GROWTH * hop
+                val scale = lerp(RailTokens.BUBBLE_HIDDEN_SCALE, 1f, reveal) +
+                    POP_GROWTH * controller.bubble.pop.value + HOP_GROWTH * hop
                 translationX = controller.bubbleX() - size.width / 2f
                 translationY = controller.bubbleY(top, bottom, scale) - size.height / 2f
                 scaleX = scale
@@ -43,5 +43,3 @@ fun RailLetterBubble(
 private const val POP_GROWTH = 0.07f
 
 private const val HOP_GROWTH = 0.18f
-
-private const val BUBBLE_HIDDEN_SCALE = 0.5f

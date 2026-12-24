@@ -13,11 +13,13 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.lerp
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -51,8 +53,8 @@ fun RailLetters(
 }
 
 private class Glyphs(
-    val normal: List<androidx.compose.ui.text.TextLayoutResult>,
-    val bold: List<androidx.compose.ui.text.TextLayoutResult>,
+    val normal: List<TextLayoutResult>,
+    val bold: List<TextLayoutResult>,
 )
 
 @Composable
@@ -97,64 +99,57 @@ private fun DrawScope.drawRail(
         val shift = if (active) frame.glyphOffset(index) else 0f
         val centerY = frame.glyphY(index) - top
         val isCurrent = index == if (scrubbing) controller.selectedEntry.intValue else committedEntry
-        val isHighlighted = !scrubbing && isCurrent
+        val emphasis = if (isCurrent) controller.emphasis else 0f
         val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
         val glyphColor = if (isCurrent) paint.accent else paint.color
         val alpha = if (entry.muted) visibility * RailTokens.DIMMED_ALPHA else visibility
         if (dots.isDot(index)) {
-            drawDot(center, alpha, isHighlighted, glyphColor, paint)
+            drawDot(center, alpha, emphasis, glyphColor, paint)
             return@forEachIndexed
         }
-        val text = if (entry.kind == RailEntryKind.Section || entry.kind == RailEntryKind.Symbols) {
-            if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
+        val look = EntryLook(alpha, emphasis, glyphColor)
+        if (entry.kind == RailEntryKind.Section || entry.kind == RailEntryKind.Symbols) {
+            drawLetter(glyphs, index, center, look, paint)
         } else {
-            null
+            drawSymbol(entry, center, look, paint)
         }
-        drawEntry(entry, center, alpha, isHighlighted, glyphColor, paint, text)
     }
 }
 
 private fun DrawScope.drawDot(
     center: Offset,
     alpha: Float,
-    highlighted: Boolean,
+    emphasis: Float,
     color: Color,
     paint: RailPaint,
 ) {
-    val radius = if (highlighted) paint.dotRadius * RailTokens.CURRENT_DOT_STRETCH else paint.dotRadius
+    val radius = paint.dotRadius * lerp(1f, RailTokens.CURRENT_DOT_STRETCH, emphasis)
     drawCircle(Color.Black, radius, center + Offset(0f, paint.glyphShadowDy), alpha * paint.shadowAlpha)
     drawCircle(color, radius, center, alpha)
 }
 
-private fun DrawScope.drawEntry(
-    entry: RailEntry,
-    center: Offset,
-    alpha: Float,
-    highlighted: Boolean,
-    glyphColor: Color,
-    paint: RailPaint,
-    text: androidx.compose.ui.text.TextLayoutResult?,
-) {
-    when (entry.kind) {
-        RailEntryKind.Section, RailEntryKind.Symbols -> {
-            checkNotNull(text)
-            val topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f)
-            drawText(
-                text,
-                color = glyphColor,
-                topLeft = topLeft,
-                alpha = alpha,
-                shadow = paint.glyphShadow(alpha),
-            )
-        }
+private class EntryLook(val alpha: Float, val emphasis: Float, val color: Color)
 
-        else -> {
-            val shadowCenter = center + Offset(0f, paint.glyphShadowDy)
-            val shadowAlpha = alpha * paint.shadowAlpha
-            drawKindGlyph(entry, shadowCenter, Color.Black, shadowAlpha, false, paint)
-            drawKindGlyph(entry, center, glyphColor, alpha, highlighted, paint)
-        }
-    }
+private fun DrawScope.drawLetter(glyphs: Glyphs, index: Int, center: Offset, look: EntryLook, paint: RailPaint) {
+    if (look.emphasis < 1f) drawGlyph(glyphs.normal[index], center, look.color, look.alpha, paint)
+    if (look.emphasis > 0f) drawGlyph(glyphs.bold[index], center, look.color, look.alpha * look.emphasis, paint)
+}
+
+private fun DrawScope.drawGlyph(text: TextLayoutResult, center: Offset, color: Color, alpha: Float, paint: RailPaint) {
+    drawText(
+        text,
+        color = color,
+        topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f),
+        alpha = alpha,
+        shadow = paint.glyphShadow(alpha),
+    )
+}
+
+private fun DrawScope.drawSymbol(entry: RailEntry, center: Offset, look: EntryLook, paint: RailPaint) {
+    val shadowCenter = center + Offset(0f, paint.glyphShadowDy)
+    drawKindGlyph(entry, shadowCenter, Color.Black, look.alpha * paint.shadowAlpha, false, paint)
+    if (look.emphasis < 1f) drawKindGlyph(entry, center, look.color, look.alpha, false, paint)
+    if (look.emphasis > 0f) drawKindGlyph(entry, center, look.color, look.alpha * look.emphasis, true, paint)
 }
 
 private fun DrawScope.drawKindGlyph(

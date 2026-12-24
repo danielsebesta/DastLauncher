@@ -31,6 +31,7 @@ object RailTokens {
     val WaveGive = 56.dp
     const val WAVE_REACH_SHARE = 0.6f
     val WaveTipRadius = 60.dp
+    const val BUBBLE_HIDDEN_SCALE = 0.5f
     val BubbleLetterGap = 11.dp
     val BubbleEdgePadding = 10.dp
     val BubbleFingerGap = 44.dp

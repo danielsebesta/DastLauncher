@@ -24,11 +24,16 @@ internal fun TapActionPickerDialog(
         add(TapActionChoice.Fixed(GlanceTapAction.OpenCalendar) to R.string.settings_tap_calendar_app)
         add(TapActionChoice.OpenApp to R.string.settings_action_open_app)
         add(TapActionChoice.Fixed(GlanceTapAction.OpenSearch) to R.string.settings_action_open_search)
-        if (lockServiceEnabled) {
-            add(TapActionChoice.Fixed(GlanceTapAction.LockScreen) to R.string.settings_action_lock_screen)
-        }
+        add(TapActionChoice.Fixed(GlanceTapAction.LockScreen) to R.string.settings_action_lock_screen)
         add(TapActionChoice.Fixed(GlanceTapAction.Nothing) to R.string.settings_action_nothing)
-    }.map { (choice, label) -> SettingsChoice(choice, stringResource(label)) }
+    }.map { (choice, label) ->
+        val needsLock = choice == TapActionChoice.Fixed(GlanceTapAction.LockScreen) && !lockServiceEnabled
+        SettingsChoice(
+            value = choice,
+            label = stringResource(label),
+            summary = if (needsLock) stringResource(R.string.settings_gesture_needs_lock_service) else null,
+        )
+    }
     SettingsChoiceDialog(
         title = title,
         choices = choices,

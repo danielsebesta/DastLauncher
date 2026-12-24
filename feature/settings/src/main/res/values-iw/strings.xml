@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">תפריט לחיפוש, רשימת אפליקציות, וידג׳טים והגדרות</string>
   <string name="settings_dast_action_lock_screen">נעילת המסך</string>
   <string name="settings_dast_action_lock_screen_summary">נעילת המסך</string>
-  <string name="settings_dast_action_lock_screen_off">יש להפעיל את שירות נעילת המסך במחוות</string>
   <string name="settings_dast_action_notification_shade">לוח ההתראות</string>
   <string name="settings_dast_action_notification_shade_summary">פתיחת התראות</string>
   <string name="settings_dast_action_add_widget">הוספת וידג׳ט</string>

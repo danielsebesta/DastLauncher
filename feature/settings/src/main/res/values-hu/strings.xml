@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Menü a kereséshez, alkalmazáslistához, widgetekhez és beállításokhoz</string>
   <string name="settings_dast_action_lock_screen">Képernyő lezárása</string>
   <string name="settings_dast_action_lock_screen_summary">Képernyő zárolása</string>
-  <string name="settings_dast_action_lock_screen_off">Kapcsolja be a Képernyőzár szolgáltatást a Kézmozdulatok között</string>
   <string name="settings_dast_action_notification_shade">Értesítési panel</string>
   <string name="settings_dast_action_notification_shade_summary">Értesítések megnyitása</string>
   <string name="settings_dast_action_add_widget">Widget hozzáadása</string>

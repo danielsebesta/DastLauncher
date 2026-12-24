@@ -338,7 +338,6 @@
   <string name="settings_dast_action_quick_actions_summary">قائمة للبحث وقائمة التطبيقات والأدوات والإعدادات</string>
   <string name="settings_dast_action_lock_screen">قفل الشاشة</string>
   <string name="settings_dast_action_lock_screen_summary">قفل الشاشة</string>
-  <string name="settings_dast_action_lock_screen_off">فعّل خدمة قفل الشاشة في الإيماءات</string>
   <string name="settings_dast_action_notification_shade">لوحة الإشعارات</string>
   <string name="settings_dast_action_notification_shade_summary">فتح الإشعارات</string>
   <string name="settings_dast_action_add_widget">إضافة أداة</string>

@@ -334,7 +334,6 @@
   <string name="settings_dast_action_quick_actions_summary">Malá ponuka: vyhľadávanie, zoznam aplikácií, widgety a nastavenia</string>
   <string name="settings_dast_action_lock_screen">Zamknúť obrazovku</string>
   <string name="settings_dast_action_lock_screen_summary">Zamkne telefón</string>
-  <string name="settings_dast_action_lock_screen_off">Pre túto akciu zapnite službu zámku v časti Gesty</string>
   <string name="settings_dast_action_notification_shade">Panel oznámení</string>
   <string name="settings_dast_action_notification_shade_summary">Stiahne panel oznámení</string>
   <string name="settings_dast_action_add_widget">Pridať widget</string>

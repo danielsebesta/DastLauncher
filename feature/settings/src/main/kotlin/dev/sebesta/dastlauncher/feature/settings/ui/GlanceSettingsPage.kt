@@ -34,6 +34,7 @@ internal fun GlanceSettingsPage(
     var choosingClockStyle by rememberSaveable { mutableStateOf(false) }
     var choosingTap by rememberSaveable { mutableStateOf<TapTarget?>(null) }
     var pickingAppFor by rememberSaveable { mutableStateOf<TapTarget?>(null) }
+    var explainingLock by rememberSaveable { mutableStateOf(false) }
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
         SettingsCardGroup {
@@ -75,8 +76,29 @@ internal fun GlanceSettingsPage(
         onPickingAppFor = { pickingAppFor = it },
         clockTapAction = clockTapAction,
         dateTapAction = dateTapAction,
-        onEvent = onEvent,
+        onEvent = { event ->
+            onEvent(event)
+            explainingLock = event.bindsLockWithoutService(state.lockServiceEnabled)
+        },
     )
+    if (explainingLock) {
+        LockDisclosureSheet(
+            onContinue = {
+                explainingLock = false
+                onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
+            },
+            onDismiss = { explainingLock = false },
+        )
+    }
+}
+
+private fun SettingsEvent.bindsLockWithoutService(lockServiceEnabled: Boolean): Boolean {
+    val action = when (this) {
+        is SettingsEvent.ClockTapActionSelected -> action
+        is SettingsEvent.DateTapActionSelected -> action
+        else -> null
+    }
+    return action == GlanceTapAction.LockScreen && !lockServiceEnabled
 }
 
 private fun SettingsCardGroupScope.headerExtras(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {

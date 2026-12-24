@@ -314,7 +314,6 @@
     <string name="settings_dast_action_quick_actions_summary">Arama, uygulama listesi, widget’lar ve ayarlar menüsü</string>
     <string name="settings_dast_action_lock_screen">Ekranı kilitle</string>
     <string name="settings_dast_action_lock_screen_summary">Ekranı kilitle</string>
-    <string name="settings_dast_action_lock_screen_off">Hareketler’den Ekran kilidi hizmetini açın</string>
     <string name="settings_dast_action_notification_shade">Bildirim paneli</string>
     <string name="settings_dast_action_notification_shade_summary">Bildirimleri aç</string>
     <string name="settings_dast_action_add_widget">Widget ekle</string>

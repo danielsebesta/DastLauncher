@@ -334,7 +334,6 @@
   <string name="settings_dast_action_quick_actions_summary">Невелике меню: пошук, список додатків, віджети й налаштування</string>
   <string name="settings_dast_action_lock_screen">Заблокувати екран</string>
   <string name="settings_dast_action_lock_screen_summary">Блокує екран</string>
-  <string name="settings_dast_action_lock_screen_off">Щоб скористатися, увімкніть службу блокування в розділі «Жести»</string>
   <string name="settings_dast_action_notification_shade">Панель сповіщень</string>
   <string name="settings_dast_action_notification_shade_summary">Відкриває панель сповіщень</string>
   <string name="settings_dast_action_add_widget">Додати віджет</string>

@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Un petit menu\u00A0: recherche, liste des applis, widgets et paramètres</string>
   <string name="settings_dast_action_lock_screen">Verrouiller l\'écran</string>
   <string name="settings_dast_action_lock_screen_summary">Verrouille l\'écran</string>
-  <string name="settings_dast_action_lock_screen_off">Activez le service de verrouillage dans Gestes pour utiliser ceci</string>
   <string name="settings_dast_action_notification_shade">Panneau de notifications</string>
   <string name="settings_dast_action_notification_shade_summary">Ouvre le panneau de notifications</string>
   <string name="settings_dast_action_add_widget">Ajouter un widget</string>

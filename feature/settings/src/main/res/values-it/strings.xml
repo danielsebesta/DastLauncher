@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Menu per ricerca, elenco app, widget e impostazioni</string>
   <string name="settings_dast_action_lock_screen">Blocca schermo</string>
   <string name="settings_dast_action_lock_screen_summary">Blocca lo schermo</string>
-  <string name="settings_dast_action_lock_screen_off">Attiva il servizio Blocca schermo in Gesti</string>
   <string name="settings_dast_action_notification_shade">Pannello notifiche</string>
   <string name="settings_dast_action_notification_shade_summary">Apre le notifiche</string>
   <string name="settings_dast_action_add_widget">Aggiungi widget</string>

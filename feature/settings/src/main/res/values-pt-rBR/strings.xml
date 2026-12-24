@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Menu de pesquisa, lista de apps, widgets e configurações</string>
   <string name="settings_dast_action_lock_screen">Bloquear tela</string>
   <string name="settings_dast_action_lock_screen_summary">Bloqueia a tela</string>
-  <string name="settings_dast_action_lock_screen_off">Ative o serviço de bloqueio de tela em Gestos</string>
   <string name="settings_dast_action_notification_shade">Painel de notificações</string>
   <string name="settings_dast_action_notification_shade_summary">Abre as notificações</string>
   <string name="settings_dast_action_add_widget">Adicionar widget</string>

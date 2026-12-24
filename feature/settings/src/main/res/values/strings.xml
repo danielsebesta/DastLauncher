@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Menu for search, app list, widgets, and settings</string>
   <string name="settings_dast_action_lock_screen">Lock screen</string>
   <string name="settings_dast_action_lock_screen_summary">Lock the screen</string>
-  <string name="settings_dast_action_lock_screen_off">Turn on Lock screen service in Gestures</string>
   <string name="settings_dast_action_notification_shade">Notification shade</string>
   <string name="settings_dast_action_notification_shade_summary">Open notifications</string>
   <string name="settings_dast_action_add_widget">Add widget</string>

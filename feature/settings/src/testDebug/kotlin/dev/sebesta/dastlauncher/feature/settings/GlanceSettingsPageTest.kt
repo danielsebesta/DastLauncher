@@ -57,7 +57,7 @@ internal class GlanceSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theDateTapRowOffersLockScreenOnlyWhileTheServiceIsOn() {
+    fun theDateTapRowBindsLockScreenWhileTheServiceIsOn() {
         show(SettingsPreviewData.glance.copy(lockServiceEnabled = true))
 
         composeRule.onNodeWithText("Date tap opens").performScrollTo()
@@ -68,12 +68,15 @@ internal class GlanceSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theTapPickerHidesLockScreenWhileTheServiceIsOff() {
+    fun lockScreenWhileTheServiceIsOffIsTaggedPickedAndExplained() {
         show(SettingsPreviewData.glance)
 
         composeRule.onNodeWithText("Clock tap opens").performScrollTo()
         composeRule.onNodeWithText("Clock tap opens").performClick()
+        composeRule.onNodeWithText("Needs Lock screen service").assertExists()
+        composeRule.onAllNodesWithText("Lock screen").onFirst().performClick()
+        composeRule.onNodeWithText("Allow DastLauncher to lock the screen?").assertExists()
 
-        composeRule.onAllNodesWithText("Lock screen").assertCountEquals(0)
+        assertEquals(SettingsEvent.ClockTapActionSelected(GlanceTapAction.LockScreen), events.single())
     }
 }

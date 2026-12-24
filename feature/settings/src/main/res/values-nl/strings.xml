@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Een klein menu: zoeken, de app-lijst, widgets en instellingen</string>
   <string name="settings_dast_action_lock_screen">Scherm vergrendelen</string>
   <string name="settings_dast_action_lock_screen_summary">Vergrendelt het scherm</string>
-  <string name="settings_dast_action_lock_screen_off">Zet de vergrendeldienst aan onder Gebaren om dit te gebruiken</string>
   <string name="settings_dast_action_notification_shade">Meldingenpaneel</string>
   <string name="settings_dast_action_notification_shade_summary">Opent het meldingenpaneel</string>
   <string name="settings_dast_action_add_widget">Widget toevoegen</string>

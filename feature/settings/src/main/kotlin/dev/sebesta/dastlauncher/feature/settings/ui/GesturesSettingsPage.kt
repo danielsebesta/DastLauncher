@@ -182,19 +182,13 @@ private fun GestureDialogHost(
         )
     }
     if (showDisclosure) {
-        ExplanationSheet(onDismiss = { onShowDisclosure(false) }) {
-            ExplanationContent(
-                title = stringResource(R.string.settings_gesture_lock_disclosure_title),
-                body = stringResource(R.string.settings_gesture_lock_disclosure_body),
-                continueLabel = stringResource(R.string.settings_gesture_lock_disclosure_continue),
-                notNowLabel = stringResource(R.string.settings_gesture_lock_disclosure_not_now),
-                onContinue = {
-                    onShowDisclosure(false)
-                    onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
-                },
-                onNotNow = { onShowDisclosure(false) },
-            )
-        }
+        LockDisclosureSheet(
+            onContinue = {
+                onShowDisclosure(false)
+                onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
+            },
+            onDismiss = { onShowDisclosure(false) },
+        )
     }
 }
 

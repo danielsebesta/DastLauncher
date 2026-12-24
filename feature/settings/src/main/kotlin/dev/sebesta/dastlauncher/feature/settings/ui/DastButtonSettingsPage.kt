@@ -6,7 +6,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -14,7 +13,6 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSlot
 import dev.sebesta.dastlauncher.data.settings.get
 import dev.sebesta.dastlauncher.data.settings.with
-import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
@@ -65,10 +63,9 @@ private fun DastButtonDialogs(
                 when (choice) {
                     DastButtonChoice.App -> pickingAppFor = target
 
-                    is DastButtonChoice.Fixed -> if (choice.needsLockService(state.lockServiceEnabled)) {
-                        explainingLock = true
-                    } else {
+                    is DastButtonChoice.Fixed -> {
                         choose(target, choice.action)
+                        explainingLock = choice.needsLockService(state.lockServiceEnabled)
                     }
                 }
             },
@@ -91,19 +88,13 @@ private fun DastButtonDialogs(
         )
     }
     if (explainingLock) {
-        ExplanationSheet(onDismiss = { explainingLock = false }) {
-            ExplanationContent(
-                title = stringResource(R.string.settings_gesture_lock_disclosure_title),
-                body = stringResource(R.string.settings_gesture_lock_disclosure_body),
-                continueLabel = stringResource(R.string.settings_gesture_lock_disclosure_continue),
-                notNowLabel = stringResource(R.string.settings_gesture_lock_disclosure_not_now),
-                onContinue = {
-                    explainingLock = false
-                    onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
-                },
-                onNotNow = { explainingLock = false },
-            )
-        }
+        LockDisclosureSheet(
+            onContinue = {
+                explainingLock = false
+                onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
+            },
+            onDismiss = { explainingLock = false },
+        )
     }
 }
 

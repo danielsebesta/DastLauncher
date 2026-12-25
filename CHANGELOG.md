@@ -6,6 +6,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- After restoring a backup or moving to a new phone, "Set up" brings each widget back to its old place, stack page, height and width. It asks for permission or settings only when the widget needs them.
+- A widget that cannot show itself says why and what to do: set it up, install its app, replace it or load it again.
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed

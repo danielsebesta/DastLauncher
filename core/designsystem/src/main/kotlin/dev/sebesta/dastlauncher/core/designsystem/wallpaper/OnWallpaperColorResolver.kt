@@ -40,8 +40,7 @@ internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float, density: 
         )
     }
     val backgrounds = dimmedBackgrounds(hint, dim)
-    val preferred = if (hint.supportsDarkText) listOf(DarkPair, LightPair) else listOf(LightPair, DarkPair)
-    val pair = preferred.maxBy { it.worstContrast(backgrounds) }
+    val pair = hint.textPairOver(backgrounds)
     val mutedAlpha = pair.mutedAlphaFor(backgrounds)
     return OnWallpaperColors(
         onWallpaper = pair.text,
@@ -57,6 +56,11 @@ internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float, density: 
 internal fun dimmedBackgrounds(hint: WallpaperHint, dim: Float): List<Color> {
     val overlay = Color.Black.copy(alpha = dim.coerceIn(0f, 1f))
     return hint.colors.map { overlay.compositeOver(it) }
+}
+
+private fun WallpaperHint.textPairOver(backgrounds: List<Color>): TextPair {
+    if (!supportsDarkText) return LightPair
+    return listOf(DarkPair, LightPair).maxBy { it.worstContrast(backgrounds) }
 }
 
 private fun TextPair.mutedAlphaFor(backgrounds: List<Color>): Float = (0..MUTED_ALPHA_STEPS)

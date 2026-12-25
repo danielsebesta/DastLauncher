@@ -54,6 +54,17 @@ class EffectiveWallpaperDimTest {
     }
 
     @Test
+    fun `vivid colours without the dark text hint raise the dim until light text reads`() {
+        val hint = WallpaperHint(
+            colors = listOf(Color(0xFFF1B328), Color(0xFFE08A32), Color(0xFFF0D34E)),
+            supportsDarkText = false,
+        )
+
+        assertEquals(0.36f, effectiveWallpaperDim(hint, DEFAULT_DIM), 0.011f)
+        userDims.forEach { dim -> assertLargeTextReads(hint, dim) }
+    }
+
+    @Test
     fun `a dark wallpaper keeps the user's dim and the quiet muted tone`() {
         listOf(Color.Black, navy, Color(0xFF404040)).forEach { dark ->
             val hint = WallpaperHint(listOf(dark), supportsDarkText = false)

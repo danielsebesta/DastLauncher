@@ -110,6 +110,20 @@ class SystemBarIconsTest {
     }
 
     @Test
+    fun `vivid colours without the dark text hint keep light icons`() {
+        val hint = WallpaperHint(
+            colors = listOf(Color(0xFFF1B328), Color(0xFFE08A32), Color(0xFFF0D34E)),
+            supportsDarkText = false,
+        )
+
+        listOf(0f, 0.25f, 0.36f).forEach { dim ->
+            val icons = SystemBarBackdrop.overWallpaper(hint, dim, statusScrim = Color.Transparent).icons()
+
+            assertEquals("dim $dim", SystemBarIcons(false, false), icons)
+        }
+    }
+
+    @Test
     fun `a wallpaper that reports no colours gets light icons`() {
         val icons = SystemBarBackdrop.overWallpaper(WallpaperHint.NoColors, dim = 0f, statusScrim = Color.Transparent)
             .icons()

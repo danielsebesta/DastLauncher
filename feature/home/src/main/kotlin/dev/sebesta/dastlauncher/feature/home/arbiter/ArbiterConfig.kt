@@ -11,7 +11,6 @@ internal data class ArbiterConfig(
     val atRest: Boolean = false,
     val verticalBias: Float = DEFAULT_VERTICAL_BIAS,
     val searchFromColumn: Boolean = true,
-    val emptySpaceDoubleTapEnabled: Boolean = false,
     val rowSwipeTowardThumb: Boolean = true,
     val rowSwipeTowardOther: Boolean = true,
     val popupTowardThumb: Boolean = false,

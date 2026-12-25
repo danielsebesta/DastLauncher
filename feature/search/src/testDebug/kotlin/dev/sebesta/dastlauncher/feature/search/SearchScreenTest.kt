@@ -265,7 +265,7 @@ internal class SearchScreenTest {
     }
 
     @Test
-    fun searchCrossfadesLoadingToResultsAndRetainsChipsDuringExit() {
+    fun resultsReplaceTheLoadingLineAndTheChipsAtOnce() {
         val loading = SearchUiState(
             text = "ma",
             body = SearchBody.Results(blocks = emptyList(), appsLoading = true),
@@ -282,12 +282,6 @@ internal class SearchScreenTest {
         Snapshot.withMutableSnapshot { state = SearchPreviewData.results.copy(chips = emptyList()) }
         composeRule.mainClock.advanceTimeByFrame()
         composeRule.mainClock.advanceTimeByFrame()
-        composeRule.onNodeWithText(context.getString(R.string.search_loading_apps)).assertExists()
-        composeRule.onNodeWithText("Mail").assertExists()
-        composeRule.onNodeWithText("DuckDuckGo").assertExists()
-
-        composeRule.mainClock.autoAdvance = true
-        composeRule.waitForIdle()
         composeRule.onNodeWithText(context.getString(R.string.search_loading_apps)).assertDoesNotExist()
         composeRule.onNodeWithText("Mail").assertIsDisplayed()
         composeRule.onNodeWithText("DuckDuckGo").assertDoesNotExist()

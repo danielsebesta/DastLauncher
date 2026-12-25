@@ -9,8 +9,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -38,15 +39,19 @@ internal class KeepResultsAtStartTest {
 
     private fun show() {
         composeRule.setContent {
-            KeepResultsAtStart(listState = listState, text = text, results = rows)
+            val shown = rows
+            KeepResultsAtStart(listState = listState, text = text, results = shown)
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().height(height).testTag(LIST).drawBehind {
-                    listState.layoutInfo.visibleItemsInfo.firstOrNull()?.let { firstRowSeen += it.key as Int }
+                modifier = Modifier.fillMaxWidth().height(height).testTag(LIST).layout { measurable, constraints ->
+                    val list = measurable.measure(constraints)
+                    val rows = Snapshot.withoutReadObservation { listState.layoutInfo.visibleItemsInfo }
+                    rows.firstOrNull()?.let { firstRowSeen += it.key as Int }
+                    layout(list.width, list.height) { list.place(0, 0) }
                 },
                 state = listState,
                 reverseLayout = true,
             ) {
-                items(rows, key = { it }) { Text(text = "Row $it", modifier = Modifier.height(56.dp)) }
+                items(shown, key = { it }) { Text(text = "Row $it", modifier = Modifier.height(56.dp)) }
             }
         }
         composeRule.waitForIdle()

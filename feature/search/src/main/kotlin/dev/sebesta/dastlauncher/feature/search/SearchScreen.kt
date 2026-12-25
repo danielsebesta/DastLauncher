@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.feature.search
 
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +11,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,12 +32,10 @@ import androidx.compose.ui.text.TextRange
 import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
-import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OverlayScrim
 import dev.sebesta.dastlauncher.core.model.AppEntryId
-import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.ui.ActionChipsRow
@@ -164,11 +159,14 @@ private fun SearchColumn(
             )
         }
         val chipsContent = @Composable {
-            SearchActionChipsBar(
-                chips = state.chips,
-                bestMatchKey = state.bestMatchKey,
-                onChipClick = { onEvent(SearchEvent.ChipClicked(it)) },
-            )
+            if (state.chips.isNotEmpty()) {
+                ActionChipsRow(
+                    chips = state.chips,
+                    bestMatchKey = state.bestMatchKey,
+                    onClick = { onEvent(SearchEvent.ChipClicked(it)) },
+                    modifier = Modifier.semantics { traversalIndex = CHIPS_ORDER },
+                )
+            }
         }
         val atBottom = state.fieldPosition == FieldPosition.Bottom
         if (!atBottom) {
@@ -194,28 +192,6 @@ private fun SearchColumn(
             chipsContent()
             fieldContent()
         }
-    }
-}
-
-@Composable
-private fun SearchActionChipsBar(
-    chips: List<ActionChip>,
-    bestMatchKey: String?,
-    onChipClick: (ActionChip) -> Unit,
-) {
-    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    RetainedAnimatedVisibility(
-        value = chips.takeIf { it.isNotEmpty() },
-        enter = fadeIn(effects),
-        exit = ExitTransition.None,
-        label = "search action chips",
-    ) { visibleChips ->
-        ActionChipsRow(
-            chips = visibleChips,
-            bestMatchKey = bestMatchKey,
-            onClick = onChipClick,
-            modifier = Modifier.semantics { traversalIndex = CHIPS_ORDER },
-        )
     }
 }
 

@@ -8,6 +8,7 @@ internal object TargetApp {
     const val ACTION_BUTTON = "home_action_button"
     const val APP_ROW_PREFIX = "home_app_row"
 
+    const val SHEET_ACTIONS = "Actions"
     const val NEXT_TRACK = "Next track"
     const val SEARCH_TEXT = "c"
     const val TYPED_SEARCH_TEXT = "cal"
@@ -16,8 +17,8 @@ internal object TargetApp {
     const val NOTIFICATION_LISTENER =
         "$PACKAGE/dev.sebesta.dastlauncher.data.notifications.DastNotificationListenerService"
 
-    const val APPEARANCE = "Appearance"
-    const val HOME = "Home"
+    const val APPEARANCE = "Theme & wallpaper"
+    const val HOME = "Home screen"
 
     const val ITERATIONS = 10
 

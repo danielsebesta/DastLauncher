@@ -2,14 +2,17 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import android.content.Context
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyPress
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -49,7 +52,7 @@ class FolderMembersTest {
         compose.setContent {
             DastLauncherTheme {
                 FolderMemberBlock(
-                    members = listOf(member("a", "Alpha"), member("b", "Beta"), member("c", "Gamma")),
+                    members = listOf("a", "b", "c").zip(NAMES, ::member),
                     editing = true,
                     onEvent = { events += it },
                     onAddApps = {},
@@ -60,7 +63,7 @@ class FolderMembersTest {
     }
 
     private fun handle(index: Int) =
-        compose.onAllNodesWithContentDescription(string(R.string.apppopup_reorder))[index]
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_move_member, NAMES[index]))
 
     private fun pressOnHandle(index: Int, key: Key) {
         handle(index).performSemanticsAction(SemanticsActions.RequestFocus)
@@ -115,8 +118,8 @@ class FolderMembersTest {
 
         assertEquals(
             listOf(
-                AppPopupEvent.MoveMember("b", up = true),
-                AppPopupEvent.MoveMember("b", up = false),
+                AppPopupEvent.MoveMember("b", ontoId = "a"),
+                AppPopupEvent.MoveMember("b", ontoId = "c"),
             ),
             events,
         )
@@ -132,8 +135,8 @@ class FolderMembersTest {
 
         assertEquals(
             listOf(
-                AppPopupEvent.MoveMember("b", up = true),
-                AppPopupEvent.MoveMember("b", up = false),
+                AppPopupEvent.MoveMember("b", ontoId = "a"),
+                AppPopupEvent.MoveMember("b", ontoId = "c"),
             ),
             events,
         )
@@ -148,5 +151,38 @@ class FolderMembersTest {
         compose.waitForIdle()
 
         assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun aDraggedHandleMovesTheMemberOnceWhenTheFingerLifts() {
+        showEditing()
+
+        handle(0).performTouchInput {
+            down(center)
+            repeat(DRAG_STEPS) { moveBy(Offset(0f, height * 2.6f / DRAG_STEPS)) }
+        }
+        compose.waitForIdle()
+        assertTrue(events.isEmpty())
+
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_move_member, NAMES[0]))
+            .performTouchInput { up() }
+        compose.waitForIdle()
+
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.MoveMember("a", ontoId = "c")), events)
+    }
+
+    @Test
+    fun theCrossRemovesTheMember() {
+        showEditing()
+
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_remove_member, NAMES[1]))
+            .performClick()
+
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.RemoveMember("b")), events)
+    }
+
+    private companion object {
+        val NAMES = listOf("Alpha", "Beta", "Gamma")
+        const val DRAG_STEPS = 12
     }
 }

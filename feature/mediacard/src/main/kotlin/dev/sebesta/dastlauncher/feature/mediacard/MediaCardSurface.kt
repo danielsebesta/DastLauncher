@@ -26,6 +26,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -94,7 +95,7 @@ internal fun MediaCardSurface(
         color = DastTheme.wallpaperCardContainerColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        Box(content = content)
+        ProvideScrimContentColors(onScrim = true) { Box(content = content) }
     }
 }
 

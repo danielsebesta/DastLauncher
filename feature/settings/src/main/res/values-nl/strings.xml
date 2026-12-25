@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Voorgesteld</string>
   <string name="onboarding_picker_search">Apps zoeken</string>
   <string name="onboarding_setup_card_customisation_title">Maak het je eigen</string>
-  <string name="onboarding_setup_card_customisation_message">Wijzig het thema en de pictogramvorm in Instellingen › Uiterlijk en pictogrammen.</string>
+  <string name="onboarding_setup_card_customisation_message">Wijzig het thema en de pictogramvorm in Instellingen.</string>
   <string name="onboarding_setup_card_features_title">Functies aanzetten</string>
   <string name="onboarding_setup_card_features_message">Zoekbronnen, widgets, gebaren en de glance-kop kun je in Instellingen afstemmen, wanneer je dat wilt.</string>
   <string name="onboarding_setup_card_accessibility_title">Toegankelijkheidsdienst</string>

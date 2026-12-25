@@ -348,10 +348,4 @@ internal object SearchPreviewData {
         bestMatchKey = duckDuckGo.key,
         filters = listOf(SearchSource.Commands),
     )
-
-    val loadingApps = SearchUiState(
-        text = "ma",
-        body = SearchBody.Results(emptyList(), appsLoading = true),
-        chips = listOf(duckDuckGo),
-    )
 }

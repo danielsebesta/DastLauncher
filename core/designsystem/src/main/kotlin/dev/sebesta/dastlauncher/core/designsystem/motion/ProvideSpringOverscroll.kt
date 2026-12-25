@@ -21,12 +21,6 @@ fun ProvideSpringOverscroll(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun ExpressiveOverscroll(content: @Composable () -> Unit) {
-    val scheme = motionSchemeFor(expressive = true, reducedMotion = DastTheme.reducedMotion)
-    SpringOverscroll(scheme.fastSpatialSpec(), content)
-}
-
-@Composable
 fun rememberExpressiveOverscrollEffect(limit: Dp = Sizes.OverscrollPullLimit): OverscrollEffect? {
     val scheme = motionSchemeFor(expressive = true, reducedMotion = DastTheme.reducedMotion)
     val spec = scheme.fastSpatialSpec<Float>()

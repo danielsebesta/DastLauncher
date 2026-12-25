@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">מוצעות</string>
   <string name="onboarding_picker_search">חיפוש אפליקציות</string>
   <string name="onboarding_setup_card_customisation_title">התאמה אישית</string>
-  <string name="onboarding_setup_card_customisation_message">שינוי ערכת נושא וצורת סמלים בהגדרות › מראה וסמלים.</string>
+  <string name="onboarding_setup_card_customisation_message">אפשר לשנות את ערכת הנושא ואת צורת הסמלים בהגדרות.</string>
   <string name="onboarding_setup_card_features_title">הפעלת תכונות</string>
   <string name="onboarding_setup_card_features_message">התאמה אישית של חיפוש, וידג׳טים, מחוות וכותרת בהגדרות.</string>
   <string name="onboarding_setup_card_accessibility_title">שירות נגישות</string>

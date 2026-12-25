@@ -24,9 +24,6 @@ internal data class RestoreSummary(
     val canRestore: Boolean
         get() = sections.any { it.isSelected }
 
-    val changesNothing: Boolean
-        get() = sections.all { it.changedCount == 0 }
-
     fun withSelection(chosen: Set<BackupSection>): RestoreSummary =
         copy(sections = sections.map { it.copy(isSelected = it.section in chosen) })
 }

@@ -9,13 +9,15 @@ private const val CLOSE_MILLIS = 700L
 
 private val SEARCH_FIELD = By.clazz("android.widget.EditText")
 
-internal fun MacrobenchmarkScope.openSearch() {
+internal fun MacrobenchmarkScope.openSearch(text: String = TargetApp.SEARCH_TEXT) {
     await(TargetApp.ACTION_BUTTON).click()
     val field = checkNotNull(device.wait(Until.findObject(SEARCH_FIELD), TargetApp.WAIT_TIMEOUT_MILLIS)) {
         "Search did not open"
     }
-    field.text = TargetApp.SEARCH_TEXT
-    device.waitForIdle()
+    text.indices.forEach { end ->
+        field.text = text.substring(0, end + 1)
+        device.waitForIdle()
+    }
 }
 
 internal fun MacrobenchmarkScope.closeSearch() {

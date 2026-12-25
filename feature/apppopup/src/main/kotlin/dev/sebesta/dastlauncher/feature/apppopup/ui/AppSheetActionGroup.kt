@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.ConnectedButtonGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.ConnectedButtonKind
+import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 
@@ -28,25 +29,30 @@ internal fun AppSheetActionGroup(
 ) {
     if (actions.isEmpty()) return
     val spoken = actions.map { action -> action to action.asItem().label }
-    ConnectedButtonGroup(
-        options = actions,
-        selected = if (favouriteSelected) SheetAction.RemoveFavourite else SheetAction.AppInfo,
-        onSelect = onAction,
-        kind = { action -> if (action.isFavouriteToggle()) ConnectedButtonKind.Toggle else ConnectedButtonKind.Action },
-        label = { it.tileLabel() },
-        modifier = modifier.semantics {
-            customActions = spoken.map { (action, label) ->
-                CustomAccessibilityAction(label) {
-                    onAction(action)
-                    true
+    ExpressiveMotion {
+        ConnectedButtonGroup(
+            options = actions,
+            selected = if (favouriteSelected) SheetAction.RemoveFavourite else SheetAction.AppInfo,
+            onSelect = onAction,
+            kind = { action -> action.tileKind() },
+            label = { it.tileLabel() },
+            modifier = modifier.semantics {
+                customActions = spoken.map { (action, label) ->
+                    CustomAccessibilityAction(label) {
+                        onAction(action)
+                        true
+                    }
                 }
-            }
-        },
-        icon = { action, selected ->
-            action.tileIcon(selected)?.let { Icon(imageVector = it, contentDescription = null) }
-        },
-    )
+            },
+            icon = { action, selected ->
+                action.tileIcon(selected)?.let { Icon(imageVector = it, contentDescription = null) }
+            },
+        )
+    }
 }
+
+private fun SheetAction.tileKind(): ConnectedButtonKind =
+    if (isFavouriteToggle()) ConnectedButtonKind.Toggle else ConnectedButtonKind.Action
 
 private fun SheetAction.isFavouriteToggle(): Boolean =
     this == SheetAction.Favourite || this == SheetAction.RemoveFavourite

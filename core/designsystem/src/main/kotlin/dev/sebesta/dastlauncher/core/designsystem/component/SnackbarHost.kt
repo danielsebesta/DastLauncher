@@ -21,14 +21,12 @@ fun DastSnackbarHost(
     modifier: Modifier = Modifier,
 ) {
     val actionOnNewLine = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
-    SnackbarHost(
-        hostState = hostState,
-        modifier = modifier
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Large)
-            .widthIn(max = MAX_WIDTH),
-    ) { data ->
+    SnackbarHost(hostState = hostState, modifier = modifier) { data ->
         Snackbar(
             snackbarData = data,
+            modifier = Modifier
+                .padding(horizontal = Spacing.Large, vertical = Spacing.Large)
+                .widthIn(max = MAX_WIDTH),
             actionOnNewLine = actionOnNewLine,
             shape = MaterialTheme.shapes.large,
         )

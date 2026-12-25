@@ -44,7 +44,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -138,7 +137,11 @@ internal fun AppSheetHeader(
     for (tag in header.tags) tagTexts += tag.label()
     val spoken = listOfNotNull(profileText) + tagTexts
     Row(
-        modifier = modifier.padding(start = Spacing.Large, end = Spacing.Large, bottom = Spacing.Small),
+        modifier = modifier.padding(
+            start = Spacing.Large - AppSheetTokens.HeaderIconInset,
+            end = Spacing.Large,
+            bottom = Spacing.Small,
+        ),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -159,7 +162,7 @@ internal fun AppSheetHeader(
                 header = header,
                 profileText = profileText,
                 tagTexts = tagTexts,
-                titleStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                titleStyle = MaterialTheme.typography.titleLarge,
             )
         }
         HeaderActions(onAppInfo = onAppInfo, onUninstall = onUninstall)
@@ -177,11 +180,13 @@ private fun HeaderIcon(header: HeaderModel, onChangeIcon: (() -> Unit)?, icon: (
             .clickable(role = Role.Button, onClick = onChangeIcon)
             .semantics { contentDescription = changeIcon }
     }
-    Box(button.size(AppSheetTokens.HeaderIcon), contentAlignment = Alignment.Center) {
-        if (icon != null) {
-            icon()
-        } else {
-            LetterIcon(label = header.title, profile = header.profile, size = AppSheetTokens.HeaderIcon)
+    Box(button.size(AppSheetTokens.HeaderAction), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(AppSheetTokens.HeaderIcon), contentAlignment = Alignment.Center) {
+            if (icon != null) {
+                icon()
+            } else {
+                LetterIcon(label = header.title, profile = header.profile, size = AppSheetTokens.HeaderIcon)
+            }
         }
     }
 }

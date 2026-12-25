@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Vorgeschlagen</string>
   <string name="onboarding_picker_search">Apps suchen</string>
   <string name="onboarding_setup_card_customisation_title">Persönlich gestalten</string>
-  <string name="onboarding_setup_card_customisation_message">Design und Symbolformen findest du in den Einstellungen unter „Darstellung und Symbole“.</string>
+  <string name="onboarding_setup_card_customisation_message">Design und Symbolform änderst du in den Einstellungen.</string>
   <string name="onboarding_setup_card_features_title">Funktionen aktivieren</string>
   <string name="onboarding_setup_card_features_message">Suchquellen, Widgets, Gesten und die Überblicksleiste kannst du bei Bedarf in den Einstellungen anpassen.</string>
   <string name="onboarding_setup_card_accessibility_title">Bedienungshilfedienst</string>

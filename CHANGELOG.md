@@ -18,6 +18,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
+- Editing an app shows its real icon instead of a letter.
+- A folder counts its content the same way on Home and when it is open, and the hint after the setup names the place that exists.
 - Trying another font no longer deletes the font file you imported.
 - The arrow at the top of Settings does the same as Back: it leaves the editor of a mode, not the whole page, and waits while a backup runs.
 - "Invert colors" works with Material You icons too.

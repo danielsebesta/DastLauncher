@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Navrhované</string>
   <string name="onboarding_picker_search">Hľadať aplikácie</string>
   <string name="onboarding_setup_card_customisation_title">Prispôsobte si ho</string>
-  <string name="onboarding_setup_card_customisation_message">Motív, stmavenie tapety a tvary ikon nájdete v Nastaveniach v časti Vzhľad a ikony.</string>
+  <string name="onboarding_setup_card_customisation_message">Motív a tvar ikon zmeníte v Nastaveniach.</string>
   <string name="onboarding_setup_card_features_title">Zapnite funkcie</string>
   <string name="onboarding_setup_card_features_message">Zdroje vyhľadávania, widgety, gestá a hlavičku prehľadu si môžete upraviť v Nastaveniach, keď ich budete chcieť.</string>
   <string name="onboarding_setup_card_accessibility_title">Služba zjednodušenia ovládania</string>

@@ -17,35 +17,44 @@ import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OnWallpaperColors
 import dev.sebesta.dastlauncher.core.model.RailLook
 import kotlin.math.roundToInt
 
 class RailPaint(
     color: State<Color>,
     accent: State<Color>,
+    shadow: State<Color>,
     val glyphInset: Float,
     val starSize: Float,
     val gearSize: Float,
     val glyphShadowRadius: Float,
     val glyphShadowDy: Float,
-    val shadowAlpha: Float = RailTokens.GLYPH_SHADOW_ALPHA,
     val bubbleDiameter: Float = 0f,
     val dotRadius: Float = 0f,
 ) {
     val color: Color by color
     val accent: Color by accent
+    val shadow: Color by shadow
     val starPath = Path()
     val gearPath = Path()
 
-    private val glyphShadows = Array(SHADOW_STEPS + 1) { step ->
-        Shadow(
-            color = Color.Black.copy(alpha = step.toFloat() / SHADOW_STEPS * shadowAlpha),
+    private val glyphShadows = arrayOfNulls<Shadow>(SHADOW_STEPS + 1)
+    private var glyphShadowsColor = Color.Unspecified
+
+    fun glyphShadow(alpha: Float): Shadow {
+        val base = shadow
+        if (base != glyphShadowsColor) {
+            glyphShadows.fill(null)
+            glyphShadowsColor = base
+        }
+        val step = (alpha.coerceIn(0f, 1f) * SHADOW_STEPS).roundToInt()
+        return glyphShadows[step] ?: Shadow(
+            color = base.copy(alpha = base.alpha * step / SHADOW_STEPS),
             offset = Offset(0f, glyphShadowDy),
             blurRadius = glyphShadowRadius,
-        )
+        ).also { glyphShadows[step] = it }
     }
-
-    fun glyphShadow(alpha: Float): Shadow = glyphShadows[(alpha.coerceIn(0f, 1f) * SHADOW_STEPS).roundToInt()]
 }
 
 private const val SHADOW_STEPS = 32
@@ -68,23 +77,31 @@ fun rememberRailPaint(
         effects,
         label = "rail accent",
     )
-    return remember(density, color, accent, pitch, onWallpaper, look) {
+    val shadow = animateColorAsState(
+        if (onWallpaper) DastTheme.onWallpaperColors.railShadow() else Color.Transparent,
+        effects,
+        label = "rail shadow",
+    )
+    return remember(density, color, accent, shadow, pitch, look) {
         with(density) {
             RailPaint(
                 color = color,
                 accent = accent,
+                shadow = shadow,
                 glyphInset = RailTokens.GlyphEdgeInset.toPx(),
                 starSize = railSymbolPx(RailTokens.StarGlyphSize * look.glyphScale, pitch),
                 gearSize = railSymbolPx(RailTokens.GearGlyphSize * look.glyphScale, pitch),
                 glyphShadowRadius = RailTokens.GlyphShadowRadius.toPx(),
                 glyphShadowDy = RailTokens.GlyphShadowDy.toPx(),
-                shadowAlpha = if (onWallpaper) RailTokens.GLYPH_SHADOW_ALPHA else 0f,
                 bubbleDiameter = Sizes.LetterBubbleCompact.toPx(),
                 dotRadius = RailTokens.DotSize.toPx() * look.glyphScale / 2f,
             )
         }
     }
 }
+
+private fun OnWallpaperColors.railShadow(): Color =
+    if (shadow == Shadow.None) Color.Transparent else shadow.color.copy(alpha = RailTokens.GLYPH_SHADOW_ALPHA)
 
 fun waveShape(density: Density): WaveShape = with(density) {
     WaveShape(

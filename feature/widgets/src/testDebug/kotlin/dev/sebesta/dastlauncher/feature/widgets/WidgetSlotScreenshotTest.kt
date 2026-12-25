@@ -55,6 +55,7 @@ import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetOrphanSweeper
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineSlotActions
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetsSlot
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -155,6 +156,7 @@ internal class WidgetSlotScreenshotTest(
             ) = true
         }
         val gateway = object : WidgetHostGateway {
+            override val providerChanges = MutableStateFlow(0)
             override fun startListening() = Unit
             override fun stopListening() = Unit
             override fun allocateAppWidgetId(): Int = 1

@@ -72,12 +72,7 @@ fun ModeEditorContent(
             )
         }
         SettingsGroup(stringResource(R.string.settings_modes_automatic)) {
-            ModeTriggerCards(
-                schedule = draft.schedule,
-                onScheduleChange = { update(draft.copy(schedule = it)) },
-                followsDoNotDisturb = draft.followsDoNotDisturb,
-                onFollowDoNotDisturbChange = { update(draft.copy(followsDoNotDisturb = it)) },
-            )
+            ModeTriggerCards(draft = draft, onDraftChange = update)
         }
         if (nfcAvailable) {
             SettingsGroup(stringResource(R.string.settings_mode_nfc)) {

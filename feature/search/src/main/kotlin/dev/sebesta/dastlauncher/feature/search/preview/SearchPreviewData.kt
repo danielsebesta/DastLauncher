@@ -149,6 +149,33 @@ internal object SearchPreviewData {
         filters = listOf(SearchSource.Tools),
     )
 
+    val negativeBinary = SearchUiState(
+        text = "~41",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(
+                    SearchSource.Tools,
+                    listOf(
+                        SearchRow.Calculation(
+                            CalculatorResult.Bases(
+                                "~41",
+                                listOf(
+                                    BaseLine(radix = 10, digits = "-42"),
+                                    BaseLine(radix = 16, digits = "FFFFFFFFFFFFFFD6"),
+                                    BaseLine(radix = 2, digits = "1".repeat(56) + "11010110"),
+                                    BaseLine(radix = 8, digits = "1777777777777777777726"),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = SearchRow.CALCULATOR_KEY,
+        filters = listOf(SearchSource.Tools),
+    )
+
     val toolAboveApps = SearchUiState(
         text = "20*4",
         body = SearchBody.Results(

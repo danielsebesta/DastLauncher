@@ -29,13 +29,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.Durations
@@ -63,12 +66,14 @@ internal fun ToolCard(
         color = if (highlighted) colors.secondaryContainer else colors.surfaceContainerHigh,
         contentColor = if (highlighted) colors.onSecondaryContainer else colors.onSurface,
     ) {
+        val labelWidth = labelColumnWidth(lines)
         Column {
             lines.forEachIndexed { index, line ->
                 ToolCardLine(
                     line = line,
                     expression = expression.takeIf { index == 0 },
                     isBestMatch = highlighted && index == 0,
+                    labelWidth = labelWidth,
                     onCopy = onCopy,
                 )
             }
@@ -81,6 +86,7 @@ private fun ToolCardLine(
     line: ToolLine,
     expression: String?,
     isBestMatch: Boolean,
+    labelWidth: Dp,
     onCopy: (String) -> Unit,
 ) {
     val haptics = rememberDastHaptics()
@@ -110,14 +116,14 @@ private fun ToolCardLine(
             if (expression != null) {
                 Text(text = expression, style = MaterialTheme.typography.titleMedium.leftToRight())
             }
-            LabelledAnswer(line, isAnswer = expression != null)
+            LabelledAnswer(line, isAnswer = expression != null, labelWidth = labelWidth)
         }
         LineMark(confirmed = confirmed, isBestMatch = isBestMatch)
     }
 }
 
 @Composable
-private fun LabelledAnswer(line: ToolLine, isAnswer: Boolean) {
+private fun LabelledAnswer(line: ToolLine, isAnswer: Boolean, labelWidth: Dp) {
     val typography = MaterialTheme.typography
     val isLarge = isAnswer && line.text.length <= LONGEST_LARGE_ANSWER
     val style = if (isLarge) typography.headlineMedium else typography.titleLarge
@@ -125,11 +131,22 @@ private fun LabelledAnswer(line: ToolLine, isAnswer: Boolean) {
         if (line.label != null) {
             Text(
                 text = line.label,
-                modifier = Modifier.alignByBaseline().widthIn(min = Sizes.AppIcon),
+                modifier = Modifier.alignByBaseline().widthIn(min = labelWidth),
                 style = typography.labelLarge,
             )
         }
         Text(text = line.text, modifier = Modifier.alignByBaseline(), style = style.leftToRight())
+    }
+}
+
+@Composable
+private fun labelColumnWidth(lines: List<ToolLine>): Dp {
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelLarge
+    val density = LocalDensity.current
+    val labels = lines.mapNotNull(ToolLine::label)
+    return remember(labels, style, density) {
+        with(density) { (labels.maxOfOrNull { measurer.measure(it, style).size.width } ?: 0).toDp() }
     }
 }
 

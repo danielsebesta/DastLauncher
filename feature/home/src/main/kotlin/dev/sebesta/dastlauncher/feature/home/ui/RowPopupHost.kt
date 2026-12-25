@@ -26,11 +26,12 @@ internal fun RowPopupHost(
     popup: HomeRowPopup?,
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
+    overFolder: Boolean = false,
     popupWidgets: PopupWidgets? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
 ) {
     var retained by remember { mutableStateOf(popup) }
-    if (popup != null) retained = popup
+    if (popup != null) retained = popup.copy(ui = popup.ui.copy(overCard = overFolder))
     val active = retained ?: return
     val app = active.app
     val widgetOwner = PopupWidgetOwner.App(app.id.packageName, app.id.profileSerial)

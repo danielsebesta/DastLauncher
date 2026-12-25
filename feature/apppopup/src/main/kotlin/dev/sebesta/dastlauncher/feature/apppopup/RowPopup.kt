@@ -35,6 +35,7 @@ fun RowPopup(
         onEvent = onEvent,
         modifier = modifier,
         anchor = state.anchor,
+        dims = state.overCard,
         maxHeightFraction = PopupMetrics.ROW_POPUP_HEIGHT_FRACTION,
         visible = visible,
         onExit = onExit,

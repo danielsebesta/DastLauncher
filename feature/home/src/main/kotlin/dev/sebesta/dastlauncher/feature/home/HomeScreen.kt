@@ -185,6 +185,7 @@ private fun HomeReadyOverlays(
         RowPopupHost(
             popup = readyState.rowPopup,
             onEvent = onEvent,
+            overFolder = readyState.folderSheet != null,
             popupWidgets = popupWidgets,
             loadShortcutIcon = loadShortcutIcon,
         )

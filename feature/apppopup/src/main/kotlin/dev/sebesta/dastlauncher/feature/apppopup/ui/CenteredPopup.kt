@@ -46,6 +46,7 @@ internal fun CenteredPopup(
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
     anchor: RowAnchor? = null,
+    dims: Boolean = anchor == null,
     maxHeightFraction: Float = PopupMetrics.MAX_HEIGHT_FRACTION,
     visible: Boolean = true,
     onExit: () -> Unit = {},
@@ -71,7 +72,7 @@ internal fun CenteredPopup(
                     escape
                 },
         ) {
-            PopupScrim(alpha = { reveal.progress }, onDismiss = reveal::close, dims = !growsFromRow)
+            PopupScrim(alpha = { reveal.progress }, onDismiss = reveal::close, dims = dims)
             PopupLayout(
                 anchor = anchor,
                 thumbSide = environment.thumbSide,

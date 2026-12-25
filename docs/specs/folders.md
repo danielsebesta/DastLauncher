@@ -35,7 +35,8 @@ A folder groups apps into one named favourites row, so a set of related apps tak
    moving back to 70 % folding it, a cancelled gesture folding it. Either side opens it unless that side's row swipe is
    bound to Nothing; the folder has no other row actions, so a side bound to another action also opens the popup. The
    card grows out of the member row and folds back into it on Back, predictive back, a tap or swipe outside and "More
-   options"; the sheet stays open, unchanged and at the same scroll position, and is hidden from accessibility while
+   options"; the folder is dimmed while the card is
+   over it, so that the two never read as one; the sheet stays open, unchanged and at the same scroll position, and is hidden from accessibility while
    the popup is on top. Launching anything from the popup leaves both (app-popup rule 37). A pinned shortcut member's
    swipe opens its Shortcut sheet on release at 72 dp. A vertical drag scrolls the sheet, a long-press keeps its App
    sheet, and in Edit members the swipe does nothing. The swipe's distances and bias are one definition shared with

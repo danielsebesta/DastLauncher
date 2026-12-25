@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- Swiping an app in an open folder opens its card with notifications and shortcuts under your finger, as on Home. Closing it returns to the folder as you left it. A shortcut in a folder opens its menu the same way, and TalkBack offers both as an action.
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed

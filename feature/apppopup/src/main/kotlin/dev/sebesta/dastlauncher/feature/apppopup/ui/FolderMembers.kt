@@ -5,7 +5,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,7 +38,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -185,22 +183,7 @@ private fun MemberDragHandle(
             .size(Sizes.MinTouchTarget)
             .focusable()
             .onPreviewKeyEvent(onMoveKey)
-            .pointerInput(memberId) {
-                var accumulated = 0f
-                val threshold = Sizes.AppRowMinHeight.toPx()
-                detectVerticalDragGestures(
-                    onDragEnd = { accumulated = 0f },
-                    onVerticalDrag = { _, amount ->
-                        accumulated += amount
-                        val movedUp = accumulated <= -threshold
-                        val movedDown = accumulated >= threshold
-                        if (movedUp || movedDown) {
-                            move(movedUp)
-                            accumulated = 0f
-                        }
-                    },
-                )
-            }
+            .dragsMember(memberId, canMoveUp = index > 0, canMoveDown = !last, onMove = onMove)
             .semantics {
                 contentDescription = description
                 role = Role.Button

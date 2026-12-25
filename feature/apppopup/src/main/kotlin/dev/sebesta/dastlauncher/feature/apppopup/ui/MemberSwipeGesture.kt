@@ -55,6 +55,6 @@ internal class MemberSwipeGesture(
     }
 
     private fun disarm() {
-        if (opensPopup) feedback.foldPopup() else feedback.tick(TickStrength.Letter)
+        if (opensPopup) feedback.foldPopup()
     }
 }

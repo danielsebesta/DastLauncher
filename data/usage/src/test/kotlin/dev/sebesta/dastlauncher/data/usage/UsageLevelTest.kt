@@ -14,15 +14,6 @@ class UsageLevelTest {
     }
 
     @Test
-    fun `favourite floor lifts level 0 to 1 and never lowers a level`() {
-        val key = UsageKey(UsageKind.App, "a/b")
-        val snapshot = UsageSnapshot(mapOf(UsageKey(UsageKind.App, "c/d") to UsageRecord(8.0, 0)))
-        assertEquals(1, snapshot.level(key, floor = UsageLevel.FAVOURITE_FLOOR))
-        assertEquals(0, snapshot.level(key))
-        assertEquals(3, snapshot.level(UsageKey(UsageKind.App, "c/d"), floor = UsageLevel.FAVOURITE_FLOOR))
-    }
-
-    @Test
     fun `scores far above the top bound stay at the maximum level`() {
         assertEquals(UsageLevel.MAX, UsageLevel.fromScore(1_000_000.0))
         assertEquals(UsageLevel.MAX, UsageLevel.fromScore(Double.POSITIVE_INFINITY))
@@ -35,8 +26,7 @@ class UsageLevelTest {
     }
 
     @Test
-    fun `the favourite floor is the first level above zero and the maximum is five`() {
-        assertEquals(1, UsageLevel.FAVOURITE_FLOOR)
+    fun `the maximum level is five`() {
         assertEquals(5, UsageLevel.MAX)
     }
 }

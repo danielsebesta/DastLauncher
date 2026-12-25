@@ -85,19 +85,13 @@ class InvariantsTest {
     }
 
     @Test
-    fun `I4 with equal usage levels the better tier ranks first`() = forEachRun { text, apps ->
-        val ranked = rankApps(text, apps)
-        for (i in ranked.indices) {
-            for (j in i + 1 until ranked.size) {
-                if (ranked[i].usageLevel == ranked[j].usageLevel) {
-                    assertTrue("text '$text'", ranked[i].match.tier <= ranked[j].match.tier)
-                }
-            }
-        }
+    fun `I4 the better tier ranks first whatever the usage`() = forEachRun { text, apps ->
+        val tiers = rankApps(text, apps).map { it.match.tier }
+        assertEquals("text '$text'", tiers.sorted(), tiers)
     }
 
     @Test
-    fun `I8 with no usage data the order is tier then position then shorter name then alphabet`() =
+    fun `I8 with no usage data the order is the match and then the alphabet`() =
         forEachRun { text, apps ->
             val ranked = rankApps(text, apps.map { it.copyWithLevel(0) })
             ranked.zipWithNext().forEach { (a, b) -> assertTrue("text '$text'", inSpecOrder(a, b)) }
@@ -126,24 +120,17 @@ class InvariantsTest {
 
     private fun inSpecOrder(a: EntryResult, b: EntryResult): Boolean {
         val keys = listOf(
-            (b.match.tier == MatchTier.Exact).compareTo(a.match.tier == MatchTier.Exact),
-            b.isStrong.compareTo(a.isStrong),
             a.match.tier.compareTo(b.match.tier),
             if (a.match.tier == MatchTier.Typo) a.match.distance.compareTo(b.match.distance) else 0,
             (a.match.role != FieldRole.Shown).compareTo(b.match.role != FieldRole.Shown),
-            a.entry.availability.compareTo(b.entry.availability),
-            a.match.word.compareTo(b.match.word),
-            a.match.character.compareTo(b.match.character),
-            compactLength(a).compareTo(compactLength(b)),
             collator.compare(a.entry.title, b.entry.title),
+            a.entry.availability.compareTo(b.entry.availability),
         )
         return keys.firstOrNull { it != 0 }?.let { it < 0 } ?: true
     }
 
-    private fun compactLength(result: EntryResult) = result.entry.title.count { it.isLetterOrDigit() }
-
     private fun TestApp.copyWithLevel(level: Int) = TestApp(
-        title, level, original, packageName, hidden, availability, profile, boosted, id,
+        title, level, original, packageName, hidden, availability, profile, isFavourite, id,
     )
 
     private companion object {

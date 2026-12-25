@@ -3,71 +3,43 @@ package dev.sebesta.dastlauncher.data.search.rank
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.match.FieldMatch
 import dev.sebesta.dastlauncher.data.search.match.FieldRole
-import dev.sebesta.dastlauncher.data.search.match.MatchTier
 import dev.sebesta.dastlauncher.data.usage.ProfileKind
-import dev.sebesta.dastlauncher.data.usage.UsageLevel
 import dev.sebesta.dastlauncher.data.usage.UsageSnapshot
 
-internal class EntryRanker(private val collation: Comparator<String>) {
-    private class Candidate(val entry: IndexedEntry, val match: FieldMatch, val level: Int) {
-        val rankValue: Int get() = level - match.tier.rankStep
+internal object EntryRanker {
+    private class Candidate(val indexed: IndexedEntry, val match: FieldMatch, val usage: Double) {
+        val timeOrder: Long = indexed.entry.run { if (source.ranksByUsage) 0 else timeOrder }
     }
 
-    fun rank(matches: List<Pair<IndexedEntry, FieldMatch>>, usage: UsageSnapshot): List<EntryResult> {
-        val candidates = matches.map { (entry, match) -> Candidate(entry, match, levelOf(entry, usage)) }
-        return candidates.sortedWith(::compare).map { EntryResult(it.entry.entry, it.match, it.level) }
-    }
+    private val order = Comparator<Candidate> { a, b -> compareMatches(a, b).ifEqual { compareHabits(a, b) } }
 
-    private fun levelOf(indexed: IndexedEntry, usage: UsageSnapshot): Int {
+    fun rank(matches: List<Pair<IndexedEntry, FieldMatch>>, usage: UsageSnapshot): List<EntryResult> =
+        matches.map { (entry, match) -> Candidate(entry, match, usageOf(entry, usage)) }
+            .sortedWith(order)
+            .map { EntryResult(it.indexed.entry, it.match, it.usage) }
+
+    private fun usageOf(indexed: IndexedEntry, usage: UsageSnapshot): Double {
         val entry = indexed.entry
-        val key = entry.usageKey
-        return when {
-            key == null || entry.profile == ProfileKind.Private -> 0
-            else -> usage.level(key, floor = if (entry.boosted) UsageLevel.FAVOURITE_FLOOR else 0)
-        }
+        if (entry.profile == ProfileKind.Private) return 0.0
+        return entry.launchScore ?: entry.usageKey?.let(usage::score) ?: 0.0
     }
 
-    private fun compare(a: Candidate, b: Candidate): Int =
-        (b.match.tier == MatchTier.Exact).compareTo(a.match.tier == MatchTier.Exact)
-            .takeIf { it != 0 }
-            ?: b.match.tier.isStrong.compareTo(a.match.tier.isStrong).takeIf { it != 0 }
-            ?: compareByTypo(a, b).takeIf { it != 0 }
-            ?: compareBySource(a, b).takeIf { it != 0 }
-            ?: compareByName(a, b)
+    private fun compareMatches(a: Candidate, b: Candidate): Int =
+        a.match.tier.compareTo(b.match.tier)
+            .ifEqual { a.match.distance.compareTo(b.match.distance) }
+            .ifEqual { (a.match.role != FieldRole.Shown).compareTo(b.match.role != FieldRole.Shown) }
 
-    private fun compareBySource(a: Candidate, b: Candidate): Int = if (a.entry.entry.source.ranksByUsage) {
-        compareByUsage(a, b)
-    } else {
-        a.entry.entry.timeOrder.compareTo(b.entry.entry.timeOrder)
+    private fun compareHabits(a: Candidate, b: Candidate): Int {
+        val first = a.indexed.entry
+        val second = b.indexed.entry
+        return a.timeOrder.compareTo(b.timeOrder)
+            .ifEqual { b.usage.compareTo(a.usage) }
+            .ifEqual { second.isFavourite.compareTo(first.isFavourite) }
+            .ifEqual { a.indexed.alphabetical.compareTo(b.indexed.alphabetical) }
+            .ifEqual { first.availability.compareTo(second.availability) }
+            .ifEqual { first.profile.compareTo(second.profile) }
+            .ifEqual { first.id.compareTo(second.id) }
     }
 
-    private fun compareByTypo(a: Candidate, b: Candidate): Int {
-        val typo = (a.match.tier == MatchTier.Typo).compareTo(b.match.tier == MatchTier.Typo)
-        if (typo != 0) return typo
-        return if (a.match.tier == MatchTier.Typo) a.match.distance.compareTo(b.match.distance) else 0
-    }
-
-    private fun compareByUsage(a: Candidate, b: Candidate): Int {
-        val rank = b.rankValue.compareTo(a.rankValue)
-        if (rank != 0) return rank
-        val tier = a.match.tier.compareTo(b.match.tier)
-        if (tier != 0) return tier
-        val shown = (a.match.role != FieldRole.Shown).compareTo(b.match.role != FieldRole.Shown)
-        if (shown != 0) return shown
-        val availability = a.entry.entry.availability.compareTo(b.entry.entry.availability)
-        if (availability != 0) return availability
-        val word = a.match.word.compareTo(b.match.word)
-        if (word != 0) return word
-        return a.match.character.compareTo(b.match.character)
-    }
-
-    private fun compareByName(a: Candidate, b: Candidate): Int {
-        val length = a.entry.compactTitleLength.compareTo(b.entry.compactTitleLength)
-        if (length != 0) return length
-        val collated = collation.compare(a.entry.entry.title, b.entry.entry.title)
-        if (collated != 0) return collated
-        val profile = a.entry.entry.profile.compareTo(b.entry.entry.profile)
-        if (profile != 0) return profile
-        return a.entry.entry.id.compareTo(b.entry.entry.id)
-    }
+    private inline fun Int.ifEqual(next: () -> Int): Int = if (this != 0) this else next()
 }

@@ -20,7 +20,7 @@ class RankingExamplesTest {
     fun `1 one letter uses tiers 1 to 3 only`() = check(
         "c",
         names("Chrome", "ČT sport", "Google Chat", "Slack"),
-        listOf("Chrome", "ČT sport", "Google Chat"),
+        listOf("ČT sport", "Chrome", "Google Chat"),
     )
 
     @Test
@@ -45,23 +45,23 @@ class RankingExamplesTest {
     )
 
     @Test
-    fun `5 prefixes shorter first then initials`() = check(
+    fun `5 prefixes by the alphabet then initials`() = check(
         "wa",
         names("WhatsApp", "Wallet", "Waze"),
+        listOf("Wallet", "Waze", "WhatsApp"),
+    )
+
+    @Test
+    fun `6 usage orders equal matches and never lifts a worse one`() = check(
+        "wa",
+        listOf(TestApp("WhatsApp", 4), TestApp("Waze", 1), TestApp("Wallet", 0)),
         listOf("Waze", "Wallet", "WhatsApp"),
     )
 
     @Test
-    fun `6 usage reorders by rank value`() = check(
+    fun `7 a favourite comes first among equal matches used as much`() = check(
         "wa",
-        listOf(TestApp("WhatsApp", 4), TestApp("Waze", 1), TestApp("Wallet", 0)),
-        listOf("WhatsApp", "Waze", "Wallet"),
-    )
-
-    @Test
-    fun `7 the better tier wins a tie in rank value`() = check(
-        "wa",
-        listOf(TestApp("WhatsApp", 2), TestApp("Waze", 0), TestApp("Wallet", 0)),
+        listOf(TestApp("WhatsApp"), TestApp("Waze", isFavourite = true), TestApp("Wallet")),
         listOf("Waze", "Wallet", "WhatsApp"),
     )
 
@@ -77,10 +77,10 @@ class RankingExamplesTest {
         check("mapy", names("Mapy.cz", "Maps"), listOf("Mapy.cz", "Maps"))
 
     @Test
-    fun `10 the tie in rank value goes to the prefix`() = check(
+    fun `10 a prefix comes before initials whatever the usage`() = check(
         "yt",
         listOf(TestApp("YouTube", 4), TestApp("YouTube Music", 2), TestApp("YT Kids")),
-        listOf("YouTube", "YT Kids", "YouTube Music"),
+        listOf("YT Kids", "YouTube", "YouTube Music"),
     )
 
     @Test
@@ -136,7 +136,7 @@ class RankingExamplesTest {
     fun `21 a search-only app ranks like any other`() = check(
         "geo",
         listOf(TestApp("Geocaching"), TestApp("George", hidden = HiddenLevel.SearchOnly)),
-        listOf("George", "Geocaching"),
+        listOf("Geocaching", "George"),
     )
 
     @Test
@@ -168,19 +168,11 @@ class RankingExamplesTest {
     }
 
     @Test
-    fun `a favourite is never below level 1`() {
-        val favourite = TestApp("Waze", boosted = true)
-        val ranked = rankApps("wa", listOf(TestApp("Wallet"), favourite))
-        assertEquals(listOf("Waze", "Wallet"), ranked.titles())
-        assertEquals(1, ranked.first().usageLevel)
-    }
-
-    @Test
     fun `private space apps rank on text alone`() {
         val private = TestApp("Waze", level = 5, profile = ProfileKind.Private)
         val ranked = rankApps("wa", listOf(TestApp("Wallet", level = 1), private))
         assertEquals(listOf("Wallet", "Waze"), ranked.titles())
-        assertEquals(0, ranked.last().usageLevel)
+        assertEquals(0.0, ranked.last().usage, 0.0)
     }
 
     @Test

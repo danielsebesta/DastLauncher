@@ -24,6 +24,7 @@ internal class DataStoreUsageStore(
     private val speed: () -> RankingSpeed = { RankingSpeed.Normal },
 ) : UsageStore {
     private val mutex = Mutex()
+    private var decoded: Pair<Preferences, Map<UsageKey, UsageRecord>>? = null
 
     private val preferences = store.data.catch { cause ->
         if (cause is IOException) emit(emptyPreferences()) else throw cause
@@ -37,12 +38,18 @@ internal class DataStoreUsageStore(
         } else {
             val now = clock()
             UsageSnapshot(
-                preferences.first().asMap().mapNotNull { (prefKey, value) -> decode(prefKey.name, value) }
-                    .associate { (key, record) ->
-                        key to record.copy(score = UsageDecay.decayed(record, now, halfLife))
-                    },
+                recordsOf(preferences.first()).mapValues { (_, record) ->
+                    record.copy(score = UsageDecay.decayed(record, now, halfLife))
+                },
             )
         }
+    }
+
+    private fun recordsOf(current: Preferences): Map<UsageKey, UsageRecord> {
+        decoded?.let { (from, records) -> if (from === current) return records }
+        val records = current.asMap().mapNotNull { (prefKey, value) -> decode(prefKey.name, value) }.toMap()
+        decoded = current to records
+        return records
     }
 
     override suspend fun recordOpen(key: UsageKey) {

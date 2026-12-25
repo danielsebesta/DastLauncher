@@ -1,7 +1,8 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,13 +27,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -81,14 +80,14 @@ internal fun ResultsList(
     contactPhotoLoader: ContactPhotoLoader? = null,
     onOpenAppOptions: (AppEntryId) -> Unit = {},
 ) {
-    val reducedMotion = DastTheme.reducedMotion
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    val itemEffects = if (reducedMotion) null else effects
-    val itemPlacement = if (reducedMotion) null else MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     AnimatedStateContent(
         state = state,
         key = { it.bodyPhase() },
-        transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+        transitionSpec = {
+            val enter = if (targetState == SearchBodyPhase.Results) EnterTransition.None else fadeIn(effects)
+            enter togetherWith ExitTransition.None
+        },
         modifier = modifier,
         label = "search results phase",
     ) { phase, shownState ->
@@ -108,11 +107,6 @@ internal fun ResultsList(
             items(shownEntries, key = { it.item.key }, contentType = { it.item::class }) { entry ->
                 Box(
                     modifier = Modifier
-                        .animateItem(
-                            fadeInSpec = itemEffects,
-                            placementSpec = itemPlacement,
-                            fadeOutSpec = itemEffects,
-                        )
                         .semantics { traversalIndex = entry.order.toFloat() }
                         .then(if (entry.item.isInset) Modifier.padding(horizontal = SearchLayout.Margin) else Modifier),
                 ) {

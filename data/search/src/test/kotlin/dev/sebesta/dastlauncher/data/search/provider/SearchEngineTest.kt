@@ -11,7 +11,7 @@ import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
-import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
+import dev.sebesta.dastlauncher.data.search.rank.EntryIndexer
 import dev.sebesta.dastlauncher.data.search.support.FakeAppProvider
 import dev.sebesta.dastlauncher.data.search.support.ScriptedProvider
 import dev.sebesta.dastlauncher.data.search.support.TestApp
@@ -204,35 +204,81 @@ class SearchEngineTest {
     }
 
     @Test
-    fun `a weak app waits for the contacts and a strong contact wins`() = runTest {
+    fun `the first shown app is the best match also when the text is inside its name`() = runTest {
         val revanced = FakeAppProvider(listOf(TestApp("ReVanced")))
         val contacts = answerAfter(SearchSource.Contacts, 100, "Eva Malá")
         val responses = mutableListOf<SearchResponse>()
         val job = engine(revanced, contacts).search("eva").onEach { responses += it }.launchIn(this)
-        delay(50)
+        delay(1_000)
+        assertTrue(responses.all { (it.bestMatch as EntryResult).entry.title == "ReVanced" && it.isBestMatchFinal })
+        job.cancel()
+    }
+
+    @Test
+    fun `an app found through a typo waits for the contacts and a strong contact wins`() = runTest {
+        val contacts = answerAfter(SearchSource.Contacts, 100, "Evva Malá")
+        val responses = mutableListOf<SearchResponse>()
+        val job = engine(misspelled, contacts).search("evva").onEach { responses += it }.launchIn(this)
+        delay(60)
         assertNull(responses.last().bestMatch)
         assertFalse(responses.last().isBestMatchFinal)
         delay(100)
-        assertEquals("Eva Malá", (responses.last().bestMatch as EntryResult).entry.title)
+        assertEquals("Evva Malá", (responses.last().bestMatch as EntryResult).entry.title)
         assertTrue(responses.last().isBestMatchFinal)
         job.cancel()
     }
 
     @Test
     fun `the wait for streaming sources ends after 300 ms`() = runTest {
-        val revanced = FakeAppProvider(listOf(TestApp("ReVanced")))
-        val slow = answerAfter(SearchSource.Contacts, 1_000, "Eva Malá")
+        val slow = answerAfter(SearchSource.Contacts, 1_000, "Evva Malá")
         val responses = mutableListOf<SearchResponse>()
-        val job = engine(revanced, slow).search("eva").onEach { responses += it }.launchIn(this)
+        val job = engine(misspelled, slow).search("evva").onEach { responses += it }.launchIn(this)
         delay(299)
         assertFalse(responses.last().isBestMatchFinal)
         delay(2)
-        assertEquals("ReVanced", (responses.last().bestMatch as EntryResult).entry.title)
+        assertEquals("Evka", (responses.last().bestMatch as EntryResult).entry.title)
         assertTrue(responses.last().isBestMatchFinal)
         delay(2_000)
-        assertEquals("ReVanced", (responses.last().bestMatch as EntryResult).entry.title)
+        assertEquals("Evka", (responses.last().bestMatch as EntryResult).entry.title)
         job.cancel()
     }
+
+    @Test
+    fun `sources that answer within a moment arrive as one state`() = runTest {
+        val shortcuts = answerAfter(SearchSource.Shortcuts, 5, "Chat with Eva")
+        val settings = answerAfter(SearchSource.Settings, 15, "Charging")
+        val contacts = answerAfter(SearchSource.Contacts, 30, "Chris Novák")
+        val responses = mutableListOf<SearchResponse>()
+        val job = engine(contacts, settings, apps, shortcuts).search("ch").onEach { responses += it }.launchIn(this)
+        delay(2_000)
+        assertEquals(4, responses.single().blocks.size)
+        assertTrue(responses.single().isComplete)
+        job.cancel()
+    }
+
+    @Test
+    fun `a source that is still loading holds the apps back for a moment only and then follows them`() = runTest {
+        val shortcuts = answerAfter(SearchSource.Shortcuts, 400, "Chat with Eva")
+        val responses = mutableListOf<Pair<Long, SearchResponse>>()
+        val job = engine(apps, shortcuts).search("ch").onEach { responses += currentTime to it }.launchIn(this)
+        delay(2_000)
+        assertEquals(listOf(50L, 400L), responses.map { it.first })
+        assertEquals(responses.first().second.blocks.single(), responses.last().second.blocks.first())
+        job.cancel()
+    }
+
+    @Test
+    fun `slow apps are waited for so that nothing takes their place`() = runTest {
+        val slowApps = answerAfter(SearchSource.Apps, 120, "Charm")
+        val settings = answerAfter(SearchSource.Settings, 0, "Charging")
+        val responses = mutableListOf<Pair<Long, SearchResponse>>()
+        val job = engine(slowApps, settings).search("ch").onEach { responses += currentTime to it }.launchIn(this)
+        delay(2_000)
+        assertEquals(listOf(120L), responses.map { it.first })
+        job.cancel()
+    }
+
+    private val misspelled = FakeAppProvider(listOf(TestApp("Evka")))
 
     @Test
     fun `an app that arrives late does not change a decided best match`() = runTest {
@@ -367,8 +413,7 @@ class SearchEngineTest {
             SearchSource.Apps,
             flowOf(listOf(entry)),
             InMemoryUsageStore(),
-            withTransliteration,
-            EntryRanker(Collator.getInstance(czech)::compare),
+            EntryIndexer(withTransliteration, Collator.getInstance(czech)::compare),
             dispatcher = Dispatchers.Unconfined,
         )
 

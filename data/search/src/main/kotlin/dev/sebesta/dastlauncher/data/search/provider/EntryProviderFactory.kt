@@ -5,7 +5,7 @@ import dev.sebesta.dastlauncher.data.search.SearchEntry
 import dev.sebesta.dastlauncher.data.search.SearchProvider
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
-import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
+import dev.sebesta.dastlauncher.data.search.rank.EntryIndexer
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -26,8 +26,7 @@ internal class EntryProviderFactory @Inject constructor(
         source = source,
         entries = entries,
         usage = usage,
-        normalizer = normalizer,
-        ranker = EntryRanker(collation),
+        indexer = EntryIndexer(normalizer, collation),
         profileAccess = profileAccess,
         dispatcher = dispatcher,
     )

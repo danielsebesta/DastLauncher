@@ -50,6 +50,8 @@ internal class ShortcutsProvider(
 
     override fun search(query: SearchQuery): Flow<List<SearchResult>> = delegate.search(query)
 
+    override suspend fun warmUp() = delegate.warmUp()
+
     private fun entriesOf(
         index: AppIndex,
         listed: List<ShortcutKey>,

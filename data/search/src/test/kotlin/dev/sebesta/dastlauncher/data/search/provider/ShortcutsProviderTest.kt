@@ -171,7 +171,7 @@ class ShortcutsProviderTest {
         shortcuts.put(calendar, ShortcutRecord("new-note", "New note", null))
         shortcuts.put(mail, ShortcutRecord("new-message", "New message", null))
 
-        assertEquals(listOf("New note", "New message"), provider().titles("new"))
+        assertEquals(listOf("New message", "New note"), provider().titles("new"))
     }
 
     @Test

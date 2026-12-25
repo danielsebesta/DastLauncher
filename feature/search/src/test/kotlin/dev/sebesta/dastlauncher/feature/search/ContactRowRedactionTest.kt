@@ -61,7 +61,7 @@ class ContactRowRedactionTest {
         val result = EntryResult(
             entry = entry,
             match = FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
-            usageLevel = 0,
+            usage = 0.0,
         )
         val response = SearchResponse(
             text = "petr",

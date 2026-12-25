@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.coroutines.EmptyCoroutineContext
 
 internal class DefaultSearchEngine(
     private val providers: Collection<SearchProvider>,
@@ -33,9 +34,15 @@ internal class DefaultSearchEngine(
         val context = dispatcher ?: currentCoroutineContext()
         for (provider in active) launch(context) { run.collect(provider, query) }
         launch(context) {
-            delay(config.bestMatchDeadlineMillis)
+            delay(config.togetherMillis)
+            run.stopWaitingForFollowers()
+            delay(config.bestMatchDeadlineMillis - config.togetherMillis)
             run.onDeadline()
         }
+    }
+
+    override suspend fun warmUp() = coroutineScope {
+        for (provider in providers) launch(dispatcher ?: EmptyCoroutineContext) { provider.warmUp() }
     }
 
     private inner class Run(
@@ -47,13 +54,20 @@ internal class DefaultSearchEngine(
         private val sendMutex = Mutex()
         private var sequence = 0L
         private var lastSent = 0L
+        private var lastResponse: SearchResponse? = null
         private val rows = HashMap<SearchProvider, List<SearchResult>>()
         private val settled = HashSet<SearchProvider>()
+        private var waitsForFollowers = true
         private var deadlinePassed = false
         private var decided = false
         private var bestMatch: SearchResult? = null
 
         suspend fun publishFirst() = publish { true }
+
+        suspend fun stopWaitingForFollowers() = publish {
+            waitsForFollowers = false
+            true
+        }
 
         suspend fun onDeadline() = publish {
             deadlinePassed = true
@@ -83,9 +97,12 @@ internal class DefaultSearchEngine(
 
         private suspend fun publish(update: () -> Boolean) {
             val (number, next) = mutex.withLock {
-                if (!update()) return
+                if (!update() || !isReady()) return
                 decideBestMatch()
-                ++sequence to response()
+                val next = response()
+                if (next == lastResponse) return
+                lastResponse = next
+                ++sequence to next
             }
             sendMutex.withLock {
                 if (number > lastSent) {
@@ -95,17 +112,21 @@ internal class DefaultSearchEngine(
             }
         }
 
+        private fun isReady(): Boolean = deadlinePassed || active.all { it in settled } ||
+            (!waitsForFollowers && leadersSettled())
+
+        private fun leadersSettled(): Boolean = active.all { it.source.mayFollow || it in settled }
+
         private fun decideBestMatch() {
             val current = bestMatch
             if (decided && current != null && rows.values.none { current in it }) decided = false
             if (decided) return
-            val instantSettled = active.filter { !it.source.isStreaming }.all { it in settled }
-            if (instantSettled) {
-                bestMatch = BestMatchSelector.select(bySource(), instantOnly = true)
+            if (leadersSettled()) {
+                bestMatch = BestMatchSelector.select(bySource(), leadersOnly = true)
                 decided = bestMatch != null
             }
             if (!decided && (deadlinePassed || active.all { it in settled })) {
-                bestMatch = BestMatchSelector.select(bySource(), instantOnly = false)
+                bestMatch = BestMatchSelector.select(bySource(), leadersOnly = false)
                 decided = true
             }
         }

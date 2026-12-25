@@ -11,7 +11,7 @@ import dev.sebesta.dastlauncher.data.search.match.FieldRole
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
 import dev.sebesta.dastlauncher.data.search.provider.EntrySearchProvider
 import dev.sebesta.dastlauncher.data.search.provider.ProfileAccess
-import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
+import dev.sebesta.dastlauncher.data.search.rank.EntryIndexer
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import kotlinx.coroutines.Dispatchers
@@ -33,8 +33,7 @@ class FakeAppProvider(
         source,
         entries,
         usage,
-        withTransliteration,
-        EntryRanker(Collator.getInstance(czech)::compare),
+        EntryIndexer(withTransliteration, Collator.getInstance(czech)::compare),
         profileAccess,
         Dispatchers.Unconfined,
     )
@@ -42,6 +41,8 @@ class FakeAppProvider(
     override val source: SearchSource get() = delegate.source
 
     override fun search(query: SearchQuery): Flow<List<SearchResult>> = delegate.search(query)
+
+    override suspend fun warmUp() = delegate.warmUp()
 }
 
 class ScriptedProvider(
@@ -59,7 +60,7 @@ fun entryResult(
 ): EntryResult = EntryResult(
     SearchEntry(source, id, title),
     FieldMatch(tier, FieldRole.Shown, 0, 0, 0, emptyList()),
-    usageLevel = 0,
+    usage = 0.0,
 )
 
 fun answerAfter(source: SearchSource, delayMillis: Long, vararg titles: String) = ScriptedProvider(source) {

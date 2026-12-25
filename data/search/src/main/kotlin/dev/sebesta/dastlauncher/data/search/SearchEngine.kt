@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 interface SearchEngine {
     fun search(text: String): Flow<SearchResponse>
 
+    suspend fun warmUp() = Unit
+
     @OptIn(ExperimentalCoroutinesApi::class)
     fun search(texts: Flow<String>): Flow<SearchResponse> = texts.flatMapLatest { search(it) }
 }

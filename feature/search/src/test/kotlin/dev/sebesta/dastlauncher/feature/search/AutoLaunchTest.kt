@@ -21,7 +21,7 @@ class AutoLaunchTest {
     ) = EntryResult(
         SearchEntry(SearchSource.Apps, "$title/.Main", title, hidden = hidden, availability = availability),
         FieldMatch(tier, FieldRole.Shown, 0, 0, 0, emptyList()),
-        usageLevel = 0,
+        usage = 0.0,
     )
 
     private fun launch(previous: String, text: String, vararg apps: EntryResult, composing: Boolean = false) =

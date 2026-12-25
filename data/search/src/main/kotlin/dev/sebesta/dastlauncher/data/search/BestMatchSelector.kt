@@ -1,22 +1,24 @@
 package dev.sebesta.dastlauncher.data.search
 
+import dev.sebesta.dastlauncher.data.search.match.MatchTier
+
 internal object BestMatchSelector {
-    fun select(rows: Map<SearchSource, List<SearchResult>>, instantOnly: Boolean): SearchResult? {
-        val instant = instantChoice(rows)
-        return if (instant != null || instantOnly) instant else deferredChoice(rows)
+    fun select(rows: Map<SearchSource, List<SearchResult>>, leadersOnly: Boolean): SearchResult? {
+        val leader = leader(rows)
+        return if (leader != null || leadersOnly) leader else follower(rows)
     }
 
-    private fun instantChoice(rows: Map<SearchSource, List<SearchResult>>): SearchResult? =
+    private fun leader(rows: Map<SearchSource, List<SearchResult>>): SearchResult? =
         rows.first(SearchSource.Commands)?.takeIf { it is CommandResult && it.exact }
             ?: rows.first(SearchSource.Tools)?.takeIf { it is ToolResult && it.leads }
-            ?: rows.strong(SearchSource.Apps)
-            ?: rows.first(SearchSource.Tools)
+            ?: rows.first(SearchSource.Apps)?.takeIf { it is EntryResult && it.match.tier != MatchTier.Typo }
+
+    private fun follower(rows: Map<SearchSource, List<SearchResult>>): SearchResult? =
+        rows.first(SearchSource.Tools)
             ?: rows.strong(SearchSource.Shortcuts)
             ?: rows.strong(SearchSource.Settings)
             ?: rows.first(SearchSource.TypedValues)
-
-    private fun deferredChoice(rows: Map<SearchSource, List<SearchResult>>): SearchResult? =
-        rows.strong(SearchSource.Contacts)
+            ?: rows.strong(SearchSource.Contacts)
             ?: rows.strong(SearchSource.Calendar)
             ?: rows.strong(SearchSource.Files)
             ?: rows.first(SearchSource.Apps)

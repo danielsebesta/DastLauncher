@@ -1,9 +1,7 @@
 package dev.sebesta.dastlauncher.feature.search
 
-import androidx.compose.animation.expandVertically
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +32,6 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
@@ -91,8 +88,7 @@ internal fun SearchScreen(
     ApplySearchSystemBars()
     val listState = rememberLazyListState()
     val entries = remember(state) { state.resultEntries(state.fieldPosition == FieldPosition.Bottom) }
-    val leadKey = entries.firstOrNull()?.item?.key
-    KeepResultsAtStart(listState = listState, text = state.text, leadKey = leadKey)
+    KeepResultsAtStart(listState = listState, text = state.text, results = entries)
     HideKeyboardWhenListIsDragged(listState)
     val snackbarHost = rememberSnackbarHost(state, onEvent)
 
@@ -208,11 +204,10 @@ private fun SearchActionChipsBar(
     onChipClick: (ActionChip) -> Unit,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
     RetainedAnimatedVisibility(
         value = chips.takeIf { it.isNotEmpty() },
-        enter = fadeIn(effects) + expandVertically(spatial),
-        exit = fadeOut(effects) + shrinkVertically(spatial),
+        enter = fadeIn(effects),
+        exit = ExitTransition.None,
         label = "search action chips",
     ) { visibleChips ->
         ActionChipsRow(

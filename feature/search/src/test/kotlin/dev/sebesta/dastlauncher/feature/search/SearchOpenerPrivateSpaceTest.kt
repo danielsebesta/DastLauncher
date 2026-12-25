@@ -48,7 +48,7 @@ class SearchOpenerPrivateSpaceTest {
     private fun synthetic(id: String) = EntryResult(
         PrivateSpaceSearchEntry.entry(id, "Private space", "Soukromý prostor"),
         FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
-        usageLevel = 0,
+        usage = 0.0,
     )
 
     @Test

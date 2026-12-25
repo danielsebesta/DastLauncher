@@ -17,14 +17,19 @@ class PrefixRankingTest {
             TestApp("Chat App"),
         )
 
-        assertEquals(listOf("Camera", "Calendar", "Calculator", "Chat App"), rankApps("ca", apps).titles())
+        assertEquals(listOf("Calculator", "Calendar", "Camera", "Chat App"), rankApps("ca", apps).titles())
     }
 
     @Test
-    fun `the shorter name comes first among prefixes`() {
-        val apps = listOf(TestApp("Calculator"), TestApp("Camera"), TestApp("Calendar"))
+    fun `equal prefixes come by use, then favourites, then the alphabet`() {
+        val apps = listOf(
+            TestApp("Calculator"),
+            TestApp("Calendar"),
+            TestApp("Camera", isFavourite = true),
+            TestApp("Car", level = 1),
+        )
 
-        assertEquals(listOf("Camera", "Calendar", "Calculator"), rankApps("ca", apps).titles())
+        assertEquals(listOf("Car", "Camera", "Calculator", "Calendar"), rankApps("ca", apps).titles())
     }
 
     @Test

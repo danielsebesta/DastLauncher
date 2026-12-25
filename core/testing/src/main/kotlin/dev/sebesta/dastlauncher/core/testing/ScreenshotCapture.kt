@@ -1,7 +1,9 @@
 package dev.sebesta.dastlauncher.core.testing
 
+import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.captureToImage
 import androidx.core.graphics.get
@@ -28,18 +30,25 @@ fun SemanticsNodeInteraction.captureNodeImageWhenSettled(waitForIdle: () -> Unit
     pollSettledCapture(waitForIdle) ?: captureToImage().asAndroidBitmap()
 
 private fun SemanticsNodeInteraction.pollSettledCapture(waitForIdle: () -> Unit): Bitmap? {
-    var previousSamples: List<Int>? = null
     var lastBitmap: Bitmap? = null
     for (attempt in 1..SETTLED_CAPTURE_MAX_ATTEMPTS) {
         waitForIdle()
         val bitmap = captureToImage().asAndroidBitmap()
+        val blank = isBlankCaptureSamples(captureSamples(bitmap))
+        if (blank) {
+            redraw()
+        } else if (lastBitmap?.sameAs(bitmap) == true) {
+            return bitmap
+        }
         lastBitmap = bitmap
-        val samples = captureSamples(bitmap)
-        if (!isBlankCaptureSamples(samples) && samples == previousSamples) return bitmap
-        previousSamples = samples
         if (attempt < SETTLED_CAPTURE_MAX_ATTEMPTS) Thread.sleep(SETTLED_CAPTURE_RETRY_DELAY_MS)
     }
     return lastBitmap
+}
+
+@SuppressLint("VisibleForTests")
+private fun SemanticsNodeInteraction.redraw() {
+    (fetchSemanticsNode().root as? ViewRootForTest)?.view?.rootView?.invalidate()
 }
 
 internal fun captureSamples(bitmap: Bitmap): List<Int> {

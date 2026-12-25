@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.content.Context
 import android.content.ContextWrapper
 import android.net.Uri
+import android.provider.DocumentsContract
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.EncryptedBackupCodec
@@ -42,6 +43,11 @@ internal class ResolverBackupDocuments @Inject constructor(
     override suspend fun write(uri: Uri, bytes: ByteArray): Unit = withContext(Dispatchers.IO) {
         val stream = openForWrite(uri) ?: throw IOException("No document to write")
         stream.use { output -> output.write(bytes) }
+    }
+
+    override suspend fun discardIfEmpty(uri: Uri): Unit = withContext(Dispatchers.IO) {
+        val isEmpty = openOrNull { resolver.openInputStream(uri) }?.use { it.read() < 0 } == true
+        if (isEmpty) openOrNull { DocumentsContract.deleteDocument(resolver, uri) }
     }
 
     private fun openForWrite(uri: Uri): OutputStream? =

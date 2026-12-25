@@ -402,15 +402,28 @@ class BackupViewModelTest {
     }
 
     @Test
-    fun aCancelledPasswordStepWritesNothing() = runTest {
+    fun aCancelledPasswordStepWritesNothingAndLeavesNoEmptyFile() = runTest {
         val viewModel = viewModel()
 
         viewModel.suggestedFileName()
         viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
         viewModel.onEvent(BackupEvent.ExportPasswordCancelled)
+        advanceUntilIdle()
 
         assertTrue(documents.written.isEmpty())
+        assertEquals(listOf(documentUri), documents.discarded)
         assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun aPickerThatWorksAgainClearsTheMessageThatItIsMissing() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(BackupEvent.PickerMissing)
+        assertEquals(BackupNotice.PickerMissing, viewModel.uiState.value.notice)
+
+        viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+
+        assertNull(viewModel.uiState.value.notice)
     }
 
     @Test

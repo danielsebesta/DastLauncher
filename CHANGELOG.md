@@ -24,6 +24,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "Add apps" in a folder is the same picker as for favorites: real icons, letters and a search field.
 
 ### Fixed
+- Restoring a backup keeps every widget, also one of an app without an icon in the app list, such as Digital Wellbeing. It was dropped before.
+- Cancelling the password of a backup no longer leaves an empty backup file behind.
 - Restoring an older backup no longer resets your icon choices or anything else the file did not contain. Backups from 0.1.5 to 0.1.7 restore fully.
 - The first touch of the alphabet after a start is smoother: icons no longer look up the system icon shape one by one.
 - Moving an app in a folder that also holds shortcuts moves it by one place, not over two.

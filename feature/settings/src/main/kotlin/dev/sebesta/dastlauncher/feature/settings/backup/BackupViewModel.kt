@@ -101,6 +101,7 @@ internal class BackupViewModel @Inject constructor(
             }
 
             BackupEvent.ExportPasswordCancelled -> {
+                pendingExportUri?.let(::discard)
                 pendingExportUri = null
                 machine.update { it.copy(step = BackupStep.Idle) }
             }
@@ -128,7 +129,7 @@ internal class BackupViewModel @Inject constructor(
 
             is BackupEvent.ExportTargetChosen -> {
                 pendingExportUri = event.uri
-                machine.update { it.copy(step = BackupStep.ExportPassword) }
+                machine.update { it.copy(step = BackupStep.ExportPassword, notice = null) }
             }
 
             is BackupEvent.ImportSourceChosen -> read(event.uri)
@@ -191,6 +192,7 @@ internal class BackupViewModel @Inject constructor(
                         if (secret != null) plaintext.fill(0)
                     }
                 }
+                if (written.isFailure) discard(uri)
                 val notice = if (written.isSuccess) {
                     BackupNotice.Exported("${context.getString(R.string.backup_file_name, writtenOn)}$FILE_EXTENSION")
                 } else {
@@ -201,6 +203,10 @@ internal class BackupViewModel @Inject constructor(
                 password?.fill(NULL_CHAR)
             }
         }
+    }
+
+    private fun discard(uri: Uri) {
+        viewModelScope.launch { guarded { documents.discardIfEmpty(uri) } }
     }
 
     private fun read(uri: Uri) {

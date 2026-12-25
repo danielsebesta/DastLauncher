@@ -2,7 +2,6 @@
 
 package dev.sebesta.dastlauncher.data.backup.internal
 
-import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.AppliedBackup
 import dev.sebesta.dastlauncher.data.backup.AppliedExtras
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
@@ -50,7 +49,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
     val hidden = appliedHidden(document, closed, selected, request.device, index, draft)
     val popupContent = appliedPopupContent(document, closed, selected, request.device, index, draft)
     val icons = appliedIcons(document, closed, selected, request.device, index, draft)
-    val widgets = appliedWidgets(document, closed, selected, request.device, index, draft)
+    val widgets = appliedWidgets(document, closed, selected, request.device, draft)
     val usage = appliedUsage(document, closed, selected, request.device, index, draft)
     val listed = appliedListedShortcuts(document, closed, selected, request.device, index, draft)
     val modes = appliedModes(document, closed, selected, index, draft)
@@ -183,14 +182,10 @@ private fun appliedWidgets(
     invalid: Set<BackupSection>,
     selected: Set<BackupSection>,
     device: DeviceSnapshot,
-    index: InstalledIndex,
     draft: ImportDraft,
 ): List<WidgetPlacement>? {
     if (!sectionOpen(BackupSection.WIDGETS, selected, invalid)) return null
-    return document.layout.widgets.distinct().filter { widget ->
-        val app = AppReference(widget.providerPackage, widget.providerClass, widget.profileKind)
-        keepApp(app, BackupSection.WIDGETS, device, index, draft, packageOnly = true)
-    }
+    return document.layout.widgets.distinct().filter { widget -> keepWidget(widget, device, draft) }
 }
 
 private fun appliedUsage(

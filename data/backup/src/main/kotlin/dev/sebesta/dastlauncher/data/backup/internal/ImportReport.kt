@@ -72,7 +72,6 @@ private fun mentionsIn(document: BackupDocument): Set<Pair<String, ProfileKind>>
     addApps(mentions, document.layout.hiddenApps.map { it.app })
     addApps(mentions, document.layout.popupContent.map { it.app })
     addApps(mentions, document.layout.iconChoices.map { it.app })
-    document.layout.widgets.forEach { mentions += it.providerPackage to it.profileKind }
     document.layout.listedShortcuts.orEmpty().forEach { mentions += it.packageName to it.profileKind }
     document.layout.modes.orEmpty().forEach { mode ->
         addApps(mentions, mode.favourites)

@@ -61,6 +61,23 @@ class OnWallpaperColorResolverTest {
     }
 
     @Test
+    fun `a small dark motif does not turn text light on a hinted wallpaper`() {
+        listOf(
+            listOf(Color(0xFF1B5E20)),
+            listOf(Color.White, Color(0xFF0D47A1)),
+            listOf(Color(0xFFE8F1FB), Color(0xFFB71C1C), Color(0xFF12306B)),
+        ).forEach { colors ->
+            val hint = WallpaperHint(colors, supportsDarkText = true)
+
+            listOf(0f, 0.25f).forEach { dim ->
+                assertEquals("$colors", dim, effectiveWallpaperDim(hint, dim), 0f)
+                assertTrue("$colors at $dim", resolveOnWallpaperColors(hint, dim).onWallpaper.red < 0.2f)
+            }
+            assertEquals("$colors", white, resolveOnWallpaperColors(hint, dim = 0.8f).onWallpaper)
+        }
+    }
+
+    @Test
     fun `more dim never turns light text dark`() {
         greys.forEach { grey ->
             val light = percentSteps.map { dim ->

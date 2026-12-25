@@ -124,6 +124,15 @@ class SystemBarIconsTest {
     }
 
     @Test
+    fun `a small dark motif does not turn icons light on a hinted wallpaper`() {
+        val hint = WallpaperHint(listOf(Color(0xFF1B5E20)), supportsDarkText = true)
+
+        val icons = SystemBarBackdrop.overWallpaper(hint, dim = 0.25f, statusScrim = LIGHT_SCRIM).icons()
+
+        assertEquals(SystemBarIcons(true, true), icons)
+    }
+
+    @Test
     fun `no reported colour turns icons dark without the hint, until a light sheet covers the bar`() {
         val hint = WallpaperHint(listOf(Color.White), supportsDarkText = false)
 

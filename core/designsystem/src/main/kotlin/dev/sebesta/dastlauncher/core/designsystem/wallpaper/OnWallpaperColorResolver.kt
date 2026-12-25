@@ -14,6 +14,9 @@ private val LightTextVariant = LightText.copy(alpha = 0.86f)
 private val DarkText = Color(0xFF141414)
 private val DarkTextVariant = DarkText.copy(alpha = 0.80f)
 
+private const val MIN_BLACK_CONTRAST_OF_HINTED_AREAS = 5.5f
+private val DarkestHintedPicture = Color(0xFFDADADA)
+
 private const val FIXED_SCRIM_ALPHA = 0.6f
 private const val SCRIM_ALPHA_STEPS = 20
 
@@ -55,7 +58,14 @@ internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float, density: 
 
 internal fun dimmedBackgrounds(hint: WallpaperHint, dim: Float): List<Color> {
     val overlay = Color.Black.copy(alpha = dim.coerceIn(0f, 1f))
-    return hint.colors.map { overlay.compositeOver(it) }
+    return hint.colorsOfTheWholePicture().map { overlay.compositeOver(it) }
+}
+
+private fun WallpaperHint.colorsOfTheWholePicture(): List<Color> {
+    if (!supportsDarkText || colors.isEmpty()) return colors
+    return colors
+        .filter { contrast(Color.Black, it) >= MIN_BLACK_CONTRAST_OF_HINTED_AREAS }
+        .ifEmpty { listOf(DarkestHintedPicture) }
 }
 
 private fun WallpaperHint.textPairOver(backgrounds: List<Color>): TextPair {

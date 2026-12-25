@@ -42,6 +42,7 @@
   <string name="search_action_copy_number">نسخ %1$s</string>
   <string name="search_calculation_description">%1$s يساوي %2$s</string>
   <string name="search_calculation_result">= %1$s</string>
+  <string name="search_base_other">الأساس %1$d</string>
   <string name="search_conversion_description">%1$s يساوي %2$s</string>
   <string name="search_conversion_result">= %1$s</string>
   <string name="search_timezone_description">الوقت في %1$s هو %2$s</string>

@@ -73,6 +73,17 @@ class ToolProvidersTest {
     }
 
     @Test
+    fun `29 an answer that was asked for comes before a strong app`() = runTest {
+        val apps = FakeAppProvider(listOf(TestApp("2048"), TestApp("3D to Print")))
+        listOf("20*4", "3d to h", "20% of 4", "0x20", "4 to bin").forEach { text ->
+            val response = run(text, apps)
+            assertTrue("'$text'", response.bestMatch is ToolResult)
+            assertEquals("'$text'", SearchSource.Tools, response.blocks.first().source)
+        }
+        assertEquals(listOf(SearchSource.Tools, SearchSource.Apps), run("20*4", apps).blocks.map { it.source })
+    }
+
+    @Test
     fun `a calculation is the best match without an app`() = runTest {
         val response = run("2+2", FakeAppProvider(listOf(TestApp("Chrome"))))
         val calculation = response.bestMatch as ToolResult.Calculation

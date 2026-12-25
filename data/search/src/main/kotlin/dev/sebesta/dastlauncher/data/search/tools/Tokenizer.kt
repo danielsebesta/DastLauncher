@@ -6,6 +6,7 @@ internal class Tokenizer(
 ) {
     private val argumentSeparator: Char = if (locale.decimal == ',') ';' else ','
     private val names = NameScanner()
+    private val symbols = SymbolScanner(argumentSeparator)
 
     private val functionBrackets = ArrayList<Boolean>()
     private var functionPending = false
@@ -47,8 +48,9 @@ internal class Tokenizer(
 
     private fun numberEnd(text: String, at: Int, into: MutableList<Token>): Int? {
         val stopAtComma = argumentSeparator == ',' && functionBrackets.lastOrNull() == true
-        val scanned = numbers.scan(text, at, stopAtComma) ?: return null
-        into += Token.Number(scanned.value)
+        val prefixed = PrefixedInteger.scan(text, at)
+        val scanned = prefixed ?: numbers.scan(text, at, stopAtComma) ?: return null
+        into += Token.Number(scanned.value, hasBasePrefix = prefixed != null)
         functionPending = false
         return scanned.end
     }
@@ -61,7 +63,7 @@ internal class Tokenizer(
     }
 
     private fun symbolEnd(text: String, at: Int, into: MutableList<Token>): Int? {
-        val (token, length) = symbol(text, at) ?: return null
+        val (token, length) = symbols.scan(text, at) ?: return null
         into += token
         bracket(token)
         return at + length
@@ -85,42 +87,4 @@ internal class Tokenizer(
 
     private fun isSeparatorComma(c: Char): Boolean =
         c == ',' && argumentSeparator == ',' && functionBrackets.lastOrNull() == true
-
-    private fun symbol(text: String, at: Int): Pair<Token, Int>? {
-        val c = text[at]
-        return when (c) {
-            '!', '<', '>' -> signedSymbol(text, at)
-            '=' -> if (text.getOrNull(at + 1) == '=') Token.Comparison("==") to 2 else null
-            '&', '|' -> logicalSymbol(text, at)
-            ';' -> if (argumentSeparator == ';') Token.ArgumentSeparator to 1 else null
-            else -> single(c)?.let { it to 1 }
-        }
-    }
-
-    private fun signedSymbol(text: String, at: Int): Pair<Token, Int> {
-        val hasEquals = text.getOrNull(at + 1) == '='
-        val token = when (text[at]) {
-            '!' -> if (hasEquals) Token.Comparison("!=") else Token.Exclamation
-            '<' -> Token.Comparison(if (hasEquals) "<=" else "<")
-            else -> Token.Comparison(if (hasEquals) ">=" else ">")
-        }
-        return token to if (hasEquals) 2 else 1
-    }
-
-    private fun logicalSymbol(text: String, at: Int): Pair<Token, Int>? {
-        if (text.getOrNull(at + 1) != text[at]) return null
-        return (if (text[at] == '&') Token.And else Token.Or) to 2
-    }
-
-    private fun single(c: Char): Token? = when (c) {
-        '+' -> Token.Operator('+')
-        '-', '−', '–' -> Token.Operator('-')
-        '*', '×', '·' -> Token.Operator('*')
-        '/', '÷' -> Token.Operator('/')
-        '^' -> Token.Operator('^')
-        '(' -> Token.Open
-        ')' -> Token.Close
-        '%' -> Token.Percent
-        else -> null
-    }
 }

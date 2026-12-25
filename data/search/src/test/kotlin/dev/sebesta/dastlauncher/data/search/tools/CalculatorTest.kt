@@ -305,7 +305,7 @@ class CalculatorTest {
     fun `an incomplete comparison or call shows nothing`() {
         listOf(
             "max(", "max(1,", "max(1,,2)", "max(,1)", "max(1,2", "round(1,2,3", "1<", "<2", "1 and",
-            "and true", "not", "!(1<2", "1 <> 2", "1 & 2", "1 | 2", "1 = 2", "true true", "note", "orange",
+            "and true", "not", "!(1<2", "1 <> 2", "1 &", "| 2", "1 = 2", "true true", "note", "orange",
         ).forEach { assertNull("'$it'", Calculator(en).evaluate(it)) }
     }
 

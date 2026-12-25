@@ -8,6 +8,9 @@ internal class NameScanner {
             "not" -> into += Token.Not
             "true" -> into += Token.BooleanLiteral(true)
             "false" -> into += Token.BooleanLiteral(false)
+            "xor" -> into += Token.Bitwise(BitwiseOperation.Xor)
+            "mod" -> into += Token.Operator('%')
+            "of", "z", "ze" -> into += Token.Of
             else -> return splitName(word, into)
         }
         return true
@@ -25,8 +28,8 @@ internal class NameScanner {
 
     private companion object {
         val FUNCTIONS = setOf(
-            "sqrt", "abs", "ln", "log", "sin", "cos", "tan", "asin", "acos", "atan",
-            "max", "min", "round", "floor", "ceil", "ceiling",
+            "sqrt", "cbrt", "abs", "ln", "log", "sin", "cos", "tan", "asin", "acos", "atan",
+            "max", "min", "round", "floor", "ceil", "ceiling", "rad",
         )
         val CONSTANTS = setOf("pi", "π", "e")
 

@@ -41,6 +41,7 @@ internal fun destructiveListItemColors(): ListItemColors {
     val error = MaterialTheme.colorScheme.error
     return ListItemDefaults.colors(
         containerColor = Color.Transparent,
+        disabledContainerColor = Color.Transparent,
         headlineColor = error,
         leadingIconColor = error,
         trailingIconColor = error,

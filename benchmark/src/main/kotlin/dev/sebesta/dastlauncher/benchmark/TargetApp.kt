@@ -10,6 +10,8 @@ internal object TargetApp {
 
     const val NEXT_TRACK = "Next track"
     const val SEARCH_TEXT = "c"
+    const val TYPED_SEARCH_TEXT = "cal"
+    const val CALCULATION_TEXT = "12*7"
 
     const val NOTIFICATION_LISTENER =
         "$PACKAGE/dev.sebesta.dastlauncher.data.notifications.DastNotificationListenerService"

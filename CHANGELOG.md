@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- A backup carries everything you set up: icon choices and adjustments, the alphabet and Home switches, search sources, the dot clock, the Bluetooth line and the apps with a pause before opening.
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed
@@ -15,6 +16,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
+- Restoring an older backup no longer resets your icon choices or anything else the file did not contain. Backups from 0.1.5 to 0.1.7 restore fully.
 - When an app disappears while its sheet or card is open, a message says so instead of the sheet just closing.
 - A widget whose app was uninstalled turns into "Widget unavailable" right away and offers a replacement.
 - Turning the phone keeps the name you are typing for an app, a folder or a shortcut.

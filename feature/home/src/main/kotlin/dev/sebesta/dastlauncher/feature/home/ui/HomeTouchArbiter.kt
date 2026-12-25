@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import android.view.ViewConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -26,6 +27,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.min
+
+private val TAP_TIMEOUT_MILLIS = ViewConfiguration.getTapTimeout().toLong()
 
 @Composable
 internal fun Modifier.homeTouchArbiter(
@@ -52,7 +56,6 @@ internal fun Modifier.homeTouchArbiter(
             transition.effects.forEach(currentOnEffect)
         }
 
-        var longPress: Job? = null
         try {
             coroutineScope {
                 awaitPointerEventScope {
@@ -66,16 +69,12 @@ internal fun Modifier.homeTouchArbiter(
                                     currentOnPointerTime(change.uptimeMillis)
                                     if (holder.state == ArbiterState.Idle) {
                                         feed(change.toDown(currentClassify(change.position)))
-                                    }
-                                    longPress?.cancel()
-                                    longPress = launch {
-                                        delay(longPressMillis)
-                                        feed(ArbiterInput.LongPressElapsed)
+                                        holder.time(launch { timeHeldTouch(longPressMillis, ::feed) })
                                     }
                                 }
 
                                 change.changedToUpIgnoreConsumed() -> {
-                                    longPress?.cancel()
+                                    holder.stopTimingOf(change)
                                     currentOnPointerTime(change.uptimeMillis)
                                     if (change.takenBySystem()) {
                                         feed(ArbiterInput.Cancel)
@@ -96,12 +95,20 @@ internal fun Modifier.homeTouchArbiter(
                 }
             }
         } catch (cancelled: CancellationException) {
-            longPress?.cancel()
+            holder.time(null)
             feed(ArbiterInput.Cancel)
             currentOnTouchEnd()
             throw cancelled
         }
     }
+}
+
+private suspend fun timeHeldTouch(longPressMillis: Long, feed: (ArbiterInput) -> Unit) {
+    val hold = min(TAP_TIMEOUT_MILLIS, longPressMillis)
+    delay(hold)
+    feed(ArbiterInput.HoldElapsed)
+    delay(longPressMillis - hold)
+    feed(ArbiterInput.LongPressElapsed)
 }
 
 private fun PointerInputChange.toDown(target: TouchTarget) =
@@ -114,6 +121,16 @@ private fun PointerInputChange.toMove() = ArbiterInput.Move(id.value, position.x
 private class ArbiterHolder {
     var state: ArbiterState = ArbiterState.Idle
     private val tracker = VelocityTracker()
+    private var held: Job? = null
+
+    fun time(job: Job?) {
+        held?.cancel()
+        held = job
+    }
+
+    fun stopTimingOf(change: PointerInputChange) {
+        if (change.id.value == state.pointer) time(null)
+    }
 
     fun follow(change: PointerInputChange) {
         val starts = state == ArbiterState.Idle && change.changedToDownIgnoreConsumed()

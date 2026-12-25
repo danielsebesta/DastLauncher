@@ -3,7 +3,9 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import android.graphics.Rect
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedDispatcher
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,6 +16,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performSemanticsAction
@@ -26,12 +29,14 @@ import androidx.core.view.WindowInsetsCompat
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.BreakerPause
+import dev.sebesta.dastlauncher.feature.home.HomeListRow
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -48,14 +53,14 @@ class HomeBackEdgeTest {
     private var window by mutableStateOf(DpSize(360.dp, 640.dp))
     private var covered by mutableStateOf(false)
 
-    private fun show(thumbSide: ThumbSide, gestureNavigation: Boolean = true) {
+    private fun show(thumbSide: ThumbSide, gestureNavigation: Boolean = true, reducedMotion: Boolean = true) {
         state = HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
             sections = PreviewData.homeSections,
             preferences = HomePreferences(thumbSide = thumbSide, showAlphabetOnHome = true),
         )
         compose.setContent {
-            DastLauncherTheme(reducedMotion = true) {
+            DastLauncherTheme(reducedMotion = reducedMotion) {
                 HomeScreen(
                     state = state,
                     onEvent = {},
@@ -191,6 +196,102 @@ class HomeBackEdgeTest {
         assertEquals(place, after.config[SemanticsProperties.StateDescription])
     }
 
+    private fun place(): Pair<String, List<Pair<String, Offset>>> {
+        compose.waitForIdle()
+        val rail = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode()
+        val labels = PreviewData.homeSections.flatMap {
+            it.rows
+        }.filterIsInstance<HomeListRow.App>().map { it.entry.label }
+        val rows = labels.distinct().flatMap { label ->
+            compose.onAllNodesWithText(label).fetchSemanticsNodes().map { label to it.positionInRoot }
+        }
+        return rail.config[SemanticsProperties.StateDescription] to rows
+    }
+
+    private fun back(step: OnBackPressedDispatcher.() -> Unit) {
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.step() }
+        compose.waitForIdle()
+    }
+
+    private fun event(progress: Float) = BackEventCompat(0f, 0f, progress, BackEventCompat.EDGE_LEFT)
+
+    @Test
+    fun theListStandsStillWhileABackGestureRunsAndAfterItIsCancelled() {
+        show(ThumbSide.Right, reducedMotion = false)
+        jumpTo(LETTER)
+        val before = place()
+        assertTrue(before.second.isNotEmpty())
+
+        back { dispatchOnBackStarted(event(0f)) }
+        for (progress in listOf(0.2f, 0.6f, 1f, 0.3f)) {
+            back { dispatchOnBackProgressed(event(progress)) }
+            assertEquals("at $progress", before, place())
+        }
+        back { dispatchOnBackCancelled() }
+
+        assertEquals(before, place())
+    }
+
+    @Test
+    fun aConfirmedBackGestureClosesTheListFromWhereItStood() {
+        show(ThumbSide.Right, reducedMotion = false)
+        val atRest = place()
+        jumpTo(LETTER)
+        assertNotEquals(atRest, place())
+
+        back {
+            dispatchOnBackStarted(event(0f))
+            dispatchOnBackProgressed(event(1f))
+        }
+        back { onBackPressed() }
+
+        assertEquals(atRest, place())
+        assertRailShielded(ThumbSide.Right)
+    }
+
+    private fun letterWhereBackStarts(thumbSide: ThumbSide): Offset {
+        val bounds = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode().boundsInRoot
+        val inside = BACK_EDGE_PX / 2f
+        val x = if (thumbSide == ThumbSide.Right) bounds.right - inside else bounds.left + inside
+        return Offset(x, bounds.top + bounds.height * LOW_ON_THE_RAIL)
+    }
+
+    private fun assertBackOnALetterMovesNothing(thumbSide: ThumbSide) {
+        show(thumbSide)
+        jumpTo(LETTER)
+        val before = place()
+        val inward = if (thumbSide == ThumbSide.Right) -BACK_EDGE_PX else BACK_EDGE_PX
+
+        compose.onRoot().performTouchInput { down(letterWhereBackStarts(thumbSide)) }
+        assertEquals(before, place())
+        compose.onRoot().performTouchInput { moveBy(Offset(inward.toFloat(), 0f)) }
+        assertEquals(before, place())
+        compose.onNodeWithTag(HomeTestTags.RAIL_BUBBLE, useUnmergedTree = true).assertDoesNotExist()
+        compose.onRoot().performTouchInput { cancel() }
+
+        assertEquals(before, place())
+    }
+
+    @Test
+    fun aBackGestureThatStartsOnALetterMovesNothingOnTheRight() = assertBackOnALetterMovesNothing(ThumbSide.Right)
+
+    @Test
+    fun aBackGestureThatStartsOnALetterMovesNothingOnTheLeft() = assertBackOnALetterMovesNothing(ThumbSide.Left)
+
+    @Test
+    fun aTapOnALetterInTheOpenListWorksWhereBackStarts() {
+        show(ThumbSide.Right)
+        jumpTo(LETTER)
+        val before = place()
+
+        compose.onRoot().performTouchInput {
+            down(letterWhereBackStarts(ThumbSide.Right))
+            up()
+        }
+
+        assertNotEquals(before.first, place().first)
+    }
+
     @Test
     fun aScrubThatOpensTheListOutlivesTheShield() {
         show(ThumbSide.Right)
@@ -207,5 +308,6 @@ class HomeBackEdgeTest {
         const val WINDOW = "window"
         const val BACK_EDGE_PX = 90
         const val LOW_ON_THE_RAIL = 0.8f
+        const val LETTER = 2
     }
 }

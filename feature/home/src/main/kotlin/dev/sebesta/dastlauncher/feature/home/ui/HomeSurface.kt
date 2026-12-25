@@ -86,6 +86,8 @@ internal fun HomeSurface(
         derivedStateOf { !column.listOpen && !scene.state.sheetOpen && scene.state.pausedPrompt == null }
     }
     val atRest by remember(listClosed, column) { derivedStateOf { listClosed && column.atRest } }
+    val backIsIdle = atRest && !scene.covered && !scene.state.backLeavesOverlay
+    gestures.backEdgeWidth = if (backIsIdle) 0 else backEdgeWidth(thumbSide)
     val searchFromColumn by remember(column.listState) { derivedStateOf { !column.listState.canScrollForward } }
     val emptySpaceDoubleTapEnabled = scene.state.gestures.doubleTap != GestureAction.Nothing
     val rowSwipeTowardThumb = scene.state.gestures.rowSwipeTowardThumb != GestureAction.Nothing
@@ -154,7 +156,7 @@ internal fun HomeSurface(
             }
             InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
         }
-        ScrimPanes(scene, atRest, onEvent)
+        ScrimPanes(scene, backIsIdle, onEvent)
         ReorderControls(scene.state, contentDirection, onEvent)
     }
 }
@@ -407,7 +409,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
 }
 
 @Composable
-private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (HomeEvent) -> Unit) {
+private fun BoxScope.ScrimPanes(scene: HomeScene, backIsIdle: Boolean, onEvent: (HomeEvent) -> Unit) {
     ProvideScrimContentColors(onScrim = scene.scrim.carriesText) {
         BottomCornerPanes(scene, onEvent)
         val railEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -422,7 +424,7 @@ private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (Hom
             }
             RailPane(
                 scene = scene,
-                backIsIdle = atRest && !scene.covered && !scene.state.backLeavesOverlay,
+                backIsIdle = backIsIdle,
                 presence = { presence.value },
             )
         }

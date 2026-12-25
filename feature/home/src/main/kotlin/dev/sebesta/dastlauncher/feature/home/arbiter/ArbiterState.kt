@@ -17,6 +17,16 @@ internal sealed interface ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
+    data class RailWaiting(
+        val pointer: Long,
+        val downX: Float,
+        val downY: Float,
+        val x: Float = downX,
+        val y: Float = downY,
+    ) : ArbiterState {
+        override val consumesTouches: Boolean get() = true
+    }
+
     data class ButtonOwned(val pointer: Long) : ArbiterState
 
     data class ListOwned(val pointer: Long) : ArbiterState
@@ -67,6 +77,7 @@ internal val ArbiterState.pointer: Long?
         ArbiterState.Idle -> null
         is ArbiterState.Undecided -> pointer
         is ArbiterState.RailOwned -> pointer
+        is ArbiterState.RailWaiting -> pointer
         is ArbiterState.ButtonOwned -> pointer
         is ArbiterState.ListOwned -> pointer
         is ArbiterState.RowSwipe -> pointer

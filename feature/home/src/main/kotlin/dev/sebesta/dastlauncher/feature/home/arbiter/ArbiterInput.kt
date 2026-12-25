@@ -7,6 +7,8 @@ internal sealed interface ArbiterInput {
 
     data class Up(val pointer: Long, val velocityY: Float = 0f) : ArbiterInput
 
+    data object HoldElapsed : ArbiterInput
+
     data object LongPressElapsed : ArbiterInput
 
     data object Cancel : ArbiterInput

@@ -8,13 +8,15 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 @Composable
-internal fun backStartsAt(thumbSide: ThumbSide): Boolean {
+internal fun backStartsAt(thumbSide: ThumbSide): Boolean = backEdgeWidth(thumbSide) > 0
+
+@Composable
+internal fun backEdgeWidth(thumbSide: ThumbSide): Int {
     val density = LocalDensity.current
     val direction = LocalLayoutDirection.current
     val gestures = WindowInsets.systemGestures
-    val width = when (thumbSide) {
+    return when (thumbSide) {
         ThumbSide.Left -> gestures.getLeft(density, direction)
         ThumbSide.Right -> gestures.getRight(density, direction)
     }
-    return width > 0
 }

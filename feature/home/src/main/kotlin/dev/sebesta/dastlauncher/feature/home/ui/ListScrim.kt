@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.MutatePriority
+import androidx.compose.foundation.gestures.stopScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -23,7 +25,6 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OnWallpaperColors
-import kotlinx.coroutines.CancellationException
 
 private const val ON_SCRIM_FROM = 0.5f
 
@@ -35,25 +36,46 @@ internal class ListScrim {
 
     var opening by mutableStateOf(false)
 
-    val visible: Float get() = scrimVisibleDuringBack(fraction.value, backProgress)
+    private var leftAt by mutableFloatStateOf(1f)
 
-    val listAlpha: Float get() = if (opening && backProgress == 0f) 1f else visible
+    val visible: Float get() = fraction.value * (1f - backProgress.coerceIn(0f, 1f))
+
+    val listAlpha: Float get() = if (opening) leftAt * (1f - backProgress.coerceIn(0f, 1f)) else visible
 
     suspend fun close() = fraction.snapTo(0f)
 
+    suspend fun leaveAsPreviewed() {
+        val shown = listAlpha
+        fraction.snapTo(visible)
+        leftAt = shown
+        backProgress = 0f
+    }
+
+    fun settle() {
+        leftAt = 1f
+    }
+
     val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
 
-    val carriesText: Boolean by derivedStateOf {
-        (opening && backProgress == 0f) || coversWallpaper
-    }
+    val carriesText: Boolean by derivedStateOf { (opening && listAlpha == 1f) || coversWallpaper }
 }
 
 @Composable
-internal fun rememberListScrim(open: Boolean, reducedMotion: Boolean): ListScrim {
+internal fun rememberListScrim(column: HomeColumnState, reducedMotion: Boolean): ListScrim {
     val scrim = remember { ListScrim() }
+    ListScrimEffect(column, scrim, reducedMotion)
+    return scrim
+}
+
+@Composable
+private fun ListScrimEffect(column: HomeColumnState, scrim: ListScrim, reducedMotion: Boolean) {
+    val open = column.coversHome
+    val closing = column.closeFade.closing
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     SideEffect { scrim.opening = open }
-    LaunchedEffect(open, reducedMotion) {
+    LaunchedEffect(open, closing, reducedMotion) {
+        if (closing) return@LaunchedEffect
+        scrim.settle()
         val target = if (open) 1f else 0f
         if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) {
             scrim.fraction.snapTo(target)
@@ -61,7 +83,6 @@ internal fun rememberListScrim(open: Boolean, reducedMotion: Boolean): ListScrim
             scrim.fraction.animateTo(target, spec)
         }
     }
-    return scrim
 }
 
 @Composable
@@ -69,28 +90,13 @@ internal fun ListBackHandler(column: HomeColumnState, scrim: ListScrim) {
     var previewing by remember { mutableStateOf(false) }
     PredictiveBackHandler(enabled = previewing || column.listOpen || !column.atRest) { progress ->
         previewing = true
-        val startIndex = column.listState.firstVisibleItemIndex
-        val startOffset = column.listState.firstVisibleItemScrollOffset
-        val previewColumn = !column.atRest || startIndex > 0 || startOffset > 0
         try {
+            if (column.listState.isScrollInProgress) column.listState.stopScroll(MutatePriority.PreventUserInput)
             progress.collect { event ->
-                if (column.reducedMotion) return@collect
-                if (column.listOpen) scrim.backProgress = event.progress
-                if (previewColumn) {
-                    val preview = columnBackPreviewScroll(event.progress, startIndex, startOffset)
-                    column.listState.requestScrollToItem(preview.index, preview.offset)
-                }
+                if (column.listOpen && !column.reducedMotion) scrim.backProgress = event.progress
             }
-            if (column.listOpen) {
-                scrim.fraction.snapTo(scrim.visible)
-                scrim.backProgress = 0f
-            }
+            if (column.listOpen) scrim.leaveAsPreviewed()
             column.returnToRest(animated = !column.reducedMotion)
-        } catch (cancelled: CancellationException) {
-            if (previewColumn && !column.reducedMotion) {
-                column.listState.requestScrollToItem(startIndex, startOffset)
-            }
-            throw cancelled
         } finally {
             scrim.backProgress = 0f
             previewing = false

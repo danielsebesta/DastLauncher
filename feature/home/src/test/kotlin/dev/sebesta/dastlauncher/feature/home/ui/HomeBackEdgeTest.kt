@@ -249,18 +249,22 @@ class HomeBackEdgeTest {
         assertRailShielded(ThumbSide.Right)
     }
 
-    @Test
-    fun aBackGestureThatStartsOnALetterMovesNeitherTheListNorTheAlphabet() {
-        show(ThumbSide.Right)
+    private fun letterWhereBackStarts(thumbSide: ThumbSide): Offset {
+        val bounds = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode().boundsInRoot
+        val inside = BACK_EDGE_PX / 2f
+        val x = if (thumbSide == ThumbSide.Right) bounds.right - inside else bounds.left + inside
+        return Offset(x, bounds.top + bounds.height * LOW_ON_THE_RAIL)
+    }
+
+    private fun assertBackOnALetterMovesNothing(thumbSide: ThumbSide) {
+        show(thumbSide)
         jumpTo(LETTER)
         val before = place()
-        val bounds = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode().boundsInRoot
+        val inward = if (thumbSide == ThumbSide.Right) -BACK_EDGE_PX else BACK_EDGE_PX
 
-        compose.onRoot().performTouchInput {
-            down(Offset(bounds.right - BACK_EDGE_PX / 2f, bounds.top + bounds.height * LOW_ON_THE_RAIL))
-        }
+        compose.onRoot().performTouchInput { down(letterWhereBackStarts(thumbSide)) }
         assertEquals(before, place())
-        compose.onRoot().performTouchInput { moveBy(Offset(-BACK_EDGE_PX.toFloat(), 0f)) }
+        compose.onRoot().performTouchInput { moveBy(Offset(inward.toFloat(), 0f)) }
         assertEquals(before, place())
         compose.onNodeWithTag(HomeTestTags.RAIL_BUBBLE, useUnmergedTree = true).assertDoesNotExist()
         compose.onRoot().performTouchInput { cancel() }
@@ -269,14 +273,19 @@ class HomeBackEdgeTest {
     }
 
     @Test
+    fun aBackGestureThatStartsOnALetterMovesNothingOnTheRight() = assertBackOnALetterMovesNothing(ThumbSide.Right)
+
+    @Test
+    fun aBackGestureThatStartsOnALetterMovesNothingOnTheLeft() = assertBackOnALetterMovesNothing(ThumbSide.Left)
+
+    @Test
     fun aTapOnALetterInTheOpenListWorksWhereBackStarts() {
         show(ThumbSide.Right)
         jumpTo(LETTER)
         val before = place()
-        val bounds = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode().boundsInRoot
 
         compose.onRoot().performTouchInput {
-            down(Offset(bounds.right - BACK_EDGE_PX / 2f, bounds.top + bounds.height * LOW_ON_THE_RAIL))
+            down(letterWhereBackStarts(ThumbSide.Right))
             up()
         }
 

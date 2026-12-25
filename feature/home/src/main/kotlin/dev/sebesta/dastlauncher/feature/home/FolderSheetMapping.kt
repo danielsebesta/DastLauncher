@@ -2,12 +2,12 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.hasLibraryKey
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
-import dev.sebesta.dastlauncher.feature.apppopup.AppCandidate
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSummary
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
@@ -19,23 +19,14 @@ internal fun AppIndex.toFolderSheet(
     folder: Folder,
     notifications: RowNotifications,
     shortcuts: Map<ShortcutKey, HomeShortcut> = emptyMap(),
-): FolderSheetContent {
-    val members = folderMembers(folder, shortcuts)
-    val memberApps = members.filterIsInstance<HomeFolderMember.App>().map { it.entry }
-    return FolderSheetContent(
-        folderId = folder.id.toString(),
-        name = folder.name,
-        members = members.map { it.toSheetMember(notifications) },
-        candidates = entries.map { entry ->
-            AppCandidate(
-                id = rowId(entry.id),
-                name = entry.label,
-                profile = entry.profileKind,
-                selected = entry in memberApps,
-            )
-        },
-    )
-}
+): FolderSheetContent = FolderSheetContent(
+    folderId = folder.id.toString(),
+    name = folder.name,
+    members = folderMembers(folder, shortcuts).map { it.toSheetMember(notifications) },
+)
+
+internal fun AppIndex.appsForFolder(openFolder: Long?): List<AppSection> =
+    if (openFolder == null) emptyList() else sections
 
 internal fun List<Folder>.toSummaries(app: AppEntry): List<FolderSummary> = map { folder ->
     FolderSummary(

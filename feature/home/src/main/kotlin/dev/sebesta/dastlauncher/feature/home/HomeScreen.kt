@@ -185,6 +185,7 @@ private fun HomeReadyOverlays(
         )
         HomeFolderSheet(
             content = readyState.folderSheet,
+            apps = readyState.folderApps,
             thumbSide = readyState.preferences.thumbSide,
             onEvent = onEvent,
             popupWidgets = popupWidgets,

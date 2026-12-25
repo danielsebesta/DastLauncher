@@ -44,6 +44,7 @@ internal fun FolderSheetHost(
     onExit: () -> Unit = {},
     widget: (@Composable () -> Unit)? = null,
     memberIcon: (@Composable (FolderMember) -> Unit)? = null,
+    appPicker: (@Composable (onDone: () -> Unit) -> Unit)? = null,
 ) {
     var editing by rememberSaveable(content.folderId) { mutableStateOf(false) }
     var renaming by rememberSaveable(content.folderId) { mutableStateOf(false) }
@@ -74,14 +75,13 @@ internal fun FolderSheetHost(
             ),
         )
     }
+    if (adding) appPicker?.invoke { adding = false }
     FolderSheetDialogs(
         content = content,
         environment = environment,
         renaming = renaming,
-        adding = adding,
         confirmingDelete = confirmingDelete,
         onDismissRename = { renaming = false },
-        onDismissAdd = { adding = false },
         onDismissDelete = { confirmingDelete = false },
         onEvent = onEvent,
     )
@@ -92,10 +92,8 @@ private fun FolderSheetDialogs(
     content: FolderSheetContent,
     environment: SheetEnvironment,
     renaming: Boolean,
-    adding: Boolean,
     confirmingDelete: Boolean,
     onDismissRename: () -> Unit,
-    onDismissAdd: () -> Unit,
     onDismissDelete: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
 ) {
@@ -108,15 +106,6 @@ private fun FolderSheetDialogs(
                     onDismissRename()
                 },
                 onCancel = onDismissRename,
-            )
-        }
-    }
-    if (adding) {
-        PopupSheet(environment = environment, onDismiss = onDismissAdd, onEvent = onEvent) {
-            AddAppsPage(
-                candidates = content.candidates,
-                onMembership = { id, member -> onEvent(AppPopupEvent.CandidateMembership(id, member)) },
-                onCancel = onDismissAdd,
             )
         }
     }

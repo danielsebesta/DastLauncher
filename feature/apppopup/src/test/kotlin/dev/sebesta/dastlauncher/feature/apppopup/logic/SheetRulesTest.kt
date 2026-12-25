@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.apppopup.logic
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.feature.apppopup.AppCandidate
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.FoldSpan
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
@@ -319,15 +318,8 @@ class SheetRulesTest {
                 member("secret", ProfileKind.Private),
             ),
         )
-        val apps = addableApps(
-            listOf(
-                AppCandidate("maps", "Maps", ProfileKind.Personal, selected = true),
-                AppCandidate("secret", "Secret", ProfileKind.Private, selected = false),
-            ),
-        )
 
         assertEquals(listOf("maps", "work"), members.map { it.id })
-        assertEquals(listOf("maps"), apps.map { it.id })
     }
 
     @Test

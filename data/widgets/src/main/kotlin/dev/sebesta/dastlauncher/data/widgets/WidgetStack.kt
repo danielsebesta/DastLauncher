@@ -33,6 +33,4 @@ data class WidgetStack(
             copy(memberKeys = remaining)
         }
     }
-
-    fun withExplicitHeight(heightDp: Int?): WidgetStack = copy(explicitHeightDp = heightDp)
 }

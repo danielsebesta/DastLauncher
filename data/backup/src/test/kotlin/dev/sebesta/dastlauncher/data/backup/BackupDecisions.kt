@@ -36,6 +36,7 @@ internal object BackupDecisions {
         "key:icon_invert" to "setting icon_invert",
         "key:font_size" to "setting font_size",
         "key:font_family" to "setting font",
+        "key:custom_font_inactive" to "setting font",
         "key:custom_font_file" to "out file on this phone: an imported font stays only where it was imported",
         "key:custom_font_name" to "out file on this phone: an imported font stays only where it was imported",
         "key:notification_summary_enabled" to "setting notification_summary_enabled",

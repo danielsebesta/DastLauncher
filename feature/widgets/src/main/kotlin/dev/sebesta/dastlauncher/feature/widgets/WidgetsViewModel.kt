@@ -70,6 +70,10 @@ class WidgetsViewModel @Inject internal constructor(
 
     private var addInFlight = false
 
+    private var swept = false
+
+    private val rebinding = mutableSetOf<String>()
+
     private var pickerGeneration = 0
 
     @Suppress("TooManyFunctions")
@@ -181,6 +185,7 @@ class WidgetsViewModel @Inject internal constructor(
             if (listening) {
                 session.onStart()
                 refreshProviderOwners()
+                rebindStale()
             } else {
                 session.onStop()
             }
@@ -223,6 +228,8 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun addWidget(selection: ProviderSelection) = add(selection)
 
+        override fun setUpWidget(uuid: String) = setUp(uuid)
+
         override fun noteAddAnother() {
             signal(WidgetHostSignal.AddAnother(state.value.options?.uuid))
         }
@@ -248,6 +255,7 @@ class WidgetsViewModel @Inject internal constructor(
                         },
                     )
                 }
+                rebindStale()
             }
         }
         viewModelScope.launch {
@@ -262,7 +270,10 @@ class WidgetsViewModel @Inject internal constructor(
                 throw error
             } catch (_: RuntimeException) {
             }
+            swept = true
+            rebindStale()
         }
+        viewModelScope.launch { session.providerChanges.collect { rebindStale() } }
         viewModelScope.launch { results.pending.filterNotNull().collect(::finishWithResult) }
     }
 
@@ -299,6 +310,7 @@ class WidgetsViewModel @Inject internal constructor(
                 resizeBounds = if (currentResizing != null) current.resizeBounds else null,
             )
         }
+        rebindStale()
     }
 
     private fun applyCapabilities(uuid: String, enterResize: Boolean) {
@@ -352,6 +364,47 @@ class WidgetsViewModel @Inject internal constructor(
                 state.update { it.copy(message = WidgetsMessage.NotAdded) }
             }
         }
+    }
+
+    private fun setUp(uuid: String) {
+        val target = (state.value.homeWidgets + state.value.popupWidgets).firstOrNull { it.uuid == uuid }
+        val provider = target?.let(session::installedProvider)
+        if (addInFlight || target == null || provider == null) return
+        addInFlight = true
+        val mode = WidgetPlacementMode.Replace(uuid)
+        pendingState.saveMode(mode)
+        val widthDp = (windowWidthDp - DEFAULT_INSET_HORIZONTAL_DP).coerceAtLeast(1)
+        viewModelScope.launch {
+            try {
+                handle(coordinator.beginSetUp(target, provider, widthDp))
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: RuntimeException) {
+                addInFlight = false
+                state.update { it.copy(message = WidgetsMessage.NotAdded) }
+            }
+        }
+    }
+
+    private fun rebindStale() {
+        if (!swept) return
+        val widthDp = (windowWidthDp - DEFAULT_INSET_HORIZONTAL_DP).coerceAtLeast(1)
+        (state.value.homeWidgets + state.value.popupWidgets)
+            .filter { it.appWidgetId != null && it.uuid !in rebinding && session.infoFor(it) == null }
+            .forEach { stale ->
+                val provider = session.installedProvider(stale) ?: return@forEach
+                rebinding += stale.uuid
+                viewModelScope.launch {
+                    try {
+                        coordinator.rebindStale(stale, provider, widthDp)
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (_: RuntimeException) {
+                    } finally {
+                        rebinding -= stale.uuid
+                    }
+                }
+            }
     }
 
     private fun ownerOf(mode: WidgetPlacementMode): PopupWidgetOwner? {

@@ -45,6 +45,7 @@ import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetManagerGateway
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProviderLookup
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
@@ -162,7 +163,13 @@ internal class PopupWidgetSlotScreenshotTest(
                 options: Bundle?,
             ) = Unit
         }
-        return WidgetHostSession(gateway, manager, WidgetHostLifecycle(gateway), WidgetOrphanSweeper(gateway))
+        return WidgetHostSession(
+            host = gateway,
+            manager = manager,
+            lifecycle = WidgetHostLifecycle(gateway),
+            sweeper = WidgetOrphanSweeper(gateway),
+            lookup = WidgetProviderLookup(manager, FakeWidgetProfiles()),
+        )
     }
 
     private fun sampleHostView(

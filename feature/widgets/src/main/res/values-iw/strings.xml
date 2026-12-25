@@ -52,6 +52,10 @@
   <string name="widgets_unavailable_replace">החלפה</string>
   <string name="widgets_could_not_load">הווידג׳ט לא נטען</string>
   <string name="widgets_reload">טעינה מחדש</string>
+  <string name="widgets_not_set_up">הווידג׳ט לא מוגדר</string>
+  <string name="widgets_app_not_installed">האפליקציה לא מותקנת</string>
+  <string name="widgets_updating">הווידג׳ט מתעדכן…</string>
+  <string name="widgets_set_up">הגדרה</string>
   <string name="widgets_stack_previous">הווידג׳ט הקודם</string>
   <string name="widgets_stack_next">הווידג׳ט הבא</string>
   <string name="widgets_stack_page">עמוד %1$d מתוך %2$d</string>

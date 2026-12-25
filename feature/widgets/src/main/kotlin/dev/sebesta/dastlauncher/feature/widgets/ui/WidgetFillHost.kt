@@ -11,7 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetRecovery
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
@@ -41,23 +41,16 @@ internal fun FillScreenWidget(
     windowHeightDp: Int,
     onOptions: () -> Unit,
     optionActions: HostedWidgetOptionActions,
-    onRemove: () -> Unit,
-    onReplace: () -> Unit,
+    actions: HomeInlineSlotActions,
 ) {
-    val label = if (placement.profileKind == WidgetProfileKind.Work) {
-        stringResource(R.string.widgets_label_work, placement.savedLabel)
-    } else {
-        placement.savedLabel
-    }
+    val label = widgetLabel(placement)
     val optionsLabel = stringResource(R.string.widgets_options)
-    val appWidgetId = placement.appWidgetId
     val hosted = rememberHostedWidget(placement, session)
-    val info = hosted.info
     val view = hosted.view
     DisposableEffect(view) {
         onDispose { (view?.parent as? ViewGroup)?.removeView(view) }
     }
-    if (view != null) {
+    if (view != null && hosted.recovery == WidgetRecovery.Show) {
         HostedWidgetView(
             view = view,
             label = label,
@@ -71,16 +64,10 @@ internal fun FillScreenWidget(
             optionActions = optionActions,
         )
     } else {
-        val failedToBuild = appWidgetId != null && info != null
-        WidgetStatusCard(
-            message = stringResource(
-                if (failedToBuild) R.string.widgets_could_not_load else R.string.widgets_unavailable,
-            ),
-            actionLabel = stringResource(
-                if (failedToBuild) R.string.widgets_reload else R.string.widgets_unavailable_replace,
-            ),
-            onAction = { if (failedToBuild) hosted.onReload() else onReplace() },
-            onRemove = onRemove,
+        WidgetRecoveryCard(
+            recovery = hosted.recovery,
+            label = label,
+            onAction = actions.recoveryHandler(placement.uuid, hosted.onReload),
             modifier = Modifier.fillMaxSize(),
         )
     }

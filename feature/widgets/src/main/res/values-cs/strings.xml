@@ -53,6 +53,10 @@
   <string name="widgets_unavailable_replace">Nahradit</string>
   <string name="widgets_could_not_load">Widget se nepodařilo načíst</string>
   <string name="widgets_reload">Načíst znovu</string>
+  <string name="widgets_not_set_up">Widget není nastavený</string>
+  <string name="widgets_app_not_installed">Aplikace není nainstalovaná</string>
+  <string name="widgets_updating">Aktualizace widgetu…</string>
+  <string name="widgets_set_up">Nastavit</string>
   <string name="widgets_stack_previous">Předchozí widget</string>
   <string name="widgets_stack_next">Další widget</string>
   <string name="widgets_stack_page">Stránka %1$d z %2$d</string>

@@ -35,6 +35,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProviderLookup
 import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostLifecycle
@@ -306,6 +307,12 @@ class HomeInlineWidgetSlotTest {
                 options: Bundle?,
             ) = Unit
         }
-        return WidgetHostSession(gateway, manager, WidgetHostLifecycle(gateway), WidgetOrphanSweeper(gateway))
+        return WidgetHostSession(
+            host = gateway,
+            manager = manager,
+            lifecycle = WidgetHostLifecycle(gateway),
+            sweeper = WidgetOrphanSweeper(gateway),
+            lookup = WidgetProviderLookup(manager, FakeWidgetProfiles()),
+        )
     }
 }

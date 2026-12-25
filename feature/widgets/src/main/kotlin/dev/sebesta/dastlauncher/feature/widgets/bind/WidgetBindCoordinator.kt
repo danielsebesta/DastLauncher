@@ -36,13 +36,14 @@ internal class WidgetBindCoordinator @Inject constructor(
         widthDp: Int,
         mode: WidgetPlacementMode = WidgetPlacementMode.ReplaceAll,
         owner: PopupWidgetOwner? = null,
+        template: WidgetPlacement? = null,
     ): WidgetBindStep {
         if (profiles.kindOf(selection.profile) == WidgetProfileKind.PrivateSpace) {
             return WidgetBindStep.Cancelled(CancelReason.BindDenied)
         }
         val appWidgetId = runCatching { host.allocateAppWidgetId() }.getOrNull()
             ?: return WidgetBindStep.Cancelled(CancelReason.BindDenied)
-        val pending = pendingPlacement(appWidgetId, selection, owner)
+        val pending = pendingPlacement(appWidgetId, selection, owner, template)
         try {
             store.save(pending)
         } catch (error: CancellationException) {
@@ -70,6 +71,27 @@ internal class WidgetBindCoordinator @Inject constructor(
                     .putExtra(AppWidgetManager.EXTRA_APPWIDGET_OPTIONS, options),
             )
         }
+    }
+
+    suspend fun beginSetUp(target: WidgetPlacement, provider: InstalledProvider, widthDp: Int): WidgetBindStep = begin(
+        selection = ProviderSelection(provider.info, provider.profile, target.savedLabel, target.heightDp),
+        widthDp = widthDp,
+        mode = WidgetPlacementMode.Replace(target.uuid),
+        owner = target.hostAppKey?.let(PopupWidgetOwner::fromKey),
+        template = target,
+    )
+
+    suspend fun rebindStale(stale: WidgetPlacement, provider: InstalledProvider, widthDp: Int): Boolean {
+        val fresh = runCatching { host.allocateAppWidgetId() }.getOrNull() ?: return false
+        val options = WidgetSizeReport.options(widthDp.toFloat(), stale.heightDp.toFloat())
+        val bound = runCatching {
+            manager.bindAppWidgetIdIfAllowed(fresh, provider.profile, provider.info.provider, options)
+        }.getOrDefault(false)
+        val silent = bound && !WidgetConfigurePolicy.requiresConfiguration(provider.info)
+        if (!silent) deleteIdBestEffort(fresh)
+        store.rebind(stale.uuid, if (silent) fresh else null)
+        stale.appWidgetId?.let(::deleteIdBestEffort)
+        return silent
     }
 
     suspend fun onBindResult(
@@ -167,6 +189,7 @@ internal class WidgetBindCoordinator @Inject constructor(
         appWidgetId: Int,
         selection: ProviderSelection,
         owner: PopupWidgetOwner?,
+        template: WidgetPlacement?,
     ) = WidgetPlacement(
         uuid = UUID.randomUUID().toString(),
         appWidgetId = appWidgetId,
@@ -178,5 +201,8 @@ internal class WidgetBindCoordinator @Inject constructor(
         savedLabel = selection.label,
         isPendingConfig = true,
         hostAppKey = owner?.key,
+        fullWidth = template?.fullWidth == true,
+        fillsScreen = template?.fillsScreen == true,
+        replacesClock = template?.replacesClock == true,
     )
 }

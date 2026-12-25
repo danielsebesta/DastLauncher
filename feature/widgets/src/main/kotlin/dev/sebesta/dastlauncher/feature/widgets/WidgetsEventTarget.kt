@@ -14,6 +14,7 @@ internal interface WidgetsEventTarget {
     fun updateQuery(query: String)
     fun togglePickerGroup(groupKey: String)
     fun addWidget(selection: ProviderSelection)
+    fun setUpWidget(uuid: String)
     fun noteAddAnother()
     fun clearMessage()
 }
@@ -42,6 +43,8 @@ internal fun dispatchWidgetsEvent(
         is WidgetsEvent.PickerGroupToggled,
         is WidgetsEvent.ProviderSelected,
         -> dispatchPickerEvent(event, state, target)
+
+        is WidgetsEvent.SetUpRequested -> target.setUpWidget(event.uuid)
 
         WidgetsEvent.StackWidgetPickerOpened ->
             state.stackEditorUuid?.let { target.openPicker(WidgetPlacementMode.StackWith(it)) }

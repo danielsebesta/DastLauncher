@@ -124,7 +124,7 @@ private fun DrawScope.drawDot(
     paint: RailPaint,
 ) {
     val radius = paint.dotRadius * lerp(1f, RailTokens.CURRENT_DOT_STRETCH, emphasis)
-    drawCircle(Color.Black, radius, center + Offset(0f, paint.glyphShadowDy), alpha * paint.shadowAlpha)
+    drawCircle(paint.shadow, radius, center + Offset(0f, paint.glyphShadowDy), alpha)
     drawCircle(color, radius, center, alpha)
 }
 
@@ -147,7 +147,7 @@ private fun DrawScope.drawGlyph(text: TextLayoutResult, center: Offset, color: C
 
 private fun DrawScope.drawSymbol(entry: RailEntry, center: Offset, look: EntryLook, paint: RailPaint) {
     val shadowCenter = center + Offset(0f, paint.glyphShadowDy)
-    drawKindGlyph(entry, shadowCenter, Color.Black, look.alpha * paint.shadowAlpha, false, paint)
+    drawKindGlyph(entry, shadowCenter, paint.shadow, look.alpha, false, paint)
     if (look.emphasis < 1f) drawKindGlyph(entry, center, look.color, look.alpha, false, paint)
     if (look.emphasis > 0f) drawKindGlyph(entry, center, look.color, look.alpha * look.emphasis, true, paint)
 }

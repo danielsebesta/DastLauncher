@@ -18,6 +18,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
+- In the light theme the letters of the alphabet rail are sharp: no dark shadow under dark letters.
+- Search asks for access to contacts, files and the calendar on a card with the color of the other Search surfaces, not on a white one.
 - Trying another font no longer deletes the font file you imported.
 - The arrow at the top of Settings does the same as Back: it leaves the editor of a mode, not the whole page, and waits while a backup runs.
 - "Invert colors" works with Material You icons too.

@@ -5,6 +5,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-25
+
 ### Added
 - A mode can turn on together with Do Not Disturb. The switch is next to the schedule and needs no permission.
 - A backup protected with a password also keeps the NFC tags of your modes, so a new phone works with the same tags right away. A plain file never contains them.

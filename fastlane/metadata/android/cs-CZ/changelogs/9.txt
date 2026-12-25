@@ -1,0 +1,15 @@
+## Novinky
+- Režim se zapne spolu s Nerušit.
+- Přejetím po aplikaci ve složce otevřete její kartu.
+- Skryté aplikace mají vlastní seznam.
+- Posuvníky velikosti a rozestupu písmen.
+
+## Vylepšení
+- Hledání odpovídá hned a nejlepší shoda je první.
+- Záloha obsahuje celé nastavení a import jde vrátit.
+- Plynulá změna velikosti widgetů.
+
+## Opravy
+- Gesto Zpět už neposouvá seznam aplikací.
+- Záloha s heslem nezasekne launcher.
+- Zavřená karta přehrávače zůstane zavřená.

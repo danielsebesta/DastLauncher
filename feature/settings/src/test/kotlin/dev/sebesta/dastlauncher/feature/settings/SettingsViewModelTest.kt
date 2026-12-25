@@ -8,9 +8,12 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
@@ -26,6 +29,8 @@ import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsStrings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.entry
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.readyIndex
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
@@ -50,12 +55,16 @@ class SettingsViewModelTest {
     private val iconPackSettings = FakeGlobalIconPackSettings()
     private val glancePreferences = FakeGlancePreferences()
 
-    private fun viewModel(sdk: Int = 0, savedState: SavedStateHandle = SavedStateHandle()) = SettingsViewModel(
+    private fun viewModel(
+        sdk: Int = 0,
+        savedState: SavedStateHandle = SavedStateHandle(),
+        appIndex: AppIndexRepository = FakeAppIndexRepository(),
+    ) = SettingsViewModel(
         settings = settings,
         webEngines = webEngines,
         searchOptions = searchOptions,
         homeRole = homeRole,
-        appIndex = FakeAppIndexRepository(),
+        appIndex = appIndex,
         lockStatus = lockStatus,
         notificationAccess = notificationAccess,
         installSource = FakeInstallSource(),
@@ -132,6 +141,25 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.PageClosed)
             assertEquals(SettingsPage.Root, awaitItem().page)
+        }
+    }
+
+    @Test
+    fun theHiddenAppsPageCountsItsEntriesAndBackReturnsToTheHomeScreenPage() = runTest {
+        val index = readyIndex(
+            entry("com.example.banking", "Banking").copy(hiddenLevel = HiddenLevel.Never),
+            entry("com.example.diary", "Diary", kind = ProfileKind.Private).copy(hiddenLevel = HiddenLevel.Never),
+            entry("com.example.maps", "Maps"),
+        )
+        val viewModel = viewModel(appIndex = FakeAppIndexRepository(index))
+        viewModel.uiState.test {
+            assertEquals(1, awaitItem().hiddenAppCount)
+
+            viewModel.onEvent(SettingsEvent.PageOpened(SettingsPage.HiddenApps))
+            assertEquals(SettingsPage.HiddenApps, awaitItem().page)
+
+            viewModel.onEvent(SettingsEvent.PageClosed)
+            assertEquals(SettingsPage.Home, awaitItem().page)
         }
     }
 

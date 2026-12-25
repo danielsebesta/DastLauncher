@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Gizli uygulamalar</string>
+  <string name="settings_hidden_apps_none">Gizli uygulama yok</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, gizle, göster, görünmez, gizli</string>
+  <string name="settings_hidden_apps_intro">Nerede görüneceğini seçmek için bir uygulamaya dokunun. Her yerde gizlenen uygulamalar yalnızca burada bulunur.</string>
+  <string name="settings_hidden_apps_level_search_only">Uygulama listesinde gizli, aramada bulunur</string>
+  <string name="settings_hidden_apps_level_never">Her yerde gizli</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, iş profili</string>
+  <string name="settings_hidden_apps_unhide">%1$s uygulamasını listede göster</string>
+  <string name="settings_hidden_apps_change_level">nerede görüneceğini seç</string>
+  <string name="settings_hidden_apps_choice_shown">Uygulama listesinde göster</string>
+  <string name="settings_hidden_apps_choice_search_only">Uygulama listesinden gizle</string>
+  <string name="settings_hidden_apps_choice_never">Her yerde gizle</string>
+  <string name="settings_hidden_apps_empty_title">Gizli uygulama yok</string>
+  <string name="settings_hidden_apps_empty_body">Bir uygulamayı gizlemek için seçeneklerini açıp Gizle\'yi seçin. Ardından burada listelenir ve buradan yeniden gösterebilirsiniz.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s yeniden uygulama listesinde</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s uygulama listesinde gizlendi</string>
+  <string name="settings_hidden_apps_notice_never">%1$s her yerde gizlendi</string>
+  <string name="settings_hidden_apps_undo">Geri al</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d gizli</item>
+    <item quantity="other">%d gizli</item>
+  </plurals>
+</resources>

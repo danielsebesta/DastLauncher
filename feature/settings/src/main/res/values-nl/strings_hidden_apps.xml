@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Verborgen apps</string>
+  <string name="settings_hidden_apps_none">Geen verborgen</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, verbergen, tonen, onzichtbaar, geheim</string>
+  <string name="settings_hidden_apps_intro">Tik op een app om te kiezen waar die verschijnt. Overal verborgen apps vind je alleen hier.</string>
+  <string name="settings_hidden_apps_level_search_only">Verborgen in de app-lijst, vindbaar via zoeken</string>
+  <string name="settings_hidden_apps_level_never">Overal verborgen</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, werkprofiel</string>
+  <string name="settings_hidden_apps_unhide">%1$s tonen in de app-lijst</string>
+  <string name="settings_hidden_apps_change_level">kiezen waar die verschijnt</string>
+  <string name="settings_hidden_apps_choice_shown">Tonen in de app-lijst</string>
+  <string name="settings_hidden_apps_choice_search_only">Uit de app-lijst verbergen</string>
+  <string name="settings_hidden_apps_choice_never">Overal verbergen</string>
+  <string name="settings_hidden_apps_empty_title">Geen verborgen apps</string>
+  <string name="settings_hidden_apps_empty_body">Open de opties van een app en kies Verbergen om hem te verbergen. Daarna staat hij hier, waar je hem weer kunt tonen.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s staat weer in de app-lijst</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s is verborgen in de app-lijst</string>
+  <string name="settings_hidden_apps_notice_never">%1$s is overal verborgen</string>
+  <string name="settings_hidden_apps_undo">Ongedaan maken</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d verborgen</item>
+    <item quantity="other">%d verborgen</item>
+  </plurals>
+</resources>

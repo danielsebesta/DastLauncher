@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Ausgeblendete Apps</string>
+  <string name="settings_hidden_apps_none">Keine ausgeblendet</string>
+  <string name="settings_search_synonyms_hidden_apps">ausblenden, einblenden, unsichtbar, app anzeigen, versteckt, hide, unhide, invisible, show app, secret</string>
+  <string name="settings_hidden_apps_intro">Tippe auf eine App, um festzulegen, wo sie erscheint. Überall ausgeblendete Apps findest du nur hier.</string>
+  <string name="settings_hidden_apps_level_search_only">Aus der App-Liste ausgeblendet, in der Suche auffindbar</string>
+  <string name="settings_hidden_apps_level_never">Überall ausgeblendet</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, Arbeitsprofil</string>
+  <string name="settings_hidden_apps_unhide">%1$s in App-Liste anzeigen</string>
+  <string name="settings_hidden_apps_change_level">festlegen, wo sie erscheint</string>
+  <string name="settings_hidden_apps_choice_shown">In App-Liste anzeigen</string>
+  <string name="settings_hidden_apps_choice_search_only">Aus der App-Liste ausblenden</string>
+  <string name="settings_hidden_apps_choice_never">Überall ausblenden</string>
+  <string name="settings_hidden_apps_empty_title">Keine ausgeblendeten Apps</string>
+  <string name="settings_hidden_apps_empty_body">Um eine App auszublenden, öffne ihre Optionen und wähle Ausblenden. Sie steht dann hier, wo du sie wieder anzeigen kannst.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s ist wieder in der App-Liste</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s ist aus der App-Liste ausgeblendet</string>
+  <string name="settings_hidden_apps_notice_never">%1$s ist überall ausgeblendet</string>
+  <string name="settings_hidden_apps_undo">Rückgängig</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d ausgeblendet</item>
+    <item quantity="other">%d ausgeblendet</item>
+  </plurals>
+</resources>

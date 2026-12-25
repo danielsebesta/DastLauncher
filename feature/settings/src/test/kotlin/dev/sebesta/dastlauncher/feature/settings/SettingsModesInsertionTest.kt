@@ -37,7 +37,10 @@ class SettingsModesInsertionTest {
         val listed = SettingsRootGroup.entries.flatMap { it.sections }
         assertEquals(SettingsSection.entries.toSet(), listed.toSet())
         assertEquals(listed.size, listed.toSet().size)
-        assertEquals(SettingsPage.entries - SettingsPage.Root, listed.mapNotNull { it.page }.sorted())
+        val reachedFromTheRoot = SettingsPage.entries.filter {
+            it != SettingsPage.Root && it.parent == SettingsPage.Root
+        }
+        assertEquals(reachedFromTheRoot, listed.mapNotNull { it.page }.sorted())
     }
 
     @Test

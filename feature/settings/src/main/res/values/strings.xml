@@ -190,7 +190,7 @@
   <string name="backup_error_restore_failed">The restore failed. Nothing was changed.</string>
   <string name="backup_error_encryption_unsupported">This version of DastLauncher can\'t open this backup\'s encryption.</string>
   <string name="backup_password_export_title">Protect this backup with a password?</string>
-  <string name="backup_password_export_body">Optional. Leave both fields empty for a plain file anyone can read; with a password, only someone who knows it can restore the file.</string>
+  <string name="backup_password_export_body">Optional. Leave both fields empty for a plain file anyone can read; with a password, only someone who knows it can restore the file. NFC tags of your modes are saved only with a password.</string>
   <string name="backup_password_field">Password</string>
   <string name="backup_password_confirm_field">Repeat password</string>
   <string name="backup_password_mismatch">The passwords do not match</string>

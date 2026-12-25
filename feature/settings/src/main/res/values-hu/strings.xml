@@ -190,7 +190,7 @@
   <string name="backup_error_restore_failed">A visszaállítás nem sikerült. Semmi sem változott.</string>
   <string name="backup_error_encryption_unsupported">Ez a biztonsági mentés olyan titkosítási verziót használ, amelyet a DastLauncher ezen verziója nem tud megnyitni.</string>
   <string name="backup_password_export_title">Jelszóval védi ezt a biztonsági mentést?</string>
-  <string name="backup_password_export_body">Nem kötelező. Ha mindkét mező üres, a fájl titkosítatlan, és bárki elolvashatja; jelszóval csak az tudja visszaállítani, aki ismeri.</string>
+  <string name="backup_password_export_body">Nem kötelező. Ha mindkét mező üres, a fájl titkosítatlan, és bárki elolvashatja; jelszóval csak az tudja visszaállítani, aki ismeri. A módok NFC-címkéi csak jelszóval kerülnek mentésre.</string>
   <string name="backup_password_field">Jelszó</string>
   <string name="backup_password_confirm_field">Jelszó megerősítése</string>
   <string name="backup_password_mismatch">A jelszavak nem egyeznek</string>

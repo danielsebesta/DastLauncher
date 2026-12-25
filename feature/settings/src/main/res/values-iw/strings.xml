@@ -191,7 +191,7 @@
   <string name="backup_error_restore_failed">השחזור נכשל. שום דבר לא השתנה.</string>
   <string name="backup_error_encryption_unsupported">הגיבוי הזה משתמש בגרסת הצפנה שהגרסה הזו של DastLauncher לא יכולה לפתוח.</string>
   <string name="backup_password_export_title">להגן בסיסמה?</string>
-  <string name="backup_password_export_body">אופציונלי. אפשר להשאיר את שני השדות ריקים לקובץ רגיל שכל אחד יכול לקרוא; עם סיסמה, רק מי שיודע אותה יוכל לשחזר את הקובץ.</string>
+  <string name="backup_password_export_body">אופציונלי. אפשר להשאיר את שני השדות ריקים לקובץ רגיל שכל אחד יכול לקרוא; עם סיסמה, רק מי שיודע אותה יוכל לשחזר את הקובץ. תגי ה-NFC של המצבים נשמרים רק עם סיסמה.</string>
   <string name="backup_password_field">סיסמה</string>
   <string name="backup_password_confirm_field">אימות סיסמה</string>
   <string name="backup_password_mismatch">הסיסמאות אינן תואמות</string>

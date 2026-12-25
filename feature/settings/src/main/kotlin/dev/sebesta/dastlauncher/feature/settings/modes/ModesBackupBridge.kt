@@ -29,6 +29,7 @@ object ModesBackupBridge {
                 scheduleStartMinute = record.scheduleStartMinute,
                 scheduleEndMinute = record.scheduleEndMinute,
                 followsDoNotDisturb = record.followsDoNotDisturb,
+                nfcTagId = record.nfcTagId,
             )
         }
     }
@@ -47,7 +48,7 @@ object ModesBackupBridge {
                     scheduleDays = mode.scheduleDays?.sorted()?.joinToString(","),
                     scheduleStartMinute = mode.scheduleStartMinute,
                     scheduleEndMinute = mode.scheduleEndMinute,
-                    nfcTagId = null,
+                    nfcTagId = mode.nfcTagId,
                     followsDoNotDisturb = mode.followsDoNotDisturb,
                 )
             },

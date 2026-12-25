@@ -9,8 +9,9 @@ data class BackupMode(
     val scheduleStartMinute: Int? = null,
     val scheduleEndMinute: Int? = null,
     val followsDoNotDisturb: Boolean = false,
+    val nfcTagId: String? = null,
 ) {
     override fun toString(): String =
         "BackupMode(favourites=${favourites.size}, hidden=${hidden.size}, scheduled=${scheduleDays != null}, " +
-            "followsDoNotDisturb=$followsDoNotDisturb)"
+            "followsDoNotDisturb=$followsDoNotDisturb, nfc=${nfcTagId != null})"
 }

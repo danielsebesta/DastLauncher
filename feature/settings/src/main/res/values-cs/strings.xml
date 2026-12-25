@@ -192,7 +192,7 @@
   <string name="backup_error_restore_failed">Obnovení selhalo. Nic se nezměnilo.</string>
   <string name="backup_error_encryption_unsupported">Tato záloha používá typ šifrování, který tato verze DastLauncheru nepodporuje.</string>
   <string name="backup_password_export_title">Chránit tuto zálohu heslem?</string>
-  <string name="backup_password_export_body">Volitelné. Ponechte obě pole prázdná pro nešifrovaný soubor, který může číst kdokoli; s heslem ho obnoví jen ten, kdo ho zná.</string>
+  <string name="backup_password_export_body">Volitelné. Ponechte obě pole prázdná pro nešifrovaný soubor, který může číst kdokoli; s heslem ho obnoví jen ten, kdo ho zná. NFC štítky režimů se uloží jen s heslem.</string>
   <string name="backup_password_field">Heslo</string>
   <string name="backup_password_confirm_field">Heslo znovu</string>
   <string name="backup_password_mismatch">Hesla se neshodují</string>

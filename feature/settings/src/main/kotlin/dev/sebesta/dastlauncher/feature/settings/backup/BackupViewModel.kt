@@ -191,10 +191,9 @@ internal class BackupViewModel @Inject constructor(
             val writtenOn = exportDate ?: today()
             try {
                 val written = guarded {
-                    val plaintext = BackupCodec
-                        .serialise(BackupCodec.export(exportRequests.exportRequest(writtenOn)))
-                        .encodeToByteArray()
                     val secret = password?.takeIf { it.isNotEmpty() }
+                    val request = exportRequests.exportRequest(writtenOn).copy(includeNfcTags = secret != null)
+                    val plaintext = BackupCodec.serialise(BackupCodec.export(request)).encodeToByteArray()
                     try {
                         require(plaintext.size <= BackupCodec.MAX_DOCUMENT_BYTES) {
                             "Backup document is over the import size ceiling"

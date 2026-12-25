@@ -35,12 +35,12 @@ internal fun exportBackup(request: ExportRequest): BackupDocument {
         writtenOn = request.writtenOn,
         settings = request.settings.resolved(),
         webSearch = request.webSearch.sanitised(),
-        layout = layoutFrom(request.stored),
+        layout = layoutFrom(request.stored, request.includeNfcTags),
         usageHistory = usage,
     )
 }
 
-private fun layoutFrom(stored: StoredLauncherData): BackupLayout {
+private fun layoutFrom(stored: StoredLauncherData, withNfcTags: Boolean): BackupLayout {
     val visible = stored.entries.mapNotNull { entry ->
         val kind = entry.identity.publicKind()
         if (kind == null) null else VisibleEntry(entry, kind)
@@ -54,7 +54,7 @@ private fun layoutFrom(stored: StoredLauncherData): BackupLayout {
         iconChoices = iconsFrom(visible),
         widgets = widgetsFrom(stored.widgets),
         listedShortcuts = listedFrom(stored),
-        modes = modesFrom(stored),
+        modes = modesFrom(stored, withNfcTags),
     )
 }
 
@@ -136,7 +136,7 @@ private fun listedFrom(stored: StoredLauncherData): List<ListedShortcut> = store
     .distinctBy { Triple(it.packageName, it.shortcutId, it.profileKind) }
     .sortedWith(compareBy({ it.profileKind }, { it.packageName }, { it.shortcutId }))
 
-private fun modesFrom(stored: StoredLauncherData): List<BackupMode> = stored.modes
+private fun modesFrom(stored: StoredLauncherData, withNfcTags: Boolean): List<BackupMode> = stored.modes
     .filter { it.id.isNotBlank() && it.name.isNotBlank() }
     .distinctBy { it.id }
     .take(MAX_EXPORTED_MODES)
@@ -152,6 +152,7 @@ private fun modesFrom(stored: StoredLauncherData): List<BackupMode> = stored.mod
             scheduleDays = if (scheduled) days else null,
             scheduleStartMinute = if (scheduled) mode.scheduleStartMinute else null,
             scheduleEndMinute = if (scheduled) mode.scheduleEndMinute else null,
+            nfcTagId = mode.nfcTagId.takeIf { withNfcTags },
         )
     }
 

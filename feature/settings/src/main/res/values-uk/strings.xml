@@ -192,7 +192,7 @@
   <string name="backup_error_restore_failed">Відновлення не вдалося. Нічого не змінено.</string>
   <string name="backup_error_encryption_unsupported">Ця резервна копія використовує версію шифрування, яку ця версія DastLauncher не може відкрити. Оновіть DastLauncher, щоб відкрити її.</string>
   <string name="backup_password_export_title">Захистити цю копію паролем?</string>
-  <string name="backup_password_export_body">Не обов\'язково. Залиште обидва поля порожніми для звичайного файлу, який може прочитати будь-хто; з паролем файл відновить лише той, хто його знає.</string>
+  <string name="backup_password_export_body">Не обов\'язково. Залиште обидва поля порожніми для звичайного файлу, який може прочитати будь-хто; з паролем файл відновить лише той, хто його знає. Мітки NFC режимів зберігаються лише з паролем.</string>
   <string name="backup_password_field">Пароль</string>
   <string name="backup_password_confirm_field">Повторіть пароль</string>
   <string name="backup_password_mismatch">Паролі не збігаються</string>

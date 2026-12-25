@@ -407,6 +407,7 @@ internal class StoreBackupApplier @Inject constructor(
             settings = before.settings,
             webSearch = before.webSearch,
             stored = before.stored,
+            includeNfcTags = true,
         )
         return BackupCodec.serialise(BackupCodec.export(request)).encodeToByteArray()
     }

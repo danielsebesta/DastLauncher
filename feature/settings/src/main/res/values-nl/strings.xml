@@ -190,7 +190,7 @@
   <string name="backup_error_restore_failed">Het terugzetten is mislukt. Er is niets gewijzigd.</string>
   <string name="backup_error_encryption_unsupported">Deze back-up gebruikt een versleutelingsversie die deze versie van DastLauncher niet kan openen.</string>
   <string name="backup_password_export_title">Deze back-up met een wachtwoord beveiligen?</string>
-  <string name="backup_password_export_body">Optioneel. Laat beide velden leeg voor een onversleuteld bestand dat iedereen kan lezen; met een wachtwoord kan alleen iemand die het kent het bestand terugzetten.</string>
+  <string name="backup_password_export_body">Optioneel. Laat beide velden leeg voor een onversleuteld bestand dat iedereen kan lezen; met een wachtwoord kan alleen iemand die het kent het bestand terugzetten. NFC-tags van modi worden alleen met een wachtwoord opgeslagen.</string>
   <string name="backup_password_field">Wachtwoord</string>
   <string name="backup_password_confirm_field">Wachtwoord herhalen</string>
   <string name="backup_password_mismatch">De wachtwoorden komen niet overeen</string>

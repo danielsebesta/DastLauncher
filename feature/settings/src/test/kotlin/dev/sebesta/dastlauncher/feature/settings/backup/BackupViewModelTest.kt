@@ -398,11 +398,25 @@ class BackupViewModelTest {
         val opened = EncryptedBackupCodec.decrypt(written, "correct horse".toCharArray())
         assertTrue(opened is DecryptedBackup)
         val read = BackupCodec.parse((opened as DecryptedBackup).bytes)
-        assertTrue(read is BackupReady)
+        assertEquals(BackupFixtures.NFC_TAG_ID, (read as BackupReady).document.layout.modes?.single()?.nfcTagId)
         assertEquals(
             BackupNotice.Exported("DastLauncher backup 2026-12-13.json"),
             viewModel.uiState.value.notice,
         )
+    }
+
+    @Test
+    fun aPlainExportLeavesTheTagNumbersOut() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.suggestedFileName()
+        viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+        viewModel.onEvent(BackupEvent.ExportPasswordConfirmed(null))
+        advanceUntilIdle()
+
+        val written = documents.written.getValue(documentUri).decodeToString()
+        assertTrue(written.contains("\"Car\""))
+        assertFalse(written.contains(BackupFixtures.NFC_TAG_ID))
     }
 
     @Test

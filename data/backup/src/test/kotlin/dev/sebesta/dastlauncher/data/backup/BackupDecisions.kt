@@ -132,6 +132,7 @@ internal object BackupDecisions {
             "scheduleStartMinute",
             "scheduleEndMinute",
             "followsDoNotDisturb",
+            "nfcTagId",
         ),
     ).flatMap { (table, columns) -> columns.map { "column:$table.$it" to "layout $table" } }.toMap() + mapOf(
         "column:custom_label.identity" to ROW_KEY,
@@ -142,7 +143,6 @@ internal object BackupDecisions {
         "column:listed_shortcut.identity" to ROW_KEY,
         "column:popup_content.identity" to ROW_KEY,
         "column:mode.wallpaperRef" to "out a picture permission granted on this phone only",
-        "column:mode.nfcTagId" to "$HARDWARE; the tag is bound again in seconds (spec rule 50a)",
         "column:launch_history.identity" to ROW_KEY,
         "column:launch_history.packageName" to "layout usageHistory, only when the user includes it",
         "column:launch_history.activityClass" to "layout usageHistory, only when the user includes it",

@@ -17,6 +17,7 @@ class BackupModesWiringTest {
         scheduleStartMinute = 540,
         scheduleEndMinute = 1020,
     )
+    private val tagged = work.copy(nfcTagId = "04a1b2c3d4e5f6")
 
     @Test
     fun `export writes the modes section from the stored field, empty included`() {
@@ -30,6 +31,29 @@ class BackupModesWiringTest {
         val empty = BackupCodec.serialise(BackupCodec.export(request(StoredLauncherData())))
         val emptyRead = parseText(empty) as BackupReady
         assertEquals(emptyList<BackupMode>(), emptyRead.document.layout.modes)
+    }
+
+    @Test
+    fun `a tag number is written only when it is asked for`() {
+        val stored = StoredLauncherData(modes = listOf(tagged))
+
+        val plain = BackupCodec.serialise(BackupCodec.export(request(stored)))
+        assertFalse(plain.contains("04a1b2c3d4e5f6"))
+        assertEquals(listOf(work), (parseText(plain) as BackupReady).document.layout.modes)
+
+        val protected = BackupCodec.serialise(BackupCodec.export(request(stored).copy(includeNfcTags = true)))
+        assertEquals(listOf(tagged), (parseText(protected) as BackupReady).document.layout.modes)
+    }
+
+    @Test
+    fun `a damaged tag number leaves the mode without a tag`() {
+        val stored = StoredLauncherData(modes = listOf(tagged))
+        val text = BackupCodec.serialise(BackupCodec.export(request(stored).copy(includeNfcTags = true)))
+
+        val read = parseText(text.replace("04a1b2c3d4e5f6", "not a tag")) as BackupReady
+
+        assertEquals(listOf(work), read.document.layout.modes)
+        assertFalse(BackupSection.MODES in read.invalidSections)
     }
 
     @Test

@@ -191,7 +191,7 @@
   <string name="backup_error_restore_failed">Ripristino non riuscito. Nessuna modifica effettuata.</string>
   <string name="backup_error_encryption_unsupported">Aggiorna DastLauncher per aprire questo backup crittografato.</string>
   <string name="backup_password_export_title">Proteggere il backup con una password?</string>
-  <string name="backup_password_export_body">Facoltativo. Lascia vuoti entrambi i campi per un file leggibile da chiunque; con una password, solo chi la conosce può ripristinare il file.</string>
+  <string name="backup_password_export_body">Facoltativo. Lascia vuoti entrambi i campi per un file leggibile da chiunque; con una password, solo chi la conosce può ripristinare il file. I tag NFC delle modalità vengono salvati solo con una password.</string>
   <string name="backup_password_field">Password</string>
   <string name="backup_password_confirm_field">Conferma password</string>
   <string name="backup_password_mismatch">Le password non coincidono</string>

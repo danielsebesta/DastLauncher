@@ -5,6 +5,7 @@ import android.os.Process
 import android.view.SurfaceControl
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.geometry.Rect
+import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.ui.launch.LandingSpot
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
@@ -16,6 +17,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 
 internal class IconLanding(
@@ -45,7 +47,7 @@ internal class IconLanding(
     suspend fun land(carrier: IconCarrier?): Any? = coroutineScope {
         val landing = sent ?: return@coroutineScope null
         val riding = carrier?.let { launch { tryToRide(it, landing) } }
-        withTimeoutOrNull(LANDING_MILLIS) {
+        withTimeoutOrNull(LANDING_TIME * coroutineContext.motionDurationScale().coerceAtLeast(1f).toDouble()) {
             val following = launch { while (true) follow(landing) }
             finish.await()
             following.cancel()
@@ -113,4 +115,4 @@ internal class IconLanding(
 private fun Rect.toRectF() = RectF(left, top, right, bottom)
 
 private val CARRY_DEADLINE = 130.milliseconds
-private const val LANDING_MILLIS = 1_000L
+private val LANDING_TIME = 1.seconds

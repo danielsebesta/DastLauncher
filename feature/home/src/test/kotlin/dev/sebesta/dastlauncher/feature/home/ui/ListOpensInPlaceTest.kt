@@ -30,6 +30,39 @@ class ListOpensInPlaceTest {
 
     @Test
     fun theFirstFrameOfTheListAlreadyShowsTheTouchedLetterInItsPlace() {
+        show()
+        val middle = middleOf("M")
+
+        compose.mainClock.autoAdvance = false
+        compose.onRoot().performTouchInput { down(middle) }
+        val tops = mutableListOf<Float>()
+        repeat(FRAMES) {
+            compose.mainClock.advanceTimeByFrame()
+            appTop("M app")?.let(tops::add)
+                ?: assertTrue("the list is open without its letter", appTop("A app") == null)
+        }
+
+        assertTrue(tops.isNotEmpty())
+        assertEquals(1, tops.distinct().size)
+    }
+
+    @Test
+    fun aTapShorterThanAFrameOpensTheListToo() {
+        show()
+        val middle = middleOf("M")
+        compose.mainClock.autoAdvance = false
+        compose.onRoot().performTouchInput {
+            down(middle)
+            up()
+        }
+        repeat(FRAMES) { compose.mainClock.advanceTimeByFrame() }
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+
+        assertTrue("the list stays closed", appTop("M app") != null)
+    }
+
+    private fun show() {
         compose.setContent {
             DastLauncherTheme {
                 HomeScreen(
@@ -44,21 +77,12 @@ class ListOpensInPlaceTest {
             }
         }
         compose.waitForIdle()
+    }
+
+    private fun middleOf(letter: String): Offset {
         val rail = compose.onNodeWithTag(HomeTestTags.RAIL).fetchSemanticsNode().boundsInRoot
         val pitch = rail.height / (letters.size + 3)
-        val middle = Offset(rail.center.x, rail.top + pitch * (letters.indexOf("M") + 2))
-
-        compose.mainClock.autoAdvance = false
-        compose.onRoot().performTouchInput { down(middle) }
-        val tops = mutableListOf<Float>()
-        repeat(FRAMES) {
-            compose.mainClock.advanceTimeByFrame()
-            appTop("M app")?.let(tops::add)
-                ?: assertTrue("the list is open without its letter", appTop("A app") == null)
-        }
-
-        assertTrue(tops.isNotEmpty())
-        assertEquals(1, tops.distinct().size)
+        return Offset(rail.center.x, rail.top + pitch * (letters.indexOf(letter) + 2))
     }
 
     private fun appTop(label: String): Float? =

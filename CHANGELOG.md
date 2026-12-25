@@ -15,6 +15,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
+- When an app disappears while its sheet or card is open, a message says so instead of the sheet just closing.
+- A widget whose app was uninstalled turns into "Widget unavailable" right away and offers a replacement.
+- Turning the phone keeps the name you are typing for an app, a folder or a shortcut.
 - Touching the alphabet opens the app list right at the letter. For an instant the favorites used to flash in the wrong place.
 - Opening and closing Search no longer draws your home screen and the results over each other.
 - Swiping an app opens its card without a jump: the icon and name stay under your finger while the card appears around them, and fold back into the row the same way. The alphabet fades away beside it instead of vanishing.

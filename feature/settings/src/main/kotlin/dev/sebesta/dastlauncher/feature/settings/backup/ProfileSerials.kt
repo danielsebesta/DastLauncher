@@ -17,6 +17,7 @@ internal fun serialOfKind(kind: BackupProfileKind, profiles: List<AppProfile>): 
 internal fun kindOfSerial(serial: Long, profiles: List<AppProfile>): BackupProfileKind? =
     when (profiles.firstOrNull { it.serial == serial }?.kind) {
         ModelProfileKind.Personal -> BackupProfileKind.PERSONAL
-        ModelProfileKind.Work, ModelProfileKind.Clone -> BackupProfileKind.WORK
+        ModelProfileKind.Work -> BackupProfileKind.WORK
+        ModelProfileKind.Clone -> BackupProfileKind.WORK.takeIf { serialOfKind(it, profiles) == serial }
         ModelProfileKind.Private, null -> null
     }

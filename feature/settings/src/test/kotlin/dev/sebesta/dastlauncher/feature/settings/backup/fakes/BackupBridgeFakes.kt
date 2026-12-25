@@ -506,12 +506,18 @@ internal class FakeInstallIdGuard(var state: InstallState = InstallState.Unchang
     }
 }
 
-internal class FakeUndoCopyStore : BackupUndoCopyStore {
-    var savedBytes: ByteArray? = null
+internal class FakeUndoCopyStore(initial: ByteArray? = null) : BackupUndoCopyStore {
+    var savedBytes: ByteArray? = initial
         private set
 
     override suspend fun save(bytes: ByteArray) {
         savedBytes = bytes
+    }
+
+    override suspend fun read(): ByteArray? = savedBytes
+
+    override suspend fun clear() {
+        savedBytes = null
     }
 }
 

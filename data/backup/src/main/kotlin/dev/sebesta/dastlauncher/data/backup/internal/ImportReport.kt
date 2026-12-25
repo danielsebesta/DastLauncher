@@ -123,11 +123,11 @@ private fun settingsChanged(
 ): Int {
     val left = current.resolved()
     val right = applied.resolved()
-    var count = left.flags.count { right.flags[it.key] != it.value }
-    count += left.numbers.count { right.numbers[it.key] != it.value }
-    count += left.texts.count { right.texts[it.key] != it.value }
-    count += left.choices.count { right.choices[it.key] != it.value }
-    count += left.lists.count { right.lists[it.key] != it.value }
+    var count = right.flags.count { left.flags[it.key] != it.value }
+    count += right.numbers.count { left.numbers[it.key] != it.value }
+    count += right.texts.count { left.texts[it.key] != it.value }
+    count += right.choices.count { left.choices[it.key] != it.value }
+    count += right.lists.count { left.lists[it.key] != it.value }
     if (currentWeb.sanitised() != appliedWeb.sanitised()) count += 1
     return count
 }

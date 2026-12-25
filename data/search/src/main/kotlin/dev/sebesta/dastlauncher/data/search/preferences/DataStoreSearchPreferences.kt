@@ -6,12 +6,13 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import dev.sebesta.dastlauncher.data.search.SearchScope
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.io.IOException
 import javax.inject.Inject
 
@@ -19,39 +20,52 @@ internal class DataStoreSearchPreferences @Inject constructor(
     @SearchPreferencesDataStore private val store: DataStore<Preferences>,
     @SearchScope scope: CoroutineScope,
 ) : SearchPreferences, SearchOptionPreferences {
-    private val preferences = store.data.catch { cause ->
-        if (cause is IOException) emit(emptyPreferences()) else throw cause
+    private val autoLaunchFlag = Flag(booleanPreferencesKey("auto_launch"), default = false)
+    private val contactsFlag = Flag(booleanPreferencesKey("search_contacts"), default = true)
+    private val calculatorFlag = Flag(booleanPreferencesKey("search_calculator"), default = true)
+    private val suggestionsFlag = Flag(booleanPreferencesKey("search_suggestions"), default = true)
+    private val loaded = CompletableDeferred<Unit>()
+
+    override val autoLaunch: StateFlow<Boolean> = autoLaunchFlag.value
+
+    override val contacts: StateFlow<Boolean> = contactsFlag.value
+
+    override val calculator: StateFlow<Boolean> = calculatorFlag.value
+
+    override val emptyFieldSuggestions: StateFlow<Boolean> = suggestionsFlag.value
+
+    init {
+        val flags = listOf(autoLaunchFlag, contactsFlag, calculatorFlag, suggestionsFlag)
+        scope.launch {
+            store.data
+                .catch { cause -> if (cause is IOException) emit(emptyPreferences()) else throw cause }
+                .collect { preferences ->
+                    flags.forEach { it.readFrom(preferences) }
+                    loaded.complete(Unit)
+                }
+        }
     }
 
-    override val autoLaunch: StateFlow<Boolean> = flag(Keys.AUTO_LAUNCH, false, scope)
+    override suspend fun awaitLoaded() = loaded.await()
 
-    override val contacts: StateFlow<Boolean> = flag(Keys.CONTACTS, true, scope)
+    override suspend fun setAutoLaunch(enabled: Boolean) = set(autoLaunchFlag, enabled)
 
-    override val calculator: StateFlow<Boolean> = flag(Keys.CALCULATOR, true, scope)
+    override suspend fun setContacts(enabled: Boolean) = set(contactsFlag, enabled)
 
-    override val emptyFieldSuggestions: StateFlow<Boolean> = flag(Keys.EMPTY_FIELD_SUGGESTIONS, true, scope)
+    override suspend fun setCalculator(enabled: Boolean) = set(calculatorFlag, enabled)
 
-    override suspend fun setAutoLaunch(enabled: Boolean) = set(Keys.AUTO_LAUNCH, enabled)
+    override suspend fun setEmptyFieldSuggestions(enabled: Boolean) = set(suggestionsFlag, enabled)
 
-    override suspend fun setContacts(enabled: Boolean) = set(Keys.CONTACTS, enabled)
-
-    override suspend fun setCalculator(enabled: Boolean) = set(Keys.CALCULATOR, enabled)
-
-    override suspend fun setEmptyFieldSuggestions(enabled: Boolean) = set(Keys.EMPTY_FIELD_SUGGESTIONS, enabled)
-
-    private fun flag(key: Preferences.Key<Boolean>, default: Boolean, scope: CoroutineScope): StateFlow<Boolean> =
-        preferences
-            .map { it[key] ?: default }
-            .stateIn(scope, SharingStarted.Eagerly, default)
-
-    private suspend fun set(key: Preferences.Key<Boolean>, enabled: Boolean) {
-        store.edit { it[key] = enabled }
+    private suspend fun set(flag: Flag, enabled: Boolean) {
+        store.edit { it[flag.key] = enabled }
     }
 
-    private object Keys {
-        val AUTO_LAUNCH = booleanPreferencesKey("auto_launch")
-        val CONTACTS = booleanPreferencesKey("search_contacts")
-        val CALCULATOR = booleanPreferencesKey("search_calculator")
-        val EMPTY_FIELD_SUGGESTIONS = booleanPreferencesKey("search_suggestions")
+    private class Flag(val key: Preferences.Key<Boolean>, private val default: Boolean) {
+        private val state = MutableStateFlow(default)
+        val value: StateFlow<Boolean> = state.asStateFlow()
+
+        fun readFrom(preferences: Preferences) {
+            state.value = preferences[key] ?: default
+        }
     }
 }

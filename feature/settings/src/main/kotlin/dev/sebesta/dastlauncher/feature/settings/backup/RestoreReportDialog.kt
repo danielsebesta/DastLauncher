@@ -18,7 +18,7 @@ import dev.sebesta.dastlauncher.data.backup.SkippedItem
 import dev.sebesta.dastlauncher.feature.settings.R
 
 @Composable
-internal fun RestoreReportDialog(report: RestoreReport, onClose: () -> Unit) {
+internal fun RestoreReportDialog(report: RestoreReport, onClose: () -> Unit, onUndo: (() -> Unit)? = null) {
     AlertDialog(
         onDismissRequest = onClose,
         title = { Text(text = stringResource(R.string.backup_report_title)) },
@@ -44,6 +44,9 @@ internal fun RestoreReportDialog(report: RestoreReport, onClose: () -> Unit) {
         },
         confirmButton = {
             TextButton(onClick = onClose) { Text(text = stringResource(R.string.backup_report_close)) }
+        },
+        dismissButton = onUndo?.let { undo ->
+            { TextButton(onClick = undo) { Text(text = stringResource(R.string.backup_reset_undo)) } }
         },
     )
 }
@@ -74,7 +77,7 @@ private fun invalidSectionsLine(invalid: List<BackupSection>): String {
 @Preview(widthDp = 360, heightDp = 640)
 @Composable
 private fun RestoreReportDialogPreview() {
-    DastLauncherTheme { RestoreReportDialog(report = BackupPreviewData.report, onClose = {}) }
+    DastLauncherTheme { RestoreReportDialog(report = BackupPreviewData.report, onClose = {}, onUndo = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 640)

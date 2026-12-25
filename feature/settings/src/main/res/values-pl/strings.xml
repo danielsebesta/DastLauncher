@@ -163,6 +163,7 @@
   <string name="backup_note">Kopia zapasowa nie jest szyfrowana, chyba że ustawisz hasło.</string>
   <string name="backup_export_title">Eksportuj kopię</string>
   <string name="backup_import_title">Importuj kopię</string>
+  <string name="backup_undo_import">Cofnij ostatni import</string>
   <string name="backup_import_summary">Zastępuje bieżące ustawienia</string>
   <string name="backup_reset_title">Resetuj wszystkie ustawienia</string>
   <string name="backup_reset_summary">Ulubione i foldery zostaną</string>

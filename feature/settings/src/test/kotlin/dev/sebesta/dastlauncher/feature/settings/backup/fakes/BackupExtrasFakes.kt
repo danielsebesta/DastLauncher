@@ -61,6 +61,13 @@ internal class FakeBluetoothGlance : MutableBluetoothGlancePreferences {
 internal class FakeUsageBreaker : UsageBreakerRepository {
     override val flaggedApps = MutableStateFlow<Set<AppEntryId>>(emptySet())
 
+    var notLoadedYet: Set<AppEntryId> = emptySet()
+
+    override suspend fun awaitLoaded() {
+        if (notLoadedYet.isNotEmpty()) flaggedApps.value = notLoadedYet
+        notLoadedYet = emptySet()
+    }
+
     override suspend fun setFlagged(entry: AppEntry, flagged: Boolean) {
         flaggedApps.value = if (flagged) flaggedApps.value + entry.id else flaggedApps.value - entry.id
     }

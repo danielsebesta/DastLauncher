@@ -4,11 +4,9 @@ package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.AppliedBackup
 import dev.sebesta.dastlauncher.data.backup.AppliedExtras
-import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupDocument
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.BackupSection
-import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.DeviceSnapshot
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.IconChoice
@@ -19,16 +17,8 @@ import dev.sebesta.dastlauncher.data.backup.ImportRefusal
 import dev.sebesta.dastlauncher.data.backup.ImportRefused
 import dev.sebesta.dastlauncher.data.backup.ImportRequest
 import dev.sebesta.dastlauncher.data.backup.ImportSummary
-import dev.sebesta.dastlauncher.data.backup.InstalledApp
 import dev.sebesta.dastlauncher.data.backup.ListedShortcut
-import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
-import dev.sebesta.dastlauncher.data.backup.ProfileKind
-import dev.sebesta.dastlauncher.data.backup.SettingKey
-import dev.sebesta.dastlauncher.data.backup.SkipReason
-import dev.sebesta.dastlauncher.data.backup.SkippedItem
-import dev.sebesta.dastlauncher.data.backup.UsageKind
 import dev.sebesta.dastlauncher.data.backup.UsageRecord
-import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.backup.WidgetPlacement
 
 internal fun planBackupImport(request: ImportRequest): ImportOutcome {
@@ -68,7 +58,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
             draft.modeEntriesKeptForMissingApps,
         ),
         skipped = draft.skipped,
-        invalidSections = request.ready.invalidSections,
+        invalidSections = request.ready.invalidSections + draft.unreadableSections,
         applied = AppliedBackup(
             settings = settings?.settings,
             webSearch = settings?.webSearch,
@@ -173,8 +163,12 @@ private fun appliedIcons(
     draft: ImportDraft,
 ): List<IconChoice>? {
     if (!sectionOpen(BackupSection.ICON_CHOICES, selected, invalid)) return null
-    return document.layout.iconChoices.distinctBy { it.app }
-        .mapNotNull { choice -> keptIcon(choice, device, index, draft) }
+    val choices = document.layout.iconChoices.distinctBy { it.app }
+    if (!choices.all(device::canRead)) {
+        draft.unreadableSections += BackupSection.ICON_CHOICES
+        return null
+    }
+    return choices.mapNotNull { choice -> keptIcon(choice, device, index, draft) }
 }
 
 private fun appliedWidgets(

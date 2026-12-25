@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.StateFlow
 interface UsageBreakerRepository {
     val flaggedApps: StateFlow<Set<AppEntryId>>
 
+    suspend fun awaitLoaded() = Unit
+
     suspend fun setFlagged(entry: AppEntry, flagged: Boolean)
 
     suspend fun replaceFlagged(ids: Set<AppEntryId>) = Unit

@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- "Undo last import" on the backup page: after restoring a backup you can go back. It shows what would change first.
 - A backup carries everything you set up: icon choices and adjustments, the alphabet and Home switches, search sources, the dot clock, the Bluetooth line and the apps with a pause before opening.
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 

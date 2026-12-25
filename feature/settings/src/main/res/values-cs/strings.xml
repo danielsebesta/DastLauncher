@@ -163,6 +163,7 @@
   <string name="backup_note">Zálohy jsou v prostém textu, pokud export neochráníte heslem.</string>
   <string name="backup_export_title">Exportovat zálohu</string>
   <string name="backup_import_title">Importovat zálohu</string>
+  <string name="backup_undo_import">Vrátit poslední import</string>
   <string name="backup_import_summary">Nahradí současné nastavení</string>
   <string name="backup_reset_title">Obnovit výchozí nastavení</string>
   <string name="backup_reset_summary">Oblíbené a složky zůstanou</string>

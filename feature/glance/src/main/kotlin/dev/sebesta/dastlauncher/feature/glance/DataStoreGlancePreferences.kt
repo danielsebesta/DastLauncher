@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -38,15 +39,21 @@ internal class DataStoreGlancePreferences internal constructor(
     constructor(@ApplicationContext context: Context) : this(context.glancePreferencesStore)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val loaded = CompletableDeferred<Unit>()
     private val snapshot = MutableStateFlow(DefaultGlancePreferences())
 
     override val changes: StateFlow<GlancePreferences> = snapshot.asStateFlow()
 
     init {
         scope.launch {
-            store.data.map(::decode).collect { snapshot.value = it }
+            store.data.map(::decode).collect {
+                snapshot.value = it
+                loaded.complete(Unit)
+            }
         }
     }
+
+    override suspend fun awaitLoaded() = loaded.await()
 
     override val clockTapAction: GlanceTapAction get() = snapshot.value.clockTapAction
 

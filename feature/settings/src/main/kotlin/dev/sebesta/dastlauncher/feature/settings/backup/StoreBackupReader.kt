@@ -67,7 +67,10 @@ internal class StoreBackupReader @Inject constructor(
     private val extras: SettingsExtrasBridge,
     private val icons: IconChoiceBackupBridge,
 ) {
-    suspend fun backupSettings(): BackupSettings = extras.addTo(liveSettings())
+    suspend fun backupSettings(): BackupSettings {
+        extras.awaitLoaded()
+        return extras.addTo(liveSettings())
+    }
 
     private suspend fun liveSettings(): BackupSettings = BackupSettingsMapping.fromLive(
         appearance = settings.appearance.first(),

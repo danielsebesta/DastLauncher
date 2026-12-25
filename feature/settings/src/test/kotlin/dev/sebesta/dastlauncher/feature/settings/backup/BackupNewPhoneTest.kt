@@ -3,6 +3,8 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupReady
 import dev.sebesta.dastlauncher.data.backup.BackupSection
@@ -69,8 +71,54 @@ class BackupNewPhoneTest {
         restore(file, into = fresh)
 
         assertFalse(file.contains("picked"))
-        assertEquals(LETTERS, fresh.iconChoices.state.value[own])
+        assertEquals(PerAppIconChoice.PickedImage(true), fresh.iconChoices.state.value[own])
         assertEquals(null, fresh.iconChoices.state.value[picked])
+    }
+
+    @Test
+    fun anUnreadableIconLeavesTheIconsOfThisPhoneAlone() = runTest {
+        val old = BridgeFixture(context)
+        arrangeEverything(old)
+        val document = BackupCodec.export(old.exportSource().exportRequest(writtenOn))
+        val broken = document.layout.iconChoices.take(1).map { it.copy(notation = "garbage") }
+        val file = BackupCodec.serialise(document.copy(layout = document.layout.copy(iconChoices = broken)))
+        val fresh = BridgeFixture(context)
+        val own = mapOf(AppEntryId(MAIL, MAIL_ACTIVITY, PERSONAL_SERIAL) to INVERTED)
+        fresh.iconChoices.state.value = own
+
+        val plan = planOn(fresh, file)
+        fresh.applier().apply(plan)
+
+        assertTrue(BackupSection.ICON_CHOICES in plan.invalidSections)
+        assertEquals(own, fresh.iconChoices.state.value)
+    }
+
+    @Test
+    fun pausesThatWereStillLoadingAreNotExportedAsNone() = runTest {
+        val old = BridgeFixture(context)
+        old.usageBreaker.notLoadedYet = setOf(AppEntryId(MAIL, MAIL_ACTIVITY, PERSONAL_SERIAL))
+
+        val settings = BackupCodec.export(old.exportSource().exportRequest(writtenOn)).settings
+
+        assertEquals(listOf("$MAIL/$MAIL_ACTIVITY/personal"), settings.lists[SettingKey.USAGE_BREAKER_APPS])
+    }
+
+    @Test
+    fun aCloneBesideAWorkProfileKeepsItsPausesAndIcons() = runTest {
+        val clone = AppEntryId(MAIL, MAIL_ACTIVITY, CLONE_SERIAL)
+        val old = BridgeFixture(context)
+        arrangeEverything(old)
+        val fresh = BridgeFixture(context)
+        val index = fresh.appIndex.current.value
+        val cloneProfile = AppProfile(serial = CLONE_SERIAL, kind = ProfileKind.Clone, isPaused = false)
+        fresh.appIndex.current.value = index.copy(profiles = index.profiles + cloneProfile)
+        fresh.usageBreaker.replaceFlagged(setOf(clone))
+        fresh.iconChoices.state.value = mapOf(clone to INVERTED)
+
+        restore(fileOf(old), into = fresh)
+
+        assertTrue(clone in fresh.usageBreaker.flaggedApps.value)
+        assertEquals(INVERTED, fresh.iconChoices.state.value[clone])
     }
 
     @Test
@@ -156,6 +204,7 @@ class BackupNewPhoneTest {
         const val CAMERA = "com.example.camera"
         const val CAMERA_ACTIVITY = "com.example.camera.Main"
         const val UNKNOWN_SERIAL = 77L
+        const val CLONE_SERIAL = 8L
         val DOTS =
             DotMatrixClockOptions(brightnessPercent = 40, dotSizePercent = 90, showSeconds = true, showDate = true)
         val LETTERS = PerAppIconChoice.Monogram(

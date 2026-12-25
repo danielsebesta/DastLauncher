@@ -162,6 +162,7 @@
   <string name="backup_note">Las copias de seguridad se guardan en texto plano salvo que protejas la exportación con contraseña.</string>
   <string name="backup_export_title">Exportar copia</string>
   <string name="backup_import_title">Importar copia</string>
+  <string name="backup_undo_import">Deshacer última importación</string>
   <string name="backup_import_summary">Sustituye los ajustes actuales</string>
   <string name="backup_reset_title">Restablecer todos los ajustes</string>
   <string name="backup_reset_summary">Se conservan favoritos y carpetas</string>

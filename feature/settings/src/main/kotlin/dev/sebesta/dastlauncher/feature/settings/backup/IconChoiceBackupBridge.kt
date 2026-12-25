@@ -38,7 +38,7 @@ internal class IconChoiceBackupBridge @Inject constructor(
             val choice = choiceOf(record) ?: return@mapNotNull null
             AppEntryId(record.app.packageName, record.app.activityName, serial) to choice
         }.toMap()
-        restore(wanted)
+        restore(wanted - galleryPictures())
     }
 
     suspend fun restore(wanted: Map<AppEntryId, PerAppIconChoice>) {
@@ -50,6 +50,9 @@ internal class IconChoiceBackupBridge @Inject constructor(
         }
     }
 
+    private suspend fun galleryPictures(): Set<AppEntryId> =
+        choices.choices.first().filterValues { it is PerAppIconChoice.PickedImage }.keys
+
     private fun portable(all: Map<AppEntryId, PerAppIconChoice>): Map<AppEntryId, PerAppIconChoice> {
         val profiles = appIndex.index.value.profiles
         return all.filter { (id, choice) ->
@@ -57,17 +60,10 @@ internal class IconChoiceBackupBridge @Inject constructor(
         }
     }
 
-    private fun choiceOf(record: IconChoice): PerAppIconChoice? {
-        val notation = record.notation
-        return when {
-            notation != null -> IconChoiceNotation.read(notation)
-
-            record.packPackage.isNotBlank() && record.iconName.isNotBlank() ->
-                PerAppIconChoice.PackDrawable(record.packPackage, record.iconName, loads = true)
-
-            else -> null
-        }
-    }
+    private fun choiceOf(record: IconChoice): PerAppIconChoice? =
+        record.notation?.let(IconChoiceNotation::read)
+            ?: PerAppIconChoice.PackDrawable(record.packPackage, record.iconName, loads = true)
+                .takeIf { record.packPackage.isNotBlank() && record.iconName.isNotBlank() }
 
     private companion object {
         const val WRITE_REFUSED = "An icon choice was refused while restoring a backup"

@@ -163,6 +163,7 @@
   <string name="backup_note">Резервна копія не шифрується, якщо не встановити пароль.</string>
   <string name="backup_export_title">Експортувати копію</string>
   <string name="backup_import_title">Імпортувати копію</string>
+  <string name="backup_undo_import">Скасувати останній імпорт</string>
   <string name="backup_import_summary">Замінює поточні налаштування</string>
   <string name="backup_reset_title">Скинути всі налаштування</string>
   <string name="backup_reset_summary">Обране й папки залишаться</string>

@@ -8,7 +8,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
@@ -60,6 +62,24 @@ class DataStoreUsageBreakerRepositoryTest {
             )
             val stored = withTimeout(STORE_TIMEOUT) { store.data.first() }.asMap().values
             assertTrue(stored.contains(setOf(FlaggedAppsEncoding.encode(entryId))))
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun waitingForTheStoreMakesTheStoredEntriesVisible() = runBlocking {
+        val file = File(temporaryFolder.root, "usage_breaker.preferences_pb")
+        val first = scope()
+        repository(first, file).setFlagged(entry(), flagged = true)
+        first.coroutineContext.job.cancelAndJoin()
+        val scope = scope()
+        try {
+            val repository = repository(scope, file)
+
+            withTimeout(STORE_TIMEOUT) { repository.awaitLoaded() }
+
+            assertEquals(setOf(entryId), repository.flaggedApps.value)
         } finally {
             scope.cancel()
         }

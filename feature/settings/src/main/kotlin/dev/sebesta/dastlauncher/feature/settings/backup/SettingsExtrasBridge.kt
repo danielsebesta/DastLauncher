@@ -23,6 +23,13 @@ internal class SettingsExtrasBridge @Inject constructor(
     private val usageBreaker: UsageBreakerRepository,
     private val appIndex: AppIndexRepository,
 ) {
+    suspend fun awaitLoaded() {
+        searchOptions.awaitLoaded()
+        glance.awaitLoaded()
+        bluetooth.awaitLoaded()
+        usageBreaker.awaitLoaded()
+    }
+
     suspend fun addTo(base: BackupSettings): BackupSettings {
         val home = settings.home.first()
         val dots = glance.dotMatrix
@@ -54,7 +61,9 @@ internal class SettingsExtrasBridge @Inject constructor(
         backup.flags[SettingKey.SEARCH_EMPTY_FIELD_SUGGESTIONS]?.let { searchOptions.setEmptyFieldSuggestions(it) }
         backup.flags[SettingKey.GLANCE_BLUETOOTH]?.let { bluetooth.setEnabled(it) }
         applyDots(backup)
-        backup.lists[SettingKey.USAGE_BREAKER_APPS]?.let { entries -> usageBreaker.replaceFlagged(flaggedIds(entries)) }
+        backup.lists[SettingKey.USAGE_BREAKER_APPS]?.let { entries ->
+            usageBreaker.replaceFlagged(flaggedIds(entries) + flaggedOutsideTheFormat())
+        }
     }
 
     private suspend fun applyHome(backup: BackupSettings) {
@@ -97,6 +106,11 @@ internal class SettingsExtrasBridge @Inject constructor(
             val kind = kindOfSerial(id.profileSerial, profiles) ?: return@mapNotNull null
             AppListEntry.write(AppReference(id.packageName, id.activityName, kind))
         }.sorted()
+    }
+
+    private fun flaggedOutsideTheFormat(): Set<AppEntryId> {
+        val profiles = appIndex.index.value.profiles
+        return usageBreaker.flaggedApps.value.filterTo(HashSet()) { kindOfSerial(it.profileSerial, profiles) == null }
     }
 
     private fun flaggedIds(entries: List<String>): Set<AppEntryId> {

@@ -161,6 +161,7 @@
     <string name="backup_note">Parola belirlemezseniz yedekler şifrelenmez.</string>
     <string name="backup_export_title">Yedeği dışa aktar</string>
     <string name="backup_import_title">Yedeği içe aktar</string>
+    <string name="backup_undo_import">Son içe aktarmayı geri al</string>
     <string name="backup_import_summary">Geçerli ayarların yerini alır</string>
     <string name="backup_reset_title">Tüm ayarları sıfırla</string>
     <string name="backup_reset_summary">Favoriler ve klasörler kalır</string>

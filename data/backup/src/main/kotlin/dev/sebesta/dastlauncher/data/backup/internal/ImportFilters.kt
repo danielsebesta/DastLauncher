@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.data.backup.BackupDocument
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.DeviceSnapshot
-import dev.sebesta.dastlauncher.data.backup.IconChoice
 import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.SettingKey
@@ -29,21 +28,6 @@ internal fun keepApp(
     }
     if (reason != null) draft.skip(section, reason, app.packageName)
     return reason == null
-}
-
-internal fun keptIcon(
-    choice: IconChoice,
-    device: DeviceSnapshot,
-    index: InstalledIndex,
-    draft: ImportDraft,
-): IconChoice? {
-    val packInstalled = choice.packPackage.isBlank() || choice.packPackage in device.installedIconPacks
-    if (!packInstalled) {
-        draft.skip(BackupSection.ICON_CHOICES, SkipReason.MISSING_ICON_PACK, choice.packPackage)
-        return null
-    }
-    val appKept = keepApp(choice.app, BackupSection.ICON_CHOICES, device, index, draft, packageOnly = false)
-    return if (appKept) choice else null
 }
 
 internal fun keepUsage(

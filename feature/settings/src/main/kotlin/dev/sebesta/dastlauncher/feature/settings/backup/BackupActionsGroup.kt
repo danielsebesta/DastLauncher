@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.Upload
@@ -19,7 +20,7 @@ import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsCardGroup
 
 @Composable
-internal fun BackupActionsGroup(enabled: Boolean, onEvent: (BackupEvent) -> Unit) {
+internal fun BackupActionsGroup(enabled: Boolean, onEvent: (BackupEvent) -> Unit, canUndoImport: Boolean = false) {
     SettingsCardGroup {
         setting(SearchableSetting.Export) {
             BackupActionRow(
@@ -37,6 +38,16 @@ internal fun BackupActionsGroup(enabled: Boolean, onEvent: (BackupEvent) -> Unit
                 enabled = enabled,
                 onClick = { onEvent(BackupEvent.ImportRequested) },
             )
+        }
+        if (canUndoImport) {
+            unindexed {
+                BackupActionRow(
+                    icon = Icons.AutoMirrored.Outlined.Undo,
+                    title = stringResource(R.string.backup_undo_import),
+                    enabled = enabled,
+                    onClick = { onEvent(BackupEvent.UndoImportRequested) },
+                )
+            }
         }
         setting(SearchableSetting.ResetAllSettings) {
             BackupActionRow(
@@ -76,6 +87,6 @@ private fun BackupActionRow(
 @Composable
 private fun BackupActionsGroupPreview() {
     DastLauncherTheme {
-        BackupActionsGroup(enabled = true, onEvent = {})
+        BackupActionsGroup(enabled = true, onEvent = {}, canUndoImport = true)
     }
 }

@@ -9,6 +9,8 @@ interface SearchOptionPreferences {
 
     val emptyFieldSuggestions: StateFlow<Boolean>
 
+    suspend fun awaitLoaded() = Unit
+
     suspend fun setContacts(enabled: Boolean)
 
     suspend fun setCalculator(enabled: Boolean)

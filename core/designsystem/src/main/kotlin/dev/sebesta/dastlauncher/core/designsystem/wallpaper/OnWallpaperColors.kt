@@ -14,7 +14,6 @@ data class OnWallpaperColors(
     val onWallpaperMuted: Color,
     val scrim: Color,
     val topScrim: Color,
-    val headerScrim: Color = Color.Transparent,
     val shadow: Shadow = Shadow.None,
     val container: Color = Color.Transparent,
     val lightWallpaperAccents: WallpaperAccents = WallpaperAccents.Unspecified,

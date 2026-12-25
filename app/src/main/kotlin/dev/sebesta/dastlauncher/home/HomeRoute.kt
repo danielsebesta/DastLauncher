@@ -6,7 +6,6 @@ import android.os.SystemClock
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -26,6 +25,7 @@ import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
+import dev.sebesta.dastlauncher.feature.home.homeMessagePlacement
 import dev.sebesta.dastlauncher.feature.home.rememberHomeRailSetup
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
@@ -85,7 +85,7 @@ fun HomeRoute(
                     },
                 )
             }
-            widgets.Messages(Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
+            widgets.Messages(Modifier.align(Alignment.BottomCenter).homeMessagePlacement())
         }
         WhatsNewAfterUpdate(isHomeCalm = rememberHomeCalm(homeViewModel, widgets)) { close ->
             CloseOnHomeButton(enabled = true, onClose = close)

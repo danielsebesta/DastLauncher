@@ -17,8 +17,13 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Going home with the gesture, the window of the app turns into its icon: the icon grows out of the middle of the window, shrinks with it and settles in its place.
 - Every letter of the alphabet rail stays at the same height: at rest, under your finger, in the app list and when you choose a widget. Under the finger the letters only bow sideways. The sliders replace the three sizes and "Rail moves with your finger"; your choice carries over.
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
+- Every sheet stands on the same raised surface, also with pure black, and sheet titles share one size.
+- Messages at the bottom look the same everywhere, put a long Undo on its own line at large text and stay clear of the Dast Button on Home.
+- The mode switcher lists modes like the rest of the launcher, and "nothing here" messages look alike.
 
 ### Fixed
+- The music suggestion for headphones is a proper card on every wallpaper, and its buttons wrap at large text.
+- The icon in the app sheet is easier to tap, "Delete folder" is red also while pressed, and the buttons for notification access wrap at large text.
 - In the light theme the letters of the alphabet rail are sharp: no dark shadow under dark letters.
 - Search asks for access to contacts, files and the calendar on a card with the color of the other Search surfaces, not on a white one.
 - Editing an app shows its real icon instead of a letter.

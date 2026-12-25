@@ -9,6 +9,8 @@ object AppSheetTokens {
 
     val HeaderAction = Sizes.MinTouchTarget
 
+    val HeaderIconInset = (HeaderAction - HeaderIcon) / 2
+
     val HeaderActionGap = Spacing.Small
 
     const val UNINSTALL_CONTAINER_ALPHA = 0.5f

@@ -46,13 +46,6 @@ fun EmptyState(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .then(
-                if (announce) {
-                    Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-                } else {
-                    Modifier
-                },
-            )
             .padding(Spacing.ExtraLarge),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
@@ -77,7 +70,10 @@ fun EmptyState(
             }
             Text(
                 text = title,
-                modifier = Modifier.semantics { heading() },
+                modifier = Modifier.semantics {
+                    heading()
+                    if (announce) liveRegion = LiveRegionMode.Polite
+                },
                 style = MaterialTheme.typography.titleMedium,
                 color = titleColor,
                 textAlign = TextAlign.Center,

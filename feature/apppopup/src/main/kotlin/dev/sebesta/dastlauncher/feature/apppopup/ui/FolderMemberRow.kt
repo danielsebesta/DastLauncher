@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.input.onContextMenuKey
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMemberSwipe
@@ -53,7 +54,11 @@ internal fun FolderMemberRow(
                 onLongClickLabel = options,
             ),
             leading = { icon(member) },
-            modifier = if (actions.isEmpty()) Modifier else Modifier.semantics { customActions = actions },
+            modifier = if (actions.isEmpty()) {
+                Modifier
+            } else {
+                Modifier.onContextMenuKey { row.openPopup(held = false) }.semantics { customActions = actions }
+            },
         )
         MemberTags(
             member = member,

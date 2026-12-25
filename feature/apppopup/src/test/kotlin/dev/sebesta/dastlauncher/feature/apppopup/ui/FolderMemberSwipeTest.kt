@@ -2,10 +2,17 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -14,6 +21,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMemberSwipe
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
+import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -23,8 +31,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import kotlin.math.roundToInt
 
+@OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -33,6 +41,7 @@ class FolderMemberSwipeTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val events = mutableListOf<AppPopupEvent>()
+    private var inputMode: InputModeManager? = null
 
     private val app =
         FolderMember(id = "maps", name = "Maps", kind = FolderMember.Kind.App, profile = ProfileKind.Personal)
@@ -49,6 +58,7 @@ class FolderMemberSwipeTest {
         swipe: FolderMemberSwipe = FolderMemberSwipe(popupActionLabel = LABEL, thumbSide = ThumbSide.Right),
     ) {
         compose.setContent {
+            inputMode = LocalInputModeManager.current
             DastLauncherTheme {
                 FolderMemberBlock(
                     members = listOf(app, shortcut),
@@ -259,6 +269,25 @@ class FolderMemberSwipeTest {
         val shortcutActions = compose.onNodeWithText("Call home").fetchSemanticsNode().config
             .getOrElse(SemanticsActions.CustomActions) { emptyList() }
         assertTrue(shortcutActions.none { it.label == LABEL })
+    }
+
+    @Test
+    fun shiftEnterOnAnAppMemberOpensThePopupAndDoesNotLaunchIt() {
+        show()
+        compose.runOnUiThread { inputMode?.requestInputMode(InputMode.Keyboard) }
+        val row = compose.onNodeWithText("Maps")
+        row.performSemanticsAction(SemanticsActions.RequestFocus)
+
+        row.performKeyInput {
+            keyDown(Key.ShiftLeft)
+            keyDown(Key.Enter)
+            keyUp(Key.Enter)
+            keyUp(Key.ShiftLeft)
+        }
+        compose.waitForIdle()
+
+        assertEquals(listOf(false), popupOpens().map { it.held })
+        assertTrue(events.none { it is AppPopupEvent.LaunchMember })
     }
 
     private companion object {

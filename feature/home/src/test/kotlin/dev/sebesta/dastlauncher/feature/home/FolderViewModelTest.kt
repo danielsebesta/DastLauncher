@@ -450,7 +450,7 @@ class FolderViewModelTest {
         val (viewModel, id) = withFolder(maps, music)
         viewModel.onEvent(HomeFolderEvent.Opened(id))
 
-        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(memberIdOf(music), MemberRow, held = true))
+        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(sheetId(music), MemberRow, held = true))
         runCurrent()
         viewModel.sheetEvent(AppPopupEvent.ReleaseMemberPopup)
         runCurrent()
@@ -470,7 +470,7 @@ class FolderViewModelTest {
         val (viewModel, id) = withFolder(maps, music)
         viewModel.onEvent(HomeFolderEvent.Opened(id))
 
-        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(memberIdOf(music), MemberRow, held = true))
+        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(sheetId(music), MemberRow, held = true))
         runCurrent()
         viewModel.sheetEvent(AppPopupEvent.FoldMemberPopup)
         runCurrent()
@@ -484,7 +484,7 @@ class FolderViewModelTest {
         shortcuts.host = false
         val (viewModel, id) = withFolder(maps, music)
         viewModel.onEvent(HomeFolderEvent.Opened(id))
-        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(memberIdOf(music), MemberRow))
+        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(sheetId(music), MemberRow))
         runCurrent()
 
         viewModel.onEvent(HomeEvent.AppLaunchRequested(music, viewModel.ready().rowPopup?.bounds))
@@ -495,7 +495,21 @@ class FolderViewModelTest {
         assertEquals(listOf(music.id), launcher.launched.map { it.first })
     }
 
-    private fun memberIdOf(app: AppEntry) = "${app.id.packageName}/Main/0"
+    @Test
+    fun aNotificationThatOpensItsAppInsteadLeavesTheFolderToo() = runTest {
+        shortcuts.host = false
+        val (viewModel, id) = withFolder(maps, music)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(sheetId(music), MemberRow))
+        runCurrent()
+
+        viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.OpenNotification("gone")))
+        runCurrent()
+
+        assertNull(viewModel.ready().rowPopup)
+        assertNull(viewModel.ready().folderSheet)
+        assertEquals(listOf(music.id), launcher.launched.map { it.first })
+    }
 
     private companion object {
         val MemberRow = RowAnchor(left = 0, top = 400, right = 1080, bottom = 560)

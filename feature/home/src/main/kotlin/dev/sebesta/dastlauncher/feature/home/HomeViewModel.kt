@@ -213,7 +213,10 @@ class HomeViewModel @Inject internal constructor(
             if (!felt) local.update { it.copy(popupFallbacks = it.popupFallbacks + 1) }
             sheet.open(app)
         },
-        onLaunch = { app -> launches.launch(app, bounds = null) },
+        onLaunch = { app ->
+            folders.close()
+            launches.launch(app, bounds = null)
+        },
         onGone = ::sayUnavailable,
     )
 

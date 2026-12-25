@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- Live wallpapers that react to a tap now do so on Home too, when you tap an empty place.
+
 ## [0.1.8] - 2026-12-25
 
 ### Added

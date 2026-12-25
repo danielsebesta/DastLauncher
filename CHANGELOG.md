@@ -23,6 +23,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "Add apps" in a folder is the same picker as for favorites: real icons, letters and a search field.
 
 ### Fixed
+- The first touch of the alphabet after a start is smoother: icons no longer look up the system icon shape one by one.
 - Moving an app in a folder that also holds shortcuts moves it by one place, not over two.
 - Reading an NFC tag for a mode vibrates only when vibrations are on.
 - The music suggestion for headphones is a proper card on every wallpaper, and its buttons wrap at large text.

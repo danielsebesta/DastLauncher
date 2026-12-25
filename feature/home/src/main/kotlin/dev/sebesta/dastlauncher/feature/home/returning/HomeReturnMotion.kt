@@ -6,11 +6,13 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchEcho
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import kotlin.coroutines.coroutineContext
+import kotlin.time.TimeSource
 
 internal class HomeReturnMotion(
     private val icons: LaunchIcons,
     private val home: LandingHome,
     private val carrier: IconCarrier? = null,
+    private val time: TimeSource = TimeSource.Monotonic,
     private val serialOf: (GestureNavContract) -> Long,
 ) {
     val arrival = Animatable(1f)
@@ -33,7 +35,7 @@ internal class HomeReturnMotion(
     suspend fun onContract(contract: GestureNavContract, settle: FiniteAnimationSpec<Float>) {
         isLanding = true
         val landed = try {
-            IconLanding(icons, home, contract, serialOf(contract), finish).land(
+            IconLanding(icons, home, contract, serialOf(contract), finish, time).land(
                 carrier.takeUnless {
                     reducedMotion
                 },

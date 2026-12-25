@@ -6,11 +6,22 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- A mode can turn on together with Do Not Disturb. The switch is next to the schedule and needs no permission.
+- A backup protected with a password also keeps the NFC tags of your modes, so a new phone works with the same tags right away. A plain file never contains them.
+- After restoring a backup or moving to a new phone, "Set up" brings each widget back to its old place, stack page, height and width. It asks for permission or settings only when the widget needs them.
+- A widget that cannot show itself says why and what to do: set it up, install its app, replace it or load it again.
+- Settings > Home screen > Hidden apps lists every hidden app. Change where an app appears or show it again with one tap; Undo takes it back. An app hidden everywhere could not be found again before.
+- Swiping an app in an open folder opens its card with notifications and shortcuts under your finger, as on Home. Closing it returns to the folder as you left it. A shortcut in a folder opens its menu the same way, and TalkBack offers both as an action.
+- "Undo last import" on the backup page: after restoring a backup you can go back, NFC tags of modes included. It shows what would change first.
+- A backup carries everything you set up: icon choices and adjustments, the alphabet and Home switches, search sources, the dot clock, the Bluetooth line and the apps with a pause before opening.
 - Search calculates more: powers with `**`, the remainder (`10 % 3`), `cbrt()`, angles in radians with `rad()`, and percentages in words (`20% of 150`, `20 % z 150`).
 - Search is a programmer's calculator too: numbers with `0x`, `0b` and `0o`, the operators `&`, `|`, `xor`, `~`, `<<` and `>>`, and conversions such as `255 to hex` or `42 base 2`. One card shows the decimal, hexadecimal, binary and octal form, and a tap copies the one you want.
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed
+- Search answers every letter in one step. The results replace each other at once, nothing slides or jumps, and the first app stays in its place under your finger.
+- Search puts the better match first: the exact name, then names that begin with your text, then words inside a name (`banka` finds MojeBanka), initials (`mb`), other parts of a name, and a typo last. Between equal matches the apps you open most come first, then favorites, then the alphabet. Launches from Home now count too.
+- Enter in Search opens the first app you see, without waiting for contacts.
 - Answers in Search are a card right by the search field, above the apps. A tap copies the answer and confirms it with a check mark.
 - Settings and sheets run to the bottom of the screen: what you scroll passes under the gesture bar instead of being cut off above it.
 - "Reset gestures" and "Remove font file" ask first, and everything that deletes or resets looks like it.
@@ -26,6 +37,10 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "Add apps" in a folder is the same picker as for favorites: real icons, letters and a search field.
 
 ### Fixed
+- Restoring a backup keeps every widget, also one of an app without an icon in the app list, such as Digital Wellbeing. It was dropped before.
+- Cancelling the password of a backup no longer leaves an empty backup file behind.
+- Saving or opening a backup with a password no longer freezes the launcher; the page shows that it is working. Leaving the page right away does not cut the export short.
+- Restoring an older backup no longer resets your icon choices or anything else the file did not contain. Backups from 0.1.5 to 0.1.7 restore fully.
 - `512 KB` in Search means kilobytes, not kilobits, and large conversions no longer round their whole digits (`1 TiB to B`).
 - Words such as "pie" no longer turn into a calculation in Search.
 - The first touch of the alphabet after a start is smoother: icons no longer look up the system icon shape one by one.

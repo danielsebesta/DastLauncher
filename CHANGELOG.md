@@ -15,6 +15,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
+- TalkBack reads each slider once, with its value and unit, and says which card of the introduction to Modes is shown.
+- Clearer wording in Spanish, French, Hungarian, Hebrew and German; labels no longer break inside a word at large font sizes.
 - When an app disappears while its sheet or card is open, a message says so instead of the sheet just closing.
 - A widget whose app was uninstalled turns into "Widget unavailable" right away and offers a replacement.
 - Turning the phone keeps the name you are typing for an app, a folder or a shortcut.

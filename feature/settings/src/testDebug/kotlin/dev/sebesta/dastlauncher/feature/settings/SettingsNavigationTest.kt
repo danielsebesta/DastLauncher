@@ -90,7 +90,7 @@ internal class SettingsNavigationTest {
         show()
 
         composeRule.onNodeWithText("Theme & wallpaper").performClick()
-        composeRule.onNodeWithText("Wallpaper dim").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Wallpaper dim").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
         composeRule.onNodeWithText("Icons").assertIsDisplayed()

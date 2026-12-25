@@ -80,6 +80,7 @@
     <string name="settings_modes_card_tag" tools:ignore="MissingTranslation">Or with a tap</string>
     <string name="settings_modes_card_tag_text" tools:ignore="MissingTranslation">Stick an NFC tag in the car or by the bed and touch it with your phone. Touch it again to go back to Automatic.</string>
     <string name="settings_modes_intro_next" tools:ignore="MissingTranslation">Next</string>
+    <string name="settings_modes_intro_position" tools:ignore="MissingTranslation">Card %1$d of %2$d</string>
     <string name="settings_modes_group_start" tools:ignore="MissingTranslation">Start with</string>
     <string name="settings_modes_group_current" tools:ignore="MissingTranslation">Mode in use</string>
     <string name="settings_modes_group_list" tools:ignore="MissingTranslation">Your modes</string>

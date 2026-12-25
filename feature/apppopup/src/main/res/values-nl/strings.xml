@@ -59,9 +59,9 @@
   <string name="apppopup_delete">Verwijderen</string>
   <string name="apppopup_move_up">Omhoog</string>
   <string name="apppopup_move_down">Omlaag</string>
-  <string name="apppopup_reorder">Volgorde wijzigen</string>
+  <string name="apppopup_move_member">%1$s verplaatsen</string>
   <string name="apppopup_reorder_favourites">Favorieten herordenen</string>
-  <string name="apppopup_remove">Verwijderen</string>
+  <string name="apppopup_remove_member">%1$s verwijderen</string>
   <string name="apppopup_add_apps">Apps toevoegen</string>
   <string name="apppopup_open_app_sheet">Menu van %1$s openen</string>
   <string name="apppopup_app_options">App-opties</string>

@@ -19,8 +19,11 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Every sheet stands on the same raised surface, also with pure black, and sheet titles share one size.
 - Messages at the bottom look the same everywhere, put a long Undo on its own line at large text and stay clear of the Dast Button on Home.
 - The mode switcher lists modes like the rest of the launcher, and "nothing here" messages look alike.
+- Editing a folder works like reordering favorites: one row per app with a cross and a handle, the row follows your finger and the others make room.
+- "Add apps" in a folder is the same picker as for favorites: real icons, letters and a search field.
 
 ### Fixed
+- Moving an app in a folder that also holds shortcuts moves it by one place, not over two.
 - Reading an NFC tag for a mode vibrates only when vibrations are on.
 - The music suggestion for headphones is a proper card on every wallpaper, and its buttons wrap at large text.
 - The icon in the app sheet is easier to tap, "Delete folder" is red also while pressed, and the buttons for notification access wrap at large text.

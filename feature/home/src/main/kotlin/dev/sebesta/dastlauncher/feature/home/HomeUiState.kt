@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
@@ -43,6 +44,7 @@ sealed interface HomeUiState {
         val movingBlock: Boolean = false,
         val editingFavourites: Boolean = false,
         val folderSheet: FolderSheetContent? = null,
+        val folderApps: List<AppSection> = emptyList(),
         val rowPopup: HomeRowPopup? = null,
         val pausedPrompt: AppEntry? = null,
         val breakerPause: BreakerPause? = null,

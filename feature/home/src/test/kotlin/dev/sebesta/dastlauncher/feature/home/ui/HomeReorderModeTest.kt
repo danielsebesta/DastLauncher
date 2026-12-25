@@ -256,7 +256,7 @@ class HomeReorderModeTest {
         compose.onNodeWithTag(HomeTestTags.REORDER_ADD).performClick()
         compose.waitForIdle()
         val row = isToggleable() and hasText(added.label)
-        compose.onNodeWithTag(HomeTestTags.ADD_FAVOURITES).performScrollToNode(row)
+        compose.onNodeWithTag(HomeTestTags.APP_PICKER).performScrollToNode(row)
         compose.onNode(row).assertIsOff().performClick()
         compose.waitForIdle()
 

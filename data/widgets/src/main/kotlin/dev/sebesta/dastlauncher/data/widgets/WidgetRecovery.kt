@@ -1,38 +1,38 @@
 package dev.sebesta.dastlauncher.data.widgets
 
 enum class WidgetRecovery(
-    val title: String?,
+    val hasCard: Boolean,
     val actions: List<WidgetRecoveryAction>,
 ) {
-    Show(title = null, actions = emptyList()),
+    Show(hasCard = false, actions = emptyList()),
 
     SetUp(
-        title = "Set up",
+        hasCard = true,
         actions = listOf(WidgetRecoveryAction.SetUp, WidgetRecoveryAction.Remove),
     ),
 
     AppNotInstalled(
-        title = "App not installed",
+        hasCard = true,
         actions = listOf(WidgetRecoveryAction.Remove),
     ),
 
     WidgetUnavailable(
-        title = "Widget unavailable",
+        hasCard = true,
         actions = listOf(WidgetRecoveryAction.Replace, WidgetRecoveryAction.Remove),
     ),
 
     CouldNotLoad(
-        title = "Widget couldn't load",
+        hasCard = true,
         actions = listOf(WidgetRecoveryAction.Reload, WidgetRecoveryAction.Remove),
     ),
 
-    Updating(title = "Updating widget…", actions = emptyList()),
+    Updating(hasCard = true, actions = emptyList()),
 
-    AwaitConfiguration(title = null, actions = emptyList()),
+    AwaitConfiguration(hasCard = false, actions = emptyList()),
 
-    SweepInterruptedBinding(title = null, actions = emptyList()),
+    SweepInterruptedBinding(hasCard = false, actions = emptyList()),
 
-    SilentRebind(title = null, actions = emptyList()),
+    SilentRebind(hasCard = false, actions = emptyList()),
 
-    Excluded(title = null, actions = emptyList()),
+    Excluded(hasCard = false, actions = emptyList()),
 }

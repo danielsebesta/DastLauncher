@@ -350,6 +350,38 @@ class HomeReturnMotionTest {
     }
 
     @Test
+    fun `home reaches its full size although resuming interrupts the settling after a contract`() {
+        show()
+        compose.runOnUiThread { icons.onLaunched("elsewhere") }
+        stop()
+        val afterContract = resume(contract(packageName = "com.other"))
+        advance(32)
+        assertTrue(motion.arrival.value < 1f)
+
+        compose.runOnUiThread { afterContract.cancel() }
+        resume()
+        advance(400)
+
+        assertEquals(1f, motion.arrival.value, 0f)
+    }
+
+    @Test
+    fun `home that is resumed twice in a row still reaches its full size`() {
+        show()
+        compose.runOnUiThread { icons.onLaunched(maps) }
+        stop()
+        val first = resume()
+        advance(64)
+        assertTrue(motion.arrival.value < 1f)
+
+        compose.runOnUiThread { first.cancel() }
+        resume()
+        advance(400)
+
+        assertEquals(1f, motion.arrival.value, 0f)
+    }
+
+    @Test
     fun `an app without a visible icon gets no answer and home settles by itself`() {
         show()
         compose.runOnUiThread { icons.onLaunched("elsewhere") }

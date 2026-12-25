@@ -53,20 +53,19 @@ internal class HomeReturnMotion(
     }
 
     private suspend fun settleAfterLaunch(settle: FiniteAnimationSpec<Float>, bounces: Boolean) {
-        val launch = icons.takeLaunch()
-        val returned = stopped.also { stopped = false }
-        if (launch == null || !returned) return
-        if (bounces) bounce(launch.target)
-        settle(settle)
+        val launch = icons.takeLaunch().takeIf { stopped }
+        stopped = false
+        if (launch != null && bounces) bounce(launch.target)
+        settle(settle, fromSmaller = launch != null)
     }
 
     private fun bounce(target: Any?) {
         if (!reducedMotion) icons.echo.request(target, LaunchEcho.Kind.Returned)
     }
 
-    private suspend fun settle(spec: FiniteAnimationSpec<Float>) {
-        if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) return
-        arrival.snapTo(0f)
+    private suspend fun settle(spec: FiniteAnimationSpec<Float>, fromSmaller: Boolean) {
+        if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) return arrival.snapTo(1f)
+        if (fromSmaller) arrival.snapTo(0f)
         arrival.animateTo(1f, spec)
     }
 }

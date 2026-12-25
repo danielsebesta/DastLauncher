@@ -287,6 +287,29 @@ internal class SearchScreenTest {
         composeRule.onNodeWithText("DuckDuckGo").assertDoesNotExist()
     }
 
+    @Test
+    fun theFirstResultsAndTheIdleViewAreNeverDrawnOverEachOther() {
+        val idle = SearchPreviewData.recentlyInstalled
+        val results = appResults("m", listOf("Mail"))
+        var state by mutableStateOf(idle)
+        composeRule.setContent {
+            SearchPreviewTheme { SearchScreen(state = state, onEvent = {}) }
+        }
+        val heading = context.getString(R.string.search_recently_installed_heading)
+        composeRule.onNodeWithText(heading).assertIsDisplayed()
+
+        composeRule.mainClock.autoAdvance = false
+        Snapshot.withMutableSnapshot { state = results }
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.onNodeWithText("Mail").assertIsDisplayed()
+        composeRule.onNodeWithText(heading).assertDoesNotExist()
+
+        Snapshot.withMutableSnapshot { state = idle }
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.onNodeWithText(heading).assertIsDisplayed()
+        composeRule.onNodeWithText("Mail").assertDoesNotExist()
+    }
+
     private fun filler() = (1..FILLER_ROWS).map { "Cafe $it" }
 
     private fun appResults(text: String, labels: List<String>): SearchUiState {

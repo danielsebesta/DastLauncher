@@ -89,7 +89,6 @@ internal fun HomeSurface(
     val backIsIdle = atRest && !scene.covered && !scene.state.backLeavesOverlay
     gestures.backEdgeWidth = if (backIsIdle) 0 else backEdgeWidth(thumbSide)
     val searchFromColumn by remember(column.listState) { derivedStateOf { !column.listState.canScrollForward } }
-    val emptySpaceDoubleTapEnabled = scene.state.gestures.doubleTap != GestureAction.Nothing
     val rowSwipeTowardThumb = scene.state.gestures.rowSwipeTowardThumb != GestureAction.Nothing
     val rowSwipeTowardOther = scene.state.gestures.rowSwipeTowardOther != GestureAction.Nothing
     val popupTowardThumb = scene.state.gestures.rowSwipeTowardThumb == GestureAction.OpenAppSheet
@@ -101,7 +100,6 @@ internal fun HomeSurface(
         atRest,
         listClosed,
         searchFromColumn,
-        emptySpaceDoubleTapEnabled,
         rowSwipeTowardThumb,
         rowSwipeTowardOther,
         popupTowardThumb,
@@ -113,7 +111,6 @@ internal fun HomeSurface(
             thumbSide = thumbSide,
             atRest = atRest,
             searchFromColumn = searchFromColumn,
-            emptySpaceDoubleTapEnabled = emptySpaceDoubleTapEnabled,
             rowSwipeTowardThumb = rowSwipeTowardThumb,
             rowSwipeTowardOther = rowSwipeTowardOther,
             popupTowardThumb = popupTowardThumb,

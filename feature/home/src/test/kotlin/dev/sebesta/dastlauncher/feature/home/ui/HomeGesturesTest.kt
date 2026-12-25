@@ -28,6 +28,7 @@ class HomeGesturesTest {
     private val ticks = mutableListOf<TickStrength>()
     private val vibrations = mutableListOf<DastHaptic>()
     private val events = mutableListOf<HomeEvent>()
+    private val wallpaperTaps = mutableListOf<Offset>()
 
     private val layout = RailLayout.compute(
         windowWidth = 1080f,
@@ -62,6 +63,7 @@ class HomeGesturesTest {
         column = column,
     ).apply {
         onEvent = { events += it }
+        onWallpaperTap = { wallpaperTaps += it }
         topLine = 600f
         usableTop = 100f
         usableBottom = 2000f
@@ -422,6 +424,26 @@ class HomeGesturesTest {
         gestures.eventTimeMs = 550L
         gestures.handle(ArbiterEffect.EmptySpaceTapped(600f, 300f))
         assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun aTapOnEmptySpaceReachesTheWallpaperWithoutAnEventOrAVibration() {
+        gestures.classify(Offset(400f, 300f))
+
+        gestures.handle(ArbiterEffect.EmptySpaceTapped(400f, 300f))
+
+        assertEquals(listOf(Offset(400f, 300f)), wallpaperTaps)
+        assertTrue(events.isEmpty())
+        assertTrue(vibrations.isEmpty())
+    }
+
+    @Test
+    fun aTapInTheSystemRegionDoesNotReachTheWallpaper() {
+        gestures.classify(Offset(400f, 50f))
+
+        gestures.handle(ArbiterEffect.EmptySpaceTapped(400f, 50f))
+
+        assertTrue(wallpaperTaps.isEmpty())
     }
 
     @Test

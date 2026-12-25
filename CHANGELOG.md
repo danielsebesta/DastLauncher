@@ -24,6 +24,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Fixed
 - Moving an app in a folder that also holds shortcuts moves it by one place, not over two.
+- Reading an NFC tag for a mode vibrates only when vibrations are on.
 - The music suggestion for headphones is a proper card on every wallpaper, and its buttons wrap at large text.
 - The icon in the app sheet is easier to tap, "Delete folder" is red also while pressed, and the buttons for notification access wrap at large text.
 - In the light theme the letters of the alphabet rail are sharp: no dark shadow under dark letters.

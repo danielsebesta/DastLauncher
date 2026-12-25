@@ -640,6 +640,7 @@ class HomeViewModel @Inject internal constructor(
         launcher = appLauncher,
         isHomeApp = homeRoleRepository.isHomeApp,
         scope = viewModelScope,
+        background = derivationDispatcher,
         change = { transform -> local.update { it.copy(sheet = transform(it.sheet)) } },
         onUndoable = { action, label -> viewModelScope.launch { offerUndo(action, label) } },
     )

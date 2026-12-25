@@ -87,6 +87,18 @@ The user hosts real Android app widgets on a list-first, one-handed launcher tha
     - Backups export `provider`, `profile` (`"personal"` or `"work"`), `surface`, `stackId`/`stackOrder`, and `heightDp` — **never** `appWidgetId` (`settings-backup-onboarding.md` rules 44–45, 60).
     - Imported placements start with `appWidgetId = null` and render as `"Set up"` placeholder cards showing the saved widget label, `"Set up"`, and `"Remove"`.
     - Tapping `"Set up"` runs the single-widget bind + configure flow (`2.3`) for that slot alone, avoiding a burst of system dialogs. If the provider app is not yet installed, the card reads `"App not installed"` with `"Remove"` (and switches to `"Set up"` once the app is installed).
+    - Tapping `"Set up"` binds the saved provider in the saved profile (`2.3` rules 11–12, silently when `bindAppWidgetIdIfAllowed` allows it, otherwise through the consent and configuration screens) and the new widget takes the card's place: the same position, page in its stack, height, full width and clock or full-screen role. Cancelling consent or configuration leaves the card exactly as it was. A stale ID found while the provider is installed is handled by rule 25 when the placements load, when Home starts and whenever the providers change.
+27a. **The recovery card.** Every place a widget can live (the Home column, a stack page, the clock's place, the full-screen widget and a widget in a popup) shows the same card when the widget cannot show itself. It sits on the wallpaper card surface, is at least the saved height so Home does not move, and shows the saved widget label (with `", work"` for work widgets), a status line and the buttons of its state in reading order, which wrap under each other with large text:
+
+| State | Status line | Buttons |
+|---|---|---|
+| Restored or stale, provider installed | `"Widget not set up"` | `"Set up"`, `"Remove"` |
+| Restored, provider not installed | `"App not installed"` | `"Remove"` |
+| Bound, provider gone | `"Widget unavailable"` | `"Replace"`, `"Remove"` |
+| View could not be created | `"Widget couldn't load"` | `"Reload"`, `"Remove"` |
+| Provider updating | `"Updating widget…"` | none |
+
+TalkBack reads the label and status line as one stop and each button as its own stop. The texts are string resources of `feature/widgets`; the decision itself (`WidgetRecoveryDecision`) holds no text.
 
 ### 2.7 Work profile and Private Space
 
@@ -107,7 +119,7 @@ The user hosts real Android app widgets on a list-first, one-handed launcher tha
 | Widget page empty | `"No widgets yet"` with `"Add widget"` button | Tap `"Add widget"` |
 | Binding permission denied | Snackbar `"Widget wasn't added"`; ID deleted | Try adding again and allow |
 | Configuration pending / interrupted | Persisted pending-config row awaits result; abandoned rows swept on next cold start | Complete or cancel configure activity |
-| Restored / unconfigured (`appWidgetId == null`) | `"Set up"` placeholder card with `"Set up"` and `"Remove"` | Tap `"Set up"` to bind & configure, or `"Remove"` |
+| Restored / unconfigured (`appWidgetId == null`) | `"Widget not set up"` card with `"Set up"` and `"Remove"` | Tap `"Set up"` to bind & configure, or `"Remove"` |
 | Restored, provider not installed | `"App not installed"` placeholder card with `"Remove"` | Install the app (turns into `"Set up"`), or `"Remove"` |
 | Provider uninstalled | `"Widget unavailable"` card with `"Replace"` and `"Remove"` | Tap `"Replace"` or `"Remove"` |
 | Provider crashed | `"Widget couldn't load"` card with `"Reload"` and `"Remove"` | Tap `"Reload"` or `"Remove"` |

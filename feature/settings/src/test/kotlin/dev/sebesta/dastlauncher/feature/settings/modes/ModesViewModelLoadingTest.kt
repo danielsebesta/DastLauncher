@@ -54,6 +54,19 @@ class ModesViewModelLoadingTest {
     }
 
     @Test
+    fun theLastModeSavedWithDoNotDisturbTakesItFromTheOthers() = runTest(dispatcher) {
+        stored.value = listOf(home.copy(followsDoNotDisturb = true, nfcTagId = "tag-1"))
+
+        ModesViewModel(store, override).saveMode(work.copy(followsDoNotDisturb = true))
+        runCurrent()
+
+        assertEquals(
+            listOf(home.copy(nfcTagId = "tag-1"), work.copy(followsDoNotDisturb = true)),
+            stored.value,
+        )
+    }
+
+    @Test
     fun aModeDeletedBeforeTheStoredModesLoadedIsTheOnlyOneGone() = runTest(dispatcher) {
         ModesViewModel(store, override).deleteMode(work.id)
         runCurrent()

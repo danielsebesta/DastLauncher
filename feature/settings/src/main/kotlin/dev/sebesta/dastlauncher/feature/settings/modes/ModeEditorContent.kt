@@ -71,10 +71,12 @@ fun ModeEditorContent(
                 onClearWallpaper = { update(draft.copy(wallpaperRef = null)) },
             )
         }
-        SettingsGroup(stringResource(R.string.settings_mode_schedule)) {
-            ModeScheduleCards(
+        SettingsGroup(stringResource(R.string.settings_modes_automatic)) {
+            ModeTriggerCards(
                 schedule = draft.schedule,
                 onScheduleChange = { update(draft.copy(schedule = it)) },
+                followsDoNotDisturb = draft.followsDoNotDisturb,
+                onFollowDoNotDisturbChange = { update(draft.copy(followsDoNotDisturb = it)) },
             )
         }
         if (nfcAvailable) {

@@ -14,6 +14,7 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, do następnego ranka</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
+  <string name="settings_modes_dnd">Nie przeszkadzać</string>
   <string name="settings_mode_name">Nazwa</string>
   <string name="settings_mode_name_counter">%1$d z %2$d</string>
   <string name="settings_mode_favourites">Ulubione w tym trybie</string>
@@ -31,7 +32,6 @@
   <string name="settings_mode_wallpaper_stays">Zostaje po zakończeniu trybu</string>
   <string name="settings_mode_wallpaper_clear">Usuń</string>
   <string name="settings_mode_schedule">Harmonogram</string>
-  <string name="settings_mode_schedule_none">Tylko ręcznie</string>
   <string name="settings_mode_schedule_start">Początek</string>
   <string name="settings_mode_schedule_end">Koniec</string>
   <string name="settings_mode_nfc">Tag NFC</string>
@@ -90,4 +90,5 @@
   <string name="settings_modes_group_list">Twoje tryby</string>
   <string name="settings_mode_group_home">Na ekranie głównym</string>
   <string name="settings_mode_schedule_switch">Włączaj według harmonogramu</string>
+  <string name="settings_mode_dnd_switch">Przy „Nie przeszkadzać”</string>
 </resources>

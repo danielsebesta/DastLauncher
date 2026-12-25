@@ -14,6 +14,7 @@
     <string name="settings_modes_schedule">%1$s من %2$s إلى %3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s من %2$s إلى %3$s، ينتهي صباح اليوم التالي</string>
     <string name="settings_modes_nfc_bound">بطاقة NFC</string>
+    <string name="settings_modes_dnd">عدم الإزعاج</string>
     <string name="settings_mode_name">الاسم</string>
     <string name="settings_mode_name_counter">%1$d من %2$d</string>
     <string name="settings_mode_favourites">المفضلة في هذا الوضع</string>
@@ -33,7 +34,6 @@
     <string name="settings_mode_wallpaper_stays">تبقى بعد انتهاء الوضع</string>
     <string name="settings_mode_wallpaper_clear">إزالة</string>
     <string name="settings_mode_schedule">الجدول</string>
-    <string name="settings_mode_schedule_none">يدوي فقط</string>
     <string name="settings_mode_schedule_start">يبدأ</string>
     <string name="settings_mode_schedule_end">ينتهي</string>
     <string name="settings_mode_nfc">بطاقة NFC</string>
@@ -94,4 +94,5 @@
     <string name="settings_modes_group_list">أوضاعك</string>
     <string name="settings_mode_group_home">على الشاشة الرئيسية</string>
     <string name="settings_mode_schedule_switch">التشغيل حسب الجدول</string>
+    <string name="settings_mode_dnd_switch">عند تفعيل عدم الإزعاج</string>
 </resources>

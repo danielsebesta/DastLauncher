@@ -14,6 +14,7 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, до наступного ранку</string>
   <string name="settings_modes_nfc_bound">Мітка NFC</string>
+  <string name="settings_modes_dnd">Не турбувати</string>
   <string name="settings_mode_name">Назва</string>
   <string name="settings_mode_name_counter">%1$d з %2$d</string>
   <string name="settings_mode_favourites">Обране в цьому режимі</string>
@@ -31,7 +32,6 @@
   <string name="settings_mode_wallpaper_stays">Лишається після режиму</string>
   <string name="settings_mode_wallpaper_clear">Вилучити</string>
   <string name="settings_mode_schedule">Розклад</string>
-  <string name="settings_mode_schedule_none">Лише вручну</string>
   <string name="settings_mode_schedule_start">Початок</string>
   <string name="settings_mode_schedule_end">Кінець</string>
   <string name="settings_mode_nfc">Мітка NFC</string>
@@ -90,4 +90,5 @@
   <string name="settings_modes_group_list">Ваші режими</string>
   <string name="settings_mode_group_home">На головному екрані</string>
   <string name="settings_mode_schedule_switch">Вмикати за розкладом</string>
+  <string name="settings_mode_dnd_switch">У режимі «Не турбувати»</string>
 </resources>

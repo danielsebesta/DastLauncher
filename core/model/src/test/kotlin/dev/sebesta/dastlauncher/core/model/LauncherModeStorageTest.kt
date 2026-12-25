@@ -61,6 +61,17 @@ class LauncherModeStorageTest {
     }
 
     @Test
+    fun `only the first mode keeps following do not disturb`() {
+        val both = listOf(evening.copy(followsDoNotDisturb = true), work.copy(followsDoNotDisturb = true))
+
+        val stored = LauncherModeStorage.flatten(both)
+        assertEquals(listOf(true, false), stored.modes.map { it.followsDoNotDisturb })
+
+        val foreign = stored.copy(modes = stored.modes.map { it.copy(followsDoNotDisturb = true) })
+        assertEquals(listOf(true, false), LauncherModeStorage.unflatten(foreign).modes.map { it.followsDoNotDisturb })
+    }
+
+    @Test
     fun `clone is stored as work`() {
         val stored = LauncherModeStorage.flatten(
             listOf(work.copy(favourites = listOf(entry("com.clone", ProfileKind.Clone)), hidden = emptyList())),

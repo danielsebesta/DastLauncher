@@ -9,6 +9,7 @@ android {
 
 dependencies {
     api(libs.kotlinx.coroutines.core)
+    implementation(libs.androidx.core.ktx)
 
     testImplementation(libs.junit)
 }

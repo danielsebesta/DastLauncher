@@ -307,4 +307,38 @@ class ModeLifecycleTest {
         state = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000)).state
         assertFalse(state.toString().contains("tag-work"))
     }
+
+    @Test
+    fun `do not disturb turns its mode on and off and takes over from a tag`() {
+        val quiet = LauncherMode(id = "quiet", name = "Quiet", followsDoNotDisturb = true)
+        val all = modes + quiet
+        val tapped = step(foregrounded(), ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000), modeList = all)
+        assertEquals("work", tapped.active.mode?.id)
+
+        val on = step(tapped.state, ModeLifecycleEvent.DoNotDisturbChanged(on = true), modeList = all)
+        assertEquals(ModeActivation.DoNotDisturb, on.active.activation)
+        assertNull(on.state.nfcActiveModeId)
+        assertTrue(
+            ModeLifecycleEffect.Announce(ModeAnnouncement.ModeOn("Quiet", ModeActivation.DoNotDisturb)) in on.effects,
+        )
+
+        val off = step(on.state, ModeLifecycleEvent.DoNotDisturbChanged(on = false), modeList = all)
+        assertNull(off.active.mode)
+        assertTrue(ModeLifecycleEffect.Announce(ModeAnnouncement.Automatic) in off.effects)
+    }
+
+    @Test
+    fun `do not disturb that was on before the start is not announced and survives a restart`() {
+        val quiet = LauncherMode(id = "quiet", name = "Quiet", followsDoNotDisturb = true)
+        val first = step(
+            ModeLifecycleState(),
+            ModeLifecycleEvent.DoNotDisturbChanged(on = true),
+            modeList = listOf(quiet),
+        )
+        assertEquals("quiet", first.active.mode?.id)
+        assertFalse(first.effects.any { it is ModeLifecycleEffect.Announce })
+
+        val restarted = step(first.state, ModeLifecycleEvent.ProcessRestarted, modeList = listOf(quiet))
+        assertEquals("quiet", restarted.active.mode?.id)
+    }
 }

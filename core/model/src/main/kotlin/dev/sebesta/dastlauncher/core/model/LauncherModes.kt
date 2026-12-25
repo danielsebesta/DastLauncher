@@ -48,6 +48,7 @@ data class LauncherMode(
     val wallpaperRef: String? = null,
     val schedule: ModeSchedule? = null,
     val nfcTagId: String? = null,
+    val followsDoNotDisturb: Boolean = false,
 ) {
     fun sanitised(): LauncherMode = copy(
         name = name.trim().take(MAX_NAME_LENGTH),
@@ -59,7 +60,7 @@ data class LauncherMode(
 
     override fun toString(): String =
         "LauncherMode(id=$id, favourites=${favourites.size}, hidden=${hidden.size}, " +
-            "scheduled=${schedule != null}, nfc=${nfcTagId != null})"
+            "scheduled=${schedule != null}, nfc=${nfcTagId != null}, followsDoNotDisturb=$followsDoNotDisturb)"
 
     private fun List<ModeEntry>.sanitisedEntries(): List<ModeEntry> =
         filter { it.profileKind != ProfileKind.Private }
@@ -77,6 +78,7 @@ data class LauncherMode(
 enum class ModeActivation {
     Manual,
     Nfc,
+    DoNotDisturb,
     Schedule,
     None,
 }
@@ -93,14 +95,17 @@ object LauncherModes {
         tappedNfcTagId: String? = null,
         day: Int,
         minute: Int,
+        doNotDisturbOn: Boolean = false,
     ): ActiveMode {
         val usable = modes.take(LauncherMode.MAX_MODES)
         val manual = usable.firstOrNull { it.id == manualModeId }
         val nfc = tappedNfcTagId?.let { tag -> usable.firstOrNull { it.nfcTagId == tag } }
+        val quiet = usable.firstOrNull { doNotDisturbOn && it.followsDoNotDisturb }
         val scheduled = usable.firstOrNull { it.schedule?.covers(day, minute) == true }
         return when {
             manual != null -> ActiveMode(manual, ModeActivation.Manual)
             nfc != null -> ActiveMode(nfc, ModeActivation.Nfc)
+            quiet != null -> ActiveMode(quiet, ModeActivation.DoNotDisturb)
             scheduled != null -> ActiveMode(scheduled, ModeActivation.Schedule)
             else -> ActiveMode(null, ModeActivation.None)
         }

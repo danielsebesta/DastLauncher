@@ -27,20 +27,22 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ModeSchedule
 import dev.sebesta.dastlauncher.feature.settings.R
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsCardGroup
 import java.time.format.TextStyle
 
 @Composable
-internal fun ModeScheduleCards(
+internal fun ModeTriggerCards(
     schedule: ModeSchedule?,
     onScheduleChange: (ModeSchedule?) -> Unit,
+    followsDoNotDisturb: Boolean,
+    onFollowDoNotDisturbChange: (Boolean) -> Unit,
 ) {
     var picking by rememberSaveable { mutableStateOf<ScheduleEdge?>(null) }
     SettingsCardGroup {
-        unindexed {
+        setting(SearchableSetting.ModeSchedule) {
             SettingsSwitchRow(
                 title = stringResource(R.string.settings_mode_schedule_switch),
-                summary = if (schedule == null) stringResource(R.string.settings_mode_schedule_none) else null,
                 checked = schedule != null,
                 onCheckedChange = { on -> onScheduleChange(if (on) WEEKDAY_OFFICE_HOURS else null) },
             )
@@ -68,6 +70,13 @@ internal fun ModeScheduleCards(
                     onClick = { picking = ScheduleEdge.End },
                 )
             }
+        }
+        setting(SearchableSetting.ModeDoNotDisturb) {
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_mode_dnd_switch),
+                checked = followsDoNotDisturb,
+                onCheckedChange = onFollowDoNotDisturbChange,
+            )
         }
     }
     val edge = picking
@@ -137,8 +146,13 @@ private val WEEKDAY_OFFICE_HOURS = ModeSchedule(
 
 @Preview(widthDp = 360)
 @Composable
-private fun ModeScheduleCardsPreview() {
+private fun ModeTriggerCardsPreview() {
     DastLauncherTheme {
-        ModeScheduleCards(schedule = WEEKDAY_OFFICE_HOURS, onScheduleChange = {})
+        ModeTriggerCards(
+            schedule = WEEKDAY_OFFICE_HOURS,
+            onScheduleChange = {},
+            followsDoNotDisturb = true,
+            onFollowDoNotDisturbChange = {},
+        )
     }
 }

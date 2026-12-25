@@ -8,7 +8,9 @@ data class BackupMode(
     val scheduleDays: List<Int>? = null,
     val scheduleStartMinute: Int? = null,
     val scheduleEndMinute: Int? = null,
+    val followsDoNotDisturb: Boolean = false,
 ) {
     override fun toString(): String =
-        "BackupMode(favourites=${favourites.size}, hidden=${hidden.size}, scheduled=${scheduleDays != null})"
+        "BackupMode(favourites=${favourites.size}, hidden=${hidden.size}, scheduled=${scheduleDays != null}, " +
+            "followsDoNotDisturb=$followsDoNotDisturb)"
 }

@@ -58,6 +58,9 @@ internal fun modeSwitcherSummary(state: ModeSwitcherState): String = when {
     state.activeActivation == ModeActivation.Nfc ->
         stringResource(R.string.home_mode_active_nfc)
 
+    state.activeActivation == ModeActivation.DoNotDisturb ->
+        stringResource(R.string.home_mode_active_dnd)
+
     state.activeActivation == ModeActivation.Schedule ->
         stringResource(R.string.home_mode_active_schedule)
 

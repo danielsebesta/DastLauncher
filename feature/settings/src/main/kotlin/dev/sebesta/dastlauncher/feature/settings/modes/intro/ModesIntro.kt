@@ -25,8 +25,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -107,8 +110,12 @@ private fun Controls(pager: PagerState) {
 
 @Composable
 private fun Dots(pager: PagerState) {
+    val position = stringResource(R.string.settings_modes_intro_position, pager.currentPage + 1, pager.pageCount)
     Row(
-        modifier = Modifier.clearAndSetSemantics {},
+        modifier = Modifier.clearAndSetSemantics {
+            contentDescription = position
+            liveRegion = LiveRegionMode.Polite
+        },
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
     ) {
         repeat(pager.pageCount) { page ->

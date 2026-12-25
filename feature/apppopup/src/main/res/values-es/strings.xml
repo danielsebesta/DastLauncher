@@ -131,9 +131,9 @@
   <string name="apppopup_notification_dismissed">Notificación descartada</string>
   <string name="apppopup_cant_dismiss">No se puede descartar</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d app</item>
-    <item quantity="many">%1$d apps</item>
-    <item quantity="other">%1$d apps</item>
+    <item quantity="one">%1$d elemento</item>
+    <item quantity="many">%1$d elementos</item>
+    <item quantity="other">%1$d elementos</item>
   </plurals>
   <string name="apppopup_notification_just_now">Ahora mismo</string>
   <string name="apppopup_you">Tú</string>

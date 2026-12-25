@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Рекомендовані</string>
   <string name="onboarding_picker_search">Пошук додатків</string>
   <string name="onboarding_setup_card_customisation_title">Зробіть на свій смак</string>
-  <string name="onboarding_setup_card_customisation_message">Тема, затемнення шпалер і форми значків — у налаштуваннях, у розділі «Вигляд і значки».</string>
+  <string name="onboarding_setup_card_customisation_message">Тему й форму значків можна змінити в налаштуваннях.</string>
   <string name="onboarding_setup_card_features_title">Увімкніть функції</string>
   <string name="onboarding_setup_card_features_message">Джерела пошуку, віджети, жести й заголовок можна змінити в налаштуваннях, коли захочете.</string>
   <string name="onboarding_setup_card_accessibility_title">Служба спеціальних можливостей</string>
@@ -334,7 +334,6 @@
   <string name="settings_dast_action_quick_actions_summary">Невелике меню: пошук, список додатків, віджети й налаштування</string>
   <string name="settings_dast_action_lock_screen">Заблокувати екран</string>
   <string name="settings_dast_action_lock_screen_summary">Блокує екран</string>
-  <string name="settings_dast_action_lock_screen_off">Щоб скористатися, увімкніть службу блокування в розділі «Жести»</string>
   <string name="settings_dast_action_notification_shade">Панель сповіщень</string>
   <string name="settings_dast_action_notification_shade_summary">Відкриває панель сповіщень</string>
   <string name="settings_dast_action_add_widget">Додати віджет</string>
@@ -460,12 +459,12 @@
   <string name="settings_root_theme">Темна тема, затемнення</string>
   <string name="settings_root_icons">Пакет значків, форма</string>
   <string name="settings_root_text">Шрифт, розмір, мова</string>
-  <string name="settings_root_home">Обране, рекомендації, обертання</string>
+  <string name="settings_root_home">Головний екран, поради, обертання</string>
   <string name="settings_root_rail">Розмір, відстань, положення</string>
   <string name="settings_root_glance">Стиль годинника, кроки, Bluetooth</string>
   <string name="settings_root_dast_button">Дії для дотику й проведення</string>
   <string name="settings_root_modes">Розклади, мітки NFC</string>
-  <string name="settings_root_notifications">Лічильники, перегляди, зведення</string>
+  <string name="settings_root_notifications">Доступ, Не турбувати, зведення</string>
   <string name="settings_root_gestures">Проведення, дотики, блокування</string>
   <string name="settings_root_search">Інтернет, контакти, калькулятор</string>
   <string name="settings_root_backup">Експорт, імпорт, скидання</string>

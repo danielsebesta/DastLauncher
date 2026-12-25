@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -202,15 +201,9 @@ private fun SingleInlineWidgetItem(
 ) {
     val currentOnViewReady by rememberUpdatedState(onViewReady)
     val appWidgetId = placement.appWidgetId
-    val info = remember(appWidgetId) { session.infoFor(placement) }
-    var reloads by remember { mutableIntStateOf(0) }
-    val view = remember(appWidgetId, reloads) {
-        if (appWidgetId != null && info != null) {
-            runCatching { session.createView(appWidgetId, info) }.getOrNull()
-        } else {
-            null
-        }
-    }
+    val hosted = rememberHostedWidget(placement, session)
+    val info = hosted.info
+    val view = hosted.view
     DisposableEffect(view) {
         currentOnViewReady(view)
         onDispose { currentOnViewReady(null) }
@@ -219,7 +212,7 @@ private fun SingleInlineWidgetItem(
         placement = placement,
         info = info,
         view = view,
-        onReload = { reloads++ },
+        onReload = hosted.onReload,
         index = index,
         totalCount = totalCount,
         actions = actions,

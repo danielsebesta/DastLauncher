@@ -4,14 +4,10 @@ import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetProviderInfo
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -59,15 +55,9 @@ private fun ClockReplacementItem(
 ) {
     val density = LocalDensity.current.density
     val appWidgetId = placement.appWidgetId
-    val info = remember(appWidgetId) { session.infoFor(placement) }
-    var reloads by remember { mutableIntStateOf(0) }
-    val view = remember(appWidgetId, reloads) {
-        if (appWidgetId != null && info != null) {
-            runCatching { session.createView(appWidgetId, info) }.getOrNull()
-        } else {
-            null
-        }
-    }
+    val hosted = rememberHostedWidget(placement, session)
+    val info = hosted.info
+    val view = hosted.view
     val currentActions by rememberUpdatedState(actions)
     val currentView by rememberUpdatedState(view)
     val currentUuid by rememberUpdatedState(placement.uuid)
@@ -97,7 +87,7 @@ private fun ClockReplacementItem(
         view == null -> WidgetStatusCard(
             message = stringResource(R.string.widgets_could_not_load),
             actionLabel = stringResource(R.string.widgets_reload),
-            onAction = { reloads++ },
+            onAction = hosted.onReload,
             onRemove = { actions.onRemove(placement.uuid) },
             modifier = itemModifier,
         )

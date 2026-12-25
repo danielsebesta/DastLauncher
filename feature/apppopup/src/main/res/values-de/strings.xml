@@ -37,7 +37,7 @@
   <string name="apppopup_adjust_source_automatic">Automatisch</string>
   <string name="apppopup_adjust_source_symbol">Nur Zeichen</string>
   <string name="apppopup_adjust_source_whole">Ganzes Symbol</string>
-  <string name="apppopup_adjust_source_colour">Originalfarben</string>
+  <string name="apppopup_adjust_source_colour">Echte Farben</string>
   <string name="apppopup_adjust_invert">Umkehren</string>
   <string name="apppopup_adjust_size">Größe</string>
   <string name="apppopup_adjust_thickness">Stärke</string>
@@ -130,9 +130,9 @@
   <string name="apppopup_notification_dismissed">Benachrichtigung verworfen</string>
   <string name="apppopup_cant_dismiss">Kann nicht verworfen werden</string>
   <plurals name="apppopup_member_count">
-  <item quantity="one">%1$d App</item>
-  <item quantity="other">%1$d Apps</item>
-</plurals>
+    <item quantity="one">%1$d Eintrag</item>
+    <item quantity="other">%1$d Einträge</item>
+  </plurals>
   <string name="apppopup_notification_just_now">Gerade eben</string>
   <string name="apppopup_you">Du</string>
   <string name="apppopup_message_sender">%1$s:</string>

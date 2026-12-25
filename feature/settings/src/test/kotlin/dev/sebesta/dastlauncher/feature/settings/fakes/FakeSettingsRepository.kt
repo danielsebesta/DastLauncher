@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
@@ -54,6 +55,15 @@ class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setFontSize(size: FontSize) {
         appearanceState.value = appearanceState.value.copy(fontSize = size)
+    }
+
+    override suspend fun setCustomFont(font: CustomFont?) {
+        appearanceState.value = appearanceState.value.copy(customFont = font, importedFont = font)
+    }
+
+    override suspend fun setCustomFontActive(active: Boolean) {
+        val appearance = appearanceState.value
+        appearanceState.value = appearance.copy(customFont = appearance.importedFont?.takeIf { active })
     }
 
     override suspend fun setIconTweaks(tweaks: IconTweaks) {

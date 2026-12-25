@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -31,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -90,7 +90,7 @@ internal fun HomeShortcutSheetContent(
     modifier: Modifier = Modifier,
 ) {
     val shortcut = state.shortcut
-    var page by remember(shortcut.key) { mutableStateOf(ShortcutSheetPage.Actions) }
+    var page by rememberSaveable(shortcut.key) { mutableStateOf(ShortcutSheetPage.Actions) }
     BackHandler(enabled = page != ShortcutSheetPage.Actions) { page = ShortcutSheetPage.Actions }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntOffset>()
@@ -209,7 +209,7 @@ private fun ShortcutRenamePage(
     modifier: Modifier = Modifier,
 ) {
     val shortcut = state.shortcut
-    var text by remember(shortcut.key, shortcut.label) { mutableStateOf(shortcut.label) }
+    var text by rememberSaveable(shortcut.key, shortcut.label) { mutableStateOf(shortcut.label) }
     val save = {
         onEvent(HomeEvent.ShortcutRename(text.trim()))
         onBack()

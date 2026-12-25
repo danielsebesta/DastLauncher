@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProviderInfo
 import android.os.Bundle
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetManagerGateway
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -16,6 +17,8 @@ internal class WidgetHostSession @Inject constructor(
     private val lifecycle: WidgetHostLifecycle,
     private val sweeper: WidgetOrphanSweeper,
 ) {
+    val providerChanges: StateFlow<Int> get() = host.providerChanges
+
     fun onStart() = lifecycle.onStart()
 
     fun onStop() = lifecycle.onStop()

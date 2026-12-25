@@ -2,6 +2,10 @@ package dev.sebesta.dastlauncher.core.designsystem.component
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,6 +59,7 @@ fun DastBottomSheet(
         sheetMaxWidth = sheetMaxWidth,
         shape = shape,
         containerColor = containerColor,
+        contentWindowInsets = { WindowInsets.ime.only(WindowInsetsSides.Bottom) },
         properties = sheetPropertiesOverScreen(containerColor),
     ) {
         EscapeWithoutFocusGoesBack(escape)

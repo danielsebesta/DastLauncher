@@ -62,6 +62,7 @@ The app index is the single list of everything the user can launch, across the p
 25. **Choice:** names that start with a digit, emoji, symbol or punctuation, and names whose transliteration produces no letter, go to "#", which is the last section. Reason: lists elsewhere on Android, such as Contacts, start at A, and such names are rare.
 26. When two labels are identical, personal comes before work, then the system label, the package name and the activity name break the tie, so the order is stable from run to run.
 27. A language change rebuilds labels, order and sections, even while the app list is open. The rebuilt list replaces the old one in a single step and is never shown half-built. **Guarantee:** this takes under 2 s with 300 apps on the reference emulator. Custom names, favourite order and visibility do not change.
+27a. **Sort by usage** (Settings > Alphabet rail, off by default). With it on, the apps inside each letter are ordered by how often and how recently the user opened them, from the same launch history as the suggestions; apps with no history follow in the order of rules 21 and 26. Sections, the rail and the favourites do not change.
 
 Examples. Rows run in the expected order within each language. "Key" is the transliteration used for sorting.
 
@@ -183,6 +184,7 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 | Mark new apps (rules 38–40) | Settings > Apps | On |
 | Work apps paused | The work row in the list; Settings > Apps | Follows the system |
 | Hide private space when locked (Android 15 only; on 16+ the row opens the system setting) | Settings > Apps | Off |
+| Sort by usage (rule 27a) | Settings > Alphabet rail | Off |
 
 ## 5. Accessibility
 
@@ -262,7 +264,7 @@ Android 15's launcher requirements are confirmed in the behaviour-changes page: 
 
 ## 9. Out of scope for 1.0
 
-Placeholder rows for first-time installs; filing CJK names by the app's English label; Japanese kana-row sections and readings for kanji (kanji in a non-Japanese language take Mandarin readings); a recently-installed section; ordering within a letter by usage; "Uninstall updates" for system apps; the platform app lock; special handling of clone profiles beyond the badge; a user-defined letter mapping.
+Placeholder rows for first-time installs; filing CJK names by the app's English label; Japanese kana-row sections and readings for kanji (kanji in a non-Japanese language take Mandarin readings); a recently-installed section; "Uninstall updates" for system apps; the platform app lock; special handling of clone profiles beyond the badge; a user-defined letter mapping.
 
 ## 10. Open questions
 

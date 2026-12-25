@@ -13,7 +13,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +32,6 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.NameCommit
-import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import dev.sebesta.dastlauncher.feature.apppopup.logic.commitAppName
 
 @Composable
@@ -42,9 +41,10 @@ internal fun EditPage(
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
     onAdjustIcon: (() -> Unit)? = null,
+    icon: (@Composable () -> Unit)? = null,
 ) {
     val initial = request.name.take(request.maxLength)
-    var field by remember(request.name) {
+    var field by rememberSaveable(request.name, stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(initial, TextRange(0, initial.length)))
     }
     val commit = {
@@ -60,7 +60,7 @@ internal fun EditPage(
             onClose = onCancel,
             takeFocus = false,
         )
-        EditIcon(request = request, onEvent = onEvent, onAdjustIcon = onAdjustIcon)
+        EditIcon(request = request, onEvent = onEvent, onAdjustIcon = onAdjustIcon, icon = icon)
         NameField(
             value = field,
             onValueChange = { field = it },
@@ -70,12 +70,10 @@ internal fun EditPage(
             modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
         )
         if (request.allowResetName) {
-            TextButton(onClick = {
+            EditTextButton(text = stringResource(R.string.apppopup_reset_name)) {
                 onEvent(AppPopupEvent.ResetName)
                 val restored = request.placeholder.take(request.maxLength)
                 field = TextFieldValue(restored, TextRange(0, restored.length))
-            }) {
-                Text(text = stringResource(R.string.apppopup_reset_name))
             }
         }
         Button(
@@ -90,7 +88,12 @@ internal fun EditPage(
 }
 
 @Composable
-private fun EditIcon(request: EditRequest, onEvent: (AppPopupEvent) -> Unit, onAdjustIcon: (() -> Unit)?) {
+private fun EditIcon(
+    request: EditRequest,
+    onEvent: (AppPopupEvent) -> Unit,
+    onAdjustIcon: (() -> Unit)?,
+    icon: (@Composable () -> Unit)?,
+) {
     val changeIcon = stringResource(R.string.apppopup_change_icon)
     val iconModifier = if (request.canChangeIcon) {
         Modifier
@@ -108,17 +111,23 @@ private fun EditIcon(request: EditRequest, onEvent: (AppPopupEvent) -> Unit, onA
                 .size(Sizes.MinTouchTarget),
             contentAlignment = Alignment.Center,
         ) {
-            LetterIcon(label = request.iconLabel, profile = request.profile)
+            if (icon == null) LetterIcon(label = request.iconLabel, profile = request.profile) else icon()
         }
         if (request.canChangeIcon && onAdjustIcon != null) {
-            TextButton(onClick = onAdjustIcon) { Text(text = stringResource(R.string.apppopup_adjust_icon)) }
+            EditTextButton(text = stringResource(R.string.apppopup_adjust_icon), onClick = onAdjustIcon)
         }
         if (request.hasCustomIcon) {
-            TextButton(onClick = { onEvent(AppPopupEvent.ResetIcon) }) {
-                Text(text = stringResource(R.string.apppopup_reset_icon))
-            }
+            EditTextButton(
+                text = stringResource(R.string.apppopup_reset_icon),
+                onClick = { onEvent(AppPopupEvent.ResetIcon) },
+            )
         }
     }
+}
+
+@Composable
+private fun EditTextButton(text: String, onClick: () -> Unit) {
+    TextButton(onClick = onClick, modifier = Modifier.padding(start = Spacing.ExtraSmall)) { Text(text = text) }
 }
 
 @Preview

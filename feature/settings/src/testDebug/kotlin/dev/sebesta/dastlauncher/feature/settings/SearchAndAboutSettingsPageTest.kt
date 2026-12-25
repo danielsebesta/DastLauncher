@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -30,6 +33,14 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("None").performClick()
 
         assertEquals(SettingsEvent.WebEngineSelected("none"), events.single())
+    }
+
+    @Test
+    fun contactsWithoutTheirPermissionAreNotShownAsSearched() {
+        show(SettingsPreviewData.search.copy(searchContacts = true))
+
+        composeRule.onNodeWithText("Needs access to contacts").performScrollTo().assertIsDisplayed()
+        composeRule.onNode(hasText("Contacts") and isToggleable()).assertIsOff()
     }
 
     @Test

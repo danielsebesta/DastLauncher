@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallOrigin
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -260,6 +261,22 @@ class BackupViewModelTest {
     }
 
     @Test
+    fun tickingASectionKeepsTheConfirmationOpenWhileThePlanIsUpdated() = runTest {
+        importableViewModel()
+        val viewModel = viewModel()
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        viewModel.onEvent(BackupEvent.SectionToggled(BackupSection.HIDDEN_APPS))
+
+        val shown = (viewModel.uiState.value.step as BackupStep.Confirm).summary
+        assertFalse(BackupSection.HIDDEN_APPS in shown.selectedSections)
+        advanceUntilIdle()
+        val planned = (viewModel.uiState.value.step as BackupStep.Confirm).summary
+        assertFalse(BackupSection.HIDDEN_APPS in planned.selectedSections)
+    }
+
+    @Test
     fun theLastClearedSectionStaysSoARestoreAlwaysHasSomethingToWrite() = runTest {
         importableViewModel()
         val viewModel = viewModel()
@@ -330,6 +347,25 @@ class BackupViewModelTest {
 
         assertEquals(1, applier.applied.size)
         assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+        assertNull(viewModel.uiState.value.notice)
+    }
+
+    @Test
+    fun aFailedUndoSaysSoAndCanBeTriedAgain() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(BackupEvent.ResetRequested)
+        viewModel.onEvent(BackupEvent.ResetConfirmed)
+        advanceUntilIdle()
+        applier.failure = IllegalStateException("store refused")
+
+        viewModel.onEvent(BackupEvent.UndoResetRequested)
+        advanceUntilIdle()
+
+        assertEquals(BackupNotice.UndoFailed, viewModel.uiState.value.notice)
+        applier.failure = null
+        viewModel.onEvent(BackupEvent.UndoResetRequested)
+        advanceUntilIdle()
+
         assertNull(viewModel.uiState.value.notice)
     }
 

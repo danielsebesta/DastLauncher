@@ -26,10 +26,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -79,6 +81,32 @@ class PreferencesSettingsRepositoryTest {
 
         assertEquals(action, repository.gestures.first().doubleTap)
         assertEquals(GestureBindings.Defaults.swipeUp, repository.gestures.first().swipeUp)
+    }
+
+    @Test
+    fun twoGesturesWrittenAtOnceBothStay() = runTest {
+        val repository = repository(InMemoryPreferencesStore())
+
+        coroutineScope {
+            launch { repository.setGesture(ConfigurableGesture.DoubleTap, GestureAction.LockScreen) }
+            launch { repository.setGesture(ConfigurableGesture.LongPress, GestureAction.OpenSearch) }
+        }
+
+        assertEquals(GestureAction.LockScreen, repository.gestures.first().doubleTap)
+        assertEquals(GestureAction.OpenSearch, repository.gestures.first().longPress)
+    }
+
+    @Test
+    fun theTwoUsageSwitchesWrittenAtOnceBothStay() = runTest {
+        val repository = repository(InMemoryPreferencesStore())
+
+        coroutineScope {
+            launch { repository.setShowSuggestions(false) }
+            launch { repository.setSortWithinSectionByUsage(true) }
+        }
+
+        assertEquals(false, repository.home.first().showSuggestions)
+        assertEquals(true, repository.home.first().sortWithinSectionByUsage)
     }
 
     @Test
@@ -428,6 +456,28 @@ class PreferencesSettingsRepositoryTest {
         assertEquals("font-1", store.data.first()[stringPreferencesKey("custom_font_file")])
         assertEquals("Inter", store.data.first()[stringPreferencesKey("custom_font_name")])
         assertTrue(File(fontsDir, "font-1").isFile)
+    }
+
+    @Test
+    fun anInactiveCustomFontKeepsItsFileAndStaysOffered() = runTest {
+        val fontsDir = File(temporaryFolder.root, "fonts").apply { mkdirs() }
+        val fonts = FakeCustomFontStore(fontsDir)
+        val fontFile = File(fontsDir, "font-1").apply { writeBytes(byteArrayOf(1)) }
+        val repository = repository(InMemoryPreferencesStore(), fonts = fonts)
+        repository.setCustomFont(CustomFont("font-1", "Inter"))
+
+        repository.setCustomFontActive(false)
+
+        val parked = repository.appearance.first()
+        assertNull(parked.customFont)
+        assertEquals(CustomFont("font-1", "Inter"), parked.importedFont)
+        assertNull(CustomFontState.file)
+        assertTrue(fontFile.isFile)
+
+        repository.setCustomFontActive(true)
+
+        assertEquals(CustomFont("font-1", "Inter"), repository.appearance.first().customFont)
+        assertEquals(fontFile, CustomFontState.file)
     }
 
     @Test

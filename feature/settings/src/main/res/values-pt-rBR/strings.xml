@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Sugeridos</string>
   <string name="onboarding_picker_search">Pesquisar apps</string>
   <string name="onboarding_setup_card_customisation_title">Deixe do seu jeito</string>
-  <string name="onboarding_setup_card_customisation_message">Mude tema e formato dos ícones em Configurações › Aparência e ícones.</string>
+  <string name="onboarding_setup_card_customisation_message">Mude o tema e o formato dos ícones em Configurações.</string>
   <string name="onboarding_setup_card_features_title">Ativar recursos</string>
   <string name="onboarding_setup_card_features_message">Personalize pesquisa, widgets, gestos e cabeçalho nas Configurações.</string>
   <string name="onboarding_setup_card_accessibility_title">Serviço de acessibilidade</string>
@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Menu de pesquisa, lista de apps, widgets e configurações</string>
   <string name="settings_dast_action_lock_screen">Bloquear tela</string>
   <string name="settings_dast_action_lock_screen_summary">Bloqueia a tela</string>
-  <string name="settings_dast_action_lock_screen_off">Ative o serviço de bloqueio de tela em Gestos</string>
   <string name="settings_dast_action_notification_shade">Painel de notificações</string>
   <string name="settings_dast_action_notification_shade_summary">Abre as notificações</string>
   <string name="settings_dast_action_add_widget">Adicionar widget</string>
@@ -452,12 +451,12 @@
   <string name="settings_root_theme">Tema escuro, escurecimento</string>
   <string name="settings_root_icons">Pacote de ícones, formato</string>
   <string name="settings_root_text">Fonte, tamanho, idioma</string>
-  <string name="settings_root_home">Favoritos, sugestões, rotação</string>
+  <string name="settings_root_home">App de início, sugestões, rotação</string>
   <string name="settings_root_rail">Tamanho, espaçamento, posição</string>
   <string name="settings_root_glance">Estilo do relógio, passos, Bluetooth</string>
   <string name="settings_root_dast_button">Ações de toque e deslize</string>
   <string name="settings_root_modes">Programações, tags NFC</string>
-  <string name="settings_root_notifications">Indicadores, prévias, resumo</string>
+  <string name="settings_root_notifications">Acesso, Não perturbe, resumo</string>
   <string name="settings_root_gestures">Deslizar, tocar, bloqueio de tela</string>
   <string name="settings_root_search">Web, contatos, calculadora</string>
   <string name="settings_root_backup">Exportar, importar, redefinir</string>

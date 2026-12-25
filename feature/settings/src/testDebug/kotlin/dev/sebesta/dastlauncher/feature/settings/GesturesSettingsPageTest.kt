@@ -53,6 +53,32 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
+    fun aWorkCopyBoundToAGestureReadsWithItsOwnLabel() {
+        val personal = SettingsPreviewData.gestures.gestureAppOptions.first()
+        val work = personal.copy(profileSerial = 10, label = "Work Maps", profile = BoundAppProfile.Work)
+        val state = SettingsPreviewData.gestures.copy(
+            gestureAppOptions = listOf(personal, work),
+            gestures = SettingsPreviewData.gestures.gestures.copy(
+                doubleTap = GestureAction.OpenApp(work.packageName, work.activityName, BoundAppProfile.Work),
+            ),
+        )
+        show(state)
+
+        composeRule.onNodeWithText("Work Maps").assertIsDisplayed()
+    }
+
+    @Test
+    fun resetGesturesAsksBeforeItResets() {
+        show(SettingsPreviewData.gestures)
+        composeRule.onNodeWithText("Reset gestures").performScrollTo().performClick()
+        assertTrue(events.isEmpty())
+
+        composeRule.onNodeWithText("Reset").performClick()
+
+        assertEquals(listOf<SettingsEvent>(SettingsEvent.GesturesResetRequested), events)
+    }
+
+    @Test
     fun theLockServiceRowTurnsOnThroughTheDisclosure() {
         show(SettingsPreviewData.gestures)
         composeRule.onNodeWithText("Off").performScrollTo()

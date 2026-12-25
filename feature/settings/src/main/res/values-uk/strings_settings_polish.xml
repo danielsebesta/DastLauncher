@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Вилучити файл шрифту?</string>
+  <string name="settings_font_remove_body">%1$s буде видалено з лаунчера. Щоб використати його знову, додайте файл ще раз.</string>
+  <string name="settings_font_remove_confirm">Вилучити</string>
+  <string name="settings_gestures_reset_title">Скинути жести?</string>
+  <string name="settings_gestures_reset_body">Усі жести повернуться до типових дій, зокрема вибрані вами застосунки.</string>
+  <string name="settings_gestures_reset_confirm">Скинути</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, наступного дня</string>
+  <string name="settings_rail_preview_description">Попередній перегляд абеткової смуги з вибраним розміром літер і відступом</string>
+  <string name="backup_reset_undo_failed">Не вдалося повернути налаштування. Спробуйте Повернути ще раз.</string>
+  <string name="settings_search_contacts_needs_access">Потрібен доступ до контактів</string>
+</resources>

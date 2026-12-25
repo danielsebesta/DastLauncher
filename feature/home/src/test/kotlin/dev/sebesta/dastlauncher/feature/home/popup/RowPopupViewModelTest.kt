@@ -4,6 +4,7 @@ import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
@@ -29,6 +30,7 @@ import dev.sebesta.dastlauncher.feature.home.FakeMediaPlaybackRepository
 import dev.sebesta.dastlauncher.feature.home.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.home.FakeUsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeMessage
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.RecordingAppLauncher
@@ -512,6 +514,27 @@ class RowPopupViewModelTest {
     }
 
     @Test
+    fun anAppUninstalledUnderItsPopupIsNamedInAMessage() = runTest {
+        shortcuts.cache = listOf(shortcut("one"))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            runCurrent()
+            index.current.value = PreviewData.index.copy(
+                sections = PreviewData.sections.map { section ->
+                    AppSection(section.label, section.entries.filter { it.id != maps.id })
+                },
+            )
+            runCurrent()
+
+            val state = expectMostRecentItem()
+            assertNull(state.popup())
+            assertEquals(HomeMessage.AppUnavailable(maps.label), (state as HomeUiState.Ready).message)
+        }
+    }
+
+    @Test
     fun aPrivateSpaceAppsPopupClosesWhenTheSpaceLocksAndKeepsNothingBehind() = runTest {
         val vault = PreviewData.entry("Bank vault", "B", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
         index.current.value = privateSpace(locked = false, vault)
@@ -543,6 +566,23 @@ class RowPopupViewModelTest {
             assertNull(ready.rowPopup)
             assertEquals(maps, ready.optionsFor!!.app)
             assertEquals(1, ready.popupFallbacks)
+        }
+    }
+
+    @Test
+    fun aSwipeThatAlreadyTickedDoesNotTickAgainWhenTheSheetOpensInstead() = runTest {
+        shortcuts.cache = listOf(shortcut("off", enabled = false))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds, held = true))
+            runCurrent()
+            viewModel.onEvent(HomeEvent.RowPopupReleased)
+            runCurrent()
+
+            val ready = expectMostRecentItem() as HomeUiState.Ready
+            assertEquals(maps, ready.optionsFor!!.app)
+            assertEquals(0, ready.popupFallbacks)
         }
     }
 

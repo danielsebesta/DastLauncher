@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
@@ -59,6 +62,16 @@ internal class RailSettingsPageTest : SettingsScreenTestBase() {
             ),
             events,
         )
+    }
+
+    @Test
+    fun thePreviewIsOneSentenceAndTheLetterSizeReadsWithItsUnit() {
+        show(SettingsPreviewData.rail)
+
+        composeRule.onNodeWithContentDescription("Preview of the alphabet rail with the chosen letter size and spacing")
+            .assertExists()
+        composeRule.onNodeWithContentDescription("Letter size")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "${RailLook().letterSp} sp"))
     }
 
     private fun slide(title: String, value: Float) {

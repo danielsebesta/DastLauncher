@@ -131,9 +131,9 @@
   <string name="apppopup_notification_dismissed">Notifica ignorata</string>
   <string name="apppopup_cant_dismiss">Impossibile ignorare la notifica</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d app</item>
-    <item quantity="other">%1$d app</item>
-    <item quantity="many">%1$d app</item>
+    <item quantity="one">%1$d elemento</item>
+    <item quantity="many">%1$d elementi</item>
+    <item quantity="other">%1$d elementi</item>
   </plurals>
   <string name="apppopup_notification_just_now">Adesso</string>
   <string name="apppopup_you">Tu</string>

@@ -32,6 +32,7 @@ internal object StoredKeys {
     val FontFamily = stringPreferencesKey("font_family")
     val CustomFontFile = stringPreferencesKey("custom_font_file")
     val CustomFontName = stringPreferencesKey("custom_font_name")
+    val CustomFontInactive = booleanPreferencesKey("custom_font_inactive")
     val NotificationSummaryEnabled = booleanPreferencesKey("notification_summary_enabled")
 
     val NotificationSummaryTimes = stringPreferencesKey("notification_summary_times")

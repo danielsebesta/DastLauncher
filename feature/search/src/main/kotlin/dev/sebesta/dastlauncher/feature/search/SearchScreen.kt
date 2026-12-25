@@ -36,6 +36,8 @@ import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -43,6 +45,7 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OverlayScrim
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
+import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.ui.ActionChipsRow
 import dev.sebesta.dastlauncher.feature.search.ui.CommandConfirmDialog
 import dev.sebesta.dastlauncher.feature.search.ui.ContactPhotoLoader
@@ -236,8 +239,10 @@ private fun rememberSnackbarHost(state: SearchUiState, onEvent: (SearchEvent) ->
     val host = remember { SnackbarHostState() }
     val text = state.message?.text()
     val latestOnEvent by rememberUpdatedState(onEvent)
+    val haptics by rememberUpdatedState(rememberDastHaptics())
     LaunchedEffect(state.message) {
         if (text != null) {
+            if (state.message != SearchMessage.Copied) haptics.perform(DastHaptic.Error)
             host.showSnackbar(text)
             latestOnEvent(SearchEvent.MessageShown)
         }

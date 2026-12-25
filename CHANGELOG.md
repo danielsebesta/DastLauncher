@@ -18,6 +18,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
+- Reading an NFC tag for a mode vibrates only when vibrations are on.
 - In the light theme the letters of the alphabet rail are sharp: no dark shadow under dark letters.
 - Search asks for access to contacts, files and the calendar on a card with the color of the other Search surfaces, not on a white one.
 - Editing an app shows its real icon instead of a letter.

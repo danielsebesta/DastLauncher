@@ -209,8 +209,8 @@ class HomeViewModel @Inject internal constructor(
         data = rowPopupData,
         scope = viewModelScope,
         publish = { change -> local.update { it.copy(rowPopup = change(it.rowPopup)) } },
-        onEmpty = { app ->
-            local.update { it.copy(popupFallbacks = it.popupFallbacks + 1) }
+        onEmpty = { app, felt ->
+            if (!felt) local.update { it.copy(popupFallbacks = it.popupFallbacks + 1) }
             sheet.open(app)
         },
         onLaunch = { app -> launches.launch(app, bounds = null) },

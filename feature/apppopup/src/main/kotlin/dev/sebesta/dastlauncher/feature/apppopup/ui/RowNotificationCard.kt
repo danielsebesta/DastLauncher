@@ -89,6 +89,7 @@ internal fun RowNotificationCard(
                 }
 
                 else -> {
+                    if (!refused) haptics.perform(DastHaptic.Error)
                     refused = true
                     false
                 }

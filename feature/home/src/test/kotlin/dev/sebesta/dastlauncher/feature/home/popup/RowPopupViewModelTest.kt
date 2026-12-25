@@ -570,6 +570,23 @@ class RowPopupViewModelTest {
     }
 
     @Test
+    fun aSwipeThatAlreadyTickedDoesNotTickAgainWhenTheSheetOpensInstead() = runTest {
+        shortcuts.cache = listOf(shortcut("off", enabled = false))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds, held = true))
+            runCurrent()
+            viewModel.onEvent(HomeEvent.RowPopupReleased)
+            runCurrent()
+
+            val ready = expectMostRecentItem() as HomeUiState.Ready
+            assertEquals(maps, ready.optionsFor!!.app)
+            assertEquals(0, ready.popupFallbacks)
+        }
+    }
+
+    @Test
     fun anAppWithNotificationsButNoShortcutsStillOpensItsPopup() = runTest {
         notifications.cards.value = listOf(RowNotification(key = "k", title = "A", body = "B", postedAtMillis = 0))
         val viewModel = viewModel()

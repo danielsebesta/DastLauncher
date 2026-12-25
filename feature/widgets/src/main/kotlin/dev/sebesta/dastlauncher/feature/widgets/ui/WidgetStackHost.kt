@@ -14,9 +14,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +32,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
@@ -69,8 +73,14 @@ internal fun WidgetStackHost(
     val pageLabel = stringResource(R.string.widgets_stack_page, currentPage + 1, members.size)
     val currentOnBoundsChange by rememberUpdatedState(onBoundsChange)
 
+    val haptics by rememberUpdatedState(rememberDastHaptics())
+    var askedPage by remember(stack.id) { mutableStateOf<Int?>(null) }
     LaunchedEffect(stack.id) {
+        var settled = pagerState.settledPage
         snapshotFlow { pagerState.settledPage }.collect { page ->
+            if (page != settled && page != askedPage) haptics.perform(DastHaptic.Snap)
+            settled = page
+            askedPage = null
             actions.onStackPageSelected?.invoke(stack.id, page)
         }
     }
@@ -83,6 +93,7 @@ internal fun WidgetStackHost(
 
     fun goToPage(page: Int) {
         val target = page.coerceIn(0, members.lastIndex)
+        askedPage = target
         scope.launch {
             if (reducedMotion) pagerState.scrollToPage(target) else pagerState.animateScrollToPage(target)
         }

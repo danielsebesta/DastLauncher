@@ -24,7 +24,7 @@ internal class RowPopupModel(
     private val data: RowPopupData,
     private val scope: CoroutineScope,
     private val publish: ((RowPopupSession?) -> RowPopupSession?) -> Unit,
-    private val onEmpty: (AppEntry) -> Unit = {},
+    private val onEmpty: (app: AppEntry, felt: Boolean) -> Unit = { _, _ -> },
     private val onLaunch: (AppEntry) -> Unit = {},
     private val onGone: (AppEntry) -> Unit = {},
 ) {
@@ -84,7 +84,7 @@ internal class RowPopupModel(
             if (popupOpensToSheet(app, data.shortcuts.isHost(), readShortcuts, first, firstCards)) {
                 openFor = null
                 openEntry = null
-                if (this@RowPopupModel.held) emptyWhileHeld = app else onEmpty(app)
+                if (this@RowPopupModel.held) emptyWhileHeld = app else onEmpty(app, held)
                 return@launch
             }
             shown = firstCards.orEmpty()
@@ -112,7 +112,7 @@ internal class RowPopupModel(
 
     fun onReleased() {
         held = false
-        emptyWhileHeld?.let(onEmpty)
+        emptyWhileHeld?.let { onEmpty(it, true) }
         emptyWhileHeld = null
     }
 

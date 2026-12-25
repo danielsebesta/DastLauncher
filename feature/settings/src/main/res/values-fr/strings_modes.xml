@@ -23,7 +23,7 @@
   <string name="settings_mode_name_counter">%1$d sur %2$d</string>
   <string name="settings_mode_favourites">Favoris de ce mode</string>
   <string name="settings_mode_hidden">Masquées dans ce mode</string>
-  <string name="settings_mode_favourites_same">Comme sur l’accueil</string>
+  <string name="settings_mode_favourites_same">Comme sur l’écran d’accueil</string>
   <plurals name="settings_mode_apps_count">
     <item quantity="one">%1$d appli</item>
     <item quantity="many">%1$d applis</item>
@@ -73,7 +73,7 @@
   <string name="settings_mode_app_work">Travail</string>
   <string name="settings_modes_scene_work">Travail</string>
   <string name="settings_modes_scene_evening">Soirée</string>
-  <string name="settings_modes_intro_title">Un accueil pour chaque moment de la journée</string>
+  <string name="settings_modes_intro_title">Un écran d’accueil pour chaque moment de la journée</string>
   <string name="settings_modes_intro_text">Un mode change vos favoris, masque les applis inutiles sur le moment et peut changer le fond d’écran.</string>
   <string name="settings_modes_card_calm">Moins de distractions</string>
   <string name="settings_modes_card_calm_text">Pas de travail le soir, pas de jeux au travail. Les applis masquées restent installées.</string>

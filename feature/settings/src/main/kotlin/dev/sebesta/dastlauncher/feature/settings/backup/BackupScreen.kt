@@ -54,7 +54,7 @@ internal fun BackupScreen(
                     Illustration.Backup,
                     Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
                 )
-                BackupActionsGroup(enabled = !state.isBusy, onEvent = onEvent)
+                BackupActionsGroup(!state.isBusy, onEvent, canUndoImport = state.canUndoImport)
                 BackupFileNote()
                 RetainedAnimatedVisibility(
                     value = state.notice,
@@ -104,6 +104,7 @@ internal fun BackupStepDialogs(state: BackupUiState, onEvent: (BackupEvent) -> U
         is BackupStep.Done -> RestoreReportDialog(
             report = step.report,
             onClose = { onEvent(BackupEvent.Dismissed) },
+            onUndo = { onEvent(BackupEvent.UndoImportRequested) }.takeUnless { step.report.wroteNothing },
         )
 
         BackupStep.ExportPassword -> ExportPasswordDialog(

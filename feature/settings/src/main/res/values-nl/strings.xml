@@ -161,6 +161,7 @@
   <string name="backup_note">Back-ups zijn niet versleuteld, tenzij je een export met een wachtwoord beveiligt.</string>
   <string name="backup_export_title">Back-up exporteren</string>
   <string name="backup_import_title">Back-up importeren</string>
+  <string name="backup_undo_import">Laatste import terugdraaien</string>
   <string name="backup_import_summary">Vervangt huidige instellingen</string>
   <string name="backup_reset_title">Alle instellingen resetten</string>
   <string name="backup_reset_summary">Favorieten en mappen blijven</string>

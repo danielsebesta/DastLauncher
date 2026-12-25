@@ -13,8 +13,12 @@ import dev.sebesta.dastlauncher.data.apps.ShortcutResolver
 import dev.sebesta.dastlauncher.data.backup.BackupReady
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.DeviceSnapshot
+import dev.sebesta.dastlauncher.data.backup.IconNotation
+import dev.sebesta.dastlauncher.data.backup.IconNotationReader
 import dev.sebesta.dastlauncher.data.backup.ImportRequest
 import dev.sebesta.dastlauncher.data.backup.InstalledApp
+import dev.sebesta.dastlauncher.data.icons.choice.IconChoiceNotation
+import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -54,11 +58,17 @@ internal class StoreImportRequestSource @Inject constructor(
                 InstalledApp(entry.id.packageName, entry.id.activityName, kind)
             },
             installedIconPacks = installedIconPacks(),
+            iconNotations = IconNotationReader(::readIconNotation),
             workProfilePresent = index.profiles.any { profile ->
                 profile.kind == ModelProfileKind.Work || profile.kind == ModelProfileKind.Clone
             },
         )
     }
+
+    private fun readIconNotation(notation: String): IconNotation? =
+        IconChoiceNotation.read(notation)?.let { choice ->
+            IconNotation(packPackage = (choice as? PerAppIconChoice.PackDrawable)?.packPackage)
+        }
 
     @Suppress("TooGenericExceptionCaught", "SwallowedException")
     private suspend fun installedIconPacks(): Set<String> {

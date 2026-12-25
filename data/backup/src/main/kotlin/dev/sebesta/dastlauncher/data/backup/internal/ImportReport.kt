@@ -16,11 +16,9 @@ internal fun warnings(
     document: BackupDocument,
     device: DeviceSnapshot,
     index: InstalledIndex,
-    missingSections: Set<BackupSection> = emptySet(),
 ): List<String> {
     val found = mutableListOf<String>()
     if (document.formatVersion > BackupCodec.FORMAT_VERSION) found += BackupCodec.NEWER_VERSION_WARNING
-    if (missingSections.isNotEmpty()) found += BackupCodec.MISSING_SECTIONS_WARNING
     val mentions = mentionsIn(document)
     val installed = mentions.count { (packageName, profile) -> mentionInstalled(packageName, profile, device, index) }
     if (mentions.isNotEmpty() && installed.toLong() * 2 < mentions.size.toLong()) {
@@ -72,7 +70,6 @@ private fun mentionsIn(document: BackupDocument): Set<Pair<String, ProfileKind>>
     addApps(mentions, document.layout.hiddenApps.map { it.app })
     addApps(mentions, document.layout.popupContent.map { it.app })
     addApps(mentions, document.layout.iconChoices.map { it.app })
-    document.layout.widgets.forEach { mentions += it.providerPackage to it.profileKind }
     document.layout.listedShortcuts.orEmpty().forEach { mentions += it.packageName to it.profileKind }
     document.layout.modes.orEmpty().forEach { mode ->
         addApps(mentions, mode.favourites)
@@ -124,11 +121,11 @@ private fun settingsChanged(
 ): Int {
     val left = current.resolved()
     val right = applied.resolved()
-    var count = left.flags.count { right.flags[it.key] != it.value }
-    count += left.numbers.count { right.numbers[it.key] != it.value }
-    count += left.texts.count { right.texts[it.key] != it.value }
-    count += left.choices.count { right.choices[it.key] != it.value }
-    count += left.lists.count { right.lists[it.key] != it.value }
+    var count = right.flags.count { left.flags[it.key] != it.value }
+    count += right.numbers.count { left.numbers[it.key] != it.value }
+    count += right.texts.count { left.texts[it.key] != it.value }
+    count += right.choices.count { left.choices[it.key] != it.value }
+    count += right.lists.count { left.lists[it.key] != it.value }
     if (currentWeb.sanitised() != appliedWeb.sanitised()) count += 1
     return count
 }

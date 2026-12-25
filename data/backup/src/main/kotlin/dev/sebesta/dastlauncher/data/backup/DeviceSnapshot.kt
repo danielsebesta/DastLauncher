@@ -6,4 +6,5 @@ data class DeviceSnapshot(
     val installedIconPacks: Set<String>,
     val workProfilePresent: Boolean,
     val liveShortcuts: Set<ShortcutReference>? = null,
+    val iconNotations: IconNotationReader = IconNotationReader { IconNotation() },
 )

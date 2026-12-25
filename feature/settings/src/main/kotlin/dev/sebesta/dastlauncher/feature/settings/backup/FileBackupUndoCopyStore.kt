@@ -23,6 +23,14 @@ internal class FileBackupUndoCopyStore @Inject constructor(
         }
     }
 
+    override suspend fun read(): ByteArray? = withContext(Dispatchers.IO) {
+        file(context).takeIf { it.isFile }?.readBytes()
+    }
+
+    override suspend fun clear(): Unit = withContext(Dispatchers.IO) {
+        file(context).delete()
+    }
+
     internal companion object {
         const val FILE_NAME: String = "backup-undo.json"
 

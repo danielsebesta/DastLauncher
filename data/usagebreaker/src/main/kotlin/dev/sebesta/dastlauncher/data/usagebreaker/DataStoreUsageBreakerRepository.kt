@@ -13,11 +13,12 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration
@@ -41,17 +42,25 @@ internal class DataStoreUsageBreakerRepository internal constructor(
         @UsageBreakerScope scope: CoroutineScope,
     ) : this(context.usageBreakerStore, scope)
 
-    override val flaggedApps: StateFlow<Set<AppEntryId>> = dataStore.data
-        .map { FlaggedAppsEncoding.decode(it[FlaggedAppsKey] ?: emptySet()) }
-        .stateIn(scope, SharingStarted.Eagerly, emptySet())
+    private val loaded = CompletableDeferred<Unit>()
+    private val flagged = MutableStateFlow<Set<AppEntryId>>(emptySet())
+    private val pause = MutableStateFlow(UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH)
 
-    override val pauseLength: StateFlow<Duration> = dataStore.data
-        .map { preferences ->
-            val stored = preferences[PauseSecondsKey]?.toLong()
-                ?: UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH.inWholeSeconds
-            stored.coerceIn(UsageBreakerPauseSettings.PAUSE_LENGTH_RANGE_SECONDS).seconds
+    override val flaggedApps: StateFlow<Set<AppEntryId>> = flagged.asStateFlow()
+
+    override val pauseLength: StateFlow<Duration> = pause.asStateFlow()
+
+    init {
+        scope.launch {
+            dataStore.data.collect { preferences ->
+                flagged.value = FlaggedAppsEncoding.decode(preferences[FlaggedAppsKey] ?: emptySet())
+                pause.value = preferences.pauseLength()
+                loaded.complete(Unit)
+            }
         }
-        .stateIn(scope, SharingStarted.Eagerly, UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH)
+    }
+
+    override suspend fun awaitLoaded() = loaded.await()
 
     override suspend fun setFlagged(entry: AppEntry, flagged: Boolean) {
         if (entry.profileKind == ProfileKind.Private) return
@@ -63,9 +72,18 @@ internal class DataStoreUsageBreakerRepository internal constructor(
         }
     }
 
+    override suspend fun replaceFlagged(ids: Set<AppEntryId>) {
+        dataStore.edit { preferences -> preferences[FlaggedAppsKey] = FlaggedAppsEncoding.encode(ids) }
+    }
+
     override suspend fun setPauseLength(length: Duration) {
         val seconds = length.inWholeSeconds.coerceIn(UsageBreakerPauseSettings.PAUSE_LENGTH_RANGE_SECONDS)
         dataStore.edit { preferences -> preferences[PauseSecondsKey] = seconds.toInt() }
+    }
+
+    private fun Preferences.pauseLength(): Duration {
+        val stored = this[PauseSecondsKey]?.toLong() ?: UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH.inWholeSeconds
+        return stored.coerceIn(UsageBreakerPauseSettings.PAUSE_LENGTH_RANGE_SECONDS).seconds
     }
 
     private companion object {

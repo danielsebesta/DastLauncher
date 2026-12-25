@@ -45,4 +45,6 @@ internal sealed interface BackupEvent {
     data object ResetCancelled : BackupEvent
 
     data object UndoResetRequested : BackupEvent
+
+    data object UndoImportRequested : BackupEvent
 }

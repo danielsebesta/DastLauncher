@@ -6,6 +6,7 @@ import androidx.compose.runtime.Immutable
 internal data class BackupUiState(
     val step: BackupStep = BackupStep.Idle,
     val notice: BackupNotice? = null,
+    val canUndoImport: Boolean = false,
 ) {
     val isBusy: Boolean
         get() = step == BackupStep.Exporting ||

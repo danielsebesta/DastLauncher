@@ -162,6 +162,7 @@
   <string name="backup_note">Os backups não são criptografados, a menos que você defina uma senha.</string>
   <string name="backup_export_title">Exportar backup</string>
   <string name="backup_import_title">Importar backup</string>
+  <string name="backup_undo_import">Desfazer última importação</string>
   <string name="backup_import_summary">Substitui as configurações atuais</string>
   <string name="backup_reset_title">Redefinir todas as configurações</string>
   <string name="backup_reset_summary">Favoritos e pastas são mantidos</string>

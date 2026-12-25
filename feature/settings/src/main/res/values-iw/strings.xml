@@ -162,6 +162,7 @@
   <string name="backup_note">הגיבויים לא מוצפנים אלא אם מוגדרת סיסמה.</string>
   <string name="backup_export_title">ייצוא גיבוי</string>
   <string name="backup_import_title">ייבוא גיבוי</string>
+  <string name="backup_undo_import">ביטול הייבוא האחרון</string>
   <string name="backup_import_summary">מחליף את ההגדרות הנוכחיות</string>
   <string name="backup_reset_title">איפוס כל ההגדרות</string>
   <string name="backup_reset_summary">המועדפים והתיקיות נשארים</string>

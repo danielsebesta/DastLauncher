@@ -18,6 +18,7 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeBackupDocument
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeExportRequests
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeImportRequests
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallOrigin
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUndoCopyStore
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -39,6 +40,7 @@ class BackupViewModelTest {
     private val applier = FakeBackupApplier()
     private val documents = FakeBackupDocuments()
     private val installOrigin = FakeInstallOrigin()
+    private var undoCopy = FakeUndoCopyStore()
 
     private val documentUri: Uri = Uri.parse("content://documents/primary:Download/backup.json")
 
@@ -52,6 +54,7 @@ class BackupViewModelTest {
         documents = documents,
         installOrigin = installOrigin,
         settingsDefaultsReset = settingsDefaultsReset,
+        undoCopy = undoCopy,
         today = { BackupFixtures.writtenOn },
     )
 
@@ -198,6 +201,7 @@ class BackupViewModelTest {
             documents = documents,
             installOrigin = installOrigin,
             settingsDefaultsReset = settingsDefaultsReset,
+            undoCopy = undoCopy,
             today = { BackupFixtures.writtenOn },
         )
 
@@ -402,15 +406,74 @@ class BackupViewModelTest {
     }
 
     @Test
-    fun aCancelledPasswordStepWritesNothing() = runTest {
+    fun aCancelledPasswordStepWritesNothingAndLeavesNoEmptyFile() = runTest {
         val viewModel = viewModel()
 
         viewModel.suggestedFileName()
         viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
         viewModel.onEvent(BackupEvent.ExportPasswordCancelled)
+        advanceUntilIdle()
 
         assertTrue(documents.written.isEmpty())
+        assertEquals(listOf(documentUri), documents.discarded)
         assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun withoutAnImportThereIsNothingToUndo() = runTest {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.canUndoImport)
+    }
+
+    @Test
+    fun undoingTheLastImportShowsWhatChangesAndWritesOnlyAfterReplace() = runTest {
+        undoCopy = FakeUndoCopyStore(initial = exportedBytes())
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.canUndoImport)
+
+        viewModel.onEvent(BackupEvent.UndoImportRequested)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.step is BackupStep.Confirm)
+        assertTrue(applier.applied.isEmpty())
+
+        viewModel.onEvent(BackupEvent.RestoreConfirmed)
+        advanceUntilIdle()
+        assertEquals(1, applier.applied.size)
+        assertTrue(viewModel.uiState.value.step is BackupStep.Done)
+    }
+
+    @Test
+    fun aResetTakesTheUndoOfTheLastImportAway() = runTest {
+        undoCopy = FakeUndoCopyStore(initial = exportedBytes())
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.onEvent(BackupEvent.ResetRequested)
+        viewModel.onEvent(BackupEvent.ResetConfirmed)
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.canUndoImport)
+        assertNull(undoCopy.savedBytes)
+
+        applier.onApply = { undoCopy.save(exportedBytes()) }
+        viewModel.onEvent(BackupEvent.UndoResetRequested)
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.canUndoImport)
+    }
+
+    @Test
+    fun aPickerThatWorksAgainClearsTheMessageThatItIsMissing() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(BackupEvent.PickerMissing)
+        assertEquals(BackupNotice.PickerMissing, viewModel.uiState.value.notice)
+
+        viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+
+        assertNull(viewModel.uiState.value.notice)
     }
 
     @Test

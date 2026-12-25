@@ -6,14 +6,20 @@ import dev.sebesta.dastlauncher.data.backup.SettingKey
 
 internal sealed interface SettingDef {
     val key: String
+    val keepWhenMissing: Boolean get() = false
 }
 
-internal data class FlagDef(override val key: String, val default: Boolean) : SettingDef
+internal data class FlagDef(
+    override val key: String,
+    val default: Boolean,
+    override val keepWhenMissing: Boolean = false,
+) : SettingDef
 
 internal data class NumberDef(
     override val key: String,
     val default: Int,
     val range: IntRange,
+    override val keepWhenMissing: Boolean = false,
 ) : SettingDef
 
 internal data class TextDef(override val key: String, val default: String) : SettingDef
@@ -24,7 +30,7 @@ internal data class ChoiceDef(
     val allowed: Set<String>,
 ) : SettingDef
 
-internal data class ListDef(override val key: String) : SettingDef
+internal data class ListDef(override val key: String, override val keepWhenMissing: Boolean = false) : SettingDef
 
 internal object SettingCatalog {
     val definitions: List<SettingDef> = buildDefinitions()
@@ -41,6 +47,7 @@ internal fun BackupSettings.resolved(): BackupSettings {
     val choices = linkedMapOf<String, String>()
     val lists = linkedMapOf<String, List<String>>()
     for (definition in SettingCatalog.definitions) {
+        if (definition.keepWhenMissing && !has(definition)) continue
         when (definition) {
             is FlagDef -> flags[definition.key] = this.flags[definition.key] ?: definition.default
 
@@ -59,6 +66,14 @@ internal fun BackupSettings.resolved(): BackupSettings {
     migrateLegacyCornerActions(choices)
     val resolved = BackupSettings(flags, numbers, texts, choices, lists)
     return BackupTheme.with(resolved, BackupTheme.choice(this), BackupTheme.blackBackground(this))
+}
+
+internal fun BackupSettings.has(definition: SettingDef): Boolean = when (definition) {
+    is FlagDef -> definition.key in flags
+    is NumberDef -> definition.key in numbers
+    is TextDef -> definition.key in texts
+    is ChoiceDef -> definition.key in choices
+    is ListDef -> definition.key in lists
 }
 
 private fun BackupSettings.wholeOrDefault(definition: NumberDef): Int {
@@ -115,7 +130,7 @@ private fun buildDefinitions(): List<SettingDef> {
         SettingKey.HOME_MENU,
     )
     return homeDefinitions() + dastButtonDefinitions() + glanceSettingDefinitions() + searchDefinitions() +
-        systemDefinitions(gestures)
+        systemDefinitions(gestures) + keptSettingDefinitions()
 }
 
 private fun homeDefinitions(): List<SettingDef> = listOf(

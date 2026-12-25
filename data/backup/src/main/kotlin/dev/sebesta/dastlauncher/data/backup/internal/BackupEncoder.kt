@@ -34,7 +34,7 @@ private fun documentNode(document: BackupDocument): JsonValue.Obj {
     fields["renames"] = jsonArray(document.layout.renames.map { renameNode(it) })
     fields["hiddenApps"] = jsonArray(document.layout.hiddenApps.map { hiddenNode(it) })
     fields["popupContent"] = jsonArray(document.layout.popupContent.map { popupContentNode(it) })
-    fields["iconChoices"] = jsonArray(document.layout.iconChoices.map { iconNode(it) })
+    fields[ICON_SECTION_KEY] = jsonArray(document.layout.iconChoices.map { iconNode(it) })
     fields["widgets"] = jsonArray(document.layout.widgets.map { widgetNode(it) })
     document.layout.listedShortcuts?.let { listed ->
         fields["listedShortcuts"] = jsonArray(listed.map { listedShortcutNode(it) })
@@ -49,7 +49,7 @@ private fun documentNode(document: BackupDocument): JsonValue.Obj {
 
 private fun settingsNode(settings: dev.sebesta.dastlauncher.data.backup.BackupSettings): JsonValue.Obj {
     val fields = linkedMapOf<String, JsonValue>()
-    for (definition in SettingCatalog.definitions) {
+    for (definition in SettingCatalog.definitions.filter { settings.has(it) }) {
         fields[definition.key] = settingJson(definition, settings)
     }
     return JsonValue.Obj(fields)

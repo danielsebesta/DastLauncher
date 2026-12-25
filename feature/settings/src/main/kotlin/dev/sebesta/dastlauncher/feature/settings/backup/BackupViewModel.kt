@@ -40,6 +40,7 @@ internal class BackupViewModel @Inject constructor(
     private val documents: BackupDocuments,
     private val installOrigin: InstallOriginSource,
     private val settingsDefaultsReset: SettingsDefaultsReset,
+    private val undoCopy: BackupUndoCopyStore,
 ) : ViewModel() {
     internal constructor(
         context: Context,
@@ -49,8 +50,18 @@ internal class BackupViewModel @Inject constructor(
         documents: BackupDocuments,
         installOrigin: InstallOriginSource,
         settingsDefaultsReset: SettingsDefaultsReset,
+        undoCopy: BackupUndoCopyStore,
         today: () -> LocalDate,
-    ) : this(context, exportRequests, importRequests, applier, documents, installOrigin, settingsDefaultsReset) {
+    ) : this(
+        context,
+        exportRequests,
+        importRequests,
+        applier,
+        documents,
+        installOrigin,
+        settingsDefaultsReset,
+        undoCopy,
+    ) {
         this.today = today
     }
 
@@ -67,6 +78,10 @@ internal class BackupViewModel @Inject constructor(
     private var pendingExportUri: Uri? = null
     private var pendingImportBytes: ByteArray? = null
     private var planning: Job? = null
+
+    init {
+        viewModelScope.launch { refreshUndoImport() }
+    }
 
     fun suggestedFileName(): String {
         val writtenOn = today()
@@ -88,6 +103,8 @@ internal class BackupViewModel @Inject constructor(
             BackupEvent.UndoResetRequested,
             -> onResetEvent(event)
 
+            BackupEvent.UndoImportRequested -> undoImport()
+
             else -> onFileEvent(event)
         }
     }
@@ -101,6 +118,7 @@ internal class BackupViewModel @Inject constructor(
             }
 
             BackupEvent.ExportPasswordCancelled -> {
+                pendingExportUri?.let(::discard)
                 pendingExportUri = null
                 machine.update { it.copy(step = BackupStep.Idle) }
             }
@@ -128,7 +146,7 @@ internal class BackupViewModel @Inject constructor(
 
             is BackupEvent.ExportTargetChosen -> {
                 pendingExportUri = event.uri
-                machine.update { it.copy(step = BackupStep.ExportPassword) }
+                machine.update { it.copy(step = BackupStep.ExportPassword, notice = null) }
             }
 
             is BackupEvent.ImportSourceChosen -> read(event.uri)
@@ -191,6 +209,7 @@ internal class BackupViewModel @Inject constructor(
                         if (secret != null) plaintext.fill(0)
                     }
                 }
+                if (written.isFailure) discard(uri)
                 val notice = if (written.isSuccess) {
                     BackupNotice.Exported("${context.getString(R.string.backup_file_name, writtenOn)}$FILE_EXTENSION")
                 } else {
@@ -201,6 +220,10 @@ internal class BackupViewModel @Inject constructor(
                 password?.fill(NULL_CHAR)
             }
         }
+    }
+
+    private fun discard(uri: Uri) {
+        viewModelScope.launch { guarded { documents.discardIfEmpty(uri) } }
     }
 
     private fun read(uri: Uri) {
@@ -312,7 +335,23 @@ internal class BackupViewModel @Inject constructor(
                 BackupStep.Refused(BackupRefusal.RESTORE_FAILED)
             }
             machine.update { it.copy(step = step) }
+            refreshUndoImport()
         }
+    }
+
+    private fun undoImport() {
+        viewModelScope.launch {
+            machine.update { it.copy(step = BackupStep.Reading, notice = null) }
+            val copy = guarded { undoCopy.read() }.getOrNull()
+            selected = BackupSection.entries.toSet()
+            val step = if (copy == null) BackupStep.Refused(BackupRefusal.READ_FAILED) else parseStep(copy)
+            machine.update { it.copy(step = step) }
+        }
+    }
+
+    private suspend fun refreshUndoImport() {
+        val available = guarded { undoCopy.read() }.getOrNull() != null
+        machine.update { it.copy(canUndoImport = available) }
     }
 
     private fun resetSettings() {
@@ -329,7 +368,12 @@ internal class BackupViewModel @Inject constructor(
                     notice = if (cleared.isSuccess) BackupNotice.SettingsReset else null,
                 )
             }
-            if (cleared.isFailure) resetUndoBytes = null
+            if (cleared.isFailure) {
+                resetUndoBytes = null
+            } else {
+                guarded { undoCopy.clear() }
+                refreshUndoImport()
+            }
         }
     }
 
@@ -355,6 +399,7 @@ internal class BackupViewModel @Inject constructor(
             machine.update {
                 it.copy(step = BackupStep.Idle, notice = if (undone.isSuccess) null else BackupNotice.UndoFailed)
             }
+            refreshUndoImport()
         }
     }
 

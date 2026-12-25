@@ -165,6 +165,7 @@
   <string name="backup_note">النسخ الاحتياطية غير مشفّرة ما لم تعيّن كلمة مرور.</string>
   <string name="backup_export_title">تصدير النسخة الاحتياطية</string>
   <string name="backup_import_title">استيراد من ملف</string>
+  <string name="backup_undo_import">التراجع عن آخر استيراد</string>
   <string name="backup_import_summary">يستبدل الإعدادات الحالية</string>
   <string name="backup_reset_title">إعادة تعيين جميع الإعدادات</string>
   <string name="backup_reset_summary">تبقى المفضلة والمجلدات</string>

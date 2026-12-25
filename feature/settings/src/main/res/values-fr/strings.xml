@@ -162,6 +162,7 @@
   <string name="backup_note">Les sauvegardes ne sont pas chiffrées, sauf si vous protégez l\'export par un mot de passe.</string>
   <string name="backup_export_title">Exporter une sauvegarde</string>
   <string name="backup_import_title">Importer une sauvegarde</string>
+  <string name="backup_undo_import">Annuler le dernier import</string>
   <string name="backup_import_summary">Remplace les paramètres actuels</string>
   <string name="backup_reset_title">Réinitialiser tous les paramètres</string>
   <string name="backup_reset_summary">Favoris et dossiers sont conservés</string>

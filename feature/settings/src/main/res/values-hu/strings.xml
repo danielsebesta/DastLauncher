@@ -161,6 +161,7 @@
   <string name="backup_note">A biztonsági mentések titkosítatlanok, hacsak nem állít be jelszót.</string>
   <string name="backup_export_title">Biztonsági mentés exportálása</string>
   <string name="backup_import_title">Biztonsági mentés importálása</string>
+  <string name="backup_undo_import">Utolsó import visszavonása</string>
   <string name="backup_import_summary">Lecseréli a jelenlegi beállításokat</string>
   <string name="backup_reset_title">Minden beállítás visszaállítása</string>
   <string name="backup_reset_summary">A kedvencek és mappák maradnak</string>

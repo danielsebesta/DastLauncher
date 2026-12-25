@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -40,6 +41,8 @@ interface BluetoothGlancePreferences {
 interface MutableBluetoothGlancePreferences : BluetoothGlancePreferences {
     val changes: StateFlow<BluetoothGlancePreferences>
 
+    suspend fun awaitLoaded() = Unit
+
     suspend fun setEnabled(on: Boolean)
 
     suspend fun setPinnedAddress(address: String?)
@@ -61,15 +64,21 @@ internal class DataStoreBluetoothGlancePreferences internal constructor(
     constructor(@ApplicationContext context: Context) : this(context.bluetoothGlanceStore)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val loaded = CompletableDeferred<Unit>()
     private val snapshot = MutableStateFlow(DefaultBluetoothGlancePreferences())
 
     override val changes: StateFlow<BluetoothGlancePreferences> = snapshot.asStateFlow()
 
     init {
         scope.launch {
-            store.data.map(::decode).collect { snapshot.value = it }
+            store.data.map(::decode).collect {
+                snapshot.value = it
+                loaded.complete(Unit)
+            }
         }
     }
+
+    override suspend fun awaitLoaded() = loaded.await()
 
     override val enabled: Boolean get() = snapshot.value.enabled
 

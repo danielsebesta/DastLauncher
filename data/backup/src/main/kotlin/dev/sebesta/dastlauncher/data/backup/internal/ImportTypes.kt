@@ -38,6 +38,7 @@ internal data class AdjustedSettings(
 
 internal class ImportDraft {
     val skipped = mutableListOf<SkippedItem>()
+    val unreadableSections = mutableSetOf<BackupSection>()
     var missingApps: Int = 0
     var missingIconPacks: Int = 0
     var missingWorkProfiles: Int = 0

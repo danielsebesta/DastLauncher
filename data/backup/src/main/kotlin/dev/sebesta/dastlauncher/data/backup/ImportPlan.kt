@@ -7,4 +7,5 @@ data class ImportPlan(
     val invalidSections: Set<BackupSection>,
     val applied: AppliedBackup,
     val extras: AppliedExtras,
+    val missingSections: Set<BackupSection> = emptySet(),
 )

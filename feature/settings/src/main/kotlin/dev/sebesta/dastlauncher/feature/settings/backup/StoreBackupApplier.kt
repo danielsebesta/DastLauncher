@@ -23,6 +23,7 @@ import dev.sebesta.dastlauncher.data.backup.ImportPlan
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
+import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
@@ -86,6 +87,8 @@ internal class StoreBackupApplier @Inject constructor(
     private val shortcutRepository: ShortcutRepository,
     private val modesStore: ModesStore,
     private val modesOverride: ModesOverrideStore,
+    private val extras: SettingsExtrasBridge,
+    private val icons: IconChoiceBackupBridge,
 ) : BackupApplier {
     internal var lastModesImportReport: ModesImportReport? = null
         private set
@@ -135,6 +138,10 @@ internal class StoreBackupApplier @Inject constructor(
         if (plan.applied.popupContent != null) {
             attempted += BackupSection.POPUP_CONTENT
             applyPopupContent(plan.applied.popupContent.orEmpty())
+        }
+        if (plan.applied.iconChoices != null) {
+            attempted += BackupSection.ICON_CHOICES
+            icons.apply(plan.applied.iconChoices.orEmpty())
         }
         if (plan.extras.widgets != null) {
             attempted += BackupSection.WIDGETS
@@ -208,6 +215,7 @@ internal class StoreBackupApplier @Inject constructor(
         backupSettings.numbers[SettingKey.USAGE_BREAKER_PAUSE_SECONDS]
             ?.let { usageBreakerPause.setPauseLength(it.seconds) }
         plan.applied.webSearch?.let { webEngines.select(it.defaultEngineId) }
+        extras.apply(backupSettings)
     }
 
     private suspend fun applyFontChoice(backupSettings: BackupSettings) {
@@ -359,7 +367,7 @@ internal class StoreBackupApplier @Inject constructor(
                     val widget = member.value
                     val placeholder = widget.toPlaceholder(
                         sortOrder = order,
-                        profileSerial = profileSerialOf(widget.profileKind, profiles),
+                        profileSerial = serialOfKind(widget.profileKind, profiles),
                     )
                     widgetPlacements.save(placeholder)
                     placeholder.uuid
@@ -388,6 +396,7 @@ internal class StoreBackupApplier @Inject constructor(
         layout = reader.layout(),
         modes = modesStore.modes.first(),
         manualModeId = modesOverride.manualModeId.first(),
+        icons = icons.snapshot(),
     )
 
     private fun undoBytes(before: Snapshot): ByteArray {
@@ -414,11 +423,15 @@ internal class StoreBackupApplier @Inject constructor(
         }
         for (section in attempted.sortedBy(order)) {
             try {
-                if (section == BackupSection.MODES) {
-                    modesStore.replaceAll(before.modes)
-                    modesOverride.setManualModeId(before.manualModeId)
-                } else {
-                    applySection(section, restore)
+                when (section) {
+                    BackupSection.MODES -> {
+                        modesStore.replaceAll(before.modes)
+                        modesOverride.setManualModeId(before.manualModeId)
+                    }
+
+                    BackupSection.ICON_CHOICES -> icons.restore(before.icons)
+
+                    else -> applySection(section, restore)
                 }
             } catch (rollbackFailure: Exception) {
                 failure.addSuppressed(rollbackFailure)
@@ -448,7 +461,9 @@ internal class StoreBackupApplier @Inject constructor(
 
             BackupSection.MODES -> applyModes(plan)
 
-            BackupSection.ICON_CHOICES, BackupSection.USAGE_HISTORY -> Unit
+            BackupSection.ICON_CHOICES -> icons.apply(plan.applied.iconChoices.orEmpty())
+
+            BackupSection.USAGE_HISTORY -> Unit
         }
     }
 
@@ -484,6 +499,7 @@ internal class StoreBackupApplier @Inject constructor(
         val layout: BackupLayout,
         val modes: List<LauncherMode>,
         val manualModeId: String?,
+        val icons: Map<AppEntryId, PerAppIconChoice>,
     )
 
     private sealed interface Row {
@@ -515,15 +531,6 @@ private fun requireWritten(written: Boolean) {
     if (!written) throw IllegalStateException(WRITE_REFUSED)
 }
 
-private fun AppReference.toLibraryKey(): AppKey = AppKey(
-    packageName = packageName,
-    activityClass = activityName,
-    profile = when (profileKind) {
-        BackupProfileKind.PERSONAL -> LibraryProfileKind.Personal
-        BackupProfileKind.WORK -> LibraryProfileKind.Work
-    },
-)
-
 private fun BackupPopupContentBlock.toLibraryBlock(): PopupContentBlock = when (this) {
     BackupPopupContentBlock.WIDGET -> PopupContentBlock.Widget
     BackupPopupContentBlock.NOTIFICATIONS -> PopupContentBlock.Notifications
@@ -541,16 +548,3 @@ private data class WidgetRestoreGroup(
     val stackId: String?,
     val members: List<IndexedValue<BackupWidgetPlacement>>,
 )
-
-private fun profileSerialOf(
-    kind: BackupProfileKind,
-    profiles: List<AppProfile>,
-): Long? {
-    val wanted = when (kind) {
-        BackupProfileKind.PERSONAL -> listOf(ModelProfileKind.Personal)
-        BackupProfileKind.WORK -> listOf(ModelProfileKind.Work, ModelProfileKind.Clone)
-    }
-    return wanted.firstNotNullOfOrNull { wantedKind ->
-        profiles.firstOrNull { profile -> profile.kind == wantedKind }?.serial
-    }
-}

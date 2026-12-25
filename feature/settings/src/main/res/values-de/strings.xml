@@ -161,6 +161,7 @@
   <string name="backup_note">Sicherungen sind unverschlüsselt, sofern du einen Export nicht mit einem Passwort schützt.</string>
   <string name="backup_export_title">Sicherung exportieren</string>
   <string name="backup_import_title">Sicherung importieren</string>
+  <string name="backup_undo_import">Letzten Import zurücknehmen</string>
   <string name="backup_import_summary">Ersetzt aktuelle Einstellungen</string>
   <string name="backup_reset_title">Alle Einstellungen zurücksetzen</string>
   <string name="backup_reset_summary">Favoriten und Ordner bleiben</string>

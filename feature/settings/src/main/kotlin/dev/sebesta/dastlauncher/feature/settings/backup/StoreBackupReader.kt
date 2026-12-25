@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.data.backup.ListedShortcut
 import dev.sebesta.dastlauncher.data.backup.ListedShortcutFolder
 import dev.sebesta.dastlauncher.data.backup.StoredEntry
 import dev.sebesta.dastlauncher.data.backup.StoredFolderMembership
+import dev.sebesta.dastlauncher.data.backup.StoredIcon
 import dev.sebesta.dastlauncher.data.backup.StoredIdentity
 import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
 import dev.sebesta.dastlauncher.data.backup.StoredListedShortcut
@@ -63,8 +64,15 @@ internal class StoreBackupReader @Inject constructor(
     private val musicApps: MusicAppRepository,
     private val usageBreakerPause: UsageBreakerPauseSettings,
     private val modesStore: ModesStore,
+    private val extras: SettingsExtrasBridge,
+    private val icons: IconChoiceBackupBridge,
 ) {
-    suspend fun backupSettings(): BackupSettings = BackupSettingsMapping.fromLive(
+    suspend fun backupSettings(): BackupSettings {
+        extras.awaitLoaded()
+        return extras.addTo(liveSettings())
+    }
+
+    private suspend fun liveSettings(): BackupSettings = BackupSettingsMapping.fromLive(
         appearance = settings.appearance.first(),
         home = settings.home.first(),
         gestures = settings.gestures.first(),
@@ -133,7 +141,7 @@ internal class StoreBackupReader @Inject constructor(
                 val app = choice.key.toAppReference() ?: return@mapNotNull null
                 BackupPopupContentOverride(app, choice.hidden.map { it.toBackupBlock() }.toSet())
             },
-            iconChoices = emptyList(),
+            iconChoices = icons.exported(),
             widgets = widgetPlacements.list().filterNot { it.isPendingConfig }.mapNotNull { it.toBackupPlacement() },
             listedShortcuts = listed.mapNotNull { key ->
                 key.toListedShortcut(favourites, folders, labels)
@@ -178,6 +186,10 @@ internal class StoreBackupReader @Inject constructor(
             builderFor(choice.key)?.popupContent =
                 choice.hidden.map { it.toBackupBlock() }.toSet()
         }
+        for (choice in icons.exported()) {
+            builderFor(choice.app.toLibraryKey())?.icon =
+                StoredIcon(choice.packPackage, choice.iconName, choice.notation)
+        }
         return StoredLauncherData(
             entries = entries.map { (identity, builder) -> builder.toStoredEntry(identity) },
             widgets = widgetPlacements.list().filterNot { it.isPendingConfig }.map { it.toStoredWidget() },
@@ -185,16 +197,18 @@ internal class StoreBackupReader @Inject constructor(
                 key.toStoredListedShortcut(favourites, folders, labels)
             },
             modes = ModesBackupBridge.exportModes(modesStore.modes.first()),
-            usage = usage().map { record ->
-                StoredUsage(
-                    kind = record.kind,
-                    key = record.key,
-                    profile = record.profileKind.toStoredProfile(),
-                    profileSerial = UNKNOWN_PROFILE_SERIAL,
-                    score = record.score,
-                    lastUsedEpochMillis = record.lastUsedEpochMillis,
-                )
-            },
+            usage = storedUsage(),
+        )
+    }
+
+    private suspend fun storedUsage(): List<StoredUsage> = usage().map { record ->
+        StoredUsage(
+            kind = record.kind,
+            key = record.key,
+            profile = record.profileKind.toStoredProfile(),
+            profileSerial = UNKNOWN_PROFILE_SERIAL,
+            score = record.score,
+            lastUsedEpochMillis = record.lastUsedEpochMillis,
         )
     }
 }
@@ -274,6 +288,7 @@ private fun ShortcutKey.toStoredListedShortcut(
 }
 
 private class EntryBuilder(
+    var icon: StoredIcon? = null,
     var favouriteOrder: Int? = null,
     var folder: StoredFolderMembership? = null,
     var customLabel: String? = null,
@@ -286,7 +301,7 @@ private class EntryBuilder(
         folder = folder,
         customLabel = customLabel,
         hiddenLevel = hiddenLevel,
-        icon = null,
+        icon = icon,
         popupContent = popupContent,
     )
 }

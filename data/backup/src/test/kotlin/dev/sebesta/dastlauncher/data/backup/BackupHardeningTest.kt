@@ -7,7 +7,7 @@ import org.junit.Test
 
 class BackupHardeningTest {
     @Test
-    fun missingSectionsAreNamedAndWarnedAbout() {
+    fun missingSectionsAreNamedInThePlan() {
         val ready = parseText(MINIMAL_BACKUP) as BackupReady
 
         assertTrue(BackupSection.RENAMES in ready.missingSections)
@@ -32,7 +32,7 @@ class BackupHardeningTest {
                 ),
             ),
         )
-        assertTrue(BackupCodec.MISSING_SECTIONS_WARNING in summary.warnings)
+        assertEquals(ready.missingSections, summary.missingSections)
     }
 
     @Test

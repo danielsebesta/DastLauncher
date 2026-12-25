@@ -124,10 +124,12 @@ internal fun readIcon(value: JsonValue): ItemRead<IconChoice> {
     val app = if (obj == null) AppRead.Bad else readApp(obj)
     val pack = obj?.string("packPackage")?.takeIf { it.isNotBlank() }
     val iconName = obj?.string("iconName")?.takeIf { it.isNotBlank() }
+    val notation = obj?.string("notation")?.takeIf { it.isIconNotation() }
+    val named = (pack != null && iconName != null) || notation != null
     return when {
-        obj == null || app is AppRead.Bad || pack == null || iconName == null -> ItemRead.Invalid
+        obj == null || app is AppRead.Bad || !named -> ItemRead.Invalid
         app is AppRead.Private -> ItemRead.Drop
-        app is AppRead.Public -> ItemRead.Keep(IconChoice(app.reference, pack, iconName))
+        app is AppRead.Public -> ItemRead.Keep(IconChoice(app.reference, pack.orEmpty(), iconName.orEmpty(), notation))
         else -> ItemRead.Invalid
     }
 }
@@ -161,3 +163,8 @@ private val BIDI_CONTROLS: Set<Char> = setOf(
     '\u202A', '\u202B', '\u202C', '\u202D', '\u202E',
     '\u2066', '\u2067', '\u2068', '\u2069', '\u200E', '\u200F',
 )
+
+internal fun String.isIconNotation(): Boolean =
+    isNotBlank() && length <= MAX_ICON_NOTATION_LENGTH && none { it.isISOControl() || it in BIDI_CONTROLS }
+
+private const val MAX_ICON_NOTATION_LENGTH: Int = 256

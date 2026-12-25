@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.filled.WavingHand
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.ui.graphics.vector.ImageVector
 
@@ -60,4 +61,5 @@ enum class Illustration(
         { modesSchedule() },
     ),
     ModesNfc(listOf(Icons.Filled.Contactless, Icons.Filled.Check), { modesNfc() }),
+    NoHiddenApps(listOf(Icons.Outlined.Visibility, Icons.Filled.Check), { noHiddenApps() }),
 }

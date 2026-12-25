@@ -16,6 +16,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.percentOffset
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
@@ -69,6 +70,28 @@ class AdjustIconPageTest {
         compose.waitForIdle()
 
         assertEquals(IconConversion.MAX_GLYPH_SCALE_PERCENT, adjustment.glyphScalePercent)
+    }
+
+    @Test
+    fun aSwitchRightAfterASliderKeepsWhereTheSliderEnded() {
+        val sent = mutableListOf<IconConversion>()
+        compose.setContent {
+            DastLauncherTheme {
+                AdjustIconPage(adjustment = adjustment, onAdjust = { sent += it }, onCancel = {}, themed = true)
+            }
+        }
+
+        compose.onNodeWithContentDescription(text(R.string.apppopup_adjust_size)).performTouchInput {
+            down(center)
+            listOf(0.7f, 0.85f, 1f).forEach { moveTo(percentOffset(it, 0.5f)) }
+            up()
+        }
+        compose.runOnIdle { adjustment = sent.first() }
+        compose.onNodeWithText(text(R.string.apppopup_adjust_invert)).performClick()
+        compose.waitForIdle()
+
+        assertTrue(sent.last().invert)
+        assertEquals(IconConversion.MAX_GLYPH_SCALE_PERCENT, sent.last().glyphScalePercent)
     }
 
     @Test

@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- Settings > Home screen > Hidden apps lists every hidden app. Change where an app appears or show it again with one tap; Undo takes it back. An app hidden everywhere could not be found again before.
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed

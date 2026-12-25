@@ -26,6 +26,7 @@ internal class RowPopupModel(
     private val publish: ((RowPopupSession?) -> RowPopupSession?) -> Unit,
     private val onEmpty: (AppEntry) -> Unit = {},
     private val onLaunch: (AppEntry) -> Unit = {},
+    private val onGone: (AppEntry) -> Unit = {},
 ) {
     private var job: Job? = null
     private var openFor: AppEntryId? = null
@@ -129,7 +130,10 @@ internal class RowPopupModel(
 
     fun onIndex(index: AppIndex) {
         val id = openFor ?: return
-        if (index.entryOf(id) == null) close()
+        if (index.entryOf(id) != null) return
+        val gone = openEntry
+        close()
+        gone?.let(onGone)
     }
 
     fun onEvent(event: AppPopupEvent) {

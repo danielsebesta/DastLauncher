@@ -5,10 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -55,15 +51,9 @@ internal fun FillScreenWidget(
     }
     val optionsLabel = stringResource(R.string.widgets_options)
     val appWidgetId = placement.appWidgetId
-    val info = remember(appWidgetId) { session.infoFor(placement) }
-    var reloads by remember { mutableIntStateOf(0) }
-    val view = remember(appWidgetId, reloads, info) {
-        if (appWidgetId != null && info != null) {
-            runCatching { session.createView(appWidgetId, info) }.getOrNull()
-        } else {
-            null
-        }
-    }
+    val hosted = rememberHostedWidget(placement, session)
+    val info = hosted.info
+    val view = hosted.view
     DisposableEffect(view) {
         onDispose { (view?.parent as? ViewGroup)?.removeView(view) }
     }
@@ -89,7 +79,7 @@ internal fun FillScreenWidget(
             actionLabel = stringResource(
                 if (failedToBuild) R.string.widgets_reload else R.string.widgets_unavailable_replace,
             ),
-            onAction = { if (failedToBuild) reloads++ else onReplace() },
+            onAction = { if (failedToBuild) hosted.onReload() else onReplace() },
             onRemove = onRemove,
             modifier = Modifier.fillMaxSize(),
         )

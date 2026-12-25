@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -42,6 +43,7 @@ import dev.sebesta.dastlauncher.feature.widgets.host.WidgetOrphanSweeper
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineSlotActions
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetSlot
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetsSlot
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -59,6 +61,7 @@ class HomeInlineWidgetSlotTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val context: Context = ApplicationProvider.getApplicationContext()
+    private val providerChanges = MutableStateFlow(0)
 
     @Test
     fun `natural height comes from provider targetCellHeight when placement height is unset`() {
@@ -261,8 +264,35 @@ class HomeInlineWidgetSlotTest {
         assertEquals(listOf("clock:true", "fill:true", "add", "remove"), calls)
     }
 
+    @Test
+    fun `a widget whose app was uninstalled turns into the unavailable card at once`() {
+        val manager = FakeWidgetManagerGateway()
+        manager.infos[7] = providerInfo(minResizeHeight = 64)
+        val session = sessionFor(DastAppWidgetHostView(context), manager)
+        compose.setContent {
+            DastLauncherTheme {
+                HomeInlineWidgetSlot(
+                    placement = placement(appWidgetId = 7).copy(heightDp = 120),
+                    session = session,
+                    slot = WidgetSlotState(),
+                    onOptions = {},
+                    onReplace = {},
+                    onRemove = {},
+                    windowHeightDp = 720,
+                )
+            }
+        }
+        compose.onNodeWithText(context.getString(R.string.widgets_unavailable)).assertDoesNotExist()
+
+        manager.infos.clear()
+        providerChanges.value++
+
+        compose.onNodeWithText(context.getString(R.string.widgets_unavailable)).assertExists()
+    }
+
     private fun sessionFor(view: AppWidgetHostView, manager: FakeWidgetManagerGateway): WidgetHostSession {
         val gateway = object : WidgetHostGateway {
+            override val providerChanges = this@HomeInlineWidgetSlotTest.providerChanges
             override fun startListening() = Unit
             override fun stopListening() = Unit
             override fun allocateAppWidgetId(): Int = 7

@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -93,6 +94,7 @@ class WidgetBindCoordinatorTest {
     private class FakeHost(
         private val allocateError: RuntimeException? = null,
     ) : WidgetHostGateway {
+        override val providerChanges = MutableStateFlow(0)
         var allocations = 0
         val deletedIds = mutableListOf<Int>()
 

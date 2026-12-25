@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Opzioni scorciatoia</string>
   <string name="apppopup_undo">Annulla</string>
   <string name="apppopup_notice_search_only">Solo ricerca</string>
-  <string name="apppopup_notice_never">Mai</string>
+  <string name="apppopup_notice_never">Nascosta ovunque. La trovi in Impostazioni &gt; Schermata Home &gt; App nascoste</string>
   <string name="apppopup_notice_shown">Mostrata ovunque</string>
   <string name="apppopup_notice_removed_favourite">Rimossa dai preferiti</string>
   <string name="apppopup_notice_folder_deleted">Cartella eliminata</string>

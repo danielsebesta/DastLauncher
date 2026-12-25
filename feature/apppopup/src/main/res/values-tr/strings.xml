@@ -68,7 +68,7 @@
     <string name="apppopup_shortcut_options">Kısayol seçenekleri</string>
     <string name="apppopup_undo">Geri al</string>
     <string name="apppopup_notice_search_only">Yalnızca aramada</string>
-    <string name="apppopup_notice_never">Asla</string>
+    <string name="apppopup_notice_never">Her yerde gizli. Ayarlar &gt; Ana ekran &gt; Gizli uygulamalar bölümünde bulabilirsiniz</string>
     <string name="apppopup_notice_shown">Her yerde gösteriliyor</string>
     <string name="apppopup_notice_removed_favourite">Favorilerden çıkarıldı</string>
     <string name="apppopup_notice_folder_deleted">Klasör silindi</string>

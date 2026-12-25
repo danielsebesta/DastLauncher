@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Verknüpfungsoptionen</string>
   <string name="apppopup_undo">Rückgängig</string>
   <string name="apppopup_notice_search_only">Nur in der Suche</string>
-  <string name="apppopup_notice_never">Nie</string>
+  <string name="apppopup_notice_never">Überall ausgeblendet. Zu finden unter Einstellungen &gt; Startbildschirm &gt; Ausgeblendete Apps</string>
   <string name="apppopup_notice_shown">Überall angezeigt</string>
   <string name="apppopup_notice_removed_favourite">Aus Favoriten entfernt</string>
   <string name="apppopup_notice_folder_deleted">Ordner gelöscht</string>

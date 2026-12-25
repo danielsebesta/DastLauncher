@@ -71,10 +71,10 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 23. **Icon.** The edit sheet shows the current icon; tapping it opens the icon picker ([customisation.md](customisation.md) section 2.4). "Reset icon" appears when a custom icon is set.
 24. **Hide.** The menu offers the two levels the entry is not at, using the words of [search.md](search.md) section 2.9:
    - "Hide from app list" sets **Search only**: gone from the app list and the rail, still found by search.
-   - "Hide everywhere" sets **Never**: gone from the app list, the rail and search; reachable only from Settings > App list and rail > Hidden apps.
+   - "Hide everywhere" sets **Never**: gone from the app list, the rail and search; reachable only from Settings > Home screen > Hidden apps.
    - "Show in app list" returns a hidden entry to **Shown everywhere**.
 
-   After a change a snackbar names the new level and offers Undo. A hidden favourite stays in favourites and folders ([app-index-and-profiles.md](app-index-and-profiles.md) rule 34), and its sheet still opens there.
+   After a change a snackbar names the new level and offers Undo; after "Hide everywhere" it also says where the entry can be found again (Settings > Home screen > Hidden apps). A hidden favourite stays in favourites and folders ([app-index-and-profiles.md](app-index-and-profiles.md) rule 34), and its sheet still opens there.
 25. **App info and Uninstall** follow [app-index-and-profiles.md](app-index-and-profiles.md) rules 58–61. The system's own dialogs confirm; DastLauncher never uninstalls without them. After uninstalling, every row of the entry disappears within 1 s of the removal event.
 26. When an action fails to start (the system screen is missing, or the profile refuses), the sheet stays open and a snackbar says why.
 
@@ -180,7 +180,7 @@ The App sheet itself has no settings. Related options live elsewhere:
 |---|---|---|---|
 | Row swipe toward the thumb side | Settings > Gestures | Open row popup | [gestures.md](gestures.md) |
 | Row swipe toward the other side | Settings > Gestures | Open row popup | [gestures.md](gestures.md) |
-| Hidden apps | Settings > App list and rail | None hidden | [app-index-and-profiles.md](app-index-and-profiles.md) |
+| Hidden apps | Settings > Home screen | None hidden | [app-index-and-profiles.md](app-index-and-profiles.md) |
 | Notification access and filters | Settings > Notifications and media | See owner | [notifications-and-media.md](notifications-and-media.md) |
 
 ## 5. Accessibility

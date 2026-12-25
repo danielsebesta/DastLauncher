@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Opcje skrótu</string>
   <string name="apppopup_undo">Cofnij</string>
   <string name="apppopup_notice_search_only">Tylko w wyszukiwaniu</string>
-  <string name="apppopup_notice_never">Nigdy</string>
+  <string name="apppopup_notice_never">Ukryta wszędzie. Znajdziesz ją w Ustawienia &gt; Ekran główny &gt; Ukryte aplikacje</string>
   <string name="apppopup_notice_shown">Pokazywane wszędzie</string>
   <string name="apppopup_notice_removed_favourite">Usunięto z ulubionych</string>
   <string name="apppopup_notice_folder_deleted">Folder usunięty</string>

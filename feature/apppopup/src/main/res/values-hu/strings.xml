@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Parancsikon-beállítások</string>
   <string name="apppopup_undo">Visszavonás</string>
   <string name="apppopup_notice_search_only">Csak keresés</string>
-  <string name="apppopup_notice_never">Soha</string>
+  <string name="apppopup_notice_never">Mindenhol elrejtve. Itt találja: Beállítások &gt; Kezdőképernyő &gt; Rejtett alkalmazások</string>
   <string name="apppopup_notice_shown">Mindenhol látható</string>
   <string name="apppopup_notice_removed_favourite">Eltávolítva a kedvencek közül</string>
   <string name="apppopup_notice_folder_deleted">Mappa törölve</string>

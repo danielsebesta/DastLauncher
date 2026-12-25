@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Opciones del atajo</string>
   <string name="apppopup_undo">Deshacer</string>
   <string name="apppopup_notice_search_only">Solo en búsqueda</string>
-  <string name="apppopup_notice_never">Nunca</string>
+  <string name="apppopup_notice_never">Oculta en todas partes. Está en Ajustes &gt; Pantalla principal &gt; Apps ocultas</string>
   <string name="apppopup_notice_shown">Visible en todas partes</string>
   <string name="apppopup_notice_removed_favourite">Quitado de favoritos</string>
   <string name="apppopup_notice_folder_deleted">Carpeta eliminada</string>

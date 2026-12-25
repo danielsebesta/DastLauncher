@@ -124,6 +124,17 @@ class SystemBarIconsTest {
     }
 
     @Test
+    fun `no reported colour turns icons dark without the hint, until a light sheet covers the bar`() {
+        val hint = WallpaperHint(listOf(Color.White), supportsDarkText = false)
+
+        val bare = SystemBarBackdrop.overWallpaper(hint, dim = 0f, statusScrim = Color.Transparent)
+        val underSheet = bare.under(SystemBarOverlay(statusBar = POPUP_SCRIM, navigationBar = Theme.Light.sheet))
+
+        assertEquals(SystemBarIcons(false, false), bare.icons())
+        assertEquals(SystemBarIcons(darkStatusBarIcons = false, darkNavigationBarIcons = true), underSheet.icons())
+    }
+
+    @Test
     fun `a wallpaper that reports no colours gets light icons`() {
         val icons = SystemBarBackdrop.overWallpaper(WallpaperHint.NoColors, dim = 0f, statusScrim = Color.Transparent)
             .icons()

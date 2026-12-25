@@ -25,8 +25,8 @@ data class SystemBarBackdrop(val statusBar: List<Color>, val navigationBar: List
         }
 
         fun overWallpaper(hint: WallpaperHint, dim: Float, statusScrim: Color): SystemBarBackdrop {
-            val unreportedDarkAreas = if (hint.supportsDarkText) emptyList() else listOf(Color.Black)
-            val wallpaper = (dimmedBackgrounds(hint, dim) + unreportedDarkAreas).ifEmpty { listOf(Color.Black) }
+            val reportedBright = if (hint.supportsDarkText) dimmedBackgrounds(hint, dim) else emptyList()
+            val wallpaper = reportedBright.ifEmpty { listOf(Color.Black) }
             return SystemBarBackdrop(
                 statusBar = wallpaper.map { statusScrim.compositeOver(it) },
                 navigationBar = wallpaper,

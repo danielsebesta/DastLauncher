@@ -26,8 +26,9 @@ internal class IconLanding(
     private val contract: GestureNavContract,
     private val profileSerial: Long,
     private val finish: LandingFinish,
+    time: TimeSource,
 ) {
-    private val asked = TimeSource.Monotonic.markNow()
+    private val asked = time.markNow()
     private val launched = icons.lastLaunched
     private val places = setOf(home.layer.place)
     private var sent: LandingSpot? = null

@@ -55,6 +55,8 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TestTimeSource
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -78,12 +80,13 @@ class HomeReturnMotionTest {
     )
 
     private val icons get() = activity.launchIcons
-    private val motion by lazy { HomeReturnMotion(icons, home, carrier) { 0L } }
+    private val motion by lazy { HomeReturnMotion(icons, home, carrier, time) { 0L } }
     private val control = SurfaceControl.Builder().setName("icon").build()
     private val carrier = object : IconCarrier {
         override suspend fun carry(spot: LandingSpot, whileDrawn: suspend (SurfaceControl) -> Unit) =
             if (carrierFails) error("no surface") else delay(carrierMillis).also { whileDrawn(control) }
     }
+    private val time = TestTimeSource()
     private var carrierMillis = 0L
     private var carrierFails = false
     private lateinit var scope: CoroutineScope
@@ -281,7 +284,7 @@ class HomeReturnMotionTest {
         stop()
         resume(contract())
         repeat(8) {
-            Thread.sleep(50)
+            time += 50.milliseconds
             advance(100)
             assertFalse(iconIsHidden())
         }
@@ -347,6 +350,38 @@ class HomeReturnMotionTest {
         advance(1_100)
 
         assertNotNull(icons.echo.request)
+    }
+
+    @Test
+    fun `home reaches its full size although resuming interrupts the settling after a contract`() {
+        show()
+        compose.runOnUiThread { icons.onLaunched("elsewhere") }
+        stop()
+        val afterContract = resume(contract(packageName = "com.other"))
+        advance(32)
+        assertTrue(motion.arrival.value < 1f)
+
+        compose.runOnUiThread { afterContract.cancel() }
+        resume()
+        advance(400)
+
+        assertEquals(1f, motion.arrival.value, 0f)
+    }
+
+    @Test
+    fun `home that is resumed twice in a row still reaches its full size`() {
+        show()
+        compose.runOnUiThread { icons.onLaunched(maps) }
+        stop()
+        val first = resume()
+        advance(64)
+        assertTrue(motion.arrival.value < 1f)
+
+        compose.runOnUiThread { first.cancel() }
+        resume()
+        advance(400)
+
+        assertEquals(1f, motion.arrival.value, 0f)
     }
 
     @Test

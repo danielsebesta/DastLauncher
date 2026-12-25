@@ -6,11 +6,13 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchEcho
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import kotlin.coroutines.coroutineContext
+import kotlin.time.TimeSource
 
 internal class HomeReturnMotion(
     private val icons: LaunchIcons,
     private val home: LandingHome,
     private val carrier: IconCarrier? = null,
+    private val time: TimeSource = TimeSource.Monotonic,
     private val serialOf: (GestureNavContract) -> Long,
 ) {
     val arrival = Animatable(1f)
@@ -33,7 +35,7 @@ internal class HomeReturnMotion(
     suspend fun onContract(contract: GestureNavContract, settle: FiniteAnimationSpec<Float>) {
         isLanding = true
         val landed = try {
-            IconLanding(icons, home, contract, serialOf(contract), finish).land(
+            IconLanding(icons, home, contract, serialOf(contract), finish, time).land(
                 carrier.takeUnless {
                     reducedMotion
                 },
@@ -53,20 +55,19 @@ internal class HomeReturnMotion(
     }
 
     private suspend fun settleAfterLaunch(settle: FiniteAnimationSpec<Float>, bounces: Boolean) {
-        val launch = icons.takeLaunch()
-        val returned = stopped.also { stopped = false }
-        if (launch == null || !returned) return
-        if (bounces) bounce(launch.target)
-        settle(settle)
+        val launch = icons.takeLaunch().takeIf { stopped }
+        stopped = false
+        if (launch != null && bounces) bounce(launch.target)
+        settle(settle, fromSmaller = launch != null)
     }
 
     private fun bounce(target: Any?) {
         if (!reducedMotion) icons.echo.request(target, LaunchEcho.Kind.Returned)
     }
 
-    private suspend fun settle(spec: FiniteAnimationSpec<Float>) {
-        if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) return
-        arrival.snapTo(0f)
+    private suspend fun settle(spec: FiniteAnimationSpec<Float>, fromSmaller: Boolean) {
+        if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) return arrival.snapTo(1f)
+        if (fromSmaller) arrival.snapTo(0f)
         arrival.animateTo(1f, spec)
     }
 }

@@ -51,6 +51,10 @@
   <string name="widgets_unavailable_replace">Csere</string>
   <string name="widgets_could_not_load">A widgetet nem sikerült betölteni</string>
   <string name="widgets_reload">Újratöltés</string>
+  <string name="widgets_not_set_up">A widget nincs beállítva</string>
+  <string name="widgets_app_not_installed">Az alkalmazás nincs telepítve</string>
+  <string name="widgets_updating">Widget frissítése…</string>
+  <string name="widgets_set_up">Beállítás</string>
   <string name="widgets_stack_previous">Előző widget</string>
   <string name="widgets_stack_next">Következő widget</string>
   <string name="widgets_stack_page">%1$d. oldal, összesen %2$d</string>

@@ -51,6 +51,10 @@
     <string name="widgets_unavailable_replace">Değiştir</string>
     <string name="widgets_could_not_load">Widget yüklenemedi</string>
     <string name="widgets_reload">Yeniden yükle</string>
+    <string name="widgets_not_set_up">Widget kurulmadı</string>
+    <string name="widgets_app_not_installed">Uygulama yüklü değil</string>
+    <string name="widgets_updating">Widget güncelleniyor…</string>
+    <string name="widgets_set_up">Kur</string>
     <string name="widgets_stack_previous">Önceki widget</string>
     <string name="widgets_stack_next">Sonraki widget</string>
     <string name="widgets_stack_page">%2$d sayfadan %1$d. sayfa</string>

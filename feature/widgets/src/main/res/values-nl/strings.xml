@@ -51,6 +51,10 @@
   <string name="widgets_unavailable_replace">Vervangen</string>
   <string name="widgets_could_not_load">Widget kon niet worden geladen</string>
   <string name="widgets_reload">Opnieuw laden</string>
+  <string name="widgets_not_set_up">Widget niet ingesteld</string>
+  <string name="widgets_app_not_installed">App niet geïnstalleerd</string>
+  <string name="widgets_updating">Widget wordt bijgewerkt…</string>
+  <string name="widgets_set_up">Instellen</string>
   <string name="widgets_stack_previous">Vorige widget</string>
   <string name="widgets_stack_next">Volgende widget</string>
   <string name="widgets_stack_page">Pagina %1$d van %2$d</string>

@@ -237,7 +237,8 @@ private fun FillScreenOverlay(
     onEvent: (WidgetsEvent) -> Unit,
 ) {
     val filling = state.homeWidgets.firstOrNull { it.fillsScreen } ?: return
-    val optionActions = hostedWidgetOptionActions(placement = filling, actions = placedActions(onEvent))
+    val fillActions = placedActions(onEvent)
+    val optionActions = hostedWidgetOptionActions(placement = filling, actions = fillActions)
     WidgetFillHost(
         label = filling.savedLabel,
         onExit = { onEvent(WidgetsEvent.WidgetFillsScreenRequested(filling.uuid, false)) },
@@ -248,8 +249,7 @@ private fun FillScreenOverlay(
             windowHeightDp = state.windowHeightDp,
             onOptions = { onEvent(WidgetsEvent.WidgetOptionsOpened(filling.uuid)) },
             optionActions = optionActions,
-            onRemove = { onEvent(WidgetsEvent.RemoveWidgetRequested(filling.uuid)) },
-            onReplace = { onEvent(WidgetsEvent.ReplaceWidgetRequested(filling.uuid)) },
+            actions = fillActions,
         )
     }
 }
@@ -315,6 +315,7 @@ private fun placedActions(
     onOptions = { uuid -> onEvent(WidgetsEvent.WidgetOptionsOpened(uuid)) },
     onReplace = { uuid -> onEvent(WidgetsEvent.ReplaceWidgetRequested(uuid)) },
     onRemove = { uuid -> onEvent(WidgetsEvent.RemoveWidgetRequested(uuid)) },
+    onSetUp = { uuid -> onEvent(WidgetsEvent.SetUpRequested(uuid)) },
     onReplaceClock = { uuid, replacesClock -> onEvent(WidgetsEvent.WidgetReplacesClockRequested(uuid, replacesClock)) },
     onFillScreen = { uuid, fills -> onEvent(WidgetsEvent.WidgetFillsScreenRequested(uuid, fills)) },
     onAddAnother = { onEvent(WidgetsEvent.AddAnotherRequested) },

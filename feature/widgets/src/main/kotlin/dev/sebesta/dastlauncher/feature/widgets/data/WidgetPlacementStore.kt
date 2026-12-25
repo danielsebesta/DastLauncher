@@ -24,6 +24,10 @@ interface WidgetPlacementStore {
 
     suspend fun resize(uuid: String, heightDp: Int)
 
+    suspend fun rebind(uuid: String, appWidgetId: Int?) {
+        get(uuid)?.let { save(it.copy(appWidgetId = appWidgetId)) }
+    }
+
     suspend fun setFullWidth(uuid: String, fullWidth: Boolean) = Unit
 
     suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean) = Unit

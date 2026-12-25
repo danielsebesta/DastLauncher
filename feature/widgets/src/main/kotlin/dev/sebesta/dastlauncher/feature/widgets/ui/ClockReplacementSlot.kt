@@ -15,7 +15,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightMetrics
-import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetRecovery
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.WidgetsUiState
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
@@ -54,7 +54,6 @@ private fun ClockReplacementItem(
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current.density
-    val appWidgetId = placement.appWidgetId
     val hosted = rememberHostedWidget(placement, session)
     val info = hosted.info
     val view = hosted.view
@@ -76,19 +75,11 @@ private fun ClockReplacementItem(
         .widgetSides(placement, view, PaddingValues(horizontal = Spacing.Small))
         .then(modifier)
     when {
-        info == null || appWidgetId == null -> WidgetStatusCard(
-            message = stringResource(R.string.widgets_unavailable),
-            actionLabel = stringResource(R.string.widgets_unavailable_replace),
-            onAction = { actions.onReplace(placement.uuid) },
-            onRemove = { actions.onRemove(placement.uuid) },
-            modifier = itemModifier,
-        )
-
-        view == null -> WidgetStatusCard(
-            message = stringResource(R.string.widgets_could_not_load),
-            actionLabel = stringResource(R.string.widgets_reload),
-            onAction = hosted.onReload,
-            onRemove = { actions.onRemove(placement.uuid) },
+        hosted.recovery != WidgetRecovery.Show || info == null || view == null -> WidgetRecoveryCard(
+            recovery = hosted.recovery,
+            label = widgetLabel(placement),
+            onAction = actions.recoveryHandler(placement.uuid, hosted.onReload),
+            heightDp = placement.savedHeightDp(),
             modifier = itemModifier,
         )
 
@@ -127,11 +118,7 @@ private fun ClockWidgetHost(
         windowHeightDp * WidgetHeightMetrics.MAX_WINDOW_PERCENT / 100,
     )
     val maxHeightDp = maxOf(effectiveBounds.maxDp, windowCapDp)
-    val hostedLabel = if (placement.profileKind == WidgetProfileKind.Work) {
-        stringResource(R.string.widgets_label_work, placement.savedLabel)
-    } else {
-        placement.savedLabel
-    }
+    val hostedLabel = widgetLabel(placement)
     WidgetResizeFrame(
         resizing = actions.resizingUuid == placement.uuid,
         heightDp = resolvedHeightDp,

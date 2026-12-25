@@ -133,7 +133,7 @@ private fun resolveStackHeightDp(
         placement.uuid to (
             info?.let {
                 widgetHeightLayout(placement, it, windowHeightDp, density).first
-            } ?: bounds.minDp
+            } ?: placement.savedHeightDp()
             )
     }
     return WidgetStackHeight.of(
@@ -223,7 +223,6 @@ private fun StackedWidgetPage(
 ) {
     val currentOnViewReady by rememberUpdatedState(onViewReady)
     val currentOnTouchDown by rememberUpdatedState(onTouchDown)
-    val appWidgetId = placement.appWidgetId
     val hosted = rememberHostedWidget(placement, session)
     val info = hosted.info
     val view = hosted.view
@@ -242,9 +241,7 @@ private fun StackedWidgetPage(
     )
     InlineItemBody(
         placement = placement,
-        info = info,
-        view = view,
-        onReload = hosted.onReload,
+        hosted = hosted,
         index = pageIndex,
         totalCount = pageCount,
         actions = actions,

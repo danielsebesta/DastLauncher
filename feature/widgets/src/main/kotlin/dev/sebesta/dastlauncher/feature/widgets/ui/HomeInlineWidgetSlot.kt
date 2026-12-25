@@ -23,7 +23,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightMetrics
-import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetRecovery
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.WidgetsViewModel
@@ -200,9 +200,7 @@ private fun SingleInlineWidgetItem(
     onBoundsChange: (Rect?) -> Unit,
 ) {
     val currentOnViewReady by rememberUpdatedState(onViewReady)
-    val appWidgetId = placement.appWidgetId
     val hosted = rememberHostedWidget(placement, session)
-    val info = hosted.info
     val view = hosted.view
     DisposableEffect(view) {
         currentOnViewReady(view)
@@ -210,9 +208,7 @@ private fun SingleInlineWidgetItem(
     }
     InlineItemBody(
         placement = placement,
-        info = info,
-        view = view,
-        onReload = hosted.onReload,
+        hosted = hosted,
         index = index,
         totalCount = totalCount,
         actions = actions,
@@ -230,9 +226,7 @@ private fun SingleInlineWidgetItem(
 @Composable
 internal fun InlineItemBody(
     placement: WidgetPlacement,
-    info: AppWidgetProviderInfo?,
-    view: AppWidgetHostView?,
-    onReload: () -> Unit,
+    hosted: HostedWidget,
     index: Int,
     totalCount: Int,
     actions: HomeInlineSlotActions,
@@ -247,21 +241,14 @@ internal fun InlineItemBody(
     maxHeightDpOverride: Int? = null,
     resizesItself: Boolean = true,
 ) {
-    val appWidgetId = placement.appWidgetId
+    val info = hosted.info
+    val view = hosted.view
     when {
-        info == null || appWidgetId == null -> WidgetStatusCard(
-            message = stringResource(R.string.widgets_unavailable),
-            actionLabel = stringResource(R.string.widgets_unavailable_replace),
-            onAction = { actions.onReplace(placement.uuid) },
-            onRemove = { actions.onRemove(placement.uuid) },
-            modifier = modifier,
-        )
-
-        view == null -> WidgetStatusCard(
-            message = stringResource(R.string.widgets_could_not_load),
-            actionLabel = stringResource(R.string.widgets_reload),
-            onAction = onReload,
-            onRemove = { actions.onRemove(placement.uuid) },
+        hosted.recovery != WidgetRecovery.Show || info == null || view == null -> WidgetRecoveryCard(
+            recovery = hosted.recovery,
+            label = widgetLabel(placement),
+            onAction = actions.recoveryHandler(placement.uuid, hosted.onReload),
+            heightDp = heightDpOverride ?: placement.savedHeightDp(),
             modifier = modifier,
         )
 
@@ -322,11 +309,7 @@ internal fun PlacedWidgetContent(
     heightDpOverride: Int? = null,
     maxHeightDpOverride: Int? = null,
 ) {
-    val hostedLabel = if (placement.profileKind == WidgetProfileKind.Work) {
-        stringResource(R.string.widgets_label_work, placement.savedLabel)
-    } else {
-        placement.savedLabel
-    }
+    val hostedLabel = widgetLabel(placement)
     val optionsLabel = stringResource(R.string.widgets_options)
     val (memberHeightDp, memberMaxHeightDp) = widgetHeightLayout(placement, info, windowHeightDp, density)
     val resolvedHeightDp = heightDpOverride ?: memberHeightDp

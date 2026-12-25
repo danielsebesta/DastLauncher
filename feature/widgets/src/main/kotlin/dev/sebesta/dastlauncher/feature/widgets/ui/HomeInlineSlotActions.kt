@@ -2,11 +2,13 @@ package dev.sebesta.dastlauncher.feature.widgets.ui
 
 import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
+import dev.sebesta.dastlauncher.data.widgets.WidgetRecoveryAction
 
 internal class HomeInlineSlotActions(
     val onOptions: (String) -> Unit,
     val onReplace: (String) -> Unit,
     val onRemove: (String) -> Unit,
+    val onSetUp: (String) -> Unit = {},
     val onReplaceClock: ((String, Boolean) -> Unit)? = null,
     val onFillScreen: ((String, Boolean) -> Unit)? = null,
     val onAddAnother: (() -> Unit)? = null,
@@ -21,3 +23,13 @@ internal class HomeInlineSlotActions(
     val onResizeEnd: () -> Unit = {},
     val onEditorBounds: (Rect?) -> Unit = {},
 )
+
+internal fun HomeInlineSlotActions.recoveryHandler(uuid: String, onReload: () -> Unit): (WidgetRecoveryAction) -> Unit =
+    { action ->
+        when (action) {
+            WidgetRecoveryAction.SetUp -> onSetUp(uuid)
+            WidgetRecoveryAction.Remove -> onRemove(uuid)
+            WidgetRecoveryAction.Replace -> onReplace(uuid)
+            WidgetRecoveryAction.Reload -> onReload()
+        }
+    }

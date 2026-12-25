@@ -1,10 +1,14 @@
 package dev.sebesta.dastlauncher.feature.usagebreaker
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import dev.sebesta.dastlauncher.core.designsystem.motion.rememberReducedMotion
+import dev.sebesta.dastlauncher.core.designsystem.systembars.RequestSystemBarBackdrop
+import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarBackdrop
+import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarLayer
 import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreakerCountdown
 import kotlinx.coroutines.delay
 import kotlin.time.Duration
@@ -24,6 +28,8 @@ fun UsageBreakerPause(
             countdown.tick(BreakerCountdown.TICK_INTERVAL)
         }
     }
+    val page = SystemBarBackdrop.overSurface(MaterialTheme.colorScheme.background)
+    RequestSystemBarBackdrop(page, SystemBarLayer.Overlay)
     UsageBreakerScreen(
         state = UsageBreakerUiState(
             appLabel = appLabel,

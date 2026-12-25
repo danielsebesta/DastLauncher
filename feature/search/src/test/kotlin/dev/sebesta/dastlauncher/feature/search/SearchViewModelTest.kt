@@ -129,19 +129,60 @@ class SearchViewModelTest : SearchViewModelFixture() {
     }
 
     @Test
-    fun `results of the previous text are not shown under the new text`() = runTest {
+    fun `the rows stay until the answer for the new text replaces them at once`() = runTest {
         val viewModel = viewModel()
         viewModel.type("ma")
         val hit = appResult(maps)
         answer("ma", SearchSource.Apps, hit, best = hit)
-        assertEquals(listOf("Maps"), viewModel.appRows().map { (it as SearchRow.App).label })
+        val before = viewModel.state
 
         viewModel.type("mai")
-        assertEquals("mai", viewModel.state.text)
-        assertTrue(viewModel.state.chips.isEmpty())
-        assertNull(viewModel.state.bestMatchKey)
-        val blocks = (viewModel.state.body as SearchBody.Results).blocks
-        assertTrue(blocks.filterIsInstance<SearchBlock.Rows>().all { it.rows.isEmpty() })
+        assertEquals(before.copy(text = "mai"), viewModel.state)
+
+        val mail = appResult(workMail)
+        answer("mai", SearchSource.Apps, mail, best = mail)
+        assertEquals(listOf("Mail"), viewModel.appRows().map { (it as SearchRow.App).label })
+    }
+
+    @Test
+    fun `Enter before the answer for the last letter waits for it and never opens an older result`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        val hit = appResult(maps)
+        answer("ma", SearchSource.Apps, hit, best = hit)
+
+        viewModel.type("mai")
+        viewModel.enter()
+        assertTrue(launcher.started.isEmpty())
+
+        val mail = appResult(workMail)
+        answer("mai", SearchSource.Apps, mail, best = mail)
+        assertEquals(listOf(workMail.id), launcher.started)
+    }
+
+    @Test
+    fun `the first letter keeps the empty view until its answer is there`() = runTest {
+        val viewModel = viewModel()
+        val idle = viewModel.state.body
+
+        viewModel.type("m")
+        assertEquals(idle, viewModel.state.body)
+
+        val hit = appResult(maps)
+        answer("m", SearchSource.Apps, hit, best = hit)
+        assertEquals(listOf("Maps"), viewModel.appRows().map { (it as SearchRow.App).label })
+    }
+
+    @Test
+    fun `the index is kept ready while search is open`() = runTest {
+        val viewModel = viewModel()
+        assertFalse(engine.isWarm)
+
+        viewModel.onEvent(SearchEvent.Opened(""))
+        assertTrue(engine.isWarm)
+
+        viewModel.onEvent(SearchEvent.CloseRequested)
+        assertFalse(engine.isWarm)
     }
 
     @Test

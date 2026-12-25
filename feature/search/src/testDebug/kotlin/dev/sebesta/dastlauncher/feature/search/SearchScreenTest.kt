@@ -265,7 +265,7 @@ internal class SearchScreenTest {
     }
 
     @Test
-    fun searchCrossfadesLoadingToResultsAndRetainsChipsDuringExit() {
+    fun resultsReplaceTheLoadingLineAndTheChipsAtOnce() {
         val loading = SearchUiState(
             text = "ma",
             body = SearchBody.Results(blocks = emptyList(), appsLoading = true),
@@ -282,15 +282,32 @@ internal class SearchScreenTest {
         Snapshot.withMutableSnapshot { state = SearchPreviewData.results.copy(chips = emptyList()) }
         composeRule.mainClock.advanceTimeByFrame()
         composeRule.mainClock.advanceTimeByFrame()
-        composeRule.onNodeWithText(context.getString(R.string.search_loading_apps)).assertExists()
-        composeRule.onNodeWithText("Mail").assertExists()
-        composeRule.onNodeWithText("DuckDuckGo").assertExists()
-
-        composeRule.mainClock.autoAdvance = true
-        composeRule.waitForIdle()
         composeRule.onNodeWithText(context.getString(R.string.search_loading_apps)).assertDoesNotExist()
         composeRule.onNodeWithText("Mail").assertIsDisplayed()
         composeRule.onNodeWithText("DuckDuckGo").assertDoesNotExist()
+    }
+
+    @Test
+    fun theFirstResultsAndTheIdleViewAreNeverDrawnOverEachOther() {
+        val idle = SearchPreviewData.recentlyInstalled
+        val results = appResults("m", listOf("Mail"))
+        var state by mutableStateOf(idle)
+        composeRule.setContent {
+            SearchPreviewTheme { SearchScreen(state = state, onEvent = {}) }
+        }
+        val heading = context.getString(R.string.search_recently_installed_heading)
+        composeRule.onNodeWithText(heading).assertIsDisplayed()
+
+        composeRule.mainClock.autoAdvance = false
+        Snapshot.withMutableSnapshot { state = results }
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.onNodeWithText("Mail").assertIsDisplayed()
+        composeRule.onNodeWithText(heading).assertDoesNotExist()
+
+        Snapshot.withMutableSnapshot { state = idle }
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.onNodeWithText(heading).assertIsDisplayed()
+        composeRule.onNodeWithText("Mail").assertDoesNotExist()
     }
 
     private fun filler() = (1..FILLER_ROWS).map { "Cafe $it" }

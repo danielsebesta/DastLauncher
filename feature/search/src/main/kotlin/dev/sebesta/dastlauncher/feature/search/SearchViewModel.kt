@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.library.ModesStore
@@ -35,6 +36,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
@@ -82,6 +84,7 @@ class SearchViewModel @Inject internal constructor(
     private val recentlyInstalledApps = RecentlyInstalledApps()
 
     private val activeMode = MutableStateFlow<LauncherMode?>(null)
+    private val isOpen = MutableStateFlow(false)
     private var enterPending = false
 
     private var autoLaunch = false
@@ -125,6 +128,7 @@ class SearchViewModel @Inject internal constructor(
                 .collect { activeMode.value = it }
         }
         viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
+        viewModelScope.launch { isOpen.collectLatest { open -> if (open) engine.warmUp() } }
         viewModelScope.launch {
             engine.search(local.map { it.searchKey }.distinctUntilChanged().map { it.first }).collect {
                 response.value = it
@@ -221,7 +225,9 @@ class SearchViewModel @Inject internal constructor(
         options: SearchMenuState,
         mode: LauncherMode?,
     ): SearchUiState {
-        if (local.text.isBlank()) {
+        val answered = response?.takeIf { it.text.isNotBlank() }
+        val isWaitingForTheFirstAnswer = answered == null && index.status != AppIndexStatus.Loading
+        if (local.text.isBlank() || isWaitingForTheFirstAnswer) {
             val recent = if (options.suggestions) {
                 recentlyInstalledApps.from(index, mode).map { it.toRow() }
             } else {
@@ -247,8 +253,7 @@ class SearchViewModel @Inject internal constructor(
                 pendingCommand = local.pendingCommand,
             )
         }
-        val current = response?.takeIf { it.text == local.text }
-        val mapped = mappers.of(index).map(current, banners, local.selectedFilter)
+        val mapped = mappers.of(index).map(answered, banners, local.selectedFilter)
         return SearchUiState(
             text = local.text,
             body = mapped.body,
@@ -270,6 +275,7 @@ class SearchViewModel @Inject internal constructor(
     }
 
     private fun open(initialText: String) {
+        isOpen.value = true
         previousText = ""
         typed = false
         composing = false
@@ -357,6 +363,7 @@ class SearchViewModel @Inject internal constructor(
     }
 
     private fun close(discardText: Boolean = false, requestClose: Boolean = true, force: Boolean = false) {
+        isOpen.value = false
         if (!requestClose && !force && !local.value.editedSinceOpened) return
         enterPending = false
         val text = if (discardText) "" else local.value.text

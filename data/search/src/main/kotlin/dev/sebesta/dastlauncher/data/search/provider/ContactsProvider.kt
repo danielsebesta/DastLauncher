@@ -43,4 +43,6 @@ internal class ContactsProvider(
     private val delegate: SearchProvider = factory.create(SearchSource.Contacts, entries)
 
     override fun search(query: SearchQuery): Flow<List<SearchResult>> = delegate.search(query)
+
+    override suspend fun warmUp() = delegate.warmUp()
 }

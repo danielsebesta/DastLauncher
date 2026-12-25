@@ -16,21 +16,15 @@ class UsageSnapshotTest {
     @Test
     fun `a recorded score maps to its level`() {
         assertEquals(3, snapshot.level(app))
+        assertEquals(7.0, snapshot.score(app), 0.0)
     }
 
     @Test
-    fun `an unrecorded key gets the floor and no last use`() {
+    fun `an unrecorded key has no score, level or last use`() {
         val missing = UsageKey(UsageKind.App, "com.example.missing")
         assertEquals(0, snapshot.level(missing))
-        assertEquals(UsageLevel.FAVOURITE_FLOOR, snapshot.level(missing, floor = UsageLevel.FAVOURITE_FLOOR))
+        assertEquals(0.0, snapshot.score(missing), 0.0)
         assertNull(snapshot.lastUsedMillis(missing))
-    }
-
-    @Test
-    fun `the floor raises a low recorded level but never lowers a high one`() {
-        val rare = UsageKey(UsageKind.App, "com.example.rare")
-        assertEquals(1, snapshot.level(rare, floor = UsageLevel.FAVOURITE_FLOOR))
-        assertEquals(3, snapshot.level(app, floor = UsageLevel.FAVOURITE_FLOOR))
     }
 
     @Test

@@ -8,9 +8,9 @@ import dev.sebesta.dastlauncher.data.search.SearchField
 import dev.sebesta.dastlauncher.data.search.SearchQuery
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.match.FieldRole
+import dev.sebesta.dastlauncher.data.search.rank.EntryIndexer
 import dev.sebesta.dastlauncher.data.search.rank.EntryMatcher
 import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
-import dev.sebesta.dastlauncher.data.search.rank.IndexedEntry
 import dev.sebesta.dastlauncher.data.usage.ProfileKind
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageKind
@@ -29,7 +29,7 @@ class TestApp(
     val hidden: HiddenLevel = HiddenLevel.Everywhere,
     val availability: Availability = Availability.Available,
     val profile: ProfileKind = ProfileKind.Personal,
-    val boosted: Boolean = false,
+    val isFavourite: Boolean = false,
     val id: String = "$title/${profile.name}",
 )
 
@@ -49,7 +49,7 @@ fun TestApp.toEntry(source: SearchSource = SearchSource.Apps): SearchEntry {
         profile = profile,
         hidden = hidden,
         availability = availability,
-        boosted = boosted,
+        isFavourite = isFavourite,
     )
 }
 
@@ -75,9 +75,9 @@ fun rankEntries(
 ): List<EntryResult> {
     val query = SearchQuery(text, normalizer)
     if (!query.isMatchable) return emptyList()
-    val matches = entries.filter { it.hidden != HiddenLevel.Never }.map { IndexedEntry(it, normalizer) }
+    val matches = EntryIndexer(normalizer, Collator.getInstance(locale)::compare).index(entries)
         .mapNotNull { indexed -> EntryMatcher.match(query, indexed)?.let { indexed to it } }
-    return EntryRanker(Collator.getInstance(locale)::compare).rank(matches, usage)
+    return EntryRanker.rank(matches, usage)
 }
 
 fun List<EntryResult>.titles(): List<String> = map { it.entry.title }

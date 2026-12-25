@@ -8,7 +8,7 @@ One field finds everything on the phone: apps, app shortcuts, contacts, calendar
 
 ## 2. Behaviour
 
-Words used in this spec: the **text** is what is in the field. A **block** is one source's group of result rows. **Instant sources** (apps, shortcuts, settings, calculator, unit converter, typed values, web search) answer from memory in the frame of the keystroke. **Streaming sources** (contacts, calendar, files) may answer later. The **best match** is the one result that Enter opens.
+Words used in this spec: the **text** is what is in the field. A **block** is one source's group of result rows. **Leading sources** (commands, apps, calculator, unit converter, typed values, web search) decide what is nearest the field. **Following sources** (shortcuts, settings, contacts, calendar, files) stand behind them. All of them answer from memory. The **best match** is the one result that Enter opens.
 
 ### 2.1 Opening, closing and empty text
 
@@ -19,7 +19,7 @@ Words used in this spec: the **text** is what is in the field. A **block** is on
 5. Closing without opening a result keeps the text and the filter in memory for 30 seconds. Reopening within that time restores them with the whole text selected, so typing replaces it. After 30 seconds search opens empty. Restored text never triggers auto-launch.
 6. Opening a result closes search and discards the text. If the result cannot be opened, search stays open and a snackbar says why. Copying a calculator or converter result keeps search open.
 7. Scrolling the results hides the keyboard. Tapping the field shows it again. Each change of the text scrolls the results back to the best match.
-8. With empty text, the view first shows **Recently installed**: up to 6 apps whose package was first installed (`PackageInfo.firstInstallTime`, never the update time) in the last 21 days, newest first. Preinstalled apps are kept out by the system flag rather than by comparing with DastLauncher's first run, because that mark lives in memory and resets whenever the launcher process restarts. It leaves out DastLauncher itself, system apps (updated ones included), hidden apps of either level, apps a mode hides, Private Space apps, and apps that are suspended or in a paused profile; work apps stay, with their badge. The section follows the app index, so an app appears as soon as it is installed and disappears when it is uninstalled; with no such app there is no heading at all. Its rows behave like every app row (tap opens, long-press opens the app sheet) and carry the `recent_install:` key prefix so they never collide with results. The constants live in `RecentlyInstalledApps`. The first typed character replaces the view with results through the same fade as every phase change. Below it come up to 8 suggested apps, highest usage level first (2.5), then most recently used. They leave out favourites, apps already listed under Recently installed, hidden apps of either hidden level, Private Space apps, and apps that are suspended or in a paused work profile. With neither section to show, or with suggestions turned off (which hides both), the view shows a one-line hint instead. It never shows permission cards, chips or a highlight, and Enter does nothing.
+8. With empty text, the view first shows **Recently installed**: up to 6 apps whose package was first installed (`PackageInfo.firstInstallTime`, never the update time) in the last 21 days, newest first. Preinstalled apps are kept out by the system flag rather than by comparing with DastLauncher's first run, because that mark lives in memory and resets whenever the launcher process restarts. It leaves out DastLauncher itself, system apps (updated ones included), hidden apps of either level, apps a mode hides, Private Space apps, and apps that are suspended or in a paused profile; work apps stay, with their badge. The section follows the app index, so an app appears as soon as it is installed and disappears when it is uninstalled; with no such app there is no heading at all. Its rows behave like every app row (tap opens, long-press opens the app sheet) and carry the `recent_install:` key prefix so they never collide with results. The constants live in `RecentlyInstalledApps`. The first typed character replaces the view with results in one frame, and clearing the text brings it back the same way: the two are never drawn over each other (8b). Below it come up to 8 suggested apps, highest usage level first (2.5), then most recently used. They leave out favourites, apps already listed under Recently installed, hidden apps of either hidden level, Private Space apps, and apps that are suspended or in a paused work profile. With neither section to show, or with suggestions turned off (which hides both), the view shows a one-line hint instead. It never shows permission cards, chips or a highlight, and Enter does nothing.
 
 ### 2.2 Sources
 
@@ -36,6 +36,8 @@ Words used in this spec: the **text** is what is in the field. A **block** is on
 | Typed value | The whole text, when it is a phone number, email address or URL (2.10) | Action chips | Runs the action | Nothing | n/a |
 | Web search | Any non-empty text | One chip per enabled engine | Opens the browser with that engine's results | A browser | Snackbar: no app can open this |
 
+8a. **One keystroke, one change** (maintainer request, 2026-12-25). There is no debounce. The index of names is ready before the first letter: names are split into words and folded only when the apps, their labels or the settings change, and opening search reads the shortcuts, settings and contacts, never typing. All sources answer for the same text and reach the screen as one state. The rows of the previous text stay until then, so the list is never empty between two letters. If a following source is still reading its data 50 ms after the keystroke, which happens at most right after search opened, the leading sources are shown and it is added behind them; an app never moves because of it.
+8b. **Nothing moves under the finger.** Rows are replaced at once, without fades or sliding, the first row stands in its place in the first frame of a new text, and the action chips take their height at once. Only a list the user has dragged stays where it is, until the next letter.
 9. Blocks appear in a fixed order, nearest the field first: Tools (calculator or converter) when the text asks for the answer, Apps, Tools when it does not, Shortcuts, Settings, Contacts, Calendar, Files. Typed-value chips and web chips live in the action chip row, typed-value chips first. Every tool answer is asked for, except a quantity without a target unit: "3d" may be the start of "3D Viewer", so its conversions wait below the apps. The tool block has no heading; its card names itself with the expression. An empty block takes no space. Minimum text length: apps 1 character; shortcuts, settings, contacts and calendar 2; files 3.
 10. A block shows at most: apps 6, shortcuts 3, settings 2, contacts 3, calendar 3, files 3 plus "Browse files". A "Show all (n)" row at the end of a capped block selects that block's filter chip. Filter chips are "All" plus one per block that has results; selecting one shows only that block, uncapped. The filter resets when the text is cleared.
 11. Device settings is a fixed list shipped with the app, at least: Wi-Fi, Bluetooth, mobile network, data usage, aeroplane mode, NFC, display, sound, battery, storage, apps, default apps, notifications, location, security, privacy, accessibility, date and time, languages, keyboard, developer options, about phone, and DastLauncher's own settings. An entry whose screen does not exist on the device is left out.
@@ -70,7 +72,7 @@ An item takes the best tier that any of its fields reaches. T1 to T4 are **stron
 
 20. A one-character text uses T1 to T3 only.
 21. T8 is the last resort, for a name the user half-remembers. Its distance is the Damerau-Levenshtein distance of the optimal string alignment variant: one insertion, deletion, substitution or swap of two neighbouring characters. A typo match never outranks any other match: exact, prefix, word start and initials always come first, then every other weak tier, then T8, whatever the usage. Among typo matches the fewest edits come first (rule 21b).
-21a. Tolerance grows with the text: fewer than 4 characters tolerate nothing, 4 to 7 characters one edit, 8 or more two. The name as a whole and each of its words are compared, so "blutooth" still finds Bluetooth and "nvak" finds Novák.
+21a. Tolerance grows with the text: fewer than 4 characters tolerate nothing, 4 to 7 characters one edit, 8 or more two. The name as a whole and each of its words are compared, so "blutooth" still finds Bluetooth, "nvak" finds Novák and "bnaka" finds both Banka and MojeBanka.
 21b. The typo tier is bounded so that a keystroke stays cheap: names whose length is more than the tolerance away from the text are skipped without a comparison, and only the names no other tier matched are compared at all. Scanning and ranking run off the main thread. T6 still forgives skipped letters before this tier is tried.
 22. Shortcuts, settings, contacts, calendar and files use T1 to T5 and then T8. Files are first filtered by the media index, so for files accent folding is best effort (section 6).
 
@@ -78,72 +80,75 @@ An item takes the best tier that any of its fields reaches. T1 to T4 are **stron
 
 ### 2.5 Ranking inside a block
 
-23. **Usage score.** Every time an item is opened through the launcher its score rises by 1. Scores halve every 14 days (setting "Ranking adapts": Slowly 30 days, Normal 14, Quickly 4; Off records nothing and treats every item as level 0).
-24. **Usage level.** Level 0 is a score below 1; level 1 is 1 to below 3; level 2 is 3 to below 7; level 3 is 7 to below 15; level 4 is 15 to below 31; level 5 is 31 and above. Each level is roughly a doubling of use. At Normal speed, daily use settles near level 4 and weekly use near level 1 or 2. A favourite app and a starred contact are never below level 1. Private Space items are always level 0.
-25. **Rank value** is the usage level minus the tier step. The tier step is 0, 1, 2 for T2, T3, T4 and again 0, 1, 2 for T5, T6, T7. So one tier is worth one level: a word-start match passes a prefix match only when it is used about twice as much, and an initials match only when it is used about four times as much.
-26. Rows in the apps block are ordered by these keys, in order: (a) T1 first; (b) strong before weak; (c) a T8 match after every other weak match, whatever the usage, and between two of them the one with fewer edits first; (d) higher rank value; (e) better tier; (f) a match on the shown name before a match on the original name or package name; (g) available before suspended or paused; (h) earlier match position, by word and then by character; (i) shorter compact name; (j) locale collation of the shown name; (k) personal, then work, then private; then the component name.
-27. Shortcuts, settings and contacts use the same keys with their own usage records. Calendar rows are ordered T1, strong, weak and then soonest first. File rows are ordered T1, strong, weak and then most recently modified first.
+23. **Usage score.** An app counts every launch from the launcher, wherever it was opened: Home, the list, a folder, a notification or search. Each launch adds 1 and the score halves every 7 days, so it says how often and how recently the app is used; it is the launch history that Home's suggestions use too, kept on the phone only. Shortcuts, settings and contacts count what was opened from search, with a half-life of 14 days. Private Space items always have the score 0.
+24. **Usage level.** The suggestions for the empty text (rule 8) group the score of rule 23 for what was opened from search: level 0 is a score below 1; level 1 is 1 to below 3; level 2 is 3 to below 7; level 3 is 7 to below 15; level 4 is 15 to below 31; level 5 is 31 and above.
+25. **The match decides, habits only break ties** (maintainer decision, 2026-12-25). A better tier always comes first, however much a worse match is used: exact, prefix, word start, initials, wildcard, substring, letters in order, package name, typo.
+26. Rows in the apps block are ordered by these keys, in order: (a) better tier; (b) fewer typo edits; (c) a match on the shown name before a match on the original name or package name; (d) higher usage score; (e) a favourite, on Home or in a folder, before an app that is not one; (f) the alphabet of the system language; (g) available before suspended or paused; (h) personal, then work, then private; then the component name.
+27. Shortcuts, settings and contacts use the same keys with their own usage records. Calendar and file rows are ordered by tier and then by time: soonest first, and most recently modified first.
 28. Invariants, whatever the usage data:
     - I1. Usage changes order only. It never adds or removes a result.
     - I2. An exact match is first in its block.
     - I3. A weak match never ranks above a strong match in the same block.
-    - I4. With equal usage levels, the better tier ranks first.
-    - I5. One opening raises an item by at most one level, and an unused item needs three openings to reach level 2.
+    - I4. The better tier ranks first, whatever the usage.
+    - I5. While its name is typed letter by letter, an app that is first stays first as long as no better match appears.
     - I6. Block order never depends on usage.
-    - I7. An app with a strong match is the best match over any contact, event or file, and is shown nearer the field than all of them.
-    - I8. With no usage data, order is tier, then position, then shorter name, then alphabet.
-    - I9. The same text, items, usage levels and states always give the same order.
+    - I7. An app is the best match over any shortcut, setting, contact, event or file, and is shown nearer the field than all of them, unless only a typo found it.
+    - I8. With no usage data and no favourites, order is tier, then alphabet.
+    - I9. The same text, items, usage scores and states always give the same order.
 
 ### 2.6 Best match and Enter
 
-29. The best match is the first candidate that exists in this list: (a) a tool answer that was asked for (rule 9), so "20*4" is 80 also with the app 2048 installed; then the first app with a strong match; (b) a conversion nobody asked for; (c) the first shortcut with a strong match; (d) the first setting with a strong match; (e) the first typed-value chip; (f) the first contact with a strong match; (g) the first event with a strong match; (h) the first file with a strong match; (i) the first app with a weak match; (j) the first weak match in shortcuts, settings, contacts, calendar, files, in that order; (k) the default web engine's chip.
-30. Candidates (a) to (e) come from instant sources. If one exists, the best match is decided in the frame of the keystroke and does not change for that text. Otherwise the decision waits until every streaming source has answered, or 300 ms after the keystroke, whichever is first; it is then final for that text. Enter pressed during the wait acts when the decision is made.
+29. The best match is what stands first: (a) an exact command, or a tool answer that was asked for (rule 9), so "20*4" is 80 also with the app 2048 installed; (b) the first shown app, whatever its tier except a typo. Without either, the first that exists: (c) a conversion nobody asked for; (d) the first shortcut, then setting, with a strong match; (e) the first typed-value chip; (f) the first contact, event, then file with a strong match; (g) an app found through a typo; (h) the first weak match in shortcuts, settings, contacts, calendar, files, in that order; (i) the default web engine's chip.
+30. Candidates (a) and (b) come from leading sources, so Enter opens the first shown app at once, and the best match does not change for that text. Otherwise the decision waits until every source has answered, or 300 ms after the keystroke, whichever is first; it is then final for that text. Enter pressed before the answer for the last letter acts as soon as it is there, always for the text in the field.
 31. The best match is highlighted with a tonal container and an Enter-key icon. Enter, or the keyboard's action key, opens it: an app launches; a tool result is copied; a typed-value chip runs; a web chip opens the browser.
 32. Arrow keys or a D-pad move the highlight to another row or chip; Enter then opens that one. Changing the text returns the highlight to the best match.
 
 ### 2.7 Ranking examples
 
-L0 to L5 are usage levels; where none is given, every item is L0. "No match" means the apps block is empty and, with nothing else matching, the best match is the default web engine's chip.
+Where no usage is given, no item was used. "No match" means the apps block is empty and, with nothing else matching, the best match is the default web engine's chip.
 
 | # | Text | Candidates | Expected order | Reason |
 |---|---|---|---|---|
-| 1 | `c` | Chrome, ČT sport, Google Chat, Slack | Chrome, ČT sport, Google Chat | One letter uses T1–T3: two prefixes (shorter first), then a word start. Slack has only a substring |
-| 2 | `ch` | Chrome, ČHMÚ, Chess, Šachy | ČHMÚ, Chess, Chrome | "ČHMÚ" folds to "chmu". All T2, shorter first. Šachy has "ch" only inside a word and two letters are too few for T5 |
+| 1 | `c` | Chrome, ČT sport, Google Chat, Slack | ČT sport, Chrome, Google Chat | One letter uses T1–T3: two prefixes in Czech alphabetical order ("ch" after "h"), then a word start. Slack has only a substring |
+| 2 | `ch` | Chrome, ČHMÚ, Chess, Šachy | ČHMÚ, Chess, Chrome | "ČHMÚ" folds to "chmu". All T2, by the alphabet. Šachy has "ch" only inside a word and two letters are too few for T5 |
 | 3 | `sachy`, `šachy`, `SACHY` | Šachy, Chess | Šachy | T1 after case and accent folding, whichever way it is typed |
 | 4 | `zpravy` | Seznam Zprávy, Zprávy iDNES, Zprávy | Zprávy, Zprávy iDNES, Seznam Zprávy | T1, T2, T3 |
-| 5 | `wa` | WhatsApp, Wallet, Waze | Waze, Wallet, WhatsApp | Two prefixes (shorter first), then initials W-A |
-| 6 | `wa` | WhatsApp L4, Waze L1, Wallet L0 | WhatsApp, Waze, Wallet | Rank values 4−2, 1−0, 0−0 |
-| 7 | `wa` | WhatsApp L2, Waze L0, Wallet L0 | Waze, Wallet, WhatsApp | Rank values all 0; the better tier wins a tie |
-| 8 | `maps` | Organic Maps L5, Maps L0, Mapy.cz | Maps, Organic Maps, Mapy.cz | I2: exact is first whatever the usage. Mapy.cz is one edit away, so it is found last (T8) |
+| 5 | `wa` | WhatsApp, Wallet, Waze | Wallet, Waze, WhatsApp | Two prefixes, then initials W-A |
+| 6 | `wa` | WhatsApp, used most; Waze, used a little; Wallet | Waze, Wallet, WhatsApp | Usage orders the two prefixes and never lifts the initials over them |
+| 7 | `wa` | Waze (favourite), Wallet, WhatsApp, none used | Waze, Wallet, WhatsApp | With equal usage the favourite comes first |
+| 8 | `maps` | Organic Maps, used most; Maps; Mapy.cz | Maps, Organic Maps, Mapy.cz | I2: exact is first whatever the usage. Mapy.cz is one edit away, so it is found last (T8) |
 | 9 | `mapy` | Mapy.cz, Maps | Mapy.cz, Maps | T2, then T8: a wrong letter is forgiven only as the last tier |
-| 10 | `yt` | YouTube L4, YouTube Music L2, YT Kids L0 | YouTube, YT Kids, YouTube Music | Rank values 4−2, 0−0, 2−2; the tie goes to the prefix |
+| 10 | `yt` | YouTube, used most; YouTube Music, used a little; YT Kids | YT Kids, YouTube, YouTube Music | T2, then two T4 by usage |
 | 11 | `gm` | Google Meet, Google Maps, Gmail | Gmail, Google Maps, Google Meet | T2, then two T4 equal down to the alphabet |
 | 12 | `cd` | Chytrá domácnost, CD přehrávač | CD přehrávač, Chytrá domácnost | T2; then T4 with "Ch" giving the initial "c" |
 | 13 | `chd` | Chytrá domácnost, CD přehrávač | Chytrá domácnost | T4 with "Ch" as one initial. CD přehrávač has no "d" after its "h" |
-| 14 | `book` | Facebook L5, Play Books, Booking | Booking, Play Books, Facebook | T2, T3, then T5. I3: heavy use does not lift a weak match over a strong one |
+| 14 | `book` | Facebook, used most; Play Books; Booking | Booking, Play Books, Facebook | T2, T3, then T5. I3: heavy use does not lift a weak match over a strong one |
 | 15 | `gogle` | Google | Google | T6: a skipped letter; 5 letters found within 6 |
 | 16 | `googel` | Google | Google | T8: two swapped letters are one edit |
 | 17 | `whtasapp` | WhatsApp | WhatsApp | T8: eight letters tolerate one edit, a swap here |
 | 18 | `cmr` | Camera, Chrome | Camera | T6 within 5 letters. Chrome has no "r" after its "m" |
 | 19 | `tgm` | Telegram | No match | The letters are in order but need 8 letters, more than twice 3 |
 | 20 | `sig` | Chat (renamed from Signal), Sigma Calc | Sigma Calc, Chat | Both T2; key (e) puts the shown-name match first. The Chat row shows "Signal" beneath |
-| 21 | `geo` | Geocaching, George (hidden: search only) | George, Geocaching | A search-only app ranks like any other and carries the hidden badge |
+| 21 | `geo` | Geocaching, George (hidden: search only) | Geocaching, George | A search-only app ranks like any other and carries the hidden badge |
 | 22 | `tinder` | Tinder (hidden: never) | No match | A never-shown app is not found even by its exact name |
-| 23 | `outl` | Outlook (work, paused), Outlook (personal) | Outlook personal, Outlook work | Equal until key (f); the paused row is dimmed |
+| 23 | `outl` | Outlook (work, paused), Outlook (personal) | Outlook personal, Outlook work | Equal until key (g); the paused row is dimmed |
 | 24 | `camera` | Fotoaparát (package ends in `camera`), Open Camera | Open Camera, Fotoaparát | T3 is strong; T7 is weak |
 | 25 | `petr` | App Petrol; contact Petr Novák | Apps: Petrol. Contacts: Petr Novák. Best match: Petrol | I7 |
-| 26 | `eva` | App ReVanced; contact Eva Malá | Apps: ReVanced. Contacts: Eva Malá. Best match: Eva Malá | The app is only T5, so candidate (f) comes before (i); decided when contacts answer |
-| 27 | `novak` | Contacts Petra Nováková, Jan Novák, Petr Novotný | Jan Novák, Petra Nováková | Both T2 through the family-first form; shorter first. Novotný does not match |
-| 28 | `777123456` | Contact Jan Novák with that number | Chips: Call, Message, Add contact. Contacts: Jan Novák. Best match: Call | Candidate (e) comes before (f) |
-| 29 | `3d` | App 3D Viewer | Apps: 3D Viewer. Tools: 3 d = 72 h. Best match: 3D Viewer | Candidate (a) comes before (b) |
+| 26 | `eva` | App ReVanced; contact Eva Malá | Apps: ReVanced. Contacts: Eva Malá. Best match: ReVanced | Enter opens the first shown app |
+| 27 | `novak` | Contacts Petra Nováková, Jan Novák, Petr Novotný | Jan Novák, Petra Nováková | Both T2 through the family-first form, by the alphabet. Novotný does not match |
+| 28 | `777123456` | Contact Jan Novák with that number | Chips: Call, Message, Add contact. Contacts: Jan Novák. Best match: Call | Candidate (e) comes before (f) of rule 29 |
+| 29 | `3d` | App 3D Viewer | Apps: 3D Viewer. Tools: 3 d = 72 h. Best match: 3D Viewer | Candidate (b) comes before (c) of rule 29 |
+| 30 | `banka` | MojeBanka, Srubanka | MojeBanka, Srubanka | T3: a word starts at the capital letter; then T5 |
+| 31 | `mb` | MojeBanka | MojeBanka | T4 |
+| 32 | `bnaka` | Banka, MojeBanka | Banka, MojeBanka | T8 on the whole name and on its second word |
 
 ### 2.8 While typing
 
 33. Every change of the text, composing text included, starts a new run and cancels the previous one. A cancelled run never shows results.
-34. Instant sources never wait for streaming sources. The apps block for the new text is drawn in the next frame, so the list never flashes empty.
+34. All sources of a text are drawn as one state in the next frame, with the limits of rule 8a; until then the list keeps the rows of the previous text and never flashes empty.
 35. Each source runs on its own. A source that fails, or takes longer than 1.5 seconds, contributes nothing to that run and shows no error; the other blocks are unaffected and the next run tries again.
-36. While a streaming source is still working, its block keeps the previous rows that still match the new text and drops the rest at once. There are no per-block spinners.
-37. Streaming blocks come after all instant blocks (rule 9), so a late answer never moves an app, tool, shortcut or settings row.
+36. A following source that is still working shows nothing until it answers. There are no per-block spinners.
+37. Following blocks come after the leading ones (rule 9), so a late answer never moves an app or a tool.
 38. While a finger is on the results, no change is applied to the list; it is applied on release.
 39. If a late answer changed which row is under the touch point less than 300 ms before the finger came down, that tap is ignored.
 40. Auto-launch (setting, off by default) launches an app without Enter when all of this holds: the last edit added characters; the text is 2 or more characters; exactly one app matches at any tier; that match is strong; the app is available and not hidden; and the keyboard is not composing. It fires at most once per text, and a screen reader hears "Opening" and the app's name.
@@ -219,9 +224,9 @@ The parser is our own. The text is a calculation only if all of it parses and it
 
 ### 2.13 Performance
 
-69. Instant sources together take at most 8 ms at the 95th percentile for 500 apps and 2,000 shortcuts on the reference device, and their rows are drawn in the next frame after the keystroke. This and the targets below are confirmed or corrected by the first M4 macrobenchmark (key press to the frame that contains app results) and then recorded as budgets.
+69. Matching and ranking 500 apps takes less than 2 ms (a unit test checks the median), and all sources together at most 8 ms at the 95th percentile on the reference device; the rows are drawn in the next frame after the keystroke.
 70. The search surface draws its first frame within 100 ms of the opening gesture ending.
-71. Contact names and the calendar window are read when search first opens after the process starts, not when the launcher starts, and are refreshed when the provider reports a change. The first read takes at most 500 ms for 2,000 contacts; afterwards contacts and calendar answer within 50 ms. The file query starts 150 ms after the last keystroke and answers within 400 ms.
+71. Shortcuts, settings and contact names are read when search opens, not when the launcher starts and not while typing, and contacts are refreshed when their provider reports a change. The first read takes at most 500 ms for 2,000 contacts; afterwards they answer with the other sources. The file query starts 150 ms after the last keystroke and answers within 400 ms.
 
 ### 2.14 Choices made
 
@@ -231,8 +236,8 @@ The parser is our own. The text is a calculation only if all of it parses and it
 | Restore the text for 30 s after closing | Kvaesitso's hold-to-close; openLauncher's two-step Back | Nothing to learn, and it also covers the Home button |
 | No stored query history | openLauncher's frequent searches | Typed text can be a person's name; suggested apps cover the empty view |
 | Tiers, with one typo tier that always ranks last | Kvaesitso's blended fuzzy score | Every result can still be explained and tested, and a name the user spells right is never pushed aside by one they do not |
-| Usage in doubling levels, one tier per level | A continuous blended score | Small differences in use cannot reshuffle results, and the limits are provable (I1–I9) |
-| Best match by an explicit candidate list | Kvaesitso's category priority alone | A weak app match must not beat an exact contact (example 26) |
+| The match first, habits only for ties | A blended score; usage that lifts a worse match | The order can be explained, and the same text always gives the same first result (I1–I9) |
+| Enter opens the first shown app | Waiting for contacts when the app matches only inside its name | What is first on the screen is what opens, at once (maintainer decision, 2026-12-25) |
 | "Never" hidden apps cannot be revealed from search | Kvaesitso's hidden chip; openLauncher's exact-name rule | A reveal control shows anyone holding the phone that something is hidden |
 | Web and typed-value actions as chips by the field | Rows in the list | Late results cannot move them, and they stay within thumb reach |
 | Contacts and events matched by our own matcher | The providers' filter queries | Their accent and case rules are not documented, and Czech names must match |
@@ -305,8 +310,8 @@ Checked against developer.android.com and source.android.com on 2026-12-12.
 
 ## 8. Acceptance criteria
 
-1. Every row of the table in 2.7 passes as a table-driven test of the ranking function, given names, usage levels and item states.
-2. Invariants I1 to I9 hold in property tests over generated names, texts and usage levels.
+1. Every row of the table in 2.7 passes as a table-driven test of the ranking function, given names, usage scores and item states.
+2. Invariants I1 to I9 hold in property tests over generated names, texts and usage scores.
 3. Normalisation tests cover rules 13 to 19, including "Šachy", "ČHMÚ", "Chytrá domácnost", "WhatsApp", "PDFReader", a Cyrillic name, and a device without transliteration.
 4. Usage tests cover rules 23 to 25: level boundaries, halving at each speed, the favourite and starred floor, Off.
 5. Every row of the table in 2.10 passes under the stated locale, and rules 45 to 53 each have at least one test.

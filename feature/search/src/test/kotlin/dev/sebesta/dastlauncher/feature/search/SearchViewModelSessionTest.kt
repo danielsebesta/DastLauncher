@@ -111,6 +111,7 @@ class SearchViewModelSessionTest : SearchViewModelFixture() {
         val viewModel = viewModel()
         assertNull(viewModel.state.store)
         viewModel.type("maps")
+        answer("maps", SearchSource.Apps)
         assertEquals(StoreApp("Play Store"), viewModel.state.store)
     }
 
@@ -119,6 +120,7 @@ class SearchViewModelSessionTest : SearchViewModelFixture() {
         store.store = null
         val viewModel = viewModel()
         viewModel.type("maps")
+        answer("maps", SearchSource.Apps)
         assertNull(viewModel.state.store)
         store.store = StoreApp(null)
         viewModel.onEvent(SearchEvent.Resumed)

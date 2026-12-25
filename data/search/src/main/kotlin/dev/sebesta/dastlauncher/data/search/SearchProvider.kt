@@ -6,4 +6,6 @@ interface SearchProvider {
     val source: SearchSource
 
     fun search(query: SearchQuery): Flow<List<SearchResult>>
+
+    suspend fun warmUp() = Unit
 }

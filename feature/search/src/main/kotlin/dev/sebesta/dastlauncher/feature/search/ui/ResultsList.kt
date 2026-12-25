@@ -1,7 +1,7 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,18 +27,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.feature.search.R
-import dev.sebesta.dastlauncher.feature.search.SearchBody
 import dev.sebesta.dastlauncher.feature.search.SearchEvent
 import dev.sebesta.dastlauncher.feature.search.SearchUiState
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
@@ -45,30 +43,6 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.PreviewSearchConditions
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
-
-private enum class SearchBodyPhase {
-    IdleEmpty,
-    IdleSuggestions,
-    Loading,
-    Results,
-    NoResults,
-}
-
-private fun SearchUiState.bodyPhase(): SearchBodyPhase = when (val current = body) {
-    is SearchBody.Idle -> {
-        if (current.suggestions.isEmpty() && current.recentlyInstalled.isEmpty()) {
-            SearchBodyPhase.IdleEmpty
-        } else {
-            SearchBodyPhase.IdleSuggestions
-        }
-    }
-
-    is SearchBody.Results -> {
-        if (current.appsLoading && current.blocks.isEmpty()) SearchBodyPhase.Loading else SearchBodyPhase.Results
-    }
-
-    SearchBody.NoResults -> SearchBodyPhase.NoResults
-}
 
 @Composable
 internal fun ResultsList(
@@ -81,50 +55,70 @@ internal fun ResultsList(
     contactPhotoLoader: ContactPhotoLoader? = null,
     onOpenAppOptions: (AppEntryId) -> Unit = {},
 ) {
-    val reducedMotion = DastTheme.reducedMotion
+    val rows = @Composable { shown: SearchUiState, shownEntries: List<ResultEntry>, scroll: LazyListState ->
+        ResultRows(
+            entries = shownEntries,
+            listState = scroll,
+            reverse = shown.fieldPosition == FieldPosition.Bottom,
+        ) { item ->
+            ResultItemContent(
+                item = item,
+                onEvent = onEvent,
+                compactBanners = compactBanners,
+                contactPhotoLoader = contactPhotoLoader,
+                onOpenAppOptions = onOpenAppOptions,
+            )
+        }
+    }
+    Box(modifier) {
+        val phase = state.bodyPhase()
+        if (phase.isAnswer) {
+            key(phase) {
+                val scroll = if (phase == SearchBodyPhase.Results) listState else rememberLazyListState()
+                rows(state, entries ?: rememberResultEntries(state), scroll)
+            }
+        } else {
+            WaitingContent(state) { shownState ->
+                rows(shownState, rememberResultEntries(shownState), rememberLazyListState())
+            }
+        }
+    }
+}
+
+@Composable
+private fun rememberResultEntries(state: SearchUiState): List<ResultEntry> =
+    remember(state) { state.resultEntries(state.fieldPosition == FieldPosition.Bottom) }
+
+@Composable
+private fun WaitingContent(state: SearchUiState, content: @Composable (SearchUiState) -> Unit) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    val itemEffects = if (reducedMotion) null else effects
-    val itemPlacement = if (reducedMotion) null else MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     AnimatedStateContent(
         state = state,
         key = { it.bodyPhase() },
-        transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
-        modifier = modifier,
-        label = "search results phase",
-    ) { phase, shownState ->
-        val reverse = shownState.fieldPosition == FieldPosition.Bottom
-        val shownEntries = if (shownState === state && entries != null) {
-            entries
-        } else {
-            remember(shownState) { shownState.resultEntries(reverse) }
-        }
-        val phaseListState = if (phase == SearchBodyPhase.Results) listState else rememberLazyListState()
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().semantics { isTraversalGroup = true },
-            state = phaseListState,
-            contentPadding = PaddingValues(vertical = Spacing.Small),
-            reverseLayout = reverse,
-        ) {
-            items(shownEntries, key = { it.item.key }, contentType = { it.item::class }) { entry ->
-                Box(
-                    modifier = Modifier
-                        .animateItem(
-                            fadeInSpec = itemEffects,
-                            placementSpec = itemPlacement,
-                            fadeOutSpec = itemEffects,
-                        )
-                        .semantics { traversalIndex = entry.order.toFloat() }
-                        .then(if (entry.item.isInset) Modifier.padding(horizontal = SearchLayout.Margin) else Modifier),
-                ) {
-                    ResultItemContent(
-                        item = entry.item,
-                        onEvent = onEvent,
-                        compactBanners = compactBanners,
-                        contactPhotoLoader = contactPhotoLoader,
-                        onOpenAppOptions = onOpenAppOptions,
-                    )
-                }
-            }
+        transitionSpec = { fadeIn(effects) togetherWith ExitTransition.None },
+        label = "search waiting phase",
+    ) { _, shownState -> content(shownState) }
+}
+
+@Composable
+private fun ResultRows(
+    entries: List<ResultEntry>,
+    listState: LazyListState,
+    reverse: Boolean,
+    content: @Composable (ResultItem) -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().semantics { isTraversalGroup = true },
+        state = listState,
+        contentPadding = PaddingValues(vertical = Spacing.Small),
+        reverseLayout = reverse,
+    ) {
+        items(entries, key = { it.item.key }, contentType = { it.item::class }) { entry ->
+            Box(
+                modifier = Modifier
+                    .semantics { traversalIndex = entry.order.toFloat() }
+                    .then(if (entry.item.isInset) Modifier.padding(horizontal = SearchLayout.Margin) else Modifier),
+            ) { content(entry.item) }
         }
     }
 }

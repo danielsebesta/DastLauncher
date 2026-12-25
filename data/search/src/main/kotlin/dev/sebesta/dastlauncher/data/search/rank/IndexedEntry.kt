@@ -11,6 +11,7 @@ internal class IndexedEntry private constructor(
     val entry: SearchEntry,
     val title: IndexedName,
     val fields: List<IndexedField>,
+    val alphabetical: Int,
 ) {
     constructor(entry: SearchEntry, normalizer: TextNormalizer) : this(
         entry,
@@ -19,9 +20,11 @@ internal class IndexedEntry private constructor(
             val text = if (field.role == FieldRole.Package) field.text.substringAfterLast('.') else field.text
             IndexedField(normalizer.index(text), field.role)
         },
+        alphabetical = 0,
     )
 
-    constructor(entry: SearchEntry, previous: IndexedEntry) : this(entry, previous.title, previous.fields)
+    fun of(next: SearchEntry): IndexedEntry = IndexedEntry(next, title, fields, alphabetical)
 
-    val compactTitleLength: Int = title.compact.length
+    fun at(position: Int): IndexedEntry =
+        if (position == alphabetical) this else IndexedEntry(entry, title, fields, position)
 }

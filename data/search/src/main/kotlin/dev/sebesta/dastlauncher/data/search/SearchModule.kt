@@ -13,9 +13,11 @@ import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.search.apps.activeModeForSearch
+import dev.sebesta.dastlauncher.data.search.apps.appStandings
 import dev.sebesta.dastlauncher.data.search.apps.privateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.apps.toSearchEntries
 import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactSource
@@ -112,13 +114,16 @@ internal interface SearchModule {
             modesStore: ModesStore,
             modesOverride: ModesOverrideStore,
             doNotDisturb: DoNotDisturbSource,
+            history: LaunchHistory,
+            library: LibraryStore,
         ): SearchProvider = factory.create(
             SearchSource.Apps,
             combine(
                 index.index,
                 activeModeForSearch(modesStore.modes, modesOverride.manualModeId, doNotDisturb.doNotDisturbOn),
-            ) { appIndex, mode ->
-                appIndex.toSearchEntries(mode) +
+                appStandings(history.ranked(), library.favourites, library.folders),
+            ) { appIndex, mode, standings ->
+                appIndex.toSearchEntries(mode, standings) +
                     listOfNotNull(appIndex.privateSpaceSearchEntry(context))
             }.shareWhileSearching(scope),
         )

@@ -9,7 +9,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -31,18 +33,25 @@ internal class KeepResultsAtStartTest {
 
     private val listState = LazyListState()
     private var text by mutableStateOf("ca")
-    private var lead by mutableStateOf("calendar")
+    private var rows by mutableStateOf((0 until ROWS).toList())
+    private val firstRowSeen = mutableListOf<Int>()
     private var height by mutableStateOf(400.dp)
 
     private fun show() {
         composeRule.setContent {
-            KeepResultsAtStart(listState = listState, text = text, leadKey = lead)
+            val shown = rows
+            KeepResultsAtStart(listState = listState, text = text, results = shown)
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().height(height).testTag(LIST),
+                modifier = Modifier.fillMaxWidth().height(height).testTag(LIST).layout { measurable, constraints ->
+                    val list = measurable.measure(constraints)
+                    val rows = Snapshot.withoutReadObservation { listState.layoutInfo.visibleItemsInfo }
+                    rows.firstOrNull()?.let { firstRowSeen += it.key as Int }
+                    layout(list.width, list.height) { list.place(0, 0) }
+                },
                 state = listState,
                 reverseLayout = true,
             ) {
-                items((0 until ROWS).toList()) { Text(text = "Row $it", modifier = Modifier.height(56.dp)) }
+                items(shown, key = { it }) { Text(text = "Row $it", modifier = Modifier.height(56.dp)) }
             }
         }
         composeRule.waitForIdle()
@@ -63,10 +72,22 @@ internal class KeepResultsAtStartTest {
         show()
         nudge()
 
-        lead = "camera"
+        rows = listOf(NEW_ROW) + rows
         composeRule.waitForIdle()
 
         assertAtStart()
+    }
+
+    @Test
+    fun aNewFirstResultIsAtTheStartInTheVeryFirstFrame() {
+        show()
+        firstRowSeen.clear()
+
+        rows = listOf(NEW_ROW) + rows
+        composeRule.waitForIdle()
+
+        assertAtStart()
+        assertEquals(setOf(NEW_ROW), firstRowSeen.toSet())
     }
 
     @Test
@@ -100,7 +121,7 @@ internal class KeepResultsAtStartTest {
         assertTrue(index > 0)
 
         height = 240.dp
-        lead = "camera"
+        rows = rows + NEW_ROW
         composeRule.waitForIdle()
 
         assertEquals(index, listState.firstVisibleItemIndex)
@@ -109,5 +130,6 @@ internal class KeepResultsAtStartTest {
     private companion object {
         const val LIST = "list"
         const val ROWS = 40
+        const val NEW_ROW = 100
     }
 }

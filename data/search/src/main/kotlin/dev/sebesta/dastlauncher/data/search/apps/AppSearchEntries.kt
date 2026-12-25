@@ -32,20 +32,22 @@ fun AppEntry.usageKey(): UsageKey? =
         UsageKey(UsageKind.App, "${id.packageName}/${id.activityName}", profileKind.toUsageKind())
     }
 
-internal fun AppIndex.toSearchEntries(mode: LauncherMode? = null): List<SearchEntry> {
+internal fun AppIndex.toSearchEntries(
+    mode: LauncherMode? = null,
+    standings: AppStandings = AppStandings(),
+): List<SearchEntry> {
     val apps = searchableApps()
     val extra = modeHiddenExtra(apps, mode)
-    if (extra.isEmpty()) return apps.map { it.toSearchEntry() }
     return apps.map { app ->
         if (app.isModeHidden(extra)) {
-            app.copy(hiddenLevel = ModelHiddenLevel.Never).toSearchEntry()
+            app.copy(hiddenLevel = ModelHiddenLevel.Never).toSearchEntry(standings)
         } else {
-            app.toSearchEntry()
+            app.toSearchEntry(standings)
         }
     }
 }
 
-private fun AppEntry.toSearchEntry() = SearchEntry(
+private fun AppEntry.toSearchEntry(standings: AppStandings) = SearchEntry(
     source = SearchSource.Apps,
     id = id.toSearchId(),
     title = label,
@@ -61,6 +63,8 @@ private fun AppEntry.toSearchEntry() = SearchEntry(
         isProfilePaused -> Availability.Paused
         else -> Availability.Available
     },
+    launchScore = standings.launchScoreOf(this),
+    isFavourite = standings.isFavourite(this),
 )
 
 internal fun ModelProfileKind.toUsageKind(): UsageProfileKind = when (this) {

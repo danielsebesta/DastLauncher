@@ -22,12 +22,14 @@ class BestMatchSelectorTest {
 
     private fun weak(source: SearchSource, title: String) = entryResult(source, title, MatchTier.Substring)
 
+    private fun typo(source: SearchSource, title: String) = entryResult(source, title, MatchTier.Typo)
+
     private val tool = ToolResult.Calculation(CalculatorResult.Value("1+1", "2"))
     private val typed = TypedValueResult(TypedValue.PhoneNumber("777123456"))
     private val web = WebResult(WebEngine.Defaults.first(), "https://duckduckgo.com/?q=x")
 
-    private fun best(vararg rows: Pair<SearchSource, SearchResult>, instantOnly: Boolean = false): SearchResult? =
-        BestMatchSelector.select(rows.groupBy({ it.first }, { it.second }), instantOnly)
+    private fun best(vararg rows: Pair<SearchSource, SearchResult>, leadersOnly: Boolean = false): SearchResult? =
+        BestMatchSelector.select(rows.groupBy({ it.first }, { it.second }), leadersOnly)
 
     private val everything = arrayOf(
         SearchSource.Apps to strong(SearchSource.Apps, "app"),
@@ -67,18 +69,21 @@ class BestMatchSelectorTest {
     }
 
     @Test
-    fun `a quantity nobody asked to convert waits behind a strong app`() {
+    fun `a quantity nobody asked to convert waits behind an app`() {
         val quantity =
             SearchSource.Tools to ToolResult.Conversion(ConversionResult("3 d", listOf(ConversionLine("72", "h"))))
         assertEquals("app", label(best(quantity, SearchSource.Apps to strong(SearchSource.Apps, "app"))))
-        assertEquals("calc", label(best(quantity, SearchSource.Apps to weak(SearchSource.Apps, "app"))))
+        assertEquals("app", label(best(quantity, SearchSource.Apps to weak(SearchSource.Apps, "app"))))
+        assertEquals("calc", label(best(quantity, SearchSource.Apps to typo(SearchSource.Apps, "app"))))
     }
 
     @Test
-    fun `a weak app comes after strong matches of contacts, events and files`() {
-        val weakApp = SearchSource.Apps to weak(SearchSource.Apps, "ReVanced")
-        assertEquals("Eva", label(best(weakApp, SearchSource.Contacts to strong(SearchSource.Contacts, "Eva"))))
-        assertEquals("ReVanced", label(best(weakApp, SearchSource.Contacts to weak(SearchSource.Contacts, "Eva"))))
+    fun `only an app found through a typo comes after strong matches of contacts, events and files`() {
+        val eva = SearchSource.Contacts to strong(SearchSource.Contacts, "Eva")
+        assertEquals("ReVanced", label(best(SearchSource.Apps to weak(SearchSource.Apps, "ReVanced"), eva)))
+        val typo = SearchSource.Apps to typo(SearchSource.Apps, "Evka")
+        assertEquals("Eva", label(best(typo, eva)))
+        assertEquals("Evka", label(best(typo, SearchSource.Contacts to weak(SearchSource.Contacts, "Eva"))))
     }
 
     @Test
@@ -103,10 +108,10 @@ class BestMatchSelectorTest {
     }
 
     @Test
-    fun `instant candidates alone decide without waiting for streaming sources`() {
-        val rows = arrayOf(SearchSource.Apps to weak(SearchSource.Apps, "ReVanced"))
-        assertNull(best(*rows, instantOnly = true))
-        assertEquals("app", label(best(SearchSource.Apps to strong(SearchSource.Apps, "app"), instantOnly = true)))
+    fun `the leaders alone decide without waiting for the other sources`() {
+        assertNull(best(SearchSource.Apps to typo(SearchSource.Apps, "Evka"), leadersOnly = true))
+        assertNull(best(SearchSource.Settings to strong(SearchSource.Settings, "setting"), leadersOnly = true))
+        assertEquals("app", label(best(SearchSource.Apps to strong(SearchSource.Apps, "app"), leadersOnly = true)))
     }
 
     @Test

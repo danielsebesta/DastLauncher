@@ -17,5 +17,11 @@ enum class SearchSource(val minTextLength: Int, val blockCap: Int?, val isStream
 
     val isBlock: Boolean get() = blockCap != null
 
+    val mayFollow: Boolean get() = this in FOLLOWERS
+
     val ranksByUsage: Boolean get() = this != Calendar && this != Files
+
+    private companion object {
+        val FOLLOWERS = setOf(Shortcuts, Settings, Contacts, Calendar, Files)
+    }
 }

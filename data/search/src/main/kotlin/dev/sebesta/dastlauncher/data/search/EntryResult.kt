@@ -5,7 +5,7 @@ import dev.sebesta.dastlauncher.data.search.match.FieldMatch
 data class EntryResult(
     val entry: SearchEntry,
     val match: FieldMatch,
-    val usageLevel: Int,
+    val usage: Double,
 ) : SearchResult {
     override val source: SearchSource get() = entry.source
     override val id: String get() = entry.id

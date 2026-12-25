@@ -37,7 +37,7 @@ internal fun keptIcon(
     index: InstalledIndex,
     draft: ImportDraft,
 ): IconChoice? {
-    val packInstalled = choice.packPackage in device.installedIconPacks
+    val packInstalled = choice.packPackage.isBlank() || choice.packPackage in device.installedIconPacks
     if (!packInstalled) {
         draft.skip(BackupSection.ICON_CHOICES, SkipReason.MISSING_ICON_PACK, choice.packPackage)
         return null
@@ -86,6 +86,9 @@ internal fun adjustSettings(
         val installed = pack in device.installedIconPacks
         if (!installed) draft.skip(BackupSection.SETTINGS, SkipReason.MISSING_ICON_PACK, pack)
         installed
+    }
+    resolved.lists[SettingKey.USAGE_BREAKER_APPS]?.let { entries ->
+        lists[SettingKey.USAGE_BREAKER_APPS] = keptAppEntries(entries, device, index, draft)
     }
     val texts = resolved.texts.toMutableMap()
     val choices = resolved.choices.toMutableMap()

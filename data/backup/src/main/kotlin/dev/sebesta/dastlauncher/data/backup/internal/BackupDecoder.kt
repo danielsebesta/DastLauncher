@@ -56,7 +56,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
     val renames = readSection(obj, "renames", ::readRename)
     val hidden = readSection(obj, "hiddenApps", ::readHidden)
     val popupContent = readSection(obj, "popupContent", ::readPopupContent)
-    val icons = readSection(obj, "iconChoices", ::readIcon)
+    val icons = readIconSection(obj)
     val widgets = readSection(obj, "widgets", ::readWidget)
     val usage = readUsageSection(obj)
     val listed = readListedSection(obj)
@@ -82,6 +82,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
             usageHistory = if (usage.valid) usage.values else null,
         ),
         missingSections = missingSections(obj),
+        keptSections = if (iconSectionOnlyLegacyEmpty(obj)) setOf(BackupSection.ICON_CHOICES) else emptySet(),
         invalidSections = invalidSections(
             mapOf(
                 BackupSection.SETTINGS to settingsInvalid,
@@ -111,7 +112,7 @@ private fun missingSections(obj: JsonValue.Obj): Set<BackupSection> {
     if ("renames" !in obj.fields) missing += BackupSection.RENAMES
     if ("hiddenApps" !in obj.fields) missing += BackupSection.HIDDEN_APPS
     if ("popupContent" !in obj.fields) missing += BackupSection.POPUP_CONTENT
-    if ("iconChoices" !in obj.fields) missing += BackupSection.ICON_CHOICES
+    if (iconSectionMissing(obj)) missing += BackupSection.ICON_CHOICES
     if ("widgets" !in obj.fields) missing += BackupSection.WIDGETS
     return missing
 }

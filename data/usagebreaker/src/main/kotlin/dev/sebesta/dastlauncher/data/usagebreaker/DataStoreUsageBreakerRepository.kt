@@ -63,6 +63,10 @@ internal class DataStoreUsageBreakerRepository internal constructor(
         }
     }
 
+    override suspend fun replaceFlagged(ids: Set<AppEntryId>) {
+        dataStore.edit { preferences -> preferences[FlaggedAppsKey] = FlaggedAppsEncoding.encode(ids) }
+    }
+
     override suspend fun setPauseLength(length: Duration) {
         val seconds = length.inWholeSeconds.coerceIn(UsageBreakerPauseSettings.PAUSE_LENGTH_RANGE_SECONDS)
         dataStore.edit { preferences -> preferences[PauseSecondsKey] = seconds.toInt() }

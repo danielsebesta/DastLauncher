@@ -44,13 +44,17 @@ import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.FakeAppVersionSource
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeBluetoothGlance
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeIconChoices
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLaunchHistory
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeMusicAppStore
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchOptions
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchPreferences
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutResolver
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUndoCopyStore
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreaker
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryBackupLibraryStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryWidgetPlacementStore
@@ -247,6 +251,21 @@ internal class BridgeFixture(
     val usageBreakerPause = FakeUsageBreakerPauseSettings()
     val modesStore = FakeModesStore()
     val modesOverride = FakeModesOverrideStore()
+    val searchOptions = FakeSearchOptions()
+    val bluetooth = FakeBluetoothGlance()
+    val usageBreaker = FakeUsageBreaker()
+    val iconChoices = FakeIconChoices()
+
+    fun extras(using: SettingsRepository = settingsRepo): SettingsExtrasBridge = SettingsExtrasBridge(
+        settings = using,
+        searchOptions = searchOptions,
+        glance = glancePreferences,
+        bluetooth = bluetooth,
+        usageBreaker = usageBreaker,
+        appIndex = appIndex,
+    )
+
+    fun icons(): IconChoiceBackupBridge = IconChoiceBackupBridge(iconChoices, appIndex)
 
     suspend fun arrangeLiveState() {
         settingsRepo.setTheme(ThemeMode.Dark)
@@ -282,6 +301,8 @@ internal class BridgeFixture(
         musicApps = musicApps,
         usageBreakerPause = usageBreakerPause,
         modesStore = modesStore,
+        extras = extras(using),
+        icons = icons(),
     )
 
     fun exportSource(): StoreExportRequestSource =
@@ -295,7 +316,10 @@ internal class BridgeFixture(
         shortcutResolver = FakeShortcutResolver(),
     )
 
-    fun applier(using: SettingsRepository = settingsRepo): StoreBackupApplier = StoreBackupApplier(
+    fun applier(
+        using: SettingsRepository = settingsRepo,
+        icons: IconChoiceBackupBridge = icons(),
+    ): StoreBackupApplier = StoreBackupApplier(
         settings = using,
         launcherSettings = launcher,
         searchPreferences = searchPrefs,
@@ -312,6 +336,8 @@ internal class BridgeFixture(
         shortcutRepository = FakeShortcutRepository(),
         modesStore = modesStore,
         modesOverride = modesOverride,
+        extras = extras(using),
+        icons = icons,
     )
 }
 

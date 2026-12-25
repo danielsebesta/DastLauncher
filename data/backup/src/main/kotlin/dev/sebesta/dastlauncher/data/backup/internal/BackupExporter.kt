@@ -94,10 +94,17 @@ private fun iconsFrom(entries: List<VisibleEntry>): List<IconChoice> = entries.m
     val icon = visible.entry.icon
     val pack = icon?.packPackage?.takeIf { it.isNotBlank() }
     val name = icon?.iconName?.takeIf { it.isNotBlank() }
-    if (pack == null || name == null) {
+    val notation = icon?.notation?.takeIf { it.isIconNotation() }
+    val packNamed = pack != null && name != null
+    if (!packNamed && notation == null) {
         null
     } else {
-        IconChoice(visible.entry.identity.toApp(visible.kind), pack, name)
+        IconChoice(
+            visible.entry.identity.toApp(visible.kind),
+            packPackage = if (packNamed) pack.orEmpty() else "",
+            iconName = if (packNamed) name.orEmpty() else "",
+            notation = notation,
+        )
     }
 }
 

@@ -39,21 +39,21 @@ internal fun planBackupImport(request: ImportRequest): ImportOutcome {
 
 private fun buildPlan(request: ImportRequest): ImportPlan {
     val document = request.ready.document
-    val invalid = request.ready.invalidSections
+    val closed = request.ready.invalidSections + request.ready.missingSections + request.ready.keptSections
     val index = InstalledIndex(request.device.installedApps)
     val draft = ImportDraft()
     val selected = request.selectedSections
-    val settings = appliedSettings(request, document, invalid, index, draft, selected)
-    val favourites = appliedFavourites(document, invalid, selected, request.device, index, draft)
-    val folders = appliedFolders(document, invalid, selected, request.device, index, draft)
-    val renames = appliedRenames(document, invalid, selected, request.device, index, draft)
-    val hidden = appliedHidden(document, invalid, selected, request.device, index, draft)
-    val popupContent = appliedPopupContent(document, invalid, selected, request.device, index, draft)
-    val icons = appliedIcons(document, invalid, selected, request.device, index, draft)
-    val widgets = appliedWidgets(document, invalid, selected, request.device, index, draft)
-    val usage = appliedUsage(document, invalid, selected, request.device, index, draft)
-    val listed = appliedListedShortcuts(document, invalid, selected, request.device, index, draft)
-    val modes = appliedModes(document, invalid, selected, index, draft)
+    val settings = appliedSettings(request, document, closed, index, draft, selected)
+    val favourites = appliedFavourites(document, closed, selected, request.device, index, draft)
+    val folders = appliedFolders(document, closed, selected, request.device, index, draft)
+    val renames = appliedRenames(document, closed, selected, request.device, index, draft)
+    val hidden = appliedHidden(document, closed, selected, request.device, index, draft)
+    val popupContent = appliedPopupContent(document, closed, selected, request.device, index, draft)
+    val icons = appliedIcons(document, closed, selected, request.device, index, draft)
+    val widgets = appliedWidgets(document, closed, selected, request.device, index, draft)
+    val usage = appliedUsage(document, closed, selected, request.device, index, draft)
+    val listed = appliedListedShortcuts(document, closed, selected, request.device, index, draft)
+    val modes = appliedModes(document, closed, selected, index, draft)
     val counts = changedCounts(
         request,
         settings,
@@ -69,7 +69,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
             draft.modeEntriesKeptForMissingApps,
         ),
         skipped = draft.skipped,
-        invalidSections = invalid,
+        invalidSections = request.ready.invalidSections,
         applied = AppliedBackup(
             settings = settings?.settings,
             webSearch = settings?.webSearch,

@@ -35,13 +35,15 @@ internal fun hiddenNode(hidden: HiddenApp): JsonValue.Obj = appNode(
     linkedMapOf("level" to JsonValue.Str(hidden.level.wire)),
 )
 
-internal fun iconNode(choice: IconChoice): JsonValue.Obj = appNode(
-    choice.app,
-    linkedMapOf(
-        "packPackage" to JsonValue.Str(choice.packPackage),
-        "iconName" to JsonValue.Str(choice.iconName),
-    ),
-)
+internal fun iconNode(choice: IconChoice): JsonValue.Obj {
+    val fields = linkedMapOf<String, JsonValue>()
+    if (choice.packPackage.isNotBlank() && choice.iconName.isNotBlank()) {
+        fields["packPackage"] = JsonValue.Str(choice.packPackage)
+        fields["iconName"] = JsonValue.Str(choice.iconName)
+    }
+    choice.notation?.let { fields["notation"] = JsonValue.Str(it) }
+    return appNode(choice.app, fields)
+}
 
 internal fun popupContentNode(choice: PopupContentOverride): JsonValue.Obj = appNode(
     choice.app,

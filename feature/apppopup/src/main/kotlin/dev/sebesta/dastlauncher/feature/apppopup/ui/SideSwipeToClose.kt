@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -18,17 +19,21 @@ internal fun Modifier.closesOnSideSwipe(onClose: () -> Unit): Modifier {
     val haptics = rememberDastHaptics()
     val distance = with(LocalDensity.current) { SideSwipeDistance.toPx() }
     val moved = remember { mutableFloatStateOf(0f) }
+    val closes = remember { mutableStateOf(false) }
     return draggable(
         state = rememberDraggableState { delta ->
-            val before = abs(moved.floatValue)
             moved.floatValue += delta
-            if (before < distance && abs(moved.floatValue) >= distance) {
+            if (!closes.value && abs(moved.floatValue) >= distance) {
+                closes.value = true
                 haptics.perform(DastHaptic.GestureThreshold)
                 onClose()
             }
         },
         orientation = Orientation.Horizontal,
-        onDragStarted = { moved.floatValue = 0f },
+        onDragStarted = {
+            moved.floatValue = 0f
+            closes.value = false
+        },
     )
 }
 

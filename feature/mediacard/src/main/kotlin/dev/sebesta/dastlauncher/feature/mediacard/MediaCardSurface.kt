@@ -47,7 +47,13 @@ internal fun MediaCardSurface(
     val reducedMotion by rememberUpdatedState(DastTheme.reducedMotion)
     val settleSpec by rememberUpdatedState(MaterialTheme.motionScheme.fastSpatialSpec<Float>())
     val currentShown by rememberUpdatedState(shown)
-    LaunchedEffect(resetKey, shown) { if (shown) offset.snapTo(0f) }
+    var travelled by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(resetKey, shown) {
+        if (shown) {
+            travelled = 0f
+            offset.snapTo(0f)
+        }
+    }
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -58,7 +64,6 @@ internal fun MediaCardSurface(
                 alpha = mediaSwipeAlpha(offset.value, widthPx)
             }
             .pointerInput(Unit) {
-                var travelled = 0f
                 detectHorizontalDragGestures(
                     onDragStart = { travelled = offset.value },
                     onDragEnd = {

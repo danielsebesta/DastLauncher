@@ -8,6 +8,7 @@ internal object TargetApp {
     const val ACTION_BUTTON = "home_action_button"
     const val APP_ROW_PREFIX = "home_app_row"
 
+    const val SHEET_ACTIONS = "Actions"
     const val NEXT_TRACK = "Next track"
     const val SEARCH_TEXT = "c"
     const val TYPED_SEARCH_TEXT = "cal"

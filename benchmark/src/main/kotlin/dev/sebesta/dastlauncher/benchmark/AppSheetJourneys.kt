@@ -8,6 +8,7 @@ import java.util.regex.Pattern
 
 private const val MAX_ATTEMPTS = 3
 
+private val SHEET = By.text(TargetApp.SHEET_ACTIONS)
 private val APP_ROW_PATTERN = Pattern.compile("${TargetApp.APP_ROW_PREFIX}.*")
 
 internal fun MacrobenchmarkScope.openAppSheet() {
@@ -18,6 +19,7 @@ internal fun MacrobenchmarkScope.openAppSheet() {
         check(visible.isNotEmpty()) { "The app list shows no rows" }
         try {
             visible[visible.size / 2].longClick()
+            check(device.wait(Until.hasObject(SHEET), TargetApp.WAIT_TIMEOUT_MILLIS)) { "The app sheet did not open" }
             device.waitForIdle()
             return
         } catch (stale: StaleObjectException) {
@@ -28,5 +30,6 @@ internal fun MacrobenchmarkScope.openAppSheet() {
 
 internal fun MacrobenchmarkScope.closeAppSheet() {
     device.pressBack()
+    check(device.wait(Until.gone(SHEET), TargetApp.WAIT_TIMEOUT_MILLIS)) { "The app sheet did not close" }
     device.waitForIdle()
 }

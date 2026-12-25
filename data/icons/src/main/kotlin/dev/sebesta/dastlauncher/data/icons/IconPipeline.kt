@@ -104,7 +104,9 @@ internal class IconPipeline @Inject constructor(
                 is RenderStep.Retry -> excludedPacks += step.packPackage
             }
         }
-        val tweaked = rendered?.let { recoloured(it, stored.conversion, request.appIconShape) }
+        val tweaked = rendered
+            ?.let { recoloured(it, stored.conversion, request.appIconShape) }
+            ?.scaledTo(request.sizePx)
         tweaked?.let { kinds.put(kindCacheKey(request.id, request.style), it.kind) }
         return tweaked
     }
@@ -198,33 +200,32 @@ internal class IconPipeline @Inject constructor(
         AppIconKind.Monochrome,
     )
 
-    private fun foregroundGlyph(drawable: Drawable, sizePx: Int, options: GlyphExtractionOptions): Bitmap? {
-        val visible = IconRenderer.renderForeground(drawable, sizePx)
+    private fun foregroundGlyph(drawable: Drawable, options: GlyphExtractionOptions): Bitmap? {
+        val visible = IconRenderer.renderForeground(drawable, GLYPH_SOURCE_SIZE)
             ?.let { IconTweakRenderer.glyphFromForeground(it, options) } ?: return null
-        val whole = IconRenderer.renderForegroundLayer(drawable, sizePx)
+        val whole = IconRenderer.renderForegroundLayer(drawable, GLYPH_SOURCE_SIZE)
             ?.let { IconTweakRenderer.glyphFromForeground(it, options) }
         return whole ?: visible
     }
 
     private fun derivedPlatformGlyph(
         drawable: Drawable,
-        sizePx: Int,
         conversion: IconConversion,
         shape: AppIconShape,
     ): RenderedIcon? {
         val options = extractionOptions(conversion, shape)
         if (conversion.source != IconConversionSource.ComposedIcon) {
-            foregroundGlyph(drawable, sizePx, options)?.let { return RenderedIcon(it, AppIconKind.Monochrome) }
-            IconRenderer.renderForegroundLayer(drawable, sizePx)
+            foregroundGlyph(drawable, options)?.let { return RenderedIcon(it, AppIconKind.Monochrome) }
+            IconRenderer.renderForegroundLayer(drawable, GLYPH_SOURCE_SIZE)
                 ?.let { layer -> IconTweakRenderer.glyphFromPlatedForeground(layer, options) }
                 ?.let { glyph -> return RenderedIcon(glyph, AppIconKind.Monochrome) }
         }
-        return IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+        return IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, GLYPH_SOURCE_SIZE)
             ?.let { derivedGlyph(it, conversion, shape) }
     }
 
-    private fun tonalGlyph(drawable: Drawable, sizePx: Int, shape: AppIconShape): RenderedIcon? =
-        IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+    private fun tonalGlyph(drawable: Drawable, shape: AppIconShape): RenderedIcon? =
+        IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, GLYPH_SOURCE_SIZE)
             ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap, shape.glyphSafeZone()) }
             ?.let { RenderedIcon(it, AppIconKind.Monochrome) }
 
@@ -294,13 +295,14 @@ internal class IconPipeline @Inject constructor(
         drawable is AdaptiveIconDrawable ->
             IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx, request.appIconShape)
 
-        else -> IconRenderer.renderPackArt(drawable, request.sizePx).let {
-            if (conversion.makesGlyph && conversion != IconConversion.NEUTRAL) {
-                derivedGlyph(it, conversion, request.appIconShape)
-            } else {
-                it
-            }
-        }
+        conversion.makesGlyph && conversion != IconConversion.NEUTRAL ->
+            derivedGlyph(
+                IconRenderer.renderPackArt(drawable, GLYPH_SOURCE_SIZE),
+                conversion,
+                request.appIconShape,
+            )
+
+        else -> IconRenderer.renderPackArt(drawable, request.sizePx)
     }
 
     @Suppress("TooGenericExceptionCaught")
@@ -466,17 +468,17 @@ internal class IconPipeline @Inject constructor(
                                 )
                             }
                     } else {
-                        derivedPlatformGlyph(drawable, request.sizePx, conversion, request.appIconShape)
+                        derivedPlatformGlyph(drawable, conversion, request.appIconShape)
                     }
 
                 IconConversionSource.AdaptiveForeground,
                 IconConversionSource.ComposedIcon,
-                -> derivedPlatformGlyph(drawable, request.sizePx, conversion, request.appIconShape)
+                -> derivedPlatformGlyph(drawable, conversion, request.appIconShape)
 
                 IconConversionSource.ColourIcon -> null
             }
             return glyph?.takeIf { IconTweakRenderer.glyphIsUsable(it.bitmap) }
-                ?: tonalGlyph(drawable, request.sizePx, request.appIconShape)
+                ?: tonalGlyph(drawable, request.appIconShape)
                 ?: categoryFallback(id, request)
                 ?: glyph
         }

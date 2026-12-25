@@ -19,6 +19,8 @@ private const val MID_GREY = 128f
 private const val MAX_CONTRAST_GAIN = 0.8f
 private const val WORKING_SIZE = 96
 
+internal const val GLYPH_SOURCE_SIZE = 2 * WORKING_SIZE
+
 @Suppress("TooManyFunctions")
 internal object IconTweakRenderer {
     fun changesColour(tweaks: IconTweaks): Boolean = tweaks.contrastPercent > 0 || tweaks.invert
@@ -84,7 +86,7 @@ internal object IconTweakRenderer {
             working.height,
             options,
         )
-        return scaledGlyph(alpha, working.width, working.height, source.width, source.height)
+        return madeGlyph(alpha)
     }
 
     fun glyphIsUsable(glyph: Bitmap): Boolean {
@@ -103,7 +105,7 @@ internal object IconTweakRenderer {
             working.height,
             safeZone = safeZone,
         )
-        return scaledGlyph(normalized, working.width, working.height, colour.width, colour.height)
+        return madeGlyph(normalized)
     }
 
     fun glyphFromForeground(source: Bitmap): Bitmap? =
@@ -117,7 +119,7 @@ internal object IconTweakRenderer {
             working.height,
             options,
         ) ?: return null
-        return scaledGlyph(alpha, working.width, working.height, source.width, source.height)
+        return madeGlyph(alpha)
     }
 
     fun glyphFromPlatedForeground(layer: Bitmap, options: GlyphExtractionOptions): Bitmap? {
@@ -128,7 +130,7 @@ internal object IconTweakRenderer {
             working.height,
             options,
         ) ?: return null
-        return scaledGlyph(alpha, working.width, working.height, layer.width, layer.height)
+        return madeGlyph(alpha)
     }
 
     fun resizeGlyph(source: Bitmap, conversion: IconConversion, safeZone: GlyphSafeZone): Bitmap {
@@ -171,8 +173,11 @@ internal object IconTweakRenderer {
         return scaledGlyph(inverted, working.width, working.height, source.width, source.height)
     }
 
+    private fun madeGlyph(alpha: FloatArray): Bitmap =
+        scaledGlyph(alpha, WORKING_SIZE, WORKING_SIZE, WORKING_SIZE, WORKING_SIZE)
+
     private fun workingBitmap(source: Bitmap): Bitmap =
-        if (source.width <= WORKING_SIZE && source.height <= WORKING_SIZE) {
+        if (source.width == WORKING_SIZE && source.height == WORKING_SIZE) {
             source
         } else {
             source.scale(WORKING_SIZE, WORKING_SIZE, true)

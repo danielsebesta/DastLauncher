@@ -28,7 +28,7 @@ class IconTweakRendererTest {
     fun `a mark on an opaque plate becomes the glyph and the plate vanishes`() {
         val glyph = IconTweakRenderer.glyphOf(plate(Color.BLUE, Color.WHITE), contrastPercent = 0)
 
-        assertEquals(255, Color.alpha(glyph.getPixel(CENTRE, CENTRE)))
+        assertEquals(255, Color.alpha(glyph.centrePixel()))
         assertEquals(0, Color.alpha(glyph.getPixel(2, 2)))
     }
 
@@ -36,7 +36,7 @@ class IconTweakRendererTest {
     fun `a mark on a transparent background keeps its own alpha as the glyph`() {
         val glyph = IconTweakRenderer.glyphOf(plate(Color.TRANSPARENT, Color.BLACK), contrastPercent = 0)
 
-        assertEquals(255, Color.alpha(glyph.getPixel(CENTRE, CENTRE)))
+        assertEquals(255, Color.alpha(glyph.centrePixel()))
         assertEquals(0, Color.alpha(glyph.getPixel(2, 2)))
     }
 
@@ -44,7 +44,7 @@ class IconTweakRendererTest {
     fun `the glyph is white so the screen can tint it`() {
         val glyph = IconTweakRenderer.glyphOf(plate(Color.BLUE, Color.YELLOW), contrastPercent = 0)
 
-        assertEquals(Color.WHITE, glyph.getPixel(CENTRE, CENTRE))
+        assertEquals(Color.WHITE, glyph.centrePixel())
     }
 
     @Test
@@ -54,7 +54,7 @@ class IconTweakRendererTest {
         val soft = IconTweakRenderer.glyphOf(faint, contrastPercent = 0)
         val hard = IconTweakRenderer.glyphOf(faint, contrastPercent = IconTweaks.MAX_CONTRAST_PERCENT)
 
-        assertTrue(Color.alpha(soft.getPixel(CENTRE, CENTRE)) > Color.alpha(hard.getPixel(CENTRE, CENTRE)))
+        assertTrue(Color.alpha(soft.centrePixel()) > Color.alpha(hard.centrePixel()))
     }
 
     @Test
@@ -82,3 +82,5 @@ class IconTweakRendererTest {
         assertEquals(true, IconTweakRenderer.changesColour(IconTweaks(invert = true)))
     }
 }
+
+private fun Bitmap.centrePixel(): Int = getPixel(width / 2, height / 2)

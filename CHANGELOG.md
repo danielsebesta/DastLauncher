@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+- An icon looks the same everywhere: in the app list, in the app card and in "Adjust icon". An icon drawn in the wallpaper's colors could come out differently at another size.
+
 ## [0.1.8] - 2026-12-25
 
 ### Added

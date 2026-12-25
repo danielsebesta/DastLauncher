@@ -10,11 +10,12 @@ import dev.sebesta.dastlauncher.data.settings.IconTweaks
 object ThemedIconGlyph {
     fun of(drawable: Drawable, sizePx: Int, shape: AppIconShape, tweaks: IconTweaks): Bitmap? {
         val glyph = plainGlyph(drawable, sizePx, shape, tweaks) ?: return null
-        return if (tweaks.invert) {
+        val shown = if (tweaks.invert) {
             IconTweakRenderer.invertGlyph(glyph, IconConversion.NEUTRAL, shape.glyphSafeZone())
         } else {
             glyph
         }
+        return shown.scaledTo(sizePx)
     }
 
     @Suppress("ReturnCount")
@@ -28,13 +29,13 @@ object ThemedIconGlyph {
             contrastPercent = IconTweakRenderer.resolvedContrastPercent(tweaks, IconConversion.NEUTRAL),
             safeZone = shape.glyphSafeZone(),
         )
-        val foreground = IconRenderer.renderForeground(drawable, sizePx)
+        val foreground = IconRenderer.renderForeground(drawable, GLYPH_SOURCE_SIZE)
             ?.let { IconTweakRenderer.glyphFromForeground(it, options) }
         if (foreground != null && IconTweakRenderer.glyphIsUsable(foreground)) return foreground
-        val composed = IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+        val composed = IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, GLYPH_SOURCE_SIZE)
             ?.let { IconTweakRenderer.glyphOf(it.bitmap, options) }
         return composed?.takeIf { IconTweakRenderer.glyphIsUsable(it) }
-            ?: IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+            ?: IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, GLYPH_SOURCE_SIZE)
                 ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap, shape.glyphSafeZone()) }
     }
 }

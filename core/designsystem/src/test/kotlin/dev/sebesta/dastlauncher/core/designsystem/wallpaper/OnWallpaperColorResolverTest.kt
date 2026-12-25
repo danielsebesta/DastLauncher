@@ -11,6 +11,12 @@ class OnWallpaperColorResolverTest {
     private val white = Color.White
     private val black = Color.Black
     private val midGrey = Color(0xFF808080)
+    private val greys = (0..255 step 5).map { Color(it, it, it) }
+    private val percentSteps = (0..80 step 5).map { it / 100f }
+    private val yellowMothOnBlack = WallpaperHint(
+        colors = listOf(Color(0xFFF1B328), Color(0xFFE08A32), Color(0xFFF0D34E)),
+        supportsDarkText = false,
+    )
 
     @Test
     fun `dark wallpaper gets light text and no scrim`() {
@@ -35,6 +41,51 @@ class OnWallpaperColorResolverTest {
         val colors = resolveOnWallpaperColors(hint, dim = 0.85f)
 
         assertEquals(Color.White, colors.onWallpaper)
+    }
+
+    @Test
+    fun `vivid colours without the dark text hint keep light text at every dim`() {
+        percentSteps.forEach { dim ->
+            assertEquals("dim $dim", Color.White, resolveOnWallpaperColors(yellowMothOnBlack, dim).onWallpaper)
+        }
+    }
+
+    @Test
+    fun `no reported colour turns text dark without the hint`() {
+        greys.forEach { grey ->
+            val hint = WallpaperHint(listOf(grey), supportsDarkText = false)
+            percentSteps.forEach { dim ->
+                assertEquals("$grey at dim $dim", Color.White, resolveOnWallpaperColors(hint, dim).onWallpaper)
+            }
+        }
+    }
+
+    @Test
+    fun `a small dark motif does not turn text light on a hinted wallpaper`() {
+        listOf(
+            listOf(Color(0xFF1B5E20)),
+            listOf(Color.White, Color(0xFF0D47A1)),
+            listOf(Color(0xFFE8F1FB), Color(0xFFB71C1C), Color(0xFF12306B)),
+        ).forEach { colors ->
+            val hint = WallpaperHint(colors, supportsDarkText = true)
+
+            listOf(0f, 0.25f).forEach { dim ->
+                assertEquals("$colors", dim, effectiveWallpaperDim(hint, dim), 0f)
+                assertTrue("$colors at $dim", resolveOnWallpaperColors(hint, dim).onWallpaper.red < 0.2f)
+            }
+            assertEquals("$colors", white, resolveOnWallpaperColors(hint, dim = 0.8f).onWallpaper)
+        }
+    }
+
+    @Test
+    fun `more dim never turns light text dark`() {
+        greys.forEach { grey ->
+            val light = percentSteps.map { dim ->
+                resolveOnWallpaperColors(WallpaperHint(listOf(grey), supportsDarkText = true), dim).onWallpaper ==
+                    Color.White
+            }
+            assertEquals("$grey", light.sorted(), light)
+        }
     }
 
     @Test

@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons.conversion
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.GlyphSafeZone
+import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
@@ -17,6 +18,8 @@ internal object GlyphNormalizer {
     private const val COVERED_THRESHOLD = 0.5f
 
     private const val MAX_UPSCALE = 3f
+
+    private const val OUTLINE_REACH = 2f
 
     data class Measure(
         val left: Int,
@@ -103,8 +106,14 @@ internal object GlyphNormalizer {
         }
     }
 
-    fun dilate(alpha: FloatArray, width: Int, height: Int, radius: Int): FloatArray {
-        if (radius <= 0) return alpha.copyOf()
+    fun outlined(alpha: FloatArray, width: Int, height: Int, outlinePercent: Int): FloatArray {
+        val share = outlinePercent.coerceIn(0, IconConversion.MAX_OUTLINE_PERCENT).toFloat() /
+            IconConversion.MAX_OUTLINE_PERCENT
+        return if (share > 0f) dilate(alpha, width, height, OUTLINE_REACH * share) else alpha
+    }
+
+    fun dilate(alpha: FloatArray, width: Int, height: Int, radius: Float): FloatArray {
+        if (radius <= 0f) return alpha.copyOf()
         val result = FloatArray(alpha.size)
         for (y in 0 until height) {
             for (x in 0 until width) {
@@ -120,17 +129,18 @@ internal object GlyphNormalizer {
         height: Int,
         x: Int,
         y: Int,
-        radius: Int,
+        radius: Float,
     ): Float {
         var best = 0f
-        for (dy in -radius..radius) {
-            for (dx in -radius..radius) {
+        val span = ceil(radius).toInt()
+        for (dy in -span..span) {
+            for (dx in -span..span) {
                 val nx = x + dx
                 val ny = y + dy
-                val distance = sqrt((dx * dx + dy * dy).toFloat())
-                if (nx in 0 until width && ny in 0 until height && distance <= radius) {
-                    val falloff = if (distance <= radius - 1) 1f else radius - distance
-                    best = max(best, alpha[ny * width + nx] * falloff.coerceIn(0f, 1f))
+                if (nx in 0 until width && ny in 0 until height) {
+                    val distance = sqrt((dx * dx + dy * dy).toFloat())
+                    val reached = (radius + 1f - distance).coerceIn(0f, 1f)
+                    best = max(best, alpha[ny * width + nx] * reached)
                 }
             }
         }

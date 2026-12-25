@@ -219,10 +219,21 @@ class GlyphNormalizerTest {
     fun `empty mask stays empty and dilation thickens strokes`() {
         assertTrue(GlyphNormalizer.measure(GlyphNormalizer.normalize(canvas(), size, size), size, size).isEmpty)
         val alpha = canvas().also { block(it, left = 46, top = 20, width = 4, height = 56) }
-        val dilated = GlyphNormalizer.dilate(alpha, size, size, radius = 2)
+        val dilated = GlyphNormalizer.dilate(alpha, size, size, radius = 2f)
         val before = GlyphNormalizer.measure(alpha, size, size).boxWidth
         val after = GlyphNormalizer.measure(dilated, size, size).boxWidth
         assertTrue("before $before after $after", after >= before + 2)
-        assertEquals(alpha.toList(), GlyphNormalizer.dilate(alpha, size, size, radius = 0).toList())
+        assertEquals(alpha.toList(), GlyphNormalizer.dilate(alpha, size, size, radius = 0f).toList())
+    }
+
+    @Test
+    fun `every step of thickness adds ink to a stroke`() {
+        val alpha = canvas().also { block(it, left = 46, top = 20, width = 4, height = 56) }
+
+        val ink = (0..IconConversion.MAX_OUTLINE_PERCENT step 5).map { percent ->
+            GlyphNormalizer.outlined(alpha, size, size, percent).sum()
+        }
+
+        ink.zipWithNext().forEach { (thinner, thicker) -> assertTrue("$thicker after $thinner", thicker > thinner) }
     }
 }

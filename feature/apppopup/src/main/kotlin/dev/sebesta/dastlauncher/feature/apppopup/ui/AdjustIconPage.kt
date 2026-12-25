@@ -162,7 +162,7 @@ private val OFFERED_SOURCES = listOf(
 )
 
 private const val PREVIEW_ENLARGEMENT = 2f
-private const val PERCENT_STEP = 10
+private const val PERCENT_STEP = 5
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable

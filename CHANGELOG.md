@@ -7,6 +7,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Changed
 - Adjusting an icon is live: size, thickness, background removal and contrast change the icon while you move the slider, not after you let go. The brightness and dot size of the dot clock work the same way.
+- Thickness of an icon grows evenly from the first step. Nothing changed below 70 % before.
 
 ## [0.1.8] - 2026-12-25
 

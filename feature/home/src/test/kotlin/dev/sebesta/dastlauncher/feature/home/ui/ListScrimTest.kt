@@ -53,4 +53,35 @@ class ListScrimTest {
         scrim.fraction.snapTo(0.4f)
         assertFalse(scrim.carriesText)
     }
+
+    @Test
+    fun theScrimAndTheListFadeWithTheProgressOfBack() = runTest {
+        val scrim = ListScrim()
+        scrim.opening = true
+        scrim.fraction.snapTo(1f)
+
+        assertEquals(
+            listOf(1f, 0.75f, 0f, 0f),
+            listOf(0f, 0.25f, 1f, 2f).map { progress ->
+                scrim.backProgress = progress
+                scrim.visible
+            },
+        )
+    }
+
+    @Test
+    fun aConfirmedBackGoesOnFromWhatThePreviewShowed() = runTest {
+        val scrim = ListScrim()
+        scrim.opening = true
+        scrim.fraction.snapTo(1f)
+        scrim.backProgress = 0.4f
+        val previewed = scrim.listAlpha
+
+        scrim.leaveAsPreviewed()
+
+        assertEquals(previewed, scrim.listAlpha, 0f)
+        assertEquals(previewed, scrim.visible, 0f)
+        scrim.settle()
+        assertEquals(1f, scrim.listAlpha, 0f)
+    }
 }

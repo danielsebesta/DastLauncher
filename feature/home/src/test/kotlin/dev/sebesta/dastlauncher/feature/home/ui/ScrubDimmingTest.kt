@@ -36,7 +36,7 @@ class ScrubDimmingTest {
                     entryItemIndexes = listOf(0, 4, 8, 12, 16),
                     reducedMotion = reducedMotion,
                 )
-                mask = columnMask(column, rememberListScrim(column.coversHome, reducedMotion))
+                mask = columnMask(column, rememberListScrim(column, reducedMotion))
                 Box {
                     val read = listOf(column.masked, column.coversHome, column.scrubbingList)
                     SideEffect { if (read.isNotEmpty()) compositions++ }

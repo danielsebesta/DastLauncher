@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import android.view.ViewConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -26,6 +27,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.min
+
+private val TAP_TIMEOUT_MILLIS = ViewConfiguration.getTapTimeout().toLong()
 
 @Composable
 internal fun Modifier.homeTouchArbiter(
@@ -68,10 +72,7 @@ internal fun Modifier.homeTouchArbiter(
                                         feed(change.toDown(currentClassify(change.position)))
                                     }
                                     longPress?.cancel()
-                                    longPress = launch {
-                                        delay(longPressMillis)
-                                        feed(ArbiterInput.LongPressElapsed)
-                                    }
+                                    longPress = launch { timeHeldTouch(longPressMillis, ::feed) }
                                 }
 
                                 change.changedToUpIgnoreConsumed() -> {
@@ -102,6 +103,14 @@ internal fun Modifier.homeTouchArbiter(
             throw cancelled
         }
     }
+}
+
+private suspend fun timeHeldTouch(longPressMillis: Long, feed: (ArbiterInput) -> Unit) {
+    val hold = min(TAP_TIMEOUT_MILLIS, longPressMillis)
+    delay(hold)
+    feed(ArbiterInput.HoldElapsed)
+    delay(longPressMillis - hold)
+    feed(ArbiterInput.LongPressElapsed)
 }
 
 private fun PointerInputChange.toDown(target: TouchTarget) =

@@ -156,6 +156,8 @@ internal class HomeGestures(
 
     var usableTop = 0f
     var usableBottom = Float.MAX_VALUE
+    var backEdgeWidth = 0
+    private var touchDownMs: Long? = null
     private var touchStartedInSystemRegion = false
     private var touchCaughtTheList = false
 
@@ -165,6 +167,7 @@ internal class HomeGestures(
 
     @Suppress("CyclomaticComplexMethod")
     fun classify(position: Offset): TouchTarget {
+        touchDownMs = eventTimeMs
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
@@ -186,7 +189,7 @@ internal class HomeGestures(
                 position = position,
                 actionButtonBounds = actionButtonBounds,
                 headerBounds = headerBounds(),
-                inRail = inRail,
+                rail = if (inRail) railTargetAt(position.x, controller.layout, backEdgeWidth) else null,
                 inClockWidget = inClockWidget,
                 inWidget = inWidget,
                 inMediaCard = inMediaCard,
@@ -249,7 +252,8 @@ internal class HomeGestures(
 
     private fun handleRail(effect: ArbiterEffect): Boolean {
         if (effect is ArbiterEffect.RailDown) emptySpaceDoubleTap.clear()
-        return railDoubleTap.handle(effect, eventTimeMs ?: clock())
+        val touchedMs = touchDownMs.takeIf { effect is ArbiterEffect.RailDown }
+        return railDoubleTap.handle(effect, touchedMs ?: eventTimeMs ?: clock())
     }
 
     private fun handleRow(effect: ArbiterEffect) {
@@ -483,11 +487,16 @@ private fun editorAt(position: Offset, vararg slots: WidgetSlotState): Boolean =
 private fun LayoutCoordinates?.containsInWindow(position: Offset): Boolean =
     this?.takeIf { it.isAttached }?.boundsInWindow()?.contains(position) == true
 
+private fun railTargetAt(x: Float, layout: RailLayout, backEdgeWidth: Int): TouchTarget {
+    val fromWindowEdge = if (layout.thumbSide == ThumbSide.Right) layout.windowWidth - x else x
+    return if (fromWindowEdge < backEdgeWidth) TouchTarget.RailAtBackEdge else TouchTarget.Rail
+}
+
 private fun touchTargetAt(
     position: Offset,
     actionButtonBounds: Rect,
     headerBounds: Rect,
-    inRail: Boolean,
+    rail: TouchTarget?,
     inClockWidget: Boolean,
     inWidget: Boolean,
     inMediaCard: Boolean,
@@ -502,7 +511,7 @@ private fun touchTargetAt(
 
     headerBounds.contains(position) -> TouchTarget.Header
 
-    inRail -> TouchTarget.Rail
+    rail != null -> rail
 
     inWidget -> TouchTarget.Widget
 

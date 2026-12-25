@@ -3,6 +3,8 @@ package dev.sebesta.dastlauncher.feature.home.arbiter
 internal sealed interface TouchTarget {
     data object Rail : TouchTarget
 
+    data object RailAtBackEdge : TouchTarget
+
     data object ActionButton : TouchTarget
 
     data class Row(

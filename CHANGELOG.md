@@ -6,15 +6,20 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- Search calculates more: powers with `**`, the remainder (`10 % 3`), `cbrt()`, angles in radians with `rad()`, and percentages in words (`20% of 150`, `20 % z 150`).
+- Search is a programmer's calculator too: numbers with `0x`, `0b` and `0o`, the operators `&`, `|`, `xor`, `~`, `<<` and `>>`, and conversions such as `255 to hex` or `42 base 2`. One card shows the decimal, hexadecimal, binary and octal form, and a tap copies the one you want.
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed
+- Answers in Search are a card right by the search field, above the apps. A tap copies the answer and confirms it with a check mark.
 - Vibrations follow one rule everywhere. A long press feels like a long press on Home too, sliders and widget stacks tick at every step, closing Search or a card by a swipe is felt once, and nothing vibrates twice for one gesture.
 - Going home with the gesture, the window of the app turns into its icon: the icon grows out of the middle of the window, shrinks with it and settles in its place.
 - Every letter of the alphabet rail stays at the same height: at rest, under your finger, in the app list and when you choose a widget. Under the finger the letters only bow sideways. The sliders replace the three sizes and "Rail moves with your finger"; your choice carries over.
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
+- `512 KB` in Search means kilobytes, not kilobits, and large conversions no longer round their whole digits (`1 TiB to B`).
+- Words such as "pie" no longer turn into a calculation in Search.
 - When an app disappears while its sheet or card is open, a message says so instead of the sheet just closing.
 - A widget whose app was uninstalled turns into "Widget unavailable" right away and offers a replacement.
 - Turning the phone keeps the name you are typing for an app, a folder or a shortcut.

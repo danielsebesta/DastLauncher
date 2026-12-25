@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
-import java.util.UUID
 import javax.inject.Inject
 
 data class ModesUiState(
@@ -58,15 +57,6 @@ class ModesViewModel @Inject constructor(
                 ),
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ModesUiState(isLoaded = false))
-
-    fun addMode(onCreated: (String) -> Unit) {
-        val current = state.value
-        if (!current.canAddMode) return
-        val mode = LauncherMode(id = UUID.randomUUID().toString(), name = "")
-        viewModelScope.launch {
-            onCreated(mode.id)
-        }
-    }
 
     fun saveMode(mode: LauncherMode) {
         if (!ModeEditorRules.isSaveableName(mode.name)) return

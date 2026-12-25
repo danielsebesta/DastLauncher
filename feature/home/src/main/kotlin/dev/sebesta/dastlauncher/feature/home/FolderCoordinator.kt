@@ -51,14 +51,7 @@ internal class FolderCoordinator(
 
             is AppPopupEvent.Rename -> writes.rename(folderId, event.name)
 
-            is AppPopupEvent.MoveMember -> {
-                val shortcut = shortcutMember(event.memberId)
-                if (shortcut != null) {
-                    writes.moveShortcut(folderId, shortcut.key, event.up)
-                } else {
-                    member(event.memberId)?.let { writes.move(folderId, it, event.up) }
-                }
-            }
+            is AppPopupEvent.MoveMember -> move(folderId, event)
 
             is AppPopupEvent.RemoveMember -> {
                 val shortcut = shortcutMember(event.memberId)
@@ -113,6 +106,14 @@ internal class FolderCoordinator(
             else -> Unit
         }
     }
+
+    private fun move(folderId: Long, event: AppPopupEvent.MoveMember) {
+        val member = memberOf(event.memberId) ?: return
+        memberOf(event.ontoId)?.let { onto -> writes.move(folderId, member, onto) }
+    }
+
+    private fun memberOf(id: String): HomeFolderMember? =
+        shortcutMember(id)?.let(HomeFolderMember::Shortcut) ?: member(id)?.let(HomeFolderMember::App)
 
     private fun member(id: String): AppEntry? = appIndex.index.value.entries.firstOrNull { rowId(it.id) == id }
 }

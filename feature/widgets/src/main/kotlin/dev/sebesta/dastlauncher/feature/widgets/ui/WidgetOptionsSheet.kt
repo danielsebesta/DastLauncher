@@ -39,14 +39,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -87,10 +86,8 @@ internal fun WidgetOptionsContent(
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
-        Text(
+        SheetTitle(
             text = state.label,
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
         )
         SegmentedCardGroup { layoutAndSettingsRows(state = state, onEvent = onEvent) }
         SegmentedCardGroup { placementRows(state = state, onEvent = onEvent) }

@@ -640,6 +640,7 @@ class HomeViewModel @Inject internal constructor(
         launcher = appLauncher,
         isHomeApp = homeRoleRepository.isHomeApp,
         scope = viewModelScope,
+        background = derivationDispatcher,
         change = { transform -> local.update { it.copy(sheet = transform(it.sheet)) } },
         onUndoable = { action, label -> viewModelScope.launch { offerUndo(action, label) } },
     )
@@ -708,7 +709,6 @@ class HomeViewModel @Inject internal constructor(
         writes = FolderController(
             source = homeFolders,
             scope = viewModelScope,
-            index = { appIndex.index.value },
             onGone = { id -> folders.gone(id) },
         ),
         launches = launches,
@@ -1568,6 +1568,7 @@ class HomeViewModel @Inject internal constructor(
                 rows.library.folders.firstOrNull { it.id == id }
                     ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications), rows.shortcuts) }
             },
+            folderApps = index.appsForFolder(local.folderSheet),
             rowPopup = local.rowPopup?.let {
                 index.rowPopupOf(it, isHomeApp, preferences.thumbSide, rows.switches.popupContent)
             },

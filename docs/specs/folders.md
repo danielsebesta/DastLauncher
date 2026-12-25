@@ -20,10 +20,11 @@ A folder groups apps into one named favourites row, so a set of related apps tak
 3. **Folder sheet.** Header with the name and member count, the member rows, and **Rename**, **Edit members** and
    **Delete folder** (app-popup rules 36–39). Every change applies at once. The home host handles the sheet's events:
    a tap on a member launches it and closes the sheet; a long-press opens that app's App sheet on top, and closing it
-   returns to the folder; a member's row swipe works as on home (rule 7); Rename trims and refuses a blank name (up to 30 characters); Move up/down moves a member one
-   place among the apps the sheet shows; Add apps lists every personal and work app with the members checked; removing
-   the last member, or confirming Delete folder, deletes the folder and closes the sheet. The apps stay installed and
-   in the app list.
+   returns to the folder; a member's row swipe works as on home (rule 7); Rename trims and refuses a blank name (up to
+   30 characters); a member moves to the place where it is dropped among the members the sheet shows; Add apps opens
+   the same picker as Add favorites, with real icons, letters and a search field, and lists every personal and work
+   app with the members checked; removing the last member, or confirming Delete folder, deletes the folder and closes
+   the sheet. The apps stay installed and in the app list.
 4. **Creating and joining.** The App sheet of a personal or work app offers **Folder**: a picker with every folder
    (checked where the app is a member) and "New folder". Checking applies at once. "New folder" creates a folder with
    this app as its first member and appends its row to the end of the favourites. An app may be a favourite and a

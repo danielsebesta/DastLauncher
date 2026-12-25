@@ -35,6 +35,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsPageColumn
+import dev.sebesta.dastlauncher.feature.settings.ui.endsAboveNavigationBar
 
 @Composable
 internal fun BackupScreen(
@@ -77,7 +78,7 @@ internal fun BackupScreen(
                 exit = fadeOut(effects) + shrinkVertically(spatial),
                 label = "backup progress",
             ) { label ->
-                BackupProgressRow(label = stringResource(label))
+                BackupProgressRow(label = stringResource(label), modifier = Modifier.endsAboveNavigationBar())
             }
         }
     }

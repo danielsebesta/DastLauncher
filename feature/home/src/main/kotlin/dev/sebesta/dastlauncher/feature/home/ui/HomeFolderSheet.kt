@@ -16,6 +16,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -37,6 +38,7 @@ import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
+import dev.sebesta.dastlauncher.feature.apppopup.R as PopupR
 
 @Composable
 internal fun HomeFolderSheet(
@@ -44,6 +46,7 @@ internal fun HomeFolderSheet(
     thumbSide: ThumbSide,
     onEvent: (HomeEvent) -> Unit,
     popupWidgets: PopupWidgets? = null,
+    apps: List<AppSection> = emptyList(),
     gestures: GestureBindings = GestureBindings.Defaults,
     covered: Boolean = false,
 ) {
@@ -86,12 +89,31 @@ internal fun HomeFolderSheet(
         visible = content != null,
         onExit = { if (content == null) retained = null },
         memberIcon = { member -> FolderMemberIcon(member) },
+        appPicker = { onDone -> FolderAppPicker(active, apps, onEvent, onDone) },
         memberSwipe = memberSwipe,
         folderWidget = if (popupWidgets != null && widgetOwner != null) {
             { popupWidgets.slot(widgetOwner) }
         } else {
             null
         },
+    )
+}
+
+@Composable
+private fun FolderAppPicker(
+    folder: FolderSheetContent,
+    apps: List<AppSection>,
+    onEvent: (HomeEvent) -> Unit,
+    onDone: () -> Unit,
+) {
+    AppPickerSheet(
+        title = stringResource(PopupR.string.apppopup_add_apps),
+        sections = apps,
+        chosen = remember(folder.members) { folder.members.mapTo(HashSet()) { it.id } },
+        onToggle = { app, member ->
+            onEvent(HomeFolderEvent.Sheet(AppPopupEvent.CandidateMembership(rowId(app.id), member)))
+        },
+        onDismiss = onDone,
     )
 }
 

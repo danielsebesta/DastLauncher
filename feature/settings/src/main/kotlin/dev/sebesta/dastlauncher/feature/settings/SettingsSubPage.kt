@@ -3,11 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings
 import android.graphics.drawable.Drawable
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
@@ -35,6 +31,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.TextSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.ThemeSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.settingsPageInsets
 
 @Composable
 internal fun SettingsSubPage(
@@ -53,9 +50,7 @@ internal fun SettingsSubPage(
     Column(
         Modifier
             .fillMaxSize()
-            .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
-            )
+            .windowInsetsPadding(settingsPageInsets())
             .nestedScroll(scroll.nestedScrollConnection)
             .graphicsLayer {
                 val progress = backProgress()

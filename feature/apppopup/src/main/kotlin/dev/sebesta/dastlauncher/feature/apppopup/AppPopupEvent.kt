@@ -63,7 +63,7 @@ sealed interface AppPopupEvent {
 
     data object BackToFolder : AppPopupEvent
 
-    data class MoveMember(val memberId: String, val up: Boolean) : AppPopupEvent
+    data class MoveMember(val memberId: String, val ontoId: String) : AppPopupEvent
 
     data class RemoveMember(val memberId: String) : AppPopupEvent
 

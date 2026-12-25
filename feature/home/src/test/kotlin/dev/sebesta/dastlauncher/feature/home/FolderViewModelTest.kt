@@ -6,6 +6,8 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
@@ -35,6 +37,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -45,6 +48,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfile
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -64,6 +68,7 @@ class FolderViewModelTest {
     private val maps = app("Maps")
     private val music = app("Music")
     private val notes = app("Notes")
+    private val goneApp = FolderMember.App(AppKey("com.example.gone", "Main", LibraryProfile.Personal))
     private val vault = PreviewData.entry("Vault", "V", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
 
     private fun app(label: String) = PreviewData.apps.first { it.label == label }
@@ -164,8 +169,7 @@ class FolderViewModelTest {
         val sheet = viewModel.ready().folderSheet!!
         assertEquals("Travel", sheet.name)
         assertEquals(listOf("Maps", "Music"), viewModel.memberLabels())
-        assertTrue(sheet.candidates.any { it.name == "Notes" && !it.selected })
-        assertTrue(sheet.candidates.any { it.name == "Maps" && it.selected })
+        assertTrue(viewModel.ready().folderApps.any { section -> notes in section.entries })
     }
 
     @Test
@@ -261,22 +265,36 @@ class FolderViewModelTest {
         assertEquals("Trips", viewModel.ready().folderSheet!!.name)
     }
 
+    private fun sheetId(app: AppEntry) = "${app.id.packageName}/Main/0"
+
     @Test
-    fun membersMoveUpAndDownByOnePlace() = runTest {
+    fun aMemberTakesThePlaceOfAnother() = runTest {
         val (viewModel, id) = withFolder(maps, music, notes)
         viewModel.onEvent(HomeFolderEvent.Opened(id))
 
-        viewModel.sheetEvent(AppPopupEvent.MoveMember(memberId = "${notes.id.packageName}/Main/0", up = true))
+        viewModel.sheetEvent(AppPopupEvent.MoveMember(sheetId(notes), ontoId = sheetId(music)))
         runCurrent()
         assertEquals(listOf("Maps", "Notes", "Music"), viewModel.memberLabels())
 
-        viewModel.sheetEvent(AppPopupEvent.MoveMember(memberId = "${maps.id.packageName}/Main/0", up = false))
+        viewModel.sheetEvent(AppPopupEvent.MoveMember(sheetId(maps), ontoId = sheetId(music)))
         runCurrent()
-        assertEquals(listOf("Notes", "Maps", "Music"), viewModel.memberLabels())
+        assertEquals(listOf("Notes", "Music", "Maps"), viewModel.memberLabels())
+    }
 
-        viewModel.sheetEvent(AppPopupEvent.MoveMember(memberId = "${notes.id.packageName}/Main/0", up = true))
+    @Test
+    fun aMemberMovesPastOneThatIsNotShown() = runTest {
+        val (viewModel, id) = withFolder(maps, music)
+        folderSource.stored.update { folders ->
+            folders.map { folder -> folder.copy(members = folder.members.toMutableList().apply { add(1, goneApp) }) }
+        }
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
         runCurrent()
-        assertEquals(listOf("Notes", "Maps", "Music"), viewModel.memberLabels())
+
+        viewModel.sheetEvent(AppPopupEvent.MoveMember(sheetId(maps), ontoId = sheetId(music)))
+        runCurrent()
+
+        assertEquals(listOf("Music", "Maps"), viewModel.memberLabels())
+        assertTrue(goneApp in folderSource.stored.value.single().members)
     }
 
     @Test

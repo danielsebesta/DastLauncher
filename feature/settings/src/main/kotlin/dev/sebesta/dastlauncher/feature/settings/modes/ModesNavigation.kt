@@ -15,8 +15,6 @@ internal object ModesNavigation {
         SearchableSetting.ModeDelete,
     )
 
-    fun isEditorRow(entry: SearchableSetting?): Boolean = entry in editorRows
-
     fun highlightFor(
         entry: SearchableSetting?,
         hasModes: Boolean,

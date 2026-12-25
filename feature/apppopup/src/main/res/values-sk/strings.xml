@@ -59,9 +59,9 @@
   <string name="apppopup_delete">Odstrániť</string>
   <string name="apppopup_move_up">Posunúť nahor</string>
   <string name="apppopup_move_down">Posunúť nadol</string>
-  <string name="apppopup_reorder">Zmeniť poradie</string>
+  <string name="apppopup_move_member">Presunúť %1$s</string>
   <string name="apppopup_reorder_favourites">Upraviť poradie</string>
-  <string name="apppopup_remove">Odobrať</string>
+  <string name="apppopup_remove_member">Odobrať %1$s</string>
   <string name="apppopup_add_apps">Pridať aplikácie</string>
   <string name="apppopup_open_app_sheet">Otvoriť ponuku pre %1$s</string>
   <string name="apppopup_app_options">Možnosti aplikácie</string>
@@ -132,10 +132,10 @@
   <string name="apppopup_notification_dismissed">Oznámenie zahodené</string>
   <string name="apppopup_cant_dismiss">Nedá sa zahodiť</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d aplikácia</item>
-    <item quantity="few">%1$d aplikácie</item>
-    <item quantity="many">%1$d aplikácie</item>
-    <item quantity="other">%1$d aplikácií</item>
+    <item quantity="one">%1$d položka</item>
+    <item quantity="few">%1$d položky</item>
+    <item quantity="many">%1$d položky</item>
+    <item quantity="other">%1$d položiek</item>
   </plurals>
   <string name="apppopup_notification_just_now">Práve teraz</string>
   <string name="apppopup_you">Vy</string>

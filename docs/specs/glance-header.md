@@ -177,7 +177,7 @@ All settings live in **Settings > Clock and header** (with quick toggles in the 
 | Show running timer | Switch (active when notification access is on) | On |
 | Weather from an installed app | Switch + compatible app picker | Off |
 | Clock style | Style grid in the long-press sheet; list picker in Settings | Default |
-| Dot-matrix brightness and dot size | Sliders in the clock-style sheet, shown for that style | 100 % / 75 % |
+| Dot-matrix brightness and dot size | Sliders in the clock-style sheet, shown for that style; the clock follows them while the thumb moves | 100 % / 75 % |
 | Dot-matrix seconds and date | Switches in the clock-style sheet, shown for that style | Off / Off |
 | Clock tap opens | App picker | System Clock (alarms) |
 | Date tap opens | App picker | Default Calendar app |

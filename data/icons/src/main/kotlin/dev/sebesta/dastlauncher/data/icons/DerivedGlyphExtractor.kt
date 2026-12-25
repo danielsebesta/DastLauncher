@@ -29,7 +29,6 @@ private const val HAZE_MAX = 0.6f
 private const val LIFTED_COVERAGE_MIN = 0.045f
 private const val USABLE_COVERAGE_MAX = 0.92f
 private const val USABLE_BOX_FILL_MAX = 0.82f
-private const val OUTLINE_RADIUS_MAX = 3
 private const val ALPHA_SHIFT = 24
 private const val WHITE_RGB = 0x00FFFFFF
 private const val COVERAGE_THRESHOLD = 0.5f
@@ -191,18 +190,7 @@ internal object DerivedGlyphExtractor {
         height: Int,
         options: GlyphExtractionOptions,
     ): FloatArray {
-        val outlined = if (options.outlinePercent > 0) {
-            val radius = max(
-                1,
-                (
-                    options.outlinePercent.coerceIn(0, IconConversion.MAX_OUTLINE_PERCENT).toFloat() /
-                        IconConversion.MAX_OUTLINE_PERCENT * OUTLINE_RADIUS_MAX
-                    ).toInt(),
-            )
-            GlyphNormalizer.dilate(alpha, width, height, radius)
-        } else {
-            alpha
-        }
+        val outlined = GlyphNormalizer.outlined(alpha, width, height, options.outlinePercent)
         return GlyphNormalizer.normalize(
             outlined,
             width,

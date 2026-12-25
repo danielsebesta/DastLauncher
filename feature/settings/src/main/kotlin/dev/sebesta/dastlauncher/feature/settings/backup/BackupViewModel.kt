@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.datastore.SettingsDefaultsReset
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupReady
@@ -15,18 +16,23 @@ import dev.sebesta.dastlauncher.data.backup.DecryptedBackup
 import dev.sebesta.dastlauncher.data.backup.EncryptedBackupCodec
 import dev.sebesta.dastlauncher.data.backup.EncryptedBackupRefusal
 import dev.sebesta.dastlauncher.data.backup.EncryptedBackupRefused
+import dev.sebesta.dastlauncher.data.backup.ExportRequest
+import dev.sebesta.dastlauncher.data.backup.ImportOutcome
 import dev.sebesta.dastlauncher.data.backup.ImportPlan
 import dev.sebesta.dastlauncher.data.backup.ImportRefused
 import dev.sebesta.dastlauncher.data.backup.ImportSummary
 import dev.sebesta.dastlauncher.data.backup.UnencryptedBackup
 import dev.sebesta.dastlauncher.feature.settings.R
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import javax.inject.Inject
 
@@ -41,6 +47,7 @@ internal class BackupViewModel @Inject constructor(
     private val installOrigin: InstallOriginSource,
     private val settingsDefaultsReset: SettingsDefaultsReset,
     private val undoCopy: BackupUndoCopyStore,
+    @DefaultDispatcher private val worker: CoroutineDispatcher,
 ) : ViewModel() {
     internal constructor(
         context: Context,
@@ -51,6 +58,7 @@ internal class BackupViewModel @Inject constructor(
         installOrigin: InstallOriginSource,
         settingsDefaultsReset: SettingsDefaultsReset,
         undoCopy: BackupUndoCopyStore,
+        worker: CoroutineDispatcher,
         today: () -> LocalDate,
     ) : this(
         context,
@@ -61,6 +69,7 @@ internal class BackupViewModel @Inject constructor(
         installOrigin,
         settingsDefaultsReset,
         undoCopy,
+        worker,
     ) {
         this.today = today
     }
@@ -190,23 +199,8 @@ internal class BackupViewModel @Inject constructor(
             machine.update { it.copy(step = BackupStep.Exporting, notice = null) }
             val writtenOn = exportDate ?: today()
             try {
-                val written = guarded {
-                    val secret = password?.takeIf { it.isNotEmpty() }
-                    val request = exportRequests.exportRequest(writtenOn).copy(includeNfcTags = secret != null)
-                    val plaintext = BackupCodec.serialise(BackupCodec.export(request)).encodeToByteArray()
-                    try {
-                        require(plaintext.size <= BackupCodec.MAX_DOCUMENT_BYTES) {
-                            "Backup document is over the import size ceiling"
-                        }
-                        val bytes = if (secret == null) {
-                            plaintext
-                        } else {
-                            EncryptedBackupCodec.encrypt(plaintext, secret)
-                        }
-                        documents.write(uri, bytes)
-                    } finally {
-                        if (secret != null) plaintext.fill(0)
-                    }
+                val written = withContext(NonCancellable) {
+                    guarded { documents.write(uri, exportedBytes(writtenOn, password)) }
                 }
                 if (written.isFailure) discard(uri)
                 val notice = if (written.isSuccess) {
@@ -218,6 +212,24 @@ internal class BackupViewModel @Inject constructor(
             } finally {
                 password?.fill(NULL_CHAR)
             }
+        }
+    }
+
+    private suspend fun exportedBytes(writtenOn: LocalDate, password: CharArray?): ByteArray {
+        val secret = password?.takeIf { it.isNotEmpty() }
+        val request = exportRequests.exportRequest(writtenOn).copy(includeNfcTags = secret != null)
+        val plaintext = plainBytes(request)
+        if (secret == null) return plaintext
+        return try {
+            withContext(worker) { EncryptedBackupCodec.encrypt(plaintext, secret) }
+        } finally {
+            plaintext.fill(0)
+        }
+    }
+
+    private suspend fun plainBytes(request: ExportRequest): ByteArray = withContext(worker) {
+        BackupCodec.serialise(BackupCodec.export(request)).encodeToByteArray().also {
+            require(it.size <= BackupCodec.MAX_DOCUMENT_BYTES) { "Backup document is over the import size ceiling" }
         }
     }
 
@@ -255,7 +267,7 @@ internal class BackupViewModel @Inject constructor(
         viewModelScope.launch {
             machine.update { it.copy(step = BackupStep.Reading, notice = null) }
             val read = try {
-                guarded { EncryptedBackupCodec.decrypt(bytes, password) }
+                guarded { withContext(worker) { EncryptedBackupCodec.decrypt(bytes, password) } }
             } finally {
                 password.fill(NULL_CHAR)
             }
@@ -285,18 +297,24 @@ internal class BackupViewModel @Inject constructor(
         EncryptedBackupRefusal.MALFORMED -> BackupStep.Refused(BackupRefusal.INVALID_FILE)
     }
 
-    private suspend fun parseStep(bytes: ByteArray): BackupStep = when (val read = BackupCodec.parse(bytes)) {
-        is BackupRefused -> BackupStep.Refused(BackupRefusal.of(read.reason))
-        is BackupReady -> plan(read, selected)
-    }
+    private suspend fun parseStep(bytes: ByteArray): BackupStep =
+        when (val read = withContext(worker) { BackupCodec.parse(bytes) }) {
+            is BackupRefused -> BackupStep.Refused(BackupRefusal.of(read.reason))
+            is BackupReady -> plan(read, selected)
+        }
 
     private suspend fun plan(ready: BackupReady, sections: Set<BackupSection>): BackupStep {
-        val outcome = guarded { BackupCodec.planImport(importRequests.importRequest(ready, sections)) }
+        val outcome = guarded { planned(ready, sections) }
             .getOrElse { return BackupStep.Refused(BackupRefusal.READ_FAILED) }
         return when (outcome) {
             is ImportRefused -> BackupStep.Refused(BackupRefusal.of(outcome.reason))
             is ImportSummary -> confirm(ready, outcome.plan, sections)
         }
+    }
+
+    private suspend fun planned(ready: BackupReady, sections: Set<BackupSection>): ImportOutcome {
+        val request = importRequests.importRequest(ready, sections)
+        return withContext(worker) { BackupCodec.planImport(request) }
     }
 
     private fun confirm(ready: BackupReady, plan: ImportPlan, sections: Set<BackupSection>): BackupStep {
@@ -356,9 +374,7 @@ internal class BackupViewModel @Inject constructor(
     private fun resetSettings() {
         viewModelScope.launch {
             machine.update { it.copy(step = BackupStep.Applying, notice = null) }
-            val snapshot = guarded {
-                BackupCodec.serialise(BackupCodec.export(exportRequests.exportRequest(today()))).encodeToByteArray()
-            }
+            val snapshot = guarded { plainBytes(exportRequests.exportRequest(today())) }
             resetUndoBytes = snapshot.getOrNull()
             val cleared = guarded { settingsDefaultsReset.reset() }
             machine.update {
@@ -381,14 +397,10 @@ internal class BackupViewModel @Inject constructor(
         viewModelScope.launch {
             machine.update { it.copy(step = BackupStep.Applying, notice = null) }
             val undone = guarded {
-                when (val read = BackupCodec.parse(bytes)) {
+                when (val read = withContext(worker) { BackupCodec.parse(bytes) }) {
                     is BackupRefused -> error("undo snapshot unreadable")
 
-                    is BackupReady -> when (
-                        val outcome = BackupCodec.planImport(
-                            importRequests.importRequest(read, setOf(BackupSection.SETTINGS)),
-                        )
-                    ) {
+                    is BackupReady -> when (val outcome = planned(read, setOf(BackupSection.SETTINGS))) {
                         is ImportRefused -> error("undo plan refused")
                         is ImportSummary -> applier.apply(outcome.plan)
                     }

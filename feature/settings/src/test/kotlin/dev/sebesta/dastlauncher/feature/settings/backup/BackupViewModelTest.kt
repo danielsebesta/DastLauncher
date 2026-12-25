@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import android.net.Uri
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.datastore.SettingsDefaultsReset
@@ -19,6 +20,9 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeExportRequests
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeImportRequests
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallOrigin
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUndoCopyStore
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -46,6 +50,8 @@ class BackupViewModelTest {
 
     private val settingsDefaultsReset = FakeSettingsDefaultsReset()
 
+    private var worker: CoroutineDispatcher = mainDispatcherRule.testDispatcher
+
     private fun viewModel() = BackupViewModel(
         context = ApplicationProvider.getApplicationContext(),
         exportRequests = exportRequests,
@@ -55,6 +61,7 @@ class BackupViewModelTest {
         installOrigin = installOrigin,
         settingsDefaultsReset = settingsDefaultsReset,
         undoCopy = undoCopy,
+        worker = worker,
         today = { BackupFixtures.writtenOn },
     )
 
@@ -202,6 +209,7 @@ class BackupViewModelTest {
             installOrigin = installOrigin,
             settingsDefaultsReset = settingsDefaultsReset,
             undoCopy = undoCopy,
+            worker = worker,
             today = { BackupFixtures.writtenOn },
         )
 
@@ -536,6 +544,37 @@ class BackupViewModelTest {
 
         assertEquals(BackupStep.Refused(BackupRefusal.ENCRYPTION_UNSUPPORTED), viewModel.uiState.value.step)
         assertTrue(applier.applied.isEmpty())
+    }
+
+    @Test
+    fun unlockingAnEncryptedFileLeavesTheMainThreadFree() = runTest {
+        documents.toRead = EncryptedBackupCodec.encrypt(exportedBytes(), "pw".toCharArray())
+        val busy = StandardTestDispatcher(mainDispatcherRule.testDispatcher.scheduler)
+        worker = busy
+        val viewModel = viewModel()
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+
+        viewModel.onEvent(BackupEvent.ImportPasswordConfirmed("pw".toCharArray()))
+
+        assertEquals(BackupStep.Reading, viewModel.uiState.value.step)
+        busy.scheduler.advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.step is BackupStep.Confirm)
+    }
+
+    @Test
+    fun aConfirmedExportIsWrittenEvenAfterLeavingThePage() = runTest {
+        val busy = StandardTestDispatcher(mainDispatcherRule.testDispatcher.scheduler)
+        worker = busy
+        val viewModel = viewModel()
+        viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+        viewModel.onEvent(BackupEvent.ExportPasswordConfirmed("pw".toCharArray()))
+
+        assertEquals(BackupStep.Exporting, viewModel.uiState.value.step)
+        viewModel.viewModelScope.cancel()
+        busy.scheduler.advanceUntilIdle()
+
+        val opened = EncryptedBackupCodec.decrypt(documents.written.getValue(documentUri), "pw".toCharArray())
+        assertTrue(opened is DecryptedBackup)
     }
 
     @Test

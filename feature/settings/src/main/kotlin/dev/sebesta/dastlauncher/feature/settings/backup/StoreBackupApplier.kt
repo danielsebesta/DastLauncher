@@ -50,6 +50,7 @@ import dev.sebesta.dastlauncher.feature.settings.modes.ModesImportReport
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
@@ -399,7 +400,7 @@ internal class StoreBackupApplier @Inject constructor(
         icons = icons.snapshot(),
     )
 
-    private fun undoBytes(before: Snapshot): ByteArray {
+    private suspend fun undoBytes(before: Snapshot): ByteArray = withContext(Dispatchers.Default) {
         val request = ExportRequest(
             appVersion = appVersion.versionName(),
             writtenOn = LocalDate.now(),
@@ -409,7 +410,7 @@ internal class StoreBackupApplier @Inject constructor(
             stored = before.stored,
             includeNfcTags = true,
         )
-        return BackupCodec.serialise(BackupCodec.export(request)).encodeToByteArray()
+        BackupCodec.serialise(BackupCodec.export(request)).encodeToByteArray()
     }
 
     @Suppress("TooGenericExceptionCaught")

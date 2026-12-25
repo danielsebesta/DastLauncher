@@ -14,6 +14,7 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, do nasledujúceho rána</string>
   <string name="settings_modes_nfc_bound">NFC štítok</string>
+  <string name="settings_modes_dnd">Nerušiť</string>
   <string name="settings_mode_name">Názov</string>
   <string name="settings_mode_name_counter">%1$d z %2$d</string>
   <string name="settings_mode_favourites">Obľúbené v tomto režime</string>
@@ -31,7 +32,6 @@
   <string name="settings_mode_wallpaper_stays">Zostane aj po konci režimu</string>
   <string name="settings_mode_wallpaper_clear">Odstrániť</string>
   <string name="settings_mode_schedule">Plán</string>
-  <string name="settings_mode_schedule_none">Len ručne</string>
   <string name="settings_mode_schedule_start">Začiatok</string>
   <string name="settings_mode_schedule_end">Koniec</string>
   <string name="settings_mode_nfc">NFC štítok</string>
@@ -90,4 +90,5 @@
   <string name="settings_modes_group_list">Vaše režimy</string>
   <string name="settings_mode_group_home">Na domovskej obrazovke</string>
   <string name="settings_mode_schedule_switch">Zapínať podľa plánu</string>
+  <string name="settings_mode_dnd_switch">Keď je zapnuté Nerušiť</string>
 </resources>

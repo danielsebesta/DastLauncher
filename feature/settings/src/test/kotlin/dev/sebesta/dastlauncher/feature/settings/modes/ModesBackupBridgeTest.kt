@@ -22,6 +22,7 @@ class ModesBackupBridgeTest {
         wallpaperRef = "content://media/external/images/1",
         schedule = ModeSchedule(days = setOf(1, 2, 3, 4, 5), startMinute = 540, endMinute = 1020),
         nfcTagId = "04a1b2c3",
+        followsDoNotDisturb = true,
     )
 
     @Test
@@ -43,6 +44,7 @@ class ModesBackupBridgeTest {
         assertNull(mode.wallpaperRef)
         assertNull(mode.nfcTagId)
         assertEquals(work.schedule, mode.schedule)
+        assertTrue(mode.followsDoNotDisturb)
         assertEquals(1, report.modesImported)
         assertEquals(2, report.entriesKeptForMissingApps)
         assertTrue(mode.favourites.any { it.packageName == "com.example.chat" })

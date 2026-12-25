@@ -42,12 +42,14 @@ class ModesStoreTest {
             hidden = listOf(entry("com.example.game")),
             schedule = ModeSchedule(days = setOf(1, 2, 3, 4, 5), startMinute = 540, endMinute = 1020),
             nfcTagId = "tag-1",
+            followsDoNotDisturb = true,
         )
         val stored = store.replaceAll(listOf(work, LauncherMode(id = "home", name = "Home")))
         assertEquals(listOf("work", "home"), stored.map { it.id })
         assertEquals(stored, store.modes.first())
         assertEquals(work.favourites, stored.first().favourites)
         assertEquals(work.schedule, stored.first().schedule)
+        assertEquals(listOf(true, false), stored.map { it.followsDoNotDisturb })
     }
 
     @Test
@@ -100,6 +102,26 @@ class ModesStoreTest {
             val row = connection.prepare("SELECT identity FROM favourite_slot WHERE identity = 'slot-1'")
             assertTrue(row.step())
             assertEquals("slot-1", row.getText(0))
+            row.close()
+        } finally {
+            connection.close()
+        }
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `the 4 to 5 migration keeps the modes and lets none follow do not disturb`() = runTest {
+        val connection = AndroidSQLiteDriver().open(":memory:")
+        try {
+            LibraryDatabase.MIGRATION_3_4.migrate(connection)
+            connection.execSQL("INSERT INTO mode (id, name, position, nfcTagId) VALUES ('work', 'Work', 0, 'tag-1')")
+
+            LibraryDatabase.MIGRATION_4_5.migrate(connection)
+
+            val row = connection.prepare("SELECT name, nfcTagId, followsDoNotDisturb FROM mode")
+            assertTrue(row.step())
+            assertEquals("Work", row.getText(0))
+            assertEquals("tag-1", row.getText(1))
+            assertEquals(0L, row.getLong(2))
             row.close()
         } finally {
             connection.close()

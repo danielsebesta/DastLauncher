@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.modes
 import android.content.Context
 import android.os.SystemClock
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeActivation
@@ -12,6 +13,8 @@ import dev.sebesta.dastlauncher.core.model.ModeLifecycleEffect
 import dev.sebesta.dastlauncher.core.model.ModeLifecycleEvent
 import dev.sebesta.dastlauncher.core.model.ModeLifecycleState
 import dev.sebesta.dastlauncher.data.library.ModesStore
+import dev.sebesta.dastlauncher.data.library.ModesUnderDoNotDisturb
+import dev.sebesta.dastlauncher.data.library.withDoNotDisturb
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,13 +38,17 @@ import javax.inject.Singleton
 @Singleton
 class ModeLifecycleController @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val modesStore: ModesStore,
-    private val overrideStore: ModesOverrideStore,
+    modesStore: ModesStore,
+    overrideStore: ModesOverrideStore,
+    doNotDisturb: DoNotDisturbSource,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val lock = Mutex()
     private val wallpaperLock = Mutex()
     private val wallpaperApplier = ModeWallpaperApplier(context)
+
+    private val triggers = modesStore.modes.withDoNotDisturb(doNotDisturb.doNotDisturbOn)
+        .combine(overrideStore.manualModeId) { under, manual -> under to manual }
 
     private var started = false
     private var snapshotLoaded = false
@@ -73,12 +80,7 @@ class ModeLifecycleController @Inject constructor(
     fun start() {
         if (started) return
         started = true
-        scope.launch {
-            modesStore.modes.combine(overrideStore.manualModeId) { modes, manual -> modes to manual }
-                .collect { (nextModes, nextManual) ->
-                    dispatch(ModeLifecycleEvent.ModesOrPinChanged, nextModes, nextManual)
-                }
-        }
+        scope.launch { triggers.collect { (under, manual) -> onTriggersChanged(under, manual) } }
     }
 
     fun onForegrounded() {
@@ -98,10 +100,8 @@ class ModeLifecycleController @Inject constructor(
     suspend fun handleBoundaryFired() {
         start()
         if (!snapshotLoaded) {
-            val (firstModes, firstManual) =
-                modesStore.modes.combine(overrideStore.manualModeId) { modes, manual -> modes to manual }
-                    .first()
-            dispatch(ModeLifecycleEvent.ModesOrPinChanged, firstModes, firstManual)
+            val (under, manual) = triggers.first()
+            onTriggersChanged(under, manual)
         }
         dispatch(ModeLifecycleEvent.BoundaryFired)
         _boundaryFired.tryEmit(Unit)
@@ -109,6 +109,15 @@ class ModeLifecycleController @Inject constructor(
 
     fun onClockChanged() {
         scope.launch { dispatch(ModeLifecycleEvent.ClockChanged) }
+    }
+
+    private suspend fun onTriggersChanged(under: ModesUnderDoNotDisturb, manual: String?) {
+        if (under.doNotDisturbOn == state.doNotDisturbOn) {
+            dispatch(ModeLifecycleEvent.ModesOrPinChanged, under.modes, manual)
+        } else {
+            dispatch(ModeLifecycleEvent.DoNotDisturbChanged(under.doNotDisturbOn), under.modes, manual)
+            _boundaryFired.tryEmit(Unit)
+        }
     }
 
     private suspend fun dispatch(

@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.feature.glance
+package dev.sebesta.dastlauncher.core.common
 
 import android.app.NotificationManager
 import org.junit.Assert.assertFalse

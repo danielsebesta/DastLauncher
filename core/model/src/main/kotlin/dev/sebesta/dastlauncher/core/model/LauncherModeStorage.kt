@@ -19,9 +19,11 @@ data class ModeRecord(
     val scheduleStartMinute: Int? = null,
     val scheduleEndMinute: Int? = null,
     val nfcTagId: String? = null,
+    val followsDoNotDisturb: Boolean = false,
 ) {
     override fun toString(): String =
-        "ModeRecord(position=$position, scheduled=${scheduleDays != null}, nfc=${nfcTagId != null})"
+        "ModeRecord(position=$position, scheduled=${scheduleDays != null}, nfc=${nfcTagId != null}, " +
+            "followsDoNotDisturb=$followsDoNotDisturb)"
 }
 
 data class ModeEntryRecord(
@@ -65,6 +67,7 @@ object LauncherModeStorage {
             .distinctBy { it.id }
             .take(LauncherMode.MAX_MODES)
         val seenTags = mutableSetOf<String>()
+        val quietId = usable.firstOrNull { it.followsDoNotDisturb }?.id
         val records = usable.mapIndexed { index, mode ->
             val tag = mode.nfcTagId?.takeIf { !forBackup && seenTags.add(it) }
             ModeRecord(
@@ -76,6 +79,7 @@ object LauncherModeStorage {
                 scheduleStartMinute = mode.schedule?.startMinute,
                 scheduleEndMinute = mode.schedule?.endMinute,
                 nfcTagId = tag,
+                followsDoNotDisturb = mode.id == quietId,
             )
         }
         val entries = usable.flatMap { mode ->
@@ -96,6 +100,7 @@ object LauncherModeStorage {
             .sortedBy { it.position }
             .take(LauncherMode.MAX_MODES)
         val seenTags = mutableSetOf<String>()
+        val quietId = records.firstOrNull { it.followsDoNotDisturb }?.id
         val modes = records.map { record ->
             LauncherMode(
                 id = record.id,
@@ -105,6 +110,7 @@ object LauncherModeStorage {
                 wallpaperRef = record.wallpaperRef?.takeIf { it.isNotBlank() },
                 schedule = record.scheduleOrNull(),
                 nfcTagId = record.nfcTagId?.takeIf { it.isNotBlank() && seenTags.add(it) },
+                followsDoNotDisturb = record.id == quietId,
             ).sanitised()
         }
         return RestoredModes(

@@ -130,6 +130,7 @@ class BackupEveryFieldRoundTripTest {
                     scheduleDays = listOf(6, 7),
                     scheduleStartMinute = 1200,
                     scheduleEndMinute = 1380,
+                    followsDoNotDisturb = true,
                 ),
             ),
         )

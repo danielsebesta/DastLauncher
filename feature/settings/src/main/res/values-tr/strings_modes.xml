@@ -14,6 +14,7 @@
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, ertesi sabah biter</string>
     <string name="settings_modes_nfc_bound">NFC etiketi</string>
+    <string name="settings_modes_dnd">Rahatsız Etmeyin</string>
     <string name="settings_mode_name">Ad</string>
     <string name="settings_mode_name_counter">%1$d / %2$d</string>
     <string name="settings_mode_favourites">Bu moddaki favoriler</string>
@@ -29,7 +30,6 @@
     <string name="settings_mode_wallpaper_stays">Mod bitince de kalır</string>
     <string name="settings_mode_wallpaper_clear">Kaldır</string>
     <string name="settings_mode_schedule">Zamanlama</string>
-    <string name="settings_mode_schedule_none">Yalnızca elle</string>
     <string name="settings_mode_schedule_start">Başlangıç</string>
     <string name="settings_mode_schedule_end">Bitiş</string>
     <string name="settings_mode_nfc">NFC etiketi</string>
@@ -86,4 +86,5 @@
     <string name="settings_modes_group_list">Modlarınız</string>
     <string name="settings_mode_group_home">Ana ekranda</string>
     <string name="settings_mode_schedule_switch">Zamanlamaya göre aç</string>
+    <string name="settings_mode_dnd_switch">Rahatsız Etmeyin açıkken</string>
 </resources>

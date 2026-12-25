@@ -124,7 +124,15 @@ internal object BackupDecisions {
         "listed_shortcut" to listOf("identity", "packageName", "shortcutId", "profile"),
         "popup_content" to listOf("identity", "packageName", "activityClass", "profile", "hidden"),
         "mode_entry" to listOf("modeId", "list", "position", "packageName", "activityName", "profile"),
-        "mode" to listOf("id", "name", "position", "scheduleDays", "scheduleStartMinute", "scheduleEndMinute"),
+        "mode" to listOf(
+            "id",
+            "name",
+            "position",
+            "scheduleDays",
+            "scheduleStartMinute",
+            "scheduleEndMinute",
+            "followsDoNotDisturb",
+        ),
     ).flatMap { (table, columns) -> columns.map { "column:$table.$it" to "layout $table" } }.toMap() + mapOf(
         "column:custom_label.identity" to ROW_KEY,
         "column:favourite_slot.identity" to ROW_KEY,

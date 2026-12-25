@@ -68,6 +68,27 @@ class LauncherModesTest {
     }
 
     @Test
+    fun `do not disturb beats the schedule and waits while it is off`() {
+        val quiet = LauncherMode(id = "quiet", name = "Quiet", followsDoNotDisturb = true)
+        val modes = listOf(work, quiet)
+
+        val on = LauncherModes.active(modes, day = 3, minute = 600, doNotDisturbOn = true)
+        assertEquals("quiet", on.mode?.id)
+        assertEquals(ModeActivation.DoNotDisturb, on.activation)
+
+        assertEquals("work", LauncherModes.active(modes, day = 3, minute = 600).mode?.id)
+        assertEquals(
+            ModeActivation.Manual,
+            LauncherModes.active(modes, manualModeId = "work", day = 3, minute = 600, doNotDisturbOn = true).activation,
+        )
+        assertEquals(
+            ModeActivation.Nfc,
+            LauncherModes.active(modes, tappedNfcTagId = "tag-work", day = 3, minute = 600, doNotDisturbOn = true)
+                .activation,
+        )
+    }
+
+    @Test
     fun `unknown manual or nfc id falls through instead of guessing`() {
         val active = LauncherModes.active(
             listOf(work),

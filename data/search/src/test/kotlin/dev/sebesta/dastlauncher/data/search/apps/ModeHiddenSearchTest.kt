@@ -120,19 +120,28 @@ class ModeHiddenSearchTest {
         )
         val pinned = LauncherMode(id = "pin", name = "Pin")
         val mondayTen = { LocalDateTime.of(2026, 12, 14, 10, 0) }
+        val dndOff = flowOf(false)
         assertEquals(
             "pin",
-            activeModeForSearch(flowOf(listOf(scheduled, pinned)), flowOf("pin"), mondayTen).first()?.id,
+            activeModeForSearch(flowOf(listOf(scheduled, pinned)), flowOf("pin"), dndOff, mondayTen).first()?.id,
         )
         assertEquals(
             "day",
-            activeModeForSearch(flowOf(listOf(scheduled, pinned)), flowOf(null), mondayTen).first()?.id,
+            activeModeForSearch(flowOf(listOf(scheduled, pinned)), flowOf(null), dndOff, mondayTen).first()?.id,
         )
         assertEquals(
             "day",
-            activeModeForSearch(flowOf(listOf(scheduled)), flowOf("gone"), mondayTen).first()?.id,
+            activeModeForSearch(flowOf(listOf(scheduled)), flowOf("gone"), dndOff, mondayTen).first()?.id,
         )
         val mondayEvening = { LocalDateTime.of(2026, 12, 14, 20, 0) }
-        assertNull(activeModeForSearch(flowOf(listOf(scheduled)), flowOf(null), mondayEvening).first())
+        assertNull(activeModeForSearch(flowOf(listOf(scheduled)), flowOf(null), dndOff, mondayEvening).first())
+    }
+
+    @Test
+    fun `search follows the mode that do not disturb turned on`() = runBlocking {
+        val quiet = LauncherMode(id = "quiet", name = "Quiet", followsDoNotDisturb = true)
+
+        assertEquals("quiet", activeModeForSearch(flowOf(listOf(quiet)), flowOf(null), flowOf(true)).first()?.id)
+        assertNull(activeModeForSearch(flowOf(listOf(quiet)), flowOf(null), flowOf(false)).first())
     }
 }

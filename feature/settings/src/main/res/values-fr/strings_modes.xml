@@ -19,6 +19,7 @@
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
   <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, se termine le lendemain matin</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
+  <string name="settings_modes_dnd">Ne pas déranger</string>
   <string name="settings_mode_name">Nom</string>
   <string name="settings_mode_name_counter">%1$d sur %2$d</string>
   <string name="settings_mode_favourites">Favoris de ce mode</string>
@@ -35,7 +36,6 @@
   <string name="settings_mode_wallpaper_stays">Reste après la fin du mode</string>
   <string name="settings_mode_wallpaper_clear">Retirer</string>
   <string name="settings_mode_schedule">Planification</string>
-  <string name="settings_mode_schedule_none">Manuel uniquement</string>
   <string name="settings_mode_schedule_start">Début</string>
   <string name="settings_mode_schedule_end">Fin</string>
   <string name="settings_mode_nfc">Tag NFC</string>
@@ -88,4 +88,5 @@
   <string name="settings_modes_group_list">Vos modes</string>
   <string name="settings_mode_group_home">Sur l\'écran d\'accueil</string>
   <string name="settings_mode_schedule_switch">Activer selon un horaire</string>
+  <string name="settings_mode_dnd_switch">Avec Ne pas déranger</string>
 </resources>

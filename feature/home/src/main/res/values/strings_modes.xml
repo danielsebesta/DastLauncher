@@ -7,15 +7,17 @@
     <string name="home_mode_switcher" tools:ignore="MissingTranslation">Mode: %1$s</string>
     <string name="home_mode_switcher_title" tools:ignore="MissingTranslation">Mode</string>
     <string name="home_mode_automatic_option" tools:ignore="MissingTranslation">Automatic</string>
-    <string name="home_mode_automatic_summary" tools:ignore="MissingTranslation">Schedule and NFC decide</string>
+    <string name="home_mode_automatic_summary" tools:ignore="MissingTranslation">Modes switch by themselves</string>
     <string name="home_mode_active" tools:ignore="MissingTranslation">Active</string>
     <string name="home_mode_active_manual" tools:ignore="MissingTranslation">Active, pinned by you</string>
     <string name="home_mode_active_nfc" tools:ignore="MissingTranslation">Active, NFC tag</string>
+    <string name="home_mode_active_dnd" tools:ignore="MissingTranslation">Active, Do Not Disturb</string>
     <string name="home_mode_active_schedule" tools:ignore="MissingTranslation">Active, schedule</string>
     <string name="home_mode_pinned_summary" tools:ignore="MissingTranslation">Pinned until you choose Automatic</string>
 <string name="mode_lifecycle_on" tools:ignore="MissingTranslation">%1$s mode on</string>
     <string name="mode_lifecycle_on_pinned" tools:ignore="MissingTranslation">%1$s mode on, pinned by you</string>
     <string name="mode_lifecycle_on_nfc" tools:ignore="MissingTranslation">%1$s mode on, NFC tag</string>
+    <string name="mode_lifecycle_on_dnd" tools:ignore="MissingTranslation">%1$s mode on, Do Not Disturb</string>
     <string name="mode_lifecycle_on_schedule" tools:ignore="MissingTranslation">%1$s mode on, schedule</string>
     <string name="mode_lifecycle_automatic" tools:ignore="MissingTranslation">Modes automatic</string>
     <string name="mode_lifecycle_kept_pinned" tools:ignore="MissingTranslation">%1$s is pinned. Choose Automatic to use schedule and NFC.</string>

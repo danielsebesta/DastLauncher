@@ -125,6 +125,7 @@ private fun announcementText(announcement: ModeAnnouncement): String = when (ann
         when (announcement.activation) {
             ModeActivation.Manual -> R.string.mode_lifecycle_on_pinned
             ModeActivation.Nfc -> R.string.mode_lifecycle_on_nfc
+            ModeActivation.DoNotDisturb -> R.string.mode_lifecycle_on_dnd
             ModeActivation.Schedule -> R.string.mode_lifecycle_on_schedule
             ModeActivation.None -> R.string.mode_lifecycle_on
         },

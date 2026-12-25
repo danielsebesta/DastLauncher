@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.LauncherMode
@@ -64,6 +65,7 @@ class SearchViewModel @Inject internal constructor(
     internal val contactPhotoLoader: ContactPhotoLoader = ContactPhotoLoader.NoOp,
     private val modesStore: ModesStore = IdleModesStore,
     private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
+    private val doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
 ) : ViewModel() {
     private val local = MutableStateFlow(
         LocalState(
@@ -122,9 +124,8 @@ class SearchViewModel @Inject internal constructor(
 
     init {
         viewModelScope.launch {
-            activeModeForSearch(modesStore.modes, modesOverride.manualModeId).collect {
-                activeMode.value = it
-            }
+            activeModeForSearch(modesStore.modes, modesOverride.manualModeId, doNotDisturb.doNotDisturbOn)
+                .collect { activeMode.value = it }
         }
         viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch { isOpen.collectLatest { open -> if (open) engine.warmUp() } }

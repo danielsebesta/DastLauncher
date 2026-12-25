@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
@@ -38,12 +39,14 @@ data class ModesUiState(
 class ModesViewModel @Inject constructor(
     private val modesStore: ModesStore,
     private val overrideStore: ModesOverrideStore,
+    doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
 ) : ViewModel() {
     val state: StateFlow<ModesUiState> =
         combine(
             modesStore.modes.withManualOverride(overrideStore.manualModeId),
+            doNotDisturb.doNotDisturbOn,
             minutes(),
-        ) { restored, _ ->
+        ) { restored, doNotDisturbOn, _ ->
             val now = LocalDateTime.now()
             ModesUiState(
                 modes = restored.modes,
@@ -54,6 +57,7 @@ class ModesViewModel @Inject constructor(
                     tappedNfcTagId = null,
                     day = now.dayOfWeek.value,
                     minute = now.hour * MINUTES_PER_HOUR + now.minute,
+                    doNotDisturbOn = doNotDisturbOn,
                 ),
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ModesUiState(isLoaded = false))
@@ -61,7 +65,7 @@ class ModesViewModel @Inject constructor(
     fun saveMode(mode: LauncherMode) {
         if (!ModeEditorRules.isSaveableName(mode.name)) return
         viewModelScope.launch {
-            val current = loadedState().modes.map { it.withoutTagOf(mode) }
+            val current = loadedState().modes.map { it.withoutTriggersOf(mode) }
             val next = if (current.any { it.id == mode.id }) {
                 current.map { if (it.id == mode.id) mode else it }
             } else {
@@ -100,5 +104,12 @@ class ModesViewModel @Inject constructor(
     }
 }
 
-private fun LauncherMode.withoutTagOf(other: LauncherMode): LauncherMode =
-    if (id != other.id && nfcTagId != null && nfcTagId == other.nfcTagId) copy(nfcTagId = null) else this
+private fun LauncherMode.withoutTriggersOf(other: LauncherMode): LauncherMode =
+    if (id == other.id) {
+        this
+    } else {
+        copy(
+            nfcTagId = nfcTagId.takeIf { it != other.nfcTagId },
+            followsDoNotDisturb = followsDoNotDisturb && !other.followsDoNotDisturb,
+        )
+    }

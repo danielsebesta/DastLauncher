@@ -133,14 +133,16 @@ internal class ModesScreenshotTest(
             wallpaperRef = "wallpaper",
             schedule = ModeSchedule(days = setOf(1, 2, 3, 4, 5), startMinute = 9 * 60, endMinute = 17 * 60),
             nfcTagId = "tag",
+            followsDoNotDisturb = true,
         )
         private val evening = LauncherMode(
             id = "evening",
             name = "Evening",
             schedule = ModeSchedule(days = setOf(1, 2, 3, 4, 5, 6, 7), startMinute = 21 * 60, endMinute = 7 * 60),
         )
+        private val quiet = LauncherMode(id = "quiet", name = "Quiet", followsDoNotDisturb = true)
         private val listState = ModesUiState(
-            modes = listOf(work, evening),
+            modes = listOf(work, evening, quiet),
             active = ActiveMode(work, ModeActivation.Schedule),
             nfcAvailable = true,
         )

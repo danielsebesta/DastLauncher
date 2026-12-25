@@ -10,6 +10,11 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Fixed
 - Text on Home stays readable on a dark wallpaper with a bright motif, such as Golden moth. The clock, the app names and the alphabet could turn dark there and disappear. The same goes for light text on a pale wallpaper with a small dark motif.
+- An icon looks the same everywhere: in the app list, in the app card and in "Adjust icon". A symbol made from an app's icon could come out differently, or not at all, at another size.
+- Thickness in "Adjust icon" grows evenly from the first step. Nothing changed below 70 % before.
+
+### Changed
+- Adjusting an icon is live: size, thickness, background removal and contrast change the icon while you move the slider, not after you let go. The brightness and dot size of the dot clock work the same way.
 
 ## [0.1.8] - 2026-12-25
 

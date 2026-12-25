@@ -30,6 +30,7 @@ import javax.inject.Singleton
 
 private const val KIND_CACHE_ENTRIES = 1024
 private const val FALLBACK_DENSITY_DPI = 320
+private val SOURCES_WITH_OWN_SYMBOL = setOf(IconConversionSource.Automatic, IconConversionSource.MonochromeLayer)
 
 @Singleton
 @Suppress("TooManyFunctions")
@@ -104,7 +105,9 @@ internal class IconPipeline @Inject constructor(
                 is RenderStep.Retry -> excludedPacks += step.packPackage
             }
         }
-        val tweaked = rendered?.let { recoloured(it, stored.conversion, request.appIconShape) }
+        val tweaked = rendered
+            ?.let { recoloured(it, stored.conversion, request.appIconShape) }
+            ?.scaledTo(request.sizePx)
         tweaked?.let { kinds.put(kindCacheKey(request.id, request.style), it.kind) }
         return tweaked
     }
@@ -198,33 +201,41 @@ internal class IconPipeline @Inject constructor(
         AppIconKind.Monochrome,
     )
 
-    private fun foregroundGlyph(drawable: Drawable, sizePx: Int, options: GlyphExtractionOptions): Bitmap? {
-        val visible = IconRenderer.renderForeground(drawable, sizePx)
+    private fun foregroundGlyph(drawable: Drawable, options: GlyphExtractionOptions): Bitmap? {
+        val visible = IconRenderer.renderForeground(drawable, GLYPH_SOURCE_SIZE)
             ?.let { IconTweakRenderer.glyphFromForeground(it, options) } ?: return null
-        val whole = IconRenderer.renderForegroundLayer(drawable, sizePx)
+        val whole = IconRenderer.renderForegroundLayer(drawable, GLYPH_SOURCE_SIZE)
             ?.let { IconTweakRenderer.glyphFromForeground(it, options) }
         return whole ?: visible
     }
 
     private fun derivedPlatformGlyph(
         drawable: Drawable,
-        sizePx: Int,
         conversion: IconConversion,
         shape: AppIconShape,
     ): RenderedIcon? {
         val options = extractionOptions(conversion, shape)
         if (conversion.source != IconConversionSource.ComposedIcon) {
-            foregroundGlyph(drawable, sizePx, options)?.let { return RenderedIcon(it, AppIconKind.Monochrome) }
-            IconRenderer.renderForegroundLayer(drawable, sizePx)
+            foregroundGlyph(drawable, options)?.let { return RenderedIcon(it, AppIconKind.Monochrome) }
+            IconRenderer.renderForegroundLayer(drawable, GLYPH_SOURCE_SIZE)
                 ?.let { layer -> IconTweakRenderer.glyphFromPlatedForeground(layer, options) }
                 ?.let { glyph -> return RenderedIcon(glyph, AppIconKind.Monochrome) }
         }
-        return IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+        return IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, GLYPH_SOURCE_SIZE)
             ?.let { derivedGlyph(it, conversion, shape) }
     }
 
-    private fun tonalGlyph(drawable: Drawable, sizePx: Int, shape: AppIconShape): RenderedIcon? =
-        IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+    private fun monochromeGlyph(
+        drawable: Drawable,
+        sizePx: Int,
+        conversion: IconConversion,
+        shape: AppIconShape,
+    ): RenderedIcon? = IconRenderer.renderMonochrome(drawable, sizePx, shape.glyphSafeZone())?.let { layer ->
+        RenderedIcon(IconTweakRenderer.resizeGlyph(layer.bitmap, conversion, shape.glyphSafeZone()), layer.kind)
+    }
+
+    private fun tonalGlyph(drawable: Drawable, shape: AppIconShape): RenderedIcon? =
+        IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, GLYPH_SOURCE_SIZE)
             ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap, shape.glyphSafeZone()) }
             ?.let { RenderedIcon(it, AppIconKind.Monochrome) }
 
@@ -294,13 +305,14 @@ internal class IconPipeline @Inject constructor(
         drawable is AdaptiveIconDrawable ->
             IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx, request.appIconShape)
 
-        else -> IconRenderer.renderPackArt(drawable, request.sizePx).let {
-            if (conversion.makesGlyph && conversion != IconConversion.NEUTRAL) {
-                derivedGlyph(it, conversion, request.appIconShape)
-            } else {
-                it
-            }
-        }
+        conversion.makesGlyph && conversion != IconConversion.NEUTRAL ->
+            derivedGlyph(
+                IconRenderer.renderPackArt(drawable, GLYPH_SOURCE_SIZE),
+                conversion,
+                request.appIconShape,
+            )
+
+        else -> IconRenderer.renderPackArt(drawable, request.sizePx)
     }
 
     @Suppress("TooGenericExceptionCaught")
@@ -428,55 +440,24 @@ internal class IconPipeline @Inject constructor(
             val wantsGlyph = themed && conversion.source != IconConversionSource.ColourIcon
             if (!wantsGlyph) {
                 return if (monochromeLayer && conversion.source == IconConversionSource.Automatic) {
-                    IconRenderer.renderMonochrome(
-                        drawable,
-                        request.sizePx,
-                        request.appIconShape.glyphSafeZone(),
-                    )
-                        ?.let { glyph ->
-                            RenderedIcon(
-                                IconTweakRenderer.resizeGlyph(
-                                    glyph.bitmap,
-                                    conversion,
-                                    request.appIconShape.glyphSafeZone(),
-                                ),
-                                glyph.kind,
-                            )
-                        }
+                    monochromeGlyph(drawable, request.sizePx, conversion, request.appIconShape)
                 } else {
                     IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx, request.appIconShape)
                 }
             }
-            val glyph = when (conversion.source) {
-                IconConversionSource.MonochromeLayer, IconConversionSource.Automatic ->
-                    if (monochromeLayer) {
-                        IconRenderer.renderMonochrome(
-                            drawable,
-                            request.sizePx,
-                            request.appIconShape.glyphSafeZone(),
-                        )
-                            ?.let { layer ->
-                                RenderedIcon(
-                                    IconTweakRenderer.resizeGlyph(
-                                        layer.bitmap,
-                                        conversion,
-                                        request.appIconShape.glyphSafeZone(),
-                                    ),
-                                    layer.kind,
-                                )
-                            }
-                    } else {
-                        derivedPlatformGlyph(drawable, request.sizePx, conversion, request.appIconShape)
-                    }
-
-                IconConversionSource.AdaptiveForeground,
-                IconConversionSource.ComposedIcon,
-                -> derivedPlatformGlyph(drawable, request.sizePx, conversion, request.appIconShape)
-
-                IconConversionSource.ColourIcon -> null
+            val ownSymbol = monochromeLayer && conversion.source in SOURCES_WITH_OWN_SYMBOL
+            val judged = if (ownSymbol) {
+                monochromeGlyph(drawable, GLYPH_SOURCE_SIZE, conversion, request.appIconShape)
+            } else {
+                derivedPlatformGlyph(drawable, conversion, request.appIconShape)
             }
-            return glyph?.takeIf { IconTweakRenderer.glyphIsUsable(it.bitmap) }
-                ?: tonalGlyph(drawable, request.sizePx, request.appIconShape)
+            val glyph = if (ownSymbol) {
+                monochromeGlyph(drawable, request.sizePx, conversion, request.appIconShape)
+            } else {
+                judged
+            }
+            return glyph?.takeIf { judged != null && IconTweakRenderer.glyphIsUsable(judged.bitmap) }
+                ?: tonalGlyph(drawable, request.appIconShape)
                 ?: categoryFallback(id, request)
                 ?: glyph
         }

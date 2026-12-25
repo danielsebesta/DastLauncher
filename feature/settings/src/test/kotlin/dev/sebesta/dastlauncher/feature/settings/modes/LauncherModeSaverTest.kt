@@ -27,6 +27,7 @@ class LauncherModeSaverTest {
             wallpaperRef = "content://media/1",
             schedule = ModeSchedule(setOf(1, 7), startMinute = 0, endMinute = 540),
             nfcTagId = "04:A1",
+            followsDoNotDisturb = true,
         )
 
         assertEquals(mode, roundTrip(mode))

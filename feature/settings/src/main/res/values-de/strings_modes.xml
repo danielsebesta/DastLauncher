@@ -14,6 +14,7 @@
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, endet am nächsten Morgen</string>
     <string name="settings_modes_nfc_bound">NFC-Tag</string>
+    <string name="settings_modes_dnd">Bitte nicht stören</string>
     <string name="settings_mode_name">Name</string>
     <string name="settings_mode_name_counter">%1$d von %2$d</string>
     <string name="settings_mode_favourites">Favoriten in diesem Modus</string>
@@ -29,7 +30,6 @@
     <string name="settings_mode_wallpaper_stays">Bleibt nach Ende des Modus</string>
     <string name="settings_mode_wallpaper_clear">Entfernen</string>
     <string name="settings_mode_schedule">Zeitplan</string>
-    <string name="settings_mode_schedule_none">Nur manuell</string>
     <string name="settings_mode_schedule_start">Beginnt</string>
     <string name="settings_mode_schedule_end">Endet</string>
     <string name="settings_mode_nfc">NFC-Tag</string>
@@ -86,4 +86,5 @@
     <string name="settings_modes_group_list">Deine Modi</string>
     <string name="settings_mode_group_home">Auf dem Startbildschirm</string>
     <string name="settings_mode_schedule_switch">Nach Zeitplan einschalten</string>
+    <string name="settings_mode_dnd_switch">Bei „Bitte nicht stören“</string>
 </resources>

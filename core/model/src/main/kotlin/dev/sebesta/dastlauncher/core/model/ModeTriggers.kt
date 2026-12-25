@@ -88,6 +88,7 @@ data class ModeSummaryTokens(
     val endMinute: Int?,
     val overnight: Boolean,
     val hasNfcTag: Boolean,
+    val followsDoNotDisturb: Boolean,
     val isActive: Boolean,
     val activation: ModeActivation,
 )
@@ -109,6 +110,7 @@ fun LauncherMode.summaryTokens(active: ActiveMode): ModeSummaryTokens {
         endMinute = schedule?.endMinute,
         overnight = schedule != null && schedule.endMinute <= schedule.startMinute,
         hasNfcTag = nfcTagId != null,
+        followsDoNotDisturb = followsDoNotDisturb,
         isActive = active.mode?.id == id,
         activation = if (active.mode?.id == id) active.activation else ModeActivation.None,
     )

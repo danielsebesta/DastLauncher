@@ -11,6 +11,7 @@ internal object ModesNavigation {
         SearchableSetting.ModeHidden,
         SearchableSetting.ModeWallpaper,
         SearchableSetting.ModeSchedule,
+        SearchableSetting.ModeDoNotDisturb,
         SearchableSetting.ModeNfc,
         SearchableSetting.ModeDelete,
     )

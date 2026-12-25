@@ -14,6 +14,7 @@
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, másnap reggel ér véget</string>
     <string name="settings_modes_nfc_bound">NFC-címke</string>
+    <string name="settings_modes_dnd">Ne zavarjanak</string>
     <string name="settings_mode_name">Név</string>
     <string name="settings_mode_name_counter">%1$d / %2$d</string>
     <string name="settings_mode_favourites">Kedvencek ebben a módban</string>
@@ -29,7 +30,6 @@
     <string name="settings_mode_wallpaper_stays">A mód végén is megmarad</string>
     <string name="settings_mode_wallpaper_clear">Eltávolítás</string>
     <string name="settings_mode_schedule">Ütemezés</string>
-    <string name="settings_mode_schedule_none">Csak kézi</string>
     <string name="settings_mode_schedule_start">Kezdés</string>
     <string name="settings_mode_schedule_end">Vége</string>
     <string name="settings_mode_nfc">NFC-címke</string>
@@ -86,4 +86,5 @@
     <string name="settings_modes_group_list">Módjai</string>
     <string name="settings_mode_group_home">A kezdőképernyőn</string>
     <string name="settings_mode_schedule_switch">Bekapcsolás ütemezés szerint</string>
+    <string name="settings_mode_dnd_switch">Ne zavarjanak módban</string>
 </resources>

@@ -20,6 +20,7 @@ internal val LauncherModeSaver: Saver<LauncherMode?, Any> = listSaver(
                 mode.schedule?.let { (it.days.sorted() + it.startMinute + it.endMinute).joinToString(",") },
                 mode.favourites.saved(),
                 mode.hidden.saved(),
+                mode.followsDoNotDisturb.toString(),
             )
         }
     },
@@ -36,6 +37,7 @@ internal val LauncherModeSaver: Saver<LauncherMode?, Any> = listSaver(
                 schedule = schedule?.schedule(),
                 favourites = saved[FAVOURITES].entries(),
                 hidden = saved[HIDDEN].entries(),
+                followsDoNotDisturb = saved[DO_NOT_DISTURB].toBoolean(),
             )
         }
     },
@@ -60,3 +62,4 @@ private fun String.schedule(): ModeSchedule {
 
 private const val FAVOURITES = 5
 private const val HIDDEN = 6
+private const val DO_NOT_DISTURB = 7

@@ -14,6 +14,7 @@
     <string name="settings_modes_schedule" tools:ignore="MissingTranslation">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight" tools:ignore="MissingTranslation">%1$s %2$s–%3$s, ends next morning</string>
     <string name="settings_modes_nfc_bound" tools:ignore="MissingTranslation">NFC tag</string>
+    <string name="settings_modes_dnd" tools:ignore="MissingTranslation">Do Not Disturb</string>
     <string name="settings_mode_name" tools:ignore="MissingTranslation">Name</string>
     <string name="settings_mode_name_counter" tools:ignore="MissingTranslation">%1$d of %2$d</string>
     <string name="settings_mode_favourites" tools:ignore="MissingTranslation">Favorites in this mode</string>
@@ -29,7 +30,6 @@
     <string name="settings_mode_wallpaper_stays" tools:ignore="MissingTranslation">Stays after the mode ends</string>
     <string name="settings_mode_wallpaper_clear" tools:ignore="MissingTranslation">Remove</string>
     <string name="settings_mode_schedule" tools:ignore="MissingTranslation">Schedule</string>
-    <string name="settings_mode_schedule_none" tools:ignore="MissingTranslation">Manual only</string>
     <string name="settings_mode_schedule_start" tools:ignore="MissingTranslation">Starts</string>
     <string name="settings_mode_schedule_end" tools:ignore="MissingTranslation">Ends</string>
     <string name="settings_mode_nfc" tools:ignore="MissingTranslation">NFC tag</string>
@@ -86,4 +86,5 @@
     <string name="settings_modes_group_list" tools:ignore="MissingTranslation">Your modes</string>
     <string name="settings_mode_group_home" tools:ignore="MissingTranslation">On Home</string>
     <string name="settings_mode_schedule_switch" tools:ignore="MissingTranslation">Turn on by schedule</string>
+    <string name="settings_mode_dnd_switch" tools:ignore="MissingTranslation">When Do Not Disturb is on</string>
 </resources>

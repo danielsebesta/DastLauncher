@@ -18,6 +18,7 @@ internal fun modeNode(mode: BackupMode): JsonValue.Obj {
         fields["scheduleStartMinute"] = JsonValue.Num(start.toString())
         fields["scheduleEndMinute"] = JsonValue.Num(end.toString())
     }
+    if (mode.followsDoNotDisturb) fields["followsDoNotDisturb"] = JsonValue.Bool(true)
     return JsonValue.Obj(fields)
 }
 
@@ -45,6 +46,7 @@ internal fun readMode(value: JsonValue): ItemRead<BackupMode> {
             scheduleDays = schedule?.days,
             scheduleStartMinute = schedule?.startMinute,
             scheduleEndMinute = schedule?.endMinute,
+            followsDoNotDisturb = obj.fields["followsDoNotDisturb"] == JsonValue.Bool(true),
         ),
     )
 }

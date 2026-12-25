@@ -10,6 +10,7 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
+import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.library.LibraryStore
@@ -110,11 +111,12 @@ internal interface SearchModule {
             @SearchScope scope: CoroutineScope,
             modesStore: ModesStore,
             modesOverride: ModesOverrideStore,
+            doNotDisturb: DoNotDisturbSource,
         ): SearchProvider = factory.create(
             SearchSource.Apps,
             combine(
                 index.index,
-                activeModeForSearch(modesStore.modes, modesOverride.manualModeId),
+                activeModeForSearch(modesStore.modes, modesOverride.manualModeId, doNotDisturb.doNotDisturbOn),
             ) { appIndex, mode ->
                 appIndex.toSearchEntries(mode) +
                     listOfNotNull(appIndex.privateSpaceSearchEntry(context))
@@ -143,6 +145,7 @@ internal interface SearchModule {
             @SearchScope scope: CoroutineScope,
             modesStore: ModesStore,
             modesOverride: ModesOverrideStore,
+            doNotDisturb: DoNotDisturbSource,
         ): SearchProvider {
             val settingPages = LocaleKeyed(context) { it.settingPageShortcuts(normalizer) }
             return ShortcutsProvider(
@@ -150,7 +153,11 @@ internal interface SearchModule {
                 shortcuts = shortcuts,
                 factory = factory,
                 scope = scope,
-                activeMode = activeModeForSearch(modesStore.modes, modesOverride.manualModeId),
+                activeMode = activeModeForSearch(
+                    modesStore.modes,
+                    modesOverride.manualModeId,
+                    doNotDisturb.doNotDisturbOn,
+                ),
                 settingPages = { settingPages.get() },
                 listedShortcuts = library.listedShortcuts,
                 customLabels = library.customLabels,

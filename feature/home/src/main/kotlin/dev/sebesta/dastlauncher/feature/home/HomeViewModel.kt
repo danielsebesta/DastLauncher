@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
+import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
@@ -52,6 +53,7 @@ import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
+import dev.sebesta.dastlauncher.data.library.withDoNotDisturb
 import dev.sebesta.dastlauncher.data.media.MediaPlaybackRepository
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
@@ -174,6 +176,7 @@ class HomeViewModel @Inject internal constructor(
     private val undoAccessibility: UndoAccessibility = IdleUndoAccessibility,
     private val modesStore: ModesStore = IdleModesStore,
     private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
+    private val doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
     private val returnPolicy: LaunchReturnPolicy = LaunchReturnPolicy(
         resumedApps = ResumedApps.None,
         elapsedClock = ::monotonicMs,
@@ -464,11 +467,11 @@ class HomeViewModel @Inject internal constructor(
 
     private suspend fun collectModes() {
         combine(
-            modesStore.modes,
+            modesStore.modes.withDoNotDisturb(doNotDisturb.doNotDisturbOn),
             modesOverride.manualModeId,
             nfcActiveModeId,
             modeTick,
-        ) { modes, manualModeId, nfcId, _ -> ModeInputs(modes, manualModeId, nfcId) }
+        ) { under, manualModeId, nfcId, _ -> ModeInputs(under.modes, manualModeId, nfcId, under.doNotDisturbOn) }
             .collect { inputs ->
                 val now = LocalDateTime.now()
                 val active = LauncherModes.active(
@@ -478,6 +481,7 @@ class HomeViewModel @Inject internal constructor(
                         .firstOrNull { it.id == inputs.nfcActiveModeId }?.nfcTagId,
                     day = now.dayOfWeek.value,
                     minute = now.hour * MINUTES_PER_HOUR + now.minute,
+                    doNotDisturbOn = inputs.doNotDisturbOn,
                 )
                 val previous = modeSnapshot.value
                 undoCoordinator.onModeChanged(active)
@@ -1810,6 +1814,7 @@ class HomeViewModel @Inject internal constructor(
         val modes: List<LauncherMode>,
         val manualModeId: String?,
         val nfcActiveModeId: String?,
+        val doNotDisturbOn: Boolean,
     )
 
     private data class NoticeState(

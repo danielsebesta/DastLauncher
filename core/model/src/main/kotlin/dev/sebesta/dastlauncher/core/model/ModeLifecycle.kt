@@ -40,6 +40,8 @@ sealed interface ModeLifecycleEvent {
 
     data object ClockChanged : ModeLifecycleEvent
 
+    data class DoNotDisturbChanged(val on: Boolean) : ModeLifecycleEvent
+
     data object ProcessRestarted : ModeLifecycleEvent
 
     data class WallpaperApplied(val modeId: String, val captureHeld: Boolean) : ModeLifecycleEvent
@@ -59,12 +61,14 @@ data class ModeLifecycleState(
     val pendingAnnouncement: ModeAnnouncement? = null,
     val lastTagId: String? = null,
     val lastTagAtMs: Long = Long.MIN_VALUE,
+    val doNotDisturbOn: Boolean = false,
 ) {
     override fun toString(): String =
         "ModeLifecycleState(foreground=$foreground, evaluated=$evaluated, " +
             "nfcActive=${nfcActiveModeId != null}, activeModeId=$activeModeId, " +
             "activation=$activeActivation, wallpaperApplied=${appliedWallpaperModeId != null}, " +
-            "captureHeld=$wallpaperCaptureHeld, pending=${pendingAnnouncement != null})"
+            "captureHeld=$wallpaperCaptureHeld, pending=${pendingAnnouncement != null}, " +
+            "doNotDisturbOn=$doNotDisturbOn)"
 }
 
 data class ModeLifecycleTransition(
@@ -143,6 +147,17 @@ object ModeLifecycle {
                 flushPending = false,
             )
 
+            is ModeLifecycleEvent.DoNotDisturbChanged -> evaluate(
+                state = state.copy(nfcActiveModeId = null, doNotDisturbOn = event.on),
+                modes = usable,
+                manualModeId = manualModeId,
+                day = day,
+                minute = minute,
+                leadingEffects = listOf(ModeLifecycleEffect.RescheduleBoundaryAlarm),
+                announceChange = state.evaluated,
+                flushPending = false,
+            )
+
             ModeLifecycleEvent.ModesOrPinChanged -> evaluate(
                 state = validated(
                     if (manualModeId != null) state.copy(nfcActiveModeId = null) else state,
@@ -158,7 +173,7 @@ object ModeLifecycle {
             )
 
             ModeLifecycleEvent.ProcessRestarted -> evaluate(
-                state = ModeLifecycleState(foreground = state.foreground),
+                state = ModeLifecycleState(foreground = state.foreground, doNotDisturbOn = state.doNotDisturbOn),
                 modes = usable,
                 manualModeId = manualModeId,
                 day = day,
@@ -250,6 +265,7 @@ object ModeLifecycle {
             tappedNfcTagId = nfcTagId,
             day = day,
             minute = minute,
+            doNotDisturbOn = state.doNotDisturbOn,
         )
     }
 

@@ -28,6 +28,7 @@ object ModesBackupBridge {
                 scheduleDays = record.scheduleDays?.split(",")?.mapNotNull { it.trim().toIntOrNull() },
                 scheduleStartMinute = record.scheduleStartMinute,
                 scheduleEndMinute = record.scheduleEndMinute,
+                followsDoNotDisturb = record.followsDoNotDisturb,
             )
         }
     }
@@ -47,6 +48,7 @@ object ModesBackupBridge {
                     scheduleStartMinute = mode.scheduleStartMinute,
                     scheduleEndMinute = mode.scheduleEndMinute,
                     nfcTagId = null,
+                    followsDoNotDisturb = mode.followsDoNotDisturb,
                 )
             },
             entries = backupModes.flatMap { mode ->

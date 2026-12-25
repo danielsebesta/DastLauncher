@@ -14,6 +14,7 @@
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
     <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, מסתיים למחרת בבוקר</string>
     <string name="settings_modes_nfc_bound">תג NFC</string>
+    <string name="settings_modes_dnd">נא לא להפריע</string>
     <string name="settings_mode_name">שם</string>
     <string name="settings_mode_name_counter">%1$d מתוך %2$d</string>
     <string name="settings_mode_favourites">מועדפים במצב הזה</string>
@@ -30,7 +31,6 @@
     <string name="settings_mode_wallpaper_stays">נשאר גם אחרי שהמצב מסתיים</string>
     <string name="settings_mode_wallpaper_clear">הסרה</string>
     <string name="settings_mode_schedule">לוח זמנים</string>
-    <string name="settings_mode_schedule_none">ידני בלבד</string>
     <string name="settings_mode_schedule_start">התחלה</string>
     <string name="settings_mode_schedule_end">סיום</string>
     <string name="settings_mode_nfc">תג NFC</string>
@@ -88,4 +88,5 @@
     <string name="settings_modes_group_list">המצבים שלכם</string>
     <string name="settings_mode_group_home">במסך הבית</string>
     <string name="settings_mode_schedule_switch">הפעלה לפי לוח זמנים</string>
+    <string name="settings_mode_dnd_switch">כשמצב נא לא להפריע פועל</string>
 </resources>

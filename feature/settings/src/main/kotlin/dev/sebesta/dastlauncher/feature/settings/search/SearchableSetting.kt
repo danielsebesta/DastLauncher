@@ -281,6 +281,11 @@ enum class SearchableSetting(
         ),
         R.string.settings_search_synonyms_mode_schedule,
     ),
+    ModeDoNotDisturb(
+        SettingsPage.Modes,
+        R.string.settings_mode_dnd_switch,
+        synonyms = R.string.settings_search_synonyms_do_not_disturb,
+    ),
     ModeNfc(
         SettingsPage.Modes,
         R.string.settings_mode_nfc,

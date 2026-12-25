@@ -172,6 +172,8 @@ internal fun modeSummary(mode: LauncherMode): String {
             formatMinute(tokens.endMinute ?: 0),
         )
 
+        tokens.followsDoNotDisturb -> stringResource(R.string.settings_modes_dnd)
+
         tokens.hasNfcTag -> stringResource(R.string.settings_modes_nfc_bound)
 
         else -> stringResource(R.string.settings_modes_manual_only)

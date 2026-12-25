@@ -159,12 +159,6 @@ data class ArchiveCandidate(
     val requiresUserConfirmation: Boolean = true
 }
 
-enum class AppSettingsDestination {
-    AppDetails,
-
-    UsageAccess,
-}
-
 data class AppPrivacyOverview(
     val unusedThresholdDays: Int,
     val sections: List<ProfilePrivacySection>,

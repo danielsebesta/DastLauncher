@@ -16,8 +16,6 @@ import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
 internal const val ENCRYPTED_FORMAT_VERSION: Int = 1
-internal const val DEFAULT_KDF_ITERATIONS: Int = 600_000
-
 internal const val MIN_KDF_ITERATIONS: Int = 100_000
 internal const val MAX_KDF_ITERATIONS: Int = 2_000_000
 internal const val SALT_BYTES: Int = 16

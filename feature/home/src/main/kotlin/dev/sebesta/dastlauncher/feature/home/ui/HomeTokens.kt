@@ -10,7 +10,6 @@ internal object HomeTokens {
 
     val RowStartMargin = 24.dp
 
-    val FolderIconSize = 13.dp
     val FolderIconGap = 2.dp
 
     val IconLabelGap = 16.dp

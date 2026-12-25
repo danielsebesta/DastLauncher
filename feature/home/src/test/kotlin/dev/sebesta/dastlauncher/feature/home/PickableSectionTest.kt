@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import org.junit.Assert.assertEquals
@@ -9,7 +10,7 @@ class PickableSectionTest {
     private val cafe = PreviewData.entry("Čajovna", "Č")
     private val chat = PreviewData.entry("Chat", "C")
     private val diary = PreviewData.entry("Diary", "D", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
-    private val sections = listOf(cafe, chat, diary).map { HomeSection(it.section, listOf(HomeListRow.App(it))) }
+    private val sections = listOf(cafe, chat, diary).map { AppSection(it.section, listOf(it)) }
 
     private fun labels(query: String) = sections.pickableApps(query).flatMap { it.apps }.map { it.label }
 

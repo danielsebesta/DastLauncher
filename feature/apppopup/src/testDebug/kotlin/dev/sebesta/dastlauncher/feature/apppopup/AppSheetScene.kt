@@ -7,7 +7,6 @@ import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
-import dev.sebesta.dastlauncher.feature.apppopup.ui.AddAppsPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AdjustIconPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AppSheetOptionGroups
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AppSheetPage
@@ -137,22 +136,6 @@ internal enum class AppSheetScene(val render: @Composable () -> Unit) {
     }),
     NewFolder({
         NewFolderPage(onCreate = {}, onCancel = {})
-    }),
-    AddApps({
-        AddAppsPage(
-            candidates = listOf(
-                AppCandidate(id = "maps", name = "Maps", profile = ProfileKind.Personal, selected = true),
-                AppCandidate(
-                    id = "calendar",
-                    name = "Calendar",
-                    profile = ProfileKind.Work,
-                    profileLabel = "Work",
-                    selected = false,
-                ),
-            ),
-            onMembership = { _, _ -> },
-            onCancel = {},
-        )
     }),
     IconPicker({
         IconPickerPage(

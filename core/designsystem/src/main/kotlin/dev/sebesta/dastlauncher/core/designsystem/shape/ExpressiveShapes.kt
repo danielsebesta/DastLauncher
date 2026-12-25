@@ -75,7 +75,7 @@ fun AppIconShape.toShape(): Shape {
 @Composable
 private fun rememberSystemIconShape(): Shape {
     val configuration = LocalConfiguration.current
-    return remember(configuration) { SystemIconMask.shape() }
+    return remember(configuration) { SystemIconShapeCache.Shared.shapeFor(configuration) }
 }
 
 @Composable

@@ -29,13 +29,18 @@ class BaselineProfileGenerator {
         becomeHomeApp()
         showHome()
         finishSetupIfShown()
-        openSearch()
+        openSearch(TargetApp.TYPED_SEARCH_TEXT)
+        closeSearch()
+        openSearch(TargetApp.CALCULATION_TEXT)
         closeSearch()
         openAppListSection()
         scrollAppList()
         scrubRail()
         openAppSheet()
         closeAppSheet()
+        openRowPopup()
+        closeRowPopup()
+        launchAppFromList()
     }
 
     @Test

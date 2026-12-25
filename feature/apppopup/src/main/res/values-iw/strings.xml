@@ -59,9 +59,9 @@
   <string name="apppopup_delete">מחיקה</string>
   <string name="apppopup_move_up">העברה למעלה</string>
   <string name="apppopup_move_down">העברה למטה</string>
-  <string name="apppopup_reorder">שינוי סדר</string>
+  <string name="apppopup_move_member">העברת %1$s</string>
   <string name="apppopup_reorder_favourites">שינוי סדר המועדפים</string>
-  <string name="apppopup_remove">הסרה</string>
+  <string name="apppopup_remove_member">הסרת %1$s</string>
   <string name="apppopup_add_apps">הוספת אפליקציות</string>
   <string name="apppopup_open_app_sheet">פתיחת תפריט %1$s</string>
   <string name="apppopup_app_options">אפשרויות אפליקציה</string>

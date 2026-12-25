@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Suggested</string>
   <string name="onboarding_picker_search">Search apps</string>
   <string name="onboarding_setup_card_customisation_title">Make it yours</string>
-  <string name="onboarding_setup_card_customisation_message">Change theme and icon shape in Settings › Appearance and icons.</string>
+  <string name="onboarding_setup_card_customisation_message">Change theme and icon shape in Settings.</string>
   <string name="onboarding_setup_card_features_title">Turn features on</string>
   <string name="onboarding_setup_card_features_message">Customize search, widgets, gestures, and header in Settings.</string>
   <string name="onboarding_setup_card_accessibility_title">Accessibility service</string>

@@ -130,9 +130,9 @@
     <string name="apppopup_notification_dismissed">Bildirim kapatıldı</string>
     <string name="apppopup_cant_dismiss">Kapatılamıyor</string>
     <plurals name="apppopup_member_count">
-        <item quantity="one">%1$d uygulama</item>
-        <item quantity="other">%1$d uygulama</item>
-    </plurals>
+    <item quantity="one">%1$d öğe</item>
+    <item quantity="other">%1$d öğe</item>
+  </plurals>
   <string name="apppopup_notification_just_now">Şimdi</string>
   <string name="apppopup_you">Siz</string>
   <string name="apppopup_message_sender">%1$s:</string>

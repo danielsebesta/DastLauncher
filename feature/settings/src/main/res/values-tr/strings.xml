@@ -108,7 +108,7 @@
     <string name="onboarding_picker_suggestions">Önerilenler</string>
     <string name="onboarding_picker_search">Uygulamalarda ara</string>
     <string name="onboarding_setup_card_customisation_title">Kişiselleştirin</string>
-    <string name="onboarding_setup_card_customisation_message">Ayarlar › Görünüm ve simgeler bölümünden tema ve simge şeklini değiştirin.</string>
+    <string name="onboarding_setup_card_customisation_message">Tema ve simge şeklini Ayarlar\'dan değiştirin.</string>
     <string name="onboarding_setup_card_features_title">Özellikleri açın</string>
     <string name="onboarding_setup_card_features_message">Arama, widget’lar, hareketler ve başlığı Ayarlar’dan özelleştirin.</string>
     <string name="onboarding_setup_card_accessibility_title">Erişilebilirlik hizmeti</string>

@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Sugerowane</string>
   <string name="onboarding_picker_search">Szukaj aplikacji</string>
   <string name="onboarding_setup_card_customisation_title">Dostosuj go</string>
-  <string name="onboarding_setup_card_customisation_message">Motyw, przyciemnienie tapety i kształty ikon znajdziesz w Ustawieniach, w sekcji Wygląd i ikony.</string>
+  <string name="onboarding_setup_card_customisation_message">Motyw i kształt ikon zmienisz w Ustawieniach.</string>
   <string name="onboarding_setup_card_features_title">Włącz funkcje</string>
   <string name="onboarding_setup_card_features_message">Źródła wyszukiwania, widgety, gesty i nagłówek możesz dostroić w Ustawieniach, kiedy zechcesz.</string>
   <string name="onboarding_setup_card_accessibility_title">Usługa ułatwień dostępu</string>

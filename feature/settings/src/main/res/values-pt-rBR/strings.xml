@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Sugeridos</string>
   <string name="onboarding_picker_search">Pesquisar apps</string>
   <string name="onboarding_setup_card_customisation_title">Deixe do seu jeito</string>
-  <string name="onboarding_setup_card_customisation_message">Mude tema e formato dos ícones em Configurações › Aparência e ícones.</string>
+  <string name="onboarding_setup_card_customisation_message">Mude o tema e o formato dos ícones em Configurações.</string>
   <string name="onboarding_setup_card_features_title">Ativar recursos</string>
   <string name="onboarding_setup_card_features_message">Personalize pesquisa, widgets, gestos e cabeçalho nas Configurações.</string>
   <string name="onboarding_setup_card_accessibility_title">Serviço de acessibilidade</string>

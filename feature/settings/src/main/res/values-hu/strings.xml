@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Javasolt</string>
   <string name="onboarding_picker_search">Alkalmazások keresése</string>
   <string name="onboarding_setup_card_customisation_title">Szabja személyre</string>
-  <string name="onboarding_setup_card_customisation_message">Módosítsa a témát és az ikonformát a Beállítások › Megjelenés és ikonok részben.</string>
+  <string name="onboarding_setup_card_customisation_message">A témát és az ikonok formáját a Beállításokban módosíthatja.</string>
   <string name="onboarding_setup_card_features_title">Funkciók bekapcsolása</string>
   <string name="onboarding_setup_card_features_message">Szabja testre a keresést, a widgeteket, a kézmozdulatokat és a fejlécet a Beállításokban.</string>
   <string name="onboarding_setup_card_accessibility_title">Kisegítő lehetőségek szolgáltatása</string>

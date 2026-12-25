@@ -146,6 +146,7 @@ private fun OverlayPage(
             },
             onCancel = onCancel,
             onAdjustIcon = onAdjustIcon,
+            icon = icon,
         )
 
         AppOverlay.Hide -> HidePage(
@@ -235,6 +236,7 @@ private fun AppSheetContent.editRequest(): EditRequest = EditRequest(
     profileLabel = profileLabel,
     hasCustomIcon = hasCustomIcon,
     canChangeIcon = capabilities.changeIcon,
+    allowResetName = shownName != systemLabel,
     maxLength = PopupMetrics.MAX_NAME_LENGTH,
 )
 

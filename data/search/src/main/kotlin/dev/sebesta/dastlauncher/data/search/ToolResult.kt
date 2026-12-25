@@ -9,12 +9,16 @@ import dev.sebesta.dastlauncher.data.search.tools.TimeZoneResult
 sealed interface ToolResult : SearchResult {
     override val source: SearchSource get() = SearchSource.Tools
 
+    val leads: Boolean get() = true
+
     data class Calculation(val result: CalculatorResult) : ToolResult {
         override val id: String get() = "calculator"
     }
 
     data class Conversion(val result: ConversionResult) : ToolResult {
         override val id: String get() = "converter"
+
+        override val leads: Boolean get() = result.hasTarget
     }
 
     data class TimeZone(val result: TimeZoneResult) : ToolResult {

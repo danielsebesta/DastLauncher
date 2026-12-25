@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.feature.search.SearchBody
 import dev.sebesta.dastlauncher.feature.search.SearchUiState
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
@@ -62,7 +63,7 @@ private fun SearchBlock.items(bestMatchKey: String?, permissionBlocked: Boolean)
     is SearchBlock.Banner -> listOf(ResultItem.Banner(banner, permissionBlocked && banner.permission != null))
 
     is SearchBlock.Rows ->
-        listOf(ResultItem.SourceHeading(source)) +
+        listOfNotNull(ResultItem.SourceHeading(source).takeIf { source != SearchSource.Tools }) +
             rows.map { ResultItem.Row(it, highlighted = it.key == bestMatchKey) } +
             listOfNotNull(ResultItem.ShowAll(source, hiddenCount).takeIf { hiddenCount > 0 })
 }

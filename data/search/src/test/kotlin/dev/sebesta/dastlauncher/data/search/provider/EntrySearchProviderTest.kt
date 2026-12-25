@@ -34,6 +34,24 @@ class EntrySearchProviderTest {
         }
     }
 
+    @Test
+    fun `wildcards match whole names in apps and settings alike`() = runTest {
+        listOf(SearchSource.Apps, SearchSource.Settings).forEach { source ->
+            val entries = listOf("Bluetooth", "Mobilní síť", "Hesla a účty", "Motorola Moto", "Wi-Fi")
+                .map { SearchEntry(source, id = it, title = it) }
+            val provider = factory.create(source, flowOf(entries))
+            suspend fun found(text: String) = provider.search(SearchQuery(text, withTransliteration)).first()
+                .map { (it as EntryResult).id }.toSet()
+
+            assertEquals("$source", setOf("Mobilní síť", "Motorola Moto"), found("mo*"))
+            assertEquals("$source", setOf("Mobilní síť"), found("*SIT"))
+            assertEquals("$source", setOf("Hesla a účty"), found("*ucty*"))
+            assertEquals("$source", setOf("Bluetooth"), found("bl?etooth"))
+            assertEquals("$source", setOf("Wi-Fi"), found("w?f?"))
+            assertEquals("$source", emptySet<String>(), found("oto*"))
+        }
+    }
+
     private companion object {
         val ENTRY_SOURCES = listOf(
             SearchSource.Apps,

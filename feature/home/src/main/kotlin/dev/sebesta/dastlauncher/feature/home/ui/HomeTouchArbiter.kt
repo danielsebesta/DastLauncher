@@ -56,7 +56,6 @@ internal fun Modifier.homeTouchArbiter(
             transition.effects.forEach(currentOnEffect)
         }
 
-        var longPress: Job? = null
         try {
             coroutineScope {
                 awaitPointerEventScope {
@@ -70,13 +69,12 @@ internal fun Modifier.homeTouchArbiter(
                                     currentOnPointerTime(change.uptimeMillis)
                                     if (holder.state == ArbiterState.Idle) {
                                         feed(change.toDown(currentClassify(change.position)))
+                                        holder.time(launch { timeHeldTouch(longPressMillis, ::feed) })
                                     }
-                                    longPress?.cancel()
-                                    longPress = launch { timeHeldTouch(longPressMillis, ::feed) }
                                 }
 
                                 change.changedToUpIgnoreConsumed() -> {
-                                    longPress?.cancel()
+                                    holder.stopTimingOf(change)
                                     currentOnPointerTime(change.uptimeMillis)
                                     if (change.takenBySystem()) {
                                         feed(ArbiterInput.Cancel)
@@ -97,7 +95,7 @@ internal fun Modifier.homeTouchArbiter(
                 }
             }
         } catch (cancelled: CancellationException) {
-            longPress?.cancel()
+            holder.time(null)
             feed(ArbiterInput.Cancel)
             currentOnTouchEnd()
             throw cancelled
@@ -123,6 +121,16 @@ private fun PointerInputChange.toMove() = ArbiterInput.Move(id.value, position.x
 private class ArbiterHolder {
     var state: ArbiterState = ArbiterState.Idle
     private val tracker = VelocityTracker()
+    private var held: Job? = null
+
+    fun time(job: Job?) {
+        held?.cancel()
+        held = job
+    }
+
+    fun stopTimingOf(change: PointerInputChange) {
+        if (change.id.value == state.pointer) time(null)
+    }
 
     fun follow(change: PointerInputChange) {
         val starts = state == ArbiterState.Idle && change.changedToDownIgnoreConsumed()

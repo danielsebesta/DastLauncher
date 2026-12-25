@@ -183,6 +183,33 @@ class HomeTouchArbiterTest {
     }
 
     @Test
+    fun aSecondFingerNeitherDelaysNorStopsTheRestOfTheFirstOnALetter() {
+        compose.setContent {
+            Box(
+                Modifier.homeTouchArbiter(
+                    config = ArbiterConfig(slop = 20f, swipeArmDistance = 100f, thumbSide = thumbSide),
+                    longPressMillis = 300L,
+                    classify = { TouchTarget.RailAtBackEdge },
+                    onEffect = { effects += it },
+                ).size(200.dp).testTag("zone"),
+            )
+        }
+        compose.mainClock.autoAdvance = false
+
+        compose.onNodeWithTag("zone").performTouchInput { down(0, center) }
+        compose.mainClock.advanceTimeBy(48)
+        compose.onNodeWithTag("zone").performTouchInput {
+            down(1, topLeft)
+            up(1)
+        }
+        assertTrue(effects.isEmpty())
+        compose.mainClock.advanceTimeBy(80)
+
+        assertTrue(effects.firstOrNull() is ArbiterEffect.RailDown)
+        compose.onNodeWithTag("zone").performTouchInput { up(0) }
+    }
+
+    @Test
     fun aPlainTapStillClicks() {
         setContent(favourite = true)
 

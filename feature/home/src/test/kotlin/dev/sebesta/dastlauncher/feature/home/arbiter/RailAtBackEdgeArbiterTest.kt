@@ -16,6 +16,9 @@ class RailAtBackEdgeArbiterTest {
         effects += transition.effects
     }
 
+    private fun touched(x: Float, y: Float) =
+        listOf(ArbiterEffect.RailDown(1050f, 700f), ArbiterEffect.RailMove(x, y))
+
     private fun down() = feed(ArbiterInput.Down(1, 1050f, 700f, TouchTarget.RailAtBackEdge))
 
     @Test
@@ -36,11 +39,11 @@ class RailAtBackEdgeArbiterTest {
     }
 
     @Test
-    fun movingAlongTheLettersStartsTheScrubAtTheFinger() {
+    fun movingAlongTheLettersTellsTheRailTheWholeWayOfTheFinger() {
         down()
         feed(ArbiterInput.Move(1, 1049f, 715f), ArbiterInput.Move(1, 1045f, 730f), ArbiterInput.Move(1, 1045f, 800f))
 
-        assertEquals(listOf(ArbiterEffect.RailDown(1045f, 730f), ArbiterEffect.RailMove(1045f, 800f)), effects)
+        assertEquals(touched(1045f, 730f) + ArbiterEffect.RailMove(1045f, 800f), effects)
         assertEquals(ArbiterState.RailOwned(1), state)
     }
 
@@ -49,7 +52,7 @@ class RailAtBackEdgeArbiterTest {
         down()
         feed(ArbiterInput.Move(1, 1048f, 703f), ArbiterInput.Up(1))
 
-        assertEquals(listOf(ArbiterEffect.RailDown(1048f, 703f), ArbiterEffect.RailUp), effects)
+        assertEquals(touched(1048f, 703f) + ArbiterEffect.RailUp, effects)
         assertEquals(ArbiterState.Idle, state)
     }
 
@@ -58,7 +61,7 @@ class RailAtBackEdgeArbiterTest {
         down()
         feed(ArbiterInput.Move(1, 1047f, 702f), ArbiterInput.HoldElapsed)
 
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.RailDown(1047f, 702f)), effects)
+        assertEquals(touched(1047f, 702f), effects)
         assertEquals(ArbiterState.RailOwned(1), state)
     }
 
@@ -69,7 +72,7 @@ class RailAtBackEdgeArbiterTest {
         assertTrue(effects.isEmpty())
 
         feed(ArbiterInput.LongPressElapsed)
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.RailDown(1040f, 702f)), effects)
+        assertEquals(touched(1040f, 702f), effects)
     }
 
     @Test

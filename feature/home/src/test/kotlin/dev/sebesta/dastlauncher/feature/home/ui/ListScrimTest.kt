@@ -17,12 +17,32 @@ class ListScrimTest {
     }
 
     @Test
-    fun aPredictiveBackMakesTheListFollowItsScrim() {
+    fun aPredictiveBackMakesTheListFollowItsScrim() = runTest {
         val scrim = ListScrim()
         scrim.opening = true
+        scrim.fraction.snapTo(1f)
         scrim.backProgress = 0.5f
 
+        assertEquals(0.5f, scrim.visible, 0f)
         assertEquals(scrim.visible, scrim.listAlpha, 0f)
+    }
+
+    @Test
+    fun aBackThatStartsWhileTheListOpensNeverMakesItJump() = runTest {
+        val scrim = ListScrim()
+        scrim.opening = true
+        scrim.fraction.snapTo(0.5f)
+        assertEquals(1f, scrim.listAlpha, 0f)
+
+        scrim.leaveAsPreviewed()
+        assertEquals(1f, scrim.listAlpha, 0f)
+
+        scrim.settle()
+        scrim.backProgress = 0.2f
+        assertEquals(0.8f, scrim.listAlpha, 0f)
+        scrim.leaveAsPreviewed()
+        assertEquals(0.8f, scrim.listAlpha, 0f)
+        assertEquals(0.4f, scrim.visible, 0f)
     }
 
     @Test

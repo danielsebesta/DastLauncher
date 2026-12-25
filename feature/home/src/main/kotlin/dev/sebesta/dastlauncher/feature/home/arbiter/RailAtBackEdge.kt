@@ -15,10 +15,13 @@ internal fun ArbiterState.RailWaiting.held(config: ArbiterConfig): ArbiterTransi
 }
 
 internal fun ArbiterState.RailWaiting.taken(): ArbiterTransition =
-    ArbiterTransition(ArbiterState.RailOwned(pointer), listOf(ArbiterEffect.RailDown(x, y)))
+    ArbiterTransition(ArbiterState.RailOwned(pointer), touchSoFar())
 
 internal fun ArbiterState.RailWaiting.tapped(): ArbiterTransition =
-    ArbiterTransition(ArbiterState.Idle, listOf(ArbiterEffect.RailDown(x, y), ArbiterEffect.RailUp))
+    ArbiterTransition(ArbiterState.Idle, touchSoFar() + ArbiterEffect.RailUp)
+
+private fun ArbiterState.RailWaiting.touchSoFar(): List<ArbiterEffect> =
+    listOf(ArbiterEffect.RailDown(downX, downY), ArbiterEffect.RailMove(x, y))
 
 private val ArbiterState.RailWaiting.along: Float get() = abs(y - downY)
 

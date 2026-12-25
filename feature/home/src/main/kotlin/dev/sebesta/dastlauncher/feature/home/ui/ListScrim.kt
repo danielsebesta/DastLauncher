@@ -36,29 +36,28 @@ internal class ListScrim {
 
     var opening by mutableStateOf(false)
 
-    private var leaving by mutableStateOf(false)
+    private var leftAt by mutableFloatStateOf(1f)
 
     val visible: Float get() = fraction.value * (1f - backProgress.coerceIn(0f, 1f))
 
-    private val shownInFull: Boolean get() = opening && !leaving && backProgress == 0f
-
-    val listAlpha: Float get() = if (shownInFull) 1f else visible
+    val listAlpha: Float get() = if (opening) leftAt * (1f - backProgress.coerceIn(0f, 1f)) else visible
 
     suspend fun close() = fraction.snapTo(0f)
 
     suspend fun leaveAsPreviewed() {
+        val shown = listAlpha
         fraction.snapTo(visible)
-        leaving = true
+        leftAt = shown
         backProgress = 0f
     }
 
     fun settle() {
-        leaving = false
+        leftAt = 1f
     }
 
     val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
 
-    val carriesText: Boolean by derivedStateOf { shownInFull || coversWallpaper }
+    val carriesText: Boolean by derivedStateOf { (opening && listAlpha == 1f) || coversWallpaper }
 }
 
 @Composable

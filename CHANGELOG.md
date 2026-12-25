@@ -18,6 +18,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
 
 ### Fixed
+- In the light theme the letters of the alphabet rail are sharp: no dark shadow under dark letters.
+- Search asks for access to contacts, files and the calendar on a card with the color of the other Search surfaces, not on a white one.
 - Editing an app shows its real icon instead of a letter.
 - A folder counts its content the same way on Home and when it is open, and the hint after the setup names the place that exists.
 - Trying another font no longer deletes the font file you imported.

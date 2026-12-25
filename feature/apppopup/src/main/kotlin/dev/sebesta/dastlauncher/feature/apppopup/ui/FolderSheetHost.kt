@@ -28,6 +28,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
+import dev.sebesta.dastlauncher.feature.apppopup.FolderMemberSwipe
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
@@ -45,6 +46,7 @@ internal fun FolderSheetHost(
     onExit: () -> Unit = {},
     widget: (@Composable () -> Unit)? = null,
     memberIcon: (@Composable (FolderMember) -> Unit)? = null,
+    memberSwipe: FolderMemberSwipe? = null,
 ) {
     var editing by rememberSaveable(content.folderId) { mutableStateOf(false) }
     var renaming by rememberSaveable(content.folderId) { mutableStateOf(false) }
@@ -64,6 +66,7 @@ internal fun FolderSheetHost(
             editing = editing,
             widget = widget,
             memberIcon = memberIcon,
+            memberSwipe = memberSwipe,
             controls = FolderControls(
                 onDismiss = reveal::close,
                 onEvent = onEvent,
@@ -138,6 +141,7 @@ private fun FolderPage(
     editing: Boolean,
     widget: (@Composable () -> Unit)?,
     memberIcon: (@Composable (FolderMember) -> Unit)?,
+    memberSwipe: FolderMemberSwipe?,
     controls: FolderControls,
 ) {
     val count = visibleMembers(content.members).size
@@ -164,6 +168,7 @@ private fun FolderPage(
             onAddApps = controls.onAddApps,
             onDone = controls.onDone,
             memberIcon = memberIcon,
+            swipe = memberSwipe,
         )
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntSize>()

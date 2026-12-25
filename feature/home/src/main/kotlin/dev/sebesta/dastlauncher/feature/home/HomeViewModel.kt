@@ -710,6 +710,11 @@ class HomeViewModel @Inject internal constructor(
         onLaunchingMember = {
             rowPopups.close()
         },
+        memberPopup = MemberPopupCalls(
+            open = { app, row, held -> rowPopups.open(app, row, held) },
+            release = { rowPopups.onReleased() },
+            fold = { rowPopups.close() },
+        ),
         openShortcutSheet = { shortcut, folderId ->
             local.update {
                 it.copy(

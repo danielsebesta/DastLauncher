@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
@@ -12,6 +13,7 @@ import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
@@ -56,6 +58,7 @@ class FolderViewModelTest {
     private val launcher = RecordingAppLauncher()
     private val homeRole = MutableStateFlow(true)
     private var elapsed = 0L
+    private val shortcuts = FakeShortcutRepository()
 
     private val phone = app("Phone")
     private val maps = app("Maps")
@@ -92,7 +95,7 @@ class FolderViewModelTest {
         },
         usageBreakerRepository = FakeUsageBreakerRepository(),
         appShortcuts = FakeAppShortcuts(),
-        rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
+        rowPopupData = RowPopupData(shortcuts, PopupNotificationsSource.None),
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = FakeSettingsRepository(),
@@ -421,5 +424,62 @@ class FolderViewModelTest {
         runCurrent()
 
         assertNull(viewModel.ready().folderSheet)
+    }
+
+    @Test
+    fun aMembersSwipeOpensItsRowPopupFromItsRowOverTheOpenFolder() = runTest {
+        shortcuts.host = false
+        val (viewModel, id) = withFolder(maps, music)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(memberIdOf(music), MemberRow, held = true))
+        runCurrent()
+        viewModel.sheetEvent(AppPopupEvent.ReleaseMemberPopup)
+        runCurrent()
+
+        assertEquals(music, viewModel.ready().rowPopup?.app)
+        assertEquals(SourceBounds(0, 400, 1080, 560), viewModel.ready().rowPopup?.bounds)
+        assertEquals("Travel", viewModel.ready().folderSheet?.name)
+
+        viewModel.onEvent(HomeEvent.RowPopupDismissed)
+        assertNull(viewModel.ready().rowPopup)
+        assertEquals("Travel", viewModel.ready().folderSheet?.name)
+    }
+
+    @Test
+    fun foldingAMembersPopupLeavesTheFolderAsItWas() = runTest {
+        shortcuts.host = false
+        val (viewModel, id) = withFolder(maps, music)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(memberIdOf(music), MemberRow, held = true))
+        runCurrent()
+        viewModel.sheetEvent(AppPopupEvent.FoldMemberPopup)
+        runCurrent()
+
+        assertNull(viewModel.ready().rowPopup)
+        assertEquals(listOf("Maps", "Music"), viewModel.memberLabels())
+    }
+
+    @Test
+    fun launchingTheAppFromAMembersPopupLeavesThePopupAndTheFolder() = runTest {
+        shortcuts.host = false
+        val (viewModel, id) = withFolder(maps, music)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+        viewModel.sheetEvent(AppPopupEvent.OpenMemberPopup(memberIdOf(music), MemberRow))
+        runCurrent()
+
+        viewModel.onEvent(HomeEvent.AppLaunchRequested(music, viewModel.ready().rowPopup?.bounds))
+        runCurrent()
+
+        assertNull(viewModel.ready().rowPopup)
+        assertNull(viewModel.ready().folderSheet)
+        assertEquals(listOf(music.id), launcher.launched.map { it.first })
+    }
+
+    private fun memberIdOf(app: AppEntry) = "${app.id.packageName}/Main/0"
+
+    private companion object {
+        val MemberRow = RowAnchor(left = 0, top = 400, right = 1080, bottom = 560)
     }
 }

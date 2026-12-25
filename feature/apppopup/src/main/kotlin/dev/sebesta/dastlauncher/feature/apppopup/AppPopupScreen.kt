@@ -24,6 +24,7 @@ fun AppPopupScreen(
     onExit: () -> Unit = {},
     appIcon: (@Composable () -> Unit)? = null,
     memberIcon: (@Composable (FolderMember) -> Unit)? = null,
+    memberSwipe: FolderMemberSwipe? = null,
     widget: (@Composable () -> Unit)? = null,
     folderWidget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
@@ -45,6 +46,7 @@ fun AppPopupScreen(
             onEvent = onEvent,
             appIcon = appIcon,
             memberIcon = memberIcon,
+            memberSwipe = memberSwipe,
             widget = widget,
             folderWidget = folderWidget,
             notifications = notifications,
@@ -62,6 +64,7 @@ private fun SheetPage(
     onEvent: (AppPopupEvent) -> Unit,
     appIcon: (@Composable () -> Unit)?,
     memberIcon: (@Composable (FolderMember) -> Unit)?,
+    memberSwipe: FolderMemberSwipe?,
     widget: (@Composable () -> Unit)?,
     folderWidget: (@Composable () -> Unit)?,
     notifications: (@Composable () -> Unit)?,
@@ -93,6 +96,7 @@ private fun SheetPage(
             onExit = onExit,
             onEvent = onEvent,
             memberIcon = memberIcon,
+            memberSwipe = memberSwipe,
             widget = widget,
             folderWidget = folderWidget,
             notifications = notifications,
@@ -109,6 +113,7 @@ private fun FolderStack(
     onExit: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
     memberIcon: (@Composable (FolderMember) -> Unit)?,
+    memberSwipe: FolderMemberSwipe?,
     widget: (@Composable () -> Unit)?,
     folderWidget: (@Composable () -> Unit)?,
     notifications: (@Composable () -> Unit)?,
@@ -124,6 +129,7 @@ private fun FolderStack(
         onExit = onExit,
         widget = folderWidget,
         memberIcon = memberIcon,
+        memberSwipe = memberSwipe,
     )
     when (child) {
         is MemberSheet.App -> AppSheetHost(

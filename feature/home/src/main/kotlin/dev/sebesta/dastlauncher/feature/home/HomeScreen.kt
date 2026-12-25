@@ -174,17 +174,19 @@ private fun HomeReadyOverlays(
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     CompositionLocalProvider(LocalLayoutDirection provides overlayDirection) {
-        RowPopupHost(
-            popup = readyState.rowPopup,
-            onEvent = onEvent,
-            popupWidgets = popupWidgets,
-            loadShortcutIcon = loadShortcutIcon,
-        )
         HomeFolderSheet(
             content = readyState.folderSheet,
             thumbSide = readyState.preferences.thumbSide,
             onEvent = onEvent,
             popupWidgets = popupWidgets,
+            gestures = readyState.gestures,
+            covered = readyState.rowPopup != null,
+        )
+        RowPopupHost(
+            popup = readyState.rowPopup,
+            onEvent = onEvent,
+            popupWidgets = popupWidgets,
+            loadShortcutIcon = loadShortcutIcon,
         )
         RetainedSheet(readyState.shortcutSheet) { shortcutSheet ->
             HomeShortcutSheet(

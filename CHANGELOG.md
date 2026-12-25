@@ -6,11 +6,12 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
-- "Undo last import" on the backup page: after restoring a backup you can go back. It shows what would change first.
-- A backup carries everything you set up: icon choices and adjustments, the alphabet and Home switches, search sources, the dot clock, the Bluetooth line and the apps with a pause before opening.
+- Search calculates more: powers with `**`, the remainder (`10 % 3`), `cbrt()`, angles in radians with `rad()`, and percentages in words (`20% of 150`, `20 % z 150`).
+- Search is a programmer's calculator too: numbers with `0x`, `0b` and `0o`, the operators `&`, `|`, `xor`, `~`, `<<` and `>>`, and conversions such as `255 to hex` or `42 base 2`. One card shows the decimal, hexadecimal, binary and octal form, and a tap copies the one you want.
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed
+- Answers in Search are a card right by the search field, above the apps. A tap copies the answer and confirms it with a check mark.
 - Settings and sheets run to the bottom of the screen: what you scroll passes under the gesture bar instead of being cut off above it.
 - "Reset gestures" and "Remove font file" ask first, and everything that deletes or resets looks like it.
 - "Lock screen" can be chosen in every list of actions, also before its service is on, and then says what it needs.
@@ -25,9 +26,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - "Add apps" in a folder is the same picker as for favorites: real icons, letters and a search field.
 
 ### Fixed
-- Restoring a backup keeps every widget, also one of an app without an icon in the app list, such as Digital Wellbeing. It was dropped before.
-- Cancelling the password of a backup no longer leaves an empty backup file behind.
-- Restoring an older backup no longer resets your icon choices or anything else the file did not contain. Backups from 0.1.5 to 0.1.7 restore fully.
+- `512 KB` in Search means kilobytes, not kilobits, and large conversions no longer round their whole digits (`1 TiB to B`).
+- Words such as "pie" no longer turn into a calculation in Search.
 - The first touch of the alphabet after a start is smoother: icons no longer look up the system icon shape one by one.
 - Moving an app in a folder that also holds shortcuts moves it by one place, not over two.
 - Reading an NFC tag for a mode vibrates only when vibrations are on.

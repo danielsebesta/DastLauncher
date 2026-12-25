@@ -9,6 +9,8 @@ import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
 import dev.sebesta.dastlauncher.data.search.support.entryResult
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
+import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
+import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import org.junit.Assert.assertEquals
@@ -41,9 +43,9 @@ class BestMatchSelectorTest {
 
     @Test
     fun `each candidate wins once the ones before it are missing`() {
-        val expected = listOf("app", "calc", "shortcut", "setting", "typed", "contact", "event", "file", "web")
+        val expected = listOf("calc", "app", "shortcut", "setting", "typed", "contact", "event", "file", "web")
         val order = listOf(
-            SearchSource.Apps, SearchSource.Tools, SearchSource.Shortcuts, SearchSource.Settings,
+            SearchSource.Tools, SearchSource.Apps, SearchSource.Shortcuts, SearchSource.Settings,
             SearchSource.TypedValues, SearchSource.Contacts, SearchSource.Calendar, SearchSource.Files,
             SearchSource.Web,
         )
@@ -62,6 +64,14 @@ class BestMatchSelectorTest {
         is dev.sebesta.dastlauncher.data.search.CommandResult -> "command"
         is dev.sebesta.dastlauncher.data.search.EntryResult -> result.entry.title
         null -> "none"
+    }
+
+    @Test
+    fun `a quantity nobody asked to convert waits behind a strong app`() {
+        val quantity =
+            SearchSource.Tools to ToolResult.Conversion(ConversionResult("3 d", listOf(ConversionLine("72", "h"))))
+        assertEquals("app", label(best(quantity, SearchSource.Apps to strong(SearchSource.Apps, "app"))))
+        assertEquals("calc", label(best(quantity, SearchSource.Apps to weak(SearchSource.Apps, "app"))))
     }
 
     @Test

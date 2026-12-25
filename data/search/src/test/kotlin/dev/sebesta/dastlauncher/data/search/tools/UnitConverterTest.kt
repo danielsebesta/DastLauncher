@@ -147,8 +147,42 @@ class UnitConverterTest {
     }
 
     @Test
-    fun `kb is a kilobit, kB a kilobyte`() {
-        assertEquals(listOf("125 B"), lines(en, "1 kb to B"))
-        assertEquals(listOf("1000 B"), lines(en, "1 kB to B"))
+    fun `kilobytes are found in any case like the other multiples, kilobits by kbit`() {
+        listOf("1 kb to B", "1 kB to B", "1 KB to B").forEach { assertEquals("'$it'", listOf("1000 B"), lines(en, it)) }
+        assertEquals(listOf("0.512 MB"), lines(en, "512 KB to MB"))
+        assertEquals(listOf("0.512 MB"), lines(en, "512 kb to mb"))
+        assertEquals(listOf("125 B"), lines(en, "1 kbit to B"))
+    }
+
+    @Test
+    fun `the requested examples in both languages`() {
+        assertEquals(listOf("9.32057 mi"), lines(en, "15 km to mi"))
+        assertEquals(listOf("37.7778 °C"), lines(en, "100 f in c"))
+        assertEquals(listOf("0.512 GB"), lines(en, "512 MB to GB"))
+        assertEquals(listOf("150 min"), lines(en, "2.5 h to min"))
+        assertEquals(listOf("150 min"), lines(cs, "2,5 hodiny na minuty"))
+        assertEquals(listOf("9,32057 mi"), lines(cs, "15 kilometrů do mil"))
+        assertEquals(listOf("2048 MB"), lines(cs, "2,048 GB na MB"))
+    }
+
+    @Test
+    fun `whole digits are never rounded away`() {
+        assertEquals(listOf("1099511627776 B"), lines(en, "1 TiB to B"))
+        assertEquals(listOf("123456789 B"), lines(en, "123456789 B to B"))
+        assertEquals(listOf("15000000 mm"), lines(en, "15 km to mm"))
+    }
+
+    @Test
+    fun `a conversion says whether its target was asked for`() {
+        assertEquals(true, en.convert("3 d to h")?.hasTarget)
+        assertEquals(false, en.convert("3d")?.hasTarget)
+    }
+
+    @Test
+    fun `money is never converted`() {
+        listOf("10 usd to eur", "10 eur na czk", "100 kč na eur", "5 € to $").forEach {
+            assertNull("'$it'", en.convert(it))
+            assertNull("'$it'", cs.convert(it))
+        }
     }
 }

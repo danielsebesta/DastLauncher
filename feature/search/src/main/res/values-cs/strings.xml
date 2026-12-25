@@ -42,6 +42,7 @@
   <string name="search_action_copy_number">Kopírovat %1$s</string>
   <string name="search_calculation_description">%1$s se rovná %2$s</string>
   <string name="search_calculation_result">= %1$s</string>
+  <string name="search_base_other">Základ %1$d</string>
   <string name="search_conversion_description">%1$s se rovná %2$s</string>
   <string name="search_conversion_result">= %1$s</string>
   <string name="search_timezone_description">%1$s je %2$s</string>

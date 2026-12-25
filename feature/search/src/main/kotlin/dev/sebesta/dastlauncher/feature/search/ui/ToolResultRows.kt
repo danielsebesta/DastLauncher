@@ -1,29 +1,15 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.data.search.tools.BaseLine
 import dev.sebesta.dastlauncher.data.search.tools.CalculationError
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
+import dev.sebesta.dastlauncher.data.search.tools.NumberBase
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
@@ -36,32 +22,33 @@ internal fun CalculationResultRow(
     modifier: Modifier = Modifier,
 ) {
     val result = row.result
-    val copiedText = when (result) {
-        is CalculatorResult.Value -> result.text
+    val lines = when (result) {
+        is CalculatorResult.Value -> listOf(answerLine(result.expression, result.text))
 
-        is CalculatorResult.BooleanValue -> stringResource(
-            if (result.value) R.string.search_boolean_true else R.string.search_boolean_false,
+        is CalculatorResult.BooleanValue -> listOf(
+            answerLine(
+                result.expression,
+                stringResource(if (result.value) R.string.search_boolean_true else R.string.search_boolean_false),
+            ),
         )
 
-        is CalculatorResult.Failure -> null
+        is CalculatorResult.Bases -> result.lines.map { baseLine(result.expression, it) }
+
+        is CalculatorResult.Failure -> {
+            val reason = stringResource(result.error.messageRes())
+            val spoken = stringResource(R.string.search_calculation_description, result.expression, reason)
+            listOf(ToolLine(text = reason, description = spoken, copied = null))
+        }
     }
-    val answer = when (result) {
-        is CalculatorResult.Failure -> stringResource(result.error.messageRes())
-        else -> stringResource(R.string.search_calculation_result, copiedText.orEmpty())
-    }
-    val description = stringResource(R.string.search_calculation_description, result.expression, answer)
-    ToolListItem(
-        headline = answer,
-        overline = result.expression,
-        highlighted = highlighted,
-        modifier = modifier
-            .semantics { contentDescription = description }
-            .copyable(copiedText, onCopy),
-    )
+    ToolCard(result.expression, lines, highlighted, onCopy, modifier)
 }
 
-private fun Modifier.copyable(text: String?, onCopy: (String) -> Unit): Modifier =
-    if (text == null) this else combinedClickable(onClick = { onCopy(text) })
+@Composable
+private fun answerLine(expression: String, answer: String) = ToolLine(
+    text = stringResource(R.string.search_calculation_result, answer),
+    description = stringResource(R.string.search_calculation_description, expression, answer),
+    copied = answer,
+)
 
 @Composable
 internal fun ConversionResultRow(
@@ -70,52 +57,16 @@ internal fun ConversionResultRow(
     onCopy: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier) {
-        row.result.lines.forEachIndexed { index, line ->
-            val answer = stringResource(R.string.search_conversion_result, line.text)
-            val description = stringResource(R.string.search_conversion_description, row.result.quantity, answer)
-            val copyNumber = stringResource(R.string.search_action_copy_number, line.number)
-            ToolListItem(
-                headline = answer,
-                overline = row.result.quantity.takeIf { index == 0 },
-                highlighted = highlighted && index == 0,
-                modifier = Modifier
-                    .semantics { contentDescription = description }
-                    .clip(MaterialTheme.shapes.extraLarge)
-                    .combinedClickable(
-                        onClickLabel = copyNumber,
-                        onClick = { onCopy(line.number) },
-                        onLongClick = { onCopy(line.text) },
-                    ),
-            )
-        }
+    val quantity = row.result.quantity
+    val lines = row.result.lines.map { line ->
+        ToolLine(
+            text = stringResource(R.string.search_conversion_result, line.text),
+            description = stringResource(R.string.search_conversion_description, quantity, line.text),
+            copied = line.number,
+            copiedInFull = line.text,
+        )
     }
-}
-
-@Composable
-internal fun ToolListItem(headline: String, overline: String?, highlighted: Boolean, modifier: Modifier = Modifier) {
-    val numbers = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr)
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = Sizes.AppRowMinHeight)
-            .highlightedIf(highlighted)
-            .padding(SearchLayout.ToolContentPadding),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            if (overline != null) {
-                Text(
-                    text = overline,
-                    style = numbers,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Text(text = headline, style = numbers, color = MaterialTheme.colorScheme.onSurface)
-        }
-        if (highlighted) BestMatchMark()
-    }
+    ToolCard(quantity, lines, highlighted, onCopy, modifier)
 }
 
 private fun CalculationError.messageRes(): Int = when (this) {
@@ -156,6 +107,27 @@ private fun CalculationErrorRowPreview() {
         CalculationResultRow(
             row = SearchRow.Calculation(CalculatorResult.Failure("5/0", CalculationError.DivisionByZero)),
             highlighted = false,
+            onCopy = {},
+        )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun BasesResultRowPreview() {
+    SearchPreviewTheme {
+        CalculationResultRow(
+            row = SearchRow.Calculation(
+                CalculatorResult.Bases(
+                    "0xFF",
+                    listOf(
+                        BaseLine(NumberBase.Decimal.radix, "255"),
+                        BaseLine(NumberBase.Hexadecimal.radix, "FF"),
+                        BaseLine(NumberBase.Binary.radix, "11111111"),
+                    ),
+                ),
+            ),
+            highlighted = true,
             onCopy = {},
         )
     }

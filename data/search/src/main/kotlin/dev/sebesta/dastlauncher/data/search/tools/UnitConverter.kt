@@ -26,6 +26,7 @@ class UnitConverter(locale: Locale) {
         return ConversionResult(
             quantity = "${formatter.formatExact(quantity.scanned)} ${quantity.source.symbol}",
             lines = targets.map { ConversionLine(format(it.fromBase(base)), it.symbol) },
+            hasTarget = quantity.target != null,
         )
     }
 
@@ -100,7 +101,9 @@ class UnitConverter(locale: Locale) {
 
     private fun format(value: Double): String {
         if (value == 0.0 || !value.isFinite()) return "0"
-        return formatter.format(BigDecimal(value.toString()), SIGNIFICANT_DIGITS)
+        val number = BigDecimal(value.toString())
+        val wholeDigits = number.precision() - number.scale()
+        return formatter.format(number, wholeDigits.coerceIn(SIGNIFICANT_DIGITS, EXACT_DIGITS))
     }
 
     private companion object {
@@ -108,6 +111,7 @@ class UnitConverter(locale: Locale) {
         const val MAX_LENGTH = 512
         const val ABSOLUTE_ZERO_TOLERANCE = 1e-9
         const val SIGNIFICANT_DIGITS = 6
+        const val EXACT_DIGITS = 15
         const val READABLE_DIGITS = 3
         val SEPARATOR_WORDS = Regex("(?<=\\s)(?:to|in|na|do)(?=\\s)", RegexOption.IGNORE_CASE)
     }

@@ -21,7 +21,6 @@ object Sizes {
 
     val SectionHeaderCompact = 32.dp
 
-
     val ConnectedButtonMinHeight = 64.dp
 
     val HomeRowMinHeight = 56.dp

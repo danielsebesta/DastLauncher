@@ -11,10 +11,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 
 @Composable
 internal fun Modifier.pullToClose(onClose: () -> Unit): Modifier {
     val density = LocalDensity.current
+    val haptics = rememberDastHaptics()
+    val currentHaptics by rememberUpdatedState(haptics)
     val currentOnClose by rememberUpdatedState(onClose)
     val pull = remember(density) {
         with(density) {
@@ -22,7 +26,10 @@ internal fun Modifier.pullToClose(onClose: () -> Unit): Modifier {
                 distance = CloseDistance.toPx(),
                 flingDistance = FlingDistance.toPx(),
                 flingVelocity = FlingVelocity.toPx(),
-                onClose = { currentOnClose() },
+                onClose = {
+                    currentHaptics.perform(DastHaptic.GestureThreshold)
+                    currentOnClose()
+                },
             )
         }
     }

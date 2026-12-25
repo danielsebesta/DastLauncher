@@ -20,7 +20,7 @@ A folder groups apps into one named favourites row, so a set of related apps tak
 3. **Folder sheet.** Header with the name and member count, the member rows, and **Rename**, **Edit members** and
    **Delete folder** (app-popup rules 36–39). Every change applies at once. The home host handles the sheet's events:
    a tap on a member launches it and closes the sheet; a long-press opens that app's App sheet on top, and closing it
-   returns to the folder; Rename trims and refuses a blank name (up to 30 characters); Move up/down moves a member one
+   returns to the folder; a member's row swipe works as on home (rule 7); Rename trims and refuses a blank name (up to 30 characters); Move up/down moves a member one
    place among the apps the sheet shows; Add apps lists every personal and work app with the members checked; removing
    the last member, or confirming Delete folder, deletes the folder and closes the sheet. The apps stay installed and
    in the app list.
@@ -30,7 +30,17 @@ A folder groups apps into one named favourites row, so a set of related apps tak
    member of any number of folders. A Private Space app is not offered the Folder action and is never written.
 5. **When apps come and go.** A folder with no app the index still has is not a row; it stays stored. A folder with one
    app is still a folder row. Hidden members stay in the folder and are marked hidden in the sheet.
-6. **Storage.** `:data:library` keeps folders with the favourites (`FolderDao`, `LibraryStore.createFolder` and the
+7. **Member swipe.** A row swipe on an app member opens its Row popup on top of the sheet exactly as on home
+   (app-popup rule 53): while the finger moves, at 32 dp from the touch, with one light tick, the row springing back,
+   moving back to 70 % folding it, a cancelled gesture folding it. Either side opens it unless that side's row swipe is
+   bound to Nothing; the folder has no other row actions, so a side bound to another action also opens the popup. The
+   card grows out of the member row and folds back into it on Back, predictive back, a tap or swipe outside and "More
+   options"; the sheet stays open, unchanged and at the same scroll position, and is hidden from accessibility while
+   the popup is on top. Launching anything from the popup leaves both (app-popup rule 37). A pinned shortcut member's
+   swipe opens its Shortcut sheet on release at 72 dp. A vertical drag scrolls the sheet, a long-press keeps its App
+   sheet, and in Edit members the swipe does nothing. The swipe's distances and bias are one definition shared with
+   home (`RowSwipeRule` in `:core:ui`).
+8. **Storage.** `:data:library` keeps folders with the favourites (`FolderDao`, `LibraryStore.createFolder` and the
    other folder calls, including `moveFolderMember`), so folders survive a restart and are wiped on a fresh install
    with the rest of the library. Pinned shortcuts as members are stored but not drawn yet: home has no shortcut rows.
 
@@ -38,6 +48,7 @@ A folder groups apps into one named favourites row, so a set of related apps tak
 
 - The row is a button labelled "Open folder" whose state description is the member count. Its long-press and swipe
   are shortcuts to the same sheet, so nothing needs a gesture.
+- An app member row has the home rows' "Notifications and shortcuts" custom action, which opens its Row popup.
 - Reordering uses the sheet's "Move up" and "Move down" buttons; nothing needs a drag.
 
 ## 4. Acceptance criteria
@@ -48,6 +59,8 @@ A folder groups apps into one named favourites row, so a set of related apps tak
    last member or deleting the folder closes the sheet.
 4. "New folder" from an App sheet appends a folder holding that app; the picker checks and unchecks membership.
 5. A Private Space app has no Folder action and never becomes a member.
+6. Swiping an app member opens its Row popup while the finger moves; moving back or a cancel folds it; closing it
+   leaves the sheet open and unchanged; in Edit members the swipe does nothing; TalkBack offers the same as an action.
 
 ## 5. Not yet
 

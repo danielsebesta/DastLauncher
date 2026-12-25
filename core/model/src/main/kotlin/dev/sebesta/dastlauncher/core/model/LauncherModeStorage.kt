@@ -69,7 +69,7 @@ object LauncherModeStorage {
         val seenTags = mutableSetOf<String>()
         val quietId = usable.firstOrNull { it.followsDoNotDisturb }?.id
         val records = usable.mapIndexed { index, mode ->
-            val tag = mode.nfcTagId?.takeIf { !forBackup && seenTags.add(it) }
+            val tag = mode.nfcTagId?.takeIf { seenTags.add(it) }
             ModeRecord(
                 id = mode.id,
                 name = mode.name,

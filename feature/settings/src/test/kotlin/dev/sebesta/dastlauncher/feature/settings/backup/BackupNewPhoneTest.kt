@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupReady
@@ -130,6 +131,19 @@ class BackupNewPhoneTest {
         old.appIndex.current.value = AppIndex.Loading.copy(status = AppIndexStatus.Unavailable)
 
         assertTrue(runCatching { old.exportSource().exportRequest(writtenOn) }.isFailure)
+    }
+
+    @Test
+    fun undoingAnImportBringsTheTagsOfTheModesBack() = runTest {
+        val phone = BridgeFixture(context)
+        val car = LauncherMode(id = "car", name = "Car", nfcTagId = "04a1b2c3d4e5f6")
+        phone.modesStore.replaceAll(listOf(car))
+
+        restore(fileOf(BridgeFixture(context)), into = phone)
+        assertTrue(phone.modesStore.modes.first().isEmpty())
+
+        restore(requireNotNull(phone.undo.savedBytes).decodeToString(), into = phone)
+        assertEquals(listOf(car), phone.modesStore.modes.first())
     }
 
     @Test

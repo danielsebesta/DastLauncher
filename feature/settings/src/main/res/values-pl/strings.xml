@@ -192,7 +192,7 @@
   <string name="backup_error_restore_failed">Przywracanie nie powiodło się. Nic się nie zmieniło.</string>
   <string name="backup_error_encryption_unsupported">Ta kopia zapasowa używa wersji szyfrowania, której ta wersja DastLaunchera nie może otworzyć. Zaktualizuj DastLaunchera, aby ją otworzyć.</string>
   <string name="backup_password_export_title">Zabezpieczyć tę kopię hasłem?</string>
-  <string name="backup_password_export_body">Opcjonalnie. Zostaw oba pola puste, żeby powstał zwykły plik, który może odczytać każdy; z hasłem przywróci go tylko osoba, która je zna.</string>
+  <string name="backup_password_export_body">Opcjonalnie. Zostaw oba pola puste, żeby powstał zwykły plik, który może odczytać każdy; z hasłem przywróci go tylko osoba, która je zna. Tagi NFC trybów są zapisywane tylko z hasłem.</string>
   <string name="backup_password_field">Hasło</string>
   <string name="backup_password_confirm_field">Powtórz hasło</string>
   <string name="backup_password_mismatch">Hasła się nie zgadzają</string>

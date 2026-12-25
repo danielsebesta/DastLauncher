@@ -191,7 +191,7 @@
   <string name="backup_error_restore_failed">Error al restaurar. No se ha modificado nada.</string>
   <string name="backup_error_encryption_unsupported">Actualiza DastLauncher para abrir esta copia cifrada.</string>
   <string name="backup_password_export_title">¿Proteger esta copia con contraseña?</string>
-  <string name="backup_password_export_body">Opcional. Deja ambos campos vacíos para crear un archivo en texto plano que cualquiera pueda leer; con contraseña, solo quien la conozca podrá restaurarlo.</string>
+  <string name="backup_password_export_body">Opcional. Deja ambos campos vacíos para crear un archivo en texto plano que cualquiera pueda leer; con contraseña, solo quien la conozca podrá restaurarlo. Las etiquetas NFC de los modos solo se guardan con contraseña.</string>
   <string name="backup_password_field">Contraseña</string>
   <string name="backup_password_confirm_field">Repetir contraseña</string>
   <string name="backup_password_mismatch">Las contraseñas no coinciden</string>

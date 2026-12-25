@@ -191,7 +191,7 @@
   <string name="backup_error_restore_failed">La restauration a échoué. Rien n\'a été modifié.</string>
   <string name="backup_error_encryption_unsupported">Mettez à jour DastLauncher pour ouvrir cette sauvegarde chiffrée.</string>
   <string name="backup_password_export_title">Protéger cette sauvegarde par un mot de passe\u00A0?</string>
-  <string name="backup_password_export_body">Facultatif. Laissez les deux champs vides pour un fichier en clair que tout le monde peut lire\u00A0; avec un mot de passe, seule une personne qui le connaît peut restaurer le fichier.</string>
+  <string name="backup_password_export_body">Facultatif. Laissez les deux champs vides pour un fichier en clair que tout le monde peut lire\u00A0; avec un mot de passe, seule une personne qui le connaît peut restaurer le fichier. Les tags NFC des modes ne sont enregistrés qu\'avec un mot de passe.</string>
   <string name="backup_password_field">Mot de passe</string>
   <string name="backup_password_confirm_field">Répéter le mot de passe</string>
   <string name="backup_password_mismatch">Les mots de passe ne correspondent pas</string>

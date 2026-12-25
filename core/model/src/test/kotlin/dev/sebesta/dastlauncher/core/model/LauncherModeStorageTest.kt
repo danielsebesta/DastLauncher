@@ -84,10 +84,10 @@ class LauncherModeStorageTest {
     }
 
     @Test
-    fun `backup records strip wallpaper and nfc tag`() {
+    fun `backup records strip the wallpaper`() {
         val stored = LauncherModeStorage.flatten(listOf(work), forBackup = true)
         assertNull(stored.modes.single().wallpaperRef)
-        assertNull(stored.modes.single().nfcTagId)
+        assertEquals("tag-work", stored.modes.single().nfcTagId)
         assertEquals(3, stored.entries.size)
     }
 

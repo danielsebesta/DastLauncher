@@ -192,7 +192,7 @@
   <string name="backup_error_restore_failed">Obnovenie zlyhalo. Nič sa nezmenilo.</string>
   <string name="backup_error_encryption_unsupported">Táto záloha používa verziu šifrovania, ktorú táto verzia DastLauncher nevie otvoriť.</string>
   <string name="backup_password_export_title">Chrániť túto zálohu heslom?</string>
-  <string name="backup_password_export_body">Voliteľné. Nechajte obe polia prázdne pre obyčajný súbor, ktorý môže čítať ktokoľvek; s heslom ho obnoví len ten, kto ho pozná.</string>
+  <string name="backup_password_export_body">Voliteľné. Nechajte obe polia prázdne pre obyčajný súbor, ktorý môže čítať ktokoľvek; s heslom ho obnoví len ten, kto ho pozná. NFC štítky režimov sa uložia len s heslom.</string>
   <string name="backup_password_field">Heslo</string>
   <string name="backup_password_confirm_field">Heslo znova</string>
   <string name="backup_password_mismatch">Heslá sa nezhodujú</string>

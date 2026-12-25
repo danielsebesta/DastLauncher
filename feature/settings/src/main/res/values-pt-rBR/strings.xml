@@ -191,7 +191,7 @@
   <string name="backup_error_restore_failed">Não foi possível restaurar. Nada foi alterado.</string>
   <string name="backup_error_encryption_unsupported">Atualize o DastLauncher para abrir este backup criptografado.</string>
   <string name="backup_password_export_title">Proteger este backup com senha?</string>
-  <string name="backup_password_export_body">Opcional. Deixe os dois campos vazios para um arquivo que qualquer pessoa pode ler; com uma senha, só quem souber dela pode restaurar o arquivo.</string>
+  <string name="backup_password_export_body">Opcional. Deixe os dois campos vazios para um arquivo que qualquer pessoa pode ler; com uma senha, só quem souber dela pode restaurar o arquivo. As tags NFC dos modos só são salvas com uma senha.</string>
   <string name="backup_password_field">Senha</string>
   <string name="backup_password_confirm_field">Confirmar senha</string>
   <string name="backup_password_mismatch">As senhas não correspondem</string>

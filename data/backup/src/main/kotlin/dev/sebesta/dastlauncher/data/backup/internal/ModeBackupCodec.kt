@@ -19,6 +19,7 @@ internal fun modeNode(mode: BackupMode): JsonValue.Obj {
         fields["scheduleEndMinute"] = JsonValue.Num(end.toString())
     }
     if (mode.followsDoNotDisturb) fields["followsDoNotDisturb"] = JsonValue.Bool(true)
+    mode.nfcTagId?.let { fields["nfcTagId"] = JsonValue.Str(it) }
     return JsonValue.Obj(fields)
 }
 
@@ -47,6 +48,7 @@ internal fun readMode(value: JsonValue): ItemRead<BackupMode> {
             scheduleStartMinute = schedule?.startMinute,
             scheduleEndMinute = schedule?.endMinute,
             followsDoNotDisturb = obj.fields["followsDoNotDisturb"] == JsonValue.Bool(true),
+            nfcTagId = obj.string("nfcTagId")?.takeIf(NFC_TAG_NUMBER::matches),
         ),
     )
 }
@@ -88,6 +90,8 @@ private val MODE_BIDI_CONTROLS: Set<Char> = setOf(
     '\u202A', '\u202B', '\u202C', '\u202D', '\u202E',
     '\u2066', '\u2067', '\u2068', '\u2069', '\u200E', '\u200F',
 )
+
+private val NFC_TAG_NUMBER: Regex = Regex("(?:[0-9a-f]{2}){1,32}")
 
 internal const val MAX_BACKUP_MODES: Int = 16
 private const val MAX_MODE_ENTRIES: Int = 512

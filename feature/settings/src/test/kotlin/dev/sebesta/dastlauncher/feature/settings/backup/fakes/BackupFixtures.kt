@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.backup.fakes
 
 import dev.sebesta.dastlauncher.data.backup.BackupLayout
+import dev.sebesta.dastlauncher.data.backup.BackupMode
 import dev.sebesta.dastlauncher.data.backup.BackupReady
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
@@ -23,6 +24,8 @@ internal object BackupFixtures {
     val writtenOn: LocalDate = LocalDate.of(2026, 12, 13)
 
     const val APP_VERSION: String = "0.9.0"
+
+    const val NFC_TAG_ID: String = "04a1b2c3d4e5f6"
 
     val settings: BackupSettings = BackupSettings(
         choices = mapOf(
@@ -66,7 +69,7 @@ internal object BackupFixtures {
         includeUsageHistory = false,
         settings = settings,
         webSearch = webSearch,
-        stored = StoredLauncherData(),
+        stored = StoredLauncherData(modes = listOf(BackupMode("car", "Car", nfcTagId = NFC_TAG_ID))),
     )
 
     fun importRequest(

@@ -194,7 +194,7 @@
   <string name="backup_error_restore_failed">فشلت الاستعادة ولم يتم تغيير أي شيء.</string>
   <string name="backup_error_encryption_unsupported">تستخدم هذه النسخة الاحتياطية إصدار تشفير لا يمكن لهذا الإصدار من DastLauncher فتحه.</string>
   <string name="backup_password_export_title">حماية هذه النسخة بكلمة مرور؟</string>
-  <string name="backup_password_export_body">اختياري. اترك الحقلين فارغين لإنشاء ملف غير مشفّر يمكن لأي شخص قراءته. أما مع كلمة المرور، فلا يستطيع استعادة الملف إلا من يعرفها.</string>
+  <string name="backup_password_export_body">اختياري. اترك الحقلين فارغين لإنشاء ملف غير مشفّر يمكن لأي شخص قراءته. أما مع كلمة المرور، فلا يستطيع استعادة الملف إلا من يعرفها. لا تُحفظ بطاقات NFC الخاصة بالأوضاع إلا مع كلمة مرور.</string>
   <string name="backup_password_field">كلمة المرور</string>
   <string name="backup_password_confirm_field">تأكيد كلمة المرور</string>
   <string name="backup_password_mismatch">كلمتا المرور غير متطابقتين</string>

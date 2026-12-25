@@ -9,4 +9,5 @@ data class ExportRequest(
     val settings: BackupSettings,
     val webSearch: WebSearchChoice,
     val stored: StoredLauncherData,
+    val includeNfcTags: Boolean = false,
 )

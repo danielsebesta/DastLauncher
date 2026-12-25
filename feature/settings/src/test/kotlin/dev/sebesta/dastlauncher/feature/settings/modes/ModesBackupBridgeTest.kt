@@ -26,7 +26,7 @@ class ModesBackupBridgeTest {
     )
 
     @Test
-    fun `export strips wallpaper tag and private entries`() {
+    fun `export strips private entries`() {
         val exported = ModesBackupBridge.exportModes(listOf(work)).single()
         assertEquals(listOf("com.example.mail", "com.example.chat"), exported.favourites.map { it.packageName })
         assertEquals("WORK", exported.favourites[1].profileKind.name)
@@ -34,7 +34,7 @@ class ModesBackupBridgeTest {
     }
 
     @Test
-    fun `import restores without wallpaper or tag and counts missing apps kept`() {
+    fun `import restores the tag but not the wallpaper and counts missing apps kept`() {
         val exported = ModesBackupBridge.exportModes(listOf(work))
         val installed = setOf(
             ModesBackupBridge.installedKey(ModeEntry("com.example.mail", ".Main", ProfileKind.Personal)),
@@ -42,7 +42,7 @@ class ModesBackupBridgeTest {
         val (restored, report) = ModesBackupBridge.importModes(exported, installed)
         val mode = restored.single()
         assertNull(mode.wallpaperRef)
-        assertNull(mode.nfcTagId)
+        assertEquals(work.nfcTagId, mode.nfcTagId)
         assertEquals(work.schedule, mode.schedule)
         assertTrue(mode.followsDoNotDisturb)
         assertEquals(1, report.modesImported)

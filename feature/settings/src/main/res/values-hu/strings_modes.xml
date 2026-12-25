@@ -80,6 +80,7 @@
     <string name="settings_modes_card_tag">Vagy egy érintéssel</string>
     <string name="settings_modes_card_tag_text">Ragasszon NFC-címkét az autóba vagy az ágy mellé, és érintse hozzá a telefont. Újabb érintésre visszaáll az Automatikus.</string>
     <string name="settings_modes_intro_next">Tovább</string>
+    <string name="settings_modes_intro_position">%1$d. kártya, összesen %2$d</string>
     <string name="settings_modes_group_start">Kezdje ezzel</string>
     <string name="settings_modes_group_current">Használt mód</string>
     <string name="settings_modes_group_list">Módjai</string>

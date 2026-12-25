@@ -82,6 +82,7 @@
     <string name="settings_modes_card_tag">או בנגיעה אחת</string>
     <string name="settings_modes_card_tag_text">מדביקים תג NFC ברכב או ליד המיטה ומצמידים אליו את הטלפון. הצמדה נוספת מחזירה למצב אוטומטי.</string>
     <string name="settings_modes_intro_next">הבא</string>
+    <string name="settings_modes_intro_position">כרטיס %1$d מתוך %2$d</string>
     <string name="settings_modes_group_start">להתחיל עם</string>
     <string name="settings_modes_group_current">המצב הפעיל</string>
     <string name="settings_modes_group_list">המצבים שלכם</string>

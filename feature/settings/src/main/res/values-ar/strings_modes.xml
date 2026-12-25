@@ -88,6 +88,7 @@
     <string name="settings_modes_card_tag">أو بلمسة واحدة</string>
     <string name="settings_modes_card_tag_text">ألصق بطاقة NFC في السيارة أو بجانب السرير وقرّب هاتفك منها. قرّبه مرة أخرى للعودة إلى «تلقائي».</string>
     <string name="settings_modes_intro_next">التالي</string>
+    <string name="settings_modes_intro_position">البطاقة %1$d من %2$d</string>
     <string name="settings_modes_group_start">ابدأ بـ</string>
     <string name="settings_modes_group_current">الوضع المستخدم</string>
     <string name="settings_modes_group_list">أوضاعك</string>

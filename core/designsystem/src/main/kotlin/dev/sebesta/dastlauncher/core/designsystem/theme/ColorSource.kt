@@ -9,5 +9,3 @@ sealed interface ColorSource {
 
     data class Seed(val color: Color) : ColorSource
 }
-
-fun colorFromArgb(argb: Int): Color = Color(argb)

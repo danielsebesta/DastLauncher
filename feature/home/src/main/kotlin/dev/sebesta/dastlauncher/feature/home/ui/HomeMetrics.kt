@@ -32,8 +32,6 @@ internal class HomeMetrics(
 ) {
     val columnStart: Float get() = topInset
 
-    val columnHeight: Float get() = (windowHeight - topLine).coerceAtLeast(0f)
-
     fun landingLift(): Int = if (compactHeight) {
         (topLine - columnStart - windowHeight * HomeTokens.LANDING_WINDOW_FRACTION).coerceAtLeast(0f).toInt()
     } else {

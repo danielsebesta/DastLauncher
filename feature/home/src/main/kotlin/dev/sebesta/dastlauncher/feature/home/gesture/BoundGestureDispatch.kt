@@ -57,13 +57,6 @@ internal fun findBoundApp(entries: List<AppEntry>, action: GestureAction.OpenApp
             candidate.profileKind.toBoundProfile() == action.profile
     }
 
-internal fun AppEntry.boundTarget(): GestureAction.OpenApp? =
-    if (profileKind == ProfileKind.Private) {
-        null
-    } else {
-        GestureAction.OpenApp(id.packageName, id.activityName, profileKind.toBoundProfile())
-    }
-
 private fun ProfileKind.toBoundProfile(): BoundAppProfile = when (this) {
     ProfileKind.Personal -> BoundAppProfile.Personal
     ProfileKind.Work, ProfileKind.Clone -> BoundAppProfile.Work

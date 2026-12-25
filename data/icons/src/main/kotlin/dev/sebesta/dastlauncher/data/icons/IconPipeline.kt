@@ -253,14 +253,6 @@ internal class IconPipeline @Inject constructor(
         }
     }
 
-    private fun categoryFallbackKind(id: AppEntryId): AppIconKind {
-        val category = platform.applicationCategory(id).takeIf { it >= 0 }
-        return when (CategoryFallbackGlyph.forCategory(category, packageName = id.packageName)) {
-            is CategoryFallbackGlyph.Symbol -> AppIconKind.Symbol
-            CategoryFallbackGlyph.NeutralRing -> AppIconKind.Monogram
-        }
-    }
-
     fun forgetProfile(profileSerial: Long) {
         kinds.snapshot().keys.filter { it.isKeyOfProfile(profileSerial) }.forEach(kinds::remove)
         synchronized(badges) { badges.remove(profileSerial) }

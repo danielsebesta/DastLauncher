@@ -1,5 +1,9 @@
 package dev.sebesta.dastlauncher.core.designsystem.component
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -10,6 +14,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performSemanticsAction
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,6 +26,13 @@ import org.robolectric.annotation.Config
 class SettingsSliderRowTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    private val played = mutableListOf<HapticFeedbackType>()
+    private val recorder = object : HapticFeedback {
+        override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
+            played += hapticFeedbackType
+        }
+    }
 
     @Test
     fun theSliderSpeaksItsNameAndValueWithTheUnit() {
@@ -41,25 +53,41 @@ class SettingsSliderRowTest {
     fun theSpokenValueFollowsTheSlider() {
         show()
 
-        composeRule.onNodeWithContentDescription(TITLE)
-            .performSemanticsAction(SemanticsActions.SetProgress) { it(55f) }
+        moveTo(55f)
 
         composeRule.onNode(hasContentDescription(TITLE) and saying("55 %")).assertExists()
+    }
+
+    @Test
+    fun everyNewStepTicksOnceAndTheSameStepStaysSilent() {
+        show()
+
+        listOf(35f, 36f, 40f).forEach(::moveTo)
+
+        assertEquals(List(2) { HapticFeedbackType.SegmentTick }, played)
+    }
+
+    private fun moveTo(value: Float) {
+        composeRule.onNodeWithContentDescription(TITLE)
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(value) }
+        composeRule.waitForIdle()
     }
 
     private fun saying(value: String) = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, value)
 
     private fun show() {
         composeRule.setContent {
-            DastLauncherTheme {
-                SettingsSliderRow(
-                    title = TITLE,
-                    value = 30,
-                    valueRange = 0..80,
-                    step = 5,
-                    valueLabel = { "$it %" },
-                    onValueChangeFinished = {},
-                )
+            CompositionLocalProvider(LocalHapticFeedback provides recorder) {
+                DastLauncherTheme {
+                    SettingsSliderRow(
+                        title = TITLE,
+                        value = 30,
+                        valueRange = 0..80,
+                        step = 5,
+                        valueLabel = { "$it %" },
+                        onValueChangeFinished = {},
+                    )
+                }
             }
         }
     }

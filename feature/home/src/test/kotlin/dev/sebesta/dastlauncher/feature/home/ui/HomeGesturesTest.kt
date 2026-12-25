@@ -58,7 +58,7 @@ class HomeGesturesTest {
         bounds = bounds,
         swipe = RowSwipeState(scope),
         haptics = { ticks += it },
-        swipeHaptics = { vibrations += it },
+        touchHaptics = { vibrations += it },
         column = column,
     ).apply {
         onEvent = { events += it }
@@ -124,7 +124,8 @@ class HomeGesturesTest {
         gestures.handle(ArbiterEffect.EmptySpaceLongPressed)
 
         assertEquals(listOf<HomeEvent>(HomeEvent.HomeMenuRequested), events)
-        assertEquals(listOf(TickStrength.Boundary), ticks)
+        assertEquals(listOf(DastHaptic.LongPress), vibrations)
+        assertTrue(ticks.isEmpty())
     }
 
     @Test

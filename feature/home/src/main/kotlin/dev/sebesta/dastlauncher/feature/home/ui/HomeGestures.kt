@@ -58,7 +58,7 @@ internal class HomeGestures(
     val bounds: RowBoundsRegistry,
     val swipe: RowSwipeState,
     private val haptics: RailHaptics,
-    private val swipeHaptics: DastHaptics,
+    private val touchHaptics: DastHaptics,
     private val column: HomeColumnState,
     val drag: FavouriteDragState = FavouriteDragState(),
     private val clock: () -> Long = { System.nanoTime() / NANOS_PER_MS },
@@ -209,7 +209,7 @@ internal class HomeGestures(
         if (effect !is ArbiterEffect.EmptySpaceTapped) emptySpaceDoubleTap.clear()
         when (effect) {
             ArbiterEffect.EmptySpaceLongPressed -> if (!touchStartedInSystemRegion) {
-                haptics.tick(TickStrength.Boundary)
+                touchHaptics.perform(DastHaptic.LongPress)
                 onEvent(HomeEvent.HomeMenuRequested)
             }
 
@@ -219,7 +219,7 @@ internal class HomeGestures(
                     ?.let(onEvent)
 
             ArbiterEffect.WidgetLongPressed -> {
-                haptics.tick(TickStrength.Boundary)
+                touchHaptics.perform(DastHaptic.LongPress)
                 touchedWidgetSlot?.onLongPress?.invoke()
             }
 
@@ -238,7 +238,7 @@ internal class HomeGestures(
                 val downward = effect == ArbiterEffect.EmptySpaceSwipeDownCommitted
                 val event = if (downward) HomeEvent.NotificationShadeRequested else swipeUpAction.toHomeEvent()
                 if (touchStartedInSystemRegion || touchCaughtTheList || event == null) return true
-                swipeHaptics.perform(DastHaptic.GestureThreshold)
+                touchHaptics.perform(DastHaptic.GestureThreshold)
                 onEvent(event)
             }
 
@@ -266,11 +266,7 @@ internal class HomeGestures(
                 haptics.tick(TickStrength.Boundary)
             }
 
-            is ArbiterEffect.SwipeDisarmed -> if (effect.opensPopup) {
-                popup.fold()
-            } else {
-                haptics.tick(TickStrength.Letter)
-            }
+            is ArbiterEffect.SwipeDisarmed -> if (effect.opensPopup) popup.fold()
 
             is ArbiterEffect.SwipeCommitted -> {
                 if (effect.opensPopup) return popup.release()
@@ -290,7 +286,7 @@ internal class HomeGestures(
             }
 
             is ArbiterEffect.LongPressed -> {
-                haptics.tick(TickStrength.Boundary)
+                touchHaptics.perform(DastHaptic.LongPress)
                 requestOptions(effect.key)
             }
 
@@ -388,12 +384,12 @@ internal fun rememberHomeGestures(
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val haptics = rememberRailHaptics()
-    val swipeHaptics by rememberUpdatedState(rememberDastHaptics())
+    val touchHaptics by rememberUpdatedState(rememberDastHaptics())
     val config = rememberRailConfig(metrics.layout, entries, state.preferences)
     val gestures = remember {
         val controller = RailController(scope, haptics, metrics.layout, config)
         HomeGestures(controller, RowBoundsRegistry(), RowSwipeState(scope), haptics, {
-            swipeHaptics.perform(it)
+            touchHaptics.perform(it)
         }, column)
     }
     val spatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()

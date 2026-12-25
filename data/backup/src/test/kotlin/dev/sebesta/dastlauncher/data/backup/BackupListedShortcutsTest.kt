@@ -43,7 +43,7 @@ class BackupListedShortcutsTest {
         assertFalse(BackupSection.LISTED_SHORTCUTS in read.missingSections)
         val plan = requirePlan(plan(read.document, installed(browser)))
         assertNull(plan.applied.listedShortcuts)
-        assertTrue(plan.warnings.none { it == BackupCodec.MISSING_SECTIONS_WARNING })
+        assertFalse(BackupSection.LISTED_SHORTCUTS in plan.missingSections)
     }
 
     @Test

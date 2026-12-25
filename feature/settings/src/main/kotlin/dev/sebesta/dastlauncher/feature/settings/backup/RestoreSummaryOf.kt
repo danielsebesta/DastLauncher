@@ -23,7 +23,7 @@ internal fun restoreSummary(
     theme = RestoreTheme.of(BackupTheme.choice(document.settings)),
     pureBlack = BackupTheme.blackBackground(document.settings),
     dimPercent = document.settings.numbers[SettingKey.HOME_DIM_PERCENT] ?: 0,
-    invalidSections = BackupSection.entries.filter { it in plan.invalidSections },
+    invalidSections = plan.notRestored(),
     warnings = backupNotes(plan.warnings),
     missing = plan.counts,
     skippedCount = plan.skipped.size,

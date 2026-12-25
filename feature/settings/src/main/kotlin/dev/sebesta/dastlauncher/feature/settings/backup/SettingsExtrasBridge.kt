@@ -28,6 +28,7 @@ internal class SettingsExtrasBridge @Inject constructor(
         glance.awaitLoaded()
         bluetooth.awaitLoaded()
         usageBreaker.awaitLoaded()
+        appIndex.loadedProfiles()
     }
 
     suspend fun addTo(base: BackupSettings): BackupSettings {

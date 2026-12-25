@@ -3,6 +3,8 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
@@ -16,7 +18,9 @@ import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole
 import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeIconChoices
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.PERSONAL_SERIAL
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -101,6 +105,41 @@ class BackupNewPhoneTest {
         val settings = BackupCodec.export(old.exportSource().exportRequest(writtenOn)).settings
 
         assertEquals(listOf("$MAIL/$MAIL_ACTIVITY/personal"), settings.lists[SettingKey.USAGE_BREAKER_APPS])
+    }
+
+    @Test
+    fun anExportWaitsForTheAppListSoIconsAndPausesAreNotWrittenAsNone() = runTest {
+        val old = BridgeFixture(context)
+        arrangeEverything(old)
+        val loaded = old.appIndex.current.value
+        old.appIndex.current.value = AppIndex.Loading
+
+        val export = async { BackupCodec.export(old.exportSource().exportRequest(writtenOn)) }
+        runCurrent()
+        assertFalse(export.isCompleted)
+        old.appIndex.current.value = loaded
+
+        val document = export.await()
+        assertEquals(2, document.layout.iconChoices.size)
+        assertEquals(1, document.settings.lists.getValue(SettingKey.USAGE_BREAKER_APPS).size)
+    }
+
+    @Test
+    fun anExportFailsWhenTheAppListNeverLoads() = runTest {
+        val old = BridgeFixture(context)
+        old.appIndex.current.value = AppIndex.Loading.copy(status = AppIndexStatus.Unavailable)
+
+        assertTrue(runCatching { old.exportSource().exportRequest(writtenOn) }.isFailure)
+    }
+
+    @Test
+    fun aSectionMissingFromTheFileIsNamedInTheReport() = runTest {
+        val file = fileOf(BridgeFixture(context)).replace("\"renames\"", "\"renamesOfAnotherApp\"")
+
+        val plan = planOn(BridgeFixture(context), file)
+
+        assertEquals(listOf(BackupSection.RENAMES), restoreReport(plan).invalidSections)
+        assertEquals(null, plan.applied.renames)
     }
 
     @Test

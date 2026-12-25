@@ -457,6 +457,12 @@ class BackupViewModelTest {
 
         assertFalse(viewModel.uiState.value.canUndoImport)
         assertNull(undoCopy.savedBytes)
+
+        applier.onApply = { undoCopy.save(exportedBytes()) }
+        viewModel.onEvent(BackupEvent.UndoResetRequested)
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.canUndoImport)
     }
 
     @Test

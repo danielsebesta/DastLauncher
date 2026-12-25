@@ -44,6 +44,14 @@ class BackupIconRestoreTest {
     }
 
     @Test
+    fun anUnreadableNotationIsNotReplacedByThePackIconBesideIt() {
+        val plan = planOf(IconChoice(mail, "com.example.pack", "inbox", "garbage"))
+
+        assertNull(plan.applied.iconChoices)
+        assertTrue(BackupSection.ICON_CHOICES in plan.invalidSections)
+    }
+
+    @Test
     fun aPackNamedOnlyInTheNotationIsCheckedToo() {
         val known = IconChoice(mail, "", "", "pack:com.example.pack")
 

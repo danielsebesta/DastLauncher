@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import kotlinx.coroutines.flow.first
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 
@@ -21,3 +24,9 @@ internal fun kindOfSerial(serial: Long, profiles: List<AppProfile>): BackupProfi
         ModelProfileKind.Clone -> BackupProfileKind.WORK.takeIf { serialOfKind(it, profiles) == serial }
         ModelProfileKind.Private, null -> null
     }
+
+internal suspend fun AppIndexRepository.loadedProfiles(): List<AppProfile> {
+    val settled = index.first { it.status != AppIndexStatus.Loading }
+    check(settled.status == AppIndexStatus.Ready) { "The app list is not available" }
+    return settled.profiles
+}

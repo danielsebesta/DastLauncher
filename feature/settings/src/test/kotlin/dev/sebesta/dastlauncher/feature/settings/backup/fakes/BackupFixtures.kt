@@ -109,8 +109,11 @@ internal class FakeBackupApplier : BackupApplier {
 
     var failure: Throwable? = null
 
+    var onApply: suspend () -> Unit = {}
+
     override suspend fun apply(plan: ImportPlan) {
         failure?.let { throw it }
+        onApply()
         applied += plan
     }
 }

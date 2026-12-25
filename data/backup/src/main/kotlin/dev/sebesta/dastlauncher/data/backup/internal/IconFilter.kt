@@ -5,8 +5,10 @@ import dev.sebesta.dastlauncher.data.backup.DeviceSnapshot
 import dev.sebesta.dastlauncher.data.backup.IconChoice
 import dev.sebesta.dastlauncher.data.backup.SkipReason
 
-internal fun DeviceSnapshot.canRead(choice: IconChoice): Boolean =
-    choice.namesAPackIcon() || choice.notation?.let(iconNotations::read) != null
+internal fun DeviceSnapshot.canRead(choice: IconChoice): Boolean {
+    val notation = choice.notation ?: return choice.namesAPackIcon()
+    return iconNotations.read(notation) != null
+}
 
 internal fun keptIcon(
     choice: IconChoice,

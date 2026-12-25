@@ -11,5 +11,8 @@ internal fun restoreReport(plan: ImportPlan): RestoreReport = RestoreReport(
     skipped = plan.skipped,
     missing = plan.counts,
     repairs = backupNotes(plan.extras.repairs),
-    invalidSections = BackupSection.entries.filter { it in plan.invalidSections },
+    invalidSections = plan.notRestored(),
 )
+
+internal fun ImportPlan.notRestored(): List<BackupSection> =
+    BackupSection.entries.filter { it in invalidSections || it in missingSections }

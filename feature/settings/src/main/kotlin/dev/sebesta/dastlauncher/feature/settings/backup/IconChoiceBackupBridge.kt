@@ -15,7 +15,7 @@ internal class IconChoiceBackupBridge @Inject constructor(
     private val appIndex: AppIndexRepository,
 ) {
     suspend fun exported(): List<IconChoice> {
-        val profiles = appIndex.index.value.profiles
+        val profiles = appIndex.loadedProfiles()
         return choices.choices.first().mapNotNull { (id, choice) ->
             val kind = kindOfSerial(id.profileSerial, profiles) ?: return@mapNotNull null
             val notation = IconChoiceNotation.write(choice) ?: return@mapNotNull null

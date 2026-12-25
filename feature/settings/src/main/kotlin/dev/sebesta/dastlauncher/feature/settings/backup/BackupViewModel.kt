@@ -399,6 +399,7 @@ internal class BackupViewModel @Inject constructor(
             machine.update {
                 it.copy(step = BackupStep.Idle, notice = if (undone.isSuccess) null else BackupNotice.UndoFailed)
             }
+            refreshUndoImport()
         }
     }
 

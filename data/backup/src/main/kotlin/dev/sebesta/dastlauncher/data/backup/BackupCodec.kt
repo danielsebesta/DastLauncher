@@ -16,8 +16,6 @@ object BackupCodec {
     const val MAY_STILL_BE_INSTALLING: String =
         "Some apps may still be installing. Importing this file again later is safe."
     const val REPAIR_SEARCH_BUTTON: String = "Swipe up opens search again"
-    const val MISSING_SECTIONS_WARNING: String =
-        "Some sections are missing from this file; replacing them clears what is on this phone"
     const val REPAIR_LABELS: String = "Labels turned on"
 
     fun serialise(document: BackupDocument): String = encodeBackup(document)

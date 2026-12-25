@@ -49,7 +49,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
         PlannedLists(favourites, folders, renames, hidden, popupContent, icons, widgets, usage, listed, modes),
     )
     return ImportPlan(
-        warnings = warnings(document, request.device, index, request.ready.missingSections),
+        warnings = warnings(document, request.device, index),
         counts = ImportCounts(
             draft.missingApps,
             draft.missingIconPacks,
@@ -77,6 +77,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
             repairs = settings?.repairs.orEmpty(),
             changedCounts = counts,
         ),
+        missingSections = request.ready.missingSections,
     )
 }
 

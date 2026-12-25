@@ -1,0 +1,15 @@
+## New
+- A mode can follow Do Not Disturb.
+- Swipe an app in a folder to open its card.
+- Hidden apps have their own list.
+- Sliders for letter size and spacing.
+
+## Improved
+- Search answers at once, best match first.
+- A backup keeps everything you set up, and an import can be undone.
+- Resizing widgets is smooth.
+
+## Fixed
+- Swiping back no longer scrolls the app list.
+- A backup with a password no longer freezes the launcher.
+- A dismissed player card stays away.

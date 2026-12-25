@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Shortcut options</string>
   <string name="apppopup_undo">Undo</string>
   <string name="apppopup_notice_search_only">Search only</string>
-  <string name="apppopup_notice_never">Never</string>
+  <string name="apppopup_notice_never">Hidden everywhere. Find it in Settings &gt; Home screen &gt; Hidden apps</string>
   <string name="apppopup_notice_shown">Shown everywhere</string>
   <string name="apppopup_notice_removed_favourite">Removed from favorites</string>
   <string name="apppopup_notice_folder_deleted">Folder deleted</string>

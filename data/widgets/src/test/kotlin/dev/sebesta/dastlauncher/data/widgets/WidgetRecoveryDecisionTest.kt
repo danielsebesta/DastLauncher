@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.data.widgets
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -150,27 +149,34 @@ class WidgetRecoveryDecisionTest {
     }
 
     @Test
-    fun placeholderNamesMatchTheSpec() {
-        assertEquals("Set up", WidgetRecovery.SetUp.title)
+    fun placeholderActionsMatchTheSpec() {
+        assertTrue(WidgetRecovery.SetUp.hasCard)
         assertEquals(listOf(WidgetRecoveryAction.SetUp, WidgetRecoveryAction.Remove), WidgetRecovery.SetUp.actions)
-        assertEquals("App not installed", WidgetRecovery.AppNotInstalled.title)
         assertEquals(listOf(WidgetRecoveryAction.Remove), WidgetRecovery.AppNotInstalled.actions)
-        assertEquals("Widget unavailable", WidgetRecovery.WidgetUnavailable.title)
         assertEquals(
             listOf(WidgetRecoveryAction.Replace, WidgetRecoveryAction.Remove),
             WidgetRecovery.WidgetUnavailable.actions,
         )
-        assertEquals("Widget couldn't load", WidgetRecovery.CouldNotLoad.title)
         assertEquals(
             listOf(WidgetRecoveryAction.Reload, WidgetRecoveryAction.Remove),
             WidgetRecovery.CouldNotLoad.actions,
         )
-        assertEquals("Updating widget…", WidgetRecovery.Updating.title)
-        assertNull(WidgetRecovery.Show.title)
+        assertTrue(WidgetRecovery.Updating.hasCard)
+        assertTrue(WidgetRecovery.Updating.actions.isEmpty())
+        assertFalse(WidgetRecovery.Show.hasCard)
         assertTrue(WidgetRecovery.Show.actions.isEmpty())
-        assertNull(WidgetRecovery.SilentRebind.title)
-        assertNull(WidgetRecovery.AwaitConfiguration.title)
-        assertNull(WidgetRecovery.SweepInterruptedBinding.title)
+        assertFalse(WidgetRecovery.SilentRebind.hasCard)
+        assertFalse(WidgetRecovery.AwaitConfiguration.hasCard)
+        assertFalse(WidgetRecovery.SweepInterruptedBinding.hasCard)
+    }
+
+    @Test
+    fun aProfileKindDecidesLikeTheSavedRecord() {
+        val missing = observed(installed = false, binding = WidgetBindingState.Unbound)
+        assertEquals(
+            WidgetRecoveryDecision.from(sample(WidgetProfileKind.Work), missing),
+            WidgetRecoveryDecision.of(WidgetProfileKind.Work, missing),
+        )
     }
 }
 

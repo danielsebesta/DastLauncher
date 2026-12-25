@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">خيارات الاختصار</string>
   <string name="apppopup_undo">تراجع</string>
   <string name="apppopup_notice_search_only">البحث فقط</string>
-  <string name="apppopup_notice_never">أبدًا</string>
+  <string name="apppopup_notice_never">مخفي في كل مكان. تجده في الإعدادات &gt; الشاشة الرئيسية &gt; التطبيقات المخفية</string>
   <string name="apppopup_notice_shown">يظهر في كل مكان</string>
   <string name="apppopup_notice_removed_favourite">تمت الإزالة من المفضلة</string>
   <string name="apppopup_notice_folder_deleted">تم حذف المجلد</string>

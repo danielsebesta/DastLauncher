@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.arbiter
 
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.swipe.RowSwipeRule
 
 internal data class ArbiterConfig(
     val slop: Float,
@@ -30,10 +31,9 @@ internal data class ArbiterConfig(
     }
 
     companion object {
-        const val DEFAULT_HORIZONTAL_BIAS = 1.5f
-        const val DEFAULT_ARM_DISTANCE_DP = 72
-        const val DEFAULT_POPUP_DISTANCE_DP = 32
-        const val POPUP_FOLD_SHARE = 0.7f
+        const val DEFAULT_HORIZONTAL_BIAS = RowSwipeRule.HORIZONTAL_BIAS
+        const val DEFAULT_ARM_DISTANCE_DP = RowSwipeRule.ARM_DISTANCE_DP
+        const val DEFAULT_POPUP_DISTANCE_DP = RowSwipeRule.POPUP_DISTANCE_DP
         const val DEFAULT_FLING_DISTANCE_DP = 40
         const val DEFAULT_FLING_VELOCITY_DP = 1000
         const val DEFAULT_VERTICAL_BIAS = 2f

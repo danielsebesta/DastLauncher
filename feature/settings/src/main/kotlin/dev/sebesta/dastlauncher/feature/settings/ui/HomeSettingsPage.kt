@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
@@ -16,6 +17,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
+import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
@@ -71,6 +73,7 @@ internal fun HomeSettingsPage(
                 )
             }
         }
+        HiddenAppsGroup(count = state.hiddenAppCount, enabled = enabled, onEvent = onEvent)
     }
     if (choosingRotation) {
         RotationDialog(state.home.rotation, onEvent, onClose = { choosingRotation = false })
@@ -89,6 +92,27 @@ private fun RotationDialog(selected: HomeRotation, onEvent: (SettingsEvent) -> U
         },
         onDismiss = onClose,
     )
+}
+
+@Composable
+private fun HiddenAppsGroup(count: Int, enabled: Boolean, onEvent: (SettingsEvent) -> Unit) {
+    SettingsCardGroup {
+        setting(SearchableSetting.HiddenApps) {
+            SettingsNavigationRow(
+                title = stringResource(R.string.settings_hidden_apps_title),
+                summary = hiddenAppsSummary(count),
+                onClick = { onEvent(SettingsEvent.PageOpened(SettingsPage.HiddenApps)) },
+                enabled = enabled,
+            )
+        }
+    }
+}
+
+@Composable
+private fun hiddenAppsSummary(count: Int): String = if (count == 0) {
+    stringResource(R.string.settings_hidden_apps_none)
+} else {
+    pluralStringResource(R.plurals.settings_hidden_apps_count, count, count)
 }
 
 @StringRes

@@ -12,6 +12,7 @@ data class RowPopupUiState(
     val fold: FoldSpan? = null,
     val notice: PopupNotice? = null,
     val outOfNotifications: Boolean = false,
+    val overCard: Boolean = false,
 ) {
     override fun toString(): String = "RowPopupUiState(notifications=${notifications.size}, notice=$notice)"
 }

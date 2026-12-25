@@ -213,7 +213,10 @@ class HomeViewModel @Inject internal constructor(
             if (!felt) local.update { it.copy(popupFallbacks = it.popupFallbacks + 1) }
             sheet.open(app)
         },
-        onLaunch = { app -> launches.launch(app, bounds = null) },
+        onLaunch = { app ->
+            folders.close()
+            launches.launch(app, bounds = null)
+        },
         onGone = ::sayUnavailable,
     )
 
@@ -721,6 +724,11 @@ class HomeViewModel @Inject internal constructor(
         onLaunchingMember = {
             rowPopups.close()
         },
+        memberPopup = MemberPopupCalls(
+            open = { app, row, held -> rowPopups.open(app, row, held) },
+            release = { rowPopups.onReleased() },
+            fold = { rowPopups.close() },
+        ),
         openShortcutSheet = { shortcut, folderId ->
             local.update {
                 it.copy(

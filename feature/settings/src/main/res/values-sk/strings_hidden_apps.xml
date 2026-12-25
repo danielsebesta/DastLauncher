@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Skryté aplikácie</string>
+  <string name="settings_hidden_apps_none">Žiadne skryté</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, skryť, odkryť, zobraziť aplikáciu, neviditeľné, tajné</string>
+  <string name="settings_hidden_apps_intro">Ťuknutím na aplikáciu vyberiete, kde sa zobrazí. Aplikácie skryté všade nájdete len tu.</string>
+  <string name="settings_hidden_apps_level_search_only">Skryté v zozname aplikácií, nájde ho vyhľadávanie</string>
+  <string name="settings_hidden_apps_level_never">Skryté všade</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, pracovný profil</string>
+  <string name="settings_hidden_apps_unhide">Zobraziť %1$s v zozname aplikácií</string>
+  <string name="settings_hidden_apps_change_level">vybrať, kde sa zobrazí</string>
+  <string name="settings_hidden_apps_choice_shown">Zobraziť v zozname aplikácií</string>
+  <string name="settings_hidden_apps_choice_search_only">Skryť v zozname aplikácií</string>
+  <string name="settings_hidden_apps_choice_never">Skryť všade</string>
+  <string name="settings_hidden_apps_empty_title">Žiadne skryté aplikácie</string>
+  <string name="settings_hidden_apps_empty_body">Aplikáciu skryjete tak, že otvoríte jej možnosti a zvolíte Skryť. Potom sa objaví tu a odtiaľto ju môžete znova zobraziť.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s je späť v zozname aplikácií</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s je skrytá v zozname aplikácií</string>
+  <string name="settings_hidden_apps_notice_never">%1$s je skrytá všade</string>
+  <string name="settings_hidden_apps_undo">Vrátiť</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d skrytá</item>
+    <item quantity="few">%d skryté</item>
+    <item quantity="many">%d skrytej</item>
+    <item quantity="other">%d skrytých</item>
+  </plurals>
+</resources>

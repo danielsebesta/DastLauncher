@@ -21,27 +21,24 @@ internal fun PopupWidgetSlot(
 ) {
     val density = LocalDensity.current.density
     val capDp = (windowHeightDp * POPUP_WIDGET_MAX_WINDOW_FRACTION).toInt().coerceAtLeast(1)
-    val appWidgetId = placement.appWidgetId
     val hosted = rememberHostedWidget(placement, session)
     val info = hosted.info
-    val view = hosted.view
     val actions = remember(onEvent) {
         HomeInlineSlotActions(
             onOptions = { uuid -> onEvent(WidgetsEvent.WidgetOptionsOpened(uuid)) },
             onReplace = { uuid -> onEvent(WidgetsEvent.ReplaceWidgetRequested(uuid)) },
             onRemove = { uuid -> onEvent(WidgetsEvent.RemoveWidgetRequested(uuid)) },
+            onSetUp = { uuid -> onEvent(WidgetsEvent.SetUpRequested(uuid)) },
         )
     }
     val (memberHeightDp, _) = if (info != null) {
         widgetHeightLayout(placement, info, windowHeightDp, density)
     } else {
-        0 to 0
+        placement.savedHeightDp() to 0
     }
     InlineItemBody(
         placement = placement,
-        info = info,
-        view = view,
-        onReload = hosted.onReload,
+        hosted = hosted,
         index = 0,
         totalCount = 1,
         actions = actions,

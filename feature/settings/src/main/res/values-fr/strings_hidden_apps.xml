@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Applis masquées</string>
+  <string name="settings_hidden_apps_none">Aucune masquée</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, masquer, afficher l’appli, invisible, cachée</string>
+  <string name="settings_hidden_apps_intro">Touchez une appli pour choisir où elle apparaît. Les applis masquées partout ne se trouvent qu’ici.</string>
+  <string name="settings_hidden_apps_level_search_only">Masquée de la liste des applis, trouvée par la recherche</string>
+  <string name="settings_hidden_apps_level_never">Masquée partout</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, profil professionnel</string>
+  <string name="settings_hidden_apps_unhide">Afficher %1$s dans la liste des applis</string>
+  <string name="settings_hidden_apps_change_level">choisir où elle apparaît</string>
+  <string name="settings_hidden_apps_choice_shown">Afficher dans la liste des applis</string>
+  <string name="settings_hidden_apps_choice_search_only">Masquer de la liste des applis</string>
+  <string name="settings_hidden_apps_choice_never">Masquer partout</string>
+  <string name="settings_hidden_apps_empty_title">Aucune appli masquée</string>
+  <string name="settings_hidden_apps_empty_body">Pour masquer une appli, ouvrez ses options et choisissez Masquer. Elle apparaît alors ici, où vous pouvez l’afficher à nouveau.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s est de retour dans la liste des applis</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s est masquée de la liste des applis</string>
+  <string name="settings_hidden_apps_notice_never">%1$s est masquée partout</string>
+  <string name="settings_hidden_apps_undo">Annuler</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d masquée</item>
+    <item quantity="many">%d masquées</item>
+    <item quantity="other">%d masquées</item>
+  </plurals>
+</resources>

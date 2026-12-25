@@ -53,6 +53,10 @@
   <string name="widgets_unavailable_replace">Zamień</string>
   <string name="widgets_could_not_load">Nie udało się wczytać widgetu</string>
   <string name="widgets_reload">Wczytaj ponownie</string>
+  <string name="widgets_not_set_up">Widget nieskonfigurowany</string>
+  <string name="widgets_app_not_installed">Aplikacja nie jest zainstalowana</string>
+  <string name="widgets_updating">Aktualizowanie widgetu…</string>
+  <string name="widgets_set_up">Skonfiguruj</string>
   <string name="widgets_stack_previous">Poprzedni widget</string>
   <string name="widgets_stack_next">Następny widget</string>
   <string name="widgets_stack_page">Strona %1$d z %2$d</string>

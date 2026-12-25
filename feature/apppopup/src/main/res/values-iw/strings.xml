@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">אפשרויות קיצור דרך</string>
   <string name="apppopup_undo">ביטול</string>
   <string name="apppopup_notice_search_only">בחיפוש בלבד</string>
-  <string name="apppopup_notice_never">אף פעם</string>
+  <string name="apppopup_notice_never">מוסתרת בכל מקום. אפשר למצוא אותה בהגדרות &gt; מסך הבית &gt; אפליקציות מוסתרות</string>
   <string name="apppopup_notice_shown">מוצג בכל מקום</string>
   <string name="apppopup_notice_removed_favourite">הוסר מהמועדפים</string>
   <string name="apppopup_notice_folder_deleted">התיקייה נמחקה</string>

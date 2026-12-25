@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Opções do atalho</string>
   <string name="apppopup_undo">Desfazer</string>
   <string name="apppopup_notice_search_only">Somente na pesquisa</string>
-  <string name="apppopup_notice_never">Nunca</string>
+  <string name="apppopup_notice_never">Oculto em todos os lugares. Está em Configurações &gt; Tela inicial &gt; Apps ocultos</string>
   <string name="apppopup_notice_shown">Mostrado em todos os lugares</string>
   <string name="apppopup_notice_removed_favourite">Removido dos favoritos</string>
   <string name="apppopup_notice_folder_deleted">Pasta excluída</string>

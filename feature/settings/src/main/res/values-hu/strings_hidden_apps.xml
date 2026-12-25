@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Rejtett alkalmazások</string>
+  <string name="settings_hidden_apps_none">Nincs rejtett</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, elrejtés, megjelenítés, láthatatlan, titkos</string>
+  <string name="settings_hidden_apps_intro">Koppintson egy alkalmazásra, és válassza ki, hol jelenjen meg. A mindenhol elrejtett alkalmazások csak itt találhatók.</string>
+  <string name="settings_hidden_apps_level_search_only">Elrejtve az alkalmazáslistából, a keresés megtalálja</string>
+  <string name="settings_hidden_apps_level_never">Mindenhol elrejtve</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, munkahelyi profil</string>
+  <string name="settings_hidden_apps_unhide">%1$s megjelenítése az alkalmazáslistában</string>
+  <string name="settings_hidden_apps_change_level">megjelenés helyének kiválasztása</string>
+  <string name="settings_hidden_apps_choice_shown">Megjelenítés az alkalmazáslistában</string>
+  <string name="settings_hidden_apps_choice_search_only">Elrejtés az alkalmazáslistából</string>
+  <string name="settings_hidden_apps_choice_never">Elrejtés mindenhol</string>
+  <string name="settings_hidden_apps_empty_title">Nincsenek rejtett alkalmazások</string>
+  <string name="settings_hidden_apps_empty_body">Egy alkalmazás elrejtéséhez nyissa meg a beállításait, és válassza az Elrejtés lehetőséget. Ezután itt jelenik meg, ahol újra megjelenítheti.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s újra az alkalmazáslistában van</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s el van rejtve az alkalmazáslistából</string>
+  <string name="settings_hidden_apps_notice_never">%1$s mindenhol el van rejtve</string>
+  <string name="settings_hidden_apps_undo">Visszavonás</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d rejtett</item>
+    <item quantity="other">%d rejtett</item>
+  </plurals>
+</resources>

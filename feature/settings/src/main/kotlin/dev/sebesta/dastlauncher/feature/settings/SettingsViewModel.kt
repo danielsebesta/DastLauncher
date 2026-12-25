@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.data.settings.FontImportResult
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
+import dev.sebesta.dastlauncher.feature.settings.hiddenapps.belongsOnHiddenAppsPage
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.search.SettingsSearch
 import dev.sebesta.dastlauncher.feature.settings.search.SettingsStrings
@@ -119,6 +120,7 @@ class SettingsViewModel @Inject internal constructor(
             gestures = gestures,
             gestureAppOptions = index.toGestureAppOptions(),
             railLetters = index.sections.map { it.label },
+            hiddenAppCount = index.entries.count { it.belongsOnHiddenAppsPage() },
             lockServiceEnabled = lockEnabled,
             selectedIconPacks = packState.selected,
             installedIconPacks = packState.installed,
@@ -193,9 +195,10 @@ class SettingsViewModel @Inject internal constructor(
             SettingsEvent.HighlightShown -> highlight.value = null
 
             SettingsEvent.PageClosed -> {
+                val parent = page.value.parent
                 highlight.value = null
-                page.value = SettingsPage.Root
-                savedState[PAGE_KEY] = SettingsPage.Root.name
+                page.value = parent
+                savedState[PAGE_KEY] = parent.name
             }
 
             else -> Unit

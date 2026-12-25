@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindCoordinator
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindStep
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProviderLookup
 import dev.sebesta.dastlauncher.feature.widgets.data.RoomWidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetDatabase
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
@@ -84,7 +85,13 @@ class WidgetsViewModelTest {
         coordinator = WidgetBindCoordinator(host, manager, store, FakeWidgetProfiles()),
         actions = PlacedWidgetActions(manager, store),
         catalog = catalog,
-        session = WidgetHostSession(host, manager, WidgetHostLifecycle(host), WidgetOrphanSweeper(host)),
+        session = WidgetHostSession(
+            host = host,
+            manager = manager,
+            lifecycle = WidgetHostLifecycle(host),
+            sweeper = WidgetOrphanSweeper(host),
+            lookup = WidgetProviderLookup(manager, FakeWidgetProfiles()),
+        ),
         results = results,
         dispatcher = dispatcher,
         savedState = saved,

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Ukryte aplikacje</string>
+  <string name="settings_hidden_apps_none">Brak ukrytych</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, ukryj, odkryj, pokaż aplikację, niewidoczne, tajne</string>
+  <string name="settings_hidden_apps_intro">Kliknij aplikację, aby wybrać, gdzie ma się pojawiać. Aplikacje ukryte wszędzie znajdziesz tylko tutaj.</string>
+  <string name="settings_hidden_apps_level_search_only">Ukryta na liście aplikacji, dostępna w wyszukiwaniu</string>
+  <string name="settings_hidden_apps_level_never">Ukryta wszędzie</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, profil służbowy</string>
+  <string name="settings_hidden_apps_unhide">Pokaż %1$s na liście aplikacji</string>
+  <string name="settings_hidden_apps_change_level">wybrać, gdzie ma się pojawiać</string>
+  <string name="settings_hidden_apps_choice_shown">Pokaż na liście aplikacji</string>
+  <string name="settings_hidden_apps_choice_search_only">Ukryj na liście aplikacji</string>
+  <string name="settings_hidden_apps_choice_never">Ukryj wszędzie</string>
+  <string name="settings_hidden_apps_empty_title">Brak ukrytych aplikacji</string>
+  <string name="settings_hidden_apps_empty_body">Aby ukryć aplikację, otwórz jej opcje i wybierz Ukryj. Pojawi się wtedy tutaj i stąd możesz ją znowu pokazać.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s wraca na listę aplikacji</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s jest ukryta na liście aplikacji</string>
+  <string name="settings_hidden_apps_notice_never">%1$s jest ukryta wszędzie</string>
+  <string name="settings_hidden_apps_undo">Cofnij</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d ukryta</item>
+    <item quantity="few">%d ukryte</item>
+    <item quantity="many">%d ukrytych</item>
+    <item quantity="other">%d ukrytej</item>
+  </plurals>
+</resources>

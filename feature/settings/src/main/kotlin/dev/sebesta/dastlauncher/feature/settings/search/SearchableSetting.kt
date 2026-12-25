@@ -129,6 +129,11 @@ enum class SearchableSetting(
         listOf(R.string.settings_rotation_follow_system, R.string.settings_rotation_portrait_only),
         R.string.settings_search_synonyms_rotation,
     ),
+    HiddenApps(
+        SettingsPage.Home,
+        R.string.settings_hidden_apps_title,
+        synonyms = R.string.settings_search_synonyms_hidden_apps,
+    ),
     FavouriteNames(
         SettingsPage.Home,
         R.string.settings_favourite_labels_title,

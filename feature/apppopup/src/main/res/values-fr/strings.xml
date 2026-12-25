@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Options du raccourci</string>
   <string name="apppopup_undo">Annuler</string>
   <string name="apppopup_notice_search_only">Recherche uniquement</string>
-  <string name="apppopup_notice_never">Jamais</string>
+  <string name="apppopup_notice_never">Masquée partout. Retrouvez-la dans Paramètres &gt; Écran d\'accueil &gt; Applis masquées</string>
   <string name="apppopup_notice_shown">Affichée partout</string>
   <string name="apppopup_notice_removed_favourite">Retiré des favoris</string>
   <string name="apppopup_notice_folder_deleted">Dossier supprimé</string>

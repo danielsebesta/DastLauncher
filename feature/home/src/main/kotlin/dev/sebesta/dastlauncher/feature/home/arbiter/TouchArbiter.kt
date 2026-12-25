@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.arbiter
 
-import kotlin.math.abs
+import dev.sebesta.dastlauncher.core.ui.swipe.RowSwipeRule
 
 internal object TouchArbiter {
     fun reduce(state: ArbiterState, input: ArbiterInput, config: ArbiterConfig): ArbiterTransition = when (input) {
@@ -52,7 +52,7 @@ internal object TouchArbiter {
         val dx = input.x - state.downX
         val dy = input.y - state.downY
         if (dx * dx + dy * dy <= config.slop * config.slop) return unchanged(state)
-        val horizontal = abs(dx) > config.horizontalBias * abs(dy)
+        val horizontal = RowSwipeRule.isSideways(dx, dy, config.horizontalBias)
         val target = state.target
         return when {
             target == TouchTarget.Widget -> ArbiterTransition(ArbiterState.WidgetOwned(state.pointer))

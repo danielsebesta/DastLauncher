@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Možnosti zkratky</string>
   <string name="apppopup_undo">Vrátit zpět</string>
   <string name="apppopup_notice_search_only">Pouze ve vyhledávání</string>
-  <string name="apppopup_notice_never">Nikdy</string>
+  <string name="apppopup_notice_never">Skryto všude. Najdete ji v Nastavení &gt; Domovská obrazovka &gt; Skryté aplikace</string>
   <string name="apppopup_notice_shown">Zobrazeno všude</string>
   <string name="apppopup_notice_removed_favourite">Odebráno z oblíbených</string>
   <string name="apppopup_notice_folder_deleted">Složka smazána</string>

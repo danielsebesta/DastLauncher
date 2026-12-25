@@ -53,6 +53,10 @@
   <string name="widgets_unavailable_replace">Замінити</string>
   <string name="widgets_could_not_load">Не вдалося завантажити віджет</string>
   <string name="widgets_reload">Перезавантажити</string>
+  <string name="widgets_not_set_up">Віджет не налаштовано</string>
+  <string name="widgets_app_not_installed">Додаток не встановлено</string>
+  <string name="widgets_updating">Оновлення віджета…</string>
+  <string name="widgets_set_up">Налаштувати</string>
   <string name="widgets_stack_previous">Попередній віджет</string>
   <string name="widgets_stack_next">Наступний віджет</string>
   <string name="widgets_stack_page">Сторінка %1$d з %2$d</string>

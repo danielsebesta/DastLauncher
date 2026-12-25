@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -8,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsInfoRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -23,6 +26,22 @@ internal fun SettingsCardGroup(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         IndexedRows(this).content()
+    }
+}
+
+internal fun <T : Any> LazyListScope.settingsCardItems(
+    items: List<T>,
+    key: (T) -> Any,
+    content: @Composable (T) -> Unit,
+) {
+    itemsIndexed(items, key = { _, item -> key(item) }) { index, item ->
+        SegmentedCardRow(
+            index = index,
+            count = items.size,
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ) {
+            content(item)
+        }
     }
 }
 

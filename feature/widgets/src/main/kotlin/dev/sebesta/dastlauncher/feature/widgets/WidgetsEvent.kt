@@ -20,6 +20,8 @@ internal sealed interface WidgetsEvent {
 
     data class ReplaceWidgetRequested(val uuid: String) : WidgetsEvent
 
+    data class SetUpRequested(val uuid: String) : WidgetsEvent
+
     data object PickerClosed : WidgetsEvent
 
     data class QueryChanged(val query: String) : WidgetsEvent

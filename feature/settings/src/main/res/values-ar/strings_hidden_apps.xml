@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">التطبيقات المخفية</string>
+  <string name="settings_hidden_apps_none">لا توجد تطبيقات مخفية</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, إخفاء, إظهار, غير مرئي, سري</string>
+  <string name="settings_hidden_apps_intro">انقر على تطبيق لتختار أين يظهر. التطبيقات المخفية في كل مكان لا تجدها إلا هنا.</string>
+  <string name="settings_hidden_apps_level_search_only">مخفي من قائمة التطبيقات، ويظهر في البحث</string>
+  <string name="settings_hidden_apps_level_never">مخفي في كل مكان</string>
+  <string name="settings_hidden_apps_summary_work">%1$s، الملف الشخصي للعمل</string>
+  <string name="settings_hidden_apps_unhide">إظهار %1$s في قائمة التطبيقات</string>
+  <string name="settings_hidden_apps_change_level">اختيار مكان ظهوره</string>
+  <string name="settings_hidden_apps_choice_shown">إظهار في قائمة التطبيقات</string>
+  <string name="settings_hidden_apps_choice_search_only">إخفاء من قائمة التطبيقات</string>
+  <string name="settings_hidden_apps_choice_never">إخفاء في كل مكان</string>
+  <string name="settings_hidden_apps_empty_title">لا توجد تطبيقات مخفية</string>
+  <string name="settings_hidden_apps_empty_body">لإخفاء تطبيق، افتح خياراته واختر إخفاء. سيظهر بعدها هنا، ويمكنك إظهاره مجددًا من هنا.</string>
+  <string name="settings_hidden_apps_notice_shown">عاد %1$s إلى قائمة التطبيقات</string>
+  <string name="settings_hidden_apps_notice_search_only">تم إخفاء %1$s من قائمة التطبيقات</string>
+  <string name="settings_hidden_apps_notice_never">تم إخفاء %1$s في كل مكان</string>
+  <string name="settings_hidden_apps_undo">تراجع</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="zero">التطبيقات المخفية: %d</item>
+    <item quantity="one">التطبيقات المخفية: %d</item>
+    <item quantity="two">التطبيقات المخفية: %d</item>
+    <item quantity="few">التطبيقات المخفية: %d</item>
+    <item quantity="many">التطبيقات المخفية: %d</item>
+    <item quantity="other">التطبيقات المخفية: %d</item>
+  </plurals>
+</resources>

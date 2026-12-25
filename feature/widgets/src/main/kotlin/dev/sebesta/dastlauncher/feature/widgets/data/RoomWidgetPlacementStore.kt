@@ -189,6 +189,8 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
 
     override suspend fun resize(uuid: String, heightDp: Int) = dao.updateHeight(uuid, heightDp)
 
+    override suspend fun rebind(uuid: String, appWidgetId: Int?) = dao.updateAppWidgetId(uuid, appWidgetId)
+
     override suspend fun setFullWidth(uuid: String, fullWidth: Boolean) {
         database.withWriteTransaction {
             val entity = dao.get(uuid) ?: return@withWriteTransaction

@@ -55,6 +55,12 @@ sealed interface AppPopupEvent {
 
     data class OpenMember(val memberId: String) : AppPopupEvent
 
+    data class OpenMemberPopup(val memberId: String, val row: RowAnchor, val held: Boolean = false) : AppPopupEvent
+
+    data object ReleaseMemberPopup : AppPopupEvent
+
+    data object FoldMemberPopup : AppPopupEvent
+
     data object BackToFolder : AppPopupEvent
 
     data class MoveMember(val memberId: String, val ontoId: String) : AppPopupEvent

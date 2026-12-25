@@ -5,17 +5,17 @@ data class WidgetRecoveryDecision(
     val workProfilePaused: Boolean,
 ) {
     companion object {
-        fun from(record: SavedWidgetRecord, observation: WidgetObservation): WidgetRecoveryDecision {
-            val recovery = recoveryFor(record, observation)
-            val workProfilePaused = record.profileKind == WidgetProfileKind.Work && observation.workProfilePaused
-            return WidgetRecoveryDecision(
-                recovery = recovery,
-                workProfilePaused = workProfilePaused,
-            )
-        }
+        fun from(record: SavedWidgetRecord, observation: WidgetObservation): WidgetRecoveryDecision =
+            of(record.profileKind, observation)
 
-        private fun recoveryFor(record: SavedWidgetRecord, observation: WidgetObservation): WidgetRecovery = when {
-            record.profileKind == WidgetProfileKind.PrivateSpace -> WidgetRecovery.Excluded
+        fun of(profileKind: WidgetProfileKind, observation: WidgetObservation): WidgetRecoveryDecision =
+            WidgetRecoveryDecision(
+                recovery = recoveryFor(profileKind, observation),
+                workProfilePaused = profileKind == WidgetProfileKind.Work && observation.workProfilePaused,
+            )
+
+        private fun recoveryFor(profile: WidgetProfileKind, observation: WidgetObservation): WidgetRecovery = when {
+            profile == WidgetProfileKind.PrivateSpace -> WidgetRecovery.Excluded
 
             observation.binding == WidgetBindingState.Interrupted -> interrupted(observation)
 

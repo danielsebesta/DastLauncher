@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Skryté aplikace</string>
+  <string name="settings_hidden_apps_none">Žádné skryté</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, skrýt, odkrýt, zobrazit aplikaci, neviditelné, tajné</string>
+  <string name="settings_hidden_apps_intro">Klepnutím na aplikaci zvolíte, kde se zobrazí. Aplikace skryté všude najdete jen tady.</string>
+  <string name="settings_hidden_apps_level_search_only">Skryto ze seznamu aplikací, najde ji vyhledávání</string>
+  <string name="settings_hidden_apps_level_never">Skryto všude</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, pracovní profil</string>
+  <string name="settings_hidden_apps_unhide">Zobrazit %1$s v seznamu aplikací</string>
+  <string name="settings_hidden_apps_change_level">zvolit, kde se zobrazí</string>
+  <string name="settings_hidden_apps_choice_shown">Zobrazit v seznamu aplikací</string>
+  <string name="settings_hidden_apps_choice_search_only">Skrýt ze seznamu aplikací</string>
+  <string name="settings_hidden_apps_choice_never">Skrýt všude</string>
+  <string name="settings_hidden_apps_empty_title">Žádné skryté aplikace</string>
+  <string name="settings_hidden_apps_empty_body">Aplikaci skryjete tak, že otevřete její možnosti a zvolíte Skrýt. Pak se objeví tady a odsud ji můžete znovu zobrazit.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s je zpět v seznamu aplikací</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s je skrytá ze seznamu aplikací</string>
+  <string name="settings_hidden_apps_notice_never">%1$s je skrytá všude</string>
+  <string name="settings_hidden_apps_undo">Vrátit zpět</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d skrytá</item>
+    <item quantity="few">%d skryté</item>
+    <item quantity="many">%d skryté</item>
+    <item quantity="other">%d skrytých</item>
+  </plurals>
+</resources>

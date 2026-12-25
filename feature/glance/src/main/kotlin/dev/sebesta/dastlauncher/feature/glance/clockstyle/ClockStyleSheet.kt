@@ -105,7 +105,7 @@ private fun DotMatrixControls(
                     valueRange = DotMatrixClockOptions.MIN_BRIGHTNESS_PERCENT..DotMatrixClockOptions.MAX_PERCENT,
                     step = PERCENT_STEP,
                     valueLabel = { stringResource(R.string.glance_dot_matrix_percent, it) },
-                    onValueChangeFinished = { onChange(options.copy(brightnessPercent = it)) },
+                    onValueChange = { onChange(options.copy(brightnessPercent = it)) },
                 )
             }
             item {
@@ -115,7 +115,7 @@ private fun DotMatrixControls(
                     valueRange = DotMatrixClockOptions.MIN_DOT_SIZE_PERCENT..DotMatrixClockOptions.MAX_DOT_SIZE_PERCENT,
                     step = PERCENT_STEP,
                     valueLabel = { stringResource(R.string.glance_dot_matrix_percent, it) },
-                    onValueChangeFinished = { onChange(options.copy(dotSizePercent = it)) },
+                    onValueChange = { onChange(options.copy(dotSizePercent = it)) },
                 )
             }
             item {

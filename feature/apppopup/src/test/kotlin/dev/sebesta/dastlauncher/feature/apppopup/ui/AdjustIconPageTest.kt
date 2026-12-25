@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -55,6 +56,19 @@ class AdjustIconPageTest {
         assertTrue(adjustment.invert)
         assertEquals(IconConversionSource.ComposedIcon, adjustment.source)
         assertEquals(130, adjustment.glyphScalePercent)
+    }
+
+    @Test
+    fun theIconFollowsASliderBeforeTheFingerLifts() {
+        show()
+
+        compose.onNodeWithContentDescription(text(R.string.apppopup_adjust_size)).performTouchInput {
+            down(center)
+            moveTo(centerRight)
+        }
+        compose.waitForIdle()
+
+        assertEquals(IconConversion.MAX_GLYPH_SCALE_PERCENT, adjustment.glyphScalePercent)
     }
 
     @Test

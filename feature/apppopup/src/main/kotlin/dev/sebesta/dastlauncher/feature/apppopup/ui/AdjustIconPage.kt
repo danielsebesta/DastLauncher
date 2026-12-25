@@ -142,7 +142,7 @@ private fun SegmentedCardGroupScope.percentRow(title: Int, value: Int, range: In
             valueRange = range,
             step = PERCENT_STEP,
             valueLabel = { stringResource(R.string.apppopup_adjust_percent, it) },
-            onValueChangeFinished = onChange,
+            onValueChange = onChange,
         )
     }
 }

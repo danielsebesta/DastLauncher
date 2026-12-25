@@ -7,8 +7,10 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -31,13 +33,15 @@ fun SettingsSliderRow(
     valueRange: IntRange,
     step: Int,
     valueLabel: @Composable (Int) -> String,
-    onValueChangeFinished: (Int) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    onValueChangeFinished: (Int) -> Unit = {},
     onValueChange: (Int) -> Unit = {},
 ) {
     val haptics = rememberDastHaptics()
-    var dragged by remember(value) { mutableFloatStateOf(value.toFloat()) }
+    var dragged by remember(title) { mutableFloatStateOf(value.toFloat()) }
+    var held by remember(title) { mutableStateOf(false) }
+    LaunchedEffect(title, value) { if (!held) dragged = value.toFloat() }
     val shown = dragged.roundToInt()
     val shownLabel = valueLabel(shown)
     ListItem(
@@ -47,11 +51,18 @@ fun SettingsSliderRow(
             Slider(
                 value = dragged,
                 onValueChange = {
-                    if (it.roundToInt() != dragged.roundToInt()) haptics.perform(DastHaptic.Snap)
+                    val reachesNewStep = it.roundToInt() != dragged.roundToInt()
+                    held = true
                     dragged = it
-                    onValueChange(it.roundToInt())
+                    if (reachesNewStep) {
+                        haptics.perform(DastHaptic.Snap)
+                        onValueChange(it.roundToInt())
+                    }
                 },
-                onValueChangeFinished = { onValueChangeFinished(dragged.roundToInt()) },
+                onValueChangeFinished = {
+                    held = false
+                    onValueChangeFinished(dragged.roundToInt())
+                },
                 modifier = Modifier.semantics {
                     contentDescription = title
                     stateDescription = shownLabel
@@ -86,7 +97,6 @@ private fun SettingsSliderRowPreview() {
             valueRange = 0..80,
             step = 5,
             valueLabel = { "$it %" },
-            onValueChangeFinished = {},
         )
     }
 }

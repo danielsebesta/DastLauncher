@@ -1,20 +1,26 @@
 package dev.sebesta.dastlauncher.core.designsystem.component
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,6 +33,9 @@ class SettingsSliderRowTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    private var stored by mutableIntStateOf(30)
+    private val reported = mutableListOf<Int>()
+    private val finished = mutableListOf<Int>()
     private val played = mutableListOf<HapticFeedbackType>()
     private val recorder = object : HapticFeedback {
         override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
@@ -67,6 +76,53 @@ class SettingsSliderRowTest {
         assertEquals(List(2) { HapticFeedbackType.SegmentTick }, played)
     }
 
+    @Test
+    fun everyNewStepIsReportedWhileTheThumbIsStillHeld() {
+        show()
+
+        drag { down(center) }
+        drag { moveTo(centerRight) }
+
+        assertEquals(80, reported.last())
+        assertTrue(finished.isEmpty())
+
+        drag { up() }
+        assertEquals(listOf(80), finished)
+        assertEquals(reported.distinct(), reported)
+    }
+
+    @Test
+    fun aStoredStepThatArrivesLateDoesNotPullTheHeldThumbBack() {
+        show()
+        drag { down(center) }
+        drag { moveTo(centerRight) }
+
+        stored = 45
+        composeRule.waitForIdle()
+        composeRule.onNode(hasContentDescription(TITLE) and saying("80 %")).assertExists()
+
+        drag { up() }
+        stored = 80
+        composeRule.waitForIdle()
+        composeRule.onNode(hasContentDescription(TITLE) and saying("80 %")).assertExists()
+    }
+
+    @Test
+    fun aValueChangedElsewhereMovesTheRestingThumb() {
+        show()
+        moveTo(55f)
+
+        stored = 0
+        composeRule.waitForIdle()
+
+        composeRule.onNode(hasContentDescription(TITLE) and saying("0 %")).assertExists()
+    }
+
+    private fun drag(gesture: TouchInjectionScope.() -> Unit) {
+        composeRule.onNodeWithContentDescription(TITLE).performTouchInput(gesture)
+        composeRule.waitForIdle()
+    }
+
     private fun moveTo(value: Float) {
         composeRule.onNodeWithContentDescription(TITLE)
             .performSemanticsAction(SemanticsActions.SetProgress) { it(value) }
@@ -81,11 +137,12 @@ class SettingsSliderRowTest {
                 DastLauncherTheme {
                     SettingsSliderRow(
                         title = TITLE,
-                        value = 30,
+                        value = stored,
                         valueRange = 0..80,
                         step = 5,
                         valueLabel = { "$it %" },
-                        onValueChangeFinished = {},
+                        onValueChangeFinished = { finished += it },
+                        onValueChange = { reported += it },
                     )
                 }
             }

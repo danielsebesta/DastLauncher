@@ -9,6 +9,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Alphabet rail settings have two sliders, "Letter size" and "Letter spacing", from tight letters above the button to letters across the whole height. A preview at the top of the page follows them as you drag.
 
 ### Changed
+- Settings and sheets run to the bottom of the screen: what you scroll passes under the gesture bar instead of being cut off above it.
 - "Reset gestures" and "Remove font file" ask first, and everything that deletes or resets looks like it.
 - "Lock screen" can be chosen in every list of actions, also before its service is on, and then says what it needs.
 - Vibrations follow one rule everywhere. A long press feels like a long press on Home too, sliders and widget stacks tick at every step, closing Search or a card by a swipe is felt once, and nothing vibrates twice for one gesture.

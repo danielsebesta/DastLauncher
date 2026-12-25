@@ -39,6 +39,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Fixed
 - Restoring a backup keeps every widget, also one of an app without an icon in the app list, such as Digital Wellbeing. It was dropped before.
 - Cancelling the password of a backup no longer leaves an empty backup file behind.
+- Saving or opening a backup with a password no longer freezes the launcher; the page shows that it is working. Leaving the page right away does not cut the export short.
 - Restoring an older backup no longer resets your icon choices or anything else the file did not contain. Backups from 0.1.5 to 0.1.7 restore fully.
 - `512 KB` in Search means kilobytes, not kilobits, and large conversions no longer round their whole digits (`1 TiB to B`).
 - Words such as "pie" no longer turn into a calculation in Search.

@@ -88,7 +88,7 @@ class BackupDamageTest {
             )
         val plan = requireReadyPlan(text.encodeToByteArray())
 
-        assertTrue(plan.warnings.isNotEmpty())
+        assertEquals(setOf(BackupSection.RENAMES), plan.missingSections)
         assertEquals(null, plan.applied.renames)
         assertEquals(1, plan.applied.modes?.size)
     }

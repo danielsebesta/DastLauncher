@@ -47,7 +47,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,8 +54,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
+import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.FilledSearchFieldDefaults
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
+import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -190,11 +192,15 @@ private fun Modifier.clearOfRail(rail: RailLayout?): Modifier {
 
 @Composable
 private fun PickerHeading(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.heightIn(max = WidgetTokens.PickerHeadingHeight).verticalScroll(rememberScrollState())) {
-        Text(
+    Column(
+        modifier
+            .padding(top = Spacing.Medium)
+            .heightIn(max = WidgetTokens.PickerHeadingHeight)
+            .verticalScroll(rememberScrollState()),
+    ) {
+        SheetTitle(
             text = stringResource(R.string.widgets_picker_title),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(bottom = Spacing.Small).semantics { heading() },
+            modifier = Modifier.padding(bottom = Spacing.Small),
         )
         Text(
             text = stringResource(R.string.widgets_picker_subtitle),
@@ -227,10 +233,12 @@ private fun PickerList(
     modifier: Modifier = Modifier,
 ) {
     if (model.entries.isEmpty()) {
-        Text(
-            text = stringResource(R.string.widgets_picker_empty),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(vertical = Spacing.Large),
+        EmptyState(
+            title = stringResource(R.string.widgets_picker_empty),
+            modifier = modifier,
+            backdrop = Backdrop.Surface,
+            announce = true,
+            illustration = Illustration.NothingFound,
         )
         return
     }

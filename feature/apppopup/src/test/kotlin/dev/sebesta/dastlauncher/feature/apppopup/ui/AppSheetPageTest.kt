@@ -102,6 +102,7 @@ class AppSheetPageTest {
 
         compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).assertMinTouchTarget()
         compose.onNodeWithContentDescription(context.getString(R.string.apppopup_uninstall)).assertMinTouchTarget()
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_change_icon)).assertMinTouchTarget()
     }
 
     @Test

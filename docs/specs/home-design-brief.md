@@ -116,11 +116,19 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 - Themed (monochrome) icons on API 33+ when the user enables them, tinted to `secondaryContainer` /
   `onSecondaryContainer`; one shared icon mask for adaptive icons; legacy icons without a white plate.
 - Sheets and the search surface: 28 dp corners, `surfaceContainer`.
+- A sheet's title is `SheetTitle`: `titleLarge` with heading semantics, 16 dp from the sides and 12 dp below the drag
+  handle, its content 16 dp below it (a subtitle or a search field that belongs to the title sits closer). The name in
+  the header of the App sheet and the Shortcut sheet uses the same role. Compact popups that grow out of a row (Row
+  popup, Folder sheet) title their header in `titleMedium`.
 - A sheet always leaves the way it came: also when an item in it was chosen, it slides down while what was chosen
   begins, and takes no touch on the way (maintainer request, 2026-12-24; a sheet that vanished in one frame cut every
   action off from what it did).
+- Snackbars all come from `DastSnackbarHost`: 16 dp from the edges, `large` corners, at most 560 dp wide, the action on
+  its own line from 130 % font. On home they sit above the Dast Button and the gesture bar, in search between the
+  results and the field, in a popup or sheet at its bottom above the gesture bar.
 - Settings use M3 Expressive grouped lists: each group is a column of `surfaceContainerHigh` items with 2 dp gaps; the
-  first and last item get 20 dp outer corners, inner corners 4 dp.
+  first and last item get 20 dp outer corners, inner corners 4 dp. A single choice in such a list is a
+  `SettingsRadioRow`, with the radio button at the end of the row, in Settings and in sheets alike.
 - Motion: `MotionScheme.expressive()` everywhere (rail wave, search sheet, action button, glance slot changes);
   reduced motion swaps to the reduced scheme.
 

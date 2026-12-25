@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -32,6 +31,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.DastLoadingIndicator
+import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
@@ -150,7 +150,10 @@ internal fun HomeScreen(
                 }
             }
         }
-        SnackbarHost(snackbarHost, Modifier.align(Alignment.BottomCenter).leavesUnder(cover).safeDrawingPadding())
+        DastSnackbarHost(
+            snackbarHost,
+            Modifier.align(Alignment.BottomCenter).leavesUnder(cover).homeMessagePlacement(),
+        )
     }
 }
 

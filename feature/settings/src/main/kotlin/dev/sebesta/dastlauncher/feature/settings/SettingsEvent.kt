@@ -51,6 +51,8 @@ sealed interface SettingsEvent {
 
     data class FontFileChosen(val uri: Uri) : SettingsEvent
 
+    data object CustomFontSelected : SettingsEvent
+
     data object CustomFontRemoved : SettingsEvent
 
     data object FontImportErrorDismissed : SettingsEvent

@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Sugerowane</string>
   <string name="onboarding_picker_search">Szukaj aplikacji</string>
   <string name="onboarding_setup_card_customisation_title">Dostosuj go</string>
-  <string name="onboarding_setup_card_customisation_message">Motyw, przyciemnienie tapety i kształty ikon znajdziesz w Ustawieniach, w sekcji Wygląd i ikony.</string>
+  <string name="onboarding_setup_card_customisation_message">Motyw i kształt ikon zmienisz w Ustawieniach.</string>
   <string name="onboarding_setup_card_features_title">Włącz funkcje</string>
   <string name="onboarding_setup_card_features_message">Źródła wyszukiwania, widgety, gesty i nagłówek możesz dostroić w Ustawieniach, kiedy zechcesz.</string>
   <string name="onboarding_setup_card_accessibility_title">Usługa ułatwień dostępu</string>
@@ -376,7 +376,6 @@
   <string name="settings_dast_action_quick_actions_summary">Małe menu: wyszukiwanie, lista aplikacji, widgety i ustawienia</string>
   <string name="settings_dast_action_lock_screen">Zablokuj ekran</string>
   <string name="settings_dast_action_lock_screen_summary">Blokuje ekran</string>
-  <string name="settings_dast_action_lock_screen_off">Włącz usługę blokady ekranu w Gestach, żeby użyć tej funkcji</string>
   <string name="settings_dast_action_notification_shade">Panel powiadomień</string>
   <string name="settings_dast_action_notification_shade_summary">Otwiera panel powiadomień</string>
   <string name="settings_dast_action_add_widget">Dodaj widget</string>
@@ -506,12 +505,12 @@
   <string name="settings_root_theme">Ciemny motyw, przyciemnienie</string>
   <string name="settings_root_icons">Pakiet ikon, kształt</string>
   <string name="settings_root_text">Czcionka, rozmiar, język</string>
-  <string name="settings_root_home">Ulubione, sugestie, obracanie</string>
+  <string name="settings_root_home">Aplikacja główna, sugestie, obrót</string>
   <string name="settings_root_rail">Rozmiar, odstępy, pozycja</string>
   <string name="settings_root_glance">Styl zegara, kroki, Bluetooth</string>
   <string name="settings_root_dast_button">Działanie dotknięcia i przesunięcia</string>
   <string name="settings_root_modes">Harmonogramy, tagi NFC</string>
-  <string name="settings_root_notifications">Plakietki, podglądy, podsumowanie</string>
+  <string name="settings_root_notifications">Dostęp, Nie przeszkadzać, skrót</string>
   <string name="settings_root_gestures">Przesunięcia, dotyk, blokada ekranu</string>
   <string name="settings_root_search">Internet, kontakty, kalkulator</string>
   <string name="settings_root_backup">Eksport, import, resetowanie</string>

@@ -130,8 +130,8 @@
   <string name="apppopup_notification_dismissed">Notification dismissed</string>
   <string name="apppopup_cant_dismiss">Can\'t dismiss</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d app</item>
-    <item quantity="other">%1$d apps</item>
+    <item quantity="one">%1$d item</item>
+    <item quantity="other">%1$d items</item>
   </plurals>
   <string name="apppopup_notification_just_now">Just now</string>
   <string name="apppopup_you">You</string>

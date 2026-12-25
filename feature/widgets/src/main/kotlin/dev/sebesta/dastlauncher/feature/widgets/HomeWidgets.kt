@@ -2,13 +2,13 @@ package dev.sebesta.dastlauncher.feature.widgets
 
 import android.app.Activity
 import androidx.activity.compose.LocalActivity
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
@@ -19,7 +19,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
 import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
@@ -160,7 +163,7 @@ fun rememberHomeWidgets(
                     modifier = modifier,
                 )
             },
-            messagesContent = { modifier -> SnackbarHost(snackbarHost, modifier) },
+            messagesContent = { modifier -> DastSnackbarHost(snackbarHost, modifier) },
         )
     }
 }
@@ -172,9 +175,11 @@ private fun rememberWidgetMessages(
 ): SnackbarHostState {
     val snackbarHost = remember { SnackbarHostState() }
     val notAdded = stringResource(R.string.widgets_not_added)
+    val haptics by rememberUpdatedState(rememberDastHaptics())
     LaunchedEffect(state.message) {
         if (state.message == WidgetsMessage.NotAdded) {
             viewModel.onEvent(WidgetsEvent.MessageShown)
+            haptics.perform(DastHaptic.Error)
             snackbarHost.showSnackbar(notAdded)
         }
     }

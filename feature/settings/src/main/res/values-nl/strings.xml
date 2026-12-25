@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Voorgesteld</string>
   <string name="onboarding_picker_search">Apps zoeken</string>
   <string name="onboarding_setup_card_customisation_title">Maak het je eigen</string>
-  <string name="onboarding_setup_card_customisation_message">Wijzig het thema en de pictogramvorm in Instellingen › Uiterlijk en pictogrammen.</string>
+  <string name="onboarding_setup_card_customisation_message">Wijzig het thema en de pictogramvorm in Instellingen.</string>
   <string name="onboarding_setup_card_features_title">Functies aanzetten</string>
   <string name="onboarding_setup_card_features_message">Zoekbronnen, widgets, gebaren en de glance-kop kun je in Instellingen afstemmen, wanneer je dat wilt.</string>
   <string name="onboarding_setup_card_accessibility_title">Toegankelijkheidsdienst</string>
@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Een klein menu: zoeken, de app-lijst, widgets en instellingen</string>
   <string name="settings_dast_action_lock_screen">Scherm vergrendelen</string>
   <string name="settings_dast_action_lock_screen_summary">Vergrendelt het scherm</string>
-  <string name="settings_dast_action_lock_screen_off">Zet de vergrendeldienst aan onder Gebaren om dit te gebruiken</string>
   <string name="settings_dast_action_notification_shade">Meldingenpaneel</string>
   <string name="settings_dast_action_notification_shade_summary">Opent het meldingenpaneel</string>
   <string name="settings_dast_action_add_widget">Widget toevoegen</string>
@@ -444,12 +443,12 @@
   <string name="settings_root_theme">Donker thema, dimmen</string>
   <string name="settings_root_icons">Pictogrampakket, vorm</string>
   <string name="settings_root_text">Lettertype, grootte, taal</string>
-  <string name="settings_root_home">Favorieten, suggesties, draaien</string>
+  <string name="settings_root_home">Startscherm-app, suggesties, draaien</string>
   <string name="settings_root_rail">Grootte, afstand, positie</string>
   <string name="settings_root_glance">Klokstijl, stappen, bluetooth</string>
   <string name="settings_root_dast_button">Acties voor tikken en vegen</string>
   <string name="settings_root_modes">Schema’s, NFC-tags</string>
-  <string name="settings_root_notifications">Badges, voorbeelden, overzicht</string>
+  <string name="settings_root_notifications">Toegang, Niet storen, overzicht</string>
   <string name="settings_root_gestures">Vegen, tikken, schermvergrendeling</string>
   <string name="settings_root_search">Internet, contacten, rekenmachine</string>
   <string name="settings_root_backup">Exporteren, importeren, resetten</string>

@@ -8,4 +8,6 @@ internal sealed interface BackupNotice {
     data object PickerMissing : BackupNotice
 
     data object SettingsReset : BackupNotice
+
+    data object UndoFailed : BackupNotice
 }

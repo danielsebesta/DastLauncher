@@ -49,7 +49,8 @@ internal fun SummarySettingsGroup(
         refused = !result
         if (result) onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)))
     }
-    val blocked = refused || (schedule.enabled && !permission.granted)
+    var bannerDismissed by rememberSaveable(permission.granted) { mutableStateOf(false) }
+    val blocked = summaryBlockedBannerShown(refused, schedule.enabled, permission.granted, bannerDismissed)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         SettingsCardGroup {
             setting(SearchableSetting.NotificationSummary) {
@@ -72,7 +73,12 @@ internal fun SummarySettingsGroup(
             }
         }
         if (blocked) {
-            SummaryBlockedBanner(onDismiss = { refused = false })
+            SummaryBlockedBanner(
+                onDismiss = {
+                    refused = false
+                    bannerDismissed = true
+                },
+            )
         }
         if (schedule.enabled && !state.notificationAccessGranted && !accessCardDismissed) {
             NotificationAccessCard(
@@ -95,6 +101,13 @@ internal fun SummarySettingsGroup(
         )
     }
 }
+
+internal fun summaryBlockedBannerShown(
+    refused: Boolean,
+    scheduleOn: Boolean,
+    granted: Boolean,
+    dismissed: Boolean,
+): Boolean = !granted && !dismissed && (refused || scheduleOn)
 
 @Composable
 private fun SummaryBlockedBanner(onDismiss: () -> Unit) {

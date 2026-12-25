@@ -5,8 +5,10 @@ import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetProviderInfo
 import android.os.Bundle
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
+import kotlinx.coroutines.flow.MutableStateFlow
 
 internal class FakeWidgetHostGateway : WidgetHostGateway {
+    override val providerChanges = MutableStateFlow(0)
     private val ids = linkedSetOf<Int>()
     private var nextId = 1
 

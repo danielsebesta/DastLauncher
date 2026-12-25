@@ -14,14 +14,13 @@ import dev.sebesta.dastlauncher.feature.home.data.appHiddenAction
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.undoModeEntry
 import dev.sebesta.dastlauncher.feature.home.popup.updated
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -36,6 +35,7 @@ internal class AppSheetCoordinator(
     private val launcher: AppLauncher,
     private val isHomeApp: Flow<Boolean>,
     private val scope: CoroutineScope,
+    private val background: CoroutineDispatcher,
     private val change: ((SheetState) -> SheetState) -> Unit,
     private val onUndoable: (PendingUndoAction, String) -> Unit = { _, _ -> },
 ) {
@@ -46,7 +46,7 @@ internal class AppSheetCoordinator(
         change { SheetState(entry = app.id) }
         opening = scope.launch {
             val read = if (isHomeApp.first()) async { shortcuts.read(app.id) } else null
-            val screenRead = async { readScreenTimeInfo(screenTime, app) }
+            val screenRead = async(background) { readScreenTimeInfo(screenTime, app) }
             val early = read?.let { withTimeoutOrNull(ShortcutWait) { it.await() } }
             change { if (it.entry == app.id) it.copy(shortcuts = early.orEmpty()) else it }
             if (read != null && early == null) {
@@ -125,15 +125,13 @@ internal class AppSheetCoordinator(
     }
 }
 
-private suspend fun readScreenTimeInfo(source: ScreenTime, app: AppEntry): ScreenTimeInfo? {
+private fun readScreenTimeInfo(source: ScreenTime, app: AppEntry): ScreenTimeInfo? {
     if (app.profileKind == ProfileKind.Private) return null
-    return withContext(Dispatchers.Default) {
-        val packageName = app.id.packageName
-        source.screenTimeScreen(packageName)?.let {
-            ScreenTimeInfo(
-                minutesToday = source.todayMinutes(packageName),
-                usageAccessGranted = source.hasUsageAccess(),
-            )
-        }
+    val packageName = app.id.packageName
+    return source.screenTimeScreen(packageName)?.let {
+        ScreenTimeInfo(
+            minutesToday = source.todayMinutes(packageName),
+            usageAccessGranted = source.hasUsageAccess(),
+        )
     }
 }

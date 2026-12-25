@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -31,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +45,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
@@ -89,7 +90,7 @@ internal fun HomeShortcutSheetContent(
     modifier: Modifier = Modifier,
 ) {
     val shortcut = state.shortcut
-    var page by remember(shortcut.key) { mutableStateOf(ShortcutSheetPage.Actions) }
+    var page by rememberSaveable(shortcut.key) { mutableStateOf(ShortcutSheetPage.Actions) }
     BackHandler(enabled = page != ShortcutSheetPage.Actions) { page = ShortcutSheetPage.Actions }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntOffset>()
@@ -168,7 +169,7 @@ private fun ShortcutActionsPage(
         ) {
             ShortcutIcon(shortcut, loadShortcutRowIcon, IconPlace.Sheet)
             Column {
-                Text(text = shortcut.label, style = MaterialTheme.typography.titleMedium)
+                Text(text = shortcut.label, style = MaterialTheme.typography.titleLarge)
                 shortcut.ownerLabel?.let { owner ->
                     Text(
                         text = owner,
@@ -208,7 +209,7 @@ private fun ShortcutRenamePage(
     modifier: Modifier = Modifier,
 ) {
     val shortcut = state.shortcut
-    var text by remember(shortcut.key, shortcut.label) { mutableStateOf(shortcut.label) }
+    var text by rememberSaveable(shortcut.key, shortcut.label) { mutableStateOf(shortcut.label) }
     val save = {
         onEvent(HomeEvent.ShortcutRename(text.trim()))
         onBack()
@@ -221,11 +222,7 @@ private fun ShortcutRenamePage(
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
-        Text(
-            text = stringResource(R.string.home_shortcut_rename_title),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
-        )
+        SheetTitle(text = stringResource(R.string.home_shortcut_rename_title))
         OutlinedTextField(
             value = text,
             onValueChange = { text = it },
@@ -272,11 +269,7 @@ private fun ShortcutFolderPage(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.home_shortcut_back)) }
-            Text(
-                text = stringResource(R.string.home_shortcut_folder_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics { heading() },
-            )
+            SheetTitle(text = stringResource(R.string.home_shortcut_folder_title))
         }
         if (state.folders.isNotEmpty()) {
             SegmentedCardGroup {

@@ -19,7 +19,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,7 +31,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
@@ -43,6 +41,8 @@ import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
+import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideInHorizontally
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideOutHorizontally
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -100,19 +100,19 @@ internal fun DastQuickPickContent(
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
-        Text(
+        SheetTitle(
             text = stringResource(R.string.home_dast_chooser_title),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.semantics { heading() },
         )
-        ConnectedButtonGroup(
-            options = DastButtonSlot.entries,
-            selected = slot,
-            onSelect = { slot = it },
-            label = { stringResource(it.nameRes()) },
-            icon = { option, _ -> Icon(imageVector = option.icon(), contentDescription = null) },
-            compact = true,
-        )
+        ExpressiveMotion {
+            ConnectedButtonGroup(
+                options = DastButtonSlot.entries,
+                selected = slot,
+                onSelect = { slot = it },
+                label = { stringResource(it.nameRes()) },
+                icon = { option, _ -> Icon(imageVector = option.icon(), contentDescription = null) },
+                compact = true,
+            )
+        }
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
         val towardsEnd = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1

@@ -3,15 +3,12 @@ package dev.sebesta.dastlauncher.feature.search.ui
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -24,18 +21,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.isTraversalGroup
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
+import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
-import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -287,28 +282,13 @@ private fun MessageLine(text: String) {
 
 @Composable
 private fun NoResultsMessage(text: String) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = SearchLayout.ContentStart, vertical = Spacing.Large),
-        verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        IllustrationImage(Illustration.NothingFound, Modifier.size(Sizes.Illustration))
-        Text(
-            text = stringResource(R.string.search_no_results, text),
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = stringResource(R.string.search_no_results_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-    }
+    EmptyState(
+        title = stringResource(R.string.search_no_results, text),
+        message = stringResource(R.string.search_no_results_hint),
+        backdrop = Backdrop.Surface,
+        announce = true,
+        illustration = Illustration.NothingFound,
+    )
 }
 
 @PreviewSearchConditions

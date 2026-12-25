@@ -225,6 +225,21 @@ class HomeReturnMotionTest {
         assertNotNull(icons.echo.request)
     }
 
+    @Test
+    fun `slower system animations give the window more time to land`() {
+        show()
+        stop()
+        val slow = object : MotionDurationScale {
+            override val scaleFactor = 10f
+        }
+        compose.runOnUiThread { scope.launch(slow) { motion.onContract(checkNotNull(contract()), spec) } }
+        advance(2_000)
+        assertTrue(iconIsHidden())
+
+        advance(9_000)
+        assertFalse(iconIsHidden())
+    }
+
     private fun iconIsHidden() = checkNotNull(icons.landingSpot { it == maps }).isCovered
 
     @Test

@@ -32,7 +32,8 @@ internal fun SettingsPageColumn(
             modifier = modifier
                 .fillMaxWidth()
                 .onGloballyPositioned { page.viewportTop = it.positionInRoot().y }
-                .verticalScroll(scroll),
+                .verticalScroll(scroll)
+                .endsAboveNavigationBar(),
             verticalArrangement = Arrangement.spacedBy(Spacing.Small),
             content = content,
         )

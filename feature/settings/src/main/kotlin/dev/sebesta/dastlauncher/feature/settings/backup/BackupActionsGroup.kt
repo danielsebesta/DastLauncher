@@ -45,6 +45,7 @@ internal fun BackupActionsGroup(enabled: Boolean, onEvent: (BackupEvent) -> Unit
                 summary = stringResource(R.string.backup_reset_summary),
                 enabled = enabled,
                 onClick = { onEvent(BackupEvent.ResetRequested) },
+                destructive = true,
             )
         }
     }
@@ -57,12 +58,14 @@ private fun BackupActionRow(
     enabled: Boolean,
     onClick: () -> Unit,
     summary: String? = null,
+    destructive: Boolean = false,
 ) {
     SettingsNavigationRow(
         title = title,
         summary = summary,
         onClick = onClick,
         enabled = enabled,
+        destructive = destructive,
         leadingContent = {
             Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(Sizes.RowIcon))
         },

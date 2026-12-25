@@ -50,6 +50,7 @@ internal fun noticeText(notice: BackupNotice): String = when (notice) {
     BackupNotice.ExportFailed -> stringResource(R.string.backup_export_failed)
     BackupNotice.PickerMissing -> stringResource(R.string.backup_picker_missing)
     BackupNotice.SettingsReset -> stringResource(R.string.backup_reset_done)
+    BackupNotice.UndoFailed -> stringResource(R.string.backup_reset_undo_failed)
 }
 
 @StringRes

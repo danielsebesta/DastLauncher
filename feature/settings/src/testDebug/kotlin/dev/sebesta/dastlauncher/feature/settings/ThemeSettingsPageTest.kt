@@ -1,8 +1,11 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -49,6 +52,8 @@ internal class ThemeSettingsPageTest : SettingsScreenTestBase() {
     fun theWallpaperDimSliderShowsItsValue() {
         show(SettingsPreviewData.theme)
 
-        composeRule.onNodeWithText("30%").assertIsDisplayed()
+        composeRule.onNode(hasContentDescription("Wallpaper dim") and saying("30%")).assertIsDisplayed()
     }
+
+    private fun saying(value: String) = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, value)
 }

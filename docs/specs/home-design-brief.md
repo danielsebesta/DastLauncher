@@ -61,6 +61,8 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
   `WindowInsets.navigationBars` bottom only, rows fade out across that inset while more follows, and the action
   button floats over them (spec `home-and-rail.md` rule 7). The rail ends above the action button's 88 dp zone
   (56 dp + 16 dp + 16 dp).
+- Settings and sheets run to the bottom edge too: what scrolls passes under the gesture bar and only the end of the content
+  stays above it. A page or a sheet is never cut off in a line above the bar; only the keyboard shortens it.
 - The action button and the rail's bottom end use `navigationBarsPadding()`. Horizontal navigation-bar insets
   (landscape, three buttons on the side) are respected too.
 - System-gesture exclusion for the rail only when `WindowInsets.systemGestures` is non-zero on that edge (gesture
@@ -114,11 +116,19 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change b
 - Themed (monochrome) icons on API 33+ when the user enables them, tinted to `secondaryContainer` /
   `onSecondaryContainer`; one shared icon mask for adaptive icons; legacy icons without a white plate.
 - Sheets and the search surface: 28 dp corners, `surfaceContainer`.
+- A sheet's title is `SheetTitle`: `titleLarge` with heading semantics, 16 dp from the sides and 12 dp below the drag
+  handle, its content 16 dp below it (a subtitle or a search field that belongs to the title sits closer). The name in
+  the header of the App sheet and the Shortcut sheet uses the same role. Compact popups that grow out of a row (Row
+  popup, Folder sheet) title their header in `titleMedium`.
 - A sheet always leaves the way it came: also when an item in it was chosen, it slides down while what was chosen
   begins, and takes no touch on the way (maintainer request, 2026-12-24; a sheet that vanished in one frame cut every
   action off from what it did).
+- Snackbars all come from `DastSnackbarHost`: 16 dp from the edges, `large` corners, at most 560 dp wide, the action on
+  its own line from 130 % font. On home they sit above the Dast Button and the gesture bar, in search between the
+  results and the field, in a popup or sheet at its bottom above the gesture bar.
 - Settings use M3 Expressive grouped lists: each group is a column of `surfaceContainerHigh` items with 2 dp gaps; the
-  first and last item get 20 dp outer corners, inner corners 4 dp.
+  first and last item get 20 dp outer corners, inner corners 4 dp. A single choice in such a list is a
+  `SettingsRadioRow`, with the radio button at the end of the row, in Settings and in sheets alike.
 - Motion: `MotionScheme.expressive()` everywhere (rail wave, search sheet, action button, glance slot changes);
   reduced motion swaps to the reduced scheme.
 

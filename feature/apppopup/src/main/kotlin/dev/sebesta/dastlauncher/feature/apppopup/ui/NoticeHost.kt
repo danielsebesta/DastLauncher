@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -11,6 +10,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.R
@@ -28,8 +30,10 @@ internal fun PopupNoticeHost(
     val undo = notice?.offersUndo() == true
     val undoLabel = stringResource(R.string.apppopup_undo)
     val currentEvent by rememberUpdatedState(onEvent)
+    val haptics by rememberUpdatedState(rememberDastHaptics())
     LaunchedEffect(notice) {
         if (text != null) {
+            if (notice.isFailure()) haptics.perform(DastHaptic.Error)
             val result = host.showSnackbar(
                 message = text,
                 actionLabel = if (undo) undoLabel else null,
@@ -39,7 +43,17 @@ internal fun PopupNoticeHost(
             currentEvent(AppPopupEvent.DismissNotice)
         }
     }
-    SnackbarHost(hostState = host, modifier = modifier)
+    DastSnackbarHost(hostState = host, modifier = modifier)
+}
+
+private fun PopupNotice.isFailure(): Boolean = when (this) {
+    is PopupNotice.Unavailable, is PopupNotice.Failed, is PopupNotice.ShortcutDisabled,
+    PopupNotice.ActionFailed, PopupNotice.PinFailed,
+    -> true
+
+    is PopupNotice.VisibilityChanged, PopupNotice.RemovedFromFavourites, PopupNotice.FolderDeleted,
+    PopupNotice.ReplyFailed,
+    -> false
 }
 
 @Composable

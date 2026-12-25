@@ -95,7 +95,7 @@ internal fun DastButtonActionContent(
                 look = look,
                 selected = if (action == null) selected is DastButtonAction.OpenApp else action == selected,
                 description = stringResource(
-                    if (lockedOut) R.string.settings_dast_action_lock_screen_off else look.description,
+                    if (lockedOut) R.string.settings_gesture_needs_lock_service else look.description,
                 ),
                 onClick = { onSelect(choice) },
             )

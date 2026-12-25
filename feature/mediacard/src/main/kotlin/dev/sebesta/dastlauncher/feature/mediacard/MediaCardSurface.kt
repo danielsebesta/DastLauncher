@@ -26,6 +26,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -47,7 +48,13 @@ internal fun MediaCardSurface(
     val reducedMotion by rememberUpdatedState(DastTheme.reducedMotion)
     val settleSpec by rememberUpdatedState(MaterialTheme.motionScheme.fastSpatialSpec<Float>())
     val currentShown by rememberUpdatedState(shown)
-    LaunchedEffect(resetKey, shown) { if (shown) offset.snapTo(0f) }
+    var travelled by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(resetKey, shown) {
+        if (shown) {
+            travelled = 0f
+            offset.snapTo(0f)
+        }
+    }
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -59,6 +66,7 @@ internal fun MediaCardSurface(
             }
             .pointerInput(Unit) {
                 detectHorizontalDragGestures(
+                    onDragStart = { travelled = offset.value },
                     onDragEnd = {
                         scope.launch {
                             if (offset.settle(widthPx, reducedMotion, settleSpec)) {
@@ -72,13 +80,12 @@ internal fun MediaCardSurface(
                     onDragCancel = { scope.launch { offset.moveTo(0f, reducedMotion, settleSpec) } },
                 ) { change, amount ->
                     change.consume()
-                    scope.launch {
-                        val wasPast = mediaSwipeDismisses(offset.value, widthPx)
-                        offset.snapTo(offset.value + amount)
-                        if (!wasPast && mediaSwipeDismisses(offset.value, widthPx)) {
-                            haptics.perform(DastHaptic.GestureThreshold)
-                        }
+                    val wasPast = mediaSwipeDismisses(travelled, widthPx)
+                    travelled += amount
+                    if (!wasPast && mediaSwipeDismisses(travelled, widthPx)) {
+                        haptics.perform(DastHaptic.GestureThreshold)
                     }
+                    scope.launch { offset.snapTo(offset.value + amount) }
                 }
             },
         shape = MaterialTheme.shapes.large.copy(
@@ -88,7 +95,7 @@ internal fun MediaCardSurface(
         color = DastTheme.wallpaperCardContainerColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        Box(content = content)
+        ProvideScrimContentColors(onScrim = true) { Box(content = content) }
     }
 }
 

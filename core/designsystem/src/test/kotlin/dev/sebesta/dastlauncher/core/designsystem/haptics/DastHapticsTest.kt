@@ -11,6 +11,7 @@ class DastHapticsTest {
         val types = DastHaptic.entries.map { it.toFeedbackType() }
         assertEquals(DastHaptic.entries.size, types.toSet().size)
         assertEquals(HapticFeedbackType.GestureThresholdActivate, DastHaptic.GestureThreshold.toFeedbackType())
+        assertEquals(HapticFeedbackType.LongPress, DastHaptic.LongPress.toFeedbackType())
         assertEquals(HapticFeedbackType.SegmentTick, DastHaptic.Snap.toFeedbackType())
         assertEquals(HapticFeedbackType.Confirm, DastHaptic.Success.toFeedbackType())
         assertEquals(HapticFeedbackType.Reject, DastHaptic.Error.toFeedbackType())

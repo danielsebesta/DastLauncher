@@ -1,17 +1,27 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.testing.assertHasRole
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversionSource
 import dev.sebesta.dastlauncher.feature.apppopup.R
@@ -53,15 +63,15 @@ class AdjustIconPageTest {
 
         compose.onNodeWithText(text(R.string.apppopup_adjust_source_colour)).performClick()
 
-        compose.onNodeWithText(text(R.string.apppopup_adjust_contrast)).assertExists()
-        compose.onNodeWithText(text(R.string.apppopup_adjust_thickness)).assertDoesNotExist()
+        compose.onNodeWithContentDescription(text(R.string.apppopup_adjust_contrast)).assertExists()
+        compose.onNodeWithContentDescription(text(R.string.apppopup_adjust_thickness)).assertDoesNotExist()
     }
 
     @Test
     fun coloursAreAllThereIsToChangeWhenIconsAreNotThemed() {
         show(themed = false)
 
-        compose.onNodeWithText(text(R.string.apppopup_adjust_contrast)).assertExists()
+        compose.onNodeWithContentDescription(text(R.string.apppopup_adjust_contrast)).assertExists()
         compose.onNodeWithText(text(R.string.apppopup_adjust_source_whole)).assertDoesNotExist()
     }
 
@@ -77,9 +87,28 @@ class AdjustIconPageTest {
         assertEquals(IconConversion.NEUTRAL, adjustment)
     }
 
-    private fun show(themed: Boolean = true) = compose.setContent {
+    @Test
+    fun theLargeIconIsLeftOutOfTalkBackAndTheSourcesAreOneRadioGroup() {
+        show(icon = { LetterIcon(label = "Maps", profile = ProfileKind.Personal) })
+
+        compose.onAllNodesWithText("M").assertCountEquals(0)
+        compose.onNodeWithText(text(R.string.apppopup_adjust_source_automatic)).assertHasRole(Role.RadioButton)
+            .assertIsSelected()
+        compose.onNode(hasContentDescription(text(R.string.apppopup_adjust_size)) and saying("100 %"))
+            .assertExists()
+    }
+
+    private fun saying(value: String) = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, value)
+
+    private fun show(themed: Boolean = true, icon: (@Composable () -> Unit)? = null) = compose.setContent {
         DastLauncherTheme {
-            AdjustIconPage(adjustment = adjustment, onAdjust = { adjustment = it }, onCancel = {}, themed = themed)
+            AdjustIconPage(
+                adjustment = adjustment,
+                onAdjust = { adjustment = it },
+                onCancel = {},
+                themed = themed,
+                icon = icon,
+            )
         }
     }
 

@@ -66,7 +66,25 @@ fun AppIcon(
             showLetter = true,
         )
     } else {
-        LoadedAppIcon(loader, id, label, shape, size, modifier, badge, desaturated)
+        val adjustment = LocalIconAdjustment.current
+        val adjusted = adjustment?.let { rememberAdjustedIcon(loader, id, it, shape, size) }
+        if (adjusted == null) {
+            LoadedAppIcon(loader, id, label, shape, size, modifier, badge, desaturated)
+        } else {
+            PlainAppIcon(
+                label = label,
+                modifier = modifier,
+                shape = shape,
+                size = size,
+                badge = badge,
+                desaturated = desaturated,
+                legacy = adjusted.kind == AppIconKind.Legacy,
+                themed = adjusted.kind.isGlyph(),
+            ) {
+                val picture = remember(adjusted) { adjusted.bitmap.asImageBitmap() }
+                Image(bitmap = picture, contentDescription = null, modifier = Modifier.fillMaxSize())
+            }
+        }
     }
 }
 

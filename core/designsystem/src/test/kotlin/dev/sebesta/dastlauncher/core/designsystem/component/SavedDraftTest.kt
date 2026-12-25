@@ -18,6 +18,17 @@ class SavedDraftTest {
     }
 
     @Test
+    fun `a preview shows over everything until it is sent`() {
+        draft.sent(110)
+        draft.preview(140)
+        draft.arrived(110)
+        assertEquals(140, draft.shown)
+
+        draft.sent(145)
+        assertEquals(145, draft.shown)
+    }
+
+    @Test
     fun `steps the store skipped do not matter`() {
         listOf(110, 120, 130).forEach(draft::sent)
 

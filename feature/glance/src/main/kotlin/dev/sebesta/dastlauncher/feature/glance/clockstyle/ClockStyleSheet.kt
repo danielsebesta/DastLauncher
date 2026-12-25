@@ -83,6 +83,7 @@ internal fun ClockStyleSheetContent(
         if (selected == GlanceClockStyle.DotMatrix) {
             DotMatrixControls(
                 options = draft.shown.normalized(),
+                onPreview = draft::preview,
                 onChange = {
                     draft.sent(it)
                     onDotMatrixChange(it)
@@ -95,6 +96,7 @@ internal fun ClockStyleSheetContent(
 @Composable
 private fun DotMatrixControls(
     options: DotMatrixClockOptions,
+    onPreview: (DotMatrixClockOptions) -> Unit,
     onChange: (DotMatrixClockOptions) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -113,7 +115,8 @@ private fun DotMatrixControls(
                     valueRange = DotMatrixClockOptions.MIN_BRIGHTNESS_PERCENT..DotMatrixClockOptions.MAX_PERCENT,
                     step = PERCENT_STEP,
                     valueLabel = { stringResource(R.string.glance_dot_matrix_percent, it) },
-                    onValueChange = { onChange(options.copy(brightnessPercent = it)) },
+                    onValueChange = { onPreview(options.copy(brightnessPercent = it)) },
+                    onValueChangeFinished = { onChange(options.copy(brightnessPercent = it)) },
                 )
             }
             item {
@@ -123,7 +126,8 @@ private fun DotMatrixControls(
                     valueRange = DotMatrixClockOptions.MIN_DOT_SIZE_PERCENT..DotMatrixClockOptions.MAX_DOT_SIZE_PERCENT,
                     step = PERCENT_STEP,
                     valueLabel = { stringResource(R.string.glance_dot_matrix_percent, it) },
-                    onValueChange = { onChange(options.copy(dotSizePercent = it)) },
+                    onValueChange = { onPreview(options.copy(dotSizePercent = it)) },
+                    onValueChangeFinished = { onChange(options.copy(dotSizePercent = it)) },
                 )
             }
             item {

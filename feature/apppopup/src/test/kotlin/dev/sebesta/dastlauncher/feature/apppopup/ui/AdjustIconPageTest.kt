@@ -24,6 +24,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.assertHasRole
+import dev.sebesta.dastlauncher.data.icons.LocalIconAdjustment
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversionSource
 import dev.sebesta.dastlauncher.feature.apppopup.R
@@ -60,16 +61,32 @@ class AdjustIconPageTest {
     }
 
     @Test
-    fun theIconFollowsASliderBeforeTheFingerLifts() {
-        show()
+    fun theIconFollowsASliderAndIsSavedWhenTheFingerLifts() {
+        val drawn = mutableListOf<IconConversion?>()
+        show(icon = { drawn += LocalIconAdjustment.current })
+        val size = compose.onNodeWithContentDescription(text(R.string.apppopup_adjust_size))
 
-        compose.onNodeWithContentDescription(text(R.string.apppopup_adjust_size)).performTouchInput {
+        size.performTouchInput {
             down(center)
             moveTo(centerRight)
         }
         compose.waitForIdle()
+        assertEquals(IconConversion.MAX_GLYPH_SCALE_PERCENT, drawn.last()?.glyphScalePercent)
+        assertEquals(IconConversion.NEUTRAL, adjustment)
 
+        size.performTouchInput { up() }
+        compose.waitForIdle()
         assertEquals(IconConversion.MAX_GLYPH_SCALE_PERCENT, adjustment.glyphScalePercent)
+    }
+
+    @Test
+    fun thePageOpensWithTheIconAsItIsShownElsewhere() {
+        val drawn = mutableListOf<IconConversion?>()
+
+        show(icon = { drawn += LocalIconAdjustment.current })
+        compose.waitForIdle()
+
+        assertEquals(listOf(null), drawn.distinct())
     }
 
     @Test

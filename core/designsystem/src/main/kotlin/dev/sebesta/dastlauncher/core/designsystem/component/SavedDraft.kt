@@ -14,9 +14,16 @@ class SavedDraft<T : Any> internal constructor(stored: T) {
     private var stored by mutableStateOf(stored)
     private val onTheirWay = mutableStateListOf<T>()
 
-    val shown: T get() = onTheirWay.lastOrNull() ?: stored
+    private var previewed by mutableStateOf<T?>(null)
+
+    val shown: T get() = previewed ?: onTheirWay.lastOrNull() ?: stored
+
+    fun preview(value: T) {
+        previewed = value
+    }
 
     fun sent(value: T) {
+        previewed = null
         onTheirWay += value
     }
 

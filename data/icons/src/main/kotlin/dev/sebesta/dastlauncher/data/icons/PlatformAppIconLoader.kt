@@ -54,7 +54,8 @@ internal class PlatformAppIconLoader @Inject constructor(
     @IconsScope scope: CoroutineScope,
     @DefaultDispatcher private val prefetchDispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : AppIconLoader,
-    AppIconPreloader {
+    AppIconPreloader,
+    IconAdjuster {
     private val forgotten = MutableStateFlow(0)
     private val revisionCounter = AtomicInteger(0)
     private val everyIconRevision = MutableStateFlow(0)
@@ -195,6 +196,13 @@ internal class PlatformAppIconLoader @Inject constructor(
         val cache = imageLoader.memoryCache ?: return null
         val key = MemoryCache.Key(request.cacheKey(), mapOf(REVISION_KEY to revisionOf(id.packageName).toString()))
         return (cache[key]?.image as? BitmapImage)?.bitmap ?: firstScreenIcons[key]
+    }
+
+    override fun adjust(id: AppEntryId): IconAdjustment {
+        val adjustment = pipeline.adjust(id)
+        return IconAdjustment { request, conversion ->
+            withContext(dispatcher) { attemptIconLoad { adjustment.render(request, conversion) } }
+        }
     }
 
     override suspend fun profileBadge(profileSerial: Long): Bitmap? =

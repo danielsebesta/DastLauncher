@@ -5,11 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -37,6 +33,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.LocalSettingHighlight
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingHighlight
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootList
+import dev.sebesta.dastlauncher.feature.settings.ui.settingsPageInsets
 
 @Composable
 internal fun SettingsScreen(
@@ -94,9 +91,7 @@ private fun SettingsRootScaffold(
     Column(
         Modifier
             .fillMaxSize()
-            .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
-            )
+            .windowInsetsPadding(settingsPageInsets())
             .nestedScroll(scroll.nestedScrollConnection),
     ) {
         SettingsHeader(title = stringResource(SettingsPage.Root.title), scroll = scroll)

@@ -3,6 +3,10 @@ package dev.sebesta.dastlauncher.feature.usagebreaker
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -20,6 +24,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.designsystem.systembars.LocalSystemBarIconsHost
+import dev.sebesta.dastlauncher.core.designsystem.systembars.RequestSystemBarBackdrop
+import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarBackdrop
+import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarIcons
+import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarIconsHost
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreathPhase
 import org.junit.Assert.assertEquals
@@ -64,6 +73,25 @@ class UsageBreakerScreenTest {
         compose.onNodeWithText(context.getString(R.string.usagebreaker_message)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_in)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_seconds_remaining, 3)).assertIsDisplayed()
+    }
+
+    @Test
+    fun theSystemBarIconsReadOnThePageAndNotOnTheWallpaperUnderIt() {
+        val bars = SystemBarIconsHost()
+        var darkTheme by mutableStateOf(false)
+        compose.setContent {
+            DastLauncherTheme(darkTheme = darkTheme) {
+                CompositionLocalProvider(LocalSystemBarIconsHost provides bars) {
+                    RequestSystemBarBackdrop(SystemBarBackdrop.overSurface(Color.Gray))
+                    UsageBreakerPause(appLabel = "News", onEvent = {})
+                }
+            }
+        }
+
+        compose.runOnIdle { assertEquals(SystemBarIcons.forTheme(darkTheme = false), bars.current) }
+
+        darkTheme = true
+        compose.runOnIdle { assertEquals(SystemBarIcons.forTheme(darkTheme = true), bars.current) }
     }
 
     @Test

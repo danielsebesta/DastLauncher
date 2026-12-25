@@ -16,8 +16,8 @@ internal object TargetApp {
     const val NOTIFICATION_LISTENER =
         "$PACKAGE/dev.sebesta.dastlauncher.data.notifications.DastNotificationListenerService"
 
-    const val APPEARANCE = "Appearance"
-    const val HOME = "Home"
+    const val APPEARANCE = "Theme & wallpaper"
+    const val HOME = "Home screen"
 
     const val ITERATIONS = 10
 

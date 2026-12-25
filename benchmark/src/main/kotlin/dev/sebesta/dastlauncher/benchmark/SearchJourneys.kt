@@ -20,6 +20,15 @@ internal fun MacrobenchmarkScope.openSearch(text: String = TargetApp.SEARCH_TEXT
     }
 }
 
+internal fun MacrobenchmarkScope.deleteSearchText() {
+    val field = checkNotNull(device.findObject(SEARCH_FIELD)) { "Search is not open" }
+    val text = field.text.orEmpty()
+    text.indices.reversed().forEach { end ->
+        field.text = text.substring(0, end)
+        device.waitForIdle()
+    }
+}
+
 internal fun MacrobenchmarkScope.closeSearch() {
     repeat(BACKS_TO_CLOSE) {
         if (device.hasObject(SEARCH_FIELD)) device.pressBack()

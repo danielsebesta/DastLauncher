@@ -30,6 +30,7 @@ class BaselineProfileGenerator {
         showHome()
         finishSetupIfShown()
         openSearch(TargetApp.TYPED_SEARCH_TEXT)
+        deleteSearchText()
         closeSearch()
         openSearch(TargetApp.CALCULATION_TEXT)
         closeSearch()

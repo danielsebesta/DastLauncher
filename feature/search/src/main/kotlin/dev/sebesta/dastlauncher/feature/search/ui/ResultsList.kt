@@ -55,11 +55,11 @@ internal fun ResultsList(
     contactPhotoLoader: ContactPhotoLoader? = null,
     onOpenAppOptions: (AppEntryId) -> Unit = {},
 ) {
-    val rows = @Composable { shownState: SearchUiState, shownEntries: List<ResultEntry>, shownListState: LazyListState ->
+    val rows = @Composable { shown: SearchUiState, shownEntries: List<ResultEntry>, scroll: LazyListState ->
         ResultRows(
             entries = shownEntries,
-            listState = shownListState,
-            reverse = shownState.fieldPosition == FieldPosition.Bottom,
+            listState = scroll,
+            reverse = shown.fieldPosition == FieldPosition.Bottom,
         ) { item ->
             ResultItemContent(
                 item = item,
@@ -74,8 +74,8 @@ internal fun ResultsList(
         val phase = state.bodyPhase()
         if (phase.isAnswer) {
             key(phase) {
-                val shownListState = if (phase == SearchBodyPhase.Results) listState else rememberLazyListState()
-                rows(state, entries ?: rememberResultEntries(state), shownListState)
+                val scroll = if (phase == SearchBodyPhase.Results) listState else rememberLazyListState()
+                rows(state, entries ?: rememberResultEntries(state), scroll)
             }
         } else {
             WaitingContent(state) { shownState ->

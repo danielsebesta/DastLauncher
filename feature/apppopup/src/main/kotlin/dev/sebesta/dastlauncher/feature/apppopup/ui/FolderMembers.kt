@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -36,6 +37,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
+import dev.sebesta.dastlauncher.feature.apppopup.FolderMemberSwipe
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.HeaderTag
 import dev.sebesta.dastlauncher.feature.apppopup.logic.visibleMembers
@@ -49,6 +51,7 @@ internal fun FolderMemberBlock(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
     memberIcon: (@Composable (FolderMember) -> Unit)? = null,
+    swipe: FolderMemberSwipe? = null,
 ) {
     val icon: @Composable (FolderMember) -> Unit = memberIcon ?: { LetterIcon(label = it.name, profile = it.profile) }
     val shown = visibleMembers(members)
@@ -82,7 +85,11 @@ internal fun FolderMemberBlock(
                         Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
                     )
                 }
-                for (member in shown) MemberRow(member = member, onEvent = onEvent, icon = icon)
+                for (member in shown) {
+                    key(member.id) {
+                        FolderMemberRow(member = member, onEvent = onEvent, icon = icon, swipe = swipe)
+                    }
+                }
             }
         }
     }
@@ -92,35 +99,7 @@ internal fun FolderMemberBlock(
 internal fun memberCountText(count: Int): String = pluralStringResource(R.plurals.apppopup_member_count, count, count)
 
 @Composable
-private fun MemberRow(
-    member: FolderMember,
-    onEvent: (AppPopupEvent) -> Unit,
-    icon: @Composable (FolderMember) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val options = stringResource(
-        if (member.kind == FolderMember.Kind.App) R.string.apppopup_app_options else R.string.apppopup_shortcut_options,
-    )
-    Column(modifier.fillMaxWidth()) {
-        PopupRow(
-            label = member.name,
-            supporting = member.preview,
-            click = RowClick(
-                onClick = { onEvent(AppPopupEvent.LaunchMember(member.id)) },
-                onLongClick = { onEvent(AppPopupEvent.OpenMember(member.id)) },
-                onLongClickLabel = options,
-            ),
-            leading = { icon(member) },
-        )
-        MemberTags(
-            member = member,
-            modifier = Modifier.padding(start = Spacing.ExtraExtraLarge, bottom = Spacing.Small),
-        )
-    }
-}
-
-@Composable
-private fun MemberTags(
+internal fun MemberTags(
     member: FolderMember,
     modifier: Modifier = Modifier,
 ) {

@@ -11,10 +11,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -26,11 +29,13 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupScreen
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupUiState
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
+import dev.sebesta.dastlauncher.feature.apppopup.FolderMemberSwipe
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupPage
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
+import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
 import dev.sebesta.dastlauncher.feature.apppopup.R as PopupR
@@ -42,6 +47,8 @@ internal fun HomeFolderSheet(
     onEvent: (HomeEvent) -> Unit,
     popupWidgets: PopupWidgets? = null,
     apps: List<AppSection> = emptyList(),
+    gestures: GestureBindings = GestureBindings.Defaults,
+    covered: Boolean = false,
 ) {
     var retained by remember { mutableStateOf(content) }
     if (content != null) retained = content
@@ -60,8 +67,18 @@ internal fun HomeFolderSheet(
     val state = remember(adjusted, thumbSide) {
         AppPopupUiState(PopupPage.Folder(adjusted), thumbSide)
     }
+    val popupLabel = stringResource(R.string.home_app_action_row_popup)
+    val memberSwipe = remember(popupLabel, thumbSide, gestures) {
+        FolderMemberSwipe(
+            popupActionLabel = popupLabel,
+            thumbSide = thumbSide,
+            towardThumb = gestures.rowSwipeTowardThumb != GestureAction.Nothing,
+            towardOther = gestures.rowSwipeTowardOther != GestureAction.Nothing,
+        )
+    }
     AppPopupScreen(
         state = state,
+        modifier = if (covered) Modifier.clearAndSetSemantics {} else Modifier,
         onEvent = { event ->
             if (event == AppPopupEvent.AddWidget && widgetOwner != null) {
                 popupWidgets?.openPicker(widgetOwner)
@@ -73,6 +90,7 @@ internal fun HomeFolderSheet(
         onExit = { if (content == null) retained = null },
         memberIcon = { member -> FolderMemberIcon(member) },
         appPicker = { onDone -> FolderAppPicker(active, apps, onEvent, onDone) },
+        memberSwipe = memberSwipe,
         folderWidget = if (popupWidgets != null && widgetOwner != null) {
             { popupWidgets.slot(widgetOwner) }
         } else {

@@ -68,7 +68,7 @@ internal fun RowPopupContent(
                 header = model,
                 onClose = null,
                 onActivate = onActivate,
-                iconGap = Spacing.Large,
+                iconGap = if (state.overCard) Spacing.Medium else Spacing.Large,
                 icon = icon ?: { LetterIcon(label = model.title, profile = model.profile) },
             )
         }

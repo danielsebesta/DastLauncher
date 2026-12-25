@@ -2,7 +2,9 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.home.ui.rowId
 
 internal class FolderCoordinator(
@@ -17,6 +19,7 @@ internal class FolderCoordinator(
     private val openShortcutSheet: (HomeShortcut, Long) -> Unit = { _, _ -> },
     private val onDeleteFolder: ((Long) -> Unit)? = null,
     private val onLaunchingMember: (AppEntry) -> Unit = {},
+    private val memberPopup: MemberPopupCalls = MemberPopupCalls(),
 ) {
     fun onEvent(event: HomeFolderEvent) {
         when (event) {
@@ -86,6 +89,20 @@ internal class FolderCoordinator(
                 }
             }
 
+            else -> onMemberPopupEvent(event)
+        }
+    }
+
+    private fun onMemberPopupEvent(event: AppPopupEvent) {
+        when (event) {
+            is AppPopupEvent.OpenMemberPopup -> member(event.memberId)?.let { app ->
+                memberPopup.open(app, event.row.toSourceBounds(), event.held)
+            }
+
+            AppPopupEvent.ReleaseMemberPopup -> memberPopup.release()
+
+            AppPopupEvent.FoldMemberPopup -> memberPopup.fold()
+
             else -> Unit
         }
     }
@@ -100,3 +117,5 @@ internal class FolderCoordinator(
 
     private fun member(id: String): AppEntry? = appIndex.index.value.entries.firstOrNull { rowId(it.id) == id }
 }
+
+private fun RowAnchor.toSourceBounds() = SourceBounds(left, top, right, bottom)

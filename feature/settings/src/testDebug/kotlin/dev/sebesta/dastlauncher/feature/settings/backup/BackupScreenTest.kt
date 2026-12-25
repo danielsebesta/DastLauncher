@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -92,6 +95,19 @@ internal class BackupScreenTest {
             ),
             events,
         )
+    }
+
+    @Test
+    fun theLastTickedSectionCannotBeCleared() {
+        val summary = BackupPreviewData.summary.withSelection(setOf(BackupSection.USAGE_HISTORY))
+        show(BackupUiState(step = BackupStep.Confirm(summary)))
+
+        composeRule.onNodeWithText("Usage history").performScrollTo()
+        composeRule.onNode(hasText("Usage history") and isToggleable(), useUnmergedTree = false)
+            .assertIsNotEnabled()
+        composeRule.onNodeWithText("Settings").performScrollTo().performClick()
+
+        assertEquals(listOf(BackupEvent.SectionToggled(BackupSection.SETTINGS)), events)
     }
 
     @Test

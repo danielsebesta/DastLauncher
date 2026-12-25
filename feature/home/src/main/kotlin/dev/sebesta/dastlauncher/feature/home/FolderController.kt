@@ -1,12 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.hasLibraryKey
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
-import dev.sebesta.dastlauncher.feature.home.data.folderApps
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -14,7 +12,6 @@ import kotlinx.coroutines.launch
 internal class FolderController(
     private val source: HomeFolderSource,
     private val scope: CoroutineScope,
-    private val index: () -> AppIndex,
     private val onGone: (folderId: Long) -> Unit,
 ) {
     fun create(app: AppEntry, name: String) {
@@ -49,22 +46,20 @@ internal class FolderController(
         }
     }
 
-    fun moveShortcut(folderId: Long, key: ShortcutKey, up: Boolean) {
+    fun move(folderId: Long, member: HomeFolderMember, onto: HomeFolderMember) {
         scope.launch {
             val folder = source.folders.first().firstOrNull { it.id == folderId } ?: return@launch
-            val at = folder.members.indexOfFirst { it is FolderMember.Shortcut && it.key == key }
-            val toIndex = at + if (up) -1 else 1
-            if (at >= 0 && toIndex in folder.members.indices) source.moveMember(folderId, key, toIndex)
+            val toIndex = folder.members.indexOfFirst(onto::isStoredAs)
+            if (toIndex < 0) return@launch
+            when (member) {
+                is HomeFolderMember.App -> source.moveMember(folderId, member.entry, toIndex)
+                is HomeFolderMember.Shortcut -> source.moveMember(folderId, member.shortcut.key, toIndex)
+            }
         }
     }
+}
 
-    fun move(folderId: Long, app: AppEntry, up: Boolean) {
-        scope.launch {
-            val folder = source.folders.first().firstOrNull { it.id == folderId } ?: return@launch
-            val shown = index().folderApps(folder)
-            val neighbour = shown.getOrNull(shown.indexOf(app) + if (up) -1 else 1) ?: return@launch
-            val toIndex = folder.members.indexOfFirst { it is FolderMember.App && neighbour.hasLibraryKey(it.key) }
-            if (toIndex >= 0) source.moveMember(folderId, app, toIndex)
-        }
-    }
+private fun HomeFolderMember.isStoredAs(stored: FolderMember): Boolean = when (this) {
+    is HomeFolderMember.App -> stored is FolderMember.App && entry.hasLibraryKey(stored.key)
+    is HomeFolderMember.Shortcut -> stored is FolderMember.Shortcut && stored.key == shortcut.key
 }

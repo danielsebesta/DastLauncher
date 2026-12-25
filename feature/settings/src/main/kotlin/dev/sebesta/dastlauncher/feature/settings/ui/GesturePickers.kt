@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -16,7 +16,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -96,7 +96,7 @@ internal fun AppPickerDialog(
     onSelect: (GestureAppOption) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var query by remember { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     val needle = query.trim()
     val matches = options.filter { it.label.contains(needle, ignoreCase = true) }
     AlertDialog(
@@ -141,7 +141,7 @@ private fun AppPickerRow(option: GestureAppOption, onSelect: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
-            .selectable(selected = false, role = Role.Button) { onSelect() }
+            .clickable(role = Role.Button, onClick = onSelect)
             .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {

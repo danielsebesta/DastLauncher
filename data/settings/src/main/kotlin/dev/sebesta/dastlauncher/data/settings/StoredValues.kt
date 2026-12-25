@@ -60,3 +60,6 @@ internal fun Preferences.iconTweaks(): IconTweaks = IconTweaks(
     contrastPercent = (get(StoredKeys.IconContrast) ?: 0).coerceIn(0, IconTweaks.MAX_CONTRAST_PERCENT),
     invert = get(StoredKeys.IconInvert) ?: false,
 )
+
+internal fun AppearanceSettings.withImportedFont(imported: CustomFont?, active: Boolean): AppearanceSettings =
+    copy(customFont = imported?.takeIf { active }, importedFont = imported)

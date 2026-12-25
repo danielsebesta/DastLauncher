@@ -104,7 +104,7 @@ private fun HomeRoleLine(
         BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts), style = headingStyle)
         if (grouped) {
             SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
-                item { HomeRoleCopy(onEvent) }
+                item { HomeRoleCopy(onEvent, Modifier.padding(top = Spacing.Medium, bottom = Spacing.ExtraSmall)) }
             }
         } else {
             HomeRoleCopy(onEvent)
@@ -113,15 +113,18 @@ private fun HomeRoleLine(
 }
 
 @Composable
-private fun HomeRoleCopy(onEvent: (AppPopupEvent) -> Unit) {
-    Column {
+private fun HomeRoleCopy(onEvent: (AppPopupEvent) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier) {
         Text(
             text = stringResource(R.string.apppopup_shortcuts_need_home),
             modifier = Modifier.padding(horizontal = Spacing.Large),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        TextButton(onClick = { onEvent(AppPopupEvent.SetAsHome) }) {
+        TextButton(
+            onClick = { onEvent(AppPopupEvent.SetAsHome) },
+            modifier = Modifier.padding(start = Spacing.ExtraSmall),
+        ) {
             Text(text = stringResource(R.string.apppopup_set_as_home))
         }
     }

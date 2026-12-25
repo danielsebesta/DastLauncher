@@ -12,7 +12,6 @@ import dev.sebesta.dastlauncher.data.library.withManualOverride
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -21,7 +20,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
-import java.util.UUID
 import javax.inject.Inject
 
 data class ModesUiState(
@@ -41,14 +39,11 @@ class ModesViewModel @Inject constructor(
     private val modesStore: ModesStore,
     private val overrideStore: ModesOverrideStore,
 ) : ViewModel() {
-    private val nfcAvailable = MutableStateFlow(false)
-
     val state: StateFlow<ModesUiState> =
         combine(
             modesStore.modes.withManualOverride(overrideStore.manualModeId),
-            nfcAvailable,
             minutes(),
-        ) { restored, nfc, _ ->
+        ) { restored, _ ->
             val now = LocalDateTime.now()
             ModesUiState(
                 modes = restored.modes,
@@ -60,22 +55,8 @@ class ModesViewModel @Inject constructor(
                     day = now.dayOfWeek.value,
                     minute = now.hour * MINUTES_PER_HOUR + now.minute,
                 ),
-                nfcAvailable = nfc,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ModesUiState(isLoaded = false))
-
-    fun setNfcAvailable(available: Boolean) {
-        nfcAvailable.value = available
-    }
-
-    fun addMode(onCreated: (String) -> Unit) {
-        val current = state.value
-        if (!current.canAddMode) return
-        val mode = LauncherMode(id = UUID.randomUUID().toString(), name = "")
-        viewModelScope.launch {
-            onCreated(mode.id)
-        }
-    }
 
     fun saveMode(mode: LauncherMode) {
         if (!ModeEditorRules.isSaveableName(mode.name)) return

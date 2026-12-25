@@ -171,7 +171,7 @@ internal class IconPipeline @Inject constructor(
         conversion: IconConversion,
         shape: AppIconShape,
     ): RenderedIcon = when {
-        icon.kind == AppIconKind.Monochrome && conversion.invert ->
+        icon.kind == AppIconKind.Monochrome && (conversion.invert xor tweaks.invert) ->
             RenderedIcon(IconTweakRenderer.invertGlyph(icon.bitmap, conversion, shape.glyphSafeZone()), icon.kind)
 
         !IconTweakRenderer.changesColour(tweaks, conversion) -> icon
@@ -250,14 +250,6 @@ internal class IconPipeline @Inject constructor(
                 sizePx = request.sizePx,
                 ring = true,
             )
-        }
-    }
-
-    private fun categoryFallbackKind(id: AppEntryId): AppIconKind {
-        val category = platform.applicationCategory(id).takeIf { it >= 0 }
-        return when (CategoryFallbackGlyph.forCategory(category, packageName = id.packageName)) {
-            is CategoryFallbackGlyph.Symbol -> AppIconKind.Symbol
-            CategoryFallbackGlyph.NeutralRing -> AppIconKind.Monogram
         }
     }
 

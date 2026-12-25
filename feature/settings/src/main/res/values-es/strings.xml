@@ -71,7 +71,7 @@
   <string name="settings_rail_spacing_title">Separación entre letras</string>
   <string name="settings_search_synonyms_rail_size">letras más grandes, ampliar, pulgar, zona táctil</string>
   <string name="settings_search_synonyms_rail_spacing">más juntas, más separadas, espacio, altura, estirar</string>
-  <string name="settings_rail_letters_on_home_title">Letras en la pantalla de inicio</string>
+  <string name="settings_rail_letters_on_home_title">Letras en la pantalla principal</string>
   <string name="settings_rail_letters_on_home_summary">Si no, al tocar el borde</string>
   <string name="settings_tick_title">Respuesta táctil</string>
   <string name="settings_suggestions_title">Apps sugeridas</string>
@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Sugeridas</string>
   <string name="onboarding_picker_search">Buscar apps</string>
   <string name="onboarding_setup_card_customisation_title">Hazlo tuyo</string>
-  <string name="onboarding_setup_card_customisation_message">El tema, la atenuación del fondo y la forma de los iconos están en Ajustes, en Aspecto e iconos.</string>
+  <string name="onboarding_setup_card_customisation_message">Cambia el tema y la forma de los iconos en Ajustes.</string>
   <string name="onboarding_setup_card_features_title">Activa funciones</string>
   <string name="onboarding_setup_card_features_message">Las fuentes de búsqueda, los widgets, los gestos y el encabezado se pueden configurar en Ajustes cuando quieras.</string>
   <string name="onboarding_setup_card_accessibility_title">Servicio de accesibilidad</string>
@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Un menú breve: búsqueda, lista de apps, widgets y ajustes</string>
   <string name="settings_dast_action_lock_screen">Bloquear pantalla</string>
   <string name="settings_dast_action_lock_screen_summary">Bloquea el teléfono</string>
-  <string name="settings_dast_action_lock_screen_off">Activa el servicio de bloqueo en Gestos para usar esta acción</string>
   <string name="settings_dast_action_notification_shade">Panel de notificaciones</string>
   <string name="settings_dast_action_notification_shade_summary">Despliega las notificaciones del sistema</string>
   <string name="settings_dast_action_add_widget">Añadir widget</string>
@@ -452,12 +451,12 @@
   <string name="settings_root_theme">Tema oscuro, atenuación</string>
   <string name="settings_root_icons">Paquete de iconos, forma</string>
   <string name="settings_root_text">Fuente, tamaño, idioma</string>
-  <string name="settings_root_home">Favoritos, sugerencias, rotación</string>
+  <string name="settings_root_home">App de inicio, sugerencias, rotación</string>
   <string name="settings_root_rail">Tamaño, separación, posición</string>
   <string name="settings_root_glance">Estilo del reloj, pasos, Bluetooth</string>
   <string name="settings_root_dast_button">Acciones al tocar y deslizar</string>
   <string name="settings_root_modes">Horarios, etiquetas NFC</string>
-  <string name="settings_root_notifications">Puntos, vistas previas, resumen</string>
+  <string name="settings_root_notifications">Acceso, No molestar, resumen</string>
   <string name="settings_root_gestures">Deslizar, tocar, bloqueo de pantalla</string>
   <string name="settings_root_search">Web, contactos, calculadora</string>
   <string name="settings_root_backup">Exportar, importar, restablecer</string>

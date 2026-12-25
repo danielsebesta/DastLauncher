@@ -42,9 +42,6 @@ internal fun AppIndex.favouriteRows(
     }
 }
 
-internal fun AppIndex.folderApps(folder: Folder): List<AppEntry> =
-    folder.members.mapNotNull { member -> (member as? FolderMember.App)?.let { entryFor(it.key) } }
-
 internal fun AppIndex.folderMembers(
     folder: Folder,
     shortcuts: Map<ShortcutKey, HomeShortcut>,

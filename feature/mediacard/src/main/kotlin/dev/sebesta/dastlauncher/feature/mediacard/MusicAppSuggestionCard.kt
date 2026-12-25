@@ -7,14 +7,12 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -32,11 +30,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
-import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
-import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperCardSurface
 import dev.sebesta.dastlauncher.data.media.HeadphoneKind
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import kotlinx.coroutines.flow.StateFlow
@@ -80,22 +76,15 @@ private fun SuggestionBody(
     suggestion: MusicAppSuggestion,
     onEvent: (MusicAppSuggestionEvent) -> Unit,
 ) {
-    val onWallpaperColors = DastTheme.onWallpaperColors
-    Card(
-        shape = roundedCornerShape(CornerRadius.SegmentedOuter),
-        colors =
-        CardDefaults.cardColors(
-            containerColor = onWallpaperColors.scrim,
-            contentColor = onWallpaperColors.onWallpaper,
-        ),
+    WallpaperCardSurface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Small),
+            .padding(vertical = Spacing.Small),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(Spacing.Medium),
+                .padding(Spacing.Large),
             verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
         ) {
             SuggestionHeader(suggestion = suggestion, onEvent = onEvent)
@@ -109,7 +98,6 @@ private fun SuggestionHeader(
     suggestion: MusicAppSuggestion,
     onEvent: (MusicAppSuggestionEvent) -> Unit,
 ) {
-    val onWallpaperColors = DastTheme.onWallpaperColors
     val dismissLabel = stringResource(R.string.music_suggestion_dismiss_icon)
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -136,7 +124,7 @@ private fun SuggestionHeader(
             Text(
                 text = stringResource(R.string.music_suggestion_message, suggestion.appLabel),
                 style = MaterialTheme.typography.bodyMedium,
-                color = onWallpaperColors.onWallpaper,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         IconButton(
@@ -158,24 +146,20 @@ private fun SuggestionActions(
     suggestion: MusicAppSuggestion,
     onEvent: (MusicAppSuggestionEvent) -> Unit,
 ) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.Small, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(Spacing.Small),
     ) {
         FilledTonalButton(
             onClick = { onEvent(MusicAppSuggestionEvent.Open(suggestion.packageName)) },
-            modifier = Modifier
-                .weight(1f)
-                .heightIn(min = Sizes.MinTouchTarget),
+            modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),
         ) {
             Text(text = stringResource(R.string.music_suggestion_open, suggestion.appLabel))
         }
         TextButton(
             onClick = { onEvent(MusicAppSuggestionEvent.Dismiss) },
-            colors = ButtonDefaults.textButtonColors(contentColor = DastTheme.onWallpaperColors.onWallpaper),
-            modifier = Modifier
-                .weight(1f)
-                .heightIn(min = Sizes.MinTouchTarget),
+            modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),
         ) {
             Text(text = stringResource(R.string.music_suggestion_not_now))
         }

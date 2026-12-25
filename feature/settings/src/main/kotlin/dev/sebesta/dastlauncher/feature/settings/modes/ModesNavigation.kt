@@ -15,8 +15,6 @@ internal object ModesNavigation {
         SearchableSetting.ModeDelete,
     )
 
-    fun isEditorRow(entry: SearchableSetting?): Boolean = entry in editorRows
-
     fun highlightFor(
         entry: SearchableSetting?,
         hasModes: Boolean,
@@ -27,6 +25,11 @@ internal object ModesNavigation {
         editing -> entry
         !hasModes -> SearchableSetting.ModeAdd
         else -> null
+    }
+
+    fun modeToOpenFor(entry: SearchableSetting?, state: ModesUiState, editing: Boolean): LauncherMode? {
+        if (entry !in editorRows || editing || !state.isLoaded) return null
+        return state.modes.firstOrNull { it.id == state.active.mode?.id } ?: state.modes.firstOrNull()
     }
 
     fun sanitiseDraft(draft: LauncherMode): LauncherMode = draft.copy(

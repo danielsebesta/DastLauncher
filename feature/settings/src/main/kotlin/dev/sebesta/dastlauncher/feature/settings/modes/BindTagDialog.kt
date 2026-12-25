@@ -18,11 +18,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -30,6 +29,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.illustration.hasRoomForIllustration
@@ -42,12 +43,12 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun BindTagDialog(onBind: (String) -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberDastHaptics()
     val switchedOn by rememberNfcSwitchedOn()
-    var changingTag by remember { mutableStateOf(false) }
+    var changingTag by rememberSaveable { mutableStateOf(false) }
     ReadTags(switchedOn) { tagId ->
         changingTag = TagIdentity.changesEveryTime(tagId)
-        haptics.performHapticFeedback(if (changingTag) HapticFeedbackType.Reject else HapticFeedbackType.Confirm)
+        haptics.perform(if (changingTag) DastHaptic.Error else DastHaptic.Success)
         if (!changingTag) onBind(tagId)
     }
     BindTagPrompt(

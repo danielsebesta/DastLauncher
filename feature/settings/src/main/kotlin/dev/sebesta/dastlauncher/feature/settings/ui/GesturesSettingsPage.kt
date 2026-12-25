@@ -29,13 +29,27 @@ internal fun GesturesSettingsPage(
     var choosing by rememberSaveable { mutableStateOf<ConfigurableGesture?>(null) }
     var pickingAppFor by rememberSaveable { mutableStateOf<ConfigurableGesture?>(null) }
     var showDisclosure by rememberSaveable { mutableStateOf(false) }
+    var confirmingReset by rememberSaveable { mutableStateOf(false) }
     GesturesSettingsList(
         state = state,
         onEvent = onEvent,
         onChoose = { choosing = it },
         onShowDisclosure = { showDisclosure = true },
+        onReset = { confirmingReset = true },
         modifier = modifier,
     )
+    if (confirmingReset) {
+        DestructiveConfirmDialog(
+            title = stringResource(R.string.settings_gestures_reset_title),
+            body = stringResource(R.string.settings_gestures_reset_body),
+            confirmLabel = stringResource(R.string.settings_gestures_reset_confirm),
+            onConfirm = {
+                confirmingReset = false
+                onEvent(SettingsEvent.GesturesResetRequested)
+            },
+            onDismiss = { confirmingReset = false },
+        )
+    }
     GestureDialogHost(
         state = state,
         onEvent = onEvent,
@@ -54,6 +68,7 @@ private fun GesturesSettingsList(
     onEvent: (SettingsEvent) -> Unit,
     onChoose: (ConfigurableGesture) -> Unit,
     onShowDisclosure: () -> Unit,
+    onReset: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val enabled = !state.isLoading
@@ -86,8 +101,9 @@ private fun GesturesSettingsList(
                 setting(SearchableSetting.ResetGestures) {
                     SettingsNavigationRow(
                         title = stringResource(R.string.settings_gestures_reset),
-                        onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
+                        onClick = onReset,
                         enabled = enabled,
+                        destructive = true,
                     )
                 }
             }
@@ -166,19 +182,13 @@ private fun GestureDialogHost(
         )
     }
     if (showDisclosure) {
-        ExplanationSheet(onDismiss = { onShowDisclosure(false) }) {
-            ExplanationContent(
-                title = stringResource(R.string.settings_gesture_lock_disclosure_title),
-                body = stringResource(R.string.settings_gesture_lock_disclosure_body),
-                continueLabel = stringResource(R.string.settings_gesture_lock_disclosure_continue),
-                notNowLabel = stringResource(R.string.settings_gesture_lock_disclosure_not_now),
-                onContinue = {
-                    onShowDisclosure(false)
-                    onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
-                },
-                onNotNow = { onShowDisclosure(false) },
-            )
-        }
+        LockDisclosureSheet(
+            onContinue = {
+                onShowDisclosure(false)
+                onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
+            },
+            onDismiss = { onShowDisclosure(false) },
+        )
     }
 }
 
@@ -200,7 +210,9 @@ private fun BindingRow(
     val action = state.gestures[gesture]
     val value = when (action) {
         is GestureAction.OpenApp -> state.gestureAppOptions.firstOrNull { option ->
-            option.packageName == action.packageName && option.activityName == action.activityName
+            option.packageName == action.packageName &&
+                option.activityName == action.activityName &&
+                option.profile == action.profile
         }?.label ?: action.packageName
 
         else -> stringResource(action.labelRes() ?: R.string.settings_action_nothing)

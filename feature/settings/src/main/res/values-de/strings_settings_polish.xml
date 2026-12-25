@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Schriftdatei entfernen?</string>
+  <string name="settings_font_remove_body">%1$s wird aus dem Launcher gelöscht. Um sie wieder zu verwenden, füge die Datei erneut hinzu.</string>
+  <string name="settings_font_remove_confirm">Entfernen</string>
+  <string name="settings_gestures_reset_title">Gesten zurücksetzen?</string>
+  <string name="settings_gestures_reset_body">Alle Gesten erhalten wieder ihre Standardaktion, auch die ausgewählten Apps.</string>
+  <string name="settings_gestures_reset_confirm">Zurücksetzen</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, am nächsten Tag</string>
+  <string name="settings_rail_preview_description">Vorschau der Buchstabenleiste mit der gewählten Buchstabengröße und dem gewählten Abstand</string>
+  <string name="backup_reset_undo_failed">Die Einstellungen konnten nicht zurückgeholt werden. Tippe noch einmal auf Rückgängig.</string>
+  <string name="settings_search_contacts_needs_access">Benötigt Zugriff auf Kontakte</string>
+</resources>

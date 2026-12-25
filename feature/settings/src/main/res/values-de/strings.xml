@@ -68,7 +68,7 @@
   <string name="settings_favourite_labels_title">Namen der Favoriten anzeigen</string>
   <string name="settings_rail_title">Buchstabenleiste anzeigen</string>
   <string name="settings_rail_letter_size_title">Buchstabengröße</string>
-  <string name="settings_rail_spacing_title">Buchstabenabstand</string>
+  <string name="settings_rail_spacing_title">Abstand der Buchstaben</string>
   <string name="settings_search_synonyms_rail_size">größere Buchstaben, vergrößern, Daumen, Berührungsfläche</string>
   <string name="settings_search_synonyms_rail_spacing">enger, weiter, Lücken, Höhe, strecken</string>
   <string name="settings_rail_letters_on_home_title">Buchstaben auf Startbildschirm</string>
@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Vorgeschlagen</string>
   <string name="onboarding_picker_search">Apps suchen</string>
   <string name="onboarding_setup_card_customisation_title">Persönlich gestalten</string>
-  <string name="onboarding_setup_card_customisation_message">Design und Symbolformen findest du in den Einstellungen unter „Darstellung und Symbole“.</string>
+  <string name="onboarding_setup_card_customisation_message">Design und Symbolform änderst du in den Einstellungen.</string>
   <string name="onboarding_setup_card_features_title">Funktionen aktivieren</string>
   <string name="onboarding_setup_card_features_message">Suchquellen, Widgets, Gesten und die Überblicksleiste kannst du bei Bedarf in den Einstellungen anpassen.</string>
   <string name="onboarding_setup_card_accessibility_title">Bedienungshilfedienst</string>
@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Kleines Menü mit Suche, App-Liste, Widgets und Einstellungen</string>
   <string name="settings_dast_action_lock_screen">Bildschirm sperren</string>
   <string name="settings_dast_action_lock_screen_summary">Sperrt das Smartphone</string>
-  <string name="settings_dast_action_lock_screen_off">Aktiviere den Bildschirmsperrdienst unter „Gesten“, um dies zu nutzen</string>
   <string name="settings_dast_action_notification_shade">Benachrichtigungsleiste</string>
   <string name="settings_dast_action_notification_shade_summary">Öffnet die Systembenachrichtigungen</string>
   <string name="settings_dast_action_add_widget">Widget hinzufügen</string>
@@ -444,12 +443,12 @@
   <string name="settings_root_theme">Dunkles Design, Abdunkeln</string>
   <string name="settings_root_icons">Symbolpaket, Form</string>
   <string name="settings_root_text">Schriftart, Größe, Sprache</string>
-  <string name="settings_root_home">Favoriten, Vorschläge, Drehen</string>
+  <string name="settings_root_home">Start-App, Vorschläge, Drehen</string>
   <string name="settings_root_rail">Größe, Abstand, Position</string>
   <string name="settings_root_glance">Uhrstil, Schritte, Bluetooth</string>
   <string name="settings_root_dast_button">Aktionen für Tippen und Wischen</string>
   <string name="settings_root_modes">Zeitpläne, NFC-Tags</string>
-  <string name="settings_root_notifications">Zähler, Vorschauen, Übersicht</string>
+  <string name="settings_root_notifications">Zugriff, Bitte nicht stören, Übersicht</string>
   <string name="settings_root_gestures">Wischen, Tippen, Displaysperre</string>
   <string name="settings_root_search">Websuche, Kontakte, Rechner</string>
   <string name="settings_root_backup">Exportieren, Importieren, Zurücksetzen</string>

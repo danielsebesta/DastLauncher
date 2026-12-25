@@ -11,10 +11,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -24,6 +20,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.designsystem.component.ConnectedButtonGroup
+import dev.sebesta.dastlauncher.core.designsystem.component.SavedDraft
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
@@ -47,23 +44,14 @@ internal fun AdjustIconPage(
     themed: Boolean = iconsAreThemed(),
     icon: (@Composable () -> Unit)? = null,
 ) {
-    val draft = rememberSavedDraft(adjustment)
-    var touched by remember { mutableStateOf(false) }
+    val draft = rememberSavedDraft(adjustment, onAdjust)
     val shown = draft.shown
-    val onPreview: (IconConversion) -> Unit = {
-        touched = true
-        draft.preview(it)
-    }
-    val onChange: (IconConversion) -> Unit = {
-        touched = true
-        draft.sent(it)
-        onAdjust(it)
-    }
+    val changed = shown.takeIf { draft.touched }
     Column(modifier.fillMaxWidth()) {
         SheetHeader(header = HeaderModel(title = stringResource(R.string.apppopup_adjust_icon)), onClose = onCancel)
         icon?.let { shownIcon ->
             LargeIcon {
-                CompositionLocalProvider(LocalIconAdjustment provides shown.takeIf { touched }, content = shownIcon)
+                CompositionLocalProvider(LocalIconAdjustment provides changed, content = shownIcon)
             }
         }
         Column(
@@ -74,18 +62,18 @@ internal fun AdjustIconPage(
                 ConnectedButtonGroup(
                     options = OFFERED_SOURCES,
                     selected = shown.source,
-                    onSelect = { onChange(shown.copy(source = it)) },
+                    onSelect = { source -> draft.change { it.copy(source = source) } },
                     label = { stringResource(it.label()) },
                 )
             }
             SegmentedCardGroup {
                 if (themed && shown.makesGlyph) {
-                    glyphControls(shown, onPreview, onChange)
+                    glyphControls(draft)
                 } else {
-                    colourControls(shown, onPreview, onChange)
+                    colourControls(draft)
                 }
             }
-            TextButton(onClick = { onChange(IconConversion.NEUTRAL) }, enabled = !shown.isNeutral) {
+            TextButton(onClick = { draft.change { IconConversion.NEUTRAL } }, enabled = !shown.isNeutral) {
                 Text(text = stringResource(R.string.apppopup_reset_icon))
             }
         }
@@ -112,56 +100,45 @@ private fun LargeIcon(icon: @Composable () -> Unit) {
     }
 }
 
-private fun SegmentedCardGroupScope.glyphControls(
-    adjustment: IconConversion,
-    onPreview: (IconConversion) -> Unit,
-    onAdjust: (IconConversion) -> Unit,
-) {
-    invertRow(adjustment, onAdjust)
+private fun SegmentedCardGroupScope.glyphControls(draft: SavedDraft<IconConversion>) {
+    val shown = draft.shown
+    invertRow(draft)
     percentRow(
         title = R.string.apppopup_adjust_size,
-        value = adjustment.glyphScalePercent,
+        value = shown.glyphScalePercent,
         range = IconConversion.MIN_GLYPH_SCALE_PERCENT..IconConversion.MAX_GLYPH_SCALE_PERCENT,
-        onPreview = { onPreview(adjustment.copy(glyphScalePercent = it)) },
-        onChange = { onAdjust(adjustment.copy(glyphScalePercent = it)) },
-    )
+        draft = draft,
+    ) { percent -> copy(glyphScalePercent = percent) }
     percentRow(
         title = R.string.apppopup_adjust_thickness,
-        value = adjustment.outlinePercent,
+        value = shown.outlinePercent,
         range = 0..IconConversion.MAX_OUTLINE_PERCENT,
-        onPreview = { onPreview(adjustment.copy(outlinePercent = it)) },
-        onChange = { onAdjust(adjustment.copy(outlinePercent = it)) },
-    )
+        draft = draft,
+    ) { percent -> copy(outlinePercent = percent) }
     percentRow(
         title = R.string.apppopup_adjust_background,
-        value = adjustment.backgroundTolerancePercent,
+        value = shown.backgroundTolerancePercent,
         range = 0..IconConversion.MAX_TOLERANCE_PERCENT,
-        onPreview = { onPreview(adjustment.copy(backgroundTolerancePercent = it)) },
-        onChange = { onAdjust(adjustment.copy(backgroundTolerancePercent = it)) },
-    )
+        draft = draft,
+    ) { percent -> copy(backgroundTolerancePercent = percent) }
 }
 
-private fun SegmentedCardGroupScope.colourControls(
-    adjustment: IconConversion,
-    onPreview: (IconConversion) -> Unit,
-    onAdjust: (IconConversion) -> Unit,
-) {
-    invertRow(adjustment, onAdjust)
+private fun SegmentedCardGroupScope.colourControls(draft: SavedDraft<IconConversion>) {
+    invertRow(draft)
     percentRow(
         title = R.string.apppopup_adjust_contrast,
-        value = adjustment.contrastPercent ?: 0,
+        value = draft.shown.contrastPercent ?: 0,
         range = 0..IconConversion.MAX_CONTRAST_PERCENT,
-        onPreview = { onPreview(adjustment.copy(contrastPercent = it)) },
-        onChange = { onAdjust(adjustment.copy(contrastPercent = it)) },
-    )
+        draft = draft,
+    ) { percent -> copy(contrastPercent = percent) }
 }
 
-private fun SegmentedCardGroupScope.invertRow(adjustment: IconConversion, onAdjust: (IconConversion) -> Unit) {
+private fun SegmentedCardGroupScope.invertRow(draft: SavedDraft<IconConversion>) {
     item {
         SettingsSwitchRow(
             title = stringResource(R.string.apppopup_adjust_invert),
-            checked = adjustment.invert,
-            onCheckedChange = { onAdjust(adjustment.copy(invert = it)) },
+            checked = draft.shown.invert,
+            onCheckedChange = { invert -> draft.change { it.copy(invert = invert) } },
         )
     }
 }
@@ -170,8 +147,8 @@ private fun SegmentedCardGroupScope.percentRow(
     title: Int,
     value: Int,
     range: IntRange,
-    onPreview: (Int) -> Unit,
-    onChange: (Int) -> Unit,
+    draft: SavedDraft<IconConversion>,
+    edit: IconConversion.(Int) -> IconConversion,
 ) {
     item {
         SettingsSliderRow(
@@ -180,8 +157,8 @@ private fun SegmentedCardGroupScope.percentRow(
             valueRange = range,
             step = PERCENT_STEP,
             valueLabel = { stringResource(R.string.apppopup_adjust_percent, it) },
-            onValueChange = onPreview,
-            onValueChangeFinished = onChange,
+            onValueChange = { percent -> draft.preview { it.edit(percent) } },
+            onValueChangeFinished = { percent -> draft.finish { it.edit(percent) } },
         )
     }
 }

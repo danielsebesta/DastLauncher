@@ -98,7 +98,9 @@ internal class IconPipeline @Inject constructor(
 
     fun adjust(id: AppEntryId): IconAdjustment {
         val icon by lazy { platform.loadIcon(id) }
-        return IconAdjustment { request, conversion -> render(request, conversion.toPerAppIconChoice()) { icon } }
+        return IconAdjustment { request, conversion ->
+            render(request, conversion.toPerAppIconChoice()) { icon?.apply { setBounds(0, 0, 0, 0) } }
+        }
     }
 
     private fun render(request: IconRequest, stored: PerAppIconChoice, loadIcon: () -> Drawable?): RenderedIcon? {

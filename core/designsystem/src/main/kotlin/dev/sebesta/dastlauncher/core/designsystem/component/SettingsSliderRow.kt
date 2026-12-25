@@ -41,6 +41,7 @@ fun SettingsSliderRow(
     val haptics = rememberDastHaptics()
     var dragged by remember(title) { mutableFloatStateOf(value.toFloat()) }
     var held by remember(title) { mutableStateOf(false) }
+    var moved by remember(title) { mutableStateOf(false) }
     LaunchedEffect(title, value) { if (!held) dragged = value.toFloat() }
     val shown = dragged.roundToInt()
     val shownLabel = valueLabel(shown)
@@ -55,13 +56,15 @@ fun SettingsSliderRow(
                     held = true
                     dragged = it
                     if (reachesNewStep) {
+                        moved = true
                         haptics.perform(DastHaptic.Snap)
                         onValueChange(it.roundToInt())
                     }
                 },
                 onValueChangeFinished = {
                     held = false
-                    onValueChangeFinished(dragged.roundToInt())
+                    if (moved) onValueChangeFinished(dragged.roundToInt())
+                    moved = false
                 },
                 modifier = Modifier.semantics {
                     contentDescription = title

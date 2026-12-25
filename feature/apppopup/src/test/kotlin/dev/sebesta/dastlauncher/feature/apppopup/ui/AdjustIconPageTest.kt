@@ -80,6 +80,24 @@ class AdjustIconPageTest {
     }
 
     @Test
+    fun aTouchOnASliderThatMovesNothingSavesNothing() {
+        var saves = 0
+        compose.setContent {
+            DastLauncherTheme {
+                AdjustIconPage(adjustment = adjustment, onAdjust = { saves++ }, onCancel = {}, themed = true)
+            }
+        }
+
+        compose.onNodeWithContentDescription(text(R.string.apppopup_adjust_size)).performTouchInput {
+            down(center)
+            up()
+        }
+        compose.waitForIdle()
+
+        assertEquals(0, saves)
+    }
+
+    @Test
     fun thePageOpensWithTheIconAsItIsShownElsewhere() {
         val drawn = mutableListOf<IconConversion?>()
 

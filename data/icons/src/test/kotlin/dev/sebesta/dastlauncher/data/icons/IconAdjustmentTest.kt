@@ -16,9 +16,11 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceSource
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
+import dev.sebesta.dastlauncher.data.icons.conversion.IconConversionSource
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.resolve.toPerAppIconChoice
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -57,6 +59,20 @@ class IconAdjustmentTest {
     }
 
     @Test
+    fun `going back to original colors draws the same picture as the first time`() = runTest {
+        platform.icons[id] = { dot() }
+        val adjustment = IconPipeline(platform).adjust(id)
+        val masked = request.copy(mask = IconMask.System)
+        val original = IconConversion(source = IconConversionSource.ColourIcon)
+
+        val first = checkNotNull(adjustment.render(masked, original))
+        adjustment.render(masked, IconConversion(source = IconConversionSource.AdaptiveForeground))
+        val again = checkNotNull(adjustment.render(masked, original))
+
+        assertTrue(first.bitmap.sameAs(again.bitmap))
+    }
+
+    @Test
     fun `the app's icon is read from the system once for all steps`() = runTest {
         platform.icons[id] = { dot() }
         val adjustment = IconPipeline(platform).adjust(id)
@@ -64,6 +80,36 @@ class IconAdjustmentTest {
         steps.forEach { adjustment.render(request, it) }
 
         assertEquals(1, platform.loads.size)
+    }
+
+    @Test
+    fun `an app updated behind the page is read again`() {
+        val revisions = MutableStateFlow(1)
+        var adjusters = 0
+        val preview = PreviewAppIconLoader(ApplicationProvider.getApplicationContext())
+        val loader = object : AppIconLoader by preview, IconAdjuster {
+            override val revision = revisions
+
+            override fun revisionOf(packageName: String) = revisions.value
+
+            override fun adjust(id: AppEntryId): IconAdjustment {
+                adjusters++
+                return IconAdjustment { _, _ -> null }
+            }
+        }
+        compose.setContent {
+            DastLauncherTheme {
+                CompositionLocalProvider(LocalIconAdjustment provides IconConversion(invert = true)) {
+                    ProvideAppIconLoader(loader) { AppIcon(id = id, label = "Dot") }
+                }
+            }
+        }
+        compose.waitForIdle()
+
+        revisions.value = 2
+        compose.waitForIdle()
+
+        assertEquals(2, adjusters)
     }
 
     @Test

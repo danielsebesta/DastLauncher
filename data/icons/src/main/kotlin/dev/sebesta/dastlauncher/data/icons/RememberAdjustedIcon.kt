@@ -31,7 +31,9 @@ internal fun rememberAdjustedIcon(
         appIconShape = shape,
     )
     val wanted by rememberUpdatedState(request to conversion)
-    val adjustment = remember(loader, id) { (loader as? IconAdjuster)?.adjust(id) }
+    val anyRevision by loader.revision.collectAsState()
+    val revision = remember(anyRevision, loader, id.packageName) { loader.revisionOf(id.packageName) }
+    val adjustment = remember(loader, id, revision) { (loader as? IconAdjuster)?.adjust(id) }
     val icon by produceState<RenderedIcon?>(initialValue = null, adjustment) {
         if (adjustment == null) return@produceState
         snapshotFlow { wanted }.collect { (request, conversion) -> value = adjustment.render(request, conversion) }

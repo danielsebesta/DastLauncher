@@ -143,6 +143,8 @@ internal class HomeGestures(
     private var touchedWidgetSlot: WidgetSlotState? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
+    var onWallpaperTap: (Offset) -> Unit = {}
+
     var actionButtonBounds: Rect = Rect.Zero
 
     var headerBounds: () -> Rect = { Rect.Zero }
@@ -216,10 +218,12 @@ internal class HomeGestures(
                 onEvent(HomeEvent.HomeMenuRequested)
             }
 
-            is ArbiterEffect.EmptySpaceTapped ->
+            is ArbiterEffect.EmptySpaceTapped -> {
+                if (!touchStartedInSystemRegion) onWallpaperTap(Offset(effect.x, effect.y))
                 emptySpaceDoubleTap
                     .onTap(effect.x, effect.y, eventTimeMs ?: clock(), touchStartedInSystemRegion)
                     ?.let(onEvent)
+            }
 
             ArbiterEffect.WidgetLongPressed -> {
                 touchHaptics.perform(DastHaptic.LongPress)
@@ -458,6 +462,7 @@ internal fun rememberHomeGestures(
         longPressTimeoutMs = viewConfiguration.longPressTimeoutMillis,
     )
     gestures.onEvent = onEvent
+    gestures.onWallpaperTap = rememberWallpaperTap()
     gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset
     gestures.usableBottom = metrics.topInset + metrics.usableHeight

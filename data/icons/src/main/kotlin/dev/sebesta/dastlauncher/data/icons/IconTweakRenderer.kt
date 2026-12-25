@@ -142,13 +142,7 @@ internal object IconTweakRenderer {
         val working = workingBitmap(source)
         val pixels = pixelsOf(working)
         var alpha = FloatArray(pixels.size) { ((pixels[it] ushr 24) and 0xFF) / CHANNEL_MAX.toFloat() }
-        if (conversion.outlinePercent > 0) {
-            val radius = maxOf(
-                1,
-                (conversion.outlinePercent.toFloat() / IconConversion.MAX_OUTLINE_PERCENT * 3).toInt(),
-            )
-            alpha = GlyphNormalizer.dilate(alpha, working.width, working.height, radius)
-        }
+        alpha = GlyphNormalizer.outlined(alpha, working.width, working.height, conversion.outlinePercent)
         alpha = GlyphNormalizer.normalize(
             alpha,
             working.width,

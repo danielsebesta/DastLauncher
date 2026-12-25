@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
+import dev.sebesta.dastlauncher.core.designsystem.component.rememberSavedDraft
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -41,6 +42,12 @@ internal fun AdjustIconPage(
     themed: Boolean = iconsAreThemed(),
     icon: (@Composable () -> Unit)? = null,
 ) {
+    val draft = rememberSavedDraft(adjustment)
+    val shown = draft.shown
+    val onChange: (IconConversion) -> Unit = {
+        draft.sent(it)
+        onAdjust(it)
+    }
     Column(modifier.fillMaxWidth()) {
         SheetHeader(header = HeaderModel(title = stringResource(R.string.apppopup_adjust_icon)), onClose = onCancel)
         icon?.let { LargeIcon(it) }
@@ -51,19 +58,19 @@ internal fun AdjustIconPage(
             if (themed) {
                 ConnectedButtonGroup(
                     options = OFFERED_SOURCES,
-                    selected = adjustment.source,
-                    onSelect = { onAdjust(adjustment.copy(source = it)) },
+                    selected = shown.source,
+                    onSelect = { onChange(shown.copy(source = it)) },
                     label = { stringResource(it.label()) },
                 )
             }
             SegmentedCardGroup {
-                if (themed && adjustment.makesGlyph) {
-                    glyphControls(adjustment, onAdjust)
+                if (themed && shown.makesGlyph) {
+                    glyphControls(shown, onChange)
                 } else {
-                    colourControls(adjustment, onAdjust)
+                    colourControls(shown, onChange)
                 }
             }
-            TextButton(onClick = { onAdjust(IconConversion.NEUTRAL) }, enabled = !adjustment.isNeutral) {
+            TextButton(onClick = { onChange(IconConversion.NEUTRAL) }, enabled = !shown.isNeutral) {
                 Text(text = stringResource(R.string.apppopup_reset_icon))
             }
         }
@@ -142,7 +149,7 @@ private fun SegmentedCardGroupScope.percentRow(title: Int, value: Int, range: In
             valueRange = range,
             step = PERCENT_STEP,
             valueLabel = { stringResource(R.string.apppopup_adjust_percent, it) },
-            onValueChangeFinished = onChange,
+            onValueChange = onChange,
         )
     }
 }
@@ -162,7 +169,7 @@ private val OFFERED_SOURCES = listOf(
 )
 
 private const val PREVIEW_ENLARGEMENT = 2f
-private const val PERCENT_STEP = 10
+private const val PERCENT_STEP = 5
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable

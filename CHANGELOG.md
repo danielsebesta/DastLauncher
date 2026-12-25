@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- Live wallpapers that react to a tap now do so on Home too, when you tap an empty place.
+
 ### Fixed
 - Text on Home stays readable on a dark wallpaper with a bright motif, such as Golden moth. The clock, the app names and the alphabet could turn dark there and disappear. The same goes for light text on a pale wallpaper with a small dark motif.
 - An icon looks the same everywhere: in the app list, in the app card and in "Adjust icon". A symbol made from an app's icon could come out differently, or not at all, at another size.

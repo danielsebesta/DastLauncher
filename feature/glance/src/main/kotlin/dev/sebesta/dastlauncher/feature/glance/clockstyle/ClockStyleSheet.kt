@@ -23,6 +23,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
+import dev.sebesta.dastlauncher.core.designsystem.component.rememberSavedDraft
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
@@ -66,6 +67,7 @@ internal fun ClockStyleSheetContent(
     dotMatrix: DotMatrixClockOptions = DotMatrixClockOptions(),
     onDotMatrixChange: (DotMatrixClockOptions) -> Unit = {},
 ) {
+    val draft = rememberSavedDraft(dotMatrix)
     Column(
         modifier
             .fillMaxWidth()
@@ -77,9 +79,15 @@ internal fun ClockStyleSheetContent(
         SheetTitle(
             text = stringResource(R.string.glance_menu_clock_style),
         )
-        ClockStyleGrid(selected = selected, clock = clock, onSelect = onSelect, dotMatrix = dotMatrix)
+        ClockStyleGrid(selected = selected, clock = clock, onSelect = onSelect, dotMatrix = draft.shown)
         if (selected == GlanceClockStyle.DotMatrix) {
-            DotMatrixControls(options = dotMatrix.normalized(), onChange = onDotMatrixChange)
+            DotMatrixControls(
+                options = draft.shown.normalized(),
+                onChange = {
+                    draft.sent(it)
+                    onDotMatrixChange(it)
+                },
+            )
         }
     }
 }
@@ -105,7 +113,7 @@ private fun DotMatrixControls(
                     valueRange = DotMatrixClockOptions.MIN_BRIGHTNESS_PERCENT..DotMatrixClockOptions.MAX_PERCENT,
                     step = PERCENT_STEP,
                     valueLabel = { stringResource(R.string.glance_dot_matrix_percent, it) },
-                    onValueChangeFinished = { onChange(options.copy(brightnessPercent = it)) },
+                    onValueChange = { onChange(options.copy(brightnessPercent = it)) },
                 )
             }
             item {
@@ -115,7 +123,7 @@ private fun DotMatrixControls(
                     valueRange = DotMatrixClockOptions.MIN_DOT_SIZE_PERCENT..DotMatrixClockOptions.MAX_DOT_SIZE_PERCENT,
                     step = PERCENT_STEP,
                     valueLabel = { stringResource(R.string.glance_dot_matrix_percent, it) },
-                    onValueChangeFinished = { onChange(options.copy(dotSizePercent = it)) },
+                    onValueChange = { onChange(options.copy(dotSizePercent = it)) },
                 )
             }
             item {

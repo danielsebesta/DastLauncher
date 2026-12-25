@@ -96,6 +96,22 @@ class TouchArbiterTest {
     }
 
     @Test
+    fun aTapOnEmptySpaceAtRestIsReportedWhereTheFingerWentDown() {
+        listOf(TouchTarget.Other, TouchTarget.Gap).forEach { target ->
+            val run = searchRun().down(target, x = 400f, y = 300f).move(403f, 302f).up()
+
+            assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceTapped(400f, 300f)), run.effects)
+        }
+    }
+
+    @Test
+    fun aTapOnEmptySpaceInTheOpenListIsNotReported() {
+        val run = run().down(TouchTarget.Gap).up()
+
+        assertTrue(run.effects.isEmpty())
+    }
+
+    @Test
     fun verticalMovementOnARowMakesTheListTheOwner() {
         val run = run().down(row).move(500f, 540f)
 

@@ -17,6 +17,7 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
+import dev.sebesta.dastlauncher.feature.settings.hiddenapps.HiddenAppsRoute
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesRoute
 import dev.sebesta.dastlauncher.feature.settings.ui.AboutSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.DastButtonSettingsPage
@@ -107,6 +108,8 @@ private fun SettingsSubPageBody(
         SettingsPage.Modes -> ModesRoute(highlight = state.highlight, modifier = modifier)
 
         SettingsPage.Backup -> BackupRoute(viewModel = hiltViewModel(), modifier = modifier)
+
+        SettingsPage.HiddenApps -> HiddenAppsRoute(viewModel = hiltViewModel(), modifier = modifier)
 
         else -> SettingsRowsPage(state, onEvent, modifier)
     }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Apps ocultos</string>
+  <string name="settings_hidden_apps_none">Nenhum oculto</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, ocultar, mostrar app, invisível, secreto</string>
+  <string name="settings_hidden_apps_intro">Toque em um app para escolher onde ele aparece. Apps ocultos em todos os lugares ficam só aqui.</string>
+  <string name="settings_hidden_apps_level_search_only">Oculto da lista de apps, aparece na pesquisa</string>
+  <string name="settings_hidden_apps_level_never">Oculto em todos os lugares</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, perfil de trabalho</string>
+  <string name="settings_hidden_apps_unhide">Mostrar %1$s na lista de apps</string>
+  <string name="settings_hidden_apps_change_level">escolher onde ele aparece</string>
+  <string name="settings_hidden_apps_choice_shown">Mostrar na lista de apps</string>
+  <string name="settings_hidden_apps_choice_search_only">Ocultar da lista de apps</string>
+  <string name="settings_hidden_apps_choice_never">Ocultar em todos os lugares</string>
+  <string name="settings_hidden_apps_empty_title">Nenhum app oculto</string>
+  <string name="settings_hidden_apps_empty_body">Para ocultar um app, abra as opções dele e escolha Ocultar. Ele passa a aparecer aqui, onde você pode mostrá-lo de novo.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s voltou para a lista de apps</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s está oculto da lista de apps</string>
+  <string name="settings_hidden_apps_notice_never">%1$s está oculto em todos os lugares</string>
+  <string name="settings_hidden_apps_undo">Desfazer</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d oculto</item>
+    <item quantity="many">%d ocultos</item>
+    <item quantity="other">%d ocultos</item>
+  </plurals>
+</resources>

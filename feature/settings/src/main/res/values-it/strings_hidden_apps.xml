@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">App nascoste</string>
+  <string name="settings_hidden_apps_none">Nessuna nascosta</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, nascondi, mostra app, invisibile, segreta</string>
+  <string name="settings_hidden_apps_intro">Tocca un’app per scegliere dove compare. Le app nascoste ovunque si trovano solo qui.</string>
+  <string name="settings_hidden_apps_level_search_only">Nascosta dall’elenco app, trovata dalla ricerca</string>
+  <string name="settings_hidden_apps_level_never">Nascosta ovunque</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, profilo di lavoro</string>
+  <string name="settings_hidden_apps_unhide">Mostra %1$s nell’elenco app</string>
+  <string name="settings_hidden_apps_change_level">scegliere dove compare</string>
+  <string name="settings_hidden_apps_choice_shown">Mostra nell’elenco app</string>
+  <string name="settings_hidden_apps_choice_search_only">Nascondi dall’elenco app</string>
+  <string name="settings_hidden_apps_choice_never">Nascondi ovunque</string>
+  <string name="settings_hidden_apps_empty_title">Nessuna app nascosta</string>
+  <string name="settings_hidden_apps_empty_body">Per nascondere un’app, apri le sue opzioni e scegli Nascondi. Comparirà qui, dove potrai mostrarla di nuovo.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s è di nuovo nell’elenco app</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s è nascosta dall’elenco app</string>
+  <string name="settings_hidden_apps_notice_never">%1$s è nascosta ovunque</string>
+  <string name="settings_hidden_apps_undo">Annulla</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d nascosta</item>
+    <item quantity="many">%d nascoste</item>
+    <item quantity="other">%d nascoste</item>
+  </plurals>
+</resources>

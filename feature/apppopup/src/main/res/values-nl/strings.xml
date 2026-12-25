@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Snelkoppelingsopties</string>
   <string name="apppopup_undo">Ongedaan maken</string>
   <string name="apppopup_notice_search_only">Alleen in zoekresultaten</string>
-  <string name="apppopup_notice_never">Nooit</string>
+  <string name="apppopup_notice_never">Overal verborgen. Je vindt hem bij Instellingen &gt; Startscherm &gt; Verborgen apps</string>
   <string name="apppopup_notice_shown">Overal getoond</string>
   <string name="apppopup_notice_removed_favourite">Verwijderd uit favorieten</string>
   <string name="apppopup_notice_folder_deleted">Map verwijderd</string>

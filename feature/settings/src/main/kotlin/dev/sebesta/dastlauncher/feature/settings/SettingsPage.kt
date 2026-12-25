@@ -18,4 +18,8 @@ enum class SettingsPage(@param:StringRes val title: Int) {
     Backup(R.string.settings_section_backup),
     Privacy(R.string.settings_section_privacy),
     About(R.string.settings_about_title),
+    HiddenApps(R.string.settings_hidden_apps_title),
 }
+
+internal val SettingsPage.parent: SettingsPage
+    get() = if (this == SettingsPage.HiddenApps) SettingsPage.Home else SettingsPage.Root

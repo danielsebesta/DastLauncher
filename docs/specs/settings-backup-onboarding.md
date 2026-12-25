@@ -129,6 +129,10 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 37. Favourite rows must show an icon, a label or both. Turning off the last one is refused the same way.
 38. When settings arrive from an import, a reset or a damaged file in a refused combination, DastLauncher turns the glance search button or labels back on and adds a "Needs attention" entry saying what it changed.
 
+### Hidden apps
+
+38a. Home screen > "Hidden apps" summarises how many entries are hidden ("None hidden" when none) and opens a page with every hidden personal and work entry that is installed, in A–Z order: icon, name, work badge and level ("Hidden from app list, found by search" or "Hidden everywhere"). Tapping an entry offers the three levels in the words of the app sheet; the eye button returns it to the app list with one tap. Every change is announced in a snackbar with Undo. Private Space entries and DastLauncher's own entry never appear. With nothing hidden the page shows an illustration and how to hide an app. Back from the page returns to Home screen, and the settings search finds the row.
+
 ### Thumb side, language, reset
 
 39. The alphabet's "Position" (thumb side in these specs) is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors the rail and what hangs on it (the favourites and the list stay left-aligned, after the strip): rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live. The row swipes are named by their direction, "Swipe row right" and "Swipe row left", and keep their actions when the position changes. No setting names the thumb (maintainer decision, 2026-12-23).

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">Приховані додатки</string>
+  <string name="settings_hidden_apps_none">Немає прихованих</string>
+  <string name="settings_search_synonyms_hidden_apps">приховати, сховати, показати додаток, невидимі, таємні, hide, unhide, invisible, show app, secret</string>
+  <string name="settings_hidden_apps_intro">Торкніться додатка, щоб вибрати, де він показується. Додатки, сховані скрізь, можна знайти лише тут.</string>
+  <string name="settings_hidden_apps_level_search_only">Сховано зі списку додатків, знаходиться в пошуку</string>
+  <string name="settings_hidden_apps_level_never">Сховано скрізь</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, робочий профіль</string>
+  <string name="settings_hidden_apps_unhide">Показати %1$s у списку додатків</string>
+  <string name="settings_hidden_apps_change_level">вибрати, де показувати</string>
+  <string name="settings_hidden_apps_choice_shown">Показати в списку додатків</string>
+  <string name="settings_hidden_apps_choice_search_only">Сховати зі списку додатків</string>
+  <string name="settings_hidden_apps_choice_never">Сховати скрізь</string>
+  <string name="settings_hidden_apps_empty_title">Немає прихованих додатків</string>
+  <string name="settings_hidden_apps_empty_body">Щоб сховати додаток, відкрийте його параметри й виберіть «Сховати». Тоді він з’явиться тут, і звідси його можна знову показати.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s знову в списку додатків</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s сховано зі списку додатків</string>
+  <string name="settings_hidden_apps_notice_never">%1$s сховано скрізь</string>
+  <string name="settings_hidden_apps_undo">Повернути</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d прихований</item>
+    <item quantity="few">%d приховані</item>
+    <item quantity="many">%d прихованих</item>
+    <item quantity="other">%d прихованого</item>
+  </plurals>
+</resources>

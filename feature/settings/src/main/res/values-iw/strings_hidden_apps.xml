@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_hidden_apps_title">אפליקציות מוסתרות</string>
+  <string name="settings_hidden_apps_none">אין אפליקציות מוסתרות</string>
+  <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, הסתרה, הצגה, בלתי נראה, סודי</string>
+  <string name="settings_hidden_apps_intro">הקישו על אפליקציה כדי לבחור איפה היא תופיע. אפליקציות שהוסתרו בכל מקום נמצאות רק כאן.</string>
+  <string name="settings_hidden_apps_level_search_only">מוסתרת מרשימת האפליקציות, נמצאת בחיפוש</string>
+  <string name="settings_hidden_apps_level_never">מוסתרת בכל מקום</string>
+  <string name="settings_hidden_apps_summary_work">%1$s, פרופיל עבודה</string>
+  <string name="settings_hidden_apps_unhide">הצגת %1$s ברשימת האפליקציות</string>
+  <string name="settings_hidden_apps_change_level">בחירת המקום שבו היא תופיע</string>
+  <string name="settings_hidden_apps_choice_shown">הצגה ברשימת האפליקציות</string>
+  <string name="settings_hidden_apps_choice_search_only">הסתרה מרשימת האפליקציות</string>
+  <string name="settings_hidden_apps_choice_never">הסתרה בכל מקום</string>
+  <string name="settings_hidden_apps_empty_title">אין אפליקציות מוסתרות</string>
+  <string name="settings_hidden_apps_empty_body">כדי להסתיר אפליקציה, פותחים את האפשרויות שלה ובוחרים הסתרה. אחר כך היא תופיע כאן, ומכאן אפשר להציג אותה שוב.</string>
+  <string name="settings_hidden_apps_notice_shown">%1$s חזרה לרשימת האפליקציות</string>
+  <string name="settings_hidden_apps_notice_search_only">%1$s מוסתרת מרשימת האפליקציות</string>
+  <string name="settings_hidden_apps_notice_never">%1$s מוסתרת בכל מקום</string>
+  <string name="settings_hidden_apps_undo">ביטול</string>
+  <plurals name="settings_hidden_apps_count">
+    <item quantity="one">%d מוסתרת</item>
+    <item quantity="two">%d מוסתרות</item>
+    <item quantity="other">%d מוסתרות</item>
+  </plurals>
+</resources>

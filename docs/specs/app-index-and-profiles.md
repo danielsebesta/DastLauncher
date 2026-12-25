@@ -180,7 +180,7 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 
 | Setting | Where | Default |
 |---|---|---|
-| Hidden apps: every hidden entry and its level, which can be changed or unhidden | Settings > Apps | None hidden |
+| Hidden apps: every hidden entry and its level, which can be changed or unhidden | Settings > Home screen | None hidden |
 | Mark new apps (rules 38–40) | Settings > Apps | On |
 | Work apps paused | The work row in the list; Settings > Apps | Follows the system |
 | Hide private space when locked (Android 15 only; on 16+ the row opens the system setting) | Settings > Apps | Off |

@@ -130,9 +130,9 @@
   <string name="apppopup_notification_dismissed">Benachrichtigung verworfen</string>
   <string name="apppopup_cant_dismiss">Kann nicht verworfen werden</string>
   <plurals name="apppopup_member_count">
-  <item quantity="one">%1$d App</item>
-  <item quantity="other">%1$d Apps</item>
-</plurals>
+    <item quantity="one">%1$d Eintrag</item>
+    <item quantity="other">%1$d Einträge</item>
+  </plurals>
   <string name="apppopup_notification_just_now">Gerade eben</string>
   <string name="apppopup_you">Du</string>
   <string name="apppopup_message_sender">%1$s:</string>

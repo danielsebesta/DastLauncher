@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Sugeridas</string>
   <string name="onboarding_picker_search">Buscar apps</string>
   <string name="onboarding_setup_card_customisation_title">Hazlo tuyo</string>
-  <string name="onboarding_setup_card_customisation_message">El tema, la atenuación del fondo y la forma de los iconos están en Ajustes, en Aspecto e iconos.</string>
+  <string name="onboarding_setup_card_customisation_message">Cambia el tema y la forma de los iconos en Ajustes.</string>
   <string name="onboarding_setup_card_features_title">Activa funciones</string>
   <string name="onboarding_setup_card_features_message">Las fuentes de búsqueda, los widgets, los gestos y el encabezado se pueden configurar en Ajustes cuando quieras.</string>
   <string name="onboarding_setup_card_accessibility_title">Servicio de accesibilidad</string>

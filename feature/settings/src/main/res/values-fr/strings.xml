@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Suggérées</string>
   <string name="onboarding_picker_search">Rechercher des applis</string>
   <string name="onboarding_setup_card_customisation_title">À votre image</string>
-  <string name="onboarding_setup_card_customisation_message">Le thème, l\'assombrissement du fond d\'écran et les formes d\'icônes se règlent dans Paramètres, sous Apparence et icônes.</string>
+  <string name="onboarding_setup_card_customisation_message">Changez le thème et la forme des icônes dans Paramètres.</string>
   <string name="onboarding_setup_card_features_title">Activez des fonctions</string>
   <string name="onboarding_setup_card_features_message">Les sources de recherche, les widgets, les gestes et l\'en-tête Glance se règlent dans Paramètres, quand vous le souhaitez.</string>
   <string name="onboarding_setup_card_accessibility_title">Service d\'accessibilité</string>

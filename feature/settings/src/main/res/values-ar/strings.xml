@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">المقترحة</string>
   <string name="onboarding_picker_search">البحث في التطبيقات</string>
   <string name="onboarding_setup_card_customisation_title">خصّصه ليناسبك</string>
-  <string name="onboarding_setup_card_customisation_message">غيّر السمة وشكل الأيقونة في الإعدادات › المظهر والأيقونات.</string>
+  <string name="onboarding_setup_card_customisation_message">غيّر السمة وشكل الأيقونة في الإعدادات.</string>
   <string name="onboarding_setup_card_features_title">تفعيل الميزات</string>
   <string name="onboarding_setup_card_features_message">خصّص البحث والأدوات والإيماءات والترويسة في الإعدادات.</string>
   <string name="onboarding_setup_card_accessibility_title">خدمة إمكانية الوصول</string>

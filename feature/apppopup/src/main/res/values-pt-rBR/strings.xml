@@ -131,9 +131,9 @@
   <string name="apppopup_notification_dismissed">Notificação dispensada</string>
   <string name="apppopup_cant_dismiss">Não é possível dispensar</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d app</item>
-    <item quantity="many">%1$d apps</item>
-    <item quantity="other">%1$d apps</item>
+    <item quantity="one">%1$d item</item>
+    <item quantity="many">%1$d itens</item>
+    <item quantity="other">%1$d itens</item>
   </plurals>
   <string name="apppopup_notification_just_now">Agora mesmo</string>
   <string name="apppopup_you">Você</string>

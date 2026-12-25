@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.core.testing
 
+import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.ViewRootForTest
@@ -45,6 +46,7 @@ private fun SemanticsNodeInteraction.pollSettledCapture(waitForIdle: () -> Unit)
     return lastBitmap
 }
 
+@SuppressLint("VisibleForTests")
 private fun SemanticsNodeInteraction.redraw() {
     (fetchSemanticsNode().root as? ViewRootForTest)?.view?.rootView?.invalidate()
 }

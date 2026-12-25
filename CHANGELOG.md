@@ -21,6 +21,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The mode switcher lists modes like the rest of the launcher, and "nothing here" messages look alike.
 
 ### Fixed
+- The first touch of the alphabet after a start is smoother: icons no longer look up the system icon shape one by one.
 - Reading an NFC tag for a mode vibrates only when vibrations are on.
 - The music suggestion for headphones is a proper card on every wallpaper, and its buttons wrap at large text.
 - The icon in the app sheet is easier to tap, "Delete folder" is red also while pressed, and the buttons for notification access wrap at large text.

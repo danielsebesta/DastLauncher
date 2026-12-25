@@ -1,0 +1,282 @@
+{
+  "formatName": "dastlauncher-backup",
+  "formatVersion": 1,
+  "appVersion": "0.1.5",
+  "writtenOn": "2026-12-20",
+  "settings": {
+    "theme": "dark",
+    "black_background": true,
+    "home_dim_percent": 30,
+    "home_block_offset_dp": 24,
+    "hide_status_bar": true,
+    "home_rotation": "portrait_only",
+    "font": "system",
+    "font_size": "large",
+    "icon_pack_packages": [
+      "com.example.icons"
+    ],
+    "icon_contrast": 40,
+    "icon_invert": true,
+    "material_symbols_default": false,
+    "icon_shape": "circle",
+    "unknown_app_icon_fallback": "app_icon",
+    "show_icons": true,
+    "show_labels": false,
+    "thumb_side": "left",
+    "dast_button_enabled": true,
+    "dast_button_use_logo": false,
+    "dast_button_tap": "flashlight",
+    "dast_button_swipe_up": "nothing",
+    "dast_button_tap_app_package": "",
+    "dast_button_tap_app_activity": "",
+    "dast_button_tap_app_profile": "",
+    "dast_button_tap_shortcut_id": "",
+    "dast_button_swipe_up_app_package": "",
+    "dast_button_swipe_up_app_activity": "",
+    "dast_button_swipe_up_app_profile": "",
+    "dast_button_swipe_up_shortcut_id": "",
+    "glance_next_event": true,
+    "glance_next_alarm": true,
+    "glance_battery": "always",
+    "glance_calendars": "follow_system",
+    "glance_show_timer": true,
+    "glance_weather": false,
+    "glance_weather_package": "",
+    "clock_tap_action": "clock_app",
+    "date_tap_action": "calendar",
+    "clock_tap_package": "",
+    "clock_tap_activity": "",
+    "date_tap_package": "",
+    "date_tap_activity": "",
+    "glance_search_button": true,
+    "onboarding_finished": false,
+    "rail_touch_strip_width_dp": 48,
+    "rail_lift_opens_app": false,
+    "rail_show_current_letter": true,
+    "rail_haptic_tick": false,
+    "search_field_position": "bottom",
+    "search_open_keyboard": true,
+    "search_suggestions": true,
+    "search_shortcuts": true,
+    "search_contacts": true,
+    "search_calendar": true,
+    "search_device_settings": true,
+    "search_files": false,
+    "search_calculator": true,
+    "search_unit_converter": true,
+    "search_typed_values": true,
+    "search_web": true,
+    "search_enter_opens_best": true,
+    "search_launch_single_match": true,
+    "search_ranking": "normal",
+    "search_angle_unit": "degrees",
+    "notification_previews": true,
+    "notification_badge_style": "count",
+    "notification_progress_ring": true,
+    "notification_show_silent": false,
+    "notification_show_ongoing": false,
+    "notification_respect_dnd": false,
+    "notification_summary_enabled": true,
+    "notification_summary_times": [
+      "07:30",
+      "18:00"
+    ],
+    "media_controls": true,
+    "media_keep_paused_player": true,
+    "media_show_artwork": true,
+    "music_app_packages": [
+      "com.example.music"
+    ],
+    "widget_page": true,
+    "widget_show_on_home": true,
+    "gesture_swipe_up": "open_search",
+    "gesture_swipe_down": "notification_shade",
+    "gesture_double_tap": "lock_screen",
+    "gesture_long_press": "home_menu",
+    "gesture_row_swipe_toward_thumb": "open_app_sheet",
+    "gesture_row_swipe_toward_other": "open_app_sheet",
+    "gesture_home_while_home": "open_search",
+    "work_apps_placement": "own_section",
+    "include_usage_history": false,
+    "usage_breaker_pause_seconds": 12
+  },
+  "webSearch": {
+    "defaultEngineId": "startpage",
+    "engines": [
+      {
+        "id": "duckduckgo",
+        "enabled": false
+      },
+      {
+        "id": "startpage",
+        "enabled": true
+      },
+      {
+        "id": "brave",
+        "enabled": false
+      },
+      {
+        "id": "google",
+        "enabled": false
+      },
+      {
+        "id": "bing",
+        "enabled": false
+      },
+      {
+        "id": "seznam",
+        "enabled": false
+      },
+      {
+        "id": "system",
+        "enabled": false
+      }
+    ]
+  },
+  "favourites": [
+    {
+      "packageName": "com.example.mail",
+      "activityName": ".Inbox",
+      "profileKind": "personal",
+      "order": 0
+    },
+    {
+      "packageName": "com.example.camera",
+      "activityName": ".Main",
+      "profileKind": "personal",
+      "order": 2
+    }
+  ],
+  "folders": [
+    {
+      "name": "Everyday",
+      "order": 1,
+      "items": [
+        {
+          "packageName": "com.example.notes",
+          "activityName": ".Main",
+          "profileKind": "personal"
+        },
+        {
+          "packageName": "com.example.work",
+          "activityName": ".Main",
+          "profileKind": "work"
+        }
+      ]
+    }
+  ],
+  "renames": [
+    {
+      "packageName": "com.example.mail",
+      "activityName": ".Inbox",
+      "profileKind": "personal",
+      "label": "Post"
+    }
+  ],
+  "hiddenApps": [
+    {
+      "packageName": "com.example.games",
+      "activityName": ".Main",
+      "profileKind": "personal",
+      "level": "never"
+    },
+    {
+      "packageName": "com.example.shop",
+      "activityName": ".Main",
+      "profileKind": "personal",
+      "level": "search_only"
+    }
+  ],
+  "popupContent": [
+    {
+      "packageName": "com.example.camera",
+      "activityName": ".Main",
+      "profileKind": "personal",
+      "hidden": [
+        "widget"
+      ]
+    }
+  ],
+  "iconChoices": [],
+  "widgets": [
+    {
+      "providerPackage": "com.example.weather",
+      "providerClass": ".Forecast",
+      "profileKind": "personal",
+      "surface": "home_inline",
+      "stackId": "stack-1",
+      "stackOrder": 0,
+      "heightDp": 120,
+      "savedLabel": "Forecast",
+      "fullWidth": true,
+      "sortOrder": 0,
+      "fillsScreen": false,
+      "replacesClock": false
+    },
+    {
+      "providerPackage": "com.example.notes",
+      "providerClass": ".NoteWidget",
+      "profileKind": "personal",
+      "surface": "home_inline",
+      "stackId": "stack-1",
+      "stackOrder": 1,
+      "heightDp": 120,
+      "savedLabel": "Note",
+      "fullWidth": false,
+      "sortOrder": 0,
+      "fillsScreen": false,
+      "replacesClock": false
+    },
+    {
+      "providerPackage": "com.example.weather",
+      "providerClass": ".Clock",
+      "profileKind": "personal",
+      "surface": "home_inline",
+      "stackOrder": 0,
+      "heightDp": 160,
+      "savedLabel": "Clock",
+      "fullWidth": false,
+      "sortOrder": 1,
+      "fillsScreen": false,
+      "replacesClock": true
+    }
+  ],
+  "listedShortcuts": [
+    {
+      "packageName": "com.example.mail",
+      "shortcutId": "compose",
+      "profileKind": "personal",
+      "favouriteOrder": 3,
+      "customLabel": "Write"
+    }
+  ],
+  "modes": [
+    {
+      "id": "work",
+      "name": "Work",
+      "favourites": [
+        {
+          "packageName": "com.example.mail",
+          "activityName": ".Inbox",
+          "profileKind": "personal"
+        }
+      ],
+      "hidden": [
+        {
+          "packageName": "com.example.games",
+          "activityName": ".Main",
+          "profileKind": "personal"
+        }
+      ],
+      "scheduleDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "scheduleStartMinute": 540,
+      "scheduleEndMinute": 1020
+    }
+  ]
+}

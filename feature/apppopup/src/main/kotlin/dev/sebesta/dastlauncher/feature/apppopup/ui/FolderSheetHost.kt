@@ -17,7 +17,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -225,7 +224,7 @@ private fun FolderRenamePage(
     modifier: Modifier = Modifier,
 ) {
     val initial = name.take(PopupMetrics.MAX_FOLDER_NAME_LENGTH)
-    var field by remember(name) {
+    var field by rememberSaveable(name, stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(initial, TextRange(0, initial.length)))
     }
     val commit = commitFolderName(field.text)

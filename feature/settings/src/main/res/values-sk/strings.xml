@@ -334,7 +334,6 @@
   <string name="settings_dast_action_quick_actions_summary">Malá ponuka: vyhľadávanie, zoznam aplikácií, widgety a nastavenia</string>
   <string name="settings_dast_action_lock_screen">Zamknúť obrazovku</string>
   <string name="settings_dast_action_lock_screen_summary">Zamkne telefón</string>
-  <string name="settings_dast_action_lock_screen_off">Pre túto akciu zapnite službu zámku v časti Gesty</string>
   <string name="settings_dast_action_notification_shade">Panel oznámení</string>
   <string name="settings_dast_action_notification_shade_summary">Stiahne panel oznámení</string>
   <string name="settings_dast_action_add_widget">Pridať widget</string>
@@ -460,12 +459,12 @@
   <string name="settings_root_theme">Tmavý motív, stmavenie</string>
   <string name="settings_root_icons">Balík ikon, tvar</string>
   <string name="settings_root_text">Písmo, veľkosť, jazyk</string>
-  <string name="settings_root_home">Obľúbené, návrhy, otáčanie</string>
+  <string name="settings_root_home">Domovská aplikácia, návrhy, otáčanie</string>
   <string name="settings_root_rail">Veľkosť, rozostup, pozícia</string>
   <string name="settings_root_glance">Štýl hodín, kroky, Bluetooth</string>
   <string name="settings_root_dast_button">Akcie klepnutia a potiahnutia</string>
   <string name="settings_root_modes">Plány, štítky NFC</string>
-  <string name="settings_root_notifications">Odznaky, náhľady, súhrn</string>
+  <string name="settings_root_notifications">Prístup, Nerušiť, súhrn</string>
   <string name="settings_root_gestures">Potiahnutia, klepnutia, zámka</string>
   <string name="settings_root_search">Web, kontakty, kalkulačka</string>
   <string name="settings_root_backup">Export, import, reset</string>

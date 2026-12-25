@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Menü a kereséshez, alkalmazáslistához, widgetekhez és beállításokhoz</string>
   <string name="settings_dast_action_lock_screen">Képernyő lezárása</string>
   <string name="settings_dast_action_lock_screen_summary">Képernyő zárolása</string>
-  <string name="settings_dast_action_lock_screen_off">Kapcsolja be a Képernyőzár szolgáltatást a Kézmozdulatok között</string>
   <string name="settings_dast_action_notification_shade">Értesítési panel</string>
   <string name="settings_dast_action_notification_shade_summary">Értesítések megnyitása</string>
   <string name="settings_dast_action_add_widget">Widget hozzáadása</string>
@@ -444,12 +443,12 @@
   <string name="settings_root_theme">Sötét téma, sötétítés</string>
   <string name="settings_root_icons">Ikoncsomag, alakzat</string>
   <string name="settings_root_text">Betűtípus, méret, nyelv</string>
-  <string name="settings_root_home">Kedvencek, javaslatok, forgatás</string>
+  <string name="settings_root_home">Kezdőalkalmazás, javaslatok, forgatás</string>
   <string name="settings_root_rail">Méret, távolság, pozíció</string>
   <string name="settings_root_glance">Órastílus, lépések, Bluetooth</string>
   <string name="settings_root_dast_button">Koppintás és csúsztatás művelete</string>
   <string name="settings_root_modes">Ütemezések, NFC-címkék</string>
-  <string name="settings_root_notifications">Jelvények, előnézetek, összegzés</string>
+  <string name="settings_root_notifications">Hozzáférés, Ne zavarjanak, összegzés</string>
   <string name="settings_root_gestures">Csúsztatás, koppintás, képernyőzár</string>
   <string name="settings_root_search">Internet, névjegyek, számológép</string>
   <string name="settings_root_backup">Exportálás, importálás, visszaállítás</string>

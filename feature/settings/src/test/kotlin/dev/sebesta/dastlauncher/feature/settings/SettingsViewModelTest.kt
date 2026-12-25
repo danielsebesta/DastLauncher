@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeCustomFontStore
@@ -154,6 +155,27 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.FontSelected(LauncherFont.PlusJakartaSans))
             assertEquals(LauncherFont.PlusJakartaSans, awaitItem().appearance.font)
+        }
+    }
+
+    @Test
+    fun choosingAnotherFontKeepsTheImportedFileOffered() = runTest {
+        val inter = CustomFont("font-1", "Inter")
+        settings.setCustomFont(inter)
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.FontSelected(LauncherFont.PlusJakartaSans))
+            val compared = expectMostRecentItem().appearance
+            assertEquals(null, compared.customFont)
+            assertEquals(inter, compared.importedFont)
+
+            viewModel.onEvent(SettingsEvent.CustomFontSelected)
+            assertEquals(inter, awaitItem().appearance.customFont)
+
+            viewModel.onEvent(SettingsEvent.CustomFontRemoved)
+            assertEquals(null, awaitItem().appearance.importedFont)
         }
     }
 

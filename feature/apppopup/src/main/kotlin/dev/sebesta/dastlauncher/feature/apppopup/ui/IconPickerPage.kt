@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,7 +70,7 @@ internal fun IconPickerPage(
     icon: (@Composable () -> Unit)? = null,
 ) {
     val storedMonogram = (model.selection as? IconSelection.Monogram)?.text
-    var draft by remember(model.monogram, storedMonogram) {
+    var draft by rememberSaveable(model.monogram, storedMonogram) {
         mutableStateOf(storedMonogram ?: model.monogram)
     }
     Column(modifier.fillMaxWidth()) {

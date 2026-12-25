@@ -82,6 +82,7 @@ fun SettingsRoute(
         clockStyle = glanceState.clockStyle,
         clockTapAction = glanceState.clockTapAction,
         dateTapAction = glanceState.dateTapAction,
+        bluetooth = glanceState.bluetooth,
         modifier = modifier,
     )
     GlanceBluetoothSettings(glanceState, glanceViewModel::onEvent)

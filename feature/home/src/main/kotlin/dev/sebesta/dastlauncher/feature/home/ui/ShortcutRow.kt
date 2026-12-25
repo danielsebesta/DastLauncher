@@ -69,8 +69,6 @@ internal fun ShortcutRow(
     DesignSystemAppRow(
         label = shortcut.label,
         onClick = onClick,
-        onLongClick = onOptions.takeUnless { environment.reorderMode },
-        onLongClickLabel = optionsLabel,
         icon = { ShortcutIcon(shortcut, environment.loadShortcutIcon, layer.iconPlace) },
         modifier = modifier
             .reorderRow(reorderable, id, environment)

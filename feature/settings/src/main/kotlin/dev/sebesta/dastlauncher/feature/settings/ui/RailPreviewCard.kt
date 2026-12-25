@@ -31,7 +31,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -53,6 +55,7 @@ import dev.sebesta.dastlauncher.core.ui.rail.extraTouchWidth
 import dev.sebesta.dastlauncher.core.ui.rail.railLayout
 import dev.sebesta.dastlauncher.core.ui.rail.railWindow
 import dev.sebesta.dastlauncher.core.ui.rail.rememberRailController
+import dev.sebesta.dastlauncher.feature.settings.R
 
 @Composable
 internal fun RailPreviewCard(
@@ -64,10 +67,12 @@ internal fun RailPreviewCard(
 ) {
     val container = MaterialTheme.colorScheme.surfaceContainer
     val railWidth = RailTokens.TouchWidth + look.extraTouchWidth
+    val description = stringResource(R.string.settings_rail_preview_description)
     Surface(
         modifier = modifier.padding(
             horizontal = Spacing.Large,
         ).fillMaxWidth().height(PreviewHeight).clearAndSetSemantics {
+            contentDescription = description
         },
         shape = MaterialTheme.shapes.large,
         color = container,

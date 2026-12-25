@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">תפריט לחיפוש, רשימת אפליקציות, וידג׳טים והגדרות</string>
   <string name="settings_dast_action_lock_screen">נעילת המסך</string>
   <string name="settings_dast_action_lock_screen_summary">נעילת המסך</string>
-  <string name="settings_dast_action_lock_screen_off">יש להפעיל את שירות נעילת המסך במחוות</string>
   <string name="settings_dast_action_notification_shade">לוח ההתראות</string>
   <string name="settings_dast_action_notification_shade_summary">פתיחת התראות</string>
   <string name="settings_dast_action_add_widget">הוספת וידג׳ט</string>
@@ -452,12 +451,12 @@
   <string name="settings_root_theme">עיצוב כהה, עמעום</string>
   <string name="settings_root_icons">חבילת סמלים, צורה</string>
   <string name="settings_root_text">גופן, גודל, שפה</string>
-  <string name="settings_root_home">מועדפים, הצעות, סיבוב</string>
+  <string name="settings_root_home">אפליקציית בית, הצעות, סיבוב</string>
   <string name="settings_root_rail">גודל, מרווח, מיקום</string>
   <string name="settings_root_glance">סגנון שעון, צעדים, Bluetooth</string>
   <string name="settings_root_dast_button">פעולות הקשה והחלקה</string>
   <string name="settings_root_modes">לוחות זמנים, תגי NFC</string>
-  <string name="settings_root_notifications">תגים, תצוגות מקדימות, סיכום</string>
+  <string name="settings_root_notifications">גישה, נא לא להפריע, סיכום</string>
   <string name="settings_root_gestures">החלקה, הקשה, נעילת מסך</string>
   <string name="settings_root_search">אינטרנט, אנשי קשר, מחשבון</string>
   <string name="settings_root_backup">ייצוא, ייבוא, איפוס</string>

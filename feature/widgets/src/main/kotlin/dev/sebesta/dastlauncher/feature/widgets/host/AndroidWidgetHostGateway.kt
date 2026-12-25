@@ -6,6 +6,9 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
 import android.os.Bundle
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -13,7 +16,10 @@ import javax.inject.Singleton
 internal class AndroidWidgetHostGateway @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : WidgetHostGateway {
-    private val host = DastAppWidgetHost(context)
+    private val changes = MutableStateFlow(0)
+    private val host = DastAppWidgetHost(context) { changes.update { it + 1 } }
+
+    override val providerChanges: StateFlow<Int> = changes
 
     override fun startListening() = host.startListening()
 

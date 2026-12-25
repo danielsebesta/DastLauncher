@@ -84,6 +84,7 @@
   <string name="settings_modes_card_tag">Або одним дотиком</string>
   <string name="settings_modes_card_tag_text">Наклейте мітку NFC в авто чи біля ліжка й піднесіть до неї телефон. Ще один дотик поверне «Автоматично».</string>
   <string name="settings_modes_intro_next">Далі</string>
+  <string name="settings_modes_intro_position">Картка %1$d з %2$d</string>
   <string name="settings_modes_group_start">Почніть із</string>
   <string name="settings_modes_group_current">Поточний режим</string>
   <string name="settings_modes_group_list">Ваші режими</string>

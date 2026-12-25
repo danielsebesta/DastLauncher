@@ -23,6 +23,7 @@ fun SettingsRadioRow(
     summary: String? = null,
     enabled: Boolean = true,
     highlighted: Boolean = false,
+    leadingContent: (@Composable () -> Unit)? = null,
 ) {
     ListItem(
         onClick = onClick,
@@ -31,6 +32,7 @@ fun SettingsRadioRow(
             this.selected = selected
         },
         enabled = enabled,
+        leadingContent = leadingContent,
         trailingContent = { RadioButton(selected = selected, onClick = null, enabled = enabled) },
         supportingContent = summary?.let { { Text(text = it) } },
         verticalAlignment = Alignment.CenterVertically,

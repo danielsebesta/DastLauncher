@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Menu per ricerca, elenco app, widget e impostazioni</string>
   <string name="settings_dast_action_lock_screen">Blocca schermo</string>
   <string name="settings_dast_action_lock_screen_summary">Blocca lo schermo</string>
-  <string name="settings_dast_action_lock_screen_off">Attiva il servizio Blocca schermo in Gesti</string>
   <string name="settings_dast_action_notification_shade">Pannello notifiche</string>
   <string name="settings_dast_action_notification_shade_summary">Apre le notifiche</string>
   <string name="settings_dast_action_add_widget">Aggiungi widget</string>
@@ -452,12 +451,12 @@
   <string name="settings_root_theme">Tema scuro, attenuazione</string>
   <string name="settings_root_icons">Pacchetto di icone, forma</string>
   <string name="settings_root_text">Carattere, dimensioni, lingua</string>
-  <string name="settings_root_home">Preferiti, suggerimenti, rotazione</string>
+  <string name="settings_root_home">App Home, suggerimenti, rotazione</string>
   <string name="settings_root_rail">Dimensione, spaziatura, posizione</string>
   <string name="settings_root_glance">Stile orologio, passi, Bluetooth</string>
   <string name="settings_root_dast_button">Azioni per tocco e scorrimento</string>
   <string name="settings_root_modes">Pianificazioni, tag NFC</string>
-  <string name="settings_root_notifications">Badge, anteprime, riepilogo</string>
+  <string name="settings_root_notifications">Accesso, Non disturbare, riepilogo</string>
   <string name="settings_root_gestures">Scorrimento, tocco, blocco schermo</string>
   <string name="settings_root_search">Web, contatti, calcolatrice</string>
   <string name="settings_root_backup">Esporta, importa, reimposta</string>

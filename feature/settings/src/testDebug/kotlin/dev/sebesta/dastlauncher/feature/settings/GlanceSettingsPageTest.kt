@@ -6,10 +6,15 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceDevice
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 import dev.sebesta.dastlauncher.feature.glance.steps.StepsState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
+import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -57,7 +62,7 @@ internal class GlanceSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theDateTapRowOffersLockScreenOnlyWhileTheServiceIsOn() {
+    fun theDateTapRowBindsLockScreenWhileTheServiceIsOn() {
         show(SettingsPreviewData.glance.copy(lockServiceEnabled = true))
 
         composeRule.onNodeWithText("Date tap opens").performScrollTo()
@@ -68,12 +73,42 @@ internal class GlanceSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theTapPickerHidesLockScreenWhileTheServiceIsOff() {
+    fun lockScreenWhileTheServiceIsOffIsTaggedPickedAndExplained() {
         show(SettingsPreviewData.glance)
 
         composeRule.onNodeWithText("Clock tap opens").performScrollTo()
         composeRule.onNodeWithText("Clock tap opens").performClick()
+        composeRule.onNodeWithText("Needs Lock screen service").assertExists()
+        composeRule.onAllNodesWithText("Lock screen").onFirst().performClick()
+        composeRule.onNodeWithText("Allow DastLauncher to lock the screen?").assertExists()
 
-        composeRule.onAllNodesWithText("Lock screen").assertCountEquals(0)
+        assertEquals(SettingsEvent.ClockTapActionSelected(GlanceTapAction.LockScreen), events.single())
+    }
+
+    @Test
+    fun theBluetoothRowSaysWhichDeviceIsShown() {
+        val headphones = BluetoothGlanceDevice(
+            address = "00:11",
+            displayName = "Headphones",
+            icon = BluetoothDeviceIcon.Headphones,
+            batteryPercent = null,
+            alias = null,
+            manualIcon = null,
+            pinned = true,
+        )
+        val bluetooth = BluetoothSheetState(
+            enabled = true,
+            access = BluetoothAccess.Granted,
+            devices = listOf(headphones),
+            pinnedAddress = headphones.address,
+        )
+        composeRule.setContent {
+            SettingsPreviewTheme {
+                SettingsScreen(state = SettingsPreviewData.glance, onEvent = {}, bluetooth = bluetooth)
+            }
+        }
+
+        composeRule.onNodeWithText("Headphones").performScrollTo()
+        composeRule.onNodeWithText("Headphones").assertExists()
     }
 }

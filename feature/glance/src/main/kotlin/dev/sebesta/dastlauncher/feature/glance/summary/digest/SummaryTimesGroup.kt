@@ -9,7 +9,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -32,8 +33,8 @@ fun SummaryTimesGroup(
     enabled: Boolean = true,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
 ) {
-    var editing by remember { mutableStateOf<SummaryTime?>(null) }
-    var adding by remember { mutableStateOf(false) }
+    var editing by rememberSaveable(stateSaver = SummaryTimeSaver) { mutableStateOf<SummaryTime?>(null) }
+    var adding by rememberSaveable { mutableStateOf(false) }
     SegmentedCardGroup(modifier = modifier, containerColor = containerColor) {
         items(schedule.times) { time ->
             val label = rememberSummaryTimeLabel(time)
@@ -87,6 +88,11 @@ fun SummaryTimesGroup(
         )
     }
 }
+
+private val SummaryTimeSaver = Saver<SummaryTime?, String>(
+    save = { time -> time?.format() },
+    restore = SummaryTime::parse,
+)
 
 @Preview(widthDp = 360)
 @Composable

@@ -16,6 +16,7 @@ data class AppearanceSettings(
     val originalIcons: Boolean = false,
     val iconTweaks: IconTweaks = IconTweaks(),
     val customFont: CustomFont? = null,
+    val importedFont: CustomFont? = customFont,
 ) {
     companion object {
         const val MAX_HOME_DIM_PERCENT = StoredHomeSettings.MAX_DIM_PERCENT

@@ -4,8 +4,11 @@ import android.app.Activity
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetProviderInfo
 import android.os.Bundle
+import kotlinx.coroutines.flow.StateFlow
 
 interface WidgetHostGateway {
+    val providerChanges: StateFlow<Int>
+
     fun startListening()
 
     fun stopListening()

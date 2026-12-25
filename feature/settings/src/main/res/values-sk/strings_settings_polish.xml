@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Odobrať súbor písma?</string>
+  <string name="settings_font_remove_body">%1$s sa z launchera vymaže. Ak ho chcete znova použiť, pridajte súbor znova.</string>
+  <string name="settings_font_remove_confirm">Odobrať</string>
+  <string name="settings_gestures_reset_title">Obnoviť predvolené gestá?</string>
+  <string name="settings_gestures_reset_body">Všetky gestá sa vrátia k predvolenej akcii vrátane aplikácií, ktoré ste vybrali.</string>
+  <string name="settings_gestures_reset_confirm">Obnoviť</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, nasledujúci deň</string>
+  <string name="settings_rail_preview_description">Náhľad abecednej lišty so zvolenou veľkosťou písmen a rozostupom</string>
+  <string name="backup_reset_undo_failed">Nastavenia sa nepodarilo vrátiť. Skúste Vrátiť znova.</string>
+  <string name="settings_search_contacts_needs_access">Vyžaduje prístup ku kontaktom</string>
+</resources>

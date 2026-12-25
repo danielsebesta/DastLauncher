@@ -80,6 +80,7 @@
     <string name="settings_modes_card_tag">Ya da tek dokunuşla</string>
     <string name="settings_modes_card_tag_text">Arabaya veya yatağın yanına bir NFC etiketi yapıştırın ve telefonunuzu yaklaştırın. Tekrar yaklaştırınca Otomatik seçeneğine dönülür.</string>
     <string name="settings_modes_intro_next">İleri</string>
+    <string name="settings_modes_intro_position">Kart %1$d/%2$d</string>
     <string name="settings_modes_group_start">Şununla başlayın</string>
     <string name="settings_modes_group_current">Kullanılan mod</string>
     <string name="settings_modes_group_list">Modlarınız</string>

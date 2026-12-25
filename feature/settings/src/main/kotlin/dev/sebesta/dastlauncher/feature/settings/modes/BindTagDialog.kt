@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -44,7 +45,7 @@ internal fun BindTagDialog(onBind: (String) -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
     val switchedOn by rememberNfcSwitchedOn()
-    var changingTag by remember { mutableStateOf(false) }
+    var changingTag by rememberSaveable { mutableStateOf(false) }
     ReadTags(switchedOn) { tagId ->
         changingTag = TagIdentity.changesEveryTime(tagId)
         haptics.performHapticFeedback(if (changingTag) HapticFeedbackType.Reject else HapticFeedbackType.Confirm)

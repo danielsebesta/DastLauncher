@@ -82,6 +82,7 @@
   <string name="settings_modes_card_tag">O con un tocco</string>
   <string name="settings_modes_card_tag_text">Attacca un tag NFC in auto o vicino al letto e avvicina il telefono. Avvicinalo di nuovo per tornare ad Automatica.</string>
   <string name="settings_modes_intro_next">Avanti</string>
+  <string name="settings_modes_intro_position">Scheda %1$d di %2$d</string>
   <string name="settings_modes_group_start">Inizia con</string>
   <string name="settings_modes_group_current">Modalità in uso</string>
   <string name="settings_modes_group_list">Le tue modalità</string>

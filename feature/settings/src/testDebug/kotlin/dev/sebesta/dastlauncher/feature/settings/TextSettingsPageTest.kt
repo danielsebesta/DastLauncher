@@ -65,6 +65,8 @@ internal class TextSettingsPageTest : SettingsScreenTestBase() {
 
         composeRule.onAllNodesWithText("Inter").assertCountEquals(2)
         composeRule.onNodeWithText("Remove font file").performClick()
+        assertEquals(emptyList<SettingsEvent>(), events)
+        composeRule.onNodeWithText("Remove").performClick()
 
         assertEquals(SettingsEvent.CustomFontRemoved, events.single())
     }

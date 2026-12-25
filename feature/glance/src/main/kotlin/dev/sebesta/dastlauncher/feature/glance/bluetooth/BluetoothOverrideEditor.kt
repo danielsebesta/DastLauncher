@@ -31,9 +31,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -61,12 +60,7 @@ internal fun BluetoothOverrideEditor(
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
     ) {
-        Text(
-            text = stringResource(R.string.glance_bluetooth_edit_title),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.semantics { heading() },
-        )
+        SheetTitle(text = stringResource(R.string.glance_bluetooth_edit_title))
         device.displayName?.let { name ->
             Text(
                 text = name,

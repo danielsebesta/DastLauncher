@@ -84,7 +84,8 @@ class BackupDocumentsTest {
         assertTrue(provider.calls.isEmpty())
     }
 
-    private fun registerProvider() = Robolectric.buildContentProvider(RecordingProvider::class.java).create("test").get()
+    private fun registerProvider(): RecordingProvider =
+        Robolectric.buildContentProvider(RecordingProvider::class.java).create("test").get()
 
     class RecordingProvider : ContentProvider() {
         val calls = mutableListOf<String>()

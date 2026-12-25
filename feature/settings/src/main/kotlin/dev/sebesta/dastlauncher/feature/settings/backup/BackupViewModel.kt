@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.data.backup.ImportSummary
 import dev.sebesta.dastlauncher.data.backup.UnencryptedBackup
 import dev.sebesta.dastlauncher.feature.settings.R
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -65,6 +66,7 @@ internal class BackupViewModel @Inject constructor(
     private var resetUndoBytes: ByteArray? = null
     private var pendingExportUri: Uri? = null
     private var pendingImportBytes: ByteArray? = null
+    private var planning: Job? = null
 
     fun suggestedFileName(): String {
         val writtenOn = today()
@@ -283,20 +285,25 @@ internal class BackupViewModel @Inject constructor(
     }
 
     private fun toggle(section: BackupSection) {
-        if (machine.value.step !is BackupStep.Confirm) return
+        val shown = machine.value.step as? BackupStep.Confirm ?: return
         val ready = ready ?: return
         val updated = if (section in selected) selected - section else selected + section
         if (updated.isEmpty()) return
-        viewModelScope.launch {
-            machine.update { it.copy(step = BackupStep.Reading) }
-            machine.update { it.copy(step = plan(ready, updated)) }
+        selected = updated
+        machine.update { it.copy(step = BackupStep.Confirm(shown.summary.withSelection(updated))) }
+        planning?.cancel()
+        planning = viewModelScope.launch {
+            val next = plan(ready, updated)
+            machine.update { it.copy(step = next) }
         }
     }
 
     private fun restore() {
         if (machine.value.step !is BackupStep.Confirm) return
-        val plan = plan ?: return
         viewModelScope.launch {
+            planning?.join()
+            if (machine.value.step !is BackupStep.Confirm) return@launch
+            val plan = plan ?: return@launch
             machine.update { it.copy(step = BackupStep.Applying) }
             val outcome = guarded { applier.apply(plan) }
             val step = if (outcome.isSuccess) {
@@ -330,7 +337,7 @@ internal class BackupViewModel @Inject constructor(
         val bytes = resetUndoBytes ?: return
         viewModelScope.launch {
             machine.update { it.copy(step = BackupStep.Applying, notice = null) }
-            guarded {
+            val undone = guarded {
                 when (val read = BackupCodec.parse(bytes)) {
                     is BackupRefused -> error("undo snapshot unreadable")
 
@@ -344,8 +351,10 @@ internal class BackupViewModel @Inject constructor(
                     }
                 }
             }
-            resetUndoBytes = null
-            machine.update { it.copy(step = BackupStep.Idle, notice = null) }
+            if (undone.isSuccess) resetUndoBytes = null
+            machine.update {
+                it.copy(step = BackupStep.Idle, notice = if (undone.isSuccess) null else BackupNotice.UndoFailed)
+            }
         }
     }
 

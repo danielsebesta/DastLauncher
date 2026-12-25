@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Lettertypebestand verwijderen?</string>
+  <string name="settings_font_remove_body">%1$s wordt uit de launcher verwijderd. Voeg het bestand opnieuw toe om het weer te gebruiken.</string>
+  <string name="settings_font_remove_confirm">Verwijderen</string>
+  <string name="settings_gestures_reset_title">Gebaren resetten?</string>
+  <string name="settings_gestures_reset_body">Elk gebaar krijgt weer zijn standaardactie, ook de apps die je hebt gekozen.</string>
+  <string name="settings_gestures_reset_confirm">Resetten</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, volgende dag</string>
+  <string name="settings_rail_preview_description">Voorbeeld van de alfabetbalk met de gekozen lettergrootte en tussenruimte</string>
+  <string name="backup_reset_undo_failed">De instellingen konden niet worden teruggezet. Probeer Ongedaan maken opnieuw.</string>
+  <string name="settings_search_contacts_needs_access">Heeft toegang tot contacten nodig</string>
+</resources>

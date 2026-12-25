@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">إزالة ملف الخط؟</string>
+  <string name="settings_font_remove_body">سيُحذف %1$s من المشغّل. لاستخدامه مجددًا، أضف الملف مرة أخرى.</string>
+  <string name="settings_font_remove_confirm">إزالة</string>
+  <string name="settings_gestures_reset_title">إعادة تعيين الإيماءات؟</string>
+  <string name="settings_gestures_reset_body">تعود كل إيماءة إلى إجرائها الافتراضي، بما في ذلك التطبيقات التي اخترتها.</string>
+  <string name="settings_gestures_reset_confirm">إعادة تعيين</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s، في اليوم التالي</string>
+  <string name="settings_rail_preview_description">معاينة شريط الحروف بحجم الحروف والتباعد المختارين</string>
+  <string name="backup_reset_undo_failed">تعذّرت استعادة الإعدادات. جرّب تراجع مرة أخرى.</string>
+  <string name="settings_search_contacts_needs_access">يحتاج إلى الوصول إلى جهات الاتصال</string>
+</resources>

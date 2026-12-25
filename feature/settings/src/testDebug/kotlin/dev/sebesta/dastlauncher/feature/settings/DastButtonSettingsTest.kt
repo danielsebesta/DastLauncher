@@ -59,7 +59,7 @@ internal class DastButtonSettingsTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun lockScreenWhileItsServiceIsOffExplainsTheServiceInsteadOfPickingIt() {
+    fun lockScreenWhileItsServiceIsOffIsPickedAndExplainsTheService() {
         show(state.copy(lockServiceEnabled = false))
 
         composeRule.onNodeWithText("Tap").performScrollTo().performClick()
@@ -67,7 +67,9 @@ internal class DastButtonSettingsTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Allow DastLauncher to lock the screen?").assertIsDisplayed()
         composeRule.onNodeWithText("Continue").performClick()
 
-        assertEquals(listOf<SettingsEvent>(SettingsEvent.OpenAccessibilitySettingsRequested), events)
+        val picked = events.first() as SettingsEvent.DastButtonChanged
+        assertEquals(DastButtonAction.LockScreen, picked.button.tap)
+        assertEquals(SettingsEvent.OpenAccessibilitySettingsRequested, events.last())
     }
 
     @Test

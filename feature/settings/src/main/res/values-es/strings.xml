@@ -320,7 +320,6 @@
   <string name="settings_dast_action_quick_actions_summary">Un menú breve: búsqueda, lista de apps, widgets y ajustes</string>
   <string name="settings_dast_action_lock_screen">Bloquear pantalla</string>
   <string name="settings_dast_action_lock_screen_summary">Bloquea el teléfono</string>
-  <string name="settings_dast_action_lock_screen_off">Activa el servicio de bloqueo en Gestos para usar esta acción</string>
   <string name="settings_dast_action_notification_shade">Panel de notificaciones</string>
   <string name="settings_dast_action_notification_shade_summary">Despliega las notificaciones del sistema</string>
   <string name="settings_dast_action_add_widget">Añadir widget</string>
@@ -452,12 +451,12 @@
   <string name="settings_root_theme">Tema oscuro, atenuación</string>
   <string name="settings_root_icons">Paquete de iconos, forma</string>
   <string name="settings_root_text">Fuente, tamaño, idioma</string>
-  <string name="settings_root_home">Favoritos, sugerencias, rotación</string>
+  <string name="settings_root_home">App de inicio, sugerencias, rotación</string>
   <string name="settings_root_rail">Tamaño, separación, posición</string>
   <string name="settings_root_glance">Estilo del reloj, pasos, Bluetooth</string>
   <string name="settings_root_dast_button">Acciones al tocar y deslizar</string>
   <string name="settings_root_modes">Horarios, etiquetas NFC</string>
-  <string name="settings_root_notifications">Puntos, vistas previas, resumen</string>
+  <string name="settings_root_notifications">Acceso, No molestar, resumen</string>
   <string name="settings_root_gestures">Deslizar, tocar, bloqueo de pantalla</string>
   <string name="settings_root_search">Web, contactos, calculadora</string>
   <string name="settings_root_backup">Exportar, importar, restablecer</string>

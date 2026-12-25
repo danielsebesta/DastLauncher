@@ -338,7 +338,6 @@
   <string name="settings_dast_action_quick_actions_summary">قائمة للبحث وقائمة التطبيقات والأدوات والإعدادات</string>
   <string name="settings_dast_action_lock_screen">قفل الشاشة</string>
   <string name="settings_dast_action_lock_screen_summary">قفل الشاشة</string>
-  <string name="settings_dast_action_lock_screen_off">فعّل خدمة قفل الشاشة في الإيماءات</string>
   <string name="settings_dast_action_notification_shade">لوحة الإشعارات</string>
   <string name="settings_dast_action_notification_shade_summary">فتح الإشعارات</string>
   <string name="settings_dast_action_add_widget">إضافة أداة</string>
@@ -476,12 +475,12 @@
   <string name="settings_root_theme">المظهر الداكن والتعتيم</string>
   <string name="settings_root_icons">حزمة الأيقونات والشكل</string>
   <string name="settings_root_text">الخط والحجم واللغة</string>
-  <string name="settings_root_home">المفضلة والاقتراحات والتدوير</string>
+  <string name="settings_root_home">تطبيق الشاشة الرئيسية والاقتراحات والتدوير</string>
   <string name="settings_root_rail">الحجم والمسافة والموضع</string>
   <string name="settings_root_glance">نمط الساعة والخطوات والبلوتوث</string>
   <string name="settings_root_dast_button">إجراءات النقر والسحب</string>
   <string name="settings_root_modes">الجداول وبطاقات NFC</string>
-  <string name="settings_root_notifications">الشارات والمعاينات والملخص</string>
+  <string name="settings_root_notifications">الوصول، عدم الإزعاج، الملخص</string>
   <string name="settings_root_gestures">السحب والنقر وقفل الشاشة</string>
   <string name="settings_root_search">بحث الويب وجهات الاتصال والحاسبة</string>
   <string name="settings_root_backup">التصدير والاستيراد وإعادة التعيين</string>

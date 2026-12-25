@@ -73,7 +73,7 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 |---|---|---|---|---|
 | Home role | Role | Setup guide; "not home" card; Settings > Home screen | Become the screen Home opens; unlocks shortcuts, pin requests, profile controls | Rules S6, 10, 11 |
 | Notification access | Special access, restricted | Setup guide; turning on Previews or media controls; the card in the Row popup's notification area | Show each app's newest notification and control playing media; content stays in memory, is never saved, and cannot leave the phone | Previews, Row popup notifications and media controls hide; row shows "Needs access"; a listener that is granted but disconnected appears under "Needs attention" (notifications spec) |
-| Contacts | Runtime | First query while contact search is on (inline card in the category) | Find people by name or number as you type | Card offers "Grant" or "Turn off contact search" (search spec) |
+| Contacts | Runtime | First query while contact search is on (inline card in the category) | Find people by name or number as you type | Card offers "Grant" or "Turn off contact search" (search spec). Turning the Contacts switch on in Settings asks at once; a refusal turns the switch back off, and while access is missing the switch reads off with "Needs access to contacts" |
 | Usage access | Special access, restricted since Android 15 | Setup guide; Settings > Search and Home, where a feature uses it | Suggest the most used apps and count screen time; read on the phone, never sent | Suggestions fall back to what was opened from DastLauncher; row shows "Needs access" |
 | Bluetooth | Runtime since Android 12 | Setup guide; turning on the Bluetooth line | Show the battery of connected headphones or a watch | The line asks for access or stays off (glance spec) |
 | Steps | Runtime, Android 14+ (Health Connect) | Turning on Steps in the home menu or in Settings > Clock and header | Show the steps of today next to the date | The switch stays off (glance spec) |
@@ -119,7 +119,7 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 
 31. One search bar covers every row of every section. It matches row titles, summaries, section names and hidden synonyms, ignoring case and accents, in the current UI language plus English, so "dark" works in Czech.
 32. Synonyms cover the words people bring from other launchers: left-handed, drawer, dock, badges, dots, night mode, wallpaper, lock, double tap, export, restore, language, jazyk and similar.
-33. Results show the row title and its section path. Choosing one opens the section, scrolls to the row and highlights it for a moment. No match shows "No settings match" and the query.
+33. Results show the row title and its section path. Choosing one opens the section, scrolls to the row and highlights it for a moment. A row of the mode editor opens the editor of the active mode, or else of the first mode, and highlights the row there; with no mode yet it highlights "Add mode". No match shows "No settings match" and the query.
 34. The same index feeds the launcher's own settings results in global search (search spec).
 
 ### Lock-out detection

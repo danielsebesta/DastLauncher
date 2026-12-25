@@ -63,7 +63,7 @@ internal fun BackupScreen(
                 ) { notice ->
                     BackupNoticeLine(
                         notice = notice,
-                        onUndoReset = if (notice == BackupNotice.SettingsReset) {
+                        onUndoReset = if (notice == BackupNotice.SettingsReset || notice == BackupNotice.UndoFailed) {
                             { onEvent(BackupEvent.UndoResetRequested) }
                         } else {
                             null

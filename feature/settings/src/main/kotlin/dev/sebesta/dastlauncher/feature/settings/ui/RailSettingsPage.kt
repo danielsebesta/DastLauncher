@@ -38,12 +38,13 @@ internal fun RailSettingsPage(
             shown = state.home.showRail,
         )
         SettingsCardGroup {
+            showRail(state, onEvent)
             railLook(state.home.railLook, enabled && state.home.showRail, onPreview = { look = it }) {
                 onEvent(SettingsEvent.RailLookChanged(it))
             }
         }
         SettingsCardGroup {
-            railVisibility(state, onEvent)
+            railLettersOnHome(state, onEvent)
             setting(SearchableSetting.ThumbSide) {
                 SettingsValueRow(
                     title = stringResource(R.string.settings_thumb_side_title),
@@ -87,7 +88,7 @@ private fun SettingsCardGroupScope.railLook(
             value = look.letterSp,
             valueRange = RailLook.LetterRange,
             step = RailLook.LETTER_STEP_SP,
-            valueLabel = { "$it" },
+            valueLabel = { stringResource(R.string.settings_rail_letter_size_value, it) },
             onValueChangeFinished = { onChange(look.copy(letterSp = it)) },
             enabled = enabled,
             onValueChange = { onPreview(look.copy(letterSp = it)) },
@@ -107,16 +108,19 @@ private fun SettingsCardGroupScope.railLook(
     }
 }
 
-private fun SettingsCardGroupScope.railVisibility(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
-    val enabled = !state.isLoading
+private fun SettingsCardGroupScope.showRail(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
     setting(SearchableSetting.ShowRail) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_rail_title),
             checked = state.home.showRail,
             onCheckedChange = { onEvent(SettingsEvent.ShowRailChanged(it)) },
-            enabled = enabled,
+            enabled = !state.isLoading,
         )
     }
+}
+
+private fun SettingsCardGroupScope.railLettersOnHome(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
+    val enabled = !state.isLoading
     setting(SearchableSetting.RailLettersOnHome) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_rail_letters_on_home_title),

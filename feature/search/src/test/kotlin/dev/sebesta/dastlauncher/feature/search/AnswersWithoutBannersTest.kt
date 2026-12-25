@@ -24,7 +24,7 @@ class AnswersWithoutBannersTest {
             isBestMatchFinal = true,
             isComplete = true,
         )
-        val mapped = SearchResponseMapper(AppIndex(status = AppIndexStatus.Ready))
+        val mapped = SearchResponseMapper(AppIndex.Loading.copy(status = AppIndexStatus.Ready))
             .map(response, listOf(SearchBanner.Contacts), selectedFilter = null)
         return (mapped.body as SearchBody.Results).blocks.map { it.source to (it is SearchBlock.Banner) }
     }

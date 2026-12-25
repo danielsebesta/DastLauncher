@@ -1,6 +1,11 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -30,6 +35,18 @@ internal class ModesIntroTest {
             composeRule.onNodeWithText("Next").performScrollTo().performClick()
             composeRule.waitForIdle()
         }
+    }
+
+    @Test
+    fun theDotsTellTalkBackWhichCardIsShownAndAnnounceTheNext() {
+        show(ModesUiState(nfcAvailable = true))
+        val dots = composeRule.onNode(hasContentDescription("Card 1 of 4"))
+        dots.assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+
+        composeRule.onNodeWithText("Next").performScrollTo().performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNode(hasContentDescription("Card 2 of 4")).assertExists()
     }
 
     @Test

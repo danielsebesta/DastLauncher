@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -32,6 +32,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
@@ -71,8 +73,14 @@ internal fun WidgetStackHost(
     val pageLabel = stringResource(R.string.widgets_stack_page, currentPage + 1, members.size)
     val currentOnBoundsChange by rememberUpdatedState(onBoundsChange)
 
+    val haptics by rememberUpdatedState(rememberDastHaptics())
+    var askedPage by remember(stack.id) { mutableStateOf<Int?>(null) }
     LaunchedEffect(stack.id) {
+        var settled = pagerState.settledPage
         snapshotFlow { pagerState.settledPage }.collect { page ->
+            if (page != settled && page != askedPage) haptics.perform(DastHaptic.Snap)
+            settled = page
+            askedPage = null
             actions.onStackPageSelected?.invoke(stack.id, page)
         }
     }
@@ -85,6 +93,7 @@ internal fun WidgetStackHost(
 
     fun goToPage(page: Int) {
         val target = page.coerceIn(0, members.lastIndex)
+        askedPage = target
         scope.launch {
             if (reducedMotion) pagerState.scrollToPage(target) else pagerState.animateScrollToPage(target)
         }
@@ -215,15 +224,9 @@ private fun StackedWidgetPage(
     val currentOnViewReady by rememberUpdatedState(onViewReady)
     val currentOnTouchDown by rememberUpdatedState(onTouchDown)
     val appWidgetId = placement.appWidgetId
-    val info = remember(appWidgetId) { session.infoFor(placement) }
-    var reloads by remember { mutableIntStateOf(0) }
-    val view = remember(appWidgetId, reloads) {
-        if (appWidgetId != null && info != null) {
-            runCatching { session.createView(appWidgetId, info) }.getOrNull()
-        } else {
-            null
-        }
-    }
+    val hosted = rememberHostedWidget(placement, session)
+    val info = hosted.info
+    val view = hosted.view
     DisposableEffect(view) {
         currentOnViewReady(placement.uuid, view)
         onDispose { currentOnViewReady(placement.uuid, null) }
@@ -241,7 +244,7 @@ private fun StackedWidgetPage(
         placement = placement,
         info = info,
         view = view,
-        onReload = { reloads++ },
+        onReload = hosted.onReload,
         index = pageIndex,
         totalCount = pageCount,
         actions = actions,

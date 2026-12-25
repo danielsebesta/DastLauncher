@@ -80,6 +80,7 @@
     <string name="settings_modes_card_tag">Oder mit einer Berührung</string>
     <string name="settings_modes_card_tag_text">Klebe einen NFC-Tag ins Auto oder ans Bett und halte dein Telefon daran. Beim nächsten Mal gilt wieder „Automatisch“.</string>
     <string name="settings_modes_intro_next">Weiter</string>
+    <string name="settings_modes_intro_position">Karte %1$d von %2$d</string>
     <string name="settings_modes_group_start">Beginne mit</string>
     <string name="settings_modes_group_current">Aktiver Modus</string>
     <string name="settings_modes_group_list">Deine Modi</string>

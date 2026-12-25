@@ -84,6 +84,7 @@
   <string name="settings_modes_card_tag">Nebo jedním přiložením</string>
   <string name="settings_modes_card_tag_text">Nalepte NFC štítek do auta nebo k posteli a přiložte k němu telefon. Dalším přiložením se vrátíte na Automaticky.</string>
   <string name="settings_modes_intro_next">Další</string>
+  <string name="settings_modes_intro_position">Karta %1$d z %2$d</string>
   <string name="settings_modes_group_start">Začněte s</string>
   <string name="settings_modes_group_current">Aktuální režim</string>
   <string name="settings_modes_group_list">Vaše režimy</string>

@@ -71,7 +71,7 @@
   <string name="settings_rail_spacing_title">Separación entre letras</string>
   <string name="settings_search_synonyms_rail_size">letras más grandes, ampliar, pulgar, zona táctil</string>
   <string name="settings_search_synonyms_rail_spacing">más juntas, más separadas, espacio, altura, estirar</string>
-  <string name="settings_rail_letters_on_home_title">Letras en la pantalla de inicio</string>
+  <string name="settings_rail_letters_on_home_title">Letras en la pantalla principal</string>
   <string name="settings_rail_letters_on_home_summary">Si no, al tocar el borde</string>
   <string name="settings_tick_title">Respuesta táctil</string>
   <string name="settings_suggestions_title">Apps sugeridas</string>

@@ -9,6 +9,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
@@ -20,6 +21,8 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.rail.RailSetup
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
@@ -172,9 +175,11 @@ private fun rememberWidgetMessages(
 ): SnackbarHostState {
     val snackbarHost = remember { SnackbarHostState() }
     val notAdded = stringResource(R.string.widgets_not_added)
+    val haptics by rememberUpdatedState(rememberDastHaptics())
     LaunchedEffect(state.message) {
         if (state.message == WidgetsMessage.NotAdded) {
             viewModel.onEvent(WidgetsEvent.MessageShown)
+            haptics.perform(DastHaptic.Error)
             snackbarHost.showSnackbar(notAdded)
         }
     }

@@ -52,7 +52,10 @@ internal fun Modifier.dastSwipeUp(
         }
         val velocityUp = -tracker.calculateVelocity().y
         onProgress(0f)
-        if (completed && isSwipeUp(travelUp, velocityUp, thresholdPx, flickPxPerSecond)) onSwipe()
+        if (completed && isSwipeUp(travelUp, velocityUp, thresholdPx, flickPxPerSecond)) {
+            if (!reached) onThreshold()
+            onSwipe()
+        }
     }
 }
 

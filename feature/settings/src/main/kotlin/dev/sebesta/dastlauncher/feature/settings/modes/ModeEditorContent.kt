@@ -1,8 +1,8 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -234,13 +234,14 @@ private fun ModeEditorActions(canDelete: Boolean, canSave: Boolean, onSave: () -
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (canDelete) {
-            TextButton(
-                onClick = onDelete,
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            ) { Text(stringResource(R.string.settings_mode_delete)) }
+        Box(Modifier.weight(1f)) {
+            if (canDelete) {
+                TextButton(
+                    onClick = onDelete,
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) { Text(stringResource(R.string.settings_mode_delete)) }
+            }
         }
-        Spacer(Modifier.weight(1f))
         Button(onClick = onSave, enabled = canSave) { Text(stringResource(R.string.settings_mode_save)) }
     }
 }

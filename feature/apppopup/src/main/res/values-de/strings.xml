@@ -37,7 +37,7 @@
   <string name="apppopup_adjust_source_automatic">Automatisch</string>
   <string name="apppopup_adjust_source_symbol">Nur Zeichen</string>
   <string name="apppopup_adjust_source_whole">Ganzes Symbol</string>
-  <string name="apppopup_adjust_source_colour">Originalfarben</string>
+  <string name="apppopup_adjust_source_colour">Echte Farben</string>
   <string name="apppopup_adjust_invert">Umkehren</string>
   <string name="apppopup_adjust_size">Größe</string>
   <string name="apppopup_adjust_thickness">Stärke</string>

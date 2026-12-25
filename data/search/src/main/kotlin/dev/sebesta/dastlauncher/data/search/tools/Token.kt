@@ -3,9 +3,11 @@ package dev.sebesta.dastlauncher.data.search.tools
 import java.math.BigDecimal
 
 internal sealed interface Token {
-    data class Number(val value: BigDecimal) : Token
+    data class Number(val value: BigDecimal, val hasBasePrefix: Boolean = false) : Token
 
     data class Operator(val symbol: Char) : Token
+
+    data class Bitwise(val operation: BitwiseOperation) : Token
 
     data class Comparison(val symbol: String) : Token
 
@@ -30,4 +32,8 @@ internal sealed interface Token {
     data object Exclamation : Token
 
     data object Percent : Token
+
+    data object Of : Token
+
+    data object Complement : Token
 }

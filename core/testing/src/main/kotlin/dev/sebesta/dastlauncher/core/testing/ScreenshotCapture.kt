@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.core.testing
 
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.captureToImage
 import androidx.core.graphics.get
@@ -32,12 +33,20 @@ private fun SemanticsNodeInteraction.pollSettledCapture(waitForIdle: () -> Unit)
     for (attempt in 1..SETTLED_CAPTURE_MAX_ATTEMPTS) {
         waitForIdle()
         val bitmap = captureToImage().asAndroidBitmap()
-        val settled = lastBitmap?.sameAs(bitmap) == true && !isBlankCaptureSamples(captureSamples(bitmap))
+        val blank = isBlankCaptureSamples(captureSamples(bitmap))
+        if (blank) {
+            redraw()
+        } else if (lastBitmap?.sameAs(bitmap) == true) {
+            return bitmap
+        }
         lastBitmap = bitmap
-        if (settled) return bitmap
         if (attempt < SETTLED_CAPTURE_MAX_ATTEMPTS) Thread.sleep(SETTLED_CAPTURE_RETRY_DELAY_MS)
     }
     return lastBitmap
+}
+
+private fun SemanticsNodeInteraction.redraw() {
+    (fetchSemanticsNode().root as? ViewRootForTest)?.view?.rootView?.invalidate()
 }
 
 internal fun captureSamples(bitmap: Bitmap): List<Int> {

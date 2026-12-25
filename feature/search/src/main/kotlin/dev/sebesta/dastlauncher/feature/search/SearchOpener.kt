@@ -47,6 +47,7 @@ internal class SearchOpener @Inject constructor(
 
         is ToolResult.Calculation -> when (val answer = result.result) {
             is CalculatorResult.Value -> copy(answer.text)
+            is CalculatorResult.Bases -> copy(answer.lead.digits)
             is CalculatorResult.BooleanValue -> copyBoolean(answer.value)
             is CalculatorResult.Failure -> copy(null)
         }

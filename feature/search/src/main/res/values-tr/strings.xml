@@ -38,6 +38,7 @@
     <string name="search_action_copy_number">%1$s öğesini kopyala</string>
     <string name="search_calculation_description">%1$s, %2$s eder</string>
     <string name="search_calculation_result">= %1$s</string>
+    <string name="search_base_other">Taban %1$d</string>
     <string name="search_conversion_description">%1$s, %2$s eder</string>
     <string name="search_conversion_result">= %1$s</string>
     <string name="search_timezone_description">%1$s: %2$s</string>

@@ -1,15 +1,10 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.data.search.tools.DateOffsetResult
 import dev.sebesta.dastlauncher.data.search.tools.TimeZoneDifferenceResult
@@ -46,22 +41,13 @@ internal fun DateOffsetResultRow(
     val shownDate = remember(result.date) { formatDate(result.date) }
     val phrase = dateOffsetPhrase(result.dayOffset)
     val value = stringResource(R.string.search_date_offset_value, shownDate, phrase)
-    val answer = stringResource(R.string.search_date_offset_result, value)
-    val description = stringResource(R.string.search_date_offset_description, result.echo, value)
-    val copyDate = stringResource(R.string.search_action_copy_number, result.date.toString())
-    ToolListItem(
-        headline = answer,
-        overline = result.echo,
-        highlighted = highlighted,
-        modifier = modifier
-            .semantics { contentDescription = description }
-            .clip(MaterialTheme.shapes.extraLarge)
-            .combinedClickable(
-                onClickLabel = copyDate,
-                onClick = { onCopy(result.date.toString()) },
-                onLongClick = { onCopy(value) },
-            ),
+    val line = ToolLine(
+        text = stringResource(R.string.search_date_offset_result, value),
+        description = stringResource(R.string.search_date_offset_description, result.echo, value),
+        copied = result.date.toString(),
+        copiedInFull = value,
     )
+    ToolCard(result.echo, listOf(line), highlighted, onCopy, modifier)
 }
 
 @Composable
@@ -94,22 +80,13 @@ internal fun TimeZoneDifferenceResultRow(
 ) {
     val result = row.result
     val value = timeZoneDifferenceValue(result.minutes)
-    val answer = stringResource(R.string.search_timezone_difference_result, value)
-    val description = stringResource(R.string.search_timezone_difference_description, result.echo, value)
-    val copyValue = stringResource(R.string.search_action_copy_number, timeZoneDifferenceCopyText(result.minutes))
-    ToolListItem(
-        headline = answer,
-        overline = result.echo,
-        highlighted = highlighted,
-        modifier = modifier
-            .semantics { contentDescription = description }
-            .clip(MaterialTheme.shapes.extraLarge)
-            .combinedClickable(
-                onClickLabel = copyValue,
-                onClick = { onCopy(timeZoneDifferenceCopyText(result.minutes)) },
-                onLongClick = { onCopy(value) },
-            ),
+    val line = ToolLine(
+        text = stringResource(R.string.search_timezone_difference_result, value),
+        description = stringResource(R.string.search_timezone_difference_description, result.echo, value),
+        copied = timeZoneDifferenceCopyText(result.minutes),
+        copiedInFull = value,
     )
+    ToolCard(result.echo, listOf(line), highlighted, onCopy, modifier)
 }
 
 @Composable

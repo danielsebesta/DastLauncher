@@ -12,7 +12,7 @@ internal object SearchLayout {
 
     val RowContentPadding = PaddingValues(horizontal = RowInset, vertical = Spacing.Small)
 
-    val ToolContentPadding = PaddingValues(horizontal = Margin, vertical = Spacing.Medium)
+    val ToolContentPadding = PaddingValues(horizontal = Margin, vertical = Spacing.Small)
 
     val HeadingPadding = PaddingValues(start = ContentStart, end = ContentStart, top = Spacing.Small)
 }

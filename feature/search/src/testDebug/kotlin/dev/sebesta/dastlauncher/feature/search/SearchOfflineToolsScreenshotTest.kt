@@ -32,6 +32,13 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+private val STANDARD = listOf(
+    ScreenshotVariant.Light,
+    ScreenshotVariant.Dark,
+    ScreenshotVariant.FontScale200,
+    ScreenshotVariant.Rtl,
+)
+
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -85,8 +92,11 @@ internal class SearchOfflineToolsScreenshotTest(
         )
     }
 
-    internal enum class Screen(val state: SearchUiState) {
+    internal enum class Screen(val state: SearchUiState, val variants: List<ScreenshotVariant> = STANDARD) {
         ZoneTool(SearchPreviewData.timeZone),
+        Bases(SearchPreviewData.bases),
+        NegativeBinary(SearchPreviewData.negativeBinary, listOf(ScreenshotVariant.FontScale200)),
+        ToolAboveApps(SearchPreviewData.toolAboveApps),
         BangChip(SearchPreviewData.bang),
         HiddenBadge(SearchPreviewData.hiddenApp),
     }
@@ -97,12 +107,7 @@ internal class SearchOfflineToolsScreenshotTest(
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
         fun parameters(): List<Array<Any>> = Screen.entries.flatMap { screen ->
-            listOf(
-                ScreenshotVariant.Light,
-                ScreenshotVariant.Dark,
-                ScreenshotVariant.FontScale200,
-                ScreenshotVariant.Rtl,
-            ).map { variant -> arrayOf(screen, variant) }
+            screen.variants.map { variant -> arrayOf(screen, variant) }
         }
     }
 }

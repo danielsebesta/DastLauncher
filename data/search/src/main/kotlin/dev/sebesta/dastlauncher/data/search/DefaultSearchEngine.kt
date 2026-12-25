@@ -115,12 +115,17 @@ internal class DefaultSearchEngine(
 
         private fun response(): SearchResponse {
             val grouped = bySource()
-            val blocks = SearchSource.entries.filter { it.isBlock }.mapNotNull { source ->
+            val order = BlockOrder.of(grouped[SearchSource.Tools].orEmpty())
+            val blocks = BLOCK_SOURCES.sortedBy(order::positionOf).mapNotNull { source ->
                 grouped[source]?.takeIf { it.isNotEmpty() }?.let { ResultBlock(source, it) }
             }
             val chips = grouped[SearchSource.TypedValues].orEmpty() + grouped[SearchSource.Web].orEmpty()
             val complete = active.all { it in settled }
             return SearchResponse(text, blocks, chips, bestMatch, decided || active.isEmpty(), complete)
         }
+    }
+
+    private companion object {
+        val BLOCK_SOURCES = SearchSource.entries.filter { it.isBlock }
     }
 }

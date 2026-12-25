@@ -42,8 +42,8 @@ internal fun destructiveListItemColors(): ListItemColors {
     return ListItemDefaults.colors(
         containerColor = Color.Transparent,
         disabledContainerColor = Color.Transparent,
-        headlineColor = error,
-        leadingIconColor = error,
-        trailingIconColor = error,
+        contentColor = error,
+        leadingContentColor = error,
+        trailingContentColor = error,
     )
 }

@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.data.search
 
-class BlockOrder private constructor(private val toolsLead: Boolean) {
+class BlockOrder private constructor(val toolsLead: Boolean) {
     fun positionOf(source: SearchSource): Int =
         if (toolsLead && source == SearchSource.Tools) LEADING else source.ordinal
 

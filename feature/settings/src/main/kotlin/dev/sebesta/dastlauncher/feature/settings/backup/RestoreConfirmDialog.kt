@@ -60,8 +60,13 @@ internal fun RestoreConfirmDialog(
                     modifier = Modifier.padding(top = Spacing.Medium),
                     style = MaterialTheme.typography.titleSmall,
                 )
+                val lastTicked = summary.selectedSections.singleOrNull()
                 summary.sections.forEach { section ->
-                    RestoreSectionRow(section = section, onToggle = onToggle)
+                    RestoreSectionRow(
+                        section = section,
+                        onToggle = onToggle,
+                        enabled = section.section != lastTicked,
+                    )
                 }
                 if (summary.invalidSections.isNotEmpty()) {
                     Text(text = invalidSectionsText(summary.invalidSections))
@@ -103,12 +108,14 @@ internal fun RestoreSectionRow(
     section: RestoreSection,
     onToggle: (BackupSection) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .toggleable(
                 value = section.isSelected,
+                enabled = enabled,
                 role = Role.Checkbox,
                 onValueChange = { onToggle(section.section) },
             )
@@ -117,9 +124,10 @@ internal fun RestoreSectionRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
     ) {
-        Checkbox(checked = section.isSelected, onCheckedChange = null)
+        Checkbox(checked = section.isSelected, onCheckedChange = null, enabled = enabled)
         Text(
             text = stringResource(section.section.title()),
+            modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.bodyLarge,
         )
         Text(

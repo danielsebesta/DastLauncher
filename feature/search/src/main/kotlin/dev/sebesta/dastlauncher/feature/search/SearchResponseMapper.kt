@@ -36,7 +36,8 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         val rowBlocks = response?.blocks.orEmpty().mapNotNull { rowsOf(it, selectedFilter) }
         val chips = response?.let(::chipsOf).orEmpty()
         val order = BlockOrder.of(response)
-        val blocks = (rowBlocks + bannerBlocks(response?.text.orEmpty(), banners, rowBlocks))
+        val offered = banners.takeUnless { order.toolsLead }.orEmpty()
+        val blocks = (rowBlocks + bannerBlocks(response?.text.orEmpty(), offered, rowBlocks))
             .sortedBy { order.positionOf(it.source) }
         val appsLoading = index.status == AppIndexStatus.Loading
         val body = if (blocks.isEmpty() && !appsLoading && response != null) {

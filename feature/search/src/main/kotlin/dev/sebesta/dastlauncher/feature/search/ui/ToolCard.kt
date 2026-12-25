@@ -125,7 +125,7 @@ private fun ToolCardLine(
 @Composable
 private fun LabelledAnswer(line: ToolLine, isAnswer: Boolean, labelWidth: Dp) {
     val typography = MaterialTheme.typography
-    val isLarge = isAnswer && line.text.length <= LONGEST_LARGE_ANSWER
+    val isLarge = isAnswer && line.copied != null && line.text.length <= LONGEST_LARGE_ANSWER
     val style = if (isLarge) typography.headlineMedium else typography.titleLarge
     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
         if (line.label != null) {

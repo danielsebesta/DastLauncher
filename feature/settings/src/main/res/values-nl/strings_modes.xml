@@ -80,6 +80,7 @@
     <string name="settings_modes_card_tag">Of met één aanraking</string>
     <string name="settings_modes_card_tag_text">Plak een NFC-tag in de auto of naast je bed en houd je telefoon ertegen. Nog een keer en je bent terug bij Automatisch.</string>
     <string name="settings_modes_intro_next">Volgende</string>
+    <string name="settings_modes_intro_position">Kaart %1$d van %2$d</string>
     <string name="settings_modes_group_start">Begin met</string>
     <string name="settings_modes_group_current">Modus in gebruik</string>
     <string name="settings_modes_group_list">Je modi</string>

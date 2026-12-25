@@ -12,6 +12,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Changed
 - Answers in Search are a card right by the search field, above the apps. A tap copies the answer and confirms it with a check mark.
+- Settings and sheets run to the bottom of the screen: what you scroll passes under the gesture bar instead of being cut off above it.
+- "Reset gestures" and "Remove font file" ask first, and everything that deletes or resets looks like it.
+- "Lock screen" can be chosen in every list of actions, also before its service is on, and then says what it needs.
 - Vibrations follow one rule everywhere. A long press feels like a long press on Home too, sliders and widget stacks tick at every step, closing Search or a card by a swipe is felt once, and nothing vibrates twice for one gesture.
 - Going home with the gesture, the window of the app turns into its icon: the icon grows out of the middle of the window, shrinks with it and settles in its place.
 - Every letter of the alphabet rail stays at the same height: at rest, under your finger, in the app list and when you choose a widget. Under the finger the letters only bow sideways. The sliders replace the three sizes and "Rail moves with your finger"; your choice carries over.
@@ -20,6 +23,12 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Fixed
 - `512 KB` in Search means kilobytes, not kilobits, and large conversions no longer round their whole digits (`1 TiB to B`).
 - Words such as "pie" no longer turn into a calculation in Search.
+- Trying another font no longer deletes the font file you imported.
+- The arrow at the top of Settings does the same as Back: it leaves the editor of a mode, not the whole page, and waits while a backup runs.
+- "Invert colors" works with Material You icons too.
+- Settings: ticking parts of a backup no longer closes the dialog, search opens the row it found also for modes, the notification banner can be dismissed, Contacts is off while access is missing, and dialogs survive turning the phone.
+- TalkBack reads each slider once, with its value and unit, and says which card of the introduction to Modes is shown.
+- Clearer wording in Spanish, French, Hungarian, Hebrew and German; labels no longer break inside a word at large font sizes.
 - When an app disappears while its sheet or card is open, a message says so instead of the sheet just closing.
 - A widget whose app was uninstalled turns into "Widget unavailable" right away and offers a replacement.
 - Turning the phone keeps the name you are typing for an app, a folder or a shortcut.

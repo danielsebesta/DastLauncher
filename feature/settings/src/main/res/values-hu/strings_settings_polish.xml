@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_font_remove_title">Eltávolítod a betűtípusfájlt?</string>
+  <string name="settings_font_remove_body">A(z) %1$s törlődik az indítóból. Újbóli használatához add hozzá újra a fájlt.</string>
+  <string name="settings_font_remove_confirm">Eltávolítás</string>
+  <string name="settings_gestures_reset_title">Visszaállítod a kézmozdulatokat?</string>
+  <string name="settings_gestures_reset_body">Minden kézmozdulat visszakapja az alapértelmezett műveletét, a kiválasztott alkalmazásokat is beleértve.</string>
+  <string name="settings_gestures_reset_confirm">Visszaállítás</string>
+  <string name="settings_mode_schedule_end_next_day">%1$s, másnap</string>
+  <string name="settings_rail_preview_description">Az ábécésáv előnézete a választott betűmérettel és térközzel</string>
+  <string name="backup_reset_undo_failed">A beállításokat nem sikerült visszaállítani. Próbáld újra a Visszavonást.</string>
+  <string name="settings_search_contacts_needs_access">Névjegy-hozzáférés kell</string>
+</resources>

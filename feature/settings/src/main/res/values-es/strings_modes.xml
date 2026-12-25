@@ -23,7 +23,7 @@
   <string name="settings_mode_name_counter">%1$d de %2$d</string>
   <string name="settings_mode_favourites">Favoritos en este modo</string>
   <string name="settings_mode_hidden">Ocultas en este modo</string>
-  <string name="settings_mode_favourites_same">Los mismos que en el inicio</string>
+  <string name="settings_mode_favourites_same">Como en la pantalla principal</string>
   <plurals name="settings_mode_apps_count">
     <item quantity="one">%1$d app</item>
     <item quantity="many">%1$d apps</item>
@@ -73,7 +73,7 @@
   <string name="settings_mode_app_work">Trabajo</string>
   <string name="settings_modes_scene_work">Trabajo</string>
   <string name="settings_modes_scene_evening">Noche</string>
-  <string name="settings_modes_intro_title">Un inicio para cada momento del día</string>
+  <string name="settings_modes_intro_title">Una pantalla principal para cada momento del día</string>
   <string name="settings_modes_intro_text">Un modo cambia tus favoritos, oculta las apps que no necesitas ahora y puede cambiar el fondo.</string>
   <string name="settings_modes_card_calm">Menos distracciones</string>
   <string name="settings_modes_card_calm_text">Por la noche sin trabajo, en el trabajo sin juegos. Las apps ocultas siguen instaladas.</string>
@@ -82,6 +82,7 @@
   <string name="settings_modes_card_tag">O con un toque</string>
   <string name="settings_modes_card_tag_text">Pega una etiqueta NFC en el coche o junto a la cama y acerca el teléfono. Acércalo otra vez para volver a Automático.</string>
   <string name="settings_modes_intro_next">Siguiente</string>
+  <string name="settings_modes_intro_position">Tarjeta %1$d de %2$d</string>
   <string name="settings_modes_group_start">Empieza con</string>
   <string name="settings_modes_group_current">Modo en uso</string>
   <string name="settings_modes_group_list">Tus modos</string>

@@ -248,7 +248,7 @@ The parser is our own. The text is a calculation only if all of it parses and it
 | App index still loading | A loading row in the apps block; other blocks work | The typed text is applied as soon as the index is ready |
 | No results | "No results" with the text; the default web chip is the best match | Enter searches the web; edit the text |
 | Source failed or timed out | Its block is absent; no message | The next keystroke runs it again |
-| Permission missing (contacts, calendar, files) | An outlined card in the block's place once the text is long enough for that source | "Allow" asks for the permission, or opens the app's system settings page if the system no longer asks; "Turn off" disables the source |
+| Permission missing (contacts, calendar, files) | An outlined card in the block's place once the text is long enough for that source, but not beside a tool answer that was asked for (rule 9) | "Allow" asks for the permission, or opens the app's system settings page if the system no longer asks; "Turn off" disables the source |
 | Not the home app | The same card in the shortcuts block; Private Space apps absent | "Set as home app" opens the system's home-app choice; "Turn off" |
 | Work profile paused | Work apps dimmed; TalkBack reads "paused" | Tap to turn work apps on |
 | Private Space locked | Nothing | Unlock it where the profiles spec says |

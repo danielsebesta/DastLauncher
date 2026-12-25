@@ -5,11 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -29,6 +25,7 @@ import dev.sebesta.dastlauncher.core.ui.back.BackPreviewHandler
 import dev.sebesta.dastlauncher.core.ui.back.rememberBackPreview
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
@@ -36,6 +33,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.LocalSettingHighlight
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingHighlight
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootList
+import dev.sebesta.dastlauncher.feature.settings.ui.settingsPageInsets
 
 @Composable
 internal fun SettingsScreen(
@@ -46,6 +44,7 @@ internal fun SettingsScreen(
     clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
     clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
+    bluetooth: BluetoothSheetState = BluetoothSheetState(),
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val backPreview = rememberBackPreview()
@@ -74,6 +73,7 @@ internal fun SettingsScreen(
                         clockStyle = clockStyle,
                         clockTapAction = clockTapAction,
                         dateTapAction = dateTapAction,
+                        bluetooth = bluetooth,
                     )
                 }
             }
@@ -91,9 +91,7 @@ private fun SettingsRootScaffold(
     Column(
         Modifier
             .fillMaxSize()
-            .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
-            )
+            .windowInsetsPadding(settingsPageInsets())
             .nestedScroll(scroll.nestedScrollConnection),
     ) {
         SettingsHeader(title = stringResource(SettingsPage.Root.title), scroll = scroll)

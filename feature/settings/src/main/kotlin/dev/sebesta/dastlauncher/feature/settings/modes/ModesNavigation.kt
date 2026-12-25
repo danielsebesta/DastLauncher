@@ -29,6 +29,11 @@ internal object ModesNavigation {
         else -> null
     }
 
+    fun modeToOpenFor(entry: SearchableSetting?, state: ModesUiState, editing: Boolean): LauncherMode? {
+        if (entry !in editorRows || editing || !state.isLoaded) return null
+        return state.modes.firstOrNull { it.id == state.active.mode?.id } ?: state.modes.firstOrNull()
+    }
+
     fun sanitiseDraft(draft: LauncherMode): LauncherMode = draft.copy(
         favourites = draft.favourites.cleanEntries(),
         hidden = draft.hidden.cleanEntries(),

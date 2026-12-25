@@ -84,6 +84,7 @@
   <string name="settings_modes_card_tag">Albo jednym zbliżeniem</string>
   <string name="settings_modes_card_tag_text">Naklej tag NFC w samochodzie lub przy łóżku i zbliż do niego telefon. Kolejne zbliżenie przywraca ustawienie Automatycznie.</string>
   <string name="settings_modes_intro_next">Dalej</string>
+  <string name="settings_modes_intro_position">Karta %1$d z %2$d</string>
   <string name="settings_modes_group_start">Zacznij od</string>
   <string name="settings_modes_group_current">Używany tryb</string>
   <string name="settings_modes_group_list">Twoje tryby</string>

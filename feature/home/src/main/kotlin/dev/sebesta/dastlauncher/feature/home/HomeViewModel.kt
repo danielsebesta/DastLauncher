@@ -209,11 +209,12 @@ class HomeViewModel @Inject internal constructor(
         data = rowPopupData,
         scope = viewModelScope,
         publish = { change -> local.update { it.copy(rowPopup = change(it.rowPopup)) } },
-        onEmpty = { app ->
-            local.update { it.copy(popupFallbacks = it.popupFallbacks + 1) }
+        onEmpty = { app, felt ->
+            if (!felt) local.update { it.copy(popupFallbacks = it.popupFallbacks + 1) }
             sheet.open(app)
         },
         onLaunch = { app -> launches.launch(app, bounds = null) },
+        onGone = ::sayUnavailable,
     )
 
     private val sheetCommands = NotificationCommands(
@@ -288,6 +289,10 @@ class HomeViewModel @Inject internal constructor(
     private fun showMessage(message: HomeMessage, transform: (LocalState) -> LocalState = { it }) {
         if (message !is HomeMessage.Undoable && pendingUndoKind != null) dismissPendingUndo()
         local.update { transform(it).copy(message = message) }
+    }
+
+    private fun sayUnavailable(entry: AppEntry) {
+        if (entry.profileKind != ProfileKind.Private) showMessage(HomeMessage.AppUnavailable(entry.label))
     }
 
     private fun dismissPendingUndo() {
@@ -680,14 +685,20 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch {
             var unlocked = false
             var lockSeen = false
+            var known: AppIndex? = null
             appIndex.index.collect { index ->
+                val before = known
+                known = index
                 val nowUnlocked = index.privateSpace?.isLocked == false
                 if (nowUnlocked && !unlocked) local.update { it.copy(privateExpanded = true) }
                 if (lockSeen && index.privateSpace?.isLocked == true && unlocked) dismissPendingUndo()
                 if (index.privateSpace != null) lockSeen = true
                 unlocked = nowUnlocked
                 val open = local.value.sheet.entry ?: return@collect
-                if (index.status == AppIndexStatus.Ready && index.entryOf(open) == null) sheet.close()
+                if (index.status == AppIndexStatus.Ready && index.entryOf(open) == null) {
+                    sheet.close()
+                    before?.entryOf(open)?.let(::sayUnavailable)
+                }
             }
         }
     }
@@ -759,7 +770,10 @@ class HomeViewModel @Inject internal constructor(
                 )
             }
         }
-    }.onEach { lastShortcuts = it }.flowOn(derivationDispatcher)
+    }.onEach { shortcuts ->
+        lastShortcuts = shortcuts
+        local.update { if (it.shortcutSheet?.key in shortcuts.keys) it else it.copy(shortcutSheet = null) }
+    }.flowOn(derivationDispatcher)
 
     private val sheetSwitches = combine(
         musicApps.markedPackages,

@@ -17,6 +17,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import kotlin.math.roundToInt
 
@@ -32,6 +34,7 @@ fun SettingsSliderRow(
     enabled: Boolean = true,
     onValueChange: (Int) -> Unit = {},
 ) {
+    val haptics = rememberDastHaptics()
     var dragged by remember(value) { mutableFloatStateOf(value.toFloat()) }
     val shown = dragged.roundToInt()
     ListItem(
@@ -41,6 +44,7 @@ fun SettingsSliderRow(
             Slider(
                 value = dragged,
                 onValueChange = {
+                    if (it.roundToInt() != dragged.roundToInt()) haptics.perform(DastHaptic.Snap)
                     dragged = it
                     onValueChange(it.roundToInt())
                 },

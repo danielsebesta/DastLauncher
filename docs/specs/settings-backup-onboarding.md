@@ -97,7 +97,7 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 24. The settings root shows, from top: the search bar, 8 dp below the title; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then the six groups of rule 25.
 25. The root lists the sections in six groups, each one card without a heading. Every row carries an icon and a second line of two to four words that says what is inside, never a current value (maintainer decision, 2026-12-23).
     - **Appearance:** Theme and wallpaper (theme, black background, wallpaper dim); Icons (icon pack, icon shape, apps the pack does not know); Text and language (font, font size, language).
-    - **Home:** Home screen (home screen app, favourite names, suggestions, status bar, rotation); Alphabet rail (thumb side, show the rail, tick per letter, sorting); Clock and header (clock style, clock and date taps, Bluetooth, steps); Dast Button; Modes.
+    - **Home:** Home screen (home screen app, favourite names, suggestions, status bar, rotation); Alphabet rail (letter size, letter spacing, show the rail, letters on Home, thumb side, haptic feedback, sort by usage); Clock and header (clock style, clock and date taps, Bluetooth, steps); Dast Button; Modes.
     - **Notifications:** Notifications (access, previews, scheduled summary).
     - **Controls:** Gestures (actions, lock service); Search (sources, Enter, web search, usage learning).
     - **Backup:** Backup and reset; Setup guide; Profiles and privacy (work, Private Space), listed only where the phone supports Private Space.
@@ -219,7 +219,6 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 | Home screen | Show icons / Show labels | Switches (rule 37) | On / On | home |
 | Text and language | Language | Opens system page | Current app language | this spec |
 | Home screen | Home screen app | Opens system page | Not applicable | this spec |
-| Alphabet rail | Position | Button group: Left, Right | Right | this spec |
 | Home screen | Favourites | Opens editor | None | home |
 | Clock and header | Glance slot: next event, alarm, battery | Switches | On, On, On | glance |
 | Clock and header | Clock tap opens / Date tap opens | App picker | Clock app / Calendar app | glance |
@@ -230,7 +229,8 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 | Alphabet rail | Position | List picker | Right | rail |
 | Alphabet rail | Letter size | Slider, 10–24 sp | 18 sp | rail rule 22 |
 | Alphabet rail | Letter spacing | Slider, 0–100 % | 100 % | rail rule 21 |
-| Alphabet rail | Haptic tick per letter | Switch | On | rail |
+| Alphabet rail | Haptic feedback | Switch | On | rail |
+| Alphabet rail | Sort by usage | Switch | Off | profiles rule 27a |
 | Home screen | Hidden apps | Opens list with levels | None hidden | app list |
 | Search | Sources: apps, shortcuts, contacts, calendar, launcher settings, files, calculator, unit converter | Switch each | All on | search |
 | Search | Enter opens the best match | Switch | On | search |
@@ -252,9 +252,9 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 
 ## 5. Accessibility
 
-- **TalkBack:** each row is one focus stop reading title, value and state; switches, sliders (value and unit), connected button groups (as a radio group) and list pickers use their standard roles. Colour swatches have names. Reordering has "Move up" and "Move down" actions. The search result count, refusals (rules 36–37) and import completion are announced politely. The import summary uses headings per section.
+- **TalkBack:** each row is one focus stop reading title, value and state; switches, sliders (value and unit), connected button groups (as a radio group) and list pickers use their standard roles. Colour swatches have names. Reordering has "Move up" and "Move down" actions. The search result count, refusals (rules 36–37) and import completion are announced politely. A slider is one focus stop that reads its name and the value shown beside it, so the title is not read twice. The rail preview card (rule 28) is silent. On the introduction to modes (rule 25f) the dots read "Card 2 of 4" and announce the new card politely when "Next" or a swipe changes it; the pictures are silent. The import summary uses headings per section.
 - **Switch Access:** every action is reachable without dragging; reordering uses the move actions.
-- **Large text:** at 200 % rows wrap instead of truncating; a connected button group whose labels do not fit becomes a list picker; the sample pane collapses into a "Show sample" button that opens it full screen; a step of the setup guide scrolls above its button, which stays on screen, and its demo keeps its height so the text below it stays readable.
+- **Large text:** at 200 % rows wrap instead of truncating; a connected button group whose words do not fit, and every connected button group from 130 % font scale up, wraps into rows of two; the sample pane collapses into a "Show sample" button that opens it full screen; a step of the setup guide scrolls above its button, which stays on screen, and its demo keeps its height so the text below it stays readable.
 - **Reduced motion:** the search-result highlight is a static tint; the setup guide has no animation; sample panes update without transitions.
 - **RTL:** settings and onboarding follow the layout direction; thumb side stays physical (rule 39).
 - **Keyboard:** focus order is search bar, "Needs attention", sections; Enter activates; Escape clears search, then goes back. In list-detail, arrow keys move between panes.
@@ -262,7 +262,7 @@ W8. "What's new" on the About page opens the same sheet with every version the A
 ## 6. Platform notes
 
 - **Home role:** `RoleManager` (API 29) with `isRoleAvailable`, `isRoleHeld` and `createRequestRoleIntent` for `ROLE_HOME`; fallback `Settings.ACTION_HOME_SETTINGS`. Confirmed in the API reference.
-- **Per-app language:** `Settings.ACTION_APP_LOCALE_SETTINGS` (API 33) with the package as data, and a declared locale configuration listing English and Czech. Confirmed.
+- **Per-app language:** `Settings.ACTION_APP_LOCALE_SETTINGS` (API 33) with the package as data, and a declared locale configuration listing the app's 15 languages. Confirmed.
 - **Notification access:** `ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS` (API 30) opens our component's page; API 29 uses the general listener list. Confirmed.
 - **Locking:** an accessibility service performing `GLOBAL_ACTION_LOCK_SCREEN`, opened through `ACTION_ACCESSIBILITY_SETTINGS`. Confirmed.
 - **Restricted settings:** the Android Help page "Learn about restricted settings" documents App info > More > Allow restricted settings. The Android 15 and 17 CDDs (section 2.2.5) require it for notification listener and accessibility when the install source is a local or downloaded file. `InstallSourceInfo.getPackageSource` (API 33) reports that source. Confirmed.

@@ -236,7 +236,7 @@ Scripted scenario on a phone or emulator (maintainer checks, not automated in th
 
 ## 9. Out of scope for 1.0
 
-Free movement of the rail past its ends; arming a close action by dragging off the ends; hold-to-walk through a letter's apps; a recentring rail; a colour ribbon sort; a rail on both edges; a user-set landing line; wave and bubble styles; a setting for the rail's height; ordering within a letter by usage; a favourites pseudo-section in the list; the double-tap or swipe actions on empty space (gestures spec); the wave drawn for the work and private entries.
+Free movement of the rail past its ends; arming a close action by dragging off the ends; hold-to-walk through a letter's apps; a recentring rail; a colour ribbon sort; a rail on both edges; a user-set landing line; wave and bubble styles; a favourites pseudo-section in the list; the double-tap or swipe actions on empty space (gestures spec); the wave drawn for the work and private entries.
 
 ## 10. Open questions
 
@@ -244,5 +244,5 @@ Free movement of the rail past its ends; arming a close action by dragging off t
 2. **The landing line at the column's top line (settled).** The top line is 4 dp under the header's measured bottom (rule 3; maintainer decision, 2026-12-14), replacing the earlier third-of-the-height guess from design brief section 1. It stays a layout constant, not a setting (rule 15).
 3. **Row swipe direction (settled).** The swipe runs toward the thumb edge, matching [app-popup.md](app-popup.md) and [gestures.md](gestures.md); since 2026-12-14 the swipe toward the middle opens the Row popup too, by default. The back gesture cannot take it: a row's touch cannot start inside the strip (rule 6), and the strip is the exclusion rectangle (section 6). Kept here so the earlier objection to this direction stays on record.
 4. **Choosing an app by lifting over it.** Off by default. Recommended: keep it off in the first release and decide on a default after the maintainer's trial.
-5. **Rail thinning.** Settled (2026-12-20): there is no thinning. With 12 sp glyphs capped at 1.15 times the font scale, every glyph fits the 14 dp minimum pitch, so the full alphabet draws in every window and at every text size (rule 22).
+5. **Rail thinning.** Settled (2026-12-20, revised with the letter size on 2026-12-24): every entry draws its glyph while the pitch is at least 14 dp, which holds for ★ A–Z # ⚙ on any phone in portrait; below that letters give way to dots (rule 22). Glyphs follow the font scale only up to 1.05 times, so a large system font never thins the rail.
 6. **Row swipe numbers (settled).** The numbers are rules 41 and 42 here — 1.5:1 horizontal bias, 1:1 following, armed at 72 dp — and [gestures.md](gestures.md) rule 8 now defers to them, so the earlier 2:1, 24 dp and 56 dp figures are gone. They are `ArbiterConfig` values (`horizontalBias`, `swipeArmDistance`, `thumbSide`), so a later change touches the defaults only.

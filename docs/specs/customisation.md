@@ -151,7 +151,7 @@ Settings search finds the rows by their titles and these hidden synonyms: dark m
 
 ## 5. Accessibility
 
-- **TalkBack.** Every row reads title, value and state. The Wallpaper dim slider reads its percentage and moves in steps with the standard increase and decrease actions. The sample pane is one described element (rule 4). The icon picker's cells read the drawable name, and its sections are headings. Changes to theme, font, density and thumb side are announced by the control's new value, not by describing the whole screen.
+- **TalkBack.** Every row reads title, value and state. The Wallpaper dim slider reads its percentage and moves in steps with the standard increase and decrease actions. The sample pane is one described element (rule 4). The icon picker's cells read the drawable name, and its sections are headings. In "Adjust icon" the sources are one radio group, each slider is one focus stop that reads its name and its value with the unit ("Size, 100 %"), and the large icon is silent, because the controls under it say what changes. Changes to theme, font, density and thumb side are announced by the control's new value, not by describing the whole screen.
 - **Switch Access.** Every control works without dragging: the slider has increase and decrease, and an icon source is one selectable row ([icon-packs.md](icon-packs.md)).
 - **Large text.** Rows wrap. Button groups whose labels do not fit become list pickers. The sample pane becomes "Show sample" (rule 5). Density never reduces a row below what the text needs.
 - **Reduced motion.** The sample pane, theme changes, font changes and icon changes swap with no transition. The wallpaper text pair swaps instantly.

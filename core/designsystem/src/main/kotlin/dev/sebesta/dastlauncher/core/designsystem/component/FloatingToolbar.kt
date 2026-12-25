@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.core.designsystem.component
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.FloatingToolbarDefaults
-import androidx.compose.material3.FloatingToolbarExitDirection
 import androidx.compose.material3.FloatingToolbarScrollBehavior
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
@@ -18,7 +17,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.R
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
 @Composable
 fun DastFloatingToolbar(
@@ -44,15 +42,6 @@ fun DastFloatingToolbar(
         leadingContent = leadingContent,
         trailingContent = trailingContent,
         content = content,
-    )
-}
-
-@Composable
-fun rememberDastFloatingToolbarScrollBehavior(): FloatingToolbarScrollBehavior? {
-    if (DastTheme.reducedMotion) return null
-    return FloatingToolbarDefaults.exitAlwaysScrollBehavior(
-        exitDirection = FloatingToolbarExitDirection.Bottom,
-        snapAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
     )
 }
 

@@ -14,8 +14,6 @@ internal class PrivateProfileGuard @Inject constructor(
         serial.set(profileSerial)
     }
 
-    fun currentSerial(): Long? = serial.get()
-
     fun isPrivate(profileSerial: Long): Boolean =
         profileSerial == serial.get() || platform.isPrivateProfile(profileSerial)
 }

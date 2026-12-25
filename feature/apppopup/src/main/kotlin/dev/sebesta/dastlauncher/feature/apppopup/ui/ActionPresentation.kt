@@ -17,16 +17,11 @@ import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.logic.actions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.folderActions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.shortcutActions
-
-@Composable
-internal fun appActionItems(content: AppSheetContent, ownPackageName: String): List<ActionItem> =
-    actionItems(content.actions(ownPackageName))
 
 @Composable
 internal fun shortcutActionItems(appName: String): List<ActionItem> = actionItems(shortcutActions(), appName)

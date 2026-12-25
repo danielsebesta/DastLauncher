@@ -30,15 +30,6 @@ object IconPickerCatalog {
         )
     }
 
-    fun customImages(images: List<Pair<String, String>>): List<IconPickerItem.CustomImage> =
-        images.map { (storedName, label) ->
-            IconPickerItem.CustomImage(
-                storedName = storedName,
-                label = label,
-                searchTerms = listOf(storedName.substringBeforeLast('.').replace('_', ' ')),
-            )
-        }
-
     internal fun humanizeDrawableName(name: String): String {
         val words = name.split('_', '-', '.').filter { it.isNotEmpty() }
         if (words.isEmpty()) return name

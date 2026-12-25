@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,6 +42,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.appSections
 
 private const val HIDDEN_SCALE = 0.8f
 
@@ -59,9 +61,10 @@ internal fun BoxScope.ReorderControls(
     )
     RetainedSheet(visible = reordering && adding) {
         InDirection(contentDirection) {
-            AddFavouritesSheet(
-                sections = state.sections,
-                favourites = state.favourites,
+            AppPickerSheet(
+                title = stringResource(R.string.home_add_favourites_title),
+                sections = remember(state.sections) { state.sections.appSections() },
+                chosen = remember(state.favourites) { state.favourites.rowIds() },
                 onToggle = { app, chosen ->
                     onEvent(if (chosen) HomeEvent.AddFavourite(app) else HomeEvent.UntickFavourite(app))
                 },

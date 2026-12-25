@@ -26,8 +26,6 @@ data class ResolvedShortcut(
 
         data object Unavailable : State
     }
-
-    val isStartable: Boolean get() = state == State.Ready
 }
 
 sealed interface ShortcutStartResult {

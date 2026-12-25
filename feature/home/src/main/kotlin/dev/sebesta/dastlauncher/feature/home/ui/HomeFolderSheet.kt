@@ -10,10 +10,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
@@ -31,6 +33,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
+import dev.sebesta.dastlauncher.feature.apppopup.R as PopupR
 
 @Composable
 internal fun HomeFolderSheet(
@@ -38,6 +41,7 @@ internal fun HomeFolderSheet(
     thumbSide: ThumbSide,
     onEvent: (HomeEvent) -> Unit,
     popupWidgets: PopupWidgets? = null,
+    apps: List<AppSection> = emptyList(),
 ) {
     var retained by remember { mutableStateOf(content) }
     if (content != null) retained = content
@@ -68,11 +72,30 @@ internal fun HomeFolderSheet(
         visible = content != null,
         onExit = { if (content == null) retained = null },
         memberIcon = { member -> FolderMemberIcon(member) },
+        appPicker = { onDone -> FolderAppPicker(active, apps, onEvent, onDone) },
         folderWidget = if (popupWidgets != null && widgetOwner != null) {
             { popupWidgets.slot(widgetOwner) }
         } else {
             null
         },
+    )
+}
+
+@Composable
+private fun FolderAppPicker(
+    folder: FolderSheetContent,
+    apps: List<AppSection>,
+    onEvent: (HomeEvent) -> Unit,
+    onDone: () -> Unit,
+) {
+    AppPickerSheet(
+        title = stringResource(PopupR.string.apppopup_add_apps),
+        sections = apps,
+        chosen = remember(folder.members) { folder.members.mapTo(HashSet()) { it.id } },
+        onToggle = { app, member ->
+            onEvent(HomeFolderEvent.Sheet(AppPopupEvent.CandidateMembership(rowId(app.id), member)))
+        },
+        onDismiss = onDone,
     )
 }
 

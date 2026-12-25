@@ -48,17 +48,19 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.data.icons.AppIcon
-import dev.sebesta.dastlauncher.feature.home.HomeSection
 import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.appSections
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.pickableApps
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun AddFavouritesSheet(
-    sections: List<HomeSection>,
-    favourites: List<AppEntry>,
+internal fun AppPickerSheet(
+    title: String,
+    sections: List<AppSection>,
+    chosen: Set<String>,
     onToggle: (AppEntry, Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -67,22 +69,22 @@ internal fun AddFavouritesSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     DastBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        AddFavouritesContent(sections, favourites, onToggle)
+        AppPickerContent(title, sections, chosen, onToggle)
     }
 }
 
 @Composable
-internal fun AddFavouritesContent(
-    sections: List<HomeSection>,
-    favourites: List<AppEntry>,
+internal fun AppPickerContent(
+    title: String,
+    sections: List<AppSection>,
+    chosen: Set<String>,
     onToggle: (AppEntry, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val shown = remember(sections, query) { sections.pickableApps(query) }
-    val chosen = remember(favourites) { favourites.mapTo(HashSet()) { it.id } }
     Column(modifier.fillMaxHeight()) {
-        PickerHeading(query, onQueryChange = { query = it })
+        PickerHeading(title, query, onQueryChange = { query = it })
         if (shown.isEmpty()) {
             EmptyState(
                 title = stringResource(R.string.home_add_favourites_no_match),
@@ -92,7 +94,7 @@ internal fun AddFavouritesContent(
             return@Column
         }
         LazyColumn(
-            modifier = Modifier.weight(1f).testTag(HomeTestTags.ADD_FAVOURITES),
+            modifier = Modifier.weight(1f).testTag(HomeTestTags.APP_PICKER),
             contentPadding = WindowInsets.navigationBars.asPaddingValues(),
         ) {
             shown.forEach { section ->
@@ -104,15 +106,17 @@ internal fun AddFavouritesContent(
                     )
                 }
                 items(section.apps, key = { rowId(it.id) }, contentType = { "app" }) { app ->
-                    PickableRow(app, chosen = app.id in chosen, onToggle = { onToggle(app, it) })
+                    PickableRow(app, chosen = rowId(app.id) in chosen, onToggle = { onToggle(app, it) })
                 }
             }
         }
     }
 }
 
+internal fun List<AppEntry>.rowIds(): Set<String> = mapTo(HashSet()) { rowId(it.id) }
+
 @Composable
-private fun PickerHeading(query: String, onQueryChange: (String) -> Unit) {
+private fun PickerHeading(title: String, query: String, onQueryChange: (String) -> Unit) {
     Column(
         modifier = Modifier.padding(
             start = Spacing.Large,
@@ -122,9 +126,7 @@ private fun PickerHeading(query: String, onQueryChange: (String) -> Unit) {
         ),
         verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
     ) {
-        SheetTitle(
-            text = stringResource(R.string.home_add_favourites_title),
-        )
+        SheetTitle(text = title)
         TextField(
             value = query,
             onValueChange = onQueryChange,
@@ -174,8 +176,13 @@ private fun PickableRow(app: AppEntry, chosen: Boolean, onToggle: (Boolean) -> U
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable
-private fun AddFavouritesContentPreview() {
+private fun AppPickerContentPreview() {
     DastLauncherTheme {
-        AddFavouritesContent(PreviewData.homeSections, PreviewData.favourites, onToggle = { _, _ -> })
+        AppPickerContent(
+            title = stringResource(R.string.home_add_favourites_title),
+            sections = PreviewData.homeSections.appSections(),
+            chosen = PreviewData.favourites.rowIds(),
+            onToggle = { _, _ -> },
+        )
     }
 }

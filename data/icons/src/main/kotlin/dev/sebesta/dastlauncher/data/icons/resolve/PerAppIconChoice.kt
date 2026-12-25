@@ -39,3 +39,6 @@ sealed interface PerAppIconChoice {
         override val conversion: IconConversion = IconConversion.NEUTRAL,
     ) : PerAppIconChoice
 }
+
+fun IconConversion.toPerAppIconChoice(): PerAppIconChoice =
+    if (isNeutral) PerAppIconChoice.Automatic else PerAppIconChoice.ConvertedAppIcon(coerced())

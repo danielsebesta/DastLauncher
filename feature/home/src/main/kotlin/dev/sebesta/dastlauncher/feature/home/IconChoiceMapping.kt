@@ -58,9 +58,6 @@ internal fun IconChoice.toStoredChoice(): PerAppIconChoice? = when (this) {
     is IconChoice.Monogram -> text.asMonogram()?.let { PerAppIconChoice.Monogram(it) }
 }
 
-internal fun IconConversion.toStoredChoice(): PerAppIconChoice =
-    if (isNeutral) PerAppIconChoice.Automatic else PerAppIconChoice.ConvertedAppIcon(coerced())
-
 internal fun iconPickerModel(
     entry: AppEntry,
     choices: Map<AppEntryId, PerAppIconChoice>,

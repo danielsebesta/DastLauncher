@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.data.icons.resolve.IconResolveRequest
 import dev.sebesta.dastlauncher.data.icons.resolve.IconResolver
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.resolve.ResolvedIcon
+import dev.sebesta.dastlauncher.data.icons.resolve.toPerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
@@ -90,8 +91,20 @@ internal class IconPipeline @Inject constructor(
     }
 
     fun render(request: IconRequest): RenderedIcon? {
-        val stored = choiceSource.storedChoice(request.id)
-        val choice = Choice(request.id, themed = request.style == IconStyle.Monochrome, stored = stored)
+        val icon = render(request, choiceSource.storedChoice(request.id)) { platform.loadIcon(request.id) }
+        icon?.let { kinds.put(kindCacheKey(request.id, request.style), it.kind) }
+        return icon
+    }
+
+    fun adjust(id: AppEntryId): IconAdjustment {
+        val icon by lazy { platform.loadIcon(id) }
+        return IconAdjustment { request, conversion ->
+            render(request, conversion.toPerAppIconChoice()) { icon?.apply { setBounds(0, 0, 0, 0) } }
+        }
+    }
+
+    private fun render(request: IconRequest, stored: PerAppIconChoice, loadIcon: () -> Drawable?): RenderedIcon? {
+        val choice = Choice(request.id, themed = request.style == IconStyle.Monochrome, stored, loadIcon)
         val excludedPacks = mutableSetOf<String>()
         var rendered: RenderedIcon? = null
         var settled = false
@@ -105,11 +118,9 @@ internal class IconPipeline @Inject constructor(
                 is RenderStep.Retry -> excludedPacks += step.packPackage
             }
         }
-        val tweaked = rendered
+        return rendered
             ?.let { recoloured(it, stored.conversion, request.appIconShape) }
             ?.scaledTo(request.sizePx)
-        tweaked?.let { kinds.put(kindCacheKey(request.id, request.style), it.kind) }
-        return tweaked
     }
 
     fun kindOf(
@@ -399,6 +410,7 @@ internal class IconPipeline @Inject constructor(
         private val id: AppEntryId,
         private val themed: Boolean,
         private val stored: PerAppIconChoice,
+        private val loadIcon: () -> Drawable? = { platform.loadIcon(id) },
     ) {
         private var platformIcon: Drawable? = null
         private var platformLoaded = false
@@ -406,7 +418,7 @@ internal class IconPipeline @Inject constructor(
 
         fun platformDrawable(): Drawable? {
             if (!platformLoaded) {
-                platformIcon = platform.loadIcon(id)
+                platformIcon = loadIcon()
                 platformLoaded = true
             }
             return platformIcon

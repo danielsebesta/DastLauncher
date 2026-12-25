@@ -92,6 +92,18 @@ class SettingsSliderRowTest {
     }
 
     @Test
+    fun aTouchThatReachesNoNewStepReportsNothing() {
+        stored = 40
+        show()
+
+        drag { down(center) }
+        drag { up() }
+
+        assertTrue(reported.isEmpty())
+        assertTrue(finished.isEmpty())
+    }
+
+    @Test
     fun aStoredStepThatArrivesLateDoesNotPullTheHeldThumbBack() {
         show()
         drag { down(center) }

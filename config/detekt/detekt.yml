@@ -92,6 +92,7 @@ Compose:
       - LocalSampleWallpaper
       - LocalPreviewDarkTheme
       - LocalAppIconLoader
+      - LocalIconAdjustment
       - LocalNotificationPictureLoader
       - LocalAppIconShape
       - LocalInsideWallpaperCard

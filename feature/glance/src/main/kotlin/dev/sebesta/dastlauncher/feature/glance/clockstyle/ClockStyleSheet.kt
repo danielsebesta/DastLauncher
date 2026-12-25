@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
+import dev.sebesta.dastlauncher.core.designsystem.component.SavedDraft
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
@@ -67,7 +68,7 @@ internal fun ClockStyleSheetContent(
     dotMatrix: DotMatrixClockOptions = DotMatrixClockOptions(),
     onDotMatrixChange: (DotMatrixClockOptions) -> Unit = {},
 ) {
-    val draft = rememberSavedDraft(dotMatrix)
+    val draft = rememberSavedDraft(dotMatrix.normalized(), onDotMatrixChange)
     Column(
         modifier
             .fillMaxWidth()
@@ -81,23 +82,14 @@ internal fun ClockStyleSheetContent(
         )
         ClockStyleGrid(selected = selected, clock = clock, onSelect = onSelect, dotMatrix = draft.shown)
         if (selected == GlanceClockStyle.DotMatrix) {
-            DotMatrixControls(
-                options = draft.shown.normalized(),
-                onChange = {
-                    draft.sent(it)
-                    onDotMatrixChange(it)
-                },
-            )
+            DotMatrixControls(draft)
         }
     }
 }
 
 @Composable
-private fun DotMatrixControls(
-    options: DotMatrixClockOptions,
-    onChange: (DotMatrixClockOptions) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun DotMatrixControls(draft: SavedDraft<DotMatrixClockOptions>, modifier: Modifier = Modifier) {
+    val options = draft.shown
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
         Text(
             text = stringResource(R.string.glance_clock_style_dot_matrix),
@@ -113,7 +105,8 @@ private fun DotMatrixControls(
                     valueRange = DotMatrixClockOptions.MIN_BRIGHTNESS_PERCENT..DotMatrixClockOptions.MAX_PERCENT,
                     step = PERCENT_STEP,
                     valueLabel = { stringResource(R.string.glance_dot_matrix_percent, it) },
-                    onValueChange = { onChange(options.copy(brightnessPercent = it)) },
+                    onValueChange = { percent -> draft.preview { it.copy(brightnessPercent = percent) } },
+                    onValueChangeFinished = { percent -> draft.finish { it.copy(brightnessPercent = percent) } },
                 )
             }
             item {
@@ -123,7 +116,8 @@ private fun DotMatrixControls(
                     valueRange = DotMatrixClockOptions.MIN_DOT_SIZE_PERCENT..DotMatrixClockOptions.MAX_DOT_SIZE_PERCENT,
                     step = PERCENT_STEP,
                     valueLabel = { stringResource(R.string.glance_dot_matrix_percent, it) },
-                    onValueChange = { onChange(options.copy(dotSizePercent = it)) },
+                    onValueChange = { percent -> draft.preview { it.copy(dotSizePercent = percent) } },
+                    onValueChangeFinished = { percent -> draft.finish { it.copy(dotSizePercent = percent) } },
                 )
             }
             item {
@@ -131,7 +125,7 @@ private fun DotMatrixControls(
                     title = stringResource(R.string.glance_dot_matrix_seconds),
                     summary = stringResource(R.string.glance_dot_matrix_seconds_summary),
                     checked = options.showSeconds,
-                    onCheckedChange = { onChange(options.copy(showSeconds = it)) },
+                    onCheckedChange = { shown -> draft.change { it.copy(showSeconds = shown) } },
                 )
             }
             item {
@@ -139,7 +133,7 @@ private fun DotMatrixControls(
                     title = stringResource(R.string.glance_dot_matrix_date),
                     summary = stringResource(R.string.glance_dot_matrix_date_summary),
                     checked = options.showDate,
-                    onCheckedChange = { onChange(options.copy(showDate = it)) },
+                    onCheckedChange = { shown -> draft.change { it.copy(showDate = shown) } },
                 )
             }
         }

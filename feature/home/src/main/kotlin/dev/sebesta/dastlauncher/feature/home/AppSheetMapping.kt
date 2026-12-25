@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppShortcut
 import dev.sebesta.dastlauncher.data.apps.libraryKey
+import dev.sebesta.dastlauncher.data.icons.resolve.toPerAppIconChoice
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
@@ -156,7 +157,7 @@ private fun AppPopupEvent.toLibraryEvent(app: AppEntry): HomeEvent? = when (this
     is AppPopupEvent.ChooseIcon -> app.iconChange(choice)
 
     is AppPopupEvent.AdjustIcon ->
-        if (app.allowsIconChange()) HomeEvent.ChangeAppIcon(app, adjustment.toStoredChoice()) else null
+        if (app.allowsIconChange()) HomeEvent.ChangeAppIcon(app, adjustment.toPerAppIconChoice()) else null
 
     AppPopupEvent.ResetIcon -> app.iconChange(IconChoice.System)
 

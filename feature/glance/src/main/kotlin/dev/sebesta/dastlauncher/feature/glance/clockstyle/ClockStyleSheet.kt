@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
@@ -73,11 +74,8 @@ internal fun ClockStyleSheetContent(
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
-        Text(
+        SheetTitle(
             text = stringResource(R.string.glance_menu_clock_style),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.semantics { heading() },
         )
         ClockStyleGrid(selected = selected, clock = clock, onSelect = onSelect, dotMatrix = dotMatrix)
         if (selected == GlanceClockStyle.DotMatrix) {

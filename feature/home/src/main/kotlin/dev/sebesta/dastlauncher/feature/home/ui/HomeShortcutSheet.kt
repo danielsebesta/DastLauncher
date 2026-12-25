@@ -45,6 +45,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
@@ -168,7 +169,7 @@ private fun ShortcutActionsPage(
         ) {
             ShortcutIcon(shortcut, loadShortcutRowIcon, IconPlace.Sheet)
             Column {
-                Text(text = shortcut.label, style = MaterialTheme.typography.titleMedium)
+                Text(text = shortcut.label, style = MaterialTheme.typography.titleLarge)
                 shortcut.ownerLabel?.let { owner ->
                     Text(
                         text = owner,
@@ -221,11 +222,7 @@ private fun ShortcutRenamePage(
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
-        Text(
-            text = stringResource(R.string.home_shortcut_rename_title),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
-        )
+        SheetTitle(text = stringResource(R.string.home_shortcut_rename_title))
         OutlinedTextField(
             value = text,
             onValueChange = { text = it },
@@ -272,11 +269,7 @@ private fun ShortcutFolderPage(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.home_shortcut_back)) }
-            Text(
-                text = stringResource(R.string.home_shortcut_folder_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics { heading() },
-            )
+            SheetTitle(text = stringResource(R.string.home_shortcut_folder_title))
         }
         if (state.folders.isNotEmpty()) {
             SegmentedCardGroup {

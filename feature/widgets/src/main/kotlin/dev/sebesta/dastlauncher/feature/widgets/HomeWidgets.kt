@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.widgets
 
 import android.app.Activity
 import androidx.activity.compose.LocalActivity
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,6 +19,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
 import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
@@ -163,7 +163,7 @@ fun rememberHomeWidgets(
                     modifier = modifier,
                 )
             },
-            messagesContent = { modifier -> SnackbarHost(snackbarHost, modifier) },
+            messagesContent = { modifier -> DastSnackbarHost(snackbarHost, modifier) },
         )
     }
 }

@@ -36,8 +36,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
@@ -45,6 +43,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.FilledSearchFieldDefaults
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -115,13 +114,16 @@ internal fun AddFavouritesContent(
 @Composable
 private fun PickerHeading(query: String, onQueryChange: (String) -> Unit) {
     Column(
-        modifier = Modifier.padding(start = Spacing.Large, end = Spacing.Large, bottom = Spacing.Small),
+        modifier = Modifier.padding(
+            start = Spacing.Large,
+            top = Spacing.Medium,
+            end = Spacing.Large,
+            bottom = Spacing.Small,
+        ),
         verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
     ) {
-        Text(
+        SheetTitle(
             text = stringResource(R.string.home_add_favourites_title),
-            modifier = Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleLarge,
         )
         TextField(
             value = query,

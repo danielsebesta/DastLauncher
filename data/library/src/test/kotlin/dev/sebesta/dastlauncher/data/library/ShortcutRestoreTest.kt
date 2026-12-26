@@ -87,6 +87,26 @@ class ShortcutRestoreTest {
         assertNull(snapshotShortcut(shortcut("absent").key))
         assertNull(snapshotShortcut(shortcut("secret", ProfileKind.Private).key))
     }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `a renamed listed shortcut snapshots its custom name folder and favourite slot`() = runStore {
+        val pwa = shortcut("pwa")
+        val folderId = checkNotNull(createFolder("Web", app("Browser")))
+        assertTrue(addFavourite(app("Alpha")))
+        assertTrue(addListedShortcutFavourite(pwa.key))
+        assertTrue(addFolderMember(folderId, pwa))
+        assertTrue(rename(pwa, "Example"))
+
+        val snapshot = checkNotNull(snapshotShortcut(pwa.key))
+        assertTrue(snapshot.wasListed)
+        assertEquals("Example", snapshot.customLabel)
+        assertEquals(2, snapshot.favouriteIndex)
+        assertEquals(listOf(folderId), snapshot.folders.map { it.folderId })
+        assertTrue(removeListedShortcut(pwa.key))
+        assertTrue(restoreShortcut(snapshot))
+        assertEquals(listOf("Example"), customLabels.first().map { it.label })
+        assertEquals(listOf(pwa.key), listedShortcuts.first())
+    }
 }
 
 private const val TEST_TIMEOUT_MILLIS = 20_000L

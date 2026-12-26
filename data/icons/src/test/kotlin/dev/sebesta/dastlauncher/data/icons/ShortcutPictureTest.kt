@@ -44,16 +44,36 @@ class ShortcutPictureTest {
         shape: AppIconShape = AppIconShape.SoftBurst,
         tweaks: IconTweaks = IconTweaks(),
         ownColours: Boolean = true,
-    ) = ShortcutPicture.of(drawable, SIZE, shape, tweaks, ownColours)
+        maskableSource: Boolean = drawable is AdaptiveIconDrawable,
+    ) = ShortcutPicture.of(drawable, maskableSource, SIZE, shape, tweaks, ownColours)
 
     @Test
     fun aMaskableWebIconFillsTheChosenShapeWithoutASecondPlate() {
         val picture = checkNotNull(picture(maskable))
 
+        assertTrue(picture.maskable)
         assertFalse(picture.needsPlate)
         assertFalse(picture.themed)
-        assertEquals("the corner is cut by the shape", 0, Color.alpha(picture.bitmap.getPixel(0, 0)))
-        assertEquals(255, Color.alpha(picture.bitmap.getPixel(SIZE / 2, SIZE / 2)))
+        assertEquals("the picture reaches the corner for the shape to cut", 255, alphaAt(picture, 0))
+        assertEquals(255, alphaAt(picture, SIZE / 2))
+    }
+
+    @Test
+    fun aWebIconMarkedAdaptiveByTheBrowserFillsTheShapeToo() {
+        val picture = checkNotNull(picture(favicon(192, 192), maskableSource = true))
+
+        assertTrue(picture.maskable)
+        assertFalse(picture.needsPlate)
+        assertEquals(255, alphaAt(picture, 0))
+    }
+
+    @Test
+    fun invertedIconsInvertMaskableWebIconsToo() {
+        val inverted = checkNotNull(
+            picture(favicon(192, 192), tweaks = IconTweaks(invert = true), maskableSource = true),
+        )
+
+        assertEquals(Color.MAGENTA, inverted.bitmap.getPixel(SIZE / 2, SIZE / 2))
     }
 
     @Test
@@ -85,8 +105,11 @@ class ShortcutPictureTest {
 
     @Test
     fun nothingIsDrawnWithoutASize() {
-        assertNull(ShortcutPicture.of(maskable, 0, AppIconShape.System, IconTweaks(), ownColours = true))
+        assertNull(ShortcutPicture.of(maskable, true, 0, AppIconShape.System, IconTweaks(), ownColours = true))
     }
+
+    private fun alphaAt(picture: ShortcutPicture, position: Int) =
+        Color.alpha(picture.bitmap.getPixel(position, position))
 
     private companion object {
         const val SIZE = 96

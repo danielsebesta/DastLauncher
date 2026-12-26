@@ -136,4 +136,7 @@
   <string name="apppopup_notification_just_now">Gerade eben</string>
   <string name="apppopup_you">Du</string>
   <string name="apppopup_message_sender">%1$s:</string>
+  <string name="apppopup_remove_from_folder">Aus dem Ordner entfernen</string>
+  <string name="apppopup_remove_from_list">Aus der Liste entfernen</string>
+  <string name="apppopup_open_app_menu">App-Menü</string>
 </resources>

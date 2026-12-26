@@ -51,7 +51,13 @@ sealed interface AppPopupEvent {
 
     data object OpenOwningApp : AppPopupEvent
 
+    data object AddToFavourites : AppPopupEvent
+
     data object RemoveFromFavourites : AppPopupEvent
+
+    data object RemoveFromFolder : AppPopupEvent
+
+    data object RemoveFromList : AppPopupEvent
 
     data class OpenMember(val memberId: String) : AppPopupEvent
 

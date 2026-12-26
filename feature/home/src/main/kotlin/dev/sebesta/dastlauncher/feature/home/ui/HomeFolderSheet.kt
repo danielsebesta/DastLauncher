@@ -131,7 +131,17 @@ private fun FolderMemberIcon(member: FolderMember) {
 
         ProfileKind.Personal -> null
     }
-    if (id != null) {
+    val customIconId = member.customIconEntryId
+    if (customIconId != null) {
+        AppIcon(
+            id = customIconId,
+            label = member.name,
+            modifier = Modifier.launchIcon(member.id, IconPlace.Folder),
+            size = Sizes.AppIcon,
+            badge = badge,
+            desaturated = member.suspended,
+        )
+    } else if (id != null) {
         AppIcon(
             id = id,
             label = member.name,

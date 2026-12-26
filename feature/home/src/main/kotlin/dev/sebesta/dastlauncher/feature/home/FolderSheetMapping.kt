@@ -45,6 +45,7 @@ private fun HomeFolderMember.toSheetMember(notifications: RowNotifications): She
         kind = SheetMember.Kind.Shortcut,
         profile = shortcut.profileKind,
         paused = shortcut.isProfilePaused,
+        customIconEntryId = shortcut.customIconEntryId,
     )
 }
 

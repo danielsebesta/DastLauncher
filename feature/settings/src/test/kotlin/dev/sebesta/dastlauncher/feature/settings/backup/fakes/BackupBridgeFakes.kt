@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.backup.fakes
 
-import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.datastore.InstallIdGuard
 import dev.sebesta.dastlauncher.core.datastore.InstallState
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
@@ -9,6 +8,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.data.apps.ResolvedShortcut
+import dev.sebesta.dastlauncher.data.apps.ShortcutIconSource
 import dev.sebesta.dastlauncher.data.apps.ShortcutResolver
 import dev.sebesta.dastlauncher.data.apps.ShortcutStartResult
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
@@ -561,7 +561,7 @@ internal class FakeShortcutResolver : ShortcutResolver {
         key: ShortcutKey,
         profiles: List<AppProfile>,
         densityDpi: Int,
-    ): Drawable? = null
+    ): ShortcutIconSource? = null
 
     override suspend fun start(
         key: ShortcutKey,

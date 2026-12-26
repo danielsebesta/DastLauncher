@@ -140,4 +140,7 @@
   <string name="apppopup_notification_just_now">Právě teď</string>
   <string name="apppopup_you">Vy</string>
   <string name="apppopup_message_sender">%1$s:</string>
+  <string name="apppopup_remove_from_folder">Odebrat ze složky</string>
+  <string name="apppopup_remove_from_list">Odebrat ze seznamu</string>
+  <string name="apppopup_open_app_menu">Nabídka aplikace</string>
 </resources>

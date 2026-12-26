@@ -222,7 +222,8 @@ private fun onAppAction(
 
         SheetAction.Rename,
         SheetAction.OpenApp,
-        SheetAction.RemoveFromFavourites,
+        SheetAction.RemoveFromFolder,
+        SheetAction.RemoveFromList,
         SheetAction.EditMembers,
         SheetAction.DeleteFolder,
         -> Unit

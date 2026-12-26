@@ -18,6 +18,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -36,6 +37,7 @@ import dev.sebesta.dastlauncher.feature.home.ShortcutSheetOriginState
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
+import dev.sebesta.dastlauncher.data.icons.AppIcon as LoadedAppIcon
 
 @Composable
 internal fun ShortcutRow(
@@ -126,12 +128,8 @@ internal fun ShortcutIcon(
     shortcut: HomeShortcut,
     load: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
     place: IconPlace,
+    size: Dp = Sizes.HomeRowIcon,
 ) {
-    val density = LocalDensity.current
-    val sizePx = with(density) { Sizes.HomeRowIcon.roundToPx() }
-    val icon by produceState<ShortcutRowIcon?>(null, shortcut.key, load, sizePx) {
-        value = load?.invoke(shortcut, sizePx)
-    }
     val badge: (@Composable () -> Unit)? =
         if (shortcut.profileKind == ProfileKind.Work || shortcut.profileKind == ProfileKind.Clone) {
             { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
@@ -139,12 +137,29 @@ internal fun ShortcutIcon(
             null
         }
     val placed = Modifier.launchIcon(shortcut.stableKey, place)
+    val customIconId = shortcut.customIconEntryId
+    if (customIconId != null) {
+        LoadedAppIcon(
+            id = customIconId,
+            label = shortcut.label,
+            modifier = placed,
+            size = size,
+            badge = badge,
+            desaturated = shortcut.isDimmed,
+        )
+        return
+    }
+    val density = LocalDensity.current
+    val sizePx = with(density) { size.roundToPx() }
+    val icon by produceState<ShortcutRowIcon?>(null, shortcut.key, load, sizePx) {
+        value = load?.invoke(shortcut, sizePx)
+    }
     val shown = icon
     if (shown == null) {
         AppIcon(
             label = shortcut.label,
             modifier = placed,
-            size = Sizes.HomeRowIcon,
+            size = size,
             badge = badge,
             desaturated = shortcut.isDimmed,
             showLetter = true,
@@ -153,11 +168,12 @@ internal fun ShortcutIcon(
         AppIcon(
             label = shortcut.label,
             modifier = placed,
-            size = Sizes.HomeRowIcon,
+            size = size,
             badge = badge,
             desaturated = shortcut.isDimmed,
             legacy = shown.needsPlate,
             themed = shown.themed,
+            maskable = shown.maskable,
             icon = {
                 Image(
                     bitmap = shown.bitmap.asImageBitmap(),

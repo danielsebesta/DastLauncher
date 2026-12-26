@@ -21,10 +21,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.logic.actions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.folderActions
-import dev.sebesta.dastlauncher.feature.apppopup.logic.shortcutActions
-
-@Composable
-internal fun shortcutActionItems(appName: String): List<ActionItem> = actionItems(shortcutActions(), appName)
 
 @Composable
 internal fun folderActionItems(canAddWidget: Boolean): List<ActionItem> =
@@ -49,9 +45,10 @@ internal fun SheetAction.asItem(appName: String = ""): ActionItem = ActionItem(
 )
 
 @Composable
-internal fun SheetAction.tileLabel(): String = when (this) {
+internal fun SheetAction.tileLabel(appName: String = ""): String = when (this) {
     SheetAction.Favourite, SheetAction.RemoveFavourite -> stringResource(R.string.apppopup_tile_favourite)
     SheetAction.ChangeIcon -> stringResource(R.string.apppopup_tile_icon)
+    SheetAction.OpenApp -> stringResource(R.string.apppopup_open_app_menu)
     else -> stringResource(labelId())
 }
 
@@ -72,7 +69,8 @@ private val actionLabels = mapOf(
     SheetAction.Uninstall to R.string.apppopup_uninstall,
     SheetAction.Rename to R.string.apppopup_rename,
     SheetAction.OpenApp to R.string.apppopup_open_app_sheet,
-    SheetAction.RemoveFromFavourites to R.string.apppopup_remove_favourite,
+    SheetAction.RemoveFromFolder to R.string.apppopup_remove_from_folder,
+    SheetAction.RemoveFromList to R.string.apppopup_remove_from_list,
     SheetAction.EditMembers to R.string.apppopup_edit_members,
     SheetAction.DeleteFolder to R.string.apppopup_delete_folder,
 )
@@ -93,7 +91,8 @@ private val actionIcons = mapOf(
     SheetAction.Uninstall to Icons.Filled.Delete,
     SheetAction.Rename to Icons.Filled.Edit,
     SheetAction.OpenApp to Icons.AutoMirrored.Filled.OpenInNew,
-    SheetAction.RemoveFromFavourites to Icons.Filled.Star,
+    SheetAction.RemoveFromFolder to Icons.Filled.Folder,
+    SheetAction.RemoveFromList to Icons.Filled.Delete,
     SheetAction.EditMembers to Icons.Filled.Reorder,
     SheetAction.DeleteFolder to Icons.Filled.Delete,
 )

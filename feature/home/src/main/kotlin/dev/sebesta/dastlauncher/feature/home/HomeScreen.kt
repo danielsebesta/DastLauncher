@@ -196,8 +196,10 @@ private fun HomeReadyOverlays(
         RetainedSheet(readyState.shortcutSheet) { shortcutSheet ->
             HomeShortcutSheet(
                 state = shortcutSheet,
-                loadShortcutRowIcon = loadShortcutRowIcon,
+                thumbSide = readyState.preferences.thumbSide,
                 onEvent = onEvent,
+                loadShortcutRowIcon = loadShortcutRowIcon,
+                loadIconPackPreview = loadIconPackPreview,
             )
         }
         RetainedSheet(readyState.optionsFor) { options ->

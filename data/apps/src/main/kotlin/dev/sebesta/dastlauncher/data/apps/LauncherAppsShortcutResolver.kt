@@ -4,9 +4,11 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
+import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
+import android.os.PersistableBundle
 import android.os.UserHandle
 import android.os.UserManager
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -51,17 +53,21 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
         keys.distinct().associateWith { key -> cached(key, profiles).resolved }
     }
 
-    override suspend fun icon(key: ShortcutKey, profiles: List<AppProfile>, densityDpi: Int): Drawable? =
-        withContext(dispatcher) {
-            val info = cached(key, profiles).info ?: return@withContext null
-            try {
-                launcherApps.getShortcutIconDrawable(info, densityDpi)
-            } catch (_: SecurityException) {
-                null
-            } catch (_: IllegalStateException) {
-                null
-            }
+    override suspend fun icon(
+        key: ShortcutKey,
+        profiles: List<AppProfile>,
+        densityDpi: Int,
+    ): ShortcutIconSource? = withContext(dispatcher) {
+        val info = cached(key, profiles).info ?: return@withContext null
+        try {
+            val drawable = launcherApps.getShortcutIconDrawable(info, densityDpi) ?: return@withContext null
+            shortcutIconSource(drawable, info.extras)
+        } catch (_: SecurityException) {
+            null
+        } catch (_: IllegalStateException) {
+            null
         }
+    }
 
     override suspend fun start(
         key: ShortcutKey,
@@ -268,3 +274,12 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
         const val CHANGE_BUFFER = 64
     }
 }
+
+internal const val WEBAPP_ICON_ADAPTIVE_EXTRA = "org.chromium.chrome.browser.webapp_icon_adaptive"
+
+internal fun shortcutIconSource(drawable: Drawable, extras: PersistableBundle?): ShortcutIconSource =
+    ShortcutIconSource(
+        drawable = drawable,
+        maskable = drawable is AdaptiveIconDrawable ||
+            extras?.getBoolean(WEBAPP_ICON_ADAPTIVE_EXTRA, false) == true,
+    )

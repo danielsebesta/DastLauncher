@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Folder
@@ -26,16 +29,17 @@ internal fun AppSheetActionGroup(
     favouriteSelected: Boolean,
     onAction: (SheetAction) -> Unit,
     modifier: Modifier = Modifier,
+    appName: String = "",
 ) {
     if (actions.isEmpty()) return
-    val spoken = actions.map { action -> action to action.asItem().label }
+    val spoken = actions.map { action -> action to action.asItem(appName).label }
     ExpressiveMotion {
         ConnectedButtonGroup(
             options = actions,
             selected = if (favouriteSelected) SheetAction.RemoveFavourite else SheetAction.AppInfo,
             onSelect = onAction,
             kind = { action -> action.tileKind() },
-            label = { it.tileLabel() },
+            label = { it.tileLabel(appName) },
             modifier = modifier.semantics {
                 customActions = spoken.map { (action, label) ->
                     CustomAccessibilityAction(label) {
@@ -61,9 +65,15 @@ private fun SheetAction.tileIcon(selected: Boolean): ImageVector? = when (this) 
     SheetAction.Favourite, SheetAction.RemoveFavourite ->
         if (selected) Icons.Filled.Star else Icons.Outlined.StarBorder
 
-    SheetAction.Folder -> Icons.Outlined.Folder
+    SheetAction.Folder, SheetAction.RemoveFromFolder -> Icons.Outlined.Folder
+
+    SheetAction.ReorderFavourites -> Icons.Filled.Reorder
 
     SheetAction.Edit -> Icons.Outlined.Edit
+
+    SheetAction.OpenApp -> Icons.AutoMirrored.Filled.OpenInNew
+
+    SheetAction.RemoveFromList -> Icons.Filled.Delete
 
     SheetAction.Hide -> Icons.Outlined.VisibilityOff
 

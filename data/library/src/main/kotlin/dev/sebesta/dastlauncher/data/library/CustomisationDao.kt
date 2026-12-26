@@ -10,6 +10,9 @@ internal interface CustomisationDao {
     @Query("SELECT * FROM custom_label ORDER BY identity")
     fun observeLabels(): Flow<List<CustomLabelEntity>>
 
+    @Query("SELECT * FROM custom_label")
+    suspend fun listLabels(): List<CustomLabelEntity>
+
     @Query("SELECT * FROM hidden_level ORDER BY identity")
     fun observeHidden(): Flow<List<HiddenLevelEntity>>
 

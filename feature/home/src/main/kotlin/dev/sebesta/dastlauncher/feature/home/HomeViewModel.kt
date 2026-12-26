@@ -34,6 +34,7 @@ import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import dev.sebesta.dastlauncher.data.apps.LabelSections
 import dev.sebesta.dastlauncher.data.apps.PrivateSpaceActions
 import dev.sebesta.dastlauncher.data.apps.ResolvedShortcut
+import dev.sebesta.dastlauncher.data.apps.ShortcutIconSource
 import dev.sebesta.dastlauncher.data.apps.ShortcutResolver
 import dev.sebesta.dastlauncher.data.apps.ShortcutStartResult
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
@@ -86,6 +87,7 @@ import dev.sebesta.dastlauncher.feature.home.data.favouriteRemovedAction
 import dev.sebesta.dastlauncher.feature.home.data.favouriteRows
 import dev.sebesta.dastlauncher.feature.home.data.homeListSections
 import dev.sebesta.dastlauncher.feature.home.data.homeShortcuts
+import dev.sebesta.dastlauncher.feature.home.data.iconChoiceId
 import dev.sebesta.dastlauncher.feature.home.data.pinnedShortcutIds
 import dev.sebesta.dastlauncher.feature.home.data.toFolderDeletedAction
 import dev.sebesta.dastlauncher.feature.home.data.undoModeEntry
@@ -605,19 +607,20 @@ class HomeViewModel @Inject internal constructor(
         )
         shortcutIconCache[cacheKey]?.let { return it }
         val densityDpi = (sizePx * DENSITY_DPI_PER_ROW_ICON).toInt().coerceAtLeast(1)
-        val drawable = shortcutResolver.icon(
+        val source = shortcutResolver.icon(
             shortcut.key,
             appIndex.index.value.profiles,
             densityDpi,
         ) ?: return null
         val resolved = withContext(derivationDispatcher) {
             ShortcutPicture.of(
-                drawable = drawable,
+                drawable = source.drawable,
+                maskable = source.maskable,
                 sizePx = sizePx,
                 shape = look.shape,
                 tweaks = look.tweaks,
                 ownColours = look.ownColours,
-            )?.let { ShortcutRowIcon(it.bitmap, it.themed, it.needsPlate) }
+            )?.let { ShortcutRowIcon(it.bitmap, it.themed, it.needsPlate, it.maskable) }
         }
         return resolved?.also { icon ->
             if (shortcutIconCache.size >= MAX_CACHED_SHORTCUT_ICONS) shortcutIconCache.clear()
@@ -760,9 +763,10 @@ class HomeViewModel @Inject internal constructor(
     private val shortcutRows = combine(
         appIndex.index,
         libraryRows,
+        storedIconChoices,
         shortcutResolver.changes.onStart { emit("") },
         resolverEpoch,
-    ) { index, rows, _, _ ->
+    ) { index, rows, iconChoices, _, _ ->
         if (index.status != AppIndexStatus.Ready) {
             emptyMap()
         } else {
@@ -779,6 +783,7 @@ class HomeViewModel @Inject internal constructor(
                     resolved = shortcutResolver.resolve(keys, index.profiles),
                     customLabels = rows.customLabels,
                     listed = rows.listedShortcuts,
+                    iconChoices = iconChoices,
                 )
             }
         }
@@ -1160,6 +1165,10 @@ class HomeViewModel @Inject internal constructor(
                 viewModelScope.launch { library.renameShortcut(open.key, event.label) }
             }
 
+            is HomeEvent.ShortcutChangeIcon -> local.value.shortcutSheet?.let { open ->
+                changeShortcutIcon(open.key, event.choice)
+            }
+
             is HomeEvent.ShortcutFolderMembershipChanged -> onShortcutFolderMembership(event)
 
             is HomeEvent.ShortcutFolderCreated -> local.value.shortcutSheet?.let { open ->
@@ -1263,8 +1272,6 @@ class HomeViewModel @Inject internal constructor(
     private fun onShortcutSheetAction(action: ShortcutSheetActionName) {
         val open = local.value.shortcutSheet ?: return
         when (action) {
-            ShortcutSheetActionName.Rename, ShortcutSheetActionName.Folder -> Unit
-
             ShortcutSheetActionName.OpenOwnerSheet -> {
                 val owner = currentShortcut(open.key)?.ownerEntry ?: return
                 local.update { it.copy(shortcutSheet = null, folderSheet = null) }
@@ -1562,6 +1569,13 @@ class HomeViewModel @Inject internal constructor(
                                 },
                             )
                         },
+                        iconPicker = shortcutIconPickerModel(
+                            key = shortcut.key,
+                            profiles = index.profiles,
+                            choices = notice.iconChoices,
+                            packs = notice.iconPacks.packs,
+                            drawableNames = notice.iconPacks.drawableNames,
+                        ),
                     )
                 }
             },
@@ -1869,6 +1883,16 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
+    private fun changeShortcutIcon(key: ShortcutKey, choice: PerAppIconChoice) {
+        val id = key.iconChoiceId(appIndex.index.value.profiles) ?: return
+        viewModelScope.launch {
+            when (choice) {
+                PerAppIconChoice.Automatic -> iconChoices.clearChoice(id)
+                else -> iconChoices.setChoice(id, choice)
+            }
+        }
+    }
+
     private data class PendingBreakerPause(
         val entry: AppEntry,
         val bounds: SourceBounds?,
@@ -2055,7 +2079,7 @@ private object IdleShortcutResolver : ShortcutResolver {
         key: ShortcutKey,
         profiles: List<AppProfile>,
         densityDpi: Int,
-    ): Drawable? = null
+    ): ShortcutIconSource? = null
 
     override suspend fun start(
         key: ShortcutKey,

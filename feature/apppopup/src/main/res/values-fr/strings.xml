@@ -138,4 +138,7 @@
   <string name="apppopup_notification_just_now">À l\'instant</string>
   <string name="apppopup_you">Vous</string>
   <string name="apppopup_message_sender">%1$s :</string>
+  <string name="apppopup_remove_from_folder">Retirer du dossier</string>
+  <string name="apppopup_remove_from_list">Retirer de la liste</string>
+  <string name="apppopup_open_app_menu">Menu de l\'app</string>
 </resources>

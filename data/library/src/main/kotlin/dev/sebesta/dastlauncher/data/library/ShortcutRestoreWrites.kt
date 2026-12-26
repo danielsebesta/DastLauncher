@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.data.library
 
 import androidx.room3.withWriteTransaction
-import kotlinx.coroutines.flow.first
 
 internal suspend fun LibraryDatabase.snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? {
     val identity = key.identity() ?: return null
@@ -30,7 +29,7 @@ internal suspend fun LibraryDatabase.snapshotShortcut(key: ShortcutKey): Shortcu
                 wasListed = wasListed,
                 favouriteIndex = favouriteIndex,
                 folders = memberships,
-                customLabel = customisationDao().observeLabels().first()
+                customLabel = customisationDao().listLabels()
                     .firstOrNull { it.identity == identity }?.label,
             )
         }

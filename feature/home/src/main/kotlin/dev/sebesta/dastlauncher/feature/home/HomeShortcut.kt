@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home
 
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.ResolvedShortcut
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
@@ -17,6 +18,7 @@ data class HomeShortcut(
     val isListed: Boolean,
     val state: ResolvedShortcut.State,
     val isProfilePaused: Boolean = false,
+    val customIconEntryId: AppEntryId? = null,
 ) {
     val isDimmed: Boolean
         get() = isProfilePaused || state != ResolvedShortcut.State.Ready

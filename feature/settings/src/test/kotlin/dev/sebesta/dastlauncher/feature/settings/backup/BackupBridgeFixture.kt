@@ -253,6 +253,7 @@ internal class BridgeFixture(
     val modesOverride = FakeModesOverrideStore()
     val searchOptions = FakeSearchOptions()
     val bluetooth = FakeBluetoothGlance()
+    val weatherPreferences = FakeBackupWeatherPreferences()
     val usageBreaker = FakeUsageBreaker()
     val iconChoices = FakeIconChoices()
 
@@ -261,6 +262,7 @@ internal class BridgeFixture(
         searchOptions = searchOptions,
         glance = glancePreferences,
         bluetooth = bluetooth,
+        weather = weatherPreferences,
         usageBreaker = usageBreaker,
         appIndex = appIndex,
     )

@@ -460,4 +460,23 @@
   <string name="settings_gesture_row_swipe_left">Eintrag nach links wischen</string>
   <string name="settings_gesture_group_other">Weitere</string>
   <string name="settings_icon_pack_preset_original_summary">Originale App-Symbole</string>
+  <string name="settings_weather_title">Wetter</string>
+  <string name="settings_weather_summary">Aus einer Wetter-App</string>
+  <string name="settings_weather_provider_title">Wetter-App</string>
+  <string name="settings_weather_provider_any">Beliebige App</string>
+  <string name="settings_weather_token_title">Gemeinsames Token</string>
+  <string name="settings_weather_token_summary">Android kann nicht prüfen, welche App ein Update gesendet hat. Das Token ist die eigentliche Prüfung.</string>
+  <string name="settings_weather_token_set">Gesetzt</string>
+  <string name="settings_weather_token_unset">Nicht gesetzt</string>
+  <string name="settings_weather_token_save">Speichern</string>
+  <string name="settings_weather_token_clear">Löschen</string>
+  <string name="settings_weather_cancel">Abbrechen</string>
+  <string name="settings_weather_unit_title">Temperatureinheit</string>
+  <string name="settings_weather_unit_auto">Automatisch</string>
+  <string name="settings_weather_unit_celsius">Celsius</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
+  <string name="settings_weather_waiting">Warten auf die Wetter-App</string>
+  <string name="settings_weather_fresh">Daten sind aktuell</string>
+  <string name="settings_weather_outdated">Veraltet, Wetter-App öffnen</string>
+  <string name="settings_search_synonyms_weather">vorhersage, temperatur, regen, wetter</string>
 </resources>

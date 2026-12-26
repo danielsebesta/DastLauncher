@@ -26,6 +26,7 @@ internal object GlanceHeaderFixture {
     val twoHours: Duration = Duration.ofHours(2)
     val fourHours: Duration = Duration.ofHours(4)
     val fiveHours: Duration = Duration.ofHours(5)
+    val threeHours: Duration = Duration.ofHours(3)
     val sixHours: Duration = Duration.ofHours(6)
     val twelveHours: Duration = Duration.ofHours(12)
     val eighteenHours: Duration = Duration.ofHours(18)
@@ -54,8 +55,8 @@ internal object GlanceHeaderFixture {
     val alarmOff = DefaultGlancePreferences(nextAlarm = false)
 
     val freshReading = WeatherReading(now)
-    val exactlyFreshReading = WeatherReading(now.minus(sixHours))
-    val staleReading = WeatherReading(now.minus(sixHours).minus(oneSecond))
+    val exactlyFreshReading = WeatherReading(now.minus(threeHours))
+    val staleReading = WeatherReading(now.minus(threeHours).minus(oneSecond))
     val countingTimer = RunningTimer(endsAt = now.plus(fiveMinutes), ringing = false)
     val expiredTimer = RunningTimer(endsAt = now.minus(oneSecond), ringing = false)
     val ringingTimer = RunningTimer(endsAt = now.minus(oneSecond), ringing = true)

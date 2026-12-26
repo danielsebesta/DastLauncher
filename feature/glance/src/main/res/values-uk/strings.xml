@@ -258,4 +258,16 @@
     <item quantity="many">%1$s кроків</item>
     <item quantity="other">%1$s кроку</item>
   </plurals>
+  <string name="glance_action_open_weather">Відкрити погоду</string>
+  <string name="glance_weather_chip">· %1$s</string>
+  <string name="glance_weather_spoken">%1$s, %2$s</string>
+  <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
+  <string name="glance_weather_clear">Ясно</string>
+  <string name="glance_weather_cloudy">Хмарно</string>
+  <string name="glance_weather_rain">Дощ</string>
+  <string name="glance_weather_snow">Сніг</string>
+  <string name="glance_weather_storm">Гроза</string>
+  <string name="glance_weather_fog">Туман</string>
+  <string name="glance_menu_weather">Погода</string>
+  <string name="glance_menu_weather_summary">Показувати погоду зі встановленої програми</string>
 </resources>

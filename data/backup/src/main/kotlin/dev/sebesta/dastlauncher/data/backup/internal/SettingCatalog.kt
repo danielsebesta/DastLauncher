@@ -28,6 +28,7 @@ internal data class ChoiceDef(
     override val key: String,
     val default: String,
     val allowed: Set<String>,
+    override val keepWhenMissing: Boolean = false,
 ) : SettingDef
 
 internal data class ListDef(override val key: String, override val keepWhenMissing: Boolean = false) : SettingDef

@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.rememberDastTopAppBa
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherSettingsState
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
 import dev.sebesta.dastlauncher.feature.settings.hiddenapps.HiddenAppsRoute
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesRoute
@@ -45,6 +46,7 @@ internal fun SettingsSubPage(
     clockTapAction: GlanceTapAction,
     dateTapAction: GlanceTapAction,
     bluetooth: BluetoothSheetState,
+    weather: WeatherSettingsState,
 ) {
     val scroll = key(state.page) { rememberDastTopAppBarScroll() }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
@@ -76,6 +78,7 @@ internal fun SettingsSubPage(
             clockTapAction = clockTapAction,
             dateTapAction = dateTapAction,
             bluetooth = bluetooth,
+            weather = weather,
             modifier = Modifier.weight(1f),
         )
     }
@@ -90,6 +93,7 @@ private fun SettingsSubPageBody(
     clockTapAction: GlanceTapAction,
     dateTapAction: GlanceTapAction,
     bluetooth: BluetoothSheetState,
+    weather: WeatherSettingsState,
     modifier: Modifier = Modifier,
 ) {
     when (state.page) {
@@ -102,6 +106,7 @@ private fun SettingsSubPageBody(
             clockTapAction = clockTapAction,
             dateTapAction = dateTapAction,
             bluetooth = bluetooth,
+            weather = weather,
             modifier = modifier,
         )
 

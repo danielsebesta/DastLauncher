@@ -12,6 +12,8 @@ import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
 import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.MutableBluetoothGlancePreferences
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherPreferences
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
@@ -22,12 +24,14 @@ internal class SettingsExtrasBridge @Inject constructor(
     private val bluetooth: MutableBluetoothGlancePreferences,
     private val usageBreaker: UsageBreakerRepository,
     private val appIndex: AppIndexRepository,
+    private val weather: WeatherPreferences,
 ) {
     suspend fun awaitLoaded() {
         searchOptions.awaitLoaded()
         glance.awaitLoaded()
         bluetooth.awaitLoaded()
         usageBreaker.awaitLoaded()
+        weather.awaitLoaded()
         appIndex.loadedProfiles()
     }
 
@@ -52,6 +56,8 @@ internal class SettingsExtrasBridge @Inject constructor(
                 SettingKey.CLOCK_DOTS_SIZE_PERCENT to dots.dotSizePercent,
             ),
             lists = base.lists + (SettingKey.USAGE_BREAKER_APPS to flaggedEntries()),
+            texts = base.texts + (SettingKey.GLANCE_WEATHER_PACKAGE to weather.state.providerPackage.orEmpty()),
+            choices = base.choices + (SettingKey.GLANCE_WEATHER_UNIT to unitWire(weather.state.unit)),
         )
     }
 
@@ -62,9 +68,28 @@ internal class SettingsExtrasBridge @Inject constructor(
         backup.flags[SettingKey.SEARCH_EMPTY_FIELD_SUGGESTIONS]?.let { searchOptions.setEmptyFieldSuggestions(it) }
         backup.flags[SettingKey.GLANCE_BLUETOOTH]?.let { bluetooth.setEnabled(it) }
         applyDots(backup)
+        applyWeather(backup)
         backup.lists[SettingKey.USAGE_BREAKER_APPS]?.let { entries ->
             usageBreaker.replaceFlagged(flaggedIds(entries) + flaggedOutsideTheFormat())
         }
+    }
+
+    private suspend fun applyWeather(backup: BackupSettings) {
+        val unit = backup.choices[SettingKey.GLANCE_WEATHER_UNIT]
+        backup.flags[SettingKey.GLANCE_WEATHER]?.takeIf { it || unit != null }?.let {
+            glance.setWeather(it)
+            weather.setEnabled(it)
+        }
+        backup.texts[SettingKey.GLANCE_WEATHER_PACKAGE]?.takeIf { it.isNotBlank() || unit != null }?.let {
+            weather.setProviderPackage(it.ifBlank { null })
+        }
+        WeatherUnit.entries.firstOrNull { unitWire(it) == unit }?.let { weather.setUnit(it) }
+    }
+
+    private fun unitWire(unit: WeatherUnit): String = when (unit) {
+        WeatherUnit.Auto -> SettingKey.WEATHER_UNIT_AUTO
+        WeatherUnit.Celsius -> SettingKey.WEATHER_UNIT_CELSIUS
+        WeatherUnit.Fahrenheit -> SettingKey.WEATHER_UNIT_FAHRENHEIT
     }
 
     private suspend fun applyHome(backup: BackupSettings) {

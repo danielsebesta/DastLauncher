@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.OpenWith
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SwapVert
+import androidx.compose.material.icons.outlined.WbCloudy
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetValue
@@ -232,6 +233,15 @@ private fun SegmentedCardGroupScope.mediaAndBatteryRows(
                 icon = painterResource(R.drawable.glance_ic_steps),
             )
         }
+    }
+    item {
+        SettingsSwitchRow(
+            title = stringResource(R.string.glance_menu_weather),
+            summary = stringResource(R.string.glance_menu_weather_summary),
+            checked = state.weatherEnabled,
+            onCheckedChange = { onEvent(GlanceEvent.WeatherEnabledChanged(it)) },
+            icon = menuIcon(Icons.Outlined.WbCloudy),
+        )
     }
     item {
         SettingsSwitchRow(

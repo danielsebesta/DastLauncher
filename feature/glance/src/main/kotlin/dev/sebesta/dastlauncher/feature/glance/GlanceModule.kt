@@ -13,6 +13,8 @@ import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BLUETOOTH_GLANCE_STORE
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.bluetoothGlanceStore
+import dev.sebesta.dastlauncher.feature.glance.weather.WEATHER_STORE
+import dev.sebesta.dastlauncher.feature.glance.weather.weatherStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -74,6 +76,12 @@ internal interface GlanceModule {
         @Singleton
         fun bluetoothGlanceResettableStore(@ApplicationContext context: Context): ResettableStore =
             ResettableStores.dataStore(BLUETOOTH_GLANCE_STORE, context.bluetoothGlanceStore)
+
+        @Provides
+        @IntoSet
+        @Singleton
+        fun weatherResettableStore(@ApplicationContext context: Context): ResettableStore =
+            ResettableStores.dataStore(WEATHER_STORE, context.weatherStore)
 
         @Provides
         fun slotRules(

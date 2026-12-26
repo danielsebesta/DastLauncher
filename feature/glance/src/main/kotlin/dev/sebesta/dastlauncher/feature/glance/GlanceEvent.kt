@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceOverride
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
 
 sealed interface GlanceEvent {
     data object ClockTapped : GlanceEvent
@@ -12,6 +13,8 @@ sealed interface GlanceEvent {
     data object BatteryTapped : GlanceEvent
 
     data object BluetoothTapped : GlanceEvent
+
+    data object WeatherTapped : GlanceEvent
 
     data object DoNotDisturbTapped : GlanceEvent
 
@@ -61,4 +64,12 @@ sealed interface GlanceEvent {
     data class StepsEnabledChanged(val enabled: Boolean) : GlanceEvent
 
     data class StepsPermissionAnswered(val granted: Boolean, val dialogShown: Boolean = true) : GlanceEvent
+
+    data class WeatherEnabledChanged(val enabled: Boolean) : GlanceEvent
+
+    data class WeatherProviderChanged(val packageName: String?) : GlanceEvent
+
+    data class WeatherTokenChanged(val token: String?) : GlanceEvent
+
+    data class WeatherUnitChanged(val unit: WeatherUnit) : GlanceEvent
 }

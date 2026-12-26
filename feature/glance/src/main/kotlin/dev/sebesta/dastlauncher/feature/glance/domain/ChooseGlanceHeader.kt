@@ -6,7 +6,7 @@ import kotlin.comparisons.compareBy
 private const val IMMINENT_MINUTES = 30L
 private const val ALARM_HOURS = 12L
 private const val CALENDAR_HOURS = 24L
-private const val WEATHER_FRESH_HOURS = 6L
+private const val WEATHER_FRESH_HOURS = 3L
 private const val LOW_BATTERY_PERCENT = 20
 
 private val imminentWindow: Duration = Duration.ofMinutes(IMMINENT_MINUTES)

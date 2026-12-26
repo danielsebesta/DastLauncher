@@ -6,8 +6,6 @@ import kotlinx.coroutines.flow.StateFlow
 interface MutableGlancePreferences : GlancePreferences {
     val changes: StateFlow<GlancePreferences>
 
-    suspend fun awaitLoaded() = Unit
-
     suspend fun setNextEvent(on: Boolean)
 
     suspend fun setNextAlarm(on: Boolean)

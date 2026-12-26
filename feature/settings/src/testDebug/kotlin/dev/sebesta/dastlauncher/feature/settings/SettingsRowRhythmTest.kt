@@ -9,6 +9,10 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
+import dev.sebesta.dastlauncher.core.model.WeatherCondition
+import dev.sebesta.dastlauncher.core.model.WeatherSnapshot
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherSettingsState
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import org.junit.Assert.assertEquals
@@ -27,6 +31,25 @@ internal class SettingsRowRhythmTest(private val language: String) {
     val composeRule = createComposeRule()
 
     @Test
+    fun theWeatherRowsKeepToOneLinePerTextInEveryState() {
+        RuntimeEnvironment.setQualifiers("+$language-w360dp-h2400dp-xhdpi")
+        var weather by mutableStateOf(WeatherStates.first())
+        composeRule.setContent {
+            SettingsPreviewTheme {
+                SettingsScreen(state = SettingsPreviewData.glance, onEvent = {}, weather = weather)
+            }
+        }
+
+        val broken = WeatherStates.flatMap { next ->
+            weather = next
+            composeRule.waitForIdle()
+            brokenTexts()
+        }
+
+        assertEquals(emptyList<String>(), broken)
+    }
+
+    @Test
     fun everyRowKeepsToOneLinePerText() {
         RuntimeEnvironment.setQualifiers("+$language-w360dp-h2400dp-xhdpi")
         var state by mutableStateOf(Pages.first())
@@ -35,17 +58,19 @@ internal class SettingsRowRhythmTest(private val language: String) {
         val broken = Pages.flatMap { next ->
             state = next
             composeRule.waitForIdle()
-            val texts = composeRule.onAllNodes(hasLayout, useUnmergedTree = true).fetchSemanticsNodes()
-                .map { it.layout() }
-            assertTrue("no rows on ${next.page}", texts.size > 2)
-            texts.filter {
-                it.lineCount > 1 || it.isLineEllipsized(it.lineCount - 1) || '\u00b7' in it.layoutInput.text
-            }.map {
-                "${next.page}: ${it.layoutInput.text}"
-            }
+            brokenTexts().map { "${next.page}: $it" }
         }
 
         assertEquals(emptyList<String>(), broken)
+    }
+
+    private fun brokenTexts(): List<String> {
+        val texts = composeRule.onAllNodes(hasLayout, useUnmergedTree = true).fetchSemanticsNodes()
+            .map { it.layout() }
+        assertTrue("no rows", texts.size > 2)
+        return texts.filter {
+            it.lineCount > 1 || it.isLineEllipsized(it.lineCount - 1) || '\u00b7' in it.layoutInput.text
+        }.map { it.layoutInput.text.toString() }
     }
 
     private fun SemanticsNode.layout(): TextLayoutResult {
@@ -77,6 +102,22 @@ internal class SettingsRowRhythmTest(private val language: String) {
             SettingsPreviewData.search,
             SettingsPreviewData.privacy,
             SettingsPreviewData.about,
+        )
+
+        private val WeatherStates = listOf(
+            WeatherSettingsState(enabled = true),
+            WeatherSettingsState(enabled = true, hasToken = true, snapshot = reading(System.currentTimeMillis())),
+            WeatherSettingsState(enabled = true, unit = WeatherUnit.Fahrenheit, snapshot = reading(0L)),
+        )
+
+        private fun reading(timestampEpochMs: Long) = WeatherSnapshot(
+            timestampEpochMs = timestampEpochMs,
+            temperatureC = 8.0,
+            condition = WeatherCondition.Rain,
+            locationLabel = null,
+            tempMinC = null,
+            tempMaxC = null,
+            precipProbabilityPercent = null,
         )
 
         @JvmStatic

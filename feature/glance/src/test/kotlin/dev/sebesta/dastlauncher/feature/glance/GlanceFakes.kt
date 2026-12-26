@@ -166,6 +166,13 @@ internal class FakeGlanceLauncher : GlanceLauncher {
         opened += APP_INFO
     }
 
+    var weatherPackage: String? = null
+
+    override fun openWeather(packageName: String?) {
+        opened += WEATHER
+        weatherPackage = packageName
+    }
+
     override fun openDoNotDisturb() {
         opened += DO_NOT_DISTURB
     }
@@ -188,6 +195,7 @@ internal class FakeGlanceLauncher : GlanceLauncher {
         const val DO_NOT_DISTURB = "do not disturb"
         const val STEPS = "steps"
         const val STEPS_ACCESS = "steps access"
+        const val WEATHER = "weather"
     }
 }
 

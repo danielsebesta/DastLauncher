@@ -92,6 +92,7 @@ internal class GlanceHeaderScreenshotTest(
             GlancePreviewData.idle.copy(clock = "8:50 PM", clockStyle = GlanceClockStyle.BoldTwoLine),
         ),
         Steps(GlancePreviewData.alarm.copy(steps = StepsState(available = true, on = true, count = 6_240))),
+        Weather(GlancePreviewData.weather),
     }
 
     companion object {
@@ -109,6 +110,13 @@ internal class GlanceHeaderScreenshotTest(
                 )
 
                 ScreenState.BoldTwoLine12Hour -> listOf(ScreenshotVariant.Light, ScreenshotVariant.FontScale200)
+
+                ScreenState.Weather -> listOf(
+                    ScreenshotVariant.Light,
+                    ScreenshotVariant.Dark,
+                    ScreenshotVariant.FontScale200,
+                    ScreenshotVariant.Rtl,
+                )
 
                 else -> listOf(
                     ScreenshotVariant.Light,

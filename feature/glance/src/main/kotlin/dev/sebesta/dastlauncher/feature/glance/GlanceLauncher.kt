@@ -13,6 +13,8 @@ internal interface GlanceLauncher {
 
     fun openDoNotDisturb()
 
+    fun openWeather(packageName: String?)
+
     fun openSteps(sourcePackage: String?)
 
     fun openStepsAccess()

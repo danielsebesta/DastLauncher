@@ -460,4 +460,23 @@
   <string name="settings_gesture_row_swipe_left">Sor húzása balra</string>
   <string name="settings_gesture_group_other">Egyéb</string>
   <string name="settings_icon_pack_preset_original_summary">Az alkalmazások eredeti ikonjai</string>
+  <string name="settings_weather_title">Időjárás</string>
+  <string name="settings_weather_summary">Időjárás-alkalmazásból</string>
+  <string name="settings_weather_provider_title">Időjárás alkalmazás</string>
+  <string name="settings_weather_provider_any">Bármely alkalmazás</string>
+  <string name="settings_weather_token_title">Megosztott token</string>
+  <string name="settings_weather_token_summary">Az Android nem tudja igazolni, melyik alkalmazás küldte a frissítést. A valódi ellenőrzés a token.</string>
+  <string name="settings_weather_token_set">Beállítva</string>
+  <string name="settings_weather_token_unset">Nincs beállítva</string>
+  <string name="settings_weather_token_save">Mentés</string>
+  <string name="settings_weather_token_clear">Törlés</string>
+  <string name="settings_weather_cancel">Mégse</string>
+  <string name="settings_weather_unit_title">Hőmérséklet mértékegysége</string>
+  <string name="settings_weather_unit_auto">Automatikus</string>
+  <string name="settings_weather_unit_celsius">Celsius</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
+  <string name="settings_weather_waiting">Várakozás az alkalmazásra</string>
+  <string name="settings_weather_fresh">Naprakész adatok</string>
+  <string name="settings_weather_outdated">Elavult, nyissa meg az appot</string>
+  <string name="settings_search_synonyms_weather">előrejelzés, hőmérséklet, eső, időjárás</string>
 </resources>

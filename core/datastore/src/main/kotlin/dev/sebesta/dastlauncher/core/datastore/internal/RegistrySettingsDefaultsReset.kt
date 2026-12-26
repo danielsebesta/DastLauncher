@@ -23,6 +23,7 @@ internal class RegistrySettingsDefaultsReset @Inject constructor(
             "search_settings",
             "web_engine",
             "glance_preferences",
+            "weather_preferences",
             "fonts",
         )
     }

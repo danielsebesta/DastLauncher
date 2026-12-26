@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.feature.glance.clock.DotMatrixDate
 import dev.sebesta.dastlauncher.feature.glance.clock.wallpaperInk
 import dev.sebesta.dastlauncher.feature.glance.steps.StepsItem
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherItem
 
 @Composable
 internal fun GlanceClockAndDate(
@@ -51,6 +52,9 @@ internal fun GlanceClockAndDate(
         }
         state.batteryBesideDate?.let { battery ->
             SlotItem(battery, { onEvent(GlanceEvent.SlotTapped) }, onLongPress)
+        }
+        state.weather?.let { weather ->
+            WeatherItem(weather, state.weatherUnit, { onEvent(GlanceEvent.WeatherTapped) }, onLongPress)
         }
         StepsItem(
             count = state.steps.count,

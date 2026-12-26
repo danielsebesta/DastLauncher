@@ -252,4 +252,16 @@
     <item quantity="two">שני צעדים</item>
     <item quantity="other">%1$s צעדים</item>
   </plurals>
+  <string name="glance_action_open_weather">פתיחת מזג האוויר</string>
+  <string name="glance_weather_chip">· %1$s</string>
+  <string name="glance_weather_spoken">%1$s, %2$s</string>
+  <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
+  <string name="glance_weather_clear">בהיר</string>
+  <string name="glance_weather_cloudy">מעונן</string>
+  <string name="glance_weather_rain">גשם</string>
+  <string name="glance_weather_snow">שלג</string>
+  <string name="glance_weather_storm">סופה</string>
+  <string name="glance_weather_fog">ערפל</string>
+  <string name="glance_menu_weather">מזג אוויר</string>
+  <string name="glance_menu_weather_summary">הצגת מזג האוויר מאפליקציה מותקנת</string>
 </resources>

@@ -20,4 +20,6 @@ interface GlancePreferences {
     val clockStyle: GlanceClockStyle
 
     val dotMatrix: DotMatrixClockOptions
+
+    suspend fun awaitLoaded() = Unit
 }

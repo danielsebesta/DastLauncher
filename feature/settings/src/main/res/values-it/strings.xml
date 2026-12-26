@@ -468,4 +468,23 @@
   <string name="settings_gesture_row_swipe_left">Scorri riga a sinistra</string>
   <string name="settings_gesture_group_other">Altro</string>
   <string name="settings_icon_pack_preset_original_summary">Icone originali delle app</string>
+  <string name="settings_weather_title">Meteo</string>
+  <string name="settings_weather_summary">Da un’app meteo</string>
+  <string name="settings_weather_provider_title">App meteo</string>
+  <string name="settings_weather_provider_any">Qualsiasi app</string>
+  <string name="settings_weather_token_title">Token condiviso</string>
+  <string name="settings_weather_token_summary">Android non può dimostrare quale app ha inviato un aggiornamento. Il token è il controllo reale.</string>
+  <string name="settings_weather_token_set">Impostato</string>
+  <string name="settings_weather_token_unset">Non impostato</string>
+  <string name="settings_weather_token_save">Salva</string>
+  <string name="settings_weather_token_clear">Cancella</string>
+  <string name="settings_weather_cancel">Annulla</string>
+  <string name="settings_weather_unit_title">Unità di temperatura</string>
+  <string name="settings_weather_unit_auto">Automatica</string>
+  <string name="settings_weather_unit_celsius">Celsius</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
+  <string name="settings_weather_waiting">In attesa dell’app meteo</string>
+  <string name="settings_weather_fresh">Dati aggiornati</string>
+  <string name="settings_weather_outdated">Dati vecchi, apri l’app meteo</string>
+  <string name="settings_search_synonyms_weather">previsioni, temperatura, pioggia, meteo</string>
 </resources>

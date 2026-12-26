@@ -468,4 +468,23 @@
   <string name="settings_gesture_row_swipe_left">Balayer une ligne à gauche</string>
   <string name="settings_gesture_group_other">Autres</string>
   <string name="settings_icon_pack_preset_original_summary">Icônes d’origine des applis</string>
+  <string name="settings_weather_title">Météo</string>
+  <string name="settings_weather_summary">Depuis une appli météo</string>
+  <string name="settings_weather_provider_title">Application météo</string>
+  <string name="settings_weather_provider_any">N’importe quelle application</string>
+  <string name="settings_weather_token_title">Jeton partagé</string>
+  <string name="settings_weather_token_summary">Android ne peut pas prouver quelle application a envoyé une mise à jour. Le jeton est le vrai contrôle.</string>
+  <string name="settings_weather_token_set">Défini</string>
+  <string name="settings_weather_token_unset">Non défini</string>
+  <string name="settings_weather_token_save">Enregistrer</string>
+  <string name="settings_weather_token_clear">Effacer</string>
+  <string name="settings_weather_cancel">Annuler</string>
+  <string name="settings_weather_unit_title">Unité de température</string>
+  <string name="settings_weather_unit_auto">Automatique</string>
+  <string name="settings_weather_unit_celsius">Celsius</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
+  <string name="settings_weather_waiting">En attente de l’appli météo</string>
+  <string name="settings_weather_fresh">Données à jour</string>
+  <string name="settings_weather_outdated">Périmées, ouvrez l’appli</string>
+  <string name="settings_search_synonyms_weather">prévisions, température, pluie, météo</string>
 </resources>

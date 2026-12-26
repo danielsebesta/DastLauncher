@@ -468,4 +468,23 @@
   <string name="settings_gesture_row_swipe_left">החלקת שורה שמאלה</string>
   <string name="settings_gesture_group_other">אחר</string>
   <string name="settings_icon_pack_preset_original_summary">הסמלים המקוריים</string>
+  <string name="settings_weather_title">מזג אוויר</string>
+  <string name="settings_weather_summary">מאפליקציית מזג אוויר</string>
+  <string name="settings_weather_provider_title">אפליקציית מזג אוויר</string>
+  <string name="settings_weather_provider_any">כל אפליקציה</string>
+  <string name="settings_weather_token_title">אסימון משותף</string>
+  <string name="settings_weather_token_summary">אנדרואיד לא יכול להוכיח איזו אפליקציה שלחה עדכון. האסימון הוא הבדיקה האמיתית.</string>
+  <string name="settings_weather_token_set">הוגדר</string>
+  <string name="settings_weather_token_unset">לא הוגדר</string>
+  <string name="settings_weather_token_save">שמירה</string>
+  <string name="settings_weather_token_clear">ניקוי</string>
+  <string name="settings_weather_cancel">ביטול</string>
+  <string name="settings_weather_unit_title">יחידת טמפרטורה</string>
+  <string name="settings_weather_unit_auto">אוטומטי</string>
+  <string name="settings_weather_unit_celsius">צלזיוס</string>
+  <string name="settings_weather_unit_fahrenheit">פרנהייט</string>
+  <string name="settings_weather_waiting">בהמתנה לאפליקציית מזג האוויר</string>
+  <string name="settings_weather_fresh">הנתונים עדכניים</string>
+  <string name="settings_weather_outdated">לא עדכני, פתחו את האפליקציה</string>
+  <string name="settings_search_synonyms_weather">תחזית, טמפרטורה, גשם, מזג אוויר</string>
 </resources>

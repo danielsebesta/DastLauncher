@@ -17,6 +17,7 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherSettingsState
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
@@ -33,6 +34,7 @@ internal fun GlanceSettingsPage(
     dateTapAction: GlanceTapAction,
     modifier: Modifier = Modifier,
     bluetooth: BluetoothSheetState = BluetoothSheetState(),
+    weather: WeatherSettingsState = WeatherSettingsState(),
 ) {
     var choosingClockStyle by rememberSaveable { mutableStateOf(false) }
     var choosingTap by rememberSaveable { mutableStateOf<TapTarget?>(null) }
@@ -67,6 +69,7 @@ internal fun GlanceSettingsPage(
             }
             headerExtras(state, bluetooth, onEvent)
         }
+        WeatherSettingsGroup(state, weather, onEvent)
     }
     if (choosingClockStyle) ClockStyleDialog(clockStyle, onEvent, onClose = { choosingClockStyle = false })
     TapActionDialogs(

@@ -9,6 +9,8 @@ internal object BackupDecisions {
     private const val HARDWARE = "out hardware identifier: personal and not needed to restore the look"
     private const val ROW_KEY = "out row key: rebuilt from the app reference when restoring"
 
+    private const val WEATHER_CACHE = "out transient: the last weather update, sent again by the weather app"
+
     val all: Map<String, String> = settingsStore() + otherStores() + libraryColumns() + widgetColumns() + stores()
 
     private fun settingsStore(): Map<String, String> = mapOf(
@@ -73,6 +75,17 @@ internal object BackupDecisions {
         "key:next_alarm" to "setting glance_next_alarm",
         "key:show_running_timer" to "setting glance_show_timer",
         "key:weather" to "setting glance_weather",
+        "key:provider_package" to "setting glance_weather_package",
+        "key:unit" to "setting glance_weather_unit",
+        "key:token" to "out secret: a shared token never goes into a file",
+        "key:timestamp" to WEATHER_CACHE,
+        "key:temperature_c" to WEATHER_CACHE,
+        "key:condition" to WEATHER_CACHE,
+        "key:location_label" to WEATHER_CACHE,
+        "key:temp_min_c" to WEATHER_CACHE,
+        "key:temp_max_c" to WEATHER_CACHE,
+        "key:precip_percent" to WEATHER_CACHE,
+        "key:last_provider" to WEATHER_CACHE,
         "key:battery_mode" to "setting glance_battery",
         "key:clock_style" to "setting glance_clock_style",
         "key:dot_matrix_brightness_percent" to "setting clock_dots_brightness_percent",
@@ -170,6 +183,7 @@ internal object BackupDecisions {
         "store:SEARCH_SETTINGS_STORE" to "store search settings: see its keys",
         "store:WEB_ENGINE_STORE" to "store web search: see its keys",
         "store:GLANCE_PREFERENCES_STORE" to "store clock and header: see its keys",
+        "store:WEATHER_STORE" to "store weather: see its keys",
         "store:BLUETOOTH_GLANCE_STORE" to "store Bluetooth line: see its keys",
         "store:MUSIC_APPS_STORE" to "store music apps: see its keys",
         "store:USAGE_BREAKER_STORE" to "store usage breaker: see its keys",

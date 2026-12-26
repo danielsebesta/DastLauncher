@@ -522,4 +522,23 @@
   <string name="settings_gesture_row_swipe_left">Przesunięcie wiersza w lewo</string>
   <string name="settings_gesture_group_other">Inne</string>
   <string name="settings_icon_pack_preset_original_summary">Oryginalne ikony aplikacji</string>
+  <string name="settings_weather_title">Pogoda</string>
+  <string name="settings_weather_summary">Z aplikacji pogodowej</string>
+  <string name="settings_weather_provider_title">Aplikacja pogodowa</string>
+  <string name="settings_weather_provider_any">Dowolna aplikacja</string>
+  <string name="settings_weather_token_title">Wspólny token</string>
+  <string name="settings_weather_token_summary">Android nie może potwierdzić, która aplikacja wysłała aktualizację. Prawdziwym sprawdzeniem jest token.</string>
+  <string name="settings_weather_token_set">Ustawiony</string>
+  <string name="settings_weather_token_unset">Nieustawiony</string>
+  <string name="settings_weather_token_save">Zapisz</string>
+  <string name="settings_weather_token_clear">Wyczyść</string>
+  <string name="settings_weather_cancel">Anuluj</string>
+  <string name="settings_weather_unit_title">Jednostka temperatury</string>
+  <string name="settings_weather_unit_auto">Automatycznie</string>
+  <string name="settings_weather_unit_celsius">Celsjusza</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheita</string>
+  <string name="settings_weather_waiting">Czekanie na aplikację pogodową</string>
+  <string name="settings_weather_fresh">Dane są aktualne</string>
+  <string name="settings_weather_outdated">Nieaktualne, otwórz aplikację</string>
+  <string name="settings_search_synonyms_weather">prognoza, temperatura, deszcz, pogoda</string>
 </resources>

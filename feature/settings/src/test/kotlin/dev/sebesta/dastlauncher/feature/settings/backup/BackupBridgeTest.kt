@@ -37,6 +37,7 @@ import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FailingSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallIdGuard
@@ -447,6 +448,9 @@ class BackupBridgeTest {
         fixture.glancePreferences.setBatteryMode(BatteryMode.Off)
         fixture.glancePreferences.setShowRunningTimer(false)
         fixture.glancePreferences.setWeather(true)
+        fixture.weatherPreferences.setProviderPackage("org.example.weather")
+        fixture.weatherPreferences.setToken("secret")
+        fixture.weatherPreferences.setUnit(WeatherUnit.Fahrenheit)
 
         val request = fixture.exportSource().exportRequest(writtenOn)
 
@@ -455,6 +459,9 @@ class BackupBridgeTest {
         assertEquals(SettingKey.BATTERY_OFF, request.settings.choices[SettingKey.GLANCE_BATTERY])
         assertEquals(false, request.settings.flags[SettingKey.GLANCE_SHOW_TIMER])
         assertEquals(true, request.settings.flags[SettingKey.GLANCE_WEATHER])
+        assertEquals("org.example.weather", request.settings.texts[SettingKey.GLANCE_WEATHER_PACKAGE])
+        assertEquals(SettingKey.WEATHER_UNIT_FAHRENHEIT, request.settings.choices[SettingKey.GLANCE_WEATHER_UNIT])
+        assertFalse("secret" in request.toString() || "secret" in request.settings.texts.values)
         val document = BackupCodec.export(request)
         assertEquals(SettingKey.BATTERY_OFF, document.settings.choices[SettingKey.GLANCE_BATTERY])
 
@@ -469,8 +476,12 @@ class BackupBridgeTest {
                             SettingKey.GLANCE_SHOW_TIMER to true,
                             SettingKey.GLANCE_WEATHER to false,
                         ),
-                        choices = base.applied.settings!!.choices +
-                            (SettingKey.GLANCE_BATTERY to SettingKey.BATTERY_ALWAYS),
+                        texts = base.applied.settings!!.texts +
+                            (SettingKey.GLANCE_WEATHER_PACKAGE to "org.restored.weather"),
+                        choices = base.applied.settings!!.choices + mapOf(
+                            SettingKey.GLANCE_BATTERY to SettingKey.BATTERY_ALWAYS,
+                            SettingKey.GLANCE_WEATHER_UNIT to SettingKey.WEATHER_UNIT_CELSIUS,
+                        ),
                     ),
                 ),
             ),
@@ -481,6 +492,36 @@ class BackupBridgeTest {
         assertEquals(BatteryMode.Always, fixture.glancePreferences.batteryMode)
         assertTrue(fixture.glancePreferences.showRunningTimer)
         assertFalse(fixture.glancePreferences.weather)
+        assertEquals("org.restored.weather", fixture.weatherPreferences.state.providerPackage)
+        assertEquals(WeatherUnit.Celsius, fixture.weatherPreferences.state.unit)
+        assertEquals("secret", fixture.weatherPreferences.token)
+    }
+
+    @Test
+    fun aFileWrittenBeforeWeatherLeavesTheWeatherChoicesAsTheyAre() = runTest {
+        val fixture = BridgeFixture(context)
+        fixture.arrangeLiveState()
+        fixture.glancePreferences.setWeather(true)
+        fixture.weatherPreferences.setProviderPackage("org.example.weather")
+        fixture.weatherPreferences.setUnit(WeatherUnit.Fahrenheit)
+
+        val base = plannedRestore()
+        val older = base.applied.settings!!
+        fixture.applier().apply(
+            base.copy(
+                applied = base.applied.copy(
+                    settings = older.copy(
+                        flags = older.flags + (SettingKey.GLANCE_WEATHER to false),
+                        texts = older.texts + (SettingKey.GLANCE_WEATHER_PACKAGE to ""),
+                        choices = older.choices - SettingKey.GLANCE_WEATHER_UNIT,
+                    ),
+                ),
+            ),
+        )
+
+        assertTrue(fixture.glancePreferences.weather)
+        assertEquals("org.example.weather", fixture.weatherPreferences.state.providerPackage)
+        assertEquals(WeatherUnit.Fahrenheit, fixture.weatherPreferences.state.unit)
     }
 
     @Test

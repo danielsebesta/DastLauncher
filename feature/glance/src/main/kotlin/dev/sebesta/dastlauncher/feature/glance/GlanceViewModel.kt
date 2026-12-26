@@ -12,6 +12,8 @@ import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import dev.sebesta.dastlauncher.feature.glance.steps.GlanceSteps
 import dev.sebesta.dastlauncher.feature.glance.steps.StepsPreferences
 import dev.sebesta.dastlauncher.feature.glance.steps.StepsSource
+import dev.sebesta.dastlauncher.feature.glance.weather.GlanceWeather
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,6 +39,7 @@ class GlanceViewModel @Inject internal constructor(
     companionBatteries: CompanionBatteries,
     stepsSource: StepsSource,
     stepsPreferences: StepsPreferences,
+    weatherPreferences: WeatherPreferences,
 ) : ViewModel() {
     @Volatile private var doNotDisturbOn = false
 
@@ -61,6 +64,14 @@ class GlanceViewModel @Inject internal constructor(
         launcher = launcher,
         scope = viewModelScope,
         today = { Instant.ofEpochMilli(clock.nowMillis()).atZone(ZoneId.systemDefault()).toLocalDate() },
+        onChanged = { mutableState.value = read() },
+    )
+
+    private val weather = GlanceWeather(
+        preferences = weatherPreferences,
+        glancePreferences = preferences,
+        launcher = launcher,
+        scope = viewModelScope,
         onChanged = { mutableState.value = read() },
     )
 
@@ -96,6 +107,7 @@ class GlanceViewModel @Inject internal constructor(
         }
         bluetooth.watch()
         steps.watch()
+        weather.watch()
     }
 
     fun onEvent(event: GlanceEvent) {
@@ -126,7 +138,7 @@ class GlanceViewModel @Inject internal constructor(
 
     private fun handleOtherEvent(event: GlanceEvent) {
         if (handlePreferenceEvent(event)) return
-        if (bluetooth.handle(event) || steps.handle(event)) return
+        if (bluetooth.handle(event) || steps.handle(event) || weather.handle(event)) return
         handleLifecycleEvent(event)
     }
 
@@ -171,6 +183,7 @@ class GlanceViewModel @Inject internal constructor(
                 calendarAccess.refresh()
                 bluetooth.resume()
                 steps.resume()
+                weather.resume()
                 mutableState.value = read()
             }
 
@@ -250,6 +263,9 @@ class GlanceViewModel @Inject internal constructor(
             bluetoothSheetOpen = bluetooth.sheetOpen,
             steps = steps.state,
             stepsPermissionToAsk = steps.permissionToAsk,
+            weather = weather.settings.shownSnapshot(now),
+            weatherUnit = weather.settings.unit,
+            weatherSettings = weather.settings,
         )
     }
 

@@ -468,4 +468,23 @@
   <string name="settings_gesture_row_swipe_left">Deslizar linha para a esquerda</string>
   <string name="settings_gesture_group_other">Outros</string>
   <string name="settings_icon_pack_preset_original_summary">Ícones originais dos apps</string>
+  <string name="settings_weather_title">Clima</string>
+  <string name="settings_weather_summary">De um app de clima</string>
+  <string name="settings_weather_provider_title">App de clima</string>
+  <string name="settings_weather_provider_any">Qualquer app</string>
+  <string name="settings_weather_token_title">Token compartilhado</string>
+  <string name="settings_weather_token_summary">O Android não consegue provar qual app enviou uma atualização. O token é a verificação real.</string>
+  <string name="settings_weather_token_set">Definido</string>
+  <string name="settings_weather_token_unset">Não definido</string>
+  <string name="settings_weather_token_save">Salvar</string>
+  <string name="settings_weather_token_clear">Limpar</string>
+  <string name="settings_weather_cancel">Cancelar</string>
+  <string name="settings_weather_unit_title">Unidade de temperatura</string>
+  <string name="settings_weather_unit_auto">Automática</string>
+  <string name="settings_weather_unit_celsius">Celsius</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
+  <string name="settings_weather_waiting">Aguardando o app de clima</string>
+  <string name="settings_weather_fresh">Dados atualizados</string>
+  <string name="settings_weather_outdated">Desatualizado, abra o app</string>
+  <string name="settings_search_synonyms_weather">previsão, temperatura, chuva, clima</string>
 </resources>

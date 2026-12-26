@@ -83,6 +83,7 @@ fun SettingsRoute(
         clockTapAction = glanceState.clockTapAction,
         dateTapAction = glanceState.dateTapAction,
         bluetooth = glanceState.bluetooth,
+        weather = glanceState.weatherSettings,
         modifier = modifier,
     )
     GlanceBluetoothSettings(glanceState, glanceViewModel::onEvent)
@@ -94,6 +95,10 @@ private fun SettingsEvent.glanceEvent(): GlanceEvent? = when (this) {
     SettingsEvent.BluetoothDeviceRequested -> GlanceEvent.BluetoothSheetOpened
     is SettingsEvent.StepsChanged -> GlanceEvent.StepsEnabledChanged(on)
     is SettingsEvent.GlanceClockStyleSelected -> GlanceEvent.ClockStyleChanged(style)
+    is SettingsEvent.WeatherEnabledChanged -> GlanceEvent.WeatherEnabledChanged(on)
+    is SettingsEvent.WeatherProviderSelected -> GlanceEvent.WeatherProviderChanged(packageName)
+    is SettingsEvent.WeatherTokenChanged -> GlanceEvent.WeatherTokenChanged(token)
+    is SettingsEvent.WeatherUnitSelected -> GlanceEvent.WeatherUnitChanged(unit)
     else -> null
 }
 

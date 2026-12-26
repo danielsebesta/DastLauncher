@@ -376,7 +376,7 @@ class ChooseGlanceHeaderTest {
                 header(),
             )
             assertHeader(
-                "weather updated exactly six hours ago is fresh",
+                "weather updated exactly three hours ago is fresh",
                 facts(
                     preferences = weatherOn,
                     readings = sources(weather = WeatherProviderResult.Available(exactlyFreshReading)),

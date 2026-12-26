@@ -246,4 +246,16 @@
     <item quantity="one">%1$s stap</item>
     <item quantity="other">%1$s stappen</item>
   </plurals>
+  <string name="glance_action_open_weather">Weer openen</string>
+  <string name="glance_weather_chip">· %1$s</string>
+  <string name="glance_weather_spoken">%1$s, %2$s</string>
+  <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
+  <string name="glance_weather_clear">Helder</string>
+  <string name="glance_weather_cloudy">Bewolkt</string>
+  <string name="glance_weather_rain">Regen</string>
+  <string name="glance_weather_snow">Sneeuw</string>
+  <string name="glance_weather_storm">Onweer</string>
+  <string name="glance_weather_fog">Mist</string>
+  <string name="glance_menu_weather">Weer</string>
+  <string name="glance_menu_weather_summary">Weer van een geïnstalleerde app tonen</string>
 </resources>

@@ -44,6 +44,14 @@ private fun GlanceHeaderWithoutSlotPreview() {
 
 @PreviewGlanceConditions
 @Composable
+private fun GlanceHeaderWithWeatherPreview() {
+    GlancePreviewTheme {
+        GlanceHeader(state = GlancePreviewData.weather, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+    }
+}
+
+@PreviewGlanceConditions
+@Composable
 private fun GlanceHeaderWithNextEventPreview() {
     GlancePreviewTheme {
         GlanceHeader(state = GlancePreviewData.nextEvent, onEvent = {}, modifier = Modifier.padding(Spacing.Large))

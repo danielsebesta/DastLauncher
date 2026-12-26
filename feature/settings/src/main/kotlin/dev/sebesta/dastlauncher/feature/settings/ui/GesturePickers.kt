@@ -95,13 +95,16 @@ internal fun AppPickerDialog(
     options: List<GestureAppOption>,
     onSelect: (GestureAppOption) -> Unit,
     onDismiss: () -> Unit,
+    title: String = stringResource(R.string.settings_action_open_app),
+    leading: AppPickerLeadingChoice? = null,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val needle = query.trim()
     val matches = options.filter { it.label.contains(needle, ignoreCase = true) }
+    val shownLeading = leading?.takeIf { it.label.contains(needle, ignoreCase = true) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.settings_action_open_app)) },
+        title = { Text(title) },
         text = {
             Column {
                 OutlinedTextField(
@@ -111,7 +114,7 @@ internal fun AppPickerDialog(
                     placeholder = { Text(stringResource(R.string.settings_gesture_app_picker_search)) },
                     singleLine = true,
                 )
-                if (matches.isEmpty()) {
+                if (matches.isEmpty() && shownLeading == null) {
                     Text(
                         text = stringResource(R.string.settings_gesture_app_picker_no_match),
                         modifier = Modifier.padding(vertical = Spacing.Medium),
@@ -120,6 +123,9 @@ internal fun AppPickerDialog(
                     )
                 } else {
                     LazyColumn(modifier = Modifier.heightIn(max = Sizes.AppRowMinHeight * 8)) {
+                        if (shownLeading != null) {
+                            item(key = "leading") { AppPickerTextRow(shownLeading) }
+                        }
                         items(matches, key = { option ->
                             "${option.packageName}/${option.activityName}/${option.profileSerial}"
                         }) { option ->
@@ -133,6 +139,25 @@ internal fun AppPickerDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_choice_cancel)) }
         },
     )
+}
+
+@Composable
+private fun AppPickerTextRow(choice: AppPickerLeadingChoice) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = Sizes.MinTouchTarget)
+            .clickable(role = Role.Button, onClick = choice.onSelect)
+            .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.Small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = choice.label,
+            style = MaterialTheme.typography.bodyLarge,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 @Composable

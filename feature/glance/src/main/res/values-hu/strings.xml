@@ -241,4 +241,16 @@
     <item quantity="one">%1$s lépés</item>
     <item quantity="other">%1$s lépés</item>
   </plurals>
+  <string name="glance_action_open_weather">Időjárás megnyitása</string>
+  <string name="glance_weather_chip">· %1$s</string>
+  <string name="glance_weather_spoken">%1$s, %2$s</string>
+  <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
+  <string name="glance_weather_clear">Derült</string>
+  <string name="glance_weather_cloudy">Felhős</string>
+  <string name="glance_weather_rain">Eső</string>
+  <string name="glance_weather_snow">Hó</string>
+  <string name="glance_weather_storm">Vihar</string>
+  <string name="glance_weather_fog">Köd</string>
+  <string name="glance_menu_weather">Időjárás</string>
+  <string name="glance_menu_weather_summary">Időjárás megjelenítése egy telepített alkalmazásból</string>
 </resources>

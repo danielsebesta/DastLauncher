@@ -1,13 +1,29 @@
 package dev.sebesta.dastlauncher.feature.glance.preview
 
 import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
+import dev.sebesta.dastlauncher.core.model.WeatherCondition
+import dev.sebesta.dastlauncher.core.model.WeatherSnapshot
 import dev.sebesta.dastlauncher.feature.glance.GlanceSlot
 import dev.sebesta.dastlauncher.feature.glance.GlanceUiState
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceDevice
 import dev.sebesta.dastlauncher.feature.glance.steps.StepsState
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
 
 internal object GlancePreviewData {
     val idle = GlanceUiState(clock = "14:30", date = "Sat 12 Dec")
+
+    val weather = idle.copy(
+        weather = WeatherSnapshot(
+            timestampEpochMs = 0L,
+            temperatureC = 8.0,
+            condition = WeatherCondition.Rain,
+            locationLabel = "Klatovy",
+            tempMinC = 4.0,
+            tempMaxC = 10.0,
+            precipProbabilityPercent = 80,
+        ),
+        weatherUnit = WeatherUnit.Celsius,
+    )
 
     val alarm = idle.copy(slot = GlanceSlot.Alarm(time = "07:00"))
 

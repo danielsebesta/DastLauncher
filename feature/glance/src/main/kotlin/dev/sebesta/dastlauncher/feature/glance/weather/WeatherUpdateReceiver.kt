@@ -20,25 +20,52 @@ class WeatherUpdateReceiver : BroadcastReceiver() {
     internal lateinit var glancePreferences: GlancePreferences
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != WeatherProtocol.ACTION) return
-        val json = intent.getStringExtra(WeatherProtocol.EXTRA_JSON)
-        val token = intent.getStringExtra(WeatherProtocol.EXTRA_TOKEN)
+        val accept = when (intent.action) {
+            WeatherProtocol.ACTION -> ownUpdate(intent)
+            WeatherGadgetbridge.ACTION -> gadgetbridgeUpdate(intent)
+            else -> return
+        }
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
             try {
                 preferences.awaitLoaded()
                 glancePreferences.awaitLoaded()
-                val accepted = WeatherGate.accept(
-                    json = json,
-                    providedToken = token,
-                    state = preferences.state.copy(enabled = glancePreferences.weather),
-                    expectedToken = preferences.token,
-                    nowEpochMs = System.currentTimeMillis(),
-                )
-                if (accepted != null) preferences.cache(accepted.snapshot, accepted.providerPackage)
+                accept()?.let { preferences.cache(it.snapshot, it.providerPackage) }
             } finally {
                 pending.finish()
             }
         }
     }
+
+    private fun ownUpdate(intent: Intent): () -> AcceptedWeather? {
+        val json = intent.getStringExtra(WeatherProtocol.EXTRA_JSON)
+        val token = intent.getStringExtra(WeatherProtocol.EXTRA_TOKEN)
+        return {
+            WeatherGate.accept(
+                json = json,
+                providedToken = token,
+                state = settingsState(),
+                expectedToken = preferences.token,
+                nowEpochMs = System.currentTimeMillis(),
+            )
+        }
+    }
+
+    private fun gadgetbridgeUpdate(intent: Intent): () -> AcceptedWeather? {
+        val incoming = WeatherGadgetbridge.read(intent)
+        return {
+            incoming?.let {
+                WeatherGate.acceptShared(
+                    payload = it.payload,
+                    payloadBytes = it.payloadBytes,
+                    providedToken = null,
+                    state = settingsState(),
+                    expectedToken = preferences.token,
+                    nowEpochMs = System.currentTimeMillis(),
+                )
+            }
+        }
+    }
+
+    private fun settingsState() = preferences.state.copy(enabled = glancePreferences.weather)
 }

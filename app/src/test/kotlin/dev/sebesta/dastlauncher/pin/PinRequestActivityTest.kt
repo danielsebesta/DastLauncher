@@ -6,6 +6,7 @@ import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -26,6 +27,17 @@ class PinRequestActivityTest {
         val names = activitiesFor(LauncherApps.ACTION_CONFIRM_PIN_APPWIDGET)
 
         assertEquals(listOf("dev.sebesta.dastlauncher.pin.PinRequestActivity"), names)
+    }
+
+    @Test
+    fun pinRequestsRunOutsideTheHomeTask() {
+        @Suppress("DEPRECATION")
+        val info = context.packageManager.getActivityInfo(
+            android.content.ComponentName(context, PinRequestActivity::class.java),
+            0,
+        )
+
+        assertTrue(info.taskAffinity.isNullOrEmpty())
     }
 
     private fun activitiesFor(action: String): List<String> = context.packageManager

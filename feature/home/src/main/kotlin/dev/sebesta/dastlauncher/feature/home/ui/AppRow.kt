@@ -91,7 +91,7 @@ internal fun AppRow(
     DesignSystemAppRow(
         label = app.label,
         onClick = onClick,
-        icon = { RowIcon(app, states, layer.iconPlace) },
+        icon = { RowIcon(app, states, layer.iconPlace.takeIf { environment.landsInIcons }) },
         modifier = modifier
             .reorderRow(reorderable, id, environment)
             .rowPlateBleed(bleed)
@@ -207,12 +207,16 @@ private fun Modifier.rowChrome(
 }
 
 @Composable
-private fun RowIcon(app: AppEntry, states: AppRowStates, place: IconPlace) {
+private fun RowIcon(app: AppEntry, states: AppRowStates, place: IconPlace?) {
+    val placed = if (place == null) {
+        Modifier
+    } else {
+        Modifier.launchIcon(app.id, place, isPrivate = app.profileKind == ProfileKind.Private)
+    }
     AppIcon(
         id = app.id,
         label = app.label,
-        modifier = Modifier
-            .launchIcon(app.id, place, isPrivate = app.profileKind == ProfileKind.Private)
+        modifier = placed
             .then(if (states.dimmed) Modifier.graphicsLayer { alpha = DIMMED_ICON_ALPHA } else Modifier),
         size = Sizes.HomeRowIcon,
         desaturated = states.suspended,

@@ -19,11 +19,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
-import dev.sebesta.dastlauncher.core.designsystem.motion.expressiveSpatialSpec
 import dev.sebesta.dastlauncher.feature.home.HomeSection
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.applist.AppListInput
@@ -39,6 +37,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @Stable
+@Suppress("TooManyFunctions")
 internal class HomeColumnState(
     val listState: LazyListState,
     private val scope: CoroutineScope,
@@ -53,9 +52,9 @@ internal class HomeColumnState(
 
     val mask = Animatable(0f)
 
-    val closeFade = ListCloseFade(scope)
+    var azAnimationEnabled = false
 
-    var closeMotion: ListCloseMotion? = null
+    val azTransition = HomeAzTransition(scope)
 
     private var position by mutableStateOf<ColumnPosition>(ColumnPosition.Free)
 
@@ -85,7 +84,7 @@ internal class HomeColumnState(
 
     val coversHome: Boolean by derivedStateOf { listOpen && scrubbedEntry != 0 }
 
-    val showsList: Boolean by derivedStateOf { coversHome && !closeFade.closing }
+    val showsList: Boolean by derivedStateOf { coversHome && !azTransition.active }
 
     val scrubbingList: Boolean by derivedStateOf { listOpen && scrubbedEntry != null }
 
@@ -114,7 +113,7 @@ internal class HomeColumnState(
         )
 
     fun onRailTouched() {
-        closeFade.cancel()
+        azTransition.cancel()
         listOpenBeforeTouch = listOpen
         list = AppListMachine.reduce(list, AppListInput.RailTouched)
     }
@@ -134,21 +133,29 @@ internal class HomeColumnState(
     }
 
     fun returnToRest(animated: Boolean = true) {
-        val motion = closeMotion?.takeUnless { reducedMotion }
-        if (motion != null && animated && listOpen) {
-            closeFade.start(motion) { returnToRest(animated = false) }
+        if (listOpen) {
+            if (animated && !reducedMotion && azAnimationEnabled) {
+                azTransition.start(::finishClosing)
+            } else {
+                azTransition.cancel()
+                finishClosing()
+            }
             return
         }
-        closeFade.cancel()
-
-        val wasOpen = listOpen
+        azTransition.cancel()
         showTicket++
         list = AppListMachine.reduce(list, AppListInput.ReturnedToRest)
-        apply(ColumnInput.ReturnedToRest, animated && !wasOpen)
+        apply(ColumnInput.ReturnedToRest, animated)
+    }
+
+    private fun finishClosing() {
+        showTicket++
+        list = AppListMachine.reduce(list, AppListInput.ReturnedToRest)
+        apply(ColumnInput.ReturnedToRest, animated = false)
     }
 
     fun restoreSnapshot(snapshot: ColumnSnapshot) {
-        closeFade.cancel()
+        azTransition.cancel()
         showTicket++
         if (!snapshot.list.open) {
             returnToRest(animated = false)
@@ -164,7 +171,7 @@ internal class HomeColumnState(
         if (entry <= 0) {
             returnToRest()
         } else {
-            closeFade.cancel()
+            azTransition.cancel()
             list = AppListMachine.reduce(list, AppListInput.JumpedTo(entry))
             apply(ColumnInput.OpenedAt(entry))
         }
@@ -193,8 +200,10 @@ internal class HomeColumnState(
 
             ColumnEffect.RestorePosition -> listState.requestScrollToItem(remembered.item, remembered.offset)
 
-            ColumnEffect.ReturnToRest -> scope.launch {
-                if (animated) listState.animateScrollToItem(0) else listState.scrollToItem(0)
+            ColumnEffect.ReturnToRest -> if (animated) {
+                scope.launch { listState.animateScrollToItem(0) }
+            } else {
+                listState.requestScrollToItem(0, 0)
             }
         }
     }
@@ -243,12 +252,7 @@ internal fun rememberHomeColumnState(
     column.maskWhileScrubbing = state.preferences.maskWhileScrubbing
 
     val effectsSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
-    val closeShift = with(LocalDensity.current) { HomeTokens.ListCloseShift.toPx() }
-    column.closeMotion = ListCloseMotion(
-        effects = effectsSpec,
-        spatial = expressiveSpatialSpec(),
-        distance = closeShift,
-    )
+    column.azAnimationEnabled = true
     var liftSpec = effectsSpec
     ExpressiveMotion { liftSpec = MaterialTheme.motionScheme.defaultEffectsSpec() }
     LaunchedEffect(column.masked, reducedMotion) {

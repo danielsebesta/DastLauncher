@@ -12,21 +12,24 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,14 +43,17 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.motion.HomeMotionDefaults
 import dev.sebesta.dastlauncher.core.designsystem.motion.rememberExpressiveOverscrollEffect
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -55,7 +61,6 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentC
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
-import dev.sebesta.dastlauncher.core.ui.input.onWheelScroll
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
@@ -124,8 +129,13 @@ internal fun HomeSurface(
     val environment = rowEnvironment(scene, onEvent)
     HomeSurfaceKeys(scene, onEvent)
     val pull = rememberExpressiveOverscrollEffect(HomeTokens.PullLimit)
-    gestures.pull.effect = pull
-    gestures.pull.scope = rememberCoroutineScope()
+    val motion = gestures.motion
+    LaunchedEffect(scene.state.editingFavourites) {
+        if (scene.state.editingFavourites) motion?.reset()
+    }
+    val listTransition = column.azTransition
+    val dropOffsetPx = with(density) { HomeMotionDefaults.HOME_DROP_OFFSET.toPx() }
+    val azShiftPx = with(density) { HomeMotionDefaults.AZ_EXIT_SHIFT.toPx() }
 
     Box(
         modifier
@@ -139,17 +149,43 @@ internal fun HomeSurface(
                 longPressMillis = viewConfiguration.longPressTimeoutMillis,
                 classify = gestures::classify,
                 onEffect = gestures::handle,
-                onTouchEnd = {
-                    gestures.pull.release()
-                    onEvent(HomeEvent.TouchEnded)
-                },
+                onTouchEnd = { onEvent(HomeEvent.TouchEnded) },
                 onPointerTime = { gestures.eventTimeMs = it },
                 enabled = !scene.state.editingFavourites,
+                onSwipeRelease = { velocity -> motion?.onVerticalDragEnd(velocity) },
+                onSwipeCancel = { motion?.onVerticalDragCancel() },
             ),
     ) {
-        Box(Modifier.matchParentSize().pulledBy(pull)) {
+        Box(
+            Modifier
+                .matchParentSize()
+                .pulledBy(pull)
+                .graphicsLayer { translationY = motion?.overscrollPx?.floatValue ?: 0f },
+        ) {
+            if (column.listOpen) {
+                ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
+                    HomeRestPane(
+                        scene = scene,
+                        environment = environment,
+                        onEvent = onEvent,
+                        setupCards = setupCards,
+                        hasWidget = widget != null,
+                        contentDirection = contentDirection,
+                        modifier = if (listTransition.active) {
+                            Modifier.homeDropLayer(listTransition, dropOffsetPx)
+                        } else {
+                            Modifier.graphicsLayer { alpha = 0f }
+                        },
+                    )
+                }
+            }
             ProvideScrimContentColors(onScrim = scene.scrim.carriesText) {
-                ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection, pull)
+                val layer = when (listTransition.phase) {
+                    AzClosePhase.Exiting -> Modifier.azExitLayer(listTransition, azShiftPx)
+                    AzClosePhase.Dropping -> Modifier.homeDropLayer(listTransition, dropOffsetPx)
+                    AzClosePhase.Idle -> Modifier
+                }
+                ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection, pull, layer)
             }
             InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
         }
@@ -159,17 +195,11 @@ internal fun HomeSurface(
 }
 
 @Composable
-private fun Modifier.openListOnWheel(enabled: Boolean, open: () -> Unit): Modifier = onWheelScroll { delta ->
-    val opens = delta > 0f && enabled
-    if (opens) open()
-    opens
-}
-
-@Composable
 private fun HomeSurfaceKeys(scene: HomeScene, onEvent: (HomeEvent) -> Unit) {
     val state = scene.state
     HomeKeyHandler(
-        enabled = !state.sheetOpen && state.pausedPrompt == null && state.breakerPause == null,
+        enabled = !state.sheetOpen && state.pausedPrompt == null && state.breakerPause == null &&
+            !state.editingFavourites,
         shownEntry = { scene.column.shownEntry },
         lastEntry = scene.entries.lastIndex,
         onIntent = { intent ->
@@ -212,6 +242,7 @@ private fun ColumnPane(
     setupCards: (@Composable () -> Unit)?,
     contentDirection: LayoutDirection,
     pull: OverscrollEffect?,
+    modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
     val state = scene.state
@@ -247,12 +278,7 @@ private fun ColumnPane(
             horizontalPadding = horizontalPadding,
             userScrollEnabled = !column.masked && !state.editingFavourites,
             overscroll = pull,
-            modifier = Modifier
-                .graphicsLayer {
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                    alpha = column.closeFade.alpha.value
-                    translationY = column.closeFade.shift.value
-                }
+            modifier = modifier
                 .padding(top = with(density) { metrics.columnStart.toDp() })
                 .absolutePadding(
                     left = with(density) { metrics.leftInset.toDp() },
@@ -264,6 +290,69 @@ private fun ColumnPane(
                     fadeBottom = { column.listState.canScrollForward },
                 )
                 .semantics { customActions = actions },
+        )
+    }
+}
+
+@Composable
+private fun HomeRestPane(
+    scene: HomeScene,
+    environment: RowEnvironment,
+    onEvent: (HomeEvent) -> Unit,
+    setupCards: (@Composable () -> Unit)?,
+    hasWidget: Boolean,
+    contentDirection: LayoutDirection,
+    modifier: Modifier = Modifier,
+) {
+    val density = LocalDensity.current
+    val state = scene.state
+    val metrics = scene.metrics
+    val profileRows = rememberProfileRows(state, onEvent)
+    val restState = rememberLazyListState()
+    val restEnvironment =
+        remember(environment) { environment.copy(bounds = RowBoundsRegistry(), landsInIcons = false) }
+    val topPadding = metrics.columnTopPadding(coversHome = false)
+    val widgetHeight = remember { scene.gestures.widgetSlot.bounds?.height ?: 0f }
+    InDirection(contentDirection) {
+        HomeColumn(
+            content = ColumnContent(
+                favourites = state.favouriteItems,
+                sections = state.sections,
+                onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
+                profileRows = profileRows,
+                card = leadingCard(state, scene.gestures, onEvent, setupCards, tracked = false),
+                showList = false,
+                widget = if (hasWidget) {
+                    { Spacer(Modifier.height(with(density) { widgetHeight.toDp() })) }
+                } else {
+                    null
+                },
+                suggestions = state.suggestedApps,
+            ),
+            mask = ColumnMask.None,
+            listState = restState,
+            environment = restEnvironment,
+            contentPadding = PaddingValues(
+                top = with(density) { topPadding.toDp() },
+                bottom = with(density) { metrics.bottomInset.toDp() },
+            ),
+            horizontalPadding = scene.columnPadding(density, contentDirection),
+            userScrollEnabled = false,
+            overscroll = null,
+            testTag = null,
+            modifier = modifier
+                .testTag(HomeTestTags.HOME_REST_LAYER)
+                .clearAndSetSemantics {}
+                .padding(top = with(density) { metrics.columnStart.toDp() })
+                .absolutePadding(
+                    left = with(density) { metrics.leftInset.toDp() },
+                    right = with(density) { metrics.rightInset.toDp() },
+                )
+                .columnFades(
+                    reducedMotion = scene.column.reducedMotion,
+                    bottomInset = metrics.bottomInset,
+                    fadeBottom = { restState.canScrollForward },
+                ),
         )
     }
 }
@@ -322,6 +411,7 @@ private fun leadingCard(
     gestures: HomeGestures,
     onEvent: (HomeEvent) -> Unit,
     setupCards: (@Composable () -> Unit)?,
+    tracked: Boolean = true,
 ): (@Composable () -> Unit)? {
     val media = state.mediaCard
     val suggestion = state.musicSuggestion
@@ -336,7 +426,11 @@ private fun leadingCard(
                         val bounds = if (action == MediaCardEvent.OpenSession) gestures.mediaCardBounds() else null
                         onEvent(HomeEvent.MediaCardAction(action, bounds))
                     },
-                    modifier = Modifier.onGloballyPositioned { gestures.mediaCard = it },
+                    modifier = if (tracked) {
+                        Modifier.onGloballyPositioned { gestures.mediaCard = it }
+                    } else {
+                        Modifier
+                    },
                 )
             }
             suggestion?.let {
@@ -368,8 +462,16 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     val coordinates = remember { mutableStateOf<LayoutCoordinates?>(null) }
     val drag = remember { MutableInteractionSource() }
     val dragging by drag.collectIsDraggedAsState()
+    val column = scene.column
+    val transition = column.azTransition
+    val editing = scene.state.editingFavourites
+    val dropOffsetPx = with(density) { HomeMotionDefaults.HOME_DROP_OFFSET.toPx() }
+    val overscrollMaxTravelPx = with(density) { HomeMotionDefaults.OverscrollMaxTravel.toPx() }
+    val headerExtraMaxPx = with(density) { HomeMotionDefaults.OverscrollHeaderExtra.toPx() }
     scene.gestures.headerBounds = {
-        coordinates.value?.takeIf { it.isAttached && scene.headerAlpha() > 0f }?.boundsInWindow() ?: Rect.Zero
+        coordinates.value?.takeIf {
+            it.isAttached && scene.headerAlpha() > 0f && !column.coversHome
+        }?.boundsInWindow() ?: Rect.Zero
     }
     val headerShown by remember(scene) { derivedStateOf { scene.headerAlpha() > 0f } }
     Box(
@@ -384,17 +486,15 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp, direction) - Spacing.Small,
                 end = if (railOnStart) 0.dp else preferences.stripWidthDp.dp,
             )
-            .placedWhile { headerShown || dragging }
+            .placedWhile { headerShown || dragging || transition.active }
             .dragScrollsColumn(
-                scene.column.listState,
-                enabled = !scene.column.masked && !scene.state.editingFavourites,
+                column.listState,
+                enabled = !column.masked && !column.coversHome && !editing,
                 interactionSource = drag,
             )
-            .graphicsLayer {
-                compositingStrategy = CompositingStrategy.ModulateAlpha
-                translationY = scene.column.closeFade.arrivalShift - scene.headerShift()
-                this.alpha = scene.headerAlpha()
-            },
+            .then(if (column.coversHome || editing) Modifier.clearAndSetSemantics {} else Modifier)
+            .blockTouches(editing)
+            .headerLayer(scene, dropOffsetPx, overscrollMaxTravelPx, headerExtraMaxPx),
         contentAlignment = Alignment.TopStart,
     ) {
         Box(

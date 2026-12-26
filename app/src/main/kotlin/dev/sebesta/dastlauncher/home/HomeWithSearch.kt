@@ -3,19 +3,16 @@ package dev.sebesta.dastlauncher.home
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
-import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -23,9 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.HomeActivity
-import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
+import dev.sebesta.dastlauncher.feature.home.HomeSearchTransition
 import androidx.core.util.Consumer as IntentConsumer
 
 @Composable
@@ -33,62 +31,58 @@ internal fun HomeWithSearch(
     home: @Composable (
         onOpenSearch: (String) -> Unit,
         covered: Boolean,
-        openProgress: () -> Float,
         modifier: Modifier,
+        searchTransition: HomeSearchTransition,
     ) -> Unit,
     search: @Composable (
         initialText: String,
         onClose: (quietly: Boolean) -> Unit,
         openProgress: () -> Float,
+        keyboardEnabled: Boolean,
     ) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var searchOpen by rememberSaveable(saver = searchOpenSaver()) { mutableStateOf(false) }
+    val reducedMotion = DastTheme.reducedMotion
+    val transition = rememberSearchTransition(searchOpen)
+    SideEffect { searchOpen = transition.committed }
     var searchText by remember { mutableStateOf("") }
-    var closingQuietly by remember { mutableStateOf(false) }
     val openSearch: (String) -> Unit = { text ->
-        searchText = if (searchOpen) searchText + text else text
-        closingQuietly = false
-        searchOpen = true
+        val fromDrag = transition.consumeDragCommit()
+        val typingOn = !fromDrag && transition.mounted && transition.committed && !transition.dragging
+        searchText = if (typingOn) searchText + text else text
+        when {
+            !transition.mounted || (!transition.committed && !transition.dragging) -> transition.open(reducedMotion)
+            transition.dragging -> transition.release(commit = true, reducedMotion = reducedMotion)
+        }
     }
     val closeSearch: (Boolean) -> Unit = { quietly ->
-        closingQuietly = quietly
-        searchOpen = false
+        searchText = ""
+        if (quietly) transition.closeImmediately() else transition.close(reducedMotion)
     }
-    CloseOnHomeButton(enabled = searchOpen) { closeSearch(false) }
-    ScreenOffEffect { if (searchOpen) closeSearch(true) }
+    CloseOnHomeButton(enabled = transition.mounted) { closeSearch(false) }
+    ScreenOffEffect { if (transition.mounted) closeSearch(true) }
     OpenOnSearchKey(openSearch)
-    val overlay = rememberSearchOverlay(searchOpen) { closingQuietly }
-    val overlayShown by remember(overlay) { derivedStateOf { overlay.value > 0f } }
 
     Box(modifier.fillMaxSize()) {
         home(
             openSearch,
-            searchOpen,
-            { overlay.value },
-            if (searchOpen) Modifier.clearAndSetSemantics {} else Modifier,
+            transition.mounted,
+            if (transition.mounted) Modifier.clearAndSetSemantics {} else Modifier,
+            transition,
         )
-        if (searchOpen || overlayShown) {
-            search(searchText, closeSearch) { overlay.value }
+        if (transition.mounted) {
+            search(searchText, closeSearch, { transition.progress.floatValue }, transition.keyboardEnabled)
         }
     }
 }
 
 @Composable
-private fun rememberSearchOverlay(searchOpen: Boolean, closingQuietly: () -> Boolean): State<Float> {
-    val overlay = remember { Animatable(if (searchOpen) 1f else 0f) }
-    var openSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    val closeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    ExpressiveMotion { openSpec = MaterialTheme.motionScheme.defaultSpatialSpec() }
-    val currentClosingQuietly by rememberUpdatedState(closingQuietly)
-    LaunchedEffect(searchOpen, openSpec, closeSpec) {
-        when {
-            searchOpen -> overlay.animateTo(1f, openSpec)
-            currentClosingQuietly() -> overlay.snapTo(0f)
-            else -> overlay.animateTo(0f, closeSpec)
-        }
+private fun rememberSearchTransition(restoredOpen: Boolean): HomeSearchTransition {
+    val scope = rememberCoroutineScope()
+    return remember(scope) {
+        HomeSearchTransition(scope).also { if (restoredOpen) it.open(reducedMotion = true) }
     }
-    return overlay.asState()
 }
 
 @Composable
@@ -119,8 +113,8 @@ internal fun CloseOnHomeButton(enabled: Boolean, onClose: () -> Unit) {
 private fun HomeWithSearchPreview() {
     DastLauncherTheme {
         HomeWithSearch(
-            home = { _, _, _, modifier -> Text("Home", modifier) },
-            search = { _, _, _ -> Text("Search") },
+            home = { _, _, modifier, _ -> Text("Home", modifier) },
+            search = { _, _, _, _ -> Text("Search") },
         )
     }
 }

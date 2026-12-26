@@ -118,7 +118,7 @@ class HomeGesturesUiTest {
     fun aQuickShortFlickUpAsksForSearchWithOneVibration() {
         show(ready())
 
-        swipeEmptySpaceIn(distance = (-50).dp, millis = 30)
+        swipeEmptySpaceIn(distance = (-70).dp, millis = 30)
 
         assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
         assertEquals(listOf(HapticFeedbackType.GestureThresholdActivate), vibrations)

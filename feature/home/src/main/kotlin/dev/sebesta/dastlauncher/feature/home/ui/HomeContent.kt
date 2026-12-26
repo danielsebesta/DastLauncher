@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -47,6 +48,7 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.HomeBlockEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeSearchTransition
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
@@ -66,12 +68,14 @@ internal fun HomeContent(
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
-    cover: () -> Float = { 0f },
     covered: Boolean = false,
     returnLayer: () -> ReturnLayer = { ReturnLayer.Home },
+    searchTransition: HomeSearchTransition? = null,
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val currentOnEvent by rememberUpdatedState(onEvent)
+    val scope = rememberCoroutineScope()
+    val transition = searchTransition ?: remember(scope) { HomeSearchTransition(scope) }
     val entries = remember(state.sections) { railEntries(state.sections) }
     val itemIndexes = rememberHomeItemIndexes(state, widget != null, setupCards != null)
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)
@@ -121,7 +125,7 @@ internal fun HomeContent(
             header = header,
             widget = widget,
             setupCards = setupCards,
-            cover = cover,
+            searchTransition = transition,
             covered = covered,
             returnLayer = returnLayer,
             loadShortcutRowIcon = loadShortcutRowIcon,
@@ -147,7 +151,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     header: @Composable () -> Unit,
     widget: (@Composable (WidgetSlotState) -> Unit)?,
     setupCards: (@Composable () -> Unit)?,
-    cover: () -> Float,
+    searchTransition: HomeSearchTransition,
     covered: Boolean,
     returnLayer: () -> ReturnLayer,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
@@ -163,7 +167,9 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         hasActionButton = state.dastButton != null || column.showsList,
     )
     val forwardEvent = remember(column, entries, currentOnEvent) { forwardingEvents(column, entries, currentOnEvent) }
-    val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent)
+    val gestures =
+        rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent, searchTransition)
+    val cover = { searchTransition.progress.floatValue.coerceIn(0f, 1f) }
     val contentDirection = LocalLayoutDirection.current
     val widgetPlaced = gestures.widgetSlot.bounds != null || gestures.clockWidgetSlot.bounds != null
     val menuHost = remember(gestures, column, forwardEvent, contentDirection, widgetPlaced) {

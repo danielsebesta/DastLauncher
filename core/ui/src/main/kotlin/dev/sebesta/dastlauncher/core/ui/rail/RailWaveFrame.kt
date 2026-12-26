@@ -23,7 +23,7 @@ class RailWaveFrame {
         this.fingerY = fingerY.coerceIn(top, top + height)
         this.strength = strength
         depth = shape.depth(layout.safeWidth, edgeDistance)
-        sigma = RailWave.sigma(RailWave.tipRadius(height, shape.tipRadius), depth, height)
+        sigma = RailWave.sigma(height)
         backwardLimit = -shape.restInset * RELEASE_OVERSHOOT_SHARE
     }
 
@@ -31,6 +31,9 @@ class RailWaveFrame {
 
     fun glyphOffset(index: Int): Float =
         (depth * strength * RailWave.weight(glyphY(index) - fingerY, sigma)).coerceAtLeast(backwardLimit)
+
+    fun glyphOpacity(index: Int): Float =
+        RailWave.opacity(RailWave.weight(glyphY(index) - fingerY, sigma) * strength.coerceIn(0f, 1f))
 
     private companion object {
         const val RELEASE_OVERSHOOT_SHARE = 0.35f

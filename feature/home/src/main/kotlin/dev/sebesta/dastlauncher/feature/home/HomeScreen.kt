@@ -79,11 +79,12 @@ internal fun HomeScreen(
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
-    cover: () -> Float = { 0f },
     covered: Boolean = false,
     returnLayer: () -> ReturnLayer = { ReturnLayer.Home },
+    searchTransition: HomeSearchTransition? = null,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
+    val cover = { searchTransition?.progress?.floatValue?.coerceIn(0f, 1f) ?: 0f }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     Box(modifier.fillMaxSize()) {
@@ -125,9 +126,9 @@ internal fun HomeScreen(
                         widget = widget,
                         setupCards = setupCards,
                         loadShortcutRowIcon = loadShortcutRowIcon,
-                        cover = cover,
                         covered = covered,
                         returnLayer = returnLayer,
+                        searchTransition = searchTransition,
                     )
                     Box(Modifier.fillMaxSize().leavesUnder(cover)) {
                         PopupFallbackTick(readyState.popupFallbacks)

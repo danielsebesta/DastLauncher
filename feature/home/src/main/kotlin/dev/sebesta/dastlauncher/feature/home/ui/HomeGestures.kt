@@ -44,6 +44,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.HomeListRow
+import dev.sebesta.dastlauncher.feature.home.HomeSearchTransition
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
@@ -67,7 +68,7 @@ internal class HomeGestures(
 
     val clockWidgetSlot = WidgetSlotState()
 
-    val pull = HomePull()
+    var motion: HomeMotionState? = null
 
     val favouriteReorder = FavouriteReorder(
         bounds = bounds,
@@ -237,12 +238,14 @@ internal class HomeGestures(
 
     private fun handleEmptySpaceSwipe(effect: ArbiterEffect): Boolean {
         when (effect) {
-            is ArbiterEffect.EmptySpaceSwipePulled -> if (!touchStartedInSystemRegion) {
-                pull.follow(effect.distance)
+            is ArbiterEffect.EmptySpaceSwipePulled -> if (!touchStartedInSystemRegion && !touchCaughtTheList) {
+                val travel = if (effect.downward) effect.distance else -effect.distance
+                motion?.onVerticalDrag(travel, effect.downward)
             }
 
             ArbiterEffect.EmptySpaceSwipeUpCommitted, ArbiterEffect.EmptySpaceSwipeDownCommitted -> {
                 val downward = effect == ArbiterEffect.EmptySpaceSwipeDownCommitted
+                if (!downward && motion?.searchDragEnabled == true) return true
                 val event = if (downward) HomeEvent.NotificationShadeRequested else swipeUpAction.toHomeEvent()
                 if (touchStartedInSystemRegion || touchCaughtTheList || event == null) return true
                 touchHaptics.perform(DastHaptic.GestureThreshold)
@@ -252,6 +255,11 @@ internal class HomeGestures(
             else -> return false
         }
         return true
+    }
+
+    fun openDraggedSearch() {
+        touchHaptics.perform(DastHaptic.GestureThreshold)
+        onEvent(HomeEvent.OpenSearchRequested)
     }
 
     private fun handleRail(effect: ArbiterEffect): Boolean {
@@ -388,6 +396,7 @@ internal fun rememberHomeGestures(
     column: HomeColumnState,
     reducedMotion: Boolean,
     onEvent: (HomeEvent) -> Unit,
+    searchTransition: HomeSearchTransition,
 ): HomeGestures {
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -400,6 +409,7 @@ internal fun rememberHomeGestures(
             touchHaptics.perform(it)
         }, column)
     }
+    val motion = remember(scope, searchTransition) { HomeMotionState(scope, searchTransition) }
     val spatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     var railSpec = spatialSpec
     var railSettleSpec = spatialSpec
@@ -462,6 +472,11 @@ internal fun rememberHomeGestures(
         longPressTimeoutMs = viewConfiguration.longPressTimeoutMillis,
     )
     gestures.onEvent = onEvent
+    gestures.motion = motion
+    motion.density = density
+    motion.reducedMotion = reducedMotion
+    motion.searchDragEnabled = state.gestures.swipeUp == GestureAction.OpenSearch
+    motion.onOpenSearchRequested = gestures::openDraggedSearch
     gestures.onWallpaperTap = rememberWallpaperTap()
     gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset

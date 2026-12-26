@@ -13,11 +13,11 @@ import kotlinx.coroutines.launch
 class RailBubbleMotion(private val scope: CoroutineScope, private val haptics: RailHaptics) {
     var path: BubblePath = BubblePath.None
 
-    private val side = BubbleSide()
-    private var hopJob: Job? = null
+    private val side = RailBubbleDodge()
+    private var dodgeJob: Job? = null
     private var popJob: Job? = null
 
-    val hop = Animatable(0f)
+    val dodge = Animatable(0f)
     val pop = Animatable(0f)
 
     fun start() {
@@ -25,12 +25,15 @@ class RailBubbleMotion(private val scope: CoroutineScope, private val haptics: R
         moveTo(0f, spec = null)
     }
 
-    fun end() = side.reset()
+    fun end(spec: AnimationSpec<Float>?) {
+        side.reset()
+        moveTo(0f, spec)
+    }
 
-    fun follow(edgeDistance: Float, letters: Float, spec: AnimationSpec<Float>?) {
-        if (!side.update(edgeDistance, letters, path.tremble)) return
-        moveTo(if (side.behindFinger) 1f else 0f, spec)
-        haptics.hop()
+    fun follow(edgeDistance: Float, wavePeak: Float, diameter: Float, spec: AnimationSpec<Float>?, tick: Boolean) {
+        if (!(diameter > 0f) || !side.update(edgeDistance, wavePeak, path.letterGap, diameter)) return
+        moveTo(if (side.dodging) 1f else 0f, spec)
+        if (tick) haptics.hop()
     }
 
     fun popOnce(spec: AnimationSpec<Float>?) {
@@ -44,12 +47,12 @@ class RailBubbleMotion(private val scope: CoroutineScope, private val haptics: R
     }
 
     private fun moveTo(target: Float, spec: AnimationSpec<Float>?) {
-        hopJob?.cancel()
-        hopJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+        dodgeJob?.cancel()
+        dodgeJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
             if (spec == null || coroutineContext.motionDurationScale() <= 0f) {
-                hop.snapTo(target)
+                dodge.snapTo(target)
             } else {
-                hop.animateTo(target, spec)
+                dodge.animateTo(target, spec)
             }
         }
     }

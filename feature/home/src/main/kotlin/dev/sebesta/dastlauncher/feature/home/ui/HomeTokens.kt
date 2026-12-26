@@ -20,8 +20,6 @@ internal object HomeTokens {
     val TagGap = 4.dp
 
     val ListGap = 24.dp
-
-    val ListCloseShift = 56.dp
     val RailLeaveShift = 16.dp
 
     val SectionHeaderHeight = 40.dp
@@ -33,8 +31,6 @@ internal object HomeTokens {
     const val LANDING_WINDOW_FRACTION = 0.15f
 
     const val SCRUB_LANDING_WINDOW_FRACTION = 0.285f
-
-    const val SCRUB_DIMMED_ALPHA = 0.32f
 
     const val ARRIVAL_SCALE_FROM = 0.975f
 

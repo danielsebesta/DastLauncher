@@ -23,10 +23,12 @@ internal data class ArbiterConfig(
     fun opensPopup(target: TouchTarget.Row, towardThumb: Boolean): Boolean =
         target.hasPopup && if (towardThumb) popupTowardThumb else popupTowardOther
 
-    fun swipeUpOpensSearch(target: TouchTarget): Boolean = if (atRest) {
-        target == TouchTarget.Other || searchFromColumn
-    } else {
-        listClosed && searchFromColumn
+    fun swipeUpOpensSearch(target: TouchTarget): Boolean = when (target) {
+        TouchTarget.Widget, TouchTarget.Card, TouchTarget.Rail, TouchTarget.RailAtBackEdge,
+        TouchTarget.ActionButton, TouchTarget.Editor,
+        -> false
+
+        else -> if (atRest) searchFromColumn else listClosed && searchFromColumn
     }
 
     companion object {

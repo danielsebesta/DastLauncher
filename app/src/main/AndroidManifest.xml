@@ -67,6 +67,7 @@
       android:excludeFromRecents="true"
       android:exported="true"
       android:launchMode="singleTop"
+      android:taskAffinity=""
       android:theme="@style/Theme.DastLauncher.Pin">
       <intent-filter>
         <action android:name="android.content.pm.action.CONFIRM_PIN_SHORTCUT" />

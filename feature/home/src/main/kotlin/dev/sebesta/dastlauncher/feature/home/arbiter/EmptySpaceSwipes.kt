@@ -10,7 +10,7 @@ internal fun isDownwardSwipe(dx: Float, dy: Float, config: ArbiterConfig): Boole
 
 internal fun ArbiterState.EmptySpaceSwipe.risenTo(rise: Float): ArbiterTransition = ArbiterTransition(
     copy(rise = rise),
-    listOf(ArbiterEffect.EmptySpaceSwipePulled(if (downward) rise else -rise)),
+    listOf(ArbiterEffect.EmptySpaceSwipePulled(if (downward) rise else -rise, downward)),
 )
 
 internal fun ArbiterState.EmptySpaceSwipe.released(velocityY: Float, config: ArbiterConfig): ArbiterTransition {

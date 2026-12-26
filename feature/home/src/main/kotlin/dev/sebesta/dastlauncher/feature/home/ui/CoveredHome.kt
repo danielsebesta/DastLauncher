@@ -3,17 +3,14 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import dev.sebesta.dastlauncher.core.designsystem.motion.FadeThrough
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.motion.HomeMotionDefaults
 
 internal fun Modifier.leavesUnder(cover: () -> Float): Modifier = graphicsLayer {
     val progress = cover()
-    val scale = 1f - HOME_SHRINK * progress
+    val scale = searchHomeScale(progress, HomeMotionDefaults.SEARCH_HOME_SCALE)
     compositingStrategy = CompositingStrategy.ModulateAlpha
-    alpha = FadeThrough.leaving(progress)
-    translationY = -Sizes.SearchRevealHomeLift.toPx() * progress
+    alpha = searchHomeAlpha(progress, HomeMotionDefaults.SEARCH_HOME_ALPHA)
+    translationY = searchHomeTranslationPx(progress, HomeMotionDefaults.SearchHomeLift.toPx())
     scaleX = scale
     scaleY = scale
 }
-
-private const val HOME_SHRINK = 0.04f

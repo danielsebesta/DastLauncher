@@ -4,11 +4,9 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.abs
 
 class RailBowstringTest {
-    private val shape =
-        WaveShape(restInset = 24f, lead = 72f, margin = 61f, give = 56f, tipRadius = 60f, reachShare = 0.6f)
+    private val shape = WaveShape(restInset = 24f, margin = 61f, baseShare = 0.25f, peakShare = 0.28f)
     private val layout = RailLayout.compute(
         windowWidth = WIDTH,
         top = 330f,
@@ -27,36 +25,28 @@ class RailBowstringTest {
         }
 
     @Test
-    fun thePeakNeverTurnsBack() {
+    fun thePeakNeverTurnsBackAndStaysCapped() {
         val peaks = (0..WIDTH.toInt()).map { shape.peak(WIDTH, it.toFloat()) }
 
         peaks.zipWithNext().forEach { (before, after) -> assertTrue("$before to $after", after >= before) }
+        assertEquals(24f + WIDTH * 0.28f, peaks.last(), 0.01f)
     }
 
     @Test
-    fun thePeakFollowsTheFingerOneToOneWellAheadOfIt() {
-        listOf(11f, 24f, 60f, 100f).forEach { edge -> assertEquals(edge + 72f, shape.peak(WIDTH, edge), 0.01f) }
+    fun theWaveIsSymmetricAndItsSpreadFollowsTheRailHeight() {
+        val frame = frame(WIDTH)
+        val sigma = RailWave.sigma(geometry.pitch * geometry.count)
+
+        assertEquals(frame.glyphOffset(12), frame.glyphOffset(16), 0.01f)
+        assertEquals(RailWave.SIGMA_SHARE * geometry.pitch * geometry.count, sigma, 0.01f)
+        assertTrue(frame.glyphOffset(0) < frame.glyphOffset(14))
     }
 
     @Test
-    fun thePeakStaysOnItsSideOfTheScreen() {
-        assertTrue(shape.peak(WIDTH, WIDTH * 2) <= WIDTH * 0.6f)
-    }
-
-    @Test
-    fun theRubberBandHasNoKink() {
-        val steps = (80..390).map { shape.peak(WIDTH, it + 1f) - shape.peak(WIDTH, it.toFloat()) }
-
-        steps.zipWithNext().forEach { (before, after) -> assertTrue(abs(after - before) < 0.05f) }
-    }
-
-    @Test
-    fun theWaveIsSymmetricAndLeavesTheEndsNearTheEdgeEvenWhenPulledFar() {
-        val far = frame(WIDTH)
-
-        assertEquals(far.glyphOffset(12), far.glyphOffset(16), 0.01f)
-        assertTrue(frame(24f).glyphOffset(0) < 8f)
-        assertTrue(far.glyphOffset(0) < far.glyphOffset(14) * 0.15f)
+    fun lettersRestDimmedAndRiseToFullAtThePeak() {
+        assertEquals(RailWave.REST_OPACITY, frame(24f, strength = 0f).glyphOpacity(14), 0f)
+        assertEquals(1f, frame(24f).glyphOpacity(14), 0.01f)
+        assertTrue(frame(24f).glyphOpacity(0) < frame(24f).glyphOpacity(10))
     }
 
     @Test
@@ -66,8 +56,8 @@ class RailBowstringTest {
 
     @Test
     fun aRailWithoutHeightStaysFinite() {
-        assertEquals(1f, RailWave.weight(0f, RailWave.sigma(RailWave.tipRadius(0f), 100f)), 0f)
-        assertEquals(0f, RailWave.weight(5f, RailWave.sigma(RailWave.tipRadius(0f), 100f)), 0f)
+        assertEquals(1f, RailWave.weight(0f, RailWave.sigma(0f)), 0f)
+        assertEquals(0f, RailWave.weight(5f, RailWave.sigma(0f)), 0f)
     }
 
     private companion object {

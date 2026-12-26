@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home
 
-import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -16,6 +15,7 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.media.MediaCardContent
 import dev.sebesta.dastlauncher.data.media.MediaTrackIdentity
 import dev.sebesta.dastlauncher.data.media.MediaTransportButtons
@@ -60,6 +60,7 @@ import org.junit.Test
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
+@Suppress("LargeClass")
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelTest {
     @get:Rule
@@ -782,10 +783,48 @@ class HomeViewModelTest {
         ),
     )
 
-    private suspend fun ReceiveTurbine<HomeUiState>.awaitReady(): HomeUiState.Ready =
-        awaitItem().asReady()
+    @Test
+    fun removingAListedShortcutFromFavouritesKeepsItInTheList() = runTest {
+        val pwa = ShortcutKey("com.android.chrome", "pwa", LibraryProfileKind.Personal)
+        library.listed.value = listOf(pwa)
+        library.rows.value = listOf(FavouriteItem.Shortcut(pwa))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            val listed = awaitListed()
+            viewModel.onEvent(HomeEvent.ShortcutOptionsRequested(listed))
+            awaitReady()
+            viewModel.onEvent(HomeEvent.ShortcutSheetActionChosen(ShortcutSheetActionName.RemoveFromFavourites))
+            runCurrent()
+            var ready = awaitReady()
+            while (ready.favouriteItems.any { it is HomeFavourite.Shortcut && it.shortcut.key == pwa }) {
+                ready = awaitReady()
+            }
+            assertEquals(pwa, ready.listedShortcut().key)
+            assertTrue(library.listed.value.contains(pwa))
+        }
+    }
 
-    private fun HomeUiState.asReady(): HomeUiState.Ready = this as HomeUiState.Ready
+    @Test
+    fun removingAListedShortcutFromTheListTakesItOutEverywhere() = runTest {
+        val pwa = ShortcutKey("com.android.chrome", "pwa", LibraryProfileKind.Personal)
+        library.listed.value = listOf(pwa)
+        library.rows.value = listOf(FavouriteItem.Shortcut(pwa))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            val listed = awaitListed()
+            viewModel.onEvent(HomeEvent.ShortcutOptionsRequested(listed))
+            awaitReady()
+            viewModel.onEvent(HomeEvent.ShortcutSheetActionChosen(ShortcutSheetActionName.RemoveFromList))
+            runCurrent()
+            var ready = awaitReady()
+            while (ready.sections.flatMap { it.rows }.any { it is HomeListRow.Shortcut && it.shortcut.key == pwa }) {
+                ready = awaitReady()
+            }
+            assertTrue(ready.favouriteItems.none { it is HomeFavourite.Shortcut && it.shortcut.key == pwa })
+            assertTrue(library.listed.value.isEmpty())
+            assertEquals(listOf(pwa), library.removedListed)
+        }
+    }
 
     private class RecordingNotificationAccess : NotificationAccess {
         val grantedState = MutableStateFlow(true)

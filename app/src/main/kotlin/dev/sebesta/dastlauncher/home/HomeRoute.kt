@@ -37,6 +37,7 @@ import dev.sebesta.dastlauncher.notifications.ProvideNotificationPictures
 import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
 
 @Composable
+@Suppress("LongMethod")
 fun HomeRoute(
     modifier: Modifier = Modifier,
     searchCommands: SearchCommandsViewModel = hiltViewModel(),
@@ -58,12 +59,12 @@ fun HomeRoute(
         Box(modifier.fillMaxSize()) {
             ProvideNotificationPictures {
                 HomeWithSearch(
-                    home = { onOpenSearch, covered, openProgress, homeModifier ->
+                    home = { onOpenSearch, covered, homeModifier, searchTransition ->
                         FeatureHomeRoute(
                             onOpenSearch = { onOpenSearch("") },
                             onOpenSettings = openSettings,
                             modifier = homeModifier,
-                            cover = openProgress,
+                            searchTransition = searchTransition,
                             covered = covered || fillingWidget != null || newsShown,
                             header = { HomeHeader(widgets) },
                             onAddWidget = widgets.openPicker,
@@ -74,11 +75,12 @@ fun HomeRoute(
                             },
                         )
                     },
-                    search = { initialText, onClose, openProgress ->
+                    search = { initialText, onClose, openProgress, keyboardEnabled ->
                         HomeSearchEntry(
                             initialText = initialText,
                             onClose = onClose,
                             openProgress = openProgress,
+                            keyboardEnabled = keyboardEnabled,
                             onCommand = { command -> searchCommands.onCommand(command, openSettings) },
                             onAppOptions = homeSearchAppOptions(homeViewModel) { onClose(false) },
                         )
@@ -144,6 +146,7 @@ private fun HomeSearchEntry(
     initialText: String,
     onClose: (quietly: Boolean) -> Unit,
     openProgress: () -> Float,
+    keyboardEnabled: Boolean,
     onCommand: (SearchCommand) -> Unit,
     onAppOptions: (AppEntryId) -> Unit,
 ) {
@@ -154,6 +157,7 @@ private fun HomeSearchEntry(
         onCommand = onCommand,
         onOpenAppOptions = onAppOptions,
         openProgress = openProgress,
+        keyboardEnabled = keyboardEnabled,
     )
 }
 

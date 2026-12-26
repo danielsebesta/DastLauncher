@@ -200,7 +200,8 @@ private fun onFolderAction(action: SheetAction, controls: FolderControls) {
         SheetAction.AppInfo,
         SheetAction.Uninstall,
         SheetAction.OpenApp,
-        SheetAction.RemoveFromFavourites,
+        SheetAction.RemoveFromFolder,
+        SheetAction.RemoveFromList,
         -> Unit
     }
 }

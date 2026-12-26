@@ -140,4 +140,7 @@
   <string name="apppopup_notification_just_now">Щойно</string>
   <string name="apppopup_you">Ви</string>
   <string name="apppopup_message_sender">%1$s:</string>
+  <string name="apppopup_remove_from_folder">Вилучити з папки</string>
+  <string name="apppopup_remove_from_list">Вилучити зі списку</string>
+  <string name="apppopup_open_app_menu">Меню додатка</string>
 </resources>

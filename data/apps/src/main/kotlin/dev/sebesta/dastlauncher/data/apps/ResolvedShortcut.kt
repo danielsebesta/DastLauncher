@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.apps
 
-import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
@@ -43,7 +42,7 @@ interface ShortcutResolver {
 
     suspend fun resolve(keys: Collection<ShortcutKey>, profiles: List<AppProfile>): Map<ShortcutKey, ResolvedShortcut>
 
-    suspend fun icon(key: ShortcutKey, profiles: List<AppProfile>, densityDpi: Int): Drawable?
+    suspend fun icon(key: ShortcutKey, profiles: List<AppProfile>, densityDpi: Int): ShortcutIconSource?
 
     suspend fun start(
         key: ShortcutKey,

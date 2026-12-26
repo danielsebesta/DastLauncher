@@ -11,7 +11,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.NotInterested
 import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.MaterialTheme
@@ -60,7 +59,6 @@ internal fun AppSheetOptionGroups(
         }
         if (showsRows) {
             SegmentedCardGroup {
-                if (SheetAction.ReorderFavourites in offered) item { ReorderFavouritesRow(onEvent) }
                 if (SheetAction.AddWidget in offered) item { AddWidgetRow(onEvent) }
                 if (SheetAction.ChangeIcon in offered) item { ChangeIconRow(onOverlay) }
                 if (screenTime != null) item { ScreenTimeRow(screenTime, onEvent) }
@@ -73,16 +71,7 @@ internal fun AppSheetOptionGroups(
     }
 }
 
-private val rowActions = setOf(SheetAction.ReorderFavourites, SheetAction.AddWidget, SheetAction.ChangeIcon)
-
-@Composable
-private fun ReorderFavouritesRow(onEvent: (AppPopupEvent) -> Unit) {
-    SheetOptionRow(
-        label = stringResource(R.string.apppopup_reorder_favourites),
-        icon = Icons.Outlined.SwapVert,
-        onClick = { onEvent(AppPopupEvent.ReorderFavourites) },
-    )
-}
+private val rowActions = setOf(SheetAction.AddWidget, SheetAction.ChangeIcon)
 
 @Composable
 private fun AddWidgetRow(onEvent: (AppPopupEvent) -> Unit) {

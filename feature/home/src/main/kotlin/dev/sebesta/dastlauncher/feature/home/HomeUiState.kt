@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
+import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import kotlin.time.Duration
@@ -148,6 +149,7 @@ data class ShortcutSheetState(
     val isFavourite: Boolean,
     val origin: ShortcutSheetOriginState = ShortcutSheetOriginState.Home,
     val folders: List<ShortcutFolderOption> = emptyList(),
+    val iconPicker: IconPickerModel = IconPickerModel(),
 )
 
 @Immutable

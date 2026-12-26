@@ -1,11 +1,15 @@
 package dev.sebesta.dastlauncher.feature.apppopup.logic
 
-internal fun shortcutActions(): List<SheetAction> = listOf(
-    SheetAction.Rename,
-    SheetAction.Folder,
-    SheetAction.OpenApp,
-    SheetAction.RemoveFromFavourites,
-)
+import dev.sebesta.dastlauncher.feature.apppopup.ShortcutSheetContent
+
+internal fun shortcutActions(content: ShortcutSheetContent): List<SheetAction> = buildList {
+    add(SheetAction.Edit)
+    add(SheetAction.Folder)
+    if (content.canOpenOwnerSheet) add(SheetAction.OpenApp)
+    if (content.originFolderId != null) add(SheetAction.RemoveFromFolder)
+    add(if (content.isFavourite) SheetAction.RemoveFavourite else SheetAction.Favourite)
+    if (content.isListed) add(SheetAction.RemoveFromList)
+}
 
 internal fun folderActions(canAddWidget: Boolean = false): List<SheetAction> = buildList {
     add(SheetAction.Rename)

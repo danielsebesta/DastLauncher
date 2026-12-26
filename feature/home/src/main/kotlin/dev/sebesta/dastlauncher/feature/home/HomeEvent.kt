@@ -119,6 +119,8 @@ sealed interface HomeEvent {
 
     data class ShortcutRename(val label: String) : HomeEvent
 
+    data class ShortcutChangeIcon(val choice: PerAppIconChoice) : HomeEvent
+
     data object UndoTapped : HomeEvent
 
     data class ShortcutFolderMembershipChanged(val folderId: Long, val member: Boolean) : HomeEvent
@@ -224,8 +226,6 @@ sealed interface HomeEvent {
 }
 
 enum class ShortcutSheetActionName {
-    Rename,
-    Folder,
     OpenOwnerSheet,
     AddToFavourites,
     RemoveFromFolder,

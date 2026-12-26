@@ -138,4 +138,7 @@
   <string name="apppopup_notification_just_now">Agora mesmo</string>
   <string name="apppopup_you">Você</string>
   <string name="apppopup_message_sender">%1$s:</string>
+  <string name="apppopup_remove_from_folder">Remover da pasta</string>
+  <string name="apppopup_remove_from_list">Remover da lista</string>
+  <string name="apppopup_open_app_menu">Menu do app</string>
 </resources>

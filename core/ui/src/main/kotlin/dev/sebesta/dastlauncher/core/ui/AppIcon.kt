@@ -33,6 +33,7 @@ fun AppIcon(
     desaturated: Boolean = false,
     legacy: Boolean = false,
     themed: Boolean = false,
+    maskable: Boolean = false,
     showLetter: Boolean = false,
     icon: (@Composable () -> Unit)? = null,
 ) {
@@ -41,8 +42,8 @@ fun AppIcon(
     AppIconContainer(
         shape = shape,
         modifier = effectiveModifier,
-        clip = icon == null || !platformCuts || themed,
-        plate = !platformCuts && legacy && !themed,
+        clip = icon == null || !platformCuts || themed || maskable,
+        plate = !platformCuts && legacy && !themed && !maskable,
         size = size,
         badge = badge,
     ) {

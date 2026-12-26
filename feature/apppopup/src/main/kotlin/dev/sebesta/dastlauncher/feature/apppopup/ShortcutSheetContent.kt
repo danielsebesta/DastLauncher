@@ -14,4 +14,9 @@ data class ShortcutSheetContent(
     val profileLabel: String? = null,
     val hasCustomIcon: Boolean = false,
     val folders: List<FolderSummary> = emptyList(),
+    val isFavourite: Boolean = false,
+    val isListed: Boolean = false,
+    val canOpenOwnerSheet: Boolean = appEntryId.isNotBlank(),
+    val originFolderId: String? = null,
+    val iconPicker: IconPickerModel = IconPickerModel(),
 )

@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.LabelSections
 import dev.sebesta.dastlauncher.data.apps.ResolvedShortcut
+import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
@@ -128,38 +129,31 @@ class ShortcutRowsTest {
     }
 
     @Test
-    fun `sheet actions follow listed, favourite and folder membership`() {
-        val listed = homeShortcut("Example", listed = true)
-        val pinned = homeShortcut("Pin", listed = false)
+    fun `a shortcut with a custom icon keeps the custom icon key`() {
+        val resolved = resolved("Example", ResolvedShortcut.State.Ready)
+        val id = AppEntryId("dev.example.browser", "shortcut:example", 0)
+        val shortcut = index().homeShortcuts(
+            mapOf(resolved.key to resolved),
+            emptyList(),
+            listOf(resolved.key),
+            iconChoices = mapOf(id to PerAppIconChoice.BundledSymbol("home")),
+        ).getValue(resolved.key)
 
-        assertEquals(
-            listOf(
-                ShortcutSheetAction.Rename,
-                ShortcutSheetAction.Folder,
-                ShortcutSheetAction.RemoveFromFavourites,
-                ShortcutSheetAction.RemoveFromList,
-            ),
-            shortcutSheetActions(listed, isFavourite = true, origin = ShortcutSheetOrigin.Home),
-        )
-        assertEquals(
-            listOf(
-                ShortcutSheetAction.Rename,
-                ShortcutSheetAction.Folder,
-                ShortcutSheetAction.AddToFavourites,
-                ShortcutSheetAction.RemoveFromList,
-            ),
-            shortcutSheetActions(listed, isFavourite = false, origin = ShortcutSheetOrigin.Home),
-        )
-        assertEquals(
-            listOf(
-                ShortcutSheetAction.Rename,
-                ShortcutSheetAction.Folder,
-                ShortcutSheetAction.RemoveFromFolder(7),
-                ShortcutSheetAction.AddToFavourites,
-            ),
-            shortcutSheetActions(pinned, isFavourite = false, origin = ShortcutSheetOrigin.Folder(7)),
-        )
-        assertNull(listed.ownerEntry)
+        assertEquals(id, shortcut.customIconEntryId)
+    }
+
+    @Test
+    fun `an automatic shortcut icon stays the shortcut icon`() {
+        val resolved = resolved("Example", ResolvedShortcut.State.Ready)
+        val id = AppEntryId("dev.example.browser", "shortcut:example", 0)
+        val shortcut = index().homeShortcuts(
+            mapOf(resolved.key to resolved),
+            emptyList(),
+            listOf(resolved.key),
+            iconChoices = mapOf(id to PerAppIconChoice.Automatic),
+        ).getValue(resolved.key)
+
+        assertNull(shortcut.customIconEntryId)
     }
 }
 

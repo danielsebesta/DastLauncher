@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.ShortcutCreation
+import dev.sebesta.dastlauncher.feature.apppopup.ShortcutSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -257,6 +258,49 @@ class SheetRulesTest {
     fun screenTimeIsLeftOutWithoutASystemScreenAndForPrivateEntries() {
         assertFalse(SheetAction.ScreenTime in app().actions(OWN_PACKAGE))
         assertFalse(SheetAction.ScreenTime in app(profile = ProfileKind.Private).actions(OWN_PACKAGE))
+    }
+
+    @Test
+    fun shortcutActionsFollowListedFavouriteOwnerAndFolderMembership() {
+        val listedFavourite = ShortcutSheetContent(
+            shortcutId = "pwa",
+            shownName = "Example",
+            systemLabel = "Example",
+            appName = "Browser",
+            appEntryId = "browser",
+            profile = ProfileKind.Personal,
+            isFavourite = true,
+            isListed = true,
+        )
+        val pinnedInFolder = listedFavourite.copy(
+            appEntryId = "",
+            canOpenOwnerSheet = false,
+            isFavourite = false,
+            isListed = false,
+            originFolderId = "7",
+        )
+
+        assertEquals(
+            listOf(
+                SheetAction.Edit,
+                SheetAction.Folder,
+                SheetAction.OpenApp,
+                SheetAction.RemoveFavourite,
+                SheetAction.RemoveFromList,
+            ),
+            shortcutActions(listedFavourite),
+        )
+        assertEquals(
+            listOf(
+                SheetAction.Edit,
+                SheetAction.Folder,
+                SheetAction.RemoveFromFolder,
+                SheetAction.Favourite,
+            ),
+            shortcutActions(pinnedInFolder),
+        )
+        assertTrue(SheetAction.RemoveFromList.isDestructive())
+        assertFalse(SheetAction.RemoveFromFolder.isDestructive())
     }
 
     @Test

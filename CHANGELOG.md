@@ -6,7 +6,13 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- A web app or pinned shortcut can have an icon of its own, chosen like an app's.
 - Live wallpapers that react to a tap now do so on Home too, when you tap an empty place.
+
+### Changed
+- The sheet of a pinned shortcut looks and works like the app's: Edit, Folder, the app's menu and Favorite in one group, then Change icon and the removals.
+- A maskable web app icon fills the whole icon shape, without shrinking its picture.
+- "Reorder favorites" in the app sheet is now one of the action buttons.
 
 ### Fixed
 - Text on Home stays readable on a dark wallpaper with a bright motif, such as Golden moth. The clock, the app names and the alphabet could turn dark there and disappear. The same goes for light text on a pale wallpaper with a small dark motif.

@@ -6,7 +6,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 
 internal fun SheetAction.isDestructive(): Boolean =
-    this == SheetAction.Uninstall || this == SheetAction.DeleteFolder
+    this == SheetAction.Uninstall || this == SheetAction.DeleteFolder || this == SheetAction.RemoveFromList
 
 internal fun AppSheetContent.isOwnEntry(ownPackageName: String): Boolean =
     packageName.isNotBlank() && packageName == ownPackageName
@@ -37,6 +37,7 @@ private fun SheetAction.isManagement(): Boolean = when (this) {
     SheetAction.Favourite,
     SheetAction.RemoveFavourite,
     SheetAction.Folder,
+    SheetAction.ReorderFavourites,
     SheetAction.Edit,
     SheetAction.Hide,
     -> true

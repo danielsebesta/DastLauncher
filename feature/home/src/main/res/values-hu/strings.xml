@@ -100,7 +100,6 @@
   <string name="home_shortcut_work_state">Munkahelyi, parancsikon</string>
   <string name="home_shortcut_paused_state">Parancsikon, szüneteltetve</string>
   <string name="home_shortcut_action_options">Parancsikon beállításai</string>
-  <string name="home_shortcut_remove_from_list">Eltávolítás a listáról</string>
   <string name="home_shortcut_removed_from_list">%1$s eltávolítva a listáról</string>
   <string name="home_shortcut_removed_from_favourites">%1$s eltávolítva a kedvencek közül</string>
   <string name="home_shortcut_still_in_list">%1$s eltávolítva a kedvencek közül, de a listán marad</string>
@@ -108,21 +107,6 @@
   <string name="home_shortcut_unavailable">Ez a parancsikon már nem elérhető</string>
   <string name="home_shortcut_no_longer_available">%1$s már nem elérhető</string>
   <string name="home_shortcut_set_as_home">A parancsikonok megnyitásához állítsa be a DastLaunchert kezdőképernyőként.</string>
-  <string name="home_shortcut_open_owner_sheet">%1$s paneljának megnyitása</string>
-  <string name="home_shortcut_remove_from_folder">Eltávolítás a mappából</string>
-  <string name="home_shortcut_rename">Átnevezés</string>
-  <string name="home_shortcut_folder">Mappa</string>
-  <string name="home_shortcut_add_to_favourites">Hozzáadás a kedvencekhez</string>
-  <string name="home_shortcut_remove_from_favourites">Eltávolítás a kedvencek közül</string>
   <string name="home_shortcut_removed_from_folder">%1$s eltávolítva a mappából</string>
   <string name="home_shortcut_paused">A(z) %1$s megnyitásához kapcsolja be a munkahelyi alkalmazásokat.</string>
-  <string name="home_shortcut_rename_title">Parancsikon átnevezése</string>
-  <string name="home_shortcut_rename_hint">Név</string>
-  <string name="home_shortcut_rename_reset">A parancsikon saját nevének használata: %1$s</string>
-  <string name="home_shortcut_save">Mentés</string>
-  <string name="home_shortcut_cancel">Mégse</string>
-  <string name="home_shortcut_back">Vissza</string>
-  <string name="home_shortcut_folder_title">Mappa</string>
-  <string name="home_shortcut_new_folder_hint">Mappa neve</string>
-  <string name="home_shortcut_create_folder">Mappa létrehozása</string>
 </resources>

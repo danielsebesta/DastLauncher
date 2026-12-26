@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home
 import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
@@ -10,10 +11,12 @@ import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
 import dev.sebesta.dastlauncher.feature.apppopup.asMonogram
+import dev.sebesta.dastlauncher.feature.home.data.iconChoiceId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -63,8 +66,32 @@ internal fun iconPickerModel(
     choices: Map<AppEntryId, PerAppIconChoice>,
     packs: List<InstalledIconPackOption>,
     drawableNames: Map<String, String>,
+): IconPickerModel = iconPickerModel(
+    stored = choices[entry.id] ?: PerAppIconChoice.Automatic,
+    packs = packs,
+    drawableNames = drawableNames,
+)
+
+internal fun shortcutIconPickerModel(
+    key: ShortcutKey,
+    profiles: List<AppProfile>,
+    choices: Map<AppEntryId, PerAppIconChoice>,
+    packs: List<InstalledIconPackOption>,
+    drawableNames: Map<String, String>,
 ): IconPickerModel {
-    val stored = choices[entry.id] ?: PerAppIconChoice.Automatic
+    val id = key.iconChoiceId(profiles) ?: return IconPickerModel()
+    return iconPickerModel(
+        stored = choices[id] ?: PerAppIconChoice.Automatic,
+        packs = packs,
+        drawableNames = drawableNames,
+    )
+}
+
+private fun iconPickerModel(
+    stored: PerAppIconChoice,
+    packs: List<InstalledIconPackOption>,
+    drawableNames: Map<String, String>,
+): IconPickerModel {
     val offered = packs.mapNotNull { pack ->
         val drawable = drawableNames[pack.packageName] ?: return@mapNotNull null
         IconPickerModel.Pack(

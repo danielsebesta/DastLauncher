@@ -14,7 +14,8 @@ internal enum class SheetAction {
     Uninstall,
     Rename,
     OpenApp,
-    RemoveFromFavourites,
+    RemoveFromFolder,
+    RemoveFromList,
     EditMembers,
     DeleteFolder,
 }

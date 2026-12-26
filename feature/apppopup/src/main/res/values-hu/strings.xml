@@ -136,4 +136,7 @@
   <string name="apppopup_notification_just_now">Épp most</string>
   <string name="apppopup_you">Ön</string>
   <string name="apppopup_message_sender">%1$s:</string>
+  <string name="apppopup_remove_from_folder">Eltávolítás a mappából</string>
+  <string name="apppopup_remove_from_list">Eltávolítás a listáról</string>
+  <string name="apppopup_open_app_menu">Alkalmazás menüje</string>
 </resources>

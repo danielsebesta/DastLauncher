@@ -23,6 +23,7 @@ fun AppPopupScreen(
     visible: Boolean = true,
     onExit: () -> Unit = {},
     appIcon: (@Composable () -> Unit)? = null,
+    shortcutIcon: (@Composable () -> Unit)? = null,
     memberIcon: (@Composable (FolderMember) -> Unit)? = null,
     appPicker: (@Composable (onDone: () -> Unit) -> Unit)? = null,
     memberSwipe: FolderMemberSwipe? = null,
@@ -46,6 +47,7 @@ fun AppPopupScreen(
             onExit = onExit,
             onEvent = onEvent,
             appIcon = appIcon,
+            shortcutIcon = shortcutIcon,
             memberIcon = memberIcon,
             appPicker = appPicker,
             memberSwipe = memberSwipe,
@@ -65,6 +67,7 @@ private fun SheetPage(
     onExit: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
     appIcon: (@Composable () -> Unit)?,
+    shortcutIcon: (@Composable () -> Unit)?,
     memberIcon: (@Composable (FolderMember) -> Unit)?,
     appPicker: (@Composable (onDone: () -> Unit) -> Unit)?,
     memberSwipe: FolderMemberSwipe?,
@@ -90,6 +93,8 @@ private fun SheetPage(
             environment = environment,
             onDismiss = { onEvent(AppPopupEvent.Close) },
             onEvent = onEvent,
+            icon = shortcutIcon,
+            loadIconPackPreview = loadIconPackPreview,
         )
 
         is PopupPage.Folder -> FolderStack(
@@ -98,6 +103,7 @@ private fun SheetPage(
             visible = visible,
             onExit = onExit,
             onEvent = onEvent,
+            shortcutIcon = shortcutIcon,
             memberIcon = memberIcon,
             appPicker = appPicker,
             memberSwipe = memberSwipe,
@@ -116,6 +122,7 @@ private fun FolderStack(
     visible: Boolean,
     onExit: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
+    shortcutIcon: (@Composable () -> Unit)?,
     memberIcon: (@Composable (FolderMember) -> Unit)?,
     appPicker: (@Composable (onDone: () -> Unit) -> Unit)?,
     memberSwipe: FolderMemberSwipe?,
@@ -153,6 +160,8 @@ private fun FolderStack(
             environment = environment,
             onDismiss = { onEvent(AppPopupEvent.BackToFolder) },
             onEvent = onEvent,
+            icon = shortcutIcon,
+            loadIconPackPreview = loadIconPackPreview,
         )
 
         null -> Unit

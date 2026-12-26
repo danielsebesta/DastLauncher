@@ -5,6 +5,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-26
+
 ### Added
 - Home can show weather shared by another app, such as QuickWeather, Breezy Weather or any app that sends Gadgetbridge weather. DastLauncher itself still has no internet access.
 - A web app or pinned shortcut can have an icon of its own, chosen like an app's.
@@ -17,14 +19,12 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The sheet of a pinned shortcut looks and works like the app's: Edit, Folder, the app's menu and Favorite in one group, then Change icon and the removals.
 - A maskable web app icon fills the whole icon shape, without shrinking its picture.
 - "Reorder favorites" in the app sheet is now one of the action buttons.
+- Adjusting an icon is live: size, thickness, background removal and contrast change the icon while you move the slider, not after you let go. The brightness and dot size of the dot clock work the same way.
 
 ### Fixed
 - Text on Home stays readable on a dark wallpaper with a bright motif, such as Golden moth. The clock, the app names and the alphabet could turn dark there and disappear. The same goes for light text on a pale wallpaper with a small dark motif.
 - An icon looks the same everywhere: in the app list, in the app card and in "Adjust icon". A symbol made from an app's icon could come out differently, or not at all, at another size.
 - Thickness in "Adjust icon" grows evenly from the first step. Nothing changed below 70 % before.
-
-### Changed
-- Adjusting an icon is live: size, thickness, background removal and contrast change the icon while you move the slider, not after you let go. The brightness and dot size of the dot clock work the same way.
 
 ## [0.1.8] - 2026-12-25
 

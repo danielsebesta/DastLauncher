@@ -1,0 +1,14 @@
+## Novinky
+- Počasí na ploše z aplikace jako Breezy Weather.
+- Připnuté zkratky mohou mít vlastní ikonu.
+
+## Vylepšení
+- Plocha, hledání a seznam aplikací se hýbou plynule.
+- Klidnější vlna abecedy a písmeno neschované pod palcem.
+- Nabídka zkratky funguje jako u aplikace.
+- Úpravy ikon jsou vidět při tažení.
+- Ikony webových aplikací vyplní celý tvar.
+
+## Opravy
+- Text je čitelný i na složitých tapetách.
+- Ikony vypadají stejně v každé velikosti.

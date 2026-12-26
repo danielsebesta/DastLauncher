@@ -6,10 +6,14 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- Home can show weather shared by another app, such as QuickWeather, Breezy Weather or any app that sends Gadgetbridge weather. DastLauncher itself still has no internet access.
 - A web app or pinned shortcut can have an icon of its own, chosen like an app's.
 - Live wallpapers that react to a tap now do so on Home too, when you tap an empty place.
 
 ### Changed
+- Home and Search follow your finger as one move, and Home drops back in when you close the app list.
+- The alphabet wave is narrower, resting letters are lighter, the letter bubble steps out from under your thumb and other rows hide while you scrub.
+- Swipe up opens Search only once the list cannot scroll further.
 - The sheet of a pinned shortcut looks and works like the app's: Edit, Folder, the app's menu and Favorite in one group, then Change icon and the removals.
 - A maskable web app icon fills the whole icon shape, without shrinking its picture.
 - "Reorder favorites" in the app sheet is now one of the action buttons.

@@ -54,6 +54,7 @@ import dev.sebesta.dastlauncher.feature.home.gesture.toHomeEvent
 import dev.sebesta.dastlauncher.feature.home.popup.HeldRowPopup
 import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapConfig
 
+@Suppress("TooManyFunctions")
 internal class HomeGestures(
     val controller: RailController,
     val bounds: RowBoundsRegistry,
@@ -245,9 +246,9 @@ internal class HomeGestures(
 
             ArbiterEffect.EmptySpaceSwipeUpCommitted, ArbiterEffect.EmptySpaceSwipeDownCommitted -> {
                 val downward = effect == ArbiterEffect.EmptySpaceSwipeDownCommitted
-                if (!downward && motion?.searchDragEnabled == true) return true
+                val ignored = touchStartedInSystemRegion || (!downward && motion?.searchDragEnabled == true)
                 val event = if (downward) HomeEvent.NotificationShadeRequested else swipeUpAction.toHomeEvent()
-                if (touchStartedInSystemRegion || touchCaughtTheList || event == null) return true
+                if (ignored || touchCaughtTheList || event == null) return true
                 touchHaptics.perform(DastHaptic.GestureThreshold)
                 onEvent(event)
             }

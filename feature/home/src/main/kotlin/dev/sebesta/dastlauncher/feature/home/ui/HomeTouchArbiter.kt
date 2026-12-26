@@ -55,11 +55,7 @@ internal fun Modifier.homeTouchArbiter(
 
     return pointerInput(longPressMillis) {
         fun feed(input: ArbiterInput) {
-            val swiping = holder.state is ArbiterState.EmptySpaceSwipe
-            if (swiping && input is ArbiterInput.Cancel) currentOnSwipeCancel()
-            if (swiping && input is ArbiterInput.Up && input.pointer == holder.state.pointer) {
-                currentOnSwipeRelease(input.velocityY)
-            }
+            holder.state.announceSwipeEnd(input, currentOnSwipeRelease, currentOnSwipeCancel)
             val transition = TouchArbiter.reduce(holder.state, input, currentConfig)
             holder.state = transition.state
             transition.effects.forEach(currentOnEffect)
@@ -109,6 +105,14 @@ internal fun Modifier.homeTouchArbiter(
             currentOnTouchEnd()
             throw cancelled
         }
+    }
+}
+
+private fun ArbiterState.announceSwipeEnd(input: ArbiterInput, onRelease: (Float) -> Unit, onCancel: () -> Unit) {
+    if (this !is ArbiterState.EmptySpaceSwipe) return
+    when {
+        input is ArbiterInput.Cancel -> onCancel()
+        input is ArbiterInput.Up && input.pointer == pointer -> onRelease(input.velocityY)
     }
 }
 

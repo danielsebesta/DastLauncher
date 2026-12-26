@@ -34,6 +34,8 @@ class HomeSearchTransition(private val scope: CoroutineScope) {
 
     private var dragCommit = false
 
+    fun shownProgress(): Float = progress.floatValue.coerceIn(0f, 1f)
+
     fun beginDrag() {
         job?.cancel()
         job = null

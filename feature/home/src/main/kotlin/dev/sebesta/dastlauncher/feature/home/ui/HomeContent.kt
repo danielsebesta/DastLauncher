@@ -169,7 +169,6 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     val forwardEvent = remember(column, entries, currentOnEvent) { forwardingEvents(column, entries, currentOnEvent) }
     val gestures =
         rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent, searchTransition)
-    val cover = { searchTransition.progress.floatValue.coerceIn(0f, 1f) }
     val contentDirection = LocalLayoutDirection.current
     val widgetPlaced = gestures.widgetSlot.bounds != null || gestures.clockWidgetSlot.bounds != null
     val menuHost = remember(gestures, column, forwardEvent, contentDirection, widgetPlaced) {
@@ -188,8 +187,8 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                 cover = MaterialTheme.colorScheme.surface.takeIf { scrim.coversWallpaper },
             )
             StatusBarScrim(visible = state.preferences.statusBarVisible)
-            OverlayScrim(progress = { max(scrim.visible, cover()) })
-            Box(Modifier.matchParentSize().leavesUnder(cover)) {
+            OverlayScrim(progress = { max(scrim.visible, searchTransition.shownProgress()) })
+            Box(Modifier.matchParentSize().leavesUnder(searchTransition::shownProgress)) {
                 HomeSurface(
                     scene = scene,
                     header = header,

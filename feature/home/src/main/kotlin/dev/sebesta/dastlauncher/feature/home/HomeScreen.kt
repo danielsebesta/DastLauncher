@@ -84,7 +84,7 @@ internal fun HomeScreen(
     searchTransition: HomeSearchTransition? = null,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
-    val cover = { searchTransition?.progress?.floatValue?.coerceIn(0f, 1f) ?: 0f }
+    val cover = { searchTransition?.shownProgress() ?: 0f }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     Box(modifier.fillMaxSize()) {

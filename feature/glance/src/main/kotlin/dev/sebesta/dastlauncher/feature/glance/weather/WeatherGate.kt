@@ -38,7 +38,16 @@ object WeatherGate {
         expectedToken: String?,
         nowEpochMs: Long,
     ): AcceptedWeather? =
-        acceptPayload(payload, payloadBytes, null, providedToken, state, expectedToken, nowEpochMs)
+        acceptPayload(
+            payload,
+            payloadBytes,
+            null,
+            providedToken,
+            state,
+            expectedToken,
+            nowEpochMs,
+            WeatherValidator.MAX_SHARED_PAYLOAD_BYTES,
+        )
 
     @Suppress("LongParameterList")
     private fun acceptPayload(
@@ -49,6 +58,7 @@ object WeatherGate {
         state: WeatherSettingsState,
         expectedToken: String?,
         nowEpochMs: Long,
+        maxPayloadBytes: Int = WeatherValidator.MAX_PAYLOAD_BYTES,
     ): AcceptedWeather? {
         if (!state.enabled) return null
         if (!isTrusted(state, provider)) return null
@@ -58,6 +68,7 @@ object WeatherGate {
             nowEpochMs = nowEpochMs,
             expectedToken = expectedToken,
             providedToken = providedToken,
+            maxPayloadBytes = maxPayloadBytes,
         ) ?: return null
         return AcceptedWeather(snapshot, provider ?: state.providerPackage)
     }

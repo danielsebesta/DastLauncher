@@ -1,8 +1,10 @@
 package dev.sebesta.dastlauncher.feature.glance.weather
 
 import dev.sebesta.dastlauncher.core.model.WeatherCondition
+import dev.sebesta.dastlauncher.core.model.WeatherValidator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayOutputStream
 import java.util.zip.GZIPOutputStream
@@ -87,7 +89,52 @@ class WeatherGadgetbridgeTest {
         assertNull(WeatherGadgetbridge.fromGzip(ByteArray(0)))
         assertNull(WeatherGadgetbridge.fromGzip(byteArrayOf(1, 2, 3)))
         val many = (0..40).joinToString(",", prefix = "[", postfix = "]") { spec() }
-        assertNull(WeatherGadgetbridge.fromGzip(gzip(many + " ".repeat(70_000))))
+        assertNull(WeatherGadgetbridge.fromGzip(gzip(many + " ".repeat(300_000))))
+    }
+
+    @Test
+    fun forecastLadenSharedPayloadIsAcceptedUpToTheSharedCap() {
+        val hourly = (0 until 450).joinToString(",") { hour ->
+            """{"timestamp":${nowSeconds + hour * 3600},"temp":279,"conditionCode":804,"humidity":81,""" +
+                """"windSpeed":5.1,"windDirection":155,"uvIndex":0.05,"precipProbability":0,""" +
+                """"dewPoint":276,"pressure":1030.2,"cloudCover":100}"""
+        }
+        val json = """{"timestamp":$nowSeconds,"location":"Brno","currentTemp":279,""" +
+            """"currentConditionCode":804,"currentCondition":"Overcast","currentHumidity":81,""" +
+            """"todayMaxTemp":279,"todayMinTemp":277,"windSpeed":5.148,"windDirection":155,""" +
+            """"uvIndex":0.05,"precipProbability":0,"dewPoint":276,"pressure":1030.2,"cloudCover":100,""" +
+            """"visibility":13260.0,"feelsLikeTemp":277,"latitude":49.19522,"longitude":16.60796,""" +
+            """"hourly":[$hourly]}"""
+        val incoming = WeatherGadgetbridge.fromJson(json)!!
+        assertTrue(incoming.payloadBytes > WeatherValidator.MAX_PAYLOAD_BYTES)
+        assertTrue(incoming.payloadBytes <= WeatherValidator.MAX_SHARED_PAYLOAD_BYTES)
+        assertEquals(now, incoming.payload.timestampEpochMs)
+        assertEquals(5.85, incoming.payload.temperatureC!!, 0.001)
+        assertEquals("cloudy", incoming.payload.conditionName)
+        assertEquals("Brno", incoming.payload.locationLabel)
+        assertEquals(3.85, incoming.payload.tempMinC!!, 0.001)
+        assertEquals(5.85, incoming.payload.tempMaxC!!, 0.001)
+        val on = WeatherSettingsState(enabled = true)
+        val accepted = WeatherGate.acceptShared(
+            payload = incoming.payload,
+            payloadBytes = incoming.payloadBytes,
+            providedToken = null,
+            state = on,
+            expectedToken = null,
+            nowEpochMs = now,
+        )
+        assertEquals(WeatherCondition.Cloudy, accepted?.snapshot?.condition)
+        assertEquals("Brno", accepted?.snapshot?.locationLabel)
+        assertNull(
+            WeatherGate.acceptShared(
+                incoming.payload,
+                WeatherValidator.MAX_SHARED_PAYLOAD_BYTES + 1,
+                null,
+                on,
+                null,
+                now,
+            ),
+        )
     }
 
     @Test

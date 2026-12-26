@@ -141,8 +141,6 @@ private fun AppPopupEvent.toAppSwitchEvent(app: AppEntry): HomeEvent? = when (th
 }
 
 private fun AppPopupEvent.toLibraryEvent(app: AppEntry): HomeEvent? = when (this) {
-    AppPopupEvent.ReorderFavourites -> HomeEvent.EditFavouritesRequested
-
     is AppPopupEvent.Favourite -> if (add) HomeEvent.AddFavourite(app) else HomeEvent.RemoveFavourite(app)
 
     is AppPopupEvent.FolderMembership ->

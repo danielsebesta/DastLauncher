@@ -33,11 +33,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -133,9 +131,6 @@ internal fun HomeSurface(
     LaunchedEffect(scene.state.editingFavourites) {
         if (scene.state.editingFavourites) motion?.reset()
     }
-    val listTransition = column.azTransition
-    val dropOffsetPx = with(density) { HomeMotionDefaults.HOME_DROP_OFFSET.toPx() }
-    val azShiftPx = with(density) { HomeMotionDefaults.AZ_EXIT_SHIFT.toPx() }
 
     Box(
         modifier
@@ -156,41 +151,61 @@ internal fun HomeSurface(
                 onSwipeCancel = { motion?.onVerticalDragCancel() },
             ),
     ) {
-        Box(
-            Modifier
-                .matchParentSize()
-                .pulledBy(pull)
-                .graphicsLayer { translationY = motion?.overscrollPx?.floatValue ?: 0f },
-        ) {
-            if (column.listOpen) {
-                ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
-                    HomeRestPane(
-                        scene = scene,
-                        environment = environment,
-                        onEvent = onEvent,
-                        setupCards = setupCards,
-                        hasWidget = widget != null,
-                        contentDirection = contentDirection,
-                        modifier = if (listTransition.active) {
-                            Modifier.homeDropLayer(listTransition, dropOffsetPx)
-                        } else {
-                            Modifier.graphicsLayer { alpha = 0f }
-                        },
-                    )
-                }
-            }
-            ProvideScrimContentColors(onScrim = scene.scrim.carriesText) {
-                val layer = when (listTransition.phase) {
-                    AzClosePhase.Exiting -> Modifier.azExitLayer(listTransition, azShiftPx)
-                    AzClosePhase.Dropping -> Modifier.homeDropLayer(listTransition, dropOffsetPx)
-                    AzClosePhase.Idle -> Modifier
-                }
-                ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection, pull, layer)
-            }
-            InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
-        }
+        HomeBody(scene, environment, onEvent, header, onHeaderHeight, widget, setupCards, contentDirection, pull)
         ScrimPanes(scene, backIsIdle, onEvent)
         ReorderControls(scene.state, contentDirection, onEvent)
+    }
+}
+
+@Composable
+private fun BoxScope.HomeBody(
+    scene: HomeScene,
+    environment: RowEnvironment,
+    onEvent: (HomeEvent) -> Unit,
+    header: @Composable () -> Unit,
+    onHeaderHeight: (Int) -> Unit,
+    widget: (@Composable (WidgetSlotState) -> Unit)?,
+    setupCards: (@Composable () -> Unit)?,
+    contentDirection: LayoutDirection,
+    pull: OverscrollEffect?,
+) {
+    val density = LocalDensity.current
+    val motion = scene.gestures.motion
+    val listTransition = scene.column.azTransition
+    val dropOffsetPx = with(density) { HomeMotionDefaults.HOME_DROP_OFFSET.toPx() }
+    val azShiftPx = with(density) { HomeMotionDefaults.AZ_EXIT_SHIFT.toPx() }
+    Box(
+        Modifier
+            .matchParentSize()
+            .pulledBy(pull)
+            .graphicsLayer { translationY = motion?.overscrollPx?.floatValue ?: 0f },
+    ) {
+        if (scene.column.listOpen) {
+            ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
+                HomeRestPane(
+                    scene = scene,
+                    environment = environment,
+                    onEvent = onEvent,
+                    setupCards = setupCards,
+                    hasWidget = widget != null,
+                    contentDirection = contentDirection,
+                    modifier = if (listTransition.active) {
+                        Modifier.homeDropLayer(listTransition, dropOffsetPx)
+                    } else {
+                        Modifier.graphicsLayer { alpha = 0f }
+                    },
+                )
+            }
+        }
+        ProvideScrimContentColors(onScrim = scene.scrim.carriesText) {
+            val layer = when (listTransition.phase) {
+                AzClosePhase.Exiting -> Modifier.azExitLayer(listTransition, azShiftPx)
+                AzClosePhase.Dropping -> Modifier.homeDropLayer(listTransition, dropOffsetPx)
+                AzClosePhase.Idle -> Modifier
+            }
+            ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection, pull, layer)
+        }
+        InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
     }
 }
 
@@ -468,11 +483,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     val dropOffsetPx = with(density) { HomeMotionDefaults.HOME_DROP_OFFSET.toPx() }
     val overscrollMaxTravelPx = with(density) { HomeMotionDefaults.OverscrollMaxTravel.toPx() }
     val headerExtraMaxPx = with(density) { HomeMotionDefaults.OverscrollHeaderExtra.toPx() }
-    scene.gestures.headerBounds = {
-        coordinates.value?.takeIf {
-            it.isAttached && scene.headerAlpha() > 0f && !column.coversHome
-        }?.boundsInWindow() ?: Rect.Zero
-    }
+    scene.gestures.headerBounds = { scene.headerBounds(coordinates.value) }
     val headerShown by remember(scene) { derivedStateOf { scene.headerAlpha() > 0f } }
     Box(
         Modifier
@@ -492,7 +503,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 enabled = !column.masked && !column.coversHome && !editing,
                 interactionSource = drag,
             )
-            .then(if (column.coversHome || editing) Modifier.clearAndSetSemantics {} else Modifier)
+            .silencedWhen(column.coversHome || editing)
             .blockTouches(editing)
             .headerLayer(scene, dropOffsetPx, overscrollMaxTravelPx, headerExtraMaxPx),
         contentAlignment = Alignment.TopStart,

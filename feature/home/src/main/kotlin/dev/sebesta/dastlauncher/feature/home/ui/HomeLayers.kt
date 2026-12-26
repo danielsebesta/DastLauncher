@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.sebesta.dastlauncher.core.designsystem.motion.HomeMotionDefaults
 import dev.sebesta.dastlauncher.core.ui.input.onWheelScroll
 
@@ -49,6 +50,9 @@ internal fun Modifier.blockTouches(enabled: Boolean): Modifier = if (!enabled) {
         }
     }
 }
+
+internal fun Modifier.silencedWhen(silenced: Boolean): Modifier =
+    if (silenced) clearAndSetSemantics {} else this
 
 internal fun Modifier.headerLayer(
     scene: HomeScene,

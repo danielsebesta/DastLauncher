@@ -42,5 +42,7 @@ internal class WeatherJson private constructor(private val fields: JsonObject) {
         fun parse(json: String): WeatherJson? = runCatching {
             Json.parseToJsonElement(json) as? JsonObject
         }.getOrNull()?.let(::WeatherJson)
+
+        fun of(fields: JsonObject): WeatherJson = WeatherJson(fields)
     }
 }

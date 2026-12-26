@@ -5,6 +5,10 @@ weather app the user chooses can push the current conditions to the launcher,
 which caches the last valid update and shows it in the glance for up to
 3 hours. This document is the contract a provider app implements.
 
+There are two accepted formats: the DastLauncher payload described below, and
+the [Gadgetbridge weather intent](#gadgetbridge-weather-intent) that weather
+apps already send to Gadgetbridge.
+
 ## Sending an update
 
 Send an explicit broadcast to DastLauncher. The receiver is exported; the
@@ -60,6 +64,45 @@ no precise location. Example:
   "tempMaxC": 7.0,
   "precipProbability": 80
 }
+```
+
+## Gadgetbridge weather intent
+
+The same receiver also accepts the intent weather apps send to Gadgetbridge,
+so a provider that already supports Gadgetbridge needs no DastLauncher code:
+
+- Action: `nodomain.freeyourgadget.gadgetbridge.ACTION_GENERIC_WEATHER`
+- Extras, in the order DastLauncher reads them: `WeatherJson` (one
+  WeatherSpec), `WeatherGz` (a gzipped UTF-8 JSON array of WeatherSpecs), or
+  `WeatherSecondaryJson` (the plain array).
+
+DastLauncher takes the first location and converts the spec to its own payload:
+
+| WeatherSpec field | Becomes | Conversion |
+|---|---|---|
+| `timestamp` | `timestamp` | Seconds to epoch milliseconds |
+| `currentTemp` | `temperatureC` | Kelvin to Celsius |
+| `todayMinTemp`, `todayMaxTemp` | `tempMinC`, `tempMaxC` | Kelvin to Celsius; `minTemp` and `maxTemp` are read when the daily fields are absent |
+| `currentConditionCode` | `condition` | OpenWeatherMap code: 2xx thunderstorm to `storm`, 3xx and 5xx to `rain`, 6xx to `snow`, 7xx to `fog`, `800` to `clear`, 8xx to `cloudy` |
+| `currentCondition` | `condition` | Used when the code is missing; matched on words such as `rain`, `snow`, `thunder`, `fog`, `clear`, `cloud` |
+| `location` | `locationLabel` | Passed through |
+
+Gadgetbridge documents the format in its
+[Weather app support](https://gadgetbridge.org/internals/development/weather-support/)
+page. Decompressed payloads over 64 KiB are dropped, so a malformed gzip
+cannot exhaust the launcher.
+
+WeatherSpec has no `provider` field and the broadcast carries no token. If the
+user pinned a trusted provider package or set a shared token, Gadgetbridge
+updates are dropped; leave both unset to accept them. Most providers target
+Gadgetbridge's package with an explicit intent on Android 14 and newer, so
+they reach Gadgetbridge only — this format is for senders that broadcast
+implicitly and for automation apps. To try it:
+
+```bash
+adb shell am broadcast -a "nodomain.freeyourgadget.gadgetbridge.ACTION_GENERIC_WEATHER" \
+  --es WeatherJson '{"timestamp":1766736000,"location":"Klatovy","currentTemp":277.65,"todayMinTemp":274.15,"todayMaxTemp":281.15,"currentCondition":"light rain","currentConditionCode":500}' \
+  -p dev.sebesta.dastlauncher.debug
 ```
 
 ## Trust and the token

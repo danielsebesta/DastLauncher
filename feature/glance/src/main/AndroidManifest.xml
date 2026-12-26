@@ -44,6 +44,7 @@
       tools:ignore="ExportedReceiver">
       <intent-filter>
         <action android:name="dev.sebesta.dastlauncher.action.WEATHER_UPDATE" />
+        <action android:name="nodomain.freeyourgadget.gadgetbridge.ACTION_GENERIC_WEATHER" />
       </intent-filter>
     </receiver>
   </application>

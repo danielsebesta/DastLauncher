@@ -211,7 +211,6 @@ internal class StoreBackupApplier @Inject constructor(
         backupSettings.flags[SettingKey.GLANCE_NEXT_EVENT]?.let { glancePreferences.setNextEvent(it) }
         backupSettings.flags[SettingKey.GLANCE_NEXT_ALARM]?.let { glancePreferences.setNextAlarm(it) }
         backupSettings.flags[SettingKey.GLANCE_SHOW_TIMER]?.let { glancePreferences.setShowRunningTimer(it) }
-        backupSettings.flags[SettingKey.GLANCE_WEATHER]?.let { glancePreferences.setWeather(it) }
         backupSettings.lists[SettingKey.MUSIC_APP_PACKAGES]?.let { musicAppPackages.replaceMarkedPackages(it.toSet()) }
         backupSettings.numbers[SettingKey.USAGE_BREAKER_PAUSE_SECONDS]
             ?.let { usageBreakerPause.setPauseLength(it.seconds) }

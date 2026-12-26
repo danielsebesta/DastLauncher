@@ -37,6 +37,9 @@ internal class AndroidGlanceLauncher @Inject constructor(
 
     override fun openDoNotDisturb() = start(intents.doNotDisturb())
 
+    override fun openWeather(packageName: String?) =
+        start(listOfNotNull(packageName?.let(context.packageManager::getLaunchIntentForPackage)))
+
     override fun openSteps(sourcePackage: String?) {
         val sourceApp = sourcePackage?.let(context.packageManager::getLaunchIntentForPackage)
         start(listOfNotNull(sourceApp) + intents.healthConnect())
@@ -52,18 +55,18 @@ internal class AndroidGlanceLauncher @Inject constructor(
 
     private fun start(candidates: List<Intent>) {
         for (intent in candidates) {
-            if (intent.started()) return
+            if (intent.started(context)) return
         }
     }
+}
 
-    private fun Intent.started(): Boolean = try {
-        context.startActivity(Intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        true
-    } catch (_: ActivityNotFoundException) {
-        false
-    } catch (_: SecurityException) {
-        false
-    }
+private fun Intent.started(context: Context): Boolean = try {
+    context.startActivity(Intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    true
+} catch (_: ActivityNotFoundException) {
+    false
+} catch (_: SecurityException) {
+    false
 }
 
 private fun PendingIntent.show(context: Context): Boolean = try {

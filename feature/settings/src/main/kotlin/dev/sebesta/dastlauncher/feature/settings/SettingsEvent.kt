@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 sealed interface SettingsEvent {
@@ -68,6 +69,14 @@ sealed interface SettingsEvent {
     data object BluetoothDeviceRequested : SettingsEvent
 
     data class StepsChanged(val on: Boolean) : SettingsEvent
+
+    data class WeatherEnabledChanged(val on: Boolean) : SettingsEvent
+
+    data class WeatherProviderSelected(val packageName: String?) : SettingsEvent
+
+    data class WeatherTokenChanged(val token: String?) : SettingsEvent
+
+    data class WeatherUnitSelected(val unit: WeatherUnit) : SettingsEvent
 
     data class GlanceClockStyleSelected(val style: GlanceClockStyle) : SettingsEvent
 

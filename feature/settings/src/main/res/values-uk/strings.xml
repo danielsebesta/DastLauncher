@@ -476,4 +476,23 @@
   <string name="settings_gesture_row_swipe_left">Проведення рядка вліво</string>
   <string name="settings_gesture_group_other">Інше</string>
   <string name="settings_icon_pack_preset_original_summary">Оригінальні значки додатків</string>
+  <string name="settings_weather_title">Погода</string>
+  <string name="settings_weather_summary">З програми погоди</string>
+  <string name="settings_weather_provider_title">Програма погоди</string>
+  <string name="settings_weather_provider_any">Будь-яка програма</string>
+  <string name="settings_weather_token_title">Спільний токен</string>
+  <string name="settings_weather_token_summary">Android не може довести, яка програма надіслала оновлення. Справжня перевірка — токен.</string>
+  <string name="settings_weather_token_set">Задано</string>
+  <string name="settings_weather_token_unset">Не задано</string>
+  <string name="settings_weather_token_save">Зберегти</string>
+  <string name="settings_weather_token_clear">Очистити</string>
+  <string name="settings_weather_cancel">Скасувати</string>
+  <string name="settings_weather_unit_title">Одиниця температури</string>
+  <string name="settings_weather_unit_auto">Автоматично</string>
+  <string name="settings_weather_unit_celsius">Цельсія</string>
+  <string name="settings_weather_unit_fahrenheit">Фаренгейта</string>
+  <string name="settings_weather_waiting">Очікування програми погоди</string>
+  <string name="settings_weather_fresh">Дані актуальні</string>
+  <string name="settings_weather_outdated">Застаріли, відкрийте програму</string>
+  <string name="settings_search_synonyms_weather">прогноз, температура, дощ, погода</string>
 </resources>

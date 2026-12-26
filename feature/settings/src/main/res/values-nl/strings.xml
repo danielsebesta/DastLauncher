@@ -460,4 +460,23 @@
   <string name="settings_gesture_row_swipe_left">Rij naar links vegen</string>
   <string name="settings_gesture_group_other">Overig</string>
   <string name="settings_icon_pack_preset_original_summary">Originele app-pictogrammen</string>
+  <string name="settings_weather_title">Weer</string>
+  <string name="settings_weather_summary">Uit een weer-app</string>
+  <string name="settings_weather_provider_title">Weer-app</string>
+  <string name="settings_weather_provider_any">Elke app</string>
+  <string name="settings_weather_token_title">Gedeeld token</string>
+  <string name="settings_weather_token_summary">Android kan niet bewijzen welke app een update stuurde. Het token is de echte controle.</string>
+  <string name="settings_weather_token_set">Ingesteld</string>
+  <string name="settings_weather_token_unset">Niet ingesteld</string>
+  <string name="settings_weather_token_save">Opslaan</string>
+  <string name="settings_weather_token_clear">Wissen</string>
+  <string name="settings_weather_cancel">Annuleren</string>
+  <string name="settings_weather_unit_title">Temperatuureenheid</string>
+  <string name="settings_weather_unit_auto">Automatisch</string>
+  <string name="settings_weather_unit_celsius">Celsius</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
+  <string name="settings_weather_waiting">Wachten op de weer-app</string>
+  <string name="settings_weather_fresh">Gegevens zijn actueel</string>
+  <string name="settings_weather_outdated">Verouderd, open de weer-app</string>
+  <string name="settings_search_synonyms_weather">verwachting, temperatuur, regen, weer</string>
 </resources>

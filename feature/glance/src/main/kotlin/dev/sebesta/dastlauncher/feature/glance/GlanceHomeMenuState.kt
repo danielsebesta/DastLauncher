@@ -15,4 +15,5 @@ data class GlanceHomeMenuState(
     val clock: String = "",
     val bluetooth: BluetoothSheetState = BluetoothSheetState(),
     val steps: StepsState = StepsState(),
+    val weatherEnabled: Boolean = false,
 )

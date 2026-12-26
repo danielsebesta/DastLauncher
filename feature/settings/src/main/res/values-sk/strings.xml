@@ -476,4 +476,23 @@
   <string name="settings_gesture_row_swipe_left">Potiahnutie riadku doľava</string>
   <string name="settings_gesture_group_other">Ostatné</string>
   <string name="settings_icon_pack_preset_original_summary">Pôvodné ikony aplikácií</string>
+  <string name="settings_weather_title">Počasie</string>
+  <string name="settings_weather_summary">Z aplikácie počasia</string>
+  <string name="settings_weather_provider_title">Aplikácia počasia</string>
+  <string name="settings_weather_provider_any">Ľubovoľná aplikácia</string>
+  <string name="settings_weather_token_title">Zdieľaný token</string>
+  <string name="settings_weather_token_summary">Android nedokáže overiť, ktorá aplikácia aktualizáciu poslala. Skutočnou kontrolou je token.</string>
+  <string name="settings_weather_token_set">Nastavený</string>
+  <string name="settings_weather_token_unset">Nenastavený</string>
+  <string name="settings_weather_token_save">Uložiť</string>
+  <string name="settings_weather_token_clear">Vymazať</string>
+  <string name="settings_weather_cancel">Zrušiť</string>
+  <string name="settings_weather_unit_title">Jednotka teploty</string>
+  <string name="settings_weather_unit_auto">Automaticky</string>
+  <string name="settings_weather_unit_celsius">Celzia</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheita</string>
+  <string name="settings_weather_waiting">Čaká sa na aplikáciu počasia</string>
+  <string name="settings_weather_fresh">Aktuálne údaje</string>
+  <string name="settings_weather_outdated">Zastarané, otvorte aplikáciu</string>
+  <string name="settings_search_synonyms_weather">predpoveď, teplota, dážď, počasie</string>
 </resources>

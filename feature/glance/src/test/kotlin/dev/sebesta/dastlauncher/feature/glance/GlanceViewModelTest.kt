@@ -3,6 +3,8 @@ package dev.sebesta.dastlauncher.feature.glance
 import android.content.Context
 import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.model.WeatherCondition
+import dev.sebesta.dastlauncher.core.model.WeatherSnapshot
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.notifications.CompanionBattery
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
@@ -11,6 +13,8 @@ import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSnapshot
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import dev.sebesta.dastlauncher.feature.glance.steps.FakeStepsPreferences
 import dev.sebesta.dastlauncher.feature.glance.steps.FakeStepsSource
+import dev.sebesta.dastlauncher.feature.glance.weather.FakeWeatherPreferences
+import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -46,6 +50,7 @@ internal class GlanceViewModelTest {
     private val bluetoothPreferences = FakeMutableBluetoothGlancePreferences()
     private val stepsSource = FakeStepsSource()
     private val stepsPreferences = FakeStepsPreferences()
+    private val weather = FakeWeatherPreferences()
     private val zoneAtStart: TimeZone = TimeZone.getDefault()
 
     @After
@@ -71,6 +76,7 @@ internal class GlanceViewModelTest {
             companions,
             stepsSource,
             stepsPreferences,
+            weather,
         )
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
@@ -271,6 +277,7 @@ internal class GlanceViewModelTest {
             companions,
             stepsSource,
             stepsPreferences,
+            weather,
         )
 
         viewModel.onEvent(GlanceEvent.ClockTapped)
@@ -571,5 +578,68 @@ internal class GlanceViewModelTest {
         clock.tick()
 
         assertNotEquals(before, viewModel.uiState.value.date)
+    }
+
+    @Test
+    fun freshWeatherShowsAndATapOpensTheProvider() = runTest {
+        val now = clock.nowMillis()
+        preferences.setWeather(true)
+        weather.setEnabled(true)
+        weather.setProviderPackage("org.example.weather")
+        weather.cache(
+            WeatherSnapshot(
+                timestampEpochMs = now,
+                temperatureC = 8.0,
+                condition = WeatherCondition.Rain,
+                locationLabel = "Klatovy",
+                tempMinC = null,
+                tempMaxC = null,
+                precipProbabilityPercent = null,
+            ),
+            "org.example.weather",
+        )
+
+        val viewModel = viewModel()
+
+        assertEquals(8.0, viewModel.uiState.value.weather?.temperatureC)
+        viewModel.onEvent(GlanceEvent.WeatherTapped)
+        assertEquals(listOf(FakeGlanceLauncher.WEATHER), launcher.opened)
+        assertEquals("org.example.weather", launcher.weatherPackage)
+    }
+
+    @Test
+    fun staleWeatherStaysHidden() = runTest {
+        val now = clock.nowMillis()
+        preferences.setWeather(true)
+        weather.setEnabled(true)
+        weather.cache(
+            WeatherSnapshot(
+                timestampEpochMs = now - 3L * 60L * 60L * 1000L - 1L,
+                temperatureC = 8.0,
+                condition = WeatherCondition.Clear,
+                locationLabel = null,
+                tempMinC = null,
+                tempMaxC = null,
+                precipProbabilityPercent = null,
+            ),
+            null,
+        )
+
+        val viewModel = viewModel()
+
+        assertNull(viewModel.uiState.value.weather)
+    }
+
+    @Test
+    fun turningWeatherOnFromTheMenuEnablesTheSwitch() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.WeatherEnabledChanged(true))
+
+        assertTrue(preferences.weather)
+        assertTrue(weather.state.enabled)
+        assertTrue(viewModel.uiState.value.weatherSettings.enabled)
+        viewModel.onEvent(GlanceEvent.WeatherUnitChanged(WeatherUnit.Fahrenheit))
+        assertEquals(WeatherUnit.Fahrenheit, viewModel.uiState.value.weatherUnit)
     }
 }

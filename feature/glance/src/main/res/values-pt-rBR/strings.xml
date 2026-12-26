@@ -247,4 +247,16 @@
     <item quantity="many">%1$s de passos</item>
     <item quantity="other">%1$s passos</item>
   </plurals>
+  <string name="glance_action_open_weather">Abrir o clima</string>
+  <string name="glance_weather_chip">· %1$s</string>
+  <string name="glance_weather_spoken">%1$s, %2$s</string>
+  <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
+  <string name="glance_weather_clear">Céu limpo</string>
+  <string name="glance_weather_cloudy">Nublado</string>
+  <string name="glance_weather_rain">Chuva</string>
+  <string name="glance_weather_snow">Neve</string>
+  <string name="glance_weather_storm">Tempestade</string>
+  <string name="glance_weather_fog">Neblina</string>
+  <string name="glance_menu_weather">Clima</string>
+  <string name="glance_menu_weather_summary">Mostrar o clima de um app instalado</string>
 </resources>

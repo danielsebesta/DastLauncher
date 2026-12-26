@@ -159,6 +159,17 @@ enum class SearchableSetting(
         GlanceR.string.glance_menu_steps,
         synonyms = R.string.settings_search_synonyms_steps,
     ),
+    Weather(
+        SettingsPage.Glance,
+        R.string.settings_weather_title,
+        listOf(
+            R.string.settings_weather_summary,
+            R.string.settings_weather_provider_title,
+            R.string.settings_weather_token_title,
+            R.string.settings_weather_unit_title,
+        ),
+        R.string.settings_search_synonyms_weather,
+    ),
     RailLetterSize(
         SettingsPage.Rail,
         R.string.settings_rail_letter_size_title,

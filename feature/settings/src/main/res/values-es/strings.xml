@@ -468,4 +468,23 @@
   <string name="settings_gesture_row_swipe_left">Deslizar fila a la izquierda</string>
   <string name="settings_gesture_group_other">Otros</string>
   <string name="settings_icon_pack_preset_original_summary">Iconos originales de las apps</string>
+  <string name="settings_weather_title">Tiempo</string>
+  <string name="settings_weather_summary">De una app del tiempo</string>
+  <string name="settings_weather_provider_title">Aplicación del tiempo</string>
+  <string name="settings_weather_provider_any">Cualquier aplicación</string>
+  <string name="settings_weather_token_title">Token compartido</string>
+  <string name="settings_weather_token_summary">Android no puede demostrar qué aplicación envió una actualización. El token es la comprobación real.</string>
+  <string name="settings_weather_token_set">Definido</string>
+  <string name="settings_weather_token_unset">Sin definir</string>
+  <string name="settings_weather_token_save">Guardar</string>
+  <string name="settings_weather_token_clear">Borrar</string>
+  <string name="settings_weather_cancel">Cancelar</string>
+  <string name="settings_weather_unit_title">Unidad de temperatura</string>
+  <string name="settings_weather_unit_auto">Automática</string>
+  <string name="settings_weather_unit_celsius">Celsius</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
+  <string name="settings_weather_waiting">Esperando a la app del tiempo</string>
+  <string name="settings_weather_fresh">Datos al día</string>
+  <string name="settings_weather_outdated">Caducados, abre la app</string>
+  <string name="settings_search_synonyms_weather">pronóstico, temperatura, lluvia, tiempo</string>
 </resources>

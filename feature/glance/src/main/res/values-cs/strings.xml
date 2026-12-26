@@ -258,4 +258,16 @@
     <item quantity="many">%1$s kroku</item>
     <item quantity="other">%1$s kroků</item>
   </plurals>
+  <string name="glance_action_open_weather">Otevřít počasí</string>
+  <string name="glance_weather_chip">· %1$s</string>
+  <string name="glance_weather_spoken">%1$s, %2$s</string>
+  <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
+  <string name="glance_weather_clear">Jasno</string>
+  <string name="glance_weather_cloudy">Oblačno</string>
+  <string name="glance_weather_rain">Déšť</string>
+  <string name="glance_weather_snow">Sníh</string>
+  <string name="glance_weather_storm">Bouřka</string>
+  <string name="glance_weather_fog">Mlha</string>
+  <string name="glance_menu_weather">Počasí</string>
+  <string name="glance_menu_weather_summary">Zobrazit počasí z nainstalované aplikace</string>
 </resources>

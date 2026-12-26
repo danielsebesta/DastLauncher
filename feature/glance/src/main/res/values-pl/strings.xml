@@ -258,4 +258,16 @@
     <item quantity="many">%1$s kroków</item>
     <item quantity="other">%1$s kroku</item>
   </plurals>
+  <string name="glance_action_open_weather">Otwórz pogodę</string>
+  <string name="glance_weather_chip">· %1$s</string>
+  <string name="glance_weather_spoken">%1$s, %2$s</string>
+  <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
+  <string name="glance_weather_clear">Bezchmurnie</string>
+  <string name="glance_weather_cloudy">Pochmurno</string>
+  <string name="glance_weather_rain">Deszcz</string>
+  <string name="glance_weather_snow">Śnieg</string>
+  <string name="glance_weather_storm">Burza</string>
+  <string name="glance_weather_fog">Mgła</string>
+  <string name="glance_menu_weather">Pogoda</string>
+  <string name="glance_menu_weather_summary">Pokazuj pogodę z zainstalowanej aplikacji</string>
 </resources>

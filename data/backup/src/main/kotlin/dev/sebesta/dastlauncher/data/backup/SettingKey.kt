@@ -175,4 +175,8 @@ object SettingKey {
     const val CLOCK_DOTS_SECONDS: String = "clock_dots_seconds"
     const val CLOCK_DOTS_DATE: String = "clock_dots_date"
     const val GLANCE_BLUETOOTH: String = "glance_bluetooth"
+    const val GLANCE_WEATHER_UNIT: String = "glance_weather_unit"
+    const val WEATHER_UNIT_AUTO: String = "auto"
+    const val WEATHER_UNIT_CELSIUS: String = "celsius"
+    const val WEATHER_UNIT_FAHRENHEIT: String = "fahrenheit"
 }

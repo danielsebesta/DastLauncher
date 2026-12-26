@@ -376,4 +376,39 @@ internal class GlanceHeaderTest {
         compose.onNodeWithText(context.getString(R.string.glance_slot_alarm, "07:00")).assertDoesNotExist()
         compose.onNodeWithText("14:30").assertIsDisplayed()
     }
+
+    @Test
+    fun tappingWeatherOpensTheWeatherApp() {
+        show(GlancePreviewData.weather)
+
+        compose.onNodeWithContentDescription(weatherSpoken()).performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.WeatherTapped), events)
+        assertEquals(
+            context.getString(R.string.glance_action_open_weather),
+            compose.onNodeWithContentDescription(weatherSpoken())
+                .fetchSemanticsNode()
+                .config[SemanticsActions.OnClick]
+                .label,
+        )
+    }
+
+    @Test
+    fun weatherOffersTheMenuAsATalkBackAction() {
+        show(GlancePreviewData.weather)
+
+        val menuLabel = context.getString(R.string.glance_action_open_menu)
+        val node = compose.onNodeWithContentDescription(weatherSpoken()).fetchSemanticsNode()
+        val action = node.config[SemanticsActions.CustomActions].first { it.label == menuLabel }
+        compose.runOnUiThread { action.action() }
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.HeaderLongPressed), events)
+    }
+
+    private fun weatherSpoken(): String = context.getString(
+        R.string.glance_weather_spoken_place,
+        "8 °C",
+        context.getString(R.string.glance_weather_rain),
+        "Klatovy",
+    )
 }

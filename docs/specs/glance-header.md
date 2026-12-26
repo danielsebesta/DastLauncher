@@ -59,11 +59,11 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 
 ### 2.5 Weather integration (optional, no network)
 
-18. DastLauncher declares no `INTERNET` and no location permission (the ban stays, decided 2026-12-12). Weather is **Off by default** and comes only from an installed weather app, and ships only when a verified data-sharing contract with that app is confirmed (`PLAN.md` §3 M5). DastLauncher never fetches weather itself and draws no forecast of its own: tapping the weather opens the weather app (rule 6).
-19. Supported apps are declared via targeted `<queries>` entries in the manifest: **Breezy Weather** (content provider / Gadgetbridge `ACTION_GENERIC_WEATHER` local broadcast) and any Gadgetbridge-compatible sender confirmed in M1/M5.
-20. When turned On in settings, the user selects an installed compatible app (or sees `"No supported weather app installed"` inline). Enabling requests the provider app's sharing permission only if the provider's contract defines one.
-21. Weather reads: current temperature (formatted in the system/provider unit), condition icon mapped to a local Material vector icon, and `updatedAt` timestamp. Location coordinates are never stored on disk.
-22. Data older than 6 hours is treated as stale: it is omitted from Line 2 on Home (so Home never displays misleading old weather) and marked `"Weather data outdated — open app to refresh"` in Glance settings.
+18. DastLauncher declares no `INTERNET` and no location permission (the ban stays, decided 2026-12-12). Weather is **Off by default** and comes only from an installed weather app that implements the local broadcast contract in [weather-provider.md](../weather-provider.md). DastLauncher never fetches weather itself and draws no forecast of its own: tapping the weather opens the weather app (rule 6).
+19. The exported receiver listens for `dev.sebesta.dastlauncher.action.WEATHER_UPDATE` without a sender permission, so any installed provider can reach it. Package visibility uses the existing launcher intent query; there is no per-app weather `<queries>` list because any installed app may send the broadcast.
+20. When turned On in settings, the user may pick one trusted provider app (or leave it as any app). Enabling needs no extra permission. Android cannot authenticate a broadcast sender, so the optional shared token is the real gate and the package name is a routing label.
+21. Weather reads: current temperature (formatted in the chosen unit), condition icon mapped to a local Material vector icon, and `updatedAt` timestamp. A short place label may be shown. Location coordinates are never stored on disk.
+22. Data older than 3 hours is treated as stale: it is omitted from Line 2 on Home (so Home never displays misleading old weather) and marked `"Weather data outdated — open app to refresh"` in Glance settings.
 
 ### 2.6 Bluetooth device line (queue item 24)
 
@@ -159,8 +159,8 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 | Normal idle (nothing in adaptive slot) | Clock + Date (and inline weather if enabled and fresh) + Search button; Line 3 collapsed | Normal state |
 | Running timer active | Timer replaces Date on Line 2; Line 3 continues showing highest-priority slot item | Timer finishes and is dismissed, or stops |
 | Calendar permission missing (Next event On) | Inline outlined card in Line 3 with `"Allow"` and `"Turn off"` | Grant `READ_CALENDAR` or tap `"Turn off"` |
-| Weather enabled, no supported app installed | Line 2 shows Date without weather; Settings row states `"No supported weather app installed"` | Install supported weather app or turn Weather off |
-| Weather enabled, data missing or stale (> 6 h) | Line 2 omits weather; Glance sheet notes `"Weather outdated"` | Open weather app to refresh |
+| Weather enabled, no update received | Line 2 shows Date without weather; Settings row states that it is waiting for an update | Send an update from the weather app or turn Weather off |
+| Weather enabled, data missing or stale (> 3 h) | Line 2 omits weather; Settings notes `"Weather data outdated"` | Open weather app to refresh |
 | Tap target app uninstalled | The tap opens the line's default target; the choice stays saved | Reinstall the app or pick another in Settings > Clock and header |
 | Contrast below 4.5:1 on bright wallpaper | Adaptive translucent scrim behind header text | Automatic |
 
@@ -175,7 +175,7 @@ All settings live in **Settings > Clock and header** (with quick toggles in the 
 | Next alarm | Switch | On |
 | Battery status | Connected button group: Smart (charging / low / saver), Always, Off | Smart |
 | Show running timer | Switch (active when notification access is on) | On |
-| Weather from an installed app | Switch + compatible app picker | Off |
+| Weather from an installed app | Switch + app picker + optional token + temperature unit | Off |
 | Clock style | Style grid in the long-press sheet; list picker in Settings | Default |
 | Dot-matrix brightness and dot size | Sliders in the clock-style sheet, shown for that style; the clock follows them while the thumb moves | 100 % / 75 % |
 | Dot-matrix seconds and date | Switches in the clock-style sheet, shown for that style | Off / Off |
@@ -199,15 +199,15 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - **Next alarm:** `AlarmManager.getNextAlarmClock()` and `AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED` (API 21+). Returns `AlarmClockInfo` (`triggerTime`, `showIntent`), requiring no permission. Confirmed. Platform quirk: third-party apps (for example reminder or automation apps) that call `AlarmManager.setAlarmClock()` also appear here.
 - **Battery:** `Intent.ACTION_BATTERY_CHANGED` sticky broadcast (`BatteryManager.EXTRA_LEVEL`, `EXTRA_SCALE`, `EXTRA_STATUS`, `EXTRA_PLUGGED`), `PowerManager.isPowerSaveMode()`, and `PowerManager.ACTION_POWER_SAVE_MODE_CHANGED` (API 21+). Confirmed.
 - **Timers:** no public Android SDK API exposes running timers from the Clock app (`AlarmClock.ACTION_SHOW_TIMERS` only opens a UI). Countdown timers are therefore observable only via `NotificationListenerService` inspecting `Notification.EXTRA_SHOW_CHRONOMETER` and `Notification.EXTRA_CHRONOMETER_COUNT_DOWN` (API 24+), plus `Notification.when`. Confirmed.
-- **Weather:** Android has no public system weather API. Local data sharing relies on third-party contracts (such as Breezy Weather's `ContentProvider` or Gadgetbridge's `ACTION_GENERIC_WEATHER` broadcast) declared via `<queries>`. Exact schema and permissions to be verified in M1/M5 before enabling the feature flag.
+- **Weather:** Android has no public system weather API. Local data sharing uses the exported `WEATHER_UPDATE` broadcast and the JSON payload in [weather-provider.md](../weather-provider.md). The receiver is exported without a sender permission so any provider app can reach it; payloads are untrusted and display-only.
 - **Expressive motion:** `MaterialTheme.motionScheme` (`MotionScheme.expressive()`) in Compose Material 3 1.5.0. Confirmed.
 
 ## 7. Data
 
-- **Memory only:** next 24 hours of calendar instances, current `AlarmClockInfo`, current battery state, active timer notification state, and latest weather snapshot (when pulled from a `ContentProvider`; if a broadcast-only sender is used, the latest temperature/condition/timestamp may be held in no-backup cache with zero location coordinates).
-- **Settings (DataStore):** all section 4 values, including the `"Next event"` intent flag so revoked permissions remember user intent.
+- **Memory only:** next 24 hours of calendar instances, current `AlarmClockInfo`, current battery state, and active timer notification state.
+- **Settings (DataStore):** all section 4 values, including the `"Next event"` intent flag so revoked permissions remember user intent. The latest weather snapshot, optional place label, and shared weather token live in a no-backup store with zero location coordinates.
 - **Room:** nothing stored.
-- **Backup:** section 4 settings are exported (tap target apps stored by package/activity and weather provider by package). Custom calendar ID lists are device-specific and reset to `"Follow system visible"` on restore to another device.
+- **Backup:** section 4 settings are exported (tap target apps stored by package/activity, weather provider by package, and the temperature unit). The weather token and cached snapshot are never exported. Custom calendar ID lists are device-specific and reset to `"Follow system visible"` on restore to another device.
 
 ## 8. Acceptance criteria
 
@@ -219,7 +219,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 6. With Notification Access active, starting a 5-minute countdown timer in the Clock app replaces Line 2's Date with the live countdown while Line 3 keeps showing the next event or alarm; cancelling the timer restores the Date.
 7. An alarm scheduled 18 hours away does not show in Line 3; an alarm scheduled 4 hours away shows `"Alarm <time>"` unless a higher-priority imminent event applies.
 8. Plugging in the charger shows `"Charging · <n>%"` in Line 3 (when no event/alarm outranks it); unplugging above 20% collapses Line 3 cleanly.
-9. With Weather Off (default), no weather queries or broadcast receivers run; with Weather On and a fake weather provider returning data > 6 hours old, Home omits the stale weather and Glance settings reports it outdated.
+9. With Weather Off (default), incoming weather broadcasts are dropped; with Weather On and a fake weather provider returning data > 3 hours old, Home omits the stale weather and Glance settings reports it outdated.
 10. Screenshot tests pass at 200% font scale, RTL, light/dark wallpaper contrast scrim (< 4.5:1 test wallpaper), and expanded width (`>= 840 dp`) with the Glance header in the supporting pane.
 11. TalkBack navigates Clock, Date/Timer, Adaptive slot, and Search button in order, and does not announce per-second timer ticks.
 12. With system animations disabled, Line 2 and Line 3 transitions complete with zero motion overshoot.
@@ -231,7 +231,7 @@ Network weather fetching or location permissions; multi-day weather forecast she
 ## 10. Open questions
 
 1. **Next event default (Off vs On).** `settings-backup-onboarding.md` §4 drafted `"Next event: On"`, whereas its rules 6 and 19 require no permission prompts until the user enables a permissioned feature. *Recommended:* default **Off** here (this spec owns the default), so first run never shows a calendar permission card until requested.
-2. **Weather data-sharing contract.** `PLAN.md` gates Weather on confirming a working local contract. *Recommended:* integrate Breezy Weather's `ContentProvider` first (pull on resume, no stale disk file), and support Gadgetbridge's `ACTION_GENERIC_WEATHER` broadcast only if the provider requires extra permissions unsuitable for launchers.
+2. **Weather data-sharing contract.** Settled: weather apps push the JSON broadcast in [weather-provider.md](../weather-provider.md). DastLauncher never pulls a provider `ContentProvider` and never uses the network.
 3. **Non-clock apps using `setAlarmClock()`.** Some reminder or automation apps use `setAlarmClock()` and show up in `AlarmManager.getNextAlarmClock()`. *Recommended:* show `getNextAlarmClock()` verbatim in 1.0 and add an optional package filter only if testing shows real clutter.
 
 ## Platform references

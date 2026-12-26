@@ -167,6 +167,20 @@ internal class AndroidGlanceLauncherTest {
     }
 
     @Test
+    fun weatherOpensTheProviderThroughItsLauncherEntry() {
+        val provider = ComponentName("dev.example.weather", "dev.example.weather.Main")
+        packages.addActivityIfNotPresent(provider)
+        packages.addIntentFilterForActivity(
+            provider,
+            IntentFilter(Intent.ACTION_MAIN).apply { addCategory(Intent.CATEGORY_LAUNCHER) },
+        )
+
+        launcher.openWeather("dev.example.weather")
+
+        assertEquals(provider, started()?.component)
+    }
+
+    @Test
     fun aPhoneWithNothingToOpenStaysOnHome() {
         launcher.openTap(GlanceTapAction.OpenClockApp, GlanceTapAction.ClockDefault, NOW)
         launcher.openTap(GlanceTapAction.OpenCalendar, GlanceTapAction.DateDefault, NOW)
@@ -176,6 +190,8 @@ internal class AndroidGlanceLauncherTest {
         launcher.openBluetooth()
         launcher.openDoNotDisturb()
         launcher.openSteps(null)
+        launcher.openWeather(null)
+        launcher.openWeather("dev.example.gone")
 
         assertNull(started())
     }

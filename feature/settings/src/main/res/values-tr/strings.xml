@@ -460,4 +460,23 @@
   <string name="settings_gesture_row_swipe_left">Satırı sola kaydır</string>
   <string name="settings_gesture_group_other">Diğer</string>
   <string name="settings_icon_pack_preset_original_summary">Orijinal uygulama simgeleri</string>
+  <string name="settings_weather_title">Hava durumu</string>
+  <string name="settings_weather_summary">Hava durumu uygulamasından</string>
+  <string name="settings_weather_provider_title">Hava durumu uygulaması</string>
+  <string name="settings_weather_provider_any">Herhangi bir uygulama</string>
+  <string name="settings_weather_token_title">Paylaşılan jeton</string>
+  <string name="settings_weather_token_summary">Android, güncellemeyi hangi uygulamanın gönderdiğini kanıtlayamaz. Asıl denetim jetondur.</string>
+  <string name="settings_weather_token_set">Ayarlandı</string>
+  <string name="settings_weather_token_unset">Ayarlanmadı</string>
+  <string name="settings_weather_token_save">Kaydet</string>
+  <string name="settings_weather_token_clear">Temizle</string>
+  <string name="settings_weather_cancel">İptal</string>
+  <string name="settings_weather_unit_title">Sıcaklık birimi</string>
+  <string name="settings_weather_unit_auto">Otomatik</string>
+  <string name="settings_weather_unit_celsius">Santigrat</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenhayt</string>
+  <string name="settings_weather_waiting">Uygulama bekleniyor</string>
+  <string name="settings_weather_fresh">Veriler güncel</string>
+  <string name="settings_weather_outdated">Eski, uygulamayı açın</string>
+  <string name="settings_search_synonyms_weather">tahmin, sıcaklık, yağmur, hava durumu</string>
 </resources>

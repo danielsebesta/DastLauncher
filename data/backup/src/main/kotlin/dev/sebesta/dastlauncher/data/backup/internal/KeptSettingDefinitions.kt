@@ -26,6 +26,12 @@ internal fun keptSettingDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.CLOCK_DOTS_DATE, false, keepWhenMissing = true),
     FlagDef(SettingKey.GLANCE_BLUETOOTH, false, keepWhenMissing = true),
     ListDef(SettingKey.USAGE_BREAKER_APPS, keepWhenMissing = true),
+    ChoiceDef(
+        SettingKey.GLANCE_WEATHER_UNIT,
+        SettingKey.WEATHER_UNIT_AUTO,
+        setOf(SettingKey.WEATHER_UNIT_AUTO, SettingKey.WEATHER_UNIT_CELSIUS, SettingKey.WEATHER_UNIT_FAHRENHEIT),
+        keepWhenMissing = true,
+    ),
 )
 
 private const val CLOCK_DOTS_BRIGHTNESS_DEFAULT: Int = 100

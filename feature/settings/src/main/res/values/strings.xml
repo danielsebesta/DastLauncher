@@ -460,5 +460,24 @@
   <string name="settings_gesture_row_swipe_left">Swipe row left</string>
   <string name="settings_gesture_group_other">Other</string>
   <string name="settings_icon_pack_preset_original_summary">Original app icons</string>
+  <string name="settings_weather_title">Weather</string>
+  <string name="settings_weather_summary">From a weather app</string>
+  <string name="settings_weather_provider_title">Weather app</string>
+  <string name="settings_weather_provider_any">Any app</string>
+  <string name="settings_weather_token_title">Shared token</string>
+  <string name="settings_weather_token_summary">Android cannot prove which app sent an update. A token is the real check.</string>
+  <string name="settings_weather_token_set">Set</string>
+  <string name="settings_weather_token_unset">Not set</string>
+  <string name="settings_weather_token_save">Save</string>
+  <string name="settings_weather_token_clear">Clear</string>
+  <string name="settings_weather_cancel">Cancel</string>
+  <string name="settings_weather_unit_title">Temperature unit</string>
+  <string name="settings_weather_unit_auto">Automatic</string>
+  <string name="settings_weather_unit_celsius">Celsius</string>
+  <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
+  <string name="settings_weather_waiting">Waiting for the weather app</string>
+  <string name="settings_weather_fresh">Up to date</string>
+  <string name="settings_weather_outdated">Outdated, open the weather app</string>
+  <string name="settings_search_synonyms_weather">forecast, temperature, rain, glance, provider</string>
 </resources>
 

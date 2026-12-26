@@ -247,4 +247,16 @@
     <item quantity="one">%1$s step</item>
     <item quantity="other">%1$s steps</item>
   </plurals>
+  <string name="glance_action_open_weather">Open weather</string>
+  <string name="glance_weather_chip">· %1$s</string>
+  <string name="glance_weather_spoken">%1$s, %2$s</string>
+  <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
+  <string name="glance_weather_clear">Clear</string>
+  <string name="glance_weather_cloudy">Cloudy</string>
+  <string name="glance_weather_rain">Rain</string>
+  <string name="glance_weather_snow">Snow</string>
+  <string name="glance_weather_storm">Storm</string>
+  <string name="glance_weather_fog">Fog</string>
+  <string name="glance_menu_weather">Weather</string>
+  <string name="glance_menu_weather_summary">Show weather from an installed app</string>
 </resources>

@@ -45,7 +45,8 @@ class RailController(
     private var state: RailState = RailState.Idle
     private val tickGate = TickGate()
     private val waveFrame = RailWaveFrame()
-    private val follower = FingerFollower(scope)
+    private var edgeDistance by mutableFloatStateOf(0f)
+    private var fingerY by mutableFloatStateOf(0f)
     private var strengthJob: Job? = null
 
     val selectedEntry = mutableIntStateOf(NO_ENTRY)
@@ -65,9 +66,12 @@ class RailController(
 
     val finger: Offset
         get() {
-            val distance = follower.edgeDistance
-            val x = if (layout.thumbSide == ThumbSide.Right) layout.safeRight - distance else layout.safeLeft + distance
-            return Offset(x, follower.y)
+            val x = if (layout.thumbSide == ThumbSide.Right) {
+                layout.safeRight - edgeDistance
+            } else {
+                layout.safeLeft + edgeDistance
+            }
+            return Offset(x, fingerY)
         }
 
     private val liveSpec: AnimationSpec<Float>? get() = motionSpec.takeUnless { reducedMotion }
@@ -75,13 +79,12 @@ class RailController(
     val emphasis: Float get() = if (hasBubble.value) 0f else (1f - strength.value).coerceIn(0f, 1f)
 
     fun frame(): RailWaveFrame = waveFrame.also {
-        it.update(layout, wave, follower.y, follower.edgeDistance, strength.value)
+        it.update(layout, wave, fingerY, edgeDistance, strength.value)
     }
 
     fun bubbleX(): Float {
-        val edgeDistance = follower.edgeDistance
         val peak = wave.peak(layout.safeWidth, edgeDistance)
-        val pulled = bubble.path.centre(peak, edgeDistance, diameter, bubble.hop.value, layout.safeWidth)
+        val pulled = bubble.path.centre(peak, diameter, bubble.dodge.value, layout.safeWidth)
         val hidden = bubble.path.ahead(wave.restInset, diameter * RailTokens.BUBBLE_HIDDEN_SCALE)
         val distance = lerp(hidden, pulled, strength.value.coerceIn(0f, 1f))
         return if (layout.thumbSide == ThumbSide.Right) layout.safeRight - distance else layout.safeLeft + distance
@@ -89,11 +92,14 @@ class RailController(
 
     fun bubbleY(minY: Float, maxY: Float, scale: Float = 1f): Float {
         val radius = diameter * scale.coerceAtLeast(1f) / 2f
-        val wanted = layout.geometry.onRail(follower.y) - bubble.path.lift(bubble.hop.value)
+        val wanted = layout.geometry.onRail(fingerY)
         return wanted.coerceIn(minY + radius, (maxY - radius).coerceAtLeast(minY + radius))
     }
 
-    fun place(edgeDistance: Float, y: Float) = follower.snapTo(edgeDistance, y)
+    fun place(edgeDistance: Float, y: Float) {
+        this.edgeDistance = edgeDistance
+        fingerY = y
+    }
 
     fun onDown(x: Float, y: Float) {
         tickGate.reset()
@@ -105,16 +111,18 @@ class RailController(
     }
 
     fun onMove(x: Float, y: Float) {
-        val edgeDistance = layout.edgeDistance(x)
-        follower.follow(edgeDistance, y, followSpec, instant = reducedMotion)
+        place(layout.edgeDistance(x), y)
         apply(RailInput.Move(y, layout.inwardBeyondStrip(x)))
-        if (wave.isActive) bubble.follow(edgeDistance, wave.peak(layout.safeWidth, edgeDistance), liveSpec)
+        if (state is RailState.Scrubbing && wave.isActive) {
+            val peak = wave.maxPeak(layout.safeWidth)
+            bubble.follow(edgeDistance, peak, diameter, liveSpec, config.ticksEnabled)
+        }
     }
 
     fun onEnd(input: RailInput) {
         apply(input)
         tickGate.reset()
-        bubble.end()
+        bubble.end(liveSpec)
         hasBubble.value = false
         animateStrength(to = 0f, spec = settleSpec)
     }

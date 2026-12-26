@@ -33,6 +33,7 @@ internal data class RowEnvironment(
     val onFolder: (Long) -> Unit,
     val onRowPopup: (AppEntry, SourceBounds) -> Unit,
     val showFavouriteLabels: Boolean = true,
+    val landsInIcons: Boolean = true,
     val drag: FavouriteDragState = FavouriteDragState(),
     val reorderMode: Boolean = false,
     val favouriteReorder: FavouriteReorder? = null,

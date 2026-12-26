@@ -70,13 +70,13 @@ internal fun rememberListScrim(column: HomeColumnState, reducedMotion: Boolean):
 @Composable
 private fun ListScrimEffect(column: HomeColumnState, scrim: ListScrim, reducedMotion: Boolean) {
     val open = column.coversHome
-    val closing = column.closeFade.closing
+    val active = column.azTransition.active
+    val closing = column.azTransition.showingAz
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    SideEffect { scrim.opening = open }
-    LaunchedEffect(open, closing, reducedMotion) {
-        if (closing) return@LaunchedEffect
-        scrim.settle()
-        val target = if (open) 1f else 0f
+    SideEffect { scrim.opening = open || closing }
+    LaunchedEffect(open, active, closing, reducedMotion) {
+        if (!closing) scrim.settle()
+        val target = if (open && !active) 1f else 0f
         if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) {
             scrim.fraction.snapTo(target)
         } else {

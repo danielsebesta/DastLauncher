@@ -71,7 +71,10 @@ internal fun ShortcutRow(
     DesignSystemAppRow(
         label = shortcut.label,
         onClick = onClick,
-        icon = { ShortcutIcon(shortcut, environment.loadShortcutIcon, layer.iconPlace) },
+        icon = {
+            val place = layer.iconPlace.takeIf { environment.landsInIcons }
+            ShortcutIcon(shortcut, environment.loadShortcutIcon, place)
+        },
         modifier = modifier
             .reorderRow(reorderable, id, environment)
             .rowPlateBleed(bleed)
@@ -127,7 +130,7 @@ private fun Modifier.rowMenuKeys(enabled: Boolean, onMenu: () -> Unit): Modifier
 internal fun ShortcutIcon(
     shortcut: HomeShortcut,
     load: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
-    place: IconPlace,
+    place: IconPlace?,
     size: Dp = Sizes.HomeRowIcon,
 ) {
     val badge: (@Composable () -> Unit)? =
@@ -136,7 +139,7 @@ internal fun ShortcutIcon(
         } else {
             null
         }
-    val placed = Modifier.launchIcon(shortcut.stableKey, place)
+    val placed = if (place == null) Modifier else Modifier.launchIcon(shortcut.stableKey, place)
     val customIconId = shortcut.customIconEntryId
     if (customIconId != null) {
         LoadedAppIcon(

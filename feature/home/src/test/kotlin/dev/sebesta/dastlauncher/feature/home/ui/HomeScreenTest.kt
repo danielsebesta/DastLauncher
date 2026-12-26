@@ -521,7 +521,7 @@ class HomeScreenTest {
         compose.waitForIdle()
 
         assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
-        assertEquals(topLine, rowTop("Phone"), 1f)
+        assertTrue(rowTop("Phone") < topLine)
     }
 
     @Test

@@ -1408,6 +1408,7 @@ class HomeViewModel @Inject internal constructor(
                         homeMenuOpen = false,
                         folderSheet = null,
                         shortcutSheet = null,
+                        restRequests = it.restRequests + 1,
                     )
                 }
             }

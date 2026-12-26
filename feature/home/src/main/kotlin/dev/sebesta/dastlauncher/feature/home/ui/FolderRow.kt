@@ -73,7 +73,7 @@ internal fun FolderRow(
     DesignSystemAppRow(
         label = folder.name,
         onClick = onClick,
-        icon = { FolderIcons(folder.members) },
+        icon = { FolderIcons(folder.members, environment.landsInIcons) },
         modifier = modifier
             .reorderRow(reorderable, key, environment)
             .rowPlateBleed(bleed)
@@ -116,7 +116,7 @@ private fun FolderCount(count: String) {
 }
 
 @Composable
-private fun FolderIcons(members: List<HomeFolderMember>) {
+private fun FolderIcons(members: List<HomeFolderMember>, landsInIcons: Boolean) {
     val shownRows = remember(members) { members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW) }
     AppIconContainer(size = Sizes.HomeRowIcon, plate = true) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -141,18 +141,26 @@ private fun FolderIcons(members: List<HomeFolderMember>) {
                                 is HomeFolderMember.App -> AppIcon(
                                     id = member.entry.id,
                                     label = member.entry.label,
-                                    modifier = Modifier.launchIcon(
-                                        member.entry.id,
-                                        IconPlace.Home,
-                                        isPrivate = member.entry.profileKind == ProfileKind.Private,
-                                    ),
+                                    modifier = if (landsInIcons) {
+                                        Modifier.launchIcon(
+                                            member.entry.id,
+                                            IconPlace.Home,
+                                            isPrivate = member.entry.profileKind == ProfileKind.Private,
+                                        )
+                                    } else {
+                                        Modifier
+                                    },
                                     shape = AppIconShape.System,
                                     size = iconSize,
                                 )
 
                                 is HomeFolderMember.Shortcut -> dev.sebesta.dastlauncher.core.ui.AppIcon(
                                     label = member.shortcut.label,
-                                    modifier = Modifier.launchIcon(member.shortcut.stableKey, IconPlace.Home),
+                                    modifier = if (landsInIcons) {
+                                        Modifier.launchIcon(member.shortcut.stableKey, IconPlace.Home)
+                                    } else {
+                                        Modifier
+                                    },
                                     shape = AppIconShape.System,
                                     size = iconSize,
                                     showLetter = true,

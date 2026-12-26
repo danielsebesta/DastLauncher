@@ -40,17 +40,26 @@ internal fun Modifier.homeTouchArbiter(
     onTouchEnd: () -> Unit = {},
     onPointerTime: (Long) -> Unit = {},
     enabled: Boolean = true,
+    onSwipeRelease: (velocityY: Float) -> Unit = {},
+    onSwipeCancel: () -> Unit = {},
 ): Modifier {
     val currentConfig by rememberUpdatedState(config)
     val currentClassify by rememberUpdatedState(classify)
     val currentOnEffect by rememberUpdatedState(onEffect)
     val currentOnTouchEnd by rememberUpdatedState(onTouchEnd)
     val currentOnPointerTime by rememberUpdatedState(onPointerTime)
+    val currentOnSwipeRelease by rememberUpdatedState(onSwipeRelease)
+    val currentOnSwipeCancel by rememberUpdatedState(onSwipeCancel)
     val holder = remember { ArbiterHolder() }
     if (!enabled) return this
 
     return pointerInput(longPressMillis) {
         fun feed(input: ArbiterInput) {
+            val swiping = holder.state is ArbiterState.EmptySpaceSwipe
+            if (swiping && input is ArbiterInput.Cancel) currentOnSwipeCancel()
+            if (swiping && input is ArbiterInput.Up && input.pointer == holder.state.pointer) {
+                currentOnSwipeRelease(input.velocityY)
+            }
             val transition = TouchArbiter.reduce(holder.state, input, currentConfig)
             holder.state = transition.state
             transition.effects.forEach(currentOnEffect)

@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.ui.HomeAppSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeFolderSheet
+import dev.sebesta.dastlauncher.feature.home.ui.HomeShortcutSheet
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
 import org.junit.Before
 import org.junit.Rule
@@ -121,6 +122,16 @@ internal class HomeSheetScreenshotTest(
         AppSheet(
             sheetReady().copy(optionsFor = appOptions()),
         ),
+
+        ShortcutSheet(
+            sheetReady().copy(
+                shortcutSheet = ShortcutSheetState(
+                    shortcut = PreviewData.previewShortcut,
+                    isFavourite = true,
+                    folders = listOf(ShortcutFolderOption(id = 1, name = "Web", isMember = true)),
+                ),
+            ),
+        ),
     }
 
     companion object {
@@ -145,6 +156,14 @@ internal class HomeSheetScreenshotTest(
 @Composable
 private fun RtlSheetOnly(state: HomeUiState.Ready) {
     state.folderSheet?.let { HomeFolderSheet(it, state.preferences.thumbSide, onEvent = {}) }
+    state.shortcutSheet?.let { shortcutSheet ->
+        HomeShortcutSheet(
+            state = shortcutSheet,
+            thumbSide = state.preferences.thumbSide,
+            onEvent = {},
+            loadShortcutRowIcon = null,
+        )
+    }
     state.optionsFor?.let { options ->
         HomeAppSheet(
             options = options,

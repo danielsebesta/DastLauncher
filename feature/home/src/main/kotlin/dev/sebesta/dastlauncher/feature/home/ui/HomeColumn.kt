@@ -88,14 +88,16 @@ internal fun HomeColumn(
     overscroll: OverscrollEffect?,
     modifier: Modifier = Modifier,
     horizontalPadding: PaddingValues = PaddingValues(),
+    testTag: String? = HomeTestTags.APP_LIST,
 ) {
     val horizontalPaddingModifier = remember(horizontalPadding) { Modifier.padding(horizontalPadding) }
     val itemEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>().takeUnless { environment.reducedMotion }
     val itemPlacement = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeUnless {
         environment.reducedMotion
     }
+    val tagged = if (testTag != null) modifier.testTag(testTag) else modifier
     LazyColumn(
-        modifier = modifier.fillMaxSize().testTag(HomeTestTags.APP_LIST),
+        modifier = tagged.fillMaxSize(),
         state = listState,
         contentPadding = contentPadding,
         userScrollEnabled = userScrollEnabled,
@@ -426,7 +428,7 @@ private fun HomeColumnScrubbingPreview() {
                     privateSpace = PrivateSpace(PreviewData.PRIVATE_SERIAL, false, null, listOf(vault)),
                 ),
             ),
-            mask = ColumnMask(entry = { 1 }, othersAlpha = { HomeTokens.SCRUB_DIMMED_ALPHA }),
+            mask = ColumnMask(entry = { 1 }, othersAlpha = { 0f }),
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
             contentPadding = PaddingValues(),

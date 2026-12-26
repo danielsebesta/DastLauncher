@@ -106,11 +106,9 @@ private fun OnWallpaperColors.railShadow(): Color =
 fun waveShape(density: Density): WaveShape = with(density) {
     WaveShape(
         restInset = RailTokens.GlyphEdgeInset.toPx(),
-        lead = RailTokens.WaveLead.toPx(),
         margin = bubbleRoom(density).toPx(),
-        give = RailTokens.WaveGive.toPx(),
-        tipRadius = RailTokens.WaveTipRadius.toPx(),
-        reachShare = RailTokens.WAVE_REACH_SHARE,
+        baseShare = RailTokens.WAVE_BASE_SHARE,
+        peakShare = RailTokens.WAVE_PEAK_SHARE,
     )
 }
 
@@ -120,10 +118,7 @@ private fun bubbleRoom(density: Density) =
 fun bubblePath(density: Density): BubblePath = with(density) {
     BubblePath(
         letterGap = RailTokens.BubbleLetterGap.toPx(),
-        fingerGap = RailTokens.BubbleFingerGap.toPx(),
         edgePadding = RailTokens.BubbleEdgePadding.toPx(),
-        tremble = RailTokens.BubbleTremble.toPx(),
-        hopLift = RailTokens.BubbleHopLift.toPx(),
     )
 }
 

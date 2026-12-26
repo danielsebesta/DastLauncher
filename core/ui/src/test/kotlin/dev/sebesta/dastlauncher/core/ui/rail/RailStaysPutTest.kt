@@ -56,7 +56,7 @@ class RailStaysPutTest {
     @Test
     fun `the bubble opens beside its letter and never over it`() {
         val rail = controller(RailLook()).apply {
-            bubble.path = BubblePath(letterGap = 11f, fingerGap = 44f, edgePadding = 10f, tremble = 4f)
+            bubble.path = BubblePath(letterGap = 11f, edgePadding = 10f)
             fallbackBubbleDiameter = 40f
         }
         rail.place(edgeDistance = 24f, y = rail.layout.geometry.centerY(FINGER))
@@ -100,7 +100,7 @@ class RailStaysPutTest {
             config = RailConfig(layout.geometry, List(COUNT) { TickStrength.Letter }, true, false, 0f, 0f),
         ).apply {
             reducedMotion = true
-            wave = WaveShape(restInset = 24f, lead = 72f, margin = 61f, give = 56f, tipRadius = 60f, reachShare = 0.6f)
+            wave = WaveShape(restInset = 24f, margin = 61f, baseShare = 0.25f, peakShare = 0.28f)
         }
     }
 

@@ -103,7 +103,6 @@ class HomeGesturesTest {
         listOf(-20f, -90f, -40f, 30f, 110f, 0f).forEach { distance ->
             gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(distance))
         }
-        gestures.pull.release()
 
         assertTrue(events.isEmpty())
         assertTrue(vibrations.isEmpty())

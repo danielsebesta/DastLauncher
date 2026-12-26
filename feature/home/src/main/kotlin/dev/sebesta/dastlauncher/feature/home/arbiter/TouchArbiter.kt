@@ -25,7 +25,7 @@ internal object TouchArbiter {
             TouchTarget.RailAtBackEdge ->
                 ArbiterTransition(ArbiterState.RailWaiting(input.pointer, input.x, input.y))
 
-            TouchTarget.ActionButton, TouchTarget.Header, TouchTarget.Editor ->
+            TouchTarget.ActionButton, TouchTarget.Editor ->
                 ArbiterTransition(ArbiterState.ButtonOwned(input.pointer))
 
             else -> ArbiterTransition(ArbiterState.Undecided(input.pointer, input.x, input.y, input.target))
@@ -162,9 +162,10 @@ internal object TouchArbiter {
 
             TouchTarget.Card -> ArbiterTransition(ArbiterState.ButtonOwned(state.pointer))
 
-            TouchTarget.Rail, TouchTarget.RailAtBackEdge,
-            TouchTarget.ActionButton, TouchTarget.Header, TouchTarget.Editor,
-            -> ArbiterTransition(ArbiterState.Unowned(pointer))
+            TouchTarget.Header -> unchanged(state)
+
+            TouchTarget.Rail, TouchTarget.RailAtBackEdge, TouchTarget.ActionButton, TouchTarget.Editor ->
+                ArbiterTransition(ArbiterState.Unowned(pointer))
         }
     }
 

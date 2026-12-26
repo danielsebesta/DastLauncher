@@ -40,13 +40,13 @@ fun HomeRoute(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     covered: Boolean = false,
+    searchTransition: HomeSearchTransition? = null,
     viewModel: HomeViewModel = hiltViewModel(),
     header: @Composable () -> Unit = {},
     onAddWidget: (() -> Unit)? = null,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
     popupWidgets: PopupWidgets? = null,
-    cover: () -> Float = { 0f },
     summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -88,9 +88,9 @@ fun HomeRoute(
         loadIconPackPreview = viewModel::loadIconPackPreview,
         loadShortcutIcon = viewModel::loadShortcutIcon,
         loadShortcutRowIcon = rememberShortcutRowIcons(viewModel),
-        cover = cover,
         covered = covered,
         returnLayer = viewModel::returnLayer,
+        searchTransition = searchTransition,
     )
 }
 

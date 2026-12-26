@@ -35,6 +35,7 @@ fun SearchRoute(
     onCommand: (SearchCommand) -> Unit = {},
     onOpenAppOptions: (AppEntryId) -> Unit = {},
     openProgress: () -> Float = { 1f },
+    keyboardEnabled: Boolean = true,
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -77,9 +78,11 @@ fun SearchRoute(
 
     val focusRequester = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
-    LaunchedEffect(focusRequester) {
-        focusRequester.requestFocus()
-        keyboard?.show()
+    LaunchedEffect(focusRequester, keyboardEnabled) {
+        if (keyboardEnabled) {
+            focusRequester.requestFocus()
+            keyboard?.show()
+        }
     }
 
     SearchScreen(

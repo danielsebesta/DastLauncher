@@ -56,6 +56,8 @@ data class WeatherSnapshot(
 object WeatherValidator {
     const val SUPPORTED_VERSION: Int = 1
     const val MAX_PAYLOAD_BYTES: Int = 64 * 1024
+
+    const val MAX_SHARED_PAYLOAD_BYTES: Int = 256 * 1024
     const val MAX_LOCATION_LABEL_CHARS: Int = 64
     const val MIN_TEMPERATURE_C: Double = -60.0
     const val MAX_TEMPERATURE_C: Double = 60.0
@@ -67,8 +69,9 @@ object WeatherValidator {
         nowEpochMs: Long,
         expectedToken: String? = null,
         providedToken: String? = null,
+        maxPayloadBytes: Int = MAX_PAYLOAD_BYTES,
     ): WeatherSnapshot? {
-        if (!passesGate(payload, payloadBytes, expectedToken, providedToken)) return null
+        if (!passesGate(payload, payloadBytes, expectedToken, providedToken, maxPayloadBytes)) return null
         val timestamp = payload.timestampEpochMs ?: return null
         if (timestamp - nowEpochMs > WeatherSnapshot.MAX_FUTURE_SKEW_MS) return null
         val temperature = payload.temperatureC?.takeIf(::isPlausibleTemperature) ?: return null
@@ -91,7 +94,8 @@ object WeatherValidator {
         payloadBytes: Int,
         expectedToken: String?,
         providedToken: String?,
-    ): Boolean = payloadBytes in 1..MAX_PAYLOAD_BYTES &&
+        maxPayloadBytes: Int,
+    ): Boolean = payloadBytes in 1..maxPayloadBytes &&
         (expectedToken == null || constantTimeEquals(expectedToken, providedToken)) &&
         payload.version == SUPPORTED_VERSION
 

@@ -41,6 +41,28 @@ class WeatherValidatorTest {
     }
 
     @Test
+    fun sharedCapAdmitsForecastLadenPayloadsButStillBoundsThem() {
+        val overOwnCap = WeatherValidator.MAX_PAYLOAD_BYTES + 1
+        assertNull(WeatherValidator.validate(payload(), overOwnCap, now))
+        assertTrue(
+            WeatherValidator.validate(
+                payload(),
+                overOwnCap,
+                now,
+                maxPayloadBytes = WeatherValidator.MAX_SHARED_PAYLOAD_BYTES,
+            ) != null,
+        )
+        assertNull(
+            WeatherValidator.validate(
+                payload(),
+                WeatherValidator.MAX_SHARED_PAYLOAD_BYTES + 1,
+                now,
+                maxPayloadBytes = WeatherValidator.MAX_SHARED_PAYLOAD_BYTES,
+            ),
+        )
+    }
+
+    @Test
     fun unknownVersionAndConditionAreDropped() {
         assertNull(WeatherValidator.validate(payload(version = 2), 128, now))
         assertNull(WeatherValidator.validate(payload(condition = "hail"), 128, now))

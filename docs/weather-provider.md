@@ -89,21 +89,39 @@ DastLauncher takes the first location and converts the spec to its own payload:
 
 Gadgetbridge documents the format in its
 [Weather app support](https://gadgetbridge.org/internals/development/weather-support/)
-page. Decompressed payloads over 64 KiB are dropped, so a malformed gzip
-cannot exhaust the launcher.
+page. Shared payloads may be up to 256 KiB decompressed because providers
+embed full daily and hourly forecasts; larger ones are dropped, so a
+malformed gzip cannot exhaust the launcher. The DastLauncher payload above
+keeps its own 64 KiB limit.
 
 WeatherSpec has no `provider` field and the broadcast carries no token. If the
 user pinned a trusted provider package or set a shared token, Gadgetbridge
-updates are dropped; leave both unset to accept them. Most providers target
-Gadgetbridge's package with an explicit intent on Android 14 and newer, so
-they reach Gadgetbridge only — this format is for senders that broadcast
-implicitly and for automation apps. To try it:
+updates are dropped; leave both unset to accept them. Providers that support
+Gadgetbridge usually discover every installed receiver, so they can target
+DastLauncher directly. To try it:
 
 ```bash
 adb shell am broadcast -a "nodomain.freeyourgadget.gadgetbridge.ACTION_GENERIC_WEATHER" \
   --es WeatherJson '{"timestamp":1766736000,"location":"Klatovy","currentTemp":277.65,"todayMinTemp":274.15,"todayMaxTemp":281.15,"currentCondition":"light rain","currentConditionCode":500}' \
   -p dev.sebesta.dastlauncher.debug
 ```
+
+## Tested providers
+
+Verified on a physical device (Android 14) against current store releases:
+
+- QuickWeather 2.8.7 works: enable the Gadgetbridge extension and it
+  broadcasts to every discovered receiver, DastLauncher included.
+- Breezy Weather 6.2.3 works: Settings → External modules → Send Gadgetbridge
+  data → pick DastLauncher. It attaches full daily and hourly forecasts,
+  which is why shared payloads get the larger 256 KiB cap.
+- Tiny Weather Forecast Germany 0.63.4 is not supported: it sends a legacy
+  `de.kaffeemitkoffein.broadcast.WEATHERDATA` broadcast carrying a
+  `WeatherSpec` Parcelable instead of the Gadgetbridge JSON intent.
+- OpenWeatherProvider (LineageOS) is not a broadcast sender at all: it serves
+  the LineageOS/CyanogenMod system weather service through a bound Service
+  guarded by a signature permission, so it only functions on ROMs that ship
+  that framework.
 
 ## Trust and the token
 

@@ -16,7 +16,7 @@ internal object WeatherGadgetbridge {
     const val EXTRA_SECONDARY_JSON = "WeatherSecondaryJson"
     const val EXTRA_WEATHER_GZ = "WeatherGz"
     private const val KELVIN_OFFSET = 273.15
-    private const val MAX_DECOMPRESSED_BYTES = WeatherValidator.MAX_PAYLOAD_BYTES
+    private const val MAX_DECOMPRESSED_BYTES = WeatherValidator.MAX_SHARED_PAYLOAD_BYTES
     private const val MAX_TIMESTAMP_IN_SECONDS = 100_000_000_000L
     private const val MILLIS_PER_SECOND = 1_000L
     private const val GUNZIP_BUFFER_BYTES = 8 * 1024

@@ -55,8 +55,8 @@ internal class WidgetOptionsScreenshotTest(
     @Test
     fun matchesGolden() {
         composeRule.setContent {
-            val composeView = LocalView.current
-            SideEffect { hostView = composeView }
+            val hostComposeView = LocalView.current
+            SideEffect { hostView = hostComposeView }
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(density.density, fontScale = variant.fontScale),

@@ -7,4 +7,5 @@ data class MediaTransportButtons(
     val nextEnabled: Boolean,
     val stopIncluded: Boolean,
     val stopEnabled: Boolean,
+    val seekEnabled: Boolean = false,
 )

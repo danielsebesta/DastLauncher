@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.mediacard
 data class MediaCardProgress(
     val positionMs: Long,
     val durationMs: Long,
+    val seekable: Boolean = false,
 ) {
     val fraction: Float
         get() =

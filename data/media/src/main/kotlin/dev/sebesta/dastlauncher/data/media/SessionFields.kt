@@ -36,6 +36,7 @@ internal object SessionFields {
             supportsPause = actions has PlaybackState.ACTION_PAUSE,
             supportsPlayPause = actions has PlaybackState.ACTION_PLAY_PAUSE,
             supportsStop = actions has PlaybackState.ACTION_STOP,
+            supportsSeek = actions has PlaybackState.ACTION_SEEK_TO,
         )
     }
 

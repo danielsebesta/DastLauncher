@@ -120,6 +120,8 @@ class GlanceViewModel @Inject internal constructor(
 
             GlanceEvent.SlotTapped -> openSlot()
 
+            GlanceEvent.EventTapped -> mutableState.value.event?.let(launcher::openSlot)
+
             GlanceEvent.BatteryTapped -> launcher.openBattery()
 
             GlanceEvent.BluetoothTapped -> launcher.openBluetooth()
@@ -239,6 +241,7 @@ class GlanceViewModel @Inject internal constructor(
             clock = clock.clockText(now),
             date = clock.dateText(now),
             slot = slot,
+            event = slots.eventAt(now),
             doNotDisturbOn = doNotDisturbOn,
             mediaControlsAvailable = mediaCardShown || mediaHiddenByHeader,
             mediaControlsHidden = mediaHiddenByHeader && !mediaCardShown,

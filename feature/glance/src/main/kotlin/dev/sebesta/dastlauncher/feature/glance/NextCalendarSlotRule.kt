@@ -1,5 +1,8 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
@@ -14,27 +17,14 @@ internal class NextCalendarSlotRule(
         Imminent,
 
         Later,
+
+        AllDay,
     }
 
-    override fun slotAt(nowMillis: Long): GlanceSlot? {
+    override fun slotAt(nowMillis: Long): GlanceSlot.CalendarEvent? {
         if (!preferences.nextEvent || !access.granted) return null
-        val imminentDeadline = nowMillis + IMMINENT_LEAD.inWholeMilliseconds
-        val laterDeadline = nowMillis + WINDOW.inWholeMilliseconds
-        val next = source.upcoming(nowMillis, laterDeadline)
-            .filter { event ->
-                !event.allDay &&
-                    !event.cancelled &&
-                    !event.declined &&
-                    event.title.isNotBlank() &&
-                    event.endMillis > event.beginMillis &&
-                    event.endMillis > nowMillis
-            }
-            .filter { event ->
-                when (window) {
-                    Window.Imminent -> event.beginMillis <= imminentDeadline
-                    Window.Later -> event.beginMillis > imminentDeadline && event.beginMillis <= laterDeadline
-                }
-            }
+        val next = candidates(nowMillis)
+            .filter { !it.cancelled && !it.declined && it.title.isNotBlank() && it.endMillis > it.beginMillis }
             .minWithOrNull(
                 compareBy<CalendarEventSnapshot> {
                     it.beginMillis
@@ -43,11 +33,34 @@ internal class NextCalendarSlotRule(
             ?: return null
         return GlanceSlot.CalendarEvent(
             title = next.title,
-            timeText = text.whenText(nowMillis, next.beginMillis, next.endMillis),
+            timeText = if (next.allDay) null else text.whenText(nowMillis, next.beginMillis, next.endMillis),
             beginMillis = next.beginMillis,
             endMillis = next.endMillis,
             eventId = next.eventId,
         )
+    }
+
+    private fun candidates(nowMillis: Long): List<CalendarEventSnapshot> {
+        val dayAhead = nowMillis + WINDOW.inWholeMilliseconds
+        val imminentDeadline = nowMillis + IMMINENT_LEAD.inWholeMilliseconds
+        return when (window) {
+            Window.Imminent -> timed(nowMillis, dayAhead).filter { it.beginMillis <= imminentDeadline }
+
+            Window.Later -> timed(nowMillis, dayAhead).filter { it.beginMillis in imminentDeadline + 1..dayAhead }
+
+            Window.AllDay -> source.upcoming(nowMillis - WINDOW.inWholeMilliseconds, dayAhead)
+                .filter { it.allDay && it.covers(nowMillis) }
+        }
+    }
+
+    private fun timed(nowMillis: Long, untilMillis: Long): List<CalendarEventSnapshot> =
+        source.upcoming(nowMillis, untilMillis).filter { !it.allDay && it.endMillis > nowMillis }
+
+    private fun CalendarEventSnapshot.covers(nowMillis: Long): Boolean {
+        val today = Instant.ofEpochMilli(nowMillis).atZone(ZoneId.systemDefault()).toLocalDate()
+        val firstDay = Instant.ofEpochMilli(beginMillis).atZone(ZoneOffset.UTC).toLocalDate()
+        val dayAfterLast = Instant.ofEpochMilli(endMillis).atZone(ZoneOffset.UTC).toLocalDate()
+        return today >= firstDay && today < dayAfterLast
     }
 
     private companion object {

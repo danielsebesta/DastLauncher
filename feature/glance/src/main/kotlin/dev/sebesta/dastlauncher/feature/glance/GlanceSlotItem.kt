@@ -77,7 +77,10 @@ internal fun SlotItem(
 
 @Composable
 private fun slotText(slot: GlanceSlot): String = when (slot) {
-    is GlanceSlot.CalendarEvent -> stringResource(R.string.glance_slot_calendar_event, slot.title, slot.timeText)
+    is GlanceSlot.CalendarEvent ->
+        slot.timeText
+            ?.let { stringResource(R.string.glance_slot_calendar_event, slot.title, it) }
+            ?: slot.title
 
     GlanceSlot.CalendarPrompt -> stringResource(R.string.glance_slot_calendar_prompt)
 

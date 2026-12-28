@@ -123,12 +123,16 @@ internal class FakeDoNotDisturbSource(on: Boolean = false) : DoNotDisturbSource 
 }
 
 internal class FakeGlanceSlots(var slot: GlanceSlot? = null) : GlanceSlots {
+    var event: GlanceSlot.CalendarEvent? = null
+
     var seenAt: Long? = null
 
     override fun slotAt(nowMillis: Long): GlanceSlot? {
         seenAt = nowMillis
         return slot
     }
+
+    override fun eventAt(nowMillis: Long): GlanceSlot.CalendarEvent? = event
 }
 
 internal class FakeGlanceLauncher : GlanceLauncher {

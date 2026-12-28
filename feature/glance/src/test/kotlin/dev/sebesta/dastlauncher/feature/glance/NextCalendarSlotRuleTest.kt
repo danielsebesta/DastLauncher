@@ -11,6 +11,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.time.LocalDate
+import java.time.ZoneOffset
 import java.util.Calendar
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -55,6 +57,31 @@ internal class NextCalendarSlotRuleTest {
         preferences,
     )
 
+    private fun allDay() = NextCalendarSlotRule(
+        source,
+        access,
+        CalendarEventText(context, timeText),
+        NextCalendarSlotRule.Window.AllDay,
+        preferences,
+    )
+
+    private fun holiday(firstDay: Int, dayAfterLast: Int) = event(
+        title = "Holiday",
+        begin = utcMidnight(firstDay),
+        end = utcMidnight(dayAfterLast),
+        allDay = true,
+    )
+
+    private fun utcMidnight(day: Int): Long {
+        val local = moment(day, 12)
+        val calendar = Calendar.getInstance().apply { timeInMillis = local }
+        return LocalDate.of(
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH) + 1,
+            calendar.get(Calendar.DAY_OF_MONTH),
+        ).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+    }
+
     private fun prompt() = CalendarPromptSlotRule(access, preferences)
 
     private fun slots(): GlanceSlots = DeviceGlanceSlots(
@@ -63,6 +90,7 @@ internal class NextCalendarSlotRuleTest {
             NextAlarmSlotRule(clock, alarm),
             BatterySlotRule(battery, preferences),
             later(),
+            allDay(),
             prompt(),
         ),
     )
@@ -169,6 +197,30 @@ internal class NextCalendarSlotRuleTest {
     }
 
     @Test
+    fun anAllDayEventRunningTodayShowsItsTitleAlone() {
+        source.events = listOf(holiday(firstDay = 10, dayAfterLast = 15))
+
+        val slot = allDay().slotAt(now) as GlanceSlot.CalendarEvent
+
+        assertEquals("Holiday", slot.title)
+        assertNull(slot.timeText)
+    }
+
+    @Test
+    fun anAllDayEventOfAnotherDayDoesNotShow() {
+        source.events = listOf(holiday(firstDay = 11, dayAfterLast = 12), holiday(firstDay = 13, dayAfterLast = 14))
+
+        assertNull(allDay().slotAt(now))
+    }
+
+    @Test
+    fun aTimedEventOutranksAnAllDayOne() {
+        source.events = listOf(holiday(firstDay = 12, dayAfterLast = 13), event(begin = moment(12, 16, 30)))
+
+        assertEquals("Dentist", slots().eventAt(now)?.title)
+    }
+
+    @Test
     fun aDeclinedOrCancelledEventIsSkipped() {
         source.events = listOf(
             event(title = "Declined", begin = now + 5.minutes.inWholeMilliseconds, declined = true),
@@ -239,31 +291,21 @@ internal class NextCalendarSlotRuleTest {
     }
 
     @Test
-    fun anImminentEventOutranksAnAlarmButALaterOneDoesNot() {
+    fun anEventKeepsItsOwnLineBesideAnAlarm() {
         alarm.trigger = now + 4.hours.inWholeMilliseconds
         source.events = listOf(event(begin = moment(12, 16, 30)))
 
         assertEquals(GlanceSlot.Alarm(time = "18:05"), slots().slotAt(now))
-
-        source.events = listOf(event(begin = now + 10.minutes.inWholeMilliseconds))
-
-        assertEquals("Dentist", (slots().slotAt(now) as GlanceSlot.CalendarEvent).title)
+        assertEquals("Dentist", slots().eventAt(now)?.title)
     }
 
     @Test
-    fun aLaterEventOutranksThePromptButNotTheBattery() {
-        access.grantedState = false
+    fun anAllDayEventStaysWhileTheBatteryShows() {
         battery.snapshot = BatterySnapshot(percent = 68, isCharging = true, isPowerSave = false)
-
-        assertEquals(
-            GlanceSlot.Battery(percent = 68, kind = GlanceSlot.Battery.Kind.Charging),
-            slots().slotAt(now),
-        )
-
-        access.grantedState = true
-        source.events = listOf(event(begin = moment(12, 16, 30)))
+        source.events = listOf(holiday(firstDay = 12, dayAfterLast = 13))
 
         assertEquals(GlanceSlot.Battery(percent = 68, kind = GlanceSlot.Battery.Kind.Charging), slots().slotAt(now))
+        assertEquals("Holiday", slots().eventAt(now)?.title)
     }
 
     @Test

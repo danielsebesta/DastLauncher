@@ -158,7 +158,7 @@ internal class GlanceHeaderTest {
         compose.onNodeWithContentDescription(context.getString(R.string.glance_slot_calendar_event, "Dentist", "16:30"))
             .performClick()
 
-        assertEquals(listOf<GlanceEvent>(GlanceEvent.SlotTapped), events)
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.EventTapped), events)
         assertEquals(
             context.getString(R.string.glance_action_open_event),
             compose.onNodeWithContentDescription("Dentist", substring = true)
@@ -274,7 +274,7 @@ internal class GlanceHeaderTest {
                 GlanceEvent.BatteryTapped,
                 GlanceEvent.StepsTapped,
                 GlanceEvent.DoNotDisturbTapped,
-                GlanceEvent.SlotTapped,
+                GlanceEvent.EventTapped,
                 GlanceEvent.BluetoothTapped,
             ),
             events,
@@ -349,7 +349,7 @@ internal class GlanceHeaderTest {
         }
         compose.onNodeWithContentDescription("Dentist", substring = true).performTouchInput { click(Offset(1f, 1f)) }
 
-        assertEquals(listOf(GlanceEvent.DateTapped, GlanceEvent.DateTapped, GlanceEvent.SlotTapped), events)
+        assertEquals(listOf(GlanceEvent.DateTapped, GlanceEvent.DateTapped, GlanceEvent.EventTapped), events)
     }
 
     @Test

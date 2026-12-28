@@ -30,6 +30,11 @@ fun GlanceHeader(
             dotMatrixSecondOverride,
         )
         GlanceSlotLine(
+            slot = state.event,
+            onClick = { onEvent(GlanceEvent.EventTapped) },
+            onLongClick = onLongPress,
+        )
+        GlanceSlotLine(
             slot = state.slot.takeIf { state.batteryBesideDate == null },
             onClick = { onEvent(GlanceEvent.SlotTapped) },
             onLongClick = onLongPress,

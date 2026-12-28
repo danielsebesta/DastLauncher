@@ -28,7 +28,7 @@ internal object GlancePreviewData {
     val alarm = idle.copy(slot = GlanceSlot.Alarm(time = "07:00"))
 
     val nextEvent = idle.copy(
-        slot = GlanceSlot.CalendarEvent(
+        event = GlanceSlot.CalendarEvent(
             title = "Dentist",
             timeText = "16:30",
             beginMillis = 0L,
@@ -69,7 +69,7 @@ internal object GlancePreviewData {
     )
 
     val longTexts = everything.copy(
-        slot = GlanceSlot.CalendarEvent(
+        event = GlanceSlot.CalendarEvent(
             title = "Quarterly planning with the whole design team",
             timeText = "16:30",
             beginMillis = 0L,

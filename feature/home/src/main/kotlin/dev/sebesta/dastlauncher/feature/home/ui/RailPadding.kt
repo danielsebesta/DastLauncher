@@ -11,8 +11,14 @@ import kotlin.math.max
 internal fun railOnStart(thumbSide: ThumbSide, direction: LayoutDirection): Boolean =
     (thumbSide == ThumbSide.Left) == (direction == LayoutDirection.Ltr)
 
-internal fun contentStart(stripWidth: Dp): Dp =
-    max(HomeTokens.RowStartMargin.value, (stripWidth + HomeTokens.StripGap).value).dp
+internal fun contentStart(
+    thumbSide: ThumbSide,
+    stripWidth: Dp,
+    direction: LayoutDirection = LayoutDirection.Ltr,
+): Dp {
+    val needed = if (railOnStart(thumbSide, direction)) stripWidth + HomeTokens.StripGap else stripWidth
+    return max(HomeTokens.RowStartMargin.value, needed.value).dp
+}
 
 internal fun railPadding(
     thumbSide: ThumbSide,
@@ -22,7 +28,7 @@ internal fun railPadding(
     thumbSideClear: Dp = 0.dp,
     direction: LayoutDirection = LayoutDirection.Ltr,
 ): PaddingValues {
-    val start = contentStart(stripWidth)
+    val start = contentStart(thumbSide, stripWidth, direction)
     val (startEdge, endEdge) = if (railOnStart(thumbSide, direction)) {
         max(start, thumbSideClear) to HomeTokens.RowEndMargin
     } else {

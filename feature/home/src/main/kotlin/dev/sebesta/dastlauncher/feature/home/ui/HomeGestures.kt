@@ -20,6 +20,7 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptics
@@ -441,6 +442,8 @@ internal fun rememberHomeGestures(
     gestures.favouriteReorder.autoScroll.configure(scope, metrics, density)
     gestures.controller.layout = metrics.layout
     gestures.controller.config = config
+    gestures.controller.otherSideReach =
+        with(density) { (state.preferences.stripWidthDp.dp - HomeTokens.StripGap).toPx() }
     gestures.controller.reducedMotion = reducedMotion
     gestures.controller.motionSpec = railSpec
     gestures.controller.settleSpec = railSettleSpec

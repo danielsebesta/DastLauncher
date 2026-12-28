@@ -283,7 +283,9 @@ private fun ColumnPane(
                 profileRows = profileRows,
                 card = leadingCard(state, scene.gestures, onEvent, setupCards),
                 showList = column.listOpen,
-                widget = widget?.let { slot -> { ColumnWidget(horizontalPadding) { slot(widgetSlot) } } },
+                widget = widget?.let { slot ->
+                    { ColumnWidget(horizontalPadding, scene.gestures.widgetPicture) { slot(widgetSlot) } }
+                },
                 suggestions = state.suggestedApps,
             ),
             mask = mask,
@@ -335,7 +337,11 @@ private fun HomeRestPane(
     val restEnvironment =
         remember(environment) { environment.copy(bounds = RowBoundsRegistry(), landsInIcons = false) }
     val topPadding = metrics.columnTopPadding(coversHome = false)
-    val widgetHeight = remember { scene.gestures.widgetSlot.bounds?.height ?: 0f }
+    val widgetHeight = remember {
+        scene.gestures.widgetPicture.height.takeIf { it > 0f }
+            ?: scene.gestures.widgetSlot.bounds?.height
+            ?: 0f
+    }
     InDirection(contentDirection) {
         HomeColumn(
             content = ColumnContent(
@@ -346,7 +352,7 @@ private fun HomeRestPane(
                 card = leadingCard(state, scene.gestures, onEvent, setupCards, tracked = false),
                 showList = false,
                 widget = if (hasWidget) {
-                    { Spacer(Modifier.height(with(density) { widgetHeight.toDp() })) }
+                    { WidgetStandIn(with(density) { widgetHeight.toDp() }, scene.gestures.widgetPicture) }
                 } else {
                     null
                 },

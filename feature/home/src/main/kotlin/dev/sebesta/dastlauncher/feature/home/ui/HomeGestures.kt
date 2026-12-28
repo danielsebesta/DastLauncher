@@ -19,6 +19,7 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
@@ -67,6 +68,8 @@ internal class HomeGestures(
     private val clock: () -> Long = { System.nanoTime() / NANOS_PER_MS },
 ) {
     val widgetSlot = WidgetSlotState()
+
+    val widgetPicture = WidgetPicture()
 
     val clockWidgetSlot = WidgetSlotState()
 
@@ -266,7 +269,10 @@ internal class HomeGestures(
     }
 
     private fun handleRail(effect: ArbiterEffect): Boolean {
-        if (effect is ArbiterEffect.RailDown) emptySpaceDoubleTap.clear()
+        if (effect is ArbiterEffect.RailDown) {
+            emptySpaceDoubleTap.clear()
+            if (!column.listOpen) widgetPicture.take(widgetSlot.bounds)
+        }
         val touchedMs = touchDownMs.takeIf { effect is ArbiterEffect.RailDown }
         return railDoubleTap.handle(effect, touchedMs ?: eventTimeMs ?: clock())
     }
@@ -441,6 +447,7 @@ internal fun rememberHomeGestures(
     val doubleTapSlop = remember(context) { ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat() }
     gestures.favouriteReorder.autoScroll.configure(scope, metrics, density)
     gestures.controller.layout = metrics.layout
+    gestures.widgetPicture.host = LocalView.current
     gestures.controller.config = config
     gestures.controller.otherSideReach =
         with(density) { (state.preferences.stripWidthDp.dp - HomeTokens.StripGap).toPx() }

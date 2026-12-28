@@ -7,12 +7,18 @@ import org.junit.Test
 
 class BackupRailLookTest {
     @Test
-    fun aBackupFromTheNamedSizesReadsAsLetterSizesAtFullSpacing() {
-        mapOf("compact" to 15, "default" to 18, "large" to 23, "huge" to 18).forEach { (name, letterSp) ->
+    fun aBackupFromTheNamedSizesKeepsChosenSizesAndGivesTheRestTheDefault() {
+        mapOf(
+            "compact" to (15 to 100),
+            "default" to (14 to 15),
+            "large" to (23 to 100),
+            "huge" to (14 to 15),
+        ).forEach { (name, look) ->
+            val (letterSp, spacingPercent) = look
             val ready = parse(""""rail_size":"$name"""")
 
             assertEquals(letterSp, ready.document.settings.numbers.getValue(SettingKey.RAIL_LETTER_SP))
-            assertEquals(100, ready.document.settings.numbers.getValue(SettingKey.RAIL_SPACING_PERCENT))
+            assertEquals(spacingPercent, ready.document.settings.numbers.getValue(SettingKey.RAIL_SPACING_PERCENT))
             assertFalse(ready.document.settings.choices.containsKey(SettingKey.LEGACY_RAIL_SIZE))
             assertTrue(ready.invalidSections.isEmpty())
         }

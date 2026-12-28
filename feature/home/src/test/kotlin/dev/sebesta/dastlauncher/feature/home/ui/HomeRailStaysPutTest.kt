@@ -28,7 +28,7 @@ class HomeRailStaysPutTest {
     val compose = createComposeRule()
 
     @Test
-    fun theRailKeepsItsPlaceWithFullSpacing() = assertStaysPut(RailLook())
+    fun theRailKeepsItsPlaceWithFullSpacing() = assertStaysPut(RailLook(spacingPercent = RailLook.FULL_SPACING_PERCENT))
 
     @Test
     fun theRailKeepsItsPlaceWithSmallTightLetters() = assertStaysPut(RailLook(letterSp = 12, spacingPercent = 10))

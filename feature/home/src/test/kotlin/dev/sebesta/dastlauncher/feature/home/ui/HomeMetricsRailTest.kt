@@ -30,7 +30,7 @@ class HomeMetricsRailTest {
             assertEquals(height - GESTURE_BAR - ACTION_BUTTON_ZONE, rail.bottom, 2f)
             assertTrue("the star at ${rail.top}", rail.top > height / 5f)
             assertTrue(DENSITY.railGlyphHeight(rail.pitch) <= rail.pitch)
-            assertEquals(RailTokens.GlyphFontSize.value, DENSITY.railFontPx(rail.pitch), 0.01f)
+            assertEquals(RailLook().letterSp.toFloat(), DENSITY.railFontPx(rail.pitch), 0.01f)
         }
     }
 
@@ -62,14 +62,14 @@ class HomeMetricsRailTest {
     @Test
     fun atFullSpacingEverySizeKeepsTheFullHeight() {
         val spans = RailLook.LetterRange.map { size ->
-            val rail = metrics(393f, 852f, entries = FULL_ALPHABET, RailLook(letterSp = size)).layout.geometry
+            val rail = metrics(393f, 852f, entries = FULL_ALPHABET, FULL.copy(letterSp = size)).layout.geometry
             rail.top to rail.bottom
         }
 
         assertEquals(1, spans.distinct().size)
     }
 
-    private fun metrics(width: Float, height: Float, entries: Int, look: RailLook = RailLook()) = homeMetrics(
+    private fun metrics(width: Float, height: Float, entries: Int, look: RailLook = FULL) = homeMetrics(
         window = RailWindow(width, height, 0f, 0f, STATUS_BAR, GESTURE_BAR),
         entryCount = entries,
         preferences = HomePreferences(railLook = look),
@@ -81,6 +81,7 @@ class HomeMetricsRailTest {
     private companion object {
         val DENSITY = Density(1f)
         val PHONES = listOf(360f to 780f, 393f to 852f, 412f to 915f)
+        val FULL = RailLook(spacingPercent = RailLook.FULL_SPACING_PERCENT)
         const val FULL_ALPHABET = 28
         const val STATUS_BAR = 32f
         const val GESTURE_BAR = 24f

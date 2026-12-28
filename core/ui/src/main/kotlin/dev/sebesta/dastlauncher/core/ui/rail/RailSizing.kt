@@ -7,10 +7,10 @@ import dev.sebesta.dastlauncher.core.model.RailLook
 import kotlin.math.max
 
 val RailLook.glyphScale: Float
-    get() = letterSp / RailLook.DEFAULT_LETTER_SP.toFloat()
+    get() = letterSp / RailTokens.GlyphFontSize.value
 
 val RailLook.extraTouchWidth: Dp
-    get() = (RailTokens.TouchWidthPerLetterSp * (letterSp - RailLook.DEFAULT_LETTER_SP))
+    get() = (RailTokens.TouchWidthPerLetterSp * (letterSp - RailTokens.GlyphFontSize.value))
         .coerceIn(0.dp, RailTokens.MaxExtraTouchWidth)
 
 fun Density.closestRailPitch(look: RailLook): Float = max(

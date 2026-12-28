@@ -17,7 +17,7 @@ class RailSizingTest {
         val heights = looks.map { density.railGlyphHeight(look = it) }
 
         heights.zipWithNext { smaller, larger -> assertTrue(larger > smaller) }
-        assertEquals(15f, RailTokens.StarGlyphSize.value * RailLook().glyphScale, 0.001f)
+        assertEquals(15f, RailTokens.StarGlyphSize.value * RailLook(letterSp = 18).glyphScale, 0.001f)
     }
 
     @Test

@@ -2,7 +2,7 @@ package dev.sebesta.dastlauncher.core.model
 
 data class RailLook(
     val letterSp: Int = DEFAULT_LETTER_SP,
-    val spacingPercent: Int = FULL_SPACING_PERCENT,
+    val spacingPercent: Int = DEFAULT_SPACING_PERCENT,
 ) {
     fun inRange(): RailLook = RailLook(
         letterSp = letterSp.coerceIn(LetterRange),
@@ -10,10 +10,11 @@ data class RailLook(
     )
 
     companion object {
-        const val DEFAULT_LETTER_SP = 18
+        const val DEFAULT_LETTER_SP = 14
         const val LETTER_STEP_SP = 1
         const val TIGHT_SPACING_PERCENT = 0
         const val FULL_SPACING_PERCENT = 100
+        const val DEFAULT_SPACING_PERCENT = 15
         const val SPACING_STEP_PERCENT = 5
 
         val LetterRange = 10..24
@@ -25,7 +26,11 @@ data class RailLook(
                 "large" -> 23
                 else -> DEFAULT_LETTER_SP
             },
-            spacingPercent = if (movedWithFinger) TIGHT_SPACING_PERCENT else FULL_SPACING_PERCENT,
+            spacingPercent = when {
+                movedWithFinger -> TIGHT_SPACING_PERCENT
+                name?.lowercase() in setOf("compact", "large") -> FULL_SPACING_PERCENT
+                else -> DEFAULT_SPACING_PERCENT
+            },
         )
     }
 }

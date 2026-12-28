@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.rail.RailConfig
 import dev.sebesta.dastlauncher.core.ui.rail.RailController
@@ -39,6 +40,7 @@ class HomeGesturesTest {
         closestPitch = 42f,
         widestPitch = 78f,
         thumbSide = ThumbSide.Right,
+        look = RailLook(spacingPercent = 100),
     )
     private val column = HomeColumnState(LazyListState(), scope)
     private val bounds = RowBoundsRegistry()

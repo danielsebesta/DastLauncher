@@ -134,7 +134,7 @@ internal object BackupSettingsMapping {
 
     fun railLookOf(settings: BackupSettings): RailLook = RailLook(
         letterSp = settings.numbers[SettingKey.RAIL_LETTER_SP] ?: RailLook.DEFAULT_LETTER_SP,
-        spacingPercent = settings.numbers[SettingKey.RAIL_SPACING_PERCENT] ?: RailLook.FULL_SPACING_PERCENT,
+        spacingPercent = settings.numbers[SettingKey.RAIL_SPACING_PERCENT] ?: RailLook.DEFAULT_SPACING_PERCENT,
     )
 
     fun iconTweaksOf(settings: BackupSettings): IconTweaks = IconTweaks(

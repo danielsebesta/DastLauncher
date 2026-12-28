@@ -70,6 +70,7 @@ class ScrubDimmingTest {
     fun theOtherSectionsStayVisibleButDimmedWhileTheFingerMoves() {
         show()
         touch(entry = 2)
+        frames(ENTRANCE_FRAMES)
         assertOnlyInFocus(entry = 2)
 
         scrubTo(3)
@@ -83,6 +84,7 @@ class ScrubDimmingTest {
     fun liftingTheFingerBrightensTheOtherSectionsSmoothly() {
         show()
         touch(entry = 2)
+        frames(ENTRANCE_FRAMES)
         compose.runOnUiThread { column.onReleased() }
 
         val brightening = List(60) {
@@ -122,5 +124,6 @@ class ScrubDimmingTest {
 
     private companion object {
         const val LAST_ENTRY = 4
+        const val ENTRANCE_FRAMES = 60
     }
 }

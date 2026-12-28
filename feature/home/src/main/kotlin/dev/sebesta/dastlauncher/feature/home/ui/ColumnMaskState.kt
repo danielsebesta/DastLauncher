@@ -14,5 +14,5 @@ internal fun rememberColumnMask(scene: HomeScene): ColumnMask {
 internal fun columnMask(column: HomeColumnState, scrim: ListScrim) = ColumnMask(
     entry = { column.lastScrubbedEntry },
     othersAlpha = { lerp(1f, HomeTokens.SCRUB_DIMMED_ALPHA, column.maskShare) },
-    listAlpha = { scrim.listAlpha },
+    listAlpha = { scrim.listAlpha * column.entrance.value },
 )

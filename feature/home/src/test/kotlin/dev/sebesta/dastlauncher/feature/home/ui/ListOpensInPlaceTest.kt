@@ -29,7 +29,7 @@ class ListOpensInPlaceTest {
     private val letters = ('A'..'Z').map(Char::toString)
 
     @Test
-    fun theFirstFrameOfTheListAlreadyShowsTheTouchedLetterInItsPlace() {
+    fun theListRisesIntoPlaceWithTheTouchedLetterFromItsFirstFrame() {
         show()
         val middle = middleOf("M")
 
@@ -43,7 +43,8 @@ class ListOpensInPlaceTest {
         }
 
         assertTrue(tops.isNotEmpty())
-        assertEquals(1, tops.distinct().size)
+        assertEquals(tops.sortedDescending(), tops)
+        assertTrue(tops.first() - tops.last() <= HomeTokens.ListRise.value * compose.density.density + 1f)
     }
 
     @Test
@@ -92,6 +93,6 @@ class ListOpensInPlaceTest {
         ).fetchSemanticsNodes().firstOrNull()?.boundsInRoot?.top
 
     private companion object {
-        const val FRAMES = 6
+        const val FRAMES = 30
     }
 }

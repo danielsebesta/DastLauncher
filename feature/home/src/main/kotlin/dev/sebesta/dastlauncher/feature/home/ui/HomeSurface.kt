@@ -192,7 +192,9 @@ private fun BoxScope.HomeBody(
                     modifier = if (listTransition.active) {
                         Modifier.homeDropLayer(listTransition, dropOffsetPx)
                     } else {
-                        Modifier.graphicsLayer { alpha = 0f }
+                        Modifier.graphicsLayer {
+                            alpha = if (scene.column.coversHome) 1f - scene.column.entrance.value else 0f
+                        }
                     },
                 )
             }
@@ -294,6 +296,11 @@ private fun ColumnPane(
             userScrollEnabled = !column.masked && !state.editingFavourites,
             overscroll = pull,
             modifier = modifier
+                .graphicsLayer {
+                    if (column.coversHome) {
+                        translationY = HomeTokens.ListRise.toPx() * (1f - column.entrance.value)
+                    }
+                }
                 .padding(top = with(density) { metrics.columnStart.toDp() })
                 .absolutePadding(
                     left = with(density) { metrics.leftInset.toDp() },

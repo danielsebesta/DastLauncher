@@ -45,11 +45,9 @@ class RailController(
             home = value
         }
 
-    var otherSideReach: Float = 0f
-
     fun layoutAt(x: Float, y: Float): RailLayout? = when {
         home.strip.contains(x, y) -> home
-        home.reachesFromOtherSide(x, y, otherSideReach) -> home.mirrored()
+        home.reachesFromOtherSide(x, y, home.strip.width) -> home.mirrored()
         else -> null
     }
 
@@ -122,7 +120,7 @@ class RailController(
     fun onDown(x: Float, y: Float) {
         tickGate.reset()
         bubble.start()
-        mirrored = home.reachesFromOtherSide(x, y, otherSideReach)
+        mirrored = home.reachesFromOtherSide(x, y, home.strip.width)
         place(layout.edgeDistance(x), y)
         apply(RailInput.Down(y, layout.inwardBeyondStrip(x)))
         hasBubble.value = true

@@ -441,7 +441,6 @@ internal fun rememberHomeGestures(
     gestures.favouriteReorder.autoScroll.configure(scope, metrics, density)
     gestures.controller.layout = metrics.layout
     gestures.controller.config = config
-    gestures.controller.otherSideReach = with(density) { HomeTokens.RowStartMargin.toPx() }
     gestures.controller.reducedMotion = reducedMotion
     gestures.controller.motionSpec = railSpec
     gestures.controller.settleSpec = railSettleSpec

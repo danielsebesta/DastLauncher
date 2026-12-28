@@ -233,7 +233,8 @@ class HomeScreenTest {
     @Test
     fun rowsAreLeftAlignedWithTheSameStartMarginForBothThumbSides() {
         show(ready(ThumbSide.Right))
-        assertEquals((24f - PLATE) * 3f, compose.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot.left, 1f)
+        val phone = compose.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot
+        assertEquals((48f + 8f - PLATE) * 3f, phone.left, 1f)
     }
 
     @Test
@@ -250,7 +251,7 @@ class HomeScreenTest {
 
         assertEquals(32f * 3f, header.top, 1f)
         assertEquals(header.bottom + HomeTokens.HeaderGap.value * 3f, rowTop("Phone"), 2f)
-        assertEquals((24f - 8f) * 3f, header.left, 1f)
+        assertEquals((48f + 8f - 8f) * 3f, header.left, 1f)
     }
 
     @Test

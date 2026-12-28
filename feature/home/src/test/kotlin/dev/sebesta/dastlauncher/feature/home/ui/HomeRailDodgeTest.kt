@@ -77,18 +77,18 @@ class HomeRailDodgeTest {
         } else {
             bubble.center.x - window.left
         }
-        val letters = LETTERS_PEAK_DP * density
+        val fingerAt = { distanceDp: Float -> window.width - distanceDp * density }
         fun assertAhead(distanceDp: Float) {
             val bubble = moveAndMeasureBubble(fromFarEdge(distanceDp))
-            assertTrue("the bubble $bubble left its place at $distanceDp", edgeDistance(bubble) > letters)
+            assertTrue("the bubble $bubble left its place at $distanceDp", edgeDistance(bubble) > fingerAt(distanceDp))
         }
         fun assertDodged(distanceDp: Float) {
             val bubble = moveAndMeasureBubble(fromFarEdge(distanceDp))
-            assertTrue("the bubble $bubble did not dodge at $distanceDp", edgeDistance(bubble) < letters)
+            assertTrue("the bubble $bubble did not dodge at $distanceDp", edgeDistance(bubble) < fingerAt(distanceDp))
         }
         val start = touchAndMeasureBubble(Offset(strip.center.x, y))
 
-        listOf(300f, 240f, STILL_AHEAD_DP).forEach(::assertAhead)
+        listOf(300f, 200f, 100f, STILL_AHEAD_DP).forEach(::assertAhead)
         listOf(DODGED_DP, 40f, 0.5f, HELD_DP).forEach(::assertDodged)
         assertAhead(RETURNED_DP)
         assertDodged(DODGED_DP)
@@ -145,10 +145,9 @@ class HomeRailDodgeTest {
 
     private companion object {
         const val FINGER_HEIGHT_SHARE = 0.4f
-        const val LETTERS_PEAK_DP = 124.8f
-        const val STILL_AHEAD_DP = 190f
-        const val DODGED_DP = 176f
-        const val HELD_DP = 216f
-        const val RETURNED_DP = 232f
+        const val STILL_AHEAD_DP = 60f
+        const val DODGED_DP = 45f
+        const val HELD_DP = 80f
+        const val RETURNED_DP = 100f
     }
 }

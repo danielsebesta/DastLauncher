@@ -25,6 +25,18 @@ data class RailLayout(
 
     fun inwardBeyondStrip(x: Float): Float = max(0f, edgeDistance(x) - strip.width)
 
+    fun mirrored(): RailLayout {
+        val side = if (thumbSide == ThumbSide.Right) ThumbSide.Left else ThumbSide.Right
+        val flush = if (side == ThumbSide.Right) safeRight - strip.width else safeLeft
+        val left = flush.coerceAtLeast(safeLeft)
+        return copy(thumbSide = side, strip = PxRect(left, strip.top, left + strip.width, strip.bottom))
+    }
+
+    fun reachesFromOtherSide(x: Float, y: Float, reach: Float): Boolean {
+        val other = mirrored()
+        return y >= strip.top && y < strip.bottom && x >= safeLeft && x < safeRight && other.edgeDistance(x) < reach
+    }
+
     fun inside(width: Float, top: Float, entryCount: Int = geometry.count): RailLayout {
         val left = if (thumbSide == ThumbSide.Right) width - strip.width else 0f
         return copy(

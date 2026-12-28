@@ -28,10 +28,11 @@ object RailTokens {
     const val GLYPH_SHADOW_ALPHA = 0.35f
     val BubbleGlyphSize = 24.dp
     const val WAVE_BASE_SHARE = 0.25f
-    const val WAVE_PEAK_SHARE = 0.28f
+    const val WAVE_PEAK_SHARE = 1f
     const val BUBBLE_HIDDEN_SCALE = 0.5f
     val BubbleLetterGap = 11.dp
     val BubbleEdgePadding = 10.dp
+    val BubbleFingerGap = 44.dp
     const val MAX_GLYPH_FONT_SCALE = 1.05f
     const val DIMMED_ALPHA = 0.32f
 }

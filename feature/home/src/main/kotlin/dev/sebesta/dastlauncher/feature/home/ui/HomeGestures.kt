@@ -173,7 +173,8 @@ internal class HomeGestures(
     fun classify(position: Offset): TouchTarget {
         touchDownMs = eventTimeMs
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
-        val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
+        val rail = controller.layoutAt(position.x, position.y).takeUnless { optionsOpen }
+        val inRail = rail != null
         val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
         val inWidget = widgetSlot.bounds?.contains(position) == true
         val inWidgetEditor = editorAt(position, widgetSlot, clockWidgetSlot)
@@ -193,7 +194,7 @@ internal class HomeGestures(
                 position = position,
                 actionButtonBounds = actionButtonBounds,
                 headerBounds = headerBounds(),
-                rail = if (inRail) railTargetAt(position.x, controller.layout, backEdgeWidth) else null,
+                rail = rail?.let { railTargetAt(position.x, it, backEdgeWidth) },
                 inClockWidget = inClockWidget,
                 inWidget = inWidget,
                 inMediaCard = inMediaCard,
@@ -440,6 +441,7 @@ internal fun rememberHomeGestures(
     gestures.favouriteReorder.autoScroll.configure(scope, metrics, density)
     gestures.controller.layout = metrics.layout
     gestures.controller.config = config
+    gestures.controller.otherSideReach = with(density) { HomeTokens.RowStartMargin.toPx() }
     gestures.controller.reducedMotion = reducedMotion
     gestures.controller.motionSpec = railSpec
     gestures.controller.settleSpec = railSettleSpec

@@ -29,6 +29,26 @@ class RailLayoutTest {
     )
 
     @Test
+    fun theOtherSideMirrorsTheStripAndKeepsTheLetters() {
+        val right = layout(27, leftInset = 8f, rightInset = 12f)
+        val left = right.mirrored()
+
+        assertEquals(layout(27, side = ThumbSide.Left, leftInset = 8f, rightInset = 12f).strip, left.strip)
+        assertEquals(right.geometry, left.geometry)
+        assertEquals(right, left.mirrored())
+    }
+
+    @Test
+    fun theOtherSideIsReachedOnlyNearItsEdge() {
+        val rail = layout(27)
+
+        assertTrue(rail.reachesFromOtherSide(23f, 500f, 24f))
+        assertTrue(!rail.reachesFromOtherSide(24f, 500f, 24f))
+        assertTrue(!rail.reachesFromOtherSide(23f, 100f, 24f))
+        assertTrue(!rail.reachesFromOtherSide(350f, 500f, 24f))
+    }
+
+    @Test
     fun fullSpacingFillsTheHeightForAnyEntryCount() {
         (9..60).forEach { count ->
             assertEquals(300f, layout(count).geometry.top, 0.01f)

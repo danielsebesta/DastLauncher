@@ -62,12 +62,12 @@ class ScrubDimmingTest {
         assertEquals(1f, mask.alphaOf(entry), 0f)
         (0..LAST_ENTRY).filter { it != entry }.forEach { other ->
             val alpha = mask.alphaOf(other)
-            assertEquals("entry $other", 0f, alpha, 0f)
+            assertTrue("entry $other has alpha $alpha", alpha > 0f && alpha < 1f)
         }
     }
 
     @Test
-    fun theOtherSectionsAreHiddenWhileTheFingerMoves() {
+    fun theOtherSectionsStayVisibleButDimmedWhileTheFingerMoves() {
         show()
         touch(entry = 2)
         assertOnlyInFocus(entry = 2)
@@ -76,6 +76,7 @@ class ScrubDimmingTest {
         assertOnlyInFocus(entry = 3)
         frames(30)
         assertOnlyInFocus(entry = 3)
+        assertEquals(HomeTokens.SCRUB_DIMMED_ALPHA, mask.alphaOf(2), 0f)
     }
 
     @Test
@@ -91,7 +92,7 @@ class ScrubDimmingTest {
         }
 
         assertEquals(brightening.sorted(), brightening)
-        assertTrue(brightening.any { it > 0f && it < 1f })
+        assertTrue(brightening.any { it > HomeTokens.SCRUB_DIMMED_ALPHA && it < 1f })
         assertEquals(1f, brightening.last(), 0f)
     }
 

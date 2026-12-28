@@ -5,7 +5,12 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- The alphabet also works from the other edge of the screen: start your slide there and it moves to that side until you lift your finger.
+
 ### Changed
+- Sliding along the alphabet keeps the other apps visible, dimmed, so you see where in the list you are.
+- The letters stay ahead of your finger across the whole screen.
 - The alphabet starts with smaller letters that stand closer together, near your thumb. Compact, Large and your own slider values stay.
 
 ### Fixed

@@ -17,18 +17,19 @@ class RailWaveShapeTest {
 
             (0..WIDTH.toInt()).forEach { edge ->
                 val peak = shape.peak(WIDTH, edge.toFloat())
-                val near = path.centre(peak, diameter, dodge = 0f, WIDTH) - diameter / 2f
+                val near = path.centre(peak, edge.toFloat(), diameter, dodge = 0f, WIDTH) - diameter / 2f
                 assertTrue("over the letters at $edge, text $fontScale", near >= peak + path.letterGap - ROUNDING)
             }
         }
     }
 
     @Test
-    fun thePeakStartsAtAQuarterOfTheWidthAndStopsShortlyAfter() {
+    fun thePeakStartsAtAQuarterOfTheWidthAndFollowsTheFingerToTheFarSide() {
         val shape = waveShape(Density(density = 1f))
 
         assertEquals(shape.restInset + 0.25f * WIDTH, shape.peak(WIDTH, 0f), ROUNDING)
-        assertEquals(shape.restInset + 0.28f * WIDTH, shape.peak(WIDTH, WIDTH), ROUNDING)
+        assertEquals(shape.restInset + 0.25f * WIDTH + 100f, shape.peak(WIDTH, shape.restInset + 100f), ROUNDING)
+        assertTrue(shape.peak(WIDTH, WIDTH) > 0.8f * WIDTH)
         assertEquals(shape.peak(WIDTH, WIDTH), shape.maxPeak(WIDTH), ROUNDING)
     }
 

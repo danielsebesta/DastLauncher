@@ -8,17 +8,17 @@ import org.junit.Test
 class BackupReleaseFixturesTest {
     @Test
     fun aBackupFrom015RestoresFully() {
-        assertRestoresFully("0.1.5", expectedLetterSp = DEFAULT_LETTER_SP)
+        assertRestoresFully("0.1.5", DEFAULT_LETTER_SP, DEFAULT_SPACING)
     }
 
     @Test
     fun aBackupFrom016RestoresFully() {
-        assertRestoresFully("0.1.6", expectedLetterSp = DEFAULT_LETTER_SP)
+        assertRestoresFully("0.1.6", DEFAULT_LETTER_SP, DEFAULT_SPACING)
     }
 
     @Test
     fun aBackupFrom017CarriesTheCompactRailOverToTheSlider() {
-        assertRestoresFully("0.1.7", expectedLetterSp = COMPACT_LETTER_SP)
+        assertRestoresFully("0.1.7", COMPACT_LETTER_SP, FULL_SPACING)
     }
 
     @Test
@@ -34,7 +34,7 @@ class BackupReleaseFixturesTest {
         }
     }
 
-    private fun assertRestoresFully(version: String, expectedLetterSp: Int) {
+    private fun assertRestoresFully(version: String, expectedLetterSp: Int, expectedSpacing: Int) {
         val ready = BackupCodec.parse(fixture(version)) as BackupReady
         val plan = planOf(version)
         val settings = checkNotNull(plan.applied.settings)
@@ -52,7 +52,7 @@ class BackupReleaseFixturesTest {
         assertEquals(false, settings.flags[SettingKey.SHOW_LABELS])
         assertEquals(false, settings.flags[SettingKey.RAIL_HAPTIC_TICK])
         assertEquals(expectedLetterSp, settings.numbers[SettingKey.RAIL_LETTER_SP])
-        assertEquals(FULL_SPACING, settings.numbers[SettingKey.RAIL_SPACING_PERCENT])
+        assertEquals(expectedSpacing, settings.numbers[SettingKey.RAIL_SPACING_PERCENT])
         assertEquals(SettingKey.DAST_ACTION_FLASHLIGHT, settings.choices[SettingKey.DAST_BUTTON_TAP])
         assertEquals(SettingKey.LOCK_SCREEN, settings.choices[SettingKey.GESTURE_DOUBLE_TAP])
         assertEquals(listOf("07:30", "18:00"), settings.lists[SettingKey.NOTIFICATION_SUMMARY_TIMES])
@@ -117,9 +117,10 @@ class BackupReleaseFixturesTest {
 
     private companion object {
         val VERSIONS = listOf("0.1.5", "0.1.6", "0.1.7")
-        const val DEFAULT_LETTER_SP = 18
+        const val DEFAULT_LETTER_SP = 14
         const val COMPACT_LETTER_SP = 15
         const val FULL_SPACING = 100
+        const val DEFAULT_SPACING = 15
         const val WORK_START = 540
         val INSTALLED = installed(
             ref("com.example.mail", ".Inbox"),

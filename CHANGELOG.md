@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+- The alphabet starts with smaller letters that stand closer together, near your thumb. Compact, Large and your own slider values stay.
+
 ## [0.1.9] - 2026-12-26
 
 ### Added

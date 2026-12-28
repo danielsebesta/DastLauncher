@@ -7,11 +7,14 @@ import org.junit.Test
 
 class StoredRailLookTest {
     @Test
-    fun `each named size becomes a letter size at full spacing`() {
-        mapOf("compact" to 15, "default" to 18, "large" to 23, "unknown" to 18).forEach { (name, letterSp) ->
+    fun `a chosen named size keeps full spacing and the rest get the default rail`() {
+        mapOf("compact" to 15, "large" to 23).forEach { (name, letterSp) ->
             val stored = mutablePreferencesOf(StoredKeys.LegacyRailSize to name)
 
             assertEquals(RailLook(letterSp = letterSp, spacingPercent = 100), stored.railLook())
+        }
+        listOf("default", "unknown").forEach { name ->
+            assertEquals(RailLook(), mutablePreferencesOf(StoredKeys.LegacyRailSize to name).railLook())
         }
         assertEquals(RailLook(), mutablePreferencesOf().railLook())
     }

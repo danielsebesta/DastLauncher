@@ -181,7 +181,7 @@ private fun searchDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.RAIL_SHOW_CURRENT_LETTER, true),
     FlagDef(SettingKey.RAIL_HAPTIC_TICK, true),
     NumberDef(SettingKey.RAIL_LETTER_SP, RAIL_LETTER_SP_DEFAULT, RAIL_LETTER_SP_MIN..RAIL_LETTER_SP_MAX),
-    NumberDef(SettingKey.RAIL_SPACING_PERCENT, RAIL_SPACING_FULL_PERCENT, 0..RAIL_SPACING_FULL_PERCENT),
+    NumberDef(SettingKey.RAIL_SPACING_PERCENT, RAIL_SPACING_DEFAULT_PERCENT, 0..RAIL_SPACING_FULL_PERCENT),
     ChoiceDef(
         SettingKey.SEARCH_FIELD_POSITION,
         SettingKey.SEARCH_POSITION_BOTTOM,
@@ -254,10 +254,11 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
 private const val MAX_LIST_ENTRIES: Int = 1_000
 internal const val HOME_DIM_MAX: Int = 80
 private const val ICON_CONTRAST_MAX: Int = 100
-internal const val RAIL_LETTER_SP_DEFAULT: Int = 18
+internal const val RAIL_LETTER_SP_DEFAULT: Int = 14
 private const val RAIL_LETTER_SP_MIN: Int = 10
 private const val RAIL_LETTER_SP_MAX: Int = 24
-private const val RAIL_SPACING_FULL_PERCENT: Int = 100
+internal const val RAIL_SPACING_FULL_PERCENT: Int = 100
+private const val RAIL_SPACING_DEFAULT_PERCENT: Int = 15
 private const val HOME_BLOCK_OFFSET_MIN: Int = -32
 private const val HOME_BLOCK_OFFSET_MAX: Int = 600
 private const val TOUCH_STRIP_DEFAULT: Int = 48

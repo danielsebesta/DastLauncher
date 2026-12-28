@@ -53,7 +53,7 @@ It is still before 1.0: I'm smoothing rough edges and defaults still move, and n
 ## Install
 
 - **Obtainium** keeps DastLauncher up to date straight from GitHub Releases. With Obtainium installed, [add DastLauncher in one tap](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher), or add `https://github.com/danielsebesta/DastLauncher` as a new app.
-- **Manually:** download `DastLauncher-vX.Y.Z.apk` and `SHA256SUMS` from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) into the same folder, check the APK with `sha256sum -c SHA256SUMS`, then install it.
+- **Manually:** download `DastLauncher-vX.Y.Z.apk` and `SHA256SUMS` from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) into the same folder, check the APK with `sha256sum -c SHA256SUMS`, then install it. From 0.1.10, `gh attestation verify DastLauncher-vX.Y.Z.apk --repo danielsebesta/DastLauncher` also proves that GitHub Actions built the file from this repository.
 
 Release APKs are signed with this certificate. Compare it with the output of `apksigner verify --print-certs DastLauncher-vX.Y.Z.apk`:
 

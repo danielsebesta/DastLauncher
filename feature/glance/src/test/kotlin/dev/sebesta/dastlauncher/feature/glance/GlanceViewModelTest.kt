@@ -543,7 +543,7 @@ internal class GlanceViewModelTest {
         slots.slot = GlanceSlot.CalendarPrompt
         val viewModel = viewModel()
         calendarAccess.grantedState = true
-        slots.slot = GlanceSlot.CalendarEvent(
+        slots.event = GlanceSlot.CalendarEvent(
             title = "Dentist",
             timeText = "in 25 minutes",
             beginMillis = 1L,
@@ -555,7 +555,7 @@ internal class GlanceViewModelTest {
 
         assertFalse(calendarAccess.dismissed)
         assertEquals(1, calendarAccess.refreshes)
-        assertEquals("Dentist", (viewModel.uiState.value.slot as GlanceSlot.CalendarEvent).title)
+        assertEquals("Dentist", viewModel.uiState.value.event?.title)
         assertFalse(viewModel.uiState.value.calendarPermissionToAsk)
     }
 

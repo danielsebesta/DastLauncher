@@ -97,6 +97,7 @@ internal interface GlanceModule {
             alarm,
             battery,
             NextCalendarSlotRule(source, access, text, NextCalendarSlotRule.Window.Later, preferences),
+            NextCalendarSlotRule(source, access, text, NextCalendarSlotRule.Window.AllDay, preferences),
             prompt,
         )
     }

@@ -7,7 +7,7 @@ sealed interface GlanceSlot {
     @Immutable
     data class CalendarEvent(
         val title: String,
-        val timeText: String,
+        val timeText: String?,
         val beginMillis: Long,
         val endMillis: Long,
         val eventId: Long,

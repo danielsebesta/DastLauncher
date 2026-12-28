@@ -14,6 +14,7 @@ data class GlanceUiState(
     val clock: String,
     val date: String,
     val slot: GlanceSlot? = null,
+    val event: GlanceSlot.CalendarEvent? = null,
     val doNotDisturbOn: Boolean = false,
     val calendarPermissionToAsk: Boolean = false,
     val mediaControlsAvailable: Boolean = false,

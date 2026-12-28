@@ -240,7 +240,7 @@ private fun TallGlanceHeader() {
         GlanceUiState(
             clock = "14:30",
             date = "Sat 12 Dec",
-            slot = GlanceSlot.CalendarEvent("Design review", "15:00", beginMillis = 0, endMillis = 0, eventId = 1),
+            event = GlanceSlot.CalendarEvent("Design review", "15:00", beginMillis = 0, endMillis = 0, eventId = 1),
             clockStyle = GlanceClockStyle.BoldTwoLine,
         ),
         onEvent = {},

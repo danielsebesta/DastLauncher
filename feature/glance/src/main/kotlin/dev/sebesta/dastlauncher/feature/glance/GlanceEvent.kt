@@ -10,6 +10,8 @@ sealed interface GlanceEvent {
 
     data object SlotTapped : GlanceEvent
 
+    data object EventTapped : GlanceEvent
+
     data object BatteryTapped : GlanceEvent
 
     data object BluetoothTapped : GlanceEvent

@@ -8,6 +8,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Changed
 - The alphabet starts with smaller letters that stand closer together, near your thumb. Compact, Large and your own slider values stay.
 
+### Fixed
+- The next calendar event has its own line under the clock, so an alarm or the battery no longer hides it, and today's all-day events show too.
+
 ## [0.1.9] - 2026-12-26
 
 ### Added

@@ -43,12 +43,13 @@ Every item opens exactly one target of its own and vibrates lightly when it does
     - When Notification Access is already enabled (`notifications-and-media.md`) and `"Show running timer"` is On, DastLauncher detects active countdown notifications carrying `Notification.EXTRA_SHOW_CHRONOMETER = true` and `Notification.EXTRA_CHRONOMETER_COUNT_DOWN = true` (or Android 16+ `ProgressStyle` timer notifications) whose target timestamp `Notification.when` is in the future (or actively ringing).
     - While such a timer runs, it **replaces the Date text** on Line 2 with a timer icon and live countdown (`"04:12"`, or `"1:04:12"`, switching to `"Time's up"` while ringing until dismissed), freeing Line 3 so an upcoming meeting or alarm remains visible. When the timer stops or is dismissed, Line 2 transitions back to the date.
     - DastLauncher never prompts for Notification Access from the Glance header just for timers; if Notification Access is off, timers are silently omitted.
-13. **Adaptive slot priority (Line 3):** evaluates enabled items in fixed priority order and displays the highest-priority item that currently qualifies:
-    1. **Imminent or ongoing timed calendar event** (starting within 30 minutes, or currently in progress until its `end` time): shows calendar colour dot, event title, and relative/clock time (`"in 12m"` or `"14:00–15:00"`).
-    2. **Next alarm within 12 hours** (`AlarmManager.getNextAlarmClock()`): shows alarm icon and trigger time (`"Alarm 07:00"`). Alarms further than 12 hours ahead are omitted so daily alarms do not permanently occupy the slot.
-    3. **Battery / charging status** (when Battery is On and mode is Smart): shows when charging or full on power (`"Charging · 68%"`), when battery is `<= 20%` (`"Low battery · 15%"`), or when Battery Saver is active (`"Battery saver · 34%"`). When mode is `"Always"`, it shows whenever no higher-priority item is active.
-    4. **Next timed calendar event within 24 hours** (later today or tomorrow morning): shows calendar colour dot, title, and start time (`"Dentist · 16:30"`).
-    5. **All-day event today** (only when no timed event, alarm within 12h, or Smart battery alert applies): shows calendar colour dot and event title.
+13. **Calendar line (Line 3):** while `"Next event"` is On, the calendar has a line of its own that no alarm or battery state hides. It shows the first of:
+    1. **Imminent or ongoing timed event** (starting within 30 minutes, or currently in progress until its `end` time): title and relative/clock time (`"in 12m"` or `"14:00–15:00"`).
+    2. **Next timed event within 24 hours**: title and start time (`"Dentist · 16:30"`).
+    3. **All-day event today**: title alone.
+13a. **Adaptive slot priority (Line 4):** evaluates enabled items in fixed priority order and displays the highest-priority item that currently qualifies:
+    1. **Next alarm within 12 hours** (`AlarmManager.getNextAlarmClock()`): shows alarm icon and trigger time (`"Alarm 07:00"`). Alarms further than 12 hours ahead are omitted so daily alarms do not permanently occupy the slot.
+    2. **Battery / charging status** (when Battery is On and mode is Smart): shows when charging or full on power (`"Charging · 68%"`), when battery is `<= 20%` (`"Low battery · 15%"`), or when Battery Saver is active (`"Battery saver · 34%"`). When mode is `"Always"`, it shows whenever no higher-priority item is active.
 14. **Motion:** transitions on Line 2 (date <-> running timer) and Line 3 (empty <-> item, or switching between items) use Compose `AnimatedContent` driven by `MaterialTheme.motionScheme` (`MotionScheme.expressive()`), one of the five expressive motion moments reserved in `PLAN.md` §4. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
 
 ### 2.4 Calendar source
@@ -214,11 +215,11 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 1. Fresh install on API 29 and API 37 shows Clock, Date, Search button, and (if charging or <= 20% or alarm <= 12h) the Adaptive slot, with zero runtime permission dialogs and zero inline permission cards.
 2. Turning system time forward or changing 12h/24h format updates the Clock within 1 second of `ACTION_TIME_TICK` / `ACTION_TIME_CHANGED`.
 3. Rebinding `"Clock tap opens"` and `"Date tap opens"` to custom apps launches those apps when tapped; uninstalling a bound app makes the tap open the line's default target.
-4. Turning `"Next event"` On prompts the explanation sheet then `READ_CALENDAR`; granting displays an imminent calendar event (within 30 minutes) over an alarm due in 6 hours.
+4. Turning `"Next event"` On prompts the explanation sheet then `READ_CALENDAR`; granting displays the next calendar event on its own line above an alarm due in 6 hours.
 5. Revoking `READ_CALENDAR` in system settings while `"Next event"` is On renders the inline outlined card in Line 3 (not a full-width top banner above the Clock) with `"Allow"` and `"Turn off"`; tapping `"Turn off"` removes the card immediately.
 6. With Notification Access active, starting a 5-minute countdown timer in the Clock app replaces Line 2's Date with the live countdown while Line 3 keeps showing the next event or alarm; cancelling the timer restores the Date.
-7. An alarm scheduled 18 hours away does not show in Line 3; an alarm scheduled 4 hours away shows `"Alarm <time>"` unless a higher-priority imminent event applies.
-8. Plugging in the charger shows `"Charging · <n>%"` in Line 3 (when no event/alarm outranks it); unplugging above 20% collapses Line 3 cleanly.
+7. An alarm scheduled 18 hours away does not show in Line 3; an alarm scheduled 4 hours away shows `"Alarm <time>"`.
+8. Plugging in the charger shows `"Charging · <n>%"` in Line 3 (when no alarm outranks it); unplugging above 20% collapses Line 3 cleanly.
 9. With Weather Off (default), incoming weather broadcasts are dropped; with Weather On and a fake weather provider returning data > 3 hours old, Home omits the stale weather and Glance settings reports it outdated.
 10. Screenshot tests pass at 200% font scale, RTL, light/dark wallpaper contrast scrim (< 4.5:1 test wallpaper), and expanded width (`>= 840 dp`) with the Glance header in the supporting pane.
 11. TalkBack navigates Clock, Date/Timer, Adaptive slot, and Search button in order, and does not announce per-second timer ticks.

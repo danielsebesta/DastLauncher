@@ -193,7 +193,8 @@ private fun BoxScope.HomeBody(
                         Modifier.homeDropLayer(listTransition, dropOffsetPx)
                     } else {
                         Modifier.graphicsLayer {
-                            alpha = if (scene.column.coversHome) 1f - scene.column.entrance.value else 0f
+                            val left = 1f - HomeTokens.HOME_LEAVES_FASTER * scene.column.entrance.value
+                            alpha = if (scene.column.coversHome) left.coerceAtLeast(0f) else 0f
                         }
                     },
                 )

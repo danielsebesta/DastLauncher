@@ -12,6 +12,8 @@ internal object HomeTokens {
 
     val ListRise = 24.dp
 
+    const val HOME_LEAVES_FASTER = 2f
+
     val FolderIconGap = 2.dp
 
     val IconLabelGap = 16.dp

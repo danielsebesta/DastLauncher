@@ -165,6 +165,7 @@ internal class HomeGestures(
     var usableTop = 0f
     var usableBottom = Float.MAX_VALUE
     var backEdgeWidth = 0
+    var otherBackEdgeWidth = 0
     private var touchDownMs: Long? = null
     private var touchStartedInSystemRegion = false
     private var touchCaughtTheList = false
@@ -177,10 +178,11 @@ internal class HomeGestures(
     fun classify(position: Offset): TouchTarget {
         touchDownMs = eventTimeMs
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
-        val rail = controller.layoutAt(position.x, position.y).takeUnless { optionsOpen }
-        val inRail = rail != null
         val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
         val inWidget = widgetSlot.bounds?.contains(position) == true
+        val rail = controller.layoutAt(position.x, position.y)
+            ?.takeUnless { optionsOpen || (inWidget && it.thumbSide != thumbSide) }
+        val inRail = rail != null
         val inWidgetEditor = editorAt(position, widgetSlot, clockWidgetSlot)
         val inMediaCard = mediaCard.containsInWindow(position)
         touchedRow = bounds.rowAt(position.x, position.y)
@@ -198,7 +200,7 @@ internal class HomeGestures(
                 position = position,
                 actionButtonBounds = actionButtonBounds,
                 headerBounds = headerBounds(),
-                rail = rail?.let { railTargetAt(position.x, it, backEdgeWidth) },
+                rail = rail?.let { railTargetAt(position.x, it, backEdgeAt(it)) },
                 inClockWidget = inClockWidget,
                 inWidget = inWidget,
                 inMediaCard = inMediaCard,
@@ -212,6 +214,9 @@ internal class HomeGestures(
         if (target != TouchTarget.Other && target != TouchTarget.Gap) emptySpaceDoubleTap.clear()
         return target
     }
+
+    private fun backEdgeAt(rail: RailLayout): Int =
+        if (rail.thumbSide == thumbSide) backEdgeWidth else otherBackEdgeWidth
 
     fun handle(effect: ArbiterEffect) {
         if (!handleRail(effect) && !handleEmptySpace(effect)) handleRow(effect)
@@ -449,8 +454,11 @@ internal fun rememberHomeGestures(
     gestures.controller.layout = metrics.layout
     gestures.widgetPicture.host = LocalView.current
     gestures.controller.config = config
-    gestures.controller.otherSideReach =
+    gestures.controller.otherSideReach = if (state.preferences.showRail) {
         with(density) { (state.preferences.stripWidthDp.dp - HomeTokens.StripGap).toPx() }
+    } else {
+        0f
+    }
     gestures.controller.reducedMotion = reducedMotion
     gestures.controller.motionSpec = railSpec
     gestures.controller.settleSpec = railSettleSpec

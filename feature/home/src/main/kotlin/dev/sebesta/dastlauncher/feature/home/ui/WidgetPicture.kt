@@ -31,8 +31,9 @@ internal class WidgetPicture {
         private set
 
     fun take(widget: Rect?) {
+        if (widget == null) return clear()
         val root = host?.rootView ?: return
-        val area = widget?.takeIf { it.width >= 1f && it.height >= 1f } ?: return
+        val area = widget.takeIf { it.width >= 1f && it.height >= 1f } ?: return
         if (item.height < 1f) return
         val bitmap = createBitmap(area.width.roundToInt(), area.height.roundToInt())
         val canvas = Canvas(bitmap)
@@ -41,6 +42,12 @@ internal class WidgetPicture {
         offset = area.topLeft - item.topLeft
         height = item.height
         image = bitmap.asImageBitmap()
+    }
+
+    private fun clear() {
+        image = null
+        offset = Offset.Zero
+        height = 0f
     }
 
     private fun Canvas.draw(view: View, area: Rect): Boolean {

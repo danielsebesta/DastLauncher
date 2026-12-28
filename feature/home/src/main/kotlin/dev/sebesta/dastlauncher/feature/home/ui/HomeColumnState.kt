@@ -132,6 +132,10 @@ internal class HomeColumnState(
         }
     }
 
+    private fun finishEntrance() {
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { entrance.snapTo(1f) }
+    }
+
     fun onSelected(entry: Int) = apply(ColumnInput.Selected(entry))
 
     fun onReleased() {
@@ -186,6 +190,7 @@ internal class HomeColumnState(
             returnToRest()
         } else {
             azTransition.cancel()
+            finishEntrance()
             list = AppListMachine.reduce(list, AppListInput.JumpedTo(entry))
             apply(ColumnInput.OpenedAt(entry))
         }

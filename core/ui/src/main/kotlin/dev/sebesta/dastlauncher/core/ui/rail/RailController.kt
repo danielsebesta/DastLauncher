@@ -122,7 +122,7 @@ class RailController(
     fun onDown(x: Float, y: Float) {
         tickGate.reset()
         bubble.start()
-        mirrored = home.reachesFromOtherSide(x, y, otherSideReach)
+        mirrored = !home.strip.contains(x, y) && home.reachesFromOtherSide(x, y, otherSideReach)
         place(layout.edgeDistance(x), y)
         apply(RailInput.Down(y, layout.inwardBeyondStrip(x)))
         hasBubble.value = true

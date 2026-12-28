@@ -7,6 +7,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 
+internal fun ThumbSide.opposite(): ThumbSide = if (this == ThumbSide.Right) ThumbSide.Left else ThumbSide.Right
+
 @Composable
 internal fun backStartsAt(thumbSide: ThumbSide): Boolean = backEdgeWidth(thumbSide) > 0
 

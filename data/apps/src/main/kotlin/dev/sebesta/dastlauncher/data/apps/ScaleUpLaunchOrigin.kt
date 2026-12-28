@@ -32,7 +32,9 @@ internal class ScaleUpLaunchOrigin @Inject constructor() : LaunchOrigin {
     }
 
     private fun View.optionsFrom(bounds: SourceBounds?): ActivityOptions {
-        if (bounds == null) return ActivityOptions.makeScaleUpAnimation(this, width / 2, height / 2, 0, 0)
+        if (bounds == null) {
+            return ActivityOptions.makeScaleUpAnimation(this, width / 2, height / 2, 0, 0).showingItsIcon()
+        }
         val origin = IntArray(2).also(::getLocationOnScreen)
         return ActivityOptions.makeScaleUpAnimation(
             this,

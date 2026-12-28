@@ -91,6 +91,7 @@ internal fun HomeSurface(
     val atRest by remember(listClosed, column) { derivedStateOf { listClosed && column.atRest } }
     val backIsIdle = atRest && !scene.covered && !scene.state.backLeavesOverlay
     gestures.backEdgeWidth = if (backIsIdle) 0 else backEdgeWidth(thumbSide)
+    gestures.otherBackEdgeWidth = backEdgeWidth(thumbSide.opposite())
     val searchFromColumn by remember(column.listState) { derivedStateOf { !column.listState.canScrollForward } }
     val rowSwipeTowardThumb = scene.state.gestures.rowSwipeTowardThumb != GestureAction.Nothing
     val rowSwipeTowardOther = scene.state.gestures.rowSwipeTowardOther != GestureAction.Nothing
@@ -508,7 +509,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
             )
             .padding(
                 top = with(density) { (metrics.headerMargin + metrics.blockOffset).toDp() },
-                start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp, direction) - Spacing.Small,
+                start = contentStart(preferences.thumbSide, preferences.railWidthDp.dp, direction) - Spacing.Small,
                 end = if (railOnStart) 0.dp else preferences.stripWidthDp.dp,
             )
             .placedWhile { headerShown || dragging || transition.active }

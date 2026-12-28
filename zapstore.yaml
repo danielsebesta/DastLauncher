@@ -1,7 +1,7 @@
 repository: https://github.com/danielsebesta/DastLauncher
 match: '^DastLauncher-v.*[.]apk$'
 license: Apache-2.0
-website: https://dastlauncher.sebesta.dev
+website: https://dastlauncher.app
 metadata_sources: [fastlane, github]
 description: |
   DastLauncher is a list-first Android launcher you can use with one thumb.

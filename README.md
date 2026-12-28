@@ -18,6 +18,7 @@
 <p align="center">
   <a href="https://github.com/danielsebesta/DastLauncher/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="80" alt="Get it on GitHub"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="80" alt="Get it on Obtainium"></a>
+  <a href="https://zapstore.dev/apps/dev.sebesta.dastlauncher"><img src="https://zapstore.dev/public/get-it-on-zapstore.svg" height="55" alt="Get it on Zapstore"></a>
 </p>
 
 | Home | App list | Search |
@@ -53,6 +54,7 @@ It is still before 1.0: I'm smoothing rough edges and defaults still move, and n
 ## Install
 
 - **Obtainium** keeps DastLauncher up to date straight from GitHub Releases. With Obtainium installed, [add DastLauncher in one tap](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher), or add `https://github.com/danielsebesta/DastLauncher` as a new app.
+- **[Zapstore](https://zapstore.dev/apps/dev.sebesta.dastlauncher)** lists DastLauncher and publishes each new GitHub release.
 - **Manually:** download `DastLauncher-vX.Y.Z.apk` and `SHA256SUMS` from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) into the same folder, check the APK with `sha256sum -c SHA256SUMS`, then install it.
 
 Release APKs are signed with this certificate. Compare it with the output of `apksigner verify --print-certs DastLauncher-vX.Y.Z.apk`:

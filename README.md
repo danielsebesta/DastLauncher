@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>Yet another minimal list-based Android launcher.</strong><br>
-  Favorites on Home, every other app on an alphabet rail.
+  Favorites on Home, all apps in one list with an alphabet rail.
 </p>
 
 <p align="center">

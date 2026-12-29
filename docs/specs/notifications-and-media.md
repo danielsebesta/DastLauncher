@@ -338,7 +338,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 ## 8. Acceptance criteria
 
 1. A fresh install with notification access off shows no Previews, no dots/counts, no Media card, and no permission prompt on Home. The Row popup shows the `"Turn on notification access"` outlined card.
-2. Turning on `"Previews under favourites"` opens the explanation sheet. On Android 13+ sideloaded APKs, it shows the three-step Restricted settings guide.
+2. Turning on `"Previews under favorites"` opens the explanation sheet. On Android 13+ sideloaded APKs, it shows the three-step Restricted settings guide.
 3. Granting listener access fills in Previews, counts, and Media controls within 1 second via `onListenerConnected()`, without restarting the launcher.
 4. Revoking listener access in system settings and returning to Home clears all Previews, counts, and Media controls, shows `"Needs access"` in Settings, and causes zero crashes.
 5. A simulated `onListenerDisconnected()` while permission remains granted triggers `requestRebind()` on resume, and shows `"Notification access disconnected"` in Needs attention if still unbound after 5 seconds.

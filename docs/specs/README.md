@@ -35,7 +35,7 @@ Use these words the same way in every spec.
 | Rail | The alphabet control on the screen edge that opens and scrubs the app list |
 | Glance header | The area at the top of home: clock, date and one changing slot |
 | App sheet | The bottom sheet opened by long-pressing an app: shortcuts and actions (rename, hide, uninstall and more) |
-| Row popup | The popup that expands from an app's row on a row swipe: its notifications, shortcuts and widget |
+| Row popup | The popup that grows out of an app's row on a row swipe: its notifications, shortcuts and widget |
 | Preview | The newest notification shown under an app's row |
 | Profile | A personal, work or private user space, as Android defines it |
 | Home role | Being the device's default home app |

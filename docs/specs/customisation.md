@@ -80,7 +80,7 @@ Words used in this spec:
 [icon-packs.md](icon-packs.md) defines how an icon is chosen: discovery of installed packs, the order in which packs and the platform icon are tried, calendar icons, shapes and plates, themed monochrome icons, the per-app override, profile rules, and what a backup contains. This spec defines where the controls are, and the icon picker. Where the two overlap, [icon-packs.md](icon-packs.md) wins.
 
 19. The two Appearance rows are the ones defined in that spec, with its defaults. Each change redraws the sample pane.
-    - "Icon pack": one choice from a list, Material You.
+    - "Icon pack": one choice from a list. The default is Material You.
     - "Icon shape": a list picker with System, Circle, Squircle, Rounded square, Square and Teardrop, then the six expressive shapes: Cookie 4, Cookie 7, Clover 4, Arch, Soft burst, Pebble ([home-design-brief.md](home-design-brief.md) section 12). The default is System.
 20. **Icons are themed by default** (maintainer decisions, 2026-12-22 and 2026-12-23).
     - "Icon style" offers two looks: "Material You", where every icon is a glyph in the wallpaper's colors on a plate, and "Default", where every app shows its own icon in the chosen shape.
@@ -145,7 +145,7 @@ Words used in this spec:
 32. "Clock style" is a grid of eight typographic styles, two per row. Each is a live sample of the real time with its name under it. It changes only the clock on the first line of the glance header ([glance-header.md](glance-header.md) rule 3). The date, slot and search button do not change. The same grid opens from the header menu.
 33. The eight styles, in grid order:
     - **Default:** the device's time, one line.
-    - **Compact:** the same, one step smaller, for a minimal Home.
+    - **Compact:** the same in a smaller size, for a minimal Home.
     - **Bold two-line:** hours over minutes in the heaviest weight, with the lines close but not touching.
     - **Tonal two-line:** the same, with the minutes in a muted tone of the same ink.
     - **Bold and light:** heavy hours, regular minutes, one line.

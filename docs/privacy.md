@@ -56,7 +56,8 @@ Private Space data do not belong in backups.
 
 The setup guide explains four of them and asks for a clear yes or no to
 each. Everything else is requested only by the feature that needs it.
-If you decline, the features still work with limits:
+If you decline one, the feature that needs it is limited or stays off, and
+the rest of the launcher works:
 
 - **Notification access** — an access you grant in Android system
   settings. Shows message previews, unread counts and the music

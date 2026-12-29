@@ -19,7 +19,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 1. DastLauncher uses **one `AppWidgetHost`** instance (with one fixed host ID) across every surface. There is no 2D cell grid and no multi-page home desktop.
 2. Widgets live in three places:
    - **Home inline slot** (optional, setting On by default):
-     - On compact and medium windows, it is the first item of the home column: under the Glance header, and above the Favorites and the Media card (when present).
+     - On compact and medium windows, it is the first item of the home column: under the Glance header, and above the Media card (when present) and the Favorites.
      - **Post-1.0** (PLAN section 3): on expanded windows (`>= 840 dp`), it is inside the supporting pane instead. In 1.0, the one-column layout applies at every width.
      - On compact and medium windows, it holds at most **one** widget or **one** widget stack, so Favorites always stay within thumb reach in the lower part of the screen.
      - It leaves a horizontal margin that keeps the Rail's touch strip clear (`niagara.md` §8).

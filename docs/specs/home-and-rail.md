@@ -47,7 +47,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - The first favorite's place stays fixed at the column's top line, because favorites come first and do not depend on the length of the list. Home, Back and the rail's home entry bring the column back to rest (rules 9 and 32).
 3. The column's **top line** is where its first item starts at rest.
     - It is 4 dp under the header's measured bottom, whatever the header holds (a one-line or two-line clock, the date, the slot, any font scale). Home therefore stacks from the header down with no reserved gap (maintainer decision, 2026-12-14, replacing the fixed line a third of the way down).
-    - The header has 4 dp of bottom padding, and a row has 8 dp of space above its icon. With these, the visible free space between the last header line and the first icon is 32 dp. This is inside the design brief's 28–40 dp.
+    - The header's own bottom paddings are 4 dp each, and a row has 8 dp of space above its icon. With these, the visible free space between the last header line and the first icon is 32 dp. This is inside the design brief's 28–40 dp.
     - An empty slot above the favorites (setup cards, media card, widget) takes no height and no padding.
     - **Reason for the choice:** with 32 dp under the measured bottom, plus setup-card padding drawn with no card, the visible gap measured 69 dp on a phone (polish audit, 2026-12-15).
     - The header starts 32 dp under the status-bar inset (design brief section 1). It is left-aligned with the rows (rule 6) and, like the column, is the same for both thumb sides. It is a reserved slot that the glance header fills ([glance-header.md](glance-header.md)).
@@ -55,7 +55,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - The header scrolls away with the column (it is a layer above the first favorite, moved by the column's scroll). It is hidden while the rail scrubs (rule 31).
     - The gap was 16 dp until 2026-12-24. The last line of the header brings its own touch room, so the favorites looked detached from it (maintainer request).
 
-   **Moved block:** "Move clock & favorites" in the glance menu moves the header and the content under it together. The top line moves with them, so the column, the landing line (rule 15) and the rail (rule 21) follow.
+   **Moved block:** "Move clock and favorites" in the glance menu moves the header and the content under it together. The top line moves with them, so the column, the landing line (rule 15) and the rail (rule 21) follow.
 
    - A bar between the header and the favorites holds a reset button and a drag handle. A tap outside it, or Back, leaves this mode.
    - The handle also responds to the arrow keys and to the "Move up", "Move down" and "Done" accessibility actions.
@@ -323,7 +323,7 @@ Every touch has one owner from the moment it lands until the last finger lifts. 
     The classification never changes during the gesture.
 40. **Rail target:** the rail owns the touch at once, without waiting for movement.
     - At rest, the strip is excluded from the system back gesture.
-    - While Back has something to close, the strip is not excluded. A touch in the back region first waits to show its direction (rule 44a), and a touch that the system takes is a cancel (rules 44 and 54).
+    - While Back has something to close, the strip is not excluded. A touch in the back region first waits until its direction is known (rule 44a), and a touch that the system takes is a cancel (rules 44 and 54).
     - The list does not scroll, and no row sees the touch.
 41. **Row or Other target:** the touch is undecided until one of these happens: the finger moves more than the platform touch slop, the long-press time passes (platform default, 400 ms), or the finger lifts.
     - Lifting while undecided is a tap. The arbiter takes no action; the row's own click opens the app.

@@ -42,7 +42,7 @@ Every surface (favorites, the app list, the rail, search and the app sheet) read
 3. **Choice:** an app that is being installed for the first time gets no placeholder row. Reason: without `QUERY_ALL_PACKAGES`, the system does not give install-session details for a package that the launcher cannot yet see (see Platform notes).
 4. If a launch fails because the app was just removed, a snackbar says "{App} is no longer available" and the index checks that package again at once.
 5. **Labels.** A label is the system's label in the current language, with leading and trailing white space, line breaks and invisible formatting characters (bidirectional marks, zero-width characters) removed.
-   - A readable name is made from the package name if the label is empty, or is only the package name or the app's class name. Android falls back to the class name when a label cannot be loaded, for example from a notification posted before an update.
+   - A readable name is made from the package name if the label is empty, or is only the package name or the app's class name. Android falls back to one of these names when a label cannot be loaded, for example from a notification posted before an update.
    - The readable name is the last part of the package name that is not a generic word such as `com`, `android`, `app` or `debug`, with camel case split and the first letter capitalized (`com.sameerasw.essentials` reads Essentials).
    - The same rule applies everywhere DastLauncher shows another app's name: rows, notifications and their summary, the media card, pinned shortcuts, widgets and icon packs.
    - A package name is never shown as a name (maintainer feedback, 2026-12-21).
@@ -290,7 +290,7 @@ Android 15's launcher requirements are confirmed on the behavior changes page: a
 13. An update that renames a single-activity app's launcher activity keeps its favorite and custom name. A package with two launcher activities gives two entries, and hiding one leaves the other visible.
 14. Work profile: pausing from the row dims work apps within 1 s; tapping one, then "Turn on", opens it after the profile resumes. Without the home role, the switch is disabled and the app does not crash.
 15. Private Space (Android 15+ emulator): when locked, only the header shows, and searching a private app's name returns nothing. When the system locks the space on screen-off, no private name remains on screen or in search within 1 s.
-16. After these steps: unlock, launch a private app, lock, kill the process and export a backup. No private package name or label appears anywhere in the database, settings, files, cache directories, logs or the export (grep).
+16. Unlock the space, launch a private app, lock the space, kill the process and export a backup. After these steps, no private package name or label appears anywhere in the database, settings, files, cache directories, logs or the export (grep).
 17. On Android 16+ with the system's hide setting on, the locked space shows no header, and searching "soukromý prostor" offers unlock.
 18. An archived app shows the archived look; a tap leads to the system confirmation and "Restoring n %", then the normal look.
 19. Uninstall opens the system dialog: Cancel changes nothing, and confirming removes the entry. A system app offers no Uninstall.

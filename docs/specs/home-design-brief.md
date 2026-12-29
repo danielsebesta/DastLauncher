@@ -51,7 +51,7 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
   - about 20 dp of free space under the header, measured as it looks: from the text of the last header line to the first
     icon, paddings included (maintainer request, 2026-12-24; it was 32 dp before). The token is `HomeTokens.HeaderGap`,
     4 dp, because the header and the row bring 16 dp of their own.
-- Favorites are directly under the header, however short it is. "Move clock & favorites" moves both down into
+- Favorites are directly under the header, however short it is. "Move clock and favorites" moves both down into
   thumb reach.
 - At rest, home shows only: the header, the optional media card / widget, the favorites and the action button. No
   section letters, no list rows, no lone search icon in a top corner.

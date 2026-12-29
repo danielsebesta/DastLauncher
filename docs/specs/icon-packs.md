@@ -94,13 +94,13 @@ Words used in this spec:
     - The bitmap is never shaped, tinted or badged.
     - Only personal and work entries write one. A Private Space entry never does.
     - The cache is capped at 20 MB. The least recently used bitmap is removed first.
-27. **Memory** (maintainer decision, 2026-12-21).
+27. **Memory**
     - **Finished icons** are kept, keyed by entry, source, shape, accent, effective theme and size. Platform icons are not cached on disk in 1.0 (open question 2). A change of shape, accent, density or order drops the affected keys and redraws in one step.
     - **Prefetch:** icons are fetched ahead through one queue with two lanes.
       - The rows on screen (and the next few) go first and replace any older window that is still waiting.
       - The warmup of every listed app follows in small batches. It pauses whenever rows on screen ask, resumes where it stopped, and starts only once the shape and colors that Home draws with are known, so its icons are the ones Home asks for.
     - **First screen:** the icons of Home's first screen (at most 12 favorites, home-and-rail rule on coming back) are also held outside the size-limited cache, so they survive the image loader's own trim when Home goes to the background. They are dropped when the app is updated or forgotten, and under critical memory pressure (`TRIM_MEMORY_RUNNING_CRITICAL`, `TRIM_MEMORY_COMPLETE`).
-    - A private entry's icon is never held this way (app-index rule 63).
+    - A private entry's icon is never held (app-index rule 63) (maintainer decision, 2026-12-21).
 28. **Invalidation.** A pack whose version stamp (version code with last update time) has changed is read again. The old index and bitmaps are still used until the new index is ready, then both are replaced in one step. A pack that is uninstalled loses both at once. Neither case touches settings or per-app choices.
 29. **Guarantee:** a pack that is installed, updated or removed shows up on the Icons page within 1 s of the system event, or at the latest on the next return to Home. For the chosen pack, every visible icon is correct within 2 s of the event, with 300 apps and 5 000 mapped items on the reference emulator. Home never waits for a parse.
 
@@ -115,19 +115,19 @@ Words used in this spec:
 32. System uses the device's own mask, so icons match the rest of the phone. If the mask cannot be read, Rounded square is used.
 33. None of the shapes clips the 66 dp safe zone of the 108 dp layers. Circle may clip an icon whose art goes outside the safe zone, as on the system launcher.
 34. **A pack's own bitmap gets no plate and no mask.** It is drawn as the pack drew it, filling the icon box, with transparent corners left transparent. Reason: a pack draws its own shape and background. Masking it again clips art, and a plate shows through where the pack wanted none.
-35. **Legacy icons** (maintainer request, 2026-12-21). A legacy icon is scaled to fit inside the safe zone, centered on a plate, and masked. Before that it is fitted by its own drawing, not its canvas:
+35. **Legacy icons.** A legacy icon is scaled to fit inside the safe zone, centered on a plate, and masked. Before that it is fitted by its own drawing, not its canvas:
     - The visible bounds are centered and scaled to fill the tile, at most 2.5×, so that a tiny drawing is not enlarged into a blur.
     - A drawing that fills its bounds (a square) is scaled to 88–100 %, so it looks as large as a round one.
 
-    As a result, icons drawn with wide margins or with no margins end up the same size. The plate uses `surfaceContainerHigh` ([customisation.md](customisation.md) rule 21), follows the effective theme live, and scales with the icon.
-35a. **Web apps and pinned shortcuts** (maintainer decision, 2026-12-24).
+    As a result, icons drawn with wide margins or with no margins end up the same size (maintainer request, 2026-12-21). The plate uses `surfaceContainerHigh` ([customisation.md](customisation.md) rule 21), follows the effective theme live, and scales with the icon.
+35a. **Web apps and pinned shortcuts**
     - A web app that the browser installs as a package (a WebAPK) is an ordinary app and needs nothing special.
     - A web app that the browser only pins is a shortcut. Its picture is read without the badge of the browser (`LauncherApps.getShortcutIconDrawable`, never the badged variant) and drawn like an app's:
       - A maskable or adaptive picture (an adaptive drawable, or one the browser marks as adaptive) fills the chosen shape full bleed without a plate. Its foreground is not scaled down as rule 30 does for apps.
       - A plain picture stays whole on a plate (rule 35).
       - In the "Material You" look it becomes a glyph in the wallpaper's colors.
       - Contrast and inversion apply as well.
-    - A badge that a browser draws into the picture itself is not removed: nothing tells it apart from the picture, and cutting a corner would damage every other icon.
+    - A badge that a browser draws into the picture itself is not removed: nothing tells it apart from the picture, and cutting a corner would damage every other icon (maintainer decision, 2026-12-24).
 36. An adaptive icon never gets a plate. Its own background layer fills the shape. A picked image is center-cropped to a square and drawn through the shape, with no plate.
 37. Notification dots, progress rings and badges sit above the shaped icon and are not clipped by it.
 38. Icons are themed on every API level unless "Default" is chosen ([customisation.md](customisation.md) rule 20). There is no switch per pack.

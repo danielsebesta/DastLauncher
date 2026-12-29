@@ -23,8 +23,8 @@ this launcher works, but it encrypts its backup.
 
 ## 2. Behavior
 
-The import takes only what the home screen holds, never how it looks: favorites, folders, hidden apps, custom
-labels and the icon pack.
+The import takes only what the home screen holds: favorites, folders, hidden apps, custom labels and the icon pack.
+It never takes how the home screen looks.
 
 ### Entry and picking
 

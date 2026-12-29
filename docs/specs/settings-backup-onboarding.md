@@ -50,7 +50,7 @@ S9. Android can block access for apps installed outside a store: notification ac
 
 - When the install source says so, the notification card opens the guide of rules 21–23 after the first failed attempt.
 - In the same case, the usage card says the same in one sentence with a link to App info.
-- Otherwise the usage card offers "Is Android blocking it?".
+- Otherwise either card offers "Is Android blocking it?".
 
 S10. **Favorites.** The phone, messages, camera and browser apps are ticked at the top.
 

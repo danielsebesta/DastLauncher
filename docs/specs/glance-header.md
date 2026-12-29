@@ -57,7 +57,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 8. **Timer tap** (when a running timer replaces the date, rule 12): fires the timer notification's `contentIntent` (fallback: `AlarmClock.ACTION_SHOW_TIMERS`).
 9. **Search button:** opens Search (`search.md`). It cannot be disabled if no home gesture is bound to `"Open search"` (`settings-backup-onboarding.md` rule 36).
 10. **Unavailable target:** every tap tries its targets in order and stops at the first one that starts. If an app that the user chose is gone, the tap falls back to the default target of that line. The user's choice stays saved, so reinstalling the app brings it back. If nothing resolves, Home stays open and nothing happens.
-11. **Long-press:** long-pressing empty header text (clock, date, or adaptive slot) opens a compact Glance quick-settings modal bottom sheet. It has switches for Next event, Alarm, Battery and Weather, and a `"More options"` row that goes to Settings > Home > Glance header. The sheet also has `"Move clock & favourites"` ([home-and-rail.md](home-and-rail.md) rule 3).
+11. **Long-press:** long-pressing empty header text (clock, date, or adaptive slot) opens a compact Glance quick-settings modal bottom sheet. It has switches for Next event, Alarm, Battery and Weather, and a `"More options"` row that goes to Settings > Home > Glance header. The sheet also has `"Move clock and favorites"` ([home-and-rail.md](home-and-rail.md) rule 3).
 
 ### 2.3 How the header adapts
 

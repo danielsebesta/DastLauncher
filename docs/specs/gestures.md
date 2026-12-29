@@ -61,7 +61,7 @@ Words used in this spec:
 ### 2.2 Recognizing a gesture
 
 4. All distances are in dp and all times are the platform's, so they scale with screen density and the user's system settings.
-5. **Vertical swipe.** After the touch passes the touch slop, the gesture is vertical when the vertical travel is more than twice the horizontal travel. The binding runs on release. A terminal surface never opens in the middle of a gesture.
+5. **Vertical swipe.** After the touch passes the touch slop, the gesture is vertical when the vertical travel is more than twice the horizontal travel. The binding runs on release. A terminal surface never opens in the middle of a gesture. With every binding, one soft haptic fires when the action starts. A swipe that ends without an action is silent from start to end.
    - **Swipe bound to Open search:**
      - Home follows the finger continuously as a live surface.
      - Progress over 190 dp lifts Home while Search enters from below.
@@ -71,7 +71,6 @@ Words used in this spec:
      - Moving back lowers Home and the Search layer as the finger goes.
    - **Other bindings:**
      - The swipe counts when, on release, the finger has traveled at least 72 dp in the swipe's direction, or at least 40 dp at a release speed of 1000 dp/s or more.
-     - One soft haptic fires when the action starts. A swipe that ends without an action is silent from start to end.
      - Moving back under the mark before release cancels with no action, unless the finger then leaves with such a flick.
      - Flinging the finger back cancels at any distance.
 6. **A swipe never starts as a scroll.** A vertical swipe is recognized only when, at touch-down, the content under the finger cannot scroll in that direction.

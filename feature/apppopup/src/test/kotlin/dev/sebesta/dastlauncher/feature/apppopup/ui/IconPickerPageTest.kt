@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -31,28 +30,25 @@ class IconPickerPageTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
 
     @Test
-    fun listsSystemPacksAndSymbolsAndMarksTheCurrentChoice() {
-        show(IconSelection.Symbol("home"))
+    fun listsSystemAndPacksWithoutASymbolGrid() {
+        show(IconSelection.System)
 
         compose.onNodeWithText(context.getString(R.string.apppopup_icon_system)).assertExists()
         compose.onNodeWithText("Sample icons").assertExists()
         compose.onNodeWithText("Themed icons").assertExists()
-        compose.onNodeWithContentDescription(context.getString(IconsR.string.material_symbol_home)).assertIsSelected()
-        compose.onNodeWithContentDescription(context.getString(IconsR.string.material_symbol_star)).assertExists()
+        compose.onNodeWithContentDescription(context.getString(IconsR.string.material_symbol_star)).assertDoesNotExist()
     }
 
     @Test
-    fun choosingAPackASymbolOrSystemReportsThatChoice() {
+    fun choosingAPackOrSystemReportsThatChoice() {
         show(IconSelection.System)
 
         compose.onNodeWithText("Sample icons").performClick()
-        compose.onNodeWithContentDescription(context.getString(IconsR.string.material_symbol_star)).performClick()
         compose.onNodeWithText(context.getString(R.string.apppopup_icon_system)).performClick()
 
         assertEquals(
             listOf(
                 IconChoice.Pack("example.pack", "inbox", themed = false),
-                IconChoice.Symbol("star"),
                 IconChoice.System,
             ),
             chosen,

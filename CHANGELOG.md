@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Changed
+- The Change icon sheet no longer lists Material symbols. A symbol you chose before stays until you pick something else.
 - The clock header shows the temperature and the battery without a dot in front of the number.
 
 ### Fixed

@@ -60,10 +60,6 @@ class AppSheetMappingTest {
     @Test
     fun anIconChoiceBecomesTheStoredPerAppChoiceAndSystemClearsIt() {
         assertEquals(
-            HomeEvent.ChangeAppIcon(app, PerAppIconChoice.BundledSymbol("home")),
-            AppPopupEvent.ChooseIcon(IconChoice.Symbol("home")).toHomeEvent(app),
-        )
-        assertEquals(
             HomeEvent.ChangeAppIcon(
                 app,
                 PerAppIconChoice.PackDrawable("example.pack", "inbox", loads = true, themed = false),
@@ -82,7 +78,6 @@ class AppSheetMappingTest {
             HomeEvent.ChangeAppIcon(app, PerAppIconChoice.Automatic),
             AppPopupEvent.ResetIcon.toHomeEvent(app),
         )
-        assertNull(AppPopupEvent.ChooseIcon(IconChoice.Symbol("missing_symbol")).toHomeEvent(app))
         assertNull(AppPopupEvent.ChooseIcon(IconChoice.Monogram("123")).toHomeEvent(app))
         val own = app.copy(isSelf = true)
         val private = app.copy(profileKind = ProfileKind.Private)

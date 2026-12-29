@@ -23,6 +23,15 @@ class HomeMetricsRailTest {
     }
 
     @Test
+    fun theRailMayFollowAFingerFromTheStatusBarToTheNavigationInset() {
+        val metrics = metrics(width = 360f, height = 780f, entries = 10)
+
+        assertEquals(metrics.topInset, metrics.layout.travelTop, 0f)
+        assertEquals(metrics.windowHeight - metrics.bottomInset, metrics.layout.travelBottom, 0f)
+        assertTrue(metrics.layout.travelBottom > metrics.layout.geometry.bottom)
+    }
+
+    @Test
     fun aTightRailStandsAboveTheButtonAndKeepsEveryLetterApart() {
         PHONES.forEach { (width, height) ->
             val rail = metrics(width, height, FULL_ALPHABET, RailLook(spacingPercent = 0)).layout.geometry

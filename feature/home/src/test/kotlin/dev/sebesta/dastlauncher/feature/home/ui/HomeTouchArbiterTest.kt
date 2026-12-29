@@ -43,7 +43,8 @@ class HomeTouchArbiterTest {
     private var thumbSide by mutableStateOf(ThumbSide.Right)
     private var layoutDirection by mutableStateOf(LayoutDirection.Ltr)
 
-    private fun setContent(favourite: Boolean) {
+    private fun setContent(favourite: Boolean, inRailZone: Boolean = false) {
+        val row = TouchTarget.Row("row", favourite)
         compose.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
                 Box(
@@ -56,7 +57,7 @@ class HomeTouchArbiterTest {
                             searchFromColumn = false,
                         ),
                         longPressMillis = 300L,
-                        classify = { TouchTarget.Row("row", favourite) },
+                        classify = { if (inRailZone) TouchTarget.RowInRailZone(row) else row },
                         onEffect = { effects += it },
                     ).size(200.dp),
                 ) {
@@ -207,6 +208,53 @@ class HomeTouchArbiterTest {
 
         assertTrue(effects.firstOrNull() is ArbiterEffect.RailDown)
         compose.onNodeWithTag("zone").performTouchInput { up(0) }
+    }
+
+    @Test
+    fun aSlideThatBecomesTheRailsTakesThePressFromTheRow() {
+        setContent(favourite = true, inRailZone = true)
+
+        compose.onNodeWithTag("zone").performTouchInput {
+            down(center)
+            moveBy(Offset(0f, 60f))
+            moveBy(Offset(0f, -60f), delayMillis = 900)
+            up()
+        }
+        compose.waitForIdle()
+
+        assertEquals(0, clicks)
+        assertTrue(effects.first() is ArbiterEffect.RailDown)
+        assertEquals(ArbiterEffect.RailUp, effects.last())
+        assertTrue(effects.none { it is ArbiterEffect.LongPressed })
+    }
+
+    @Test
+    fun aSlideThatOnlyShowsInTheLiftIsNotAClickToo() {
+        setContent(favourite = true, inRailZone = true)
+
+        compose.onNodeWithTag("zone").performTouchInput {
+            down(center)
+            updatePointerBy(0, Offset(0f, 60f))
+            up()
+        }
+        compose.waitForIdle()
+
+        assertEquals(ArbiterEffect.RailUp, effects.last())
+        assertEquals(0, clicks)
+    }
+
+    @Test
+    fun aTapInTheRailZoneStillClicksTheRow() {
+        setContent(favourite = true, inRailZone = true)
+
+        compose.onNodeWithTag("zone").performTouchInput {
+            down(center)
+            up()
+        }
+        compose.waitForIdle()
+
+        assertEquals(1, clicks)
+        assertTrue(effects.isEmpty())
     }
 
     @Test

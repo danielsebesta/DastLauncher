@@ -118,7 +118,7 @@ internal fun homeMetrics(
         touchWidth = preferences.railWidthDp.dp,
         thumbSide = preferences.thumbSide,
         look = preferences.railLook,
-    )
+    ).movableWithin(top = window.topInset, bottom = window.height - window.bottomInset)
     HomeMetrics(
         layout = layout,
         windowHeight = window.height,

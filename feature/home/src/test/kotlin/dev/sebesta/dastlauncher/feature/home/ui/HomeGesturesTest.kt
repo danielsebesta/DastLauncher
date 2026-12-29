@@ -95,6 +95,30 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun aRowInTheOtherEdgeReachIsARowUntilTheFingerSlides() {
+        gestures.controller.otherSideReach = 120f
+        gestures.otherBackEdgeWidth = 60
+        bounds.update(RowLayer.AppList, "row") { Rect(36f, 1550f, 900f, 1700f) }
+        val row = TouchTarget.RowInRailZone(TouchTarget.Row("row"))
+
+        assertEquals(row, gestures.classify(Offset(50f, 1600f)))
+        assertEquals(row, gestures.classify(Offset(90f, 1600f)))
+        assertEquals(TouchTarget.Row("row"), gestures.classify(Offset(130f, 1600f)))
+        assertEquals(TouchTarget.Rail, gestures.classify(Offset(90f, 1720f)))
+    }
+
+    @Test
+    fun theHeaderAndTheButtonStayAheadOfARowInTheOtherEdgeReach() {
+        gestures.controller.otherSideReach = 120f
+        bounds.update(RowLayer.AppList, "row") { Rect(36f, 1550f, 900f, 1700f) }
+
+        gestures.headerBounds = { Rect(0f, 1500f, 1080f, 1650f) }
+        assertEquals(TouchTarget.Header, gestures.classify(Offset(90f, 1600f)))
+        gestures.actionButtonBounds = Rect(0f, 1500f, 200f, 1650f)
+        assertEquals(TouchTarget.ActionButton, gestures.classify(Offset(90f, 1600f)))
+    }
+
+    @Test
     fun anUpwardSwipeFromEmptySpaceAsksForSearchWithOneVibration() {
         swipeUpFrom(y = 800f)
 

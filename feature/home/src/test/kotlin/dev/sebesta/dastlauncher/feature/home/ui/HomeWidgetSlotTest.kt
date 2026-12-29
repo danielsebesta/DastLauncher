@@ -190,7 +190,7 @@ class HomeWidgetSlotTest {
 
         assertEquals(0f, widgetBounds.left, 1f)
         assertEquals(windowWidth, widgetBounds.right, 1f)
-        assertEquals((48f - Sizes.RowPlateInset.value) * 3f, firstRowBounds.left, 1f)
+        assertEquals((24f - Sizes.RowPlateInset.value) * 3f, firstRowBounds.left, 1f)
     }
 }
 

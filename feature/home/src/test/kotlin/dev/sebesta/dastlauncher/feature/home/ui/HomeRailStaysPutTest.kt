@@ -51,7 +51,7 @@ class HomeRailStaysPutTest {
         compose.onRoot().performTouchInput { down(atRest.center) }
         assertEquals("on touch-down", atRest, rail())
         compose.onRoot().performTouchInput { moveTo(Offset(atRest.center.x, atRest.bottom + 40f)) }
-        assertEquals("past the last letter", atRest, rail())
+        assertEquals("the touch strip, past the last letter", atRest, rail())
         compose.onRoot().performTouchInput { moveTo(Offset(atRest.left - 200f, atRest.center.y)) }
         assertEquals("while scrubbing", atRest, rail())
         compose.onRoot().performTouchInput { up() }

@@ -26,7 +26,7 @@ object RailTokens {
     val GlyphShadowRadius = 2.dp
     val GlyphShadowDy = 1.dp
     const val GLYPH_SHADOW_ALPHA = 0.35f
-    val BubbleGlyphSize = 24.dp
+    val BubbleGlyphSize = 20.dp
     const val WAVE_BASE_SHARE = 0.25f
     const val WAVE_PEAK_SHARE = 1f
     const val BUBBLE_HIDDEN_SCALE = 0.5f

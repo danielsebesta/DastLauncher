@@ -99,6 +99,8 @@ internal class HomeGestures(
     var suggestionsByKey: Map<String, AppEntry> = emptyMap()
     var optionsOpen = false
     var swipeUpAction: GestureAction = GestureAction.OpenSearch
+    var swipeDownAction: GestureAction = GestureAction.NotificationShade
+    var longPressAction: GestureAction = GestureAction.OpenHomeMenu
     var rowSwipeTowardThumbAction: GestureAction = GestureAction.OpenAppSheet
     var rowSwipeTowardOtherAction: GestureAction = GestureAction.OpenAppSheet
     var eventTimeMs: Long? = null
@@ -226,8 +228,10 @@ internal class HomeGestures(
         if (effect !is ArbiterEffect.EmptySpaceTapped) emptySpaceDoubleTap.clear()
         when (effect) {
             ArbiterEffect.EmptySpaceLongPressed -> if (!touchStartedInSystemRegion) {
-                touchHaptics.perform(DastHaptic.LongPress)
-                onEvent(HomeEvent.HomeMenuRequested)
+                longPressAction.toHomeEvent()?.let { event ->
+                    touchHaptics.perform(DastHaptic.LongPress)
+                    onEvent(event)
+                }
             }
 
             is ArbiterEffect.EmptySpaceTapped -> {
@@ -257,7 +261,7 @@ internal class HomeGestures(
             ArbiterEffect.EmptySpaceSwipeUpCommitted, ArbiterEffect.EmptySpaceSwipeDownCommitted -> {
                 val downward = effect == ArbiterEffect.EmptySpaceSwipeDownCommitted
                 val ignored = touchStartedInSystemRegion || (!downward && motion?.searchDragEnabled == true)
-                val event = if (downward) HomeEvent.NotificationShadeRequested else swipeUpAction.toHomeEvent()
+                val event = (if (downward) swipeDownAction else swipeUpAction).toHomeEvent()
                 if (ignored || touchCaughtTheList || event == null) return true
                 touchHaptics.perform(DastHaptic.GestureThreshold)
                 onEvent(event)
@@ -479,6 +483,8 @@ internal fun rememberHomeGestures(
     SideEffect { gestures.drag.sync(gestures.favouriteKeys) }
     gestures.optionsOpen = state.sheetOpen
     gestures.swipeUpAction = state.gestures.swipeUp
+    gestures.swipeDownAction = state.gestures.swipeDown
+    gestures.longPressAction = state.gestures.longPress
     gestures.rowSwipeTowardThumbAction = state.gestures.rowSwipeTowardThumb
     gestures.rowSwipeTowardOtherAction = state.gestures.rowSwipeTowardOther
     gestures.doubleTapAction = state.gestures.doubleTap

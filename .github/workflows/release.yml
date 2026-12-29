@@ -110,3 +110,20 @@ jobs:
             --title "DastLauncher $GITHUB_REF_NAME" \
             --notes-file "$NOTES" \
             $PRERELEASE
+
+      - name: Upload the APK to VirusTotal
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+        run: |
+          if [ -z "$VIRUSTOTAL_API_KEY" ]; then
+            echo "::notice::VIRUSTOTAL_API_KEY is not set, skipping the upload to VirusTotal"
+            exit 0
+          fi
+          if ! curl --fail --silent --show-error --retry 3 --max-time 90 --output /dev/null \
+            --header "x-apikey: $VIRUSTOTAL_API_KEY" \
+            --form "file=@dist/DastLauncher-$GITHUB_REF_NAME.apk" \
+            https://www.virustotal.com/api/v3/files; then
+            echo "::warning::The upload to VirusTotal failed"
+          fi

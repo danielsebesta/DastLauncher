@@ -112,6 +112,11 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
         tracker[key]?.let { it.controller.transportControls().stop() }
     }
 
+    override fun seekTo(positionMs: Long) {
+        val state = tracker[builder.visibleKey ?: return] ?: return
+        if (state.transportActions.supportsSeek) state.controller.transportControls().seekTo(positionMs)
+    }
+
     override fun hideCard() {
         val state = tracker[builder.visibleKey ?: return] ?: return
         tracker.put(state.hiddenByUser())

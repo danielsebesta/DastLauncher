@@ -7,6 +7,7 @@ internal data class MediaTransportActions(
     val supportsPause: Boolean = false,
     val supportsPlayPause: Boolean = false,
     val supportsStop: Boolean = false,
+    val supportsSeek: Boolean = false,
 ) {
     fun canSkipToPrevious(): Boolean = supportsSkipToPrevious
 

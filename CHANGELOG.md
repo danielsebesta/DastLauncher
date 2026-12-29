@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- Tap or drag the progress line of the media card to move to another place in the track, when the player supports it.
 - The alphabet also works from the other edge of the screen: start your slide there and it moves to that side until you lift your finger. Apps on Home start a little further from the left edge to make room.
 
 ### Changed

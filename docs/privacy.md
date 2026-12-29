@@ -68,11 +68,10 @@ the rest of the launcher works:
   show screen-time style information. Without it, ordering falls back
   to non-usage signals.
 - **Calendar (`READ_CALENDAR`)** — shows your next event under the
-  clock and finds events in search. Events are read when shown and are
-  not stored.
-- **Bluetooth (`BLUETOOTH_CONNECT`)** — shows the battery of connected
-  headphones or a watch under the clock. The launcher never scans for
-  devices.
+  clock. Events are read when shown and are not stored.
+- **Bluetooth (`BLUETOOTH_CONNECT`, and `BLUETOOTH` on Android 11 and
+  older)** — shows the battery of connected headphones or a watch under
+  the clock. The launcher never scans for devices.
 - **Steps (`android.permission.health.READ_STEPS`)** — shows today's
   number of steps from Health Connect next to the date, on Android 14
   and newer. Off until you turn it on. The number is read only while
@@ -82,22 +81,36 @@ the rest of the launcher works:
 - **Contacts (`READ_CONTACTS`)** — lets search match contact names
   in memory. Nothing is written to disk from your contacts. Without
   it, search simply does not return people.
+- **Notifications (`POST_NOTIFICATIONS`)** — posts the scheduled
+  notification summary, which contains counts only. The summary is off
+  until you turn it on.
+- **Accessibility service (`BIND_ACCESSIBILITY_SERVICE`)** — an access you
+  can grant in Android system settings. It locks the screen when you use
+  an action that is set to "Lock screen". It never reads your screen,
+  typing, or apps.
+- **NFC (`NFC`)** — reads the number of an NFC tag that you bind to a
+  mode, so the tag can turn the mode on.
+- **Wallpaper (`SET_WALLPAPER`)** — sets the picture you chose for a mode
+  when that mode turns on.
+- **Status bar (`EXPAND_STATUS_BAR`)** — opens the notification shade or
+  the quick settings when you use an action for it.
+- **Uninstall (`REQUEST_DELETE_PACKAGES`)** — opens Android's uninstall
+  dialog for an app you chose. Android always asks you to confirm.
 - **Access hidden profiles (`ACCESS_HIDDEN_PROFILES`)** — lets the
   private profile appear through Android's launcher APIs on versions
   that require it, together with the home role. It does not grant
   access to the contents of private-profile apps.
 - **Home role** — a launcher has to be the default home app.
   Android asks you to confirm this.
+- **Internal receiver protection
+  (`dev.sebesta.dastlauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`)** —
+  added by an Android library. It stops other apps from sending messages
+  to the launcher's internal receivers and gives access to nothing.
 
 The app intentionally does not request `INTERNET` or the broad
 `QUERY_ALL_PACKAGES` package-visibility permission. The launcher
 discovers launchable apps and icon packs through narrow intent
 queries instead.
-
-<!-- Maintainer: before first release, re-check this list line by
-     line against the merged release manifest. This draft is grounded
-     in the module manifests available offline at writing time; the
-     app module manifest was not part of that snapshot. -->
 
 ## Data deletion
 

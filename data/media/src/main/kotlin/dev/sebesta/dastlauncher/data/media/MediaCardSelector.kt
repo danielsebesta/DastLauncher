@@ -107,6 +107,7 @@ internal object MediaCardSelector {
             nextEnabled = actions.canSkipToNext(),
             stopIncluded = stopIncluded,
             stopEnabled = stopIncluded && actions.canStop(),
+            seekEnabled = actions.supportsSeek,
         )
     }
 }

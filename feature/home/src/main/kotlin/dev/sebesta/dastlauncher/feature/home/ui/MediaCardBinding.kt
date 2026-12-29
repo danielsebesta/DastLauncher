@@ -23,6 +23,7 @@ internal fun HomeMediaCard.toCardState(): MediaCardState {
         progress = MediaCardProgress(
             positionMs = content.positionMs,
             durationMs = content.durationMs,
+            seekable = transport.seekEnabled && content.durationMs > 0,
         ),
         transport = MediaCardTransport(
             showPrevious = transport.previousEnabled,

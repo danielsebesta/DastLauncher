@@ -9,6 +9,8 @@ sealed interface MediaCardEvent {
 
     data object Stop : MediaCardEvent
 
+    data class SeekTo(val positionMs: Long) : MediaCardEvent
+
     data object OpenSession : MediaCardEvent
 
     data object Show : MediaCardEvent

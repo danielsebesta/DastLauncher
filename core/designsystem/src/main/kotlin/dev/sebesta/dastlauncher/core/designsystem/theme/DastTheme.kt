@@ -1,24 +1,16 @@
 package dev.sebesta.dastlauncher.core.designsystem.theme
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.Color
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OnWallpaperColors
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.resolveOnWallpaperColors
-
-internal const val WALLPAPER_CARD_CONTAINER_ALPHA = 0.80f
 
 object DastTheme {
     val onWallpaperColors: OnWallpaperColors
         @Composable @ReadOnlyComposable
         get() = LocalOnWallpaperColors.current
-
-    val wallpaperCardContainerColor: Color
-        @Composable @ReadOnlyComposable
-        get() = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = WALLPAPER_CARD_CONTAINER_ALPHA)
 
     val hapticsEnabled: Boolean
         @Composable @ReadOnlyComposable

@@ -13,7 +13,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.LocalInsideWallpaper
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
 @Composable
@@ -25,7 +24,7 @@ fun WallpaperCardSurface(
     Surface(
         modifier = modifier,
         shape = shape,
-        color = DastTheme.wallpaperCardContainerColor,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
         CompositionLocalProvider(LocalInsideWallpaperCard provides true) {

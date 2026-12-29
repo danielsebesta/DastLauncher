@@ -45,8 +45,7 @@ internal fun TrackIdentity(
 ) {
     val titleStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
     val artistStyle = MaterialTheme.typography.bodyMedium
-    val titleColor = LocalContentColor.current
-    val artistColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val textColor = LocalContentColor.current
     val reducedMotion = DastTheme.reducedMotion
     val effects = if (reducedMotion) snap() else MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = if (reducedMotion) snap() else MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
@@ -83,8 +82,8 @@ internal fun TrackIdentity(
                 .trackTextMotion(shown, entered, left, direction)
                 .clearAndSetSemantics { },
         ) {
-            TrackTextLine(text = track.title, style = titleStyle, color = titleColor)
-            TrackTextLine(text = track.artist, style = artistStyle, color = artistColor)
+            TrackTextLine(text = track.title, style = titleStyle, color = textColor)
+            TrackTextLine(text = track.artist, style = artistStyle, color = textColor)
         }
     }
 }

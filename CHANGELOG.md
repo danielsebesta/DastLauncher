@@ -8,6 +8,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Changed
 - The Change icon sheet no longer lists Material symbols. A symbol you chose before stays until you pick something else.
 - The clock header shows the temperature and the battery without a dot in front of the number.
+- The media card is a solid card in the colors of your wallpaper, with a hint of the cover next to it. The wallpaper no longer shows through it. The other cards on Home are solid too.
 - Apps on Home start closer to the left edge again. The slide from that edge starts within a narrower strip.
 - A slide from the other edge of the screen now moves through the alphabet where it is, instead of carrying the letters across to your finger. When you start on an app there, a tap, a long press, or a sideways swipe still works on the app.
 - Slide past the top or bottom of the alphabet and it follows your finger up or down the screen.

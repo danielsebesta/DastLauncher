@@ -166,13 +166,11 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
       - Black bars around a video still are cut off when both opposite sides have one, they are about the same size and the picture starts with a straight edge. So a dark cover or a mark on black stays whole.
       - A read-only 2 dp progress hairline when `METADATA_KEY_DURATION > 0`.
     - **Surface and layout:**
-      - The card is one compact translucent surface: the shared wallpaper card container, `surfaceContainer` at 80 %, as the other cards on Home, with a large shape on the top corners and extra-small on the bottom corners.
-      - It is about 72 dp tall. The wallpaper shows through, but no text or control sits straight on it, and the card takes little of Home.
-      - It has one row: a 48 dp rounded cover at the start, the title and artist (one line each) in the middle and the controls at the end.
-    - **Background:**
-      - Behind the content, the cover shows lightly blurred (12 dp) and enlarged at 28 % opacity, so its colors tint the card.
-      - The blur is drawn from a copy of the cover shrunk to at most 96 px on its longest side, made once per artwork, so the GPU never blurs a full-size cover.
-      - It crossfades with the track. It is left out below Android 12, where it cannot be blurred, and when artwork is hidden.
+      - The card is solid `secondaryContainer` with `onSecondaryContainer` content. The top corners are large and the bottom corners are extra-small. The other Home cards use solid `surfaceContainer`.
+      - It is about 72 dp tall. One row holds a 48 dp rounded cover at the start, one line each for the title and artist, and the controls at the end.
+    - **Cover color:**
+      - The color near the cover uses its hue and limited chroma in OKLab (at most 0.075), with the lightness of the container. It fades into plain `secondaryContainer` toward the controls. Black-and-white artwork leaves the container color unchanged.
+      - A copy no larger than 6 px on its longest side provides the color without showing the shape of the artwork. It is generated once per artwork and theme, uses a 12 dp blur, and crossfades with the track. Android 10 and 11 and hidden artwork omit the effect.
     - **Progress line:** a straight 2 dp hairline along the card's whole bottom edge, from side to side, which the small bottom corners leave uncut. It has no wave, thumb or seeking (maintainer decision, 2026-12-20, replacing the wave and the seekable line of 2026-12-19).
     - **Tap and swipe:**
       - A tap anywhere on the card except its buttons opens the playing app. First it uses `controller.sessionActivity`, sent with the options that let a visible launcher start it on Android 14+. When there is none or it was canceled, it uses `LauncherApps.startMainActivity` for `controller.packageName`. Both open from the card.
@@ -185,7 +183,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
       - The cover, title and artist slide gently in the skip's direction (next rightwards, previous leftwards, whether the skip came from a transport button or the player itself). They crossfade and scale together. The progress hairline springs back to the new track's position instead of jumping.
       - Rapid skipping retargets the running transition to the last track without queueing the ones between.
       - The new cover opens over the old one as a growing circle from the side the track comes from, and settles from a slight zoom while the old one drifts away beneath it (maintainer decision, 2026-12-21).
-      - The old cover, and the tint made from it, stays up to 600 ms while the next track's artwork is still loading. The same picture sent again starts no transition.
+      - The old cover, and its color, stays up to 600 ms while the next track's artwork is still loading. The same picture sent again starts no transition.
       - A track without artwork morphs to a glyph in the same cover slot, so the card never flashes empty or changes width. Hiding artwork in settings still omits the slot.
       - Under reduced motion the swap is instant with no movement.
       - TalkBack announces the new title and artist politely, and only once the track has stopped changing. So skipping through a queue reads out only the track the user lands on. The outgoing track leaves the semantics tree while it animates away.

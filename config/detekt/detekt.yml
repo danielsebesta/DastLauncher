@@ -99,6 +99,7 @@ Compose:
       - LocalSheetExit
       - LocalSettingHighlight
       - LocalSettingsPageScroll
+      - LocalBuildMark
       - LocalSystemBarIconsHost
       - LocalWidgetColumnPadding
   CompositionLocalNaming:

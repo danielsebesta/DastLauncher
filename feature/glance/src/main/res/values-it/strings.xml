@@ -45,10 +45,10 @@
   <string name="glance_menu_go_to_favourites">Vai ai preferiti</string>
   <string name="glance_menu_settings">Impostazioni di DastLauncher</string>
   <string name="glance_slot_alarm">Sveglia %1$s</string>
-  <string name="glance_slot_charging">In carica · %1$d%%</string>
-  <string name="glance_slot_low_battery">Batteria scarica · %1$d%%</string>
-  <string name="glance_slot_battery_saver">Risparmio energetico · %1$d%%</string>
-  <string name="glance_slot_battery_percent">Batteria · %1$d%%</string>
+  <string name="glance_slot_charging">In carica %1$d%%</string>
+  <string name="glance_slot_low_battery">Batteria scarica %1$d%%</string>
+  <string name="glance_slot_battery_saver">Risparmio energetico %1$d%%</string>
+  <string name="glance_slot_battery_percent">Batteria %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Mostra il prossimo evento</string>
   <string name="glance_do_not_disturb_on">Non disturbare attivo</string>
@@ -248,7 +248,6 @@
     <item quantity="many">%1$s di passi</item>
   </plurals>
   <string name="glance_action_open_weather">Apri meteo</string>
-  <string name="glance_weather_chip">· %1$s</string>
   <string name="glance_weather_spoken">%1$s, %2$s</string>
   <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
   <string name="glance_weather_clear">Sereno</string>

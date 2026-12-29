@@ -36,10 +36,10 @@
     <string name="glance_menu_go_to_favourites">Favorilere git</string>
     <string name="glance_menu_settings">DastLauncher ayarları</string>
     <string name="glance_slot_alarm">Alarm %1$s</string>
-    <string name="glance_slot_charging">Şarj oluyor · %%%1$d</string>
-    <string name="glance_slot_low_battery">Pil az · %%%1$d</string>
-    <string name="glance_slot_battery_saver">Pil tasarrufu · %%%1$d</string>
-    <string name="glance_slot_battery_percent">Pil · %%%1$d</string>
+    <string name="glance_slot_charging">Şarj oluyor %%%1$d</string>
+    <string name="glance_slot_low_battery">Pil az %%%1$d</string>
+    <string name="glance_slot_battery_saver">Pil tasarrufu %%%1$d</string>
+    <string name="glance_slot_battery_percent">Pil %%%1$d</string>
     <string name="glance_slot_calendar_event">%1$s · %2$s</string>
     <string name="glance_slot_calendar_prompt">Sıradaki etkinliği göster</string>
     <string name="glance_do_not_disturb_on">Rahatsız Etmeyin açık</string>
@@ -242,7 +242,6 @@
     <item quantity="other">%1$s adım</item>
   </plurals>
   <string name="glance_action_open_weather">Hava durumunu aç</string>
-  <string name="glance_weather_chip">· %1$s</string>
   <string name="glance_weather_spoken">%1$s, %2$s</string>
   <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
   <string name="glance_weather_clear">Açık</string>

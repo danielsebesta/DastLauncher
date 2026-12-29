@@ -48,10 +48,10 @@
   <string name="glance_menu_settings">Налаштування DastLauncher</string>
 
   <string name="glance_slot_alarm">Будильник %1$s</string>
-  <string name="glance_slot_charging">Заряджання · %1$d%%</string>
-  <string name="glance_slot_low_battery">Низький заряд · %1$d%%</string>
-  <string name="glance_slot_battery_saver">Енергозбереження · %1$d%%</string>
-  <string name="glance_slot_battery_percent">Акумулятор · %1$d%%</string>
+  <string name="glance_slot_charging">Заряджання %1$d%%</string>
+  <string name="glance_slot_low_battery">Низький заряд %1$d%%</string>
+  <string name="glance_slot_battery_saver">Енергозбереження %1$d%%</string>
+  <string name="glance_slot_battery_percent">Акумулятор %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Показати наступну подію</string>
   <string name="glance_do_not_disturb_on">Режим «Не турбувати» увімкнено</string>
@@ -259,7 +259,6 @@
     <item quantity="other">%1$s кроку</item>
   </plurals>
   <string name="glance_action_open_weather">Відкрити погоду</string>
-  <string name="glance_weather_chip">· %1$s</string>
   <string name="glance_weather_spoken">%1$s, %2$s</string>
   <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
   <string name="glance_weather_clear">Ясно</string>

@@ -44,10 +44,10 @@
   <string name="glance_menu_go_to_favourites">Ugrás a kedvencekhez</string>
   <string name="glance_menu_settings">A DastLauncher beállításai</string>
   <string name="glance_slot_alarm">Ébresztő: %1$s</string>
-  <string name="glance_slot_charging">Töltés · %1$d %%</string>
-  <string name="glance_slot_low_battery">Alacsony akkumulátorszint · %1$d %%</string>
-  <string name="glance_slot_battery_saver">Akkumulátorkímélő · %1$d %%</string>
-  <string name="glance_slot_battery_percent">Akkumulátor · %1$d %%</string>
+  <string name="glance_slot_charging">Töltés %1$d %%</string>
+  <string name="glance_slot_low_battery">Alacsony akkumulátorszint %1$d %%</string>
+  <string name="glance_slot_battery_saver">Akkumulátorkímélő %1$d %%</string>
+  <string name="glance_slot_battery_percent">Akkumulátor %1$d %%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Következő esemény megjelenítése</string>
   <string name="glance_do_not_disturb_on">Ne zavarjanak bekapcsolva</string>
@@ -242,7 +242,6 @@
     <item quantity="other">%1$s lépés</item>
   </plurals>
   <string name="glance_action_open_weather">Időjárás megnyitása</string>
-  <string name="glance_weather_chip">· %1$s</string>
   <string name="glance_weather_spoken">%1$s, %2$s</string>
   <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
   <string name="glance_weather_clear">Derült</string>

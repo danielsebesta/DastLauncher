@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.glance
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import javax.inject.Inject
 
@@ -24,6 +25,12 @@ internal class GlanceIntents @Inject constructor() {
 
     fun event(event: GlanceSlot.CalendarEvent): List<Intent> =
         listOf(calendarEventIntent(event), calendarAtIntent(event.beginMillis), calendarAppIntent())
+
+    fun weather(): List<Intent> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        listOf(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_WEATHER))
+    } else {
+        emptyList()
+    }
 
     fun battery(): List<Intent> = listOf(
         Intent(Intent.ACTION_POWER_USAGE_SUMMARY),

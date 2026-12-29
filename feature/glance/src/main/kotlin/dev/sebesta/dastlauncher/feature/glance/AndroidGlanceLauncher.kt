@@ -37,8 +37,11 @@ internal class AndroidGlanceLauncher @Inject constructor(
 
     override fun openDoNotDisturb() = start(intents.doNotDisturb())
 
-    override fun openWeather(packageName: String?) =
-        start(listOfNotNull(packageName?.let(context.packageManager::getLaunchIntentForPackage)))
+    override fun openWeather(packageName: String?) = start(
+        listOfNotNull(packageName?.let(context.packageManager::getLaunchIntentForPackage)) +
+            intents.weather() +
+            KNOWN_WEATHER_PACKAGES.mapNotNull(context.packageManager::getLaunchIntentForPackage),
+    )
 
     override fun openSteps(sourcePackage: String?) {
         val sourceApp = sourcePackage?.let(context.packageManager::getLaunchIntentForPackage)
@@ -59,6 +62,8 @@ internal class AndroidGlanceLauncher @Inject constructor(
         }
     }
 }
+
+private val KNOWN_WEATHER_PACKAGES = listOf("org.breezyweather", "com.ominous.quickweather")
 
 private fun Intent.started(context: Context): Boolean = try {
     context.startActivity(Intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

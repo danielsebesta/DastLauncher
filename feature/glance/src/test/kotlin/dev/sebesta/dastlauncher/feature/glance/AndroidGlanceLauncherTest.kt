@@ -181,6 +181,32 @@ internal class AndroidGlanceLauncherTest {
     }
 
     @Test
+    fun weatherWithoutAKnownSenderOpensTheSystemWeatherApp() {
+        install("weather", Intent.ACTION_MAIN) {
+            addCategory(Intent.CATEGORY_LAUNCHER)
+            addCategory(Intent.CATEGORY_APP_WEATHER)
+        }
+
+        launcher.openWeather(null)
+
+        assertTrue(started()?.selector?.categories.orEmpty().contains(Intent.CATEGORY_APP_WEATHER))
+    }
+
+    @Test
+    fun weatherFallsBackToAProviderThatDoesNotDeclareItself() {
+        val quickWeather = ComponentName("com.ominous.quickweather", "com.ominous.quickweather.Main")
+        packages.addActivityIfNotPresent(quickWeather)
+        packages.addIntentFilterForActivity(
+            quickWeather,
+            IntentFilter(Intent.ACTION_MAIN).apply { addCategory(Intent.CATEGORY_LAUNCHER) },
+        )
+
+        launcher.openWeather(null)
+
+        assertEquals(quickWeather, started()?.component)
+    }
+
+    @Test
     fun aPhoneWithNothingToOpenStaysOnHome() {
         launcher.openTap(GlanceTapAction.OpenClockApp, GlanceTapAction.ClockDefault, NOW)
         launcher.openTap(GlanceTapAction.OpenCalendar, GlanceTapAction.DateDefault, NOW)

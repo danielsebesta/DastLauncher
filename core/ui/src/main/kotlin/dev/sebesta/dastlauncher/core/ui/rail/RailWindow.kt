@@ -61,5 +61,7 @@ fun Density.railLayout(
         leftInset = window.leftInset,
         rightInset = window.rightInset,
         look = look,
+        travelTop = window.topInset,
+        travelBottom = window.height - window.bottomInset,
     )
 }

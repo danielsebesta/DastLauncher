@@ -14,6 +14,8 @@ data class RailLayout(
     val leftInset: Float = 0f,
     val rightInset: Float = 0f,
     val look: RailLook = RailLook(),
+    val travelTop: Float = geometry.top,
+    val travelBottom: Float = geometry.bottom,
 ) {
     val safeLeft: Float get() = leftInset
 
@@ -37,14 +39,31 @@ data class RailLayout(
         return y >= strip.top && y < strip.bottom && x >= safeLeft && x < safeRight && other.edgeDistance(x) < reach
     }
 
+    fun travelFor(y: Float, travel: Float): Float {
+        if (geometry.count == 0) return 0f
+        val first = geometry.centerY(0)
+        val last = geometry.centerY(geometry.count - 1)
+        val highest = min(travelTop + geometry.pitch / 2 - first, 0f)
+        val lowest = max(travelBottom - geometry.pitch / 2 - last, 0f)
+        return travel.coerceIn(y - strip.bottom, y - strip.top).coerceIn(highest, lowest)
+    }
+
+    fun movedBy(distance: Float): RailLayout = copy(
+        geometry = geometry.copy(top = geometry.top + distance),
+        strip = PxRect(strip.left, strip.top + distance, strip.right, strip.bottom + distance),
+    )
+
     fun inside(width: Float, top: Float, entryCount: Int = geometry.count): RailLayout {
         val left = if (thumbSide == ThumbSide.Right) width - strip.width else 0f
+        val moved = geometry.copy(top = geometry.top - top, count = entryCount)
         return copy(
             windowWidth = width,
-            geometry = geometry.copy(top = geometry.top - top, count = entryCount),
+            geometry = moved,
             strip = PxRect(left, strip.top - top, left + strip.width, strip.bottom - top),
             leftInset = 0f,
             rightInset = 0f,
+            travelTop = moved.top,
+            travelBottom = moved.bottom,
         )
     }
 
@@ -61,6 +80,8 @@ data class RailLayout(
             leftInset: Float = 0f,
             rightInset: Float = 0f,
             look: RailLook = RailLook(),
+            travelTop: Float = top,
+            travelBottom: Float = bottom,
         ): RailLayout {
             val count = max(entryCount, 1)
             val full = ((bottom - top) / count).coerceIn(1f, widestPitch)
@@ -73,7 +94,17 @@ data class RailLayout(
             val flush = if (thumbSide == ThumbSide.Right) windowWidth - rightInset - stripWidth else leftInset
             val left = flush.coerceAtLeast(leftInset)
             val strip = PxRect(left, geometry.top - pitch / 2, left + stripWidth, bottom + pitch / 2)
-            return RailLayout(windowWidth, geometry, strip, thumbSide, leftInset, rightInset, look)
+            return RailLayout(
+                windowWidth = windowWidth,
+                geometry = geometry,
+                strip = strip,
+                thumbSide = thumbSide,
+                leftInset = leftInset,
+                rightInset = rightInset,
+                look = look,
+                travelTop = travelTop,
+                travelBottom = travelBottom,
+            )
         }
     }
 }

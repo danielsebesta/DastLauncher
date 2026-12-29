@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,11 +37,11 @@ class RailController(
     }
 
     private var home by mutableStateOf(layout)
-    var mirrored by mutableStateOf(false)
-        private set
+    private val touch = RailTouch(scope)
+    private val travelled by derivedStateOf { if (touch.travel == 0f) home else home.movedBy(touch.travel) }
 
     var layout: RailLayout
-        get() = if (mirrored) home.mirrored() else home
+        get() = travelled
         set(value) {
             home = value
         }
@@ -122,16 +123,17 @@ class RailController(
     fun onDown(x: Float, y: Float) {
         tickGate.reset()
         bubble.start()
-        mirrored = !home.strip.contains(x, y) && home.reachesFromOtherSide(x, y, otherSideReach)
-        place(layout.edgeDistance(x), y)
-        apply(RailInput.Down(y, layout.inwardBeyondStrip(x)))
+        touch.begin(layoutAt(x, y), home)
+        place(touch.wavePull(home, x, wave.restInset), y)
+        apply(RailInput.Down(y, touch.inward(home, x)))
         hasBubble.value = true
         animateStrength(to = 1f, spec = settleSpec)
     }
 
     fun onMove(x: Float, y: Float) {
-        place(layout.edgeDistance(x), y)
-        apply(RailInput.Move(y, layout.inwardBeyondStrip(x)))
+        if ((state as? RailState.Scrubbing)?.choosing == false) touch.push(home, y)
+        place(touch.wavePull(home, x, wave.restInset), y)
+        apply(RailInput.Move(y - touch.travel, touch.inward(home, x)))
         if (state is RailState.Scrubbing && wave.isActive) {
             val underBubble = wave.maxPeak(layout.safeWidth) - diameter
             bubble.follow(edgeDistance, underBubble, diameter, liveSpec, config.ticksEnabled)
@@ -144,6 +146,7 @@ class RailController(
         bubble.end(liveSpec)
         hasBubble.value = false
         animateStrength(to = 0f, spec = settleSpec)
+        touch.end(settleSpec.takeUnless { reducedMotion })
     }
 
     private fun apply(input: RailInput) {
@@ -191,7 +194,6 @@ class RailController(
             } else {
                 strength.animateTo(to, spec)
             }
-            if (to == 0f) mirrored = false
         }
     }
 

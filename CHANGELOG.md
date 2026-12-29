@@ -7,6 +7,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Changed
 - The clock header shows the temperature and the battery without a dot in front of the number.
+- A slide from the other edge of the screen now moves through the alphabet where it is, instead of carrying the letters across to your finger.
+- Slide past the top or bottom of the alphabet and it follows your finger up or down the screen.
 
 ### Fixed
 - Tapping the weather opens a weather app, also when the weather came from QuickWeather, Breezy Weather or another app that does not say who sent it.

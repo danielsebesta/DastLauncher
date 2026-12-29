@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="widgets_picker_title">Selecciona un widget</string>
+  <string name="widgets_picker_title">Elige un widget</string>
   <string name="widgets_picker_subtitle">Toca un widget para añadirlo</string>
   <string name="widgets_picker_suggestions">Sugerencias</string>
   <string name="widgets_picker_expanded">Expandido</string>
@@ -26,9 +26,9 @@
   <string name="widgets_not_added">No se añadió el widget</string>
   <string name="widgets_options">Opciones del widget</string>
   <string name="widgets_action_settings">Ajustes del widget</string>
-  <string name="widgets_action_replace_clock">Sustituir reloj</string>
+  <string name="widgets_action_replace_clock">Sustituir el reloj</string>
   <string name="widgets_action_replace_clock_summary">Mostrar este widget en lugar del reloj</string>
-  <string name="widgets_action_show_clock">Mostrar reloj</string>
+  <string name="widgets_action_show_clock">Mostrar el reloj</string>
   <string name="widgets_action_fill_screen">Pantalla completa</string>
   <string name="widgets_action_fill_screen_summary">Expandir a pantalla completa</string>
   <string name="widgets_fill_screen_close">Cerrar</string>
@@ -45,7 +45,7 @@
   <string name="widgets_action_add_another">Añadir otro widget</string>
   <string name="widgets_action_add_to_stack">Añadir a la pila</string>
   <string name="widgets_action_remove_from_stack">Quitar de la pila</string>
-  <string name="widgets_action_replace">Sustituir widget</string>
+  <string name="widgets_action_replace">Sustituir el widget</string>
   <string name="widgets_action_remove">Quitar</string>
   <string name="widgets_label_work">%1$s, trabajo</string>
   <string name="widgets_unavailable">Widget no disponible</string>
@@ -53,7 +53,7 @@
   <string name="widgets_could_not_load">No se pudo cargar el widget</string>
   <string name="widgets_reload">Volver a cargar</string>
   <string name="widgets_not_set_up">Widget sin configurar</string>
-  <string name="widgets_app_not_installed">Aplicación no instalada</string>
+  <string name="widgets_app_not_installed">App no instalada</string>
   <string name="widgets_updating">Actualizando widget…</string>
   <string name="widgets_set_up">Configurar</string>
   <string name="widgets_stack_previous">Widget anterior</string>

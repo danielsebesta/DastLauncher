@@ -2,7 +2,7 @@ DastLauncher je launcher pro Android, který ovládáte jedním palcem: místo m
 
 <b>Jeden palec.</b> Oblíbené jsou v seznamu u palce a abecední lišta na kraji obrazovky vás jedním tahem dostane ke kterékoli aplikaci. Jste levák? Rozložení se zrcadlí.
 
-<b>Prohledá všechno.</b> Jedno pole najde aplikace, obrazovky nastavení, kontakty i zkratky, spočítá příklady, převede jednotky a Enter otevře nejlepší výsledek. Poradí si s překlepy a řadí podle českých pravidel.
+<b>Hledání.</b> Jedno pole najde aplikace, obrazovky nastavení, kontakty i zkratky, spočítá příklady, převede jednotky a Enter otevře nejlepší výsledek. Poradí si s překlepy a řadí podle českých pravidel.
 
 <b>Přehled bez otevírání.</b> Nejnovější oznámení se ukazuje pod svou aplikací, ovládání médií a nejbližší událost jsou na domovské obrazovce a plánovaný souhrn ukáže, co vám uniklo.
 

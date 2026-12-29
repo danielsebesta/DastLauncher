@@ -33,7 +33,7 @@
   <string name="apppopup_reset_icon">Reset icon</string>
   <string name="apppopup_change_icon">Change icon</string>
   <string name="apppopup_adjust_icon">Adjust icon</string>
-  <string name="apppopup_adjust_icon_summary">Invert it, change its size or how it is made</string>
+  <string name="apppopup_adjust_icon_summary">Invert it, change its size, or use another version of the icon</string>
   <string name="apppopup_adjust_source_automatic">Automatic</string>
   <string name="apppopup_adjust_source_symbol">Symbol only</string>
   <string name="apppopup_adjust_source_whole">Whole icon</string>
@@ -43,7 +43,7 @@
   <string name="apppopup_adjust_thickness">Thickness</string>
   <string name="apppopup_adjust_background">Background removal</string>
   <string name="apppopup_adjust_contrast">Contrast</string>
-  <string name="apppopup_adjust_percent">%1$d %%</string>
+  <string name="apppopup_adjust_percent">%1$d%%</string>
   <string name="apppopup_done">Done</string>
   <string name="apppopup_hide_from_list">Hide from app list</string>
   <string name="apppopup_hide_everywhere">Hide everywhere</string>
@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Shortcut options</string>
   <string name="apppopup_undo">Undo</string>
   <string name="apppopup_notice_search_only">Search only</string>
-  <string name="apppopup_notice_never">Hidden everywhere. Find it in Settings &gt; Home screen &gt; Hidden apps</string>
+  <string name="apppopup_notice_never">Hidden everywhere. Find it in Settings › Home screen › Hidden apps</string>
   <string name="apppopup_notice_shown">Shown everywhere</string>
   <string name="apppopup_notice_removed_favourite">Removed from favorites</string>
   <string name="apppopup_notice_folder_deleted">Folder deleted</string>
@@ -97,7 +97,7 @@
   <string name="apppopup_screen_time">Screen time</string>
   <string name="apppopup_grant_usage_access">Grant usage access</string>
   <string name="apppopup_music_app">Music app</string>
-  <string name="apppopup_music_app_summary">Suggest with headphones</string>
+  <string name="apppopup_music_app_summary">Suggest when headphones connect</string>
   <string name="apppopup_pause_before_opening">Pause before opening</string>
   <string name="apppopup_pause_before_opening_summary">Adds a short delay</string>
   <string name="apppopup_dont_suggest">Don\'t suggest this app</string>
@@ -117,7 +117,7 @@
   <string name="apppopup_tile_favourite">Favorite</string>
   <string name="apppopup_tile_icon">Icon</string>
   <string name="apppopup_icon_system">System default</string>
-  <string name="apppopup_icon_system_summary">Use icon pack or app\'s default icon</string>
+  <string name="apppopup_icon_system_summary">Use an icon pack or the app\'s default icon</string>
   <string name="apppopup_heading_icon_packs">Icon packs</string>
   <string name="apppopup_icon_themed">Themed pack</string>
   <string name="apppopup_heading_monogram">Monogram</string>

@@ -12,8 +12,8 @@
   <string name="apppopup_heading_notifications">Oznámenia</string>
   <string name="apppopup_heading_shortcuts">Skratky</string>
   <string name="apppopup_heading_actions">Akcie</string>
-  <string name="apppopup_shortcuts_need_home">Skratky sa zobrazia, keď je DastLauncher vašou domovskou obrazovkou</string>
-  <string name="apppopup_set_as_home">Nastaviť ako domovskú</string>
+  <string name="apppopup_shortcuts_need_home">Nastavte DastLauncher ako domovskú aplikáciu, aby sa zobrazili skratky.</string>
+  <string name="apppopup_set_as_home">Nastaviť ako domovskú aplikáciu</string>
   <string name="apppopup_create_shortcut">Vytvoriť skratku</string>
   <string name="apppopup_tag_work">Pracovné</string>
   <string name="apppopup_tag_private">Súkromné</string>
@@ -26,14 +26,14 @@
   <string name="apppopup_app_paused">Táto aplikácia je pozastavená</string>
   <string name="apppopup_paused_by">Pozastavené aplikáciou %1$s</string>
   <string name="apppopup_open">Otvoriť</string>
-  <string name="apppopup_archived_line">Archivované. Otvorením aplikáciu obnovíte.</string>
+  <string name="apppopup_archived_line">Archivované. Klepnutím aplikáciu obnovíte.</string>
   <string name="apppopup_restore">Obnoviť</string>
   <string name="apppopup_name">Názov</string>
   <string name="apppopup_reset_name">Obnoviť názov</string>
   <string name="apppopup_reset_icon">Obnoviť ikonu</string>
   <string name="apppopup_change_icon">Zmeniť ikonu</string>
   <string name="apppopup_adjust_icon">Upraviť ikonu</string>
-  <string name="apppopup_adjust_icon_summary">Invertovať, zmeniť veľkosť alebo z čoho vzniká</string>
+  <string name="apppopup_adjust_icon_summary">Invertovať, zmeniť veľkosť alebo spôsob tvorby ikony</string>
   <string name="apppopup_adjust_source_automatic">Automaticky</string>
   <string name="apppopup_adjust_source_symbol">Iba symbol</string>
   <string name="apppopup_adjust_source_whole">Celá ikona</string>
@@ -53,9 +53,9 @@
   <string name="apppopup_create">Vytvoriť</string>
   <string name="apppopup_cancel">Zrušiť</string>
   <string name="apppopup_rename">Premenovať</string>
-  <string name="apppopup_edit_members">Upraviť položky</string>
+  <string name="apppopup_edit_members">Upraviť aplikácie</string>
   <string name="apppopup_delete_folder">Odstrániť priečinok</string>
-  <string name="apppopup_delete_folder_body">Aplikácie zostanú nainštalované aj v zozname aplikácií.</string>
+  <string name="apppopup_delete_folder_body">Aplikácie v priečinku zostanú nainštalované.</string>
   <string name="apppopup_delete">Odstrániť</string>
   <string name="apppopup_move_up">Posunúť nahor</string>
   <string name="apppopup_move_down">Posunúť nadol</string>
@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Možnosti skratky</string>
   <string name="apppopup_undo">Vrátiť</string>
   <string name="apppopup_notice_search_only">Len vo vyhľadávaní</string>
-  <string name="apppopup_notice_never">Skryté všade. Nájdete ju v Nastavenia &gt; Domovská obrazovka &gt; Skryté aplikácie</string>
+  <string name="apppopup_notice_never">Skryté všade. Nájdete ju v Nastaveniach › Domovská obrazovka › Skryté aplikácie</string>
   <string name="apppopup_notice_shown">Zobrazené všade</string>
   <string name="apppopup_notice_removed_favourite">Odobrané z obľúbených</string>
   <string name="apppopup_notice_folder_deleted">Priečinok odstránený</string>
@@ -105,21 +105,21 @@
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Widget pridaný pre túto aplikáciu</string>
   <string name="apppopup_popup_notifications">Oznámenia</string>
-  <string name="apppopup_popup_notifications_summary">Oznámenia, ktoré aplikácia posiela</string>
+  <string name="apppopup_popup_notifications_summary">Aktívne oznámenia</string>
   <string name="apppopup_popup_shortcuts">Skratky</string>
   <string name="apppopup_popup_shortcuts_summary">Skratky aplikácie</string>
   <string name="apppopup_popup_content_reset">Obnoviť predvolené</string>
-  <string name="apppopup_pin_failed">Nepodarilo sa pripnúť ani odpnutúť skratku</string>
+  <string name="apppopup_pin_failed">Skratku sa nepodarilo aktualizovať.</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d minúta dnes</item>
     <item quantity="few">%1$d minúty dnes</item>
-    <item quantity="many">%1$d minúty dnes</item>
+    <item quantity="many">%1$d minút dnes</item>
     <item quantity="other">%1$d minút dnes</item>
   </plurals>
   <string name="apppopup_tile_favourite">Obľúbené</string>
   <string name="apppopup_tile_icon">Ikona</string>
   <string name="apppopup_icon_system">Predvolená systémová</string>
-  <string name="apppopup_icon_system_summary">Podľa balíkov ikon a systémovej ikony</string>
+  <string name="apppopup_icon_system_summary">Použije balík ikon alebo predvolenú ikonu aplikácie</string>
   <string name="apppopup_heading_icon_packs">Balíky ikon</string>
   <string name="apppopup_icon_themed">Tematický balík</string>
   <string name="apppopup_heading_monogram">Monogram</string>
@@ -133,7 +133,7 @@
   <plurals name="apppopup_member_count">
     <item quantity="one">%1$d položka</item>
     <item quantity="few">%1$d položky</item>
-    <item quantity="many">%1$d položky</item>
+    <item quantity="many">%1$d položiek</item>
     <item quantity="other">%1$d položiek</item>
   </plurals>
   <string name="apppopup_notification_just_now">Práve teraz</string>

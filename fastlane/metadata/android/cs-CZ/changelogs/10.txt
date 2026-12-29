@@ -3,8 +3,8 @@
 - Připnuté zkratky mohou mít vlastní ikonu.
 
 ## Vylepšení
-- Plocha, hledání a seznam aplikací se hýbou plynule.
-- Klidnější vlna abecedy a písmeno neschované pod palcem.
+- Plocha, hledání a seznam aplikací se hýbou jako jeden celek.
+- Klidnější vlna abecedy a písmeno, které palec nezakrývá.
 - Nabídka zkratky funguje jako u aplikace.
 - Úpravy ikon jsou vidět při tažení.
 - Ikony webových aplikací vyplní celý tvar.

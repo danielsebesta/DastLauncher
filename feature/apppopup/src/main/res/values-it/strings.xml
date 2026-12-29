@@ -33,7 +33,7 @@
   <string name="apppopup_reset_icon">Reimposta icona</string>
   <string name="apppopup_change_icon">Cambia icona</string>
   <string name="apppopup_adjust_icon">Regola icona</string>
-  <string name="apppopup_adjust_icon_summary">Invertila o cambia dimensione o origine</string>
+  <string name="apppopup_adjust_icon_summary">Invertila, cambiane la dimensione o la composizione.</string>
   <string name="apppopup_adjust_source_automatic">Automatico</string>
   <string name="apppopup_adjust_source_symbol">Solo simbolo</string>
   <string name="apppopup_adjust_source_whole">Icona intera</string>
@@ -68,7 +68,7 @@
   <string name="apppopup_shortcut_options">Opzioni scorciatoia</string>
   <string name="apppopup_undo">Annulla</string>
   <string name="apppopup_notice_search_only">Solo ricerca</string>
-  <string name="apppopup_notice_never">Nascosta ovunque. La trovi in Impostazioni &gt; Schermata Home &gt; App nascoste</string>
+  <string name="apppopup_notice_never">Nascosta ovunque. La trovi in Impostazioni › Schermata Home › App nascoste</string>
   <string name="apppopup_notice_shown">Mostrata ovunque</string>
   <string name="apppopup_notice_removed_favourite">Rimossa dai preferiti</string>
   <string name="apppopup_notice_folder_deleted">Cartella eliminata</string>
@@ -97,7 +97,7 @@
   <string name="apppopup_screen_time">Tempo di utilizzo</string>
   <string name="apppopup_grant_usage_access">Consenti l’accesso ai dati di utilizzo</string>
   <string name="apppopup_music_app">App musicale</string>
-  <string name="apppopup_music_app_summary">Suggerisci con le cuffie</string>
+  <string name="apppopup_music_app_summary">Suggerisci con le cuffie collegate</string>
   <string name="apppopup_pause_before_opening">Attendi prima di aprire</string>
   <string name="apppopup_pause_before_opening_summary">Aggiunge una breve attesa</string>
   <string name="apppopup_dont_suggest">Non suggerire questa app</string>
@@ -138,6 +138,6 @@
   <string name="apppopup_you">Tu</string>
   <string name="apppopup_message_sender">%1$s:</string>
   <string name="apppopup_remove_from_folder">Rimuovi dalla cartella</string>
-  <string name="apppopup_remove_from_list">Rimuovi dall\'elenco</string>
-  <string name="apppopup_open_app_menu">Menu dell\'app</string>
+  <string name="apppopup_remove_from_list">Rimuovi dall’elenco</string>
+  <string name="apppopup_open_app_menu">Menu dell’app</string>
 </resources>

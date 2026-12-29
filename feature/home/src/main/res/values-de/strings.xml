@@ -106,7 +106,7 @@
   <string name="home_shortcut_added_to_favourites">%1$s zu den Favoriten hinzugefügt</string>
   <string name="home_shortcut_unavailable">Diese Verknüpfung ist nicht mehr verfügbar</string>
   <string name="home_shortcut_no_longer_available">%1$s ist nicht mehr verfügbar</string>
-  <string name="home_shortcut_set_as_home">Lege DastLauncher als Startbildschirm fest, um Verknüpfungen zu öffnen</string>
+  <string name="home_shortcut_set_as_home">Lege DastLauncher als Start-App fest, um Verknüpfungen zu öffnen</string>
   <string name="home_shortcut_removed_from_folder">%1$s aus dem Ordner entfernt</string>
   <string name="home_shortcut_paused">Aktiviere Arbeits-Apps, um %1$s zu öffnen.</string>
 </resources>

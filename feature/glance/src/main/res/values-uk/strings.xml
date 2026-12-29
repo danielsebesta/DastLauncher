@@ -37,7 +37,7 @@
   </plurals>
   <string name="glance_clock_minutes_single">нуль %1$s</string>
   <string name="glance_menu_calendar">Календар</string>
-  <string name="glance_menu_calendar_summary">Показати наступну подію в заголовку</string>
+  <string name="glance_menu_calendar_summary">Показати наступну подію</string>
   <string name="glance_menu_add_widget">Додати власний віджет</string>
   <string name="glance_menu_move_resize_widget">Перемістити / змінити розмір віджета</string>
   <string name="glance_menu_show_media">Показати програвач медіа</string>
@@ -66,7 +66,7 @@
   </plurals>
 
   <string name="glance_menu_notification_summary">Підсумок сповіщень</string>
-  <string name="glance_menu_notification_summary_summary">Що чекає, додаток за додатком</string>
+  <string name="glance_menu_notification_summary_summary">Непрочитані сповіщення за додатками</string>
 
   <string name="glance_summary_title">Підсумок сповіщень</string>
   <string name="glance_summary_open">Відкрити</string>
@@ -75,7 +75,7 @@
   <string name="glance_summary_open_failed">Не вдалося відкрити сповіщення</string>
   <string name="glance_summary_empty_title">Немає сповіщень</string>
   <string name="glance_summary_empty_message">Ви нічого не пропустили.</string>
-  <string name="glance_summary_access_message">Увімкніть доступ до сповіщень, щоб бачити тут підсумок сповіщень</string>
+  <string name="glance_summary_access_message">Увімкніть доступ до сповіщень, щоб бачити тут підсумок</string>
   <string name="glance_summary_access_allow">Дозволити</string>
   <string name="glance_summary_access_not_now">Не зараз</string>
   <string name="glance_summary_open_app">Відкрити додаток</string>
@@ -95,10 +95,10 @@
   <string name="glance_summary_channel_name">Підсумок сповіщень</string>
   <string name="glance_summary_channel_description">Тихе сповіщення лише з кількістю непрочитаних</string>
   <string name="glance_schedule_title">Щоденний підсумок</string>
-  <string name="glance_schedule_explanation">У вказаний нижче час DastLauncher надсилає одне тихе сповіщення про те, скільки сповіщень чекає, і нічого про те, що в них написано. Торкніться його, щоб відкрити підсумок.</string>
+  <string name="glance_schedule_explanation">DastLauncher надсилає одне тихе сповіщення лише з кількістю непрочитаних. Торкніться його, щоб відкрити підсумок.</string>
   <string name="glance_schedule_turn_on">Увімкнути</string>
   <string name="glance_schedule_cancel">Скасувати</string>
-  <string name="glance_schedule_permission_denied">Сповіщення для DastLauncher заблоковані, тому підсумок не надіслати. Дозвольте їх у системних налаштуваннях і спробуйте ще раз.</string>
+  <string name="glance_schedule_permission_denied">Сповіщення для DastLauncher вимкнено. Увімкніть їх у налаштуваннях, щоб користуватися підсумками.</string>
   <string name="glance_schedule_add_time">Додати час</string>
   <string name="glance_schedule_remove_time">Вилучити %1$s</string>
   <string name="glance_schedule_time_title">Час підсумку</string>
@@ -268,5 +268,5 @@
   <string name="glance_weather_storm">Гроза</string>
   <string name="glance_weather_fog">Туман</string>
   <string name="glance_menu_weather">Погода</string>
-  <string name="glance_menu_weather_summary">Показувати погоду зі встановленої програми</string>
+  <string name="glance_menu_weather_summary">Показувати погоду зі встановленого додатка</string>
 </resources>

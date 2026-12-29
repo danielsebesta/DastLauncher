@@ -4,7 +4,7 @@
   <string name="settings_modes_summary_active">Tryb %1$s aktywny</string>
   <string name="settings_modes_add">Dodaj tryb</string>
   <string name="settings_modes_limit">Możesz mieć do 16 trybów</string>
-  <string name="settings_modes_empty">Nie ma jeszcze trybów. Tryb pokazuje własne ulubione i ukrywa aplikacje według harmonogramu, według tagu NFC albo na Twoje życzenie.</string>
+  <string name="settings_modes_empty">Nie ma jeszcze trybów. Tryb pokazuje własne ulubione i ukrywa aplikacje. Włącza się zgodnie z harmonogramem, przez tag NFC albo na Twoje życzenie.</string>
   <string name="settings_modes_automatic">Automatycznie</string>
   <string name="settings_modes_active">Aktywny</string>
   <string name="settings_modes_manual_only">Tylko ręcznie</string>
@@ -47,7 +47,7 @@
   <string name="settings_mode_nfc_open">Ustawienia NFC</string>
   <string name="settings_mode_delete">Usuń tryb</string>
   <string name="settings_mode_delete_active">Tryb %1$s jest aktywny. Usunięcie go przywróci Automatycznie na ekranie głównym.</string>
-  <string name="settings_mode_delete_scheduled">%1$s ma harmonogram lub tag NFC. Usunięcie go usunie oba.</string>
+  <string name="settings_mode_delete_scheduled">%1$s ma harmonogram lub tag NFC. Usunięcie trybu usuwa oba.</string>
   <string name="settings_mode_save">Zapisz</string>
   <string name="home_mode_on">Włączono tryb %1$s</string>
   <string name="home_mode_automatic">Tryby automatycznie</string>
@@ -76,10 +76,10 @@
   <string name="settings_modes_scene_work">Praca</string>
   <string name="settings_modes_scene_evening">Wieczór</string>
   <string name="settings_modes_intro_title">Ekran główny na każdą porę dnia</string>
-  <string name="settings_modes_intro_text">Tryb zmienia ulubione, ukrywa zbędne teraz aplikacje i może zmienić tapetę.</string>
+  <string name="settings_modes_intro_text">Tryb zmienia ulubione, ukrywa aplikacje, których teraz nie potrzebujesz, i może zmienić tapetę.</string>
   <string name="settings_modes_card_calm">Mniej rozpraszania</string>
   <string name="settings_modes_card_calm_text">Wieczorem bez pracy, w pracy bez gier. Ukryte aplikacje pozostają zainstalowane.</string>
-  <string name="settings_modes_card_schedule">Według Twojego dnia</string>
+  <string name="settings_modes_card_schedule">W rytmie Twojego dnia</string>
   <string name="settings_modes_card_schedule_text">W wybrane dni i godziny. Gdy tryb się kończy, wracają Twoje ulubione i wszystkie aplikacje.</string>
   <string name="settings_modes_card_tag">Albo jednym zbliżeniem</string>
   <string name="settings_modes_card_tag_text">Naklej tag NFC w samochodzie lub przy łóżku i zbliż do niego telefon. Kolejne zbliżenie przywraca ustawienie Automatycznie.</string>

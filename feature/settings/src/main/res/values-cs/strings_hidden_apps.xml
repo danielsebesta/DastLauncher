@@ -14,9 +14,9 @@
   <string name="settings_hidden_apps_choice_never">Skrýt všude</string>
   <string name="settings_hidden_apps_empty_title">Žádné skryté aplikace</string>
   <string name="settings_hidden_apps_empty_body">Aplikaci skryjete tak, že otevřete její možnosti a zvolíte Skrýt. Pak se objeví tady a odsud ji můžete znovu zobrazit.</string>
-  <string name="settings_hidden_apps_notice_shown">%1$s je zpět v seznamu aplikací</string>
-  <string name="settings_hidden_apps_notice_search_only">%1$s je skrytá ze seznamu aplikací</string>
-  <string name="settings_hidden_apps_notice_never">%1$s je skrytá všude</string>
+  <string name="settings_hidden_apps_notice_shown">Aplikace %1$s je zpět v seznamu aplikací</string>
+  <string name="settings_hidden_apps_notice_search_only">Aplikace %1$s je skrytá ze seznamu aplikací</string>
+  <string name="settings_hidden_apps_notice_never">Aplikace %1$s je skrytá všude</string>
   <string name="settings_hidden_apps_undo">Vrátit zpět</string>
   <plurals name="settings_hidden_apps_count">
     <item quantity="one">%d skrytá</item>

@@ -4,7 +4,7 @@
   <string name="settings_modes_summary_active">Režim %1$s aktívny</string>
   <string name="settings_modes_add">Pridať režim</string>
   <string name="settings_modes_limit">Môžete mať až 16 režimov</string>
-  <string name="settings_modes_empty">Zatiaľ žiadne režimy. Režim zobrazuje vlastné obľúbené a skrýva aplikácie podľa plánu, podľa NFC štítku, alebo keď ho sami vyberiete.</string>
+  <string name="settings_modes_empty">Zatiaľ žiadne režimy. Režim zobrazuje vlastné obľúbené a skrýva aplikácie. Zapína sa podľa plánu, pomocou NFC štítku alebo keď ho sami vyberiete.</string>
   <string name="settings_modes_automatic">Automaticky</string>
   <string name="settings_modes_active">Aktívny</string>
   <string name="settings_modes_manual_only">Len ručne</string>
@@ -23,7 +23,7 @@
   <plurals name="settings_mode_apps_count">
     <item quantity="one">%1$d aplikácia</item>
     <item quantity="few">%1$d aplikácie</item>
-    <item quantity="many">%1$d aplikácie</item>
+    <item quantity="many">%1$d aplikácií</item>
     <item quantity="other">%1$d aplikácií</item>
   </plurals>
   <string name="settings_mode_wallpaper">Tapeta</string>
@@ -47,7 +47,7 @@
   <string name="settings_mode_nfc_open">Nastavenia NFC</string>
   <string name="settings_mode_delete">Odstrániť režim</string>
   <string name="settings_mode_delete_active">Režim %1$s je aktívny. Po odstránení prejde domovská obrazovka na Automaticky.</string>
-  <string name="settings_mode_delete_scheduled">%1$s má plán alebo NFC štítok. Odstránením sa odoberie oboje.</string>
+  <string name="settings_mode_delete_scheduled">%1$s má plán alebo NFC štítok. Odstránením sa zruší oboje.</string>
   <string name="settings_mode_save">Uložiť</string>
   <string name="home_mode_on">Zapnutý režim %1$s</string>
   <string name="home_mode_automatic">Režimy automaticky</string>
@@ -68,7 +68,7 @@
   <plurals name="backup_mode_entries_kept">
     <item quantity="one">%1$d aplikácia v režime zatiaľ nie je nainštalovaná. Zostane v režime.</item>
     <item quantity="few">%1$d aplikácie v režimoch zatiaľ nie sú nainštalované. Zostanú v režimoch.</item>
-    <item quantity="many">%1$d aplikácie v režimoch zatiaľ nie sú nainštalované. Zostanú v režimoch.</item>
+    <item quantity="many">%1$d aplikácií v režimoch zatiaľ nie je nainštalovaných. Zostanú v režimoch.</item>
     <item quantity="other">%1$d aplikácií v režimoch zatiaľ nie je nainštalovaných. Zostanú v režimoch.</item>
   </plurals>
   <string name="settings_modes_intro">Režimy menia obľúbené, skryté aplikácie a tapetu.</string>

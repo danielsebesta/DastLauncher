@@ -10,18 +10,18 @@
   <string name="pin_request_close">Cerrar</string>
   <string name="pin_request_already_pinned">Ya está en tus favoritos</string>
   <string name="pin_request_cannot_add">No se puede añadir este atajo</string>
-  <string name="pin_request_private_space">Los atajos del espacio privado no se pueden añadir</string>
+  <string name="pin_request_private_space">No se pueden añadir atajos del espacio privado</string>
   <string name="pin_request_work_profile">Trabajo</string>
   <string name="pin_request_widget_title">¿Añadir este widget a tu pantalla principal?</string>
   <string name="pin_request_add_widget">Añadir widget</string>
   <string name="pin_request_widget_cannot_add">No se puede añadir este widget</string>
   <string name="crash_title">DastLauncher se detuvo inesperadamente</string>
-  <string name="crash_body">La aplicación se cerró dos veces seguidas. Puedes intentarlo de nuevo, copiar el registro técnico sin texto personal o restablecer los datos de la app.</string>
+  <string name="crash_body">La app se cerró dos veces seguidas. Puedes intentarlo de nuevo, copiar el registro técnico sin texto personal o restablecer los datos de la app.</string>
   <string name="crash_copy">Copiar registro</string>
   <string name="crash_copied">Registro copiado</string>
   <string name="crash_retry">Reintentar</string>
   <string name="crash_reset">Restablecer caché y datos</string>
   <string name="crash_reset_confirm_title">¿Restablecer caché y datos?</string>
-  <string name="crash_reset_confirm_body">Se borrarán los ajustes, favoritos y caché de DastLauncher en este dispositivo. Tus aplicaciones instaladas no cambiarán.</string>
+  <string name="crash_reset_confirm_body">Se borrarán los ajustes, favoritos y caché de DastLauncher en este dispositivo. Tus apps instaladas no se tocan.</string>
   <string name="crash_reset_confirm">Restablecer</string>
 </resources>

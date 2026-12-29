@@ -112,7 +112,7 @@
   <string name="onboarding_setup_card_features_title">Attiva le funzioni</string>
   <string name="onboarding_setup_card_features_message">Personalizza ricerca, widget, gesti e intestazione nelle Impostazioni.</string>
   <string name="onboarding_setup_card_accessibility_title">Servizio di accessibilità</string>
-  <string name="onboarding_setup_card_accessibility_message">Usato solo per il gesto facoltativo Blocca schermo. Non legge mai lo schermo ed è disattivato per impostazione predefinita.</string>
+  <string name="onboarding_setup_card_accessibility_message">Usato solo per il gesto facoltativo che blocca lo schermo. Non legge mai lo schermo ed è disattivato per impostazione predefinita.</string>
   <string name="onboarding_setup_card_open_settings">Apri impostazioni</string>
   <string name="onboarding_setup_card_dismiss">Ignora</string>
   <string name="onboarding_picker_loading">Caricamento app…</string>
@@ -148,7 +148,7 @@
   <string name="settings_gesture_lock_service_on">Attivo</string>
   <string name="settings_gesture_lock_service_off">Disattivato</string>
   <string name="settings_gesture_lock_disclosure_title">Consentire a DastLauncher di bloccare lo schermo?</string>
-  <string name="settings_gesture_lock_disclosure_body">DastLauncher usa il servizio di accessibilità di Android solo per bloccare lo schermo con un gesto. Non legge mai lo schermo, ciò che digiti o le tue app, e puoi disattivarlo in qualsiasi momento.</string>
+  <string name="settings_gesture_lock_disclosure_body">DastLauncher usa il servizio di accessibilità di Android solo per bloccare lo schermo con un gesto. Non legge mai lo schermo, né quello che digiti, né le tue app, e puoi disattivarlo in qualsiasi momento.</string>
   <string name="settings_gesture_lock_disclosure_continue">Continua</string>
   <string name="settings_gesture_lock_disclosure_not_now">Non ora</string>
   <string name="settings_gestures_reset">Reimposta i gesti</string>
@@ -185,11 +185,11 @@
   <string name="backup_error_wrong_format">Il file non è un backup di DastLauncher.</string>
   <string name="backup_error_too_large">Il file supera i 5 MB.</string>
   <string name="backup_error_app_list_not_loaded">L’elenco delle app si sta ancora caricando. Riprova.</string>
-  <string name="backup_error_other_install">I dati di questo telefono provengono da un\'altra installazione. Riavvia DastLauncher per cancellarli, poi importa di nuovo il file.</string>
+  <string name="backup_error_other_install">I dati di questo telefono provengono da un’altra installazione. Riavvia DastLauncher per cancellarli, poi importa di nuovo il file.</string>
   <string name="backup_error_read_failed">Impossibile leggere il file.</string>
   <string name="backup_error_write_failed">Impossibile scrivere il file.</string>
   <string name="backup_error_restore_failed">Ripristino non riuscito. Nessuna modifica effettuata.</string>
-  <string name="backup_error_encryption_unsupported">Aggiorna DastLauncher per aprire questo backup crittografato.</string>
+  <string name="backup_error_encryption_unsupported">Questa versione di DastLauncher non supporta la crittografia di questo backup.</string>
   <string name="backup_password_export_title">Proteggere il backup con una password?</string>
   <string name="backup_password_export_body">Facoltativo. Lascia vuoti entrambi i campi per un file leggibile da chiunque; con una password, solo chi la conosce può ripristinare il file. I tag NFC delle modalità vengono salvati solo con una password.</string>
   <string name="backup_password_field">Password</string>
@@ -198,7 +198,7 @@
   <string name="backup_password_too_short">Usa almeno %1$d caratteri</string>
   <string name="backup_password_export_confirm">Esporta</string>
   <string name="backup_password_import_title">Backup protetto da password</string>
-  <string name="backup_password_import_body">Inserisci la password per decrittografare questo backup.</string>
+  <string name="backup_password_import_body">Questo file è crittografato. Inserisci la password con cui è stato esportato.</string>
   <string name="backup_password_wrong">Password errata. Riprova.</string>
   <string name="backup_password_import_confirm">Continua</string>
   <string name="backup_confirm_title">Sostituire le sezioni selezionate?</string>
@@ -226,21 +226,21 @@
     <item quantity="many">%d app non installate</item>
   </plurals>
   <plurals name="backup_missing_icon_packs">
-    <item quantity="one">%d pacchetto di icone non è installato</item>
-    <item quantity="other">%d pacchetti di icone non sono installati</item>
-    <item quantity="many">%d pacchetti di icone non sono installati</item>
+    <item quantity="one">%d pacchetto di icone non installato</item>
+    <item quantity="other">%d pacchetti di icone non installati</item>
+    <item quantity="many">%d pacchetti di icone non installati</item>
   </plurals>
   <plurals name="backup_missing_work_profiles">
-    <item quantity="one">%d elemento di lavoro ignorato (nessun profilo di lavoro)</item>
-    <item quantity="other">%d elementi di lavoro ignorati (nessun profilo di lavoro)</item>
-    <item quantity="many">%d elementi di lavoro ignorati (nessun profilo di lavoro)</item>
+    <item quantity="one">%d elemento di lavoro senza profilo di lavoro</item>
+    <item quantity="other">%d elementi di lavoro senza profilo di lavoro</item>
+    <item quantity="many">%d elementi di lavoro senza profilo di lavoro</item>
   </plurals>
   <string name="backup_note_newer_version">Alcune impostazioni di una versione più recente verranno ignorate</string>
   <string name="backup_note_apps_may_be_installing">Alcune app potrebbero essere ancora in fase di installazione. Puoi importare di nuovo il file più tardi.</string>
   <string name="backup_note_search_button_repaired">Pulsante di ricerca attivato per mantenere raggiungibili le Impostazioni</string>
-  <string name="backup_note_labels_repaired">Nomi delle app attivati</string>
+  <string name="backup_note_labels_repaired">Nomi delle app attivati: ora ogni app ha il suo nome.</string>
   <string name="backup_report_title">Ripristinato</string>
-  <string name="backup_report_nothing">Già aggiornato. Nessuna modifica.</string>
+  <string name="backup_report_nothing">Nessuna modifica: tutte le sezioni selezionate corrispondevano già al file.</string>
   <string name="backup_report_close">Chiudi</string>
   <string name="backup_report_section_line">%1$s · %2$s</string>
   <string name="backup_report_skipped_line">%1$s · %2$s</string>
@@ -252,7 +252,7 @@
   <string name="backup_section_favourites">Preferiti e cartelle</string>
   <string name="backup_section_renames">Nomi modificati</string>
   <string name="backup_section_hidden">App nascoste</string>
-  <string name="backup_section_popup_content">Elementi del menu app</string>
+  <string name="backup_section_popup_content">Elementi del menu dell’app</string>
   <string name="backup_section_icons">Icone</string>
   <string name="backup_section_widgets">Widget</string>
   <string name="backup_section_usage">Cronologia di utilizzo</string>
@@ -304,7 +304,7 @@
   <string name="settings_search_synonyms_source">github, open source, code, codice, sorgente, codice sorgente</string>
   <string name="settings_dast_button_group">Pulsante Dast</string>
   <string name="settings_dast_button_title">Mostra il pulsante Dast</string>
-  <string name="settings_dast_button_logo_title">Usa il logo Dast</string>
+  <string name="settings_dast_button_logo_title">Mostra il logo Dast</string>
   <string name="settings_dast_button_tap_title">Tocco</string>
   <string name="settings_dast_button_swipe_title">Scorrimento verso l’alto</string>
   <string name="settings_dast_picker_tap_title">Azione al tocco</string>
@@ -357,9 +357,9 @@
   <string name="settings_search_suggestions_title">App suggerite</string>
   <string name="settings_search_calculator_title">Calcolatrice</string>
   <plurals name="backup_missing_shortcuts">
-    <item quantity="one">%d scorciatoia dell’elenco non è più offerta dalla sua app</item>
-    <item quantity="many">%d scorciatoie dell’elenco non sono più offerte dalle loro app</item>
-    <item quantity="other">%d scorciatoie dell’elenco non sono più offerte dalle loro app</item>
+    <item quantity="one">%d scorciatoia del file non più offerta dalla sua app</item>
+    <item quantity="many">%d scorciatoie del file non più offerte dalle loro app</item>
+    <item quantity="other">%d scorciatoie del file non più offerte dalle loro app</item>
   </plurals>
   <string name="backup_skip_missing_shortcut">scorciatoia non più offerta dalla sua app</string>
   <string name="backup_section_listed_shortcuts">Scorciatoie nell’elenco</string>
@@ -373,13 +373,13 @@
   <string name="wizard_welcome_title">Tutte le app con un solo gesto</string>
   <string name="wizard_welcome_text">Fai scorrere il dito sulle lettere e salta subito a qualsiasi app. Prova qui sopra.</string>
   <string name="wizard_welcome_offline">Funziona del tutto offline. Nessun account, nessuna pubblicità, nessun accesso a internet.</string>
-  <string name="wizard_welcome_demo">Demo: un dito scorre lungo l’alfabeto e la lista salta a ogni lettera</string>
+  <string name="wizard_welcome_demo">Demo: un dito scorre lungo l’alfabeto e l’elenco salta a ogni lettera</string>
   <string name="wizard_origin_title">Da dove vieni?</string>
   <string name="wizard_origin_text">Scegli la via più rapida per la tua nuova schermata Home.</string>
   <string name="wizard_origin_fresh">Parti da zero</string>
   <string name="wizard_origin_fresh_text">Scegli qualche preferito e vai</string>
   <string name="wizard_origin_other">Da un altro launcher</string>
-  <string name="wizard_origin_other_text">Ricostruisci la lista in un minuto</string>
+  <string name="wizard_origin_other_text">Ricostruisci l’elenco in un minuto</string>
   <string name="wizard_origin_other_details">Ti suggeriamo le app che usi di più e sei tu a spuntare i preferiti.</string>
   <string name="wizard_origin_backup">Ripristina un backup di DastLauncher</string>
   <string name="wizard_origin_backup_text">Vedi cosa contiene prima che cambi qualcosa</string>
@@ -398,12 +398,12 @@
   <string name="wizard_look_demo">Demo: le icone delle tue app nella forma scelta e i colori del tuo sfondo</string>
   <string name="wizard_home_title">Rendila la tua schermata Home</string>
   <string name="wizard_home_text">DastLauncher deve essere la tua app Home predefinita. Le tue app, lo sfondo e i file restano come sono, e puoi tornare indietro quando vuoi.</string>
-  <string name="wizard_home_set">Imposta come schermata Home</string>
+  <string name="wizard_home_set">Imposta come app Home</string>
   <string name="wizard_home_settings">Apri le impostazioni di sistema</string>
   <string name="wizard_home_done_title">Sei a casa</string>
   <string name="wizard_home_done_text">Ora DastLauncher è la tua schermata Home.</string>
   <string name="wizard_home_help_title">Non ancora impostata</string>
-  <string name="wizard_home_help_text">Scegli DastLauncher nell’elenco e conferma. Se Android non mostra nessun elenco, apri App predefinite › App Home nelle impostazioni di sistema.</string>
+  <string name="wizard_home_help_text">Scegli DastLauncher nell’elenco e conferma. Se Android non mostra nessun elenco, apri App predefinite › Schermata home nelle impostazioni di sistema.</string>
   <string name="wizard_access_title">Cosa può usare DastLauncher?</string>
   <string name="wizard_access_text">Decidi per ciascun accesso. Tutto resta sul tuo telefono.</string>
   <string name="wizard_access_notifications">Notifiche</string>
@@ -432,7 +432,7 @@
   <string name="wizard_favourites_other">Spunta quello che avevi sulla schermata Home precedente. Le app che usi di più vengono prima.</string>
   <string name="settings_guide_title">Guida alla configurazione</string>
   <string name="settings_search_synonyms_guide">configurazione guida tour presentazione import launcher permessi onboarding wizard setup guide introduction permissions</string>
-  <string name="backup_error_other_launcher">Questo è un backup crittografato di un altro launcher, quindi qui non si può leggere. Nella guida alla configurazione scegli «Da un altro launcher» per ricostruire la lista in fretta.</string>
+  <string name="backup_error_other_launcher">Questo è un backup crittografato di un altro launcher, quindi qui non si può leggere. Nella guida alla configurazione scegli «Da un altro launcher» per ricostruire l’elenco in fretta.</string>
   <string name="whats_new_title">Novità</string>
   <string name="whats_new_in">Novità di %1$s</string>
   <string name="whats_new_done">Ho capito</string>
@@ -473,7 +473,7 @@
   <string name="settings_weather_provider_title">App meteo</string>
   <string name="settings_weather_provider_any">Qualsiasi app</string>
   <string name="settings_weather_token_title">Token condiviso</string>
-  <string name="settings_weather_token_summary">Android non può dimostrare quale app ha inviato un aggiornamento. Il token è il controllo reale.</string>
+  <string name="settings_weather_token_summary">Android non può dimostrare quale app ha inviato un aggiornamento. La vera verifica è il token.</string>
   <string name="settings_weather_token_set">Impostato</string>
   <string name="settings_weather_token_unset">Non impostato</string>
   <string name="settings_weather_token_save">Salva</string>

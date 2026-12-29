@@ -11,8 +11,8 @@
   <string name="search_setting_mobile_network_keywords">mobile network, carrier, sim, roaming, cellular, mobilhálózat, szolgáltató, sim-kártya, roaming, mobilnet</string>
   <string name="search_setting_data_usage">Adathasználat</string>
   <string name="search_setting_data_usage_keywords">data usage, mobile data, traffic, consumption, adathasználat, mobiladat, adatforgalom, forgalom, fogyasztás</string>
-  <string name="search_setting_airplane_mode">Repülő üzemmód</string>
-  <string name="search_setting_airplane_mode_keywords">airplane mode, aeroplane mode, flight mode, offline, repülő üzemmód, repülőgép üzemmód, repülési mód</string>
+  <string name="search_setting_airplane_mode">Repülős üzemmód</string>
+  <string name="search_setting_airplane_mode_keywords">airplane mode, aeroplane mode, flight mode, offline, repülő üzemmód, repülős üzemmód, repülőgép üzemmód, repülési mód</string>
   <string name="search_setting_nfc">NFC</string>
   <string name="search_setting_nfc_keywords">nfc, near field communication, tap to pay, érintéses fizetés, érintésmentes fizetés, közelítés</string>
   <string name="search_setting_display">Kijelző</string>
@@ -29,7 +29,7 @@
   <string name="search_setting_default_apps_keywords">default apps, default browser, home app, launcher, alapértelmezett alkalmazások, alapértelmezett böngésző, kezdőképernyő-alkalmazás, indító</string>
   <string name="search_setting_notifications">Értesítések</string>
   <string name="search_setting_notifications_keywords">notifications, alerts, notification history, értesítések, figyelmeztetések, értesítési előzmények</string>
-  <string name="search_setting_location">Hely</string>
+  <string name="search_setting_location">Tartózkodási hely</string>
   <string name="search_setting_location_keywords">location, gps, positioning, hely, helymeghatározás, gps, pozíció</string>
   <string name="search_setting_security">Biztonság</string>
   <string name="search_setting_security_keywords">security, screen lock, fingerprint, pin, encryption, biztonság, képernyőzár, ujjlenyomat, pin-kód, titkosítás, jelszó</string>

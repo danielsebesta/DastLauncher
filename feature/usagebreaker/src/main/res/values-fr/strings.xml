@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">Un instant avant %1$s</string>
-  <string name="usagebreaker_message">Vous avez demandé une pause avant d\'ouvrir cette appli. Respirez.</string>
+  <string name="usagebreaker_message">Respirez un instant avant d\'ouvrir.</string>
   <string name="usagebreaker_breathe_in">Inspirez</string>
   <string name="usagebreaker_breathe_out">Expirez</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>

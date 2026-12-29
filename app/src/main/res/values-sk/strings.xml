@@ -17,8 +17,8 @@
   <string name="pin_request_widget_cannot_add">Tento widget nemožno pridať</string>
   <string name="crash_title">DastLauncher sa neočakávane zastavil</string>
   <string name="crash_body">Aplikácia sa dvakrát po sebe zatvorila. Môžete to skúsiť znova, skopírovať technický záznam bez osobných textov alebo resetovať dáta aplikácie.</string>
-  <string name="crash_copy">Kopírovať log</string>
-  <string name="crash_copied">Log skopírovaný</string>
+  <string name="crash_copy">Kopírovať záznam</string>
+  <string name="crash_copied">Záznam skopírovaný</string>
   <string name="crash_retry">Skúsiť znova</string>
   <string name="crash_reset">Resetovať cache a dáta</string>
   <string name="crash_reset_confirm_title">Resetovať cache a dáta?</string>

@@ -22,7 +22,7 @@
   <string name="search_source_contacts">Contatos</string>
   <string name="search_source_calendar">Agenda</string>
   <string name="search_source_files">Arquivos</string>
-  <string name="search_filter_all">Tudo</string>
+  <string name="search_filter_all">Todos</string>
   <string name="search_filters_name">Filtrar resultados</string>
   <string name="search_chip_call">Ligar</string>
   <string name="search_chip_message">Mensagem</string>
@@ -71,7 +71,7 @@
   <string name="search_banner_contacts_blocked">A permissão de contatos está desativada. Ative-a nas Configurações.</string>
   <string name="search_banner_open_settings">Abrir configurações</string>
   <string name="search_banner_allow">Permitir</string>
-  <string name="search_banner_set_home">Definir como tela inicial</string>
+  <string name="search_banner_set_home">Definir como app da tela inicial</string>
   <string name="search_banner_turn_off">Desativar</string>
   <string name="search_action_options">Opções de pesquisa</string>
   <string name="search_menu_engine">Mecanismo de pesquisa</string>

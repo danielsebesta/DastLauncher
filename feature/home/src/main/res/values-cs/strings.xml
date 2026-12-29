@@ -14,17 +14,17 @@
   <string name="home_action_search">Hledat</string>
   <string name="home_action_notifications">Oznámení</string>
   <string name="home_action_lock_screen">Zamknout obrazovku</string>
-  <string name="home_screen_lock_unavailable">Zamknutí vyžaduje službu zámku DastLauncheru, která je vypnutá. Zapněte ji v Nastavení v části Gesta.</string>
+  <string name="home_screen_lock_unavailable">Zamknutí vyžaduje službu zámku obrazovky. Zapněte ji v Nastavení › Gesta.</string>
   <string name="home_notification_shade_unavailable">Android na tomto telefonu neumožňuje DastLauncheru otevřít panel oznámení. Přejeďte prstem dolů od horního okraje.</string>
   <string name="home_quick_settings_unavailable">Android na tomto telefonu neumožňuje DastLauncheru otevřít rychlé nastavení. Přejeďte prstem dolů od horního okraje.</string>
   <string name="home_action_add_widget">Přidat widget</string>
   <string name="home_corner_actions">Rychlé akce</string>
   <string name="home_block_reset">Obnovit polohu</string>
-  <string name="home_block_handle">Posunout hodiny a oblíbené</string>
+  <string name="home_block_handle">Přesunout hodiny a oblíbené</string>
   <string name="home_block_done">Ukončit přesouvání</string>
   <string name="home_menu_title">Nabídka domovské obrazovky</string>
   <string name="home_menu_widgets">Widgety</string>
-  <string name="home_menu_edit_favourites">Upravit pořadí</string>
+  <string name="home_menu_edit_favourites">Upravit pořadí oblíbených</string>
   <string name="home_menu_edit_favourites_summary">Přidejte aplikace nebo přetáhněte položky na místo</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Nastavení</string>
@@ -33,8 +33,8 @@
   <string name="home_app_action_row_popup">Oznámení a zkratky</string>
   <string name="home_app_action_open_notification">Otevřít oznámení</string>
   <string name="home_app_action_dismiss_preview">Skrýt náhled</string>
-  <string name="home_app_action_move_up">Posunout nahoru</string>
-  <string name="home_app_action_move_down">Posunout dolů</string>
+  <string name="home_app_action_move_up">Přesunout nahoru</string>
+  <string name="home_app_action_move_down">Přesunout dolů</string>
   <string name="home_folder_action_open">Otevřít složku</string>
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d položka</item>
@@ -67,8 +67,8 @@
   <string name="home_paused_message">Chcete-li otevřít %1$s, zapněte pracovní aplikace.</string>
   <string name="home_paused_turn_on">Zapnout</string>
   <string name="home_paused_cancel">Zrušit</string>
-  <string name="home_not_home_message">DastLauncher zatím není vaše domovská obrazovka.</string>
-  <string name="home_not_home_set">Nastavit jako domovskou</string>
+  <string name="home_not_home_message">DastLauncher zatím není vaše domovská aplikace.</string>
+  <string name="home_not_home_set">Nastavit jako domovskou aplikaci</string>
   <string name="home_not_home_not_now">Teď ne</string>
   <string name="home_action_camera">Fotoaparát</string>
   <string name="home_action_button_choose">Vybrat, co tlačítko dělá</string>
@@ -108,7 +108,7 @@
   <string name="home_shortcut_added_to_favourites">Přidáno do oblíbených: %1$s</string>
   <string name="home_shortcut_unavailable">Tato zkratka už není k dispozici</string>
   <string name="home_shortcut_no_longer_available">%1$s už není k dispozici</string>
-  <string name="home_shortcut_set_as_home">Pro otevírání zkratek nastavte DastLauncher jako domovskou obrazovku</string>
+  <string name="home_shortcut_set_as_home">Pro otevírání zkratek nastavte DastLauncher jako domovskou aplikaci</string>
   <string name="home_shortcut_removed_from_folder">Odebráno ze složky: %1$s</string>
   <string name="home_shortcut_paused">Chcete-li otevřít %1$s, zapněte pracovní aplikace.</string>
 </resources>

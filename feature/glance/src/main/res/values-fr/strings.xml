@@ -6,12 +6,12 @@
   <string name="glance_action_open_battery">Ouvrir les paramètres de la batterie</string>
   <string name="glance_action_open_event">Ouvrir l\'événement</string>
   <string name="glance_action_allow_calendar">Autoriser l\'accès à l\'agenda</string>
-  <string name="glance_action_open_menu">Ouvrir le menu Accueil</string>
+  <string name="glance_action_open_menu">Ouvrir le menu de l\'accueil</string>
   <string name="glance_action_open_search">Ouvrir la recherche</string>
   <string name="glance_action_lock_screen">Verrouiller l\'écran</string>
   <string name="glance_action_open_app">Ouvrir l\'appli</string>
 
-  <string name="glance_menu_title">Menu Accueil</string>
+  <string name="glance_menu_title">Menu de l\'accueil</string>
   <string name="glance_menu_clock_style">Style de l\'horloge</string>
   <string name="glance_menu_clock_style_default">Par défaut</string>
   <string name="glance_menu_clock_style_bold">Deux lignes en gras</string>
@@ -92,10 +92,10 @@
   <string name="glance_summary_channel_name">Résumé des notifications</string>
   <string name="glance_summary_channel_description">Notification silencieuse indiquant le nombre de notifications non lues</string>
   <string name="glance_schedule_title">Résumé quotidien</string>
-  <string name="glance_schedule_explanation">Aux heures ci-dessous, DastLauncher affiche une notification discrète indiquant le nombre de notifications en attente, sans rien révéler de leur contenu. Appuyez dessus pour ouvrir le résumé.</string>
+  <string name="glance_schedule_explanation">DastLauncher envoie une notification discrète avec seulement le nombre de notifications non lues. Touchez-la pour ouvrir le résumé.</string>
   <string name="glance_schedule_turn_on">Activer</string>
   <string name="glance_schedule_cancel">Annuler</string>
-  <string name="glance_schedule_permission_denied">Les notifications sont bloquées pour DastLauncher, le résumé ne peut donc pas être affiché. Autorisez-les dans les paramètres du système, puis réessayez.</string>
+  <string name="glance_schedule_permission_denied">Les notifications sont désactivées pour DastLauncher. Activez-les dans les paramètres pour utiliser les résumés.</string>
   <string name="glance_schedule_add_time">Ajouter un horaire</string>
   <string name="glance_schedule_remove_time">Supprimer %1$s</string>
   <string name="glance_schedule_time_title">Heure du résumé</string>
@@ -240,16 +240,16 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">À l\'instant</string>
   <string name="glance_menu_steps">Pas</string>
-  <string name="glance_menu_steps_summary">Depuis Health Connect</string>
+  <string name="glance_menu_steps_summary">Depuis Santé\u00a0Connect</string>
   <string name="glance_action_open_steps">Ouvrir les pas</string>
   <string name="glance_steps_privacy_title">Vos pas restent sur ce téléphone</string>
   <string name="glance_steps_privacy_reads">DastLauncher lit le nombre de pas du jour et l\'affiche à côté de la date. Il ne lit rien d\'autre dans Santé Connect et n\'y écrit rien.</string>
   <string name="glance_steps_privacy_memory">Le nombre reste uniquement en mémoire tant que l\'écran d\'accueil est ouvert. Il n\'est ni enregistré, ni sauvegardé, ni envoyé. DastLauncher n\'a pas accès à Internet.</string>
-  <string name="glance_steps_privacy_off">Vous pouvez désactiver les pas dans le menu Accueil ou retirer l\'accès dans Santé Connect.</string>
+  <string name="glance_steps_privacy_off">Vous pouvez désactiver les pas dans le menu de l\'accueil ou retirer l\'accès dans Santé\u00a0Connect.</string>
   <string name="glance_steps_privacy_close">Compris</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s pas</item>
-    <item quantity="many">%1$s de pas</item>
+    <item quantity="many">%1$s pas</item>
     <item quantity="other">%1$s pas</item>
   </plurals>
   <string name="glance_action_open_weather">Ouvrir la météo</string>
@@ -262,5 +262,5 @@
   <string name="glance_weather_storm">Orage</string>
   <string name="glance_weather_fog">Brouillard</string>
   <string name="glance_menu_weather">Météo</string>
-  <string name="glance_menu_weather_summary">Afficher la météo d’une application installée</string>
+  <string name="glance_menu_weather_summary">Afficher la météo d\'une appli installée</string>
 </resources>

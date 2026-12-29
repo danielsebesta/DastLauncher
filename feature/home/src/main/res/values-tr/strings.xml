@@ -40,7 +40,7 @@
     <string name="home_error_title">Uygulamalar yüklenemedi</string>
     <string name="home_error_retry">Yeniden dene</string>
     <string name="home_app_unavailable">%1$s artık kullanılamıyor</string>
-    <string name="home_options_action_failed">Açılmadı. Yeniden deneyin.</string>
+    <string name="home_options_action_failed">Açılamadı. Yeniden deneyin.</string>
     <string name="home_loading">Uygulamalar yükleniyor</string>
     <string name="home_section_heading">%1$s bölümü</string>
     <string name="home_profile_work">İş</string>
@@ -106,7 +106,7 @@
   <string name="home_shortcut_added_to_favourites">%1$s favorilere eklendi</string>
   <string name="home_shortcut_unavailable">Bu kısayol artık kullanılamıyor</string>
   <string name="home_shortcut_no_longer_available">%1$s artık kullanılamıyor</string>
-  <string name="home_shortcut_set_as_home">Kısayolları açmak için DastLauncher’ı ana ekran yapın</string>
+  <string name="home_shortcut_set_as_home">Kısayolları açmak için DastLauncher’ı ana ekran uygulaması yapın</string>
   <string name="home_shortcut_removed_from_folder">%1$s klasörden çıkarıldı</string>
   <string name="home_shortcut_paused">%1$s öğesini açmak için iş uygulamalarını etkinleştirin.</string>
 </resources>

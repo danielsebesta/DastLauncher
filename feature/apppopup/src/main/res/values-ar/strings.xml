@@ -57,8 +57,8 @@
   <string name="apppopup_delete_folder">حذف المجلد</string>
   <string name="apppopup_delete_folder_body">لن يتم إلغاء تثبيت التطبيقات بداخله.</string>
   <string name="apppopup_delete">حذف</string>
-  <string name="apppopup_move_up">تحريك لأعلى</string>
-  <string name="apppopup_move_down">تحريك لأسفل</string>
+  <string name="apppopup_move_up">نقل لأعلى</string>
+  <string name="apppopup_move_down">نقل لأسفل</string>
   <string name="apppopup_move_member">نقل %1$s</string>
   <string name="apppopup_reorder_favourites">إعادة ترتيب المفضلة</string>
   <string name="apppopup_remove_member">إزالة %1$s</string>
@@ -97,9 +97,9 @@
   <string name="apppopup_screen_time">وقت الشاشة</string>
   <string name="apppopup_grant_usage_access">منح إذن الوصول إلى بيانات الاستخدام</string>
   <string name="apppopup_music_app">تطبيق موسيقى</string>
-  <string name="apppopup_music_app_summary">الاقتراح مع سماعات الرأس</string>
+  <string name="apppopup_music_app_summary">يقترحه عند توصيل السماعات</string>
   <string name="apppopup_pause_before_opening">التوقف قبل الفتح</string>
-  <string name="apppopup_pause_before_opening_summary">يضيف مهلة قصيرة</string>
+  <string name="apppopup_pause_before_opening_summary">يضيف تأخيرًا قصيرًا</string>
   <string name="apppopup_dont_suggest">عدم اقتراح هذا التطبيق</string>
   <string name="apppopup_popup_content">عناصر قائمة التطبيق</string>
   <string name="apppopup_popup_widget">الأداة</string>
@@ -127,7 +127,7 @@
   <string name="apppopup_heading_monogram">الحروف الأولى</string>
   <string name="apppopup_monogram_hint">حرف أو حرفان</string>
   <string name="apppopup_monogram_apply">استخدام الحروف الأولى</string>
-  <string name="apppopup_notification_access">فعّل الوصول إلى الإشعارات لعرض الإشعارات هنا</string>
+  <string name="apppopup_notification_access">فعّل الوصول إلى الإشعارات لعرضها هنا</string>
   <string name="apppopup_notification_access_allow">السماح</string>
   <string name="apppopup_notification_access_not_now">ليس الآن</string>
   <string name="apppopup_notification_dismissed">تم تجاهل الإشعار</string>

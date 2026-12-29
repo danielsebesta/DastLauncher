@@ -12,4 +12,4 @@
 ## Fixed
 - Swiping back no longer scrolls the app list.
 - A backup with a password no longer freezes the launcher.
-- A dismissed player card stays away.
+- A dismissed media card stays away.

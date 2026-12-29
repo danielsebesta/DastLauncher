@@ -14,5 +14,5 @@
   <string name="designsystem_notification_count_capped">%1$s+</string>
   <string name="designsystem_state_expanded">Kinyitva</string>
   <string name="designsystem_state_collapsed">Összecsukva</string>
-  <string name="designsystem_refreshing">Frissítés</string>
+  <string name="designsystem_refreshing">Frissítés folyamatban</string>
 </resources>

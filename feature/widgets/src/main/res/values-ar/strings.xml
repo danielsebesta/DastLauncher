@@ -33,13 +33,13 @@
   <string name="widgets_action_replace_clock_summary">إظهار هذه الأداة بدلًا من الساعة</string>
   <string name="widgets_action_show_clock">إظهار الساعة</string>
   <string name="widgets_action_fill_screen">ملء الشاشة</string>
-  <string name="widgets_action_fill_screen_summary">التوسيع إلى ملء الشاشة</string>
+  <string name="widgets_action_fill_screen_summary">التوسيع لملء الشاشة</string>
   <string name="widgets_fill_screen_close">إغلاق</string>
   <string name="widgets_action_full_width">كامل العرض</string>
   <string name="widgets_action_full_width_summary">إزالة الهوامش الجانبية</string>
   <string name="widgets_action_move">نقل</string>
-  <string name="widgets_action_move_up">تحريك لأعلى</string>
-  <string name="widgets_action_move_down">تحريك لأسفل</string>
+  <string name="widgets_action_move_up">نقل لأعلى</string>
+  <string name="widgets_action_move_down">نقل لأسفل</string>
   <string name="widgets_action_resize">تغيير الحجم</string>
   <string name="widgets_action_reconfigure">إعداد</string>
   <string name="widgets_action_fixed_height">ارتفاع ثابت</string>
@@ -63,7 +63,7 @@
   <string name="widgets_stack_next">الأداة التالية</string>
   <string name="widgets_stack_page">الصفحة %1$d من %2$d</string>
   <string name="widgets_action_edit_stack">تعديل المجموعة</string>
-  <string name="widgets_stack_title">مجموعة أدوات</string>
+  <string name="widgets_stack_title">مجموعة الأدوات</string>
   <string name="widgets_stack_summary">اسحب جانبًا على الشاشة الرئيسية للتنقل بين الصفحات.</string>
   <string name="widgets_stack_others">موجودة على الشاشة الرئيسية</string>
   <string name="widgets_stack_add_new">إضافة أداة جديدة</string>

@@ -95,7 +95,7 @@
   <string name="search_message_nothing_can_open">No app can open this</string>
   <string name="search_message_copied">Copied</string>
 
-  <string name="search_banner_shortcuts">Set DastLauncher as your home app to search shortcuts.</string>
+  <string name="search_banner_shortcuts">Set DastLauncher as your home app to search your shortcuts.</string>
   <string name="search_banner_contacts">Allow contacts access to search people.</string>
   <string name="search_banner_calendar">Allow calendar access to search events.</string>
   <string name="search_banner_files">Allow media access to search files.</string>

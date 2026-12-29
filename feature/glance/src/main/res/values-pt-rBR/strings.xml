@@ -50,7 +50,7 @@
   <string name="glance_slot_battery_saver">Economia de bateria %1$d%%</string>
   <string name="glance_slot_battery_percent">Bateria %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
-  <string name="glance_slot_calendar_prompt">Mostrar próximo evento</string>
+  <string name="glance_slot_calendar_prompt">Mostrar o próximo evento</string>
   <string name="glance_do_not_disturb_on">Não perturbe ativado</string>
   <string name="glance_slot_event_range">%1$s–%2$s</string>
   <string name="glance_slot_event_starting_now">começando agora</string>
@@ -235,7 +235,7 @@
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
   <string name="glance_summary_just_now">Agora mesmo</string>
   <string name="glance_menu_steps">Passos</string>
-  <string name="glance_menu_steps_summary">Do Health Connect</string>
+  <string name="glance_menu_steps_summary">Da Conexão\u00a0Saúde</string>
   <string name="glance_action_open_steps">Abrir passos</string>
   <string name="glance_steps_privacy_title">Seus passos ficam neste celular</string>
   <string name="glance_steps_privacy_reads">O DastLauncher lê os passos de hoje e mostra o número ao lado da data. Ele não lê mais nada do app Conexão Saúde nem grava nada nele.</string>
@@ -244,10 +244,10 @@
   <string name="glance_steps_privacy_close">Entendi</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s passo</item>
-    <item quantity="many">%1$s de passos</item>
+    <item quantity="many">%1$s passos</item>
     <item quantity="other">%1$s passos</item>
   </plurals>
-  <string name="glance_action_open_weather">Abrir o clima</string>
+  <string name="glance_action_open_weather">Abrir clima</string>
   <string name="glance_weather_spoken">%1$s, %2$s</string>
   <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
   <string name="glance_weather_clear">Céu limpo</string>

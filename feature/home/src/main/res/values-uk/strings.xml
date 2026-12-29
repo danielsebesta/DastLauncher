@@ -14,14 +14,14 @@
   <string name="home_action_search">Пошук</string>
   <string name="home_action_notifications">Сповіщення</string>
   <string name="home_action_lock_screen">Заблокувати екран</string>
-  <string name="home_screen_lock_unavailable">Для блокування потрібна служба блокування екрана DastLauncher, а вона вимкнена. Увімкніть її в налаштуваннях, у розділі «Жести».</string>
-  <string name="home_notification_shade_unavailable">Android не дозволяє DastLauncher відкривати панель сповіщень на цьому телефоні. Проведіть пальцем униз від верхнього краю.</string>
-  <string name="home_quick_settings_unavailable">Android не дозволяє DastLauncher відкривати швидкі налаштування на цьому телефоні. Проведіть пальцем униз від верхнього краю.</string>
+  <string name="home_screen_lock_unavailable">Служба блокування екрана вимкнена. Увімкніть її в налаштуваннях, у розділі «Жести».</string>
+  <string name="home_notification_shade_unavailable">На цьому пристрої не підтримується. Проведіть пальцем від верхнього краю вниз.</string>
+  <string name="home_quick_settings_unavailable">На цьому пристрої не підтримується. Проведіть пальцем від верхнього краю вниз.</string>
   <string name="home_action_add_widget">Додати віджет</string>
   <string name="home_corner_actions">Швидкі дії</string>
   <string name="home_block_reset">Скинути позицію</string>
   <string name="home_block_handle">Перемістити годинник і обране</string>
-  <string name="home_block_done">Завершити переміщення</string>
+  <string name="home_block_done">Готово</string>
   <string name="home_menu_title">Меню головного екрана</string>
   <string name="home_menu_widgets">Віджети</string>
   <string name="home_menu_edit_favourites">Змінити порядок обраного</string>
@@ -67,7 +67,7 @@
   <string name="home_paused_message">Увімкніть робочі додатки, щоб відкрити %1$s.</string>
   <string name="home_paused_turn_on">Увімкнути</string>
   <string name="home_paused_cancel">Скасувати</string>
-  <string name="home_not_home_message">DastLauncher ще не є вашим головним екраном.</string>
+  <string name="home_not_home_message">DastLauncher ще не ваш додаток головного екрана.</string>
   <string name="home_not_home_set">Зробити головним</string>
   <string name="home_not_home_not_now">Не зараз</string>
   <string name="home_action_camera">Камера</string>
@@ -108,7 +108,7 @@
   <string name="home_shortcut_added_to_favourites">%1$s додано до обраного</string>
   <string name="home_shortcut_unavailable">Цей ярлик більше недоступний</string>
   <string name="home_shortcut_no_longer_available">Ярлик %1$s більше недоступний</string>
-  <string name="home_shortcut_set_as_home">Ярлики з\'являться, коли DastLauncher стане головним екраном</string>
+  <string name="home_shortcut_set_as_home">Ярлики з\'являться, коли DastLauncher стане додатком головного екрана</string>
   <string name="home_shortcut_removed_from_folder">%1$s вилучено з папки</string>
   <string name="home_shortcut_paused">Увімкніть робочі додатки, щоб відкрити %1$s.</string>
 </resources>

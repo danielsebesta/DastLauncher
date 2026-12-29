@@ -4,7 +4,7 @@
   <string name="settings_modes_summary_active">Režim %1$s aktivní</string>
   <string name="settings_modes_add">Přidat režim</string>
   <string name="settings_modes_limit">Můžete mít až 16 režimů</string>
-  <string name="settings_modes_empty">Zatím žádné režimy. Režim zobrazuje vlastní oblíbené a skrývá aplikace podle plánu, podle NFC štítku, nebo když ho sami vyberete.</string>
+  <string name="settings_modes_empty">Zatím žádné režimy. Režim zobrazuje vlastní oblíbené a skrývá aplikace. Zapíná se podle plánu, podle NFC štítku, nebo když ho vyberete.</string>
   <string name="settings_modes_automatic">Automaticky</string>
   <string name="settings_modes_active">Aktivní</string>
   <string name="settings_modes_manual_only">Jen ručně</string>

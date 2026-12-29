@@ -13,7 +13,7 @@
   <string name="apppopup_heading_shortcuts">Zkratky</string>
   <string name="apppopup_heading_actions">Akce</string>
   <string name="apppopup_shortcuts_need_home">Pro zobrazení zkratek nastavte DastLauncher jako domovskou aplikaci</string>
-  <string name="apppopup_set_as_home">Nastavit jako domovskou</string>
+  <string name="apppopup_set_as_home">Nastavit jako domovskou aplikaci</string>
   <string name="apppopup_create_shortcut">Vytvořit zkratku</string>
   <string name="apppopup_tag_work">Pracovní</string>
   <string name="apppopup_tag_private">Soukromé</string>
@@ -55,12 +55,12 @@
   <string name="apppopup_rename">Přejmenovat</string>
   <string name="apppopup_edit_members">Upravit položky</string>
   <string name="apppopup_delete_folder">Smazat složku</string>
-  <string name="apppopup_delete_folder_body">Aplikace zůstanou nainstalované i v seznamu aplikací.</string>
+  <string name="apppopup_delete_folder_body">Aplikace uvnitř zůstanou nainstalované.</string>
   <string name="apppopup_delete">Smazat</string>
   <string name="apppopup_move_up">Přesunout nahoru</string>
   <string name="apppopup_move_down">Přesunout dolů</string>
   <string name="apppopup_move_member">Přesunout %1$s</string>
-  <string name="apppopup_reorder_favourites">Upravit pořadí</string>
+  <string name="apppopup_reorder_favourites">Upravit pořadí oblíbených</string>
   <string name="apppopup_remove_member">Odebrat %1$s</string>
   <string name="apppopup_add_apps">Přidat aplikace</string>
   <string name="apppopup_open_app_sheet">Otevřít nabídku pro %1$s</string>
@@ -103,7 +103,7 @@
   <string name="apppopup_dont_suggest">Tuto aplikaci nenavrhovat</string>
   <string name="apppopup_popup_content">Obsah nabídky aplikace</string>
   <string name="apppopup_popup_widget">Widget</string>
-  <string name="apppopup_popup_widget_summary">Widget přidaný pro tuto aplikaci</string>
+  <string name="apppopup_popup_widget_summary">Widget připnutý k této aplikaci</string>
   <string name="apppopup_popup_notifications">Oznámení</string>
   <string name="apppopup_popup_notifications_summary">Aktivní oznámení</string>
   <string name="apppopup_popup_shortcuts">Zkratky</string>

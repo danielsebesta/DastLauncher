@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="home_mode_on">Modus %1$s staat aan</string>
-    <string name="home_mode_automatic">Modi automatisch</string>
+    <string name="home_mode_automatic">Modi schakelen automatisch</string>
     <string name="home_mode_unknown_tag">Aan deze tag is geen modus gekoppeld</string>
     <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies Automatisch om schema en NFC te gebruiken.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>

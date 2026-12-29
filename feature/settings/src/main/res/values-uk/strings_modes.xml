@@ -4,7 +4,7 @@
   <string name="settings_modes_summary_active">Режим %1$s активний</string>
   <string name="settings_modes_add">Додати режим</string>
   <string name="settings_modes_limit">Можна мати до 16 режимів</string>
-  <string name="settings_modes_empty">Режимів ще немає. Режим показує власне обране й ховає додатки за розкладом, за міткою NFC або коли ви його виберете.</string>
+  <string name="settings_modes_empty">Режимів ще немає. Режим показує власне обране й ховає додатки. Він вмикається за розкладом, за міткою NFC або коли ви його виберете.</string>
   <string name="settings_modes_automatic">Автоматично</string>
   <string name="settings_modes_active">Активний</string>
   <string name="settings_modes_manual_only">Лише вручну</string>

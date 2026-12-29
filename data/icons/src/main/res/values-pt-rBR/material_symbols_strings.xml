@@ -58,6 +58,6 @@
   <string name="material_symbol_credit_card">Cartão de crédito</string>
   <string name="material_symbol_receipt_long">Recibo</string>
   <string name="material_symbol_qr_code_2">Código QR</string>
-  <string name="material_symbol_qr_code_scanner">Leitor de QR</string>
+  <string name="material_symbol_qr_code_scanner">Leitor de código QR</string>
   <string name="material_symbol_restart_alt">Reiniciar</string>
 </resources>

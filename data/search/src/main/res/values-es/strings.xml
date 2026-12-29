@@ -26,7 +26,7 @@
   <string name="search_setting_apps">Apps</string>
   <string name="search_setting_apps_keywords">apps, applications, installed apps, uninstall, aplicaciones, apps instaladas, desinstalar</string>
   <string name="search_setting_default_apps">Apps predeterminadas</string>
-  <string name="search_setting_default_apps_keywords">default apps, default browser, home app, launcher, apps predeterminadas, navegador predeterminado, app de pantalla principal</string>
+  <string name="search_setting_default_apps_keywords">default apps, default browser, home app, launcher, apps predeterminadas, navegador predeterminado, app de inicio</string>
   <string name="search_setting_notifications">Notificaciones</string>
   <string name="search_setting_notifications_keywords">notifications, alerts, notification history, notificaciones, alertas, historial de notificaciones</string>
   <string name="search_setting_location">Ubicación</string>

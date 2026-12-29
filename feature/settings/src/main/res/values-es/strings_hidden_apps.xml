@@ -15,8 +15,8 @@
   <string name="settings_hidden_apps_empty_title">No hay apps ocultas</string>
   <string name="settings_hidden_apps_empty_body">Para ocultar una app, abre sus opciones y elige Ocultar. Aparecerá aquí, donde puedes volver a mostrarla.</string>
   <string name="settings_hidden_apps_notice_shown">%1$s vuelve a estar en la lista de apps</string>
-  <string name="settings_hidden_apps_notice_search_only">%1$s está oculta de la lista de apps</string>
-  <string name="settings_hidden_apps_notice_never">%1$s está oculta en todas partes</string>
+  <string name="settings_hidden_apps_notice_search_only">Ocultaste %1$s de la lista de apps</string>
+  <string name="settings_hidden_apps_notice_never">Ocultaste %1$s en todas partes</string>
   <string name="settings_hidden_apps_undo">Deshacer</string>
   <plurals name="settings_hidden_apps_count">
     <item quantity="one">%d oculta</item>

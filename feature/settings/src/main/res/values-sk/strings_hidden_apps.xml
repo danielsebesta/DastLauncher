@@ -3,8 +3,8 @@
   <string name="settings_hidden_apps_title">Skryté aplikácie</string>
   <string name="settings_hidden_apps_none">Žiadne skryté</string>
   <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, skryť, odkryť, zobraziť aplikáciu, neviditeľné, tajné</string>
-  <string name="settings_hidden_apps_intro">Ťuknutím na aplikáciu vyberiete, kde sa zobrazí. Aplikácie skryté všade nájdete len tu.</string>
-  <string name="settings_hidden_apps_level_search_only">Skryté v zozname aplikácií, nájde ho vyhľadávanie</string>
+  <string name="settings_hidden_apps_intro">Klepnutím na aplikáciu vyberiete, kde sa zobrazí. Aplikácie skryté všade nájdete len tu.</string>
+  <string name="settings_hidden_apps_level_search_only">Skryté v zozname aplikácií, nájde ich vyhľadávanie</string>
   <string name="settings_hidden_apps_level_never">Skryté všade</string>
   <string name="settings_hidden_apps_summary_work">%1$s, pracovný profil</string>
   <string name="settings_hidden_apps_unhide">Zobraziť %1$s v zozname aplikácií</string>
@@ -21,7 +21,7 @@
   <plurals name="settings_hidden_apps_count">
     <item quantity="one">%d skrytá</item>
     <item quantity="few">%d skryté</item>
-    <item quantity="many">%d skrytej</item>
+    <item quantity="many">%d skrytých</item>
     <item quantity="other">%d skrytých</item>
   </plurals>
 </resources>

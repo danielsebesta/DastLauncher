@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Блокування екрана DastLauncher</string>
-  <string name="lock_service_description">Блокує екран жестами. Ніколи не читає вміст екрана, текст, який ви вводите, чи ваші додатки.</string>
+  <string name="lock_service_description">Блокує екран жестами. Ніколи не читає вміст екрана, введений текст чи ваші додатки.</string>
   <string name="pin_request_title">Додати до обраного?</string>
   <string name="pin_request_from_app">З додатка %1$s</string>
   <string name="pin_request_add">Додати</string>

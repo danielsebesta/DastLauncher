@@ -52,7 +52,7 @@
   <string name="glance_slot_battery_percent">Akku %1$d %%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Nächsten Termin anzeigen</string>
-  <string name="glance_do_not_disturb_on">Bitte nicht stören aktiviert</string>
+  <string name="glance_do_not_disturb_on">Bitte nicht stören aktiv</string>
   <string name="glance_slot_event_range">%1$s–%2$s</string>
   <string name="glance_slot_event_starting_now">Beginnt jetzt</string>
 
@@ -89,7 +89,7 @@
   <string name="glance_summary_channel_name">Benachrichtigungsübersicht</string>
   <string name="glance_summary_channel_description">Unaufdringlicher Hinweis zur Anzahl ungelesener Benachrichtigungen.</string>
   <string name="glance_schedule_title">Tägliche Übersicht</string>
-  <string name="glance_schedule_explanation">DastLauncher zeigt zu den unten festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl ungelesener Benachrichtigungen an. Inhalte werden nicht angezeigt. Tippe darauf, um diese Übersicht zu öffnen.</string>
+  <string name="glance_schedule_explanation">DastLauncher zeigt zu den unten festgelegten Zeiten eine unaufdringliche Benachrichtigung, die nur die Anzahl ungelesener Benachrichtigungen nennt. Tippe darauf, um diese Übersicht zu öffnen.</string>
   <string name="glance_schedule_turn_on">Aktivieren</string>
   <string name="glance_schedule_cancel">Abbrechen</string>
   <string name="glance_schedule_permission_denied">Benachrichtigungen für DastLauncher sind deaktiviert. Erlaube sie in den Systemeinstellungen und versuche es erneut.</string>
@@ -161,10 +161,10 @@
   <string name="glance_bluetooth_save">Speichern</string>
   <string name="glance_bluetooth_clear">Löschen</string>
   <string name="glance_bluetooth_edit_device">%1$s bearbeiten</string>
-  <string name="glance_bluetooth_icon_earbuds">Earbuds</string>
+  <string name="glance_bluetooth_icon_earbuds">Ohrhörer</string>
   <string name="glance_bluetooth_icon_headphones">Kopfhörer</string>
   <string name="glance_bluetooth_icon_speaker">Lautsprecher</string>
-  <string name="glance_bluetooth_icon_watch">Uhr</string>
+  <string name="glance_bluetooth_icon_watch">Smartwatch</string>
   <string name="glance_bluetooth_icon_phone">Smartphone</string>
   <string name="glance_bluetooth_icon_computer">Computer</string>
   <string name="glance_bluetooth_icon_keyboard">Tastatur</string>

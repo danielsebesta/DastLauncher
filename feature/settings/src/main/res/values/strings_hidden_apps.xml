@@ -13,7 +13,7 @@
   <string name="settings_hidden_apps_choice_search_only">Hide from app list</string>
   <string name="settings_hidden_apps_choice_never">Hide everywhere</string>
   <string name="settings_hidden_apps_empty_title">No hidden apps</string>
-  <string name="settings_hidden_apps_empty_body">To hide an app, open its options and choose Hide. It is then listed here, where you can show it again.</string>
+  <string name="settings_hidden_apps_empty_body">To hide an app, open its options and choose Hide. It then appears here, where you can show it again.</string>
   <string name="settings_hidden_apps_notice_shown">%1$s is back in the app list</string>
   <string name="settings_hidden_apps_notice_search_only">%1$s is hidden from the app list</string>
   <string name="settings_hidden_apps_notice_never">%1$s is hidden everywhere</string>

@@ -14,18 +14,18 @@
   <string name="home_action_search">Zoeken</string>
   <string name="home_action_notifications">Meldingen</string>
   <string name="home_action_lock_screen">Scherm vergrendelen</string>
-  <string name="home_screen_lock_unavailable">Vergrendelen heeft de vergrendeldienst van DastLauncher nodig, en die staat uit. Zet hem aan in Instellingen, onder Gebaren.</string>
+  <string name="home_screen_lock_unavailable">De vergrendeldienst van DastLauncher staat uit. Zet hem aan via Instellingen › Gebaren.</string>
   <string name="home_notification_shade_unavailable">Android laat DastLauncher op deze telefoon het meldingenpaneel niet openen. Veeg in plaats daarvan vanaf de bovenrand omlaag.</string>
   <string name="home_quick_settings_unavailable">Android laat DastLauncher op deze telefoon de snelle instellingen niet openen. Veeg in plaats daarvan vanaf de bovenrand omlaag.</string>
   <string name="home_action_add_widget">Widget toevoegen</string>
   <string name="home_corner_actions">Snelle acties</string>
   <string name="home_block_reset">Positie herstellen</string>
   <string name="home_block_handle">Klok en favorieten verplaatsen</string>
-  <string name="home_block_done">Klaar met verplaatsen</string>
+  <string name="home_block_done">Klaar</string>
   <string name="home_menu_title">Startschermmenu</string>
   <string name="home_menu_widgets">Widgets</string>
-  <string name="home_menu_edit_favourites">Favorieten herordenen</string>
-  <string name="home_menu_edit_favourites_summary">Voeg apps toe of sleep rijen naar hun plek</string>
+  <string name="home_menu_edit_favourites">Favorieten herschikken</string>
+  <string name="home_menu_edit_favourites_summary">Apps toevoegen of rijen op hun plek slepen</string>
   <string name="home_menu_wallpaper">Achtergrond</string>
   <string name="home_settings_row">Instellingen</string>
   <string name="home_app_action_open">Openen</string>
@@ -40,8 +40,8 @@
     <item quantity="one">%1$d item</item>
     <item quantity="other">%1$d items</item>
   </plurals>
-  <string name="home_empty_favourites">Nog geen favorieten. Houd een app in de lijst lang ingedrukt om deze aan je favorieten toe te voegen.</string>
-  <string name="home_error_title">Kan apps niet laden</string>
+  <string name="home_empty_favourites">Nog geen favorieten. Houd een app lang ingedrukt om hem toe te voegen.</string>
+  <string name="home_error_title">Apps laden mislukt</string>
   <string name="home_error_retry">Opnieuw proberen</string>
   <string name="home_app_unavailable">%1$s is niet meer beschikbaar</string>
   <string name="home_options_action_failed">Openen is mislukt. Probeer het opnieuw.</string>
@@ -72,7 +72,7 @@
   <string name="home_action_button_choose">Kies wat de knop doet</string>
   <string name="home_camera_unavailable">Geen camera-app beschikbaar</string>
   <string name="home_flashlight_unavailable">De zaklamp is nu niet beschikbaar. Misschien gebruikt een andere app de camera.</string>
-  <string name="home_system_app_unavailable">Geen app op deze telefoon kan dat openen</string>
+  <string name="home_system_app_unavailable">Geen app gevonden om dit te openen</string>
   <string name="home_dast_notification_summary">Meldingsoverzicht</string>
   <string name="home_dast_notification_shade">Meldingenpaneel</string>
   <string name="home_dast_settings">DastLauncher-instellingen</string>
@@ -95,18 +95,18 @@
   <string name="home_edit_favourites_add">Apps toevoegen</string>
   <string name="home_add_favourites_title">Favorieten kiezen</string>
   <string name="home_add_favourites_search">Apps zoeken</string>
-  <string name="home_add_favourites_no_match">Geen app gevonden</string>
+  <string name="home_add_favourites_no_match">Geen apps gevonden</string>
   <string name="home_shortcut_state">Snelkoppeling</string>
   <string name="home_shortcut_work_state">Werk, snelkoppeling</string>
   <string name="home_shortcut_paused_state">Snelkoppeling, gepauzeerd</string>
-  <string name="home_shortcut_action_options">Snelkoppelingopties</string>
+  <string name="home_shortcut_action_options">Snelkoppelingsopties</string>
   <string name="home_shortcut_removed_from_list">%1$s uit de lijst verwijderd</string>
   <string name="home_shortcut_removed_from_favourites">%1$s uit favorieten verwijderd</string>
   <string name="home_shortcut_still_in_list">%1$s uit favorieten verwijderd, staat nog in de lijst</string>
   <string name="home_shortcut_added_to_favourites">%1$s toegevoegd aan favorieten</string>
   <string name="home_shortcut_unavailable">Deze snelkoppeling is niet meer beschikbaar</string>
   <string name="home_shortcut_no_longer_available">%1$s is niet meer beschikbaar</string>
-  <string name="home_shortcut_set_as_home">Stel DastLauncher in als startscherm om snelkoppelingen te openen</string>
+  <string name="home_shortcut_set_as_home">Stel DastLauncher in als startapp om snelkoppelingen te openen</string>
   <string name="home_shortcut_removed_from_folder">%1$s uit de map verwijderd</string>
   <string name="home_shortcut_paused">Zet werkapps aan om %1$s te openen.</string>
 </resources>

@@ -2,7 +2,7 @@ DastLauncher is a list-first Android launcher you can use with one thumb.
 
 <b>One-handed use.</b> Favorites sit in a list near your thumb, and an alphabet rail on the screen edge takes you to any app in one gesture. For left-handed use, the layout can be mirrored.
 
-<b>Search.</b> One field finds apps, device settings, contacts, and shortcuts, and does calculations and unit conversions. Enter opens the best match. Search accepts typos and sorts by the rules of your language.
+<b>Search.</b> One field finds apps, device settings, contacts, and shortcuts, and does calculations and unit conversions. Enter opens the best match. Search accepts typos and sorts names the way your language does.
 
 <b>Information on Home.</b> The newest notification shows under its app in the list, media controls and your next event sit on the home screen, and a scheduled summary shows what you missed.
 
@@ -16,4 +16,4 @@ DastLauncher is a list-first Android launcher you can use with one thumb.
 
 <b>Design.</b> Built with Jetpack Compose and Material 3 Expressive: shape and motion are used only where they help you.
 
-DastLauncher is open source (Apache-2.0) and pre-1.0 software under active development. It is verified on a limited set of devices; expect some bugs. Reports are welcome.
+DastLauncher is open source (Apache-2.0) and pre-1.0 software under active development. It is tested on a limited set of devices; expect some bugs. Reports are welcome.

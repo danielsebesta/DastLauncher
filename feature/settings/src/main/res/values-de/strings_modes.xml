@@ -75,10 +75,10 @@
     <string name="settings_modes_intro_text">Ein Modus tauscht deine Favoriten, blendet gerade unnötige Apps aus und kann den Hintergrund ändern.</string>
     <string name="settings_modes_card_calm">Weniger Ablenkung</string>
     <string name="settings_modes_card_calm_text">Abends keine Arbeit, bei der Arbeit keine Spiele. Ausgeblendete Apps bleiben installiert.</string>
-    <string name="settings_modes_card_schedule">Nach deinem Tag</string>
+    <string name="settings_modes_card_schedule">Nach deinem Tagesablauf</string>
     <string name="settings_modes_card_schedule_text">An den Tagen und Stunden, die du wählst. Endet der Modus, sind deine Favoriten und alle Apps wieder da.</string>
     <string name="settings_modes_card_tag">Oder mit einer Berührung</string>
-    <string name="settings_modes_card_tag_text">Klebe einen NFC-Tag ins Auto oder ans Bett und halte dein Telefon daran. Beim nächsten Mal gilt wieder „Automatisch“.</string>
+    <string name="settings_modes_card_tag_text">Klebe einen NFC-Tag ins Auto oder ans Bett und halte dein Telefon daran. Hältst du es noch einmal daran, gilt wieder „Automatisch“.</string>
     <string name="settings_modes_intro_next">Weiter</string>
     <string name="settings_modes_intro_position">Karte %1$d von %2$d</string>
     <string name="settings_modes_group_start">Beginne mit</string>

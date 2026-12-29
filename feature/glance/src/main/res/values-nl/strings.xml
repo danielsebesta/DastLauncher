@@ -4,7 +4,7 @@
   <string name="glance_action_open_calendar">De agenda openen</string>
   <string name="glance_action_open_alarm">De wekker openen</string>
   <string name="glance_action_open_battery">Accu-instellingen openen</string>
-  <string name="glance_action_open_event">Het evenement openen</string>
+  <string name="glance_action_open_event">De afspraak openen</string>
   <string name="glance_action_allow_calendar">Agendatoegang toestaan</string>
   <string name="glance_action_open_menu">Startschermmenu openen</string>
   <string name="glance_action_open_search">Zoeken openen</string>
@@ -27,7 +27,7 @@
   <string name="glance_dot_matrix_seconds">Seconden tonen</string>
   <string name="glance_dot_matrix_seconds_summary">Seconden in kleinere punten na de minuten</string>
   <string name="glance_dot_matrix_date">Datum in punten tonen</string>
-  <string name="glance_dot_matrix_date_summary">De datum onder de tijd, in plaats van de tekstuele datum</string>
+  <string name="glance_dot_matrix_date_summary">De datum onder de tijd, in plaats van de datum als tekst</string>
   <string name="glance_dot_matrix_percent">%1$d %%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">uur</item>
@@ -35,13 +35,13 @@
   </plurals>
   <string name="glance_clock_minutes_single">nul %1$s</string>
   <string name="glance_menu_calendar">Agenda</string>
-  <string name="glance_menu_calendar_summary">Toon het volgende evenement in de kop</string>
+  <string name="glance_menu_calendar_summary">Toont je volgende afspraak in de kop</string>
   <string name="glance_menu_add_widget">Aangepaste widget toevoegen</string>
   <string name="glance_menu_move_resize_widget">Widget verplaatsen / formaat wijzigen</string>
   <string name="glance_menu_show_media">Mediaspeler tonen</string>
   <string name="glance_menu_battery_percentage">Accupercentage tonen</string>
   <string name="glance_menu_battery_percentage_summary">Toont de accu altijd in de kop</string>
-  <string name="glance_menu_move_block">Klok &amp; favorieten verplaatsen</string>
+  <string name="glance_menu_move_block">Klok en favorieten verplaatsen</string>
   <string name="glance_menu_go_to_favourites">Naar favorieten gaan</string>
   <string name="glance_menu_settings">DastLauncher-instellingen</string>
 
@@ -51,7 +51,7 @@
   <string name="glance_slot_battery_saver">Accubesparing %1$d %%</string>
   <string name="glance_slot_battery_percent">Accu %1$d %%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
-  <string name="glance_slot_calendar_prompt">Volgend evenement tonen</string>
+  <string name="glance_slot_calendar_prompt">Volgende afspraak tonen</string>
   <string name="glance_do_not_disturb_on">Niet storen aan</string>
   <string name="glance_slot_event_range">%1$s–%2$s</string>
   <string name="glance_slot_event_starting_now">begint nu</string>
@@ -71,7 +71,7 @@
   <string name="glance_summary_open_failed">Kan melding niet openen</string>
   <string name="glance_summary_empty_title">Geen meldingen</string>
   <string name="glance_summary_empty_message">Je bent helemaal bij.</string>
-  <string name="glance_summary_access_message">Zet toegang tot meldingen aan om hier een overzicht van je meldingen te zien</string>
+  <string name="glance_summary_access_message">Zet toegang tot meldingen aan om hier een overzicht te zien.</string>
   <string name="glance_summary_access_allow">Toestaan</string>
   <string name="glance_summary_access_not_now">Niet nu</string>
   <string name="glance_summary_open_app">App openen</string>
@@ -83,16 +83,16 @@
   </plurals>
   <string name="glance_summary_show_less">Minder tonen</string>
   <string name="glance_summary_close">Overzicht sluiten</string>
-  <string name="glance_summary_close_and_schedule">Sluiten &amp; volgend overzicht inplannen</string>
+  <string name="glance_summary_close_and_schedule">Sluiten en volgend overzicht inplannen</string>
   <string name="glance_summary_next_at">Volgend overzicht om %1$s</string>
-  <string name="glance_summary_schedule_hint">Je krijgt één stille melding met alleen de aantallen, op tijden die je kiest.</string>
+  <string name="glance_summary_schedule_hint">Je krijgt op de tijden die je kiest één stille melding met alleen het aantal ongelezen meldingen.</string>
   <string name="glance_summary_channel_name">Meldingsoverzicht</string>
-  <string name="glance_summary_channel_description">Stille melding met aantallen ongelezen meldingen</string>
+  <string name="glance_summary_channel_description">Stille melding met het aantal ongelezen meldingen</string>
   <string name="glance_schedule_title">Dagelijks overzicht</string>
-  <string name="glance_schedule_explanation">Op de tijden hieronder plaatst DastLauncher één stille melding die alleen zegt hoeveel meldingen er wachten, niets over de inhoud. Tik erop om dit overzicht te openen.</string>
+  <string name="glance_schedule_explanation">DastLauncher stuurt één stille melding met alleen het aantal ongelezen meldingen. Tik erop om het overzicht te openen.</string>
   <string name="glance_schedule_turn_on">Aanzetten</string>
   <string name="glance_schedule_cancel">Annuleren</string>
-  <string name="glance_schedule_permission_denied">Meldingen zijn geblokkeerd voor DastLauncher, dus het overzicht kan niet worden geplaatst. Sta ze toe in de systeeminstellingen en probeer het opnieuw.</string>
+  <string name="glance_schedule_permission_denied">Meldingen staan uit voor DastLauncher. Zet ze aan in de systeeminstellingen om overzichten te gebruiken.</string>
   <string name="glance_schedule_add_time">Tijd toevoegen</string>
   <string name="glance_schedule_remove_time">%1$s verwijderen</string>
   <string name="glance_schedule_time_title">Tijdstip van het overzicht</string>
@@ -200,7 +200,7 @@
   <string name="glance_bluetooth_spoken_battery">%1$s verbonden, accu op %2$d %%</string>
   <string name="glance_bluetooth_action_choose">Bluetooth-apparaat kiezen</string>
   <string name="glance_menu_bluetooth">Bluetooth-apparaat</string>
-  <string name="glance_menu_bluetooth_summary">Naam en batterijniveau</string>
+  <string name="glance_menu_bluetooth_summary">Naam en accuniveau</string>
   <string name="glance_menu_bluetooth_choose">Apparaat kiezen</string>
   <string name="glance_bluetooth_title">Bluetooth-apparaat</string>
   <string name="glance_bluetooth_show_on_home">Tonen op het startscherm</string>
@@ -224,7 +224,7 @@
   <string name="glance_bluetooth_edit_device">%1$s bewerken</string>
   <string name="glance_bluetooth_icon_earbuds">Oordopjes</string>
   <string name="glance_bluetooth_icon_headphones">Koptelefoon</string>
-  <string name="glance_bluetooth_icon_speaker">Speaker</string>
+  <string name="glance_bluetooth_icon_speaker">Luidspreker</string>
   <string name="glance_bluetooth_icon_watch">Horloge</string>
   <string name="glance_bluetooth_icon_phone">Telefoon</string>
   <string name="glance_bluetooth_icon_computer">Computer</string>
@@ -239,7 +239,7 @@
   <string name="glance_action_open_steps">Stappen openen</string>
   <string name="glance_steps_privacy_title">Je stappen blijven op deze telefoon</string>
   <string name="glance_steps_privacy_reads">DastLauncher leest je aantal stappen van vandaag en toont het naast de datum. Verder leest de app niets uit Health Connect en schrijft er niets naartoe.</string>
-  <string name="glance_steps_privacy_memory">Het aantal blijft alleen in het geheugen zolang het startscherm open is. Het wordt niet opgeslagen, niet in back-ups gezet en nergens heen gestuurd. DastLauncher heeft geen internettoegang.</string>
+  <string name="glance_steps_privacy_memory">Het aantal blijft alleen in het geheugen zolang het startscherm open is. Het wordt niet opgeslagen, niet in back-ups gezet en nergens naartoe gestuurd. DastLauncher heeft geen internettoegang.</string>
   <string name="glance_steps_privacy_off">Je kunt stappen uitzetten in het startschermmenu of de toegang intrekken in Health Connect.</string>
   <string name="glance_steps_privacy_close">Begrepen</string>
   <plurals name="glance_steps">

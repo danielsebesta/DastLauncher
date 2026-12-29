@@ -13,7 +13,7 @@
   <string name="settings_hidden_apps_choice_search_only">Сховати зі списку додатків</string>
   <string name="settings_hidden_apps_choice_never">Сховати скрізь</string>
   <string name="settings_hidden_apps_empty_title">Немає прихованих додатків</string>
-  <string name="settings_hidden_apps_empty_body">Щоб сховати додаток, відкрийте його параметри й виберіть «Сховати». Тоді він з’явиться тут, і звідси його можна знову показати.</string>
+  <string name="settings_hidden_apps_empty_body">Щоб сховати додаток, відкрийте його параметри й виберіть «Сховати». Тоді він з\'явиться тут, і звідси його можна знову показати.</string>
   <string name="settings_hidden_apps_notice_shown">%1$s знову в списку додатків</string>
   <string name="settings_hidden_apps_notice_search_only">%1$s сховано зі списку додатків</string>
   <string name="settings_hidden_apps_notice_never">%1$s сховано скрізь</string>

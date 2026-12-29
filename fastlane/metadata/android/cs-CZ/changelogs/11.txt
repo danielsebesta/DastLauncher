@@ -1,10 +1,10 @@
 ## Novinky
 - Abeceda jde ovládat z obou okrajů.
-- Posouvání skladby na kartě přehrávače.
+- Přetáčení skladby na kartě přehrávače.
 
 ## Vylepšení
 - Plynulejší přechod do seznamu i otevírání aplikací.
-- Při jízdě abecedou zůstávají ostatní aplikace vidět.
+- Při přejíždění abecedou zůstávají ostatní aplikace vidět.
 - Menší a hustší písmena u palce.
 
 ## Opravy

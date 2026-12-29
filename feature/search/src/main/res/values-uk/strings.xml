@@ -10,7 +10,7 @@
   <string name="search_recently_installed_heading">Нещодавно встановлені</string>
   <string name="search_loading_apps">Завантаження додатків</string>
   <string name="search_no_results">Немає результатів для «%1$s»</string>
-  <string name="search_no_results_hint">Натисніть Enter, щоб шукати в інтернеті. Ваш браузер надсилає текст пошуковій системі, а не DastLauncher.</string>
+  <string name="search_no_results_hint">Натисніть Enter, щоб шукати в інтернеті через браузер.</string>
   <string name="search_store_row">Шукати «%1$s» у %2$s</string>
   <string name="search_store_generic">магазині додатків</string>
   <string name="search_show_all">Показати всі (%1$d)</string>
@@ -92,8 +92,8 @@
   </plurals>
   <string name="search_error_division_by_zero">На нуль ділити не можна</string>
   <string name="search_error_too_large">Результат завеликий</string>
-  <string name="search_error_outside_domain">Не визначено для цього значення</string>
-  <string name="search_error_invalid_arguments">Недійсне введення</string>
+  <string name="search_error_outside_domain">Не визначено</string>
+  <string name="search_error_invalid_arguments">Некоректне введення</string>
   <string name="search_boolean_true">істина</string>
   <string name="search_boolean_false">хиба</string>
 
@@ -120,11 +120,11 @@
   <string name="search_menu_calculator">Калькулятор</string>
   <string name="search_menu_swipe_up">Проведення вгору відкриває пошук</string>
   <string name="search_engine_none">Немає</string>
-  <string name="search_engine_none_summary">В інтернет нічого не надсилається</string>
+  <string name="search_engine_none_summary">Пошук в інтернеті вимкнено</string>
   <string name="search_engine_system">Системний пошук в інтернеті</string>
-  <string name="search_menu_engine_note">Ваш браузер надсилає текст цій системі, а не DastLauncher.</string>
+  <string name="search_menu_engine_note">Пошук відкривається у вашому браузері.</string>
   <string name="search_privacy_title">Пошук в інтернеті</string>
-  <string name="search_privacy_message">Введений текст залишає цей пристрій. Ваш браузер надсилає його до %1$s, а не DastLauncher.</string>
+  <string name="search_privacy_message">Ваш браузер відкриє пошук у %1$s.</string>
   <string name="search_privacy_confirm">Шукати</string>
   <string name="search_privacy_cancel">Скасувати</string>
 

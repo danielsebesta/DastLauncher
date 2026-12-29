@@ -4,9 +4,9 @@
   <string name="settings_section_search">البحث</string>
   <string name="settings_section_notifications">الإشعارات</string>
   <string name="settings_section_gestures">الإيماءات</string>
-  <string name="settings_section_privacy">الملفات الشخصية والخصوصية</string>
+  <string name="settings_section_privacy">ملفات التعريف والخصوصية</string>
   <string name="settings_section_backup">النسخ الاحتياطي وإعادة التعيين</string>
-  <string name="settings_theme_title">السمة</string>
+  <string name="settings_theme_title">المظهر</string>
   <string name="settings_theme_system">حسب النظام</string>
   <string name="settings_theme_light">فاتح</string>
   <string name="settings_theme_dark">داكن</string>
@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">المقترحة</string>
   <string name="onboarding_picker_search">البحث في التطبيقات</string>
   <string name="onboarding_setup_card_customisation_title">خصّصه ليناسبك</string>
-  <string name="onboarding_setup_card_customisation_message">غيّر السمة وشكل الأيقونة في الإعدادات.</string>
+  <string name="onboarding_setup_card_customisation_message">غيّر المظهر وشكل الأيقونة في الإعدادات.</string>
   <string name="onboarding_setup_card_features_title">تفعيل الميزات</string>
   <string name="onboarding_setup_card_features_message">خصّص البحث والأدوات والإيماءات والترويسة في الإعدادات.</string>
   <string name="onboarding_setup_card_accessibility_title">خدمة إمكانية الوصول</string>
@@ -156,7 +156,7 @@
   <string name="settings_gesture_lock_disclosure_not_now">ليس الآن</string>
   <string name="settings_gestures_reset">إعادة تعيين الإيماءات</string>
   <string name="settings_private_space_title">المساحة الخاصة</string>
-  <string name="settings_private_space_needs_home">عيّن DastLauncher كشاشة رئيسية</string>
+  <string name="settings_private_space_needs_home">عيّن DastLauncher كتطبيق الشاشة الرئيسية</string>
   <string name="settings_private_space_hide_title">الإخفاء عند القفل</string>
   <string name="settings_private_space_sheet_body">عند إلغاء القفل، تظهر تطبيقات المساحة الخاصة أسفل قائمة التطبيقات. وعند القفل، تبقى مخفية.</string>
   <string name="settings_private_space_sheet_needs_home_body">عيّن DastLauncher كتطبيق شاشتك الرئيسية لإظهار المساحة الخاصة.</string>
@@ -164,7 +164,7 @@
   <string name="settings_private_space_sheet_got_it">حسنًا</string>
   <string name="backup_note">النسخ الاحتياطية غير مشفّرة ما لم تعيّن كلمة مرور.</string>
   <string name="backup_export_title">تصدير النسخة الاحتياطية</string>
-  <string name="backup_import_title">استيراد من ملف</string>
+  <string name="backup_import_title">استيراد نسخة احتياطية</string>
   <string name="backup_undo_import">التراجع عن آخر استيراد</string>
   <string name="backup_import_summary">يستبدل الإعدادات الحالية</string>
   <string name="backup_reset_title">إعادة تعيين جميع الإعدادات</string>
@@ -192,7 +192,7 @@
   <string name="backup_error_read_failed">تعذّرت قراءة الملف.</string>
   <string name="backup_error_write_failed">تعذّر حفظ الملف.</string>
   <string name="backup_error_restore_failed">فشلت الاستعادة ولم يتم تغيير أي شيء.</string>
-  <string name="backup_error_encryption_unsupported">تستخدم هذه النسخة الاحتياطية إصدار تشفير لا يمكن لهذا الإصدار من DastLauncher فتحه.</string>
+  <string name="backup_error_encryption_unsupported">هذه النسخة الاحتياطية مشفّرة بطريقة لا يستطيع هذا الإصدار من DastLauncher فتحها.</string>
   <string name="backup_password_export_title">حماية هذه النسخة بكلمة مرور؟</string>
   <string name="backup_password_export_body">اختياري. اترك الحقلين فارغين لإنشاء ملف غير مشفّر يمكن لأي شخص قراءته. أما مع كلمة المرور، فلا يستطيع استعادة الملف إلا من يعرفها. لا تُحفظ بطاقات NFC الخاصة بالأوضاع إلا مع كلمة مرور.</string>
   <string name="backup_password_field">كلمة المرور</string>
@@ -206,7 +206,7 @@
   <string name="backup_password_import_confirm">متابعة</string>
   <string name="backup_confirm_title">استبدال الأقسام المحددة؟</string>
   <string name="backup_confirm_written">حُفظت في %1$s بواسطة DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">السمة: %1$s</string>
+  <string name="backup_confirm_theme">المظهر: %1$s</string>
   <string name="backup_confirm_dim">تعتيم الخلفية: %1$d%%</string>
   <string name="backup_confirm_sections">الأقسام</string>
   <string name="backup_confirm_invalid">لن يُستعاد: %1$s</string>
@@ -246,12 +246,12 @@
     <item quantity="other">%d حزمة أيقونات غير مثبّتة</item>
   </plurals>
   <plurals name="backup_missing_work_profiles">
-    <item quantity="zero">لا عناصر عمل بدون ملف شخصي للعمل</item>
-    <item quantity="one">عنصر عمل واحد ليس له ملف شخصي للعمل هنا</item>
-    <item quantity="two">عنصرا عمل ليس لهما ملف شخصي للعمل هنا</item>
-    <item quantity="few">%d عناصر عمل ليس لها ملف شخصي للعمل هنا</item>
-    <item quantity="many">%d عنصر عمل ليس له ملف شخصي للعمل هنا</item>
-    <item quantity="other">%d عنصر عمل ليس له ملف شخصي للعمل هنا</item>
+    <item quantity="zero">لا عناصر عمل بدون ملف عمل</item>
+    <item quantity="one">عنصر عمل واحد ليس له ملف عمل هنا</item>
+    <item quantity="two">عنصرا عمل ليس لهما ملف عمل هنا</item>
+    <item quantity="few">%d عناصر عمل ليس لها ملف عمل هنا</item>
+    <item quantity="many">%d عنصر عمل ليس له ملف عمل هنا</item>
+    <item quantity="other">%d عنصر عمل ليس له ملف عمل هنا</item>
   </plurals>
   <string name="backup_note_newer_version">سيتم تخطي بعض الإعدادات الواردة من إصدار أحدث</string>
   <string name="backup_note_apps_may_be_installing">قد تكون بعض التطبيقات ما زالت تُثبّت. يمكنك استيراد هذا الملف مجددًا لاحقًا بأمان.</string>
@@ -265,7 +265,7 @@
   <string name="backup_report_invalid">لم تتم استعادته: %1$s</string>
   <string name="backup_skip_missing_app">التطبيق غير مثبّت</string>
   <string name="backup_skip_missing_icon_pack">حزمة الأيقونات غير مثبّتة</string>
-  <string name="backup_skip_missing_work_profile">لا يوجد ملف شخصي للعمل</string>
+  <string name="backup_skip_missing_work_profile">لا يوجد ملف عمل</string>
   <string name="backup_section_settings">الإعدادات</string>
   <string name="backup_section_favourites">المفضلة والمجلدات</string>
   <string name="backup_section_renames">الأسماء المعدّلة</string>
@@ -394,14 +394,14 @@
   <string name="wizard_welcome_title">كل التطبيقات بتمريرة واحدة</string>
   <string name="wizard_welcome_text">مرّر إصبعك على الأحرف وانتقل مباشرةً إلى أي تطبيق. جرّبه في الأعلى.</string>
   <string name="wizard_welcome_offline">يعمل دون اتصال بالكامل. بلا حساب، بلا إعلانات، وبلا وصول إلى الإنترنت.</string>
-  <string name="wizard_welcome_demo">عرض توضيحي: إصبع يمرّ على الأبجدية والقائمة تنتقل إلى كل حرف</string>
+  <string name="wizard_welcome_demo">عرض توضيحي: إصبع يمرّ على الحروف والقائمة تنتقل إلى كل حرف</string>
   <string name="wizard_origin_title">من أين تنتقل؟</string>
   <string name="wizard_origin_text">اختر أسرع طريق إلى شاشتك الرئيسية الجديدة.</string>
   <string name="wizard_origin_fresh">البدء من الصفر</string>
   <string name="wizard_origin_fresh_text">اختر بضعة تطبيقات مفضلة وانطلق</string>
   <string name="wizard_origin_other">من مشغّل آخر</string>
   <string name="wizard_origin_other_text">أعد بناء قائمتك في دقيقة</string>
-  <string name="wizard_origin_other_details">نقترح التطبيقات التي تستخدمها أكثر وتضع أنت علامة على مفضلتك.</string>
+  <string name="wizard_origin_other_details">نقترح التطبيقات التي تستخدمها أكثر، ثم تختار أنت المفضلة.</string>
   <string name="wizard_origin_backup">استعادة نسخة احتياطية من DastLauncher</string>
   <string name="wizard_origin_backup_text">ترى ما تحتويه قبل أن يتغيّر أي شيء</string>
   <string name="wizard_origin_nothing_restored">لم تتم استعادة أي شيء. يمكنك فعل ذلك لاحقًا أيضًا من الإعدادات › النسخ الاحتياطي وإعادة التعيين.</string>
@@ -415,7 +415,7 @@
   <string name="wizard_gesture_reorder">إعادة الترتيب</string>
   <string name="wizard_gesture_reorder_text">اختر «إعادة ترتيب المفضلة» واسحب. لن يتحرك شيء عن غير قصد.</string>
   <string name="wizard_look_title">خصّصه ليناسبك</string>
-  <string name="wizard_look_text">الألوان مستوحاة من خلفيتك. اختر شكلًا لأيقوناتك.</string>
+  <string name="wizard_look_text">الألوان تأتي من خلفيتك. اختر شكلًا لأيقوناتك.</string>
   <string name="wizard_look_demo">عرض توضيحي: أيقونات تطبيقاتك بالشكل المختار وألوان خلفيتك</string>
   <string name="wizard_home_title">اجعله شاشتك الرئيسية</string>
   <string name="wizard_home_text">يحتاج DastLauncher إلى أن يكون تطبيق الشاشة الرئيسية الافتراضي. تبقى تطبيقاتك وخلفيتك وملفاتك كما هي، ويمكنك العودة في أي وقت.</string>
@@ -428,12 +428,12 @@
   <string name="wizard_access_title">ما الذي يمكن أن يستخدمه DastLauncher؟</string>
   <string name="wizard_access_text">قرّر في كل خيار على حدة. كل شيء يبقى على هاتفك.</string>
   <string name="wizard_access_notifications">الإشعارات</string>
-  <string name="wizard_access_notifications_text">معاينات الرسائل وأعداد غير المقروء ومشغّل الموسيقى.</string>
+  <string name="wizard_access_notifications_text">معاينات الرسائل وعدّ الإشعارات غير المقروءة ومشغّل الموسيقى.</string>
   <string name="wizard_access_usage">استخدام التطبيقات</string>
   <string name="wizard_access_usage_text">يقترح التطبيقات التي تستخدمها أكثر ويعيدك إلى حيث كنت.</string>
   <string name="wizard_access_calendar">التقويم</string>
   <string name="wizard_access_calendar_text">حدثك التالي أسفل الساعة.</string>
-  <string name="wizard_access_bluetooth">Bluetooth</string>
+  <string name="wizard_access_bluetooth">بلوتوث</string>
   <string name="wizard_access_bluetooth_text">بطارية سماعاتك أو ساعتك الذكية أسفل الساعة.</string>
   <string name="wizard_access_granted">مسموح</string>
   <string name="wizard_access_put_off">غير مستخدم. يمكنك تفعيله لاحقًا من الإعدادات.</string>
@@ -453,7 +453,7 @@
     <item quantity="many">بقي %1$d قرارًا</item>
     <item quantity="other">بقي %1$d قرار</item>
   </plurals>
-  <string name="wizard_favourites_other">ضع علامة على ما كان على شاشتك الرئيسية السابقة. تظهر التطبيقات الأكثر استخدامًا أولًا.</string>
+  <string name="wizard_favourites_other">اختر ما كان على شاشتك الرئيسية السابقة. تظهر التطبيقات الأكثر استخدامًا أولًا.</string>
   <string name="settings_guide_title">دليل الإعداد</string>
   <string name="settings_search_synonyms_guide">الإعداد دليل جولة تقديم استيراد launcher أذونات إذن onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_other_launcher">هذه نسخة احتياطية مشفّرة من مشغّل آخر، لذا لا يمكن قراءتها هنا. في دليل الإعداد اختر «من مشغّل آخر» لإعادة بناء قائمتك بسرعة.</string>
@@ -461,16 +461,16 @@
   <string name="whats_new_in">ما الجديد في %1$s</string>
   <string name="whats_new_done">حسنًا</string>
   <string name="whats_new_close">إغلاق</string>
-  <string name="whats_new_empty">لا توجد ملاحظات لهذا الإصدار.</string>
+  <string name="whats_new_empty">لا توجد ملاحظات إصدار لهذه النسخة.</string>
   <string name="whats_new_earlier">تغييرات سابقة</string>
-  <string name="settings_section_theme">المظهر العام والخلفية</string>
+  <string name="settings_section_theme">المظهر والخلفية</string>
   <string name="settings_section_icons">الأيقونات</string>
   <string name="settings_section_text">النص واللغة</string>
   <string name="settings_section_rail">شريط الحروف</string>
   <string name="settings_section_glance">الساعة والترويسة</string>
   <string name="settings_icon_look_heading">الشكل واللون</string>
   <string name="settings_about_title">حول DastLauncher</string>
-  <string name="settings_restart_title">إعادة تشغيل اللانشر</string>
+  <string name="settings_restart_title">إعادة تشغيل المشغّل</string>
   <string name="settings_restart_summary">هل جربت إيقافه وتشغيله من جديد؟</string>
   <string name="settings_search_synonyms_restart">إعادة تحميل تحديث إعادة تشغيل restart reload</string>
   <string name="settings_root_theme">المظهر الداكن والتعتيم</string>
@@ -486,7 +486,7 @@
   <string name="settings_root_search">بحث الويب وجهات الاتصال والحاسبة</string>
   <string name="settings_root_backup">التصدير والاستيراد وإعادة التعيين</string>
   <string name="settings_root_guide">جولة وأذونات</string>
-  <string name="settings_root_about">الإصدار والجديد وإعادة التشغيل</string>
+  <string name="settings_root_about">الإصدار وما الجديد وإعادة التشغيل</string>
   <string name="settings_icon_packs_heading">حزم الأيقونات</string>
   <string name="settings_gesture_row_swipe_right">سحب الصف لليمين</string>
   <string name="settings_gesture_row_swipe_left">سحب الصف لليسار</string>
@@ -497,7 +497,7 @@
   <string name="settings_weather_provider_title">تطبيق الطقس</string>
   <string name="settings_weather_provider_any">أي تطبيق</string>
   <string name="settings_weather_token_title">رمز مشترك</string>
-  <string name="settings_weather_token_summary">لا يستطيع أندرويد إثبات أي تطبيق أرسل التحديث. الرمز هو التحقق الحقيقي.</string>
+  <string name="settings_weather_token_summary">لا يستطيع Android إثبات أي تطبيق أرسل التحديث. الرمز هو التحقق الحقيقي.</string>
   <string name="settings_weather_token_set">معيّن</string>
   <string name="settings_weather_token_unset">غير معيّن</string>
   <string name="settings_weather_token_save">حفظ</string>
@@ -510,5 +510,5 @@
   <string name="settings_weather_waiting">في انتظار تطبيق الطقس</string>
   <string name="settings_weather_fresh">البيانات محدّثة</string>
   <string name="settings_weather_outdated">قديمة، افتح تطبيق الطقس</string>
-  <string name="settings_search_synonyms_weather">توقعات, حرارة, مطر, طقس</string>
+  <string name="settings_search_synonyms_weather">forecast, temperature, rain, glance, provider, توقعات, حرارة, مطر, طقس, الترويسة, مزوّد</string>
 </resources>

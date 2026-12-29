@@ -66,7 +66,7 @@
   </plurals>
 
   <string name="glance_menu_notification_summary">Podsumowanie powiadomień</string>
-  <string name="glance_menu_notification_summary_summary">Oczekujące powiadomienia według aplikacji</string>
+  <string name="glance_menu_notification_summary_summary">Nieprzeczytane powiadomienia według aplikacji</string>
 
   <string name="glance_summary_title">Podsumowanie powiadomień</string>
   <string name="glance_summary_open">Otwórz</string>
@@ -82,20 +82,20 @@
   <string name="glance_summary_group_header">%1$s · %2$d</string>
   <string name="glance_summary_dismiss_notification">Odrzuć powiadomienie z aplikacji %1$s</string>
   <plurals name="glance_summary_show_more">
-    <item quantity="one">Pokaż więcej (%1$d)</item>
-    <item quantity="few">Pokaż więcej (%1$d)</item>
-    <item quantity="many">Pokaż więcej (%1$d)</item>
-    <item quantity="other">Pokaż więcej (%1$d)</item>
+    <item quantity="one">Pokaż jeszcze %1$d</item>
+    <item quantity="few">Pokaż jeszcze %1$d</item>
+    <item quantity="many">Pokaż jeszcze %1$d</item>
+    <item quantity="other">Pokaż jeszcze %1$d</item>
   </plurals>
   <string name="glance_summary_show_less">Pokaż mniej</string>
   <string name="glance_summary_close">Zamknij podsumowanie</string>
   <string name="glance_summary_close_and_schedule">Zamknij i zaplanuj następne</string>
   <string name="glance_summary_next_at">Następne podsumowanie o %1$s</string>
-  <string name="glance_summary_schedule_hint">Jedno ciche powiadomienie tylko z liczbą powiadomień o wybranych porach.</string>
+  <string name="glance_summary_schedule_hint">O wybranych porach dostaniesz jedno ciche powiadomienie tylko z liczbą nieprzeczytanych powiadomień.</string>
   <string name="glance_summary_channel_name">Podsumowanie powiadomień</string>
-  <string name="glance_summary_channel_description">Ciche powiadomienie z liczbą oczekujących powiadomień.</string>
+  <string name="glance_summary_channel_description">Ciche powiadomienie z liczbą nieprzeczytanych powiadomień</string>
   <string name="glance_schedule_title">Dzienne podsumowanie</string>
-  <string name="glance_schedule_explanation">O wybranych porach DastLauncher wyświetli jedno ciche powiadomienie tylko z liczbą oczekujących powiadomień, bez ich treści. Dotknięcie go otworzy podsumowanie.</string>
+  <string name="glance_schedule_explanation">O wybranych porach DastLauncher wyświetli jedno ciche powiadomienie tylko z liczbą nieprzeczytanych powiadomień, bez ich treści. Dotknięcie go otworzy podsumowanie.</string>
   <string name="glance_schedule_turn_on">Włącz</string>
   <string name="glance_schedule_cancel">Anuluj</string>
   <string name="glance_schedule_permission_denied">Powiadomienia dla DastLaunchera są zablokowane, więc nie można wyświetlić podsumowania. Zezwól na nie w ustawieniach systemu i spróbuj ponownie.</string>
@@ -216,7 +216,7 @@
   <string name="glance_bluetooth_show_on_home">Pokaż na ekranie głównym</string>
   <string name="glance_bluetooth_access">Dostęp do Bluetooth</string>
   <string name="glance_bluetooth_access_missing">Niedozwolony. Dotknij, aby zezwolić.</string>
-  <string name="glance_bluetooth_access_blocked">Zablokowany. Dotknij, aby otworzyć informacje o aplikacji i zezwolić na „Urządzenia w pobliżu”.</string>
+  <string name="glance_bluetooth_access_blocked">Zablokowany. Dotknij, aby otworzyć Informacje o aplikacji i zezwolić na „Urządzenia w pobliżu”.</string>
   <string name="glance_bluetooth_off">Wyłączony</string>
   <string name="glance_bluetooth_battery_unknown">Nie podaje stanu baterii</string>
   <string name="glance_bluetooth_allow_line">Zezwól na dostęp do Bluetooth</string>

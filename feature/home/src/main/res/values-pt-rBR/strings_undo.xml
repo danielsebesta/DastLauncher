@@ -9,6 +9,6 @@
   <string name="home_undo_suggestion_dismissed">%1$s não será mais sugerido</string>
   <string name="home_undo_suggestion_restored">%1$s pode ser sugerido de novo</string>
   <string name="home_undo_favourite_restored">%1$s de volta aos favoritos</string>
-  <string name="home_undo_restore_failed">Não foi possível desfazer. Nada foi alterado.</string>
+  <string name="home_undo_restore_failed">Não foi possível desfazer. Nada foi restaurado.</string>
   <string name="home_undo_shortcut_restored">%1$s voltou</string>
 </resources>

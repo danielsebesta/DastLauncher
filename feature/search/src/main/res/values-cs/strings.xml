@@ -35,7 +35,7 @@
   <string name="search_profile_work">Pracovní</string>
   <string name="search_profile_private">Soukromé</string>
   <string name="search_tag_paused">Pozastaveno</string>
-  <string name="search_tag_hidden">Skrytá</string>
+  <string name="search_tag_hidden">Skryto</string>
   <string name="search_action_keyboard">Zobrazit klávesnici</string>
   <string name="search_app_options">Možnosti aplikace</string>
 
@@ -103,7 +103,7 @@
   <string name="search_message_nothing_can_open">Toto nelze otevřít v žádné aplikaci</string>
   <string name="search_message_copied">Zkopírováno</string>
 
-  <string name="search_banner_shortcuts">Zkratky aplikací vyžadují, aby byl DastLauncher vaší domovskou aplikací.</string>
+  <string name="search_banner_shortcuts">Pro hledání zkratek nastavte DastLauncher jako domovskou aplikaci.</string>
   <string name="search_banner_contacts">Povolte DastLauncheru číst kontakty, aby šly najít podle jména.</string>
   <string name="search_banner_calendar">Povolte DastLauncheru číst kalendář, aby šly najít události.</string>
   <string name="search_banner_files">Povolte DastLauncheru číst fotky, videa a zvukové soubory, aby šly najít podle názvu.</string>
@@ -118,7 +118,7 @@
   <string name="search_menu_contacts">Kontakty</string>
   <string name="search_menu_suggestions">Navrhované aplikace</string>
   <string name="search_menu_calculator">Kalkulačka</string>
-  <string name="search_menu_swipe_up">Potažení nahoru otevře hledání</string>
+  <string name="search_menu_swipe_up">Přejetí nahoru otevře hledání</string>
   <string name="search_engine_none">Žádný</string>
   <string name="search_engine_none_summary">Na web se nic neodešle</string>
   <string name="search_engine_system">Systémové hledání na webu</string>

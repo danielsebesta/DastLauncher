@@ -139,6 +139,34 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun swipeDownRunsItsBindingAndNothingWhenDisabled() {
+        gestures.swipeDownAction = GestureAction.OpenSettings
+        swipeDownFrom(y = 800f)
+        gestures.swipeDownAction = GestureAction.Nothing
+        swipeDownFrom(y = 800f)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSettingsRequested), events)
+    }
+
+    @Test
+    fun anEmptySpaceLongPressRunsItsBindingAndNothingWhenDisabled() {
+        gestures.classify(Offset(400f, 800f))
+        gestures.longPressAction = GestureAction.OpenSearch
+        gestures.handle(ArbiterEffect.EmptySpaceLongPressed)
+        gestures.longPressAction = GestureAction.Nothing
+        gestures.handle(ArbiterEffect.EmptySpaceLongPressed)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
+        assertEquals(listOf(DastHaptic.LongPress), vibrations)
+    }
+
+    private fun swipeDownFrom(y: Float) {
+        gestures.classify(Offset(400f, y))
+        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(120f))
+        gestures.handle(ArbiterEffect.EmptySpaceSwipeDownCommitted)
+    }
+
+    @Test
     fun anEmptySpaceLongPressAsksForTheHomeMenu() {
         gestures.classify(Offset(400f, 800f))
         gestures.handle(ArbiterEffect.EmptySpaceLongPressed)

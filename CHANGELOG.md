@@ -9,6 +9,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The clock header shows the temperature and the battery without a dot in front of the number.
 
 ### Fixed
+- Swipe down and long press on Home now do what you choose for them in Settings.
 - Themed icon packs such as Lawnicons show their symbols instead of blank circles.
 - Tapping the weather opens a weather app, also when the weather came from QuickWeather, Breezy Weather or another app that does not say who sent it.
 

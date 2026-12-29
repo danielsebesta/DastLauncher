@@ -10,7 +10,7 @@ import org.junit.Test
 
 class RailStaysPutTest {
     @Test
-    fun `no letter changes its height on touch, while scrubbing or after it`() {
+    fun `no letter changes its height on touch or while the finger stays along the rail`() {
         LOOKS.forEach { look ->
             val rail = controller(look)
             val atRest = heights(rail)
@@ -18,7 +18,7 @@ class RailStaysPutTest {
             rail.onDown(x = 390f, y = 500f)
             assertEquals(atRest, heights(rail))
 
-            listOf(520f, 640f, 700f, 790f, 300f, 0f).forEach { y ->
+            listOf(520f, 640f, 680f, 450f, 380f).forEach { y ->
                 rail.onMove(x = 390f, y = y)
                 assertEquals("look $look, finger at $y", atRest, heights(rail))
             }
@@ -27,6 +27,58 @@ class RailStaysPutTest {
 
             rail.onEnd(RailInput.Up)
             assertEquals(atRest, heights(rail))
+        }
+    }
+
+    @Test
+    fun `a finger past an end takes the rail with it, up to the safe area, and lifting puts it back`() {
+        val rail = controller(RailLook())
+        val rest = heights(rail)
+        val pitch = rail.layout.geometry.pitch
+        rail.onDown(x = 390f, y = rail.layout.geometry.centerY(FINGER))
+
+        rail.onMove(x = 390f, y = 0f)
+        assertEquals(rail.layout.travelTop + pitch / 2, heights(rail).first(), 0.01f)
+        assertEquals(0, rail.selectedEntry.intValue)
+
+        rail.onMove(x = 390f, y = 800f)
+        assertEquals(rail.layout.travelBottom - pitch / 2, heights(rail).last(), 0.01f)
+        assertEquals(COUNT - 1, rail.selectedEntry.intValue)
+
+        rail.onEnd(RailInput.Up)
+        assertEquals(rest, heights(rail))
+    }
+
+    @Test
+    fun `a touch at the other edge scrubs a rail that stays on its side`() {
+        val rail = controller(RailLook()).apply { otherSideReach = 100f }
+        val strip = rail.layout.strip
+
+        rail.onDown(x = 10f, y = rail.layout.geometry.centerY(FINGER))
+
+        assertEquals(strip, rail.layout.strip)
+        assertEquals(FINGER, rail.selectedEntry.intValue)
+        assertTrue(rail.frame().glyphOffset(FINGER) > 0f)
+    }
+
+    @Test
+    fun `holding the finger on the rail keeps every letter where the wave put it`() {
+        listOf(390f, 10f).forEach { x ->
+            val rail = controller(RailLook()).apply { otherSideReach = 100f }
+            val y = rail.layout.geometry.centerY(FINGER)
+            rail.onDown(x = x, y = y)
+            val held = places(rail)
+
+            repeat(HELD_EVENTS) { rail.onMove(x = x, y = y) }
+            assertEquals(held, places(rail))
+
+            listOf(-TREMOR to TREMOR, TREMOR to -TREMOR, 0f to 0f).forEach { (sideways, down) ->
+                rail.onMove(x = x + sideways, y = y + down)
+                held.zip(places(rail)).forEach { (before, after) ->
+                    assertEquals("finger at $x", before.first, after.first, TREMOR)
+                    assertEquals("finger at $x", before.second, after.second, 0f)
+                }
+            }
         }
     }
 
@@ -81,6 +133,9 @@ class RailStaysPutTest {
 
     private fun heights(rail: RailController): List<Float> = rail.frame().let { frame -> List(COUNT, frame::glyphY) }
 
+    private fun places(rail: RailController): List<Pair<Float, Float>> =
+        rail.frame().let { frame -> List(COUNT) { frame.glyphOffset(it) to frame.glyphY(it) } }
+
     private fun controller(look: RailLook): RailController {
         val layout = RailLayout.compute(
             windowWidth = 400f,
@@ -92,7 +147,7 @@ class RailStaysPutTest {
             widestPitch = 48f,
             thumbSide = ThumbSide.Right,
             look = look,
-        )
+        ).movableWithin(top = 40f, bottom = 780f)
         return RailController(
             scope = CoroutineScope(Dispatchers.Unconfined),
             haptics = {},
@@ -107,6 +162,8 @@ class RailStaysPutTest {
     private companion object {
         const val COUNT = 20
         const val FINGER = 9
+        const val HELD_EVENTS = 50
+        const val TREMOR = 3f
         val LOOKS = listOf(0, 40, 100).map { RailLook(spacingPercent = it) }
     }
 }

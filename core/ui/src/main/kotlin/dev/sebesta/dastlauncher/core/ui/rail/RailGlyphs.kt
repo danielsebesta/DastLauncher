@@ -23,6 +23,7 @@ import kotlin.math.sin
 
 private const val STAR_POINTS = 5
 private const val STAR_INNER_SHARE = 0.42f
+private val STAR_DROP_SHARE = ((1 - cos(PI / STAR_POINTS)) / 2).toFloat()
 private const val OUTLINE_SHARE = 0.11f
 private const val GEAR_TEETH = 8
 private const val GEAR_TOOTH_OUT = 1f
@@ -38,12 +39,13 @@ fun DrawScope.drawStarGlyph(
 ) {
     val outer = size / 2f
     val inner = outer * STAR_INNER_SHARE
+    val middle = center.y + outer * STAR_DROP_SHARE
     path.reset()
     repeat(STAR_POINTS * 2) { step ->
         val radius = if (step % 2 == 0) outer else inner
         val angle = -PI / 2 + step * PI / STAR_POINTS
         val pointX = center.x + radius * cos(angle).toFloat()
-        val pointY = center.y + radius * sin(angle).toFloat()
+        val pointY = middle + radius * sin(angle).toFloat()
         if (step == 0) path.moveTo(pointX, pointY) else path.lineTo(pointX, pointY)
     }
     path.close()

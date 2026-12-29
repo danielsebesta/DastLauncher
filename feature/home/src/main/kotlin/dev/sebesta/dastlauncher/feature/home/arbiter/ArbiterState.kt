@@ -27,6 +27,13 @@ internal sealed interface ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
+    data class RowOrRail(
+        val pointer: Long,
+        val downX: Float,
+        val downY: Float,
+        val row: TouchTarget.Row,
+    ) : ArbiterState
+
     data class ButtonOwned(val pointer: Long) : ArbiterState
 
     data class ListOwned(val pointer: Long) : ArbiterState
@@ -78,6 +85,7 @@ internal val ArbiterState.pointer: Long?
         is ArbiterState.Undecided -> pointer
         is ArbiterState.RailOwned -> pointer
         is ArbiterState.RailWaiting -> pointer
+        is ArbiterState.RowOrRail -> pointer
         is ArbiterState.ButtonOwned -> pointer
         is ArbiterState.ListOwned -> pointer
         is ArbiterState.RowSwipe -> pointer

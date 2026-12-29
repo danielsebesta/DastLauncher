@@ -184,11 +184,12 @@ internal class HomeGestures(
         val inWidget = widgetSlot.bounds?.contains(position) == true
         val rail = controller.layoutAt(position.x, position.y)
             ?.takeUnless { optionsOpen || (inWidget && it.thumbSide != thumbSide) }
-        val inRail = rail != null
+        val inStrip = rail?.thumbSide == thumbSide
         val inWidgetEditor = editorAt(position, widgetSlot, clockWidgetSlot)
         val inMediaCard = mediaCard.containsInWindow(position)
         touchedRow = bounds.rowAt(position.x, position.y)
-            .takeUnless { inRail || inWidget || inClockWidget || inMediaCard || inWidgetEditor }
+            .takeUnless { inStrip || inWidget || inClockWidget || inMediaCard || inWidgetEditor }
+        val row = touchedRow?.let(::rowTarget)
         touchedWidgetSlot = when {
             inWidgetEditor -> null
             inClockWidget -> clockWidgetSlot
@@ -202,20 +203,27 @@ internal class HomeGestures(
                 position = position,
                 actionButtonBounds = actionButtonBounds,
                 headerBounds = headerBounds(),
-                rail = rail?.let { railTargetAt(position.x, it, backEdgeAt(it)) },
+                rail = rail?.let {
+                    row?.let(TouchTarget::RowInRailZone) ?: railTargetAt(position.x, it, backEdgeAt(it))
+                },
                 inClockWidget = inClockWidget,
                 inWidget = inWidget,
                 inMediaCard = inMediaCard,
-                touchedRow = touchedRow,
+                row = row,
                 topLine = topLine,
-                suggestions = suggestionsByKey.keys,
-                apps = appsById.keys,
             )
         }
         touchCaughtTheList = target != TouchTarget.Other && column.listState.isScrollInProgress
         if (target != TouchTarget.Other && target != TouchTarget.Gap) emptySpaceDoubleTap.clear()
         return target
     }
+
+    private fun rowTarget(row: RowRef) = TouchTarget.Row(
+        row.id,
+        favourite = row.layer == RowLayer.Favourites,
+        suggestion = row.id in suggestionsByKey,
+        hasPopup = row.id in appsById && row.id !in suggestionsByKey,
+    )
 
     private fun backEdgeAt(rail: RailLayout): Int =
         if (rail.thumbSide == thumbSide) backEdgeWidth else otherBackEdgeWidth
@@ -459,7 +467,7 @@ internal fun rememberHomeGestures(
     gestures.widgetPicture.host = LocalView.current
     gestures.controller.config = config
     gestures.controller.otherSideReach = if (state.preferences.showRail) {
-        with(density) { (state.preferences.stripWidthDp.dp - HomeTokens.StripGap).toPx() }
+        with(density) { HomeTokens.RowStartMargin.toPx() }
     } else {
         0f
     }
@@ -546,31 +554,18 @@ private fun touchTargetAt(
     inClockWidget: Boolean,
     inWidget: Boolean,
     inMediaCard: Boolean,
-    touchedRow: RowRef?,
+    row: TouchTarget.Row?,
     topLine: Float,
-    suggestions: Set<String>,
-    apps: Set<String>,
 ): TouchTarget = when {
     actionButtonBounds.contains(position) -> TouchTarget.ActionButton
-
     inClockWidget -> TouchTarget.Widget
-
     headerBounds.contains(position) -> TouchTarget.Header
-
     rail != null -> rail
-
     inWidget -> TouchTarget.Widget
-
     inMediaCard -> TouchTarget.Card
-
-    else -> touchedRow?.let { row ->
-        TouchTarget.Row(
-            row.id,
-            favourite = row.layer == RowLayer.Favourites,
-            suggestion = row.id in suggestions,
-            hasPopup = row.id in apps && row.id !in suggestions,
-        )
-    } ?: if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
+    row != null -> row
+    position.y < topLine -> TouchTarget.Other
+    else -> TouchTarget.Gap
 }
 
 private fun rowSwipeEvent(action: GestureAction, app: AppEntry): HomeEvent? =

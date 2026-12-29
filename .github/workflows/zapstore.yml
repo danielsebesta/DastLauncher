@@ -1,0 +1,40 @@
+name: Zapstore
+
+on:
+  workflow_call:
+    secrets:
+      ZAPSTORE_SIGN_WITH:
+        required: false
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zapstore
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Publish the latest release
+        env:
+          SIGN_WITH: ${{ secrets.ZAPSTORE_SIGN_WITH }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ZSP_VERSION: 2.2.0
+          ZSP_SHA256: b5bb71a9a8e13d4ca1e6936ecdcc8a5ac67d3527eb209c8f396df6f8bbac7bb8
+        run: |
+          if [ -z "$SIGN_WITH" ]; then
+            echo "::notice::ZAPSTORE_SIGN_WITH is not set, leaving the release to Zapstore's indexer"
+            exit 0
+          fi
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/zsp" \
+            "https://github.com/zapstore/zsp/releases/download/v$ZSP_VERSION/zsp-$ZSP_VERSION-linux-amd64"
+          echo "$ZSP_SHA256  $RUNNER_TEMP/zsp" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/zsp"
+          "$RUNNER_TEMP/zsp" publish --skip-preview zapstore.yaml

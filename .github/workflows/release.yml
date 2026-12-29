@@ -134,3 +134,10 @@ jobs:
             https://www.virustotal.com/api/v3/files; then
             echo "::warning::The upload to VirusTotal failed"
           fi
+
+  zapstore:
+    needs: release
+    if: ${{ !contains(github.ref_name, '-') }}
+    uses: ./.github/workflows/zapstore.yml
+    secrets:
+      ZAPSTORE_SIGN_WITH: ${{ secrets.ZAPSTORE_SIGN_WITH }}

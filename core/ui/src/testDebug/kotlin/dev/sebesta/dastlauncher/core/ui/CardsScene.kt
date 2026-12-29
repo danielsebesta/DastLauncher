@@ -17,6 +17,7 @@ import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanat
 import dev.sebesta.dastlauncher.core.ui.notifications.RestrictedSettingsGuide
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
+import kotlinx.coroutines.Dispatchers
 import dev.sebesta.dastlauncher.data.icons.AppIcon as LoadedAppIcon
 
 internal const val LOADED_ICON_TAG = "loaded adaptive icon"
@@ -37,7 +38,7 @@ internal enum class CardsScene(val render: @Composable () -> Unit) {
         }
     }),
     AppIconLoaded({
-        val loader = PreviewAppIconLoader(LocalContext.current)
+        val loader = PreviewAppIconLoader(LocalContext.current, dispatcher = Dispatchers.Unconfined)
         ProvideAppIconLoader(loader) {
             Row(
                 modifier = Modifier.padding(Spacing.Large),

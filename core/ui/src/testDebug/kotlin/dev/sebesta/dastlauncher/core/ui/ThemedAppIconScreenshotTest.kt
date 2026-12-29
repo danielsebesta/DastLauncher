@@ -31,6 +31,7 @@ import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
+import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -69,7 +70,9 @@ internal class ThemedAppIconScreenshotTest {
                         modifier = Modifier.padding(Spacing.Large),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
                     ) {
-                        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current)) {
+                        ProvideAppIconLoader(
+                            PreviewAppIconLoader(LocalContext.current, dispatcher = Dispatchers.Unconfined),
+                        ) {
                             LoadedAppIcon(
                                 id = MapsId,
                                 label = "Maps",

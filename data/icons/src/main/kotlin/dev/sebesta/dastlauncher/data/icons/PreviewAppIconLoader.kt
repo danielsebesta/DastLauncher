@@ -15,6 +15,7 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toDrawable
 import coil3.ImageLoader
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,12 +26,16 @@ private const val PREVIEW_MEMORY_CLASS_MB = 256
 private const val HUE_DEGREES = 360
 private const val SAFE_ZONE_FRACTION = 0.61f
 
-class PreviewAppIconLoader(context: Context, style: IconStyle = IconStyle.Monochrome) : AppIconLoader {
+class PreviewAppIconLoader(
+    context: Context,
+    style: IconStyle = IconStyle.Monochrome,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
+) : AppIconLoader {
     private val platform = PreviewIconPlatform()
     private val pipeline = IconPipeline(platform)
 
     override val imageLoader: ImageLoader =
-        createIconImageLoader(context, pipeline, platform, Dispatchers.Default)
+        createIconImageLoader(context, pipeline, platform, dispatcher)
 
     override val revision: StateFlow<Int> = MutableStateFlow(0)
 
@@ -41,7 +46,7 @@ class PreviewAppIconLoader(context: Context, style: IconStyle = IconStyle.Monoch
     override fun setPrivateProfileSerial(serial: Long?) = Unit
 
     override suspend fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? =
-        withContext(Dispatchers.Default) { pipeline.kindOf(id, style) }
+        withContext(dispatcher) { pipeline.kindOf(id, style) }
 
     override suspend fun profileBadge(profileSerial: Long): Bitmap? = null
 

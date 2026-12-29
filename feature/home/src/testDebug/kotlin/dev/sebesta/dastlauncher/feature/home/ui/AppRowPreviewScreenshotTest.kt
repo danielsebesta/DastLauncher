@@ -49,6 +49,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
+import kotlinx.coroutines.Dispatchers
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,7 +70,7 @@ internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVarian
         val environment = remember(scope) {
             previewEnvironment(scope, ThumbSide.Right).copy(notifications = mutableStateOf(notifications()))
         }
-        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current)) {
+        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current, dispatcher = Dispatchers.Unconfined)) {
             Column(
                 modifier = Modifier.padding(vertical = Spacing.Large),
                 verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
@@ -88,7 +89,7 @@ internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVarian
             previewEnvironment(scope, ThumbSide.Right).copy(notifications = mutableStateOf(notifications()))
         }
         val folder = HomeFavourite.Folder(1, "Zprávy", APPS.take(FOLDER_SIZE).map(HomeFolderMember::App))
-        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current)) {
+        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current, dispatcher = Dispatchers.Unconfined)) {
             FolderRow(folder = folder, environment = environment, alpha = { 1f })
         }
     }

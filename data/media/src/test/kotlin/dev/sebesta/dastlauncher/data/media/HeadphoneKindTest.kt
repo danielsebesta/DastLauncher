@@ -16,6 +16,7 @@ class HeadphoneKindTest {
     @Test
     fun bluetoothA2dpMapsToBluetooth() {
         assertEquals(HeadphoneKind.Bluetooth, headphoneKindOf(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP))
+        assertEquals(HeadphoneKind.Bluetooth, headphoneKindOf(AudioDeviceInfo.TYPE_BLE_HEADSET))
     }
 
     @Test

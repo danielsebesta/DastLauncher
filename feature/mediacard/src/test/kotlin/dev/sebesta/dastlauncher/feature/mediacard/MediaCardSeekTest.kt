@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performTouchInput
@@ -29,6 +30,17 @@ class MediaCardSeekTest {
     }
 
     private fun bar() = compose.onNodeWithContentDescription("Playback progress", useUnmergedTree = true)
+
+    @Test
+    fun tappingTheBottomOfPauseDoesNotSeek() {
+        show(seekable = true)
+
+        compose.onNodeWithContentDescription("Pause").performTouchInput {
+            click(Offset(center.x, height - 1f))
+        }
+
+        assertEquals(listOf<MediaCardEvent>(MediaCardEvent.PlayPause), events)
+    }
 
     @Test
     fun aTapOnTheBarSeeksToThatPlace() {

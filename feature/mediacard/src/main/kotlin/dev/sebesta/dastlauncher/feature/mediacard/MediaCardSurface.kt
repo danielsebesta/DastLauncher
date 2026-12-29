@@ -92,8 +92,8 @@ internal fun MediaCardSurface(
             bottomStart = MaterialTheme.shapes.extraSmall.bottomStart,
             bottomEnd = MaterialTheme.shapes.extraSmall.bottomEnd,
         ),
-        color = DastTheme.wallpaperCardContainerColor,
-        contentColor = MaterialTheme.colorScheme.onSurface,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
     ) {
         ProvideScrimContentColors(onScrim = true) { Box(content = content) }
     }

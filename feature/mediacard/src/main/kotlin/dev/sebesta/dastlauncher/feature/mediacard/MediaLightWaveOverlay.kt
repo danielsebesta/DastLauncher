@@ -23,7 +23,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 internal fun MediaLightWaveOverlay(
     wave: MediaLightWave,
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onSurface,
+    color: Color = MaterialTheme.colorScheme.onSecondaryContainer,
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val spec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()

@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -37,6 +38,7 @@ import kotlinx.coroutines.delay
 import java.util.Locale
 
 private const val TICK_MS = 1_000L
+private const val TRACK_EMPHASIS = 0.25f
 private const val MILLIS_PER_SECOND = 1_000L
 private const val SECONDS_PER_MINUTE = 60L
 private const val SECONDS_PER_HOUR = 3_600L
@@ -69,8 +71,9 @@ internal fun MediaProgressHairline(
         formatMediaTime(progress.positionMs),
         formatMediaTime(progress.durationMs),
     )
-    val track = MaterialTheme.colorScheme.secondaryContainer
-    val fill = MaterialTheme.colorScheme.primary
+    val scheme = MaterialTheme.colorScheme
+    val track = lerp(scheme.secondaryContainer, scheme.onSecondaryContainer, TRACK_EMPHASIS)
+    val fill = scheme.primary
     val touch = if (progress.seekable) {
         Modifier
             .height(Sizes.MediaSeekTouch)

@@ -75,7 +75,7 @@ private fun CoverArt(art: ImageBitmap?, modifier: Modifier = Modifier) {
         Image(bitmap = art, contentDescription = null, modifier = modifier, contentScale = ContentScale.Crop)
     } else {
         Box(
-            modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest),
+            modifier = modifier.background(MaterialTheme.colorScheme.surface),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

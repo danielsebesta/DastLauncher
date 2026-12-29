@@ -7,6 +7,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Changed
 - The clock header shows the temperature and the battery without a dot in front of the number.
+- The media card is a solid card in the colors of your wallpaper, with a hint of the cover next to it. The wallpaper no longer shows through it. The other cards on Home are solid too.
 
 ### Fixed
 - Themed icon packs such as Lawnicons show their symbols instead of blank circles.

@@ -455,7 +455,7 @@ internal fun rememberHomeGestures(
     gestures.widgetPicture.host = LocalView.current
     gestures.controller.config = config
     gestures.controller.otherSideReach = if (state.preferences.showRail) {
-        with(density) { (state.preferences.stripWidthDp.dp - HomeTokens.StripGap).toPx() }
+        with(density) { HomeTokens.RowStartMargin.toPx() }
     } else {
         0f
     }

@@ -7,6 +7,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Changed
 - The clock header shows the temperature and the battery without a dot in front of the number.
+- Apps on Home start closer to the left edge again. The slide from that edge starts within a narrower strip.
 - A slide from the other edge of the screen now moves through the alphabet where it is, instead of carrying the letters across to your finger.
 - Slide past the top or bottom of the alphabet and it follows your finger up or down the screen.
 

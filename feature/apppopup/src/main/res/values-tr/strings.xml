@@ -120,7 +120,6 @@
     <string name="apppopup_icon_system_summary">Simge paketini veya uygulamanın varsayılan simgesini kullan</string>
     <string name="apppopup_heading_icon_packs">Simge paketleri</string>
     <string name="apppopup_icon_themed">Temalı paket</string>
-    <string name="apppopup_heading_symbols">Semboller</string>
     <string name="apppopup_heading_monogram">Monogram</string>
     <string name="apppopup_monogram_hint">1–2 harf</string>
     <string name="apppopup_monogram_apply">Monogramı kullan</string>

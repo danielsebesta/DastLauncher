@@ -122,7 +122,6 @@
   <string name="apppopup_icon_system_summary">Використовувати пакет значків або стандартний значок додатка</string>
   <string name="apppopup_heading_icon_packs">Пакети значків</string>
   <string name="apppopup_icon_themed">Тематичний пакет</string>
-  <string name="apppopup_heading_symbols">Символи</string>
   <string name="apppopup_heading_monogram">Монограма</string>
   <string name="apppopup_monogram_hint">1–2 літери</string>
   <string name="apppopup_monogram_apply">Використати монограму</string>

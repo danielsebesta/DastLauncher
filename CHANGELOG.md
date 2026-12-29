@@ -6,10 +6,12 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Changed
+- The Change icon sheet no longer lists Material symbols. A symbol you chose before stays until you pick something else.
 - The clock header shows the temperature and the battery without a dot in front of the number.
 
 ### Fixed
 - Swipe down and long press on Home now do what you choose for them in Settings.
+- An app's own themed symbol looks the same in the list, in menus and in the preview, and no longer comes out as an empty plate.
 - Themed icon packs such as Lawnicons show their symbols instead of blank circles.
 - Tapping the weather opens a weather app, also when the weather came from QuickWeather, Breezy Weather or another app that does not say who sent it.
 

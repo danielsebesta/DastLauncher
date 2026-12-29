@@ -122,7 +122,6 @@
   <string name="apppopup_icon_system_summary">Podle balíčku ikon nebo výchozí ikony aplikace</string>
   <string name="apppopup_heading_icon_packs">Balíčky ikon</string>
   <string name="apppopup_icon_themed">Tematický balíček</string>
-  <string name="apppopup_heading_symbols">Symboly</string>
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">1–2 písmena</string>
   <string name="apppopup_monogram_apply">Použít monogram</string>

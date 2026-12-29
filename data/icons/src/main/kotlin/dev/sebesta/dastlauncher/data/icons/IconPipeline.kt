@@ -300,7 +300,7 @@ internal class IconPipeline @Inject constructor(
         resolved.themed && request.style == IconStyle.Monochrome -> {
             val glyph = IconRenderer.renderPackGlyph(
                 drawable,
-                request.sizePx,
+                GLYPH_SOURCE_SIZE,
                 request.appIconShape.glyphSafeZone(),
             )
             RenderedIcon(
@@ -452,23 +452,18 @@ internal class IconPipeline @Inject constructor(
             val wantsGlyph = themed && conversion.source != IconConversionSource.ColourIcon
             if (!wantsGlyph) {
                 return if (monochromeLayer && conversion.source == IconConversionSource.Automatic) {
-                    monochromeGlyph(drawable, request.sizePx, conversion, request.appIconShape)
+                    monochromeGlyph(drawable, GLYPH_SOURCE_SIZE, conversion, request.appIconShape)
                 } else {
                     IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx, request.appIconShape)
                 }
             }
             val ownSymbol = monochromeLayer && conversion.source in SOURCES_WITH_OWN_SYMBOL
-            val judged = if (ownSymbol) {
+            val glyph = if (ownSymbol) {
                 monochromeGlyph(drawable, GLYPH_SOURCE_SIZE, conversion, request.appIconShape)
             } else {
                 derivedPlatformGlyph(drawable, conversion, request.appIconShape)
             }
-            val glyph = if (ownSymbol) {
-                monochromeGlyph(drawable, request.sizePx, conversion, request.appIconShape)
-            } else {
-                judged
-            }
-            return glyph?.takeIf { judged != null && IconTweakRenderer.glyphIsUsable(judged.bitmap) }
+            return glyph?.takeIf { IconTweakRenderer.glyphIsUsable(it.bitmap) }
                 ?: tonalGlyph(drawable, request.appIconShape)
                 ?: categoryFallback(id, request)
                 ?: glyph

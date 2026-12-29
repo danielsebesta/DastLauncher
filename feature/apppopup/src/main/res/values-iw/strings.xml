@@ -121,7 +121,6 @@
   <string name="apppopup_icon_system_summary">שימוש בחבילת סמלים או בסמל ברירת המחדל של האפליקציה</string>
   <string name="apppopup_heading_icon_packs">חבילות סמלים</string>
   <string name="apppopup_icon_themed">חבילת ערכת נושא</string>
-  <string name="apppopup_heading_symbols">סמלים</string>
   <string name="apppopup_heading_monogram">מונוגרמה</string>
   <string name="apppopup_monogram_hint">אות אחת או שתיים</string>
   <string name="apppopup_monogram_apply">שימוש במונוגרמה</string>

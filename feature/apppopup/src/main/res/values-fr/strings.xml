@@ -121,7 +121,6 @@
   <string name="apppopup_icon_system_summary">Utiliser le pack d\'icônes ou l\'icône par défaut de l\'appli</string>
   <string name="apppopup_heading_icon_packs">Packs d\'icônes</string>
   <string name="apppopup_icon_themed">Pack thématique</string>
-  <string name="apppopup_heading_symbols">Symboles</string>
   <string name="apppopup_heading_monogram">Monogramme</string>
   <string name="apppopup_monogram_hint">Une ou deux lettres</string>
   <string name="apppopup_monogram_apply">Utiliser le monogramme</string>

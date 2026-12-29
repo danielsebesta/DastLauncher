@@ -124,7 +124,6 @@
   <string name="apppopup_icon_system_summary">استخدام حزمة الأيقونات أو أيقونة التطبيق الافتراضية</string>
   <string name="apppopup_heading_icon_packs">حزم الأيقونات</string>
   <string name="apppopup_icon_themed">حزمة متناسقة</string>
-  <string name="apppopup_heading_symbols">الرموز</string>
   <string name="apppopup_heading_monogram">الحروف الأولى</string>
   <string name="apppopup_monogram_hint">حرف أو حرفان</string>
   <string name="apppopup_monogram_apply">استخدام الحروف الأولى</string>

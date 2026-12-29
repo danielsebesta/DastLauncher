@@ -67,6 +67,7 @@ internal fun BoxScope.MediaCardLayout(
             MediaProgressHairline(
                 progress = progress,
                 playing = state.transport.isPlaying,
+                onSeek = { onEvent(MediaCardEvent.SeekTo(it)) },
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         }

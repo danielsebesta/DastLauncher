@@ -16,6 +16,8 @@ interface MediaPlaybackRepository {
 
     fun stop()
 
+    fun seekTo(positionMs: Long)
+
     fun hideCard()
 
     fun dismissCard()

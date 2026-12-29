@@ -5,6 +5,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- Tap or drag the progress line of the media card to move to another place in the track, when the player supports it.
+
 ### Changed
 - The alphabet starts with smaller letters that stand closer together, near your thumb. Compact, Large and your own slider values stay.
 

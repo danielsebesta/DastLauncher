@@ -1,14 +1,19 @@
 package dev.sebesta.dastlauncher.data.icons
 
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
 import android.graphics.Region
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.shape.glyphSafeZone
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -30,6 +35,33 @@ class IconRendererTest {
                 eraseColor(Color.GREEN)
             },
         )
+
+    private fun ring() = BitmapDrawable(
+        null,
+        Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888).apply {
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.WHITE
+                style = Paint.Style.STROKE
+                strokeWidth = SIZE / 10f
+            }
+            Canvas(this).drawCircle(SIZE / 2f, SIZE / 2f, SIZE / 4f, paint)
+        },
+    )
+
+    private fun packGlyph(drawable: AdaptiveIconDrawable) =
+        IconRenderer.renderPackGlyph(drawable, SIZE, AppIconShape.System.glyphSafeZone()).bitmap
+
+    @Test
+    fun `a themed pack's adaptive icon keeps its symbol and drops its plate`() {
+        val withMonochrome = AdaptiveIconDrawable(ColorDrawable(Color.BLUE), ColorDrawable(Color.RED), ring())
+        val withoutMonochrome = AdaptiveIconDrawable(ColorDrawable(Color.BLUE), ring())
+
+        listOf(withMonochrome, withoutMonochrome).map(::packGlyph).forEach { glyph ->
+            assertEquals("corner", 0, Color.alpha(glyph.getPixel(0, 0)))
+            assertEquals("middle of the ring", 0, Color.alpha(glyph.getPixel(SIZE / 2, SIZE / 2)))
+            assertTrue("ring", (0 until SIZE).any { Color.alpha(glyph.getPixel(it, SIZE / 2)) > 0 })
+        }
+    }
 
     @Test
     fun `an adaptive icon is adaptive and a bitmap is legacy`() {

@@ -74,11 +74,11 @@ It's pre-1.0: defaults change and things occasionally break. Bug reports with lo
 - TalkBack, 200% text, RTL, and a tap alternative for every gesture
 - 15 languages ([translations](CONTRIBUTING.md#translations))
 
-There is no icon grid, account, analytics, ads or paid tier. The app has no internet permission, so it can't fetch weather or feeds itself.
+There is no icon grid, no account, no analytics, no ads and no paid tier. The app has no internet permission, so it can't fetch weather or feeds itself.
 
 ## Install
 
-- **Obtainium** keeps DastLauncher up to date straight from GitHub Releases. With Obtainium installed, [add DastLauncher in one tap](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher), or add `https://github.com/danielsebesta/DastLauncher` as a new app.
+- **Obtainium** updates DastLauncher from GitHub Releases. With Obtainium installed, [add DastLauncher in one tap](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher), or add `https://github.com/danielsebesta/DastLauncher` as a new app.
 - **[Zapstore](https://zapstore.dev/apps/dev.sebesta.dastlauncher)** gets each new release.
 - **Manually:** download the APK from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest).
 

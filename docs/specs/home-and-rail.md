@@ -431,7 +431,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
 - Reduced motion, or an animator duration scale of 0, turns both off.
 - Settling can be interrupted, for example when the home gesture and resuming request it right after each other. It then continues to full size: home never rests smaller than the window.
 
-50b. **Landing in the icon.** Some system gesture navigation offers this (AOSP and Pixel, the `gesture_nav_contract_v1` extra of the home intent). There, DastLauncher answers with the screen bounds of that app's icon, so the closing window shrinks into it. It also lends the system a surface with the picture of that icon.
+50b. **Landing in the icon.** Some system gesture navigation offers this (AOSP and Pixel, the `gesture_nav_contract_v1` extra of the home intent). There, DastLauncher answers with the screen bounds of that app's icon, so the closing window shrinks into it. It also gives the system a surface with the picture of that icon.
 
 *Animation*
 

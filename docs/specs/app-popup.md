@@ -16,7 +16,7 @@ Every app row has two second layers:
 - A long-press opens the **App sheet**: the app's shortcuts and everything the user can do to the app.
 - A swipe toward the thumb edge opens the **Row popup**. It grows out of the row itself and shows that app's notifications, shortcuts and widget.
 
-A home row stays one quiet line. Nothing the user needs is more than one gesture or one accessibility action away. Folders open as a centered popup. When another app asks to put a shortcut on the home screen, DastLauncher asks the user and adds it to favorites.
+A home row stays one simple line. Nothing the user needs is more than one gesture or one accessibility action away. Folders open as a centered popup. When another app asks to put a shortcut on the home screen, DastLauncher asks the user and adds it to favorites.
 
 ## 2. Behavior
 
@@ -39,9 +39,9 @@ Words used in this spec:
    - the context-menu key or Shift+F10 on a focused app row.
 2. Every route in rule 1 opens the same sheet with the same content in the same order. **Choice:** two surfaces, as in Niagara (decided by the maintainer, 2026-12-12):
    - The long-press opens the App sheet, for managing the app.
-   - The row swipe opens the Row popup (section 2.10), a quick look at what the app has to say, attached to its row.
+   - The row swipe opens the Row popup (section 2.10), a quick look at the app's notifications and shortcuts, attached to its row.
 
-   Shortcuts are in both, so neither route is a dead end, and the popup's "More options" button leads to the sheet.
+   Shortcuts are in both, and the popup's "More options" button leads to the sheet, so the user can continue from either one.
 3. A long-press opens the sheet when the system's long-press time passes, with one long-press haptic. The row does not lift and does not start a drag. Favorites are reordered in reorder mode ([home-and-rail.md](home-and-rail.md) rule 43a), which the sheet of a favorite opens with "Reorder favorites".
 4. The sheet is a Material 3 modal bottom sheet in `surfaceContainer` with a drag handle. It is as tall as its content, at most 85 % of the window height; longer content scrolls inside it. On windows 600 dp and wider it is at most 640 dp wide and sits on the thumb side. It never crosses a hinge.
 5. Home behind the sheet is dimmed with the standard scrim and does not respond to input. The sheet uses standard motion, not expressive motion.
@@ -200,7 +200,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 
 | Choice | Instead of | Why |
 |---|---|---|
-| App sheet for long-press, Row popup for the swipe | One sheet for both | Follows Niagara (decided 2026-12-12). The swipe is a quick look at the app's notifications and shortcuts beside its row; the long-press manages the app. Shortcuts are in both, and the popup leads to the sheet, so neither is a dead end |
+| App sheet for long-press, Row popup for the swipe | One sheet for both | Follows Niagara (decided 2026-12-12). The swipe is a quick look at the app's notifications and shortcuts beside its row; the long-press manages the app. Shortcuts are in both, and the popup leads to the sheet, so the user can continue from either one |
 | App sheet anchored to the screen bottom; Row popup anchored to its row | A bottom sheet for both | The sheet is reachable with the thumb wherever the row is. The popup stays attached to the app it describes, so a notification is read next to its app; it moves to stay in the window, and holds a widget and a reply field |
 | Actions as a fixed grid at the bottom | Niagara's long list with an "Advanced" group | Rename and icon are one tap away, not hidden behind a header tap or in a collapsed group |
 | Long-press opens the sheet; reordering is in reorder mode | Long-press-and-drag to reorder | No conflict between a long-press and a drag, and no accidental moves |
@@ -305,7 +305,7 @@ Checked against developer.android.com on 2026-12-12.
 - **Pin requests.** The system sends `LauncherApps.ACTION_CONFIRM_PIN_SHORTCUT` (API 26) to the default launcher only. `getPinItemRequest(intent)` returns a `PinItemRequest`; `isValid()` says whether it can still be accepted, `accept()` returns false when the request was canceled meanwhile, and `getShortcutInfo()` gives the shortcut. A refusal needs no call and sends nothing to the requester. `ShortcutManager.requestPinShortcut` and `isRequestPinShortcutSupported` (API 26) report support of the current default launcher; the reference leaves the handling of repeated requests to the launcher (rule 46). Confirmed. The reference adds that `isRequestPinShortcutSupported` also returns false for an app that the user has put behind the platform's App Lock; there is nothing to do on our side.
 - **Shortcut-creation screens.** `LauncherApps.getShortcutConfigActivityList(package, user)` lists them. `getShortcutConfigActivityIntent(info)` returns an `IntentSender` to start one (needed for other profiles) and throws `SecurityException` without the shortcut host permission. The result in `onActivityResult` carries a `PinItemRequest`. Confirmed.
 - **Uninstall and app info.** See [app-index-and-profiles.md](app-index-and-profiles.md) section 6: `Intent.ACTION_DELETE` with `REQUEST_DELETE_PACKAGES` (normal), and `LauncherApps.startAppDetailsActivity`. Its open items (whether `ACTION_DELETE` honors a profile extra) apply here too.
-- **Notification cards in the Row popup.** When the launcher sends a card's `PendingIntent`, it opts in to lending its foreground start privilege through `ActivityOptions.setPendingIntentBackgroundActivityStartMode` (API 33). The mode `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` is API 34 and `MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS` is API 36. Confirmed. [notifications-and-media.md](notifications-and-media.md) owns the rest.
+- **Notification cards in the Row popup.** When the launcher sends a card's `PendingIntent`, it opts in to passing on its foreground start privilege through `ActivityOptions.setPendingIntentBackgroundActivityStartMode` (API 33). The mode `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` is API 34 and `MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS` is API 36. Confirmed. [notifications-and-media.md](notifications-and-media.md) owns the rest.
 - **Photo picker for a custom icon.** See [customisation.md](customisation.md) section 6.
 - **Legacy install-shortcut broadcast.** Apps on Android 8 and later pin through `requestPinShortcut`; the old broadcast is not supported. Confirmed in the `ShortcutManager` reference, which names the broadcast only for versions below Android 8.
 

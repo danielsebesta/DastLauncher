@@ -120,7 +120,7 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (a deliberate change
 
 ## 6. Material You and M3 Expressive, where it shows
 
-- Rows stay calm on the wallpaper. Color is in the controls: action button, letter bubble, active rail glyph,
+- Rows stay plain on the wallpaper. Color is in the controls: action button, letter bubble, active rail glyph,
   notification dot, media card, search field, sheet containers. All of it comes from the dynamic scheme (API 31+), with
   the fallback palette below.
 - Themed (monochrome) icons on API 33+ when the user enables them, tinted to `secondaryContainer` /
@@ -179,7 +179,7 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (a deliberate change
 - Predictive back for every own layer (list, search, popups).
 - No I/O or index recomputation on the resume path. The first frame after return must not wait for the list.
 - A window-to-icon return morph drawn by the launcher itself needs the system recents component and is not possible for
-  us. The gesture navigation contract (rule 50b) is the supported way: the system draws it with the icon we lend it.
+  us. The gesture navigation contract (rule 50b) is the supported way: the system draws it with the icon that we give it.
 
 ## 10. Ordering
 

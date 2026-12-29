@@ -96,7 +96,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
 
     After these come:
 
-    - **Account:** when the app says which of its accounts the notification belongs to (`EXTRA_SUB_TEXT`, as Instagram and Gmail do), one quiet line under the title. A text that only repeats the title or the app name is left out. Home leaves it out.
+    - **Account:** when the app says which of its accounts the notification belongs to (`EXTRA_SUB_TEXT`, as Instagram and Gmail do), one secondary line under the title. A text that only repeats the title or the app name is left out. Home leaves it out.
     - **Chat:** the last three messages.
       - They read from the oldest to the newest without ages of their own, because the age in the title is that of the newest one.
       - In a group, and in a chat of two that holds a message of the user, each run of messages starts with its writer, `"Petr: "` or `"You: "`.
@@ -107,7 +107,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
     - **Anything else:** the body up to 4 lines.
     - **Picture** (`BigPictureStyle`, or an image sent with the newest message): a 64 dp rounded thumbnail at the end of the text. It never widens the card.
     - **Attachment without text:** a photo, a sticker or a voice message is named in words (`"Photo"`, `"Voice message"`, `"Attachment"`), on Home too.
-    - **Call** (`CallStyle`, Android 12+): the caller's avatar and name, the verification text as the quiet line, and the chips `"Answer"`, `"Decline"` or `"Hang up"` first. The same intents repeated among the app's own actions are left out. A call stands above every other card.
+    - **Call** (`CallStyle`, Android 12+): the caller's avatar and name, the verification text as the secondary line, and the chips `"Answer"`, `"Decline"` or `"Hang up"` first. The same intents repeated among the app's own actions are left out. A call stands above every other card.
     - **Status and time:** the short text of a live update (`Notification.getShortCriticalText()`, Android 16+) and a running stopwatch or timer (`setUsesChronometer`) take the place of the age beside the title. The time ticks once a second, and only while the popup is open.
     - **Progress:** a Material 3 bar. `ProgressStyle` (Android 16+) with more than one segment is drawn as separate parts, with its points inside them. A point on the border of two parts is left out, because the gap already marks it. Colors and icons of the app are not used.
     - **Own layout** (custom `RemoteViews`): never drawn. When the app gives no text beside it, the card has the app's name and the ticker text, and a tap opens the app.
@@ -188,7 +188,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
       - The old cover, and the tint made from it, stays up to 600 ms while the next track's artwork is still loading. The same picture sent again starts no transition.
       - A track without artwork morphs to a glyph in the same cover slot, so the card never flashes empty or changes width. Hiding artwork in settings still omits the slot.
       - Under reduced motion the swap is instant with no movement.
-      - TalkBack announces the new title and artist politely, and only once the track has stayed put. So skipping through a queue reads out only the track the user lands on. The outgoing track leaves the semantics tree while it animates away.
+      - TalkBack announces the new title and artist politely, and only once the track has stopped changing. So skipping through a queue reads out only the track the user lands on. The outgoing track leaves the semantics tree while it animates away.
     - **Seeking** (maintainer request, 2026-12-28):
       - It works when the player supports it (`ACTION_SEEK_TO`) and reports a duration. A tap on the progress line moves playback to that place. A horizontal drag along the line follows the finger and seeks on release.
       - The touch area is the bottom 16 dp of the card, clear of the transport buttons.
@@ -241,7 +241,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
 
 ### 2.9 Notification summary
 
-The summary answers "what is waiting for me?" in one calm list, on request. It is not a scheduled digest. Nothing is batched, delayed or held back, and it lists only what the listener holds in memory at that moment (parity item N5, narrowed for 1.0).
+The summary answers "what is waiting for me?" in one list, on request. It is not a scheduled digest. Nothing is batched, delayed or held back, and it lists only what the listener holds in memory at that moment (parity item N5, narrowed for 1.0).
 
 37. **Entry:** the glance / home menu (the header's long-press sheet, [glance-header.md](glance-header.md) and parity G2) has a `"Notification summary"` row at the top of its quick actions. A tap closes the menu and opens the summary as a modal bottom sheet. The menu can be reached without a gesture through the header's labeled long-press accessibility action, so the summary never depends on a gesture. Home itself gets no new control. The summary is on demand and is never shown by itself.
 38. **Access:** while notification access is off, the sheet lists nothing and shows an inline banner, `"Turn on notification access to see a summary of your notifications here"`, with `"Allow"` and `"Not now"`.
@@ -386,6 +386,6 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - [Notification (Android Developers)](https://developer.android.com/reference/android/app/Notification)
 - [MediaSessionManager (Android Developers)](https://developer.android.com/reference/android/media/session/MediaSessionManager)
 - [MediaController (Android Developers)](https://developer.android.com/reference/android/media/session/MediaController)
-- [Live Updates / Notification.ProgressStyle (Android Developers)](https://developer.android.com/develop/ui/views/notifications/live-updates)
+- [Live Updates / Notification.ProgressStyle (Android Developers)](https://developer.android.com/develop/ui/views/notifications/live-update)
 - [Private Space — Support in launcher apps (Android Developers)](https://developer.android.com/about/versions/15/behavior-changes-all#private-space)
 - [Restricted settings (Android Help / CDD)](https://support.google.com/android/answer/12623953)

@@ -11,7 +11,7 @@ The user installs DastLauncher and goes through one short guide. It covers:
 - making DastLauncher the home screen;
 - a clear yes or no to each access it can use.
 
-After that, nothing is asked until a feature needs it. Every option is in one calm settings area. The area can be searched by any word the user is likely to type, changes take effect at once, and no configuration can hide settings or search. The whole setup fits in one file that the user owns. It restores on another phone, and it carries no device-specific IDs and nothing from Private Space.
+After that, nothing is asked until a feature needs it. Every option is in one settings area. The area can be searched by any word the user is likely to type, changes take effect at once, and no configuration can hide settings or search. The whole setup fits in one file that the user owns. It restores on another phone, and it carries no device-specific IDs and nothing from Private Space.
 
 ## 2. Behavior
 
@@ -70,7 +70,7 @@ S14. **Moving between steps:** a step slides a quarter of the width and fades, f
 W1. The text is the Fastlane changelog of the version, `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`. The build packs these files into the APK, the stores show them, and the release workflow puts the English one on GitHub. So there is one source and no request at run time.
 W2. The app reads a small part of Markdown: headings, list entries and bold text. Anything else is shown as it is written. Compose draws it, never a web view, and links are not active.
 W3. The language is the app's language, then the user's next languages, then English. A version without a file, or with an empty file, shows nothing and counts as seen.
-W4. The sheet opens on the first calm moment on home after an update: home is resumed, focused and at rest, no widget is being resized, and nothing has been touched for a second and a half. The check starts only then, so a cold start does no extra work.
+W4. The sheet opens at the first idle moment on home after an update: home is resumed, focused and at rest, no widget is being resized, and nothing has been touched for a second and a half. The check starts only then, so a cold start does no extra work.
 W5. The title names the installed version. When versions were skipped, their notes follow under "Earlier changes", newest first.
 W6. The cross, "Got it", Back, a tap outside, a swipe down and the Home button close the sheet. The Home button only closes it and runs no Home action. Closing stores the version code, and the same version never opens the sheet again.
 W7. A clean install stores its version code when the setup guide ends, so the guide is not followed by news. A user who installed before this feature existed sees the notes of the installed version once.

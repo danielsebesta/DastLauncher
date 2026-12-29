@@ -50,7 +50,7 @@ Words used in this spec:
     - Once home is stopped (the app covers it), the text is cleared, the keyboard goes away and search closes without animation.
     - So the way back from the app, by Back or Home, goes to home at rest and never to search.
 
-    Turning the screen off closes search in the same quiet way.
+    Turning the screen off closes search in the same way, without animation.
 
     Appearance:
     - Search opens over the live wallpaper. Home content fades away, and a tonal surface scrim keeps results readable.
@@ -152,7 +152,7 @@ An item takes the best tier that any of its fields reaches. T1 to T4 are **stron
 20. A one-character text uses T1 to T3 only.
 21. T8 is the last resort, for a name that the user only half remembers. Its distance is the Damerau-Levenshtein distance of the optimal string alignment variant: one insertion, deletion, substitution or swap of two neighboring characters. A typo match never ranks above any other match: exact, prefix, word start and initials always come first, then every other weak tier, then T8, whatever the usage. Among typo matches the fewest edits come first (rule 21b).
 21a. Tolerance grows with the length of the text: fewer than 4 characters allow no edits, 4 to 7 characters allow one edit, 8 or more allow two. The name as a whole and each of its words are compared, so "blutooth" still finds Bluetooth, "nvak" finds Novák and "bnaka" finds both Banka and MojeBanka.
-21b. The typo tier is bounded so that a keystroke stays cheap. Names whose length differs from the text length by more than the tolerance are skipped without a comparison. Only the names that no other tier matched are compared at all. Scanning and ranking run off the main thread. T6 still forgives skipped letters before this tier is tried.
+21b. The typo tier is bounded so that a keystroke stays cheap. Names whose length differs from the text length by more than the tolerance are skipped without a comparison. Only the names that no other tier matched are compared at all. Scanning and ranking run off the main thread. T6 still accepts skipped letters before this tier is tried.
 22. Shortcuts, settings, contacts, calendar and files use T1 to T5 and then T8. Files are first filtered by the media index, so for files accent folding is best effort (section 6).
 
 22a. **Wildcards.** A text with a letter and `*` (any run of characters, also none) or `?` (exactly one character) is a pattern for the whole name:
@@ -226,7 +226,7 @@ If no usage is given, no item was used. "No match" means that the apps block is 
 | 6 | `wa` | WhatsApp, used most; Waze, used a little; Wallet | Waze, Wallet, WhatsApp | Usage orders the two prefixes and never moves the initials match above them |
 | 7 | `wa` | Waze (favorite), Wallet, WhatsApp, none used | Waze, Wallet, WhatsApp | With equal usage the favorite comes first |
 | 8 | `maps` | Organic Maps, used most; Maps; Mapy.cz | Maps, Organic Maps, Mapy.cz | I2: exact is first whatever the usage. Mapy.cz is one edit away, so it is found last (T8) |
-| 9 | `mapy` | Mapy.cz, Maps | Mapy.cz, Maps | T2, then T8: a wrong letter is forgiven only as the last tier |
+| 9 | `mapy` | Mapy.cz, Maps | Mapy.cz, Maps | T2, then T8: a wrong letter is accepted only in the last tier |
 | 10 | `yt` | YouTube, used most; YouTube Music, used a little; YT Kids | YT Kids, YouTube, YouTube Music | T2, then two T4 by usage |
 | 11 | `gm` | Google Meet, Google Maps, Gmail | Gmail, Google Maps, Google Meet | T2, then two T4 equal down to the alphabet |
 | 12 | `cd` | Chytrá domácnost, CD přehrávač | CD přehrávač, Chytrá domácnost | T2; then T4 with "Ch" giving the initial "c" |

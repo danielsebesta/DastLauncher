@@ -181,7 +181,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 
 ### DastLauncher's own entry
 
-62. DastLauncher's own settings entry is an ordinary entry in the index. It appears in the A–Z list under its name, as the escape hatch to settings that rule 13 of the settings spec lists first. Its app sheet offers no "Hide", no "Rename" and no "Uninstall" (settings spec rule 71). A hidden-level import of its own entry is ignored. It opens the settings activity, not home.
+62. DastLauncher's own settings entry is an ordinary entry in the index. It appears in the A–Z list under its name, as the way to settings that rule 13 of the settings spec lists first. Its app sheet offers no "Hide", no "Rename" and no "Uninstall" (settings spec rule 71). A hidden-level import of its own entry is ignored. It opens the settings activity, not home.
 
 ### Private Space in memory
 

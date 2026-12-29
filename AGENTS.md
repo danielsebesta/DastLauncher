@@ -116,7 +116,7 @@ Commit messages, pull request descriptions, documentation, allowed code comments
 
 Before you design or change a screen, a sheet, a component or a theme role, run the `material-design-3-ui` skill if your agent has it (a user-level skill, not part of this repository) and load only the reference pages the task needs: color, shape and elevation, component selection, adaptive layout, accessibility. Use it as a check of tokens, states, 48 dp targets, contrast and semantics, and as the gate before you call UI work done.
 
-- The repository rules above and the specs in `docs/specs/` win over the skill. It is generic Material guidance; for example, its caution against wrapping every row in a card does not override a spec that asks for grouped rows.
+- The repository rules above and the specs in `docs/specs/` take priority over the skill. It is generic Material guidance; for example, its caution against wrapping every row in a card does not override a spec that asks for grouped rows.
 - Its guidance on experimental APIs and library versions does not override hard rules 4 and 5: look up the current official API, and keep an `@OptIn` inside `core/designsystem`.
 - Without the skill, follow the rules above and say so in the pull request.
 

@@ -88,7 +88,7 @@ Words used in this spec:
     - Two choices of the user stay as they are: an ordinary icon pack keeps its own art ([icon-packs.md](icon-packs.md) rule 43), and one app can be set back to its color icon in the icon picker.
 21. Plate color:
     - A plate behind a single-layer icon uses `surfaceContainerHigh`.
-    - A plate behind a themed glyph uses `secondaryContainer`, with the glyph in `onSecondaryContainer`. This is the calmest accent container, so themed icons look like a quiet tint, not like filled buttons.
+    - A plate behind a themed glyph uses `secondaryContainer`, with the glyph in `onSecondaryContainer`. This is the least prominent accent container, so themed icons look like a light tint, not like filled buttons.
     - Every container pair is tonal: tone 30 under tone 90 content in the dark theme, tone 90 under tone 30 in the light theme, also with wallpaper color (rule 11).
     - [icon-packs.md](icon-packs.md) rule 34 decides whether a pack's own bitmap gets a plate.
 21a. **Icons without a monochrome layer.** DastLauncher tries these, in order:
@@ -229,7 +229,7 @@ Words used in this spec:
 | Typographic clock styles | A clock designer or face gallery | Out of scope in the glance spec; no new accessibility work |
 | Bundled fonts, the system font and one checked font file from the phone | Downloading fonts, a font catalog | Offline, safe and licensed |
 | Three densities with a 48 dp floor | A free row-height slider | The touch target rule cannot be broken |
-| Sample pane built from real composables | A static screenshot | It cannot drift from the real screen |
+| Sample pane built from real composables | A static screenshot | It always matches the real screen |
 | Icon packs defer to icon-packs.md | A second description here | One owner for the rules |
 
 ## 3. States

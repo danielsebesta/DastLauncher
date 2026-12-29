@@ -44,7 +44,7 @@ Words used in this spec:
 7. The page "Icons" has one choice in two cards: "Icon style" with "Material You" and "Default" (the apps' own icons), and below it "Icon packs" with every installed pack in alphabetical order, by the collator of [app-index-and-profiles.md](app-index-and-profiles.md) rule 21.
 8. **Choice:** one source at a time, not an ordered list. Reason: the order of several packs was hard to explain and to predict, and an app that the pack misses can be given any icon by hand (rule 45).
 9. A tap chooses the source at once and redraws Home. There is nothing to confirm.
-10. **Choice:** "Material You" is the default, and installing a pack never chooses it. Reason: restyling every row of Home because an app arrived is a surprise nobody asked for.
+10. **Choice:** "Material You" is the default, and installing a pack never chooses it. Reason: a user who installs an app has not asked to change every icon on Home.
 11. A chosen pack that is no longer installed stays chosen. Lookup skips it, and it is used again when it is installed again.
 
 ### 2.3 Which icon an entry gets

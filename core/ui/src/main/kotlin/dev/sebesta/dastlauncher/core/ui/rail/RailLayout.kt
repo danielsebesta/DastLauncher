@@ -14,6 +14,8 @@ data class RailLayout(
     val leftInset: Float = 0f,
     val rightInset: Float = 0f,
     val look: RailLook = RailLook(),
+    val travelTop: Float = geometry.top,
+    val travelBottom: Float = geometry.bottom,
 ) {
     val safeLeft: Float get() = leftInset
 
@@ -37,14 +39,28 @@ data class RailLayout(
         return y >= strip.top && y < strip.bottom && x >= safeLeft && x < safeRight && other.edgeDistance(x) < reach
     }
 
+    fun travelFor(y: Float, travel: Float): Float {
+        if (geometry.count == 0) return 0f
+        val first = geometry.centerY(0)
+        val last = geometry.centerY(geometry.count - 1)
+        val highest = min(travelTop + geometry.pitch / 2 - first, 0f)
+        val lowest = max(travelBottom - geometry.pitch / 2 - last, 0f)
+        return travel.coerceIn(y - strip.bottom, y - strip.top).coerceIn(highest, lowest)
+    }
+
+    fun movableWithin(top: Float, bottom: Float): RailLayout = copy(travelTop = top, travelBottom = bottom)
+
     fun inside(width: Float, top: Float, entryCount: Int = geometry.count): RailLayout {
         val left = if (thumbSide == ThumbSide.Right) width - strip.width else 0f
+        val moved = geometry.copy(top = geometry.top - top, count = entryCount)
         return copy(
             windowWidth = width,
-            geometry = geometry.copy(top = geometry.top - top, count = entryCount),
+            geometry = moved,
             strip = PxRect(left, strip.top - top, left + strip.width, strip.bottom - top),
             leftInset = 0f,
             rightInset = 0f,
+            travelTop = moved.top,
+            travelBottom = moved.bottom,
         )
     }
 

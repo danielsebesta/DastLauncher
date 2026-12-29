@@ -10,7 +10,6 @@ import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
-import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
@@ -54,9 +53,6 @@ internal fun IconChoice.toStoredChoice(): PerAppIconChoice? = when (this) {
             )
         }
     }
-
-    is IconChoice.Symbol ->
-        if (MaterialSymbolCatalog.contains(name)) PerAppIconChoice.BundledSymbol(name) else null
 
     is IconChoice.Monogram -> text.asMonogram()?.let { PerAppIconChoice.Monogram(it) }
 }

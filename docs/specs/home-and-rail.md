@@ -75,12 +75,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - A long label wraps onto a second line instead of being cut.
     - Rows on home have no cards, no dividers and no elevation.
     - Tapping anywhere on the row opens the app.
-6. **Choice:** rows, section headers, the header slot and the "No favorites" line are **left-aligned**, by physical edge, for both thumb sides.
-    - The start margin is the strip width (48 dp at the default width). With the rail on the left, it is the strip width plus 8 dp.
-    - Text is left-aligned in left-to-right scripts and follows its script inside the row.
-    - The thumb side moves only the rail.
-    - **Reason for the choice:** the reference experience reads as one left-aligned block, whichever hand holds the phone. The margin leaves the rail its strip on either edge (rule 23), so the rail never covers a row icon (maintainer decision, 2026-12-28, replacing 24 dp with the rail on the right).
-    - The other edge's zone ends 8 dp short of that margin. With the rail on the right, the rows end at the strip.
+6. **Choice:** rows, section headers, the header slot and the "No favorites" line are **left-aligned**, by physical edge, for both thumb sides, with a start margin of 24 dp with the rail on the right and of the strip width plus 8 dp with the rail on the left. Text is left-aligned in left-to-right scripts and follows its script inside the row. The thumb side moves only the rail. **Choice reason:** the reference experience reads as one left-aligned block whichever hand holds the phone. A margin as wide as the strip on both edges, tried in 0.1.10, left too much empty space on the left (maintainer decision, 2026-12-29). With the rail on the right the rows end at the strip.
 7. The column scrolls as a whole, from the favorites through to the last app.
     - Home is one body: the header, the cards, the widget and the favorites move together.
     - A pull past either end of the column moves them with rubber-band resistance (at most 104 dp on Home). They spring back on the expressive fast spatial spring when the finger lifts.
@@ -175,15 +170,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 
 **Geometry**
 
-21. The rail is a column of equal slots. **Every letter has one height that never changes**: at rest, on touch-down, during a scrub, in the open list and in the widget picker (maintainer decision, 2026-12-24: the hand cannot learn a rail that opens or moves under the finger).
-    - The last slot always ends just above the action button.
-    - "Letter spacing" (Settings > Alphabet rail, 0–100 % in steps of 5 %, 15 % by default) sets the slot height ("pitch"):
-        - at 0 % the letters are as close as their size allows without touching, at least 14 dp;
-        - at 100 % they fill the whole height, from 16 dp under the status bar (in a window under 480 dp tall, from the status bar itself) to the button, at most 48 dp;
-        - between the two, the pitch grows evenly.
-    - Only the upper end moves with the setting, so the lower letters stay near the thumb.
-    - When the letters need more height than there is, the pitch is that height divided by the entry count, whatever the setting.
-    - This setting replaces the switch "Rail moves with your finger", whose shorter rail opened around the finger. Users who had it on get 0 % spacing.
+21. The rail is a column of equal slots, and **every letter has one resting height that never changes**: at rest, on touch-down, in the open list, in the widget picker, and during a scrub while the finger is level with the rail (maintainer decision, 2026-12-24: a rail that opens or moves under the finger cannot be learned by the hand). The rail on Home and in the open list leaves that height only when the finger goes past one of its ends (rule 29). It comes back on lift or cancel. The last slot always ends just above the action button. "Letter spacing" (Settings > Alphabet rail, 0–100 % in steps of 5 %, 15 % by default) sets the slot height ("pitch"): at 0 % the letters stand as close as their size allows without touching, 14 dp at least; at 100 % they fill the whole height, from 16 dp under the status bar (the status bar itself in a window under 480 dp tall) to the button, 48 dp at most; between the two the pitch grows evenly. Only the upper end moves with the setting, so the lower letters stay near the thumb. When the letters need more height than there is, the pitch is that height divided by the entry count, whatever the setting. This replaces the switch "Rail moves with your finger", whose shorter rail opened around the finger; whoever had it on gets 0 % spacing.
 22. **Letter size** (Settings > Alphabet rail, 10–24 sp in steps of 1 sp, 14 sp by default).
     - Letters are Medium, without font padding. The star and the gear are 15 dp at 18 sp and grow with the letters.
     - Above 18 sp the touch strip widens too (rule 23).
@@ -198,18 +185,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
         - The first and the last letter, the star and the gear always stay.
         - The dots change only the drawing: a touch on a dot selects its own letter, the bubble (rule 28) shows it and TalkBack reads it.
         - The letters that stay use the room of the dots beside them, up to 1.3 pitches, and the star and the gear shrink a little to make room.
-23. The **touch strip** is the rail's touch area.
-    - It is as tall as the rail column plus half a pitch above and below.
-    - It is 48 dp wide, plus 4 dp for each sp of letter size above 18, and at most 64 dp (rule 22).
-    - It is flush against the thumb edge.
-    - It is transparent: the rail has no background, scrim or container.
-    - Glyphs are centered 24 dp from the edge, inside the strip.
-    - The strip is wider than the drawn glyphs on purpose: the user never has to hit a glyph.
-    - **The other edge reaches the rail too** (maintainer decision, 2026-12-28, as in the reference launcher):
-        - A touch that starts at the height of the strip, within the strip width less 8 dp (40 dp at the default) of the opposite edge, moves the whole rail, its wave and its bubble to that edge.
-        - They stay there for as long as the finger is down and until the wave settles. Then the rail returns to the thumb edge.
-        - Rows start at least a strip width from the left with either thumb side, so the zone takes no tap from a row icon.
-        - It registers no gesture-exclusion rectangle, and it changes no setting.
+23. The **touch strip** is the rail's touch area: it is as tall as the rail column plus half a pitch above and below, and 48 dp wide, plus 4 dp for each sp of letter size above 18 and 64 dp at most (rule 22), flush against the thumb edge. It is transparent: the rail has no background, scrim or container. Glyphs are centered 24 dp from the edge, inside the strip. The strip is wider than the drawn glyphs on purpose: nothing about the target depends on hitting a glyph. **The other edge reaches the rail too** (maintainer decision, 2026-12-29, as measured in the reference launcher). The zone there is 24 dp wide and as tall as the strip. A touch that starts in it scrubs the rail where it is. The rail stays on the thumb edge and bows out as far as for a touch that rests on the strip, so its letters and rows never move across the screen. **Over a row, the row comes first.** The touch area of an app, shortcut, or folder row reaches into the zone. A tap, a long press, or a sideways swipe there belongs to the row. Only a slide that is more vertical than horizontal and longer than the touch slop starts the scrub. The scrub begins at the letter where the finger came down. The press on the row is canceled, so no app and no App sheet opens. Where there is no such row, the rail takes the touch as it does on the strip (rules 40 and 44a). Widgets, the header, and the action button keep their own touches. All of this is the same on Home and in the open list, for both thumb sides, and in right-to-left layouts. The zone registers no gesture-exclusion rectangle, and it changes no setting.
 24. The strip is mirrored with thumb side (rule 38). It is not mirrored by layout direction.
 
 **Selection and scrubbing**
@@ -217,45 +193,9 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 25. **Touch-down selects.** The entry under the finger is selected on the first touch, with no delay and no long-press. The column shows that section in the first frame after touch-down. So a tap on a letter, without moving, moves the column to that letter, and lifting leaves it there.
 26. The finger's vertical position maps linearly onto the entries. To stop flicker near the boundary between two entries, the selection changes only when the finger is more than 20 % of a pitch past the boundary. A jump over more than one entry changes the selection at once.
 27. Above the first entry and below the last one, the selection stays on that entry.
-28. **Letter bubble:** while the finger is down, a compact bubble shows the selected entry.
-    - It has the shape of the icons (the one chosen in Settings, or the system's). It is 40 dp across and grows with the font scale. It uses the `primary` and `onPrimary` roles.
-    - It sits beside the peak of the wave, toward the middle of the window, 11 dp from the letter's center. So the finger pushes it ahead and never covers it.
-    - It also opens and closes at that distance, so it never lies over the letters.
-    - Its height is the finger's height, limited to the rail and to the area between the status and navigation bars.
-    - It follows the finger 1:1 in the same frame and gives a short bump on each new entry (maintainer decision, 2026-12-22).
-    - For the left hand everything is mirrored.
-
-    **Bubble dodge:** this applies while scrubbing.
-
-    - The user can drag the finger far past the capped peak of the wave: beyond the peak plus the 11 dp letter gap and one bubble diameter. Then the bubble springs to the thumb side of the letter, where the finger does not cover it.
-    - It returns when the finger comes back to within the letter gap of the peak. This gives one bubble diameter of hysteresis, so a small thumb tremor cannot make it oscillate.
-    - The move uses the expressive fast spatial spring in the layer phase.
-    - It gives one gentle tick when it changes side (off with "Haptic tick per letter").
-    - It is immediate under reduced motion, and it resets on lift or cancel.
-29. **Wave:** while the finger is down, letters near the finger bow out sideways, away from the edge, in a smooth wave.
-
-    **Shape**
-
-    - The letters shift inward by `d · exp(−(y − y_finger)² / 2σ²)`. This is a Gaussian centered on the finger's height.
-    - Its standard deviation σ is 0.30 times the rail's height, so a shorter rail bows more tightly.
-    - The peak depth `d` starts at 25 % of the safe width. It grows with the finger as the finger moves inward, so the letters stay ahead of it across the whole window, up to the room the bubble needs at the far edge (maintainer decision, 2026-12-28, replacing a cap at 28 %).
-    - When the letters can go no further and the finger reaches the bubble, the bubble moves to the near side of the finger, 44 dp from it, with one tick.
-    - **The letters move sideways only.** Their height on the screen (rule 21) and their size do not change.
-
-    **Appearance**
-
-    - Letters rise from 65 % opacity at rest to full opacity at the peak.
-    - During a scrub, the selected entry has the accent color, next to the bubble that shows it.
-    - At rest, the current entry is accented and bold. The bold weight comes in as the wave settles and never snaps.
-    - The wave is the same with the battery saver on.
-
-    **Movement**
-
-    - Moving sideways never changes the selected entry, which follows only the finger's height.
-    - Only the reveal of the wave is animated. It opens and closes on the expressive default spatial spring, overshooting by at most a third of the edge inset. The letters and the bubble follow the finger 1:1.
-    - With reduced motion there is no bounce.
-    - All of this is read in the draw and layer phases, so a scrub recomposes nothing.
-    - The Dast Button fades out with the reveal and comes back when the wave settles.
+28. **Letter bubble:** while the finger is down, a compact bubble in the shape of the icons (the one chosen in Settings, or the system's), 40 dp across and growing with the font scale, shows the selected entry in the `primary` and `onPrimary` roles. It sits beside the wave's peak toward the middle of the window, 11 dp from the letter's center, so the finger pushes it ahead and never covers it. The one exception is a scrub from the other edge (rule 23): the bubble stays in place there, and a finger that slides far enough can cover it. It opens and closes at that distance too, so it never lies over the letters. Its height is the finger's, held to the rail and between the status and navigation bars. It follows the finger 1:1 in the same frame and gives a short bump on each new entry (maintainer decision, 2026-12-22). For the left hand everything is mirrored.
+    **Bubble dodge:** while scrubbing, dragging the finger far past the wave's capped peak, beyond the peak plus the 11 dp letter gap and one bubble diameter, springs the bubble to the thumb side of the letter, where the finger does not cover it. It returns when the finger comes back to within the letter gap of the peak, giving one bubble diameter of hysteresis so small thumb tremor cannot make it oscillate. The move uses the expressive fast spatial spring in the layer phase, gives one gentle tick when it changes side (off with "Haptic tick per letter"), is immediate under reduced motion, and resets on lift or cancel.
+29. **Wave:** while the finger is down, letters near the finger bow out sideways, away from the edge, in a smooth wave: they shift inward by `d · exp(−(y − y_finger)² / 2σ²)`, a Gaussian centered on the finger's height whose standard deviation σ is 0.30 times the rail's height, so a shorter rail bows tighter. The peak depth `d` starts at 25 % of the safe width and grows with the finger as it moves inward, so the letters stay ahead of it across the whole window, up to the room the bubble needs at the far edge (maintainer decision, 2026-12-28, replacing a cap at 28 %). Once the letters can go no further and the finger reaches the bubble, the bubble moves to the finger's near side, 44 dp from it, with one tick. **The letters move sideways only** while the finger is level with the rail; their size never changes. **The finger takes the rail past its ends** (maintainer decision, 2026-12-29, as measured in the reference launcher): when a scrubbing finger goes above the first letter or below the last one, the whole rail moves with it, so that end stays under the finger, up to half a slot inside the status bar above and the navigation inset below. It stays where it was pushed until the finger pushes the other end, and springs back to its resting height (rule 21) on lift or cancel. A new touch during the spring-back puts the rail at its resting height at once and selects the letter that rests under the finger. While an app is being chosen (rule 34) the rail does not move. If that ends with the finger past an end of the rail, the rail glides to the finger instead of jumping. The widget picker's rail does not move. Letters rise from 65 % opacity at rest to full opacity at the peak. The selected entry has the accent colour during a scrub, next to the bubble that shows it; at rest the current entry is accented and bold; the weight comes in as the wave settles and never snaps. The wave is the same with the battery saver on. Moving sideways never changes the selected entry, which follows the finger's height alone. Only the wave's reveal is animated: it opens and closes on the expressive default spatial spring, overshooting by at most a third of the edge inset, while the letters and the bubble follow the finger 1:1. With reduced motion there is no bounce. All of it is read in the draw and layer phases, so a scrub recomposes nothing. The Dast Button fades out with the reveal and back when the wave settles.
 30. **Haptics:** every change of selection, including the first one on touch-down, gives one tick.
     - Entries at the ends of the rail (the favorites star and "#") give a stronger tick than letters.
     - On Android 14 and later, the tick uses the platform segment tick. Below that, it uses a clock tick for letters and a context click for the ends.
@@ -315,12 +255,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 
 Every touch has one owner from the moment it lands until the last finger lifts. The owner never changes during a gesture. The arbiter is a state machine. This section is its contract.
 
-39. **Touch targets.** On touch-down, the point is classified as one of:
-    - **Rail** (inside the strip);
-    - **Row** (over an app row in the column);
-    - **Other** (anything else: bare wallpaper in the header zone, or a gap in the column).
-
-    The classification never changes during the gesture.
+39. **Touch targets.** On touch-down, the point is classified as **Rail** (inside the strip, or in the zone at the other edge where there is no row, rule 23), **Row** (over an app row in the column) or **Other** (anything else: bare wallpaper in the header zone, or a gap in the column). The classification never changes during the gesture.
 40. **Rail target:** the rail owns the touch at once, without waiting for movement.
     - At rest, the strip is excluded from the system back gesture.
     - While Back has something to close, the strip is not excluded. A touch in the back region first waits until its direction is known (rule 44a), and a touch that the system takes is a cancel (rules 44 and 54).
@@ -641,7 +576,7 @@ State machines (unit tests, no device):
 2. Rail state machine: ticks on the first and last entry are the stronger kind. With ticks turned off, none are emitted, but selection changes still are.
 3. Rail state machine with "lifting over an app opens it" on: moving 72 dp or more inward starts choosing an app, moving back to under 48 dp stops it, and 60 dp does neither (hysteresis). Lifting while choosing reports "launch the highlighted row". With the setting off, it never starts choosing.
 4. Rail state machine: cancel returns to idle and reports a cancel, never a release. A second finger changes nothing.
-5. Touch arbiter: the rail owns a touch that lands in the strip at once. Movement in any direction, also out of the strip, leaves the owner as it was.
+5. Touch arbiter: a touch that lands in the strip is owned by the rail at once; movement in any direction leaves the owner as it was; moving out of the strip leaves the owner as it was. On a row in the zone at the other edge, a tap, a long press, and a sideways swipe go to the row, and a slide up or down goes to the rail without a click or a long press (rule 23).
 6. Touch arbiter, movement beyond the slop:
     - On a row, a vertical movement makes the column the owner and nothing else. The exception is a downward movement with the column at rest, which has no owner here and passes to the gestures spec.
     - A horizontal movement in a direction whose row-swipe binding is not Nothing makes the row the owner of a swipe in that direction, with either thumb side.
@@ -655,12 +590,7 @@ State machines (unit tests, no device):
 
 10. Column positioning state machine: touch-down on a letter with the column at rest goes to scrubbing. Release goes to parked. The favorites entry goes to at rest. Cancel returns to the state before touch-down (including from rest). Back and Home return to at rest. Opening the list from the accessibility action parks at the first section.
 11. Gesture exclusion planner: the whole strip is returned. Nothing is returned while the rail is hidden, for an empty strip or without a gesture inset. The thumb side picks the left or the right edge.
-12. Wave and bubble:
-    - the wave peaks at the finger's height, is symmetric, falls off with σ = 0.30 × the rail's height, starts at 25 % of the safe width and grows with the finger up to the room the bubble needs at the far edge;
-    - no letter changes its height on touch-down, during a scrub, past either end or after the release;
-    - letters rest at 65 % opacity;
-    - the bubble rests beside the peak and is never cut off;
-    - bubble dodge: an edge distance past the deepest peak plus the letter gap engages it, and returning one bubble diameter short of that disengages it, with one bubble diameter of hysteresis, on both thumb sides, resetting on lift.
+12. Wave and bubble: the wave peaks at the finger's height, is symmetric, falls off on σ = 0.30 × the rail's height, starts at 25 % of the safe width and grows with the finger up to the room the bubble needs at the far edge; no letter changes its height on touch-down or during a scrub while the finger is level with the rail; past either end the rail follows the finger, but never past the status bar or the navigation inset; a lift or a cancel brings every letter back to its resting height; the rail in the widget picker never moves; letters rest at 65 % opacity; the bubble rests beside the peak and is never cut off; bubble dodge: an edge distance past the deepest peak plus the letter gap engages, returning one bubble diameter short of that disengages, with one bubble diameter of hysteresis, on both thumb sides, resetting on lift.
 13. Rail layout:
     - at 100 % spacing, the rail fills the height from the status bar to the button for any entry count that does not reach 48 dp, and 10 entries get 48 dp and sit at the bottom limit (rule 21);
     - less spacing moves only the upper end;

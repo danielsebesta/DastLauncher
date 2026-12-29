@@ -95,6 +95,30 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun aRowInTheOtherEdgeReachIsARowUntilTheFingerSlides() {
+        gestures.controller.otherSideReach = 120f
+        gestures.otherBackEdgeWidth = 60
+        bounds.update(RowLayer.AppList, "row") { Rect(36f, 1550f, 900f, 1700f) }
+        val row = TouchTarget.RowInRailZone(TouchTarget.Row("row"))
+
+        assertEquals(row, gestures.classify(Offset(50f, 1600f)))
+        assertEquals(row, gestures.classify(Offset(90f, 1600f)))
+        assertEquals(TouchTarget.Row("row"), gestures.classify(Offset(130f, 1600f)))
+        assertEquals(TouchTarget.Rail, gestures.classify(Offset(90f, 1720f)))
+    }
+
+    @Test
+    fun theHeaderAndTheButtonStayAheadOfARowInTheOtherEdgeReach() {
+        gestures.controller.otherSideReach = 120f
+        bounds.update(RowLayer.AppList, "row") { Rect(36f, 1550f, 900f, 1700f) }
+
+        gestures.headerBounds = { Rect(0f, 1500f, 1080f, 1650f) }
+        assertEquals(TouchTarget.Header, gestures.classify(Offset(90f, 1600f)))
+        gestures.actionButtonBounds = Rect(0f, 1500f, 200f, 1650f)
+        assertEquals(TouchTarget.ActionButton, gestures.classify(Offset(90f, 1600f)))
+    }
+
+    @Test
     fun anUpwardSwipeFromEmptySpaceAsksForSearchWithOneVibration() {
         swipeUpFrom(y = 800f)
 
@@ -136,6 +160,34 @@ class HomeGesturesTest {
 
         assertTrue(events.isEmpty())
         assertTrue(vibrations.isEmpty())
+    }
+
+    @Test
+    fun swipeDownRunsItsBindingAndNothingWhenDisabled() {
+        gestures.swipeDownAction = GestureAction.OpenSettings
+        swipeDownFrom(y = 800f)
+        gestures.swipeDownAction = GestureAction.Nothing
+        swipeDownFrom(y = 800f)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSettingsRequested), events)
+    }
+
+    @Test
+    fun anEmptySpaceLongPressRunsItsBindingAndNothingWhenDisabled() {
+        gestures.classify(Offset(400f, 800f))
+        gestures.longPressAction = GestureAction.OpenSearch
+        gestures.handle(ArbiterEffect.EmptySpaceLongPressed)
+        gestures.longPressAction = GestureAction.Nothing
+        gestures.handle(ArbiterEffect.EmptySpaceLongPressed)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
+        assertEquals(listOf(DastHaptic.LongPress), vibrations)
+    }
+
+    private fun swipeDownFrom(y: Float) {
+        gestures.classify(Offset(400f, y))
+        gestures.handle(ArbiterEffect.EmptySpaceSwipePulled(120f))
+        gestures.handle(ArbiterEffect.EmptySpaceSwipeDownCommitted)
     }
 
     @Test

@@ -120,7 +120,6 @@
   <string name="apppopup_icon_system_summary">Gebruikt het pictogrampakket of het standaardpictogram van de app</string>
   <string name="apppopup_heading_icon_packs">Pictogrampakketten</string>
   <string name="apppopup_icon_themed">Pictogrampakket met thema</string>
-  <string name="apppopup_heading_symbols">Symbolen</string>
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">Een of twee letters</string>
   <string name="apppopup_monogram_apply">Monogram gebruiken</string>

@@ -15,9 +15,10 @@ class RailWaveFrame {
         fingerY: Float,
         edgeDistance: Float,
         strength: Float,
+        travel: Float = 0f,
     ) {
         val rest = layout.geometry
-        top = rest.top
+        top = rest.top + travel
         pitch = rest.pitch
         val height = pitch * rest.count
         this.fingerY = fingerY.coerceIn(top, top + height)

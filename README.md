@@ -17,9 +17,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/danielsebesta/DastLauncher/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="80" alt="Get it on GitHub"></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="80" alt="Get it on Obtainium"></a>
-  <a href="https://zapstore.dev/apps/dev.sebesta.dastlauncher"><img src="https://zapstore.dev/public/get-it-on-zapstore.svg" height="55" alt="Get it on Zapstore"></a>
+  <a href="https://github.com/danielsebesta/DastLauncher/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" width="31%" align="middle" alt="Get it on GitHub"></a>
+  <a href="https://zapstore.dev/apps/dev.sebesta.dastlauncher"><img src="https://zapstore.dev/public/get-it-on-zapstore.svg" width="27%" align="middle" alt="Get it on Zapstore"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" width="31%" align="middle" alt="Get it on Obtainium"></a>
 </p>
 
 | Home | App list | Search |

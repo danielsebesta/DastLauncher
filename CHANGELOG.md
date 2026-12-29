@@ -5,6 +5,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-29
+
 ### Added
 - Tap or drag the progress line of the media card to move to another place in the track, when the player supports it.
 - The alphabet also works from the other edge of the screen: start your slide there and it moves to that side until you lift your finger. Apps on Home start a little further from the left edge to make room.
@@ -19,6 +21,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Fixed
 - The next calendar event has its own line under the clock, so an alarm or the battery no longer hides it, and today's all-day events show too.
+- Settings opens the wallpaper gallery at its new address, dastlauncher.app.
 
 ## [0.1.9] - 2026-12-26
 

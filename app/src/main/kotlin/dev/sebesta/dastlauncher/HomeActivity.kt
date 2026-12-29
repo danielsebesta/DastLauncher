@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryDigestInten
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryOpenRequests
 import dev.sebesta.dastlauncher.feature.search.SearchKey
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
+import dev.sebesta.dastlauncher.home.BuildMarked
 import dev.sebesta.dastlauncher.home.FirstRunGate
 import dev.sebesta.dastlauncher.home.HomeRoute
 import dev.sebesta.dastlauncher.home.LaunchTouchGuard
@@ -111,8 +112,10 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
             summaryOpenRequests.requestWhenAsked(intent)
         }
         setContent {
-            AppTheme {
-                HomeRoute()
+            BuildMarked {
+                AppTheme {
+                    HomeRoute()
+                }
             }
         }
         drawFirstFrameOnlyWhenFinished(firstFrameGate)

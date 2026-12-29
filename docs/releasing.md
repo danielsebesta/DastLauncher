@@ -10,7 +10,8 @@ One text describes a release everywhere: the stores, the GitHub release and the 
 4. Merge, then push the tag `v<versionName>`. `.github/workflows/release.yml` builds, signs and publishes the APK with
    the English changelog as its notes.
    The same run publishes the release to Zapstore when the `ZAPSTORE_SIGN_WITH` secret holds the key of a delegate
-   named in the app's Zapstore claim; without it Zapstore's indexer picks the release up later by itself.
+   named in the app's Zapstore claim; without it Zapstore's indexer picks the release up later by itself. Run the Zapstore workflow by hand
+   to publish the latest release again.
 
 ## Format of a changelog
 

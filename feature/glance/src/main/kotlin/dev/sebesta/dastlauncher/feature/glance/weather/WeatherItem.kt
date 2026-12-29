@@ -53,7 +53,7 @@ internal fun WeatherItem(
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Text(
-                text = stringResource(R.string.glance_weather_chip, temperature),
+                text = temperature,
                 modifier = Modifier.clearAndSetSemantics {},
                 style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.bodyLarge),
                 color = DastTheme.onWallpaperColors.onWallpaperVariant,

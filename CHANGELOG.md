@@ -5,6 +5,12 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+- The clock header shows the temperature and the battery without a dot in front of the number.
+
+### Fixed
+- Tapping the weather opens a weather app, also when the weather came from QuickWeather, Breezy Weather or another app that does not say who sent it.
+
 ## [0.1.10] - 2026-12-29
 
 ### Added

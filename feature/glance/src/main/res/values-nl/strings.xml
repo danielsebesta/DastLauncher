@@ -46,10 +46,10 @@
   <string name="glance_menu_settings">DastLauncher-instellingen</string>
 
   <string name="glance_slot_alarm">Wekker %1$s</string>
-  <string name="glance_slot_charging">Opladen · %1$d %%</string>
-  <string name="glance_slot_low_battery">Accu bijna leeg · %1$d %%</string>
-  <string name="glance_slot_battery_saver">Accubesparing · %1$d %%</string>
-  <string name="glance_slot_battery_percent">Accu · %1$d %%</string>
+  <string name="glance_slot_charging">Opladen %1$d %%</string>
+  <string name="glance_slot_low_battery">Accu bijna leeg %1$d %%</string>
+  <string name="glance_slot_battery_saver">Accubesparing %1$d %%</string>
+  <string name="glance_slot_battery_percent">Accu %1$d %%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Volgend evenement tonen</string>
   <string name="glance_do_not_disturb_on">Niet storen aan</string>
@@ -247,7 +247,6 @@
     <item quantity="other">%1$s stappen</item>
   </plurals>
   <string name="glance_action_open_weather">Weer openen</string>
-  <string name="glance_weather_chip">· %1$s</string>
   <string name="glance_weather_spoken">%1$s, %2$s</string>
   <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
   <string name="glance_weather_clear">Helder</string>

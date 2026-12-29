@@ -10,4 +10,5 @@
   <string name="settings_rail_preview_description">Náhled abecední lišty se zvolenou velikostí písmen a rozestupem</string>
   <string name="backup_reset_undo_failed">Nastavení se nepodařilo vrátit. Zkuste znovu Vrátit zpět.</string>
   <string name="settings_search_contacts_needs_access">Vyžaduje přístup ke kontaktům</string>
+    <string name="backup_reset_failed">Výchozí nastavení se nepodařilo obnovit.</string>
 </resources>

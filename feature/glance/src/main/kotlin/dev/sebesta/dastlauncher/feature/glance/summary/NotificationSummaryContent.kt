@@ -36,47 +36,55 @@ internal fun NotificationSummaryContent(
     onOpenAccessSettings: () -> Unit = {},
     onOpenAppInfo: () -> Unit = {},
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .navigationBarsPadding()
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
-        verticalArrangement = Arrangement.spacedBy(Spacing.Large),
-    ) {
-        SheetTitle(
-            text = stringResource(R.string.glance_summary_title),
-        )
-        when {
-            state.explanationShown -> NotificationAccessExplanation(
-                onContinue = onOpenAccessSettings,
-                onOpenAccess = onOpenAccessSettings,
-                onOpenAppInfo = onOpenAppInfo,
-                onNotNow = { onEvent(NotificationSummaryEvent.Dismissed) },
-                outsideStore = state.outsideStore,
-                accessGranted = state.accessGranted,
+    Column(modifier = modifier.fillMaxWidth().navigationBarsPadding()) {
+        Column(
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
+            verticalArrangement = Arrangement.spacedBy(Spacing.Large),
+        ) {
+            SheetTitle(
+                text = stringResource(R.string.glance_summary_title),
             )
+            when {
+                state.explanationShown -> NotificationAccessExplanation(
+                    onContinue = onOpenAccessSettings,
+                    onOpenAccess = onOpenAccessSettings,
+                    onOpenAppInfo = onOpenAppInfo,
+                    onNotNow = { onEvent(NotificationSummaryEvent.Dismissed) },
+                    outsideStore = state.outsideStore,
+                    accessGranted = state.accessGranted,
+                )
 
-            !state.accessGranted -> InlineBanner(
-                message = stringResource(R.string.glance_summary_access_message),
-                confirmLabel = stringResource(R.string.glance_summary_access_allow),
-                onConfirm = { onEvent(NotificationSummaryEvent.AllowAccess) },
-                dismissLabel = stringResource(R.string.glance_summary_access_not_now),
-                onDismiss = { onEvent(NotificationSummaryEvent.Dismissed) },
-            )
+                !state.accessGranted -> InlineBanner(
+                    message = stringResource(R.string.glance_summary_access_message),
+                    confirmLabel = stringResource(R.string.glance_summary_access_allow),
+                    onConfirm = { onEvent(NotificationSummaryEvent.AllowAccess) },
+                    dismissLabel = stringResource(R.string.glance_summary_access_not_now),
+                    onDismiss = { onEvent(NotificationSummaryEvent.Dismissed) },
+                )
 
-            state.groups.isEmpty() -> EmptyState(
-                title = stringResource(R.string.glance_summary_empty_title),
-                message = stringResource(R.string.glance_summary_empty_message),
-                backdrop = Backdrop.Surface,
-                illustration = Illustration.NoNotifications,
-            )
+                state.groups.isEmpty() -> EmptyState(
+                    title = stringResource(R.string.glance_summary_empty_title),
+                    message = stringResource(R.string.glance_summary_empty_message),
+                    backdrop = Backdrop.Surface,
+                    illustration = Illustration.NoNotifications,
+                )
 
-            else -> SummaryList(state = state, onEvent = onEvent)
+                else -> SummaryList(state = state, onEvent = onEvent)
+            }
+            if (state.accessGranted && !state.explanationShown) {
+                NotificationSummaryFooter(
+                    nextSummaryMillis = state.nextSummaryMillis,
+                    onEvent = onEvent,
+                    quietOnly = state.quietOnly,
+                    hasQuietNotifications = state.hasQuietNotifications,
+                )
+            }
         }
-        if (state.accessGranted && !state.explanationShown) {
-            NotificationSummaryFooter(nextSummaryMillis = state.nextSummaryMillis, onEvent = onEvent)
-        }
+        QuietClearSnackbar(pendingId = state.pendingQuietClearId, onEvent = onEvent)
     }
 }
 

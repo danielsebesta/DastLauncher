@@ -8,10 +8,11 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,6 +39,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
@@ -46,6 +48,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Durations
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.ui.notifications.NoticeRuleButton
+import dev.sebesta.dastlauncher.core.ui.notifications.rememberNoticeMenu
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
@@ -56,6 +60,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowProgress
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlin.math.abs
+import dev.sebesta.dastlauncher.core.ui.R as UiR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -162,6 +167,26 @@ private fun SwipeToDismissBoxState.offsetOrZero(): Float = try {
 private const val SWIPED_FADE = 0.7f
 
 @Composable
+private fun NotificationDetails(
+    notification: RowNotification,
+    nowMillis: Long,
+    menu: (() -> Unit)?,
+    refused: Boolean,
+    textInset: Dp,
+) {
+    Column {
+        Row(Modifier.fillMaxWidth()) {
+            NotificationCardContent(notification, nowMillis, Modifier.weight(1f))
+            if (menu != null) NoticeRuleButton(menu)
+        }
+        CantDismissHint(refused, Modifier.padding(start = textInset, end = Spacing.Large, top = Spacing.ExtraSmall))
+        notification.progress?.let {
+            NotificationProgress(it, Modifier.padding(start = textInset, end = Spacing.Large, top = Spacing.Small))
+        }
+    }
+}
+
+@Composable
 private fun NotificationBody(
     notification: RowNotification,
     nowMillis: Long,
@@ -174,9 +199,10 @@ private fun NotificationBody(
     refused: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val menu = rememberCardMenu(notification, onEvent)
     val open = { onEvent(AppPopupEvent.OpenNotification(notification.key)) }
     val reply = notification.reply
-    ReplyFeedback(replyStatus, draft)
+    ReplyFeedback(replyStatus)
     BackHandler(enabled = draft.isOpen, onBack = draft::close)
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
@@ -194,14 +220,16 @@ private fun NotificationBody(
                 with(MaterialTheme.colorScheme) { if (contained) surfaceContainerHighest else surfaceContainerHigh },
             )
             .dismissAction(onDismiss)
-            .clickable(onClickLabel = notification.title, role = Role.Button, onClick = open)
+            .combinedClickable(
+                onClickLabel = notification.title,
+                role = Role.Button,
+                onClick = open,
+                onLongClick = menu,
+                onLongClickLabel = stringResource(UiR.string.ui_rules_title),
+            )
             .padding(start = Spacing.Large, top = Spacing.Medium, bottom = Spacing.Medium),
     ) {
-        NotificationCardContent(notification, nowMillis, Modifier.fillMaxWidth())
-        CantDismissHint(refused, Modifier.padding(start = textInset, end = Spacing.Large, top = Spacing.ExtraSmall))
-        notification.progress?.let {
-            NotificationProgress(it, Modifier.padding(start = textInset, end = Spacing.Large, top = Spacing.Small))
-        }
+        NotificationDetails(notification, nowMillis, menu, refused, textInset)
         AnimatedVisibility(
             visible = !draft.isOpen,
             enter = fadeIn(effects) + expandVertically(spatial),
@@ -230,17 +258,12 @@ private fun NotificationBody(
 }
 
 @Composable
-private fun ReplyFeedback(status: ReplyStatus?, draft: ReplyDraft) {
+private fun ReplyFeedback(status: ReplyStatus?) {
     val haptics = rememberDastHaptics()
     LaunchedEffect(status) {
         when (status) {
-            ReplyStatus.Sent -> {
-                draft.finish()
-                haptics.perform(DastHaptic.Success)
-            }
-
+            ReplyStatus.Sent -> haptics.perform(DastHaptic.Success)
             ReplyStatus.Failed -> haptics.perform(DastHaptic.Error)
-
             ReplyStatus.Sending, null -> Unit
         }
     }
@@ -277,3 +300,17 @@ private fun RowNotificationCardPreview() {
         )
     }
 }
+
+@Composable
+private fun rememberCardMenu(
+    notification: RowNotification,
+    onEvent: (AppPopupEvent) -> Unit,
+): (() -> Unit)? = rememberNoticeMenu(
+    notification.options,
+    onSnooze = if (notification.clearable) {
+        { onEvent(AppPopupEvent.Snooze(notification.key, it)) }
+    } else {
+        null
+    },
+    onChange = { onEvent(AppPopupEvent.RuleChanged(it)) },
+)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Sfondo</string>
+  <string name="settings_mode_black">Nero puro</string>
+  <string name="settings_mode_surface">Colore del tema</string>
+  <string name="settings_mode_slate">Ardesia</string>
+  <string name="settings_mode_moss">Muschio</string>
+  <string name="settings_mode_clay">Argilla</string>
+</resources>

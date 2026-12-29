@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">Essayer un geste</string>
+  <string name="settings_gesture_demo_hint">Balayez, appuyez deux fois ou appuyez de manière prolongée. Aucune action ne se lancera.</string>
+  <string name="settings_gesture_demo_press_home">Essayer le bouton Accueil</string>
+  <string name="settings_gesture_demo_no_action">Aucune action attribuée</string>
+  <string name="settings_gesture_demo_would_run">Action attribuée : %1$s</string>
+  <string name="settings_gesture_demo_pane">Zone d’essai des gestes</string>
+  <string name="settings_gesture_demo_sample_app">Appareil photo</string>
+  <string name="settings_dast_demo_sample">Essayer le bouton Dast</string>
+  <string name="settings_dast_demo_hint">Appuyez, balayez vers le haut ou maintenez le doigt sur le bouton pour voir le résultat.</string>
+  <string name="settings_dast_demo_choose">Choisir une action</string>
+</resources>

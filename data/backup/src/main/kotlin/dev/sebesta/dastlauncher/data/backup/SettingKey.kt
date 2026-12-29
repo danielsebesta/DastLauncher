@@ -40,6 +40,7 @@ object SettingKey {
 
     const val LEGACY_WALLPAPER_DIM_PERCENT: String = "wallpaper_dim_percent"
     const val FONT: String = "font"
+    const val LIST_DENSITY: String = "list_density"
     const val FONT_SIZE: String = "font_size"
     const val FONT_SIZE_SMALL: String = "small"
     const val FONT_SIZE_DEFAULT: String = "default"

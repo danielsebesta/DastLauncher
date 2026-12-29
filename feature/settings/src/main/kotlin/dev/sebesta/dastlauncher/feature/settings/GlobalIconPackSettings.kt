@@ -12,7 +12,8 @@ internal interface GlobalIconPackSettings {
     val selectedPackages: Flow<List<String>>
     val installedPacks: Flow<List<InstalledIconPackOption>>
     suspend fun refreshCatalog()
-    suspend fun select(packageName: String?)
+    suspend fun select(packageName: String?) = selectAll(listOfNotNull(packageName))
+    suspend fun selectAll(packages: List<String>)
     suspend fun previewIcon(packageName: String): Drawable?
 }
 
@@ -26,8 +27,8 @@ internal class DataGlobalIconPackSettings @Inject constructor(
 
     override suspend fun refreshCatalog() = catalog.refreshCatalog()
 
-    override suspend fun select(packageName: String?) {
-        store.setIconPacks(if (packageName == null) emptyList() else listOf(packageName))
+    override suspend fun selectAll(packages: List<String>) {
+        store.setIconPacks(packages)
     }
 
     override suspend fun previewIcon(packageName: String): Drawable? = catalog.previewIcon(packageName)

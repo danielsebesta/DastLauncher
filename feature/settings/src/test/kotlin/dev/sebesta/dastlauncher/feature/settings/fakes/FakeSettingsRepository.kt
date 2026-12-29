@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings.fakes
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.RailLook
@@ -51,6 +52,10 @@ class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setFont(font: LauncherFont) {
         appearanceState.value = appearanceState.value.copy(font = font)
+    }
+
+    override suspend fun setListDensity(density: ListDensity) {
+        appearanceState.value = appearanceState.value.copy(listDensity = density)
     }
 
     override suspend fun setFontSize(size: FontSize) {

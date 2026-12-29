@@ -256,6 +256,23 @@ class BackupViewModelTest {
     }
 
     @Test
+    fun cancellingUndoWhileReplanningDoesNotReopenTheConfirmation() = runTest {
+        undoCopy = FakeUndoCopyStore(initial = exportedBytes())
+        worker = StandardTestDispatcher(mainDispatcherRule.testDispatcher.scheduler)
+        val viewModel = viewModel()
+        viewModel.onEvent(BackupEvent.UndoImportRequested)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.step is BackupStep.Confirm)
+
+        viewModel.onEvent(BackupEvent.SectionToggled(BackupSection.HIDDEN_APPS))
+        viewModel.onEvent(BackupEvent.RestoreCancelled)
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+        assertTrue(applier.applied.isEmpty())
+    }
+
+    @Test
     fun aClearedSectionIsPlannedWithoutAndNotApplied() = runTest {
         importableViewModel()
         val viewModel = viewModel()
@@ -360,6 +377,34 @@ class BackupViewModelTest {
         assertEquals(1, applier.applied.size)
         assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
         assertNull(viewModel.uiState.value.notice)
+    }
+
+    @Test
+    fun aFailedSnapshotKeepsSettingsAndTheImportCopyUntilResetIsRetried() = runTest {
+        val original = exportedBytes()
+        undoCopy = FakeUndoCopyStore(initial = original)
+        exportRequests.failure = IllegalStateException("app index unavailable")
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ResetRequested)
+        viewModel.onEvent(BackupEvent.ResetConfirmed)
+        advanceUntilIdle()
+
+        assertEquals(0, settingsDefaultsReset.resetCount)
+        assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+        assertEquals(BackupNotice.ResetFailed, viewModel.uiState.value.notice)
+        assertTrue(viewModel.uiState.value.canUndoImport)
+        assertTrue(original.contentEquals(undoCopy.read()))
+
+        exportRequests.failure = null
+        viewModel.onEvent(BackupEvent.ResetRequested)
+        assertEquals(BackupStep.ConfirmReset, viewModel.uiState.value.step)
+        viewModel.onEvent(BackupEvent.ResetConfirmed)
+        advanceUntilIdle()
+
+        assertEquals(1, settingsDefaultsReset.resetCount)
+        assertEquals(BackupNotice.SettingsReset, viewModel.uiState.value.notice)
+        assertNull(undoCopy.read())
     }
 
     @Test

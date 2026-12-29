@@ -67,12 +67,12 @@
         <item quantity="one">Bir modda bulunan %1$d uygulama henüz yüklü değil. Modda kalır.</item>
         <item quantity="other">Modlardaki %1$d uygulama henüz yüklü değil. Modlarında kalırlar.</item>
     </plurals>
-    <string name="settings_modes_intro">Modlar favorileri, gizli uygulamaları ve duvar kâğıdını değiştirir.</string>
+    <string name="settings_modes_intro">Modlar favorileri, gizli uygulamaları ve ana ekran arka planını değiştirir.</string>
     <string name="settings_mode_app_work">İş</string>
     <string name="settings_modes_scene_work">İş</string>
     <string name="settings_modes_scene_evening">Akşam</string>
     <string name="settings_modes_intro_title">Günün her anı için bir ana ekran</string>
-    <string name="settings_modes_intro_text">Bir mod favorilerinizi değiştirir, şu an gerekmeyen uygulamaları gizler ve duvar kâğıdını da değiştirebilir.</string>
+    <string name="settings_modes_intro_text">Bir mod favorileri değiştirebilir, dikkat dağıtan uygulamaları gizleyebilir ve düz renk bir arka plan gösterebilir.</string>
     <string name="settings_modes_card_calm">Daha az oyalanma</string>
     <string name="settings_modes_card_calm_text">Akşam iş yok, işte oyun yok. Gizlenen uygulamalar yüklü kalır.</string>
     <string name="settings_modes_card_schedule">Gününüze göre</string>

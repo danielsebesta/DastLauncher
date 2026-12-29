@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
@@ -57,6 +58,7 @@ internal object BackupSettingsMapping {
             appearance.customFont != null -> FONT_CUSTOM
             else -> appearance.font.key
         }
+        choices[SettingKey.LIST_DENSITY] = appearance.listDensity.key
         choices[SettingKey.FONT_SIZE] = appearance.fontSize.key
         gestureEntries(gestures, choices, texts)
         GlanceTapBackupMapping.entries(clockTapAction, dateTapAction, choices, texts)
@@ -124,6 +126,10 @@ internal object BackupSettingsMapping {
     fun fontOf(settings: BackupSettings): LauncherFont = LauncherFont.fromKey(settings.texts[SettingKey.FONT])
 
     fun fontIsCustom(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_CUSTOM
+
+    fun listDensityOf(settings: BackupSettings): ListDensity = ListDensity.fromKey(
+        settings.choices[SettingKey.LIST_DENSITY],
+    )
 
     fun fontSizeOf(settings: BackupSettings): FontSize = FontSize.fromKey(settings.choices[SettingKey.FONT_SIZE])
 

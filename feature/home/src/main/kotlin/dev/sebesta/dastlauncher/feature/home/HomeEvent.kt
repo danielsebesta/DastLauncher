@@ -66,7 +66,7 @@ sealed interface HomeEvent {
 
     data object ModeSwitcherDismissed : HomeEvent
 
-    data class ModeChosen(val modeId: String?) : HomeEvent
+    data class ModeChosen(val modeId: String?, val duration: java.time.Duration? = null) : HomeEvent
 
     data object ModeBoundaryReached : HomeEvent
 

@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.SettingKey
@@ -23,6 +24,22 @@ class FontSizeBackupMappingTest {
 
         assertEquals("large", exported.choices[SettingKey.FONT_SIZE])
         assertEquals("font_size", SettingKey.FONT_SIZE)
+    }
+
+    @Test
+    fun densityRoundTripsAndOldBackupsUseDefaultRows() {
+        ListDensity.entries.forEach { density ->
+            val exported = BackupSettingsMapping.fromLive(
+                appearance = AppearanceSettings(listDensity = density),
+                home = HomeSettings(),
+                gestures = GestureBindings.Defaults,
+                iconPacks = emptyList(),
+                respectDoNotDisturb = true,
+                launchSingleMatch = false,
+            )
+            assertEquals(density, BackupSettingsMapping.listDensityOf(exported))
+        }
+        assertEquals(ListDensity.Normal, BackupSettingsMapping.listDensityOf(BackupSettings()))
     }
 
     @Test

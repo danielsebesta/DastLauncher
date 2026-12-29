@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">Try a gesture</string>
+  <string name="settings_gesture_demo_hint">Swipe, double-tap or hold here. Actions won’t run.</string>
+  <string name="settings_gesture_demo_press_home">Try the Home button</string>
+  <string name="settings_gesture_demo_no_action">No action assigned</string>
+  <string name="settings_gesture_demo_would_run">Assigned action: %1$s</string>
+  <string name="settings_gesture_demo_pane">Gesture practice area</string>
+  <string name="settings_gesture_demo_sample_app">Camera</string>
+  <string name="settings_dast_demo_sample">Try the Dast Button</string>
+  <string name="settings_dast_demo_hint">Tap, swipe up or hold to see what happens.</string>
+  <string name="settings_dast_demo_choose">Choose an action</string>
+</resources>

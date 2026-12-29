@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Meldingsvoorbeelden, badges voor ongelezen meldingen en mediabediening</string>
   <string name="settings_notifications_dnd_title">Niet storen respecteren</string>
   <string name="settings_summary_enabled_title">Gepland overzicht</string>
+  <string name="settings_summary_quiet_title">Stille meldingen bundelen</string>
+  <string name="settings_summary_quiet_detail">Meldingen met lage prioriteit gaan naar één stil overzicht. Ze kunnen even in beeld komen. De lijst verdwijnt als de launcher stopt.</string>
   <string name="settings_summary_times_title">Overzichtstijden</string>
   <string name="settings_summary_permission_title">Meldingen toestaan?</string>
   <string name="settings_summary_permission_message">Om het overzicht te kunnen sturen, moet DastLauncher meldingen mogen tonen. Het overzicht zegt alleen hoeveel ongelezen meldingen er zijn, nooit wat erin staat.</string>

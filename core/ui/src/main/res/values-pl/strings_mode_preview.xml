@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_mode_preview">Podgląd trybu %1$s</string>
+  <string name="ui_mode_activate">Włącz tryb</string>
+  <string name="ui_mode_back">Wstecz</string>
+  <string name="ui_mode_favourites">Ulubione</string>
+  <string name="ui_mode_apps">Aplikacje</string>
+  <string name="ui_mode_empty">Brak widocznych aplikacji</string>
+  <string name="ui_mode_loading">Wczytywanie aplikacji</string>
+  <string name="ui_mode_wallpaper_missing">Tapeta jest niedostępna</string>
+</resources>

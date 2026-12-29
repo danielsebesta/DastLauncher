@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="rule_channel_number">%1$d. csatorna</string>
+  <string name="rule_reset_channel">Szabály törlése ehhez: %1$s</string>
+  <string name="rule_no_matches">Nincs találat</string>
+</resources>

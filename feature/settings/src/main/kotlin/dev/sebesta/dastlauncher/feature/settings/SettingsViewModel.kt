@@ -7,11 +7,14 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.model.NoticeOptions
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
+import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.notifications.InstallSource
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
+import dev.sebesta.dastlauncher.data.notifications.NotificationRules
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchOptionPreferences
 import dev.sebesta.dastlauncher.data.settings.CustomFontStore
@@ -29,6 +32,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -55,6 +60,8 @@ class SettingsViewModel @Inject internal constructor(
     private val customFonts: CustomFontStore,
     deviceSdk: DeviceSdk = DeviceSdk { 0 },
     private val savedState: SavedStateHandle,
+    private val notificationRules: NotificationRules = NotificationRules.Empty,
+    library: LibraryStore? = null,
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 
@@ -74,6 +81,13 @@ class SettingsViewModel @Inject internal constructor(
         SearchState(text, SettingsSearch.search(text, strings), target)
     }
 
+    private val appearanceEdits = AppearanceEdits(settings, iconPackSettings)
+
+    private val indexedApps = combine(
+        appIndex.index,
+        library?.favourites?.onStart { emit(emptyList()) } ?: flowOf(emptyList()),
+    ) { index, favourites -> index to index.appearanceSample(favourites) }
+
     private val iconPackPickerState = combine(
         iconPackSettings.selectedPackages,
         iconPackSettings.installedPacks,
@@ -83,7 +97,8 @@ class SettingsViewModel @Inject internal constructor(
         notificationAccess.granted,
         launcherSettings.respectDoNotDisturb,
         settings.summarySchedule,
-    ) { granted, respectDnd, schedule -> NotificationsState(granted, respectDnd, schedule) }
+        notificationRules.apps,
+    ) { granted, respectDnd, schedule, apps -> NotificationsState(granted, respectDnd, schedule, apps) }
     private val searchOptionsState = combine(
         searchOptions.contacts,
         searchOptions.emptyFieldSuggestions,
@@ -112,13 +127,14 @@ class SettingsViewModel @Inject internal constructor(
             )
         },
         settings.gestures,
-        appIndex.index,
+        indexedApps,
         lockServiceEnabled,
         iconPackPickerState,
-    ) { base, gestures, index, lockEnabled, packState ->
+    ) { base, gestures, (index, sample), lockEnabled, packState ->
         base.copy(
             gestures = gestures,
             gestureAppOptions = index.toGestureAppOptions(),
+            sampleApps = sample,
             railLetters = index.sections.map { it.label },
             hiddenAppCount = index.entries.count { it.belongsOnHiddenAppsPage() },
             lockServiceEnabled = lockEnabled,
@@ -131,6 +147,7 @@ class SettingsViewModel @Inject internal constructor(
             notificationAccessOutsideStore = accessOutsideStore,
             respectDoNotDisturb = notifications.respectDoNotDisturb,
             summarySchedule = notifications.summarySchedule,
+            noticeApps = notifications.apps,
         )
     }.combine(searchOptionsState) { base, (contacts, suggestions, calculator) ->
         base.copy(searchContacts = contacts, searchSuggestions = suggestions, searchCalculator = calculator)
@@ -140,6 +157,8 @@ class SettingsViewModel @Inject internal constructor(
             searchResults = found.results.filter { !it.requiresAndroid15 || base.privateSpaceSupported },
             highlight = found.highlight,
         )
+    }.combine(appearanceEdits.last) { base, edit ->
+        base.copy(canUndoAppearance = edit?.availableIn(base) == true)
     }.combine(fontImportError) { base, error ->
         base.copy(fontImportError = error)
     }.stateIn(
@@ -221,11 +240,13 @@ class SettingsViewModel @Inject internal constructor(
         if (saveNotificationsChoice(event)) return
         if (saveSearchChoice(event)) return
         when (event) {
-            is SettingsEvent.IconSourcePresetSelected -> viewModelScope.launch { applyIconSourcePreset(event.preset) }
+            is SettingsEvent.IconSourcePresetSelected -> editAppearance(SettingsPage.Icons) {
+                applyIconSourcePreset(event.preset)
+            }
 
-            is SettingsEvent.IconPackSelected -> viewModelScope.launch {
+            is SettingsEvent.IconPackSelected -> editAppearance(SettingsPage.Icons) {
                 iconPackSettings.select(event.packageName)
-                settings.setOriginalIcons(false)
+                setOriginalIcons(false)
             }
 
             is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
@@ -246,29 +267,43 @@ class SettingsViewModel @Inject internal constructor(
         }
     }
 
+    private fun editAppearance(page: SettingsPage, change: suspend SettingsRepository.() -> Unit) {
+        viewModelScope.launch { appearanceEdits.change(page, change) }
+    }
+
     private fun saveAppearanceChoice(event: SettingsEvent): Boolean = when (event) {
+        SettingsEvent.UndoAppearance -> {
+            viewModelScope.launch { appearanceEdits.undo() }
+            true
+        }
+
+        is SettingsEvent.ListDensitySelected -> {
+            editAppearance(SettingsPage.Theme) { setListDensity(event.density) }
+            true
+        }
+
         is SettingsEvent.ThemeSelected -> {
-            save { setTheme(event.theme) }
+            editAppearance(SettingsPage.Theme) { setTheme(event.theme) }
             true
         }
 
         is SettingsEvent.PitchBlackChanged -> {
-            save { setPitchBlack(event.on) }
+            editAppearance(SettingsPage.Theme) { setPitchBlack(event.on) }
             true
         }
 
         is SettingsEvent.WallpaperDimChanged -> {
-            save { setWallpaperDim(event.percent) }
+            editAppearance(SettingsPage.Theme) { setWallpaperDim(event.percent) }
             true
         }
 
         is SettingsEvent.IconShapeSelected -> {
-            save { setIconShape(event.shape) }
+            editAppearance(SettingsPage.Icons) { setIconShape(event.shape) }
             true
         }
 
         is SettingsEvent.FontSelected -> {
-            save {
+            editAppearance(SettingsPage.Text) {
                 setFont(event.font)
                 setCustomFontActive(false)
             }
@@ -276,12 +311,12 @@ class SettingsViewModel @Inject internal constructor(
         }
 
         is SettingsEvent.FontSizeSelected -> {
-            save { setFontSize(event.size) }
+            editAppearance(SettingsPage.Text) { setFontSize(event.size) }
             true
         }
 
         is SettingsEvent.IconTweaksChanged -> {
-            save { setIconTweaks(event.tweaks) }
+            editAppearance(SettingsPage.Icons) { setIconTweaks(event.tweaks) }
             true
         }
 
@@ -290,7 +325,7 @@ class SettingsViewModel @Inject internal constructor(
 
     private fun saveFontChoice(event: SettingsEvent): Boolean = when (event) {
         SettingsEvent.CustomFontSelected -> {
-            save { setCustomFontActive(true) }
+            editAppearance(SettingsPage.Text) { setCustomFontActive(true) }
             true
         }
 
@@ -407,6 +442,11 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
+        is SettingsEvent.NotificationRuleChanged -> {
+            viewModelScope.launch { notificationRules.change(event.change) }
+            true
+        }
+
         is SettingsEvent.SummaryScheduleChanged -> {
             save { setSummarySchedule(event.schedule) }
             true
@@ -460,4 +500,5 @@ private data class NotificationsState(
     val granted: Boolean,
     val respectDoNotDisturb: Boolean,
     val summarySchedule: SummarySchedule,
+    val apps: List<NoticeOptions>,
 )

@@ -1,14 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
-import android.app.Activity
-import android.content.Intent
-import android.net.Uri
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivityResultRegistryOwner
-import androidx.activity.result.ActivityResultRegistry
-import androidx.activity.result.ActivityResultRegistryOwner
-import androidx.activity.result.contract.ActivityResultContract
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -23,10 +15,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
-import androidx.core.app.ActivityOptionsCompat
-import androidx.core.net.toUri
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.ModeBackground
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import kotlinx.coroutines.flow.first
@@ -45,7 +36,6 @@ internal class ModePickersTest {
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     private val store = InMemoryModesStore()
-    private val picture: Uri = "content://pictures/1".toUri()
 
     @Test
     fun appsTickedForTheModeAreSavedWithItInTheirOrder() {
@@ -81,25 +71,20 @@ internal class ModePickersTest {
     }
 
     @Test
-    fun aChosenPictureStaysReadableAndIsSaved() {
+    fun aSolidBackgroundIsSavedWithoutAFilePermission() {
         openNewMode()
-
-        tap("Wallpaper")
-        composeRule.onNodeWithText("Stays after the mode ends").performScrollTo().assertIsDisplayed()
+        tap("Background")
+        tap("Moss")
         tap("Save")
 
-        assertEquals(picture.toString(), saved().wallpaperRef)
-        val grant = composeRule.activity.contentResolver.persistedUriPermissions.single()
-        assertEquals(picture, grant.uri)
-        assertTrue(grant.isReadPermission)
+        assertEquals(ModeBackground.Moss, saved().background)
+        assertTrue(composeRule.activity.contentResolver.persistedUriPermissions.isEmpty())
     }
 
     private fun openNewMode() {
         val viewModel = ModesViewModel(store, NoManualMode)
         composeRule.setContent {
-            CompositionLocalProvider(LocalActivityResultRegistryOwner provides PictureChosenAtOnce(picture)) {
-                DastLauncherTheme { ModesRoute(viewModel = viewModel, appsOf = { ModeAppsPreviewData }) }
-            }
+            DastLauncherTheme { ModesRoute(viewModel = viewModel, appsOf = { ModeAppsPreviewData }) }
         }
         tap("Add mode")
         composeRule.onNode(hasSetTextAction()).performTextInput("Work")
@@ -124,19 +109,6 @@ internal class ModePickersTest {
     }
 
     private fun saved(): LauncherMode = runBlocking { store.modes.first() }.single()
-
-    private class PictureChosenAtOnce(private val picture: Uri) : ActivityResultRegistryOwner {
-        override val activityResultRegistry = object : ActivityResultRegistry() {
-            override fun <I, O> onLaunch(
-                requestCode: Int,
-                contract: ActivityResultContract<I, O>,
-                input: I,
-                options: ActivityOptionsCompat?,
-            ) {
-                dispatchResult(requestCode, Activity.RESULT_OK, Intent().setData(picture))
-            }
-        }
-    }
 
     private object NoManualMode : ModesOverrideStore {
         override val manualModeId = flowOf<String?>(null)

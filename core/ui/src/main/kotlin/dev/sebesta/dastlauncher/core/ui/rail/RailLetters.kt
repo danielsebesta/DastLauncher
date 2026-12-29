@@ -102,13 +102,15 @@ private fun DrawScope.drawRail(
         val emphasis = if (isCurrent) controller.emphasis else 0f
         val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
         val glyphColor = if (isCurrent) paint.accent else paint.color
-        val alpha = visibility * if (entry.muted) RailTokens.DIMMED_ALPHA else frame.glyphOpacity(index)
+        val isLetter = entry.kind == RailEntryKind.Section || entry.kind == RailEntryKind.Symbols
+        val opacity = if (entry.muted) RailTokens.DIMMED_ALPHA else frame.glyphOpacity(index, isCurrent && isLetter)
+        val alpha = visibility * opacity
         if (dots.isDot(index)) {
             drawDot(center, alpha, emphasis, glyphColor, paint)
             return@forEachIndexed
         }
         val look = EntryLook(alpha, emphasis, glyphColor)
-        if (entry.kind == RailEntryKind.Section || entry.kind == RailEntryKind.Symbols) {
+        if (isLetter) {
             drawLetter(glyphs, index, center, look, paint)
         } else {
             drawSymbol(entry, center, look, paint)

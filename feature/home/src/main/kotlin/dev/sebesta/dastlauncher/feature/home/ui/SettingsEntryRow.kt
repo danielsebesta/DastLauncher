@@ -19,7 +19,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppRow
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.rail.drawGearGlyph
 import dev.sebesta.dastlauncher.feature.home.R
@@ -41,7 +41,7 @@ internal fun SettingsEntryRow(
         onClick = onClick,
         icon = {
             AppIconContainer(
-                size = Sizes.HomeRowIcon,
+                size = DastTheme.listDensity.iconSize,
             ) {
                 Canvas(Modifier.fillMaxSize().background(plateColor)) {
                     drawGearGlyph(
@@ -57,7 +57,7 @@ internal fun SettingsEntryRow(
         modifier = modifier.rowPlateBleed(bleed).fadesWith(alpha),
         backdrop = Backdrop.Wallpaper,
         onClickLabel = label,
-        minHeight = Sizes.HomeRowMinHeight,
+        minHeight = DastTheme.listDensity.rowMinHeight,
         contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
     )
 }

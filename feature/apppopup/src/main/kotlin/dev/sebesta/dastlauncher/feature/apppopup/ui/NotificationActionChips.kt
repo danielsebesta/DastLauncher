@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
+import dev.sebesta.dastlauncher.core.designsystem.motion.confirmationMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.NotificationActionKind
@@ -86,6 +87,7 @@ private fun AppActionChip(action: RowNotificationAction, confirmed: Boolean, onC
     ActionChip(
         label = action.label.ifEmpty { action.kind.callLabel()?.let { stringResource(it) }.orEmpty() },
         icon = if (confirmed) Icons.Filled.Check else action.kind.icon(),
+        confirmed = confirmed,
         onClick = { if (!confirmed) onClick() },
         container = container,
         content = content,
@@ -97,6 +99,7 @@ private fun ActionChip(
     label: String,
     icon: ImageVector?,
     onClick: () -> Unit,
+    confirmed: Boolean = false,
     container: Color = MaterialTheme.colorScheme.secondaryContainer,
     content: Color = MaterialTheme.colorScheme.onSecondaryContainer,
 ) {
@@ -104,7 +107,14 @@ private fun ActionChip(
         onClick = onClick,
         label = { Text(text = label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = icon?.let {
-            { Icon(imageVector = it, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) }
+            {
+                Icon(
+                    imageVector = it,
+                    contentDescription = null,
+                    modifier = Modifier.size(AssistChipDefaults.IconSize)
+                        .confirmationMotion(confirmed, animateInitial = true),
+                )
+            }
         },
         shape = MaterialTheme.shapes.large,
         colors = AssistChipDefaults.assistChipColors(

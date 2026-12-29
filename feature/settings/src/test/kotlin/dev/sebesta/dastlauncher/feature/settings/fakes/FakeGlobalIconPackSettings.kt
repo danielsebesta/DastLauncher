@@ -23,7 +23,7 @@ internal class FakeGlobalIconPackSettings : GlobalIconPackSettings {
 
     override suspend fun previewIcon(packageName: String): Drawable? = null
 
-    override suspend fun select(packageName: String?) {
-        selected.value = packageName?.let(::listOf).orEmpty()
+    override suspend fun selectAll(packages: List<String>) {
+        selected.value = packages
     }
 }

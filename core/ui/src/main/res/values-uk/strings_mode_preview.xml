@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_mode_preview">Попередній перегляд режиму %1$s</string>
+  <string name="ui_mode_activate">Увімкнути режим</string>
+  <string name="ui_mode_back">Назад</string>
+  <string name="ui_mode_favourites">Вибране</string>
+  <string name="ui_mode_apps">Програми</string>
+  <string name="ui_mode_empty">Немає видимих програм</string>
+  <string name="ui_mode_loading">Завантаження програм</string>
+  <string name="ui_mode_wallpaper_missing">Шпалери недоступні</string>
+</resources>

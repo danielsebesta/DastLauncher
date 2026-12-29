@@ -11,4 +11,5 @@
   <string name="settings_rail_preview_description">Preview of the alphabet rail with the chosen letter size and spacing</string>
   <string name="backup_reset_undo_failed">Couldn\'t put your settings back. Try Undo again.</string>
   <string name="settings_search_contacts_needs_access">Needs access to contacts</string>
+    <string name="backup_reset_failed">Settings could not be reset.</string>
 </resources>

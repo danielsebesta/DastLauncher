@@ -5,7 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalDensity
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameReadyWhen
 import dev.sebesta.dastlauncher.data.icons.rememberAppIconPreloader
@@ -26,9 +26,9 @@ internal fun HomeIconPrefetchEffect(
     column: HomeColumnState,
 ) {
     val firstScreenIds = remember(state.favouriteItems, state.suggestedApps) { firstScreenIconIds(state) }
-    FirstFrameReadyWhen(rememberIconsShown(firstScreenIds, Sizes.HomeRowIcon))
+    FirstFrameReadyWhen(rememberIconsShown(firstScreenIds, DastTheme.listDensity.iconSize))
     val preloader = rememberAppIconPreloader()
-    val rowIconSizePx = with(LocalDensity.current) { Sizes.HomeRowIcon.roundToPx() }
+    val rowIconSizePx = with(LocalDensity.current) { DastTheme.listDensity.iconSize.roundToPx() }
     LaunchedEffect(
         preloader,
         state.favouriteItems,

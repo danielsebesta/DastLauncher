@@ -10,4 +10,5 @@
   <string name="settings_rail_preview_description">Prévia do índice alfabético com o tamanho de letra e o espaçamento escolhidos</string>
   <string name="backup_reset_undo_failed">Não foi possível restaurar as configurações. Tente Desfazer de novo.</string>
   <string name="settings_search_contacts_needs_access">Precisa de acesso aos contatos</string>
+    <string name="backup_reset_failed">Não foi possível redefinir as configurações.</string>
 </resources>

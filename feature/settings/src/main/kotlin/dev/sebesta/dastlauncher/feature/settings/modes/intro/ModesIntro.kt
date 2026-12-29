@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
@@ -63,7 +63,7 @@ private fun Card(card: IntroCard) {
         verticalArrangement = Arrangement.spacedBy(Spacing.Small),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        IllustrationImage(card.illustration, Modifier.widthIn(max = PictureSize).fillMaxWidth())
+        IllustrationImage(card.illustration, Modifier.width(Sizes.GuideIllustration))
         Text(
             text = stringResource(card.title),
             modifier = Modifier.semantics { heading() },
@@ -141,6 +141,5 @@ private fun ModesIntroPreview() {
     DastLauncherTheme { ModesIntro(IntroCard.entries) }
 }
 
-private val PictureSize = 264.dp
 private val DotSize = 8.dp
 private const val CURRENT_DOT_STRETCH = 3

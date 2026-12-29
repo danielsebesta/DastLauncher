@@ -73,6 +73,8 @@ internal class HomeGestures(
 
     val clockWidgetSlot = WidgetSlotState()
 
+    val hasPlacedWidget: Boolean get() = widgetSlot.bounds != null || clockWidgetSlot.bounds != null
+
     var motion: HomeMotionState? = null
 
     val favouriteReorder = FavouriteReorder(

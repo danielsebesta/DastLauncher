@@ -90,7 +90,8 @@ internal class SettingsNavigationTest {
         show()
 
         composeRule.onNodeWithText("Theme & wallpaper").performClick()
-        composeRule.onNodeWithContentDescription("Wallpaper dim").assertIsDisplayed()
+        composeRule.onNodeWithText("Icon size and spacing").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Wallpaper dim").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
         composeRule.onNodeWithText("Icons").assertIsDisplayed()

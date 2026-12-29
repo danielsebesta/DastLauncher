@@ -67,7 +67,6 @@
   <string name="glance_summary_title">ملخص الإشعارات</string>
   <string name="glance_summary_open">فتح</string>
   <string name="glance_summary_work">العمل</string>
-  <string name="glance_summary_age_suffix">" · %1$s"</string>
   <string name="glance_summary_open_failed">تعذّر فتح الإشعار</string>
   <string name="glance_summary_empty_title">لا توجد إشعارات</string>
   <string name="glance_summary_empty_message">لم يفتك شيء.</string>
@@ -75,7 +74,6 @@
   <string name="glance_summary_access_allow">السماح</string>
   <string name="glance_summary_access_not_now">ليس الآن</string>
   <string name="glance_summary_open_app">فتح التطبيق</string>
-  <string name="glance_summary_group_header">%1$s · %2$d</string>
   <string name="glance_summary_dismiss_notification">تجاهل إشعار %1$s</string>
   <plurals name="glance_summary_show_more">
   <item quantity="zero">عرض المزيد</item>

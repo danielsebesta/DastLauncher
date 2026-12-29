@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">Notification rules</string>
+  <string name="ui_rules_whole_app">All notifications from this app</string>
+  <string name="ui_rules_channel">This channel</string>
+  <string name="ui_rules_default">Use default behavior</string>
+  <string name="ui_rules_normal">Keep in the notification shade</string>
+  <string name="ui_rules_summary">Move to quiet summary</string>
+  <string name="ui_rules_hide">Hide on Home</string>
+  <string name="ui_rules_system">Android notification settings</string>
+  <string name="ui_rules_reset">Reset channel rules</string>
+  <string name="ui_rules_disabled">Turn on “Group quiet notifications” to use the summary.</string>
+  <string name="ui_rules_protected">This app always stays in the notification shade.</string>
+  <string name="ui_rules_description">Rules apply to new notifications. Calls, conversations and urgent alerts stay in the notification shade.</string>
+  <string name="ui_rules_search">Find an app</string>
+  <string name="ui_rules_channels">Custom channel rules</string>
+  <string name="ui_rules_clear_quiet">Clear quiet notifications</string>
+  <string name="ui_rules_cleared">Quiet notifications cleared</string>
+  <string name="ui_rules_undo">Undo</string>
+  <string name="ui_rules_close">Close</string>
+</resources>

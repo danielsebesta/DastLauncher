@@ -13,6 +13,7 @@
   <string name="home_action_open_app_list">Відкрити список додатків</string>
   <string name="home_action_search">Пошук</string>
   <string name="home_action_notifications">Сповіщення</string>
+  <string name="home_action_quick_settings">Швидкі налаштування</string>
   <string name="home_action_lock_screen">Заблокувати екран</string>
   <string name="home_screen_lock_unavailable">Служба блокування екрана вимкнена. Увімкніть її в налаштуваннях, у розділі «Жести».</string>
   <string name="home_notification_shade_unavailable">На цьому пристрої не підтримується. Проведіть пальцем від верхнього краю вниз.</string>

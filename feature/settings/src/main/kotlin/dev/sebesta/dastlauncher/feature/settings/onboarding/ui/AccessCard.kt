@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.motion.confirmationMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -107,7 +108,7 @@ private fun AccessIcon(state: AccessState) {
         Icon(
             imageVector = if (state.granted) Icons.Outlined.Check else state.kind.look.icon,
             contentDescription = null,
-            modifier = Modifier.size(Sizes.RowIcon),
+            modifier = Modifier.size(Sizes.RowIcon).confirmationMotion(state.granted),
             tint = if (state.granted) scheme.onPrimary else scheme.onSecondaryContainer,
         )
     }

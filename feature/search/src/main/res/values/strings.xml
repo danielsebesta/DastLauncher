@@ -27,6 +27,7 @@
 
   <string name="search_chip_call">Call</string>
   <string name="search_chip_message">Message</string>
+  <string name="search_contact_action" translatable="false">%1$s, %2$s</string>
   <string name="search_chip_add_contact">Add contact</string>
   <string name="search_chip_email">Email</string>
   <string name="search_chip_open">Open</string>

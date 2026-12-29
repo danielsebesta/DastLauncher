@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">רקע</string>
+  <string name="settings_mode_black">שחור טהור</string>
+  <string name="settings_mode_surface">צבע העיצוב</string>
+  <string name="settings_mode_slate">צפחה</string>
+  <string name="settings_mode_moss">טחב</string>
+  <string name="settings_mode_clay">חימר</string>
+</resources>

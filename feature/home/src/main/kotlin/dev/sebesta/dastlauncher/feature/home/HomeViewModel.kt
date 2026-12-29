@@ -9,7 +9,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
-import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
 import dev.sebesta.dastlauncher.core.model.ActiveMode
@@ -20,6 +19,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
+import dev.sebesta.dastlauncher.core.model.ModeBackground
 import dev.sebesta.dastlauncher.core.model.ModeTriggers
 import dev.sebesta.dastlauncher.core.model.NfcTapResult
 import dev.sebesta.dastlauncher.core.model.PendingUndoAction
@@ -27,7 +27,9 @@ import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
+import dev.sebesta.dastlauncher.core.model.toModeEntryOrNull
 import dev.sebesta.dastlauncher.core.model.undoRefusalOrNull
+import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewSource
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
@@ -95,7 +97,6 @@ import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
 import dev.sebesta.dastlauncher.feature.home.gesture.dispatchHomeBoundGesture
-import dev.sebesta.dastlauncher.feature.home.gesture.findBoundApp
 import dev.sebesta.dastlauncher.feature.home.modes.ModeAnnouncementTracker
 import dev.sebesta.dastlauncher.feature.home.modes.isHeldModeTagRediscovery
 import dev.sebesta.dastlauncher.feature.home.modes.modeChangeForgetsReturnPosition
@@ -473,7 +474,9 @@ class HomeViewModel @Inject internal constructor(
             modesOverride.manualModeId,
             nfcActiveModeId,
             modeTick,
-        ) { under, manualModeId, nfcId, _ -> ModeInputs(under.modes, manualModeId, nfcId, under.doNotDisturbOn) }
+        ) { under, manualModeId, nfcId, _ ->
+            ModeInputs(under.modes, manualModeId, nfcId, under.doNotDisturbOn)
+        }
             .collect { inputs ->
                 val now = LocalDateTime.now()
                 val active = LauncherModes.active(
@@ -535,7 +538,15 @@ class HomeViewModel @Inject internal constructor(
                 if (event.modeId != null && modes.none { it.id == event.modeId }) return
                 nfcActiveModeId.value = null
                 local.update { it.copy(modeSwitcherOpen = false, homeMenuOpen = false) }
-                viewModelScope.launch { modesOverride.setManualModeId(event.modeId) }
+                viewModelScope.launch {
+                    val duration = event.duration
+                    val modeId = event.modeId
+                    if (duration != null && modeId != null) {
+                        modesOverride.startTimer(modeId, duration)
+                    } else {
+                        modesOverride.setManualModeId(modeId)
+                    }
+                }
             }
 
             HomeEvent.ModeBoundaryReached -> {
@@ -1469,6 +1480,10 @@ class HomeViewModel @Inject internal constructor(
 
     private fun onAppSheetNotificationEvent(event: AppPopupEvent) {
         when (event) {
+            is AppPopupEvent.Snooze -> rowPopupData.notifications.snooze(event.key, event.duration)
+
+            is AppPopupEvent.RuleChanged -> rowPopupData.notifications.changeRule(event.change)
+
             is AppPopupEvent.OpenNotification -> {
                 val app = (uiState.value as? HomeUiState.Ready)?.optionsFor?.app
                 if (!rowPopupData.notifications.open(event.key) && app != null) launches.launch(app, bounds = null)
@@ -1601,13 +1616,17 @@ class HomeViewModel @Inject internal constructor(
             message = local.message,
             restRequests = local.restRequests,
             popupFallbacks = local.popupFallbacks,
-            searchRequests = local.searchRequests,
+            homePressRequest = local.homePressRequest,
             lockRequests = local.lockRequests,
             underlyingFavouriteItems = stable.underlyingFavouriteItems,
             favouriteRows = stable.favouriteRows,
             modeSwitcher = ModeSwitcherState(
-                modes = snapshot.modes.map { ModeOption(it.id, it.name) },
+                modes = snapshot.modes.map { mode ->
+                    ModeOption(mode.id, mode.name, mode.takeIf { local.modeSwitcherOpen })
+                },
+                previewSource = stable.previewSource(local.modeSwitcherOpen, preferences),
                 manualModeId = selectedSwitcherModeId(snapshot.modes, snapshot.manualModeId),
+                background = activeMode.backgroundOrWallpaper(),
                 activeModeId = activeMode?.id,
                 activeModeName = activeMode?.name,
                 activeActivation = snapshot.active.activation,
@@ -1706,6 +1725,18 @@ class HomeViewModel @Inject internal constructor(
         val workApps: WorkApps?,
         val privateSpace: PrivateSpace?,
     ) {
+        fun previewSource(open: Boolean, preferences: HomePreferences): ModePreviewSource? =
+            if (open) {
+                ModePreviewSource(
+                    entries = entries,
+                    favourites = favourites.mapNotNull { it.toModeEntryOrNull() },
+                    showLabels = preferences.showFavouriteLabels,
+                    dimPercent = preferences.homeDimPercent,
+                )
+            } else {
+                null
+            }
+
         fun shownFavourites(editing: Boolean): List<HomeFavourite> =
             if (editing) underlyingFavouriteItems else favouriteItems
 
@@ -1949,13 +1980,17 @@ class HomeViewModel @Inject internal constructor(
             HomePressDecision.ShowHomeAtRest ->
                 local.update { it.copy(restRequests = it.restRequests + 1) }
 
-            is HomePressDecision.Run -> runBoundHomeAction(
-                action = decision.action,
-                entries = appIndex.index.value.entries,
-                launch = { id -> appLauncher.launch(id) },
-                onOpenSearch = { local.update { it.copy(searchRequests = it.searchRequests + 1) } },
-                onLockScreen = { local.update { it.copy(lockRequests = it.lockRequests + 1) } },
-            )
+            is HomePressDecision.Run -> runHomePressEvent(decision.event)
+        }
+    }
+
+    private fun runHomePressEvent(event: HomeEvent) {
+        when (event) {
+            is HomeEvent.BoundAppRequested, HomeEvent.LockScreenRequested, HomeEvent.HomeMenuRequested -> onEvent(event)
+
+            else -> local.update {
+                it.copy(homePressRequest = HomePressRequest(it.homePressRequest.sequence + 1, event))
+            }
         }
     }
 
@@ -1983,7 +2018,7 @@ class HomeViewModel @Inject internal constructor(
         val message: HomeMessage? = null,
         val notHomeCardDismissed: Boolean = false,
         val restRequests: Int = 0,
-        val searchRequests: Int = 0,
+        val homePressRequest: HomePressRequest = HomePressRequest(),
         val popupFallbacks: Int = 0,
         val lockRequests: Int = 0,
         val launchHistory: List<LaunchHistoryEntry> = emptyList(),
@@ -2010,7 +2045,7 @@ class HomeViewModel @Inject internal constructor(
             folderSheet = if (keepPlace) folderSheet else null,
             notHomeCardDismissed = notHomeCardDismissed,
             restRequests = if (keepPlace) restRequests else restRequests + 1,
-            searchRequests = searchRequests,
+            homePressRequest = homePressRequest,
             popupFallbacks = popupFallbacks,
             lockRequests = lockRequests,
             launchHistory = launchHistory,
@@ -2028,26 +2063,7 @@ private fun PrivateSpace.hiddenWhenLocked(ownSetting: Boolean): Boolean =
         ownSetting || isHiddenWhenLocked == true
     }
 
-private fun runBoundHomeAction(
-    action: GestureAction,
-    entries: List<AppEntry>,
-    launch: (AppEntryId) -> Boolean,
-    onOpenSearch: () -> Unit,
-    onLockScreen: () -> Unit,
-) {
-    when (action) {
-        GestureAction.OpenSearch -> onOpenSearch()
-
-        GestureAction.LockScreen -> onLockScreen()
-
-        is GestureAction.OpenApp -> {
-            val entry = findBoundApp(entries, action)
-            if (entry != null) launch(entry.id)
-        }
-
-        else -> Unit
-    }
-}
+private fun LauncherMode?.backgroundOrWallpaper() = this?.background ?: ModeBackground.Wallpaper
 
 private const val NANOS_PER_MS = 1_000_000L
 

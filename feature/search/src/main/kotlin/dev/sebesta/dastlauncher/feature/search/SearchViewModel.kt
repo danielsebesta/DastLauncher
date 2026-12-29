@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
@@ -66,6 +67,7 @@ class SearchViewModel @Inject internal constructor(
     private val modesStore: ModesStore = IdleModesStore,
     private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
     private val doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
+    private val focusMode: ActiveFocusMode? = null,
 ) : ViewModel() {
     private val local = MutableStateFlow(
         LocalState(
@@ -124,8 +126,12 @@ class SearchViewModel @Inject internal constructor(
 
     init {
         viewModelScope.launch {
-            activeModeForSearch(modesStore.modes, modesOverride.manualModeId, doNotDisturb.doNotDisturbOn)
-                .collect { activeMode.value = it }
+            val mode = focusMode?.mode ?: activeModeForSearch(
+                modesStore.modes,
+                modesOverride.manualModeId,
+                doNotDisturb.doNotDisturbOn,
+            )
+            mode.collect { activeMode.value = it }
         }
         viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch { isOpen.collectLatest { open -> if (open) engine.warmUp() } }
@@ -154,7 +160,10 @@ class SearchViewModel @Inject internal constructor(
 
             SearchEvent.CloseHandled -> local.update { it.copy(closeRequested = false) }
 
-            is SearchEvent.FilterSelected -> local.update { it.copy(selectedFilter = event.source) }
+            is SearchEvent.FilterSelected -> {
+                enterPending = false
+                local.update { it.copy(selectedFilter = event.source) }
+            }
 
             SearchEvent.MessageShown -> local.update { it.copy(message = null) }
 
@@ -260,8 +269,8 @@ class SearchViewModel @Inject internal constructor(
             chips = mapped.chips,
             bestMatchKey = mapped.bestMatchKey,
             filters = mapped.filters,
-            store = local.store,
-            selectedFilter = local.selectedFilter?.takeIf { it in mapped.filters },
+            store = local.store.takeIf { local.selectedFilter == null },
+            selectedFilter = local.selectedFilter,
             message = local.message,
             fieldText = local.fieldText,
             permissionToAsk = local.permissionToAsk,
@@ -294,6 +303,7 @@ class SearchViewModel @Inject internal constructor(
             it.copy(
                 text = text,
                 editedSinceOpened = true,
+                selectedFilter = it.selectedFilter.takeIf { restored.isNotEmpty() },
                 openings = it.openings + 1,
                 fieldText = FieldTextRequest(text, selectAll = restored.isNotEmpty()),
                 pendingCommand = null,
@@ -321,8 +331,11 @@ class SearchViewModel @Inject internal constructor(
     private fun actOnEnterIfDecided() {
         val current = response.value ?: return
         if (!enterPending || current.text != local.value.text || !current.isBestMatchFinal) return
+        val selected = local.value.selectedFilter
+        val best = mappers.of(appIndex.index.value).bestMatchFor(current, selected)
+        if (selected != null && best == null && !current.isComplete) return
         enterPending = false
-        val best = current.bestMatch ?: return
+        if (best == null) return
         val text = current.text.trim()
         if (best is CommandResult) {
             local.update { it.copy(pendingCommand = best.command) }
@@ -335,6 +348,7 @@ class SearchViewModel @Inject internal constructor(
 
     private fun launchIfUnambiguous(current: SearchResponse) {
         if (!autoLaunch || !typed || current.text != local.value.text) return
+        if (local.value.selectedFilter?.let { it != SearchSource.Apps } == true) return
         if (autoLaunchedFor == current.text) return
         val apps = current.blocks.firstOrNull { it.source == SearchSource.Apps }?.results.orEmpty()
         val candidates = apps.filterIsInstance<EntryResult>().filter { !PrivateSpaceSearchEntry.isSynthetic(it.id) }
@@ -374,6 +388,7 @@ class SearchViewModel @Inject internal constructor(
             it.copy(
                 text = text,
                 editedSinceOpened = false,
+                selectedFilter = it.selectedFilter.takeIf { text.isNotBlank() },
                 closeRequested = requestClose,
                 fieldText = null,
                 privacyNote = null,

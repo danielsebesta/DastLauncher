@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_icon_coverage_title">Fehlende Symbole</string>
+  <string name="settings_icon_coverage_summary">Ersatz für fehlende App-Symbole auswählen</string>
+  <string name="settings_icon_coverage_intro">Apps ohne passendes Symbol: %1$d</string>
+  <string name="settings_icon_coverage_loading">Symbole werden geprüft…</string>
+  <string name="settings_icon_coverage_no_pack_title">Kein Symbolpaket aktiv</string>
+  <string name="settings_icon_coverage_no_pack_body">Wähle zuerst ein Symbolpaket aus.</string>
+  <string name="settings_icon_coverage_complete_title">Alle Symbole vorhanden</string>
+  <string name="settings_icon_coverage_complete_body">Jede App hat ein passendes oder eigenes Symbol.</string>
+  <string name="settings_icon_coverage_notice">Symbol für %1$s geändert</string>
+  <string name="settings_icon_coverage_undo">Rückgängig</string>
+  <string name="settings_icon_coverage_suggested">Vorschläge</string>
+  <string name="settings_icon_coverage_pack_heading">%1$s (%2$d)</string>
+  <string name="settings_icon_coverage_picker_title">Symbol für %1$s</string>
+  <string name="settings_icon_coverage_search_hint">Symbole suchen</string>
+  <string name="settings_icon_coverage_no_match">Keine passenden Symbole</string>
+  <string name="settings_icon_coverage_work_profile">Arbeitsprofil</string>
+</resources>

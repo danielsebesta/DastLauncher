@@ -12,6 +12,8 @@ internal interface IconPackPlatform {
 
     fun loadDrawable(packPackage: String, drawableName: String, densityDpi: Int): Drawable?
 
+    fun hasDrawable(packPackage: String, drawableName: String): Boolean
+
     fun forget(packPackage: String)
 
     fun forgetAll() = Unit

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="rule_channel_number">القناة %1$d</string>
+  <string name="rule_reset_channel">إعادة ضبط قاعدة %1$s</string>
+  <string name="rule_no_matches">لا توجد نتائج</string>
+</resources>

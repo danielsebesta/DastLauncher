@@ -59,6 +59,17 @@ internal class BackupScreenTest {
     }
 
     @Test
+    fun aFailedResetOffersAnotherConfirmationInsteadOfUndo() {
+        show(BackupUiState(notice = BackupNotice.ResetFailed))
+
+        composeRule.onNodeWithText("Settings could not be reset.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Undo").assertDoesNotExist()
+        composeRule.onNodeWithText("Try again").performScrollTo().performClick()
+
+        assertEquals(listOf(BackupEvent.ResetRequested), events)
+    }
+
+    @Test
     fun aBusyPageSaysWhatItIsDoing() {
         show(BackupPreviewData.reading)
 

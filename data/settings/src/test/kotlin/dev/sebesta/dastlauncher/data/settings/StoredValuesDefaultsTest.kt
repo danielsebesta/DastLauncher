@@ -142,6 +142,7 @@ class StoredValuesDefaultsTest {
             StoredKeys.CustomFontName,
             StoredKeys.NotificationSummaryEnabled,
             StoredKeys.NotificationSummaryTimes,
+            StoredKeys.CollectQuietNotifications,
             StoredKeys.PrivateSpaceHideWhenLocked,
             StoredKeys.GestureSwipeUp,
             StoredKeys.GestureSwipeDown,

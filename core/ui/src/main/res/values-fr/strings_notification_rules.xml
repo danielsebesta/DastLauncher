@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">Règles de notification</string>
+  <string name="ui_rules_whole_app">Toutes les notifications de cette appli</string>
+  <string name="ui_rules_channel">Ce canal</string>
+  <string name="ui_rules_default">Utiliser le comportement par défaut</string>
+  <string name="ui_rules_normal">Garder dans le panneau de notifications</string>
+  <string name="ui_rules_summary">Déplacer vers le résumé silencieux</string>
+  <string name="ui_rules_hide">Masquer sur l\'écran d\'accueil</string>
+  <string name="ui_rules_system">Paramètres de notification Android</string>
+  <string name="ui_rules_reset">Réinitialiser les règles des canaux</string>
+  <string name="ui_rules_disabled">Activez « Regrouper les alertes muettes » pour utiliser le résumé.</string>
+  <string name="ui_rules_protected">Les notifications de cette appli restent toujours dans le panneau de notifications.</string>
+  <string name="ui_rules_description">Les règles s\'appliquent aux nouvelles notifications. Les appels, les conversations et les alertes urgentes restent dans le panneau de notifications.</string>
+  <string name="ui_rules_search">Rechercher une appli</string>
+  <string name="ui_rules_channels">Règles de canal personnalisées</string>
+  <string name="ui_rules_clear_quiet">Effacer les notifications silencieuses</string>
+  <string name="ui_rules_cleared">Notifications silencieuses effacées</string>
+  <string name="ui_rules_undo">Annuler</string>
+  <string name="ui_rules_close">Fermer</string>
+</resources>

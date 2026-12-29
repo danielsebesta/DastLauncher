@@ -13,6 +13,7 @@
   <string name="home_action_open_app_list">Apri elenco app</string>
   <string name="home_action_search">Cerca</string>
   <string name="home_action_notifications">Notifiche</string>
+  <string name="home_action_quick_settings">Impostazioni rapide</string>
   <string name="home_action_lock_screen">Blocca schermo</string>
   <string name="home_screen_lock_unavailable">Attiva il servizio di blocco schermo in Impostazioni › Gesti.</string>
   <string name="home_notification_shade_unavailable">Non supportato su questo dispositivo. Scorri verso il basso dall’alto.</string>

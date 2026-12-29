@@ -7,6 +7,8 @@ import android.content.pm.ActivityInfo
 import android.content.pm.ResolveInfo
 import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.data.search.typed.TypedAction
+import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -36,6 +38,22 @@ class IntentChipRunnerTest {
     }
 
     private fun view(url: String) = Intent(Intent.ACTION_VIEW, url.toUri()).addCategory(Intent.CATEGORY_BROWSABLE)
+
+    @Test
+    fun `phone actions open a dialler and a message composer with the same number`() {
+        val phone = TypedValue.PhoneNumber("+420 777 123 456")
+        assertTrue(runner.run(ActionChip.Typed(TypedAction.Call, phone)))
+        val dial = shadowOf(app).nextStartedActivity
+        assertEquals(Intent.ACTION_DIAL, dial.action)
+        assertEquals("tel", dial.data?.scheme)
+        assertEquals("+420777123456", dial.data?.schemeSpecificPart)
+
+        assertTrue(runner.run(ActionChip.Typed(TypedAction.Message, phone)))
+        val message = shadowOf(app).nextStartedActivity
+        assertEquals(Intent.ACTION_SENDTO, message.action)
+        assertEquals("smsto", message.data?.scheme)
+        assertEquals("+420777123456", message.data?.schemeSpecificPart)
+    }
 
     @Test
     fun `an engine address opens in the browser`() {

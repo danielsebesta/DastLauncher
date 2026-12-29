@@ -38,9 +38,12 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         val order = BlockOrder.of(response)
         val offered = banners.takeUnless { order.toolsLead }.orEmpty()
         val blocks = (rowBlocks + bannerBlocks(response?.text.orEmpty(), offered, rowBlocks))
+            .filter { selectedFilter == null || it.source == selectedFilter }
             .sortedBy { order.positionOf(it.source) }
-        val appsLoading = index.status == AppIndexStatus.Loading
-        val body = if (blocks.isEmpty() && !appsLoading && response != null) {
+        val appsLoading = index.status == AppIndexStatus.Loading &&
+            (selectedFilter == null || selectedFilter == SearchSource.Apps)
+        val answered = response != null && (selectedFilter == null || response.isComplete)
+        val body = if (blocks.isEmpty() && !appsLoading && answered) {
             SearchBody.NoResults
         } else {
             SearchBody.Results(blocks, appsLoading)
@@ -48,9 +51,15 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         return Mapped(
             body = body,
             chips = chips,
-            bestMatchKey = response?.takeIf { it.isBestMatchFinal }?.bestMatch?.let { keyOf(it, chips) },
-            filters = rowBlocks.map { it.source },
+            bestMatchKey = response?.let { bestMatchFor(it, selectedFilter) }?.let { keyOf(it, chips) },
+            filters = (rowBlocks.map { it.source } + listOfNotNull(selectedFilter)).distinct(),
         )
+    }
+
+    fun bestMatchFor(response: SearchResponse, selectedFilter: SearchSource?): SearchResult? {
+        if (!response.isBestMatchFinal) return null
+        if (selectedFilter == null) return response.bestMatch
+        return response.blocks.firstOrNull { it.source == selectedFilter }?.results?.firstOrNull { rowOf(it) != null }
     }
 
     class Mapped(

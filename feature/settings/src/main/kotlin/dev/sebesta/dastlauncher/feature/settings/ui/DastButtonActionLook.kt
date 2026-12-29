@@ -19,29 +19,23 @@ import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.settings.GestureAppOption
 import dev.sebesta.dastlauncher.feature.settings.R
+import dev.sebesta.dastlauncher.feature.settings.optionFor
 
 internal data class DastButtonActionLook(val title: Int, val description: Int, val icon: ImageVector)
 
 @Composable
 internal fun DastButtonAction.label(apps: List<GestureAppOption>): String = when (this) {
-    is DastButtonAction.OpenApp -> apps.labelOf(target) ?: stringResource(R.string.settings_dast_action_app)
+    is DastButtonAction.OpenApp -> apps.optionFor(target)?.label ?: stringResource(R.string.settings_dast_action_app)
 
-    is DastButtonAction.Shortcut -> apps.labelOf(app)
+    is DastButtonAction.Shortcut -> apps.optionFor(app)?.label
         ?.let { stringResource(R.string.settings_dast_action_shortcut_of, it) }
         ?: stringResource(R.string.settings_dast_action_shortcut)
 
     else -> stringResource(look().title)
 }
-
-private fun List<GestureAppOption>.labelOf(target: GestureAction.OpenApp): String? = firstOrNull { option ->
-    option.packageName == target.packageName &&
-        option.activityName == target.activityName &&
-        option.profile == target.profile
-}?.label
 
 internal fun DastButtonAction.look(): DastButtonActionLook = LOOKS[this] ?: APP_LOOK
 

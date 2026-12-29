@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material3.AlertDialog
@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
@@ -35,6 +34,7 @@ import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.illustration.hasRoomForIllustration
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.ui.nfc.TagReader
 import dev.sebesta.dastlauncher.core.ui.nfc.rememberNfcSwitchedOn
 import dev.sebesta.dastlauncher.feature.settings.R
@@ -84,7 +84,7 @@ internal fun BindTagPrompt(step: BindTagStep, onOpenNfcSettings: () -> Unit, onD
             if (step == BindTagStep.SwitchedOff || !hasRoomForIllustration()) {
                 Icon(imageVector = Icons.Outlined.Nfc, contentDescription = null)
             } else {
-                IllustrationImage(Illustration.ModesNfc, Modifier.size(PictureSize))
+                IllustrationImage(Illustration.ModesNfc, Modifier.width(Sizes.GuideIllustration))
             }
         },
         title = { Text(stringResource(step.title)) },
@@ -118,5 +118,3 @@ private fun openNfcSettings(context: Context) {
 private fun BindTagPromptPreview() {
     DastLauncherTheme { BindTagPrompt(BindTagStep.Waiting, onOpenNfcSettings = {}, onDismiss = {}) }
 }
-
-private val PictureSize = 176.dp

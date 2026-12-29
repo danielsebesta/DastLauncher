@@ -13,6 +13,10 @@ interface LauncherSettingsStore {
 
     suspend fun setOriginalIcons(on: Boolean) = Unit
 
+    val notificationRules: Flow<Set<String>> get() = flowOf(emptySet())
+
+    suspend fun updateNotificationRules(transform: (Set<String>) -> Set<String>) = Unit
+
     val respectDoNotDisturb: Flow<Boolean>
 
     suspend fun setRespectDoNotDisturb(respect: Boolean)

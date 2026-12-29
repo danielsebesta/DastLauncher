@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
@@ -20,6 +21,17 @@ internal class DataStoreLauncherSettingsStore(
 ) : LauncherSettingsStore {
     @Inject
     constructor(@ApplicationContext context: Context) : this(context.settingsStore)
+
+    private val rulesKey = stringSetPreferencesKey("personal_notification_rules")
+
+    override val notificationRules = store.data.map { it[rulesKey].orEmpty() }
+
+    override suspend fun updateNotificationRules(transform: (Set<String>) -> Set<String>) {
+        store.edit { preferences ->
+            val next = transform(preferences[rulesKey].orEmpty())
+            if (next.isEmpty()) preferences.remove(rulesKey) else preferences[rulesKey] = next
+        }
+    }
 
     override val iconPacks: Flow<List<String>> = store.data.map { preferences ->
         preferences[ICON_PACKS]?.split(PACK_SEPARATOR)?.filter { it.isNotBlank() } ?: emptyList()

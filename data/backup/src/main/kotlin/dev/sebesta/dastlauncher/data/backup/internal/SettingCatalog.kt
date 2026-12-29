@@ -165,6 +165,7 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
             SettingKey.FONT_SIZE_LARGER,
         ),
     ),
+    ChoiceDef(SettingKey.LIST_DENSITY, "normal", setOf("compact", "normal", "large")),
     ListDef(SettingKey.ICON_PACK_PACKAGES),
     NumberDef(SettingKey.ICON_CONTRAST, 0, 0..ICON_CONTRAST_MAX),
     FlagDef(SettingKey.ICON_INVERT, false),

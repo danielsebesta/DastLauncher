@@ -32,6 +32,8 @@ import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ScheduleDaysKind
 import dev.sebesta.dastlauncher.core.model.summaryTokens
+import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewButton
+import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.modes.intro.IntroCard
 import dev.sebesta.dastlauncher.feature.settings.modes.intro.ModeStarter
@@ -142,6 +144,11 @@ private fun ModeInUseCards(
             SettingsRadioRow(
                 title = mode.name,
                 selected = state.manualModeId == mode.id,
+                leadingContent = {
+                    ModePreviewButton(mode, source = { previewSource() }, onActivate = onPinMode) { app ->
+                        AppIcon(app.id, app.label, size = DastTheme.listDensity.iconSize, desaturated = app.isSuspended)
+                    }
+                },
                 onClick = { onPinMode(mode.id) },
             )
         }
@@ -176,8 +183,12 @@ internal fun modeSummary(mode: LauncherMode): String {
 
         tokens.hasNfcTag -> stringResource(R.string.settings_modes_nfc_bound)
 
-        else -> stringResource(R.string.settings_modes_manual_only)
+        else -> stringResource(mode.deviceTriggerLabel())
     }
+}
+
+private fun LauncherMode.deviceTriggerLabel(): Int = when {
+    else -> R.string.settings_modes_manual_only
 }
 
 @Composable

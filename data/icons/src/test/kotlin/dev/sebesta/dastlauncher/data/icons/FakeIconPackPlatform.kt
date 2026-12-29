@@ -35,6 +35,9 @@ internal class FakeIconPackPlatform : IconPackPlatform {
         return drawables[packPackage to drawableName]?.invoke()
     }
 
+    override fun hasDrawable(packPackage: String, drawableName: String): Boolean =
+        (packPackage to drawableName) in drawables
+
     override fun forget(packPackage: String) {
         forgotten += packPackage
     }

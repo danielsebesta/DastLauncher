@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">Benachrichtigungsregeln</string>
+  <string name="ui_rules_whole_app">Alle Benachrichtigungen dieser App</string>
+  <string name="ui_rules_channel">Dieser Kanal</string>
+  <string name="ui_rules_default">Standardverhalten verwenden</string>
+  <string name="ui_rules_normal">In der Benachrichtigungsleiste behalten</string>
+  <string name="ui_rules_summary">In die stille Übersicht verschieben</string>
+  <string name="ui_rules_hide">Auf dem Startbildschirm ausblenden</string>
+  <string name="ui_rules_system">Android-Benachrichtigungseinstellungen</string>
+  <string name="ui_rules_reset">Kanalregeln zurücksetzen</string>
+  <string name="ui_rules_disabled">Aktiviere „Stille Hinweise bündeln“, um die Übersicht zu nutzen.</string>
+  <string name="ui_rules_protected">Benachrichtigungen dieser App bleiben immer in der Benachrichtigungsleiste.</string>
+  <string name="ui_rules_description">Die Regeln gelten für neue Benachrichtigungen. Anrufe, Unterhaltungen und dringende Hinweise bleiben in der Benachrichtigungsleiste.</string>
+  <string name="ui_rules_search">App suchen</string>
+  <string name="ui_rules_channels">Eigene Kanalregeln</string>
+  <string name="ui_rules_clear_quiet">Stille Benachrichtigungen löschen</string>
+  <string name="ui_rules_cleared">Stille Benachrichtigungen gelöscht</string>
+  <string name="ui_rules_undo">Rückgängig</string>
+  <string name="ui_rules_close">Schließen</string>
+</resources>

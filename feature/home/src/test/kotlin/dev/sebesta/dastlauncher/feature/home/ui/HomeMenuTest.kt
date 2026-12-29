@@ -11,9 +11,12 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -91,6 +94,22 @@ class HomeMenuTest {
         compose.onNodeWithText(string(R.string.home_menu_title)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_menu_widgets)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_action_add_widget)).assertDoesNotExist()
+    }
+
+    @Test
+    fun theMenuOffersQuickSettingsOnceWhenSeveralGesturesUseIt() {
+        state = state.copy(
+            gestures = GestureBindings.AllNothing.copy(
+                swipeDown = GestureAction.QuickSettings,
+                homeWhileHome = GestureAction.QuickSettings,
+            ),
+        )
+        show(open = true)
+
+        compose.onNodeWithText(string(R.string.home_action_notifications)).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.home_action_quick_settings)).performScrollTo().performClick()
+
+        assertEquals(listOf(HomeEvent.HomeMenuDismissed, HomeEvent.QuickSettingsRequested), events)
     }
 
     @Test

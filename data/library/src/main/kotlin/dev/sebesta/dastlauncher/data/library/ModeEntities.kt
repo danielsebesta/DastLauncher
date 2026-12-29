@@ -17,6 +17,7 @@ internal data class ModeEntity(
     val scheduleEndMinute: Int?,
     val nfcTagId: String?,
     @ColumnInfo(defaultValue = "0") val followsDoNotDisturb: Boolean,
+    val background: String?,
 ) {
     override fun toString(): String =
         "ModeEntity(position=$position, scheduled=${scheduleDays != null}, nfc=${nfcTagId != null}, " +
@@ -48,6 +49,7 @@ internal fun ModeRecord.toEntity(): ModeEntity = ModeEntity(
     scheduleEndMinute = scheduleEndMinute,
     nfcTagId = nfcTagId,
     followsDoNotDisturb = followsDoNotDisturb,
+    background = background,
 )
 
 internal fun ModeEntity.toRecord(): ModeRecord = ModeRecord(
@@ -60,6 +62,7 @@ internal fun ModeEntity.toRecord(): ModeRecord = ModeRecord(
     scheduleEndMinute = scheduleEndMinute,
     nfcTagId = nfcTagId,
     followsDoNotDisturb = followsDoNotDisturb,
+    background = background,
 )
 
 internal fun ModeEntryRecord.toEntity(): ModeEntryEntity = ModeEntryEntity(

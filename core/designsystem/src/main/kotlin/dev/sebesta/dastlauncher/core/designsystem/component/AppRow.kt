@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -42,7 +43,7 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.wallpaperRowContaine
 @Composable
 fun AppRow(
     label: String,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     icon: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
@@ -103,29 +104,41 @@ fun AppRow(
                     .weight(1f)
                     .padding(horizontal = Spacing.ExtraSmall),
             ) {
-                AppRowTitle(label = label, statusTags = statusTags, backdrop = backdrop, suspended = suspended)
+                AppRowTitle(label, statusTags, backdrop, suspended, notificationCount, notificationCountExceedsCap)
                 preview?.invoke()
             }
         }
-        if (notificationCount > 0) {
-            if (backdrop == Backdrop.Wallpaper) {
-                val accents = DastTheme.onWallpaperColors.accents
-                NotificationCountBadge(
-                    count = notificationCount,
-                    exceedsCap = notificationCountExceedsCap,
-                    containerColor = accents.container.takeOrElse { MaterialTheme.colorScheme.secondaryContainer },
-                    contentColor = accents.onContainer.takeOrElse { MaterialTheme.colorScheme.onSecondaryContainer },
-                )
-            } else {
-                NotificationCountBadge(count = notificationCount, exceedsCap = notificationCountExceedsCap)
-            }
-        }
+        if (!showLabel) AppRowCount(notificationCount, notificationCountExceedsCap, backdrop)
         trailing?.invoke()
     }
 }
 
 @Composable
-private fun AppRowTitle(label: String, statusTags: List<String>, backdrop: Backdrop, suspended: Boolean) {
+private fun AppRowCount(count: Int, exceedsCap: Boolean, backdrop: Backdrop) {
+    if (count > 0) {
+        if (backdrop == Backdrop.Wallpaper) {
+            val accents = DastTheme.onWallpaperColors.accents
+            NotificationCountBadge(
+                count = count,
+                exceedsCap = exceedsCap,
+                containerColor = accents.onContainer.takeOrElse { MaterialTheme.colorScheme.primary },
+                contentColor = accents.container.takeOrElse { MaterialTheme.colorScheme.onPrimary },
+            )
+        } else {
+            NotificationCountBadge(count = count, exceedsCap = exceedsCap)
+        }
+    }
+}
+
+@Composable
+private fun AppRowTitle(
+    label: String,
+    statusTags: List<String>,
+    backdrop: Backdrop,
+    suspended: Boolean,
+    count: Int,
+    exceedsCap: Boolean,
+) {
     val colors = DastTheme.onWallpaperColors
     val scheme = MaterialTheme.colorScheme
     val color = when (backdrop) {
@@ -142,9 +155,16 @@ private fun AppRowTitle(label: String, statusTags: List<String>, backdrop: Backd
             Text(
                 text = label,
                 style = style,
-                maxLines = 2,
+                maxLines = if (backdrop == Backdrop.Wallpaper &&
+                    LocalDensity.current.fontScale >= LARGE_LABEL_SCALE
+                ) {
+                    Int.MAX_VALUE
+                } else {
+                    2
+                },
                 overflow = TextOverflow.Ellipsis,
             )
+            AppRowCount(count, exceedsCap, backdrop)
             statusTags.forEach { tag ->
                 StatusTag(text = tag, modifier = Modifier.clearAndSetSemantics { })
             }
@@ -152,8 +172,10 @@ private fun AppRowTitle(label: String, statusTags: List<String>, backdrop: Backd
     }
 }
 
+private const val LARGE_LABEL_SCALE = 1.5f
+
 private class RowClickActions(
-    val onClick: () -> Unit,
+    val onClick: (() -> Unit)?,
     val onClickLabel: String?,
     val onLongClick: (() -> Unit)?,
     val onLongClickLabel: String?,
@@ -165,6 +187,7 @@ private fun Modifier.rowPress(
     interactionSource: MutableInteractionSource,
     click: RowClickActions,
 ): Modifier {
+    if (click.onClick == null) return this
     val onSurface = backdrop == Backdrop.Surface
     return then(if (onSurface) Modifier.clip(shape) else Modifier)
         .combinedClickable(

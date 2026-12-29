@@ -110,4 +110,5 @@
   <string name="home_shortcut_set_as_home">Establece DastLauncher como tu app de inicio para abrir atajos</string>
   <string name="home_shortcut_removed_from_folder">%1$s ya no está en la carpeta</string>
   <string name="home_shortcut_paused">Activa las apps de trabajo para abrir %1$s.</string>
+    <string name="home_action_quick_settings">Ajustes rápidos</string>
 </resources>

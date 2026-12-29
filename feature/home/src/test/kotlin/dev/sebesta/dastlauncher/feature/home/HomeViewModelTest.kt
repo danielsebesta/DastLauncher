@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.home
 
 import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
@@ -285,7 +288,7 @@ class HomeViewModelTest {
 
             val ready = awaitReady()
             assertEquals(1, ready.restRequests)
-            assertEquals(0, ready.searchRequests)
+            assertNull(ready.homePressRequest.event)
         }
     }
 
@@ -302,7 +305,29 @@ class HomeViewModelTest {
 
             val ready = awaitReady()
             assertEquals(0, ready.restRequests)
-            assertEquals(1, ready.searchRequests)
+            assertEquals(HomePressRequest(1, HomeEvent.OpenSearchRequested), ready.homePressRequest)
+        }
+    }
+
+    @Test
+    fun aSettledHomePressWaitsForTheUsageBreakerBeforeLaunchingTheBoundApp() = runTest {
+        val action = GestureAction.OpenApp(maps.id.packageName, maps.id.activityName, BoundAppProfile.Personal)
+        gestureSettings.setGestures(GestureBindings(homeWhileHome = action))
+        usageBreaker.flagged.value = setOf(maps.id)
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertEquals(action, awaitReady().gestures.homeWhileHome)
+            viewModel.onEvent(HomeEvent.Started)
+            Thread.sleep(PAST_SETTLE_MS)
+
+            viewModel.onEvent(HomeEvent.HomePressed)
+
+            assertEquals(maps.label, awaitReady().breakerPause?.appLabel)
+            assertTrue(launcher.launched.isEmpty())
+            viewModel.onEvent(HomeEvent.UsageBreakerOpenAnyway)
+            assertNull(awaitReady().breakerPause)
+            assertEquals(listOf(maps.id), launcher.launched.map { it.first })
+            assertEquals(listOf(maps.id), index.launched)
         }
     }
 

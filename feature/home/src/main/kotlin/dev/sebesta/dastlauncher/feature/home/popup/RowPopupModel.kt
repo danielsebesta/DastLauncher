@@ -145,22 +145,35 @@ internal class RowPopupModel(
 
             AppPopupEvent.Undo -> undoPin()
 
+            AppPopupEvent.DismissNotice -> {
+                undoPinShortcut = null
+                publish { it?.copy(notice = null, undoPinShortcut = null) }
+            }
+
+            else -> handleNotification(event)
+        }
+    }
+
+    private fun handleNotification(event: AppPopupEvent) {
+        when (event) {
+            is AppPopupEvent.Snooze -> data.notifications.snooze(event.key, event.duration)
+
+            is AppPopupEvent.RuleChanged -> data.notifications.changeRule(event.change)
+
             is AppPopupEvent.OpenNotification -> leave {
                 if (!data.notifications.open(event.key)) openEntry?.let(onLaunch)
             }
 
-            is AppPopupEvent.NotificationAction -> perform(event)
+            is AppPopupEvent.NotificationAction -> when {
+                !commands.perform(event) -> publish { it?.copy(notice = PopupNotice.ActionFailed) }
+                shown.opensApp(event) -> close()
+            }
 
             is AppPopupEvent.ReplyNotification -> commands.reply(event)
 
             is AppPopupEvent.DismissNotification -> data.notifications.dismiss(event.key)
 
             is AppPopupEvent.ClearNotifications -> data.notifications.dismissAll(event.keys)
-
-            AppPopupEvent.DismissNotice -> {
-                undoPinShortcut = null
-                publish { it?.copy(notice = null, undoPinShortcut = null) }
-            }
 
             else -> Unit
         }
@@ -172,15 +185,6 @@ internal class RowPopupModel(
             publish {
                 it?.copy(notifications = cards, hadNotifications = it.hadNotifications || cards.isNotEmpty())
             }
-        }
-    }
-
-    private fun perform(event: AppPopupEvent.NotificationAction) {
-        when {
-            !commands.perform(event) ->
-                publish { it?.copy(notice = PopupNotice.ActionFailed) }
-
-            shown.opensApp(event) -> close()
         }
     }
 

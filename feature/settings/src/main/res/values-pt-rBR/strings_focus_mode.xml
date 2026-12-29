@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Fundo</string>
+  <string name="settings_mode_black">Preto puro</string>
+  <string name="settings_mode_surface">Cor do tema</string>
+  <string name="settings_mode_slate">Ardósia</string>
+  <string name="settings_mode_moss">Musgo</string>
+  <string name="settings_mode_clay">Argila</string>
+</resources>

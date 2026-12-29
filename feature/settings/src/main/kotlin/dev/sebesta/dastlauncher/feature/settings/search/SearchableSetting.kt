@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
+import dev.sebesta.dastlauncher.core.ui.R as UiR
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle as ClockStyle
 import dev.sebesta.dastlauncher.feature.glance.R as GlanceR
 
@@ -26,6 +27,11 @@ enum class SearchableSetting(
         R.string.settings_pitch_black_title,
         listOf(R.string.settings_pitch_black_summary),
         R.string.settings_search_synonyms_pitch_black,
+    ),
+    ListDensity(
+        SettingsPage.Theme,
+        R.string.settings_list_density_title,
+        listOf(R.string.settings_density_compact, R.string.settings_density_normal, R.string.settings_density_large),
     ),
     WallpaperDim(
         SettingsPage.Theme,
@@ -85,6 +91,7 @@ enum class SearchableSetting(
         IconSourcePreset.Original.labelRes,
         listOf(R.string.settings_icon_pack_preset_original_summary),
     ),
+    IconCoverage(SettingsPage.Icons, R.string.settings_icon_coverage_title),
     IconPacks(
         SettingsPage.Icons,
         R.string.settings_icon_packs_heading,
@@ -206,6 +213,7 @@ enum class SearchableSetting(
         listOf(R.string.settings_dast_button_group),
         R.string.settings_search_synonyms_dast_button,
     ),
+    DastButtonDemo(SettingsPage.DastButton, R.string.settings_dast_demo_sample),
     DastButtonLogo(
         SettingsPage.DastButton,
         R.string.settings_dast_button_logo_title,
@@ -276,8 +284,8 @@ enum class SearchableSetting(
     ),
     ModeWallpaper(
         SettingsPage.Modes,
-        R.string.settings_mode_wallpaper,
-        listOf(R.string.settings_mode_wallpaper_none, R.string.settings_mode_wallpaper_set),
+        R.string.settings_mode_background,
+        listOf(R.string.settings_mode_wallpaper, R.string.settings_mode_black, R.string.settings_mode_surface),
         R.string.settings_search_synonyms_mode_wallpaper,
     ),
     ModeSchedule(
@@ -341,11 +349,14 @@ enum class SearchableSetting(
         R.string.settings_summary_enabled_title,
         synonyms = R.string.settings_search_synonyms_notification_summary,
     ),
+    QuietNotifications(SettingsPage.Notifications, R.string.settings_summary_quiet_title),
+    NotificationRules(SettingsPage.Notifications, UiR.string.ui_rules_title),
     NotificationSummaryTimes(
         SettingsPage.Notifications,
         R.string.settings_summary_times_title,
         synonyms = R.string.settings_search_synonyms_notification_summary_times,
     ),
+    GestureDemo(SettingsPage.Gestures, R.string.settings_gesture_demo_title),
     SwipeUp(SettingsPage.Gestures, R.string.settings_gesture_swipe_up),
     SwipeDown(
         SettingsPage.Gestures,

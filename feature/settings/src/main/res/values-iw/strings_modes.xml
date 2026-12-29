@@ -69,12 +69,12 @@
         <item quantity="two">שתי אפליקציות במצבים עדיין לא מותקנות. הן נשארות במצביהן.</item>
         <item quantity="other">%1$d אפליקציות במצבים עדיין לא מותקנות. הן נשארות במצביהן.</item>
     </plurals>
-    <string name="settings_modes_intro">מצבים משנים את המועדפים, האפליקציות המוסתרות והטפט.</string>
+    <string name="settings_modes_intro">מצבים משנים את המועדפים, האפליקציות המוסתרות והרקע של מסך הבית.</string>
     <string name="settings_mode_app_work">עבודה</string>
     <string name="settings_modes_scene_work">עבודה</string>
     <string name="settings_modes_scene_evening">ערב</string>
     <string name="settings_modes_intro_title">מסך בית לכל חלק ביום</string>
-    <string name="settings_modes_intro_text">מצב מחליף את המועדפים, מסתיר אפליקציות שלא צריכים עכשיו ויכול לשנות את הטפט.</string>
+    <string name="settings_modes_intro_text">מצב יכול להחליף את המועדפים, להסתיר אפליקציות שמסיחות את הדעת ולהציג רקע בצבע אחיד.</string>
     <string name="settings_modes_card_calm">פחות הסחות דעת</string>
     <string name="settings_modes_card_calm_text">בערב בלי עבודה, בעבודה בלי משחקים. אפליקציות מוסתרות נשארות מותקנות.</string>
     <string name="settings_modes_card_schedule">לפי היום שלך</string>

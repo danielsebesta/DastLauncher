@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">Vyzkoušet gesto</string>
+  <string name="settings_gesture_demo_hint">Přejeďte prstem, dvakrát klepněte nebo prst podržte. Akce se nespustí.</string>
+  <string name="settings_gesture_demo_press_home">Vyzkoušet tlačítko Domů</string>
+  <string name="settings_gesture_demo_no_action">Bez přiřazené akce</string>
+  <string name="settings_gesture_demo_would_run">Přiřazená akce: %1$s</string>
+  <string name="settings_gesture_demo_pane">Plocha pro zkoušení gest</string>
+  <string name="settings_gesture_demo_sample_app">Fotoaparát</string>
+  <string name="settings_dast_demo_sample">Vyzkoušet tlačítko Dast</string>
+  <string name="settings_dast_demo_hint">Klepněte, přejeďte nahoru nebo tlačítko podržte. Uvidíte, co by se stalo.</string>
+  <string name="settings_dast_demo_choose">Vybrat akci</string>
+</resources>

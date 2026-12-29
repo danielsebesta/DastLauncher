@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_mode_timer">Minutnik skupienia</string>
+  <string name="home_mode_one_hour">1 godzina</string>
+  <string name="home_mode_two_hours">2 godziny</string>
+</resources>

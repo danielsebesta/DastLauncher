@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 
 sealed interface NotificationSummaryEvent {
@@ -20,11 +22,27 @@ sealed interface NotificationSummaryEvent {
 
     data object AllowAccess : NotificationSummaryEvent
 
-    data object CloseAndScheduleNext : NotificationSummaryEvent
+    sealed interface Schedule : NotificationSummaryEvent
 
-    data class SchedulePicked(val schedule: SummarySchedule) : NotificationSummaryEvent
+    data object CloseAndScheduleNext : Schedule
 
-    data object SchedulePermissionDenied : NotificationSummaryEvent
+    data class SchedulePicked(val schedule: SummarySchedule) : Schedule
 
-    data object SchedulePickerDismissed : NotificationSummaryEvent
+    data object SchedulePermissionDenied : Schedule
+
+    data object SchedulePickerDismissed : Schedule
+
+    data class Snooze(val key: String, val duration: NoticeSnooze) : NotificationSummaryEvent {
+        override fun toString() = "Snooze(duration=$duration)"
+    }
+
+    data class RuleChanged(val change: NoticeRuleChange) : NotificationSummaryEvent
+
+    sealed interface QuietClear : NotificationSummaryEvent {
+        data object Requested : QuietClear
+
+        data class Undone(val id: Long) : QuietClear
+
+        data class Expired(val id: Long) : QuietClear
+    }
 }

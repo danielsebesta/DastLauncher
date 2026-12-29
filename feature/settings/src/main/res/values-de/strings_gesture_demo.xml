@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">Geste ausprobieren</string>
+  <string name="settings_gesture_demo_hint">Hier wischen, doppelt tippen oder gedrückt halten. Aktionen werden nicht ausgeführt.</string>
+  <string name="settings_gesture_demo_press_home">Home-Taste testen</string>
+  <string name="settings_gesture_demo_no_action">Keine Aktion zugewiesen</string>
+  <string name="settings_gesture_demo_would_run">Zugewiesene Aktion: %1$s</string>
+  <string name="settings_gesture_demo_pane">Übungsfläche für Gesten</string>
+  <string name="settings_gesture_demo_sample_app">Kamera</string>
+  <string name="settings_dast_demo_sample">Dast-Taste ausprobieren</string>
+  <string name="settings_dast_demo_hint">Tippe, wische nach oben oder halte die Taste gedrückt, um die Aktion zu sehen.</string>
+  <string name="settings_dast_demo_choose">Aktion auswählen</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_icon_coverage_title">Chybějící ikony</string>
+  <string name="settings_icon_coverage_summary">Vyberte náhrady pro aplikace, které v balíčku chybí</string>
+  <string name="settings_icon_coverage_intro">Aplikace bez odpovídající ikony: %1$d</string>
+  <string name="settings_icon_coverage_loading">Kontrola ikon…</string>
+  <string name="settings_icon_coverage_no_pack_title">Žádný aktivní balíček</string>
+  <string name="settings_icon_coverage_no_pack_body">Nejdřív vyberte balíček ikon.</string>
+  <string name="settings_icon_coverage_complete_title">Žádná ikona nechybí</string>
+  <string name="settings_icon_coverage_complete_body">Všechny aplikace mají ikonu z balíčku nebo vlastní ikonu.</string>
+  <string name="settings_icon_coverage_notice">Ikona pro %1$s byla změněna</string>
+  <string name="settings_icon_coverage_undo">Zpět</string>
+  <string name="settings_icon_coverage_suggested">Návrhy</string>
+  <string name="settings_icon_coverage_pack_heading">%1$s (%2$d)</string>
+  <string name="settings_icon_coverage_picker_title">Ikona pro %1$s</string>
+  <string name="settings_icon_coverage_search_hint">Hledat ikony</string>
+  <string name="settings_icon_coverage_no_match">Žádné odpovídající ikony</string>
+  <string name="settings_icon_coverage_work_profile">Pracovní profil</string>
+</resources>

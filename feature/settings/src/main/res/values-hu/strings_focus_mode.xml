@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Háttér</string>
+  <string name="settings_mode_black">Tiszta fekete</string>
+  <string name="settings_mode_surface">Témaszín</string>
+  <string name="settings_mode_slate">Pala</string>
+  <string name="settings_mode_moss">Moha</string>
+  <string name="settings_mode_clay">Agyag</string>
+</resources>

@@ -8,7 +8,8 @@ internal object WizardFlow {
 
         is WizardEvent.OriginChosen -> state.copy(origin = event.origin)
 
-        WizardEvent.BackupRestored -> next(state.copy(origin = WizardOrigin.Restored))
+        WizardEvent.BackupRestored ->
+            if (state.step == WizardStep.Origin) next(state.copy(origin = WizardOrigin.Restored)) else state
 
         is WizardEvent.HomeChecked -> homeChecked(state, event.isHomeApp)
 

@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">المعاينات وشارات غير المقروءة وأدوات التحكم في الوسائط</string>
   <string name="settings_notifications_dnd_title">مراعاة وضع عدم الإزعاج</string>
   <string name="settings_summary_enabled_title">الملخص المجدول</string>
+  <string name="settings_summary_quiet_title">تجميع الإشعارات الصامتة</string>
+  <string name="settings_summary_quiet_detail">تنتقل الإشعارات ذات الأولوية المنخفضة إلى ملخص صامت واحد. قد تظهر للحظات. تختفي القائمة إذا توقّف المشغّل.</string>
   <string name="settings_summary_times_title">أوقات الملخص</string>
   <string name="settings_summary_permission_title">السماح بالإشعارات؟</string>
   <string name="settings_summary_permission_message">يلزم لنشر الملخصات المجدولة بعدد الإشعارات غير المقروءة فقط.</string>

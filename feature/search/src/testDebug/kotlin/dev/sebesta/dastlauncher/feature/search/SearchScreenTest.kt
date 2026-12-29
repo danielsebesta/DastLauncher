@@ -8,9 +8,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -28,6 +30,8 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.typed.TypedAction
+import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
@@ -159,6 +163,40 @@ internal class SearchScreenTest {
     }
 
     @Test
+    fun phoneActionsUseTheNamedContactsNumberWithoutOpeningTheContact() {
+        show(SearchPreviewData.contactsAndShortcuts)
+        composeRule.onNodeWithContentDescription("Call, Petr Novák", useUnmergedTree = true)
+            .performTouchInput { click() }
+        composeRule.onNodeWithContentDescription("Message, Petr Novák", useUnmergedTree = true)
+            .performTouchInput { click() }
+        composeRule.onNodeWithContentDescription("Call, Petra Nováková", useUnmergedTree = true).assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Message, Petra Nováková", useUnmergedTree = true).assertDoesNotExist()
+
+        val number = TypedValue.PhoneNumber("777 123 456")
+        val actions = events.filterIsInstance<SearchEvent.ChipClicked>()
+        assertEquals(
+            listOf(ActionChip.Typed(TypedAction.Call, number), ActionChip.Typed(TypedAction.Message, number)),
+            actions.map { it.chip },
+        )
+        assertFalse(actions.toString().contains(number.number))
+        assertTrue(events.none { it is SearchEvent.ContactClicked })
+    }
+
+    @Test
+    fun talkBackOffersPhoneActionsOnTheContactOnlyWhenItHasANumber() {
+        show(SearchPreviewData.contactsAndShortcuts)
+        val contact = composeRule.onNodeWithText("Petr Novák").fetchSemanticsNode()
+        val actions = contact.config[SemanticsActions.CustomActions]
+        assertEquals(listOf("Call", "Message"), actions.map { it.label })
+        val other = composeRule.onNodeWithText("Petra Nováková").fetchSemanticsNode()
+        assertFalse(other.config.contains(SemanticsActions.CustomActions))
+
+        composeRule.runOnIdle { actions.forEach { assertTrue(it.action()) } }
+        val clicks = events.filterIsInstance<SearchEvent.ChipClicked>()
+        assertEquals(listOf("typed:Call", "typed:Message"), clicks.map { it.chip.key })
+    }
+
+    @Test
     fun theSettingsRowOpensSettingsAndCarriesTheEnterMarkAsBestMatch() {
         show(SearchPreviewData.launcherSettings)
         composeRule.onAllNodesWithContentDescription("Best match. Press Enter to open.", useUnmergedTree = true)
@@ -183,6 +221,29 @@ internal class SearchScreenTest {
         show(SearchPreviewData.noResults.copy(chips = emptyList()))
 
         composeRule.onNodeWithText("DuckDuckGo").assertDoesNotExist()
+    }
+
+    @Test
+    fun aPhoneNumberWithoutMatchesDoesNotPromiseAWebSearch() {
+        show(SearchPreviewData.phoneNumber)
+
+        composeRule.onNodeWithText(context.getString(R.string.search_chip_call)).assertExists()
+        composeRule.onNodeWithText(context.getString(R.string.search_no_results_hint)).assertDoesNotExist()
+    }
+
+    @Test
+    fun anEmptyFilteredListStillOffersAll() {
+        show(
+            SearchPreviewData.noResults.copy(
+                filters = listOf(SearchSource.Apps, SearchSource.Contacts),
+                selectedFilter = SearchSource.Contacts,
+                bestMatchKey = null,
+            ),
+        )
+
+        composeRule.onNodeWithText(context.getString(R.string.search_no_results_hint)).assertDoesNotExist()
+        composeRule.onNodeWithText(context.getString(R.string.search_filter_all)).performClick()
+        assertTrue(SearchEvent.FilterSelected(null) in events)
     }
 
     @Test

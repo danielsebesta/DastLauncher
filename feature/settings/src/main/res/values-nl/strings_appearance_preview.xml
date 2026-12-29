@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Pictogramgrootte en afstand</string>
+  <string name="settings_density_compact">Klein</string>
+  <string name="settings_density_normal">Standaard</string>
+  <string name="settings_density_large">Groot</string>
+  <string name="settings_undo_appearance">Laatste wijziging in weergave ongedaan maken</string>
+</resources>

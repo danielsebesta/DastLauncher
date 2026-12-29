@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Anteprime, badge dei non letti e controlli multimediali</string>
   <string name="settings_notifications_dnd_title">Rispetta Non disturbare</string>
   <string name="settings_summary_enabled_title">Riepilogo programmato</string>
+  <string name="settings_summary_quiet_title">Raggruppa le notifiche silenziose</string>
+  <string name="settings_summary_quiet_detail">Le notifiche a bassa priorità vengono spostate in un unico riepilogo silenzioso. Potrebbero apparire per un attimo. Se il launcher si arresta, l’elenco va perso.</string>
   <string name="settings_summary_times_title">Orari del riepilogo</string>
   <string name="settings_summary_permission_title">Consentire le notifiche?</string>
   <string name="settings_summary_permission_message">Necessario per inviare riepiloghi programmati con il solo conteggio dei non letti.</string>

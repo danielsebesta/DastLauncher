@@ -19,6 +19,9 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 internal interface NotificationsModule {
     @Binds
+    fun notificationRules(store: StoredNotificationRules): NotificationRules
+
+    @Binds
     fun notificationAccess(access: EnabledListenerAccess): NotificationAccess
 
     @Binds

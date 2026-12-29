@@ -29,6 +29,7 @@ object ModesBackupBridge {
                 scheduleStartMinute = record.scheduleStartMinute,
                 scheduleEndMinute = record.scheduleEndMinute,
                 followsDoNotDisturb = record.followsDoNotDisturb,
+                background = record.background,
                 nfcTagId = record.nfcTagId,
             )
         }
@@ -50,6 +51,7 @@ object ModesBackupBridge {
                     scheduleEndMinute = mode.scheduleEndMinute,
                     nfcTagId = mode.nfcTagId,
                     followsDoNotDisturb = mode.followsDoNotDisturb,
+                    background = mode.background,
                 )
             },
             entries = backupModes.flatMap { mode ->

@@ -29,7 +29,18 @@ your phone unless you explicitly export it:
 - **Notification content** — notification features operate on
   notifications delivered to the device. Notification text is
   sensitive: it is handled on-device only and must never be written
-  into backups or logs.
+  into backups or logs. If you turn on **Group quiet notifications**, the launcher
+  dismisses eligible low-priority notifications after Android posts a silent
+  summary with counts only. You may briefly see the original. The list and
+  opening actions stay in memory and are lost when notification access is
+  disconnected or the launcher process stops. Turning the option off stops
+  future grouping. Android cannot restore dismissed originals.
+  An explicit summary rule can also group eligible notifications of normal
+  importance. Rules stay on this device. They store the personal app's package
+  name, the choice and, for a channel, a fingerprint of its identifier.
+  Notification text and channel names are never saved. Rules stay out of backups.
+  When you snooze a notification, Android handles its return. DastLauncher
+  keeps no copy for later delivery.
 - **Contacts matched in search** — if you grant the contacts
   permission, search can match contact names in memory so you can
   find people alongside apps. Contacts are not copied into the
@@ -70,9 +81,9 @@ the rest of the launcher works:
 - **Calendar (`READ_CALENDAR`)** — shows your next event under the
   clock and finds events in search. Events are read when shown and are
   not stored.
-- **Bluetooth (`BLUETOOTH_CONNECT`)** — shows the battery of connected
-  headphones or a watch under the clock. The launcher never scans for
-  devices.
+- **Nearby devices (`BLUETOOTH_CONNECT`, Android 12 and newer)** — optional
+  permission for the Bluetooth battery display. If you decline or revoke
+  access, the display is unavailable. The launcher never scans for devices.
 - **Steps (`android.permission.health.READ_STEPS`)** — shows today's
   number of steps from Health Connect next to the date, on Android 14
   and newer. Off until you turn it on. The number is read only while

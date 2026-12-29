@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Ikonméret és térköz</string>
+  <string name="settings_density_compact">Kicsi</string>
+  <string name="settings_density_normal">Normál</string>
+  <string name="settings_density_large">Nagy</string>
+  <string name="settings_undo_appearance">A megjelenés legutóbbi módosításának visszavonása</string>
+</resources>

@@ -54,7 +54,6 @@
     <string name="glance_summary_title">Bildirim özeti</string>
     <string name="glance_summary_open">Aç</string>
     <string name="glance_summary_work">İş</string>
-    <string name="glance_summary_age_suffix">" · %1$s"</string>
     <string name="glance_summary_open_failed">Bildirim açılamıyor</string>
     <string name="glance_summary_empty_title">Bildirim yok</string>
     <string name="glance_summary_empty_message">Kaçırdığınız bir şey yok.</string>
@@ -62,7 +61,6 @@
     <string name="glance_summary_access_allow">İzin ver</string>
     <string name="glance_summary_access_not_now">Şimdi değil</string>
     <string name="glance_summary_open_app">Uygulamayı aç</string>
-    <string name="glance_summary_group_header">%1$s · %2$d</string>
     <string name="glance_summary_dismiss_notification">Bildirimi kapat: %1$s</string>
     <plurals name="glance_summary_show_more">
         <item quantity="one">%1$d tane daha göster</item>

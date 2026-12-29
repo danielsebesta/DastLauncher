@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Arka plan</string>
+  <string name="settings_mode_black">Saf siyah</string>
+  <string name="settings_mode_surface">Tema rengi</string>
+  <string name="settings_mode_slate">Arduvaz</string>
+  <string name="settings_mode_moss">Yosun</string>
+  <string name="settings_mode_clay">Kil</string>
+</resources>

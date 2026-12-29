@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Tło</string>
+  <string name="settings_mode_black">Czysta czerń</string>
+  <string name="settings_mode_surface">Kolor motywu</string>
+  <string name="settings_mode_slate">Łupek</string>
+  <string name="settings_mode_moss">Mech</string>
+  <string name="settings_mode_clay">Glina</string>
+</resources>

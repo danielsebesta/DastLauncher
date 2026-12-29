@@ -10,4 +10,5 @@
   <string name="usagebreaker_open_anyway_waiting">Beschikbaar over %1$d s</string>
   <string name="usagebreaker_skip_pause">Pauze overslaan</string>
   <string name="usagebreaker_not_now">Niet nu</string>
+    <string name="usagebreaker_finished">Je kunt %1$s nu openen</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Background</string>
+  <string name="settings_mode_black">Pure black</string>
+  <string name="settings_mode_surface">Theme surface</string>
+  <string name="settings_mode_slate">Slate</string>
+  <string name="settings_mode_moss">Moss</string>
+  <string name="settings_mode_clay">Clay</string>
+</resources>

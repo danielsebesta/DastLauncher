@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.feature.search.SearchBody
 import dev.sebesta.dastlauncher.feature.search.SearchUiState
+import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 
 @Immutable
@@ -16,13 +17,13 @@ internal fun SearchUiState.resultEntries(reverse: Boolean): List<ResultEntry> {
         val heading = entries.firstOrNull()?.takeIf { it.item.isHeading() }
         if (reverse && heading != null) entries.drop(1) + heading else entries
     }
-    val results = body as? SearchBody.Results
-    val filters = if (results != null &&
-        filters.isNotEmpty()
-    ) {
+    val filters = if (body !is SearchBody.Idle && filters.isNotEmpty()) {
         listOf(ResultItem.Filters(filters, selectedFilter))
     } else {
         emptyList()
+    }
+    if (body is SearchBody.NoResults && selectedFilter != null) {
+        return (filters + grouped.map { it.item }).mapIndexed { index, item -> ResultEntry(index, item) }
     }
     return grouped + filters.map { ResultEntry(order++, it) }
 }
@@ -39,7 +40,10 @@ private fun ResultItem.isHeading() = this is ResultItem.SourceHeading ||
 private fun SearchUiState.groups(): List<List<ResultItem>> = when (val body = body) {
     is SearchBody.Idle -> body.idleGroups()
 
-    SearchBody.NoResults -> listOf(listOf(ResultItem.NoResults(text))) + storeGroup()
+    SearchBody.NoResults -> {
+        val showWebHint = chips.any { it is ActionChip.Web && it.key == bestMatchKey }
+        listOf(listOf(ResultItem.NoResults(text, showWebHint))) + storeGroup()
+    }
 
     is SearchBody.Results ->
         listOfNotNull(ResultItem.LoadingApps.takeIf { body.appsLoading }?.let(::listOf)) +

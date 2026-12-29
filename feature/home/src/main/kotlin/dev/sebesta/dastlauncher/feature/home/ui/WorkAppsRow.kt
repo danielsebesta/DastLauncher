@@ -26,7 +26,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.wallpaperRowContainer
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
@@ -43,7 +42,7 @@ internal fun WorkAppsRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = Sizes.HomeRowMinHeight)
+            .heightIn(min = DastTheme.listDensity.rowMinHeight)
             .fadesWith(alpha)
             .toggleable(
                 value = running,

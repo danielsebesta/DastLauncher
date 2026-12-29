@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_mode_preview">Náhľad režimu %1$s</string>
+  <string name="ui_mode_activate">Zapnúť režim</string>
+  <string name="ui_mode_back">Späť</string>
+  <string name="ui_mode_favourites">Obľúbené</string>
+  <string name="ui_mode_apps">Aplikácie</string>
+  <string name="ui_mode_empty">Žiadne viditeľné aplikácie</string>
+  <string name="ui_mode_loading">Načítavajú sa aplikácie</string>
+  <string name="ui_mode_wallpaper_missing">Tapeta nie je dostupná</string>
+</resources>

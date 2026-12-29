@@ -9,6 +9,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
@@ -52,7 +53,9 @@ internal class ThemeSettingsPageTest : SettingsScreenTestBase() {
     fun theWallpaperDimSliderShowsItsValue() {
         show(SettingsPreviewData.theme)
 
-        composeRule.onNode(hasContentDescription("Wallpaper dim") and saying("30%")).assertIsDisplayed()
+        composeRule.onNode(
+            hasContentDescription("Wallpaper dim") and saying("30%"),
+        ).performScrollTo().assertIsDisplayed()
     }
 
     private fun saying(value: String) = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, value)

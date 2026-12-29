@@ -389,6 +389,76 @@ class SearchViewModelTest : SearchViewModelFixture() {
     }
 
     @Test
+    fun `Contacts limits both the highlighted row and Enter until All is selected`() = runTest {
+        val viewModel = viewModel()
+        val app = appResult(maps)
+        val contact = contactResult("Maps", key = "maps")
+        val matches = mapOf(SearchSource.Apps to listOf(app), SearchSource.Contacts to listOf(contact))
+        viewModel.type("maps")
+        engine.run("maps").emit(response("maps", matches, bestMatch = app))
+
+        viewModel.onEvent(SearchEvent.FilterSelected(SearchSource.Contacts))
+        val block = (viewModel.state.body as SearchBody.Results).blocks.single() as SearchBlock.Rows
+        val row = block.rows.single() as SearchRow.Contact
+        assertEquals(row.key, viewModel.state.bestMatchKey)
+        assertEquals(matches.keys.toList(), viewModel.state.filters)
+        assertNull(viewModel.state.store)
+        viewModel.enter()
+        assertEquals(listOf(row.lookupUri), contactOpener.opened)
+        assertTrue(launcher.started.isEmpty())
+
+        viewModel.onEvent(SearchEvent.FilterSelected(null))
+        assertEquals(2, (viewModel.state.body as SearchBody.Results).blocks.size)
+        assertEquals(viewModel.rowsOf(SearchSource.Apps).single().key, viewModel.state.bestMatchKey)
+        viewModel.enter()
+        assertEquals(listOf(maps.id), launcher.started)
+    }
+
+    @Test
+    fun `a contact filter waits for its own answer and blocks app auto-launch`() = runTest {
+        preferences.autoLaunch.value = true
+        val viewModel = viewModel()
+        val contact = contactResult("Marta")
+        viewModel.type("ma")
+        answer("ma", SearchSource.Contacts, contact, best = contact)
+        viewModel.onEvent(SearchEvent.FilterSelected(SearchSource.Contacts))
+        viewModel.type("map")
+        val app = appResult(maps)
+        val leading = response("map", mapOf(SearchSource.Apps to listOf(app)), bestMatch = app)
+        engine.run("map").emit(leading.copy(isComplete = false))
+        viewModel.enter()
+        assertTrue((viewModel.state.body as SearchBody.Results).blocks.isEmpty())
+        assertNull(viewModel.state.bestMatchKey)
+        assertTrue(launcher.started.isEmpty())
+
+        val late = contactResult("Maps", key = "maps")
+        val matches = mapOf(SearchSource.Apps to listOf(app), SearchSource.Contacts to listOf(late))
+        engine.run("map").emit(response("map", matches, bestMatch = app))
+        assertEquals(listOf(late.id), contactOpener.opened)
+        assertTrue(launcher.started.isEmpty())
+    }
+
+    @Test
+    fun `an empty filtered source keeps All available without opening a different source`() = runTest {
+        val viewModel = viewModel()
+        val contact = contactResult("Marta")
+        viewModel.type("ma")
+        answer("ma", SearchSource.Contacts, contact, best = contact)
+        viewModel.onEvent(SearchEvent.FilterSelected(SearchSource.Contacts))
+        viewModel.type("maps")
+        val app = appResult(maps)
+        answer("maps", SearchSource.Apps, app, best = app)
+
+        assertEquals(SearchBody.NoResults, viewModel.state.body)
+        assertEquals(SearchSource.Contacts, viewModel.state.selectedFilter)
+        assertTrue(SearchSource.Contacts in viewModel.state.filters)
+        assertNull(viewModel.state.bestMatchKey)
+        viewModel.enter()
+        assertTrue(launcher.started.isEmpty())
+        assertTrue(chips.run.isEmpty())
+    }
+
+    @Test
     fun `show all selects a filter that shows the whole block, and clearing the text resets it`() = runTest {
         val many = (1..8).map { app("Map $it") }
         index.index.value = indexOf(*many.toTypedArray())

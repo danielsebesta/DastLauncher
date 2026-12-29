@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.settings
 
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 
 internal object StoredKeys {
@@ -28,6 +29,7 @@ internal object StoredKeys {
     val LegacyActionButtonSwipeUp = stringPreferencesKey("home_action_button_swipe_up")
     val IconContrast = intPreferencesKey("icon_contrast")
     val IconInvert = booleanPreferencesKey("icon_invert")
+    val ListDensity = stringPreferencesKey("list_density")
     val FontSize = stringPreferencesKey("font_size")
     val FontFamily = stringPreferencesKey("font_family")
     val CustomFontFile = stringPreferencesKey("custom_font_file")
@@ -35,8 +37,11 @@ internal object StoredKeys {
     val CustomFontInactive = booleanPreferencesKey("custom_font_inactive")
     val NotificationSummaryEnabled = booleanPreferencesKey("notification_summary_enabled")
 
+    val CollectQuietNotifications = booleanPreferencesKey("collect_quiet_notifications")
+
     val NotificationSummaryTimes = stringPreferencesKey("notification_summary_times")
 
+    val ModesExpiresAt = longPreferencesKey("modes_expires_at")
     val ModesManualId = stringPreferencesKey("modes_manual_id")
 
     val PrivateSpaceHideWhenLocked = booleanPreferencesKey("private_space_hide_when_locked")

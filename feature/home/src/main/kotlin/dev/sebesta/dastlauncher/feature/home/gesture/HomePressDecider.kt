@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.gesture
 
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
-import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressResolver
 import dev.sebesta.dastlauncher.core.gestures.HomePressResult
@@ -31,11 +30,8 @@ class HomePressDecider(
     }
 
     private fun binding(bindings: GestureBindings, settled: Boolean): HomePressDecision {
-        val action = bindings[ConfigurableGesture.HomeWhileHome]
-        return if (settled && action != GestureAction.Nothing) {
-            HomePressDecision.Run(action)
-        } else {
-            HomePressDecision.ShowHomeAtRest
-        }
+        if (!settled) return HomePressDecision.ShowHomeAtRest
+        val event = bindings[ConfigurableGesture.HomeWhileHome].toHomeEvent() ?: return HomePressDecision.ShowHomeAtRest
+        return HomePressDecision.Run(event)
     }
 }

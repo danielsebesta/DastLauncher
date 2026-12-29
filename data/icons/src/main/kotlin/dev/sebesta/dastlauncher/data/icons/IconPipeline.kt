@@ -115,7 +115,7 @@ internal class IconPipeline @Inject constructor(
                     settled = true
                 }
 
-                is RenderStep.Retry -> excludedPacks += step.packPackage
+                is RenderStep.Retry -> step.packPackage?.let(excludedPacks::add)
             }
         }
         return rendered
@@ -154,7 +154,7 @@ internal class IconPipeline @Inject constructor(
                     settled = true
                 }
 
-                is KindStep.Retry -> excludedPacks += step.packPackage
+                is KindStep.Retry -> step.packPackage?.let(excludedPacks::add)
             }
         }
         kind?.let { kinds.put(key, it) }
@@ -349,13 +349,13 @@ internal class IconPipeline @Inject constructor(
     private sealed interface RenderStep {
         data class Done(val icon: RenderedIcon?) : RenderStep
 
-        data class Retry(val packPackage: String) : RenderStep
+        data class Retry(val packPackage: String?) : RenderStep
     }
 
     private sealed interface KindStep {
         data class Done(val kind: AppIconKind?) : KindStep
 
-        data class Retry(val packPackage: String) : KindStep
+        data class Retry(val packPackage: String?) : KindStep
     }
 
     private fun drawBadge(profileSerial: Long): Bitmap? {
@@ -415,6 +415,7 @@ internal class IconPipeline @Inject constructor(
         private var platformIcon: Drawable? = null
         private var platformLoaded = false
         private var hasMonochrome: Boolean? = null
+        private var ownDrawableFailed = false
 
         fun platformDrawable(): Drawable? {
             if (!platformLoaded) {
@@ -470,9 +471,18 @@ internal class IconPipeline @Inject constructor(
         }
 
         private fun packRenderStep(resolved: ResolvedIcon.PackDrawable, request: IconRequest): RenderStep {
-            val drawable = packDrawable(resolved) ?: return RenderStep.Retry(resolved.packPackage)
+            val drawable = packDrawable(resolved) ?: return RenderStep.Retry(packToExclude(resolved))
             val rendered = renderPackSafely(drawable, resolved, request, stored.conversion)
-            return if (rendered != null) RenderStep.Done(rendered) else RenderStep.Retry(resolved.packPackage)
+            return if (rendered != null) RenderStep.Done(rendered) else RenderStep.Retry(packToExclude(resolved))
+        }
+
+        private fun packToExclude(failed: ResolvedIcon.PackDrawable): String? {
+            val own = stored as? PerAppIconChoice.PackDrawable
+            val ownFailedFirst = !ownDrawableFailed &&
+                own?.packPackage == failed.packPackage &&
+                own?.drawableName == failed.drawableName
+            if (ownFailedFirst) ownDrawableFailed = true
+            return failed.packPackage.takeUnless { ownFailedFirst }
         }
 
         fun kindStep(excludedPacks: Set<String>): KindStep =
@@ -484,7 +494,7 @@ internal class IconPipeline @Inject constructor(
                 is ResolvedIcon.PackDrawable -> {
                     val drawable = packDrawable(resolved)
                     if (drawable == null) {
-                        KindStep.Retry(resolved.packPackage)
+                        KindStep.Retry(packToExclude(resolved))
                     } else {
                         KindStep.Done(packKind(drawable, resolved, themed))
                     }
@@ -519,7 +529,7 @@ internal class IconPipeline @Inject constructor(
             IconResolveRequest(
                 packageName = id.packageName,
                 className = id.activityName,
-                choice = stored,
+                choice = if (ownDrawableFailed) PerAppIconChoice.Automatic else stored,
                 themedIcons = themed,
                 apiLevel = Build.VERSION.SDK_INT,
                 platformHasMonochrome = platformHasMonochrome,

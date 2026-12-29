@@ -70,7 +70,7 @@ class HomeRecompositionTest {
     private fun changeUnrelatedState(times: Int) {
         repeat(times) {
             val ready = state as HomeUiState.Ready
-            state = ready.copy(searchRequests = ready.searchRequests + 1)
+            state = ready.copy(lockRequests = ready.lockRequests + 1)
             compose.waitForIdle()
         }
     }

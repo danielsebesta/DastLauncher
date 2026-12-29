@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Archive
@@ -82,7 +81,7 @@ internal fun FolderMemberBlock(
                 if (shown.isEmpty()) {
                     IllustrationImage(
                         Illustration.EmptyFolder,
-                        Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
+                        Modifier.align(Alignment.CenterHorizontally),
                     )
                 }
                 for (member in shown) {

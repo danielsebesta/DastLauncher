@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_snooze">Benachrichtigung zurückstellen</string>
+  <string name="ui_snooze_short">15 Minuten</string>
+  <string name="ui_snooze_hour">1 Stunde</string>
+  <string name="ui_snooze_today">Heute um %1$s</string>
+  <string name="ui_snooze_tomorrow">Morgen um %1$s</string>
+</resources>

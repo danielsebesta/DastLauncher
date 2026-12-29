@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_mode_preview">معاينة وضع %1$s</string>
+  <string name="ui_mode_activate">تفعيل الوضع</string>
+  <string name="ui_mode_back">رجوع</string>
+  <string name="ui_mode_favourites">المفضّلة</string>
+  <string name="ui_mode_apps">التطبيقات</string>
+  <string name="ui_mode_empty">لا توجد تطبيقات ظاهرة</string>
+  <string name="ui_mode_loading">جارٍ تحميل التطبيقات</string>
+  <string name="ui_mode_wallpaper_missing">الخلفية غير متاحة</string>
+</resources>

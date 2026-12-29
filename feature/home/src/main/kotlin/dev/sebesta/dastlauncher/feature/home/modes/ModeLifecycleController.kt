@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.core.model.ModeLifecycle
 import dev.sebesta.dastlauncher.core.model.ModeLifecycleEffect
 import dev.sebesta.dastlauncher.core.model.ModeLifecycleEvent
 import dev.sebesta.dastlauncher.core.model.ModeLifecycleState
+import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.ModesUnderDoNotDisturb
 import dev.sebesta.dastlauncher.data.library.withDoNotDisturb
@@ -30,8 +31,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 import java.time.LocalDateTime
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -41,21 +42,26 @@ class ModeLifecycleController @Inject constructor(
     modesStore: ModesStore,
     overrideStore: ModesOverrideStore,
     doNotDisturb: DoNotDisturbSource,
-) {
+) : ActiveFocusMode {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val lock = Mutex()
-    private val wallpaperLock = Mutex()
-    private val wallpaperApplier = ModeWallpaperApplier(context)
 
     private val triggers = modesStore.modes.withDoNotDisturb(doNotDisturb.doNotDisturbOn)
         .combine(overrideStore.manualModeId) { under, manual -> under to manual }
 
-    private var started = false
+    private val started = AtomicBoolean()
     private var snapshotLoaded = false
     private val pendingEvents = mutableListOf<ModeLifecycleEvent>()
     private var state = ModeLifecycleState()
     private var modes: List<LauncherMode> = emptyList()
     private var manualModeId: String? = null
+
+    private val focus = MutableStateFlow<LauncherMode?>(null)
+    override val mode: StateFlow<LauncherMode?>
+        get() {
+            start()
+            return focus.asStateFlow()
+        }
 
     private val _activeMode = MutableStateFlow(ActiveMode(null, ModeActivation.None))
 
@@ -78,8 +84,7 @@ class ModeLifecycleController @Inject constructor(
     val boundaryFired: SharedFlow<Unit> = _boundaryFired.asSharedFlow()
 
     fun start() {
-        if (started) return
-        started = true
+        if (!started.compareAndSet(false, true)) return
         scope.launch { triggers.collect { (under, manual) -> onTriggersChanged(under, manual) } }
     }
 
@@ -163,6 +168,7 @@ class ModeLifecycleController @Inject constructor(
         )
         state = transition.state
         _activeMode.value = transition.active
+        focus.value = transition.active.mode
         transition.effects.forEach { effect -> execute(effect) }
     }
 
@@ -173,26 +179,7 @@ class ModeLifecycleController @Inject constructor(
             ModeLifecycleEffect.RescheduleBoundaryAlarm ->
                 ModeBoundaryAlarm.reschedule(context, modes)
 
-            is ModeLifecycleEffect.ApplyWallpaper -> scope.launch {
-                val result = wallpaperLock.withLock {
-                    withContext(Dispatchers.IO) {
-                        wallpaperApplier.apply(effect.modeId, effect.wallpaperRef, effect.captureFirst)
-                    }
-                }
-                dispatch(
-                    if (result.applied) {
-                        ModeLifecycleEvent.WallpaperApplied(effect.modeId, result.captureHeld)
-                    } else {
-                        ModeLifecycleEvent.WallpaperApplyFailed(effect.modeId, result.captureHeld)
-                    },
-                )
-            }
-
-            ModeLifecycleEffect.RestoreWallpaper -> scope.launch {
-                wallpaperLock.withLock {
-                    withContext(Dispatchers.IO) { wallpaperApplier.restore() }
-                }
-            }
+            is ModeLifecycleEffect.ApplyWallpaper, ModeLifecycleEffect.RestoreWallpaper -> Unit
 
             is ModeLifecycleEffect.Announce -> _announcements.tryEmit(effect.announcement)
 

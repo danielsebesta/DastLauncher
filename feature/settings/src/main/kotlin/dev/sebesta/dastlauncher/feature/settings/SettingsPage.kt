@@ -19,7 +19,12 @@ enum class SettingsPage(@param:StringRes val title: Int) {
     Privacy(R.string.settings_section_privacy),
     About(R.string.settings_about_title),
     HiddenApps(R.string.settings_hidden_apps_title),
+    IconCoverage(R.string.settings_icon_coverage_title),
 }
 
 internal val SettingsPage.parent: SettingsPage
-    get() = if (this == SettingsPage.HiddenApps) SettingsPage.Home else SettingsPage.Root
+    get() = when (this) {
+        SettingsPage.HiddenApps -> SettingsPage.Home
+        SettingsPage.IconCoverage -> SettingsPage.Icons
+        else -> SettingsPage.Root
+    }

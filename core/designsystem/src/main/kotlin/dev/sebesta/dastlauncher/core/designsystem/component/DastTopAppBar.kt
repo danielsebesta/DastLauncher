@@ -36,6 +36,7 @@ fun DastTopAppBar(
     scroll: DastTopAppBarScroll,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    actions: @Composable () -> Unit = {},
 ) {
     TopAppBar(
         title = { Text(text = title, modifier = Modifier.semantics { heading() }) },
@@ -50,6 +51,7 @@ fun DastTopAppBar(
                 }
             }
         },
+        actions = { actions() },
         windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,

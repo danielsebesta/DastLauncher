@@ -4,9 +4,12 @@ import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeActivation
+import dev.sebesta.dastlauncher.core.model.ModeBackground
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
+import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewSource
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
@@ -51,7 +54,7 @@ sealed interface HomeUiState {
         val breakerPause: BreakerPause? = null,
         val message: HomeMessage? = null,
         val restRequests: Int = 0,
-        val searchRequests: Int = 0,
+        val homePressRequest: HomePressRequest = HomePressRequest(),
         val popupFallbacks: Int = 0,
         val lockRequests: Int = 0,
         val mediaCard: HomeMediaCard? = null,
@@ -169,6 +172,7 @@ sealed interface ShortcutSheetOriginState {
 data class ModeOption(
     val id: String,
     val name: String,
+    val previewMode: LauncherMode? = null,
 ) {
     override fun toString(): String = "ModeOption(count=1)"
 }
@@ -180,7 +184,9 @@ data class ModeSwitcherState(
     val activeModeId: String? = null,
     val activeModeName: String? = null,
     val activeActivation: ModeActivation = ModeActivation.None,
+    val background: ModeBackground = ModeBackground.Wallpaper,
     val open: Boolean = false,
+    val previewSource: ModePreviewSource? = null,
 ) {
     override fun toString(): String =
         "ModeSwitcherState(modes=${modes.size}, pinned=${manualModeId != null}, " +

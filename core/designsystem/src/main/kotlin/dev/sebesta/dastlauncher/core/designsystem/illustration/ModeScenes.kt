@@ -2,62 +2,68 @@
 
 package dev.sebesta.dastlauncher.core.designsystem.illustration
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bedtime
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Contactless
-import androidx.compose.material.icons.filled.Spa
-import androidx.compose.material.icons.filled.Wallpaper
-import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 
 internal fun IllustrationScope.modesOverview() {
-    backdrop()
-    launcherPhone()
-    startBadge(Icons.Filled.WbSunny, 134f)
-    endBadge(Icons.Filled.Bedtime)
+    circle(48f, 39f, 14f, colors.strong)
+    repeat(8) { ray ->
+        turned(ray * 45f, Offset(48f, 39f)) {
+            box(Rect(45.5f, 14f, 50.5f, 21f), 2.5f, colors.strong)
+        }
+    }
+    moon(88f, 52f)
 }
 
 internal fun IllustrationScope.modesCustomize() {
-    backdrop()
-    launcherPhone()
-    startBadge(Icons.Filled.Wallpaper)
-    endBadge(Icons.Outlined.VisibilityOff, 126f)
+    turned(9f, Offset(68f, 42f)) {
+        box(Rect(42f, 17f, 96f, 59f), 8f, colors.accent)
+    }
+    turned(-10f, Offset(57f, 46f)) {
+        box(Rect(24f, 21f, 90f, 72f), 12f, colors.soft)
+        box(Rect(28f, 25f, 86f, 68f), 8f, colors.strong)
+        circle(69f, 37f, 6f, colors.soft)
+        fill(colors.soft) {
+            moveTo(35f, 60f)
+            lineTo(49f, 41f)
+            quadraticTo(51f, 38f, 53f, 41f)
+            lineTo(63f, 54f)
+            lineTo(68f, 49f)
+            quadraticTo(70f, 47f, 72f, 50f)
+            lineTo(79f, 60f)
+            close()
+        }
+    }
 }
 
 internal fun IllustrationScope.modesSchedule() {
-    backdrop()
-    phone {
-        icon(Icons.Filled.Spa, 488f, 378f, 132f, colors.strong)
-        favourites()
-        rail()
-        searchButton()
+    circle(56f, 43f, 26f, colors.strong)
+    stroke(colors.soft, 5f) {
+        moveTo(56f, 27f)
+        lineTo(56f, 43f)
+        lineTo(45f, 49f)
     }
-    topBadge(Icons.Outlined.Schedule, 150f)
-    endBadge(Icons.Filled.Bedtime)
+    circle(85f, 55f, 20f, colors.soft)
+    moon(85f, 55f)
 }
 
 internal fun IllustrationScope.modesNfc() {
-    backdrop()
-    phoneBack()
-    circle(706f, 512f, 142f, colors.warm)
-    icon(Icons.Filled.Contactless, 706f, 512f, 340f, colors.line)
-    circle(846f, 204f, 80f, colors.strong)
-    icon(Icons.Filled.Check, 846f, 204f, 112f, colors.warm)
+    turned(-12f, Offset(51f, 44f)) {
+        box(Rect(33f, 14f, 69f, 74f), 8f, colors.strong)
+        box(Rect(38f, 19f, 58f, 30f), 6f, colors.soft)
+        circle(44f, 24.5f, 3f, colors.strong)
+        circle(52f, 24.5f, 3f, colors.strong)
+    }
+    turned(12f, Offset(82f, 47f)) {
+        box(Rect(59f, 25f, 105f, 69f), 12f, colors.soft)
+        box(Rect(63f, 29f, 101f, 65f), 9f, colors.accent)
+        stroke(colors.onAccent, 3f) {
+            repeat(3) { wave ->
+                val x = 74f + wave * 6
+                val radius = 4f + wave * 3
+                moveTo(x, 47f - radius)
+                quadraticTo(x + radius, 47f, x, 47f + radius)
+            }
+        }
+    }
 }
-
-private fun IllustrationScope.phoneBack() = turned(PHONE_BACK_TILT, Offset(328f, 517f)) {
-    val body = Rect(184f, 238f, 472f, 796f)
-    box(body, corner = 46f, color = colors.soft)
-    frame(body, corner = 46f, width = 17f, color = colors.line)
-    val camera = Rect(222f, 291f, 437f, 376f)
-    frame(camera, corner = 42f, width = 11f, color = colors.line)
-    box(Rect(243f, 309f, 351f, 359f), corner = 25f, color = colors.line)
-    circle(270f, 334f, 13f, colors.soft)
-    circle(324f, 334f, 13f, colors.soft)
-}
-
-private const val PHONE_BACK_TILT = 10f

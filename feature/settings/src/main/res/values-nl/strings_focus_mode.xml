@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Achtergrond</string>
+  <string name="settings_mode_black">Diepzwart</string>
+  <string name="settings_mode_surface">Themakleur</string>
+  <string name="settings_mode_slate">Leisteen</string>
+  <string name="settings_mode_moss">Mos</string>
+  <string name="settings_mode_clay">Klei</string>
+</resources>

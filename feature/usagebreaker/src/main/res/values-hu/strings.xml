@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">Egy pillanat %1$s előtt</string>
+  <string name="usagebreaker_finished">Most már megnyithatja a következő alkalmazást: %1$s</string>
   <string name="usagebreaker_message">Vegyen egy mély levegőt megnyitás előtt.</string>
   <string name="usagebreaker_breathe_in">Belégzés</string>
   <string name="usagebreaker_breathe_out">Kilégzés</string>

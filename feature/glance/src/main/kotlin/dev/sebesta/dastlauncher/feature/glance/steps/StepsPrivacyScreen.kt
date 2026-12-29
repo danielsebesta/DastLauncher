@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -38,7 +37,7 @@ fun StepsPrivacyScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
             ) {
                 IllustrationImage(
                     Illustration.Steps,
-                    Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
+                    Modifier.align(Alignment.CenterHorizontally),
                 )
                 Text(
                     text = stringResource(R.string.glance_steps_privacy_title),

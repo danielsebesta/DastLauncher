@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_icon_coverage_title">סמלים חסרים</string>
+  <string name="settings_icon_coverage_summary">בחירת סמלים לאפליקציות שלא נכללות בחבילה</string>
+  <string name="settings_icon_coverage_intro">אפליקציות ללא סמל מתאים: %1$d</string>
+  <string name="settings_icon_coverage_loading">בודק סמלים…</string>
+  <string name="settings_icon_coverage_no_pack_title">אין חבילת סמלים פעילה</string>
+  <string name="settings_icon_coverage_no_pack_body">קודם צריך לבחור חבילת סמלים.</string>
+  <string name="settings_icon_coverage_complete_title">כל הסמלים קיימים</string>
+  <string name="settings_icon_coverage_complete_body">לכל אפליקציה יש סמל מהחבילה או סמל מותאם אישית.</string>
+  <string name="settings_icon_coverage_notice">הסמל של %1$s השתנה</string>
+  <string name="settings_icon_coverage_undo">ביטול</string>
+  <string name="settings_icon_coverage_suggested">הצעות</string>
+  <string name="settings_icon_coverage_pack_heading">%1$s (%2$d)</string>
+  <string name="settings_icon_coverage_picker_title">סמל עבור %1$s</string>
+  <string name="settings_icon_coverage_search_hint">חיפוש סמלים</string>
+  <string name="settings_icon_coverage_no_match">אין סמלים מתאימים</string>
+  <string name="settings_icon_coverage_work_profile">פרופיל עבודה</string>
+</resources>

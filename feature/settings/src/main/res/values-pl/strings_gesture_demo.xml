@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">Wypróbuj gest</string>
+  <string name="settings_gesture_demo_hint">Przesuń palcem, kliknij dwa razy lub przytrzymaj. Akcje nie zostaną wykonane.</string>
+  <string name="settings_gesture_demo_press_home">Wypróbuj przycisk ekranu głównego</string>
+  <string name="settings_gesture_demo_no_action">Brak przypisanej akcji</string>
+  <string name="settings_gesture_demo_would_run">Przypisana akcja: %1$s</string>
+  <string name="settings_gesture_demo_pane">Obszar do testowania gestów</string>
+  <string name="settings_gesture_demo_sample_app">Aparat</string>
+  <string name="settings_dast_demo_sample">Wypróbuj przycisk Dast</string>
+  <string name="settings_dast_demo_hint">Kliknij, przesuń w górę lub przytrzymaj, aby zobaczyć przypisaną akcję.</string>
+  <string name="settings_dast_demo_choose">Wybierz akcję</string>
+</resources>

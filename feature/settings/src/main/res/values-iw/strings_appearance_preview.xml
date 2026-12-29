@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">גודל הסמלים והמרווח ביניהם</string>
+  <string name="settings_density_compact">קטן</string>
+  <string name="settings_density_normal">רגיל</string>
+  <string name="settings_density_large">גדול</string>
+  <string name="settings_undo_appearance">ביטול השינוי האחרון במראה</string>
+</resources>

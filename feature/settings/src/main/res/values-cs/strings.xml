@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Náhledy pod řádky, odznaky na ikonách a ovládání médií</string>
   <string name="settings_notifications_dnd_title">Respektovat režim Nerušit</string>
   <string name="settings_summary_enabled_title">Plánovaný souhrn</string>
+  <string name="settings_summary_quiet_title">Seskupit tichá oznámení</string>
+  <string name="settings_summary_quiet_detail">Oznámení s nízkou prioritou se přesunou do jednoho tichého souhrnu. Mohou se krátce zobrazit. Po ukončení launcheru se seznam ztratí.</string>
   <string name="settings_summary_times_title">Časy souhrnu</string>
   <string name="settings_summary_permission_title">Povolit oznámení?</string>
   <string name="settings_summary_permission_message">Aby mohl DastLauncher souhrn zobrazovat, potřebuje oprávnění k oznámením. Souhrn uvádí pouze počet čekajících oznámení, nikdy jejich obsah.</string>

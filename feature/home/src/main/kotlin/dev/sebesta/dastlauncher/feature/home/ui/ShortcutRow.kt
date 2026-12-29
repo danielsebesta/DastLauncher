@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.AppIcon
@@ -131,7 +131,7 @@ internal fun ShortcutIcon(
     shortcut: HomeShortcut,
     load: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
     place: IconPlace?,
-    size: Dp = Sizes.HomeRowIcon,
+    size: Dp = DastTheme.listDensity.iconSize,
 ) {
     val badge: (@Composable () -> Unit)? =
         if (shortcut.profileKind == ProfileKind.Work || shortcut.profileKind == ProfileKind.Clone) {

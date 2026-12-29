@@ -1,8 +1,14 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import kotlinx.coroutines.flow.Flow
 
 interface RowNotificationsSource {
+    fun snooze(key: String, duration: NoticeSnooze) = Unit
+
+    fun changeRule(change: NoticeRuleChange) = Unit
+
     fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>>
 
     fun open(key: String): Boolean = false

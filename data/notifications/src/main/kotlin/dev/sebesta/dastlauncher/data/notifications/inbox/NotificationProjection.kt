@@ -1,18 +1,30 @@
 package dev.sebesta.dastlauncher.data.notifications.inbox
+
+import dev.sebesta.dastlauncher.core.model.NoticeRule
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 
-internal const val MAX_VISIBLE_BADGE_COUNT = 99
+const val MAX_VISIBLE_BADGE_COUNT = 99
 
 internal fun projectNotifications(view: NotificationView): InboxSnapshot {
-    val visible = view.records.excludingCoveredSummaries()
+    val visible = view.records.excludingCoveredSummaries().map { record ->
+        val options = record.notification.options
+        if (options == null) {
+            record
+        } else {
+            record.copy(
+                notification = record.notification.copy(options = view.settings.policy.apply(options)),
+            )
+        }
+    }
     val privateSpace = visible.filter { it.notification.app.profile.kind == ProfileKind.PRIVATE }
     val home = visible.filter { it.notification.app.profile.kind != ProfileKind.PRIVATE }
+    val onHome = home.filterNot { it.notification.options?.effective == NoticeRule.Hide }
     return InboxSnapshot(
-        homePreviews = homePreviews(home, view.settings, view.interruptionFilter),
-        badges = badges(home, view.settings, view.interruptionFilter),
+        homePreviews = homePreviews(onHome, view.settings, view.interruptionFilter),
+        badges = badges(onHome, view.settings, view.interruptionFilter),
         sheets = sheets(home),
-        progress = progress(home),
+        progress = progress(onHome),
         privateSpaceBadges = badges(privateSpace, view.settings, view.interruptionFilter),
         privateSpaceSheets = sheets(privateSpace),
         privateSpaceProgress = progress(privateSpace),

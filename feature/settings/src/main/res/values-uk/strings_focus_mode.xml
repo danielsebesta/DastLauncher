@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Фон</string>
+  <string name="settings_mode_black">Чистий чорний</string>
+  <string name="settings_mode_surface">Колір теми</string>
+  <string name="settings_mode_slate">Сланець</string>
+  <string name="settings_mode_moss">Мох</string>
+  <string name="settings_mode_clay">Глина</string>
+</resources>

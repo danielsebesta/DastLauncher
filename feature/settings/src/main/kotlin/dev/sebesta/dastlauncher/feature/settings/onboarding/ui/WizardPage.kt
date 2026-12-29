@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -10,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -27,6 +28,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -48,15 +50,21 @@ internal fun WizardPage(
     demo: (@Composable () -> Unit)? = null,
     picture: Illustration? = null,
     textLines: Int = 1,
+    centerContent: Boolean = false,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val roomForPicture = hasRoomForIllustration()
     val page: @Composable ColumnScope.() -> Unit = {
         if (demo != null) Box(Modifier.fillMaxWidth().height(demoHeight())) { demo() }
         if (picture != null && roomForPicture) {
-            IllustrationImage(picture, Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration))
+            Crossfade(
+                targetState = picture,
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+                label = "setup picture",
+            ) { IllustrationImage(it, Modifier.width(Sizes.GuideIllustration)) }
         }
-        WizardHeading(title, text, textLines)
+        WizardHeading(title, text, textLines, centerContent)
         content()
     }
     SubcomposeLayout(modifier.fillMaxSize().padding(horizontal = Spacing.ExtraLarge)) { constraints ->
@@ -66,7 +74,7 @@ internal fun WizardPage(
         val pinned = !constraints.hasBoundedHeight || actionsHeight <= constraints.maxHeight * MAX_PINNED_SHARE
         val placed = subcompose(PageSlot.Page) {
             if (pinned) {
-                PinnedActionsPage(actions, page)
+                PinnedActionsPage(actions, centerContent, page)
             } else {
                 ScrollingPage(actions, page)
             }
@@ -78,6 +86,7 @@ internal fun WizardPage(
 @Composable
 private fun PinnedActionsPage(
     actions: @Composable ColumnScope.() -> Unit,
+    centerContent: Boolean,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
@@ -88,7 +97,10 @@ private fun PinnedActionsPage(
                     .verticalScroll(rememberScrollState())
                     .heightIn(min = maxHeight)
                     .padding(top = Spacing.Large, bottom = Spacing.ExtraLarge),
-                verticalArrangement = Arrangement.spacedBy(Spacing.Large),
+                verticalArrangement = Arrangement.spacedBy(
+                    Spacing.Large,
+                    if (centerContent) Alignment.CenterVertically else Alignment.Top,
+                ),
             ) {
                 content()
             }
@@ -115,16 +127,23 @@ private fun ScrollingPage(
 }
 
 @Composable
-private fun WizardHeading(title: String, text: String, textLines: Int) {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+private fun WizardHeading(title: String, text: String, textLines: Int, centered: Boolean) {
+    val alignment = if (centered) TextAlign.Center else TextAlign.Start
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+    ) {
         Text(
             text = title,
+            textAlign = alignment,
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineMedium,
         )
         Text(
             text = text,
             minLines = textLines,
+            textAlign = alignment,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

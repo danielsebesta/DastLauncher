@@ -33,8 +33,10 @@ class RailWaveFrame {
     fun glyphOffset(index: Int): Float =
         (depth * strength * RailWave.weight(glyphY(index) - fingerY, sigma)).coerceAtLeast(backwardLimit)
 
-    fun glyphOpacity(index: Int): Float =
-        RailWave.opacity(RailWave.weight(glyphY(index) - fingerY, sigma) * strength.coerceIn(0f, 1f))
+    fun glyphOpacity(index: Int, selected: Boolean = false): Float {
+        if (selected) return 1f
+        return RailWave.opacity(RailWave.weight(glyphY(index) - fingerY, sigma) * strength.coerceIn(0f, 1f))
+    }
 
     private companion object {
         const val RELEASE_OVERSHOOT_SHARE = 0.35f

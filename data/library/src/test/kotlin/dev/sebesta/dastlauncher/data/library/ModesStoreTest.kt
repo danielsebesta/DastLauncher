@@ -128,6 +128,41 @@ class ModesStoreTest {
         }
     }
 
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `focus migration keeps mode choices and clears the old wallpaper and device columns`() = runTest {
+        val connection = AndroidSQLiteDriver().open(":memory:")
+        try {
+            LibraryDatabase.MIGRATION_3_4.migrate(connection)
+            LibraryDatabase.MIGRATION_4_5.migrate(connection)
+            LibraryDatabase.MIGRATION_5_6.migrate(connection)
+            connection.execSQL(
+                "INSERT INTO mode (id, name, position, wallpaperRef, nfcTagId, onCharging) " +
+                    "VALUES ('work', 'Work', 0, 'old-wallpaper', 'tag-1', 1)",
+            )
+            connection.execSQL(
+                "INSERT INTO mode_entry VALUES ('work', 'hidden', 0, 'org.chat', 'Main', 'personal')",
+            )
+            LibraryDatabase.MIGRATION_6_7.migrate(connection)
+            connection.prepare("SELECT name, wallpaperRef, nfcTagId, background FROM mode").use { row ->
+                assertTrue(row.step())
+                assertEquals("Work", row.getText(0))
+                assertTrue(row.isNull(1))
+                assertEquals("tag-1", row.getText(2))
+                assertTrue(row.isNull(3))
+            }
+            connection.prepare("PRAGMA table_info(mode)").use { columns ->
+                val names = buildSet { while (columns.step()) add(columns.getText(1)) }
+                assertTrue(names.none { it in setOf("onCharging", "onHeadphones", "bluetoothKey") })
+            }
+            connection.prepare("SELECT packageName FROM mode_entry").use { row ->
+                assertTrue(row.step())
+                assertEquals("org.chat", row.getText(0))
+            }
+        } finally {
+            connection.close()
+        }
+    }
+
     private companion object {
         const val TEST_TIMEOUT_MILLIS = 20_000L
     }

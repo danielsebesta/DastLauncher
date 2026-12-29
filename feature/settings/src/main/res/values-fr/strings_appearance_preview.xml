@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Taille et espacement des icônes</string>
+  <string name="settings_density_compact">Petit</string>
+  <string name="settings_density_normal">Normal</string>
+  <string name="settings_density_large">Grand</string>
+  <string name="settings_undo_appearance">Annuler la dernière modification de l’apparence</string>
+</resources>

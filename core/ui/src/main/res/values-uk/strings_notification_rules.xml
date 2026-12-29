@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">Правила сповіщень</string>
+  <string name="ui_rules_whole_app">Усі сповіщення з цього додатка</string>
+  <string name="ui_rules_channel">Цей канал</string>
+  <string name="ui_rules_default">Використовувати типову поведінку</string>
+  <string name="ui_rules_normal">Залишати на панелі сповіщень</string>
+  <string name="ui_rules_summary">Переміщувати до тихого зведення</string>
+  <string name="ui_rules_hide">Приховувати на головному екрані</string>
+  <string name="ui_rules_system">Налаштування сповіщень Android</string>
+  <string name="ui_rules_reset">Скинути правила каналів</string>
+  <string name="ui_rules_disabled">Увімкніть «Групувати тихі сповіщення», щоб користуватися зведенням.</string>
+  <string name="ui_rules_protected">Сповіщення цього додатка завжди залишаються на панелі сповіщень.</string>
+  <string name="ui_rules_description">Правила діють для нових сповіщень. Виклики, розмови й термінові сповіщення залишаються на панелі сповіщень.</string>
+  <string name="ui_rules_search">Знайти додаток</string>
+  <string name="ui_rules_channels">Власні правила каналів</string>
+  <string name="ui_rules_clear_quiet">Очистити тихі сповіщення</string>
+  <string name="ui_rules_cleared">Тихі сповіщення очищено</string>
+  <string name="ui_rules_undo">Повернути</string>
+  <string name="ui_rules_close">Закрити</string>
+</resources>

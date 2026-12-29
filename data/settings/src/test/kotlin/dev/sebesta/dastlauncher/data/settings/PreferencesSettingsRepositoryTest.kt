@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.CustomFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFontState
+import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
@@ -240,6 +241,23 @@ class PreferencesSettingsRepositoryTest {
         val repository = repository(store)
 
         assertEquals(LauncherFont.Allo, repository.appearance.first().font)
+    }
+
+    @Test
+    fun densityPersistsUnderItsBackupKey() = runTest {
+        val store = store()
+        val repository = repository(store)
+        assertEquals(ListDensity.Normal, repository.appearance.first().listDensity)
+        repository.setListDensity(ListDensity.Compact)
+        assertEquals(ListDensity.Compact, repository.appearance.first().listDensity)
+        assertEquals("compact", store.data.first()[stringPreferencesKey("list_density")])
+    }
+
+    @Test
+    fun unknownDensityUsesTheDefault() = runTest {
+        val store = store()
+        store.edit { it[stringPreferencesKey("list_density")] = "unknown" }
+        assertEquals(ListDensity.Normal, repository(store).appearance.first().listDensity)
     }
 
     @Test

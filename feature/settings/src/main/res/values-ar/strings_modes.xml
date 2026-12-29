@@ -75,12 +75,12 @@
         <item quantity="many">%1$d تطبيقًا في الأوضاع غير مثبّت بعد. يبقى في أوضاعه.</item>
         <item quantity="other">%1$d تطبيق في الأوضاع غير مثبت بعد. يبقى في أوضاعه.</item>
     </plurals>
-    <string name="settings_modes_intro">تغيّر الأوضاع المفضلة والتطبيقات المخفية والخلفية.</string>
+    <string name="settings_modes_intro">تغيّر الأوضاع المفضّلة والتطبيقات المخفية وخلفية الشاشة الرئيسية.</string>
     <string name="settings_mode_app_work">العمل</string>
     <string name="settings_modes_scene_work">العمل</string>
     <string name="settings_modes_scene_evening">المساء</string>
     <string name="settings_modes_intro_title">شاشة رئيسية لكل جزء من يومك</string>
-    <string name="settings_modes_intro_text">يبدّل الوضع تطبيقاتك المفضلة ويخفي ما لا تحتاجه الآن، ويمكنه تغيير الخلفية.</string>
+    <string name="settings_modes_intro_text">يمكن للوضع تغيير المفضّلة وإخفاء التطبيقات المشتّتة وعرض خلفية بلون واحد.</string>
     <string name="settings_modes_card_calm">تشتيت أقل</string>
     <string name="settings_modes_card_calm_text">مساء بلا عمل، وعمل بلا ألعاب. تبقى التطبيقات المخفية مثبّتة.</string>
     <string name="settings_modes_card_schedule">حسب يومك</string>

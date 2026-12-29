@@ -67,13 +67,10 @@ fun HomeRoute(
     ScreenOffEffect { viewModel.onEvent(HomeEvent.ScreenTurnedOff) }
 
     val ready = uiState as? HomeUiState.Ready
-    val currentOnOpenSearchForRequest by rememberUpdatedState(onOpenSearch)
-    RequestEffects(
-        searchRequests = ready?.searchRequests ?: 0,
-        lockRequests = ready?.lockRequests ?: 0,
-        onOpenSearch = { currentOnOpenSearchForRequest() },
-        onLockUnavailable = { viewModel.onEvent(HomeEvent.ScreenLockUnavailable) },
-    )
+    val screenLocker = remember { AndroidScreenLocker() }
+    OncePerRequest(ready?.lockRequests ?: 0) {
+        if (!screenLocker.lock()) viewModel.onEvent(HomeEvent.ScreenLockUnavailable)
+    }
 
     val onEvent = rememberHostEvents(viewModel, summaryViewModel, onOpenSearch, onOpenSettings, onAddWidget)
     HomePressEffect(activity, viewModel::onHomePressed)
@@ -230,16 +227,4 @@ private fun HomePressEffect(activity: ComponentActivity?, onHomePress: (ClosingA
         activity?.addOnNewIntentListener(listener)
         onDispose { activity?.removeOnNewIntentListener(listener) }
     }
-}
-
-@Composable
-private fun RequestEffects(
-    searchRequests: Int,
-    lockRequests: Int,
-    onOpenSearch: () -> Unit,
-    onLockUnavailable: () -> Unit,
-) {
-    val screenLocker = remember { AndroidScreenLocker() }
-    OncePerRequest(searchRequests, onOpenSearch)
-    OncePerRequest(lockRequests) { if (!screenLocker.lock()) onLockUnavailable() }
 }

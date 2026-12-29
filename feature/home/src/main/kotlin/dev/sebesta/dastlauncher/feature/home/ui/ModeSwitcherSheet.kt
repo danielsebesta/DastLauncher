@@ -24,8 +24,11 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRo
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ModeActivation
+import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewButton
+import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.ModeOption
 import dev.sebesta.dastlauncher.feature.home.ModeSwitcherState
 import dev.sebesta.dastlauncher.feature.home.R
@@ -73,6 +76,7 @@ internal fun ModeSwitcherSheet(
     state: ModeSwitcherState,
     onChoose: (String?) -> Unit,
     onDismiss: () -> Unit,
+    onTimer: (String, java.time.Duration) -> Unit,
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -82,7 +86,7 @@ internal fun ModeSwitcherSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
     ) {
-        ModeSwitcherContent(state = state, onChoose = onChoose)
+        ModeSwitcherContent(state = state, onChoose = onChoose, onTimer = onTimer)
     }
 }
 
@@ -91,6 +95,7 @@ internal fun ModeSwitcherContent(
     state: ModeSwitcherState,
     onChoose: (String?) -> Unit,
     modifier: Modifier = Modifier,
+    onTimer: ((String, java.time.Duration) -> Unit)? = null,
 ) {
     val automaticActive = stringResource(R.string.home_mode_active).takeIf { state.activeModeId == null }
     val automaticSummary = stringResource(R.string.home_mode_automatic_summary)
@@ -105,6 +110,7 @@ internal fun ModeSwitcherContent(
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
         SheetTitle(text = stringResource(R.string.home_mode_switcher_title))
+        if (onTimer != null && state.modes.isNotEmpty()) ModeTimerRow(state.modes, onTimer)
         SegmentedCardGroup(Modifier.selectableGroup()) {
             item {
                 SettingsRadioRow(
@@ -123,6 +129,20 @@ internal fun ModeSwitcherContent(
                             pinnedSummary.takeIf { state.manualModeId == mode.id },
                         ),
                         selected = state.manualModeId == mode.id,
+                        leadingContent = {
+                            mode.previewMode?.let { preview ->
+                                ModePreviewButton(preview, source = {
+                                    state.previewSource
+                                }, onActivate = onChoose) { app ->
+                                    AppIcon(
+                                        app.id,
+                                        app.label,
+                                        size = DastTheme.listDensity.iconSize,
+                                        desaturated = app.isSuspended,
+                                    )
+                                }
+                            }
+                        },
                         onClick = { onChoose(mode.id) },
                     )
                 }

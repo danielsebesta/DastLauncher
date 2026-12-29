@@ -88,6 +88,8 @@ private fun AppPopupEvent.toHomeEvent(popup: HomeRowPopup): HomeEvent? = when (t
     is AppPopupEvent.LaunchShortcut,
     is AppPopupEvent.PinShortcut,
     AppPopupEvent.Undo,
+    is AppPopupEvent.Snooze,
+    is AppPopupEvent.RuleChanged,
     is AppPopupEvent.OpenNotification,
     is AppPopupEvent.DismissNotification,
     is AppPopupEvent.ClearNotifications,

@@ -30,6 +30,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRo
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.ModeBackground
 import dev.sebesta.dastlauncher.core.model.ModeEditorRules
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
@@ -45,7 +46,6 @@ fun ModeEditorContent(
     nfcAvailable: Boolean,
     onPickFavourites: () -> Unit,
     onPickHide: () -> Unit,
-    onChooseWallpaper: () -> Unit,
     onBindTag: () -> Unit,
     onSave: (LauncherMode) -> Unit,
     onDelete: (LauncherMode) -> Unit,
@@ -67,8 +67,7 @@ fun ModeEditorContent(
                 highlight = highlight,
                 onPickFavourites = onPickFavourites,
                 onPickHide = onPickHide,
-                onChooseWallpaper = onChooseWallpaper,
-                onClearWallpaper = { update(draft.copy(wallpaperRef = null)) },
+                onSelectBackground = { update(draft.copy(background = it, wallpaperRef = null)) },
             )
         }
         SettingsGroup(stringResource(R.string.settings_modes_automatic)) {
@@ -134,8 +133,7 @@ private fun ModeHomeCards(
     highlight: SearchableSetting?,
     onPickFavourites: () -> Unit,
     onPickHide: () -> Unit,
-    onChooseWallpaper: () -> Unit,
-    onClearWallpaper: () -> Unit,
+    onSelectBackground: (ModeBackground) -> Unit,
 ) {
     SettingsCardGroup {
         unindexed {
@@ -159,29 +157,7 @@ private fun ModeHomeCards(
             )
         }
         unindexed {
-            val chosen = draft.wallpaperRef != null
-            SettingsNavigationRow(
-                title = stringResource(R.string.settings_mode_wallpaper),
-                summary = stringResource(
-                    when {
-                        !chosen -> R.string.settings_mode_wallpaper_none
-                        ModeWallpaperReturn.isPossible -> R.string.settings_mode_wallpaper_set
-                        else -> R.string.settings_mode_wallpaper_stays
-                    },
-                ),
-                highlighted = highlight == SearchableSetting.ModeWallpaper,
-                trailingContent = if (chosen) {
-                    {
-                        RemoveButton(
-                            label = stringResource(R.string.settings_mode_wallpaper_clear),
-                            onClick = onClearWallpaper,
-                        )
-                    }
-                } else {
-                    null
-                },
-                onClick = onChooseWallpaper,
-            )
+            ModeBackgroundRow(draft.background, onSelectBackground, highlight == SearchableSetting.ModeWallpaper)
         }
     }
 }
@@ -278,7 +254,6 @@ private fun ModeEditorContentPreview() {
             nfcAvailable = true,
             onPickFavourites = {},
             onPickHide = {},
-            onChooseWallpaper = {},
             onBindTag = {},
             onSave = {},
             onDelete = {},

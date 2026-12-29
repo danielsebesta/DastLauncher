@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">Pravidlá upozornení</string>
+  <string name="ui_rules_whole_app">Všetky upozornenia z tejto aplikácie</string>
+  <string name="ui_rules_channel">Tento kanál</string>
+  <string name="ui_rules_default">Použiť predvolené správanie</string>
+  <string name="ui_rules_normal">Ponechať v paneli oznámení</string>
+  <string name="ui_rules_summary">Presunúť do tichého súhrnu</string>
+  <string name="ui_rules_hide">Skryť na domovskej obrazovke</string>
+  <string name="ui_rules_system">Nastavenia upozornení v Androide</string>
+  <string name="ui_rules_reset">Obnoviť predvolené pravidlá kanálov</string>
+  <string name="ui_rules_disabled">Ak chcete používať súhrn, zapnite „Zoskupiť tiché upozornenia“.</string>
+  <string name="ui_rules_protected">Upozornenia tejto aplikácie vždy zostávajú v paneli oznámení.</string>
+  <string name="ui_rules_description">Pravidlá platia pre nové upozornenia. Hovory, konverzácie a naliehavé výstrahy zostávajú v paneli oznámení.</string>
+  <string name="ui_rules_search">Nájsť aplikáciu</string>
+  <string name="ui_rules_channels">Vlastné pravidlá kanálov</string>
+  <string name="ui_rules_clear_quiet">Vymazať tiché upozornenia</string>
+  <string name="ui_rules_cleared">Tiché upozornenia boli vymazané</string>
+  <string name="ui_rules_undo">Vrátiť</string>
+  <string name="ui_rules_close">Zavrieť</string>
+</resources>

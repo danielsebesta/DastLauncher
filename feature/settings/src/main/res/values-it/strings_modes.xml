@@ -69,12 +69,12 @@
     <item quantity="many">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
     <item quantity="other">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
   </plurals>
-  <string name="settings_modes_intro">Le modalità cambiano preferiti, app nascoste e sfondo.</string>
+  <string name="settings_modes_intro">Le modalità cambiano i preferiti, le app nascoste e lo sfondo della schermata Home.</string>
   <string name="settings_mode_app_work">Lavoro</string>
   <string name="settings_modes_scene_work">Lavoro</string>
   <string name="settings_modes_scene_evening">Sera</string>
   <string name="settings_modes_intro_title">Una Home per ogni momento della giornata</string>
-  <string name="settings_modes_intro_text">Una modalità cambia i preferiti, nasconde le app che ora non servono e può cambiare lo sfondo.</string>
+  <string name="settings_modes_intro_text">Una modalità può cambiare i preferiti, nascondere le app che distraggono e mostrare uno sfondo a tinta unita.</string>
   <string name="settings_modes_card_calm">Meno distrazioni</string>
   <string name="settings_modes_card_calm_text">La sera niente lavoro, al lavoro niente giochi. Le app nascoste restano installate.</string>
   <string name="settings_modes_card_schedule">Segue la tua giornata</string>

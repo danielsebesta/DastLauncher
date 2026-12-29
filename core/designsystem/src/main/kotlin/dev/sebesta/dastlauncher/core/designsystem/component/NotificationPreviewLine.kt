@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.core.designsystem.component
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,7 +35,11 @@ fun NotificationPreviewLine(
         listOf(title, body).filter { it.isNotBlank() }.joinToString(": "),
     )
     val colors = DastTheme.onWallpaperColors
-    Column(modifier = modifier.clearAndSetSemantics { contentDescription = description }) {
+    Column(
+        modifier = modifier.clearAndSetSemantics {
+            contentDescription = description
+        }.padding(top = Spacing.ExtraSmall),
+    ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
             verticalAlignment = Alignment.CenterVertically,

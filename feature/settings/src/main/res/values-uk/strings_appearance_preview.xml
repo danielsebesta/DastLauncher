@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Розмір значків та інтервали</string>
+  <string name="settings_density_compact">Малі</string>
+  <string name="settings_density_normal">Звичайні</string>
+  <string name="settings_density_large">Великі</string>
+  <string name="settings_undo_appearance">Скасувати останню зміну вигляду</string>
+</resources>

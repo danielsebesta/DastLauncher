@@ -59,7 +59,7 @@ fun EmptyState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.Small),
         ) {
-            if (illustration != null) IllustrationImage(illustration, Modifier.size(Sizes.Illustration))
+            if (illustration != null) IllustrationImage(illustration)
             if (icon != null) {
                 Icon(
                     painter = icon,

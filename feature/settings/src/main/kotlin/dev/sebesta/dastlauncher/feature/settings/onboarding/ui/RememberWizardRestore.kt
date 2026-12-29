@@ -16,7 +16,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.designsystem.component.DastLoadingIndicator
 import dev.sebesta.dastlauncher.feature.settings.backup.ANY_FILE
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupEvent
-import dev.sebesta.dastlauncher.feature.settings.backup.BackupStep
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupStepDialogs
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupViewModel
 import dev.sebesta.dastlauncher.feature.settings.backup.progressLabel
@@ -28,20 +27,17 @@ internal fun rememberWizardRestore(
 ): WizardRestore {
     val state by backup.uiState.collectAsStateWithLifecycle()
     val restored by rememberUpdatedState(onRestore)
-    var stopped by rememberSaveable { mutableStateOf(false) }
+    var stage by rememberSaveable { mutableStateOf(WizardRestoreStage.Importing) }
     val answer = { event: BackupEvent ->
-        val report = (state.step as? BackupStep.Done)?.report
+        val previous = stage
+        stage = previous.on(backup.uiState.value.step, event)
         backup.onEvent(event)
-        when {
-            report != null && !report.wroteNothing -> restored()
-            event.endsWithoutWriting -> stopped = true
-        }
+        if (stage != previous && stage == WizardRestoreStage.Restored) restored()
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         answer(uri?.let { BackupEvent.ImportSourceChosen(it) } ?: BackupEvent.ImportCancelled)
     }
     val open = {
-        stopped = false
         runCatching { picker.launch(arrayOf(ANY_FILE)) }.onFailure { answer(BackupEvent.PickerMissing) }
         Unit
     }
@@ -60,12 +56,8 @@ internal fun rememberWizardRestore(
             if (event == BackupEvent.ChooseAnotherFileRequested) open()
         },
     )
-    return WizardRestore(stopped, open)
+    return WizardRestore(stopped = stage == WizardRestoreStage.Stopped) {
+        stage = WizardRestoreStage.Importing
+        open()
+    }
 }
-
-internal val BackupEvent.endsWithoutWriting: Boolean
-    get() = this == BackupEvent.ImportCancelled ||
-        this == BackupEvent.ImportPasswordCancelled ||
-        this == BackupEvent.RestoreCancelled ||
-        this == BackupEvent.Dismissed ||
-        this == BackupEvent.PickerMissing

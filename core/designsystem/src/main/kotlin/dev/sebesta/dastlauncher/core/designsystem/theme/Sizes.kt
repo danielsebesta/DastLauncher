@@ -33,6 +33,7 @@ object Sizes {
     val NotificationAvatar = 40.dp
 
     val NotificationAvatarSmall = 20.dp
+    val NotificationCountMin = 20.dp
 
     val NotificationImage = 64.dp
     val UnreadMarker = 8.dp
@@ -40,7 +41,8 @@ object Sizes {
 
     val LetterBubbleCompact = 40.dp
     val EmptyStateIcon = 48.dp
-    val Illustration = 160.dp
+    val Illustration = 112.dp
+    val GuideIllustration = 144.dp
 
     val BrandLogo = 96.dp
     val RowIcon = 24.dp

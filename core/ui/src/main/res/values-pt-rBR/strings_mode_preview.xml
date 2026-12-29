@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_mode_preview">Prévia de %1$s</string>
+  <string name="ui_mode_activate">Ativar modo</string>
+  <string name="ui_mode_back">Voltar</string>
+  <string name="ui_mode_favourites">Favoritos</string>
+  <string name="ui_mode_apps">Apps</string>
+  <string name="ui_mode_empty">Nenhum app visível</string>
+  <string name="ui_mode_loading">Carregando apps</string>
+  <string name="ui_mode_wallpaper_missing">Plano de fundo indisponível</string>
+</resources>

@@ -1,18 +1,22 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
 import android.content.Context
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.MessageAttachment
+import dev.sebesta.dastlauncher.core.model.NoticeOptions
+import dev.sebesta.dastlauncher.core.model.NoticeRule
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.data.notifications.model.SheetSummary
 import dev.sebesta.dastlauncher.feature.glance.R
 import org.junit.Assert.assertEquals
@@ -58,10 +62,42 @@ internal class NotificationSummaryContentTest {
         NotificationSummaryUiState(open = true, accessGranted = true, groups = groups.toList(), nowMillis = 2_000L)
 
     @Test
+    fun collectedItemsDoNotOfferSystemSnooze() {
+        val options = NoticeOptions("chat", "Chat", "news", "News")
+        show(withGroups(group(note("a", "Alice").copy(options = options, collected = true))))
+
+        compose.onNodeWithText("Alice").performSemanticsAction(SemanticsActions.OnLongClick)
+        compose.onNodeWithText(context.getString(UiR.string.ui_snooze)).assertDoesNotExist()
+    }
+
+    @Test
+    fun activeItemCanBeSnoozedFromTheSummary() {
+        val options = NoticeOptions("chat", "Chat", "news", "News")
+        show(withGroups(group(note("a", "Alice").copy(options = options, clearable = true))))
+
+        compose.onNodeWithText("Alice").performSemanticsAction(SemanticsActions.OnLongClick)
+        compose.onNodeWithText(context.getString(UiR.string.ui_snooze)).performScrollTo().performClick()
+        compose.onNodeWithText(context.getString(UiR.string.ui_snooze_hour)).performScrollTo().performClick()
+        assertEquals(listOf(NotificationSummaryEvent.Snooze("a", NoticeSnooze.Hour)), events)
+    }
+
+    @Test
+    fun longPressAppliesARuleToTheChannelWithoutOpeningTheNotification() {
+        val options = NoticeOptions("chat", "Chat", "news", "News", collectionEnabled = true)
+        show(withGroups(group(note("a", "Alice").copy(options = options))))
+
+        compose.onNodeWithText("Alice").performSemanticsAction(SemanticsActions.OnLongClick)
+        compose.onNodeWithText(context.getString(UiR.string.ui_rules_hide)).performScrollTo().performClick()
+
+        val change = NoticeRuleChange(options, NoticeRule.Hide, wholeApp = false)
+        assertEquals(listOf(NotificationSummaryEvent.RuleChanged(change)), events)
+    }
+
+    @Test
     fun theAppHeaderOpensTheApp() {
         show(withGroups(group(note("a", "Alice", "On my way"))))
 
-        compose.onNodeWithText(context.getString(R.string.glance_summary_group_header, "Chat", 1)).performClick()
+        compose.onNodeWithText("Chat").performClick()
 
         assertEquals(listOf(NotificationSummaryEvent.AppTapped(chat)), events)
     }
@@ -79,11 +115,9 @@ internal class NotificationSummaryContentTest {
     fun aRowsButtonDismissesJustThatNotification() {
         show(withGroups(group(note("a", "Alice"), note("b", "Bob"))))
 
-        compose.onAllNodesWithContentDescription(
-            context.getString(R.string.glance_summary_dismiss_notification, "Chat"),
-        )
-            .onFirst()
-            .performClick()
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.glance_summary_dismiss_notification, "Chat · 1/2"),
+        ).performClick()
 
         assertEquals(listOf(NotificationSummaryEvent.NotificationDismissed("a")), events)
     }
@@ -132,6 +166,45 @@ internal class NotificationSummaryContentTest {
     }
 
     @Test
+    fun theFooterClearsQuietNotifications() {
+        show(withGroups(group(note("a", "Alice").copy(collected = true))))
+
+        compose.onNodeWithText(context.getString(UiR.string.ui_rules_clear_quiet)).performScrollTo().performClick()
+
+        assertEquals(listOf(NotificationSummaryEvent.QuietClear.Requested), events)
+    }
+
+    @Test
+    fun normalNotificationsOfferNoQuietClear() {
+        show(withGroups(group(note("a", "Alice"))))
+
+        compose.onNodeWithText(context.getString(UiR.string.ui_rules_clear_quiet)).assertDoesNotExist()
+    }
+
+    @Test
+    fun aPendingClearOffersUndoEvenWhenTheListIsEmpty() {
+        show(withGroups().copy(pendingQuietClearId = 7L))
+
+        compose.onNodeWithText(context.getString(UiR.string.ui_rules_cleared)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(UiR.string.ui_rules_undo)).performClick()
+        compose.waitForIdle()
+
+        assertEquals(listOf(NotificationSummaryEvent.QuietClear.Undone(7L)), events)
+    }
+
+    @Test
+    fun aPendingClearExpiresWithTheSnackbar() {
+        show(withGroups().copy(pendingQuietClearId = 7L))
+        compose.waitForIdle()
+        assertEquals(emptyList<NotificationSummaryEvent>(), events)
+
+        compose.mainClock.advanceTimeBy(SNACKBAR_GONE_MILLIS)
+        compose.waitForIdle()
+
+        assertEquals(listOf(NotificationSummaryEvent.QuietClear.Expired(7L)), events)
+    }
+
+    @Test
     fun noNotificationsShowsTheEmptyState() {
         show(NotificationSummaryUiState(open = true, accessGranted = true))
 
@@ -146,5 +219,9 @@ internal class NotificationSummaryContentTest {
         compose.onNodeWithText(context.getString(R.string.glance_summary_access_not_now)).performClick()
 
         assertEquals(listOf(NotificationSummaryEvent.AllowAccess, NotificationSummaryEvent.Dismissed), events)
+    }
+
+    private companion object {
+        const val SNACKBAR_GONE_MILLIS = 15_000L
     }
 }

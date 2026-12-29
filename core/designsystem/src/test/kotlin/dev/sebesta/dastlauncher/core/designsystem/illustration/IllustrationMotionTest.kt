@@ -3,10 +3,12 @@ package dev.sebesta.dastlauncher.core.designsystem.illustration
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -30,6 +32,18 @@ class IllustrationMotionTest {
     val composeRule = createComposeRule()
 
     @Test
+    fun compactPicturesKeepTheirLandscapeProportions() {
+        composeRule.setContent {
+            DastLauncherTheme(reducedMotion = true) {
+                Box(Modifier.fillMaxSize()) {
+                    IllustrationImage(Illustration.NoNotifications, Modifier.testTag(PICTURE))
+                }
+            }
+        }
+        composeRule.onNodeWithTag(PICTURE).assertWidthIsEqualTo(112.dp).assertHeightIsEqualTo(77.dp)
+    }
+
+    @Test
     fun theFlowerTurnsWhileThePictureIsOnScreen() {
         assertFalse(looksTheSameAfterAWhile())
     }
@@ -51,7 +65,7 @@ class IllustrationMotionTest {
                 Box(Modifier.fillMaxSize()) {
                     IllustrationImage(
                         Illustration.ModesOverview,
-                        Modifier.offset(y = top).size(200.dp).testTag(PICTURE),
+                        Modifier.offset(y = top).width(200.dp).testTag(PICTURE),
                     )
                 }
             }

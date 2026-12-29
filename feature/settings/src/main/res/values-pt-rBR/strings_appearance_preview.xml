@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Tamanho e espaço entre ícones</string>
+  <string name="settings_density_compact">Pequeno</string>
+  <string name="settings_density_normal">Padrão</string>
+  <string name="settings_density_large">Grande</string>
+  <string name="settings_undo_appearance">Desfazer a última mudança na aparência</string>
+</resources>

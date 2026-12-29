@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_snooze">Odłóż powiadomienie</string>
+  <string name="ui_snooze_short">15 minut</string>
+  <string name="ui_snooze_hour">1 godzina</string>
+  <string name="ui_snooze_today">Dzisiaj o %1$s</string>
+  <string name="ui_snooze_tomorrow">Jutro o %1$s</string>
+</resources>

@@ -27,7 +27,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
@@ -118,7 +117,7 @@ private fun FolderCount(count: String) {
 @Composable
 private fun FolderIcons(members: List<HomeFolderMember>, landsInIcons: Boolean) {
     val shownRows = remember(members) { members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW) }
-    AppIconContainer(size = Sizes.HomeRowIcon, plate = true) {
+    AppIconContainer(size = DastTheme.listDensity.iconSize, plate = true) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val iconSize = if (members.size == 1) maxWidth else (maxWidth - HomeTokens.FolderIconGap) / ICONS_PER_ROW
             Column(

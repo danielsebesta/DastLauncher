@@ -362,3 +362,7 @@ These clauses extend section 2 for milestone M7 Wave 2. Together with the behavi
 6. **Adaptive pack art.** A pack drawable that decodes as an adaptive icon follows rule 17: Icon shape applies. With the System shape the device's mask is used. With any other shape the pack layers are rasterized and clipped to that shape. Ordinary pack bitmaps and vectors still follow rule 34 (no plate, fitted, not cropped).
 
 7. **Preset icon sources (API only).** `IconSourcePreset` in `data/icons` lists the two built-in sources: `material_you` (themed glyphs, the default) and `original` (the apps' own icons). Each has an English and Czech label resource. Category default symbols (`MaterialSymbolCategoryDefaults`) stay unwired. No settings row uses these presets in 1.0.
+
+## Missing icons
+
+When a pack is selected, Missing icons lists visible apps without usable artwork across the configured pack order. A valid per-app choice takes precedence. Selecting an app opens the replacement picker and offers Undo after a successful change. Hidden, archived, paused and Private Space apps stay out of the list.

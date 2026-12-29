@@ -248,4 +248,4 @@ These clauses extend section 2 for milestone M7 Wave 2. They are the contract in
 
 6. **Adaptive pack art.** A pack drawable that decodes as an adaptive icon follows rule 17: Icon shape applies. With System shape the device's mask is used; with any other shape the pack layers are rasterised and clipped to that shape. Ordinary pack bitmaps and vectors still follow rule 34 (no plate, fitted, not cropped).
 
-7. **Preset icon sources (API only).** `IconSourcePreset` in `data/icons` lists the two built-in sources: `material_you` (themed glyphs, the default) and `original` (the apps' own icons). Each has an English and Czech label resource. Category default symbols (`MaterialSymbolCategoryDefaults`) stay unwired until the picker wires them. No settings row uses these presets in 1.0.
+7. **Preset icon sources (API only).** `IconSourcePreset` in `data/icons` lists the two built-in sources: `material_you` (themed glyphs, the default) and `original` (the apps' own icons). Each has an English and Czech label resource. Category default symbols (`MaterialSymbolCategoryDefaults`) stay unwired. No settings row uses these presets in 1.0.

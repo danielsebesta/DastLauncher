@@ -810,11 +810,6 @@ class AppSheetViewModelTest {
             viewModel.options()!!.content.iconPicker.packs,
         )
 
-        val symbol = AppPopupEvent.ChooseIcon(IconChoice.Symbol("home")).toHomeEvent(maps)
-        viewModel.onEvent(symbol!!)
-        runCurrent()
-        assertEquals(listOf(maps.id to PerAppIconChoice.BundledSymbol("home")), choices.set)
-
         val pack = AppPopupEvent.ChooseIcon(IconChoice.Pack("example.pack", "inbox", themed = true)).toHomeEvent(maps)
         viewModel.onEvent(pack!!)
         runCurrent()

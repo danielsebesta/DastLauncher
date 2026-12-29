@@ -120,7 +120,6 @@
   <string name="apppopup_icon_system_summary">Ikoncsomag vagy az alkalmazás alapértelmezett ikonja</string>
   <string name="apppopup_heading_icon_packs">Ikoncsomagok</string>
   <string name="apppopup_icon_themed">Témázott ikoncsomag</string>
-  <string name="apppopup_heading_symbols">Szimbólumok</string>
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">1–2 betű</string>
   <string name="apppopup_monogram_apply">Monogram használata</string>

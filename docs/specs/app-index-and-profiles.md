@@ -31,7 +31,7 @@ Every surface (favorites, the app list, the rail, search and the app sheet) read
 | App the system lists as an "app info" entry (it requests permissions, but its launcher activity is turned off) | Yes | Like an ordinary app | The system opens the app's info page |
 | Disabled app | No | Not shown | Returns when it is enabled again (rule 14) |
 | Suspended app (app timer, focus mode, device policy) | Yes | Desaturated; TalkBack reads "paused" (rule 39) | Asks the system to open it; the system shows its own explanation |
-| Archived app (Android 15+) | Yes | Dimmed, with the system's cloud overlay and an "Archived" tag | The system confirms and restores it; the row shows "Restoring n %" until it is installed |
+| Archived app (Android 15+) | Yes | Dimmed, with the system's cloud overlay and an "Archived" tag | The system confirms and restores it; an "n %" tag shows the progress until it is installed |
 | App still loading after an incremental install (Android 12+) | Yes | A "n %" tag | Opens; the system handles the wait |
 | App being installed for the first time | No | Not shown | Appears once it is installed (rule 9) |
 | Instant app | No | Not shown | Not applicable |
@@ -137,7 +137,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 30. A custom label does not change when the app is updated or the system language changes.
 31. Visibility has three levels, set per entry from the app sheet or the hidden-apps page: everywhere (the default), search only, and never.
 32. Search only: the entry is not in the app list or on the rail, and appears in search like any other entry.
-33. Never: the entry is not in the app list, on the rail or in search. It appears only on the hidden-apps page, and in search while the "Hidden" filter chip is on.
+33. Never: the entry is not in the app list, on the rail or in search. It appears only on the hidden-apps page.
 34. **Choice:** hiding never removes an entry from favorites or folders. Reason: hiding is about the list, and removing a favorite is a separate, visible action.
 35. After an entry is hidden, a snackbar offers Undo.
 36. A section with no visible entries disappears from both the list and the rail.
@@ -151,7 +151,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 
 ### Work profile
 
-41. **Choice:** work apps are mixed into the same A–Z list, each with the system's work badge on its icon. Reason: the plan rules out tabs, and the badge plus the spoken word "work" identify these apps.
+41. **Choice:** work apps are mixed into the same A–Z list, each with the system's work badge on its icon. Reason: the list has no tabs, and the badge plus the spoken word "work" identify these apps.
 42. Search marks work results the same way. Work apps can be favorites, and can be renamed, hidden and given custom icons, just like personal apps.
 43. Whenever a work profile exists, a "Work apps" row follows the "#" section. It holds a switch for on or paused.
 44. Pausing and resuming take effect when the system confirms them. The system may ask for the work credential first. All work entries change state within 1 s of the system broadcast.
@@ -181,7 +181,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 
 ### DastLauncher's own entry
 
-62. DastLauncher's own settings entry is an ordinary entry in the index. It appears in the A–Z list under its name, as the way to settings that rule 13 of the settings spec lists first. Its app sheet offers no "Hide", no "Rename" and no "Uninstall" (settings spec rule 71). A hidden-level import of its own entry is ignored. It opens the settings activity, not home.
+62. DastLauncher's own settings entry is an ordinary entry in the index. It appears in the A–Z list under its name, as one of the routes to settings in rule 13 of the settings spec. Its app sheet offers no "Hide", no "Rename" and no "Uninstall" (settings spec rule 71). A hidden-level import of its own entry is ignored. It opens the settings activity, not home.
 
 ### Private Space in memory
 
@@ -194,7 +194,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 | State | What shows | Way out |
 |---|---|---|
 | Loading (first snapshot not done) | A loading indicator in place of list rows; favorites with cached labels; rail letters inactive | The snapshot completes |
-| Error (cold-start snapshot still failing after 10 s) | "Can't read your apps right now" with Retry; favorites still open apps | Retry, or an automatic retry succeeds |
+| Error (cold-start snapshot still failing after 10 s) | "Couldn't load apps" with Retry; favorites still open apps | Retry, or an automatic retry succeeds |
 | Empty (every entry hidden) | "All apps are hidden" with "Show hidden apps" | Opens the hidden-apps page |
 | No home role | Work switch disabled with an explanation; no Private section | "Set as home app" |
 | Work paused; Private Space locked or hidden | Rules 45, 50 and 54 | Switch or "Turn on"; Unlock, or the search result in rule 55 |
@@ -206,9 +206,8 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 | Setting | Where | Default |
 |---|---|---|
 | Hidden apps: every hidden entry and its level, which can be changed or unhidden | Settings > Home screen | None hidden |
-| Mark new apps (rules 38–40) | Settings > Apps | On |
-| Work apps paused | The work row in the list; Settings > Apps | Follows the system |
-| Hide private space when locked (Android 15 only; on 16+ the row opens the system setting) | Settings > Apps | Off |
+| Work apps paused | The work row in the list | Follows the system |
+| Hide private space when locked (Android 15 only; on 16+ the row opens the system setting) | Settings > Profiles & privacy | Off |
 | Sort by usage (rule 27a) | Settings > Alphabet rail | Off |
 
 ## 5. Accessibility
@@ -220,7 +219,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 - At 200 % font scale, tags wrap below the label and no text is cut off.
 - With reduced motion, entries appear and disappear without animation.
 - RTL: rows mirror, and section labels of RTL scripts are shown in their own direction.
-- Keyboard: arrow keys move between rows, Enter opens, and the context-menu key or Shift+F10 opens the app sheet (Shift+Enter opens the row popup).
+- Keyboard: arrow keys move between rows, Enter opens, and the context-menu key, Shift+F10 or Shift+Enter opens the row popup. "More options" in the popup opens the app sheet.
 
 ## 6. Platform notes
 
@@ -270,7 +269,7 @@ Android 15's launcher requirements are confirmed on the behavior changes page: a
 
   Also a label cache: identity, language, package update stamp and label.
 - **Files:** icon images the user picked, in private app storage.
-- **Settings:** "Mark new apps" and, on Android 15, "Hide private space when locked".
+- **Settings:** on Android 15, "Hide when locked" for the private space.
 - **Backup export:** customizations, with the profile written as "personal" or "work". On restore, work entries map to the current work profile, or are dropped if there is none. The export never includes the label cache, tombstones, anything private, or the hide-private setting, because exporting that setting would reveal that a space exists.
 
 ## 8. Acceptance criteria
@@ -285,14 +284,14 @@ Android 15's launcher requirements are confirmed on the behavior changes page: a
 8. Runtime language change from English to Czech with the list open: within 2 s, "Chat" moves after "Čtečka" inside C (Czech order), and no Č or Ch section appears; labels are in Czech; custom names, favorite order and visibility are unchanged. Switching back restores the English sections.
 9. The 36 examples above pass as table-driven tests on API 29 and API 37.
 10. Renaming "Spotify" to "Hudba" files it under H; searching "spot" still finds it; "Reset name" returns it to S.
-11. Search only: absent from the list and the rail, present in search. Never: absent from all three, shown with the "Hidden" chip; a hidden favorite stays on home.
+11. Search only: absent from the list and the rail, present in search. Never: absent from all three, shown only on the hidden-apps page; a hidden favorite stays on home.
 12. `pm disable-user` tombstones an app's favorite and `pm enable` restores it to the same slot. `pm suspend` shows the paused look within 1 s and a tap shows the system dialog; `pm unsuspend` restores it.
 13. An update that renames a single-activity app's launcher activity keeps its favorite and custom name. A package with two launcher activities gives two entries, and hiding one leaves the other visible.
 14. Work profile: pausing from the row dims work apps within 1 s; tapping one, then "Turn on", opens it after the profile resumes. Without the home role, the switch is disabled and the app does not crash.
 15. Private Space (Android 15+ emulator): when locked, only the header shows, and searching a private app's name returns nothing. When the system locks the space on screen-off, no private name remains on screen or in search within 1 s.
 16. Unlock the space, launch a private app, lock the space, kill the process and export a backup. After these steps, no private package name or label appears anywhere in the database, settings, files, cache directories, logs or the export (grep).
 17. On Android 16+ with the system's hide setting on, the locked space shows no header, and searching "soukromý prostor" offers unlock.
-18. An archived app shows the archived look; a tap leads to the system confirmation and "Restoring n %", then the normal look.
+18. An archived app shows the archived look; a tap leads to the system confirmation and an "n %" tag, then the normal look.
 19. Uninstall opens the system dialog: Cancel changes nothing, and confirming removes the entry. A system app offers no Uninstall.
 20. TalkBack reads "Gmail, work, paused" for a paused work app.
 21. The merged manifest contains no `QUERY_ALL_PACKAGES` and no `INTERNET` (build check).

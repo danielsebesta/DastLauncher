@@ -1,12 +1,12 @@
 # Widgets
 
-Functional spec for milestone M6. It follows the template and vocabulary in [README.md](README.md). Sources: the plan sections 1–5, the notes on Grace, ARK, Niagara, Kvaesitso and Victoria in research/, [settings-backup-onboarding.md](settings-backup-onboarding.md), and official Android documentation (section 6 and Platform references).
+Functional spec for milestone M6. It follows the template and vocabulary in [README.md](README.md). Sources: [settings-backup-onboarding.md](settings-backup-onboarding.md) and official Android documentation (section 6 and Platform references).
 
 ## 1. Purpose
 
 The user can host real Android app widgets on a list-first, one-handed launcher that has no 2D desktop grid. Widgets:
 
-- live inline on Home, on a dedicated scrollable Widget page, stacked horizontally, or inside a Row popup;
+- live inline on Home, stacked horizontally, in place of the clock, on the whole screen, or inside a Row popup;
 - can be resized cleanly in height;
 - use the system rounded corners on Android 12+;
 - survive process death and backup restores, because DastLauncher saves the provider, not only the widget ID that is local to the device;
@@ -17,25 +17,22 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 ### 2.1 Where widgets live (no grid)
 
 1. DastLauncher uses **one `AppWidgetHost`** instance (with one fixed host ID) across every surface. There is no 2D cell grid and no multi-page home desktop.
-2. Widgets live in three places:
-   - **Home inline slot** (optional, setting On by default):
-     - On compact and medium windows, it is the first item of the home column: under the Glance header, and above the Media card (when present) and the Favorites.
-     - **Post-1.0** (PLAN section 3): on expanded windows (`>= 840 dp`), it is inside the supporting pane instead. In 1.0, the one-column layout applies at every width.
-     - On compact and medium windows, it holds at most **one** widget or **one** widget stack, so Favorites always stay within thumb reach in the lower part of the screen.
-     - It leaves a horizontal margin that keeps the Rail's touch strip clear (`niagara.md` §8).
-   - **Widget page** (optional, setting On by default): a separate single-column list of widgets and widget stacks that scrolls vertically.
-     - The user opens it by swiping toward the non-thumb side on Home, with the Home menu item `"Widgets"`, or with an accessibility action.
-     - Post-1.0: on expanded windows (`>= 840 dp`), the supporting pane shows Glance and the Widget page list together, with no swipe needed. It stays completely on one side of any hinge (`PLAN.md` §4).
+2. Widgets live in these places:
+   - **Home:** in the home column, under the Glance header and above the Media card (when present) and the Favorites.
+     - Home can hold several widgets and widget stacks ("Add another widget").
+     - A widget can also replace the clock ("Replace clock") or fill the screen ("Fill screen").
+     - It leaves a horizontal margin that keeps the Rail's touch strip clear.
+     - **Post-1.0:** on expanded windows (`>= 840 dp`), it is inside the supporting pane instead. In 1.0, the one-column layout applies at every width.
    - **Row popup** (at most **one** widget per app): added with the App sheet's `"Add widget"` action, which shows only that app's providers. The widget is shown in that app's Row popup (the popup that grows out of the row on a row swipe, [app-popup.md](app-popup.md) rule 55), above notifications and shortcuts. Its height is at most 30 % of the window height.
 3. Every hosted widget fills the column width.
-   - On Home inline, it has the same side margins as the rows and the player card, so it ends before the Rail with either thumb side. A stack does the same, page by page.
+   - On Home, it has the same side margins as the rows and the player card, so it ends before the Rail with either thumb side. A stack does the same, page by page.
    - "Full width" in the widget's options removes both margins. It also moves the padding that Android puts inside every widget out past the edges, so the widget itself touches both sides of the screen. Only then may the widget reach under the Rail.
    - The switch is not shown for a widget that replaces the clock, because the header already gives it its whole width.
    - Height is set explicitly in dp, and the user can resize it.
 
 ### 2.2 Widget stacks
 
-4. Widget stacks are supported in the **Home inline slot** and as items on the **Widget page**. A stack holds **2 to 6** widgets. Row popup widgets do not stack.
+4. Widget stacks are supported on Home. A stack holds **2 to 6** widgets. Row popup widgets do not stack.
 5. A stack is a horizontal pager (`HorizontalPager`).
    - The page that leaves shrinks to 92 % and fades, while the next page grows in. With reduced motion, pages only slide.
    - Under the stack, outside the height of the widgets, a 24 dp row shows one dot per page. The current page's dot is a pill that stretches from dot to dot as the page moves.
@@ -44,7 +41,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 6. **Uniform height:** a stack's height is the height of its tallest member (or the stack height that the user set), limited to the viewport bounds. So paging between widgets never moves the Favorites or widgets below the stack.
 7. **Touch arbitration:**
    - A horizontal drag inside a stack pages the stack. A drag that starts inside the Rail's touch strip is the exception: it belongs to the Rail.
-   - A vertical drag inside a scrollable widget (`ListView` / `GridView` / collection widget) goes to the widget if the widget can scroll in that direction. Otherwise it scrolls the Widget page or triggers Home's vertical gestures.
+   - A vertical drag inside a scrollable widget (`ListView` / `GridView` / collection widget) goes to the widget if the widget can scroll in that direction. Otherwise it triggers Home's vertical gestures.
 8. **Stack management:** "Add to stack" (for a single widget) and "Edit stack" (for a stacked one) in the widget's options open the stack editor.
    - The editor is a sheet that lists the pages in their order, each with a picture, its name and its position.
    - A page's buttons move it up or down, or remove it from the stack.
@@ -56,10 +53,10 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 ### 2.3 Adding, binding and configuration
 
 9. **Widget picker:**
-   - It opens from the Home menu item `"Add widget"`, from `"Add"` in the Widget page Edit mode, from Settings > Widgets > `"Manage widgets"`, or from `"Add widget"` in an App sheet (filtered to that app).
+   - It opens from `"Widgets"` in the Home menu, `"Add custom widget"` in the header's menu, `"Add another widget"` in the widget's options, or `"Add widget"` in an App sheet (filtered to that app).
    - It lists the installed providers from `AppWidgetManager.getInstalledProvidersForProfile` for the personal profile and any active work or clone profile. Work providers have the work badge.
    - Providers are grouped by app. The user can search by app label or widget label.
-9a. **Picker rail:** the picker's alphabet is Home's rail ([home-and-rail.md](home-and-rail.md) section 2.4), drawn on the sheet's surface (maintainer decision, 2026-12-24).
+9a. **Picker rail:** the picker's alphabet is Home's rail ([home-and-rail.md](home-and-rail.md) section 2.3), drawn on the sheet's surface (maintainer decision, 2026-12-24).
     - It has the same letters at the same height on the screen, with the same size, spacing, bow, letter bubble and haptics, on the thumb side set for Home.
     - So the sheet always takes the whole height, and the rail runs beside its title and search field.
     - A Home letter that has no widgets is drawn at 32 %. It opens the next section that has widgets, or the last one. Keys and TalkBack skip it.
@@ -91,7 +88,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
     - Before calling `startAppWidgetConfigureActivityForResult`, DastLauncher saves a **pending-config** row in Room with `appWidgetId`, the target surface or stack, `provider`, `profileKind`, and `heightDp`. It also stores `requestCode -> placementUuid` in `SavedStateHandle`.
     - Android may kill DastLauncher while the user is on the provider's configuration screen, and then recreate the activity when configuration finishes. In that case, DastLauncher matches the returned `requestCode` against the saved pending-config row. On `RESULT_OK`, it commits the row. On `RESULT_CANCELED`, it calls `deleteAppWidgetId(appWidgetId)` and removes the row.
     - The user may also leave configuration without an activity result (for example, by a force-stop or a device reboot during configuration). On a cold start, DastLauncher first confirms that no configuration result is pending. It then finds leftover pending-config rows and removes them with `deleteAppWidgetId(appWidgetId)`.
-14. **Reconfiguration:** whenever `providerInfo.configure != null` and `WIDGET_FEATURE_RECONFIGURABLE` (API 28+) is set, the widget's edit menu shows `"Reconfigure"` and launches `startAppWidgetConfigureActivityForResult` for the existing `appWidgetId`.
+14. **Reconfiguration:** whenever `providerInfo.configure != null` and `WIDGET_FEATURE_RECONFIGURABLE` (API 28+) is set, the widget's options show `"Configure"`, which launches `startAppWidgetConfigureActivityForResult` for the existing `appWidgetId`.
 
 ### 2.4 Sizing, resize and rounded corners
 
@@ -104,7 +101,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
     - On API 31+, pass `List<SizeF>` (`OPTION_APPWIDGET_SIZES`) along with `OPTION_APPWIDGET_MIN_WIDTH`, `MAX_WIDTH`, `MIN_HEIGHT`, and `MAX_HEIGHT` matching the single-column width and assigned height in dp.
     - Below API 31, pass the `minWidth`, `minHeight`, `maxWidth`, `maxHeight` bounds.
 17. **Resizing:**
-    - Resizing starts when the user taps `"Resize"` in the widget's edit toolbar or enters Edit mode on the Widget page.
+    - Resizing starts when the user taps `"Resize"` in the widget's options.
     - **Outline:** an outline with top and bottom drag handles is drawn around the widget. It lies over the widget and takes no space, so nothing on Home moves when resizing starts or ends. It fades in and out (maintainer request, 2026-12-24).
     - **Dragging:**
       - The edges follow the finger to the pixel, with no touch slop and no snapping.
@@ -123,17 +120,17 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
     - DastLauncher respects `providerInfo.resizeMode`. If `RESIZE_VERTICAL` is absent (`RESIZE_NONE` or `RESIZE_HORIZONTAL` only), resizing is disabled and `"Fixed height"` is shown. There is no horizontal resizing in 1.0, because DastLauncher uses a single-column layout.
     - The height is limited to the range from `effectiveMinHeight` to `effectiveMaxHeight`. `heightDp` is saved in Room when resizing is idle, or at once for an accessibility action.
 18. **Rounded corners on API 31+:**
-    - On Android 12 (API 31) and later, DastLauncher reads `@android:dimen/system_app_widget_background_radius`, limits it to the host's corner cap, and clips each `AppWidgetHostView` container to that corner radius with `clipToOutline = true` (`PLAN.md` §5). Providers that use `system_app_widget_background_radius` and `system_app_widget_inner_radius` line up naturally. Old rectangular widgets get clean rounded corners with no overlapping edges.
+    - On Android 12 (API 31) and later, DastLauncher reads `@android:dimen/system_app_widget_background_radius`, limits it to the host's corner cap, and clips each `AppWidgetHostView` container to that corner radius with `clipToOutline = true`. Providers that use `system_app_widget_background_radius` and `system_app_widget_inner_radius` line up naturally. Old rectangular widgets get clean rounded corners with no overlapping edges.
 
 ### 2.5 Pin-widget requests
 
 19. When another app sends `LauncherApps.ACTION_CONFIRM_PIN_APPWIDGET` (requires DastLauncher to hold the Home role), DastLauncher reads `LauncherApps.getPinItemRequest(intent)`. If null or `requestType != PinItemRequest.REQUEST_TYPE_APPWIDGET`, it finishes immediately.
-20. Shows a confirmation modal bottom sheet showing the provider's name, app icon/work badge, preview (`2.3` rule 10), and destination selector (`"Home"` or `"Widget page"`, defaulting to `"Widget page"` if the Home inline slot is already occupied or `"Widget page"` is enabled), with `"Add widget"` (filled) and `"Cancel"` (text).
+20. Shows a confirmation modal bottom sheet showing the provider's name, app icon/work badge and preview (`2.3` rule 10), with the title `"Add widget to home screen?"`, `"Add widget"` (filled) and `"Cancel"` (text).
 21. On `"Add widget"`: allocates `appWidgetId`, calls `request.accept(Bundle().apply { putInt(EXTRA_APPWIDGET_ID, appWidgetId) })`, runs configuration if required (`2.3` rule 12), and persists the placement. If `accept()` returns `false` or the user taps `"Cancel"`, deletes `appWidgetId` and closes.
 
 ### 2.6 Recovery cases and lifecycle
 
-22. `appWidgetHost.startListening()` runs in `onStart()` (whenever Home or the Widget page is active) and `appWidgetHost.stopListening()` runs in `onStop()`.
+22. `appWidgetHost.startListening()` runs in `onStart()` (whenever Home is active) and `appWidgetHost.stopListening()` runs in `onStop()`.
 23. **Orphan ID sweep:** on startup, after the Room placements and the app index are loaded, compare `appWidgetHost.getAppWidgetIds()` with the IDs saved in Room (excluding active pending-config rows). Call `deleteAppWidgetId(id)` on every orphan ID.
 24. **Provider uninstalled vs updating:**
     - When `AppWidgetManager.getAppWidgetInfo(id)` returns `null` (or `onAppWidgetRemoved` fires), check `App index` / `LauncherApps.Callback`. If the provider's package is in the middle of an update (`ACTION_PACKAGE_REPLACED` / `onProviderChanged`), show `"Updating widget…"` for a short time, and create the `AppWidgetHostView` again when the update finishes.
@@ -167,8 +164,8 @@ TalkBack reads the label and status line as one stop and each button as its own 
 
 ### 2.7 Work profile and Private Space
 
-28. **Work profile (and clone profiles):** work widgets are listed in the picker with the system work badge, bound with the work profile's `UserHandle`, and configured via `startAppWidgetConfigureActivityForResult`. While the work profile is **paused** (`UserManager.isQuietModeEnabled`), work widgets stay in place under a dimmed `"Work apps paused"` overlay with a `"Turn on"` tap target; touches do not reach the widget underneath. When the profile is resumed, the views refresh automatically.
-29. **Private Space (Android 15+):** Android does not allow home-screen widgets from Private Space apps, and DastLauncher stores nothing about Private Space. Private Space profiles are excluded from the widget picker, Home, the Widget page, Row popups, and pin requests.
+28. **Work profile (and clone profiles):** work widgets are listed in the picker with the system work badge, bound with the work profile's `UserHandle`, and configured via `startAppWidgetConfigureActivityForResult`. While the work profile is **paused** (`UserManager.isQuietModeEnabled`), work widgets stay in place. When the profile is resumed, the views refresh automatically.
+29. **Private Space (Android 15+):** Android does not allow home-screen widgets from Private Space apps, and DastLauncher stores nothing about Private Space. Private Space profiles are excluded from the widget picker, Home, Row popups, and pin requests.
 
 ### 2.8 The host view and touches
 
@@ -179,7 +176,7 @@ TalkBack reads the label and status line as one stop and each button as its own 
 31. **Touch hand-off.**
     - A touch that starts on a widget is undecided until it passes the touch slop or the long-press time, as on a row (home-and-rail rule 41). Until then, the widget's children get the touch.
     - When the arbiter claims the touch, the subclass takes it from the children, who receive a cancel.
-    - A widget can ask its parent not to intercept (a child calls the platform's disallow-intercept request). It then keeps the touch for as long as it asks. The long-press is the exception: the user can always use it to reach "Resize", "Reconfigure" and "Remove" (rule 8).
+    - A widget can ask its parent not to intercept (a child calls the platform's disallow-intercept request). It then keeps the touch for as long as it asks. The long-press is the exception: the user can always use it to reach "Resize", "Configure" and "Remove" (rule 8).
     - That long-press is also offered as the custom accessibility action "Widget options".
 32. **Lifecycle and sizing.** `startListening` runs in `onStart` and `stopListening` in `onStop` of the home activity (rule 22), and not while the settings activity is in front. Size is reported through `updateAppWidgetSize` as in rule 16. The app does not subtract the host's own padding again. The platform already subtracts the host view's default padding, so the app passes the view's full size.
 
@@ -187,26 +184,18 @@ TalkBack reads the label and status line as one stop and each button as its own 
 
 | State | What shows | Way out |
 |---|---|---|
-| Home inline empty | Zero height; Favorites start at the column's top line | Add a widget to Home or accept a pin request |
-| Widget page empty | `"No widgets yet"` with `"Add widget"` button | Tap `"Add widget"` |
+| No widget on Home | Zero height; Favorites start at the column's top line | Add a widget to Home or accept a pin request |
 | Binding permission denied | Snackbar `"Widget wasn't added"`; ID deleted | Try adding again and allow |
 | Configuration pending / interrupted | Persisted pending-config row awaits result; abandoned rows swept on next cold start | Complete or cancel configure activity |
 | Restored / unconfigured (`appWidgetId == null`) | `"Widget not set up"` card with `"Set up"` and `"Remove"` | Tap `"Set up"` to bind & configure, or `"Remove"` |
 | Restored, provider not installed | `"App not installed"` placeholder card with `"Remove"` | Install the app (turns into `"Set up"`), or `"Remove"` |
 | Provider uninstalled | `"Widget unavailable"` card with `"Replace"` and `"Remove"` | Tap `"Replace"` or `"Remove"` |
 | Provider crashed | `"Widget couldn't load"` card with `"Reload"` and `"Remove"` | Tap `"Reload"` or `"Remove"` |
-| Work profile paused | Dimmed `"Work apps paused"` overlay over the widget | Tap to turn work apps on |
 | Not Home role | Pin-widget requests never arrive; existing hosted widgets continue working | Set as home screen for pin requests |
 
 ## 4. Settings
 
-All settings live in **Settings > Widgets**.
-
-| Setting | Control | Default |
-|---|---|---|
-| Widget page | Switch | On |
-| Show widgets on Home | Switch | On |
-| Manage widgets | Action (opens Widget editor listing all placed widgets, stacks and placeholders) | Not applicable |
+Widgets have no page in Settings. Everything is in the widget's options (long-press on a widget): Resize, Configure, Move, Full width, Replace clock, Fill screen, Add another widget, the stack actions and Remove.
 
 ## 5. Accessibility
 
@@ -221,10 +210,10 @@ All settings live in **Settings > Widgets**.
   - `"Remove"`
 
   In the stack editor, every button names its widget (`"Move up, Weather"`), and the page line reads its position (`"Page 1 of 3"`). Placeholder cards announce their state and offer the `"Set up"`, `"Reload"`, `"Replace"`, and `"Remove"` buttons in reading order.
-- **Switch Access:** resizing uses the custom accessibility actions "Increase height" and "Decrease height" on the resize outline (`16 dp` per action, saved at once); reordering uses `"Move up"` / `"Move down"`; stack paging uses the focusable page dots. No widget operation needs a drag or a swipe (`PLAN.md` §4).
+- **Switch Access:** resizing uses the custom accessibility actions "Increase height" and "Decrease height" on the resize outline (`16 dp` per action, saved at once); reordering uses `"Move up"` / `"Move down"`; stack paging uses the focusable page dots. No widget operation needs a drag or a swipe.
 - **Large text (200 %):** picker rows, stack indicators, edit toolbars, and placeholder cards grow and wrap without clipping. Users can increase widget height by dragging an edge, or with the "Increase height" action, if the provider's `RemoteViews` wrap onto more lines.
 - **Reduced motion:** stack paging, edit outlines, and resize adjustments snap or crossfade without spring bounce.
-- **RTL:** picker, edit toolbars, and stack paging mirror for RTL. The horizontal margin of the Home inline slot follows `Thumb side`, so the Rail always stays clear.
+- **RTL:** picker, edit toolbars, and stack paging mirror for RTL. The horizontal margin of widgets on Home follows `Thumb side`, so the Rail always stays clear.
 - **Keyboard:** Tab/arrow keys navigate between widgets and controls; Shift+F10 or context-menu key opens the widget's edit menu.
 
 ## 6. Platform notes
@@ -243,16 +232,16 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 ## 7. Data
 
-- **Room (`widget_placements`):** `uuid`, nullable `appWidgetId` (`Int?`), `providerPackage`, `providerClass`, `profileKind` (`personal` / `work`), `profileSerial`, `surface` (`home_inline` / `widget_page` / `row_popup`), optional `hostAppKey` (for Row popup widgets), `stackId`, `stackOrder`, `heightDp`, `savedLabel`, and `isPendingConfig` (`Boolean`).
+- **Room (`widget_placements`):** `uuid`, nullable `appWidgetId` (`Int?`), `providerPackage`, `providerClass`, `profileKind` (`personal` / `work`), `profileSerial`, `surface` (`home_inline` / `row_popup`, and `widget_page`, which the app does not use yet), optional `hostAppKey` (for Row popup widgets), `stackId`, `stackOrder`, `heightDp`, `savedLabel`, and `isPendingConfig` (`Boolean`).
 - **Memory only:** `AppWidgetHostView` instances, picker preview bitmaps, and transient crash/update status per slot.
-- **Settings (DataStore):** `"Widget page"` and `"Show widgets on Home"` switches.
+- **Settings (DataStore):** nothing.
 - **Backup:** exports `widget_placements` with `providerPackage`, `providerClass`, `profileKind`, `surface`, `hostAppKey`, `stackId`, `stackOrder`, `heightDp`, `savedLabel`, `fullWidth`, and `sortOrder` (position within the surface; a file without the last two reads as not full width, in file order). Never exports `appWidgetId`, `profileSerial`, `isPendingConfig`, or Private Space data. On restore, work widgets map to the current work profile or are skipped if none exists (`settings-backup-onboarding.md` rule 57).
 
 ## 8. Acceptance criteria
 
 1. Adding a widget without prior bind consent triggers `ACTION_APPWIDGET_BIND`; canceling cleans up `allocateAppWidgetId` (`getAppWidgetIds()` shrinks back) and shows `"Widget wasn't added"`.
 2. Adding a widget whose provider requires configuration launches configuration via `startAppWidgetConfigureActivityForResult` (including on API 34–37 without being blocked by the background activity launch (BAL) restrictions); canceling `RESULT_CANCELED` deletes the `appWidgetId` and adds no slot.
-3. Adding a widget with `WIDGET_FEATURE_CONFIGURATION_OPTIONAL` on API 31+ places it immediately without forcing configuration, while `"Reconfigure"` remains available in its edit menu.
+3. Adding a widget with `WIDGET_FEATURE_CONFIGURATION_OPTIONAL` on API 31+ places it immediately without forcing configuration, while `"Configure"` remains available in its options.
 4. Process death simulation: start configuration, kill the DastLauncher process (`am kill`), return `RESULT_OK` from configure: the widget finishes binding and appears. Repeat and return `RESULT_CANCELED`: no slot appears and the ID is deleted. Force-stop without finishing: the cold start removes the orphan ID.
 5. Resizing updates `heightDp`, snapped to the 16 dp grid on release and clamped to `minResizeHeight` / `maxResizeHeight`, calls `updateAppWidgetSize` with `OPTION_APPWIDGET_SIZES` on API 31+, and survives configuration change and process restart.
 6. A stack holds up to 6 widgets, keeps the same height on all pages without moving the Favorites below it, lets scrollable inner `RemoteViews` scroll vertically, and becomes a single widget cleanly when reduced to 1 item.
@@ -262,8 +251,8 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 10. Simulating a stale `appWidgetId` while the provider remains installed rebinds automatically and silently when allowed, or shows `"Set up"` when consent/configuration is needed.
 11. Injecting a throwing `RemoteViews` / view inflation failure shows `"Widget couldn't load"` with `"Reload"` and `"Remove"` without crashing Home.
 12. Exporting a backup contains zero `appWidgetId` or `profileSerial` integers; importing it onto a fresh emulator creates `"Set up"` placeholders (or `"App not installed"` when absent), and tapping `"Set up"` binds and configures one widget at a time.
-13. Pausing the work profile overlays work widgets with `"Work apps paused"` and blocks touches to them; Private Space exposes zero providers in the picker and accepts zero widgets.
-14. Switch Access can add, page a stack, resize height via the "Increase height" / "Decrease height" actions, reorder on the Widget page, and remove a widget without dragging or swiping.
+13. Private Space exposes zero providers in the picker and accepts zero widgets.
+14. Switch Access can add, page a stack, resize height via the "Increase height" / "Decrease height" actions, reorder widgets on Home, and remove a widget without dragging or swiping.
 15. The host view subclass (rules 30–31): a vertical drag on a scrollable test widget scrolls the widget and not Home; a horizontal drag on a stack pages it; a long-press on a widget opens its edit menu even when the child consumes touches; a system back-gesture cancel reaches the child as a cancel. Tested with a fake child view in Robolectric and once on a device with a real collection widget.
 16. `startListening` is not called while the settings activity is in front (rule 32), checked with a fake host.
 
@@ -271,10 +260,16 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 Free-form 2D widget grid; horizontal resizing; custom built-in launcher widgets (Notes, Weather, Calendar); forcing launcher theme colors onto third-party widgets; widget background opacity/blur overrides; widgets inside folders; Private Space widgets.
 
+### Not built yet
+
+- The Widget page: a separate list of widgets, opened with a swipe toward the non-thumb side.
+- A Settings page for widgets, with a list of all placed widgets.
+- A dimmed "Work apps paused" cover over work widgets while the work profile is paused.
+
 ## 10. Open questions
 
-1. **Home inline capacity.** *Recommended:* cap the Home inline slot at 1 widget or 1 stack (max 6 pages) so Favorites remain within lower-screen thumb reach; additional widgets live on the Widget page.
-2. **Widget page entry gesture.** *Recommended:* swipe toward the non-thumb side on Home (plus Home menu `"Widgets"`), keeping swipe-up for Search, swipe-down for notifications, and the Rail side for the App list; confirm that this matches the gestures spec.
+1. **Home capacity.** Settled: Home holds several widgets and stacks (rule 2). A stack has at most 6 pages.
+2. **Widget page entry gesture.** Open until the Widget page is built. *Recommended:* swipe toward the non-thumb side on Home.
 
 ## Platform references
 

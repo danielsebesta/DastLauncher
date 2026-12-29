@@ -38,11 +38,11 @@ class RailStaysPutTest {
         rail.onDown(x = 390f, y = rail.layout.geometry.centerY(FINGER))
 
         rail.onMove(x = 390f, y = 0f)
-        assertEquals(rail.layout.travelTop + pitch / 2, rail.layout.geometry.centerY(0), 0.01f)
+        assertEquals(rail.layout.travelTop + pitch / 2, heights(rail).first(), 0.01f)
         assertEquals(0, rail.selectedEntry.intValue)
 
         rail.onMove(x = 390f, y = 800f)
-        assertEquals(rail.layout.travelBottom - pitch / 2, rail.layout.geometry.centerY(COUNT - 1), 0.01f)
+        assertEquals(rail.layout.travelBottom - pitch / 2, heights(rail).last(), 0.01f)
         assertEquals(COUNT - 1, rail.selectedEntry.intValue)
 
         rail.onEnd(RailInput.Up)
@@ -147,9 +147,7 @@ class RailStaysPutTest {
             widestPitch = 48f,
             thumbSide = ThumbSide.Right,
             look = look,
-            travelTop = 40f,
-            travelBottom = 780f,
-        )
+        ).movableWithin(top = 40f, bottom = 780f)
         return RailController(
             scope = CoroutineScope(Dispatchers.Unconfined),
             haptics = {},

@@ -13,15 +13,17 @@ import kotlinx.coroutines.launch
 
 @Stable
 internal class RailTouch(private val scope: CoroutineScope) {
-    var travel by mutableFloatStateOf(0f)
-        private set
+    private var target by mutableFloatStateOf(0f)
+    private var lag by mutableFloatStateOf(0f)
+    val travel: Float get() = target - lag
 
     private var otherSide: RailLayout? = null
-    private var returnJob: Job? = null
+    private var lagJob: Job? = null
 
     fun begin(touched: RailLayout?, home: RailLayout) {
-        returnJob?.cancel()
-        travel = 0f
+        lagJob?.cancel()
+        target = 0f
+        lag = 0f
         otherSide = touched?.takeIf { it.thumbSide != home.thumbSide }
     }
 
@@ -31,16 +33,23 @@ internal class RailTouch(private val scope: CoroutineScope) {
     fun inward(home: RailLayout, x: Float): Float = (otherSide ?: home).inwardBeyondStrip(x)
 
     fun push(home: RailLayout, y: Float) {
-        travel = home.travelFor(y, travel)
+        target = home.travelFor(y, target)
     }
 
-    fun end(spec: AnimationSpec<Float>?) {
-        returnJob?.cancel()
-        returnJob = scope.launch {
+    fun catchUp(home: RailLayout, y: Float, spec: AnimationSpec<Float>?) = moveTo(home.travelFor(y, target), spec)
+
+    fun end(spec: AnimationSpec<Float>?) = moveTo(0f, spec)
+
+    private fun moveTo(next: Float, spec: AnimationSpec<Float>?) {
+        lagJob?.cancel()
+        lag = next - travel
+        target = next
+        if (lag == 0f) return
+        lagJob = scope.launch {
             if (spec == null || coroutineContext.motionDurationScale() <= 0f) {
-                travel = 0f
+                lag = 0f
             } else {
-                animate(travel, 0f, animationSpec = spec) { value, _ -> travel = value }
+                animate(lag, 0f, animationSpec = spec) { value, _ -> lag = value }
             }
         }
     }

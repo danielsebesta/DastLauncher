@@ -57,7 +57,7 @@ internal fun Modifier.homeTouchArbiter(
         fun feed(input: ArbiterInput) {
             holder.state.announceSwipeEnd(input, currentOnSwipeRelease, currentOnSwipeCancel)
             val transition = TouchArbiter.reduce(holder.state, input, currentConfig)
-            holder.state = transition.state
+            holder.enter(transition.state)
             transition.effects.forEach(currentOnEffect)
         }
 
@@ -66,7 +66,7 @@ internal fun Modifier.homeTouchArbiter(
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
-                        val consumedBefore = holder.state.consumesTouches
+                        holder.startEvent()
                         for (change in event.changes) {
                             holder.follow(change)
                             when {
@@ -95,7 +95,7 @@ internal fun Modifier.homeTouchArbiter(
                                 }
                             }
                         }
-                        if (consumedBefore || holder.state.consumesTouches) event.changes.forEach { it.consume() }
+                        if (holder.ownsEvent) event.changes.forEach { it.consume() }
                     }
                 }
             }
@@ -133,8 +133,20 @@ private fun PointerInputChange.toMove() = ArbiterInput.Move(id.value, position.x
 
 private class ArbiterHolder {
     var state: ArbiterState = ArbiterState.Idle
+        private set
+    var ownsEvent = false
+        private set
     private val tracker = VelocityTracker()
     private var held: Job? = null
+
+    fun startEvent() {
+        ownsEvent = state.consumesTouches
+    }
+
+    fun enter(next: ArbiterState) {
+        state = next
+        ownsEvent = ownsEvent || next.consumesTouches
+    }
 
     fun time(job: Job?) {
         held?.cancel()

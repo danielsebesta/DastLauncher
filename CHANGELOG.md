@@ -8,8 +8,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Changed
 - The clock header shows the temperature and the battery without a dot in front of the number.
 - Apps on Home start closer to the left edge again. The slide from that edge starts within a narrower strip.
-- A slide from the other edge of the screen now moves through the alphabet where it is, instead of carrying the letters across to your finger.
+- A slide from the other edge of the screen now moves through the alphabet where it is, instead of carrying the letters across to your finger. When you start on an app there, a tap, a long press, or a sideways swipe still works on the app.
 - Slide past the top or bottom of the alphabet and it follows your finger up or down the screen.
+- The star and the gear in the letter bubble are a little smaller, and the star sits in the middle.
 
 ### Fixed
 - Themed icon packs such as Lawnicons show their symbols instead of blank circles.

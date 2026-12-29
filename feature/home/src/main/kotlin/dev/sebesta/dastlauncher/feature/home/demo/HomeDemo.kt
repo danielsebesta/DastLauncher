@@ -79,19 +79,20 @@ internal fun HomeDemoCard(
                 val entries = remember(sections) { demoEntries(sections) }
                 val touch = remember { HomeDemoTouch() }
                 val height = constraints.maxHeight.toFloat()
-                val controller = rememberDemoController(entries, constraints.maxWidth.toFloat(), height, touch)
-                if (!touch.held) DemoLoop(controller, entries.size, touch.count)
+                val layout = rememberDemoLayout(entries.size, constraints.maxWidth.toFloat(), height)
+                val controller = rememberDemoController(entries, layout, touch)
+                if (!touch.held) DemoLoop(controller, layout, entries.size, touch.count)
                 ExpressiveMotion {
                     Box(
                         Modifier
                             .fillMaxSize()
                             .focusProperties { canFocus = false }
-                            .scrubbedBy(controller, touch),
+                            .scrubbedBy(controller, layout.strip.width, touch),
                     ) {
                         HomeDemoList(sections, entries, controller, direction)
                         HomeRail(
                             entries = entries,
-                            layout = controller.layout,
+                            layout = layout,
                             controller = controller,
                             committedEntry = 0,
                             onJump = {},
@@ -121,29 +122,35 @@ private fun demoEntries(sections: List<HomeDemoSection>): List<RailEntry> =
         sections.map { RailEntry(key = it.label, label = it.label, kind = RailEntryKind.Section) }
 
 @Composable
-private fun rememberDemoController(
-    entries: List<RailEntry>,
-    width: Float,
-    height: Float,
-    touch: HomeDemoTouch,
-): RailController {
+private fun rememberDemoLayout(entryCount: Int, width: Float, height: Float): RailLayout {
     val density = LocalDensity.current
-    val scope = rememberCoroutineScope()
-    val haptics = rememberRailHaptics()
-    val reducedMotion = DastTheme.reducedMotion
-    val controller = remember(entries, width, height, density) {
-        val layout = with(density) {
+    return remember(entryCount, width, height, density) {
+        with(density) {
             RailLayout.compute(
                 windowWidth = width,
                 top = Spacing.Large.toPx(),
                 bottom = height - Spacing.ExtraLarge.toPx(),
-                entryCount = entries.size,
+                entryCount = entryCount,
                 stripWidth = Sizes.MinTouchTarget.toPx(),
                 closestPitch = RailTokens.MinPitch.toPx(),
                 widestPitch = RailTokens.CompactMaxPitch.toPx(),
                 thumbSide = ThumbSide.Right,
             )
         }
+    }
+}
+
+@Composable
+private fun rememberDemoController(
+    entries: List<RailEntry>,
+    layout: RailLayout,
+    touch: HomeDemoTouch,
+): RailController {
+    val density = LocalDensity.current
+    val scope = rememberCoroutineScope()
+    val haptics = rememberRailHaptics()
+    val reducedMotion = DastTheme.reducedMotion
+    val controller = remember(entries, layout, density) {
         RailController(
             scope = scope,
             haptics = { strength -> if (touch.held) haptics.tick(strength) },
@@ -166,15 +173,15 @@ private fun rememberDemoController(
 }
 
 @Composable
-private fun DemoLoop(controller: RailController, entries: Int, touchedAt: Int) {
+private fun DemoLoop(controller: RailController, layout: RailLayout, entries: Int, touchedAt: Int) {
     val reducedMotion = DastTheme.reducedMotion
     LaunchedEffect(controller, reducedMotion, touchedAt) {
-        val geometry = controller.layout.geometry
+        val geometry = layout.geometry
         val at = { progress: Float ->
             HomeDemoFinger.position(
                 progress = progress,
-                width = controller.layout.windowWidth,
-                strip = controller.layout.strip.width,
+                width = layout.windowWidth,
+                strip = layout.strip.width,
                 entryY = { entry -> geometry.top + (entry + HALF) * geometry.pitch },
                 entries = entries,
             )
@@ -182,7 +189,7 @@ private fun DemoLoop(controller: RailController, entries: Int, touchedAt: Int) {
         if (reducedMotion) {
             controller.selectedEntry.intValue = STILL_ENTRY.coerceAtMost(entries - 1)
             controller.place(
-                controller.layout.edgeDistance(at(STILL_PROGRESS).x),
+                layout.edgeDistance(at(STILL_PROGRESS).x),
                 geometry.centerY(STILL_ENTRY.coerceAtMost(entries - 1)),
             )
             return@LaunchedEffect
@@ -202,11 +209,11 @@ private fun DemoLoop(controller: RailController, entries: Int, touchedAt: Int) {
     }
 }
 
-private fun Modifier.scrubbedBy(controller: RailController, touch: HomeDemoTouch): Modifier =
+private fun Modifier.scrubbedBy(controller: RailController, stripWidth: Float, touch: HomeDemoTouch): Modifier =
     pointerInput(controller) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
-            if (down.position.x < size.width - controller.layout.strip.width) return@awaitEachGesture
+            if (down.position.x < size.width - stripWidth) return@awaitEachGesture
             down.consume()
             touch.held = true
             controller.onEnd(RailInput.Cancel)

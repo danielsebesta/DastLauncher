@@ -14,6 +14,8 @@ internal sealed interface TouchTarget {
         val hasPopup: Boolean = false,
     ) : TouchTarget
 
+    data class RowInRailZone(val row: Row) : TouchTarget
+
     data object Widget : TouchTarget
 
     data object Card : TouchTarget

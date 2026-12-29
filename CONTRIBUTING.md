@@ -4,9 +4,9 @@ Thanks for helping with DastLauncher. Bug reports, ideas, translations and code 
 
 ## Before you start
 
-- **Bugs and ideas:** open an issue with the matching template. For a larger change, agree on the behaviour in an issue before you write code.
-- **Licences:** submit only code you wrote, or code under a licence compatible with Apache-2.0 (Apache-2.0, MIT, BSD) with its copyright header kept and an entry in [NOTICE](NOTICE). GPL and proprietary code, assets and strings are never accepted.
-- **Specs:** the behaviour of each area is described in [`docs/specs/`](docs/specs). Build what the spec says, or propose a change to it in the same pull request.
+- **Bugs and ideas:** open an issue with the matching template. For a larger change, agree on the behavior in an issue before you write code.
+- **Licenses:** submit only code you wrote, or code under a license compatible with Apache-2.0 (Apache-2.0, MIT, BSD) with its copyright header kept and an entry in [NOTICE](NOTICE). GPL and proprietary code, assets and strings are never accepted.
+- **Specs:** the behavior of each area is described in [`docs/specs/`](docs/specs). Build what the spec says, or propose a change to it in the same pull request.
 - **Conventions:** [AGENTS.md](AGENTS.md) holds the code style, the Material 3 rules and the Git conventions. It applies to humans and coding agents alike.
 
 ## Setup
@@ -38,7 +38,7 @@ Useful commands:
 - It has tests: unit tests for logic, a screenshot test for new UI.
 - It works with TalkBack, 200 % font scale, dark theme and right-to-left layouts.
 - It adds no permission and no dependency without a stated reason. The app never gets the `INTERNET` permission.
-- Names carry the meaning. Code has no comments apart from the licence headers of reused code.
+- Use descriptive names. Code has no comments apart from the license headers of reused code.
 
 ## Screenshot tests
 
@@ -48,7 +48,7 @@ After an intended visual change, run `./gradlew :<module>:recordRoborazziDebug`,
 
 ## Translations
 
-User-visible text lives in `res/values*/strings*.xml` of each module; English in `res/values` is the source. To fix a text, edit the matching `values-<locale>` file and run `python tools/check-translations.py`, which checks placeholders, plurals and missing texts. One corrected sentence is a welcome pull request.
+User-visible text lives in `res/values*/strings*.xml` of each module; English in `res/values` is the source. To fix a text, edit the matching `values-<locale>` file and run `python tools/check-translations.py`, which checks placeholders, plurals and missing texts. A pull request that corrects a single sentence is welcome.
 
 - Write what a native speaker would say, not a word-for-word translation, and keep the form of address the language already uses.
 - Use Android's own words for system screens and permissions, and one word for one thing across the app.
@@ -56,8 +56,8 @@ User-visible text lives in `res/values*/strings*.xml` of each module; English in
 - Leave `DastLauncher` and placeholders such as `%1$s` as they are, and fill every plural form the language has.
 - Store texts and release notes are in `fastlane/metadata/android/<locale>`.
 
-The files keep this layout if the translations move to Weblate later, so nothing sent now is lost.
+The files keep this layout if the translations move to Weblate later, so translations sent now are not lost.
 
-## Licence
+## License
 
 By contributing you agree that your contribution is licensed under the [Apache License 2.0](LICENSE), and you confirm you have the right to submit it. AI-assisted contributions are welcome under the same terms: you are responsible for what you submit.

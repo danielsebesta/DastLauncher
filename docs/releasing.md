@@ -1,6 +1,6 @@
 # Releasing
 
-One text describes a release everywhere: the stores, the GitHub release and the "What's new" sheet in the app.
+The same text describes a release in all places: the stores, the GitHub release and the "What's new" sheet in the app.
 
 1. Raise `versionCode` and `versionName` in `app/build.gradle.kts`.
 2. Write `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` for every locale folder. `en-US` is

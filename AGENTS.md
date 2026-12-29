@@ -4,7 +4,7 @@ Instructions for coding agents (and humans) working in this repository. `CLAUDE.
 
 ## Project
 
-DastLauncher is a list-first, one-handed Android launcher written in Kotlin and Jetpack Compose with Material 3 Expressive. Licence: Apache-2.0.
+DastLauncher is a list-first, one-handed Android launcher written in Kotlin and Jetpack Compose with Material 3 Expressive. License: Apache-2.0.
 
 Always search the existing modules before you add a type or a feature: most of the launcher already exists.
 
@@ -68,7 +68,7 @@ The first run in a fresh home downloads the dependencies again (measured locally
 
 ## Hard rules
 
-1. **Licences.** Write the code yourself, or reuse code under a licence compatible with Apache-2.0 (Apache-2.0, MIT, BSD). Keep its copyright and licence header and record the project, commit and licence in `NOTICE`. Never add GPL or proprietary code, assets or strings.
+1. **Licenses.** Write the code yourself, or reuse code under a license compatible with Apache-2.0 (Apache-2.0, MIT, BSD). Keep its copyright and license header and record the project, commit and license in `NOTICE`. Never add GPL or proprietary code, assets or strings.
 2. **No network.** The app does not declare the `INTERNET` permission. Do not add it or any library that needs it.
 3. **No user data leaves memory unless the spec says so.** Notification content is never written to disk, to a cache or to a log. Nothing about Private Space apps is persisted or exported. A model that holds notification, contact or Private Space content overrides `toString()` so it never prints that content.
 4. **Check the docs, not your memory.** Material 3 1.5, Navigation 3 and Room 3 are recent. Look up the current official API before using it, and never invent a version number: versions live only in `gradle/libs.versions.toml`.
@@ -76,9 +76,9 @@ The first run in a fresh home downloads the dependencies again (measured locally
 
 ## Code style
 
-- Kotlin official style, 120 columns, trailing commas. Formatting is enforced by Spotless; do not argue with it.
+- Kotlin official style, 120 columns, trailing commas. Spotless enforces the formatting.
 - Small files and small functions. One public type per file, named after it.
-- Names carry the meaning. **No comments** in code, KDoc included: name things so the code explains itself, and put the reasoning in the commit message or the spec. The only comments allowed are the copyright and licence headers of reused code, which must be kept.
+- Use descriptive names. **No comments** in code, KDoc included: name things so the code explains itself, and put the reasoning in the commit message or the spec. The only comments allowed are the copyright and license headers of reused code, which must be kept.
 - No dead code, no commented-out code, no `TODO` without an issue number.
 - UI: unidirectional data flow. A screen is `Screen(state, onEvent)`; the ViewModel exposes one `StateFlow<UiState>`. Hoist state; keep composables stateless where possible.
 - Every new persistent store (DataStore file, database, preferences file) must register a `ResettableStore` with `InstallResetRegistry` (Hilt `@IntoSet`), created and registered with the same name constant. `StoreRegistrationTest` fails otherwise.
@@ -88,24 +88,33 @@ The first run in a fresh home downloads the dependencies again (measured locally
 
 ## Gradle modules
 
-`settings.gradle.kts` includes every directory under `core/`, `data/` and `feature/` that has a `build.gradle.kts`, so nothing stops you from adding a module. Do not, without a reason.
+`settings.gradle.kts` includes every directory under `core/`, `data/` and `feature/` that has a `build.gradle.kts`, so adding a module is easy. Do not add one without a reason.
 
 - A new module needs a stated reason in the pull-request description: at least two other modules use it today, or it needs hard isolation (a Gradle plugin set the others must not get, a separate process, or a security boundary the plan names).
-- Anything else is an `internal` package in the `data/` or `feature/` module that owns the behaviour. Never create a module for one rule set, one state machine or one feature's helper types.
+- Anything else is an `internal` package in the `data/` or `feature/` module that owns the behavior. Never create a module for one rule set, one state machine or one feature's helper types.
 - `core/` is for code that two or more modules use. Policy that belongs to one feature stays in that feature.
 - Search before you add a type. A concept has one definition (`ThumbSide` must not exist five times).
 
+## Writing style
+
+Commit messages, pull request descriptions, documentation, allowed code comments and English UI strings are written in plain, direct American English:
+
+- Readers are international and often not native speakers. Use common words, short sentences and a clear structure.
+- Use American spelling: color, license, favorite, behavior.
+- Keep it dry and practical, like a developer documenting their own project.
+- No idioms, literary phrasing, marketing language or slogans, dramatic contrasts or lists forced into identical patterns.
+
 ## Material 3 rules
 
-- Colours, type, shapes and motion come from the theme in `core/designsystem`. No raw colour, `dp` radius or duration literals in feature code.
+- Colors, type, shapes and motion come from the theme in `core/designsystem`. No raw color, `dp` radius or duration literals in feature code.
 - Choose components by what they do, not how they look. Prefer a Material 3 component; build a custom one only when none fits, and give it role, state, name and a 48 dp target.
 - Content that sits on the wallpaper uses the on-wallpaper roles, not `onSurface`.
-- Expressive shape and spring motion are reserved for the moments listed in the plan (alphabet rail, launching an app, glance header, media controls, the Dast Button, App sheet action cells and search chips; maintainer decision, 2026-12-21; and search opening from Home and notification cards in the Row popup, 2026-12-23). Settings stay calm: state layers and colour transitions only.
-- Every gesture has a non-gesture alternative. Honour reduced motion, 200 % font scale, dark theme and RTL.
+- Expressive shape and spring motion are reserved for the moments listed in the plan (alphabet rail, launching an app, glance header, media controls, the Dast Button, App sheet action cells and search chips; maintainer decision, 2026-12-21; and search opening from Home and notification cards in the Row popup, 2026-12-23). Settings use only state layers and color transitions.
+- Every gesture has a non-gesture alternative. Honor reduced motion, 200 % font scale, dark theme and RTL.
 
 ### Material 3 skill for UI work
 
-Before you design or change a screen, a sheet, a component or a theme role, run the `material-design-3-ui` skill if your agent has it (a user-level skill, not part of this repository) and load only the reference pages the task needs: colour, shape and elevation, component selection, adaptive layout, accessibility. Use it as a check of tokens, states, 48 dp targets, contrast and semantics, and as the gate before you call UI work done.
+Before you design or change a screen, a sheet, a component or a theme role, run the `material-design-3-ui` skill if your agent has it (a user-level skill, not part of this repository) and load only the reference pages the task needs: color, shape and elevation, component selection, adaptive layout, accessibility. Use it as a check of tokens, states, 48 dp targets, contrast and semantics, and as the gate before you call UI work done.
 
 - The repository rules above and the specs in `docs/specs/` win over the skill. It is generic Material guidance; for example, its caution against wrapping every row in a card does not override a spec that asks for grouped rows.
 - Its guidance on experimental APIs and library versions does not override hard rules 4 and 5: look up the current official API, and keep an `@OptIn` inside `core/designsystem`.
@@ -135,5 +144,5 @@ One logical change per commit. Branches are `type/short-topic` (`feat/rail-wave`
 
 A change is done when the build, unit tests, screenshot tests, detekt, Spotless and Android Lint pass; the spec's acceptance criteria are met; user-visible changes were tried on an emulator; and the pull-request checklist is ticked honestly. If something was not checked, say so in the pull request.
 
-- Screenshot tests use the shared first-frame helper in `:core:testing` (`awaitFirstFrame`), which prevents blank Robolectric frames. Open every golden PNG you add or re-record and look at it; never commit a blank, single-colour or visibly broken render.
-- For any UI change a green screenshot test is not enough. Look at the rendered images for oversized elements, glued cards, empty gaps and inconsistent styles, and compare against the neighbouring screens.
+- Screenshot tests use the shared first-frame helper in `:core:testing` (`awaitFirstFrame`), which prevents blank Robolectric frames. Open every golden PNG you add or re-record and look at it; never commit a blank, single-color or visibly broken render.
+- For any UI change a passing screenshot test is not enough. Look at the rendered images for oversized elements, cards stuck together, empty gaps and inconsistent styles, and compare against the neighboring screens.

@@ -1,11 +1,12 @@
 # Security policy
 
 DastLauncher is a strictly offline Android launcher: it declares no
-`INTERNET` permission, has no accounts, and sends no telemetry. That
-removes whole classes of network vulnerabilities, but local issues
-still matter — for example anything that could leak notification
-content, usage data, contacts matched in search, or Private Space
-apps to another app or to a backup/log the user did not choose.
+`INTERNET` permission, has no accounts, and sends no telemetry. This
+rules out many kinds of network vulnerabilities, but local issues
+are still important. An example is anything that could leak
+notification content, usage data, contacts matched in search, or
+Private Space apps to another app, or to a backup or log the user did
+not choose.
 
 ## Reporting a vulnerability
 
@@ -38,7 +39,8 @@ on the default branch receives security fixes.
 - The launcher cannot protect data from a compromised operating
   system, a rooted device, or someone who can unlock the phone.
   Private Space support is about not surfacing private-profile apps
-  and content in the launcher UI; it is not a vault.
+  and content in the launcher UI. It does not protect them like a
+  secure vault.
 - Backups are user-controlled files. Their protection depends on the
   password the user sets and where the user stores the file; see
   `docs/privacy.md`.

@@ -11,13 +11,13 @@ DastLauncher is designed to collect nothing.
 - **No third-party trackers.** The app does not embed advertising or
   analytics SDKs.
 
-If a future version ever changed any of the above, this document and
-the permission list would have to change with it, in the open, before
-that version shipped.
+If a future version changes any of the above, this document and
+the permission list must be changed publicly before that version
+is released.
 
 ## What stays on the device
 
-Everything the launcher knows stays in the app's private storage on
+All data the launcher has stays in the app's private storage on
 your phone unless you explicitly export it:
 
 - **Launcher settings and layout** — your configuration, folders,
@@ -56,7 +56,7 @@ Private Space data do not belong in backups.
 
 The setup guide explains four of them and asks for a clear yes or no to
 each. Everything else is requested only by the feature that needs it.
-Features degrade gracefully if you decline:
+If you decline, the features still work with limits:
 
 - **Notification access** — an access you grant in Android system
   settings. Shows message previews, unread counts and the music
@@ -85,10 +85,10 @@ Features degrade gracefully if you decline:
   private profile appear through Android's launcher APIs on versions
   that require it, together with the home role. It does not grant
   access to the contents of private-profile apps.
-- **Home role** — being the default home app is what makes a
-  launcher a launcher; Android asks you to confirm this.
+- **Home role** — a launcher has to be the default home app.
+  Android asks you to confirm this.
 
-Notably absent, by design: `INTERNET`, and the broad
+The app intentionally does not request `INTERNET` or the broad
 `QUERY_ALL_PACKAGES` package-visibility permission. The launcher
 discovers launchable apps and icon packs through narrow intent
 queries instead.

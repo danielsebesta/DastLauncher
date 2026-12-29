@@ -35,19 +35,12 @@ class RailController(
         fun onChoosingChanged(choosing: Boolean)
     }
 
-    private var home by mutableStateOf(layout)
-    var mirrored by mutableStateOf(false)
-        private set
-
-    var layout: RailLayout
-        get() = if (mirrored) home.mirrored() else home
-        set(value) {
-            home = value
-        }
+    var layout: RailLayout by mutableStateOf(layout)
+    private val touch = RailTouch(scope)
 
     fun layoutAt(x: Float, y: Float): RailLayout? = when {
-        home.strip.contains(x, y) -> home
-        home.reachesFromOtherSide(x, y, otherSideReach) -> home.mirrored()
+        layout.strip.contains(x, y) -> layout
+        layout.reachesFromOtherSide(x, y, otherSideReach) -> layout.mirrored()
         else -> null
     }
 
@@ -97,7 +90,7 @@ class RailController(
     val emphasis: Float get() = if (hasBubble.value) 0f else (1f - strength.value).coerceIn(0f, 1f)
 
     fun frame(): RailWaveFrame = waveFrame.also {
-        it.update(layout, wave, fingerY, edgeDistance, strength.value)
+        it.update(layout, wave, fingerY, edgeDistance, strength.value, touch.travel)
     }
 
     fun bubbleX(): Float {
@@ -110,7 +103,7 @@ class RailController(
 
     fun bubbleY(minY: Float, maxY: Float, scale: Float = 1f): Float {
         val radius = diameter * scale.coerceAtLeast(1f) / 2f
-        val wanted = layout.geometry.onRail(fingerY)
+        val wanted = layout.geometry.onRail(fingerY - touch.travel) + touch.travel
         return wanted.coerceIn(minY + radius, (maxY - radius).coerceAtLeast(minY + radius))
     }
 
@@ -122,16 +115,17 @@ class RailController(
     fun onDown(x: Float, y: Float) {
         tickGate.reset()
         bubble.start()
-        mirrored = !home.strip.contains(x, y) && home.reachesFromOtherSide(x, y, otherSideReach)
-        place(layout.edgeDistance(x), y)
-        apply(RailInput.Down(y, layout.inwardBeyondStrip(x)))
+        touch.begin(layoutAt(x, y), layout)
+        place(touch.wavePull(layout, x, wave.restInset), y)
+        apply(RailInput.Down(y, touch.inward(layout, x)))
         hasBubble.value = true
         animateStrength(to = 1f, spec = settleSpec)
     }
 
     fun onMove(x: Float, y: Float) {
-        place(layout.edgeDistance(x), y)
-        apply(RailInput.Move(y, layout.inwardBeyondStrip(x)))
+        if ((state as? RailState.Scrubbing)?.choosing == false) touch.push(layout, y)
+        place(touch.wavePull(layout, x, wave.restInset), y)
+        apply(RailInput.Move(y - touch.travel, touch.inward(layout, x)))
         if (state is RailState.Scrubbing && wave.isActive) {
             val underBubble = wave.maxPeak(layout.safeWidth) - diameter
             bubble.follow(edgeDistance, underBubble, diameter, liveSpec, config.ticksEnabled)
@@ -144,6 +138,7 @@ class RailController(
         bubble.end(liveSpec)
         hasBubble.value = false
         animateStrength(to = 0f, spec = settleSpec)
+        touch.end(settleSpec.takeUnless { reducedMotion })
     }
 
     private fun apply(input: RailInput) {
@@ -168,6 +163,7 @@ class RailController(
 
             is RailEffect.ChoosingChanged -> {
                 choosing.value = effect.choosing
+                if (!effect.choosing) touch.catchUp(layout, fingerY, followSpec.takeUnless { reducedMotion })
                 listener?.onChoosingChanged(effect.choosing)
             }
 
@@ -191,7 +187,6 @@ class RailController(
             } else {
                 strength.animateTo(to, spec)
             }
-            if (to == 0f) mirrored = false
         }
     }
 

@@ -32,6 +32,19 @@ class RailStarTest {
         assertTrue((0 until SIDE).any { pixels[SIDE / 2, it].alpha == 1f })
     }
 
+    @Test
+    fun theStarSitsInTheMiddleOfItsBox() {
+        val picture = ImageBitmap(SIDE, SIDE)
+        val size = Size(SIDE.toFloat(), SIDE.toFloat())
+        CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(picture), size) {
+            drawStarGlyph(size.center, SIDE * 0.6f, Color.White, alpha = 1f)
+        }
+        val pixels = picture.toPixelMap()
+        val drawn = (0 until SIDE).filter { row -> (0 until SIDE).any { pixels[it, row].alpha > 0.5f } }
+
+        assertEquals(drawn.first().toFloat(), (SIDE - 1 - drawn.last()).toFloat(), 2f)
+    }
+
     private companion object {
         const val SIDE = 96
     }

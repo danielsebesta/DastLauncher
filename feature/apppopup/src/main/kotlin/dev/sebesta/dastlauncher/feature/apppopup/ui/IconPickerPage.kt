@@ -30,24 +30,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetTokens
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
@@ -55,9 +48,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.asMonogram
 import kotlin.coroutines.cancellation.CancellationException
-import dev.sebesta.dastlauncher.data.icons.R as IconsR
-
-private const val SYMBOL_COLUMNS = 4
 
 @Composable
 internal fun IconPickerPage(
@@ -108,11 +98,6 @@ internal fun IconPickerPage(
                 )
             }
         }
-        BlockHeading(text = stringResource(R.string.apppopup_heading_symbols))
-        SymbolGrid(
-            selectedName = (model.selection as? IconSelection.Symbol)?.name,
-            onChoose = onChoose,
-        )
         BlockHeading(text = stringResource(R.string.apppopup_heading_monogram))
         MonogramChoice(
             draft = draft,
@@ -206,71 +191,6 @@ private fun PackGlyph(
 }
 
 @Composable
-private fun SymbolGrid(
-    selectedName: String?,
-    onChoose: (IconChoice) -> Unit,
-) {
-    val font = remember { FontFamily(Font(IconsR.font.material_symbols_rounded_subset)) }
-    val rows = MaterialSymbolCatalog.all().chunked(SYMBOL_COLUMNS)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Small)
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .padding(Spacing.Small),
-    ) {
-        for (row in rows) {
-            Row(Modifier.fillMaxWidth()) {
-                for (entry in row) {
-                    SymbolCell(
-                        codepoint = entry.codepoint,
-                        label = stringResource(entry.labelRes),
-                        selected = entry.name == selectedName,
-                        font = font,
-                        onClick = { onChoose(IconChoice.Symbol(entry.name)) },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                repeat(SYMBOL_COLUMNS - row.size) { Box(Modifier.weight(1f)) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SymbolCell(
-    codepoint: Int,
-    label: String,
-    selected: Boolean,
-    font: FontFamily,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val glyph = remember(codepoint) { String(Character.toChars(codepoint)) }
-    Box(
-        modifier = modifier
-            .heightIn(min = Sizes.MinTouchTarget)
-            .clip(MaterialTheme.shapes.medium)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .semantics { contentDescription = label }
-            .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = glyph,
-            color = if (selected) {
-                MaterialTheme.colorScheme.onPrimaryContainer
-            } else {
-                MaterialTheme.colorScheme.onSurface
-            },
-            fontFamily = font,
-            fontSize = Sizes.RowIcon.value.sp,
-        )
-    }
-}
-
-@Composable
 private fun MonogramChoice(
     draft: String,
     onDraft: (String) -> Unit,
@@ -313,7 +233,7 @@ private fun IconPickerPagePreview() {
     DastLauncherTheme {
         IconPickerPage(
             model = IconPickerModel(
-                selection = IconSelection.Symbol("home"),
+                selection = IconSelection.System,
                 packs = listOf(
                     IconPickerModel.Pack("example.pack", "Sample icons", themed = false, drawableName = "inbox"),
                     IconPickerModel.Pack("example.themed", "Themed icons", themed = true, drawableName = "glyph"),

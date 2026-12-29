@@ -66,6 +66,22 @@ class MadeGlyphSizeTest {
         holes.zip(verdicts).forEach { (hole, kept) -> assertEquals("hole $hole", 1, kept.toSet().size) }
     }
 
+    @Test
+    fun `an app's own symbol that draws nothing when small still shows at every size`() {
+        platform.icons[id] = {
+            AdaptiveIconDrawable(
+                ColorDrawable(Color.WHITE),
+                drawing { canvas, side, paint -> canvas.drawCircle(side / 2, side / 2, side * 0.2f, paint) },
+                drawing { canvas, side, paint ->
+                    if (side >= SMALLEST_DRAWN_PX) canvas.drawCircle(side / 2, side / 2, side * 0.25f, paint)
+                },
+            )
+        }
+
+        assertSameShape { sizePx -> checkNotNull(pipeline.render(request(sizePx))).bitmap }
+        assertTrue(coverageOf(checkNotNull(pipeline.render(request(SIZES.min()))).bitmap).any { it > 0.5f })
+    }
+
     private fun iconWithANearlySolidSymbol(hole: Float) = AdaptiveIconDrawable(
         ColorDrawable(Color.WHITE),
         drawing { canvas, side, paint -> canvas.drawCircle(side / 2, side / 2, side * 0.2f, paint) },
@@ -145,6 +161,7 @@ class MadeGlyphSizeTest {
     private companion object {
         val SIZES = listOf(120, 80, 96, 105, 112, 124, 132, 144, 168, 192, 264)
         const val ICON_PX = 192
+        const val SMALLEST_DRAWN_PX = 180
         const val CELLS = 12
         const val MAX_CELL_DIFFERENCE = 0.12f
     }

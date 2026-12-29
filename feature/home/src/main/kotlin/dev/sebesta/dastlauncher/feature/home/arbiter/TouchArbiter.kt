@@ -16,7 +16,7 @@ internal object TouchArbiter {
 
     private fun down(state: ArbiterState, input: ArbiterInput.Down): ArbiterTransition {
         if (state != ArbiterState.Idle) return unchanged(state)
-        return when (input.target) {
+        return when (val target = input.target) {
             TouchTarget.Rail -> ArbiterTransition(
                 ArbiterState.RailOwned(input.pointer),
                 listOf(ArbiterEffect.RailDown(input.x, input.y)),
@@ -25,10 +25,13 @@ internal object TouchArbiter {
             TouchTarget.RailAtBackEdge ->
                 ArbiterTransition(ArbiterState.RailWaiting(input.pointer, input.x, input.y))
 
+            is TouchTarget.RowInRailZone ->
+                ArbiterTransition(ArbiterState.RowOrRail(input.pointer, input.x, input.y, target.row))
+
             TouchTarget.ActionButton, TouchTarget.Editor ->
                 ArbiterTransition(ArbiterState.ButtonOwned(input.pointer))
 
-            else -> ArbiterTransition(ArbiterState.Undecided(input.pointer, input.x, input.y, input.target))
+            else -> ArbiterTransition(ArbiterState.Undecided(input.pointer, input.x, input.y, target))
         }
     }
 
@@ -39,6 +42,12 @@ internal object TouchArbiter {
             is ArbiterState.RailOwned -> ArbiterTransition(state, listOf(ArbiterEffect.RailMove(input.x, input.y)))
 
             is ArbiterState.RailWaiting -> state.movedTo(input.x, input.y, config)
+
+            is ArbiterState.RowOrRail -> when {
+                state.staysInPlace(input.x, input.y, config) -> unchanged(state)
+                state.slidesAlongTheRail(input.x, input.y) -> state.takenByTheRail(input.x, input.y)
+                else -> decide(state.asRowTouch(), input, config)
+            }
 
             is ArbiterState.RowSwipe -> swipe(state, state.pullAt(input.x, config), config)
 
@@ -139,6 +148,7 @@ internal object TouchArbiter {
 
     private fun longPress(state: ArbiterState, config: ArbiterConfig): ArbiterTransition {
         if (state is ArbiterState.RailWaiting) return state.taken()
+        if (state is ArbiterState.RowOrRail) return longPress(state.asRowTouch(), config)
         if (state !is ArbiterState.Undecided) return unchanged(state)
         val pointer = state.pointer
         return when (val target = state.target) {
@@ -164,7 +174,9 @@ internal object TouchArbiter {
 
             TouchTarget.Header -> unchanged(state)
 
-            TouchTarget.Rail, TouchTarget.RailAtBackEdge, TouchTarget.ActionButton, TouchTarget.Editor ->
+            TouchTarget.Rail, TouchTarget.RailAtBackEdge, is TouchTarget.RowInRailZone,
+            TouchTarget.ActionButton, TouchTarget.Editor,
+            ->
                 ArbiterTransition(ArbiterState.Unowned(pointer))
         }
     }

@@ -120,7 +120,6 @@
   <string name="apppopup_icon_system_summary">Use icon pack or app\'s default icon</string>
   <string name="apppopup_heading_icon_packs">Icon packs</string>
   <string name="apppopup_icon_themed">Themed pack</string>
-  <string name="apppopup_heading_symbols">Symbols</string>
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">1–2 letters</string>
   <string name="apppopup_monogram_apply">Use monogram</string>

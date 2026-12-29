@@ -13,8 +13,6 @@ sealed interface IconChoice {
         val themed: Boolean,
     ) : IconChoice
 
-    data class Symbol(val name: String) : IconChoice
-
     data class Monogram(val text: String) : IconChoice
 }
 

@@ -4,11 +4,11 @@
 
 ## Improved
 - Home, search and the app list move as one.
-- A calmer alphabet wave; the letter stays clear of your thumb.
+- A calmer alphabet wave; your thumb does not cover the letter.
 - The shortcut menu works like the app's.
 - Icon adjustments show while you drag.
 - Web app icons fill their shape.
 
 ## Fixed
-- Text stays readable on tricky wallpapers.
+- Text stays readable on difficult wallpapers.
 - Icons look the same at every size.

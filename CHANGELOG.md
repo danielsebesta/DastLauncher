@@ -86,7 +86,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Going home with the gesture, the window of the app turns into its icon: the icon grows out of the middle of the window, shrinks with it and settles in its place.
 - Every letter of the alphabet rail stays at the same height: at rest, under your finger, in the app list and when you choose a widget. Under the finger the letters only bow sideways. The sliders replace the three sizes and "Rail moves with your finger"; your choice carries over.
 - Choosing a widget shows the alphabet of your app list. Letters without a widget are dimmed.
-- Every sheet stands on the same raised surface, also with pure black, and sheet titles share one size.
+- Every sheet uses the same raised surface, also with pure black, and sheet titles share one size.
 - Messages at the bottom look the same everywhere, put a long Undo on its own line at large text and stay clear of the Dast Button on Home.
 - The mode switcher lists modes like the rest of the launcher, and "nothing here" messages look alike.
 - Editing a folder works like reordering favorites: one row per app with a cross and a handle, the row follows your finger and the others make room.
@@ -94,7 +94,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Fixed
 - Restoring a backup keeps every widget, also one of an app without an icon in the app list, such as Digital Wellbeing. It was dropped before.
-- Cancelling the password of a backup no longer leaves an empty backup file behind.
+- Canceling the password of a backup no longer leaves an empty backup file behind.
 - Saving or opening a backup with a password no longer freezes the launcher; the page shows that it is working. Leaving the page right away does not cut the export short.
 - While a backup is being saved or read, "Reset all settings" keeps its background instead of flashing dark.
 - Restoring an older backup no longer resets your icon choices or anything else the file did not contain. Backups from 0.1.5 to 0.1.7 restore fully.
@@ -133,14 +133,14 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Added
 - Adjust the icon of a single app: invert it, change its size or thickness, remove more or less of its background, or keep its original colors. Long-press an app, then Edit.
 - In the open app list the Dast Button turns into Search, even when the button is turned off on Home. Back on Home it is your button again.
-- Choosing a widget has the same alphabet as Home, with the bow, the letter bubble and the dimmed neighbours. It sits on the side you chose for Home.
+- Choosing a widget has the same alphabet as Home, with the bow, the letter bubble and the dimmed neighbors. It sits on the side you chose for Home.
 - Every widget you can add shows a larger preview, also widgets that only bring a live layout instead of a picture.
 - "Rail moves with your finger" in the alphabet rail settings: a shorter rail that opens around your finger and goes up and down with it.
 - Alphabet rail settings have "Show letters on Home". Turn it off for a clean home screen: the letters appear when you touch the edge and stay in the app list.
 - A stack editor for widgets: see every page, change the order, add widgets from Home or new ones, and take pages out. A stack holds up to six widgets.
 - A closed folder shows the newest notification of its apps, with the name of the app, and the sum of their counts.
 - "Reorder favorites" can add apps too: tap "Add apps", tick the ones you want, and drag them into place.
-- Modes introduce themselves on four illustrated cards in the colors of your wallpaper. "Work" and "Evening" are ready to start from.
+- Four illustrated cards in the colors of your wallpaper explain Modes. "Work" and "Evening" are ready to start from.
 - The same illustrations accompany the setup guide, What's new, Backup, the steps page, and empty screens such as a search without results.
 - The alphabet rail comes in three sizes: Compact, Default and Large, with larger letters and a wider area to touch. When there are too many letters for the height, some turn into dots; touching a dot still picks its letter.
 - Pulling down on Search closes it, from the field or when the results are at their start.
@@ -237,7 +237,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Times in modes and in the time zone search follow the 12- or 24-hour clock of the device.
 
 ### Fixed
-- One faulty app or icon no longer takes the whole launcher down; it is skipped or gets a fallback icon.
+- One faulty app or icon no longer crashes the whole launcher; it is skipped or gets a fallback icon.
 - Damaged glance, Bluetooth or suggestion settings are replaced by the defaults instead of crashing the launcher.
 - Escape closes sheets and menus, or goes one page back inside them, like the Back button.
 - A tall menu ends below the status bar, so the time and the battery stay readable.
@@ -248,11 +248,11 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [0.1.4] - 2026-12-22
 
 ### Added
-- Favourites are reordered in their own mode, opened with "Reorder favorites" in an app's sheet or in the home menu. Rows get a handle and move at once; Done, Back or Home ends the mode.
+- Favorites are reordered in their own mode, opened with "Reorder favorites" in an app's sheet or in the home menu. Rows get a handle and move at once; Done, Back or Home ends the mode.
 - Icon and symbol names are translated into all 15 languages.
 
 ### Changed
-- A drag on Home no longer picks up a favourite, so it only scrolls, pulls Home or opens search.
+- A drag on Home no longer picks up a favorite, so it only scrolls, pulls Home or opens search.
 - The first-run steps slide from one to the next, and Home shows one tip at a time instead of three.
 
 ### Fixed
@@ -273,14 +273,14 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [0.1.3] - 2026-12-21
 
 ### Added
-- Icons are evened out to the chosen icon shape, so a drawing neither touches the edge nor floats in a large margin.
+- Icons are evened out to the chosen icon shape, so a drawing does not touch the edge or have a large margin around it.
 - Pressing a media button sends a soft wave of light across the player card. It stays off with reduced motion.
 - The next album cover opens over the old one as a growing circle, and the old cover stays until the new artwork has loaded.
 - Home can be pulled up and down even when everything fits on the screen, and it springs back.
 
 ### Changed
-- The alphabet rail has larger letters, and its wave keeps ahead of the thumb.
-- App rows no longer carry the "New" and "Paused" tags. A paused app is recognised by its dimmed or desaturated icon, and TalkBack still says so.
+- The alphabet rail has larger letters, and its wave stays ahead of the thumb.
+- App rows no longer carry the "New" and "Paused" tags. A paused app is recognized by its dimmed or desaturated icon, and TalkBack still says so.
 - Search follows the finger as it is pulled in.
 - Haptics follow the vibration setting everywhere, and every press ripple follows the shape of its element.
 
@@ -312,19 +312,19 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [0.1.1] - 2026-12-21
 
 ### Added
-- Home moves as one body: a pull past either end, or a swipe at rest, gives with rubber-band resistance and springs back. Lists, search and settings share the same pull.
+- Home moves as a whole: a pull past either end, or a swipe at rest, stretches it with some resistance, and it springs back. Lists, search and settings share the same pull.
 - Themed icons fall back to a tonal version of the app's own icon instead of a generic category symbol.
 
 ### Changed
 - The alphabet rail draws every letter at every text size, in portrait, landscape and split screen; it no longer thins to dots.
 - The media card is one compact, translucent row tinted by the cover. A sideways swipe pauses and hides it instead of skipping the track, and the progress line runs the card's full width.
-- Colours always come from the wallpaper.
-- Every themed glyph is sized to the same share of the icon shape, weighted by how much it inks. A monochrome layer is no longer inset twice, so glyphs such as Google Drive's are no longer tiny.
-- Lifting a logo off a legacy or adaptive icon handles gradient plates, drop shadows and plates inside plates.
-- Returning to Home from the app list settles the favourites back in smoothly, and Home no longer fades in on every unlock.
+- Colors always come from the wallpaper.
+- Every themed glyph is sized to the same share of the icon shape, weighted by how much of its area is filled. A monochrome layer is no longer inset twice, so glyphs such as Google Drive's are no longer tiny.
+- Extracting a logo from a legacy or adaptive icon handles gradient plates, drop shadows and plates inside plates.
+- Returning to Home from the app list brings the favorites back smoothly, and Home no longer fades in on every unlock.
 
 ### Removed
-- Theme presets, manual accent colours, the colour picker and the `/theme` search command. Backups from 0.1.0 that name an accent still restore.
+- Theme presets, manual accent colors, the color picker and the `/theme` search command. Backups from 0.1.0 that name an accent still restore.
 
 ### Fixed
 - Search could crash with a duplicate key for apps that have several launcher activities, for example when typing "wa".

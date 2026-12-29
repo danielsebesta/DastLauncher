@@ -1,7 +1,9 @@
 package dev.sebesta.dastlauncher.data.apps
 
 import android.app.ActivityOptions
+import android.os.Build
 import android.view.View
+import android.window.SplashScreen
 import java.lang.ref.WeakReference
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -30,7 +32,9 @@ internal class ScaleUpLaunchOrigin @Inject constructor() : LaunchOrigin {
     }
 
     private fun View.optionsFrom(bounds: SourceBounds?): ActivityOptions {
-        if (bounds == null) return ActivityOptions.makeScaleUpAnimation(this, width / 2, height / 2, 0, 0)
+        if (bounds == null) {
+            return ActivityOptions.makeScaleUpAnimation(this, width / 2, height / 2, 0, 0).showingItsIcon()
+        }
         val origin = IntArray(2).also(::getLocationOnScreen)
         return ActivityOptions.makeScaleUpAnimation(
             this,
@@ -38,7 +42,13 @@ internal class ScaleUpLaunchOrigin @Inject constructor() : LaunchOrigin {
             bounds.top - origin[1],
             bounds.right - bounds.left,
             bounds.bottom - bounds.top,
-        )
+        ).showingItsIcon()
+    }
+
+    private fun ActivityOptions.showingItsIcon(): ActivityOptions = apply {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            splashScreenStyle = SplashScreen.SPLASH_SCREEN_STYLE_ICON
+        }
     }
 
     private val SourceBounds.isVisible get() = right > left && bottom > top

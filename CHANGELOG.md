@@ -7,8 +7,14 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Added
 - Tap or drag the progress line of the media card to move to another place in the track, when the player supports it.
+- The alphabet also works from the other edge of the screen: start your slide there and it moves to that side until you lift your finger. Apps on Home start a little further from the left edge to make room.
 
 ### Changed
+- Sliding along the alphabet keeps the other apps visible, dimmed, so you see where in the list you are.
+- The letters stay ahead of your finger across the whole screen.
+- The widget no longer disappears for a moment while the app list opens or closes.
+- Touching the alphabet on Home now fades Home into the app list, which slides up into place.
+- An opening app grows out of its icon with its own icon inside, instead of an empty panel.
 - The alphabet starts with smaller letters that stand closer together, near your thumb. Compact, Large and your own slider values stay.
 
 ### Fixed

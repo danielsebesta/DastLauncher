@@ -41,7 +41,8 @@ fun AlphabetRail(
     backdrop: Backdrop = Backdrop.Wallpaper,
 ) {
     val density = LocalDensity.current
-    val strip = layout.strip
+    val shown = if (controller.mirrored) layout.mirrored() else layout
+    val strip = shown.strip
 
     Box(
         modifier = modifier
@@ -68,7 +69,7 @@ fun AlphabetRail(
             .focusRing(rememberFocusRingColors(onWallpaper = backdrop == Backdrop.Wallpaper))
             .focusable(),
     ) {
-        RailLetters(entries, layout, controller, committedEntry, Modifier.fillMaxSize(), restVisibility, backdrop)
+        RailLetters(entries, shown, controller, committedEntry, Modifier.fillMaxSize(), restVisibility, backdrop)
     }
 }
 

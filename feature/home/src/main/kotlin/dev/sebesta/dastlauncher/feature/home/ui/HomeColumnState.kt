@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import android.os.PowerManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +34,7 @@ import dev.sebesta.dastlauncher.feature.home.column.ColumnPosition
 import dev.sebesta.dastlauncher.feature.home.column.ColumnPositionMachine
 import dev.sebesta.dastlauncher.feature.home.column.scrubbedEntry
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -51,6 +53,10 @@ internal class HomeColumnState(
     var landingLift = 0
 
     val mask = Animatable(0f)
+
+    val entrance = Animatable(1f)
+
+    var entranceSpec: AnimationSpec<Float> = spring()
 
     var azAnimationEnabled = false
 
@@ -116,6 +122,18 @@ internal class HomeColumnState(
         azTransition.cancel()
         listOpenBeforeTouch = listOpen
         list = AppListMachine.reduce(list, AppListInput.RailTouched)
+        if (!listOpenBeforeTouch && !reducedMotion) enterList()
+    }
+
+    private fun enterList() {
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            entrance.snapTo(0f)
+            entrance.animateTo(1f, entranceSpec)
+        }
+    }
+
+    private fun finishEntrance() {
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { entrance.snapTo(1f) }
     }
 
     fun onSelected(entry: Int) = apply(ColumnInput.Selected(entry))
@@ -172,6 +190,7 @@ internal class HomeColumnState(
             returnToRest()
         } else {
             azTransition.cancel()
+            finishEntrance()
             list = AppListMachine.reduce(list, AppListInput.JumpedTo(entry))
             apply(ColumnInput.OpenedAt(entry))
         }
@@ -253,6 +272,9 @@ internal fun rememberHomeColumnState(
 
     val effectsSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
     column.azAnimationEnabled = true
+    var entranceSpec = effectsSpec
+    ExpressiveMotion { entranceSpec = MaterialTheme.motionScheme.slowEffectsSpec() }
+    column.entranceSpec = entranceSpec
     var liftSpec = effectsSpec
     ExpressiveMotion { liftSpec = MaterialTheme.motionScheme.defaultEffectsSpec() }
     LaunchedEffect(column.masked, reducedMotion) {

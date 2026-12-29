@@ -119,6 +119,7 @@ fun bubblePath(density: Density): BubblePath = with(density) {
     BubblePath(
         letterGap = RailTokens.BubbleLetterGap.toPx(),
         edgePadding = RailTokens.BubbleEdgePadding.toPx(),
+        fingerGap = RailTokens.BubbleFingerGap.toPx(),
     )
 }
 

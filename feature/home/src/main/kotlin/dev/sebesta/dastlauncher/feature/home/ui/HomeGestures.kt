@@ -19,7 +19,9 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptics
@@ -66,6 +68,8 @@ internal class HomeGestures(
     private val clock: () -> Long = { System.nanoTime() / NANOS_PER_MS },
 ) {
     val widgetSlot = WidgetSlotState()
+
+    val widgetPicture = WidgetPicture()
 
     val clockWidgetSlot = WidgetSlotState()
 
@@ -161,6 +165,7 @@ internal class HomeGestures(
     var usableTop = 0f
     var usableBottom = Float.MAX_VALUE
     var backEdgeWidth = 0
+    var otherBackEdgeWidth = 0
     private var touchDownMs: Long? = null
     private var touchStartedInSystemRegion = false
     private var touchCaughtTheList = false
@@ -173,9 +178,11 @@ internal class HomeGestures(
     fun classify(position: Offset): TouchTarget {
         touchDownMs = eventTimeMs
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
-        val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
         val inWidget = widgetSlot.bounds?.contains(position) == true
+        val rail = controller.layoutAt(position.x, position.y)
+            ?.takeUnless { optionsOpen || (inWidget && it.thumbSide != thumbSide) }
+        val inRail = rail != null
         val inWidgetEditor = editorAt(position, widgetSlot, clockWidgetSlot)
         val inMediaCard = mediaCard.containsInWindow(position)
         touchedRow = bounds.rowAt(position.x, position.y)
@@ -193,7 +200,7 @@ internal class HomeGestures(
                 position = position,
                 actionButtonBounds = actionButtonBounds,
                 headerBounds = headerBounds(),
-                rail = if (inRail) railTargetAt(position.x, controller.layout, backEdgeWidth) else null,
+                rail = rail?.let { railTargetAt(position.x, it, backEdgeAt(it)) },
                 inClockWidget = inClockWidget,
                 inWidget = inWidget,
                 inMediaCard = inMediaCard,
@@ -207,6 +214,9 @@ internal class HomeGestures(
         if (target != TouchTarget.Other && target != TouchTarget.Gap) emptySpaceDoubleTap.clear()
         return target
     }
+
+    private fun backEdgeAt(rail: RailLayout): Int =
+        if (rail.thumbSide == thumbSide) backEdgeWidth else otherBackEdgeWidth
 
     fun handle(effect: ArbiterEffect) {
         if (!handleRail(effect) && !handleEmptySpace(effect)) handleRow(effect)
@@ -264,7 +274,10 @@ internal class HomeGestures(
     }
 
     private fun handleRail(effect: ArbiterEffect): Boolean {
-        if (effect is ArbiterEffect.RailDown) emptySpaceDoubleTap.clear()
+        if (effect is ArbiterEffect.RailDown) {
+            emptySpaceDoubleTap.clear()
+            if (!column.listOpen) widgetPicture.take(widgetSlot.bounds)
+        }
         val touchedMs = touchDownMs.takeIf { effect is ArbiterEffect.RailDown }
         return railDoubleTap.handle(effect, touchedMs ?: eventTimeMs ?: clock())
     }
@@ -439,7 +452,13 @@ internal fun rememberHomeGestures(
     val doubleTapSlop = remember(context) { ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat() }
     gestures.favouriteReorder.autoScroll.configure(scope, metrics, density)
     gestures.controller.layout = metrics.layout
+    gestures.widgetPicture.host = LocalView.current
     gestures.controller.config = config
+    gestures.controller.otherSideReach = if (state.preferences.showRail) {
+        with(density) { (state.preferences.stripWidthDp.dp - HomeTokens.StripGap).toPx() }
+    } else {
+        0f
+    }
     gestures.controller.reducedMotion = reducedMotion
     gestures.controller.motionSpec = railSpec
     gestures.controller.settleSpec = railSettleSpec

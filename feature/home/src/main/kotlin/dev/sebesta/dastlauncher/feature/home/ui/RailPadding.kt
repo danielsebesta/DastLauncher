@@ -15,10 +15,9 @@ internal fun contentStart(
     thumbSide: ThumbSide,
     stripWidth: Dp,
     direction: LayoutDirection = LayoutDirection.Ltr,
-): Dp = if (railOnStart(thumbSide, direction)) {
-    max(HomeTokens.RowStartMargin.value, (stripWidth + HomeTokens.StripGap).value).dp
-} else {
-    HomeTokens.RowStartMargin
+): Dp {
+    val needed = if (railOnStart(thumbSide, direction)) stripWidth + HomeTokens.StripGap else stripWidth
+    return max(HomeTokens.RowStartMargin.value, needed.value).dp
 }
 
 internal fun railPadding(

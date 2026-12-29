@@ -10,6 +10,10 @@ internal object HomeTokens {
 
     val RowStartMargin = 24.dp
 
+    val ListRise = 24.dp
+
+    const val HOME_LEAVES_FASTER = 2f
+
     val FolderIconGap = 2.dp
 
     val IconLabelGap = 16.dp
@@ -31,6 +35,8 @@ internal object HomeTokens {
     const val LANDING_WINDOW_FRACTION = 0.15f
 
     const val SCRUB_LANDING_WINDOW_FRACTION = 0.285f
+
+    const val SCRUB_DIMMED_ALPHA = 0.32f
 
     const val ARRIVAL_SCALE_FROM = 0.975f
 

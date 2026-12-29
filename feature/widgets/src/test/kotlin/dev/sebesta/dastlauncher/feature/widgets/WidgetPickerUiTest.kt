@@ -174,7 +174,7 @@ class WidgetPickerUiTest {
     private fun bubble() = compose.onNodeWithTag(WidgetPickerTestTags.RAIL_BUBBLE, useUnmergedTree = true)
 
     @Test
-    fun `scrubbing the rail moves the list, dodges the bubble on a far pull and keeps the letter`() {
+    fun `scrubbing the rail moves the list, follows a far pull with the bubble and keeps the letter`() {
         showAlphabet()
         val rail = railBounds()
 
@@ -183,7 +183,7 @@ class WidgetPickerUiTest {
         val resting = bubble().fetchSemanticsNode().boundsInRoot
         compose.onRoot().performTouchInput { moveTo(Offset(left + 1f, rail.center.y)) }
         compose.waitForIdle()
-        assertTrue(bubble().fetchSemanticsNode().boundsInRoot.left > resting.left)
+        assertTrue(bubble().fetchSemanticsNode().boundsInRoot.left < resting.left)
 
         compose.onRoot().performTouchInput { up() }
         compose.waitForIdle()

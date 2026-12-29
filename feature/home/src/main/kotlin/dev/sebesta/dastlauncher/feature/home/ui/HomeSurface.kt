@@ -91,6 +91,7 @@ internal fun HomeSurface(
     val atRest by remember(listClosed, column) { derivedStateOf { listClosed && column.atRest } }
     val backIsIdle = atRest && !scene.covered && !scene.state.backLeavesOverlay
     gestures.backEdgeWidth = if (backIsIdle) 0 else backEdgeWidth(thumbSide)
+    gestures.otherBackEdgeWidth = backEdgeWidth(thumbSide.opposite())
     val searchFromColumn by remember(column.listState) { derivedStateOf { !column.listState.canScrollForward } }
     val rowSwipeTowardThumb = scene.state.gestures.rowSwipeTowardThumb != GestureAction.Nothing
     val rowSwipeTowardOther = scene.state.gestures.rowSwipeTowardOther != GestureAction.Nothing
@@ -192,7 +193,10 @@ private fun BoxScope.HomeBody(
                     modifier = if (listTransition.active) {
                         Modifier.homeDropLayer(listTransition, dropOffsetPx)
                     } else {
-                        Modifier.graphicsLayer { alpha = 0f }
+                        Modifier.graphicsLayer {
+                            val left = 1f - HomeTokens.HOME_LEAVES_FASTER * scene.column.entrance.value
+                            alpha = if (scene.column.coversHome) left.coerceAtLeast(0f) else 0f
+                        }
                     },
                 )
             }
@@ -280,7 +284,9 @@ private fun ColumnPane(
                 profileRows = profileRows,
                 card = leadingCard(state, scene.gestures, onEvent, setupCards),
                 showList = column.listOpen,
-                widget = widget?.let { slot -> { ColumnWidget(horizontalPadding) { slot(widgetSlot) } } },
+                widget = widget?.let { slot ->
+                    { ColumnWidget(horizontalPadding, scene.gestures.widgetPicture) { slot(widgetSlot) } }
+                },
                 suggestions = state.suggestedApps,
             ),
             mask = mask,
@@ -294,6 +300,11 @@ private fun ColumnPane(
             userScrollEnabled = !column.masked && !state.editingFavourites,
             overscroll = pull,
             modifier = modifier
+                .graphicsLayer {
+                    if (column.coversHome) {
+                        translationY = HomeTokens.ListRise.toPx() * (1f - column.entrance.value)
+                    }
+                }
                 .padding(top = with(density) { metrics.columnStart.toDp() })
                 .absolutePadding(
                     left = with(density) { metrics.leftInset.toDp() },
@@ -327,7 +338,11 @@ private fun HomeRestPane(
     val restEnvironment =
         remember(environment) { environment.copy(bounds = RowBoundsRegistry(), landsInIcons = false) }
     val topPadding = metrics.columnTopPadding(coversHome = false)
-    val widgetHeight = remember { scene.gestures.widgetSlot.bounds?.height ?: 0f }
+    val widgetHeight = remember {
+        scene.gestures.widgetPicture.height.takeIf { it > 0f }
+            ?: scene.gestures.widgetSlot.bounds?.height
+            ?: 0f
+    }
     InDirection(contentDirection) {
         HomeColumn(
             content = ColumnContent(
@@ -338,7 +353,7 @@ private fun HomeRestPane(
                 card = leadingCard(state, scene.gestures, onEvent, setupCards, tracked = false),
                 showList = false,
                 widget = if (hasWidget) {
-                    { Spacer(Modifier.height(with(density) { widgetHeight.toDp() })) }
+                    { WidgetStandIn(with(density) { widgetHeight.toDp() }, scene.gestures.widgetPicture) }
                 } else {
                     null
                 },
@@ -494,7 +509,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
             )
             .padding(
                 top = with(density) { (metrics.headerMargin + metrics.blockOffset).toDp() },
-                start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp, direction) - Spacing.Small,
+                start = contentStart(preferences.thumbSide, preferences.railWidthDp.dp, direction) - Spacing.Small,
                 end = if (railOnStart) 0.dp else preferences.stripWidthDp.dp,
             )
             .placedWhile { headerShown || dragging || transition.active }

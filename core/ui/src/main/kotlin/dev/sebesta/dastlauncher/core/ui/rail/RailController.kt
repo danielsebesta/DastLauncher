@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 class RailController(
     private val scope: CoroutineScope,
     private val haptics: RailHaptics,
-    var layout: RailLayout,
+    layout: RailLayout,
     var config: RailConfig,
     initialStrength: Float = 0f,
 ) {
@@ -34,6 +34,24 @@ class RailController(
 
         fun onChoosingChanged(choosing: Boolean)
     }
+
+    private var home by mutableStateOf(layout)
+    var mirrored by mutableStateOf(false)
+        private set
+
+    var layout: RailLayout
+        get() = if (mirrored) home.mirrored() else home
+        set(value) {
+            home = value
+        }
+
+    fun layoutAt(x: Float, y: Float): RailLayout? = when {
+        home.strip.contains(x, y) -> home
+        home.reachesFromOtherSide(x, y, otherSideReach) -> home.mirrored()
+        else -> null
+    }
+
+    var otherSideReach: Float = 0f
 
     var listener: Listener? = null
     var reducedMotion: Boolean = false
@@ -84,7 +102,7 @@ class RailController(
 
     fun bubbleX(): Float {
         val peak = wave.peak(layout.safeWidth, edgeDistance)
-        val pulled = bubble.path.centre(peak, diameter, bubble.dodge.value, layout.safeWidth)
+        val pulled = bubble.path.centre(peak, edgeDistance, diameter, bubble.dodge.value, layout.safeWidth)
         val hidden = bubble.path.ahead(wave.restInset, diameter * RailTokens.BUBBLE_HIDDEN_SCALE)
         val distance = lerp(hidden, pulled, strength.value.coerceIn(0f, 1f))
         return if (layout.thumbSide == ThumbSide.Right) layout.safeRight - distance else layout.safeLeft + distance
@@ -104,6 +122,7 @@ class RailController(
     fun onDown(x: Float, y: Float) {
         tickGate.reset()
         bubble.start()
+        mirrored = !home.strip.contains(x, y) && home.reachesFromOtherSide(x, y, otherSideReach)
         place(layout.edgeDistance(x), y)
         apply(RailInput.Down(y, layout.inwardBeyondStrip(x)))
         hasBubble.value = true
@@ -114,8 +133,8 @@ class RailController(
         place(layout.edgeDistance(x), y)
         apply(RailInput.Move(y, layout.inwardBeyondStrip(x)))
         if (state is RailState.Scrubbing && wave.isActive) {
-            val peak = wave.maxPeak(layout.safeWidth)
-            bubble.follow(edgeDistance, peak, diameter, liveSpec, config.ticksEnabled)
+            val underBubble = wave.maxPeak(layout.safeWidth) - diameter
+            bubble.follow(edgeDistance, underBubble, diameter, liveSpec, config.ticksEnabled)
         }
     }
 
@@ -172,6 +191,7 @@ class RailController(
             } else {
                 strength.animateTo(to, spec)
             }
+            if (to == 0f) mirrored = false
         }
     }
 

@@ -78,6 +78,23 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun theOtherEdgeReachesTheRailButWaitsWhereBackStarts() {
+        gestures.controller.otherSideReach = 120f
+        gestures.otherBackEdgeWidth = 60
+
+        assertEquals(TouchTarget.RailAtBackEdge, gestures.classify(Offset(30f, 1600f)))
+        assertEquals(TouchTarget.Rail, gestures.classify(Offset(90f, 1600f)))
+    }
+
+    @Test
+    fun aWidgetKeepsItsTouchesInsideTheOtherEdgeReach() {
+        gestures.controller.otherSideReach = 120f
+        gestures.widgetSlot.bounds = Rect(48f, 1550f, 1000f, 1700f)
+
+        assertEquals(TouchTarget.Widget, gestures.classify(Offset(90f, 1600f)))
+    }
+
+    @Test
     fun anUpwardSwipeFromEmptySpaceAsksForSearchWithOneVibration() {
         swipeUpFrom(y = 800f)
 

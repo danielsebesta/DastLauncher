@@ -4,7 +4,7 @@ Copyright 2026 The DastLauncher Authors
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Third-party code that is copied into this repository keeps its original
-copyright and licence headers and is listed below with its source.
+copyright and license headers and is listed below with its source.
 
 Material Symbols Rounded (subset, material_symbols_rounded_subset.ttf in data/icons)
   Licence: Apache-2.0
@@ -67,8 +67,8 @@ ARK-Launcher
            accessibility service: it holds one running instance and does nothing but
            performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)) and app (res/xml/lock_accessibility_service.xml,
            adapted from ARK config: no event types, no window content). ARK HomeSwipeTarget precedence
-           (a touch starting on an app or folder wins over the drawer swipe; the system gesture zone is
-           never ours) was consulted for the settings picker row-swipe exclusions.
+           (a touch starting on an app or folder takes priority over the drawer swipe; the launcher never
+           handles the system gesture zone) was consulted for the settings picker row-swipe exclusions.
   ARK-Launcher's own NOTICE credits the Android Open Source Project's Launcher3 (Apache-2.0) for patterns in code
   that DastLauncher did not take; nothing from Launcher3 itself is included here.
 
@@ -81,7 +81,7 @@ mu-launcher (Finn Glas original, Josia Pietsch modifications)
            gesture row names the actions it may run, as mu-launcher actions/Gesture.kt does) and
            feature/home (gesture/AndroidScreenLocker.kt: one lock interface, enabled-check then lock,
            in the shape of mu-launcher actions/lock/*). Adapted to the sealed binding model and Compose;
-           no Views code was taken. The MIT licence text is in the mu-launcher repository LICENSE file.
+           no Views code was taken. The MIT license text is in the mu-launcher repository LICENSE file.
 Vulcan Launcher
   Licence: MIT
   Source:  https://github.com/krishnanunnir/vulcan-launcher, commit 736ab7b49f239843ddc3b1b418d6d67392a14413
@@ -89,7 +89,7 @@ Vulcan Launcher
   Used in: feature/widgets (WidgetBindCoordinator: the order of allocate, bind, configure and place, deleting the
            widget id when the user backs out, and finishing an add after the process died while the other app's screen
            was open). Rewritten around Room placements; the file header names the source and the change. The MIT
-           licence text is in the Vulcan Launcher repository's LICENSE file.
+           license text is in the Vulcan Launcher repository's LICENSE file.
 
 Lumen
   Licence: Apache-2.0
@@ -112,7 +112,7 @@ Index Launcher
   Licence: MIT
   Source:  https://github.com/idan/indexlauncher, commit fbac7e4cbdb5e06b65bb6355d251953e3dba7b73
   Copyright (c) 2026 Idan Gazit
-  Used in: feature/home (FavouriteDragMachine: the dragged row's centre crossing its siblings' centres to
+  Used in: feature/home (FavouriteDragMachine: the dragged row's center crossing its siblings' centers to
            pick the target slot, the local preview order that only a completed drop writes through, and
            hold-without-drag lifting as a plain long-press, after ui/FavoriteReorderState.kt). The adapted
            file keeps the MIT header and says what was changed; the edge auto-scroll is not taken.
@@ -121,7 +121,7 @@ Slate (slate-braniik)
   Licence: MIT
   Source:  https://github.com/braniik/Slate, commit 5bc40982b984ea6bca79dc179f552d693ad4775e
   Copyright (c) 2026 Branislav Matula
-  Used in: feature/home (FavouriteDragMachine: the centre-crossing swap with the drag offset kept
+  Used in: feature/home (FavouriteDragMachine: the center-crossing swap with the drag offset kept
            continuous across a swap, after ui/drawer/list/HomeList.kt). The adapted file keeps the MIT
            header and says what was changed.
 

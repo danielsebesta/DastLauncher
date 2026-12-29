@@ -29,8 +29,8 @@ The receiver class is
 `dev.sebesta.dastlauncher.feature.glance.weather.WeatherUpdateReceiver`.
 
 Send an update when the weather changes and at most a few times an hour.
-DastLauncher hides data older than 3 hours, so a provider that stops sending
-simply disappears from the glance.
+DastLauncher hides data older than 3 hours, so if a provider stops sending,
+its data disappears from the glance.
 
 ## Payload
 

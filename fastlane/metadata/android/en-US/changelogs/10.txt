@@ -10,5 +10,5 @@
 - Web app icons fill their shape.
 
 ## Fixed
-- Text stays readable on tricky wallpapers.
+- Text stays readable on difficult wallpapers.
 - Icons look the same at every size.

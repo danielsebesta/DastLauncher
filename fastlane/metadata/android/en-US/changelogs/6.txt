@@ -7,7 +7,7 @@
 ## Improved
 - Every icon matches your wallpaper.
 - The alphabet rail follows your finger in an arc.
-- Widgets stay clear of the rail.
+- Widgets do not cover the rail.
 - Better texts in all 15 languages.
 
 ## Fixed

@@ -1,0 +1,12 @@
+## Novinky
+- Abeceda jde ovládat z obou okrajů.
+- Posouvání skladby na kartě přehrávače.
+
+## Vylepšení
+- Plynulejší přechod do seznamu i otevírání aplikací.
+- Při jízdě abecedou zůstávají ostatní aplikace vidět.
+- Menší a hustší písmena u palce.
+
+## Opravy
+- Událost z kalendáře má vlastní řádek.
+- Odkaz na galerii tapet zase funguje.

@@ -1,0 +1,12 @@
+## New
+- Reach the alphabet from either edge of the screen.
+- Seek in a track on the media card.
+
+## Improved
+- Smoother move into the app list and app opening.
+- Other apps stay visible while you slide the alphabet.
+- Smaller, closer letters near your thumb.
+
+## Fixed
+- The next calendar event has its own line.
+- The wallpaper gallery link works again.

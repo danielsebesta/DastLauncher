@@ -263,7 +263,8 @@ Every touch has one owner from the moment it lands until the last finger lifts. 
 41. **Row or Other target:** the touch is undecided until one of these happens: the finger moves more than the platform touch slop, the long-press time passes (platform default, 400 ms), or the finger lifts.
     - Lifting while undecided is a tap. The arbiter takes no action; the row's own click opens the app.
     - Moving more than the slop decides by direction. The movement is horizontal when its horizontal part is more than 1.5 times its vertical part. Otherwise it is vertical.
-    - Vertical movement that begins on a Row, or on Other inside the column's area, makes the column the owner. It scrolls as normal. The one exception is downward movement while the column is at rest: there is nothing to scroll, so the touch passes to the gestures spec (swipe down).
+    - On a row in the opposite-edge zone (rule 23), a slide with more vertical than horizontal travel belongs to the rail. Other movements follow the rules below.
+    - For other rows, vertical movement that begins on a Row, or on Other inside the column's area, makes the column the owner. It scrolls as normal. The one exception is downward movement while the column is at rest: there is nothing to scroll, so the touch passes to the gestures spec (swipe down).
     - Vertical movement that begins on Other in the header zone has no owner here. It belongs to the gestures spec (swipe up and down).
     - Horizontal movement on a Row makes the row the owner of a **swipe** in that direction when the gestures spec binds the direction to something other than Nothing (rule 8 there; both directions are bound by default).
     - Horizontal movement in a direction bound to Nothing, and any horizontal movement on Other, has no owner here: nothing reacts and the touch is ignored until it lifts, or the widget page takes it.

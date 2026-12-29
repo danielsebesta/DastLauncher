@@ -104,7 +104,7 @@
   <string name="settings_choice_cancel">Zrušit</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Vybrat oblíbené</string>
-  <string name="onboarding_picker_message">Vyberte aplikace, které chcete mít na domovské obrazovce. Kdykoli to můžete změnit.</string>
+  <string name="onboarding_picker_message">Základní aplikace už jsou vybrané v části Navrhované. Výběr si upravte, kdykoli ho můžete změnit.</string>
   <string name="onboarding_picker_suggestions">Navrhované</string>
   <string name="onboarding_picker_search">Hledat aplikace</string>
   <string name="onboarding_setup_card_customisation_title">Přizpůsobte si vzhled</string>

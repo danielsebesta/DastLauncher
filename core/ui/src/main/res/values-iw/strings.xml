@@ -12,7 +12,7 @@
   <string name="ui_notification_access_step_open">פתיחת גישה להתראות</string>
   <string name="ui_notification_access_step_open_body">Android יציג הודעת ״הגדרה מוגבלת״.</string>
   <string name="ui_notification_access_step_info">פתיחת פרטי האפליקציה</string>
-  <string name="ui_notification_access_step_info_body">פתחו את התפריט בפינה הימנית העליונה, הקישו על ״אפשר הגדרות מוגבלות״ ואשרו.</string>
+  <string name="ui_notification_access_step_info_body">פתחו את התפריט בפינה העליונה, הקישו על ״אפשר הגדרות מוגבלות״ ואשרו.</string>
   <string name="ui_notification_access_step_try">ניסיון נוסף</string>
   <string name="ui_notification_access_step_try_body">חזרו והפעילו גישה להתראות.</string>
   <string name="ui_notification_access_restricted_note">Android דורש זאת לאפליקציות שהותקנו מחוץ לחנות אפליקציות.</string>

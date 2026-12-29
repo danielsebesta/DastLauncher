@@ -88,7 +88,7 @@
   <string name="settings_summary_enabled_title">Resumen programado</string>
   <string name="settings_summary_times_title">Horas del resumen</string>
   <string name="settings_summary_permission_title">¿Permitir notificaciones?</string>
-  <string name="settings_summary_permission_message">Solo se necesita para mostrar los resúmenes programados con el recuento de no leídas.</string>
+  <string name="settings_summary_permission_message">Necesario para mostrar resúmenes programados solo con el recuento de no leídas.</string>
   <string name="settings_summary_permission_continue">Continuar</string>
   <string name="settings_summary_permission_not_now">Ahora no</string>
   <string name="settings_summary_blocked_message">Las notificaciones de DastLauncher están desactivadas. Actívalas en Ajustes.</string>

@@ -119,8 +119,8 @@
   </plurals>
   <string-array name="glance_clock_numbers">
     <item>صفر</item>
-    <item>دقيقة</item>
-    <item>دقيقتان</item>
+    <item>واحدة</item>
+    <item>اثنتان</item>
     <item>ثلاث</item>
     <item>أربع</item>
     <item>خمس</item>

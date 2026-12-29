@@ -104,7 +104,7 @@
   <string name="settings_choice_cancel">Zrušiť</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Vybrať obľúbené</string>
-  <string name="onboarding_picker_message">Vyberte aplikácie na domovskú obrazovku. Kedykoľvek ich môžete zmeniť.</string>
+  <string name="onboarding_picker_message">Najbežnejšie aplikácie sú už vybrané v časti Navrhované. Výber si upravte, kedykoľvek ho môžete zmeniť.</string>
   <string name="onboarding_picker_suggestions">Navrhované</string>
   <string name="onboarding_picker_search">Hľadať aplikácie</string>
   <string name="onboarding_setup_card_customisation_title">Prispôsobte si ho</string>
@@ -160,7 +160,7 @@
   <string name="settings_private_space_sheet_needs_home_body">Nastavte DastLauncher ako domovskú aplikáciu, aby sa Súkromný priestor zobrazoval.</string>
   <string name="settings_private_space_sheet_not_now">Teraz nie</string>
   <string name="settings_private_space_sheet_got_it">Rozumiem</string>
-  <string name="backup_note">Zálohy nie sú šifrované, kým ich neochránite heslom.</string>
+  <string name="backup_note">Záloha je šifrovaná len vtedy, keď ju ochránite heslom.</string>
   <string name="backup_export_title">Exportovať zálohu</string>
   <string name="backup_import_title">Importovať zálohu</string>
   <string name="backup_undo_import">Vrátiť posledný import</string>

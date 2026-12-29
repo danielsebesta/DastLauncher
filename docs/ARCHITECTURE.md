@@ -14,7 +14,7 @@ These choices are settled. Changing one needs the maintainer's agreement first.
 | Navigation | Navigation 3 inside `SettingsActivity`; home is one gesture-driven screen |
 | Concurrency | Coroutines and Flow |
 | Images | Coil 3 with a custom fetcher for app icons |
-| Colour | Platform dynamic colour on API 31+, MaterialKolor for seed-based schemes |
+| Color | Platform dynamic color on API 31+, MaterialKolor for seed-based schemes |
 | Android versions | minSdk 29; compileSdk and targetSdk from `gradle/libs.versions.toml` |
 | Build | Gradle with a version catalog and convention plugins in `build-logic`, JDK 21 toolchain |
 | Tests | JUnit 4, Turbine, Robolectric, Roborazzi screenshot tests, Compose UI tests, Macrobenchmark |
@@ -42,7 +42,7 @@ core/
   common/       coroutine dispatchers
   datastore/    install-ID guard and the reset registry for persistent stores
   designsystem/ theme, tokens, shapes, motion and shared components
-  gestures/     gesture recogniser and binding logic
+  gestures/     gesture recognizer and binding logic
   model/        domain models shared across modules
   testing/      shared test rules and screenshot helpers
   ui/           shared UI pieces: app icon, home-role request, permission explainers
@@ -51,7 +51,7 @@ data/
   backup/       versioned backup document with optional password encryption
   homerole/     whether DastLauncher is the home app, and the request to become it
   icons/        icon loading, adaptive and monochrome icons, icon packs
-  library/      Room store for favourites, folders, hidden apps and custom labels
+  library/      Room store for favorites, folders, hidden apps and custom labels
   media/        media sessions, transport controls and music-app suggestions
   notifications/ the notification listener and in-memory notification state
   search/       ranking engine and providers: apps, settings, contacts, shortcuts, calculator, units, time zones

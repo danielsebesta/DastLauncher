@@ -94,7 +94,7 @@ Words used in this spec:
    - the second lands within the system double-tap slop of the first.
 
    A single tap on empty space has no action in the launcher, so nothing waits for a second tap and no tap is delayed. The wallpaper is told about the tap (`WallpaperManager.COMMAND_TAP` with the place on the screen), as the platform launcher does, so a live wallpaper that responds to a tap does so here too. A tap in the system gesture region or in the open list is not reported.
-10. **Long-press.** A press on empty space that stays within the touch slop for the system long-press time fires with one long-press haptic while the finger is still down. Lifting the finger afterwards does nothing more.
+10. **Long-press.** A press on empty space that stays within the touch slop for the system long-press time fires with one long-press haptic while the finger is still down. Lifting the finger afterward does nothing more.
 11. **Cancel.** If the system cancels the touch (it took over for a system gesture), no binding runs.
 12. Haptics follow the system's touch-feedback setting.
 
@@ -185,7 +185,7 @@ Words used in this spec:
 34. When the user returns from the system page, DastLauncher reads the state again and updates the row in place. It never asks again on its own.
 35. The service is the only way DastLauncher's lock action works. With the service on, Lock screen runs at once. Turning the service off in system settings returns the row to Off and keeps the bindings.
 56. **No Device Admin fallback.** Locking through `DevicePolicyManager.lockNow()` is deliberately not offered.
-    - Its reference says the call "secures the device in response to an urgent situation, such as a lost or stolen device" and that afterwards the device "must be unlocked using strong authentication (PIN, pattern, or password)". So a biometric unlock stops working until the user has typed the code.
+    - Its reference says the call "secures the device in response to an urgent situation, such as a lost or stolen device" and that afterward the device "must be unlocked using strong authentication (PIN, pattern, or password)". So a biometric unlock stops working until the user has typed the code.
     - It also needs a device-admin component with the force-lock policy.
     - On a device with no screen lock, it only puts the screen to sleep.
 

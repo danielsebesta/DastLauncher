@@ -145,7 +145,7 @@ Words used in this spec:
 32. "Clock style" is a grid of eight typographic styles, two per row. Each is a live sample of the real time with its name under it. It changes only the clock on the first line of the glance header ([glance-header.md](glance-header.md) rule 3). The date, slot and search button do not change. The same grid opens from the header menu.
 33. The eight styles, in grid order:
     - **Default:** the device's time, one line.
-    - **Compact:** the same in a smaller size, for a minimal Home.
+    - **Compact:** one step smaller than Default, for a minimal Home.
     - **Bold two-line:** hours over minutes in the heaviest weight, with the lines close but not touching.
     - **Tonal two-line:** the same, with the minutes in a muted tone of the same ink.
     - **Bold and light:** heavy hours, regular minutes, one line.

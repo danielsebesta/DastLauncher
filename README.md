@@ -80,7 +80,7 @@ There is no icon grid, no account, no analytics, no ads and no paid tier. The ap
 
 - **Obtainium** updates DastLauncher from GitHub Releases. With Obtainium installed, [add DastLauncher in one tap](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher), or add `https://github.com/danielsebesta/DastLauncher` as a new app.
 - **[Zapstore](https://zapstore.dev/apps/dev.sebesta.dastlauncher)** gets each new release.
-- **Manually:** download the APK from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest).
+- **Manually:** download the APK from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) and install it.
 
 Pick DastLauncher when Android asks for a home app, or open its settings from your current launcher's app drawer. Android 10 or newer.
 

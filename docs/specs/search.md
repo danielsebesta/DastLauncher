@@ -96,6 +96,7 @@ Words used in this spec:
 - A following source may still be reading its data 50 ms after the keystroke. This happens at most right after search opened. Then the leading sources are shown and the following source is added behind them. An app never moves because of it.
 
 8b. **Nothing moves under the finger.** Rows are replaced at once, without fades or sliding. The first row is in its place in the first frame of a new text, and the action chips take their height at once. Only a list that the user has dragged stays where it is, until the next letter.
+
 9. Blocks appear in a fixed order, nearest the field first:
     1. Tools (calculator or converter), when the text asks for the answer
     2. Apps
@@ -514,7 +515,7 @@ Checked against developer.android.com and source.android.com on 2026-12-12.
 9. Enter opens the right thing for each candidate kind in rule 29, and an Enter pressed during the wait of rule 30 acts once on the final best match.
 10. Auto-launch is off by default. When on, it fires in the case of rule 40 and does not fire while composing, after a deletion, on restored text, for a hidden app, or when two apps match.
 11. Close and reopen within 30 seconds restores the text selected; after 30 seconds, or after opening a result, the field is empty.
-12. Each permission card grants or turns off its source, and the card does not return afterwards.
+12. Each permission card grants or turns off its source, and the card does not return afterward.
 13. A search-only app is found with its badge; a never-shown app is not found by its exact name; neither appears in suggestions.
 14. With Private Space locked, no text returns one of its apps. After unlocking, searching and locking again, the database contains nothing about them, and locking while search is open removes their rows.
 15. Paused work apps are dimmed, sort last among equals and open the turn-on prompt.

@@ -31,8 +31,11 @@ network access, or about features working as documented in
 
 ## Supported versions
 
-There is no public release yet. Until there is, only the latest code
-on the default branch receives security fixes.
+Only the latest
+[release](https://github.com/danielsebesta/DastLauncher/releases/latest)
+gets security fixes. A fix ships in a new release; older versions are
+not patched. If you can, check that the problem is still there in the
+latest release before you report it.
 
 ## Scope notes
 

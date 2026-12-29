@@ -33,7 +33,7 @@
   <string name="apppopup_reset_icon">Symbol zurücksetzen</string>
   <string name="apppopup_change_icon">Symbol ändern</string>
   <string name="apppopup_adjust_icon">Symbol anpassen</string>
-  <string name="apppopup_adjust_icon_summary">Umkehren, Größe oder Entstehung ändern</string>
+  <string name="apppopup_adjust_icon_summary">Umkehren, Größe oder Aufbau ändern</string>
   <string name="apppopup_adjust_source_automatic">Automatisch</string>
   <string name="apppopup_adjust_source_symbol">Nur Zeichen</string>
   <string name="apppopup_adjust_source_whole">Ganzes Symbol</string>
@@ -90,12 +90,12 @@
   <string name="apppopup_reply_failed">Antwort konnte nicht gesendet werden</string>
   <string name="apppopup_sending_reply">Wird gesendet…</string>
   <string name="apppopup_reply_sent">Gesendet</string>
-  <string name="apppopup_action_failed">Aktion fehlgeschlagen. Versuche es noch einmal.</string>
+  <string name="apppopup_action_failed">Das hat nicht geklappt. Versuche es noch einmal.</string>
   <string name="apppopup_call_answer">Annehmen</string>
   <string name="apppopup_call_decline">Ablehnen</string>
   <string name="apppopup_call_hang_up">Auflegen</string>
   <string name="apppopup_screen_time">Bildschirmzeit</string>
-  <string name="apppopup_grant_usage_access">Nutzungszugriff erlauben</string>
+  <string name="apppopup_grant_usage_access">Nutzungsdatenzugriff erlauben</string>
   <string name="apppopup_music_app">Musik-App</string>
   <string name="apppopup_music_app_summary">Bei verbundenen Kopfhörern vorschlagen</string>
   <string name="apppopup_pause_before_opening">Vor dem Öffnen pausieren</string>

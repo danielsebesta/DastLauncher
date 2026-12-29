@@ -3,7 +3,7 @@
 - Pinned shortcuts can have their own icon.
 
 ## Improved
-- Home, search and the app list move as one.
+- Home, search, and the app list move as one.
 - A calmer alphabet wave; the letter stays clear of your thumb.
 - The shortcut menu works like the app's.
 - Icon adjustments show while you drag.

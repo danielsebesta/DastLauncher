@@ -2,8 +2,8 @@
 <resources>
   <string name="media_card_open_session">%1$s openen</string>
   <string name="media_card_dismiss">Pauzeren en verbergen</string>
-  <string name="media_card_previous">Vorige nummer</string>
-  <string name="media_card_next">Volgende nummer</string>
+  <string name="media_card_previous">Vorig nummer</string>
+  <string name="media_card_next">Volgend nummer</string>
   <string name="media_card_play">Afspelen</string>
   <string name="media_card_pause">Pauzeren</string>
   <string name="media_card_stop">Stoppen</string>

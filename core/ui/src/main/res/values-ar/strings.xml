@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="ui_notification_access_card">فعّل الوصول إلى الإشعارات لعرض الإشعارات هنا</string>
+  <string name="ui_notification_access_card">فعّل الوصول إلى الإشعارات لعرضها هنا</string>
   <string name="ui_notification_access_allow">السماح</string>
   <string name="ui_notification_access_not_now">ليس الآن</string>
   <string name="ui_notification_access_title">الوصول إلى الإشعارات</string>

@@ -2,7 +2,7 @@
 <resources>
   <string name="material_symbol_phone">Telefon</string>
   <string name="material_symbol_call">Hovor</string>
-  <string name="material_symbol_mail">Pošta</string>
+  <string name="material_symbol_mail">E-mail</string>
   <string name="material_symbol_chat">Chat</string>
   <string name="material_symbol_public">Prohlížeč</string>
   <string name="material_symbol_language">Jazyk</string>

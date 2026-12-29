@@ -50,7 +50,7 @@
   <string name="settings_icon_shape_arch">Arco</string>
   <string name="settings_icon_shape_soft_burst">Explosão suave</string>
   <string name="settings_icon_shape_pebble">Seixo</string>
-  <string name="settings_home_app_title">App da tela inicial padrão</string>
+  <string name="settings_home_app_title">App padrão da tela inicial</string>
   <string name="settings_home_group_screen">Tela inicial</string>
   <string name="settings_home_app_is_not_home">Não definido como padrão</string>
   <string name="settings_thumb_side_title">Posição</string>
@@ -71,8 +71,8 @@
   <string name="settings_rail_spacing_title">Espaçamento entre letras</string>
   <string name="settings_search_synonyms_rail_size">letras maiores, aumentar, polegar, área de toque</string>
   <string name="settings_search_synonyms_rail_spacing">mais juntas, mais afastadas, espaço, altura, esticar</string>
-  <string name="settings_rail_letters_on_home_title">Letras na tela inicial</string>
-  <string name="settings_rail_letters_on_home_summary">Senão, ao tocar na borda</string>
+  <string name="settings_rail_letters_on_home_title">Mostrar letras na tela inicial</string>
+  <string name="settings_rail_letters_on_home_summary">Do contrário, só ao tocar na borda</string>
   <string name="settings_tick_title">Retorno tátil</string>
   <string name="settings_suggestions_title">Apps sugeridos</string>
   <string name="settings_sort_by_usage_title">Ordenar por uso</string>
@@ -108,7 +108,7 @@
   <string name="onboarding_picker_suggestions">Sugeridos</string>
   <string name="onboarding_picker_search">Pesquisar apps</string>
   <string name="onboarding_setup_card_customisation_title">Deixe do seu jeito</string>
-  <string name="onboarding_setup_card_customisation_message">Mude o tema e o formato dos ícones em Configurações.</string>
+  <string name="onboarding_setup_card_customisation_message">Mude o tema e o formato dos ícones nas Configurações.</string>
   <string name="onboarding_setup_card_features_title">Ativar recursos</string>
   <string name="onboarding_setup_card_features_message">Personalize pesquisa, widgets, gestos e cabeçalho nas Configurações.</string>
   <string name="onboarding_setup_card_accessibility_title">Serviço de acessibilidade</string>
@@ -141,7 +141,7 @@
   <string name="settings_action_open_app_sheet">Notificações e atalhos</string>
   <string name="settings_action_open_app_info">Abrir informações do app</string>
   <string name="settings_action_open_app">Abrir um app</string>
-  <string name="settings_gesture_needs_lock_service">Precisa do serviço de bloqueio</string>
+  <string name="settings_gesture_needs_lock_service">Precisa do serviço de bloqueio de tela</string>
   <string name="settings_gesture_app_picker_search">Pesquisar apps</string>
   <string name="settings_gesture_app_picker_no_match">Nenhum app encontrado</string>
   <string name="settings_gesture_lock_service_title">Serviço de bloqueio de tela</string>
@@ -166,7 +166,7 @@
   <string name="backup_import_summary">Substitui as configurações atuais</string>
   <string name="backup_reset_title">Redefinir todas as configurações</string>
   <string name="backup_reset_summary">Favoritos e pastas são mantidos</string>
-  <string name="backup_reset_body">Favoritos, pastas, nomes alterados, apps ocultos, ícones, widgets e histórico de uso permanecem. Todo o resto volta ao padrão. Você pode desfazer pelo resto desta sessão.</string>
+  <string name="backup_reset_body">Favoritos, pastas, nomes alterados, apps ocultos, ícones, widgets e histórico de uso permanecem. Todo o resto volta ao padrão. Você pode desfazer isso até o fim desta sessão.</string>
   <string name="backup_reset_confirm">Redefinir</string>
   <string name="backup_reset_cancel">Cancelar</string>
   <string name="backup_reset_done">Configurações redefinidas para o padrão</string>
@@ -175,21 +175,21 @@
   <string name="backup_file_name">Backup do DastLauncher %1$s</string>
   <string name="backup_export_failed">Não foi possível salvar o backup</string>
   <string name="backup_picker_missing">Nenhum seletor de arquivos disponível</string>
-  <string name="backup_progress_exporting">Salvando backup…</string>
-  <string name="backup_progress_reading">Lendo backup…</string>
-  <string name="backup_progress_applying">Restaurando…</string>
+  <string name="backup_progress_exporting">Salvando o arquivo</string>
+  <string name="backup_progress_reading">Lendo o arquivo</string>
+  <string name="backup_progress_applying">Restaurando</string>
   <string name="backup_refusal_title">Nada foi alterado</string>
   <string name="backup_refusal_choose_another">Escolher outro arquivo</string>
   <string name="backup_refusal_close">Fechar</string>
   <string name="backup_error_invalid_file">O arquivo é inválido.</string>
   <string name="backup_error_wrong_format">O arquivo não é um backup do DastLauncher.</string>
   <string name="backup_error_too_large">O arquivo tem mais de 5 MB.</string>
-  <string name="backup_error_app_list_not_loaded">A lista de apps ainda está carregando. Tente de novo.</string>
+  <string name="backup_error_app_list_not_loaded">A lista de apps ainda não carregou. Tente de novo em alguns instantes.</string>
   <string name="backup_error_other_install">Os dados deste celular vieram de outra instalação. Reinicie o DastLauncher para limpá-los e importe o arquivo de novo.</string>
   <string name="backup_error_read_failed">Não foi possível ler o arquivo.</string>
   <string name="backup_error_write_failed">Não foi possível salvar o arquivo.</string>
   <string name="backup_error_restore_failed">Não foi possível restaurar. Nada foi alterado.</string>
-  <string name="backup_error_encryption_unsupported">Atualize o DastLauncher para abrir este backup criptografado.</string>
+  <string name="backup_error_encryption_unsupported">Esta versão do DastLauncher não é compatível com a criptografia deste backup.</string>
   <string name="backup_password_export_title">Proteger este backup com senha?</string>
   <string name="backup_password_export_body">Opcional. Deixe os dois campos vazios para um arquivo que qualquer pessoa pode ler; com uma senha, só quem souber dela pode restaurar o arquivo. As tags NFC dos modos só são salvas com uma senha.</string>
   <string name="backup_password_field">Senha</string>
@@ -197,8 +197,8 @@
   <string name="backup_password_mismatch">As senhas não correspondem</string>
   <string name="backup_password_too_short">Use pelo menos %1$d caracteres</string>
   <string name="backup_password_export_confirm">Exportar</string>
-  <string name="backup_password_import_title">Backup criptografado</string>
-  <string name="backup_password_import_body">Digite a senha para descriptografar este backup.</string>
+  <string name="backup_password_import_title">Backup protegido por senha</string>
+  <string name="backup_password_import_body">Este arquivo está criptografado. Digite a senha usada na exportação.</string>
   <string name="backup_password_wrong">Senha incorreta. Tente novamente.</string>
   <string name="backup_password_import_confirm">Continuar</string>
   <string name="backup_confirm_title">Substituir as seções selecionadas?</string>
@@ -221,9 +221,9 @@
     <item quantity="other">%d itens ignorados</item>
   </plurals>
   <plurals name="backup_missing_apps">
-    <item quantity="one">%d app não instalado</item>
-    <item quantity="many">%d apps não instalados</item>
-    <item quantity="other">%d apps não instalados</item>
+    <item quantity="one">%d app do arquivo não está instalado</item>
+    <item quantity="many">%d apps do arquivo não estão instalados</item>
+    <item quantity="other">%d apps do arquivo não estão instalados</item>
   </plurals>
   <plurals name="backup_missing_icon_packs">
     <item quantity="one">%d pacote de ícones não está instalado</item>
@@ -236,11 +236,11 @@
     <item quantity="other">%d itens de trabalho ignorados (sem perfil de trabalho)</item>
   </plurals>
   <string name="backup_note_newer_version">Algumas configurações de uma versão mais recente serão ignoradas</string>
-  <string name="backup_note_apps_may_be_installing">Alguns apps ainda podem estar sendo instalados. Você pode importar de novo depois.</string>
+  <string name="backup_note_apps_may_be_installing">Alguns apps ainda podem estar sendo instalados. Você pode importar este arquivo de novo mais tarde sem problemas.</string>
   <string name="backup_note_search_button_repaired">Botão de pesquisa ativado para manter as Configurações acessíveis</string>
-  <string name="backup_note_labels_repaired">Nomes dos apps ativados</string>
+  <string name="backup_note_labels_repaired">Nomes dos apps ativados para que todo app tenha um nome</string>
   <string name="backup_report_title">Restaurado</string>
-  <string name="backup_report_nothing">Já está atualizado. Nada mudou.</string>
+  <string name="backup_report_nothing">Nada mudou. Todas as seções selecionadas já estavam iguais às do arquivo.</string>
   <string name="backup_report_close">Fechar</string>
   <string name="backup_report_section_line">%1$s · %2$s</string>
   <string name="backup_report_skipped_line">%1$s · %2$s</string>
@@ -259,7 +259,7 @@
   <string name="backup_theme_system">Sistema</string>
   <string name="backup_theme_light">Claro</string>
   <string name="backup_theme_dark">Escuro</string>
-  <string name="settings_icon_pack_preset_material_you_summary">Cores do seu plano de fundo</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Cores do seu papel de parede</string>
   <string name="settings_icon_pack_picker_heading">Estilo dos ícones</string>
   <string name="settings_search_hint">Pesquisar configurações</string>
   <string name="settings_search_clear">Limpar pesquisa</string>
@@ -281,7 +281,7 @@
   <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, orientação, paisagem, retrato, girar</string>
   <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only, favoritos, nomes, rótulos, somente ícones</string>
   <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, índice alfabético, barra lateral, gaveta de apps, lista de apps, alfabeto, letras, deslizar entre letras</string>
-  <string name="settings_search_synonyms_steps">caminhada, pedômetro, contador de passos, atividade, saúde, Google Fit, Health Connect</string>
+  <string name="settings_search_synonyms_steps">caminhada, pedômetro, contador de passos, atividade, saúde, Google Fit, Health Connect, Conexão Saúde</string>
   <string name="settings_search_synonyms_tick">haptics, vibration, drawer, resposta tátil, retorno tátil, háptico, vibração, índice alfabético</string>
   <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, favoritos, previsões, mais usados, sugestões</string>
   <string name="settings_search_synonyms_sort">drawer, app list, order, frequency, lista de apps, gaveta de apps, ordem, ordenar, frequência, uso</string>
@@ -310,7 +310,7 @@
   <string name="settings_dast_picker_tap_title">Ação ao tocar</string>
   <string name="settings_dast_picker_swipe_title">Ação ao deslizar para cima</string>
   <string name="settings_dast_action_search">Pesquisa</string>
-  <string name="settings_dast_action_search_summary">Pesquise apps, contatos e muito mais</string>
+  <string name="settings_dast_action_search_summary">Pesquisa apps, contatos e muito mais</string>
   <string name="settings_dast_action_flashlight">Lanterna</string>
   <string name="settings_dast_action_flashlight_summary">Ativa ou desativa a lanterna</string>
   <string name="settings_dast_action_camera">Câmera</string>
@@ -361,9 +361,9 @@
     <item quantity="many">%d atalhos listados não são mais oferecidos pelos apps</item>
     <item quantity="other">%d atalhos listados não são mais oferecidos pelos apps</item>
   </plurals>
-  <string name="backup_skip_missing_shortcut">atalho não oferecido mais pelo app</string>
+  <string name="backup_skip_missing_shortcut">atalho que o app não oferece mais</string>
   <string name="backup_section_listed_shortcuts">Atalhos listados</string>
-  <string name="onboarding_welcome_set_as_home">Definir como tela inicial</string>
+  <string name="onboarding_welcome_set_as_home">Definir como app da tela inicial</string>
   <string name="wizard_back">Voltar</string>
   <string name="wizard_close">Fechar o guia</string>
   <string name="wizard_progress">Etapa %1$d de %2$d</string>
@@ -392,13 +392,13 @@
   <string name="wizard_gesture_hold">Segurar</string>
   <string name="wizard_gesture_hold_text">Segure um app para ver todas as opções.</string>
   <string name="wizard_gesture_reorder">Reordenar</string>
-  <string name="wizard_gesture_reorder_text">Escolha “Reordenar favoritos” e arraste. Nada se move sem querer.</string>
+  <string name="wizard_gesture_reorder_text">Escolha “Reordenar favoritos” e arraste. Nada sai do lugar sem você querer.</string>
   <string name="wizard_look_title">Deixe do seu jeito</string>
   <string name="wizard_look_text">As cores vêm do seu papel de parede. Escolha o formato dos ícones.</string>
   <string name="wizard_look_demo">Demonstração: os ícones dos seus apps no formato escolhido e as cores do seu papel de parede</string>
   <string name="wizard_home_title">Defina como sua tela inicial</string>
   <string name="wizard_home_text">O DastLauncher precisa ser seu app da tela inicial padrão. Seus apps, papel de parede e arquivos continuam como estão, e você pode voltar quando quiser.</string>
-  <string name="wizard_home_set">Definir como tela inicial</string>
+  <string name="wizard_home_set">Definir como app da tela inicial</string>
   <string name="wizard_home_settings">Abrir configurações do sistema</string>
   <string name="wizard_home_done_title">Você está em casa</string>
   <string name="wizard_home_done_text">O DastLauncher agora é sua tela inicial.</string>
@@ -437,7 +437,7 @@
   <string name="whats_new_in">Novidades em %1$s</string>
   <string name="whats_new_done">Entendi</string>
   <string name="whats_new_close">Fechar</string>
-  <string name="whats_new_empty">Não há notas de versão disponíveis.</string>
+  <string name="whats_new_empty">Não há notas para esta versão.</string>
   <string name="whats_new_earlier">Mudanças anteriores</string>
   <string name="settings_section_theme">Tema e papel de parede</string>
   <string name="settings_section_icons">Ícones</string>
@@ -452,7 +452,7 @@
   <string name="settings_root_theme">Tema escuro, escurecimento</string>
   <string name="settings_root_icons">Pacote de ícones, formato</string>
   <string name="settings_root_text">Fonte, tamanho, idioma</string>
-  <string name="settings_root_home">App de início, sugestões, rotação</string>
+  <string name="settings_root_home">App da tela inicial, sugestões, rotação</string>
   <string name="settings_root_rail">Tamanho, espaçamento, posição</string>
   <string name="settings_root_glance">Estilo do relógio, passos, Bluetooth</string>
   <string name="settings_root_dast_button">Ações de toque e deslize</string>
@@ -485,6 +485,6 @@
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">Aguardando o app de clima</string>
   <string name="settings_weather_fresh">Dados atualizados</string>
-  <string name="settings_weather_outdated">Desatualizado, abra o app</string>
+  <string name="settings_weather_outdated">Desatualizado, abra o app de clima</string>
   <string name="settings_search_synonyms_weather">previsão, temperatura, chuva, clima</string>
 </resources>

@@ -4,7 +4,7 @@
     <string name="settings_modes_summary_active">%1$s פעיל</string>
     <string name="settings_modes_add">הוספת מצב</string>
     <string name="settings_modes_limit">אפשר להגדיר עד 16 מצבים</string>
-    <string name="settings_modes_empty">אין מצבים עדיין. מצב מציג מועדפים משלו ומסתיר אפליקציות, לפי לוח זמנים, לפי תג NFC, או כשבוחרים בו.</string>
+    <string name="settings_modes_empty">אין מצבים עדיין. כל מצב מציג מועדפים משלו ומסתיר אפליקציות. הוא נדלק לפי לוח זמנים, באמצעות תג NFC או כשאתם בוחרים בו.</string>
     <string name="settings_modes_automatic">אוטומטי</string>
     <string name="settings_modes_active">פעיל</string>
     <string name="settings_modes_manual_only">ידני בלבד</string>
@@ -38,11 +38,11 @@
     <string name="settings_mode_nfc_bound">התג משויך</string>
     <string name="settings_mode_nfc_replace">החלפת תג…</string>
     <string name="settings_mode_nfc_unbind">ביטול שיוך</string>
-    <string name="settings_mode_nfc_hold_title">יש להצמיד את התג לטלפון</string>
-    <string name="settings_mode_nfc_hold_text">מצמידים תג NFC כלשהו לגב הטלפון. לא נכתב עליו דבר.</string>
-    <string name="settings_mode_nfc_changing_text">המספר של התג הזה משתנה בכל קריאה, כמו בטלפונים ובכרטיסי בנק. כדאי לנסות תג אחר.</string>
+    <string name="settings_mode_nfc_hold_title">הצמידו את התג לטלפון</string>
+    <string name="settings_mode_nfc_hold_text">הצמידו תג NFC כלשהו לגב הטלפון. לא נכתב עליו דבר.</string>
+    <string name="settings_mode_nfc_changing_text">המספר של התג הזה משתנה בכל קריאה, כמו בטלפונים ובכרטיסי בנק. נסו תג אחר.</string>
     <string name="settings_mode_nfc_off_title">ה-NFC כבוי</string>
-    <string name="settings_mode_nfc_off_text">יש להפעיל NFC כדי לקרוא את התג.</string>
+    <string name="settings_mode_nfc_off_text">הפעילו NFC כדי לקרוא את התג.</string>
     <string name="settings_mode_nfc_open">הגדרות NFC</string>
     <string name="settings_mode_delete">מחיקת מצב</string>
     <string name="settings_mode_delete_active">%1$s פעיל. מחיקתו מחזירה את מסך הבית למצב אוטומטי.</string>
@@ -51,7 +51,7 @@
     <string name="home_mode_on">מצב %1$s פעיל</string>
     <string name="home_mode_automatic">המצבים אוטומטיים</string>
     <string name="home_mode_unknown_tag">אין מצב המשויך לתג הזה</string>
-    <string name="home_mode_pinned">%1$s מוצמד. יש לבחור באוטומטי כדי להשתמש בלוח זמנים וב-NFC.</string>
+    <string name="home_mode_pinned">%1$s מוצמד. בחרו באוטומטי כדי להשתמש בלוח זמנים וב-NFC.</string>
     <string name="home_mode_switcher">מצב: %1$s</string>
     <string name="backup_section_modes">מצבים</string>
     <string name="settings_search_synonyms_modes">מצבים, פרופילים, מצב עבודה, ערב, סוף שבוע, פוקוס, שגרות</string>
@@ -74,11 +74,11 @@
     <string name="settings_modes_scene_work">עבודה</string>
     <string name="settings_modes_scene_evening">ערב</string>
     <string name="settings_modes_intro_title">מסך בית לכל חלק ביום</string>
-    <string name="settings_modes_intro_text">מצב מחליף את המועדפים, מסתיר אפליקציות שלא צריך עכשיו ויכול לשנות את הטפט.</string>
+    <string name="settings_modes_intro_text">מצב מחליף את המועדפים, מסתיר אפליקציות שלא צריכים עכשיו ויכול לשנות את הטפט.</string>
     <string name="settings_modes_card_calm">פחות הסחות דעת</string>
     <string name="settings_modes_card_calm_text">בערב בלי עבודה, בעבודה בלי משחקים. אפליקציות מוסתרות נשארות מותקנות.</string>
     <string name="settings_modes_card_schedule">לפי היום שלך</string>
-    <string name="settings_modes_card_schedule_text">בימים ובשעות שבוחרים. כשהמצב מסתיים, המועדפים וכל האפליקציות חוזרים.</string>
+    <string name="settings_modes_card_schedule_text">בימים ובשעות שתבחרו. כשהמצב מסתיים, המועדפים וכל האפליקציות חוזרים.</string>
     <string name="settings_modes_card_tag">או בנגיעה אחת</string>
     <string name="settings_modes_card_tag_text">מדביקים תג NFC ברכב או ליד המיטה ומצמידים אליו את הטלפון. הצמדה נוספת מחזירה למצב אוטומטי.</string>
     <string name="settings_modes_intro_next">הבא</string>

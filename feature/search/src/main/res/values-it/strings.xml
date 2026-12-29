@@ -10,7 +10,7 @@
   <string name="search_recently_installed_heading">Installate di recente</string>
   <string name="search_loading_apps">Caricamento delle app in corso</string>
   <string name="search_no_results">Nessun risultato per «%1$s»</string>
-  <string name="search_no_results_hint">Premi Invio per cercare sul web nel browser.</string>
+  <string name="search_no_results_hint">Premi Invio per cercare sul web con il browser.</string>
   <string name="search_store_row">Cerca «%1$s» su %2$s</string>
   <string name="search_store_generic">un app store</string>
   <string name="search_show_all">Mostra tutte (%1$d)</string>

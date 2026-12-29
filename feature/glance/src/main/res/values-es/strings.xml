@@ -6,12 +6,12 @@
   <string name="glance_action_open_battery">Abrir los ajustes de batería</string>
   <string name="glance_action_open_event">Abrir el evento</string>
   <string name="glance_action_allow_calendar">Permitir acceso al calendario</string>
-  <string name="glance_action_open_menu">Abrir el menú principal</string>
-  <string name="glance_action_open_search">Abrir búsqueda</string>
+  <string name="glance_action_open_menu">Abrir el menú de inicio</string>
+  <string name="glance_action_open_search">Abrir la búsqueda</string>
   <string name="glance_action_lock_screen">Bloquear la pantalla</string>
   <string name="glance_action_open_app">Abrir la app</string>
 
-  <string name="glance_menu_title">Menú principal</string>
+  <string name="glance_menu_title">Menú de inicio</string>
   <string name="glance_menu_clock_style">Estilo del reloj</string>
   <string name="glance_menu_clock_style_default">Predeterminado</string>
   <string name="glance_menu_clock_style_bold">Dos líneas en negrita</string>
@@ -27,7 +27,7 @@
   <string name="glance_dot_matrix_seconds">Mostrar segundos</string>
   <string name="glance_dot_matrix_seconds_summary">Segundos en puntos más pequeños después de los minutos</string>
   <string name="glance_dot_matrix_date">Mostrar fecha en puntos</string>
-  <string name="glance_dot_matrix_date_summary">La fecha bajo la hora, en lugar de la fecha en texto</string>
+  <string name="glance_dot_matrix_date_summary">La fecha debajo de la hora, en lugar de la fecha en texto</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">en punto</item>
@@ -42,7 +42,7 @@
   <string name="glance_menu_show_media">Mostrar reproductor multimedia</string>
   <string name="glance_menu_battery_percentage">Mostrar porcentaje de batería</string>
   <string name="glance_menu_battery_percentage_summary">Mostrar siempre la batería en el encabezado</string>
-  <string name="glance_menu_move_block">Mover reloj y favoritos</string>
+  <string name="glance_menu_move_block">Mover el reloj y los favoritos</string>
   <string name="glance_menu_go_to_favourites">Ir a favoritos</string>
   <string name="glance_menu_settings">Ajustes de DastLauncher</string>
 
@@ -52,7 +52,7 @@
   <string name="glance_slot_battery_saver">Ahorro de batería %1$d%%</string>
   <string name="glance_slot_battery_percent">Batería %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
-  <string name="glance_slot_calendar_prompt">Mostrar próximo evento</string>
+  <string name="glance_slot_calendar_prompt">Mostrar el próximo evento</string>
   <string name="glance_do_not_disturb_on">No molestar activado</string>
   <string name="glance_slot_event_range">%1$s–%2$s</string>
   <string name="glance_slot_event_starting_now">empieza ahora</string>
@@ -86,7 +86,7 @@
   </plurals>
   <string name="glance_summary_show_less">Mostrar menos</string>
   <string name="glance_summary_close">Cerrar el resumen</string>
-  <string name="glance_summary_close_and_schedule">Cerrar y programar siguiente</string>
+  <string name="glance_summary_close_and_schedule">Cerrar y programar el siguiente</string>
   <string name="glance_summary_next_at">Próximo resumen a las %1$s</string>
   <string name="glance_summary_schedule_hint">Recibe una notificación silenciosa con el recuento de no leídas a las horas programadas.</string>
   <string name="glance_summary_channel_name">Resumen de notificaciones</string>
@@ -211,7 +211,7 @@
   <string name="glance_bluetooth_show_on_home">Mostrar en la pantalla principal</string>
   <string name="glance_bluetooth_access">Acceso a Bluetooth</string>
   <string name="glance_bluetooth_access_missing">No permitido. Toca para permitirlo.</string>
-  <string name="glance_bluetooth_access_blocked">Bloqueado. Toca para abrir la información de la aplicación y permitir Dispositivos cercanos.</string>
+  <string name="glance_bluetooth_access_blocked">Bloqueado. Toca para abrir Información de la app y permitir Dispositivos cercanos.</string>
   <string name="glance_bluetooth_off">Desactivado</string>
   <string name="glance_bluetooth_battery_unknown">No informa de su batería</string>
   <string name="glance_bluetooth_allow_line">Permitir el acceso a Bluetooth</string>
@@ -241,15 +241,15 @@
   <string name="glance_summary_just_now">Ahora mismo</string>
   <string name="glance_menu_steps">Pasos</string>
   <string name="glance_menu_steps_summary">De Health Connect</string>
-  <string name="glance_action_open_steps">Abrir pasos</string>
+  <string name="glance_action_open_steps">Abrir los pasos</string>
   <string name="glance_steps_privacy_title">Tus pasos se quedan en este teléfono</string>
-  <string name="glance_steps_privacy_reads">DastLauncher lee los pasos de hoy y los muestra junto a la fecha. No lee nada más de Salud conectada ni escribe nada allí.</string>
+  <string name="glance_steps_privacy_reads">DastLauncher lee los pasos de hoy y los muestra junto a la fecha. No lee nada más de Health\u00a0Connect ni escribe nada allí.</string>
   <string name="glance_steps_privacy_memory">El número permanece solo en memoria mientras la pantalla principal está abierta. No se guarda, no se incluye en las copias de seguridad ni se envía a ningún sitio. DastLauncher no tiene acceso a internet.</string>
-  <string name="glance_steps_privacy_off">Puedes desactivar los pasos en el menú principal o revocar el acceso en Salud conectada.</string>
+  <string name="glance_steps_privacy_off">Puedes desactivar los pasos en el menú de inicio o revocar el acceso en Health\u00a0Connect.</string>
   <string name="glance_steps_privacy_close">Entendido</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s paso</item>
-    <item quantity="many">%1$s de pasos</item>
+    <item quantity="many">%1$s pasos</item>
     <item quantity="other">%1$s pasos</item>
   </plurals>
   <string name="glance_action_open_weather">Abrir el tiempo</string>
@@ -262,5 +262,5 @@
   <string name="glance_weather_storm">Tormenta</string>
   <string name="glance_weather_fog">Niebla</string>
   <string name="glance_menu_weather">Tiempo</string>
-  <string name="glance_menu_weather_summary">Mostrar el tiempo de una aplicación instalada</string>
+  <string name="glance_menu_weather_summary">Mostrar el tiempo de una app instalada</string>
 </resources>

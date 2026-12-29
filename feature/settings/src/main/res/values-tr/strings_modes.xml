@@ -59,21 +59,21 @@
     <string name="settings_search_synonyms_mode_name">mod adı, modu yeniden adlandır</string>
     <string name="settings_search_synonyms_mode_favourites">mod favorileri, moddaki favoriler</string>
     <string name="settings_search_synonyms_mode_hidden">modda uygulamaları gizle, gizli uygulamalar, modda gizli</string>
-    <string name="settings_search_synonyms_mode_wallpaper">mod duvar kağıdı, mod başına duvar kağıdı, arka plan</string>
+    <string name="settings_search_synonyms_mode_wallpaper">mod duvar kâğıdı, mod başına duvar kâğıdı, arka plan</string>
     <string name="settings_search_synonyms_mode_schedule">mod zamanlaması, hafta içi, hafta sonu, çalışma saatleri, zamanlayıcı, otomatik geçiş</string>
     <string name="settings_search_synonyms_mode_nfc">nfc etiketi, etikete dokun, etiket bağla, mod etiketi</string>
     <string name="settings_search_synonyms_mode_delete">modu sil, modu kaldır</string>
     <plurals name="backup_mode_entries_kept">
-        <item quantity="one">Bir modda bulunan %1$d uygulama henüz yüklü değil. Modunda kalır.</item>
-        <item quantity="other">Modlardaki %1$d uygulama henüz yüklü değil. Modlarında kalır.</item>
+        <item quantity="one">Bir modda bulunan %1$d uygulama henüz yüklü değil. Modda kalır.</item>
+        <item quantity="other">Modlardaki %1$d uygulama henüz yüklü değil. Modlarında kalırlar.</item>
     </plurals>
     <string name="settings_modes_intro">Modlar favorileri, gizli uygulamaları ve duvar kâğıdını değiştirir.</string>
     <string name="settings_mode_app_work">İş</string>
     <string name="settings_modes_scene_work">İş</string>
     <string name="settings_modes_scene_evening">Akşam</string>
-    <string name="settings_modes_intro_title">Günün her bölümü için bir ana ekran</string>
+    <string name="settings_modes_intro_title">Günün her anı için bir ana ekran</string>
     <string name="settings_modes_intro_text">Bir mod favorilerinizi değiştirir, şu an gerekmeyen uygulamaları gizler ve duvar kâğıdını da değiştirebilir.</string>
-    <string name="settings_modes_card_calm">Daha az dikkat dağıtıcı</string>
+    <string name="settings_modes_card_calm">Daha az oyalanma</string>
     <string name="settings_modes_card_calm_text">Akşam iş yok, işte oyun yok. Gizlenen uygulamalar yüklü kalır.</string>
     <string name="settings_modes_card_schedule">Gününüze göre</string>
     <string name="settings_modes_card_schedule_text">Seçtiğiniz gün ve saatlerde. Mod bitince favorileriniz ve tüm uygulamalar geri gelir.</string>

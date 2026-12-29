@@ -19,7 +19,7 @@
   <string name="glance_clock_style_tonal_two_line">Tónované dvojriadkové</string>
   <string name="glance_clock_style_weight_contrast">Tučné a tenké</string>
   <string name="glance_clock_style_spaced_thin">Roztiahnuté a tenké</string>
-  <string name="glance_clock_style_spelled_out">Vypísané slovom</string>
+  <string name="glance_clock_style_spelled_out">Vypísané slovami</string>
   <string name="glance_clock_style_divider">S oddeľovacou čiarou</string>
   <string name="glance_clock_style_dot_matrix">Bodová matica</string>
   <string name="glance_dot_matrix_brightness">Jas bodov</string>
@@ -30,14 +30,14 @@
   <string name="glance_dot_matrix_date_summary">Dátum pod časom namiesto textového dátumu</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <plurals name="glance_clock_hours_zero">
-    <item quantity="one">presne</item>
-    <item quantity="few">presne</item>
-    <item quantity="many">presne</item>
-    <item quantity="other">presne</item>
+    <item quantity="one">hodina</item>
+    <item quantity="few">hodiny</item>
+    <item quantity="many">hodín</item>
+    <item quantity="other">hodín</item>
   </plurals>
   <string name="glance_clock_minutes_single">nula %1$s</string>
   <string name="glance_menu_calendar">Kalendár</string>
-  <string name="glance_menu_calendar_summary">Zobraziť ďalšiu udalosť v hlavičke</string>
+  <string name="glance_menu_calendar_summary">Zobraziť ďalšiu udalosť</string>
   <string name="glance_menu_add_widget">Pridať vlastný widget</string>
   <string name="glance_menu_move_resize_widget">Presunúť / zmeniť veľkosť widgetu</string>
   <string name="glance_menu_show_media">Zobraziť prehrávač médií</string>
@@ -61,12 +61,12 @@
   <plurals name="glance_slot_event_in_minutes">
     <item quantity="one">o %1$d minútu</item>
     <item quantity="few">o %1$d minúty</item>
-    <item quantity="many">o %1$d minúty</item>
+    <item quantity="many">o %1$d minút</item>
     <item quantity="other">o %1$d minút</item>
   </plurals>
 
   <string name="glance_menu_notification_summary">Súhrn oznámení</string>
-  <string name="glance_menu_notification_summary_summary">Čo na vás čaká podľa aplikácií</string>
+  <string name="glance_menu_notification_summary_summary">Neprečítané oznámenia podľa aplikácií</string>
 
   <string name="glance_summary_title">Súhrn oznámení</string>
   <string name="glance_summary_open">Otvoriť</string>
@@ -75,7 +75,7 @@
   <string name="glance_summary_open_failed">Oznámenie sa nedá otvoriť</string>
   <string name="glance_summary_empty_title">Žiadne oznámenia</string>
   <string name="glance_summary_empty_message">Máte všetko vybavené.</string>
-  <string name="glance_summary_access_message">Zapnite prístup k oznámeniam, aby ste tu videli ich súhrn</string>
+  <string name="glance_summary_access_message">Zapnite prístup k oznámeniam, aby ste tu videli súhrn.</string>
   <string name="glance_summary_access_allow">Povoliť</string>
   <string name="glance_summary_access_not_now">Teraz nie</string>
   <string name="glance_summary_open_app">Otvoriť aplikáciu</string>
@@ -91,14 +91,14 @@
   <string name="glance_summary_close">Zavrieť súhrn</string>
   <string name="glance_summary_close_and_schedule">Zavrieť a naplánovať ďalší</string>
   <string name="glance_summary_next_at">Ďalší súhrn o %1$s</string>
-  <string name="glance_summary_schedule_hint">Jedno tiché oznámenie iba s počtami vo vami zvolených časoch.</string>
+  <string name="glance_summary_schedule_hint">V naplánovaných časoch dostanete jedno tiché oznámenie len s počtom neprečítaných.</string>
   <string name="glance_summary_channel_name">Súhrn oznámení</string>
-  <string name="glance_summary_channel_description">Tiché oznámenie s počtom čakajúcich oznámení.</string>
+  <string name="glance_summary_channel_description">Tiché oznámenie s počtom neprečítaných</string>
   <string name="glance_schedule_title">Denný súhrn</string>
-  <string name="glance_schedule_explanation">Vo vami zvolených časoch zobrazí DastLauncher jedno tiché oznámenie len s počtom čakajúcich oznámení, bez ich obsahu. Klepnutím otvoríte tento súhrn.</string>
+  <string name="glance_schedule_explanation">V naplánovaných časoch zobrazí jedno tiché oznámenie len s počtom neprečítaných. Klepnutím otvoríte súhrn.</string>
   <string name="glance_schedule_turn_on">Zapnúť</string>
   <string name="glance_schedule_cancel">Zrušiť</string>
-  <string name="glance_schedule_permission_denied">Oznámenia sú pre DastLauncher zablokované, preto sa súhrn nedá zobraziť. Povoľte ich v nastaveniach systému a skúste to znova.</string>
+  <string name="glance_schedule_permission_denied">Oznámenia pre DastLauncher sú vypnuté. Zapnite ich v nastaveniach, aby ste mohli používať súhrny.</string>
   <string name="glance_schedule_add_time">Pridať čas</string>
   <string name="glance_schedule_remove_time">Odobrať %1$s</string>
   <string name="glance_schedule_time_title">Čas súhrnu</string>
@@ -106,13 +106,13 @@
   <plurals name="glance_summary_notifications">
     <item quantity="one">%1$d oznámenie</item>
     <item quantity="few">%1$d oznámenia</item>
-    <item quantity="many">%1$d oznámenia</item>
+    <item quantity="many">%1$d oznámení</item>
     <item quantity="other">%1$d oznámení</item>
   </plurals>
   <plurals name="glance_summary_apps">
     <item quantity="one">%1$s z %2$d aplikácie</item>
     <item quantity="few">%1$s z %2$d aplikácií</item>
-    <item quantity="many">%1$s z %2$d aplikácie</item>
+    <item quantity="many">%1$s z %2$d aplikácií</item>
     <item quantity="other">%1$s z %2$d aplikácií</item>
   </plurals>
   <string-array name="glance_clock_numbers">
@@ -218,7 +218,7 @@
   <string name="glance_bluetooth_access_missing">Nie je povolený. Klepnutím ho povolíte.</string>
   <string name="glance_bluetooth_access_blocked">Zablokovaný. Klepnutím otvoríte informácie o aplikácii a povoľte Zariadenia v okolí.</string>
   <string name="glance_bluetooth_off">Vypnuté</string>
-  <string name="glance_bluetooth_battery_unknown">Stav batérie nehlási</string>
+  <string name="glance_bluetooth_battery_unknown">Nehlási stav batérie</string>
   <string name="glance_bluetooth_allow_line">Povoliť prístup k Bluetooth</string>
   <string name="glance_bluetooth_none_connected">Nie je pripojené žiadne zariadenie Bluetooth.</string>
   <string name="glance_bluetooth_automatic">Automaticky</string>
@@ -248,14 +248,14 @@
   <string name="glance_menu_steps_summary">Z Health Connect</string>
   <string name="glance_action_open_steps">Otvoriť kroky</string>
   <string name="glance_steps_privacy_title">Vaše kroky zostávajú v tomto telefóne</string>
-  <string name="glance_steps_privacy_reads">DastLauncher číta dnešný počet krokov a zobrazuje ho vedľa dátumu. Nič iné z aplikácie Dáta o zdraví nečíta a nič do nej nezapisuje.</string>
+  <string name="glance_steps_privacy_reads">DastLauncher číta dnešný počet krokov a zobrazuje ho vedľa dátumu. Nič iné z Health\u00a0Connect nečíta a nič doň nezapisuje.</string>
   <string name="glance_steps_privacy_memory">Číslo zostáva iba v pamäti, kým je otvorená domovská obrazovka. Neukladá sa, nezálohuje sa ani sa nikam neposiela. DastLauncher nemá prístup na internet.</string>
-  <string name="glance_steps_privacy_off">Kroky môžete vypnúť v ponuke domovskej obrazovky alebo odobrať prístup v aplikácii Dáta o zdraví.</string>
+  <string name="glance_steps_privacy_off">Kroky môžete vypnúť v ponuke domovskej obrazovky alebo odobrať prístup v Health\u00a0Connect.</string>
   <string name="glance_steps_privacy_close">Rozumiem</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s krok</item>
     <item quantity="few">%1$s kroky</item>
-    <item quantity="many">%1$s kroku</item>
+    <item quantity="many">%1$s krokov</item>
     <item quantity="other">%1$s krokov</item>
   </plurals>
   <string name="glance_action_open_weather">Otvoriť počasie</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">DastLauncher</string>
-  <string name="lock_service_label">DastLauncher: Bildschirmsperre</string>
-  <string name="lock_service_description">Sperrt den Bildschirm, wenn eine von dir festgelegte Geste dies auslöst. Liest weder den Bildschirm noch deine Eingaben oder Apps.</string>
+  <string name="lock_service_label">DastLauncher-Bildschirmsperre</string>
+  <string name="lock_service_description">Sperrt den Bildschirm mit Gesten. Liest weder den Bildschirm noch deine Eingaben oder Apps.</string>
   <string name="pin_request_title">Zu den Favoriten hinzufügen?</string>
   <string name="pin_request_from_app">Von %1$s</string>
   <string name="pin_request_add">Hinzufügen</string>

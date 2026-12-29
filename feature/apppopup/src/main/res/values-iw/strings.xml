@@ -12,7 +12,7 @@
   <string name="apppopup_heading_notifications">התראות</string>
   <string name="apppopup_heading_shortcuts">קיצורי דרך</string>
   <string name="apppopup_heading_actions">פעולות</string>
-  <string name="apppopup_shortcuts_need_home">יש להגדיר את DastLauncher כאפליקציית הבית כדי לראות קיצורי דרך</string>
+  <string name="apppopup_shortcuts_need_home">הגדירו את DastLauncher כאפליקציית הבית כדי לראות קיצורי דרך</string>
   <string name="apppopup_set_as_home">הגדרה כאפליקציית הבית</string>
   <string name="apppopup_create_shortcut">יצירת קיצור דרך</string>
   <string name="apppopup_tag_work">עבודה</string>
@@ -68,8 +68,8 @@
   <string name="apppopup_shortcut_options">אפשרויות קיצור דרך</string>
   <string name="apppopup_undo">ביטול</string>
   <string name="apppopup_notice_search_only">בחיפוש בלבד</string>
-  <string name="apppopup_notice_never">מוסתרת בכל מקום. אפשר למצוא אותה בהגדרות &gt; מסך הבית &gt; אפליקציות מוסתרות</string>
-  <string name="apppopup_notice_shown">מוצג בכל מקום</string>
+  <string name="apppopup_notice_never">מוסתרת בכל מקום. אפשר למצוא אותה בהגדרות › מסך הבית › אפליקציות מוסתרות</string>
+  <string name="apppopup_notice_shown">מוצגת בכל מקום</string>
   <string name="apppopup_notice_removed_favourite">הוסר מהמועדפים</string>
   <string name="apppopup_notice_folder_deleted">התיקייה נמחקה</string>
   <string name="apppopup_notice_unavailable">%1$s כבר לא זמינה</string>
@@ -90,7 +90,7 @@
   <string name="apppopup_reply_failed">לא ניתן לשלוח את התגובה</string>
   <string name="apppopup_sending_reply">שולח…</string>
   <string name="apppopup_reply_sent">נשלח</string>
-  <string name="apppopup_action_failed">הפעולה נכשלה. יש לנסות שוב.</string>
+  <string name="apppopup_action_failed">הפעולה נכשלה. נסו שוב.</string>
   <string name="apppopup_call_answer">מענה</string>
   <string name="apppopup_call_decline">דחייה</string>
   <string name="apppopup_call_hang_up">ניתוק</string>
@@ -125,7 +125,7 @@
   <string name="apppopup_heading_monogram">מונוגרמה</string>
   <string name="apppopup_monogram_hint">אות אחת או שתיים</string>
   <string name="apppopup_monogram_apply">שימוש במונוגרמה</string>
-  <string name="apppopup_notification_access">הפעלת גישה להתראות כדי לראות התראות כאן</string>
+  <string name="apppopup_notification_access">הפעילו גישה להתראות כדי לראות התראות כאן</string>
   <string name="apppopup_notification_access_allow">לאפשר</string>
   <string name="apppopup_notification_access_not_now">לא עכשיו</string>
   <string name="apppopup_notification_dismissed">ההתראה הוסרה</string>

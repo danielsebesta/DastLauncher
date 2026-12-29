@@ -166,7 +166,7 @@ class AdjustIconPageTest {
         compose.onAllNodesWithText("M").assertCountEquals(0)
         compose.onNodeWithText(text(R.string.apppopup_adjust_source_automatic)).assertHasRole(Role.RadioButton)
             .assertIsSelected()
-        compose.onNode(hasContentDescription(text(R.string.apppopup_adjust_size)) and saying("100 %"))
+        compose.onNode(hasContentDescription(text(R.string.apppopup_adjust_size)) and saying("100%"))
             .assertExists()
     }
 

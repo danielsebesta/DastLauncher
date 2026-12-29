@@ -45,6 +45,6 @@
   <string name="search_setting_keyboard_keywords">tastatur, eingabemethode, gboard, rechtschreibprüfung, keyboard, input method, spell check</string>
   <string name="search_setting_developer_options">Entwickleroptionen</string>
   <string name="search_setting_developer_options_keywords">entwickleroptionen, usb-debugging, animationsgeschwindigkeit, developer options, usb debugging, animation scale</string>
-  <string name="search_setting_about_phone">Über das Smartphone</string>
-  <string name="search_setting_about_phone_keywords">über das smartphone, geräteinfos, buildnummer, android-version, about phone, device info, build number, android version</string>
+  <string name="search_setting_about_phone">Über das Telefon</string>
+  <string name="search_setting_about_phone_keywords">über das telefon, über das smartphone, geräteinfos, buildnummer, android-version, about phone, device info, build number, android version</string>
 </resources>

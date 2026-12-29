@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">Een momentje voordat %1$s opent</string>
-  <string name="usagebreaker_message">Je vroeg om een pauze voordat deze app opent. Haal even adem.</string>
+  <string name="usagebreaker_message">Haal even adem voordat deze app opent.</string>
   <string name="usagebreaker_breathe_in">Adem in</string>
   <string name="usagebreaker_breathe_out">Adem uit</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>

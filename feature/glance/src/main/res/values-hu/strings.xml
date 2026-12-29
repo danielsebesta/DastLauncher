@@ -65,8 +65,8 @@
   <string name="glance_summary_age_suffix">" · %1$s"</string>
   <string name="glance_summary_open_failed">Az értesítés nem nyitható meg</string>
   <string name="glance_summary_empty_title">Nincsenek értesítések</string>
-  <string name="glance_summary_empty_message">Minden naprakész.</string>
-  <string name="glance_summary_access_message">Kapcsolja be az értesítési hozzáférést az összefoglaló megjelenítéséhez</string>
+  <string name="glance_summary_empty_message">Minden elolvasva.</string>
+  <string name="glance_summary_access_message">Kapcsolja be az értesítési hozzáférést, hogy itt lássa az összefoglalót.</string>
   <string name="glance_summary_access_allow">Engedélyezés</string>
   <string name="glance_summary_access_not_now">Most nem</string>
   <string name="glance_summary_open_app">Alkalmazás megnyitása</string>
@@ -80,11 +80,11 @@
   <string name="glance_summary_close">Összefoglaló bezárása</string>
   <string name="glance_summary_close_and_schedule">Bezárás és a következő ütemezése</string>
   <string name="glance_summary_next_at">Következő összefoglaló: %1$s</string>
-  <string name="glance_summary_schedule_hint">Ütemezett időpontokban csendes értesítést kap az olvasatlanok számával.</string>
+  <string name="glance_summary_schedule_hint">Ütemezett időpontokban egy csendes értesítésben megkapja az olvasatlanok számát.</string>
   <string name="glance_summary_channel_name">Értesítési összefoglaló</string>
   <string name="glance_summary_channel_description">Csendes értesítés az olvasatlanok számával</string>
   <string name="glance_schedule_title">Napi összefoglaló</string>
-  <string name="glance_schedule_explanation">Csendes értesítést küld csak az olvasatlanok számával. Koppintson rá az összefoglaló megnyitásához.</string>
+  <string name="glance_schedule_explanation">Csak az olvasatlanok számát tartalmazó csendes értesítést küld. Koppintson rá az összefoglaló megnyitásához.</string>
   <string name="glance_schedule_turn_on">Bekapcsolás</string>
   <string name="glance_schedule_cancel">Mégse</string>
   <string name="glance_schedule_permission_denied">A DastLauncher értesítései ki vannak kapcsolva. Kapcsolja be őket a Beállításokban az összefoglalók használatához.</string>
@@ -189,7 +189,7 @@
     <item>huszonhárom</item>
   </string-array>
   <string name="glance_action_open_bluetooth">Bluetooth-beállítások megnyitása</string>
-  <string name="glance_action_open_do_not_disturb">Ne zavarjanak beállítások megnyitása</string>
+  <string name="glance_action_open_do_not_disturb">A Ne zavarjanak beállításainak megnyitása</string>
   <string name="glance_bluetooth_device">Bluetooth-eszköz</string>
   <string name="glance_bluetooth_spoken">%1$s csatlakoztatva</string>
   <string name="glance_bluetooth_spoken_battery">%1$s csatlakoztatva, akkumulátor: %2$d %%</string>
@@ -201,7 +201,7 @@
   <string name="glance_bluetooth_show_on_home">Megjelenítés a kezdőképernyőn</string>
   <string name="glance_bluetooth_access">Bluetooth-hozzáférés</string>
   <string name="glance_bluetooth_access_missing">Nincs engedélyezve. Koppintson az engedélyezéshez.</string>
-  <string name="glance_bluetooth_access_blocked">Letiltva. Koppintson az alkalmazásinfó megnyitásához, és engedélyezze a Közeli eszközök elemet.</string>
+  <string name="glance_bluetooth_access_blocked">Letiltva. Koppintson az Alkalmazásinformációk megnyitásához, és engedélyezze a Közeli eszközöket.</string>
   <string name="glance_bluetooth_off">Ki</string>
   <string name="glance_bluetooth_battery_unknown">Nem jelzi az akkumulátor töltöttségét</string>
   <string name="glance_bluetooth_allow_line">Bluetooth-hozzáférés engedélyezése</string>
@@ -234,7 +234,7 @@
   <string name="glance_action_open_steps">Lépések megnyitása</string>
   <string name="glance_steps_privacy_title">A lépései ezen a telefonon maradnak</string>
   <string name="glance_steps_privacy_reads">A DastLauncher beolvassa a mai lépések számát, és a dátum mellett jeleníti meg. Mást nem olvas ki a Health Connectből, és semmit sem ír bele.</string>
-  <string name="glance_steps_privacy_memory">A szám csak a memóriában marad, amíg a kezdőképernyő nyitva van. Nem mentődik, nem kerül biztonsági mentésbe, és nem küldjük el sehová. A DastLaunchernek nincs internet-hozzáférése.</string>
+  <string name="glance_steps_privacy_memory">A szám csak a memóriában marad, amíg a kezdőképernyő nyitva van. Nem mentjük el, nem kerül biztonsági mentésbe, és nem is küldjük sehová. A DastLaunchernek nincs internet-hozzáférése.</string>
   <string name="glance_steps_privacy_off">A lépéseket a főmenüben kapcsolhatja ki, a hozzáférést pedig a Health Connectben vonhatja vissza.</string>
   <string name="glance_steps_privacy_close">Értem</string>
   <plurals name="glance_steps">

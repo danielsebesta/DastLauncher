@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="widgets_picker_title">Widget seçin</string>
+    <string name="widgets_picker_title">Widget seç</string>
     <string name="widgets_picker_subtitle">Eklemek için bir widget’a dokunun</string>
     <string name="widgets_picker_suggestions">Öneriler</string>
     <string name="widgets_picker_expanded">Genişletildi</string>

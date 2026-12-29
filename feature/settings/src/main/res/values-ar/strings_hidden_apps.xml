@@ -6,7 +6,7 @@
   <string name="settings_hidden_apps_intro">انقر على تطبيق لتختار أين يظهر. التطبيقات المخفية في كل مكان لا تجدها إلا هنا.</string>
   <string name="settings_hidden_apps_level_search_only">مخفي من قائمة التطبيقات، ويظهر في البحث</string>
   <string name="settings_hidden_apps_level_never">مخفي في كل مكان</string>
-  <string name="settings_hidden_apps_summary_work">%1$s، الملف الشخصي للعمل</string>
+  <string name="settings_hidden_apps_summary_work">%1$s، ملف العمل</string>
   <string name="settings_hidden_apps_unhide">إظهار %1$s في قائمة التطبيقات</string>
   <string name="settings_hidden_apps_change_level">اختيار مكان ظهوره</string>
   <string name="settings_hidden_apps_choice_shown">إظهار في قائمة التطبيقات</string>

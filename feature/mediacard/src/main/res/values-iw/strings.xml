@@ -2,8 +2,8 @@
 <resources>
   <string name="media_card_open_session">פתיחת %1$s</string>
   <string name="media_card_dismiss">השהיה והסתרה</string>
-  <string name="media_card_previous">הרצועה הקודמת</string>
-  <string name="media_card_next">הרצועה הבאה</string>
+  <string name="media_card_previous">הקטע הקודם</string>
+  <string name="media_card_next">הקטע הבא</string>
   <string name="media_card_play">הפעלה</string>
   <string name="media_card_pause">השהיה</string>
   <string name="media_card_stop">עצירה</string>

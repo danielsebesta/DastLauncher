@@ -7,10 +7,10 @@
   <string name="ui_notification_access_why">Mostra anteprime delle notifiche, badge dei non letti e controlli multimediali.</string>
   <string name="ui_notification_access_private">Le notifiche restano solo in memoria. Nulla viene salvato o inviato: DastLauncher non ha accesso a Internet.</string>
   <string name="ui_notification_access_continue">Continua</string>
-  <string name="ui_notification_access_restricted_link">Bloccato da «Impostazione con limitazioni»?</string>
+  <string name="ui_notification_access_restricted_link">Bloccato da «Impostazioni con limitazioni»?</string>
   <string name="ui_notification_access_restricted_title">Consenti impostazioni con limitazioni</string>
   <string name="ui_notification_access_step_open">Apri Accesso alle notifiche</string>
-  <string name="ui_notification_access_step_open_body">Android mostrerà il messaggio «Impostazione con limitazioni».</string>
+  <string name="ui_notification_access_step_open_body">Android mostrerà il messaggio «Impostazioni con limitazioni».</string>
   <string name="ui_notification_access_step_info">Apri Informazioni app</string>
   <string name="ui_notification_access_step_info_body">Apri il menu in alto a destra, tocca «Consenti impostazioni con limitazioni» e conferma.</string>
   <string name="ui_notification_access_step_try">Riprova</string>

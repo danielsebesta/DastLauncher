@@ -15,14 +15,14 @@
   <string name="home_action_notifications">Notifications</string>
   <string name="home_action_lock_screen">Verrouiller l\'écran</string>
   <string name="home_screen_lock_unavailable">Activez le service de verrouillage d\'écran dans Paramètres › Gestes.</string>
-  <string name="home_notification_shade_unavailable">Android ne permet pas à DastLauncher d\'ouvrir le panneau de notifications sur cet appareil. Balayez plutôt vers le bas depuis le haut de l\'écran.</string>
-  <string name="home_quick_settings_unavailable">Android ne permet pas à DastLauncher d\'ouvrir les réglages rapides sur cet appareil. Balayez plutôt vers le bas depuis le haut de l\'écran.</string>
+  <string name="home_notification_shade_unavailable">Non pris en charge sur cet appareil. Balayez plutôt vers le bas depuis le haut de l\'écran.</string>
+  <string name="home_quick_settings_unavailable">Non pris en charge sur cet appareil. Balayez plutôt vers le bas depuis le haut de l\'écran.</string>
   <string name="home_action_add_widget">Ajouter un widget</string>
   <string name="home_corner_actions">Actions rapides</string>
   <string name="home_block_reset">Réinitialiser la position</string>
   <string name="home_block_handle">Déplacer l\'horloge et les favoris</string>
-  <string name="home_block_done">Terminer le déplacement</string>
-  <string name="home_menu_title">Menu Accueil</string>
+  <string name="home_block_done">Terminé</string>
+  <string name="home_menu_title">Menu de l\'accueil</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Réorganiser les favoris</string>
   <string name="home_menu_edit_favourites_summary">Ajoutez des applis ou faites glisser les lignes</string>
@@ -36,11 +36,11 @@
   <string name="home_app_action_move_up">Déplacer vers le haut</string>
   <string name="home_app_action_move_down">Déplacer vers le bas</string>
   <string name="home_folder_action_open">Ouvrir le dossier</string>
-  <string name="home_empty_favourites">Aucun favori pour l\'instant. Appuyez de manière prolongée sur une appli de la liste pour l\'ajouter aux favoris.</string>
+  <string name="home_empty_favourites">Aucun favori pour l\'instant. Touchez et maintenez une appli pour l\'ajouter.</string>
   <string name="home_error_title">Impossible de charger les applis</string>
   <string name="home_error_retry">Réessayer</string>
   <string name="home_app_unavailable">%1$s n\'est plus disponible</string>
-  <string name="home_options_action_failed">L\'ouverture a échoué. Réessayez.</string>
+  <string name="home_options_action_failed">Impossible d\'ouvrir. Réessayez.</string>
   <string name="home_loading">Chargement des applis</string>
   <string name="home_section_heading">Section %1$s</string>
   <string name="home_profile_work">Travail</string>
@@ -67,7 +67,7 @@
   <string name="home_action_camera">Appareil photo</string>
   <string name="home_action_button_choose">Choisir l\'action du bouton</string>
   <string name="home_camera_unavailable">Aucune appli appareil photo disponible</string>
-  <string name="home_flashlight_unavailable">La lampe torche n\'est pas disponible pour l\'instant. Une autre appli utilise peut-être l\'appareil photo.</string>
+  <string name="home_flashlight_unavailable">Lampe torche indisponible. L\'appareil photo est peut-être en cours d\'utilisation.</string>
   <string name="home_system_app_unavailable">Aucune appli ne peut ouvrir cet élément</string>
   <string name="home_dast_notification_summary">Résumé des notifications</string>
   <string name="home_dast_notification_shade">Panneau de notifications</string>
@@ -107,7 +107,7 @@
   <string name="home_shortcut_added_to_favourites">%1$s ajouté aux favoris</string>
   <string name="home_shortcut_unavailable">Ce raccourci n\'est plus disponible</string>
   <string name="home_shortcut_no_longer_available">%1$s n\'est plus disponible</string>
-  <string name="home_shortcut_set_as_home">Définissez DastLauncher comme écran d\'accueil pour ouvrir les raccourcis</string>
+  <string name="home_shortcut_set_as_home">Définissez DastLauncher comme appli d\'accueil pour ouvrir les raccourcis</string>
   <string name="home_shortcut_removed_from_folder">%1$s retiré du dossier</string>
   <string name="home_shortcut_paused">Activez les applis professionnelles pour ouvrir %1$s.</string>
 </resources>

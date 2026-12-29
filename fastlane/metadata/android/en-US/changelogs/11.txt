@@ -3,7 +3,7 @@
 - Seek in a track on the media card.
 
 ## Improved
-- Smoother move into the app list and app opening.
+- Smoother opening of the app list and apps.
 - Other apps stay visible while you slide the alphabet.
 - Smaller, closer letters near your thumb.
 

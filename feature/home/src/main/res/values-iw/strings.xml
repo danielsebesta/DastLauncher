@@ -14,9 +14,9 @@
   <string name="home_action_search">חיפוש</string>
   <string name="home_action_notifications">התראות</string>
   <string name="home_action_lock_screen">נעילת המסך</string>
-  <string name="home_screen_lock_unavailable">יש להפעיל את שירות נעילת המסך בהגדרות › מחוות.</string>
-  <string name="home_notification_shade_unavailable">לא נתמך במכשיר הזה. יש להחליק למטה מהחלק העליון במקום זאת.</string>
-  <string name="home_quick_settings_unavailable">לא נתמך במכשיר הזה. יש להחליק למטה מהחלק העליון במקום זאת.</string>
+  <string name="home_screen_lock_unavailable">הפעילו את שירות נעילת המסך בהגדרות › מחוות.</string>
+  <string name="home_notification_shade_unavailable">המכשיר הזה לא תומך בזה. החליקו למטה מהחלק העליון במקום.</string>
+  <string name="home_quick_settings_unavailable">המכשיר הזה לא תומך בזה. החליקו למטה מהחלק העליון במקום.</string>
   <string name="home_action_add_widget">הוספת וידג׳ט</string>
   <string name="home_corner_actions">פעולות מהירות</string>
   <string name="home_block_reset">איפוס המיקום</string>
@@ -25,7 +25,7 @@
   <string name="home_menu_title">תפריט הבית</string>
   <string name="home_menu_widgets">וידג׳טים</string>
   <string name="home_menu_edit_favourites">שינוי סדר המועדפים</string>
-  <string name="home_menu_edit_favourites_summary">מוסיפים אפליקציות או גוררים את השורות למקומן</string>
+  <string name="home_menu_edit_favourites_summary">אפשר להוסיף אפליקציות ולגרור את השורות למקומן</string>
   <string name="home_menu_wallpaper">טפט</string>
   <string name="home_settings_row">הגדרות</string>
   <string name="home_app_action_open">פתיחה</string>
@@ -36,11 +36,11 @@
   <string name="home_app_action_move_up">העברה למעלה</string>
   <string name="home_app_action_move_down">העברה למטה</string>
   <string name="home_folder_action_open">פתיחת תיקייה</string>
-  <string name="home_empty_favourites">אין מועדפים עדיין. לחיצה ארוכה על אפליקציה מוסיפה אותה.</string>
+  <string name="home_empty_favourites">אין מועדפים עדיין. לחצו והחזיקו אפליקציה כדי להוסיף אותה.</string>
   <string name="home_error_title">לא ניתן לטעון אפליקציות</string>
   <string name="home_error_retry">ניסיון חוזר</string>
   <string name="home_app_unavailable">%1$s כבר לא זמינה</string>
-  <string name="home_options_action_failed">לא ניתן לפתוח. כדאי לנסות שוב.</string>
+  <string name="home_options_action_failed">לא ניתן לפתוח. נסו שוב.</string>
   <string name="home_loading">טוען אפליקציות</string>
   <string name="home_section_heading">מקטע %1$s</string>
   <string name="home_profile_work">עבודה</string>
@@ -49,7 +49,7 @@
   <string name="home_tag_archived">בארכיון</string>
   <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">אפליקציות עבודה</string>
-  <string name="home_work_apps_needs_home_app">יש להגדיר את DastLauncher כאפליקציית הבית כדי להשהות אפליקציות עבודה.</string>
+  <string name="home_work_apps_needs_home_app">הגדירו את DastLauncher כאפליקציית הבית כדי להשהות אפליקציות עבודה.</string>
   <string name="home_private_title">מרחב פרטי</string>
   <string name="home_private_lock">נעילה</string>
   <string name="home_private_unlock">ביטול נעילה</string>
@@ -58,10 +58,10 @@
   <string name="home_private_expand">הצגת אפליקציות פרטיות</string>
   <string name="home_private_collapse">הסתרת אפליקציות פרטיות</string>
   <string name="home_paused_title">אפליקציות העבודה מושהות</string>
-  <string name="home_paused_message">יש להפעיל אפליקציות עבודה כדי לפתוח את %1$s.</string>
+  <string name="home_paused_message">כדי לפתוח את %1$s, הפעילו את אפליקציות העבודה.</string>
   <string name="home_paused_turn_on">הפעלה</string>
   <string name="home_paused_cancel">ביטול</string>
-  <string name="home_not_home_message">DastLauncher עדיין לא אפליקציית הבית שלכם.</string>
+  <string name="home_not_home_message">DastLauncher עדיין לא מוגדר כאפליקציית הבית שלכם.</string>
   <string name="home_not_home_set">הגדרה כאפליקציית הבית</string>
   <string name="home_not_home_not_now">לא עכשיו</string>
   <string name="home_action_camera">מצלמה</string>
@@ -107,7 +107,7 @@
   <string name="home_shortcut_added_to_favourites">%1$s נוסף למועדפים</string>
   <string name="home_shortcut_unavailable">קיצור הדרך הזה כבר לא זמין</string>
   <string name="home_shortcut_no_longer_available">%1$s כבר לא זמין</string>
-  <string name="home_shortcut_set_as_home">יש להגדיר את DastLauncher כמסך הבית כדי לפתוח קיצורי דרך</string>
+  <string name="home_shortcut_set_as_home">הגדירו את DastLauncher כאפליקציית הבית כדי לפתוח קיצורי דרך</string>
   <string name="home_shortcut_removed_from_folder">%1$s הוסר מהתיקייה</string>
-  <string name="home_shortcut_paused">יש להפעיל את אפליקציות העבודה כדי לפתוח את %1$s.</string>
+  <string name="home_shortcut_paused">כדי לפתוח את %1$s, הפעילו את אפליקציות העבודה.</string>
 </resources>

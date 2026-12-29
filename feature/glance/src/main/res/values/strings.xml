@@ -29,7 +29,7 @@
   <string name="glance_dot_matrix_seconds" tools:ignore="MissingTranslation">Show seconds</string>
   <string name="glance_dot_matrix_seconds_summary" tools:ignore="MissingTranslation">Seconds in smaller dots after the minutes</string>
   <string name="glance_dot_matrix_date" tools:ignore="MissingTranslation">Show date in dots</string>
-  <string name="glance_dot_matrix_date_summary" tools:ignore="MissingTranslation">The date under the time, instead of the text date</string>
+  <string name="glance_dot_matrix_date_summary" tools:ignore="MissingTranslation">The date under the time, in dots instead of text</string>
   <string name="glance_dot_matrix_percent" tools:ignore="MissingTranslation">%1$d%%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">o\'clock</item>
@@ -91,7 +91,7 @@
   <string name="glance_summary_channel_name">Notification summary</string>
   <string name="glance_summary_channel_description">Silent notification with unread counts</string>
   <string name="glance_schedule_title">Daily summary</string>
-  <string name="glance_schedule_explanation">Posts one silent notification with unread counts only. Tap it to open the summary.</string>
+  <string name="glance_schedule_explanation">Posts one silent notification with only unread counts. Tap it to open the summary.</string>
   <string name="glance_schedule_turn_on">Turn on</string>
   <string name="glance_schedule_cancel">Cancel</string>
   <string name="glance_schedule_permission_denied">Notifications are turned off for DastLauncher. Turn them on in Settings to use summaries.</string>
@@ -239,7 +239,7 @@
   <string name="glance_menu_steps_summary">From Health Connect</string>
   <string name="glance_action_open_steps">Open steps</string>
   <string name="glance_steps_privacy_title">Your steps stay on this phone</string>
-  <string name="glance_steps_privacy_reads">DastLauncher reads today\'s number of steps and shows it next to the date. It reads nothing else from Health Connect and writes nothing to it.</string>
+  <string name="glance_steps_privacy_reads">DastLauncher reads today\'s step count and shows it next to the date. It reads nothing else from Health\u00a0Connect and writes nothing to it.</string>
   <string name="glance_steps_privacy_memory">The number stays in memory while the home screen is open. It isn\'t saved, backed up, or sent anywhere. DastLauncher has no internet access.</string>
   <string name="glance_steps_privacy_off">You can turn steps off in the home menu, or take the access back in Health Connect.</string>
   <string name="glance_steps_privacy_close">Got it</string>

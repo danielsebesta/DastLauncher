@@ -92,7 +92,7 @@
   </plurals>
   <string name="search_error_division_by_zero">Nie można dzielić przez zero</string>
   <string name="search_error_too_large">Wynik jest za duży</string>
-  <string name="search_error_outside_domain">Nie zdefiniowano dla tej wartości</string>
+  <string name="search_error_outside_domain">Nieokreślone</string>
   <string name="search_error_invalid_arguments">Nieprawidłowe dane</string>
   <string name="search_boolean_true">prawda</string>
   <string name="search_boolean_false">fałsz</string>

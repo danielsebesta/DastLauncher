@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Sélectionner un widget</string>
-  <string name="widgets_picker_subtitle">Choisissez un widget à ajouter à l\'écran d\'accueil</string>
+  <string name="widgets_picker_subtitle">Touchez un widget pour l\'ajouter</string>
   <string name="widgets_picker_suggestions">Suggestions</string>
   <string name="widgets_picker_expanded">Déplié</string>
   <string name="widgets_picker_collapsed">Replié</string>
@@ -53,7 +53,7 @@
   <string name="widgets_could_not_load">Impossible de charger le widget</string>
   <string name="widgets_reload">Recharger</string>
   <string name="widgets_not_set_up">Widget non configuré</string>
-  <string name="widgets_app_not_installed">Application non installée</string>
+  <string name="widgets_app_not_installed">Appli non installée</string>
   <string name="widgets_updating">Mise à jour du widget…</string>
   <string name="widgets_set_up">Configurer</string>
   <string name="widgets_stack_previous">Widget précédent</string>
@@ -61,7 +61,7 @@
   <string name="widgets_stack_page">Page %1$d sur %2$d</string>
   <string name="widgets_action_edit_stack">Modifier la pile</string>
   <string name="widgets_stack_title">Pile de widgets</string>
-  <string name="widgets_stack_summary">Balayez sur le côté sur l’écran d’accueil pour parcourir les pages.</string>
+  <string name="widgets_stack_summary">Balayez latéralement sur l\'écran d\'accueil pour parcourir les pages.</string>
   <string name="widgets_stack_others">Déjà sur l’écran d’accueil</string>
   <string name="widgets_stack_add_new">Ajouter un nouveau widget</string>
 </resources>

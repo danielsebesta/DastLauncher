@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Kies een widget</string>
-  <string name="widgets_picker_subtitle">Kies een widget om aan je startscherm toe te voegen</string>
+  <string name="widgets_picker_subtitle">Tik op een widget om hem toe te voegen.</string>
   <string name="widgets_picker_suggestions">Suggesties</string>
   <string name="widgets_picker_expanded">Uitgevouwen</string>
   <string name="widgets_picker_collapsed">Samengevouwen</string>
@@ -15,7 +15,7 @@
   <string name="widgets_picker_size_cells">Cellen: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
   <string name="widgets_picker_preview">Voorbeeld van %1$s</string>
-  <string name="widgets_picker_rail_name">Letterbalk voor widgets</string>
+  <string name="widgets_picker_rail_name">Alfabetbalk voor widgets</string>
   <string name="widgets_picker_rail_state">%1$s, sectie %2$d van %3$d</string>
   <string name="widgets_picker_rail_symbols">Cijfers en symbolen</string>
   <string name="widgets_picker_rail_action_previous">Vorige sectie</string>
@@ -29,10 +29,10 @@
   <string name="widgets_action_replace_clock_summary">Deze widget tonen in plaats van de klok</string>
   <string name="widgets_action_show_clock">Klok tonen</string>
   <string name="widgets_action_fill_screen">Scherm vullen</string>
-  <string name="widgets_action_fill_screen_summary">Vult het hele scherm totdat je teruggaat</string>
+  <string name="widgets_action_fill_screen_summary">Vult het hele scherm</string>
   <string name="widgets_fill_screen_close">Sluiten</string>
   <string name="widgets_action_full_width">Volledige breedte</string>
-  <string name="widgets_action_full_width_summary">Van rand tot rand, zonder marges aan de zijkanten</string>
+  <string name="widgets_action_full_width_summary">Zonder marges aan de zijkanten</string>
   <string name="widgets_action_move">Verplaatsen</string>
   <string name="widgets_action_move_up">Omhoog</string>
   <string name="widgets_action_move_down">Omlaag</string>

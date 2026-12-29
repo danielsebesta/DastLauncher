@@ -21,7 +21,7 @@
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Vestavěné písmo DastLauncheru</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Vestavěné písmo DastLauncheru, širší a geometrické</string>
+  <string name="settings_font_plus_jakarta_sans_summary">Širší geometrické písmo</string>
   <string name="settings_font_custom_fallback">Vlastní písmo</string>
   <string name="settings_font_add_file">Přidat soubor písma</string>
   <string name="settings_font_remove_file">Odebrat soubor písma</string>
@@ -91,7 +91,7 @@
   <string name="settings_summary_permission_message">Aby mohl DastLauncher souhrn zobrazovat, potřebuje oprávnění k oznámením. Souhrn uvádí pouze počet čekajících oznámení, nikdy jejich obsah.</string>
   <string name="settings_summary_permission_continue">Pokračovat</string>
   <string name="settings_summary_permission_not_now">Teď ne</string>
-  <string name="settings_summary_blocked_message">Oznámení jsou pro DastLauncher zablokovaná, souhrn proto nelze zobrazit. Povolte je v nastavení systému.</string>
+  <string name="settings_summary_blocked_message">Oznámení jsou pro DastLauncher vypnutá, souhrn proto nelze zobrazit. Povolte je v nastavení systému.</string>
   <string name="settings_summary_blocked_open">Otevřít nastavení</string>
   <string name="settings_summary_blocked_dismiss">Zavřít</string>
   <string name="settings_about_version">Verze</string>
@@ -104,13 +104,13 @@
   <string name="settings_choice_cancel">Zrušit</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Vybrat oblíbené</string>
-  <string name="onboarding_picker_message">Základní aplikace už jsou vybrané v části Navrhované. Vyberte aplikace nebo zrušte jejich výběr; později to můžete změnit v Nastavení.</string>
+  <string name="onboarding_picker_message">Vyberte aplikace, které chcete mít na domovské obrazovce. Kdykoli to můžete změnit.</string>
   <string name="onboarding_picker_suggestions">Navrhované</string>
   <string name="onboarding_picker_search">Hledat aplikace</string>
   <string name="onboarding_setup_card_customisation_title">Přizpůsobte si vzhled</string>
   <string name="onboarding_setup_card_customisation_message">Motiv a tvar ikon změníte v Nastavení.</string>
   <string name="onboarding_setup_card_features_title">Zapněte funkce</string>
-  <string name="onboarding_setup_card_features_message">Zdroje hledání, widgety, gesta a záhlaví přehledu si můžete upravit v Nastavení, až budete chtít.</string>
+  <string name="onboarding_setup_card_features_message">Hledání, widgety, gesta a záhlaví si můžete upravit v Nastavení.</string>
   <string name="onboarding_setup_card_accessibility_title">Služba Usnadnění</string>
   <string name="onboarding_setup_card_accessibility_message">DastLauncher používá službu Usnadnění jen pro volitelné gesto Zamknout obrazovku. Na obrazovce nic nečte a bez vašeho zapnutí zůstává vypnutá.</string>
   <string name="onboarding_setup_card_open_settings">Otevřít nastavení</string>
@@ -314,7 +314,7 @@
   <string name="settings_search_synonyms_import">import, restore, backup, obnovit, obnova, záloha, zálohy, nahrát</string>
   <string name="settings_search_synonyms_reset">restore defaults, factory reset, obnovit, výchozí hodnoty, tovární nastavení, resetovat</string>
   <string name="settings_search_synonyms_changelog">release notes, what’s new, update, seznam změn, novinky, co je nového, aktualizace</string>
-  <string name="settings_search_synonyms_licence">licence, license, legal, open source, licence, právní, otevřený zdrojový kód</string>
+  <string name="settings_search_synonyms_licence">licence, license, legal, open source, právní, otevřený zdrojový kód</string>
   <string name="settings_search_synonyms_source">github, open source, code, zdrojový kód, kód</string>
   <string name="settings_dast_button_group">Tlačítko Dast</string>
   <string name="settings_dast_button_title">Zobrazit tlačítko Dast</string>
@@ -324,7 +324,7 @@
   <string name="settings_dast_picker_tap_title">Co dělá klepnutí</string>
   <string name="settings_dast_picker_swipe_title">Co dělá přejetí nahoru</string>
   <string name="settings_dast_action_search">Hledat</string>
-  <string name="settings_dast_action_search_summary">Hledání v aplikacích, kontaktech a dalším obsahu</string>
+  <string name="settings_dast_action_search_summary">Hledá aplikace, kontakty a další obsah</string>
   <string name="settings_dast_action_flashlight">Svítilna</string>
   <string name="settings_dast_action_flashlight_summary">Zapne nebo vypne svítilnu; tlačítko zobrazuje její stav</string>
   <string name="settings_dast_action_camera">Fotoaparát</string>
@@ -370,7 +370,7 @@
   <string name="settings_search_contacts_title">Kontakty</string>
   <string name="settings_search_suggestions_title">Navrhované aplikace</string>
   <string name="settings_search_calculator_title">Kalkulačka</string>
-  <string name="onboarding_welcome_set_as_home">Nastavit jako domovskou obrazovku</string>
+  <string name="onboarding_welcome_set_as_home">Nastavit jako domovskou aplikaci</string>
   <string name="wizard_back">Zpět</string>
   <string name="wizard_close">Zavřít průvodce</string>
   <string name="wizard_progress">Krok %1$d z %2$d</string>
@@ -399,13 +399,13 @@
   <string name="wizard_gesture_hold">Podržet</string>
   <string name="wizard_gesture_hold_text">Podržením aplikace zobrazíte všechny její možnosti.</string>
   <string name="wizard_gesture_reorder">Upravit pořadí</string>
-  <string name="wizard_gesture_reorder_text">Zvolte „Upravit pořadí“ a táhněte. Omylem se nic nepohne.</string>
+  <string name="wizard_gesture_reorder_text">Zvolte „Upravit pořadí oblíbených“ a táhněte. Omylem se nic nepohne.</string>
   <string name="wizard_look_title">Přizpůsobte si vzhled</string>
   <string name="wizard_look_text">Barvy vycházejí z vaší tapety. Vyberte tvar ikon.</string>
   <string name="wizard_look_demo">Ukázka: ikony vašich aplikací ve zvoleném tvaru a barvy vaší tapety</string>
   <string name="wizard_home_title">Nastavte si domovskou obrazovku</string>
   <string name="wizard_home_text">DastLauncher musí být vaše výchozí domovská aplikace. Aplikace, tapeta i soubory zůstanou, jak jsou, a kdykoli se můžete vrátit.</string>
-  <string name="wizard_home_set">Nastavit jako domovskou obrazovku</string>
+  <string name="wizard_home_set">Nastavit jako domovskou aplikaci</string>
   <string name="wizard_home_settings">Otevřít nastavení systému</string>
   <string name="wizard_home_done_title">Jste doma</string>
   <string name="wizard_home_done_text">DastLauncher je teď vaše domovská obrazovka.</string>

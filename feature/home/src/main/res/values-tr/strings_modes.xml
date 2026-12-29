@@ -9,13 +9,13 @@
     <string name="home_mode_automatic_option">Otomatik</string>
     <string name="home_mode_automatic_summary">Modlar kendiliğinden değişir</string>
     <string name="home_mode_active">Etkin</string>
-    <string name="home_mode_active_manual">Etkin, sizin tarafınızdan sabitlendi</string>
+    <string name="home_mode_active_manual">Etkin, siz sabitlediniz</string>
     <string name="home_mode_active_nfc">Etkin, NFC etiketi</string>
     <string name="home_mode_active_dnd">Etkin, Rahatsız Etmeyin</string>
     <string name="home_mode_active_schedule">Etkin, zamanlama</string>
-    <string name="home_mode_pinned_summary">Otomatik’i seçene kadar sabit</string>
+    <string name="home_mode_pinned_summary">Otomatik’i seçene kadar sabit kalır</string>
     <string name="mode_lifecycle_on">%1$s modu açık</string>
-    <string name="mode_lifecycle_on_pinned">%1$s modu açık, sizin tarafınızdan sabitlendi</string>
+    <string name="mode_lifecycle_on_pinned">%1$s modu açık, siz sabitlediniz</string>
     <string name="mode_lifecycle_on_nfc">%1$s modu açık, NFC etiketi</string>
     <string name="mode_lifecycle_on_dnd">%1$s modu açık, Rahatsız Etmeyin</string>
     <string name="mode_lifecycle_on_schedule">%1$s modu açık, zamanlama</string>

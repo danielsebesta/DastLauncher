@@ -98,7 +98,7 @@
   <string name="glance_schedule_explanation">Ve zvolených časech zobrazí DastLauncher jedno tiché oznámení pouze s počtem čekajících oznámení, bez jejich obsahu. Klepnutím otevřete tento souhrn.</string>
   <string name="glance_schedule_turn_on">Zapnout</string>
   <string name="glance_schedule_cancel">Zrušit</string>
-  <string name="glance_schedule_permission_denied">Oznámení jsou pro DastLauncher zablokovaná, souhrn proto nelze zobrazit. Povolte je v nastavení systému a zkuste to znovu.</string>
+  <string name="glance_schedule_permission_denied">Oznámení jsou pro DastLauncher vypnutá, souhrn proto nelze zobrazit. Povolte je v nastavení systému a zkuste to znovu.</string>
   <string name="glance_schedule_add_time">Přidat čas</string>
   <string name="glance_schedule_remove_time">Odebrat %1$s</string>
   <string name="glance_schedule_time_title">Čas souhrnu</string>

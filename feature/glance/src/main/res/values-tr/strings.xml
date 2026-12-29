@@ -31,7 +31,7 @@
     <string name="glance_menu_move_resize_widget">Widget’ı taşı / yeniden boyutlandır</string>
     <string name="glance_menu_show_media">Medya oynatıcısını göster</string>
     <string name="glance_menu_battery_percentage">Pil yüzdesini göster</string>
-    <string name="glance_menu_battery_percentage_summary">Pili başlıkta her zaman göster</string>
+    <string name="glance_menu_battery_percentage_summary">Pili her zaman başlıkta göster</string>
     <string name="glance_menu_move_block">Saati ve favorileri taşı</string>
     <string name="glance_menu_go_to_favourites">Favorilere git</string>
     <string name="glance_menu_settings">DastLauncher ayarları</string>
@@ -57,7 +57,7 @@
     <string name="glance_summary_age_suffix">" · %1$s"</string>
     <string name="glance_summary_open_failed">Bildirim açılamıyor</string>
     <string name="glance_summary_empty_title">Bildirim yok</string>
-    <string name="glance_summary_empty_message">Her şey güncel.</string>
+    <string name="glance_summary_empty_message">Kaçırdığınız bir şey yok.</string>
     <string name="glance_summary_access_message">Bildirim özetinizi burada görmek için bildirim erişimini açın</string>
     <string name="glance_summary_access_allow">İzin ver</string>
     <string name="glance_summary_access_not_now">Şimdi değil</string>
@@ -184,7 +184,7 @@
   <string name="glance_dot_matrix_brightness">Nokta parlaklığı</string>
   <string name="glance_dot_matrix_dot_size">Nokta boyutu</string>
   <string name="glance_dot_matrix_seconds">Saniyeleri göster</string>
-  <string name="glance_dot_matrix_seconds_summary">Saniyeler, dakikaların ardından daha küçük noktalarla</string>
+  <string name="glance_dot_matrix_seconds_summary">Dakikaların ardından saniyeler daha küçük noktalarla gösterilir</string>
   <string name="glance_dot_matrix_date">Tarihi noktalarla göster</string>
   <string name="glance_dot_matrix_date_summary">Yazı tarihi yerine saatin altında tarih</string>
   <string name="glance_dot_matrix_percent">%%%1$d</string>
@@ -201,7 +201,7 @@
   <string name="glance_bluetooth_show_on_home">Ana ekranda göster</string>
   <string name="glance_bluetooth_access">Bluetooth erişimi</string>
   <string name="glance_bluetooth_access_missing">İzin verilmedi. İzin vermek için dokunun.</string>
-  <string name="glance_bluetooth_access_blocked">Engellendi. Uygulama bilgilerini açıp Yakındaki cihazlar iznini vermek için dokunun.</string>
+  <string name="glance_bluetooth_access_blocked">Engellendi. Uygulama bilgilerini açmak için dokunun, sonra Yakındaki cihazlar iznini verin.</string>
   <string name="glance_bluetooth_off">Kapalı</string>
   <string name="glance_bluetooth_battery_unknown">Pil düzeyini bildirmiyor</string>
   <string name="glance_bluetooth_allow_line">Bluetooth erişimine izin ver</string>
@@ -228,7 +228,7 @@
   <string name="glance_bluetooth_icon_gamepad">Oyun kumandası</string>
   <string name="glance_bluetooth_icon_car">Araba</string>
   <string name="glance_bluetooth_icon_generic">Bluetooth</string>
-  <string name="glance_summary_just_now">Şimdi</string>
+  <string name="glance_summary_just_now">Az önce</string>
   <string name="glance_menu_steps">Adımlar</string>
   <string name="glance_menu_steps_summary">Health Connect’ten</string>
   <string name="glance_action_open_steps">Adımları aç</string>

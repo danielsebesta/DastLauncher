@@ -25,7 +25,7 @@
   <string name="home_menu_title">Menu inicial</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Reordenar favoritos</string>
-  <string name="home_menu_edit_favourites_summary">Adicione apps ou arraste as linhas para o lugar</string>
+  <string name="home_menu_edit_favourites_summary">Adicione apps ou arraste as linhas para o lugar certo.</string>
   <string name="home_menu_wallpaper">Papel de parede</string>
   <string name="home_settings_row">Configurações</string>
   <string name="home_app_action_open">Abrir</string>
@@ -62,7 +62,7 @@
   <string name="home_paused_turn_on">Ativar</string>
   <string name="home_paused_cancel">Cancelar</string>
   <string name="home_not_home_message">O DastLauncher ainda não é seu app da tela inicial.</string>
-  <string name="home_not_home_set">Definir como tela inicial</string>
+  <string name="home_not_home_set">Definir como app da tela inicial</string>
   <string name="home_not_home_not_now">Agora não</string>
   <string name="home_action_camera">Câmera</string>
   <string name="home_action_button_choose">Escolher a ação do botão</string>
@@ -107,7 +107,7 @@
   <string name="home_shortcut_added_to_favourites">%1$s adicionado aos favoritos</string>
   <string name="home_shortcut_unavailable">Este atalho não está mais disponível</string>
   <string name="home_shortcut_no_longer_available">%1$s não está mais disponível</string>
-  <string name="home_shortcut_set_as_home">Defina o DastLauncher como tela inicial para abrir atalhos</string>
+  <string name="home_shortcut_set_as_home">Defina o DastLauncher como app da tela inicial para abrir atalhos</string>
   <string name="home_shortcut_removed_from_folder">%1$s removido da pasta</string>
   <string name="home_shortcut_paused">Ative os apps de trabalho para abrir %1$s.</string>
 </resources>

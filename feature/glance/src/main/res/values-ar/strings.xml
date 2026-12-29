@@ -70,8 +70,8 @@
   <string name="glance_summary_age_suffix">" · %1$s"</string>
   <string name="glance_summary_open_failed">تعذّر فتح الإشعار</string>
   <string name="glance_summary_empty_title">لا توجد إشعارات</string>
-  <string name="glance_summary_empty_message">لقد اطّلعت على كل شيء.</string>
-  <string name="glance_summary_access_message">فعّل الوصول إلى الإشعارات لعرض ملخصها هنا</string>
+  <string name="glance_summary_empty_message">لم يفتك شيء.</string>
+  <string name="glance_summary_access_message">فعّل الوصول إلى الإشعارات لعرض الملخص هنا</string>
   <string name="glance_summary_access_allow">السماح</string>
   <string name="glance_summary_access_not_now">ليس الآن</string>
   <string name="glance_summary_open_app">فتح التطبيق</string>
@@ -119,8 +119,8 @@
   </plurals>
   <string-array name="glance_clock_numbers">
     <item>صفر</item>
-    <item>واحدة</item>
-    <item>اثنتان</item>
+    <item>دقيقة</item>
+    <item>دقيقتان</item>
     <item>ثلاث</item>
     <item>أربع</item>
     <item>خمس</item>

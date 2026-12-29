@@ -10,7 +10,7 @@
   <string name="pin_request_close">Sluiten</string>
   <string name="pin_request_already_pinned">Staat al in je favorieten</string>
   <string name="pin_request_cannot_add">Deze snelkoppeling kan niet worden toegevoegd</string>
-  <string name="pin_request_private_space">Snelkoppelingen uit Privéruimte kunnen niet worden toegevoegd</string>
+  <string name="pin_request_private_space">Uit de Privéruimte kun je geen snelkoppelingen toevoegen.</string>
   <string name="pin_request_work_profile">Werk</string>
   <string name="pin_request_widget_title">Deze widget toevoegen aan je startscherm?</string>
   <string name="pin_request_add_widget">Widget toevoegen</string>

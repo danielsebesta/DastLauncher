@@ -72,7 +72,7 @@
   <string name="home_not_home_not_now">Nie teraz</string>
   <string name="home_action_camera">Aparat</string>
   <string name="home_action_button_choose">Wybierz, co robi przycisk</string>
-  <string name="home_camera_unavailable">Żadna aplikacja aparatu nie może teraz zrobić zdjęcia</string>
+  <string name="home_camera_unavailable">Brak aplikacji aparatu</string>
   <string name="home_flashlight_unavailable">Latarka jest teraz niedostępna. Aparat może być używany przez inną aplikację.</string>
   <string name="home_system_app_unavailable">Żadna aplikacja na tym telefonie nie może tego otworzyć</string>
   <string name="home_dast_notification_summary">Podsumowanie powiadomień</string>

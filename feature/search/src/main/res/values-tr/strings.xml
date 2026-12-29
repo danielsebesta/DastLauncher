@@ -82,7 +82,7 @@
     <string name="search_engine_system">Sistem web araması</string>
     <string name="search_menu_engine_note">Aramalar tarayıcınızda açılır.</string>
     <string name="search_privacy_title">Web’de ara</string>
-    <string name="search_privacy_message">Aramanız tarayıcınız kullanılarak %1$s içinde açılır.</string>
+    <string name="search_privacy_message">Aramanız tarayıcınızda %1$s ile açılır.</string>
     <string name="search_privacy_confirm">Ara</string>
     <string name="search_privacy_cancel">İptal</string>
     <string name="search_command_settings">/settings</string>

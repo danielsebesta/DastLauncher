@@ -10,7 +10,7 @@
   <string name="search_recently_installed_heading">Installées récemment</string>
   <string name="search_loading_apps">Chargement des applis</string>
   <string name="search_no_results">Aucun résultat pour «\u00A0%1$s\u00A0»</string>
-  <string name="search_no_results_hint">Appuyez sur Entrée pour rechercher sur le Web. Votre navigateur envoie le texte au moteur de recherche, pas DastLauncher.</string>
+  <string name="search_no_results_hint">Appuyez sur Entrée pour rechercher sur le Web avec votre navigateur.</string>
   <string name="search_store_row">Rechercher «\u00A0%1$s\u00A0» dans %2$s</string>
   <string name="search_store_generic">une boutique d\'applis</string>
   <string name="search_show_all">Tout afficher (%1$d)</string>
@@ -59,7 +59,7 @@
     <item quantity="other">\u2212%d jours</item>
   </plurals>
   <string name="search_error_division_by_zero">Impossible de diviser par zéro</string>
-  <string name="search_error_too_large">Résultat trop élevé</string>
+  <string name="search_error_too_large">Résultat trop grand</string>
   <string name="search_error_outside_domain">Non défini pour cette valeur</string>
   <string name="search_error_invalid_arguments">Saisie non valide</string>
   <string name="search_boolean_true">vrai</string>
@@ -75,7 +75,7 @@
   <string name="search_banner_contacts">Autorisez DastLauncher à accéder à vos contacts pour rechercher des personnes.</string>
   <string name="search_banner_calendar">Autorisez DastLauncher à accéder à votre agenda pour rechercher des événements.</string>
   <string name="search_banner_files">Autorisez DastLauncher à accéder à vos photos, vidéos et fichiers audio pour les rechercher par leur nom.</string>
-  <string name="search_banner_contacts_blocked">Android ne demande plus l\'autorisation Contacts. Accordez-la à DastLauncher dans Paramètres.</string>
+  <string name="search_banner_contacts_blocked">L\'autorisation Contacts est désactivée. Activez-la dans Paramètres.</string>
   <string name="search_banner_open_settings">Ouvrir les paramètres</string>
   <string name="search_banner_allow">Autoriser</string>
   <string name="search_banner_set_home">Définir comme appli d\'accueil</string>
@@ -88,9 +88,9 @@
   <string name="search_menu_calculator">Calculatrice</string>
   <string name="search_menu_swipe_up">Balayer vers le haut pour rechercher</string>
   <string name="search_engine_none">Aucun</string>
-  <string name="search_engine_none_summary">Rien n\'est envoyé sur le Web</string>
+  <string name="search_engine_none_summary">Recherche Web désactivée</string>
   <string name="search_engine_system">Recherche Web du système</string>
-  <string name="search_menu_engine_note">Votre navigateur envoie le texte à ce moteur, pas DastLauncher.</string>
+  <string name="search_menu_engine_note">Les recherches s\'ouvrent dans votre navigateur.</string>
   <string name="search_privacy_title">Rechercher sur le Web</string>
   <string name="search_privacy_message">Le texte saisi quitte cet appareil. Votre navigateur l\'envoie à %1$s, pas DastLauncher.</string>
   <string name="search_privacy_confirm">Rechercher</string>

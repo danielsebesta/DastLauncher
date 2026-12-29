@@ -58,7 +58,7 @@
     <item quantity="two">\u2212%d ימים</item>
     <item quantity="other">\u2212%d ימים</item>
   </plurals>
-  <string name="search_error_division_by_zero">לא ניתן לחלק באפס</string>
+  <string name="search_error_division_by_zero">אי אפשר לחלק באפס</string>
   <string name="search_error_too_large">התוצאה גדולה מדי</string>
   <string name="search_error_outside_domain">לא מוגדר</string>
   <string name="search_error_invalid_arguments">קלט לא תקין</string>
@@ -71,11 +71,11 @@
   <string name="search_message_nothing_can_open">אין אפליקציה שיכולה לפתוח את זה</string>
   <string name="search_message_copied">הועתק</string>
 
-  <string name="search_banner_shortcuts">יש להגדיר את DastLauncher כאפליקציית הבית כדי לחפש קיצורי דרך.</string>
-  <string name="search_banner_contacts">יש לאפשר גישה לאנשי קשר כדי לחפש אנשים.</string>
-  <string name="search_banner_calendar">יש לאפשר גישה ליומן כדי לחפש אירועים.</string>
-  <string name="search_banner_files">יש לאפשר גישה למדיה כדי לחפש קבצים.</string>
-  <string name="search_banner_contacts_blocked">הרשאת אנשי הקשר כבויה. יש להפעיל אותה בהגדרות.</string>
+  <string name="search_banner_shortcuts">הגדירו את DastLauncher כאפליקציית הבית כדי לחפש קיצורי דרך.</string>
+  <string name="search_banner_contacts">אפשרו גישה לאנשי קשר כדי לחפש אנשים.</string>
+  <string name="search_banner_calendar">אפשרו גישה ליומן כדי לחפש אירועים.</string>
+  <string name="search_banner_files">אפשרו גישה למדיה כדי לחפש קבצים.</string>
+  <string name="search_banner_contacts_blocked">אין הרשאה לאנשי קשר. הפעילו אותה בהגדרות.</string>
   <string name="search_banner_open_settings">פתיחת הגדרות</string>
   <string name="search_banner_allow">לאפשר</string>
   <string name="search_banner_set_home">הגדרה כאפליקציית הבית</string>
@@ -100,8 +100,8 @@
   <string name="search_command_settings_desc">פתיחת הגדרות DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">הצגה או הסתרה של פס האלפבית</string>
-  <string name="search_command_dialog_title">להריץ את %1$s?</string>
-  <string name="search_command_run">הרצה</string>
+  <string name="search_command_dialog_title">להפעיל את %1$s?</string>
+  <string name="search_command_run">הפעלה</string>
   <string name="search_command_cancel">ביטול</string>
   <string name="search_date_offset_description">%1$s הוא %2$s</string>
   <string name="search_date_offset_result">= %1$s</string>

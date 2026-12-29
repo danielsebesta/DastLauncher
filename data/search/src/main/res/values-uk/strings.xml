@@ -21,7 +21,7 @@
   <string name="search_setting_sound_keywords">sound, volume, ringtone, vibration, do not disturb, звук, гучність, мелодія дзвінка, вібрація, не турбувати</string>
   <string name="search_setting_battery">Акумулятор</string>
   <string name="search_setting_battery_keywords">battery, battery saver, power, charging, акумулятор, батарея, заряд, енергозбереження, заряджання</string>
-  <string name="search_setting_storage">Пам\'ять</string>
+  <string name="search_setting_storage">Сховище</string>
   <string name="search_setting_storage_keywords">storage, memory, free space, internal storage, пам\'ять, сховище, вільне місце, внутрішня пам\'ять</string>
   <string name="search_setting_apps">Додатки</string>
   <string name="search_setting_apps_keywords">apps, applications, installed apps, uninstall, додатки, застосунки, програми, установлені додатки, видалити</string>

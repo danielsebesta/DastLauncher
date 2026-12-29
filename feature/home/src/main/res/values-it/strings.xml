@@ -14,7 +14,7 @@
   <string name="home_action_search">Cerca</string>
   <string name="home_action_notifications">Notifiche</string>
   <string name="home_action_lock_screen">Blocca schermo</string>
-  <string name="home_screen_lock_unavailable">Attiva il servizio Blocca schermo in Impostazioni › Gesti.</string>
+  <string name="home_screen_lock_unavailable">Attiva il servizio di blocco schermo in Impostazioni › Gesti.</string>
   <string name="home_notification_shade_unavailable">Non supportato su questo dispositivo. Scorri verso il basso dall’alto.</string>
   <string name="home_quick_settings_unavailable">Non supportato su questo dispositivo. Scorri verso il basso dall’alto.</string>
   <string name="home_action_add_widget">Aggiungi widget</string>
@@ -36,7 +36,7 @@
   <string name="home_app_action_move_up">Sposta su</string>
   <string name="home_app_action_move_down">Sposta giù</string>
   <string name="home_folder_action_open">Apri cartella</string>
-  <string name="home_empty_favourites">Non hai ancora preferiti. Tieni premuta un’app nell’elenco per aggiungerla.</string>
+  <string name="home_empty_favourites">Non hai ancora preferiti. Tocca e tieni premuta un’app per aggiungerla.</string>
   <string name="home_error_title">Impossibile caricare le app</string>
   <string name="home_error_retry">Riprova</string>
   <string name="home_app_unavailable">%1$s non è più disponibile</string>
@@ -101,13 +101,13 @@
   <string name="home_shortcut_work_state">Lavoro, scorciatoia</string>
   <string name="home_shortcut_paused_state">Scorciatoia, in pausa</string>
   <string name="home_shortcut_action_options">Opzioni scorciatoia</string>
-  <string name="home_shortcut_removed_from_list">%1$s rimosso dall’elenco</string>
-  <string name="home_shortcut_removed_from_favourites">%1$s rimosso dai preferiti</string>
-  <string name="home_shortcut_still_in_list">%1$s rimosso dai preferiti, ancora nell’elenco</string>
-  <string name="home_shortcut_added_to_favourites">%1$s aggiunto ai preferiti</string>
+  <string name="home_shortcut_removed_from_list">%1$s non è più nell’elenco</string>
+  <string name="home_shortcut_removed_from_favourites">%1$s non è più tra i preferiti</string>
+  <string name="home_shortcut_still_in_list">%1$s non è più tra i preferiti, ma resta nell’elenco</string>
+  <string name="home_shortcut_added_to_favourites">%1$s ora è tra i preferiti</string>
   <string name="home_shortcut_unavailable">Questa scorciatoia non è più disponibile</string>
   <string name="home_shortcut_no_longer_available">%1$s non è più disponibile</string>
-  <string name="home_shortcut_set_as_home">Imposta DastLauncher come schermata Home per aprire le scorciatoie</string>
-  <string name="home_shortcut_removed_from_folder">%1$s rimosso dalla cartella</string>
+  <string name="home_shortcut_set_as_home">Imposta DastLauncher come app Home per aprire le scorciatoie</string>
+  <string name="home_shortcut_removed_from_folder">%1$s non è più nella cartella</string>
   <string name="home_shortcut_paused">Attiva le app di lavoro per aprire %1$s.</string>
 </resources>

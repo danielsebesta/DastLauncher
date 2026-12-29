@@ -25,7 +25,7 @@
   <string name="search_setting_storage_keywords">opslag, geheugen, vrije ruimte, interne opslag</string>
   <string name="search_setting_apps">Apps</string>
   <string name="search_setting_apps_keywords">apps, applicaties, geïnstalleerde apps, verwijderen</string>
-  <string name="search_setting_default_apps">Standaardapps</string>
+  <string name="search_setting_default_apps">Standaard-apps</string>
   <string name="search_setting_default_apps_keywords">standaardapps, standaardbrowser, startapp, launcher</string>
   <string name="search_setting_notifications">Meldingen</string>
   <string name="search_setting_notifications_keywords">meldingen, waarschuwingen, meldingsgeschiedenis</string>

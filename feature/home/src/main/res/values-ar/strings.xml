@@ -33,8 +33,8 @@
   <string name="home_app_action_row_popup">الإشعارات والاختصارات</string>
   <string name="home_app_action_open_notification">فتح الإشعار</string>
   <string name="home_app_action_dismiss_preview">تجاهل المعاينة</string>
-  <string name="home_app_action_move_up">تحريك لأعلى</string>
-  <string name="home_app_action_move_down">تحريك لأسفل</string>
+  <string name="home_app_action_move_up">نقل لأعلى</string>
+  <string name="home_app_action_move_down">نقل لأسفل</string>
   <string name="home_folder_action_open">فتح المجلد</string>
   <string name="home_empty_favourites">المفضلة فارغة. اضغط مطولًا على تطبيق لإضافته.</string>
   <string name="home_error_title">تعذّر تحميل التطبيقات</string>
@@ -61,7 +61,7 @@
   <string name="home_paused_message">فعّل تطبيقات العمل لفتح %1$s.</string>
   <string name="home_paused_turn_on">تفعيل</string>
   <string name="home_paused_cancel">إلغاء</string>
-  <string name="home_not_home_message">لم يصبح DastLauncher تطبيق شاشتك الرئيسية بعد.</string>
+  <string name="home_not_home_message">DastLauncher ليس تطبيق شاشتك الرئيسية بعد.</string>
   <string name="home_not_home_set">تعيين كتطبيق الشاشة الرئيسية</string>
   <string name="home_not_home_not_now">ليس الآن</string>
   <string name="home_action_camera">الكاميرا</string>

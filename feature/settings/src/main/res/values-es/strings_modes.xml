@@ -6,10 +6,10 @@
   <string name="home_mode_pinned">%1$s está fijado. Elige Automático para usar la programación y NFC.</string>
   <string name="home_mode_switcher">Modo: %1$s</string>
   <string name="settings_modes_title">Modos</string>
-  <string name="settings_modes_summary_active">%1$s activo</string>
+  <string name="settings_modes_summary_active">Modo %1$s activo</string>
   <string name="settings_modes_add">Añadir modo</string>
   <string name="settings_modes_limit">Puedes tener hasta 16 modos</string>
-  <string name="settings_modes_empty">Aún no hay modos. Un modo muestra sus propios favoritos y oculta apps, según un horario, una etiqueta NFC o cuando lo eliges.</string>
+  <string name="settings_modes_empty">Aún no hay modos. Un modo muestra sus propios favoritos y oculta apps. Se activa con un horario, con una etiqueta NFC o cuando lo eliges.</string>
   <string name="settings_modes_automatic">Automático</string>
   <string name="settings_modes_active">Activo</string>
   <string name="settings_modes_manual_only">Solo manual</string>
@@ -80,7 +80,7 @@
   <string name="settings_modes_card_schedule">Según tu día</string>
   <string name="settings_modes_card_schedule_text">En los días y horas que elijas. Al terminar el modo vuelven tus favoritos y todas las apps.</string>
   <string name="settings_modes_card_tag">O con un toque</string>
-  <string name="settings_modes_card_tag_text">Pega una etiqueta NFC en el coche o junto a la cama y acerca el teléfono. Acércalo otra vez para volver a Automático.</string>
+  <string name="settings_modes_card_tag_text">Pega una etiqueta NFC en el coche o junto a la cama y toca la etiqueta con el teléfono. Tócala otra vez para volver a Automático.</string>
   <string name="settings_modes_intro_next">Siguiente</string>
   <string name="settings_modes_intro_position">Tarjeta %1$d de %2$d</string>
   <string name="settings_modes_group_start">Empieza con</string>

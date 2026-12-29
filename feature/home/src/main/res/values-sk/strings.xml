@@ -14,14 +14,14 @@
   <string name="home_action_search">Hľadať</string>
   <string name="home_action_notifications">Oznámenia</string>
   <string name="home_action_lock_screen">Zamknúť obrazovku</string>
-  <string name="home_screen_lock_unavailable">Zamknutie obrazovky vyžaduje službu zámku DastLauncher, ktorá je vypnutá. Zapnite ju v Nastaveniach v časti Gesty.</string>
-  <string name="home_notification_shade_unavailable">Android na tomto telefóne nedovoľuje DastLauncheru otvoriť panel oznámení. Potiahnite prstom nadol od horného okraja.</string>
-  <string name="home_quick_settings_unavailable">Android na tomto telefóne nedovoľuje DastLauncheru otvoriť rýchle nastavenia. Potiahnite prstom nadol od horného okraja.</string>
+  <string name="home_screen_lock_unavailable">Zapnite službu zámku obrazovky v Nastaveniach › Gestá.</string>
+  <string name="home_notification_shade_unavailable">Toto zariadenie to nepodporuje. Potiahnite prstom nadol od horného okraja.</string>
+  <string name="home_quick_settings_unavailable">Toto zariadenie to nepodporuje. Potiahnite prstom nadol od horného okraja.</string>
   <string name="home_action_add_widget">Pridať widget</string>
   <string name="home_corner_actions">Rýchle akcie</string>
   <string name="home_block_reset">Obnoviť polohu</string>
-  <string name="home_block_handle">Posunúť hodiny a obľúbené</string>
-  <string name="home_block_done">Ukončiť presúvanie</string>
+  <string name="home_block_handle">Presunúť hodiny a obľúbené</string>
+  <string name="home_block_done">Hotovo</string>
   <string name="home_menu_title">Ponuka domovskej obrazovky</string>
   <string name="home_menu_widgets">Widgety</string>
   <string name="home_menu_edit_favourites">Upraviť poradie</string>
@@ -39,11 +39,11 @@
   <plurals name="home_folder_item_count">
     <item quantity="one">%1$d položka</item>
     <item quantity="few">%1$d položky</item>
-    <item quantity="many">%1$d položky</item>
+    <item quantity="many">%1$d položiek</item>
     <item quantity="other">%1$d položiek</item>
   </plurals>
-  <string name="home_empty_favourites">Zatiaľ žiadne obľúbené. Podržte prst na aplikácii v zozname a pridajte ju.</string>
-  <string name="home_error_title">Aplikácie sa teraz nedajú načítať</string>
+  <string name="home_empty_favourites">Zatiaľ žiadne obľúbené. Podržte prst na aplikácii a pridajte ju.</string>
+  <string name="home_error_title">Aplikácie sa nepodarilo načítať</string>
   <string name="home_error_retry">Skúsiť znova</string>
   <string name="home_app_unavailable">%1$s už nie je k dispozícii</string>
   <string name="home_options_action_failed">Nepodarilo sa to otvoriť. Skúste to znova.</string>
@@ -55,7 +55,7 @@
   <string name="home_tag_archived">Archivované</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Pracovné aplikácie</string>
-  <string name="home_work_apps_needs_home_app">Pozastavenie pracovných aplikácií vyžaduje DastLauncher ako domovskú aplikáciu.</string>
+  <string name="home_work_apps_needs_home_app">Nastavte DastLauncher ako domovskú aplikáciu, aby ste mohli pozastaviť pracovné aplikácie.</string>
   <string name="home_private_title">Súkromný priestor</string>
   <string name="home_private_lock">Zamknúť</string>
   <string name="home_private_unlock">Odomknúť</string>
@@ -67,14 +67,14 @@
   <string name="home_paused_message">Zapnite pracovné aplikácie, aby ste mohli otvoriť %1$s.</string>
   <string name="home_paused_turn_on">Zapnúť</string>
   <string name="home_paused_cancel">Zrušiť</string>
-  <string name="home_not_home_message">DastLauncher zatiaľ nie je vaša domovská obrazovka.</string>
-  <string name="home_not_home_set">Nastaviť ako domovskú</string>
+  <string name="home_not_home_message">DastLauncher zatiaľ nie je vaša domovská aplikácia.</string>
+  <string name="home_not_home_set">Nastaviť ako domovskú aplikáciu</string>
   <string name="home_not_home_not_now">Teraz nie</string>
   <string name="home_action_camera">Fotoaparát</string>
   <string name="home_action_button_choose">Vybrať akciu tlačidla</string>
-  <string name="home_camera_unavailable">Žiadna aplikácia fotoaparátu teraz nemôže fotiť</string>
-  <string name="home_flashlight_unavailable">Svietidlo teraz nie je k dispozícii. Fotoaparát možno používa iná aplikácia.</string>
-  <string name="home_system_app_unavailable">Žiadna aplikácia v telefóne to nedokáže otvoriť</string>
+  <string name="home_camera_unavailable">Nie je dostupná žiadna aplikácia fotoaparátu</string>
+  <string name="home_flashlight_unavailable">Baterka nie je dostupná. Fotoaparát možno používa iná aplikácia.</string>
+  <string name="home_system_app_unavailable">Nie je dostupná žiadna aplikácia, ktorá by to otvorila</string>
   <string name="home_dast_notification_summary">Súhrn oznámení</string>
   <string name="home_dast_notification_shade">Panel oznámení</string>
   <string name="home_dast_settings">Nastavenia DastLauncher</string>
@@ -108,7 +108,7 @@
   <string name="home_shortcut_added_to_favourites">Pridané k obľúbeným: %1$s</string>
   <string name="home_shortcut_unavailable">Táto skratka už nie je k dispozícii</string>
   <string name="home_shortcut_no_longer_available">%1$s už nie je k dispozícii</string>
-  <string name="home_shortcut_set_as_home">Skratky sa zobrazia, keď je DastLauncher vašou domovskou obrazovkou</string>
+  <string name="home_shortcut_set_as_home">Nastavte DastLauncher ako domovskú aplikáciu, aby ste mohli otvárať skratky.</string>
   <string name="home_shortcut_removed_from_folder">Odstránené z priečinka: %1$s</string>
   <string name="home_shortcut_paused">Zapnite pracovné aplikácie, aby ste mohli otvoriť %1$s.</string>
 </resources>

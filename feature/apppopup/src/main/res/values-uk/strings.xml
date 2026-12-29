@@ -12,7 +12,7 @@
   <string name="apppopup_heading_notifications">Сповіщення</string>
   <string name="apppopup_heading_shortcuts">Ярлики</string>
   <string name="apppopup_heading_actions">Дії</string>
-  <string name="apppopup_shortcuts_need_home">Ярлики з\'являться, коли DastLauncher стане головним екраном</string>
+  <string name="apppopup_shortcuts_need_home">Ярлики з\'являться, коли DastLauncher стане додатком головного екрана</string>
   <string name="apppopup_set_as_home">Зробити головним</string>
   <string name="apppopup_create_shortcut">Створити ярлик</string>
   <string name="apppopup_tag_work">Робочий</string>
@@ -55,7 +55,7 @@
   <string name="apppopup_rename">Перейменувати</string>
   <string name="apppopup_edit_members">Редагувати склад</string>
   <string name="apppopup_delete_folder">Видалити папку</string>
-  <string name="apppopup_delete_folder_body">Додатки залишаться встановленими й надалі будуть у списку додатків.</string>
+  <string name="apppopup_delete_folder_body">Додатки в папці не видаляться.</string>
   <string name="apppopup_delete">Видалити</string>
   <string name="apppopup_move_up">Перемістити вгору</string>
   <string name="apppopup_move_down">Перемістити вниз</string>
@@ -94,7 +94,7 @@
   <string name="apppopup_call_answer">Відповісти</string>
   <string name="apppopup_call_decline">Відхилити</string>
   <string name="apppopup_call_hang_up">Завершити</string>
-  <string name="apppopup_screen_time">Час на екрані</string>
+  <string name="apppopup_screen_time">Час у додатку</string>
   <string name="apppopup_grant_usage_access">Надати доступ до використання</string>
   <string name="apppopup_music_app">Музичний додаток</string>
   <string name="apppopup_music_app_summary">Рекомендувати з навушниками</string>

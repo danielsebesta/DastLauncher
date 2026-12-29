@@ -15,7 +15,7 @@
   <string name="ui_notification_access_step_info_body">Abre el menú superior derecho, toca «Permitir ajustes restringidos» y confirma.</string>
   <string name="ui_notification_access_step_try">Inténtalo de nuevo</string>
   <string name="ui_notification_access_step_try_body">Vuelve y activa el acceso a notificaciones.</string>
-  <string name="ui_notification_access_restricted_note">Requerido por Android para apps instaladas fuera de una tienda de apps.</string>
+  <string name="ui_notification_access_restricted_note">Android lo exige para las apps instaladas fuera de una tienda de apps.</string>
   <string name="ui_notification_access_step_done">Listo</string>
   <string name="ui_attachment_photo">Foto</string>
   <string name="ui_attachment_voice">Mensaje de voz</string>

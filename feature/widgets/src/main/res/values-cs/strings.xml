@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="widgets_picker_title">Vyberte widget</string>
+  <string name="widgets_picker_title">Vybrat widget</string>
   <string name="widgets_picker_subtitle">Klepnutím widget přidáte</string>
   <string name="widgets_picker_suggestions">Navrhované</string>
   <string name="widgets_picker_expanded">Rozbaleno</string>
@@ -36,8 +36,8 @@
   <string name="widgets_action_full_width">Plná šířka</string>
   <string name="widgets_action_full_width_summary">Přes celou šířku obrazovky bez okrajů</string>
   <string name="widgets_action_move">Přesunout</string>
-  <string name="widgets_action_move_up">Posunout nahoru</string>
-  <string name="widgets_action_move_down">Posunout dolů</string>
+  <string name="widgets_action_move_up">Přesunout nahoru</string>
+  <string name="widgets_action_move_down">Přesunout dolů</string>
   <string name="widgets_action_resize">Změnit velikost</string>
   <string name="widgets_action_reconfigure">Znovu nastavit</string>
   <string name="widgets_action_fixed_height">Pevná výška</string>

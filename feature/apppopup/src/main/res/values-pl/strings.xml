@@ -68,8 +68,8 @@
   <string name="apppopup_shortcut_options">Opcje skrótu</string>
   <string name="apppopup_undo">Cofnij</string>
   <string name="apppopup_notice_search_only">Tylko w wyszukiwaniu</string>
-  <string name="apppopup_notice_never">Ukryta wszędzie. Znajdziesz ją w Ustawienia &gt; Ekran główny &gt; Ukryte aplikacje</string>
-  <string name="apppopup_notice_shown">Pokazywane wszędzie</string>
+  <string name="apppopup_notice_never">Ukryta wszędzie. Znajdziesz ją w Ustawienia › Ekran główny › Ukryte aplikacje</string>
+  <string name="apppopup_notice_shown">Pokazywana wszędzie</string>
   <string name="apppopup_notice_removed_favourite">Usunięto z ulubionych</string>
   <string name="apppopup_notice_folder_deleted">Folder usunięty</string>
   <string name="apppopup_notice_unavailable">Aplikacja %1$s nie jest już dostępna</string>
@@ -90,12 +90,12 @@
   <string name="apppopup_reply_failed">Nie udało się wysłać odpowiedzi</string>
   <string name="apppopup_sending_reply">Wysyłanie…</string>
   <string name="apppopup_reply_sent">Wysłano</string>
-  <string name="apppopup_action_failed">Nie udało się wykonać działania. Spróbuj ponownie.</string>
+  <string name="apppopup_action_failed">Nie udało się tego zrobić. Spróbuj ponownie.</string>
   <string name="apppopup_call_answer">Odbierz</string>
   <string name="apppopup_call_decline">Odrzuć</string>
   <string name="apppopup_call_hang_up">Rozłącz</string>
   <string name="apppopup_screen_time">Czas przed ekranem</string>
-  <string name="apppopup_grant_usage_access">Zezwól na dostęp do użycia</string>
+  <string name="apppopup_grant_usage_access">Zezwól na dostęp do danych o użyciu</string>
   <string name="apppopup_music_app">Aplikacja muzyczna</string>
   <string name="apppopup_music_app_summary">Sugeruj po podłączeniu słuchawek</string>
   <string name="apppopup_pause_before_opening">Wstrzymaj przed otwarciem</string>

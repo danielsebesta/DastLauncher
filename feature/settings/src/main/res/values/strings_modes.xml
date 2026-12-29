@@ -44,7 +44,7 @@
     <string name="settings_mode_nfc_off_text" tools:ignore="MissingTranslation">Turn on NFC to read the tag.</string>
     <string name="settings_mode_nfc_open" tools:ignore="MissingTranslation">NFC settings</string>
     <string name="settings_mode_delete" tools:ignore="MissingTranslation">Delete mode</string>
-    <string name="settings_mode_delete_active" tools:ignore="MissingTranslation">%1$s is active. Deleting it returns Home to Automatic.</string>
+    <string name="settings_mode_delete_active" tools:ignore="MissingTranslation">%1$s is active. Deleting it switches Home back to Automatic.</string>
     <string name="settings_mode_delete_scheduled" tools:ignore="MissingTranslation">%1$s has a schedule or NFC tag. Deleting it removes both.</string>
     <string name="settings_mode_save" tools:ignore="MissingTranslation">Save</string>
     <string name="home_mode_on" tools:ignore="MissingTranslation">%1$s mode on</string>
@@ -72,7 +72,7 @@
     <string name="settings_modes_scene_work" tools:ignore="MissingTranslation">Work</string>
     <string name="settings_modes_scene_evening" tools:ignore="MissingTranslation">Evening</string>
     <string name="settings_modes_intro_title" tools:ignore="MissingTranslation">A Home for every part of your day</string>
-    <string name="settings_modes_intro_text" tools:ignore="MissingTranslation">A mode swaps your favorites, hides apps you don’t need right now, and can change the wallpaper.</string>
+    <string name="settings_modes_intro_text" tools:ignore="MissingTranslation">A mode swaps your favorites, hides apps you don\'t need right now, and can change the wallpaper.</string>
     <string name="settings_modes_card_calm" tools:ignore="MissingTranslation">Fewer distractions</string>
     <string name="settings_modes_card_calm_text" tools:ignore="MissingTranslation">Work out of sight in the evening, games out of sight at work. Hidden apps stay installed.</string>
     <string name="settings_modes_card_schedule" tools:ignore="MissingTranslation">Runs by your day</string>

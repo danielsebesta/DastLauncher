@@ -88,7 +88,7 @@
   <string name="settings_summary_enabled_title">Zaplanowane podsumowanie</string>
   <string name="settings_summary_times_title">Pory podsumowania</string>
   <string name="settings_summary_permission_title">Zezwolić na powiadomienia?</string>
-  <string name="settings_summary_permission_message">Żeby wyświetlać podsumowanie, DastLauncher potrzebuje uprawnienia do powiadomień. Podsumowanie podaje tylko liczbę oczekujących powiadomień, bez ich treści.</string>
+  <string name="settings_summary_permission_message">Żeby wyświetlać podsumowanie, DastLauncher potrzebuje uprawnienia do powiadomień. Pokazuje ono tylko liczbę nieprzeczytanych powiadomień, bez ich treści.</string>
   <string name="settings_summary_permission_continue">Kontynuuj</string>
   <string name="settings_summary_permission_not_now">Nie teraz</string>
   <string name="settings_summary_blocked_message">Powiadomienia dla DastLaunchera są zablokowane, więc nie można wyświetlić podsumowania. Zezwól na nie w ustawieniach systemu.</string>
@@ -129,7 +129,7 @@
   <string name="settings_gesture_swipe_down">W dół na ekranie głównym</string>
   <string name="settings_gesture_double_tap">Podwójne dotknięcie pustego miejsca</string>
   <string name="settings_gesture_long_press">Długie przytrzymanie pustego miejsca</string>
-  <string name="settings_gesture_home_while_home">Przycisk Home na ekranie</string>
+  <string name="settings_gesture_home_while_home">Przycisk Home na ekranie głównym</string>
   <string name="settings_action_nothing">Nic</string>
   <string name="settings_action_open_search">Otwórz wyszukiwanie</string>
   <string name="settings_action_open_app_list">Otwórz listę aplikacji</string>
@@ -140,7 +140,7 @@
   <string name="settings_action_lock_screen">Zablokuj ekran</string>
   <string name="settings_action_open_settings">Otwórz ustawienia</string>
   <string name="settings_action_open_app_sheet">Powiadomienia i skróty</string>
-  <string name="settings_action_open_app_info">Otwórz informacje o aplikacji</string>
+  <string name="settings_action_open_app_info">Otwórz Informacje o aplikacji</string>
   <string name="settings_action_open_app">Otwórz aplikację</string>
   <string name="settings_gesture_needs_lock_service">Wymaga usługi blokady ekranu</string>
   <string name="settings_gesture_app_picker_search">Szukaj aplikacji</string>
@@ -166,14 +166,14 @@
   <string name="backup_undo_import">Cofnij ostatni import</string>
   <string name="backup_import_summary">Zastępuje bieżące ustawienia</string>
   <string name="backup_reset_title">Resetuj wszystkie ustawienia</string>
-  <string name="backup_reset_summary">Ulubione i foldery zostaną</string>
+  <string name="backup_reset_summary">Ulubione i foldery bez zmian</string>
   <string name="backup_reset_body">Ulubione, foldery, zmiany nazw, ukryte aplikacje, wybrane ikony, widgety i historia użycia zostają. Wszystko inne wraca do ustawień domyślnych. Zmianę możesz cofnąć do końca tej sesji.</string>
   <string name="backup_reset_confirm">Resetuj</string>
   <string name="backup_reset_cancel">Anuluj</string>
   <string name="backup_reset_done">Przywrócono ustawienia domyślne</string>
   <string name="backup_reset_undo">Cofnij</string>
   <string name="backup_exported">Kopia zapasowa zapisana w %1$s</string>
-  <string name="backup_file_name">Kopia zapasowa DastLauncher %1$s</string>
+  <string name="backup_file_name">Kopia zapasowa DastLaunchera %1$s</string>
   <string name="backup_export_failed">Nie udało się zapisać kopii zapasowej</string>
   <string name="backup_picker_missing">Ten telefon nie ma aplikacji do wybierania plików</string>
   <string name="backup_progress_exporting">Zapisywanie pliku</string>
@@ -190,7 +190,7 @@
   <string name="backup_error_read_failed">Nie udało się odczytać pliku.</string>
   <string name="backup_error_write_failed">Nie udało się zapisać pliku.</string>
   <string name="backup_error_restore_failed">Przywracanie nie powiodło się. Nic się nie zmieniło.</string>
-  <string name="backup_error_encryption_unsupported">Ta kopia zapasowa używa wersji szyfrowania, której ta wersja DastLaunchera nie może otworzyć. Zaktualizuj DastLaunchera, aby ją otworzyć.</string>
+  <string name="backup_error_encryption_unsupported">Kopia zapasowa używa szyfrowania, którego ta wersja DastLaunchera nie obsługuje.</string>
   <string name="backup_password_export_title">Zabezpieczyć tę kopię hasłem?</string>
   <string name="backup_password_export_body">Opcjonalnie. Zostaw oba pola puste, żeby powstał zwykły plik, który może odczytać każdy; z hasłem przywróci go tylko osoba, która je zna. Tagi NFC trybów są zapisywane tylko z hasłem.</string>
   <string name="backup_password_field">Hasło</string>
@@ -372,7 +372,7 @@
   <string name="settings_dast_action_camera">Aparat</string>
   <string name="settings_dast_action_camera_summary">Otwiera aplikację aparatu, żeby zrobić zdjęcie</string>
   <string name="settings_dast_action_notification_summary">Podsumowanie powiadomień</string>
-  <string name="settings_dast_action_notification_summary_summary">Twoje powiadomienia pogrupowane według aplikacji</string>
+  <string name="settings_dast_action_notification_summary_summary">Nieprzeczytane powiadomienia według aplikacji</string>
   <string name="settings_dast_action_quick_actions">Szybkie działania</string>
   <string name="settings_dast_action_quick_actions_summary">Małe menu: wyszukiwanie, lista aplikacji, widgety i ustawienia</string>
   <string name="settings_dast_action_lock_screen">Zablokuj ekran</string>
@@ -434,7 +434,7 @@
   <string name="wizard_origin_other">Z innego launchera</string>
   <string name="wizard_origin_other_text">Odbuduj listę w minutę</string>
   <string name="wizard_origin_other_details">Proponujemy aplikacje, których używasz najczęściej, a Ty zaznaczasz ulubione.</string>
-  <string name="wizard_origin_backup">Przywróć kopię zapasową DastLauncher</string>
+  <string name="wizard_origin_backup">Przywróć kopię zapasową DastLaunchera</string>
   <string name="wizard_origin_backup_text">Zobaczysz, co zawiera, zanim cokolwiek się zmieni</string>
   <string name="wizard_origin_nothing_restored">Nic nie zostało przywrócone. Możesz to zrobić później w Ustawieniach › Kopia zapasowa i resetowanie.</string>
   <string name="wizard_gestures_title">Stworzone dla jednej ręki</string>
@@ -469,14 +469,14 @@
   <string name="wizard_access_bluetooth_text">Bateria słuchawek lub zegarka pod zegarem.</string>
   <string name="wizard_access_granted">Dozwolone</string>
   <string name="wizard_access_put_off">Nieużywane. Możesz to później włączyć w Ustawieniach.</string>
-  <string name="wizard_access_waiting">Jeszcze nie przyznano w Androidzie.</string>
+  <string name="wizard_access_waiting">Android nie udzielił jeszcze zgody.</string>
   <string name="wizard_access_allow">Zezwól</string>
   <string name="wizard_access_retry">Spróbuj ponownie</string>
   <string name="wizard_access_not_now">Nie używaj teraz</string>
   <string name="wizard_access_use_after_all">Użyj mimo to</string>
-  <string name="wizard_access_restricted">Jeśli Android to zablokuje, otwórz Informacje o aplikacji, dotknij menu w rogu u góry i wybierz „Zezwól na ustawienia ograniczone”.</string>
+  <string name="wizard_access_restricted">Jeśli Android to zablokuje, otwórz Informacje o aplikacji, dotknij menu w rogu u góry i wybierz „Zezwól na ustawienia z ograniczonym dostępem”.</string>
   <string name="wizard_access_blocked">Android to blokuje?</string>
-  <string name="wizard_access_app_info">Otwórz informacje o aplikacji</string>
+  <string name="wizard_access_app_info">Otwórz Informacje o aplikacji</string>
   <plurals name="wizard_access_undecided">
     <item quantity="one">Została %1$d decyzja</item>
     <item quantity="few">Zostały %1$d decyzje</item>
@@ -499,7 +499,7 @@
   <string name="settings_section_rail">Pasek alfabetu</string>
   <string name="settings_section_glance">Zegar i nagłówek</string>
   <string name="settings_icon_look_heading">Kształt i kolor</string>
-  <string name="settings_about_title">DastLauncher – informacje</string>
+  <string name="settings_about_title">O DastLauncherze</string>
   <string name="settings_restart_title">Uruchom launcher ponownie</string>
   <string name="settings_restart_summary">Może pomoże wyłączyć i włączyć?</string>
   <string name="settings_search_synonyms_restart">przeładuj odśwież restart reload</string>
@@ -529,7 +529,7 @@
   <string name="settings_weather_token_title">Wspólny token</string>
   <string name="settings_weather_token_summary">Android nie może potwierdzić, która aplikacja wysłała aktualizację. Prawdziwym sprawdzeniem jest token.</string>
   <string name="settings_weather_token_set">Ustawiony</string>
-  <string name="settings_weather_token_unset">Nieustawiony</string>
+  <string name="settings_weather_token_unset">Nie ustawiony</string>
   <string name="settings_weather_token_save">Zapisz</string>
   <string name="settings_weather_token_clear">Wyczyść</string>
   <string name="settings_weather_cancel">Anuluj</string>

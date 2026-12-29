@@ -3,7 +3,7 @@
   <string name="settings_hidden_apps_title">Ukryte aplikacje</string>
   <string name="settings_hidden_apps_none">Brak ukrytych</string>
   <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, ukryj, odkryj, pokaż aplikację, niewidoczne, tajne</string>
-  <string name="settings_hidden_apps_intro">Kliknij aplikację, aby wybrać, gdzie ma się pojawiać. Aplikacje ukryte wszędzie znajdziesz tylko tutaj.</string>
+  <string name="settings_hidden_apps_intro">Dotknij aplikacji, aby wybrać, gdzie ma się pojawiać. Aplikacje ukryte wszędzie znajdziesz tylko tutaj.</string>
   <string name="settings_hidden_apps_level_search_only">Ukryta na liście aplikacji, dostępna w wyszukiwaniu</string>
   <string name="settings_hidden_apps_level_never">Ukryta wszędzie</string>
   <string name="settings_hidden_apps_summary_work">%1$s, profil służbowy</string>

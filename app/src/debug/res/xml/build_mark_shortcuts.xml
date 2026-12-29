@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut
+    android:shortcutId="build_mark"
+    android:shortcutShortLabel="@string/build_mark_toggle">
+    <intent
+      android:action="android.intent.action.VIEW"
+      android:targetClass="dev.sebesta.dastlauncher.BuildMarkToggleActivity"
+      android:targetPackage="dev.sebesta.dastlauncher.debug" />
+  </shortcut>
+</shortcuts>

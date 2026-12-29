@@ -12,6 +12,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Slide past the top or bottom of the alphabet and it follows your finger up or down the screen.
 
 ### Fixed
+- Themed icon packs such as Lawnicons show their symbols instead of blank circles.
 - Tapping the weather opens a weather app, also when the weather came from QuickWeather, Breezy Weather or another app that does not say who sent it.
 
 ## [0.1.10] - 2026-12-29

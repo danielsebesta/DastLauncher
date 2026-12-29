@@ -81,11 +81,13 @@ internal object IconRenderer {
         return bitmap
     }
 
-    fun renderPackGlyph(drawable: Drawable, sizePx: Int, safeZone: GlyphSafeZone): RenderedIcon =
-        RenderedIcon(
-            GlyphCanvas.normalized(sizePx, safeZone) { canvas -> drawFitted(canvas, drawable, sizePx) },
+    fun renderPackGlyph(drawable: Drawable, sizePx: Int, safeZone: GlyphSafeZone): RenderedIcon {
+        val symbol = monochromeLayer(drawable) ?: (drawable as? AdaptiveIconDrawable)?.foreground ?: drawable
+        return RenderedIcon(
+            GlyphCanvas.normalized(sizePx, safeZone) { canvas -> drawFitted(canvas, symbol, sizePx) },
             AppIconKind.Monochrome,
         )
+    }
 
     fun renderMonochrome(drawable: Drawable, sizePx: Int, safeZone: GlyphSafeZone): RenderedIcon? {
         val layer = monochromeLayer(drawable) ?: return null

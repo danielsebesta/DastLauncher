@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
-import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -73,7 +72,7 @@ internal fun DastButton(
                     clip = true
                     shape = look.shape()
                 }
-                .background(dastButtonContainer())
+                .markedBackground(dastButtonContainer())
                 .combinedClickable(
                     interactionSource = interactions,
                     indication = ripple(),
@@ -142,7 +141,8 @@ private fun Modifier.dastButtonFocus(onChoose: (() -> Unit)?): Modifier {
 
 @Composable
 private fun dastButtonContainer(): Color =
-    DastTheme.onWallpaperColors.accents.container.takeOrElse { MaterialTheme.colorScheme.primaryContainer }
+    LocalBuildMark.current
+        ?: DastTheme.onWallpaperColors.accents.container.takeOrElse { MaterialTheme.colorScheme.primaryContainer }
 
 @Composable
 private fun Modifier.swipeUpToRun(enabled: Boolean, onProgress: (Float) -> Unit, onSwipe: () -> Unit): Modifier {

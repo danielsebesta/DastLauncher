@@ -5,5 +5,24 @@
     <application
         android:label="DastLauncher (debug)"
         tools:replace="android:label"
-        tools:ignore="HardcodedText" />
+        tools:ignore="HardcodedText">
+        <activity
+            android:name=".BuildMarkToggleActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <activity-alias
+            android:name=".BuildMarkOff"
+            android:enabled="false"
+            android:exported="false"
+            android:targetActivity=".BuildMarkToggleActivity" />
+
+        <activity-alias
+            android:name=".LauncherEntryPoint"
+            android:targetActivity=".SettingsActivity">
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/build_mark_shortcuts" />
+        </activity-alias>
+    </application>
 </manifest>

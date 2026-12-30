@@ -5,7 +5,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
-import android.content.pm.ShortcutManager
 import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
@@ -23,7 +22,6 @@ internal class AndroidShortcutPlatform @Inject constructor(
     private val origin: LaunchOrigin,
 ) : ShortcutPlatform {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
-    private val shortcutManager = context.getSystemService(ShortcutManager::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
     private val densityDpi = context.resources.displayMetrics.densityDpi
 
@@ -60,27 +58,18 @@ internal class AndroidShortcutPlatform @Inject constructor(
         }
     }
 
-    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult {
-        val user = user(app.profileSerial) ?: return PinRequestResult.Gone
-        if (!shortcutManager.isRequestPinShortcutSupported) return PinRequestResult.NotSupported
+    override fun canPin(app: AppEntryId, shortcutId: String): Boolean {
+        val user = user(app.profileSerial) ?: return false
         val query = LauncherApps.ShortcutQuery()
-            .setQueryFlags(
-                LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC,
-            )
+            .setQueryFlags(QUERY_FLAGS)
             .setPackage(app.packageName)
             .setShortcutIds(listOf(shortcutId))
         return try {
-            val info = launcherApps.getShortcuts(query, user)?.firstOrNull()
-                ?: return PinRequestResult.Gone
-            if (shortcutManager.requestPinShortcut(info, null)) {
-                PinRequestResult.Requested
-            } else {
-                PinRequestResult.NotSupported
-            }
+            launcherApps.getShortcuts(query, user).orEmpty().any { it.isEnabled }
         } catch (_: SecurityException) {
-            PinRequestResult.NotHost
+            false
         } catch (_: IllegalStateException) {
-            PinRequestResult.Gone
+            false
         }
     }
 

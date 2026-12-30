@@ -155,35 +155,33 @@ class PlatformShortcutRepositoryTest {
     )
 
     @Test
-    fun aPinRequestWithoutTheHomeRoleMakesNoPlatformCall() = runTest {
+    fun checkingPinAvailabilityWithoutTheHomeRoleMakesNoPlatformCall() = runTest {
         val repository = repository()
         platform.host = false
 
-        assertEquals(PinRequestResult.NotHost, repository.requestPin(app().id, "a"))
-        assertEquals(0, platform.pinRequests.size)
+        assertFalse(repository.canPin(app().id, "a"))
+        assertEquals(0, platform.pinChecks.size)
     }
 
     @Test
-    fun anAcceptedPinRequestDropsTheCachedListSoTheNextReadSeesItPinned() = runTest {
+    fun checkingAnAvailableShortcutForPinningKeepsTheCachedList() = runTest {
         val repository = repository()
         platform.shortcuts = listOf(shortcut("a"))
         repository.load(app())
-        platform.pinResult = PinRequestResult.Requested
 
-        assertEquals(PinRequestResult.Requested, repository.requestPin(app().id, "a"))
-        assertEquals(listOf(app().id to "a"), platform.pinRequests)
-
-        assertNull(repository.cached(app()))
+        assertTrue(repository.canPin(app().id, "a"))
+        assertEquals(listOf(app().id to "a"), platform.pinChecks)
+        assertEquals(listOf(shortcut("a")), repository.cached(app()))
     }
 
     @Test
-    fun aRefusedPinRequestKeepsTheCachedList() = runTest {
+    fun anUnavailableShortcutCannotBePinned() = runTest {
         val repository = repository()
         platform.shortcuts = listOf(shortcut("a"))
         repository.load(app())
-        platform.pinResult = PinRequestResult.Gone
+        platform.shortcutAvailable = false
 
-        assertEquals(PinRequestResult.Gone, repository.requestPin(app().id, "a"))
+        assertFalse(repository.canPin(app().id, "a"))
 
         assertEquals(listOf(shortcut("a")), repository.cached(app()))
     }
@@ -214,10 +212,10 @@ class PlatformShortcutRepositoryTest {
         var host = true
         var shortcuts: List<AppShortcut> = emptyList()
         var queries = 0
-        var pinResult: PinRequestResult = PinRequestResult.Requested
+        var shortcutAvailable = true
         val started = mutableListOf<Pair<AppEntryId, String>>()
         val iconReads = mutableListOf<Pair<String, Int>>()
-        val pinRequests = mutableListOf<Pair<AppEntryId, String>>()
+        val pinChecks = mutableListOf<Pair<AppEntryId, String>>()
         val pinnedSets = mutableListOf<Pair<AppEntryId, List<String>>>()
         private var listener: (String) -> Unit = {}
 
@@ -233,9 +231,9 @@ class PlatformShortcutRepositoryTest {
             return true
         }
 
-        override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult {
-            pinRequests += app to shortcutId
-            return pinResult
+        override fun canPin(app: AppEntryId, shortcutId: String): Boolean {
+            pinChecks += app to shortcutId
+            return shortcutAvailable
         }
 
         override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {

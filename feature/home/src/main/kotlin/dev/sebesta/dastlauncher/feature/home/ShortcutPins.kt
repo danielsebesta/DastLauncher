@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
-import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import javax.inject.Inject
@@ -24,7 +23,7 @@ internal class ShortcutPins @Inject constructor(
     }
 
     private suspend fun pin(app: AppEntry, shortcutId: String): Boolean =
-        shortcuts.requestPin(app.id, shortcutId) == PinRequestResult.Requested &&
+        shortcuts.canPin(app.id, shortcutId) &&
             library.addShortcutFavourite(app, shortcutId)
 
     suspend fun reportPinnedSet(key: ShortcutKey, profileKind: ProfileKind, profiles: List<AppProfile>) {

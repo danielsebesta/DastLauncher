@@ -13,7 +13,6 @@ internal object WidgetTokens {
     val IndicatorHeight = 24.dp
     val IndicatorDot = 6.dp
     val IndicatorPill = 20.dp
-    val IndicatorGap = 6.dp
     const val INDICATOR_REST_ALPHA = 0.45f
     const val PASSING_PAGE_SCALE = 0.92f
     const val PASSING_PAGE_ALPHA = 0.4f

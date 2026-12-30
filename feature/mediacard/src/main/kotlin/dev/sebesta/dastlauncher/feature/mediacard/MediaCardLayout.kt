@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
 @Composable
@@ -39,8 +40,12 @@ internal fun BoxScope.MediaCardLayout(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = Spacing.Medium, end = Spacing.ExtraSmall)
-            .padding(vertical = Spacing.Medium),
+            .padding(
+                start = Spacing.Medium,
+                top = Spacing.Medium,
+                end = Spacing.ExtraSmall,
+                bottom = if (state.progress?.seekable == true) Sizes.MediaSeekTouch else Spacing.Medium,
+            ),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {

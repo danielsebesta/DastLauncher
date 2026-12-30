@@ -51,7 +51,9 @@ internal fun headphoneKindOf(deviceType: Int): HeadphoneKind? =
         AudioDeviceInfo.TYPE_USB_HEADSET,
         -> HeadphoneKind.Wired
 
-        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP -> HeadphoneKind.Bluetooth
+        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+        AudioDeviceInfo.TYPE_BLE_HEADSET,
+        -> HeadphoneKind.Bluetooth
 
         else -> null
     }

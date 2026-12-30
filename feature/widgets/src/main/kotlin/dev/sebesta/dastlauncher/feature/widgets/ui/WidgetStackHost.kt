@@ -14,11 +14,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,13 +72,11 @@ internal fun WidgetStackHost(
     val currentOnBoundsChange by rememberUpdatedState(onBoundsChange)
 
     val haptics by rememberUpdatedState(rememberDastHaptics())
-    var askedPage by remember(stack.id) { mutableStateOf<Int?>(null) }
     LaunchedEffect(stack.id) {
         var settled = pagerState.settledPage
         snapshotFlow { pagerState.settledPage }.collect { page ->
-            if (page != settled && page != askedPage) haptics.perform(DastHaptic.Snap)
+            if (page != settled && settled < pagerState.pageCount) haptics.perform(DastHaptic.Snap)
             settled = page
-            askedPage = null
             actions.onStackPageSelected?.invoke(stack.id, page)
         }
     }
@@ -93,7 +89,6 @@ internal fun WidgetStackHost(
 
     fun goToPage(page: Int) {
         val target = page.coerceIn(0, members.lastIndex)
-        askedPage = target
         scope.launch {
             if (reducedMotion) pagerState.scrollToPage(target) else pagerState.animateScrollToPage(target)
         }

@@ -12,7 +12,7 @@
   <string name="apppopup_heading_notifications">Сповіщення</string>
   <string name="apppopup_heading_shortcuts">Ярлики</string>
   <string name="apppopup_heading_actions">Дії</string>
-  <string name="apppopup_shortcuts_need_home">Ярлики з\'являться, коли DastLauncher стане додатком головного екрана</string>
+  <string name="apppopup_shortcuts_need_home">Щоб бачити ярлики, виберіть DastLauncher як додаток головного екрана</string>
   <string name="apppopup_set_as_home">Зробити головним</string>
   <string name="apppopup_create_shortcut">Створити ярлик</string>
   <string name="apppopup_tag_work">Робочий</string>
@@ -33,7 +33,7 @@
   <string name="apppopup_reset_icon">Скинути значок</string>
   <string name="apppopup_change_icon">Змінити значок</string>
   <string name="apppopup_adjust_icon">Налаштувати значок</string>
-  <string name="apppopup_adjust_icon_summary">Інвертуйте, змініть розмір або джерело</string>
+  <string name="apppopup_adjust_icon_summary">Інвертуйте кольори, змініть розмір або виберіть інший варіант значка</string>
   <string name="apppopup_adjust_source_automatic">Автоматично</string>
   <string name="apppopup_adjust_source_symbol">Лише символ</string>
   <string name="apppopup_adjust_source_whole">Увесь значок</string>
@@ -43,9 +43,9 @@
   <string name="apppopup_adjust_thickness">Товщина</string>
   <string name="apppopup_adjust_background">Видалення тла</string>
   <string name="apppopup_adjust_contrast">Контраст</string>
-  <string name="apppopup_adjust_percent">%1$d %%</string>
+  <string name="apppopup_adjust_percent">%1$d%%</string>
   <string name="apppopup_done">Готово</string>
-  <string name="apppopup_hide_from_list">Сховати зі списку додатків</string>
+  <string name="apppopup_hide_from_list">Сховати в списку додатків</string>
   <string name="apppopup_hide_everywhere">Сховати скрізь</string>
   <string name="apppopup_show_in_list">Показати в списку додатків</string>
   <string name="apppopup_new_folder">Нова папка</string>
@@ -53,7 +53,7 @@
   <string name="apppopup_create">Створити</string>
   <string name="apppopup_cancel">Скасувати</string>
   <string name="apppopup_rename">Перейменувати</string>
-  <string name="apppopup_edit_members">Редагувати склад</string>
+  <string name="apppopup_edit_members">Змінити вміст</string>
   <string name="apppopup_delete_folder">Видалити папку</string>
   <string name="apppopup_delete_folder_body">Додатки з папки залишаться встановленими.</string>
   <string name="apppopup_delete">Видалити</string>
@@ -66,9 +66,9 @@
   <string name="apppopup_open_app_sheet">Відкрити меню додатка: %1$s</string>
   <string name="apppopup_app_options">Параметри додатка</string>
   <string name="apppopup_shortcut_options">Параметри ярлика</string>
-  <string name="apppopup_undo">Повернути</string>
+  <string name="apppopup_undo">Скасувати дію</string>
   <string name="apppopup_notice_search_only">Лише в пошуку</string>
-  <string name="apppopup_notice_never">Сховано скрізь. Його можна знайти в Налаштування &gt; Головний екран &gt; Приховані додатки</string>
+  <string name="apppopup_notice_never">Сховано скрізь. Знайти додаток можна тут: Налаштування › Головний екран › Приховані додатки</string>
   <string name="apppopup_notice_shown">Показано скрізь</string>
   <string name="apppopup_notice_removed_favourite">Вилучено з обраного</string>
   <string name="apppopup_notice_folder_deleted">Папку видалено</string>
@@ -76,7 +76,7 @@
   <string name="apppopup_notice_shortcut_unavailable">Цей ярлик більше недоступний</string>
   <string name="apppopup_row_popup_title">Сповіщення й ярлики для %1$s</string>
   <string name="apppopup_more_options">Більше параметрів</string>
-  <string name="apppopup_nothing_to_show">Для цього додатка нічого показати</string>
+  <string name="apppopup_nothing_to_show">Немає що показати</string>
   <string name="apppopup_heading_silent">Без звуку</string>
   <string name="apppopup_dismiss_notification">Відхилити</string>
   <string name="apppopup_clear_all">Очистити все</string>
@@ -95,11 +95,11 @@
   <string name="apppopup_call_decline">Відхилити</string>
   <string name="apppopup_call_hang_up">Завершити</string>
   <string name="apppopup_screen_time">Час у додатку</string>
-  <string name="apppopup_grant_usage_access">Надати доступ до використання</string>
+  <string name="apppopup_grant_usage_access">Надати доступ до статистики використання</string>
   <string name="apppopup_music_app">Музичний додаток</string>
-  <string name="apppopup_music_app_summary">Рекомендувати з навушниками</string>
+  <string name="apppopup_music_app_summary">Пропонувати цей додаток після підключення навушників</string>
   <string name="apppopup_pause_before_opening">Пауза перед відкриттям</string>
-  <string name="apppopup_pause_before_opening_summary">Додає коротке очікування</string>
+  <string name="apppopup_pause_before_opening_summary">Додає коротку паузу</string>
   <string name="apppopup_dont_suggest">Не рекомендувати цей додаток</string>
   <string name="apppopup_popup_content">Вміст меню додатка</string>
   <string name="apppopup_popup_widget">Віджет</string>
@@ -109,7 +109,7 @@
   <string name="apppopup_popup_shortcuts">Ярлики</string>
   <string name="apppopup_popup_shortcuts_summary">Ярлики додатка</string>
   <string name="apppopup_popup_content_reset">Скинути до типових значень</string>
-  <string name="apppopup_pin_failed">Не вдалося закріпити або відкріпити ярлик</string>
+  <string name="apppopup_pin_failed">Не вдалося оновити ярлик</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d хв сьогодні</item>
     <item quantity="few">%1$d хв сьогодні</item>
@@ -119,7 +119,7 @@
   <string name="apppopup_tile_favourite">Обране</string>
   <string name="apppopup_tile_icon">Значок</string>
   <string name="apppopup_icon_system">Системний</string>
-  <string name="apppopup_icon_system_summary">Використовувати пакет значків або стандартний значок додатка</string>
+  <string name="apppopup_icon_system_summary">Використати значок із пакета або стандартний значок додатка</string>
   <string name="apppopup_heading_icon_packs">Пакети значків</string>
   <string name="apppopup_icon_themed">Тематичний пакет</string>
   <string name="apppopup_heading_monogram">Монограма</string>

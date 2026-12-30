@@ -46,7 +46,7 @@
   <string name="home_error_title">Couldn\'t load apps</string>
   <string name="home_error_retry">Retry</string>
   <string name="home_app_unavailable">%1$s is no longer available</string>
-  <string name="home_options_action_failed">Couldn\'t open. Try again.</string>
+  <string name="home_options_action_failed">Couldn\'t open this. Try again.</string>
   <string name="home_loading">Loading apps</string>
   <string name="home_section_heading">Section %1$s</string>
   <string name="home_profile_work">Work</string>
@@ -73,7 +73,7 @@
   <string name="home_action_camera">Camera</string>
   <string name="home_action_button_choose">Choose button action</string>
   <string name="home_camera_unavailable">No camera app available</string>
-  <string name="home_flashlight_unavailable">Flashlight unavailable. Camera may be in use.</string>
+  <string name="home_flashlight_unavailable">Flashlight unavailable. The camera may be in use.</string>
   <string name="home_system_app_unavailable">No app available to open this</string>
   <string name="home_dast_notification_summary">Notification summary</string>
   <string name="home_dast_notification_shade">Notification shade</string>

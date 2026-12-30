@@ -12,7 +12,7 @@
   <string name="apppopup_heading_notifications">Notifications</string>
   <string name="apppopup_heading_shortcuts">Raccourcis</string>
   <string name="apppopup_heading_actions">Actions</string>
-  <string name="apppopup_shortcuts_need_home">Les raccourcis apparaissent quand DastLauncher est défini comme appli d\'accueil</string>
+  <string name="apppopup_shortcuts_need_home">Définissez DastLauncher comme appli d\'accueil pour voir les raccourcis</string>
   <string name="apppopup_set_as_home">Définir comme appli d\'accueil</string>
   <string name="apppopup_create_shortcut">Créer un raccourci</string>
   <string name="apppopup_tag_work">Travail</string>
@@ -33,7 +33,7 @@
   <string name="apppopup_reset_icon">Réinitialiser l\'icône</string>
   <string name="apppopup_change_icon">Changer l\'icône</string>
   <string name="apppopup_adjust_icon">Ajuster l’icône</string>
-  <string name="apppopup_adjust_icon_summary">Inversez-la, changez sa taille ou sa source</string>
+  <string name="apppopup_adjust_icon_summary">Inversez les couleurs, changez la taille de l\'icône ou choisissez une autre version</string>
   <string name="apppopup_adjust_source_automatic">Automatique</string>
   <string name="apppopup_adjust_source_symbol">Symbole seul</string>
   <string name="apppopup_adjust_source_whole">Icône entière</string>
@@ -45,7 +45,7 @@
   <string name="apppopup_adjust_contrast">Contraste</string>
   <string name="apppopup_adjust_percent">%1$d %%</string>
   <string name="apppopup_done">Terminé</string>
-  <string name="apppopup_hide_from_list">Masquer de la liste des applis</string>
+  <string name="apppopup_hide_from_list">Masquer dans la liste des applis</string>
   <string name="apppopup_hide_everywhere">Masquer partout</string>
   <string name="apppopup_show_in_list">Afficher dans la liste des applis</string>
   <string name="apppopup_new_folder">Nouveau dossier</string>
@@ -95,9 +95,9 @@
   <string name="apppopup_call_decline">Refuser</string>
   <string name="apppopup_call_hang_up">Raccrocher</string>
   <string name="apppopup_screen_time">Temps d\'écran</string>
-  <string name="apppopup_grant_usage_access">Autoriser l\'accès à l\'utilisation</string>
+  <string name="apppopup_grant_usage_access">Autoriser l\'accès aux données d\'utilisation</string>
   <string name="apppopup_music_app">Appli de musique</string>
-  <string name="apppopup_music_app_summary">Proposer quand un casque est connecté</string>
+  <string name="apppopup_music_app_summary">Suggérer cette appli quand un casque se connecte</string>
   <string name="apppopup_pause_before_opening">Pause avant l\'ouverture</string>
   <string name="apppopup_pause_before_opening_summary">Ajoute un court délai</string>
   <string name="apppopup_dont_suggest">Ne pas suggérer cette appli</string>
@@ -118,7 +118,7 @@
   <string name="apppopup_tile_favourite">Favori</string>
   <string name="apppopup_tile_icon">Icône</string>
   <string name="apppopup_icon_system">Système</string>
-  <string name="apppopup_icon_system_summary">Utiliser le pack d\'icônes ou l\'icône par défaut de l\'appli</string>
+  <string name="apppopup_icon_system_summary">Utiliser un pack d\'icônes ou l\'icône par défaut de l\'appli</string>
   <string name="apppopup_heading_icon_packs">Packs d\'icônes</string>
   <string name="apppopup_icon_themed">Pack thématique</string>
   <string name="apppopup_heading_monogram">Monogramme</string>
@@ -128,7 +128,7 @@
   <string name="apppopup_notification_access_allow">Autoriser</string>
   <string name="apppopup_notification_access_not_now">Plus tard</string>
   <string name="apppopup_notification_dismissed">Notification ignorée</string>
-  <string name="apppopup_cant_dismiss">Ne peut pas être ignorée</string>
+  <string name="apppopup_cant_dismiss">Impossible d\'ignorer cette notification</string>
   <plurals name="apppopup_member_count">
     <item quantity="one">%1$d élément</item>
     <item quantity="many">%1$d éléments</item>

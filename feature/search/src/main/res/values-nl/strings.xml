@@ -5,12 +5,12 @@
   <string name="search_action_close">Zoeken sluiten</string>
   <string name="search_action_clear">Tekst wissen</string>
   <string name="search_best_match">Beste resultaat. Druk op Enter om het te openen.</string>
-  <string name="search_hint_empty">Zoek apps, reken of zet eenheden om.</string>
+  <string name="search_hint_empty">Apps zoeken, rekenen of eenheden omrekenen</string>
   <string name="search_suggestions_heading">Voorgestelde apps</string>
   <string name="search_recently_installed_heading">Onlangs geïnstalleerd</string>
   <string name="search_loading_apps">Apps laden</string>
   <string name="search_no_results">Geen resultaten voor ‘%1$s’</string>
-  <string name="search_no_results_hint">Druk op Enter om op internet te zoeken in je browser.</string>
+  <string name="search_no_results_hint">Druk op Enter om op internet te zoeken. Je browser stuurt je zoekopdracht naar de zoekmachine.</string>
   <string name="search_store_row">‘%1$s’ in %2$s zoeken</string>
   <string name="search_store_generic">een appwinkel</string>
   <string name="search_show_all">Alles tonen (%1$d)</string>
@@ -91,11 +91,11 @@
   <string name="search_message_nothing_can_open">Geen app kan dit openen</string>
   <string name="search_message_copied">Gekopieerd</string>
 
-  <string name="search_banner_shortcuts">Snelkoppelingen zoeken kan alleen als DastLauncher je startapp is.</string>
-  <string name="search_banner_contacts">Sta toegang tot contacten toe om mensen te zoeken.</string>
-  <string name="search_banner_calendar">Sta toegang tot je agenda toe om afspraken te zoeken.</string>
-  <string name="search_banner_files">Sta toegang tot media toe om bestanden te zoeken.</string>
-  <string name="search_banner_contacts_blocked">De machtiging voor contacten staat uit. Zet die aan in de instellingen.</string>
+  <string name="search_banner_shortcuts">Stel DastLauncher in als startapp om je snelkoppelingen te doorzoeken.</string>
+  <string name="search_banner_contacts">Geef toegang tot je contacten om mensen te zoeken.</string>
+  <string name="search_banner_calendar">Geef toegang tot je agenda om afspraken te zoeken.</string>
+  <string name="search_banner_files">Geef toegang tot je media om bestanden te zoeken.</string>
+  <string name="search_banner_contacts_blocked">Toegang tot je contacten staat uit. Zet die aan in de instellingen.</string>
   <string name="search_banner_open_settings">Instellingen openen</string>
   <string name="search_banner_allow">Toestaan</string>
   <string name="search_banner_set_home">Instellen als startapp</string>
@@ -106,13 +106,13 @@
   <string name="search_menu_contacts">Contacten</string>
   <string name="search_menu_suggestions">Voorgestelde apps</string>
   <string name="search_menu_calculator">Rekenmachine</string>
-  <string name="search_menu_swipe_up">Omhoogvegen om te zoeken</string>
+  <string name="search_menu_swipe_up">Omhoog vegen om te zoeken</string>
   <string name="search_engine_none">Geen</string>
   <string name="search_engine_none_summary">Zoeken op internet staat uit</string>
   <string name="search_engine_system">Systeemzoekmachine</string>
-  <string name="search_menu_engine_note">Zoekopdrachten openen in je browser.</string>
+  <string name="search_menu_engine_note">Je browser stuurt je zoekopdracht naar de zoekmachine. DastLauncher zelf heeft geen internettoegang.</string>
   <string name="search_privacy_title">Op internet zoeken</string>
-  <string name="search_privacy_message">We openen je zoekopdracht in %1$s via je browser.</string>
+  <string name="search_privacy_message">Je browser stuurt je zoekopdracht naar %1$s.</string>
   <string name="search_privacy_confirm">Zoeken</string>
   <string name="search_privacy_cancel">Annuleren</string>
 

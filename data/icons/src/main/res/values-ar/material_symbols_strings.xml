@@ -45,7 +45,7 @@
   <string name="material_symbol_favorite">مفضلة</string>
   <string name="material_symbol_business_center">عمل</string>
   <string name="material_symbol_school">مدرسة</string>
-  <string name="material_symbol_flight">رحلة</string>
+  <string name="material_symbol_flight">رحلة جوية</string>
   <string name="material_symbol_directions_car">سيارة</string>
   <string name="material_symbol_directions_bus">حافلة</string>
   <string name="material_symbol_directions_train">قطار</string>
@@ -58,6 +58,6 @@
   <string name="material_symbol_credit_card">بطاقة ائتمان</string>
   <string name="material_symbol_receipt_long">إيصال</string>
   <string name="material_symbol_qr_code_2">رمز QR</string>
-  <string name="material_symbol_qr_code_scanner">ماسح QR</string>
+  <string name="material_symbol_qr_code_scanner">ماسح رموز QR</string>
   <string name="material_symbol_restart_alt">إعادة التشغيل</string>
 </resources>

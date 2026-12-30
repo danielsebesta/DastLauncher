@@ -4,7 +4,7 @@
   <string name="settings_font_remove_body">%1$s törlődik az indítóból. Ha újra szeretné használni, adja hozzá ismét a fájlt.</string>
   <string name="settings_font_remove_confirm">Eltávolítás</string>
   <string name="settings_gestures_reset_title">Visszaállítja a kézmozdulatokat?</string>
-  <string name="settings_gestures_reset_body">Minden kézmozdulat visszakapja az alapértelmezett műveletét, a kiválasztott alkalmazásokat is beleértve.</string>
+  <string name="settings_gestures_reset_body">Minden kézmozdulat visszaáll az alapértelmezett műveletre. Ez azokra is vonatkozik, amelyekhez alkalmazást választott.</string>
   <string name="settings_gestures_reset_confirm">Visszaállítás</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, másnap</string>
   <string name="settings_rail_preview_description">A betűsáv előnézete a választott betűmérettel és betűközzel</string>

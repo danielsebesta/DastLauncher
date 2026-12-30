@@ -33,7 +33,7 @@
   <string name="apppopup_reset_icon">Reimposta icona</string>
   <string name="apppopup_change_icon">Cambia icona</string>
   <string name="apppopup_adjust_icon">Regola icona</string>
-  <string name="apppopup_adjust_icon_summary">Invertila, cambiane la dimensione o la composizione.</string>
+  <string name="apppopup_adjust_icon_summary">Inverti i colori, cambia le dimensioni o scegli un’altra versione dell’icona</string>
   <string name="apppopup_adjust_source_automatic">Automatico</string>
   <string name="apppopup_adjust_source_symbol">Solo simbolo</string>
   <string name="apppopup_adjust_source_whole">Icona intera</string>
@@ -43,7 +43,7 @@
   <string name="apppopup_adjust_thickness">Spessore</string>
   <string name="apppopup_adjust_background">Rimozione sfondo</string>
   <string name="apppopup_adjust_contrast">Contrasto</string>
-  <string name="apppopup_adjust_percent">%1$d %%</string>
+  <string name="apppopup_adjust_percent">%1$d%%</string>
   <string name="apppopup_done">Fine</string>
   <string name="apppopup_hide_from_list">Nascondi dall’elenco app</string>
   <string name="apppopup_hide_everywhere">Nascondi ovunque</string>
@@ -67,7 +67,7 @@
   <string name="apppopup_app_options">Opzioni app</string>
   <string name="apppopup_shortcut_options">Opzioni scorciatoia</string>
   <string name="apppopup_undo">Annulla</string>
-  <string name="apppopup_notice_search_only">Solo ricerca</string>
+  <string name="apppopup_notice_search_only">Visibile solo nella ricerca</string>
   <string name="apppopup_notice_never">Nascosta ovunque. La trovi in Impostazioni › Schermata Home › App nascoste</string>
   <string name="apppopup_notice_shown">Mostrata ovunque</string>
   <string name="apppopup_notice_removed_favourite">Rimossa dai preferiti</string>
@@ -78,7 +78,7 @@
   <string name="apppopup_more_options">Altre opzioni</string>
   <string name="apppopup_nothing_to_show">Nessun contenuto da mostrare</string>
   <string name="apppopup_heading_silent">Silenziose</string>
-  <string name="apppopup_dismiss_notification">Ignora</string>
+  <string name="apppopup_dismiss_notification">Cancella</string>
   <string name="apppopup_clear_all">Cancella tutte</string>
   <string name="apppopup_show_all">Mostra tutte (%1$d)</string>
   <string name="apppopup_notifications_only">Solo notifiche</string>
@@ -89,7 +89,7 @@
   <string name="apppopup_send_reply">Invia risposta</string>
   <string name="apppopup_reply_failed">Impossibile inviare la risposta</string>
   <string name="apppopup_sending_reply">Invio in corso…</string>
-  <string name="apppopup_reply_sent">Inviato</string>
+  <string name="apppopup_reply_sent">Risposta inviata</string>
   <string name="apppopup_action_failed">Azione non riuscita. Riprova.</string>
   <string name="apppopup_call_answer">Rispondi</string>
   <string name="apppopup_call_decline">Rifiuta</string>
@@ -97,18 +97,18 @@
   <string name="apppopup_screen_time">Tempo di utilizzo</string>
   <string name="apppopup_grant_usage_access">Consenti l’accesso ai dati di utilizzo</string>
   <string name="apppopup_music_app">App musicale</string>
-  <string name="apppopup_music_app_summary">Suggerisci con le cuffie collegate</string>
+  <string name="apppopup_music_app_summary">Suggerisci l’app quando colleghi le cuffie</string>
   <string name="apppopup_pause_before_opening">Attendi prima di aprire</string>
   <string name="apppopup_pause_before_opening_summary">Aggiunge una breve attesa</string>
   <string name="apppopup_dont_suggest">Non suggerire questa app</string>
-  <string name="apppopup_popup_content">Elementi del menu</string>
+  <string name="apppopup_popup_content">Voci del menu dell’app</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Widget fissato per questa app</string>
   <string name="apppopup_popup_notifications">Notifiche</string>
   <string name="apppopup_popup_notifications_summary">Notifiche attive</string>
   <string name="apppopup_popup_shortcuts">Scorciatoie</string>
   <string name="apppopup_popup_shortcuts_summary">Scorciatoie dell’app</string>
-  <string name="apppopup_popup_content_reset">Ripristina predefiniti</string>
+  <string name="apppopup_popup_content_reset">Ripristina valori predefiniti</string>
   <string name="apppopup_pin_failed">Impossibile aggiornare la scorciatoia</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min oggi</item>
@@ -118,7 +118,7 @@
   <string name="apppopup_tile_favourite">Preferito</string>
   <string name="apppopup_tile_icon">Icona</string>
   <string name="apppopup_icon_system">Predefinita di sistema</string>
-  <string name="apppopup_icon_system_summary">Icona del pacchetto di icone o predefinita dell’app</string>
+  <string name="apppopup_icon_system_summary">Usa un pacchetto di icone o l’icona predefinita dell’app</string>
   <string name="apppopup_heading_icon_packs">Pacchetti di icone</string>
   <string name="apppopup_icon_themed">Pacchetto a tema</string>
   <string name="apppopup_heading_monogram">Monogramma</string>
@@ -127,8 +127,8 @@
   <string name="apppopup_notification_access">Attiva l’accesso alle notifiche per vederle qui</string>
   <string name="apppopup_notification_access_allow">Consenti</string>
   <string name="apppopup_notification_access_not_now">Non ora</string>
-  <string name="apppopup_notification_dismissed">Notifica ignorata</string>
-  <string name="apppopup_cant_dismiss">Impossibile ignorare la notifica</string>
+  <string name="apppopup_notification_dismissed">Notifica cancellata</string>
+  <string name="apppopup_cant_dismiss">Impossibile cancellare la notifica</string>
   <plurals name="apppopup_member_count">
     <item quantity="one">%1$d elemento</item>
     <item quantity="many">%1$d elementi</item>

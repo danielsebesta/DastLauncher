@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="search_launcher_settings_title">Paramètres DastLauncher</string>
+  <string name="search_launcher_settings_title">Paramètres de DastLauncher</string>
   <string name="search_private_space_title">Espace privé</string>
   <string name="search_setting_subtitle">Paramètres</string>
   <string name="search_setting_wifi">Wi-Fi</string>

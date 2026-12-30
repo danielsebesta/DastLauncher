@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Wybierz widget</string>
-  <string name="widgets_picker_subtitle">Wybierz widget, który chcesz dodać na ekran główny</string>
+  <string name="widgets_picker_subtitle">Dotknij widgetu, żeby go dodać</string>
   <string name="widgets_picker_suggestions">Sugestie</string>
   <string name="widgets_picker_expanded">Rozwinięty</string>
   <string name="widgets_picker_collapsed">Zwinięty</string>
@@ -31,10 +31,10 @@
   <string name="widgets_action_replace_clock_summary">Pokaż ten widget zamiast zegara</string>
   <string name="widgets_action_show_clock">Pokaż zegar</string>
   <string name="widgets_action_fill_screen">Wypełnij ekran</string>
-  <string name="widgets_action_fill_screen_summary">Zajmuje cały ekran do momentu wyjścia</string>
+  <string name="widgets_action_fill_screen_summary">Rozwiń na cały ekran</string>
   <string name="widgets_fill_screen_close">Zamknij</string>
   <string name="widgets_action_full_width">Pełna szerokość</string>
-  <string name="widgets_action_full_width_summary">Od krawędzi do krawędzi, bez bocznych marginesów</string>
+  <string name="widgets_action_full_width_summary">Usuń boczne marginesy</string>
   <string name="widgets_action_move">Przesuń</string>
   <string name="widgets_action_move_up">Przesuń w górę</string>
   <string name="widgets_action_move_down">Przesuń w dół</string>
@@ -62,7 +62,7 @@
   <string name="widgets_stack_page">Strona %1$d z %2$d</string>
   <string name="widgets_action_edit_stack">Edytuj stos</string>
   <string name="widgets_stack_title">Stos widgetów</string>
-  <string name="widgets_stack_summary">Przesuwaj w bok na ekranie głównym, aby przeglądać strony.</string>
+  <string name="widgets_stack_summary">Przesuń palcem po stosie w lewo lub w prawo, żeby zmienić widget.</string>
   <string name="widgets_stack_others">Już na ekranie głównym</string>
   <string name="widgets_stack_add_new">Dodaj nowy widget</string>
 </resources>

@@ -1,19 +1,19 @@
-DastLauncher je launcher pro Android, který ovládáte jedním palcem: místo mřížky ikon máte před sebou seznam.
+DastLauncher pro Android zobrazí aplikace v jednom seznamu, který ovládáte jednou rukou.
 
-<b>Jeden palec.</b> Oblíbené jsou v seznamu u palce a abecední lišta na kraji obrazovky vás jedním tahem dostane ke kterékoli aplikaci. Jste levák? Rozložení se zrcadlí.
+<b>Seznam aplikací.</b> Oblíbené aplikace máte na dosah palce. Klepněte na písmeno nebo přejeďte po abecední liště na okraji obrazovky. Seznam se posune na vybrané písmeno. Lištu si můžete dát vlevo i vpravo.
 
-<b>Hledání.</b> Jedno pole najde aplikace, obrazovky nastavení, kontakty i zkratky, spočítá příklady, převede jednotky a Enter otevře nejlepší výsledek. Poradí si s překlepy a řadí podle českých pravidel.
+<b>Hledání.</b> Stačí pár písmen a najdete aplikace, nastavení telefonu i zkratky. Pokud povolíte přístup ke kontaktům, můžete hledat i v nich. Hledání si poradí s překlepy a řadí názvy podle pravidel vašeho jazyka. Klávesou Enter otevřete nejlepší výsledek. Ve stejném poli můžete počítat a převádět jednotky.
 
-<b>Přehled bez otevírání.</b> Nejnovější oznámení se ukazuje pod svou aplikací, ovládání médií a nejbližší událost jsou na domovské obrazovce a plánovaný souhrn ukáže, co vám uniklo.
+<b>Oznámení.</b> Když povolíte přístup k oznámením, uvidíte pod každou aplikací její nejnovější oznámení. Přejetím po aplikaci do strany zobrazíte další. Můžete si také naplánovat tiché upozornění, které ukáže jen počet nepřečtených oznámení a aplikací, ze kterých přišla. Klepnutím otevřete celý souhrn.
 
-<b>Widgety.</b> Výběr widgetů v podobě seznamu s vyhledáváním a abecední lištou, widgety přímo na domovské obrazovce, stohy widgetů, kterými listujete, a widgety na celou obrazovku.
+<b>Domovská obrazovka.</b> Přímo na ploše můžete ovládat přehrávání hudby a zobrazit si nejbližší událost z kalendáře. V seznamu widgetů můžete vyhledávat nebo použít abecední lištu. Widgetům můžete měnit velikost, otevřít je přes celou obrazovku nebo jich několik seskupit do stohu a listovat jimi.
 
-<b>Soukromí od základu.</b> Žádné oprávnění INTERNET, žádný účet, žádná analytika. Obsah oznámení zůstává v paměti a nikdy se nezapisuje na disk. Volitelná místní záloha je šifrovaná heslem (AES-256-GCM): exportujete jeden soubor a necháte si ho u sebe.
+<b>Vzhled a gesta.</b> Vyberte si z devíti stylů hodin, změňte písmo a tvar ikon nebo použijte balíček ikon. Světlý, tmavý i čistě černý motiv přebírají barvy z tapety. U tlačítka Dast v rohu obrazovky si nastavíte, co se stane, když na něj klepnete nebo po něm přejedete nahoru.
 
-<b>Přizpůsobitelný.</b> Devět stylů hodin, světlý, tmavý a čistě černý motiv s barvami z tapety, tvary a balíčky ikon, písma a nastavitelné tlačítko v rohu – a každé gesto má i variantu s klepnutím.
+<b>Soukromí a zálohy.</b> DastLauncher nemá oprávnění k přístupu na internet, nevyžaduje účet a nesbírá analytická data. Obsah oznámení zůstává jen v paměti telefonu a nikdy se neukládá na disk. Nastavení a rozložení plochy si můžete uložit do jednoho souboru. Když zadáte heslo, DastLauncher zálohu zašifruje pomocí AES-256-GCM. Bez hesla si soubor může přečíst kdokoli.
 
-<b>Pro každého.</b> Pracovní profil, soukromý prostor Androidu, TalkBack i velké písmo, v 15 jazycích.
+DastLauncher podporuje pracovní profil, Soukromý prostor v Androidu, TalkBack i velké písmo. Každou akci dostupnou gestem můžete provést i klepnutím. Aplikace je k dispozici v 15 jazycích.
 
-<b>Výrazný, ne hlučný.</b> Postavený na Jetpack Compose a Material 3 Expressive: tvary a pohyb tam, kde pomáhají, jinde klid.
+DastLauncher používá Jetpack Compose a Material 3 Expressive. Když přejedete palcem po abecedě, vedle prstu se v bublině ukáže vybrané písmeno.
 
-DastLauncher je open source (Apache-2.0) a před verzí 1.0 se dál aktivně vyvíjí. Ověřuje se na omezené sadě zařízení. Občas proto něco zadrhne a za hlášení chyb budeme rádi.
+DastLauncher má otevřený zdrojový kód pod licencí Apache-2.0. Na verzi 1.0 ještě pracuji a aplikaci zatím testuji jen na několika zařízeních. Pokud narazíte na chybu, budu rád, když mi ji nahlásíte.

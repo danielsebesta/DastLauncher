@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="usagebreaker_title">Un momento antes de %1$s</string>
+  <string name="usagebreaker_title">Antes de abrir %1$s</string>
   <string name="usagebreaker_finished">Ya puedes abrir %1$s</string>
   <string name="usagebreaker_message">Respira antes de abrirla.</string>
   <string name="usagebreaker_breathe_in">Inhala</string>
   <string name="usagebreaker_breathe_out">Exhala</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>
-  <string name="usagebreaker_progress">Pausa antes de %1$s</string>
+  <string name="usagebreaker_progress">Pausa antes de abrir %1$s</string>
   <string name="usagebreaker_open_anyway">Abrir de todos modos</string>
   <string name="usagebreaker_open_anyway_waiting">Disponible en %1$d s</string>
   <string name="usagebreaker_skip_pause">Omitir pausa</string>

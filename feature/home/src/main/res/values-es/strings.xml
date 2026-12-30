@@ -15,8 +15,8 @@
   <string name="home_action_notifications">Notificaciones</string>
   <string name="home_action_lock_screen">Bloquear la pantalla</string>
   <string name="home_screen_lock_unavailable">Activa el servicio de bloqueo de pantalla en Ajustes › Gestos.</string>
-  <string name="home_notification_shade_unavailable">No es compatible con este dispositivo. Desliza hacia abajo desde arriba.</string>
-  <string name="home_quick_settings_unavailable">No es compatible con este dispositivo. Desliza hacia abajo desde arriba.</string>
+  <string name="home_notification_shade_unavailable">Este dispositivo no admite esta acción. Desliza el dedo desde el borde superior hacia abajo.</string>
+  <string name="home_quick_settings_unavailable">Este dispositivo no admite esta acción. Desliza el dedo desde el borde superior hacia abajo.</string>
   <string name="home_action_add_widget">Añadir widget</string>
   <string name="home_corner_actions">Acciones rápidas</string>
   <string name="home_block_reset">Restablecer posición</string>
@@ -25,7 +25,7 @@
   <string name="home_menu_title">Menú de inicio</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Reordenar favoritos</string>
-  <string name="home_menu_edit_favourites_summary">Añade apps o arrastra las filas a su sitio</string>
+  <string name="home_menu_edit_favourites_summary">Añade apps o arrastra las filas para ordenarlas</string>
   <string name="home_menu_wallpaper">Fondo de pantalla</string>
   <string name="home_settings_row">Ajustes</string>
   <string name="home_app_action_open">Abrir</string>
@@ -103,7 +103,7 @@
   <string name="home_shortcut_action_options">Opciones del atajo</string>
   <string name="home_shortcut_removed_from_list">%1$s ya no está en la lista</string>
   <string name="home_shortcut_removed_from_favourites">%1$s ya no está en favoritos</string>
-  <string name="home_shortcut_still_in_list">%1$s ya no está en favoritos, sigue en la lista</string>
+  <string name="home_shortcut_still_in_list">%1$s ya no está en favoritos, pero sigue en la lista</string>
   <string name="home_shortcut_added_to_favourites">%1$s se ha añadido a favoritos</string>
   <string name="home_shortcut_unavailable">Este atajo ya no está disponible</string>
   <string name="home_shortcut_no_longer_available">%1$s ya no está disponible</string>

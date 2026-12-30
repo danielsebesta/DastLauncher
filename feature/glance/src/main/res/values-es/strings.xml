@@ -16,7 +16,7 @@
   <string name="glance_menu_clock_style_default">Predeterminado</string>
   <string name="glance_menu_clock_style_bold">Dos líneas en negrita</string>
   <string name="glance_clock_style_compact">Compacto</string>
-  <string name="glance_clock_style_tonal_two_line">Dos líneas tonales</string>
+  <string name="glance_clock_style_tonal_two_line">Dos líneas en dos tonos</string>
   <string name="glance_clock_style_weight_contrast">Negrita y fina</string>
   <string name="glance_clock_style_spaced_thin">Fina y espaciada</string>
   <string name="glance_clock_style_spelled_out">Con letras</string>
@@ -27,7 +27,7 @@
   <string name="glance_dot_matrix_seconds">Mostrar segundos</string>
   <string name="glance_dot_matrix_seconds_summary">Segundos en puntos más pequeños después de los minutos</string>
   <string name="glance_dot_matrix_date">Mostrar fecha en puntos</string>
-  <string name="glance_dot_matrix_date_summary">La fecha debajo de la hora, en lugar de la fecha en texto</string>
+  <string name="glance_dot_matrix_date_summary">La fecha aparece debajo de la hora, con puntos en vez de texto</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">en punto</item>
@@ -86,11 +86,11 @@
   <string name="glance_summary_close">Cerrar el resumen</string>
   <string name="glance_summary_close_and_schedule">Cerrar y programar el siguiente</string>
   <string name="glance_summary_next_at">Próximo resumen a las %1$s</string>
-  <string name="glance_summary_schedule_hint">Recibe una notificación silenciosa con el recuento de no leídas a las horas programadas.</string>
+  <string name="glance_summary_schedule_hint">A las horas que elijas, recibirás un aviso silencioso con el número de notificaciones sin leer.</string>
   <string name="glance_summary_channel_name">Resumen de notificaciones</string>
-  <string name="glance_summary_channel_description">Notificación silenciosa con el recuento de no leídas</string>
+  <string name="glance_summary_channel_description">Aviso silencioso con el número de notificaciones sin leer</string>
   <string name="glance_schedule_title">Resumen diario</string>
-  <string name="glance_schedule_explanation">Muestra una notificación silenciosa solo con el recuento de no leídas. Tócala para abrir el resumen.</string>
+  <string name="glance_schedule_explanation">Un aviso silencioso muestra solo cuántas notificaciones tienes sin leer. Tócalo para abrir el resumen.</string>
   <string name="glance_schedule_turn_on">Activar</string>
   <string name="glance_schedule_cancel">Cancelar</string>
   <string name="glance_schedule_permission_denied">Las notificaciones de DastLauncher están desactivadas. Actívalas en Ajustes para usar los resúmenes.</string>
@@ -209,9 +209,9 @@
   <string name="glance_bluetooth_show_on_home">Mostrar en la pantalla principal</string>
   <string name="glance_bluetooth_access">Acceso a Bluetooth</string>
   <string name="glance_bluetooth_access_missing">No permitido. Toca para permitirlo.</string>
-  <string name="glance_bluetooth_access_blocked">Bloqueado. Toca para abrir Información de la app y permitir Dispositivos cercanos.</string>
+  <string name="glance_bluetooth_access_blocked">Acceso bloqueado. Toca para abrir «Información de la app» y dar permiso para acceder a los dispositivos cercanos.</string>
   <string name="glance_bluetooth_off">Desactivado</string>
-  <string name="glance_bluetooth_battery_unknown">No informa de su batería</string>
+  <string name="glance_bluetooth_battery_unknown">No indica el nivel de batería</string>
   <string name="glance_bluetooth_allow_line">Permitir el acceso a Bluetooth</string>
   <string name="glance_bluetooth_none_connected">No hay ningún dispositivo Bluetooth conectado.</string>
   <string name="glance_bluetooth_automatic">Automático</string>
@@ -239,9 +239,9 @@
   <string name="glance_summary_just_now">Ahora mismo</string>
   <string name="glance_menu_steps">Pasos</string>
   <string name="glance_menu_steps_summary">De Health Connect</string>
-  <string name="glance_action_open_steps">Abrir los pasos</string>
+  <string name="glance_action_open_steps">Ver pasos</string>
   <string name="glance_steps_privacy_title">Tus pasos se quedan en este teléfono</string>
-  <string name="glance_steps_privacy_reads">DastLauncher lee los pasos de hoy y los muestra junto a la fecha. No lee nada más de Health\u00a0Connect ni escribe nada allí.</string>
+  <string name="glance_steps_privacy_reads">DastLauncher lee el número de pasos de hoy y lo muestra junto a la fecha. No lee ningún otro dato de Health\u00a0Connect ni guarda nada en esa app.</string>
   <string name="glance_steps_privacy_memory">El número permanece solo en memoria mientras la pantalla principal está abierta. No se guarda, no se incluye en las copias de seguridad ni se envía a ningún sitio. DastLauncher no tiene acceso a internet.</string>
   <string name="glance_steps_privacy_off">Puedes desactivar los pasos en el menú de inicio o revocar el acceso en Health\u00a0Connect.</string>
   <string name="glance_steps_privacy_close">Entendido</string>
@@ -250,7 +250,7 @@
     <item quantity="many">%1$s pasos</item>
     <item quantity="other">%1$s pasos</item>
   </plurals>
-  <string name="glance_action_open_weather">Abrir el tiempo</string>
+  <string name="glance_action_open_weather">Ver el tiempo</string>
   <string name="glance_weather_spoken">%1$s, %2$s</string>
   <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
   <string name="glance_weather_clear">Despejado</string>
@@ -260,5 +260,5 @@
   <string name="glance_weather_storm">Tormenta</string>
   <string name="glance_weather_fog">Niebla</string>
   <string name="glance_menu_weather">Tiempo</string>
-  <string name="glance_menu_weather_summary">Mostrar el tiempo de una app instalada</string>
+  <string name="glance_menu_weather_summary">Mostrar el tiempo de una app compatible</string>
 </resources>

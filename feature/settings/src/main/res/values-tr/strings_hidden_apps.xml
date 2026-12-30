@@ -13,7 +13,7 @@
   <string name="settings_hidden_apps_choice_search_only">Uygulama listesinden gizle</string>
   <string name="settings_hidden_apps_choice_never">Her yerde gizle</string>
   <string name="settings_hidden_apps_empty_title">Gizli uygulama yok</string>
-  <string name="settings_hidden_apps_empty_body">Bir uygulamayı gizlemek için seçeneklerini açıp Gizle’yi seçin. Ardından burada listelenir ve buradan yeniden gösterebilirsiniz.</string>
+  <string name="settings_hidden_apps_empty_body">Bir uygulamayı gizlemek için seçeneklerini açıp Gizle’ye dokunun. Gizlediğiniz uygulamayı burada bulabilir ve yeniden görünür hâle getirebilirsiniz.</string>
   <string name="settings_hidden_apps_notice_shown">%1$s yeniden uygulama listesinde</string>
   <string name="settings_hidden_apps_notice_search_only">%1$s uygulama listesinde gizlendi</string>
   <string name="settings_hidden_apps_notice_never">%1$s her yerde gizlendi</string>

@@ -4,11 +4,11 @@
   <string name="settings_font_remove_body">%1$s יימחק מ-DastLauncher. כדי להשתמש בו שוב, הוסיפו את הקובץ מחדש.</string>
   <string name="settings_font_remove_confirm">הסרה</string>
   <string name="settings_gestures_reset_title">לאפס את המחוות?</string>
-  <string name="settings_gestures_reset_body">כל מחווה חוזרת לפעולת ברירת המחדל שלה, כולל האפליקציות שבחרתם.</string>
+  <string name="settings_gestures_reset_body">כל המחוות יחזרו לפעולות ברירת המחדל שלהן, גם אלה שהגדרתם לפתיחת אפליקציות.</string>
   <string name="settings_gestures_reset_confirm">איפוס</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, למחרת</string>
   <string name="settings_rail_preview_description">תצוגה מקדימה של פס האלפבית בגודל האותיות ובמרווח שבחרתם</string>
-  <string name="backup_reset_undo_failed">לא ניתן היה להחזיר את ההגדרות. נסו שוב את ״ביטול״.</string>
-  <string name="settings_search_contacts_needs_access">צריך גישה לאנשי קשר</string>
+  <string name="backup_reset_undo_failed">לא ניתן היה לשחזר את ההגדרות. הקישו שוב על ״ביטול״.</string>
+  <string name="settings_search_contacts_needs_access">נדרשת גישה לאנשי קשר</string>
     <string name="backup_reset_failed">לא ניתן לאפס את ההגדרות.</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Zámek obrazovky DastLauncheru</string>
-  <string name="lock_service_description">Zamkne obrazovku pomocí nastaveného gesta. Nikdy nečte obsah obrazovky, psaný text ani vaše aplikace.</string>
+  <string name="lock_service_description">Zamkne obrazovku gestem. Nikdy nečte obsah obrazovky, zadávaný text ani obsah aplikací.</string>
   <string name="pin_request_title">Přidat do oblíbených?</string>
   <string name="pin_request_from_app">Od aplikace %1$s</string>
   <string name="pin_request_add">Přidat</string>
@@ -16,12 +16,12 @@
   <string name="pin_request_add_widget">Přidat widget</string>
   <string name="pin_request_widget_cannot_add">Tento widget nelze přidat</string>
   <string name="crash_title">DastLauncher se nečekaně zastavil</string>
-  <string name="crash_body">Aplikace se dvakrát po sobě zavřela. Můžete to zkusit znovu, zkopírovat technický záznam bez osobních textů nebo resetovat data aplikace.</string>
-  <string name="crash_copy">Kopírovat log</string>
-  <string name="crash_copied">Log zkopírován</string>
+  <string name="crash_body">Aplikace se dvakrát po sobě zavřela. Můžete to zkusit znovu, zkopírovat záznam o chybě nebo vymazat data aplikace. Záznam neobsahuje žádné osobní texty.</string>
+  <string name="crash_copy">Kopírovat záznam</string>
+  <string name="crash_copied">Záznam zkopírován</string>
   <string name="crash_retry">Zkusit znovu</string>
-  <string name="crash_reset">Resetovat cache a data</string>
-  <string name="crash_reset_confirm_title">Resetovat cache a data?</string>
-  <string name="crash_reset_confirm_body">Smaže se nastavení, oblíbené položky a cache DastLauncheru v tomto zařízení. Nainstalované aplikace zůstanou beze změny.</string>
-  <string name="crash_reset_confirm">Resetovat</string>
+  <string name="crash_reset">Vymazat mezipaměť a data</string>
+  <string name="crash_reset_confirm_title">Vymazat mezipaměť a data?</string>
+  <string name="crash_reset_confirm_body">V tomto zařízení se vymaže nastavení, oblíbené položky a mezipaměť DastLauncheru. Nainstalované aplikace zůstanou beze změny.</string>
+  <string name="crash_reset_confirm">Vymazat</string>
 </resources>

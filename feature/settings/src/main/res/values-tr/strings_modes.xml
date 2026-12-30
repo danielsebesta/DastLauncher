@@ -4,7 +4,7 @@
     <string name="settings_modes_summary_active">%1$s etkin</string>
     <string name="settings_modes_add">Mod ekle</string>
     <string name="settings_modes_limit">En fazla 16 modunuz olabilir</string>
-    <string name="settings_modes_empty">Henüz mod yok. Bir mod, kendi favorilerini gösterir ve uygulamaları gizler; zamanlamaya, NFC etiketine göre veya siz seçtiğinizde etkinleşir.</string>
+    <string name="settings_modes_empty">Henüz mod yok. Her mod için favorilerinizi ve gizlenecek uygulamaları seçebilirsiniz. Modları belirlediğiniz saatlerde, NFC etiketiyle veya elle açabilirsiniz.</string>
     <string name="settings_modes_automatic">Otomatik</string>
     <string name="settings_modes_active">Etkin</string>
     <string name="settings_modes_manual_only">Yalnızca elle</string>
@@ -27,7 +27,7 @@
     <string name="settings_mode_wallpaper">Duvar kâğıdı</string>
     <string name="settings_mode_wallpaper_none">Yok</string>
     <string name="settings_mode_wallpaper_set">Seçildi, bu mod etkinken uygulanır</string>
-    <string name="settings_mode_wallpaper_stays">Mod bitince de kalır</string>
+    <string name="settings_mode_wallpaper_stays">Mod sona erdiğinde de kalır</string>
     <string name="settings_mode_wallpaper_clear">Kaldır</string>
     <string name="settings_mode_schedule">Zamanlama</string>
     <string name="settings_mode_schedule_start">Başlangıç</string>
@@ -38,8 +38,8 @@
     <string name="settings_mode_nfc_replace">Etiketi değiştir…</string>
     <string name="settings_mode_nfc_unbind">Bağlantıyı kaldır</string>
     <string name="settings_mode_nfc_hold_title">Etiketi telefona yaklaştırın</string>
-    <string name="settings_mode_nfc_hold_text">Herhangi bir NFC etiketini telefonun arkasına koyun. Etikete hiçbir şey yazılmaz.</string>
-    <string name="settings_mode_nfc_changing_text">Bu etiketin numarası, telefonlar ve banka kartları gibi her seferinde değişiyor. Başka bir etiket deneyin.</string>
+    <string name="settings_mode_nfc_hold_text">Herhangi bir NFC etiketini telefonunuzun arkasına yaklaştırın. Etikete hiçbir şey yazılmaz.</string>
+    <string name="settings_mode_nfc_changing_text">Telefonlarda ve banka kartlarında olduğu gibi bu etiketin numarası da her okumada değişiyor. Başka bir etiket deneyin.</string>
     <string name="settings_mode_nfc_off_title">NFC kapalı</string>
     <string name="settings_mode_nfc_off_text">Etiketi okumak için NFC’yi açın.</string>
     <string name="settings_mode_nfc_open">NFC ayarları</string>
@@ -48,9 +48,9 @@
     <string name="settings_mode_delete_scheduled">%1$s için bir zamanlama veya NFC etiketi var. Silince ikisi de kaldırılır.</string>
     <string name="settings_mode_save">Kaydet</string>
     <string name="home_mode_on">%1$s modu açık</string>
-    <string name="home_mode_automatic">Modlar otomatik</string>
+    <string name="home_mode_automatic">Otomatik mod geçişi</string>
     <string name="home_mode_unknown_tag">Bu etikete bağlı bir mod yok</string>
-    <string name="home_mode_pinned">%1$s sabitlendi. Zamanlama ve NFC’yi kullanmak için Otomatik’i seçin.</string>
+    <string name="home_mode_pinned">%1$s sabitlendi. Zamanlamayı ve NFC’yi kullanmak için Otomatik seçeneğini belirleyin.</string>
     <string name="home_mode_switcher">Mod: %1$s</string>
     <string name="backup_section_modes">Modlar</string>
     <string name="settings_search_synonyms_modes">modlar, profiller, iş modu, akşam, hafta sonu, odak, rutinler</string>
@@ -64,8 +64,8 @@
     <string name="settings_search_synonyms_mode_nfc">nfc etiketi, etikete dokun, etiket bağla, mod etiketi</string>
     <string name="settings_search_synonyms_mode_delete">modu sil, modu kaldır</string>
     <plurals name="backup_mode_entries_kept">
-        <item quantity="one">Bir modda bulunan %1$d uygulama henüz yüklü değil. Modda kalır.</item>
-        <item quantity="other">Modlardaki %1$d uygulama henüz yüklü değil. Modlarında kalırlar.</item>
+        <item quantity="one">Moddaki %1$d uygulama henüz yüklü değil. Uygulama modda kalır.</item>
+        <item quantity="other">Modlardaki %1$d uygulama henüz yüklü değil. Bu uygulamalar bulundukları modlarda kalır.</item>
     </plurals>
     <string name="settings_modes_intro">Modlar favorileri, gizli uygulamaları ve ana ekran arka planını değiştirir.</string>
     <string name="settings_mode_app_work">İş</string>
@@ -73,16 +73,16 @@
     <string name="settings_modes_scene_evening">Akşam</string>
     <string name="settings_modes_intro_title">Günün her anı için bir ana ekran</string>
     <string name="settings_modes_intro_text">Bir mod favorileri değiştirebilir, dikkat dağıtan uygulamaları gizleyebilir ve düz renk bir arka plan gösterebilir.</string>
-    <string name="settings_modes_card_calm">Daha az oyalanma</string>
-    <string name="settings_modes_card_calm_text">Akşam iş yok, işte oyun yok. Gizlenen uygulamalar yüklü kalır.</string>
-    <string name="settings_modes_card_schedule">Gününüze göre</string>
-    <string name="settings_modes_card_schedule_text">Seçtiğiniz gün ve saatlerde. Mod bitince favorileriniz ve tüm uygulamalar geri gelir.</string>
+    <string name="settings_modes_card_calm">Dikkatiniz daha az dağılsın</string>
+    <string name="settings_modes_card_calm_text">Akşamları iş uygulamalarını, işteyken oyunları gizleyebilirsiniz. Gizli uygulamalar yüklü kalır.</string>
+    <string name="settings_modes_card_schedule">Günlük programınıza göre</string>
+    <string name="settings_modes_card_schedule_text">Mod, seçtiğiniz gün ve saatlerde açılır. Sona erdiğinde kendi favorileriniz ve tüm uygulamalarınız yeniden görünür.</string>
     <string name="settings_modes_card_tag">Ya da tek dokunuşla</string>
-    <string name="settings_modes_card_tag_text">Arabaya veya yatağın yanına bir NFC etiketi yapıştırın ve telefonunuzu yaklaştırın. Tekrar yaklaştırınca Otomatik seçeneğine dönülür.</string>
+    <string name="settings_modes_card_tag_text">Arabaya veya yatağınızın yanına bir NFC etiketi yapıştırın. Telefonunuzu etikete yaklaştırarak modu açın. Otomatik seçeneğine dönmek için tekrar yaklaştırın.</string>
     <string name="settings_modes_intro_next">İleri</string>
     <string name="settings_modes_intro_position">Kart %1$d/%2$d</string>
     <string name="settings_modes_group_start">Şununla başlayın</string>
-    <string name="settings_modes_group_current">Kullanılan mod</string>
+    <string name="settings_modes_group_current">Etkin mod</string>
     <string name="settings_modes_group_list">Modlarınız</string>
     <string name="settings_mode_group_home">Ana ekranda</string>
     <string name="settings_mode_schedule_switch">Zamanlamaya göre aç</string>

@@ -72,7 +72,7 @@ internal class SearchOptionsMenuTest {
         }
 
         composeRule.onNodeWithText(
-            "Opens your search in DuckDuckGo using your browser.",
+            "Your browser will send your search to DuckDuckGo.",
         ).assertIsDisplayed()
         composeRule.onNodeWithText("Cancel").performClick()
 

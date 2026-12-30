@@ -9,15 +9,15 @@
   <string name="home_rail_action_next">Próxima seção</string>
   <string name="home_rail_action_first">Primeira seção</string>
   <string name="home_rail_action_last">Última seção</string>
-  <string name="home_rail_action_home">Início</string>
+  <string name="home_rail_action_home">Tela inicial</string>
   <string name="home_action_open_app_list">Abrir lista de apps</string>
   <string name="home_action_search">Pesquisar</string>
   <string name="home_action_notifications">Notificações</string>
   <string name="home_action_quick_settings">Configurações rápidas</string>
   <string name="home_action_lock_screen">Bloquear tela</string>
   <string name="home_screen_lock_unavailable">Ative o serviço de bloqueio de tela em Configurações › Gestos.</string>
-  <string name="home_notification_shade_unavailable">Não é compatível com este dispositivo. Deslize para baixo a partir do topo.</string>
-  <string name="home_quick_settings_unavailable">Não é compatível com este dispositivo. Deslize para baixo a partir do topo.</string>
+  <string name="home_notification_shade_unavailable">Este dispositivo não aceita essa ação. Deslize de cima para baixo a partir da borda superior.</string>
+  <string name="home_quick_settings_unavailable">Este dispositivo não aceita essa ação. Deslize de cima para baixo a partir da borda superior.</string>
   <string name="home_action_add_widget">Adicionar widget</string>
   <string name="home_corner_actions">Ações rápidas</string>
   <string name="home_block_reset">Redefinir posição</string>
@@ -26,7 +26,7 @@
   <string name="home_menu_title">Menu inicial</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Reordenar favoritos</string>
-  <string name="home_menu_edit_favourites_summary">Adicione apps ou arraste as linhas para o lugar certo.</string>
+  <string name="home_menu_edit_favourites_summary">Adicione apps ou arraste as linhas para reordená-las</string>
   <string name="home_menu_wallpaper">Papel de parede</string>
   <string name="home_settings_row">Configurações</string>
   <string name="home_app_action_open">Abrir</string>
@@ -104,7 +104,7 @@
   <string name="home_shortcut_action_options">Opções do atalho</string>
   <string name="home_shortcut_removed_from_list">%1$s removido da lista</string>
   <string name="home_shortcut_removed_from_favourites">%1$s removido dos favoritos</string>
-  <string name="home_shortcut_still_in_list">%1$s removido dos favoritos, ainda na lista</string>
+  <string name="home_shortcut_still_in_list">%1$s saiu dos favoritos, mas continua na lista</string>
   <string name="home_shortcut_added_to_favourites">%1$s adicionado aos favoritos</string>
   <string name="home_shortcut_unavailable">Este atalho não está mais disponível</string>
   <string name="home_shortcut_no_longer_available">%1$s não está mais disponível</string>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_font_remove_title">¿Quitar archivo de fuente?</string>
-  <string name="settings_font_remove_body">%1$s se borrará del launcher. Para volver a usarla, añade el archivo de nuevo.</string>
+  <string name="settings_font_remove_body">Se quitará %1$s de DastLauncher. Puedes volver a añadir el archivo de la fuente cuando quieras.</string>
   <string name="settings_font_remove_confirm">Quitar</string>
   <string name="settings_gestures_reset_title">¿Restablecer gestos?</string>
-  <string name="settings_gestures_reset_body">Todos los gestos vuelven a su acción predeterminada, incluidas las apps que elegiste.</string>
+  <string name="settings_gestures_reset_body">Todos los gestos volverán a su acción predeterminada, incluidos los que configuraste para abrir apps.</string>
   <string name="settings_gestures_reset_confirm">Restablecer</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, al día siguiente</string>
   <string name="settings_rail_preview_description">Vista previa de la barra alfabética con el tamaño de letra y el espaciado elegidos</string>

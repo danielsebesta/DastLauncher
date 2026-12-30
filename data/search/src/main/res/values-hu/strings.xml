@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="search_launcher_settings_title">A DastLauncher beállításai</string>
-  <string name="search_private_space_title">Privát tér</string>
+  <string name="search_private_space_title">Privát terület</string>
   <string name="search_setting_subtitle">Beállítások</string>
   <string name="search_setting_wifi">Wi-Fi</string>
   <string name="search_setting_wifi_keywords">wifi, wi-fi, wireless network, internet, network, vezeték nélküli hálózat, net, hálózat</string>

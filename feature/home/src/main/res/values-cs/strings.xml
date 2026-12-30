@@ -26,7 +26,7 @@
   <string name="home_menu_title">Nabídka domovské obrazovky</string>
   <string name="home_menu_widgets">Widgety</string>
   <string name="home_menu_edit_favourites">Upravit pořadí oblíbených</string>
-  <string name="home_menu_edit_favourites_summary">Přidejte aplikace nebo přetáhněte položky na místo</string>
+  <string name="home_menu_edit_favourites_summary">Přidejte aplikace nebo přetažením změňte pořadí</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Nastavení</string>
   <string name="home_app_action_open">Otevřít</string>
@@ -56,7 +56,7 @@
   <string name="home_tag_archived">Archivováno</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Pracovní aplikace</string>
-  <string name="home_work_apps_needs_home_app">Pozastavení pracovních aplikací vyžaduje DastLauncher jako domovskou aplikaci.</string>
+  <string name="home_work_apps_needs_home_app">Pracovní aplikace můžete pozastavit, když nastavíte DastLauncher jako domovskou aplikaci.</string>
   <string name="home_private_title">Soukromý prostor</string>
   <string name="home_private_lock">Zamknout</string>
   <string name="home_private_unlock">Odemknout</string>
@@ -98,7 +98,7 @@
   <string name="home_edit_favourites_add">Přidat aplikace</string>
   <string name="home_add_favourites_title">Vybrat oblíbené</string>
   <string name="home_add_favourites_search">Hledat aplikace</string>
-  <string name="home_add_favourites_no_match">Žádná aplikace neodpovídá</string>
+  <string name="home_add_favourites_no_match">Žádné aplikace nenalezeny</string>
   <string name="home_shortcut_state">Zkratka</string>
   <string name="home_shortcut_work_state">Pracovní, zkratka</string>
   <string name="home_shortcut_paused_state">Zkratka, pozastaveno</string>
@@ -109,7 +109,7 @@
   <string name="home_shortcut_added_to_favourites">Přidáno do oblíbených: %1$s</string>
   <string name="home_shortcut_unavailable">Tato zkratka už není k dispozici</string>
   <string name="home_shortcut_no_longer_available">%1$s už není k dispozici</string>
-  <string name="home_shortcut_set_as_home">Pro otevírání zkratek nastavte DastLauncher jako domovskou aplikaci</string>
+  <string name="home_shortcut_set_as_home">Zkratky můžete otevírat, když nastavíte DastLauncher jako domovskou aplikaci.</string>
   <string name="home_shortcut_removed_from_folder">Odebráno ze složky: %1$s</string>
   <string name="home_shortcut_paused">Chcete-li otevřít %1$s, zapněte pracovní aplikace.</string>
 </resources>

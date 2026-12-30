@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">נעילת מסך של DastLauncher</string>
-  <string name="lock_service_description">נועל את המסך במחוות. לעולם לא קורא את המסך, את מה שאתם מקלידים או את האפליקציות שלכם.</string>
+  <string name="lock_service_description">השירות מאפשר לנעול את המסך במחווה. הוא לעולם לא קורא את תוכן המסך, את מה שאתם מקלידים או מידע מהאפליקציות שלכם.</string>
   <string name="pin_request_title">להוסיף למועדפים?</string>
   <string name="pin_request_from_app">מ-%1$s</string>
   <string name="pin_request_add">הוספה</string>
@@ -14,9 +14,9 @@
   <string name="pin_request_work_profile">עבודה</string>
   <string name="pin_request_widget_title">להוסיף וידג׳ט למסך הבית?</string>
   <string name="pin_request_add_widget">הוספת וידג׳ט</string>
-  <string name="pin_request_widget_cannot_add">לא ניתן להוסיף את הוידג׳ט הזה</string>
-  <string name="crash_title">DastLauncher נסגר פתאום</string>
-  <string name="crash_body">האפליקציה נסגרה פעמיים ברציפות. אפשר לנסות שוב, להעתיק את היומן הטכני בלי טקסט אישי או לאפס את נתוני האפליקציה.</string>
+  <string name="pin_request_widget_cannot_add">לא ניתן להוסיף את הווידג׳ט הזה</string>
+  <string name="crash_title">DastLauncher נסגר באופן בלתי צפוי</string>
+  <string name="crash_body">האפליקציה נסגרה פעמיים ברצף. אפשר לנסות שוב, להעתיק את היומן הטכני (שאינו מכיל טקסט אישי) או לאפס את נתוני האפליקציה.</string>
   <string name="crash_copy">העתקת היומן</string>
   <string name="crash_copied">היומן הועתק</string>
   <string name="crash_retry">ניסיון נוסף</string>

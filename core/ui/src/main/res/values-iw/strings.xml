@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="ui_notification_access_card">הפעילו גישה להתראות כדי לראות התראות כאן</string>
+  <string name="ui_notification_access_card">כדי לראות כאן התראות, אפשרו גישה להתראות</string>
   <string name="ui_notification_access_allow">לאפשר</string>
   <string name="ui_notification_access_not_now">לא עכשיו</string>
   <string name="ui_notification_access_title">גישה להתראות</string>
-  <string name="ui_notification_access_why">מציג תצוגות מקדימות של התראות, תגי התראות שלא נקראו ובקרי מדיה.</string>
-  <string name="ui_notification_access_private">ההתראות נשארות בזיכרון בלבד. שום דבר לא נשמר או נשלח — ל-DastLauncher אין גישה לאינטרנט.</string>
+  <string name="ui_notification_access_why">הגישה מאפשרת להציג תצוגות מקדימות של התראות, תגים להתראות שלא נקראו ובקרי מדיה.</string>
+  <string name="ui_notification_access_private">ההתראות נשארות בזיכרון בלבד. שום דבר לא נשמר או נשלח. ל-DastLauncher אין גישה לאינטרנט.</string>
   <string name="ui_notification_access_continue">המשך</string>
-  <string name="ui_notification_access_restricted_link">נחסם בגלל ״הגדרה מוגבלת״?</string>
+  <string name="ui_notification_access_restricted_link">הגישה נחסמה בגלל ״הגדרה מוגבלת״?</string>
   <string name="ui_notification_access_restricted_title">אפשר הגדרות מוגבלות</string>
   <string name="ui_notification_access_step_open">פתיחת גישה להתראות</string>
-  <string name="ui_notification_access_step_open_body">Android יציג הודעת ״הגדרה מוגבלת״.</string>
+  <string name="ui_notification_access_step_open_body">ב-Android תופיע ההודעה ״הגדרה מוגבלת״.</string>
   <string name="ui_notification_access_step_info">פתיחת פרטי האפליקציה</string>
   <string name="ui_notification_access_step_info_body">פתחו את התפריט בפינה העליונה, הקישו על ״אפשר הגדרות מוגבלות״ ואשרו.</string>
   <string name="ui_notification_access_step_try">ניסיון נוסף</string>

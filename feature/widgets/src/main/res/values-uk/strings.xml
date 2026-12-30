@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Виберіть віджет</string>
-  <string name="widgets_picker_subtitle">Виберіть віджет, щоб додати на головний екран</string>
+  <string name="widgets_picker_subtitle">Торкніться віджета, щоб додати його</string>
   <string name="widgets_picker_suggestions">Рекомендовані</string>
   <string name="widgets_picker_expanded">Розгорнуто</string>
   <string name="widgets_picker_collapsed">Згорнуто</string>
@@ -17,7 +17,7 @@
   <string name="widgets_picker_size_cells">Клітинки: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
   <string name="widgets_picker_preview">Попередній перегляд: %1$s</string>
-  <string name="widgets_picker_rail_name">Літерна смуга віджетів</string>
+  <string name="widgets_picker_rail_name">Смуга літер для віджетів</string>
   <string name="widgets_picker_rail_state">%1$s, розділ %2$d з %3$d</string>
   <string name="widgets_picker_rail_symbols">Цифри й символи</string>
   <string name="widgets_picker_rail_action_previous">Попередній розділ</string>
@@ -34,7 +34,7 @@
   <string name="widgets_action_fill_screen_summary">Розгорнути на весь екран</string>
   <string name="widgets_fill_screen_close">Закрити</string>
   <string name="widgets_action_full_width">На всю ширину</string>
-  <string name="widgets_action_full_width_summary">Від краю до краю без відступів</string>
+  <string name="widgets_action_full_width_summary">Прибрати бічні відступи</string>
   <string name="widgets_action_move">Перемістити</string>
   <string name="widgets_action_move_up">Перемістити вгору</string>
   <string name="widgets_action_move_down">Перемістити вниз</string>
@@ -62,7 +62,7 @@
   <string name="widgets_stack_page">Сторінка %1$d з %2$d</string>
   <string name="widgets_action_edit_stack">Редагувати стек</string>
   <string name="widgets_stack_title">Стек віджетів</string>
-  <string name="widgets_stack_summary">Гортайте вбік на головному екрані, щоб переглядати сторінки.</string>
+  <string name="widgets_stack_summary">Проведіть пальцем по стеку вліво або вправо, щоб перейти до іншого віджета.</string>
   <string name="widgets_stack_others">Уже на головному екрані</string>
   <string name="widgets_stack_add_new">Додати новий віджет</string>
 </resources>

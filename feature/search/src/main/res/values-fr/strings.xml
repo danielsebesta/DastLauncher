@@ -10,7 +10,7 @@
   <string name="search_recently_installed_heading">Installées récemment</string>
   <string name="search_loading_apps">Chargement des applis</string>
   <string name="search_no_results">Aucun résultat pour «\u00A0%1$s\u00A0»</string>
-  <string name="search_no_results_hint">Appuyez sur Entrée pour rechercher sur le Web avec votre navigateur.</string>
+  <string name="search_no_results_hint">Appuyez sur Entrée pour lancer une recherche Web dans votre navigateur.</string>
   <string name="search_store_row">Rechercher «\u00A0%1$s\u00A0» dans %2$s</string>
   <string name="search_store_generic">une boutique d\'applis</string>
   <string name="search_show_all">Tout afficher (%1$d)</string>
@@ -72,10 +72,10 @@
   <string name="search_message_copied">Copié</string>
 
   <string name="search_banner_shortcuts">Pour rechercher des raccourcis, définissez DastLauncher comme appli d\'accueil.</string>
-  <string name="search_banner_contacts">Autorisez DastLauncher à accéder à vos contacts pour rechercher des personnes.</string>
-  <string name="search_banner_calendar">Autorisez DastLauncher à accéder à votre agenda pour rechercher des événements.</string>
-  <string name="search_banner_files">Autorisez DastLauncher à accéder à vos photos, vidéos et fichiers audio pour les rechercher par leur nom.</string>
-  <string name="search_banner_contacts_blocked">L\'autorisation Contacts est désactivée. Activez-la dans Paramètres.</string>
+  <string name="search_banner_contacts">Autorisez l\'accès à vos contacts pour les inclure dans les résultats.</string>
+  <string name="search_banner_calendar">Autorisez l\'accès à l\'agenda pour rechercher des événements.</string>
+  <string name="search_banner_files">Autorisez l\'accès à vos photos, vidéos et fichiers audio pour les rechercher par nom.</string>
+  <string name="search_banner_contacts_blocked">L\'accès aux contacts est désactivé. Activez-le dans les paramètres.</string>
   <string name="search_banner_open_settings">Ouvrir les paramètres</string>
   <string name="search_banner_allow">Autoriser</string>
   <string name="search_banner_set_home">Définir comme appli d\'accueil</string>
@@ -90,20 +90,20 @@
   <string name="search_engine_none">Aucun</string>
   <string name="search_engine_none_summary">Recherche Web désactivée</string>
   <string name="search_engine_system">Recherche Web du système</string>
-  <string name="search_menu_engine_note">Les recherches s\'ouvrent dans votre navigateur.</string>
+  <string name="search_menu_engine_note">Votre navigateur envoie votre recherche au moteur choisi.</string>
   <string name="search_privacy_title">Rechercher sur le Web</string>
-  <string name="search_privacy_message">Le texte saisi quitte cet appareil. Votre navigateur l\'envoie à %1$s, pas DastLauncher.</string>
+  <string name="search_privacy_message">Votre navigateur enverra le texte saisi à %1$s pour lancer la recherche.</string>
   <string name="search_privacy_confirm">Rechercher</string>
   <string name="search_privacy_cancel">Annuler</string>
 
   <string name="search_command_settings">/settings</string>
-  <string name="search_command_settings_desc">Ouvrir les paramètres DastLauncher</string>
+  <string name="search_command_settings_desc">Ouvrir les paramètres de DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Afficher ou masquer l\'index alphabétique</string>
   <string name="search_command_dialog_title">Exécuter %1$s\u00A0?</string>
   <string name="search_command_run">Exécuter</string>
   <string name="search_command_cancel">Annuler</string>
-  <string name="search_date_offset_description">%1$s est %2$s</string>
+  <string name="search_date_offset_description">%1$s correspond à %2$s</string>
   <string name="search_date_offset_result">= %1$s</string>
   <string name="search_date_offset_value">%1$s (%2$s)</string>
   <string name="search_date_offset_today">aujourd\'hui</string>
@@ -117,7 +117,7 @@
     <item quantity="many">il y a %d jours</item>
     <item quantity="other">il y a %d jours</item>
   </plurals>
-  <string name="search_timezone_difference_description">%1$s est %2$s</string>
+  <string name="search_timezone_difference_description">%1$s correspond à %2$s</string>
   <string name="search_timezone_difference_result">= %1$s</string>
   <plurals name="search_timezone_difference_hours">
     <item quantity="one">%d heure</item>

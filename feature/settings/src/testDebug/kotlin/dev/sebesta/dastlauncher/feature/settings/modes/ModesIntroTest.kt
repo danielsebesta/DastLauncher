@@ -28,7 +28,7 @@ internal class ModesIntroTest {
     @Test
     fun nextWalksThroughTheCardsAndStartsOver() {
         show(ModesUiState(nfcAvailable = true))
-        val titles = listOf(OVERVIEW, "Fewer distractions", "Runs by your day", TAG)
+        val titles = listOf(OVERVIEW, "Fewer distractions", "Set a schedule", TAG)
 
         (titles + titles.first()).forEach { title ->
             composeRule.onNodeWithText(title).assertIsDisplayed()
@@ -93,7 +93,7 @@ internal class ModesIntroTest {
     }
 
     private companion object {
-        const val OVERVIEW = "A Home for every part of your day"
+        const val OVERVIEW = "How modes work"
         const val TAG = "Or with a tap"
     }
 }

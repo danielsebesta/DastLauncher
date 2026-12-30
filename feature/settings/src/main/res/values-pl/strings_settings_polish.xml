@@ -7,8 +7,8 @@
   <string name="settings_gestures_reset_body">Wszystkie gesty wrócą do domyślnych akcji, także te przypisane do aplikacji.</string>
   <string name="settings_gestures_reset_confirm">Zresetuj</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, następnego dnia</string>
-  <string name="settings_rail_preview_description">Podgląd paska alfabetu z wybranym rozmiarem liter i odstępem</string>
-  <string name="backup_reset_undo_failed">Nie udało się przywrócić ustawień. Dotknij jeszcze raz Cofnij.</string>
+  <string name="settings_rail_preview_description">Podgląd paska alfabetu z wybranym rozmiarem liter i odstępami między nimi</string>
+  <string name="backup_reset_undo_failed">Nie udało się przywrócić ustawień. Jeszcze raz wybierz „Cofnij”.</string>
   <string name="settings_search_contacts_needs_access">Wymaga dostępu do kontaktów</string>
     <string name="backup_reset_failed">Nie udało się zresetować ustawień.</string>
 </resources>

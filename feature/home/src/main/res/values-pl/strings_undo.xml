@@ -9,6 +9,6 @@
   <string name="home_undo_suggestion_dismissed">Aplikacja %1$s nie będzie już sugerowana</string>
   <string name="home_undo_suggestion_restored">Aplikacja %1$s może być znowu sugerowana</string>
   <string name="home_undo_favourite_restored">Aplikacja %1$s wróciła do ulubionych</string>
-  <string name="home_undo_restore_failed">Nie udało się cofnąć. Nic nie zostało przywrócone.</string>
+  <string name="home_undo_restore_failed">Nie udało się cofnąć zmiany. Niczego nie przywrócono.</string>
   <string name="home_undo_shortcut_restored">Przywrócono %1$s</string>
 </resources>

@@ -16,8 +16,8 @@
   <string name="home_action_quick_settings">الإعدادات السريعة</string>
   <string name="home_action_lock_screen">قفل الشاشة</string>
   <string name="home_screen_lock_unavailable">فعّل خدمة قفل الشاشة في الإعدادات › الإيماءات.</string>
-  <string name="home_notification_shade_unavailable">غير مدعوم على هذا الجهاز. اسحب لأسفل من الأعلى بدلًا من ذلك.</string>
-  <string name="home_quick_settings_unavailable">غير مدعوم على هذا الجهاز. اسحب لأسفل من الأعلى بدلًا من ذلك.</string>
+  <string name="home_notification_shade_unavailable">هذا الجهاز لا يدعم هذا الإجراء. اسحب لأسفل من أعلى الشاشة.</string>
+  <string name="home_quick_settings_unavailable">هذا الجهاز لا يدعم هذا الإجراء. اسحب لأسفل من أعلى الشاشة.</string>
   <string name="home_action_add_widget">إضافة أداة</string>
   <string name="home_corner_actions">إجراءات سريعة</string>
   <string name="home_block_reset">إعادة تعيين الموضع</string>
@@ -26,7 +26,7 @@
   <string name="home_menu_title">قائمة الشاشة الرئيسية</string>
   <string name="home_menu_widgets">الأدوات</string>
   <string name="home_menu_edit_favourites">إعادة ترتيب المفضلة</string>
-  <string name="home_menu_edit_favourites_summary">أضف تطبيقات أو اسحب الصفوف إلى مكانها</string>
+  <string name="home_menu_edit_favourites_summary">أضف تطبيقات أو اسحب الصفوف لترتيبها</string>
   <string name="home_menu_wallpaper">الخلفية</string>
   <string name="home_settings_row">الإعدادات</string>
   <string name="home_app_action_open">فتح</string>
@@ -48,7 +48,7 @@
   <string name="home_profile_private">خاص</string>
   <string name="home_tag_paused">متوقف مؤقتًا</string>
   <string name="home_tag_archived">مؤرشف</string>
-  <string name="home_tag_loading">%1$d%%</string>
+  <string name="home_tag_loading">\u2066%1$d%%\u2069</string>
   <string name="home_work_apps_title">تطبيقات العمل</string>
   <string name="home_work_apps_needs_home_app">عيّن DastLauncher كتطبيق الشاشة الرئيسية لإيقاف تطبيقات العمل مؤقتًا.</string>
   <string name="home_private_title">المساحة الخاصة</string>
@@ -62,14 +62,14 @@
   <string name="home_paused_message">فعّل تطبيقات العمل لفتح %1$s.</string>
   <string name="home_paused_turn_on">تفعيل</string>
   <string name="home_paused_cancel">إلغاء</string>
-  <string name="home_not_home_message">DastLauncher ليس تطبيق شاشتك الرئيسية بعد.</string>
+  <string name="home_not_home_message">لم تعيّن DastLauncher تطبيقًا للشاشة الرئيسية بعد.</string>
   <string name="home_not_home_set">تعيين كتطبيق الشاشة الرئيسية</string>
   <string name="home_not_home_not_now">ليس الآن</string>
   <string name="home_action_camera">الكاميرا</string>
   <string name="home_action_button_choose">اختيار إجراء الزر</string>
   <string name="home_camera_unavailable">لا يتوفر تطبيق كاميرا</string>
   <string name="home_flashlight_unavailable">المصباح غير متاح. قد تكون الكاميرا قيد الاستخدام.</string>
-  <string name="home_system_app_unavailable">لا يتوفر تطبيق لفتح هذا</string>
+  <string name="home_system_app_unavailable">لا يتوفر تطبيق لفتح هذا العنصر</string>
   <string name="home_dast_notification_summary">ملخص الإشعارات</string>
   <string name="home_dast_notification_shade">لوحة الإشعارات</string>
   <string name="home_dast_settings">إعدادات DastLauncher</string>

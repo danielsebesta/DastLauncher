@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Blocco schermo DastLauncher</string>
-  <string name="lock_service_description">Blocca lo schermo con i gesti. Non legge mai lo schermo, né quello che digiti, né le tue app.</string>
+  <string name="lock_service_description">Blocca lo schermo con i gesti. Il servizio non legge mai il contenuto dello schermo, quello che digiti o i dati delle tue app.</string>
   <string name="pin_request_title">Aggiungere ai preferiti?</string>
   <string name="pin_request_from_app">Da %1$s</string>
   <string name="pin_request_add">Aggiungi</string>
@@ -16,12 +16,12 @@
   <string name="pin_request_add_widget">Aggiungi widget</string>
   <string name="pin_request_widget_cannot_add">Impossibile aggiungere questo widget</string>
   <string name="crash_title">DastLauncher si è arrestato in modo imprevisto</string>
-  <string name="crash_body">L’app si è chiusa due volte di seguito. Puoi riprovare, copiare il registro tecnico senza testo personale o reimpostare i dati dell’app.</string>
+  <string name="crash_body">L’app si è chiusa due volte di seguito. Puoi riprovare, copiare il registro tecnico (che non contiene testi personali) o reimpostare i dati dell’app.</string>
   <string name="crash_copy">Copia registro</string>
   <string name="crash_copied">Registro copiato</string>
   <string name="crash_retry">Riprova</string>
   <string name="crash_reset">Reimposta cache e dati</string>
   <string name="crash_reset_confirm_title">Reimpostare cache e dati?</string>
-  <string name="crash_reset_confirm_body">Verranno eliminati impostazioni, preferiti e cache di DastLauncher su questo dispositivo. Le app installate non verranno toccate.</string>
+  <string name="crash_reset_confirm_body">Il ripristino elimina le impostazioni, i preferiti e la cache di DastLauncher su questo dispositivo. Le app installate restano invariate.</string>
   <string name="crash_reset_confirm">Reimposta</string>
 </resources>

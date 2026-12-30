@@ -15,7 +15,7 @@
     <string name="glance_menu_clock_style_default">Varsayılan</string>
     <string name="glance_menu_clock_style_bold">İki satırlı kalın</string>
     <string name="glance_clock_style_compact">Kompakt</string>
-    <string name="glance_clock_style_tonal_two_line">İki satırlı tonlu</string>
+    <string name="glance_clock_style_tonal_two_line">İki satırlı, iki tonlu</string>
     <string name="glance_clock_style_weight_contrast">Kalın ve ince</string>
     <string name="glance_clock_style_spaced_thin">Aralıklı ince</string>
     <string name="glance_clock_style_spelled_out">Yazıyla</string>
@@ -31,13 +31,13 @@
     <string name="glance_menu_move_resize_widget">Widget’ı taşı / yeniden boyutlandır</string>
     <string name="glance_menu_show_media">Medya oynatıcısını göster</string>
     <string name="glance_menu_battery_percentage">Pil yüzdesini göster</string>
-    <string name="glance_menu_battery_percentage_summary">Pili her zaman başlıkta göster</string>
+    <string name="glance_menu_battery_percentage_summary">Pil düzeyini her zaman başlıkta göster</string>
     <string name="glance_menu_move_block">Saati ve favorileri taşı</string>
     <string name="glance_menu_go_to_favourites">Favorilere git</string>
     <string name="glance_menu_settings">DastLauncher ayarları</string>
     <string name="glance_slot_alarm">Alarm %1$s</string>
     <string name="glance_slot_charging">Şarj oluyor %%%1$d</string>
-    <string name="glance_slot_low_battery">Pil az %%%1$d</string>
+    <string name="glance_slot_low_battery">Pil zayıf: %%%1$d</string>
     <string name="glance_slot_battery_saver">Pil tasarrufu %%%1$d</string>
     <string name="glance_slot_battery_percent">Pil %%%1$d</string>
     <string name="glance_slot_calendar_event">%1$s · %2$s</string>
@@ -46,8 +46,8 @@
     <string name="glance_slot_event_range">%1$s–%2$s</string>
     <string name="glance_slot_event_starting_now">şimdi başlıyor</string>
     <plurals name="glance_slot_event_in_minutes">
-        <item quantity="one">%1$d dakika içinde</item>
-        <item quantity="other">%1$d dakika içinde</item>
+        <item quantity="one">%1$d dakika sonra</item>
+        <item quantity="other">%1$d dakika sonra</item>
     </plurals>
     <string name="glance_menu_notification_summary">Bildirim özeti</string>
     <string name="glance_menu_notification_summary_summary">Uygulamaya göre okunmamış bildirimler</string>
@@ -70,11 +70,11 @@
     <string name="glance_summary_close">Özeti kapat</string>
     <string name="glance_summary_close_and_schedule">Kapat ve sonrakini planla</string>
     <string name="glance_summary_next_at">Sonraki özet: %1$s</string>
-    <string name="glance_summary_schedule_hint">Planlanan saatlerde okunmamış sayıları içeren tek bir sessiz bildirim alın.</string>
+    <string name="glance_summary_schedule_hint">Seçtiğiniz saatlerde kaç okunmamış bildiriminiz olduğunu tek bir sessiz bildirimle öğrenin.</string>
     <string name="glance_summary_channel_name">Bildirim özeti</string>
-    <string name="glance_summary_channel_description">Okunmamış sayıları içeren sessiz bildirim</string>
+    <string name="glance_summary_channel_description">Okunmamış bildirim sayısını gösteren sessiz bildirim</string>
     <string name="glance_schedule_title">Günlük özet</string>
-    <string name="glance_schedule_explanation">Okunmamış sayıları içeren tek bir sessiz bildirim gönderir. Özeti açmak için dokunun.</string>
+    <string name="glance_schedule_explanation">Tek bir sessiz bildirimde yalnızca okunmamış bildirim sayıları gösterilir. Özeti açmak için bildirime dokunun.</string>
     <string name="glance_schedule_turn_on">Aç</string>
     <string name="glance_schedule_cancel">İptal</string>
     <string name="glance_schedule_permission_denied">DastLauncher için bildirimler kapalı. Özetleri kullanmak için Ayarlar’dan açın.</string>
@@ -184,7 +184,7 @@
   <string name="glance_dot_matrix_seconds">Saniyeleri göster</string>
   <string name="glance_dot_matrix_seconds_summary">Dakikaların ardından saniyeler daha küçük noktalarla gösterilir</string>
   <string name="glance_dot_matrix_date">Tarihi noktalarla göster</string>
-  <string name="glance_dot_matrix_date_summary">Yazı tarihi yerine saatin altında tarih</string>
+  <string name="glance_dot_matrix_date_summary">Tarih, saatin altında yazı yerine noktalarla gösterilir</string>
   <string name="glance_dot_matrix_percent">%%%1$d</string>
   <string name="glance_action_open_bluetooth">Bluetooth ayarlarını aç</string>
   <string name="glance_action_open_do_not_disturb">Rahatsız Etmeyin ayarlarını aç</string>
@@ -230,10 +230,10 @@
   <string name="glance_menu_steps">Adımlar</string>
   <string name="glance_menu_steps_summary">Health Connect’ten</string>
   <string name="glance_action_open_steps">Adımları aç</string>
-  <string name="glance_steps_privacy_title">Adımlarınız bu telefonda kalır</string>
-  <string name="glance_steps_privacy_reads">DastLauncher bugünkü adım sayısını okur ve tarihin yanında gösterir. Health Connect uygulamasından başka hiçbir şey okumaz ve oraya hiçbir şey yazmaz.</string>
+  <string name="glance_steps_privacy_title">Adım sayınız bu telefonda kalır</string>
+  <string name="glance_steps_privacy_reads">DastLauncher, Health Connect’ten yalnızca bugünkü adım sayınızı okur ve tarihin yanında gösterir. Health Connect’e hiçbir veri yazmaz.</string>
   <string name="glance_steps_privacy_memory">Sayı, ana ekran açıkken yalnızca bellekte kalır. Kaydedilmez, yedeklenmez ve hiçbir yere gönderilmez. DastLauncher’ın internet erişimi yoktur.</string>
-  <string name="glance_steps_privacy_off">Adımları ana ekran menüsünden kapatabilir veya erişimi Health Connect uygulamasından kaldırabilirsiniz.</string>
+  <string name="glance_steps_privacy_off">Adım sayısını ana ekran menüsünden kapatabilir veya Health Connect’ten erişim iznini geri alabilirsiniz.</string>
   <string name="glance_steps_privacy_close">Anladım</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s adım</item>
@@ -249,5 +249,5 @@
   <string name="glance_weather_storm">Fırtına</string>
   <string name="glance_weather_fog">Sis</string>
   <string name="glance_menu_weather">Hava durumu</string>
-  <string name="glance_menu_weather_summary">Yüklü bir uygulamadan hava durumunu göster</string>
+  <string name="glance_menu_weather_summary">Hava durumunu yüklü ve desteklenen bir uygulamadan göster</string>
 </resources>

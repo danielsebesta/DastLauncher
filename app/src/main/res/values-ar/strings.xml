@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">DastLauncher</string>
-  <string name="lock_service_label">قفل شاشة DastLauncher</string>
-  <string name="lock_service_description">يقفل الشاشة بالإيماءات. لا يقرأ شاشتك أو كتابتك أو تطبيقاتك أبدًا.</string>
+  <string name="lock_service_label">قفل الشاشة باستخدام DastLauncher</string>
+  <string name="lock_service_description">تتيح لك هذه الخدمة قفل الشاشة بإيماءة. لا تطّلع أبدًا على محتوى الشاشة أو ما تكتبه أو التطبيقات التي تستخدمها.</string>
   <string name="pin_request_title">إضافة إلى المفضلة؟</string>
   <string name="pin_request_from_app">من %1$s</string>
   <string name="pin_request_add">إضافة</string>
@@ -16,7 +16,7 @@
   <string name="pin_request_add_widget">إضافة أداة</string>
   <string name="pin_request_widget_cannot_add">تعذّرت إضافة هذه الأداة</string>
   <string name="crash_title">توقف DastLauncher بشكل غير متوقع</string>
-  <string name="crash_body">أُغلق التطبيق مرتين متتاليتين. يمكنك المحاولة مجددًا، أو نسخ السجل التقني دون أي نصوص شخصية، أو إعادة تعيين بيانات التطبيق.</string>
+  <string name="crash_body">أُغلق التطبيق مرتين متتاليتين. يمكنك إعادة المحاولة أو نسخ السجل التقني أو إعادة ضبط بيانات التطبيق. لا يحتوي السجل على أي نصوص شخصية.</string>
   <string name="crash_copy">نسخ السجل</string>
   <string name="crash_copied">تم نسخ السجل</string>
   <string name="crash_retry">إعادة المحاولة</string>

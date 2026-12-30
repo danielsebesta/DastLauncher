@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Bloqueo de pantalla de DastLauncher</string>
-  <string name="lock_service_description">Bloquea la pantalla con gestos. Nunca lee tu pantalla, lo que escribes ni tus apps.</string>
+  <string name="lock_service_description">Permite bloquear la pantalla con un gesto. Nunca lee lo que aparece en pantalla, lo que escribes ni el contenido de tus apps.</string>
   <string name="pin_request_title">¿Añadir a tus favoritos?</string>
   <string name="pin_request_from_app">De %1$s</string>
   <string name="pin_request_add">Añadir</string>
@@ -16,12 +16,12 @@
   <string name="pin_request_add_widget">Añadir widget</string>
   <string name="pin_request_widget_cannot_add">No se puede añadir este widget</string>
   <string name="crash_title">DastLauncher se detuvo inesperadamente</string>
-  <string name="crash_body">La app se cerró dos veces seguidas. Puedes intentarlo de nuevo, copiar el registro técnico sin texto personal o restablecer los datos de la app.</string>
+  <string name="crash_body">La app se cerró dos veces seguidas. Puedes intentarlo de nuevo, copiar el registro técnico (no contiene texto personal) o restablecer los datos de la app.</string>
   <string name="crash_copy">Copiar registro</string>
   <string name="crash_copied">Registro copiado</string>
   <string name="crash_retry">Reintentar</string>
   <string name="crash_reset">Restablecer caché y datos</string>
   <string name="crash_reset_confirm_title">¿Restablecer caché y datos?</string>
-  <string name="crash_reset_confirm_body">Se borrarán los ajustes, favoritos y caché de DastLauncher en este dispositivo. Tus apps instaladas no se tocan.</string>
+  <string name="crash_reset_confirm_body">Se borrarán los ajustes, los favoritos y la caché de DastLauncher en este dispositivo. Las apps instaladas no se verán afectadas.</string>
   <string name="crash_reset_confirm">Restablecer</string>
 </resources>

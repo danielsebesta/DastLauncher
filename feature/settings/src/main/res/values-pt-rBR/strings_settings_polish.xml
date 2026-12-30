@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_font_remove_title">Remover arquivo de fonte?</string>
-  <string name="settings_font_remove_body">%1$s será apagada do launcher. Para usá-la de novo, adicione o arquivo novamente.</string>
+  <string name="settings_font_remove_body">A fonte %1$s será removida do DastLauncher. Você pode adicionar o arquivo da fonte de novo quando quiser.</string>
   <string name="settings_font_remove_confirm">Remover</string>
   <string name="settings_gestures_reset_title">Redefinir gestos?</string>
-  <string name="settings_gestures_reset_body">Todos os gestos voltam para a ação padrão, incluindo os apps que você escolheu.</string>
+  <string name="settings_gestures_reset_body">Cada gesto voltará à ação padrão. Os gestos que você configurou para abrir apps também serão redefinidos.</string>
   <string name="settings_gestures_reset_confirm">Redefinir</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, no dia seguinte</string>
   <string name="settings_rail_preview_description">Prévia do índice alfabético com o tamanho de letra e o espaçamento escolhidos</string>
-  <string name="backup_reset_undo_failed">Não foi possível restaurar as configurações. Tente Desfazer de novo.</string>
+  <string name="backup_reset_undo_failed">Não foi possível restaurar as configurações. Toque em Desfazer novamente.</string>
   <string name="settings_search_contacts_needs_access">Precisa de acesso aos contatos</string>
     <string name="backup_reset_failed">Não foi possível redefinir as configurações.</string>
 </resources>

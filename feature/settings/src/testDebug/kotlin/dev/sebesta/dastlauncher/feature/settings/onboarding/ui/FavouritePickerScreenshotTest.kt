@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -25,6 +26,7 @@ import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
+import dev.sebesta.dastlauncher.feature.settings.R
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -63,7 +65,12 @@ internal class FavouritePickerScreenshotTest(
                     reducedMotion = false,
                 ) {
                     Box(modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG)) {
-                        FavouritePickerScreen(state.state, {}, PICKER_TEXT, Modifier.fillMaxSize())
+                        FavouritePickerScreen(
+                            state.state,
+                            {},
+                            stringResource(R.string.onboarding_picker_message),
+                            Modifier.fillMaxSize(),
+                        )
                     }
                 }
             }
@@ -98,7 +105,6 @@ internal class FavouritePickerScreenshotTest(
 
     companion object {
         private const val SCREEN_TAG = "screen"
-        private const val PICKER_TEXT = "Choose apps for your home screen. You can change these anytime."
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")

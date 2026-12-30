@@ -45,7 +45,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSheet
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.toGlanceEvent
-import dev.sebesta.dastlauncher.feature.glance.clockstyle.ClockStyleSheet
+import dev.sebesta.dastlauncher.feature.glance.clockstyle.ClockStylePicker
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -118,19 +118,14 @@ internal fun GlanceHomeMenuContent(
             onDismiss = { choosingBluetoothDevice = false },
         )
     }
-    RetainedSheet(visible = choosingClockStyle) {
-        ClockStyleSheet(
-            selected = state.clockStyle,
-            clock = state.clock,
-            onSelect = {
-                onEvent(GlanceEvent.ClockStyleChanged(it))
-                if (it != GlanceClockStyle.DotMatrix) choosingClockStyle = false
-            },
-            onDismiss = { choosingClockStyle = false },
-            dotMatrix = state.dotMatrix,
-            onDotMatrixChange = { onEvent(GlanceEvent.DotMatrixOptionsChanged(it)) },
-        )
-    }
+    ClockStylePicker(
+        visible = choosingClockStyle,
+        selected = state.clockStyle,
+        clock = state.clock,
+        dotMatrix = state.dotMatrix,
+        onEvent = onEvent,
+        onDismiss = { choosingClockStyle = false },
+    )
 }
 
 @Composable

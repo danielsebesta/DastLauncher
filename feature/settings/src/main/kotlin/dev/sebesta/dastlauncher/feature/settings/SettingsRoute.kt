@@ -4,8 +4,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -14,6 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.feature.glance.GlanceEvent
 import dev.sebesta.dastlauncher.feature.glance.GlanceViewModel
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.GlanceBluetoothSettings
+import dev.sebesta.dastlauncher.feature.glance.clockstyle.GlanceClockStylePicker
 import dev.sebesta.dastlauncher.feature.glance.steps.StepsPermissionEffect
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewSheet
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewViewModel
@@ -48,6 +52,7 @@ fun SettingsRoute(
     val currentOnOpenGuide by rememberUpdatedState(onOpenGuide)
     val scope = rememberCoroutineScope()
     val currentOnRestart by rememberUpdatedState(onRestart)
+    var choosingClockStyle by rememberSaveable { mutableStateOf(false) }
     SettingsScreen(
         state = uiState.withSteps(glanceState.steps),
         onEvent = { event ->
@@ -64,6 +69,8 @@ fun SettingsRoute(
                     viewModel.awaitSaves()
                     currentOnRestart()
                 }
+
+                SettingsEvent.ClockStyleRequested -> choosingClockStyle = true
 
                 SettingsEvent.WhatsNewRequested -> whatsNewViewModel.showAll()
 
@@ -87,6 +94,12 @@ fun SettingsRoute(
         modifier = modifier,
     )
     GlanceBluetoothSettings(glanceState, glanceViewModel::onEvent)
+    GlanceClockStylePicker(
+        visible = choosingClockStyle,
+        state = glanceState,
+        onEvent = glanceViewModel::onEvent,
+        onDismiss = { choosingClockStyle = false },
+    )
     StepsPermissionEffect(glanceState.stepsPermissionToAsk, glanceViewModel::onEvent)
     whatsNew?.let { WhatsNewSheet(it, onClose = whatsNewViewModel::close) }
 }
@@ -94,7 +107,6 @@ fun SettingsRoute(
 private fun SettingsEvent.glanceEvent(): GlanceEvent? = when (this) {
     SettingsEvent.BluetoothDeviceRequested -> GlanceEvent.BluetoothSheetOpened
     is SettingsEvent.StepsChanged -> GlanceEvent.StepsEnabledChanged(on)
-    is SettingsEvent.GlanceClockStyleSelected -> GlanceEvent.ClockStyleChanged(style)
     is SettingsEvent.WeatherEnabledChanged -> GlanceEvent.WeatherEnabledChanged(on)
     is SettingsEvent.WeatherProviderSelected -> GlanceEvent.WeatherProviderChanged(packageName)
     is SettingsEvent.WeatherTokenChanged -> GlanceEvent.WeatherTokenChanged(token)

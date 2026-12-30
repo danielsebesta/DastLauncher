@@ -19,14 +19,10 @@
   <string name="glance_clock_style_tonal_two_line">שתי שורות בגוונים שונים</string>
   <string name="glance_clock_style_weight_contrast">מודגש ודק</string>
   <string name="glance_clock_style_spaced_thin">דק ומרווח</string>
-  <string name="glance_clock_style_spelled_out">במילים</string>
+  <string name="glance_clock_style_segments">מקטעים</string>
+  <string name="glance_clock_style_stripes">פסים</string>
+  <string name="glance_clock_style_rings">טבעות</string>
   <string name="glance_clock_style_divider">עם מפריד</string>
-  <plurals name="glance_clock_hours_zero">
-    <item quantity="one">בדיוק</item>
-    <item quantity="two">בדיוק</item>
-    <item quantity="other">בדיוק</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">ו%1$s</string>
   <string name="glance_menu_calendar">יומן</string>
   <string name="glance_menu_calendar_summary">הצגת האירוע הבא</string>
   <string name="glance_menu_add_widget">הוספת וידג׳ט מותאם</string>
@@ -100,94 +96,6 @@
     <item quantity="two">%1$s משתי אפליקציות</item>
     <item quantity="other">%1$s מ-%2$d אפליקציות</item>
   </plurals>
-  <string-array name="glance_clock_numbers">
-    <item>אפס</item>
-    <item>אחת</item>
-    <item>שתיים</item>
-    <item>שלוש</item>
-    <item>ארבע</item>
-    <item>חמש</item>
-    <item>שש</item>
-    <item>שבע</item>
-    <item>שמונה</item>
-    <item>תשע</item>
-    <item>עשר</item>
-    <item>אחת עשרה</item>
-    <item>שתים עשרה</item>
-    <item>שלוש עשרה</item>
-    <item>ארבע עשרה</item>
-    <item>חמש עשרה</item>
-    <item>שש עשרה</item>
-    <item>שבע עשרה</item>
-    <item>שמונה עשרה</item>
-    <item>תשע עשרה</item>
-    <item>עשרים</item>
-    <item>עשרים ואחת</item>
-    <item>עשרים ושתיים</item>
-    <item>עשרים ושלוש</item>
-    <item>עשרים וארבע</item>
-    <item>עשרים וחמש</item>
-    <item>עשרים ושש</item>
-    <item>עשרים ושבע</item>
-    <item>עשרים ושמונה</item>
-    <item>עשרים ותשע</item>
-    <item>שלושים</item>
-    <item>שלושים ואחת</item>
-    <item>שלושים ושתיים</item>
-    <item>שלושים ושלוש</item>
-    <item>שלושים וארבע</item>
-    <item>שלושים וחמש</item>
-    <item>שלושים ושש</item>
-    <item>שלושים ושבע</item>
-    <item>שלושים ושמונה</item>
-    <item>שלושים ותשע</item>
-    <item>ארבעים</item>
-    <item>ארבעים ואחת</item>
-    <item>ארבעים ושתיים</item>
-    <item>ארבעים ושלוש</item>
-    <item>ארבעים וארבע</item>
-    <item>ארבעים וחמש</item>
-    <item>ארבעים ושש</item>
-    <item>ארבעים ושבע</item>
-    <item>ארבעים ושמונה</item>
-    <item>ארבעים ותשע</item>
-    <item>חמישים</item>
-    <item>חמישים ואחת</item>
-    <item>חמישים ושתיים</item>
-    <item>חמישים ושלוש</item>
-    <item>חמישים וארבע</item>
-    <item>חמישים וחמש</item>
-    <item>חמישים ושש</item>
-    <item>חמישים ושבע</item>
-    <item>חמישים ושמונה</item>
-    <item>חמישים ותשע</item>
-  </string-array>
-  <string-array name="glance_clock_hours">
-    <item>אפס</item>
-    <item>אחת</item>
-    <item>שתיים</item>
-    <item>שלוש</item>
-    <item>ארבע</item>
-    <item>חמש</item>
-    <item>שש</item>
-    <item>שבע</item>
-    <item>שמונה</item>
-    <item>תשע</item>
-    <item>עשר</item>
-    <item>אחת עשרה</item>
-    <item>שתים עשרה</item>
-    <item>שלוש עשרה</item>
-    <item>ארבע עשרה</item>
-    <item>חמש עשרה</item>
-    <item>שש עשרה</item>
-    <item>שבע עשרה</item>
-    <item>שמונה עשרה</item>
-    <item>תשע עשרה</item>
-    <item>עשרים</item>
-    <item>עשרים ואחת</item>
-    <item>עשרים ושתיים</item>
-    <item>עשרים ושלוש</item>
-  </string-array>
   <string name="glance_clock_style_dot_matrix">מטריצת נקודות</string>
   <string name="glance_dot_matrix_brightness">בהירות הנקודות</string>
   <string name="glance_dot_matrix_dot_size">גודל נקודה</string>

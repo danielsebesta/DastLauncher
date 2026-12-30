@@ -16,7 +16,6 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
-import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
@@ -84,7 +83,7 @@ sealed interface SettingsEvent {
 
     data class WeatherUnitSelected(val unit: WeatherUnit) : SettingsEvent
 
-    data class GlanceClockStyleSelected(val style: GlanceClockStyle) : SettingsEvent
+    data object ClockStyleRequested : SettingsEvent
 
     data class ClockTapActionSelected(val action: GlanceTapAction) : SettingsEvent
 

@@ -55,7 +55,11 @@ private fun StyledFace(
 
         GlanceClockStyle.SpacedThin -> SpacedThinFace(parts, ink, size)
 
-        GlanceClockStyle.SpelledOut -> SpelledOutFace(parts, ink, size)
+        GlanceClockStyle.Segments -> SegmentsFace(parts, ink, size)
+
+        GlanceClockStyle.Stripes -> StripesFace(parts, ink, size)
+
+        GlanceClockStyle.Rings -> RingsFace(parts, ink, size)
 
         GlanceClockStyle.Divider -> DividerFace(parts, ink, size)
 

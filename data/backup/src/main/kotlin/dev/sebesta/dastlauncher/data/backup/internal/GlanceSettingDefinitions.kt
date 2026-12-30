@@ -61,7 +61,10 @@ private fun clockStyleDefinition(): ChoiceDef = ChoiceDef(
         SettingKey.CLOCK_STYLE_TONAL_TWO_LINE,
         SettingKey.CLOCK_STYLE_WEIGHT_CONTRAST,
         SettingKey.CLOCK_STYLE_SPACED_THIN,
-        SettingKey.CLOCK_STYLE_SPELLED_OUT,
+        SettingKey.CLOCK_STYLE_DOT_MATRIX,
+        SettingKey.CLOCK_STYLE_SEGMENTS,
+        SettingKey.CLOCK_STYLE_STRIPES,
+        SettingKey.CLOCK_STYLE_RINGS,
         SettingKey.CLOCK_STYLE_DIVIDER,
     ),
 )

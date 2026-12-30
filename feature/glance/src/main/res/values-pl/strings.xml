@@ -19,7 +19,9 @@
   <string name="glance_clock_style_tonal_two_line">Tonalny dwuliniowy</string>
   <string name="glance_clock_style_weight_contrast">Pogrubiony i cienki</string>
   <string name="glance_clock_style_spaced_thin">Cienki z odstępami</string>
-  <string name="glance_clock_style_spelled_out">Słownie</string>
+  <string name="glance_clock_style_segments">Segmentowy</string>
+  <string name="glance_clock_style_stripes">W paski</string>
+  <string name="glance_clock_style_rings">Pierścienie</string>
   <string name="glance_clock_style_divider">Rozdzielony</string>
   <string name="glance_clock_style_dot_matrix">Matryca punktowa</string>
   <string name="glance_dot_matrix_brightness">Jasność punktów</string>
@@ -29,13 +31,6 @@
   <string name="glance_dot_matrix_date">Pokaż datę złożoną z punktów</string>
   <string name="glance_dot_matrix_date_summary">Pod godziną pojawi się data złożona z punktów zamiast tekstu</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
-  <plurals name="glance_clock_hours_zero">
-    <item quantity="one">zero zero</item>
-    <item quantity="few">zero zero</item>
-    <item quantity="many">zero zero</item>
-    <item quantity="other">zero zero</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">zero %1$s</string>
   <string name="glance_menu_calendar">Kalendarz</string>
   <string name="glance_menu_calendar_summary">Pokazuj następne wydarzenie w nagłówku</string>
   <string name="glance_menu_add_widget">Dodaj własny widget</string>
@@ -113,94 +108,6 @@
     <item quantity="many">%1$s z %2$d aplikacji</item>
     <item quantity="other">%1$s z %2$d aplikacji</item>
   </plurals>
-  <string-array name="glance_clock_numbers">
-    <item>zero</item>
-    <item>jedna</item>
-    <item>dwie</item>
-    <item>trzy</item>
-    <item>cztery</item>
-    <item>pięć</item>
-    <item>sześć</item>
-    <item>siedem</item>
-    <item>osiem</item>
-    <item>dziewięć</item>
-    <item>dziesięć</item>
-    <item>jedenaście</item>
-    <item>dwanaście</item>
-    <item>trzynaście</item>
-    <item>czternaście</item>
-    <item>piętnaście</item>
-    <item>szesnaście</item>
-    <item>siedemnaście</item>
-    <item>osiemnaście</item>
-    <item>dziewiętnaście</item>
-    <item>dwadzieścia</item>
-    <item>dwadzieścia jeden</item>
-    <item>dwadzieścia dwie</item>
-    <item>dwadzieścia trzy</item>
-    <item>dwadzieścia cztery</item>
-    <item>dwadzieścia pięć</item>
-    <item>dwadzieścia sześć</item>
-    <item>dwadzieścia siedem</item>
-    <item>dwadzieścia osiem</item>
-    <item>dwadzieścia dziewięć</item>
-    <item>trzydzieści</item>
-    <item>trzydzieści jeden</item>
-    <item>trzydzieści dwie</item>
-    <item>trzydzieści trzy</item>
-    <item>trzydzieści cztery</item>
-    <item>trzydzieści pięć</item>
-    <item>trzydzieści sześć</item>
-    <item>trzydzieści siedem</item>
-    <item>trzydzieści osiem</item>
-    <item>trzydzieści dziewięć</item>
-    <item>czterdzieści</item>
-    <item>czterdzieści jeden</item>
-    <item>czterdzieści dwie</item>
-    <item>czterdzieści trzy</item>
-    <item>czterdzieści cztery</item>
-    <item>czterdzieści pięć</item>
-    <item>czterdzieści sześć</item>
-    <item>czterdzieści siedem</item>
-    <item>czterdzieści osiem</item>
-    <item>czterdzieści dziewięć</item>
-    <item>pięćdziesiąt</item>
-    <item>pięćdziesiąt jeden</item>
-    <item>pięćdziesiąt dwie</item>
-    <item>pięćdziesiąt trzy</item>
-    <item>pięćdziesiąt cztery</item>
-    <item>pięćdziesiąt pięć</item>
-    <item>pięćdziesiąt sześć</item>
-    <item>pięćdziesiąt siedem</item>
-    <item>pięćdziesiąt osiem</item>
-    <item>pięćdziesiąt dziewięć</item>
-  </string-array>
-  <string-array name="glance_clock_hours">
-    <item>zero</item>
-    <item>pierwsza</item>
-    <item>druga</item>
-    <item>trzecia</item>
-    <item>czwarta</item>
-    <item>piąta</item>
-    <item>szósta</item>
-    <item>siódma</item>
-    <item>ósma</item>
-    <item>dziewiąta</item>
-    <item>dziesiąta</item>
-    <item>jedenasta</item>
-    <item>dwunasta</item>
-    <item>trzynasta</item>
-    <item>czternasta</item>
-    <item>piętnasta</item>
-    <item>szesnasta</item>
-    <item>siedemnasta</item>
-    <item>osiemnasta</item>
-    <item>dziewiętnasta</item>
-    <item>dwudziesta</item>
-    <item>dwudziesta pierwsza</item>
-    <item>dwudziesta druga</item>
-    <item>dwudziesta trzecia</item>
-  </string-array>
   <string name="glance_action_open_bluetooth">Otwórz ustawienia Bluetooth</string>
   <string name="glance_action_open_do_not_disturb">Otwórz ustawienia trybu „Nie przeszkadzać”</string>
   <string name="glance_bluetooth_device">Urządzenie Bluetooth</string>

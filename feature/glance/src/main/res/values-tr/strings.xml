@@ -18,13 +18,10 @@
     <string name="glance_clock_style_tonal_two_line">İki satırlı, iki tonlu</string>
     <string name="glance_clock_style_weight_contrast">Kalın ve ince</string>
     <string name="glance_clock_style_spaced_thin">Aralıklı ince</string>
-    <string name="glance_clock_style_spelled_out">Yazıyla</string>
+    <string name="glance_clock_style_segments">Segmentli</string>
+    <string name="glance_clock_style_stripes">Çizgili</string>
+    <string name="glance_clock_style_rings">Halkalar</string>
     <string name="glance_clock_style_divider">Bölünmüş</string>
-    <plurals name="glance_clock_hours_zero" tools:ignore="Typos">
-      <item quantity="one">sıfır sıfır</item>
-      <item quantity="other">sıfır sıfır</item>
-    </plurals>
-    <string name="glance_clock_minutes_single">sıfır %1$s</string>
     <string name="glance_menu_calendar">Takvim</string>
     <string name="glance_menu_calendar_summary">Sıradaki etkinliği göster</string>
     <string name="glance_menu_add_widget">Özel widget ekle</string>
@@ -90,94 +87,6 @@
         <item quantity="one">%2$d uygulamadan %1$s</item>
         <item quantity="other">%2$d uygulamadan %1$s</item>
     </plurals>
-    <string-array name="glance_clock_numbers">
-        <item>sıfır</item>
-        <item>bir</item>
-        <item>iki</item>
-        <item>üç</item>
-        <item>dört</item>
-        <item>beş</item>
-        <item>altı</item>
-        <item>yedi</item>
-        <item>sekiz</item>
-        <item>dokuz</item>
-        <item>on</item>
-        <item>on bir</item>
-        <item>on iki</item>
-        <item>on üç</item>
-        <item>on dört</item>
-        <item>on beş</item>
-        <item>on altı</item>
-        <item>on yedi</item>
-        <item>on sekiz</item>
-        <item>on dokuz</item>
-        <item>yirmi</item>
-        <item>yirmi bir</item>
-        <item>yirmi iki</item>
-        <item>yirmi üç</item>
-        <item>yirmi dört</item>
-        <item>yirmi beş</item>
-        <item>yirmi altı</item>
-        <item>yirmi yedi</item>
-        <item>yirmi sekiz</item>
-        <item>yirmi dokuz</item>
-        <item>otuz</item>
-        <item>otuz bir</item>
-        <item>otuz iki</item>
-        <item>otuz üç</item>
-        <item>otuz dört</item>
-        <item>otuz beş</item>
-        <item>otuz altı</item>
-        <item>otuz yedi</item>
-        <item>otuz sekiz</item>
-        <item>otuz dokuz</item>
-        <item>kırk</item>
-        <item>kırk bir</item>
-        <item>kırk iki</item>
-        <item>kırk üç</item>
-        <item>kırk dört</item>
-        <item>kırk beş</item>
-        <item>kırk altı</item>
-        <item>kırk yedi</item>
-        <item>kırk sekiz</item>
-        <item>kırk dokuz</item>
-        <item>elli</item>
-        <item>elli bir</item>
-        <item>elli iki</item>
-        <item>elli üç</item>
-        <item>elli dört</item>
-        <item>elli beş</item>
-        <item>elli altı</item>
-        <item>elli yedi</item>
-        <item>elli sekiz</item>
-        <item>elli dokuz</item>
-    </string-array>
-  <string-array name="glance_clock_hours">
-    <item>sıfır</item>
-    <item>bir</item>
-    <item>iki</item>
-    <item>üç</item>
-    <item>dört</item>
-    <item>beş</item>
-    <item>altı</item>
-    <item>yedi</item>
-    <item>sekiz</item>
-    <item>dokuz</item>
-    <item>on</item>
-    <item>on bir</item>
-    <item>on iki</item>
-    <item>on üç</item>
-    <item>on dört</item>
-    <item>on beş</item>
-    <item>on altı</item>
-    <item>on yedi</item>
-    <item>on sekiz</item>
-    <item>on dokuz</item>
-    <item>yirmi</item>
-    <item>yirmi bir</item>
-    <item>yirmi iki</item>
-    <item>yirmi üç</item>
-  </string-array>
   <string name="glance_clock_style_dot_matrix">Nokta matris</string>
   <string name="glance_dot_matrix_brightness">Nokta parlaklığı</string>
   <string name="glance_dot_matrix_dot_size">Nokta boyutu</string>

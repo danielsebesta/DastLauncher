@@ -61,7 +61,7 @@ private fun DotMatrixCanvas(
     val reducedMotion = DastTheme.reducedMotion
     val effectsSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val fastEffectsSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
-    val main = rememberAnimatedPattern(text, reducedMotion, effectsSpec)
+    val main = rememberClockTransition(text, reducedMotion, effectsSpec)
     val seconds = rememberAnimatedSeconds(options.showSeconds, reducedMotion, fastEffectsSpec, secondOverride)
     val preferredCellPx = dotCellPx(clockSize)
     val mainColumns = DotMatrixGlyphs.columnsOf(text)
@@ -75,38 +75,6 @@ private fun DotMatrixCanvas(
         val cellPx = min(preferredCellPx, size.width / columns)
         drawDotMatrix(main, seconds, mainColumns, cellPx, ink, options)
     }
-}
-
-private data class AnimatedPattern(
-    val text: String,
-    val leaving: List<List<Boolean>>?,
-    val progress: Animatable<Float, AnimationVector1D>,
-)
-
-@Composable
-private fun rememberAnimatedPattern(
-    text: String,
-    reducedMotion: Boolean,
-    effectsSpec: FiniteAnimationSpec<Float>,
-): AnimatedPattern {
-    var leaving by remember { mutableStateOf<List<List<Boolean>>?>(null) }
-    var target by remember { mutableStateOf(text) }
-    val progress = remember { Animatable(1f) }
-    LaunchedEffect(text, reducedMotion) {
-        if (reducedMotion) {
-            leaving = null
-            target = text
-            progress.snapTo(1f)
-            return@LaunchedEffect
-        }
-        if (text == target) return@LaunchedEffect
-        leaving = DotMatrixGlyphs.patternOf(target)
-        target = text
-        if (progress.value >= 1f) progress.snapTo(0f)
-        progress.animateTo(1f, effectsSpec)
-        leaving = null
-    }
-    return AnimatedPattern(target, leaving, progress)
 }
 
 private data class AnimatedSeconds(
@@ -162,7 +130,7 @@ private fun rememberAnimatedSeconds(
 }
 
 private fun DrawScope.drawDotMatrix(
-    main: AnimatedPattern,
+    main: ClockTransition,
     seconds: AnimatedSeconds,
     mainColumns: Int,
     cellPx: Float,
@@ -171,7 +139,7 @@ private fun DrawScope.drawDotMatrix(
 ) {
     drawPattern(
         DotMatrixGlyphs.patternOf(main.text),
-        main.leaving,
+        main.leaving?.let(DotMatrixGlyphs::patternOf),
         main.progress.value,
         Offset.Zero,
         cellPx,

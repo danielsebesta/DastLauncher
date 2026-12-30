@@ -19,7 +19,9 @@
   <string name="glance_clock_style_tonal_two_line">Zweizeilig, abgestuft</string>
   <string name="glance_clock_style_weight_contrast">Fett und dünn</string>
   <string name="glance_clock_style_spaced_thin">Dünn, mit Abstand</string>
-  <string name="glance_clock_style_spelled_out">Ausgeschrieben</string>
+  <string name="glance_clock_style_segments">Segmentanzeige</string>
+  <string name="glance_clock_style_stripes">Gestreift</string>
+  <string name="glance_clock_style_rings">Ringe</string>
   <string name="glance_clock_style_divider">Geteilt</string>
   <string name="glance_clock_style_dot_matrix">Punktmatrix</string>
   <string name="glance_dot_matrix_brightness">Helligkeit der Punkte</string>
@@ -29,11 +31,6 @@
   <string name="glance_dot_matrix_date">Datum in Punkten anzeigen</string>
   <string name="glance_dot_matrix_date_summary">Das Datum unter der Uhrzeit als Punktmuster statt als Text anzeigen</string>
   <string name="glance_dot_matrix_percent">%1$d %%</string>
-  <plurals name="glance_clock_hours_zero">
-    <item quantity="one">Uhr</item>
-    <item quantity="other">Uhr</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">Uhr %1$s</string>
   <string name="glance_menu_calendar">Kalender</string>
   <string name="glance_menu_calendar_summary">Nächsten Termin anzeigen</string>
   <string name="glance_menu_add_widget">Widget hinzufügen</string>
@@ -103,33 +100,6 @@
   <item quantity="one">%1$s aus %2$d App</item>
   <item quantity="other">%1$s aus %2$d Apps</item>
 </plurals>
-  <string-array name="glance_clock_numbers"><item>null</item><item>eins</item><item>zwei</item><item>drei</item><item>vier</item><item>fünf</item><item>sechs</item><item>sieben</item><item>acht</item><item>neun</item><item>zehn</item><item>elf</item><item>zwölf</item><item>dreizehn</item><item>vierzehn</item><item>fünfzehn</item><item>sechzehn</item><item>siebzehn</item><item>achtzehn</item><item>neunzehn</item><item>zwanzig</item><item>einundzwanzig</item><item>zweiundzwanzig</item><item>dreiundzwanzig</item><item>vierundzwanzig</item><item>fünfundzwanzig</item><item>sechsundzwanzig</item><item>siebenundzwanzig</item><item>achtundzwanzig</item><item>neunundzwanzig</item><item>dreißig</item><item>einunddreißig</item><item>zweiunddreißig</item><item>dreiunddreißig</item><item>vierunddreißig</item><item>fünfunddreißig</item><item>sechsunddreißig</item><item>siebenunddreißig</item><item>achtunddreißig</item><item>neununddreißig</item><item>vierzig</item><item>einundvierzig</item><item>zweiundvierzig</item><item>dreiundvierzig</item><item>vierundvierzig</item><item>fünfundvierzig</item><item>sechsundvierzig</item><item>siebenundvierzig</item><item>achtundvierzig</item><item>neunundvierzig</item><item>fünfzig</item><item>einundfünfzig</item><item>zweiundfünfzig</item><item>dreiundfünfzig</item><item>vierundfünfzig</item><item>fünfundfünfzig</item><item>sechsundfünfzig</item><item>siebenundfünfzig</item><item>achtundfünfzig</item><item>neunundfünfzig</item></string-array>
-  <string-array name="glance_clock_hours">
-    <item>null</item>
-    <item>ein</item>
-    <item>zwei</item>
-    <item>drei</item>
-    <item>vier</item>
-    <item>fünf</item>
-    <item>sechs</item>
-    <item>sieben</item>
-    <item>acht</item>
-    <item>neun</item>
-    <item>zehn</item>
-    <item>elf</item>
-    <item>zwölf</item>
-    <item>dreizehn</item>
-    <item>vierzehn</item>
-    <item>fünfzehn</item>
-    <item>sechzehn</item>
-    <item>siebzehn</item>
-    <item>achtzehn</item>
-    <item>neunzehn</item>
-    <item>zwanzig</item>
-    <item>einundzwanzig</item>
-    <item>zweiundzwanzig</item>
-    <item>dreiundzwanzig</item>
-  </string-array>
   <string name="glance_action_open_bluetooth">Bluetooth-Einstellungen öffnen</string>
   <string name="glance_action_open_do_not_disturb">„Bitte nicht stören“-Einstellungen öffnen</string>
   <string name="glance_bluetooth_device">Bluetooth-Gerät</string>

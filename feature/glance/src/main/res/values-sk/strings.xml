@@ -19,7 +19,9 @@
   <string name="glance_clock_style_tonal_two_line">Tónované dvojriadkové</string>
   <string name="glance_clock_style_weight_contrast">Tučné a tenké</string>
   <string name="glance_clock_style_spaced_thin">Tenké s rozostupmi</string>
-  <string name="glance_clock_style_spelled_out">Vypísané slovami</string>
+  <string name="glance_clock_style_segments">Segmentový displej</string>
+  <string name="glance_clock_style_stripes">Pruhované</string>
+  <string name="glance_clock_style_rings">Prstence</string>
   <string name="glance_clock_style_divider">S oddeľovacou čiarou</string>
   <string name="glance_clock_style_dot_matrix">Bodová matica</string>
   <string name="glance_dot_matrix_brightness">Jas bodov</string>
@@ -29,13 +31,6 @@
   <string name="glance_dot_matrix_date">Dátum v bodoch</string>
   <string name="glance_dot_matrix_date_summary">Dátum z bodiek pod časom</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
-  <plurals name="glance_clock_hours_zero">
-    <item quantity="one">hodina</item>
-    <item quantity="few">hodiny</item>
-    <item quantity="many">hodín</item>
-    <item quantity="other">hodín</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">nula %1$s</string>
   <string name="glance_menu_calendar">Kalendár</string>
   <string name="glance_menu_calendar_summary">Zobraziť ďalšiu udalosť</string>
   <string name="glance_menu_add_widget">Pridať vlastný widget</string>
@@ -113,94 +108,6 @@
     <item quantity="many">%1$s z %2$d aplikácií</item>
     <item quantity="other">%1$s z %2$d aplikácií</item>
   </plurals>
-  <string-array name="glance_clock_numbers">
-    <item>nula</item>
-    <item>jedna</item>
-    <item>dve</item>
-    <item>tri</item>
-    <item>štyri</item>
-    <item>päť</item>
-    <item>šesť</item>
-    <item>sedem</item>
-    <item>osem</item>
-    <item>deväť</item>
-    <item>desať</item>
-    <item>jedenásť</item>
-    <item>dvanásť</item>
-    <item>trinásť</item>
-    <item>štrnásť</item>
-    <item>pätnásť</item>
-    <item>šestnásť</item>
-    <item>sedemnásť</item>
-    <item>osemnásť</item>
-    <item>devätnásť</item>
-    <item>dvadsať</item>
-    <item>dvadsaťjedna</item>
-    <item>dvadsaťdve</item>
-    <item>dvadsaťtri</item>
-    <item>dvadsaťštyri</item>
-    <item>dvadsaťpäť</item>
-    <item>dvadsaťšesť</item>
-    <item>dvadsaťsedem</item>
-    <item>dvadsaťosem</item>
-    <item>dvadsaťdeväť</item>
-    <item>tridsať</item>
-    <item>tridsaťjedna</item>
-    <item>tridsaťdve</item>
-    <item>tridsaťtri</item>
-    <item>tridsaťštyri</item>
-    <item>tridsaťpäť</item>
-    <item>tridsaťšesť</item>
-    <item>tridsaťsedem</item>
-    <item>tridsaťosem</item>
-    <item>tridsaťdeväť</item>
-    <item>štyridsať</item>
-    <item>štyridsaťjedna</item>
-    <item>štyridsaťdve</item>
-    <item>štyridsaťtri</item>
-    <item>štyridsaťštyri</item>
-    <item>štyridsaťpäť</item>
-    <item>štyridsaťšesť</item>
-    <item>štyridsaťsedem</item>
-    <item>štyridsaťosem</item>
-    <item>štyridsaťdeväť</item>
-    <item>päťdesiat</item>
-    <item>päťdesiatjedna</item>
-    <item>päťdesiatdve</item>
-    <item>päťdesiattri</item>
-    <item>päťdesiatštyri</item>
-    <item>päťdesiatpäť</item>
-    <item>päťdesiatšesť</item>
-    <item>päťdesiatsedem</item>
-    <item>päťdesiatosem</item>
-    <item>päťdesiatdeväť</item>
-  </string-array>
-  <string-array name="glance_clock_hours">
-    <item>nula</item>
-    <item>jedna</item>
-    <item>dve</item>
-    <item>tri</item>
-    <item>štyri</item>
-    <item>päť</item>
-    <item>šesť</item>
-    <item>sedem</item>
-    <item>osem</item>
-    <item>deväť</item>
-    <item>desať</item>
-    <item>jedenásť</item>
-    <item>dvanásť</item>
-    <item>trinásť</item>
-    <item>štrnásť</item>
-    <item>pätnásť</item>
-    <item>šestnásť</item>
-    <item>sedemnásť</item>
-    <item>osemnásť</item>
-    <item>devätnásť</item>
-    <item>dvadsať</item>
-    <item>dvadsaťjedna</item>
-    <item>dvadsaťdve</item>
-    <item>dvadsaťtri</item>
-  </string-array>
   <string name="glance_action_open_bluetooth">Otvoriť nastavenia Bluetooth</string>
   <string name="glance_action_open_do_not_disturb">Otvoriť nastavenia režimu Nerušiť</string>
   <string name="glance_bluetooth_device">Zariadenie Bluetooth</string>

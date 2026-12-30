@@ -14,9 +14,11 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Group quiet notifications in one silent summary, with an option to clear them and undo.
 - Choose which apps and channels stay in the notification shade, go to the summary or hide on Home.
 - Preview wallpaper dimming while moving the slider.
+- Settings explain how to share weather from Breezy Weather, the recommended weather app.
 
 ### Changed
 - Notification counts change smoothly. A check mark confirms successful actions and replies.
+- A mode now gives Home a solid background instead of changing the phone's wallpaper, so a photo can no longer be chosen for a mode. DastLauncher no longer asks for the permission to set the wallpaper.
 - The notification summary shows sender pictures when available.
 - Switching pages in a widget stack gives one light tick when haptics are on.
 - The Change icon sheet no longer lists Material symbols. A symbol you chose before stays until you pick something else.
@@ -29,6 +31,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Fixed
 - Swipe down and long press on Home now do what you choose for them in Settings.
+- The star next to an app shortcut adds it to your favorites again instead of saying "Couldn't update shortcut".
 - An app's own themed symbol looks the same in the list, in menus and in the preview, and no longer comes out as an empty plate.
 - Themed icon packs such as Lawnicons show their symbols instead of blank circles.
 - Tapping the weather opens a weather app, also when the weather came from QuickWeather, Breezy Weather or another app that does not say who sent it.

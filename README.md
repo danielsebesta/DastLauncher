@@ -64,7 +64,7 @@ It's pre-1.0: defaults change and things occasionally break. Bug reports with lo
 
 - Favorites, folders and the A–Z app list in one column, with the alphabet rail on the right or left
 - Dast Button with configurable tap and swipe actions
-- Nine clock styles; next event, alarm, battery and steps from Health Connect in the header
+- Eleven clock styles; next event, alarm, battery and steps from Health Connect in the header
 - Notification previews, quick replies and a media card
 - Search over apps, contacts, shortcuts and device settings; calculator, unit and time zone conversion, `/commands`
 - Resizable widgets, widget stacks, clock replacement, full-screen widgets

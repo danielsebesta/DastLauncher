@@ -381,41 +381,46 @@ class BackupBridgeTest {
     }
 
     @Test
-    fun theClockStyleSurvivesExportAndImport() = runTest {
-        val fixture = BridgeFixture(context)
-        fixture.arrangeLiveState()
-        fixture.glancePreferences.setClockStyle(GlanceClockStyle.BoldTwoLine)
+    fun everyClockStyleSurvivesABackupFile() = runTest {
+        GlanceClockStyle.entries.forEach { style ->
+            val fixture = BridgeFixture(context)
+            fixture.arrangeLiveState()
+            fixture.glancePreferences.setClockStyle(style)
 
-        val request = fixture.exportSource().exportRequest(writtenOn)
+            val written = BackupCodec.serialise(BackupCodec.export(fixture.exportSource().exportRequest(writtenOn)))
+            val read = BackupCodec.parse(written.encodeToByteArray()) as BackupReady
+            val restored = read.document.settings.choices.getValue(SettingKey.GLANCE_CLOCK_STYLE)
 
-        assertEquals(
-            SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
-            request.settings.choices[SettingKey.GLANCE_CLOCK_STYLE],
-        )
-        val document = BackupCodec.export(request)
-        assertEquals(
-            SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
-            document.settings.choices[SettingKey.GLANCE_CLOCK_STYLE],
-        )
+            assertEquals(style.id, restored)
 
-        val base = plannedRestore()
-        fixture.applier().apply(
-            base.copy(
-                applied = base.applied.copy(
-                    settings = base.applied.settings!!.copy(
-                        choices = base.applied.settings!!.choices +
-                            (SettingKey.GLANCE_CLOCK_STYLE to SettingKey.CLOCK_STYLE_BOLD_TWO_LINE),
+            val other = GlanceClockStyle.entries.first { it != style }
+            fixture.glancePreferences.setClockStyle(other)
+            val base = plannedRestore()
+            val settings = base.applied.settings!!
+            fixture.applier().apply(
+                base.copy(
+                    applied = base.applied.copy(
+                        settings = settings.copy(
+                            choices = settings.choices + (SettingKey.GLANCE_CLOCK_STYLE to restored),
+                        ),
                     ),
                 ),
-            ),
-        )
+            )
 
-        assertEquals(GlanceClockStyle.BoldTwoLine, fixture.glancePreferences.clockStyle)
+            assertEquals(style, fixture.glancePreferences.clockStyle)
+        }
     }
 
     @Test
     fun aRetiredClockStyleRestoresAsTheDefaultAndKeepsTheOtherGlanceSettings() = runTest {
-        listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes").forEach { retired ->
+        listOf(
+            "outline_two_line",
+            "digit_grid",
+            "vertical_column",
+            "pill",
+            "side_minutes",
+            "spelled_out",
+        ).forEach { retired ->
             val fixture = BridgeFixture(context)
             fixture.arrangeLiveState()
             fixture.glancePreferences.setClockStyle(GlanceClockStyle.BoldTwoLine)

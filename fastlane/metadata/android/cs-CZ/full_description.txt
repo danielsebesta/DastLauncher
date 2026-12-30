@@ -8,7 +8,7 @@ DastLauncher pro Android zobrazí aplikace v jednom seznamu, který ovládáte j
 
 <b>Domovská obrazovka.</b> Přímo na ploše můžete ovládat přehrávání hudby a zobrazit si nejbližší událost z kalendáře. V seznamu widgetů můžete vyhledávat nebo použít abecední lištu. Widgetům můžete měnit velikost, otevřít je přes celou obrazovku nebo jich několik seskupit do stohu a listovat jimi.
 
-<b>Vzhled a gesta.</b> Vyberte si z devíti stylů hodin, změňte písmo a tvar ikon nebo použijte balíček ikon. Světlý, tmavý i čistě černý motiv přebírají barvy z tapety. U tlačítka Dast v rohu obrazovky si nastavíte, co se stane, když na něj klepnete nebo po něm přejedete nahoru.
+<b>Vzhled a gesta.</b> Vyberte si z jedenácti stylů hodin, změňte písmo a tvar ikon nebo použijte balíček ikon. Světlý, tmavý i čistě černý motiv přebírají barvy z tapety. U tlačítka Dast v rohu obrazovky si nastavíte, co se stane, když na něj klepnete nebo po něm přejedete nahoru.
 
 <b>Soukromí a zálohy.</b> DastLauncher nemá oprávnění k přístupu na internet, nevyžaduje účet a nesbírá analytická data. Obsah oznámení zůstává jen v paměti telefonu a nikdy se neukládá na disk. Nastavení a rozložení plochy si můžete uložit do jednoho souboru. Když zadáte heslo, DastLauncher zálohu zašifruje pomocí AES-256-GCM. Bez hesla si soubor může přečíst kdokoli.
 

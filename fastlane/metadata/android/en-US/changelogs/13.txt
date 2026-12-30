@@ -1,7 +1,14 @@
 ## New
-- Focus modes with solid backgrounds and one- or two-hour timers.
-- Apps hidden by a mode stay out of search. Their eligible alerts go to the quiet summary.
-- Snooze alerts or reset individual channel rules.
-- Find missing icons and choose replacements.
-- Try gestures and the Dast Button in Settings.
-- Preview icon size and spacing and undo the last appearance change.
+- Focus modes with solid backgrounds and timers. Hidden apps stay out of search, and eligible alerts go to a quiet summary.
+- Three clocks: Segments, Stripes and Rings. Settings show live previews.
+- Snooze alerts and reset channel rules.
+- Replace missing icons.
+- Try gestures and the Dast Button.
+
+## Improved
+- Tighter clock header. Home starts lower unless you moved it.
+- The clock in words is gone.
+
+## Fixed
+- Backups keep the dot matrix clock.
+- The star adds shortcuts to favorites.

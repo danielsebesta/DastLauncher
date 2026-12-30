@@ -1,6 +1,14 @@
 ## Novinky
-- Režimy soustředění s jednobarevným pozadím a časovačem na jednu či dvě hodiny.
-- Skryté aplikace se nezobrazují ve vyhledávání a vhodná oznámení míří do tichého souhrnu.
-- Oznámení můžete odložit a pravidla kanálů rušit jednotlivě.
-- Vyberte náhrady za chybějící ikony a vyzkoušejte si gesta i tlačítko Dast.
-- Náhled velikosti ikon a rozestupů s možností vrátit poslední změnu vzhledu.
+- Režimy s jednobarevným pozadím a časovačem. Skryté aplikace zmizí z hledání, vhodná oznámení míří do tichého souhrnu.
+- Troje nové hodiny: segmentový displej, pruhy a prstence. Nastavení ukazuje náhledy.
+- Odložení oznámení.
+- Náhrady za chybějící ikony.
+- Zkouška gest.
+
+## Vylepšení
+- Těsnější záhlaví. Plocha začíná níž, pokud jste ji neposunuli.
+- Slovní hodiny jsou pryč.
+
+## Opravy
+- Záloha zachová bodovou matici.
+- Hvězdička přidá zkratku do oblíbených.

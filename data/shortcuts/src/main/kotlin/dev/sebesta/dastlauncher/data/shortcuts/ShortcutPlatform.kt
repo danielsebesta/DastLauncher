@@ -10,7 +10,7 @@ internal interface ShortcutPlatform {
 
     fun start(app: AppEntryId, shortcutId: String): Boolean
 
-    fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult
+    fun canPin(app: AppEntryId, shortcutId: String): Boolean
 
     fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>)
 

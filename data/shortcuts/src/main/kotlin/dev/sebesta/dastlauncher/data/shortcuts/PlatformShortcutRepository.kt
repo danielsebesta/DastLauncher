@@ -60,12 +60,8 @@ internal class PlatformShortcutRepository @Inject constructor(
 
     override fun start(app: AppEntryId, shortcutId: String): Boolean = platform.start(app, shortcutId)
 
-    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult {
-        if (!platform.isHost()) return PinRequestResult.NotHost
-        val result = platform.requestPin(app, shortcutId)
-        if (result == PinRequestResult.Requested) dropCache(app.packageName)
-        return result
-    }
+    override fun canPin(app: AppEntryId, shortcutId: String): Boolean =
+        platform.isHost() && platform.canPin(app, shortcutId)
 
     override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {
         if (!platform.isHost()) return

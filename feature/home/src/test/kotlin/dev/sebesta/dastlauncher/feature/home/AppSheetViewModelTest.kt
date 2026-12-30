@@ -29,7 +29,6 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
-import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.usage.ScreenTime
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
@@ -332,7 +331,7 @@ class AppSheetViewModelTest {
         runCurrent()
 
         assertEquals(listOf(Triple(maps, "navigate", true)), library.shortcutPins)
-        assertEquals(listOf(maps.id to "navigate"), repository.pinRequests)
+        assertEquals(listOf(maps.id to "navigate"), repository.pinChecks)
         assertEquals(listOf(maps.id to listOf("navigate")), repository.reportedSets)
         assertTrue(viewModel.options()!!.content.shortcuts.single().pinned)
     }
@@ -364,7 +363,7 @@ class AppSheetViewModelTest {
     @Test
     fun aRefusedPinKeepsTheSheetWithAFailureNotice() = runTest {
         shortcuts.shortcuts = listOf(shortcut("navigate"))
-        val repository = FakeShortcutRepository().apply { pinResult = PinRequestResult.Gone }
+        val repository = FakeShortcutRepository().apply { shortcutAvailable = false }
         val viewModel = started(pins = ShortcutPins(library, repository))
 
         viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))

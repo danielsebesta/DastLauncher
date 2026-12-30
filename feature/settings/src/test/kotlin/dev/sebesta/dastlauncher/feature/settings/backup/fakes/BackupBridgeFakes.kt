@@ -35,7 +35,6 @@ import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.shortcuts.AppShortcut
-import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.widgets.WidgetStackLimits
@@ -585,7 +584,7 @@ internal class FakeShortcutRepository : ShortcutRepository {
 
     override fun start(app: AppEntryId, shortcutId: String): Boolean = false
 
-    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult = PinRequestResult.NotHost
+    override fun canPin(app: AppEntryId, shortcutId: String): Boolean = false
 
     override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {
         pinnedReports += app to shortcutIds

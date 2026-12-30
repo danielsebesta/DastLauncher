@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.shortcuts.AppShortcut
-import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import kotlinx.coroutines.delay
 
@@ -14,10 +13,10 @@ internal class FakeShortcutRepository : ShortcutRepository {
     var read: List<AppShortcut> = emptyList()
     var readTime = 0L
     var startResult = true
-    var pinResult = PinRequestResult.Requested
+    var shortcutAvailable = true
     val reads = mutableListOf<AppEntryId>()
     val started = mutableListOf<Pair<AppEntryId, String>>()
-    val pinRequests = mutableListOf<Pair<AppEntryId, String>>()
+    val pinChecks = mutableListOf<Pair<AppEntryId, String>>()
     val reportedSets = mutableListOf<Pair<AppEntryId, List<String>>>()
 
     override fun isHost(): Boolean = host
@@ -38,9 +37,9 @@ internal class FakeShortcutRepository : ShortcutRepository {
         return startResult
     }
 
-    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult {
-        pinRequests += app to shortcutId
-        return pinResult
+    override fun canPin(app: AppEntryId, shortcutId: String): Boolean {
+        pinChecks += app to shortcutId
+        return shortcutAvailable
     }
 
     override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {

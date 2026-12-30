@@ -18,7 +18,6 @@ import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
-import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
@@ -306,7 +305,7 @@ class RowPopupViewModelTest {
             assertTrue(popup.ui.content.shortcuts.single().pinned)
             assertNull(popup.ui.notice)
             assertEquals(listOf(Triple(maps, "navigate", true)), library.shortcutPins)
-            assertEquals(listOf(maps.id to "navigate"), repository.pinRequests)
+            assertEquals(listOf(maps.id to "navigate"), repository.pinChecks)
             assertEquals(listOf(maps.id to listOf("navigate")), repository.reportedSets)
         }
     }
@@ -344,7 +343,7 @@ class RowPopupViewModelTest {
     @Test
     fun aPinTheSystemRefusesKeepsThePopupWithAFailureNotice() = runTest {
         shortcuts.cache = listOf(shortcut("navigate"))
-        val repository = FakeShortcutRepository().apply { pinResult = PinRequestResult.Gone }
+        val repository = FakeShortcutRepository().apply { shortcutAvailable = false }
         val viewModel = viewModel(pins = ShortcutPins(library, repository))
         viewModel.uiState.test {
             awaitItem()

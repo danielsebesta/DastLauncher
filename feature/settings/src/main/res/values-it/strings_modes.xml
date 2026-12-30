@@ -3,17 +3,17 @@
   <string name="home_mode_on">Modalità %1$s attiva</string>
   <string name="home_mode_automatic">Modalità automatiche</string>
   <string name="home_mode_unknown_tag">Nessuna modalità è associata a questo tag</string>
-  <string name="home_mode_pinned">%1$s è fissata. Scegli Automatica per usare pianificazione e NFC.</string>
+  <string name="home_mode_pinned">Hai fissato la modalità %1$s. Scegli «Automatica» per usare gli orari e i tag NFC.</string>
   <string name="home_mode_switcher">Modalità: %1$s</string>
   <string name="settings_modes_title">Modalità</string>
   <string name="settings_modes_summary_active">%1$s attiva</string>
   <string name="settings_modes_add">Aggiungi modalità</string>
   <string name="settings_modes_limit">Puoi avere fino a 16 modalità</string>
-  <string name="settings_modes_empty">Nessuna modalità ancora. Una modalità mostra i propri preferiti e nasconde app. Si attiva con una pianificazione, con un tag NFC o quando la scegli.</string>
+  <string name="settings_modes_empty">Non hai ancora creato modalità. Ogni modalità ha i suoi preferiti e può nascondere alcune app. Puoi attivarla manualmente, a orari prestabiliti o con un tag NFC.</string>
   <string name="settings_modes_automatic">Automatica</string>
   <string name="settings_modes_active">Attiva</string>
   <string name="settings_modes_manual_only">Solo manuale</string>
-  <string name="settings_modes_weekdays">Giorni feriali</string>
+  <string name="settings_modes_weekdays">Lunedì–venerdì</string>
   <string name="settings_modes_weekend">Fine settimana</string>
   <string name="settings_modes_every_day">Ogni giorno</string>
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
@@ -23,7 +23,7 @@
   <string name="settings_mode_name">Nome</string>
   <string name="settings_mode_name_counter">%1$d di %2$d</string>
   <string name="settings_mode_favourites">Preferiti in questa modalità</string>
-  <string name="settings_mode_hidden">Nascoste in questa modalità</string>
+  <string name="settings_mode_hidden">App nascoste in questa modalità</string>
   <string name="settings_mode_favourites_same">Come nella schermata Home</string>
   <plurals name="settings_mode_apps_count">
     <item quantity="one">%1$d app</item>
@@ -32,8 +32,8 @@
   </plurals>
   <string name="settings_mode_wallpaper">Sfondo</string>
   <string name="settings_mode_wallpaper_none">Nessuno</string>
-  <string name="settings_mode_wallpaper_set">Scelto, applicato mentre questa modalità è attiva</string>
-  <string name="settings_mode_wallpaper_stays">Resta anche a modalità finita</string>
+  <string name="settings_mode_wallpaper_set">Lo sfondo scelto si applica quando la modalità è attiva</string>
+  <string name="settings_mode_wallpaper_stays">Resta impostato anche quando la modalità termina</string>
   <string name="settings_mode_wallpaper_clear">Rimuovi</string>
   <string name="settings_mode_schedule">Pianificazione</string>
   <string name="settings_mode_schedule_start">Inizio</string>
@@ -44,14 +44,14 @@
   <string name="settings_mode_nfc_replace">Sostituisci tag…</string>
   <string name="settings_mode_nfc_unbind">Dissocia</string>
   <string name="settings_mode_nfc_hold_title">Avvicina il tag al telefono</string>
-  <string name="settings_mode_nfc_hold_text">Appoggia un tag NFC qualsiasi al retro del telefono. Non viene scritto nulla.</string>
+  <string name="settings_mode_nfc_hold_text">Appoggia un tag NFC sul retro del telefono. DastLauncher non scrive nulla sul tag.</string>
   <string name="settings_mode_nfc_changing_text">Questo tag cambia numero ogni volta, come i telefoni e le carte bancarie. Provane un altro.</string>
   <string name="settings_mode_nfc_off_title">L’NFC è disattivato</string>
   <string name="settings_mode_nfc_off_text">Attiva l’NFC per leggere il tag.</string>
   <string name="settings_mode_nfc_open">Impostazioni NFC</string>
   <string name="settings_mode_delete">Elimina modalità</string>
-  <string name="settings_mode_delete_active">%1$s è attiva. Eliminandola, la schermata Home torna ad Automatica.</string>
-  <string name="settings_mode_delete_scheduled">%1$s ha una pianificazione o un tag NFC. Eliminandola, si rimuovono entrambi.</string>
+  <string name="settings_mode_delete_active">La modalità %1$s è attiva. Se la elimini, la schermata Home torna alla modalità automatica.</string>
+  <string name="settings_mode_delete_scheduled">Se elimini la modalità %1$s, rimuovi anche gli eventuali orari e l’associazione al tag NFC.</string>
   <string name="settings_mode_save">Salva</string>
   <string name="backup_section_modes">Modalità</string>
   <string name="settings_search_synonyms_modes">modalità, profili, modalità lavoro, sera, fine settimana, concentrazione, routine</string>
@@ -65,9 +65,9 @@
   <string name="settings_search_synonyms_mode_nfc">tag nfc, tocca tag, associa tag, tag modalità</string>
   <string name="settings_search_synonyms_mode_delete">elimina modalità, rimuovi modalità</string>
   <plurals name="backup_mode_entries_kept">
-    <item quantity="one">%1$d app in una modalità non è ancora installata. Resta nella modalità.</item>
-    <item quantity="many">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
-    <item quantity="other">%1$d app in modalità non sono ancora installate. Restano nelle loro modalità.</item>
+    <item quantity="one">%1$d app non è ancora installata, ma resta nella modalità a cui appartiene.</item>
+    <item quantity="many">%1$d app non sono ancora installate, ma restano nelle rispettive modalità.</item>
+    <item quantity="other">%1$d app non sono ancora installate, ma restano nelle rispettive modalità.</item>
   </plurals>
   <string name="settings_modes_intro">Le modalità cambiano i preferiti, le app nascoste e lo sfondo della schermata Home.</string>
   <string name="settings_mode_app_work">Lavoro</string>
@@ -76,17 +76,17 @@
   <string name="settings_modes_intro_title">Una Home per ogni momento della giornata</string>
   <string name="settings_modes_intro_text">Una modalità può cambiare i preferiti, nascondere le app che distraggono e mostrare uno sfondo a tinta unita.</string>
   <string name="settings_modes_card_calm">Meno distrazioni</string>
-  <string name="settings_modes_card_calm_text">La sera niente lavoro, al lavoro niente giochi. Le app nascoste restano installate.</string>
+  <string name="settings_modes_card_calm_text">Nascondi le app di lavoro la sera e i giochi mentre lavori. Le app nascoste restano installate.</string>
   <string name="settings_modes_card_schedule">Segue la tua giornata</string>
-  <string name="settings_modes_card_schedule_text">Nei giorni e nelle ore che scegli. Quando la modalità finisce, tornano i tuoi preferiti e tutte le app.</string>
+  <string name="settings_modes_card_schedule_text">Scegli i giorni e gli orari. Quando la modalità termina, tornano i tuoi preferiti e tutte le app.</string>
   <string name="settings_modes_card_tag">O con un tocco</string>
-  <string name="settings_modes_card_tag_text">Attacca un tag NFC in auto o vicino al letto e passaci il telefono sopra. Per tornare ad Automatica, passaci di nuovo il telefono.</string>
+  <string name="settings_modes_card_tag_text">Metti un tag NFC in auto o vicino al letto. Avvicina il telefono al tag per attivare la modalità e ripeti il gesto per tornare alla modalità automatica.</string>
   <string name="settings_modes_intro_next">Avanti</string>
   <string name="settings_modes_intro_position">Scheda %1$d di %2$d</string>
   <string name="settings_modes_group_start">Inizia con</string>
   <string name="settings_modes_group_current">Modalità in uso</string>
   <string name="settings_modes_group_list">Le tue modalità</string>
   <string name="settings_mode_group_home">Nella schermata Home</string>
-  <string name="settings_mode_schedule_switch">Attiva con la pianificazione</string>
-  <string name="settings_mode_dnd_switch">Con Non disturbare attivo</string>
+  <string name="settings_mode_schedule_switch">Attiva agli orari scelti</string>
+  <string name="settings_mode_dnd_switch">Quando è attiva la modalità Non disturbare</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="search_app_options">Alkalmazásbeállítások</string>
+  <string name="search_app_options">Alkalmazásműveletek</string>
   <string name="search_field_label">Keresés</string>
   <string name="search_action_close">Keresés bezárása</string>
   <string name="search_action_clear">Szöveg törlése</string>
@@ -10,7 +10,7 @@
   <string name="search_recently_installed_heading">Nemrég telepített</string>
   <string name="search_loading_apps">Alkalmazások betöltése</string>
   <string name="search_no_results">Nincs találat erre: „%1$s”</string>
-  <string name="search_no_results_hint">Nyomja meg az Entert, és a böngészőben kereshet a weben.</string>
+  <string name="search_no_results_hint">A böngészőben való kereséshez nyomja meg az Entert.</string>
   <string name="search_store_row">„%1$s” keresése itt: %2$s</string>
   <string name="search_store_generic">egy alkalmazásbolt</string>
   <string name="search_show_all">Összes megjelenítése (%1$d)</string>
@@ -38,7 +38,7 @@
   <string name="search_action_copy_number">%1$s másolása</string>
   <string name="search_calculation_description">%1$s eredménye: %2$s</string>
   <string name="search_calculation_result">= %1$s</string>
-  <string name="search_base_other">Alap: %1$d</string>
+  <string name="search_base_other">Számrendszer alapja: %1$d</string>
   <string name="search_conversion_description">%1$s eredménye: %2$s</string>
   <string name="search_conversion_result">= %1$s</string>
   <string name="search_timezone_description">%1$s: %2$s</string>
@@ -84,11 +84,11 @@
   <string name="search_message_app_unavailable">%1$s már nem elérhető</string>
   <string name="search_message_nothing_can_open">Ezt egyetlen alkalmazás sem tudja megnyitni</string>
   <string name="search_message_copied">Másolva</string>
-  <string name="search_banner_shortcuts">Állítsa be a DastLaunchert kezdőalkalmazásként a parancsikonok kereséséhez.</string>
-  <string name="search_banner_contacts">Engedélyezze a névjegyekhez való hozzáférést a személyek kereséséhez.</string>
-  <string name="search_banner_calendar">Engedélyezze a naptárhoz való hozzáférést az események kereséséhez.</string>
-  <string name="search_banner_files">Engedélyezze a médiához való hozzáférést a fájlok kereséséhez.</string>
-  <string name="search_banner_contacts_blocked">A névjegyek engedélye ki van kapcsolva. Kapcsolja be a Beállításokban.</string>
+  <string name="search_banner_shortcuts">A parancsikonok kereséséhez állítsa be a DastLaunchert kezdőalkalmazásként.</string>
+  <string name="search_banner_contacts">Ha a névjegyek között is keresne, engedélyezze a hozzáférést a névjegyekhez.</string>
+  <string name="search_banner_calendar">Az események kereséséhez engedélyezze a hozzáférést a naptárhoz.</string>
+  <string name="search_banner_files">A fájlok kereséséhez engedélyezze a hozzáférést a médiafájlokhoz.</string>
+  <string name="search_banner_contacts_blocked">A DastLauncher nem fér hozzá a névjegyekhez. A Beállításokban adhat hozzáférést.</string>
   <string name="search_banner_open_settings">Beállítások megnyitása</string>
   <string name="search_banner_allow">Engedélyezés</string>
   <string name="search_banner_set_home">Beállítás kezdőalkalmazásként</string>

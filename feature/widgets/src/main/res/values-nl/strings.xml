@@ -29,7 +29,7 @@
   <string name="widgets_action_replace_clock_summary">Deze widget tonen in plaats van de klok</string>
   <string name="widgets_action_show_clock">Klok tonen</string>
   <string name="widgets_action_fill_screen">Scherm vullen</string>
-  <string name="widgets_action_fill_screen_summary">Vult het hele scherm</string>
+  <string name="widgets_action_fill_screen_summary">Op volledig scherm tonen</string>
   <string name="widgets_fill_screen_close">Sluiten</string>
   <string name="widgets_action_full_width">Volledige breedte</string>
   <string name="widgets_action_full_width_summary">Zonder marges aan de zijkanten</string>

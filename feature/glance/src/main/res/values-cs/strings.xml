@@ -27,7 +27,7 @@
   <string name="glance_dot_matrix_seconds">Zobrazit sekundy</string>
   <string name="glance_dot_matrix_seconds_summary">Sekundy menšími body za minutami</string>
   <string name="glance_dot_matrix_date">Datum v bodech</string>
-  <string name="glance_dot_matrix_date_summary">Datum pod časem místo textového data</string>
+  <string name="glance_dot_matrix_date_summary">Datum z teček pod časem</string>
   <string name="glance_dot_matrix_percent">%1$d %%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">hodina</item>
@@ -66,7 +66,7 @@
   </plurals>
 
   <string name="glance_menu_notification_summary">Souhrn oznámení</string>
-  <string name="glance_menu_notification_summary_summary">Co na vás čeká podle aplikací</string>
+  <string name="glance_menu_notification_summary_summary">Nepřečtená oznámení podle aplikací</string>
 
   <string name="glance_summary_title">Souhrn oznámení</string>
   <string name="glance_summary_open">Otevřít</string>
@@ -89,11 +89,11 @@
   <string name="glance_summary_close">Zavřít souhrn</string>
   <string name="glance_summary_close_and_schedule">Zavřít a naplánovat další</string>
   <string name="glance_summary_next_at">Další souhrn v %1$s</string>
-  <string name="glance_summary_schedule_hint">Jedno tiché oznámení pouze s počty ve zvolených časech.</string>
+  <string name="glance_summary_schedule_hint">Ve zvolených časech dostanete tiché oznámení jen s počtem nepřečtených oznámení a aplikací.</string>
   <string name="glance_summary_channel_name">Souhrn oznámení</string>
-  <string name="glance_summary_channel_description">Tichá zpráva o tom, kolik oznámení na vás čeká.</string>
+  <string name="glance_summary_channel_description">Tiché upozornění na počet nepřečtených oznámení</string>
   <string name="glance_schedule_title">Denní souhrn</string>
-  <string name="glance_schedule_explanation">Ve zvolených časech zobrazí DastLauncher jedno tiché oznámení pouze s počtem čekajících oznámení, bez jejich obsahu. Klepnutím otevřete tento souhrn.</string>
+  <string name="glance_schedule_explanation">V tichém oznámení uvidíte jen počet nepřečtených oznámení a aplikací, ze kterých přišla. Klepnutím otevřete souhrn.</string>
   <string name="glance_schedule_turn_on">Zapnout</string>
   <string name="glance_schedule_cancel">Zrušit</string>
   <string name="glance_schedule_permission_denied">Oznámení jsou pro DastLauncher vypnutá, souhrn proto nelze zobrazit. Povolte je v nastavení systému a zkuste to znovu.</string>
@@ -214,7 +214,7 @@
   <string name="glance_bluetooth_show_on_home">Zobrazit na domovské obrazovce</string>
   <string name="glance_bluetooth_access">Přístup k Bluetooth</string>
   <string name="glance_bluetooth_access_missing">Není povolen. Klepnutím ho povolíte.</string>
-  <string name="glance_bluetooth_access_blocked">Zablokován. Klepnutím otevřete informace o aplikaci a povolte Zařízení v okolí.</string>
+  <string name="glance_bluetooth_access_blocked">Přístup je zablokovaný. Klepnutím otevřete informace o aplikaci. Tam povolte přístup k zařízením v okolí.</string>
   <string name="glance_bluetooth_off">Vypnuto</string>
   <string name="glance_bluetooth_battery_unknown">Stav baterie nehlásí</string>
   <string name="glance_bluetooth_allow_line">Povolit přístup k Bluetooth</string>
@@ -245,7 +245,7 @@
   <string name="glance_menu_steps">Kroky</string>
   <string name="glance_menu_steps_summary">Z Health Connect</string>
   <string name="glance_action_open_steps">Otevřít kroky</string>
-  <string name="glance_steps_privacy_title">Vaše kroky zůstávají v tomto telefonu</string>
+  <string name="glance_steps_privacy_title">Počet kroků zůstává v telefonu</string>
   <string name="glance_steps_privacy_reads">DastLauncher čte dnešní počet kroků a zobrazuje ho vedle data. Nic jiného z Health Connect nečte a nic tam nezapisuje.</string>
   <string name="glance_steps_privacy_memory">Číslo zůstává jen v paměti, dokud je otevřená domovská obrazovka. Neukládá se, nezálohuje se ani se nikam neposílá. DastLauncher nemá přístup k internetu.</string>
   <string name="glance_steps_privacy_off">Kroky můžete vypnout v nabídce domovské obrazovky nebo přístup odebrat v Health Connect.</string>
@@ -266,5 +266,5 @@
   <string name="glance_weather_storm">Bouřka</string>
   <string name="glance_weather_fog">Mlha</string>
   <string name="glance_menu_weather">Počasí</string>
-  <string name="glance_menu_weather_summary">Zobrazit počasí z nainstalované aplikace</string>
+  <string name="glance_menu_weather_summary">Zobrazit počasí z podporované aplikace</string>
 </resources>

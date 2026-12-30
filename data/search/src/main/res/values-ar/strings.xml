@@ -5,7 +5,7 @@
   <string name="search_setting_subtitle">الإعدادات</string>
   <string name="search_setting_wifi">Wi-Fi</string>
   <string name="search_setting_wifi_keywords">wifi, wi-fi, wireless network, internet, network, واي فاي, شبكة لاسلكية, إنترنت, شبكة, وايفاي, النت</string>
-  <string name="search_setting_bluetooth">Bluetooth</string>
+  <string name="search_setting_bluetooth">بلوتوث</string>
   <string name="search_setting_bluetooth_keywords">bluetooth, bt, pairing, headphones, بلوتوث, إقران, سماعات, سماعات البلوتوث</string>
   <string name="search_setting_mobile_network">شبكة الجوّال</string>
   <string name="search_setting_mobile_network_keywords">mobile network, carrier, sim, roaming, cellular, شبكة الجوّال, شركة الاتصالات, شريحة, تجوال, بيانات الجوّال, موبايل, جوال, شريحة الاتصال</string>

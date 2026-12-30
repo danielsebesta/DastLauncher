@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_font_remove_title">Retirer le fichier de police\u00a0?</string>
-  <string name="settings_font_remove_body">DastLauncher va retirer %1$s. Pour l\'utiliser à nouveau, ajoutez le fichier.</string>
+  <string name="settings_font_remove_body">DastLauncher supprimera sa copie de %1$s. Pour réutiliser cette police, ajoutez à nouveau le fichier.</string>
   <string name="settings_font_remove_confirm">Retirer</string>
   <string name="settings_gestures_reset_title">Réinitialiser les gestes\u00a0?</string>
-  <string name="settings_gestures_reset_body">Chaque geste retrouve son action par défaut, y compris les applis choisies.</string>
+  <string name="settings_gestures_reset_body">Chaque geste retrouve son action par défaut, même si vous lui aviez associé une appli.</string>
   <string name="settings_gestures_reset_confirm">Réinitialiser</string>
   <string name="settings_mode_schedule_end_next_day">%1$s, le lendemain</string>
   <string name="settings_rail_preview_description">Aperçu de l\'index alphabétique avec la taille des lettres et l\'espacement choisis</string>

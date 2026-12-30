@@ -91,11 +91,11 @@
   <string name="search_message_nothing_can_open">Für diese Aktion ist keine App verfügbar</string>
   <string name="search_message_copied">Kopiert</string>
 
-  <string name="search_banner_shortcuts">Für App-Verknüpfungen muss DastLauncher als Start-App festgelegt sein.</string>
+  <string name="search_banner_shortcuts">Lege DastLauncher als Start-App fest, um deine Verknüpfungen zu durchsuchen.</string>
   <string name="search_banner_contacts">Erlaube DastLauncher den Zugriff auf Kontakte, um Personen zu finden.</string>
   <string name="search_banner_calendar">Erlaube DastLauncher den Zugriff auf den Kalender, um Termine zu finden.</string>
   <string name="search_banner_files">Erlaube DastLauncher den Zugriff auf Fotos, Videos und Audiodateien, um sie zu finden.</string>
-  <string name="search_banner_contacts_blocked">Android fragt nicht mehr nach dem Kontaktzugriff. Aktiviere ihn in den Einstellungen für DastLauncher.</string>
+  <string name="search_banner_contacts_blocked">Der Zugriff auf Kontakte ist deaktiviert. Aktiviere ihn in den Einstellungen.</string>
   <string name="search_banner_open_settings">Einstellungen öffnen</string>
   <string name="search_banner_allow">Zulassen</string>
   <string name="search_banner_set_home">Als Start-App festlegen</string>
@@ -108,11 +108,11 @@
   <string name="search_menu_calculator">Rechner</string>
   <string name="search_menu_swipe_up">Zum Suchen nach oben wischen</string>
   <string name="search_engine_none">Keine</string>
-  <string name="search_engine_none_summary">Es wird nichts ans Web gesendet</string>
+  <string name="search_engine_none_summary">Websuche deaktiviert</string>
   <string name="search_engine_system">System-Websuche</string>
   <string name="search_menu_engine_note">Dein Browser sendet den Text an diese Suchmaschine – nicht DastLauncher.</string>
   <string name="search_privacy_title">Im Web suchen</string>
-  <string name="search_privacy_message">Der eingegebene Text verlässt dieses Gerät. Dein Browser sendet ihn an %1$s – nicht DastLauncher.</string>
+  <string name="search_privacy_message">Dein Browser sendet die Suchanfrage an %1$s. DastLauncher selbst hat keinen Internetzugriff.</string>
   <string name="search_privacy_confirm">Suchen</string>
   <string name="search_privacy_cancel">Abbrechen</string>
 

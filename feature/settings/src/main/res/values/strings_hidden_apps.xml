@@ -3,7 +3,7 @@
   <string name="settings_hidden_apps_title">Hidden apps</string>
   <string name="settings_hidden_apps_none">None hidden</string>
   <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret</string>
-  <string name="settings_hidden_apps_intro">Tap an app to choose where it appears. Apps hidden everywhere can be found only here.</string>
+  <string name="settings_hidden_apps_intro">Tap an app to choose where it appears. Even if you hide it everywhere, you can still find it here.</string>
   <string name="settings_hidden_apps_level_search_only">Hidden from app list, found by search</string>
   <string name="settings_hidden_apps_level_never">Hidden everywhere</string>
   <string name="settings_hidden_apps_summary_work">%1$s, work profile</string>
@@ -13,7 +13,7 @@
   <string name="settings_hidden_apps_choice_search_only">Hide from app list</string>
   <string name="settings_hidden_apps_choice_never">Hide everywhere</string>
   <string name="settings_hidden_apps_empty_title">No hidden apps</string>
-  <string name="settings_hidden_apps_empty_body">To hide an app, open its options and choose Hide. It then appears here, where you can show it again.</string>
+  <string name="settings_hidden_apps_empty_body">Open an app\'s options and choose Hide. The app stays installed, and you can show it again here.</string>
   <string name="settings_hidden_apps_notice_shown">%1$s is back in the app list</string>
   <string name="settings_hidden_apps_notice_search_only">%1$s is hidden from the app list</string>
   <string name="settings_hidden_apps_notice_never">%1$s is hidden everywhere</string>

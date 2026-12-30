@@ -33,12 +33,12 @@
   <string name="widgets_action_fill_screen_summary">Afficher en plein écran</string>
   <string name="widgets_fill_screen_close">Fermer</string>
   <string name="widgets_action_full_width">Pleine largeur</string>
-  <string name="widgets_action_full_width_summary">D\'un bord à l\'autre, sans marge latérale</string>
+  <string name="widgets_action_full_width_summary">Supprimer les marges latérales</string>
   <string name="widgets_action_move">Déplacer</string>
   <string name="widgets_action_move_up">Déplacer vers le haut</string>
   <string name="widgets_action_move_down">Déplacer vers le bas</string>
   <string name="widgets_action_resize">Redimensionner</string>
-  <string name="widgets_action_reconfigure">Reconfigurer</string>
+  <string name="widgets_action_reconfigure">Configurer</string>
   <string name="widgets_action_fixed_height">Hauteur fixe</string>
   <string name="widgets_resize_increase">Augmenter la hauteur</string>
   <string name="widgets_resize_decrease">Réduire la hauteur</string>
@@ -61,7 +61,7 @@
   <string name="widgets_stack_page">Page %1$d sur %2$d</string>
   <string name="widgets_action_edit_stack">Modifier la pile</string>
   <string name="widgets_stack_title">Pile de widgets</string>
-  <string name="widgets_stack_summary">Balayez latéralement sur l\'écran d\'accueil pour parcourir les pages.</string>
+  <string name="widgets_stack_summary">Balayez l\'écran d\'accueil vers la gauche ou la droite pour changer de page.</string>
   <string name="widgets_stack_others">Déjà sur l’écran d’accueil</string>
   <string name="widgets_stack_add_new">Ajouter un nouveau widget</string>
 </resources>

@@ -4,21 +4,21 @@
     <string name="settings_modes_summary_active">%1$s פעיל</string>
     <string name="settings_modes_add">הוספת מצב</string>
     <string name="settings_modes_limit">אפשר להגדיר עד 16 מצבים</string>
-    <string name="settings_modes_empty">אין מצבים עדיין. כל מצב מציג מועדפים משלו ומסתיר אפליקציות. הוא נדלק לפי לוח זמנים, באמצעות תג NFC או כשאתם בוחרים בו.</string>
+    <string name="settings_modes_empty">עדיין אין מצבים. לכל מצב יש מועדפים ואפליקציות מוסתרות משלו. אפשר להפעיל אותו ידנית, לפי לוח זמנים או באמצעות תג NFC.</string>
     <string name="settings_modes_automatic">אוטומטי</string>
     <string name="settings_modes_active">פעיל</string>
     <string name="settings_modes_manual_only">ידני בלבד</string>
-    <string name="settings_modes_weekdays">ימי חול</string>
-    <string name="settings_modes_weekend">סוף שבוע</string>
+    <string name="settings_modes_weekdays">שני עד שישי</string>
+    <string name="settings_modes_weekend">שבת וראשון</string>
     <string name="settings_modes_every_day">כל יום</string>
-    <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-    <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, מסתיים למחרת בבוקר</string>
+    <string name="settings_modes_schedule">%1$s \u2066%2$s\u200E–%3$s\u2069</string>
+    <string name="settings_modes_schedule_overnight">%1$s \u2066%2$s\u200E–%3$s\u2069, מסתיים למחרת בבוקר</string>
     <string name="settings_modes_nfc_bound">תג NFC</string>
     <string name="settings_modes_dnd">נא לא להפריע</string>
     <string name="settings_mode_name">שם</string>
     <string name="settings_mode_name_counter">%1$d מתוך %2$d</string>
     <string name="settings_mode_favourites">מועדפים במצב הזה</string>
-    <string name="settings_mode_hidden">מוסתר במצב הזה</string>
+    <string name="settings_mode_hidden">אפליקציות מוסתרות במצב הזה</string>
     <string name="settings_mode_favourites_same">כמו במסך הבית</string>
     <plurals name="settings_mode_apps_count">
       <item quantity="one">אפליקציה אחת</item>
@@ -27,7 +27,7 @@
     </plurals>
     <string name="settings_mode_wallpaper">טפט</string>
     <string name="settings_mode_wallpaper_none">ללא</string>
-    <string name="settings_mode_wallpaper_set">נבחר, מוחל בזמן שהמצב פעיל</string>
+    <string name="settings_mode_wallpaper_set">הטפט שנבחר יוצג כשהמצב פעיל</string>
     <string name="settings_mode_wallpaper_stays">נשאר גם אחרי שהמצב מסתיים</string>
     <string name="settings_mode_wallpaper_clear">הסרה</string>
     <string name="settings_mode_schedule">לוח זמנים</string>
@@ -45,13 +45,13 @@
     <string name="settings_mode_nfc_off_text">הפעילו NFC כדי לקרוא את התג.</string>
     <string name="settings_mode_nfc_open">הגדרות NFC</string>
     <string name="settings_mode_delete">מחיקת מצב</string>
-    <string name="settings_mode_delete_active">%1$s פעיל. מחיקתו מחזירה את מסך הבית למצב אוטומטי.</string>
-    <string name="settings_mode_delete_scheduled">ל-%1$s יש לוח זמנים או תג NFC. מחיקתו מסירה את שניהם.</string>
+    <string name="settings_mode_delete_active">מצב %1$s פעיל. אם תמחקו אותו, מסך הבית יחזור למצב אוטומטי.</string>
+    <string name="settings_mode_delete_scheduled">למצב %1$s יש לוח זמנים או תג NFC. מחיקת המצב תסיר גם את לוח הזמנים ואת שיוך התג.</string>
     <string name="settings_mode_save">שמירה</string>
     <string name="home_mode_on">מצב %1$s פעיל</string>
-    <string name="home_mode_automatic">המצבים אוטומטיים</string>
+    <string name="home_mode_automatic">מעבר אוטומטי בין מצבים</string>
     <string name="home_mode_unknown_tag">אין מצב המשויך לתג הזה</string>
-    <string name="home_mode_pinned">%1$s מוצמד. בחרו באוטומטי כדי להשתמש בלוח זמנים וב-NFC.</string>
+    <string name="home_mode_pinned">מצב %1$s מוצמד. כדי לחזור להפעלה לפי לוח זמנים או תג NFC, בחרו ״אוטומטי״.</string>
     <string name="home_mode_switcher">מצב: %1$s</string>
     <string name="backup_section_modes">מצבים</string>
     <string name="settings_search_synonyms_modes">מצבים, פרופילים, מצב עבודה, ערב, סוף שבוע, פוקוס, שגרות</string>
@@ -65,19 +65,19 @@
     <string name="settings_search_synonyms_mode_nfc">תג nfc, הקשה על תג, שיוך תג, תג מצב</string>
     <string name="settings_search_synonyms_mode_delete">מחיקת מצב, הסרת מצב</string>
     <plurals name="backup_mode_entries_kept">
-        <item quantity="one">אפליקציה אחת במצב עדיין לא מותקנת. היא נשארת במצב.</item>
-        <item quantity="two">שתי אפליקציות במצבים עדיין לא מותקנות. הן נשארות במצביהן.</item>
-        <item quantity="other">%1$d אפליקציות במצבים עדיין לא מותקנות. הן נשארות במצביהן.</item>
+        <item quantity="one">אפליקציה אחת עדיין לא מותקנת. היא תישאר משויכת למצב שלה.</item>
+        <item quantity="two">שתי אפליקציות עדיין לא מותקנות. הן יישארו משויכות למצבים שלהן.</item>
+        <item quantity="other">%1$d אפליקציות עדיין לא מותקנות. הן יישארו משויכות למצבים שלהן.</item>
     </plurals>
     <string name="settings_modes_intro">מצבים משנים את המועדפים, האפליקציות המוסתרות והרקע של מסך הבית.</string>
     <string name="settings_mode_app_work">עבודה</string>
     <string name="settings_modes_scene_work">עבודה</string>
     <string name="settings_modes_scene_evening">ערב</string>
-    <string name="settings_modes_intro_title">מסך בית לכל חלק ביום</string>
+    <string name="settings_modes_intro_title">מסך בית לכל שעה ביום</string>
     <string name="settings_modes_intro_text">מצב יכול להחליף את המועדפים, להסתיר אפליקציות שמסיחות את הדעת ולהציג רקע בצבע אחיד.</string>
     <string name="settings_modes_card_calm">פחות הסחות דעת</string>
-    <string name="settings_modes_card_calm_text">בערב בלי עבודה, בעבודה בלי משחקים. אפליקציות מוסתרות נשארות מותקנות.</string>
-    <string name="settings_modes_card_schedule">לפי היום שלך</string>
+    <string name="settings_modes_card_calm_text">אפשר להסתיר אפליקציות עבודה בערב ומשחקים בזמן העבודה. האפליקציות המוסתרות נשארות מותקנות.</string>
+    <string name="settings_modes_card_schedule">לפי סדר היום שלכם</string>
     <string name="settings_modes_card_schedule_text">בימים ובשעות שתבחרו. כשהמצב מסתיים, המועדפים וכל האפליקציות חוזרים.</string>
     <string name="settings_modes_card_tag">או בנגיעה אחת</string>
     <string name="settings_modes_card_tag_text">מדביקים תג NFC ברכב או ליד המיטה ומצמידים אליו את הטלפון. הצמדה נוספת מחזירה למצב אוטומטי.</string>
@@ -88,5 +88,5 @@
     <string name="settings_modes_group_list">המצבים שלכם</string>
     <string name="settings_mode_group_home">במסך הבית</string>
     <string name="settings_mode_schedule_switch">הפעלה לפי לוח זמנים</string>
-    <string name="settings_mode_dnd_switch">כשמצב נא לא להפריע פועל</string>
+    <string name="settings_mode_dnd_switch">כשמצב ״נא לא להפריע״ פעיל</string>
 </resources>

@@ -4,7 +4,7 @@
   <string name="search_field_label">Cerca</string>
   <string name="search_action_close">Chiudi ricerca</string>
   <string name="search_action_clear">Cancella testo</string>
-  <string name="search_best_match">Migliore corrispondenza. Premi Invio per aprirla.</string>
+  <string name="search_best_match">Risultato migliore. Premi Invio per aprirlo.</string>
   <string name="search_hint_empty">Cerca app, calcola o converti unità</string>
   <string name="search_suggestions_heading">App suggerite</string>
   <string name="search_recently_installed_heading">Installate di recente</string>
@@ -12,8 +12,8 @@
   <string name="search_no_results">Nessun risultato per «%1$s»</string>
   <string name="search_no_results_hint">Premi Invio per cercare sul web con il browser.</string>
   <string name="search_store_row">Cerca «%1$s» su %2$s</string>
-  <string name="search_store_generic">un app store</string>
-  <string name="search_show_all">Mostra tutte (%1$d)</string>
+  <string name="search_store_generic">uno store di app</string>
+  <string name="search_show_all">Mostra tutti (%1$d)</string>
   <string name="search_source_commands">Comandi</string>
   <string name="search_source_apps">App</string>
   <string name="search_source_tools">Calcolatrice, unità e ora</string>
@@ -60,15 +60,15 @@
   <string name="search_error_invalid_arguments">Input non valido</string>
   <string name="search_boolean_true">vero</string>
   <string name="search_boolean_false">falso</string>
-  <string name="search_auto_launch">Apro %1$s…</string>
+  <string name="search_auto_launch">Apertura di %1$s…</string>
   <string name="search_message_app_unavailable">%1$s non è più disponibile</string>
   <string name="search_message_nothing_can_open">Nessuna app può aprire questo elemento</string>
   <string name="search_message_copied">Copiato</string>
   <string name="search_banner_shortcuts">Imposta DastLauncher come app Home per cercare le scorciatoie.</string>
-  <string name="search_banner_contacts">Consenti l’accesso ai contatti per cercare le persone.</string>
+  <string name="search_banner_contacts">Consenti l’accesso ai contatti per cercare le persone in rubrica.</string>
   <string name="search_banner_calendar">Consenti l’accesso al calendario per cercare gli eventi.</string>
   <string name="search_banner_files">Consenti l’accesso ai contenuti multimediali per cercare i file.</string>
-  <string name="search_banner_contacts_blocked">L’autorizzazione per i contatti è disattivata. Attivala nelle Impostazioni.</string>
+  <string name="search_banner_contacts_blocked">L’accesso ai contatti è disattivato. Attivalo nelle Impostazioni.</string>
   <string name="search_banner_open_settings">Apri impostazioni</string>
   <string name="search_banner_allow">Consenti</string>
   <string name="search_banner_set_home">Imposta come app Home</string>
@@ -84,7 +84,7 @@
   <string name="search_engine_system">Ricerca web di sistema</string>
   <string name="search_menu_engine_note">Le ricerche si aprono nel browser.</string>
   <string name="search_privacy_title">Cerca sul web</string>
-  <string name="search_privacy_message">Apre la ricerca in %1$s usando il browser.</string>
+  <string name="search_privacy_message">La ricerca si aprirà su %1$s nel browser.</string>
   <string name="search_privacy_confirm">Cerca</string>
   <string name="search_privacy_cancel">Annulla</string>
   <string name="search_command_settings">/settings</string>

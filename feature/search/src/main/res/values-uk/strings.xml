@@ -5,7 +5,7 @@
   <string name="search_action_close">Закрити пошук</string>
   <string name="search_action_clear">Очистити текст</string>
   <string name="search_best_match">Найкращий збіг. Натисніть Enter, щоб відкрити.</string>
-  <string name="search_hint_empty">Шукати додатки, обчислювати або конвертувати одиниці</string>
+  <string name="search_hint_empty">Шукайте додатки, рахуйте й перетворюйте одиниці</string>
   <string name="search_suggestions_heading">Рекомендовані додатки</string>
   <string name="search_recently_installed_heading">Нещодавно встановлені</string>
   <string name="search_loading_apps">Завантаження додатків</string>
@@ -26,7 +26,7 @@
   <string name="search_filter_all">Усі</string>
   <string name="search_filters_name">Фільтр результатів</string>
 
-  <string name="search_chip_call">Подзвонити</string>
+  <string name="search_chip_call">Зателефонувати</string>
   <string name="search_chip_message">Написати</string>
   <string name="search_chip_add_contact">Додати контакт</string>
   <string name="search_chip_email">Пошта</string>
@@ -93,7 +93,7 @@
   <string name="search_error_division_by_zero">На нуль ділити не можна</string>
   <string name="search_error_too_large">Результат завеликий</string>
   <string name="search_error_outside_domain">Не визначено</string>
-  <string name="search_error_invalid_arguments">Некоректне введення</string>
+  <string name="search_error_invalid_arguments">Некоректні дані</string>
   <string name="search_boolean_true">істина</string>
   <string name="search_boolean_false">хиба</string>
 
@@ -103,11 +103,11 @@
   <string name="search_message_nothing_can_open">Жоден додаток не може це відкрити</string>
   <string name="search_message_copied">Скопійовано</string>
 
-  <string name="search_banner_shortcuts">Щоб показувати ярлики додатків, зробіть DastLauncher додатком головного екрана.</string>
-  <string name="search_banner_contacts">Дозвольте DastLauncher читати контакти, щоб знаходити людей за іменем.</string>
-  <string name="search_banner_calendar">Дозвольте DastLauncher читати календар, щоб знаходити події.</string>
-  <string name="search_banner_files">Дозвольте DastLauncher читати фото, відео й аудіофайли, щоб знаходити їх за назвою.</string>
-  <string name="search_banner_contacts_blocked">Android більше не запитує дозвіл на контакти. Увімкніть його для DastLauncher у налаштуваннях.</string>
+  <string name="search_banner_shortcuts">Щоб шукати ярлики, виберіть DastLauncher як додаток головного екрана.</string>
+  <string name="search_banner_contacts">Надайте доступ до контактів, щоб шукати їх за іменем або номером.</string>
+  <string name="search_banner_calendar">Щоб шукати події, надайте доступ до календаря.</string>
+  <string name="search_banner_files">Щоб шукати файли, надайте доступ до медіафайлів.</string>
+  <string name="search_banner_contacts_blocked">Доступ до контактів вимкнено. Увімкніть його в налаштуваннях.</string>
   <string name="search_banner_open_settings">Відкрити налаштування</string>
   <string name="search_banner_allow">Дозволити</string>
   <string name="search_banner_set_home">Зробити головним</string>
@@ -131,7 +131,7 @@
   <string name="search_command_settings">/settings</string>
   <string name="search_command_settings_desc">Відкрити налаштування DastLauncher</string>
   <string name="search_command_rail">/rail</string>
-  <string name="search_command_rail_desc">Показати або сховати літерну смугу</string>
+  <string name="search_command_rail_desc">Показати або сховати смугу літер</string>
   <string name="search_command_dialog_title">Запустити %1$s?</string>
   <string name="search_command_run">Запустити</string>
   <string name="search_command_cancel">Скасувати</string>

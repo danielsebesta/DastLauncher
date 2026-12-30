@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="ui_notification_access_card">Zapnite prístup k oznámeniam, aby ste ich tu videli</string>
+  <string name="ui_notification_access_card">Ak tu chcete vidieť oznámenia, povoľte k nim prístup.</string>
   <string name="ui_notification_access_allow">Povoliť</string>
   <string name="ui_notification_access_not_now">Teraz nie</string>
   <string name="ui_notification_access_title">Prístup k oznámeniam</string>
-  <string name="ui_notification_access_why">Zobrazuje náhľady oznámení, odznaky neprečítaných a ovládanie médií.</string>
-  <string name="ui_notification_access_private">Oznámenia zostávajú len v pamäti telefónu. Nič sa neukladá ani neodosiela — DastLauncher nemá prístup na internet.</string>
+  <string name="ui_notification_access_why">Umožní zobraziť náhľady oznámení, odznaky na ikonách a ovládanie médií.</string>
+  <string name="ui_notification_access_private">Oznámenia zostávajú len v pamäti telefónu. DastLauncher ich neukladá ani nikam neposiela. Nemá prístup na internet.</string>
   <string name="ui_notification_access_continue">Pokračovať</string>
   <string name="ui_notification_access_restricted_link">Blokuje to „Obmedzené nastavenie“?</string>
   <string name="ui_notification_access_restricted_title">Povoliť obmedzené nastavenia</string>
@@ -15,7 +15,7 @@
   <string name="ui_notification_access_step_info_body">Otvorte ponuku v pravom hornom rohu, klepnite na „Povoliť obmedzené nastavenia“ a potvrďte.</string>
   <string name="ui_notification_access_step_try">Skúste to znova</string>
   <string name="ui_notification_access_step_try_body">Vráťte sa späť a zapnite Prístup k oznámeniam.</string>
-  <string name="ui_notification_access_restricted_note">Android to vyžaduje pri aplikáciách nainštalovaných mimo obchodu s aplikáciami.</string>
+  <string name="ui_notification_access_restricted_note">Android vyžaduje tento postup pri aplikáciách nainštalovaných mimo obchodu s aplikáciami.</string>
   <string name="ui_notification_access_step_done">Hotovo</string>
   <string name="ui_attachment_photo">Fotka</string>
   <string name="ui_attachment_voice">Hlasová správa</string>

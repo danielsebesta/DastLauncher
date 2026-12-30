@@ -4,13 +4,13 @@
   <string name="search_field_label">Hľadať</string>
   <string name="search_action_close">Zavrieť vyhľadávanie</string>
   <string name="search_action_clear">Vymazať text</string>
-  <string name="search_best_match">Najlepšia zhoda. Otvoríte ju stlačením Enter.</string>
-  <string name="search_hint_empty">Píšte a nájdete aplikáciu, vypočítate príklad alebo prevediete jednotky</string>
+  <string name="search_best_match">Najlepší výsledok otvoríte klávesom Enter.</string>
+  <string name="search_hint_empty">Hľadajte aplikácie, počítajte alebo prevádzajte jednotky</string>
   <string name="search_suggestions_heading">Navrhované aplikácie</string>
   <string name="search_recently_installed_heading">Nedávno nainštalované</string>
   <string name="search_loading_apps">Načítavajú sa aplikácie</string>
   <string name="search_no_results">Žiadne výsledky pre „%1$s“</string>
-  <string name="search_no_results_hint">Stlačením Enter vyhľadáte na webe v prehliadači.</string>
+  <string name="search_no_results_hint">Stlačením klávesu Enter spustíte vyhľadávanie na webe. Dopyt odošle vyhľadávaču váš prehliadač, nie DastLauncher.</string>
   <string name="search_store_row">Hľadať „%1$s“ v %2$s</string>
   <string name="search_store_generic">obchode s aplikáciami</string>
   <string name="search_show_all">Zobraziť všetko (%1$d)</string>
@@ -104,9 +104,9 @@
   <string name="search_message_copied">Skopírované</string>
 
   <string name="search_banner_shortcuts">Nastavte DastLauncher ako domovskú aplikáciu, aby ste mohli hľadať skratky.</string>
-  <string name="search_banner_contacts">Povoľte prístup ku kontaktom, aby ste mohli hľadať ľudí.</string>
+  <string name="search_banner_contacts">Povoľte prístup ku kontaktom, aby ste mohli hľadať podľa mena alebo čísla.</string>
   <string name="search_banner_calendar">Povoľte prístup ku kalendáru, aby ste mohli hľadať udalosti.</string>
-  <string name="search_banner_files">Povoľte prístup k médiám, aby ste mohli hľadať súbory.</string>
+  <string name="search_banner_files">Povoľte prístup k fotkám, videám a zvukovým súborom, aby ste ich mohli hľadať podľa názvu.</string>
   <string name="search_banner_contacts_blocked">Prístup ku kontaktom je vypnutý. Zapnite ho v nastaveniach.</string>
   <string name="search_banner_open_settings">Otvoriť nastavenia</string>
   <string name="search_banner_allow">Povoliť</string>
@@ -122,14 +122,14 @@
   <string name="search_engine_none">Žiadny</string>
   <string name="search_engine_none_summary">Vyhľadávanie na webe je vypnuté</string>
   <string name="search_engine_system">Systémové vyhľadávanie na webe</string>
-  <string name="search_menu_engine_note">Vyhľadávanie sa otvorí v prehliadači.</string>
+  <string name="search_menu_engine_note">Dopyt odošle vyhľadávaču váš prehliadač, nie DastLauncher.</string>
   <string name="search_privacy_title">Hľadať na webe</string>
-  <string name="search_privacy_message">Vyhľadávanie sa otvorí v službe %1$s pomocou prehliadača.</string>
+  <string name="search_privacy_message">Dopyt opustí telefón. Váš prehliadač ho odošle vyhľadávaču %1$s.</string>
   <string name="search_privacy_confirm">Hľadať</string>
   <string name="search_privacy_cancel">Zrušiť</string>
 
   <string name="search_command_settings">/settings</string>
-  <string name="search_command_settings_desc">Otvoriť nastavenia DastLauncher</string>
+  <string name="search_command_settings_desc">Otvoriť nastavenia DastLaunchera</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Zobraziť alebo skryť abecednú lištu</string>
   <string name="search_command_dialog_title">Spustiť %1$s?</string>

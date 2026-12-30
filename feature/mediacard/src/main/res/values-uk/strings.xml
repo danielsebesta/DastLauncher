@@ -7,7 +7,7 @@
   <string name="media_card_play">Відтворити</string>
   <string name="media_card_pause">Призупинити</string>
   <string name="media_card_stop">Зупинити</string>
-  <string name="media_card_progress">Прогрес відтворення</string>
+  <string name="media_card_progress">Перебіг відтворення</string>
   <string name="media_card_progress_position">%1$s з %2$s</string>
   <string name="music_suggestion_title_wired">Навушники підключено</string>
   <string name="music_suggestion_title_bluetooth">Навушники Bluetooth підключено</string>

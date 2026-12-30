@@ -33,7 +33,7 @@
   <string name="apppopup_reset_icon">Restablecer icono</string>
   <string name="apppopup_change_icon">Cambiar icono</string>
   <string name="apppopup_adjust_icon">Ajustar icono</string>
-  <string name="apppopup_adjust_icon_summary">Inviértelo, cambia su tamaño o cómo se genera</string>
+  <string name="apppopup_adjust_icon_summary">Invierte los colores, cambia el tamaño del icono o usa otra versión</string>
   <string name="apppopup_adjust_source_automatic">Automático</string>
   <string name="apppopup_adjust_source_symbol">Solo el símbolo</string>
   <string name="apppopup_adjust_source_whole">Icono completo</string>
@@ -55,7 +55,7 @@
   <string name="apppopup_rename">Cambiar nombre</string>
   <string name="apppopup_edit_members">Editar apps</string>
   <string name="apppopup_delete_folder">Eliminar carpeta</string>
-  <string name="apppopup_delete_folder_body">Las apps de dentro no se desinstalarán.</string>
+  <string name="apppopup_delete_folder_body">Las apps de la carpeta no se desinstalarán.</string>
   <string name="apppopup_delete">Eliminar</string>
   <string name="apppopup_move_up">Mover arriba</string>
   <string name="apppopup_move_down">Mover abajo</string>
@@ -67,7 +67,7 @@
   <string name="apppopup_app_options">Opciones de la app</string>
   <string name="apppopup_shortcut_options">Opciones del atajo</string>
   <string name="apppopup_undo">Deshacer</string>
-  <string name="apppopup_notice_search_only">Solo en búsqueda</string>
+  <string name="apppopup_notice_search_only">Solo en la búsqueda</string>
   <string name="apppopup_notice_never">Oculta en todas partes. Está en Ajustes &gt; Pantalla principal &gt; Apps ocultas</string>
   <string name="apppopup_notice_shown">Visible en todas partes</string>
   <string name="apppopup_notice_removed_favourite">Ya no está en favoritos</string>
@@ -101,9 +101,9 @@
   <string name="apppopup_pause_before_opening">Pausa antes de abrir</string>
   <string name="apppopup_pause_before_opening_summary">Añade una breve espera</string>
   <string name="apppopup_dont_suggest">No sugerir esta app</string>
-  <string name="apppopup_popup_content">Contenido del menú</string>
+  <string name="apppopup_popup_content">Opciones del menú de la app</string>
   <string name="apppopup_popup_widget">Widget</string>
-  <string name="apppopup_popup_widget_summary">El widget que has añadido a esta app</string>
+  <string name="apppopup_popup_widget_summary">Widget fijado para esta app</string>
   <string name="apppopup_popup_notifications">Notificaciones</string>
   <string name="apppopup_popup_notifications_summary">Notificaciones activas</string>
   <string name="apppopup_popup_shortcuts">Atajos</string>
@@ -118,7 +118,7 @@
   <string name="apppopup_tile_favourite">Favorito</string>
   <string name="apppopup_tile_icon">Icono</string>
   <string name="apppopup_icon_system">Predeterminado del sistema</string>
-  <string name="apppopup_icon_system_summary">Usa el paquete de iconos o el icono predeterminado de la app</string>
+  <string name="apppopup_icon_system_summary">Usa un paquete de iconos o el icono predeterminado de la app</string>
   <string name="apppopup_heading_icon_packs">Paquetes de iconos</string>
   <string name="apppopup_icon_themed">Paquete con tema</string>
   <string name="apppopup_heading_monogram">Monograma</string>

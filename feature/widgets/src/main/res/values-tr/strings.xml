@@ -9,7 +9,7 @@
         <item quantity="one">%1$d widget</item>
         <item quantity="other">%1$d widget</item>
     </plurals>
-    <string name="widgets_picker_search">Widget’larda ara</string>
+    <string name="widgets_picker_search">Widget ara</string>
     <string name="widgets_picker_empty">Eşleşen widget yok</string>
     <string name="widgets_picker_group_work">%1$s, iş</string>
     <string name="widgets_picker_size_cells">Hücreler: %1$d × %2$d</string>
@@ -36,7 +36,7 @@
     <string name="widgets_action_move">Taşı</string>
     <string name="widgets_action_move_up">Yukarı taşı</string>
     <string name="widgets_action_move_down">Aşağı taşı</string>
-    <string name="widgets_action_resize">Boyutlandır</string>
+    <string name="widgets_action_resize">Yeniden boyutlandır</string>
     <string name="widgets_action_reconfigure">Yapılandır</string>
     <string name="widgets_action_fixed_height">Sabit yükseklik</string>
     <string name="widgets_resize_increase">Yüksekliği artır</string>
@@ -51,10 +51,10 @@
     <string name="widgets_unavailable_replace">Değiştir</string>
     <string name="widgets_could_not_load">Widget yüklenemedi</string>
     <string name="widgets_reload">Yeniden yükle</string>
-    <string name="widgets_not_set_up">Widget kurulmadı</string>
+    <string name="widgets_not_set_up">Widget ayarlanmadı</string>
     <string name="widgets_app_not_installed">Uygulama yüklü değil</string>
     <string name="widgets_updating">Widget güncelleniyor…</string>
-    <string name="widgets_set_up">Kur</string>
+    <string name="widgets_set_up">Ayarla</string>
     <string name="widgets_stack_previous">Önceki widget</string>
     <string name="widgets_stack_next">Sonraki widget</string>
     <string name="widgets_stack_page">%2$d sayfadan %1$d. sayfa</string>

@@ -303,7 +303,7 @@ internal class SearchScreenTest {
                 }
             }
         }
-        val reason = "Allow contacts access to search people."
+        val reason = "Allow access to your contacts to search by name or number."
 
         composeRule.onNodeWithText(reason).assertDoesNotExist()
         composeRule.onNodeWithContentDescription("Contacts. $reason").assertExists()
@@ -322,7 +322,7 @@ internal class SearchScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("Allow contacts access to search people.").assertExists()
+        composeRule.onNodeWithText("Allow access to your contacts to search by name or number.").assertExists()
     }
 
     @Test

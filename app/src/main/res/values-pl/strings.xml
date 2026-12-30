@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Blokada ekranu DastLaunchera</string>
-  <string name="lock_service_description">Blokuje ekran po wykonaniu wybranego gestu. Nigdy nie odczytuje zawartości ekranu, wpisywanego tekstu ani Twoich aplikacji.</string>
+  <string name="lock_service_description">Pozwala zablokować ekran gestem. Usługa nie odczytuje zawartości ekranu, wpisywanego tekstu ani danych z aplikacji.</string>
   <string name="pin_request_title">Dodać do ulubionych?</string>
   <string name="pin_request_from_app">Z aplikacji %1$s</string>
   <string name="pin_request_add">Dodaj</string>
@@ -16,12 +16,12 @@
   <string name="pin_request_add_widget">Dodaj widget</string>
   <string name="pin_request_widget_cannot_add">Tego widgetu nie można dodać</string>
   <string name="crash_title">DastLauncher niespodziewanie przestał działać</string>
-  <string name="crash_body">Aplikacja zamknęła się dwa razy z rzędu. Możesz spróbować ponownie, skopiować log techniczny bez danych osobowych lub zresetować dane aplikacji.</string>
-  <string name="crash_copy">Kopiuj log</string>
-  <string name="crash_copied">Skopiowano log</string>
+  <string name="crash_body">DastLauncher zamknął się dwa razy z rzędu. Spróbuj ponownie, skopiuj dziennik awarii lub zresetuj dane aplikacji. Dziennik zawiera tylko informacje techniczne.</string>
+  <string name="crash_copy">Kopiuj dziennik</string>
+  <string name="crash_copied">Skopiowano dziennik</string>
   <string name="crash_retry">Spróbuj ponownie</string>
   <string name="crash_reset">Resetuj pamięć podręczną i dane</string>
   <string name="crash_reset_confirm_title">Zresetować pamięć podręczną i dane?</string>
-  <string name="crash_reset_confirm_body">Spowoduje to usunięcie ustawień, ulubionych i pamięci podręcznej DastLaunchera na tym urządzeniu. Zainstalowane aplikacje pozostaną nietknięte.</string>
+  <string name="crash_reset_confirm_body">Ustawienia, ulubione i pamięć podręczna DastLaunchera na tym urządzeniu zostaną usunięte. Aplikacje pozostaną zainstalowane.</string>
   <string name="crash_reset_confirm">Resetuj</string>
 </resources>

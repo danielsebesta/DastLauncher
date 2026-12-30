@@ -13,7 +13,7 @@
     <string name="apppopup_heading_shortcuts">Kısayollar</string>
     <string name="apppopup_heading_actions">İşlemler</string>
     <string name="apppopup_shortcuts_need_home">Kısayolları görmek için DastLauncher’ı ana ekran uygulaması yapın</string>
-    <string name="apppopup_set_as_home">Ana ekran olarak ayarla</string>
+    <string name="apppopup_set_as_home">Ana ekran uygulaması yap</string>
     <string name="apppopup_create_shortcut">Kısayol oluştur</string>
     <string name="apppopup_tag_work">İş</string>
     <string name="apppopup_tag_private">Özel</string>
@@ -33,7 +33,7 @@
     <string name="apppopup_reset_icon">Simgeyi sıfırla</string>
     <string name="apppopup_change_icon">Simgeyi değiştir</string>
     <string name="apppopup_adjust_icon">Simgeyi ayarla</string>
-    <string name="apppopup_adjust_icon_summary">Ters çevirin, boyutunu veya kaynağını değiştirin</string>
+    <string name="apppopup_adjust_icon_summary">Simgeyi ters çevirebilir, boyutunu değiştirebilir veya başka bir sürümünü seçebilirsiniz</string>
     <string name="apppopup_adjust_source_automatic">Otomatik</string>
     <string name="apppopup_adjust_source_symbol">Yalnızca sembol</string>
     <string name="apppopup_adjust_source_whole">Tüm simge</string>
@@ -97,9 +97,9 @@
     <string name="apppopup_screen_time">Ekran süresi</string>
     <string name="apppopup_grant_usage_access">Kullanım erişimine izin ver</string>
     <string name="apppopup_music_app">Müzik uygulaması</string>
-    <string name="apppopup_music_app_summary">Kulaklıkla öner</string>
+    <string name="apppopup_music_app_summary">Kulaklık bağlandığında öner</string>
     <string name="apppopup_pause_before_opening">Açmadan önce beklet</string>
-    <string name="apppopup_pause_before_opening_summary">Kısa bir gecikme ekler</string>
+    <string name="apppopup_pause_before_opening_summary">Uygulama kısa bir beklemenin ardından açılır</string>
     <string name="apppopup_dont_suggest">Bu uygulamayı önerme</string>
   <string name="apppopup_popup_content">Uygulama menüsü öğeleri</string>
     <string name="apppopup_popup_widget">Widget</string>
@@ -123,7 +123,7 @@
     <string name="apppopup_heading_monogram">Monogram</string>
     <string name="apppopup_monogram_hint">1–2 harf</string>
     <string name="apppopup_monogram_apply">Monogramı kullan</string>
-    <string name="apppopup_notification_access">Bildirimleri görmek için bildirim erişimini açın</string>
+    <string name="apppopup_notification_access">Bildirimleri burada görmek için bildirim erişimini açın</string>
     <string name="apppopup_notification_access_allow">İzin ver</string>
     <string name="apppopup_notification_access_not_now">Şimdi değil</string>
     <string name="apppopup_notification_dismissed">Bildirim kapatıldı</string>

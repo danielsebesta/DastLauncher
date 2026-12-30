@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">DastLauncher-Bildschirmsperre</string>
-  <string name="lock_service_description">Sperrt den Bildschirm mit Gesten. Liest weder den Bildschirm noch deine Eingaben oder Apps.</string>
+  <string name="lock_service_description">Sperrt den Bildschirm per Geste. Der Dienst liest weder Bildschirminhalte noch deine Eingaben oder Daten aus deinen Apps.</string>
   <string name="pin_request_title">Zu den Favoriten hinzufügen?</string>
   <string name="pin_request_from_app">Von %1$s</string>
   <string name="pin_request_add">Hinzufügen</string>
@@ -16,7 +16,7 @@
   <string name="pin_request_add_widget">Widget hinzufügen</string>
   <string name="pin_request_widget_cannot_add">Dieses Widget kann nicht hinzugefügt werden</string>
   <string name="crash_title">DastLauncher wurde unerwartet beendet</string>
-  <string name="crash_body">Die App wurde zweimal hintereinander geschlossen. Du kannst es erneut versuchen, das technische Protokoll ohne persönliche Texte kopieren oder die App-Daten zurücksetzen.</string>
+  <string name="crash_body">Die App wurde zweimal hintereinander beendet. Du kannst es noch einmal versuchen, das technische Protokoll kopieren oder die App-Daten zurücksetzen. Das Protokoll enthält keine persönlichen Texte.</string>
   <string name="crash_copy">Protokoll kopieren</string>
   <string name="crash_copied">Protokoll kopiert</string>
   <string name="crash_retry">Erneut versuchen</string>

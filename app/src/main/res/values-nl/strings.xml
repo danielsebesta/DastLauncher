@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">DastLauncher</string>
-  <string name="lock_service_label">Vergrendelscherm van DastLauncher</string>
-  <string name="lock_service_description">Vergrendelt het scherm met gebaren. Leest nooit je scherm, wat je typt of je apps.</string>
+  <string name="lock_service_label">Schermvergrendeling van DastLauncher</string>
+  <string name="lock_service_description">Vergrendelt het scherm met een gebaar. De dienst leest nooit wat er op je scherm staat, wat je typt of wat er in je apps staat.</string>
   <string name="pin_request_title">Toevoegen aan je favorieten?</string>
   <string name="pin_request_from_app">Van %1$s</string>
   <string name="pin_request_add">Toevoegen</string>
@@ -10,13 +10,13 @@
   <string name="pin_request_close">Sluiten</string>
   <string name="pin_request_already_pinned">Staat al in je favorieten</string>
   <string name="pin_request_cannot_add">Deze snelkoppeling kan niet worden toegevoegd</string>
-  <string name="pin_request_private_space">Uit de Privéruimte kun je geen snelkoppelingen toevoegen.</string>
+  <string name="pin_request_private_space">Je kunt geen snelkoppelingen uit de Privéruimte toevoegen</string>
   <string name="pin_request_work_profile">Werk</string>
   <string name="pin_request_widget_title">Deze widget toevoegen aan je startscherm?</string>
   <string name="pin_request_add_widget">Widget toevoegen</string>
   <string name="pin_request_widget_cannot_add">Deze widget kan niet worden toegevoegd</string>
   <string name="crash_title">DastLauncher is onverwacht gestopt</string>
-  <string name="crash_body">De app is twee keer achter elkaar gesloten. Je kunt het opnieuw proberen, het technische logboek zonder persoonlijke tekst kopiëren of de appgegevens wissen.</string>
+  <string name="crash_body">De app is twee keer achter elkaar gestopt. Je kunt het opnieuw proberen, het technische logboek kopiëren of de appgegevens wissen. Het logboek bevat geen persoonlijke tekst.</string>
   <string name="crash_copy">Logboek kopiëren</string>
   <string name="crash_copied">Logboek gekopieerd</string>
   <string name="crash_retry">Opnieuw proberen</string>

@@ -9,7 +9,7 @@
   <string name="search_suggestions_heading">تطبيقات مقترحة</string>
   <string name="search_recently_installed_heading">المثبّتة مؤخرًا</string>
   <string name="search_loading_apps">جارٍ تحميل التطبيقات</string>
-  <string name="search_no_results">لا توجد نتائج عن «%1$s»</string>
+  <string name="search_no_results">لا توجد نتائج للبحث عن «%1$s»</string>
   <string name="search_no_results_hint">اضغط على Enter للبحث على الويب في متصفحك.</string>
   <string name="search_store_row">البحث عن «%1$s» في %2$s</string>
   <string name="search_store_generic">متجر تطبيقات</string>
@@ -17,7 +17,7 @@
 
   <string name="search_source_commands">الأوامر</string>
   <string name="search_source_apps">التطبيقات</string>
-  <string name="search_source_tools">الحاسبة والوحدات والوقت</string>
+  <string name="search_source_tools">الآلة الحاسبة والوحدات والوقت</string>
   <string name="search_source_shortcuts">الاختصارات</string>
   <string name="search_source_settings">الإعدادات</string>
   <string name="search_source_contacts">جهات الاتصال</string>
@@ -31,7 +31,7 @@
   <string name="search_chip_add_contact">إضافة جهة اتصال</string>
   <string name="search_chip_email">بريد إلكتروني</string>
   <string name="search_chip_open">فتح</string>
-  <string name="search_chip_web_description">البحث في الويب باستخدام %1$s</string>
+  <string name="search_chip_web_description">البحث على الويب باستخدام %1$s</string>
 
   <string name="search_profile_work">العمل</string>
   <string name="search_profile_private">خاص</string>
@@ -45,13 +45,13 @@
   <string name="search_base_other">الأساس %1$d</string>
   <string name="search_conversion_description">%1$s يساوي %2$s</string>
   <string name="search_conversion_result">= %1$s</string>
-  <string name="search_timezone_description">الوقت في %1$s هو %2$s</string>
+  <string name="search_timezone_description">%1$s يوافق %2$s</string>
   <string name="search_timezone_result">= %1$s</string>
   <string name="search_timezone_value">%1$s (%2$s)</string>
   <plurals name="search_timezone_days_ahead">
     <item quantity="zero">+%d يوم</item>
     <item quantity="one">+%d يوم</item>
-    <item quantity="two">+يومان</item>
+    <item quantity="two">بعد يومين</item>
     <item quantity="few">+%d أيام</item>
     <item quantity="many">+%d يومًا</item>
     <item quantity="other">+%d يوم</item>
@@ -59,7 +59,7 @@
   <plurals name="search_timezone_days_behind">
     <item quantity="zero">\u2212%d يوم</item>
     <item quantity="one">\u2212%d يوم</item>
-    <item quantity="two">−يومان</item>
+    <item quantity="two">قبل يومين</item>
     <item quantity="few">\u2212%d أيام</item>
     <item quantity="many">\u2212%d يومًا</item>
     <item quantity="other">\u2212%d يوم</item>
@@ -78,10 +78,10 @@
   <string name="search_message_copied">تم النسخ</string>
 
   <string name="search_banner_shortcuts">عيّن DastLauncher كتطبيق الشاشة الرئيسية للبحث في الاختصارات.</string>
-  <string name="search_banner_contacts">اسمح بالوصول إلى جهات الاتصال للبحث عن الأشخاص.</string>
+  <string name="search_banner_contacts">اسمح بالوصول إلى جهات الاتصال للبحث فيها.</string>
   <string name="search_banner_calendar">اسمح بالوصول إلى التقويم للبحث عن الأحداث.</string>
   <string name="search_banner_files">اسمح بالوصول إلى الوسائط للبحث عن الملفات.</string>
-  <string name="search_banner_contacts_blocked">إذن جهات الاتصال متوقف. فعّله في الإعدادات.</string>
+  <string name="search_banner_contacts_blocked">إذن الوصول إلى جهات الاتصال غير مفعّل. فعّله في الإعدادات.</string>
   <string name="search_banner_open_settings">فتح الإعدادات</string>
   <string name="search_banner_allow">السماح</string>
   <string name="search_banner_set_home">تعيين كتطبيق الشاشة الرئيسية</string>
@@ -91,14 +91,14 @@
   <string name="search_menu_engine">محرك البحث على الويب</string>
   <string name="search_menu_contacts">جهات الاتصال</string>
   <string name="search_menu_suggestions">تطبيقات مقترحة</string>
-  <string name="search_menu_calculator">الحاسبة</string>
+  <string name="search_menu_calculator">الآلة الحاسبة</string>
   <string name="search_menu_swipe_up">السحب لأعلى للبحث</string>
   <string name="search_engine_none">بدون</string>
   <string name="search_engine_none_summary">البحث على الويب متوقف</string>
-  <string name="search_engine_system">بحث الويب من النظام</string>
+  <string name="search_engine_system">محرك بحث النظام</string>
   <string name="search_menu_engine_note">تُفتح عمليات البحث في متصفحك.</string>
   <string name="search_privacy_title">البحث على الويب</string>
-  <string name="search_privacy_message">يفتح بحثك في %1$s باستخدام متصفحك.</string>
+  <string name="search_privacy_message">سيُفتح البحث في %1$s عبر متصفحك.</string>
   <string name="search_privacy_confirm">بحث</string>
   <string name="search_privacy_cancel">إلغاء</string>
 

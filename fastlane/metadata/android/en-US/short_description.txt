@@ -1,1 +1,1 @@
-List-first, one-handed launcher. No internet permission, no account.
+A one-handed launcher with one app list. No internet permission or account.

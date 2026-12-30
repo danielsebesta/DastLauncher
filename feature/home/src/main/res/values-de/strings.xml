@@ -15,9 +15,9 @@
   <string name="home_action_notifications">Benachrichtigungen</string>
   <string name="home_action_quick_settings">Schnelleinstellungen</string>
   <string name="home_action_lock_screen">Bildschirm sperren</string>
-  <string name="home_screen_lock_unavailable">Zum Sperren ist der Bildschirmsperrdienst erforderlich. Aktiviere ihn in den Einstellungen unter „Gesten“.</string>
-  <string name="home_notification_shade_unavailable">Android erlaubt DastLauncher auf diesem Smartphone nicht, die Benachrichtigungsleiste zu öffnen. Wische stattdessen vom oberen Rand nach unten.</string>
-  <string name="home_quick_settings_unavailable">Android erlaubt DastLauncher auf diesem Smartphone nicht, die Schnelleinstellungen zu öffnen. Wische stattdessen vom oberen Rand nach unten.</string>
+  <string name="home_screen_lock_unavailable">Aktiviere den Bildschirmsperrdienst unter Einstellungen › Gesten.</string>
+  <string name="home_notification_shade_unavailable">Auf diesem Gerät lässt sich die Benachrichtigungsleiste so nicht öffnen. Wische vom oberen Rand nach unten.</string>
+  <string name="home_quick_settings_unavailable">Auf diesem Gerät lassen sich die Schnelleinstellungen so nicht öffnen. Wische vom oberen Rand nach unten.</string>
   <string name="home_action_add_widget">Widget hinzufügen</string>
   <string name="home_corner_actions">Schnellaktionen</string>
   <string name="home_block_reset">Position zurücksetzen</string>
@@ -54,7 +54,7 @@
   <string name="home_tag_archived">Archiviert</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Arbeits-Apps</string>
-  <string name="home_work_apps_needs_home_app">Zum Pausieren von Arbeits-Apps muss DastLauncher als Start-App festgelegt sein.</string>
+  <string name="home_work_apps_needs_home_app">Lege DastLauncher als Start-App fest, um Arbeits-Apps zu pausieren.</string>
   <string name="home_private_title">Vertrauliches Profil</string>
   <string name="home_private_lock">Sperren</string>
   <string name="home_private_unlock">Entsperren</string>

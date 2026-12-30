@@ -16,7 +16,7 @@
   <string name="glance_menu_clock_style_default">ברירת מחדל</string>
   <string name="glance_menu_clock_style_bold">שתי שורות מודגשות</string>
   <string name="glance_clock_style_compact">קומפקטי</string>
-  <string name="glance_clock_style_tonal_two_line">שתי שורות בגוון</string>
+  <string name="glance_clock_style_tonal_two_line">שתי שורות בגוונים שונים</string>
   <string name="glance_clock_style_weight_contrast">מודגש ודק</string>
   <string name="glance_clock_style_spaced_thin">דק ומרווח</string>
   <string name="glance_clock_style_spelled_out">במילים</string>
@@ -32,7 +32,7 @@
   <string name="glance_menu_add_widget">הוספת וידג׳ט מותאם</string>
   <string name="glance_menu_move_resize_widget">הזזה / שינוי גודל של וידג׳ט</string>
   <string name="glance_menu_show_media">הצגת נגן מדיה</string>
-  <string name="glance_menu_battery_percentage">הצגת אחוז סוללה</string>
+  <string name="glance_menu_battery_percentage">הצגת אחוז הטעינה</string>
   <string name="glance_menu_battery_percentage_summary">הצגת הסוללה תמיד בכותרת</string>
   <string name="glance_menu_move_block">הזזת השעון והמועדפים</string>
   <string name="glance_menu_go_to_favourites">מעבר למועדפים</string>
@@ -45,8 +45,8 @@
   <string name="glance_slot_battery_percent">סוללה %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">הצגת האירוע הבא</string>
-  <string name="glance_do_not_disturb_on">נא לא להפריע פועל</string>
-  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_do_not_disturb_on">מצב ״נא לא להפריע״ פעיל</string>
+  <string name="glance_slot_event_range">\u2066%1$s\u200E–%2$s\u2069</string>
   <string name="glance_slot_event_starting_now">מתחיל עכשיו</string>
 
   <plurals name="glance_slot_event_in_minutes">
@@ -63,8 +63,8 @@
   <string name="glance_summary_work">עבודה</string>
   <string name="glance_summary_open_failed">לא ניתן לפתוח את ההתראה</string>
   <string name="glance_summary_empty_title">אין התראות</string>
-  <string name="glance_summary_empty_message">הכול מעודכן.</string>
-  <string name="glance_summary_access_message">הפעילו גישה להתראות כדי לראות את הסיכום כאן</string>
+  <string name="glance_summary_empty_message">אין עוד התראות שלא נקראו.</string>
+  <string name="glance_summary_access_message">כדי לראות כאן את הסיכום, אפשרו גישה להתראות</string>
   <string name="glance_summary_access_allow">לאפשר</string>
   <string name="glance_summary_access_not_now">לא עכשיו</string>
   <string name="glance_summary_open_app">פתיחת האפליקציה</string>
@@ -78,14 +78,14 @@
   <string name="glance_summary_close">סגירת הסיכום</string>
   <string name="glance_summary_close_and_schedule">סגירה ותזמון הסיכום הבא</string>
   <string name="glance_summary_next_at">הסיכום הבא בשעה %1$s</string>
-  <string name="glance_summary_schedule_hint">קבלת התראה שקטה אחת עם מספר ההתראות שלא נקראו בשעות מתוזמנות.</string>
+  <string name="glance_summary_schedule_hint">בשעות שתבחרו תקבלו התראה שקטה אחת עם מספר ההתראות שלא נקראו.</string>
   <string name="glance_summary_channel_name">סיכום התראות</string>
   <string name="glance_summary_channel_description">התראה שקטה עם מספר ההתראות שלא נקראו</string>
   <string name="glance_schedule_title">סיכום יומי</string>
-  <string name="glance_schedule_explanation">שולח התראה שקטה אחת עם מספר ההתראות שלא נקראו בלבד. הקשה עליה פותחת את הסיכום.</string>
+  <string name="glance_schedule_explanation">תקבלו התראה שקטה אחת שתציג רק את מספר ההתראות שלא נקראו. הקישו עליה כדי לפתוח את הסיכום.</string>
   <string name="glance_schedule_turn_on">הפעלה</string>
   <string name="glance_schedule_cancel">ביטול</string>
-  <string name="glance_schedule_permission_denied">ההתראות כבויות עבור DastLauncher. הפעילו אותן בהגדרות כדי להשתמש בסיכומים.</string>
+  <string name="glance_schedule_permission_denied">ההתראות של DastLauncher כבויות. כדי לקבל סיכומים, הפעילו אותן בהגדרות.</string>
   <string name="glance_schedule_add_time">הוספת שעה</string>
   <string name="glance_schedule_remove_time">הסרת %1$s</string>
   <string name="glance_schedule_time_title">שעת הסיכום</string>
@@ -194,13 +194,13 @@
   <string name="glance_dot_matrix_seconds">הצגת שניות</string>
   <string name="glance_dot_matrix_seconds_summary">שניות בנקודות קטנות יותר אחרי הדקות</string>
   <string name="glance_dot_matrix_date">הצגת התאריך בנקודות</string>
-  <string name="glance_dot_matrix_date_summary">התאריך מתחת לשעה, במקום התאריך הכתוב</string>
+  <string name="glance_dot_matrix_date_summary">הצגת התאריך מתחת לשעה בנקודות במקום בטקסט</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <string name="glance_action_open_bluetooth">פתיחת הגדרות ה-Bluetooth</string>
-  <string name="glance_action_open_do_not_disturb">פתיחת הגדרות נא לא להפריע</string>
+  <string name="glance_action_open_do_not_disturb">פתיחת ההגדרות של מצב ״נא לא להפריע״</string>
   <string name="glance_bluetooth_device">מכשיר Bluetooth</string>
   <string name="glance_bluetooth_spoken">%1$s מחובר</string>
-  <string name="glance_bluetooth_spoken_battery">%1$s מחובר, סוללה ב-%2$d%%</string>
+  <string name="glance_bluetooth_spoken_battery">%1$s מחובר, רמת הסוללה %2$d%%</string>
   <string name="glance_bluetooth_action_choose">בחירת מכשיר Bluetooth</string>
   <string name="glance_menu_bluetooth">מכשיר Bluetooth</string>
   <string name="glance_menu_bluetooth_summary">שם ורמת סוללה</string>
@@ -209,7 +209,7 @@
   <string name="glance_bluetooth_show_on_home">הצגה במסך הבית</string>
   <string name="glance_bluetooth_access">גישה ל-Bluetooth</string>
   <string name="glance_bluetooth_access_missing">אין הרשאה. הקישו כדי לאפשר.</string>
-  <string name="glance_bluetooth_access_blocked">הגישה חסומה. הקישו כדי לפתוח את פרטי האפליקציה ולאפשר מכשירים בקרבת מקום.</string>
+  <string name="glance_bluetooth_access_blocked">הגישה חסומה. הקישו כדי לפתוח את פרטי האפליקציה ולתת הרשאת גישה למכשירים בקרבת מקום.</string>
   <string name="glance_bluetooth_off">כבוי</string>
   <string name="glance_bluetooth_battery_unknown">לא מדווח על מצב הסוללה</string>
   <string name="glance_bluetooth_allow_line">מתן גישה ל-Bluetooth</string>
@@ -239,18 +239,18 @@
   <string name="glance_summary_just_now">עכשיו</string>
   <string name="glance_menu_steps">צעדים</string>
   <string name="glance_menu_steps_summary">מ-Health Connect</string>
-  <string name="glance_action_open_steps">פתיחת הצעדים</string>
-  <string name="glance_steps_privacy_title">הצעדים שלכם נשארים בטלפון הזה</string>
-  <string name="glance_steps_privacy_reads">DastLauncher קורא את מספר הצעדים של היום ומציג אותו ליד התאריך. הוא לא קורא שום דבר נוסף מ-Health Connect ולא כותב לשם דבר.</string>
+  <string name="glance_action_open_steps">פתיחת נתוני הצעדים</string>
+  <string name="glance_steps_privacy_title">נתוני הצעדים שלכם נשארים בטלפון הזה</string>
+  <string name="glance_steps_privacy_reads">DastLauncher קורא מ-Health Connect רק את מספר הצעדים של היום ומציג אותו ליד התאריך. הוא לא כותב נתונים ב-Health Connect.</string>
   <string name="glance_steps_privacy_memory">המספר נשאר בזיכרון בלבד כל עוד מסך הבית פתוח. הוא לא נשמר, לא נכלל בגיבוי ולא נשלח לשום מקום. ל-DastLauncher אין גישה לאינטרנט.</string>
-  <string name="glance_steps_privacy_off">אפשר לכבות את הצעדים בתפריט הבית או לבטל את הגישה ב-Health Connect.</string>
+  <string name="glance_steps_privacy_off">אפשר לכבות את הצגת הצעדים בתפריט הבית או לבטל את הגישה ב-Health Connect.</string>
   <string name="glance_steps_privacy_close">הבנתי</string>
   <plurals name="glance_steps">
     <item quantity="one">צעד אחד</item>
     <item quantity="two">שני צעדים</item>
     <item quantity="other">%1$s צעדים</item>
   </plurals>
-  <string name="glance_action_open_weather">פתיחת מזג האוויר</string>
+  <string name="glance_action_open_weather">פתיחת אפליקציית מזג האוויר</string>
   <string name="glance_weather_spoken">%1$s, %2$s</string>
   <string name="glance_weather_spoken_place">%1$s, %2$s, %3$s</string>
   <string name="glance_weather_clear">בהיר</string>
@@ -260,5 +260,5 @@
   <string name="glance_weather_storm">סופה</string>
   <string name="glance_weather_fog">ערפל</string>
   <string name="glance_menu_weather">מזג אוויר</string>
-  <string name="glance_menu_weather_summary">הצגת מזג האוויר מאפליקציה מותקנת</string>
+  <string name="glance_menu_weather_summary">הצגת מזג האוויר מאפליקציה נתמכת שמותקנת במכשיר</string>
 </resources>

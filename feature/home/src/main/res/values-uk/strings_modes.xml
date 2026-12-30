@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="home_mode_on">Увімкнено режим %1$s</string>
-  <string name="home_mode_automatic">Режими автоматично</string>
+  <string name="home_mode_automatic">Увімкнено автоматичне перемикання режимів</string>
   <string name="home_mode_unknown_tag">До цієї мітки не прив\'язано жодного режиму</string>
-  <string name="home_mode_pinned">Режим %1$s закріплено. Виберіть «Автоматично», щоб використовувати розклад і NFC.</string>
+  <string name="home_mode_pinned">Режим %1$s закріплено. Виберіть «Автоматично», щоб використовувати розклади й мітки NFC.</string>
   <string name="home_mode_switcher">Режим: %1$s</string>
   <string name="home_mode_switcher_title">Режим</string>
   <string name="home_mode_automatic_option">Автоматично</string>
@@ -12,14 +12,14 @@
   <string name="home_mode_active_manual">Активний, закріплено вами</string>
   <string name="home_mode_active_nfc">Активний, мітка NFC</string>
   <string name="home_mode_active_dnd">Активний, Не турбувати</string>
-  <string name="home_mode_active_schedule">Активний, розклад</string>
+  <string name="home_mode_active_schedule">Активний за розкладом</string>
   <string name="home_mode_pinned_summary">Закріплено, доки не виберете «Автоматично»</string>
   <string name="mode_lifecycle_on">Увімкнено режим %1$s</string>
   <string name="mode_lifecycle_on_pinned">Увімкнено режим %1$s, закріплено вами</string>
   <string name="mode_lifecycle_on_nfc">Увімкнено режим %1$s, мітка NFC</string>
   <string name="mode_lifecycle_on_dnd">Увімкнено режим %1$s, Не турбувати</string>
-  <string name="mode_lifecycle_on_schedule">Увімкнено режим %1$s, розклад</string>
-  <string name="mode_lifecycle_automatic">Режими автоматично</string>
-  <string name="mode_lifecycle_kept_pinned">Режим %1$s закріплено. Виберіть «Автоматично», щоб використовувати розклад і NFC.</string>
+  <string name="mode_lifecycle_on_schedule">Режим %1$s увімкнено за розкладом</string>
+  <string name="mode_lifecycle_automatic">Увімкнено автоматичне перемикання режимів</string>
+  <string name="mode_lifecycle_kept_pinned">Режим %1$s закріплено. Виберіть «Автоматично», щоб використовувати розклади й мітки NFC.</string>
   <string name="mode_lifecycle_unknown_tag">До цієї мітки не прив\'язано жодного режиму</string>
 </resources>

@@ -16,8 +16,8 @@
   <string name="home_action_quick_settings">Gyorsbeállítások</string>
   <string name="home_action_lock_screen">Képernyő lezárása</string>
   <string name="home_screen_lock_unavailable">Kapcsolja be a Képernyőzár-szolgáltatást a Beállítások › Kézmozdulatok menüben.</string>
-  <string name="home_notification_shade_unavailable">Ezen az eszközön nem támogatott. Húzza lefelé a képernyő tetejéről.</string>
-  <string name="home_quick_settings_unavailable">Ezen az eszközön nem támogatott. Húzza lefelé a képernyő tetejéről.</string>
+  <string name="home_notification_shade_unavailable">Ez az eszköz nem támogatja ezt a műveletet. Húzza lefelé az ujját a képernyő tetejétől.</string>
+  <string name="home_quick_settings_unavailable">Ez az eszköz nem támogatja ezt a műveletet. Húzza lefelé az ujját a képernyő tetejétől.</string>
   <string name="home_action_add_widget">Widget hozzáadása</string>
   <string name="home_corner_actions">Gyorsműveletek</string>
   <string name="home_block_reset">Pozíció visszaállítása</string>
@@ -30,7 +30,7 @@
   <string name="home_menu_wallpaper">Háttérkép</string>
   <string name="home_settings_row">Beállítások</string>
   <string name="home_app_action_open">Megnyitás</string>
-  <string name="home_app_action_options">Alkalmazásbeállítások</string>
+  <string name="home_app_action_options">Alkalmazásműveletek</string>
   <string name="home_app_action_row_popup">Értesítések és parancsikonok</string>
   <string name="home_app_action_open_notification">Értesítés megnyitása</string>
   <string name="home_app_action_dismiss_preview">Előnézet elvetése</string>
@@ -41,7 +41,7 @@
     <item quantity="one">%1$d elem</item>
     <item quantity="other">%1$d elem</item>
   </plurals>
-  <string name="home_empty_favourites">Még nincsenek kedvencek. Hozzáadáshoz tartsa lenyomva egy alkalmazást.</string>
+  <string name="home_empty_favourites">Még nincsenek kedvencek. Tartsa nyomva a hozzáadni kívánt alkalmazást.</string>
   <string name="home_error_title">Nem sikerült betölteni az alkalmazásokat</string>
   <string name="home_error_retry">Újra</string>
   <string name="home_app_unavailable">%1$s már nem elérhető</string>
@@ -54,8 +54,8 @@
   <string name="home_tag_archived">Archiválva</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Munkahelyi alkalmazások</string>
-  <string name="home_work_apps_needs_home_app">Állítsa be a DastLaunchert kezdőalkalmazásként a munkahelyi alkalmazások szüneteltetéséhez.</string>
-  <string name="home_private_title">Privát tér</string>
+  <string name="home_work_apps_needs_home_app">A munkahelyi alkalmazások szüneteltetéséhez állítsa be a DastLaunchert kezdőalkalmazásként.</string>
+  <string name="home_private_title">Privát terület</string>
   <string name="home_private_lock">Zárolás</string>
   <string name="home_private_unlock">Feloldás</string>
   <string name="home_private_install">Alkalmazások telepítése</string>
@@ -100,7 +100,7 @@
   <string name="home_shortcut_state">Parancsikon</string>
   <string name="home_shortcut_work_state">Munkahelyi, parancsikon</string>
   <string name="home_shortcut_paused_state">Parancsikon, szüneteltetve</string>
-  <string name="home_shortcut_action_options">Parancsikon-beállítások</string>
+  <string name="home_shortcut_action_options">Parancsikon műveletei</string>
   <string name="home_shortcut_removed_from_list">%1$s eltávolítva a listáról</string>
   <string name="home_shortcut_removed_from_favourites">%1$s eltávolítva a kedvencek közül</string>
   <string name="home_shortcut_still_in_list">%1$s eltávolítva a kedvencek közül, de a listán marad</string>

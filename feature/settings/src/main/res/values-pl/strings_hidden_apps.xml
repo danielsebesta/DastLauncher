@@ -13,7 +13,7 @@
   <string name="settings_hidden_apps_choice_search_only">Ukryj na liście aplikacji</string>
   <string name="settings_hidden_apps_choice_never">Ukryj wszędzie</string>
   <string name="settings_hidden_apps_empty_title">Brak ukrytych aplikacji</string>
-  <string name="settings_hidden_apps_empty_body">Aby ukryć aplikację, otwórz jej opcje i wybierz Ukryj. Pojawi się wtedy tutaj i stąd możesz ją znowu pokazać.</string>
+  <string name="settings_hidden_apps_empty_body">Otwórz opcje aplikacji i wybierz „Ukryj”. Aplikacja pozostanie zainstalowana. Tutaj możesz ją ponownie pokazać.</string>
   <string name="settings_hidden_apps_notice_shown">%1$s wraca na listę aplikacji</string>
   <string name="settings_hidden_apps_notice_search_only">%1$s jest ukryta na liście aplikacji</string>
   <string name="settings_hidden_apps_notice_never">%1$s jest ukryta wszędzie</string>

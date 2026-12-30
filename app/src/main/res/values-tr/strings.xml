@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">DastLauncher</string>
     <string name="lock_service_label">DastLauncher ekran kilidi</string>
-    <string name="lock_service_description">Hareketlerle ekranı kilitler. Ekranınızı, yazdıklarınızı veya uygulamalarınızı asla okumaz.</string>
+    <string name="lock_service_description">Hareketlerle ekranı kilitler. Ekrandaki içeriği, yazdıklarınızı veya uygulamalarınızdaki bilgileri hiçbir zaman okumaz.</string>
     <string name="pin_request_title">Favorilere eklensin mi?</string>
     <string name="pin_request_from_app">%1$s uygulamasından</string>
     <string name="pin_request_add">Ekle</string>
@@ -10,18 +10,18 @@
     <string name="pin_request_close">Kapat</string>
     <string name="pin_request_already_pinned">Zaten favorilerde</string>
     <string name="pin_request_cannot_add">Bu kısayol eklenemiyor</string>
-    <string name="pin_request_private_space">Özel Alan’dan kısayol eklenemez</string>
+    <string name="pin_request_private_space">Özel alandan kısayol eklenemez</string>
     <string name="pin_request_work_profile">İş</string>
     <string name="pin_request_widget_title">Widget ana ekrana eklensin mi?</string>
     <string name="pin_request_add_widget">Widget ekle</string>
     <string name="pin_request_widget_cannot_add">Bu widget eklenemiyor</string>
   <string name="crash_title">DastLauncher beklenmedik şekilde durdu</string>
-  <string name="crash_body">Uygulama art arda iki kez kapandı. Tekrar deneyebilir, kişisel metin içermeyen teknik günlüğü kopyalayabilir veya uygulama verilerini sıfırlayabilirsiniz.</string>
+  <string name="crash_body">DastLauncher art arda iki kez kapandı. Tekrar deneyebilir, teknik günlüğü kopyalayabilir veya uygulama verilerini sıfırlayabilirsiniz. Günlükte kişisel metinler yer almaz.</string>
   <string name="crash_copy">Günlüğü kopyala</string>
   <string name="crash_copied">Günlük kopyalandı</string>
   <string name="crash_retry">Tekrar dene</string>
-  <string name="crash_reset">Önbelleği ve verileri sıfırla</string>
-  <string name="crash_reset_confirm_title">Önbellek ve veriler sıfırlansın mı?</string>
-  <string name="crash_reset_confirm_body">Bu işlem bu cihazdaki DastLauncher ayarlarını, favorilerini ve önbelleğini siler. Yüklü uygulamalarınız etkilenmez.</string>
-  <string name="crash_reset_confirm">Sıfırla</string>
+  <string name="crash_reset">Önbelleği ve verileri temizle</string>
+  <string name="crash_reset_confirm_title">Önbellek ve veriler temizlensin mi?</string>
+  <string name="crash_reset_confirm_body">Bu cihazdaki DastLauncher ayarları, favoriler ve önbellek silinir. Yüklü uygulamalarınız etkilenmez.</string>
+  <string name="crash_reset_confirm">Temizle</string>
 </resources>

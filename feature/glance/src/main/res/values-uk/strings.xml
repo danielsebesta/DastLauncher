@@ -17,17 +17,17 @@
   <string name="glance_menu_clock_style_bold">Жирний дворядковий</string>
   <string name="glance_clock_style_compact">Компактний</string>
   <string name="glance_clock_style_tonal_two_line">Тоновий дворядковий</string>
-  <string name="glance_clock_style_weight_contrast">Жирний і легкий</string>
-  <string name="glance_clock_style_spaced_thin">Розріджений тонкий</string>
+  <string name="glance_clock_style_weight_contrast">Жирний і тонкий</string>
+  <string name="glance_clock_style_spaced_thin">Тонкий з інтервалами</string>
   <string name="glance_clock_style_spelled_out">Словами</string>
   <string name="glance_clock_style_divider">З розділювачем</string>
   <string name="glance_clock_style_dot_matrix">Точкова матриця</string>
   <string name="glance_dot_matrix_brightness">Яскравість точок</string>
   <string name="glance_dot_matrix_dot_size">Розмір точок</string>
   <string name="glance_dot_matrix_seconds">Показувати секунди</string>
-  <string name="glance_dot_matrix_seconds_summary">Секунди меншими точками після хвилин</string>
-  <string name="glance_dot_matrix_date">Дата точками</string>
-  <string name="glance_dot_matrix_date_summary">Дата під часом замість текстової дати</string>
+  <string name="glance_dot_matrix_seconds_summary">Секунди після хвилин показано меншими точками</string>
+  <string name="glance_dot_matrix_date">Показувати дату точками</string>
+  <string name="glance_dot_matrix_date_summary">Під годинником дата відображатиметься точками замість тексту</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <plurals name="glance_clock_hours_zero" tools:ignore="ImpliedQuantity">
     <item quantity="one">рівно</item>
@@ -39,8 +39,8 @@
   <string name="glance_menu_calendar">Календар</string>
   <string name="glance_menu_calendar_summary">Показати наступну подію</string>
   <string name="glance_menu_add_widget">Додати власний віджет</string>
-  <string name="glance_menu_move_resize_widget">Перемістити / змінити розмір віджета</string>
-  <string name="glance_menu_show_media">Показати програвач медіа</string>
+  <string name="glance_menu_move_resize_widget">Перемістити віджет або змінити його розмір</string>
+  <string name="glance_menu_show_media">Показувати програвач</string>
   <string name="glance_menu_battery_percentage">Показувати відсоток заряду</string>
   <string name="glance_menu_battery_percentage_summary">Завжди показувати заряд у заголовку</string>
   <string name="glance_menu_move_block">Перемістити годинник і обране</string>
@@ -89,11 +89,11 @@
   <string name="glance_summary_close">Закрити підсумок</string>
   <string name="glance_summary_close_and_schedule">Закрити й запланувати наступний</string>
   <string name="glance_summary_next_at">Наступний підсумок о %1$s</string>
-  <string name="glance_summary_schedule_hint">Одне тихе сповіщення лише з кількістю непрочитаних у запланований час.</string>
+  <string name="glance_summary_schedule_hint">У вибраний час ви отримаєте одне беззвучне сповіщення з кількістю непрочитаних сповіщень.</string>
   <string name="glance_summary_channel_name">Підсумок сповіщень</string>
-  <string name="glance_summary_channel_description">Тихе сповіщення лише з кількістю непрочитаних</string>
+  <string name="glance_summary_channel_description">Беззвучне сповіщення з кількістю непрочитаних сповіщень</string>
   <string name="glance_schedule_title">Щоденний підсумок</string>
-  <string name="glance_schedule_explanation">DastLauncher надсилає одне тихе сповіщення лише з кількістю непрочитаних. Торкніться його, щоб відкрити підсумок.</string>
+  <string name="glance_schedule_explanation">Беззвучне сповіщення показує лише кількість непрочитаних сповіщень. Торкніться його, щоб переглянути повний підсумок.</string>
   <string name="glance_schedule_turn_on">Увімкнути</string>
   <string name="glance_schedule_cancel">Скасувати</string>
   <string name="glance_schedule_permission_denied">Сповіщення для DastLauncher вимкнено. Увімкніть їх у налаштуваннях, щоб користуватися підсумками.</string>
@@ -213,10 +213,10 @@
   <string name="glance_bluetooth_title">Пристрій Bluetooth</string>
   <string name="glance_bluetooth_show_on_home">Показувати на головному екрані</string>
   <string name="glance_bluetooth_access">Доступ до Bluetooth</string>
-  <string name="glance_bluetooth_access_missing">Не дозволено. Торкніться, щоб дозволити.</string>
-  <string name="glance_bluetooth_access_blocked">Заблоковано. Торкніться, щоб відкрити «Про додаток» і дозволити «Пристрої поблизу».</string>
+  <string name="glance_bluetooth_access_missing">Немає доступу. Торкніться, щоб надати його.</string>
+  <string name="glance_bluetooth_access_blocked">Доступ заблоковано. Торкніться, щоб відкрити розділ «Про додаток» і надати доступ до пристроїв поблизу.</string>
   <string name="glance_bluetooth_off">Вимкнено</string>
-  <string name="glance_bluetooth_battery_unknown">Не повідомляє рівень заряду</string>
+  <string name="glance_bluetooth_battery_unknown">Рівень заряду недоступний</string>
   <string name="glance_bluetooth_allow_line">Дозволити доступ до Bluetooth</string>
   <string name="glance_bluetooth_none_connected">Немає підключених пристроїв Bluetooth.</string>
   <string name="glance_bluetooth_automatic">Автоматично</string>
@@ -244,11 +244,11 @@
   <string name="glance_summary_just_now">Щойно</string>
   <string name="glance_menu_steps">Кроки</string>
   <string name="glance_menu_steps_summary">З Health Connect</string>
-  <string name="glance_action_open_steps">Відкрити кроки</string>
-  <string name="glance_steps_privacy_title">Ваші кроки залишаються на цьому телефоні</string>
-  <string name="glance_steps_privacy_reads">DastLauncher зчитує кількість кроків за сьогодні й показує її поруч із датою. Більше нічого з Health Connect він не читає і нічого туди не записує.</string>
-  <string name="glance_steps_privacy_memory">Число зберігається лише в пам\'яті, поки відкрито головний екран. Воно не записується, не потрапляє в резервну копію й нікуди не надсилається. DastLauncher не має доступу до інтернету.</string>
-  <string name="glance_steps_privacy_off">Кроки можна вимкнути в меню головного екрана, а доступ відкликати в Health Connect.</string>
+  <string name="glance_action_open_steps">Відкрити лічильник кроків</string>
+  <string name="glance_steps_privacy_title">Дані про кроки залишаються на цьому телефоні</string>
+  <string name="glance_steps_privacy_reads">DastLauncher зчитує з Health Connect лише кількість кроків за сьогодні й показує її поруч із датою. Він нічого не записує в Health Connect.</string>
+  <string name="glance_steps_privacy_memory">Кількість кроків залишається в пам\'яті, лише поки відкрито головний екран. DastLauncher не зберігає ці дані, не додає їх до резервної копії й нікуди не надсилає. Він не має доступу до інтернету.</string>
+  <string name="glance_steps_privacy_off">Показ кроків можна вимкнути в меню головного екрана, а доступ скасувати в Health Connect.</string>
   <string name="glance_steps_privacy_close">Зрозуміло</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s крок</item>
@@ -266,5 +266,5 @@
   <string name="glance_weather_storm">Гроза</string>
   <string name="glance_weather_fog">Туман</string>
   <string name="glance_menu_weather">Погода</string>
-  <string name="glance_menu_weather_summary">Показувати погоду зі встановленого додатка</string>
+  <string name="glance_menu_weather_summary">Показувати погоду із сумісного додатка на телефоні</string>
 </resources>

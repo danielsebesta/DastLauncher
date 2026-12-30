@@ -36,29 +36,29 @@
   <string name="glance_menu_move_resize_widget">نقل الأداة أو تغيير حجمها</string>
   <string name="glance_menu_show_media">إظهار مشغّل الوسائط</string>
   <string name="glance_menu_battery_percentage">إظهار نسبة البطارية</string>
-  <string name="glance_menu_battery_percentage_summary">إظهار البطارية في الترويسة دائمًا</string>
+  <string name="glance_menu_battery_percentage_summary">إظهار نسبة البطارية دائمًا أعلى الشاشة الرئيسية</string>
   <string name="glance_menu_move_block">نقل الساعة والمفضلة</string>
   <string name="glance_menu_go_to_favourites">الانتقال إلى المفضلة</string>
   <string name="glance_menu_settings">إعدادات DastLauncher</string>
 
   <string name="glance_slot_alarm">المنبّه %1$s</string>
-  <string name="glance_slot_charging">جارٍ الشحن %1$d%%</string>
-  <string name="glance_slot_low_battery">البطارية منخفضة %1$d%%</string>
-  <string name="glance_slot_battery_saver">موفر البطارية %1$d%%</string>
-  <string name="glance_slot_battery_percent">البطارية %1$d%%</string>
+  <string name="glance_slot_charging">جارٍ الشحن \u2066%1$d%%\u2069</string>
+  <string name="glance_slot_low_battery">البطارية منخفضة \u2066%1$d%%\u2069</string>
+  <string name="glance_slot_battery_saver">موفر البطارية \u2066%1$d%%\u2069</string>
+  <string name="glance_slot_battery_percent">البطارية \u2066%1$d%%\u2069</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">إظهار الحدث التالي</string>
   <string name="glance_do_not_disturb_on">وضع عدم الإزعاج مفعّل</string>
-  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_range">\u2066%1$s–%2$s\u2069</string>
   <string name="glance_slot_event_starting_now">يبدأ الآن</string>
 
   <plurals name="glance_slot_event_in_minutes">
     <item quantity="zero">خلال أقل من دقيقة</item>
-    <item quantity="one">خلال دقيقة واحدة</item>
-    <item quantity="two">خلال دقيقتين</item>
-    <item quantity="few">خلال %1$d دقائق</item>
-    <item quantity="many">خلال %1$d دقيقة</item>
-    <item quantity="other">خلال %1$d دقيقة</item>
+    <item quantity="one">بعد دقيقة واحدة</item>
+    <item quantity="two">بعد دقيقتين</item>
+    <item quantity="few">بعد %1$d دقائق</item>
+    <item quantity="many">بعد %1$d دقيقة</item>
+    <item quantity="other">بعد %1$d دقيقة</item>
   </plurals>
 
   <string name="glance_menu_notification_summary">ملخص الإشعارات</string>
@@ -85,13 +85,13 @@
 </plurals>
   <string name="glance_summary_show_less">عرض أقل</string>
   <string name="glance_summary_close">إغلاق الملخص</string>
-  <string name="glance_summary_close_and_schedule">إغلاق وجدولة التالي</string>
+  <string name="glance_summary_close_and_schedule">إغلاق وجدولة الملخص التالي</string>
   <string name="glance_summary_next_at">الملخص التالي في %1$s</string>
-  <string name="glance_summary_schedule_hint">احصل على إشعار صامت واحد بعدد الإشعارات غير المقروءة في الأوقات المجدولة.</string>
+  <string name="glance_summary_schedule_hint">في الأوقات التي تحددها، يصلك إشعار صامت واحد بعدد الإشعارات غير المقروءة.</string>
   <string name="glance_summary_channel_name">ملخص الإشعارات</string>
   <string name="glance_summary_channel_description">إشعار صامت بعدد الإشعارات غير المقروءة</string>
   <string name="glance_schedule_title">الملخص اليومي</string>
-  <string name="glance_schedule_explanation">ينشر إشعارًا صامتًا واحدًا بعدد الإشعارات غير المقروءة فقط. انقر عليه لفتح الملخص.</string>
+  <string name="glance_schedule_explanation">سيصلك إشعار صامت واحد يعرض عدد الإشعارات غير المقروءة فقط. انقر عليه لفتح الملخص.</string>
   <string name="glance_schedule_turn_on">تفعيل</string>
   <string name="glance_schedule_cancel">إلغاء</string>
   <string name="glance_schedule_permission_denied">إشعارات DastLauncher متوقفة. فعّلها في الإعدادات لاستخدام الملخصات.</string>
@@ -108,7 +108,7 @@
     <item quantity="other">%1$d إشعار</item>
   </plurals>
   <plurals name="glance_summary_apps">
-    <item quantity="zero">%1$s من دون تطبيقات</item>
+    <item quantity="zero">%1$s</item>
     <item quantity="one">%1$s من تطبيق واحد</item>
     <item quantity="two">%1$s من تطبيقين</item>
     <item quantity="few">%1$s من %2$d تطبيقات</item>
@@ -209,13 +209,13 @@
   <string name="glance_dot_matrix_seconds">إظهار الثواني</string>
   <string name="glance_dot_matrix_seconds_summary">الثواني بنقاط أصغر بعد الدقائق</string>
   <string name="glance_dot_matrix_date">إظهار التاريخ بالنقاط</string>
-  <string name="glance_dot_matrix_date_summary">التاريخ أسفل الوقت، بدلًا من التاريخ النصي</string>
-  <string name="glance_dot_matrix_percent">%1$d%%</string>
+  <string name="glance_dot_matrix_date_summary">عرض التاريخ أسفل الوقت على شكل نقاط بدلًا من النص</string>
+  <string name="glance_dot_matrix_percent">\u2066%1$d%%\u2069</string>
   <string name="glance_action_open_bluetooth">فتح إعدادات البلوتوث</string>
   <string name="glance_action_open_do_not_disturb">فتح إعدادات وضع عدم الإزعاج</string>
   <string name="glance_bluetooth_device">جهاز بلوتوث</string>
   <string name="glance_bluetooth_spoken">%1$s متصل</string>
-  <string name="glance_bluetooth_spoken_battery">%1$s متصل، البطارية %2$d%%</string>
+  <string name="glance_bluetooth_spoken_battery">%1$s متصل، البطارية \u2066%2$d%%\u2069</string>
   <string name="glance_bluetooth_action_choose">اختيار جهاز بلوتوث</string>
   <string name="glance_menu_bluetooth">جهاز بلوتوث</string>
   <string name="glance_menu_bluetooth_summary">الاسم ومستوى البطارية</string>
@@ -224,14 +224,14 @@
   <string name="glance_bluetooth_show_on_home">العرض على الشاشة الرئيسية</string>
   <string name="glance_bluetooth_access">الوصول إلى البلوتوث</string>
   <string name="glance_bluetooth_access_missing">غير مسموح به. انقر للسماح.</string>
-  <string name="glance_bluetooth_access_blocked">محظور. انقر لفتح معلومات التطبيق والسماح بالأجهزة المجاورة.</string>
+  <string name="glance_bluetooth_access_blocked">الوصول محظور. انقر لفتح معلومات التطبيق ومنح إذن «الأجهزة المجاورة».</string>
   <string name="glance_bluetooth_off">متوقف</string>
-  <string name="glance_bluetooth_battery_unknown">لا يُبلغ عن مستوى البطارية</string>
+  <string name="glance_bluetooth_battery_unknown">لا يعرض الجهاز مستوى البطارية</string>
   <string name="glance_bluetooth_allow_line">السماح بالوصول إلى البلوتوث</string>
   <string name="glance_bluetooth_none_connected">لا يوجد جهاز بلوتوث متصل.</string>
   <string name="glance_bluetooth_automatic">تلقائي</string>
   <string name="glance_bluetooth_automatic_summary">عرض أول جهاز متصل</string>
-  <string name="glance_bluetooth_battery_percent">البطارية %1$d%%</string>
+  <string name="glance_bluetooth_battery_percent">البطارية \u2066%1$d%%\u2069</string>
   <string name="glance_bluetooth_edit_title">الاسم والأيقونة</string>
   <string name="glance_bluetooth_alias">الاسم</string>
   <string name="glance_bluetooth_alias_summary">يظهر بدلًا من اسم الجهاز</string>
@@ -240,7 +240,7 @@
   <string name="glance_bluetooth_save">حفظ</string>
   <string name="glance_bluetooth_clear">مسح</string>
   <string name="glance_bluetooth_edit_device">تعديل %1$s</string>
-  <string name="glance_bluetooth_icon_earbuds">سماعات أذن لاسلكية</string>
+  <string name="glance_bluetooth_icon_earbuds">سماعات أذن</string>
   <string name="glance_bluetooth_icon_headphones">سماعات رأس</string>
   <string name="glance_bluetooth_icon_speaker">مكبر صوت</string>
   <string name="glance_bluetooth_icon_watch">ساعة</string>
@@ -254,11 +254,11 @@
   <string name="glance_summary_just_now">الآن</string>
   <string name="glance_menu_steps">الخطوات</string>
   <string name="glance_menu_steps_summary">من Health Connect</string>
-  <string name="glance_action_open_steps">فتح الخطوات</string>
-  <string name="glance_steps_privacy_title">تبقى خطواتك على هذا الهاتف</string>
+  <string name="glance_action_open_steps">عرض عدد الخطوات</string>
+  <string name="glance_steps_privacy_title">يبقى عدد خطواتك على هذا الهاتف</string>
   <string name="glance_steps_privacy_reads">يقرأ DastLauncher عدد خطوات اليوم ويعرضه بجانب التاريخ. لا يقرأ أي شيء آخر من Health Connect ولا يكتب فيه شيئًا.</string>
-  <string name="glance_steps_privacy_memory">يبقى العدد في الذاكرة فقط ما دامت الشاشة الرئيسية مفتوحة. لا يُحفظ ولا يُضاف إلى النسخ الاحتياطية ولا يُرسل إلى أي مكان. ليس لدى DastLauncher اتصال بالإنترنت.</string>
-  <string name="glance_steps_privacy_off">يمكنك إيقاف الخطوات من قائمة الشاشة الرئيسية أو سحب إذن الوصول من Health Connect.</string>
+  <string name="glance_steps_privacy_memory">يبقى العدد في الذاكرة ما دامت الشاشة الرئيسية مفتوحة. لا يُحفظ ولا يُضاف إلى النسخ الاحتياطية ولا يُرسل إلى أي مكان. ليس لدى DastLauncher إذن بالاتصال بالإنترنت.</string>
+  <string name="glance_steps_privacy_off">يمكنك إيقاف عرض الخطوات من قائمة الشاشة الرئيسية أو سحب الإذن من Health Connect.</string>
   <string name="glance_steps_privacy_close">حسنًا</string>
   <plurals name="glance_steps">
     <item quantity="zero">%1$s خطوة</item>
@@ -278,5 +278,5 @@
   <string name="glance_weather_storm">عاصفة</string>
   <string name="glance_weather_fog">ضباب</string>
   <string name="glance_menu_weather">الطقس</string>
-  <string name="glance_menu_weather_summary">عرض الطقس من تطبيق مثبت</string>
+  <string name="glance_menu_weather_summary">عرض الطقس من تطبيق متوافق مثبّت على هاتفك</string>
 </resources>

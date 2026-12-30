@@ -3,7 +3,7 @@
   <string name="settings_hidden_apps_title">التطبيقات المخفية</string>
   <string name="settings_hidden_apps_none">لا توجد تطبيقات مخفية</string>
   <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, إخفاء, إظهار, غير مرئي, سري</string>
-  <string name="settings_hidden_apps_intro">انقر على تطبيق لتختار أين يظهر. التطبيقات المخفية في كل مكان لا تجدها إلا هنا.</string>
+  <string name="settings_hidden_apps_intro">انقر على تطبيق لاختيار مكان ظهوره. لن تجد التطبيقات المخفية في كل مكان إلا هنا.</string>
   <string name="settings_hidden_apps_level_search_only">مخفي من قائمة التطبيقات، ويظهر في البحث</string>
   <string name="settings_hidden_apps_level_never">مخفي في كل مكان</string>
   <string name="settings_hidden_apps_summary_work">%1$s، ملف العمل</string>
@@ -13,7 +13,7 @@
   <string name="settings_hidden_apps_choice_search_only">إخفاء من قائمة التطبيقات</string>
   <string name="settings_hidden_apps_choice_never">إخفاء في كل مكان</string>
   <string name="settings_hidden_apps_empty_title">لا توجد تطبيقات مخفية</string>
-  <string name="settings_hidden_apps_empty_body">لإخفاء تطبيق، افتح خياراته واختر إخفاء. سيظهر بعدها هنا، ويمكنك إظهاره مجددًا من هنا.</string>
+  <string name="settings_hidden_apps_empty_body">لإخفاء تطبيق، افتح خياراته واختر «إخفاء». سيظهر في هذه القائمة لتتمكن من إظهاره من جديد.</string>
   <string name="settings_hidden_apps_notice_shown">عاد %1$s إلى قائمة التطبيقات</string>
   <string name="settings_hidden_apps_notice_search_only">تم إخفاء %1$s من قائمة التطبيقات</string>
   <string name="settings_hidden_apps_notice_never">تم إخفاء %1$s في كل مكان</string>

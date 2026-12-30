@@ -15,9 +15,9 @@
   <string name="home_action_notifications">Meldingen</string>
   <string name="home_action_quick_settings">Snelle instellingen</string>
   <string name="home_action_lock_screen">Scherm vergrendelen</string>
-  <string name="home_screen_lock_unavailable">De vergrendeldienst van DastLauncher staat uit. Zet hem aan via Instellingen › Gebaren.</string>
-  <string name="home_notification_shade_unavailable">Android laat DastLauncher op deze telefoon het meldingenpaneel niet openen. Veeg in plaats daarvan vanaf de bovenrand omlaag.</string>
-  <string name="home_quick_settings_unavailable">Android laat DastLauncher op deze telefoon de snelle instellingen niet openen. Veeg in plaats daarvan vanaf de bovenrand omlaag.</string>
+  <string name="home_screen_lock_unavailable">Zet de vergrendeldienst aan via Instellingen › Gebaren.</string>
+  <string name="home_notification_shade_unavailable">Op dit apparaat kun je het meldingenpaneel zo niet openen. Veeg vanaf de bovenkant van het scherm omlaag.</string>
+  <string name="home_quick_settings_unavailable">Op dit apparaat kun je de snelle instellingen zo niet openen. Veeg vanaf de bovenkant van het scherm omlaag.</string>
   <string name="home_action_add_widget">Widget toevoegen</string>
   <string name="home_corner_actions">Snelle acties</string>
   <string name="home_block_reset">Positie herstellen</string>
@@ -41,7 +41,7 @@
     <item quantity="one">%1$d item</item>
     <item quantity="other">%1$d items</item>
   </plurals>
-  <string name="home_empty_favourites">Nog geen favorieten. Houd een app lang ingedrukt om hem toe te voegen.</string>
+  <string name="home_empty_favourites">Nog geen favorieten. Houd een app ingedrukt om die toe te voegen.</string>
   <string name="home_error_title">Apps laden mislukt</string>
   <string name="home_error_retry">Opnieuw proberen</string>
   <string name="home_app_unavailable">%1$s is niet meer beschikbaar</string>
@@ -54,7 +54,7 @@
   <string name="home_tag_archived">Gearchiveerd</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Werkapps</string>
-  <string name="home_work_apps_needs_home_app">Werkapps pauzeren werkt alleen als DastLauncher de startapp is.</string>
+  <string name="home_work_apps_needs_home_app">Stel DastLauncher in als startapp om werkapps te pauzeren.</string>
   <string name="home_private_title">Privéruimte</string>
   <string name="home_private_lock">Vergrendelen</string>
   <string name="home_private_unlock">Ontgrendelen</string>
@@ -86,7 +86,7 @@
   <string name="home_dast_shortcut">Een snelkoppeling openen</string>
   <string name="home_dast_shortcut_of">Een snelkoppeling van %1$s openen</string>
   <string name="home_dast_voice_assistant">Spraakassistent</string>
-  <string name="home_dast_swipe_up">Omhoogvegen: %1$s</string>
+  <string name="home_dast_swipe_up">Omhoog vegen: %1$s</string>
   <string name="home_dast_chooser_title">Wat de knop doet</string>
   <string name="home_dast_chooser_current">In gebruik</string>
   <string name="home_dast_chooser_more">Meer opties in Instellingen</string>

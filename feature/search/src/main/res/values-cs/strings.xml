@@ -9,7 +9,7 @@
   <string name="search_recently_installed_heading">Nedávno nainstalované</string>
   <string name="search_loading_apps">Načítání aplikací</string>
   <string name="search_no_results">Žádné výsledky pro „%1$s“</string>
-  <string name="search_no_results_hint">Enter vyhledá na webu. Text odešle vyhledávači váš prohlížeč, ne DastLauncher.</string>
+  <string name="search_no_results_hint">Stisknutím klávesy Enter spustíte hledání na webu. Dotaz vyhledávači odešle váš prohlížeč, ne DastLauncher.</string>
   <string name="search_store_row">Hledat „%1$s“ v %2$s</string>
   <string name="search_store_generic">obchodě s aplikacemi</string>
   <string name="search_show_all">Zobrazit vše (%1$d)</string>
@@ -104,10 +104,10 @@
   <string name="search_message_copied">Zkopírováno</string>
 
   <string name="search_banner_shortcuts">Pro hledání zkratek nastavte DastLauncher jako domovskou aplikaci.</string>
-  <string name="search_banner_contacts">Povolte DastLauncheru číst kontakty, aby šly najít podle jména.</string>
-  <string name="search_banner_calendar">Povolte DastLauncheru číst kalendář, aby šly najít události.</string>
-  <string name="search_banner_files">Povolte DastLauncheru číst fotky, videa a zvukové soubory, aby šly najít podle názvu.</string>
-  <string name="search_banner_contacts_blocked">Android se už na oprávnění ke kontaktům nezeptá. Povolte ho DastLauncheru v nastavení aplikace.</string>
+  <string name="search_banner_contacts">Povolte přístup ke kontaktům, abyste mohli hledat podle jména nebo čísla.</string>
+  <string name="search_banner_calendar">Povolte přístup ke kalendáři, abyste mohli hledat události.</string>
+  <string name="search_banner_files">Povolte přístup k fotkám, videím a zvukovým souborům, abyste je mohli hledat podle názvu.</string>
+  <string name="search_banner_contacts_blocked">Přístup ke kontaktům je vypnutý. Povolte ho v nastavení aplikace.</string>
   <string name="search_banner_open_settings">Otevřít nastavení</string>
   <string name="search_banner_allow">Povolit</string>
   <string name="search_banner_set_home">Nastavit jako domovskou aplikaci</string>
@@ -124,7 +124,7 @@
   <string name="search_engine_system">Systémové hledání na webu</string>
   <string name="search_menu_engine_note">Text odešle tomuto vyhledávači váš prohlížeč, ne DastLauncher.</string>
   <string name="search_privacy_title">Hledat na webu</string>
-  <string name="search_privacy_message">Napsaný text opustí toto zařízení. Váš prohlížeč ho odešle službě %1$s, nikoli DastLauncheru.</string>
+  <string name="search_privacy_message">Dotaz opustí telefon. Váš prohlížeč ho odešle vyhledávači %1$s.</string>
   <string name="search_privacy_confirm">Hledat</string>
   <string name="search_privacy_cancel">Zrušit</string>
 

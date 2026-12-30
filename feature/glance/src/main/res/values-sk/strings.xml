@@ -18,7 +18,7 @@
   <string name="glance_clock_style_compact">Kompaktné</string>
   <string name="glance_clock_style_tonal_two_line">Tónované dvojriadkové</string>
   <string name="glance_clock_style_weight_contrast">Tučné a tenké</string>
-  <string name="glance_clock_style_spaced_thin">Roztiahnuté a tenké</string>
+  <string name="glance_clock_style_spaced_thin">Tenké s rozostupmi</string>
   <string name="glance_clock_style_spelled_out">Vypísané slovami</string>
   <string name="glance_clock_style_divider">S oddeľovacou čiarou</string>
   <string name="glance_clock_style_dot_matrix">Bodová matica</string>
@@ -27,7 +27,7 @@
   <string name="glance_dot_matrix_seconds">Zobraziť sekundy</string>
   <string name="glance_dot_matrix_seconds_summary">Sekundy menšími bodmi za minútami</string>
   <string name="glance_dot_matrix_date">Dátum v bodoch</string>
-  <string name="glance_dot_matrix_date_summary">Dátum pod časom namiesto textového dátumu</string>
+  <string name="glance_dot_matrix_date_summary">Dátum z bodiek pod časom</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">hodina</item>
@@ -45,7 +45,7 @@
   <string name="glance_menu_battery_percentage_summary">Vždy zobraziť batériu v hlavičke</string>
   <string name="glance_menu_move_block">Presunúť hodiny a obľúbené</string>
   <string name="glance_menu_go_to_favourites">Prejsť na obľúbené</string>
-  <string name="glance_menu_settings">Nastavenia DastLauncher</string>
+  <string name="glance_menu_settings">Nastavenia DastLaunchera</string>
 
   <string name="glance_slot_alarm">Budík %1$s</string>
   <string name="glance_slot_charging">Nabíja sa %1$d %%</string>
@@ -78,7 +78,7 @@
   <string name="glance_summary_access_allow">Povoliť</string>
   <string name="glance_summary_access_not_now">Teraz nie</string>
   <string name="glance_summary_open_app">Otvoriť aplikáciu</string>
-  <string name="glance_summary_dismiss_notification">Zahodiť oznámenie z aplikácie %1$s</string>
+  <string name="glance_summary_dismiss_notification">Zrušiť oznámenie z aplikácie %1$s</string>
   <plurals name="glance_summary_show_more">
     <item quantity="one">Zobraziť ďalšie (%1$d)</item>
     <item quantity="few">Zobraziť ďalšie (%1$d)</item>
@@ -89,11 +89,11 @@
   <string name="glance_summary_close">Zavrieť súhrn</string>
   <string name="glance_summary_close_and_schedule">Zavrieť a naplánovať ďalší</string>
   <string name="glance_summary_next_at">Ďalší súhrn o %1$s</string>
-  <string name="glance_summary_schedule_hint">V naplánovaných časoch dostanete jedno tiché oznámenie len s počtom neprečítaných.</string>
+  <string name="glance_summary_schedule_hint">Vo zvolených časoch dostanete tiché oznámenie len s počtom neprečítaných oznámení a aplikácií.</string>
   <string name="glance_summary_channel_name">Súhrn oznámení</string>
-  <string name="glance_summary_channel_description">Tiché oznámenie s počtom neprečítaných</string>
+  <string name="glance_summary_channel_description">Tiché upozornenie na počet neprečítaných oznámení</string>
   <string name="glance_schedule_title">Denný súhrn</string>
-  <string name="glance_schedule_explanation">V naplánovaných časoch zobrazí jedno tiché oznámenie len s počtom neprečítaných. Klepnutím otvoríte súhrn.</string>
+  <string name="glance_schedule_explanation">V tichom oznámení uvidíte len počet neprečítaných oznámení a aplikácií, z ktorých prišli. Klepnutím otvoríte súhrn.</string>
   <string name="glance_schedule_turn_on">Zapnúť</string>
   <string name="glance_schedule_cancel">Zrušiť</string>
   <string name="glance_schedule_permission_denied">Oznámenia pre DastLauncher sú vypnuté. Zapnite ich v nastaveniach, aby ste mohli používať súhrny.</string>
@@ -214,7 +214,7 @@
   <string name="glance_bluetooth_show_on_home">Zobraziť na domovskej obrazovke</string>
   <string name="glance_bluetooth_access">Prístup k Bluetooth</string>
   <string name="glance_bluetooth_access_missing">Nie je povolený. Klepnutím ho povolíte.</string>
-  <string name="glance_bluetooth_access_blocked">Zablokovaný. Klepnutím otvoríte informácie o aplikácii a povoľte Zariadenia v okolí.</string>
+  <string name="glance_bluetooth_access_blocked">Prístup je zablokovaný. Klepnutím otvoríte informácie o aplikácii. Tam povoľte prístup k zariadeniam v okolí.</string>
   <string name="glance_bluetooth_off">Vypnuté</string>
   <string name="glance_bluetooth_battery_unknown">Nehlási stav batérie</string>
   <string name="glance_bluetooth_allow_line">Povoliť prístup k Bluetooth</string>
@@ -245,7 +245,7 @@
   <string name="glance_menu_steps">Kroky</string>
   <string name="glance_menu_steps_summary">Z Health Connect</string>
   <string name="glance_action_open_steps">Otvoriť kroky</string>
-  <string name="glance_steps_privacy_title">Vaše kroky zostávajú v tomto telefóne</string>
+  <string name="glance_steps_privacy_title">Počet krokov zostáva v telefóne</string>
   <string name="glance_steps_privacy_reads">DastLauncher číta dnešný počet krokov a zobrazuje ho vedľa dátumu. Nič iné z Health\u00a0Connect nečíta a nič doň nezapisuje.</string>
   <string name="glance_steps_privacy_memory">Číslo zostáva iba v pamäti, kým je otvorená domovská obrazovka. Neukladá sa, nezálohuje sa ani sa nikam neposiela. DastLauncher nemá prístup na internet.</string>
   <string name="glance_steps_privacy_off">Kroky môžete vypnúť v ponuke domovskej obrazovky alebo odobrať prístup v Health\u00a0Connect.</string>
@@ -266,5 +266,5 @@
   <string name="glance_weather_storm">Búrka</string>
   <string name="glance_weather_fog">Hmla</string>
   <string name="glance_menu_weather">Počasie</string>
-  <string name="glance_menu_weather_summary">Zobraziť počasie z nainštalovanej aplikácie</string>
+  <string name="glance_menu_weather_summary">Zobraziť počasie z podporovanej aplikácie</string>
 </resources>

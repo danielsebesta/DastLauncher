@@ -10,7 +10,7 @@
   <string name="search_loading_apps">Loading apps</string>
   <string name="search_no_results">No results for “%1$s”</string>
   <string name="search_no_results_hint">Press Enter to search the web in your browser.</string>
-  <string name="search_store_row">Search “%1$s” in %2$s</string>
+  <string name="search_store_row">Search for “%1$s” in %2$s</string>
   <string name="search_store_generic">an app store</string>
   <string name="search_show_all">Show all (%1$d)</string>
 
@@ -97,7 +97,7 @@
   <string name="search_message_copied">Copied</string>
 
   <string name="search_banner_shortcuts">Set DastLauncher as your home app to search your shortcuts.</string>
-  <string name="search_banner_contacts">Allow contacts access to search people.</string>
+  <string name="search_banner_contacts">Allow access to your contacts to search by name or number.</string>
   <string name="search_banner_calendar">Allow calendar access to search events.</string>
   <string name="search_banner_files">Allow media access to search files.</string>
   <string name="search_banner_contacts_blocked">Contacts permission is off. Turn it on in Settings.</string>
@@ -118,7 +118,7 @@
   <string name="search_engine_system">System web search</string>
   <string name="search_menu_engine_note">Searches open in your browser.</string>
   <string name="search_privacy_title">Search the web</string>
-  <string name="search_privacy_message">Opens your search in %1$s using your browser.</string>
+  <string name="search_privacy_message">Your browser will send your search to %1$s.</string>
   <string name="search_privacy_confirm">Search</string>
   <string name="search_privacy_cancel">Cancel</string>
 

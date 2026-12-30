@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="home_rail_name">Літерна смуга</string>
+  <string name="home_rail_name">Смуга літер</string>
   <string name="home_rail_state">%1$s, розділ %2$d з %3$d</string>
   <string name="home_rail_favourites">Обране</string>
   <string name="home_rail_symbols">Цифри й символи</string>
@@ -15,9 +15,9 @@
   <string name="home_action_notifications">Сповіщення</string>
   <string name="home_action_quick_settings">Швидкі налаштування</string>
   <string name="home_action_lock_screen">Заблокувати екран</string>
-  <string name="home_screen_lock_unavailable">Служба блокування екрана вимкнена. Увімкніть її в налаштуваннях, у розділі «Жести».</string>
-  <string name="home_notification_shade_unavailable">На цьому пристрої не підтримується. Проведіть пальцем від верхнього краю вниз.</string>
-  <string name="home_quick_settings_unavailable">На цьому пристрої не підтримується. Проведіть пальцем від верхнього краю вниз.</string>
+  <string name="home_screen_lock_unavailable">Увімкніть службу блокування екрана в розділі «Налаштування» › «Жести».</string>
+  <string name="home_notification_shade_unavailable">Цей пристрій не підтримує такої дії. Проведіть пальцем униз від верхнього краю екрана.</string>
+  <string name="home_quick_settings_unavailable">Цей пристрій не підтримує такої дії. Проведіть пальцем униз від верхнього краю екрана.</string>
   <string name="home_action_add_widget">Додати віджет</string>
   <string name="home_corner_actions">Швидкі дії</string>
   <string name="home_block_reset">Скинути позицію</string>
@@ -26,14 +26,14 @@
   <string name="home_menu_title">Меню головного екрана</string>
   <string name="home_menu_widgets">Віджети</string>
   <string name="home_menu_edit_favourites">Змінити порядок обраного</string>
-  <string name="home_menu_edit_favourites_summary">Додайте додатки або перетягніть рядки на місце</string>
+  <string name="home_menu_edit_favourites_summary">Додайте додатки або перетягніть рядки в потрібне місце</string>
   <string name="home_menu_wallpaper">Шпалери</string>
   <string name="home_settings_row">Налаштування</string>
   <string name="home_app_action_open">Відкрити</string>
   <string name="home_app_action_options">Параметри додатка</string>
   <string name="home_app_action_row_popup">Сповіщення й ярлики</string>
   <string name="home_app_action_open_notification">Відкрити сповіщення</string>
-  <string name="home_app_action_dismiss_preview">Відхилити перегляд</string>
+  <string name="home_app_action_dismiss_preview">Відхилити сповіщення</string>
   <string name="home_app_action_move_up">Перемістити вгору</string>
   <string name="home_app_action_move_down">Перемістити вниз</string>
   <string name="home_folder_action_open">Відкрити папку</string>
@@ -43,7 +43,7 @@
     <item quantity="many">%1$d елементів</item>
     <item quantity="other">%1$d елемента</item>
   </plurals>
-  <string name="home_empty_favourites">Поки що в обраному нічого немає. Утримайте додаток у списку, щоб додати його.</string>
+  <string name="home_empty_favourites">В обраному ще нічого немає. Натисніть і утримуйте додаток у списку, щоб додати його.</string>
   <string name="home_error_title">Не вдалося завантажити додатки</string>
   <string name="home_error_retry">Повторити</string>
   <string name="home_app_unavailable">Додаток %1$s більше недоступний</string>
@@ -72,7 +72,7 @@
   <string name="home_not_home_set">Зробити головним</string>
   <string name="home_not_home_not_now">Не зараз</string>
   <string name="home_action_camera">Камера</string>
-  <string name="home_action_button_choose">Вибрати, що робить кнопка</string>
+  <string name="home_action_button_choose">Вибрати дію кнопки</string>
   <string name="home_camera_unavailable">Немає доступного додатка камери</string>
   <string name="home_flashlight_unavailable">Ліхтарик зараз недоступний. Можливо, камеру використовує інший додаток.</string>
   <string name="home_system_app_unavailable">Жоден додаток на телефоні не може це відкрити</string>
@@ -100,16 +100,16 @@
   <string name="home_add_favourites_search">Пошук додатків</string>
   <string name="home_add_favourites_no_match">Немає відповідних додатків</string>
   <string name="home_shortcut_state">Ярлик</string>
-  <string name="home_shortcut_work_state">Робочий, ярлик</string>
+  <string name="home_shortcut_work_state">Робочий ярлик</string>
   <string name="home_shortcut_paused_state">Ярлик, призупинено</string>
   <string name="home_shortcut_action_options">Параметри ярлика</string>
   <string name="home_shortcut_removed_from_list">%1$s вилучено зі списку</string>
   <string name="home_shortcut_removed_from_favourites">%1$s вилучено з обраного</string>
-  <string name="home_shortcut_still_in_list">%1$s вилучено з обраного, але лишилося в списку</string>
+  <string name="home_shortcut_still_in_list">%1$s вилучено з обраного. Ярлик залишився в списку</string>
   <string name="home_shortcut_added_to_favourites">%1$s додано до обраного</string>
   <string name="home_shortcut_unavailable">Цей ярлик більше недоступний</string>
   <string name="home_shortcut_no_longer_available">Ярлик %1$s більше недоступний</string>
-  <string name="home_shortcut_set_as_home">Ярлики з\'являться, коли DastLauncher стане додатком головного екрана</string>
+  <string name="home_shortcut_set_as_home">Щоб відкривати ярлики, виберіть DastLauncher як додаток головного екрана</string>
   <string name="home_shortcut_removed_from_folder">%1$s вилучено з папки</string>
   <string name="home_shortcut_paused">Увімкніть робочі додатки, щоб відкрити %1$s.</string>
 </resources>

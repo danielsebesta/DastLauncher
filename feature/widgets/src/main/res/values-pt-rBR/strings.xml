@@ -38,7 +38,7 @@
   <string name="widgets_action_move_up">Mover para cima</string>
   <string name="widgets_action_move_down">Mover para baixo</string>
   <string name="widgets_action_resize">Redimensionar</string>
-  <string name="widgets_action_reconfigure">Reconfigurar</string>
+  <string name="widgets_action_reconfigure">Configurar</string>
   <string name="widgets_action_fixed_height">Altura fixa</string>
   <string name="widgets_resize_increase">Aumentar altura</string>
   <string name="widgets_resize_decrease">Diminuir altura</string>
@@ -61,7 +61,7 @@
   <string name="widgets_stack_page">Página %1$d de %2$d</string>
   <string name="widgets_action_edit_stack">Editar pilha</string>
   <string name="widgets_stack_title">Pilha de widgets</string>
-  <string name="widgets_stack_summary">Deslize para o lado na tela inicial para passar as páginas.</string>
+  <string name="widgets_stack_summary">Deslize o dedo para a esquerda ou para a direita na pilha para mudar de widget.</string>
   <string name="widgets_stack_others">Já na tela inicial</string>
   <string name="widgets_stack_add_new">Adicionar um novo widget</string>
 </resources>

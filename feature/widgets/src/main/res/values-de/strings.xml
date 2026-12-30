@@ -29,10 +29,10 @@
   <string name="widgets_action_replace_clock_summary">Dieses Widget statt der Uhr anzeigen</string>
   <string name="widgets_action_show_clock">Uhr anzeigen</string>
   <string name="widgets_action_fill_screen">Bildschirm füllen</string>
-  <string name="widgets_action_fill_screen_summary">Bildschirm füllen, bis du die Ansicht verlässt</string>
+  <string name="widgets_action_fill_screen_summary">Im Vollbildmodus anzeigen</string>
   <string name="widgets_fill_screen_close">Schließen</string>
   <string name="widgets_action_full_width">Volle Breite</string>
-  <string name="widgets_action_full_width_summary">Ohne seitlichen Abstand über die gesamte Breite</string>
+  <string name="widgets_action_full_width_summary">Seitliche Abstände entfernen</string>
   <string name="widgets_action_move">Verschieben</string>
   <string name="widgets_action_move_up">Nach oben</string>
   <string name="widgets_action_move_down">Nach unten</string>

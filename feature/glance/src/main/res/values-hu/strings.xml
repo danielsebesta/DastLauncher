@@ -26,7 +26,7 @@
   <string name="glance_dot_matrix_seconds">Másodpercek megjelenítése</string>
   <string name="glance_dot_matrix_seconds_summary">Másodpercek kisebb pontokkal a percek után</string>
   <string name="glance_dot_matrix_date">Dátum megjelenítése pontokkal</string>
-  <string name="glance_dot_matrix_date_summary">A dátum az idő alatt, szöveges dátum helyett</string>
+  <string name="glance_dot_matrix_date_summary">A dátum az óra alatt szöveg helyett pontokból rajzolódik ki</string>
   <string name="glance_dot_matrix_percent">%1$d %%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">óra</item>
@@ -38,8 +38,8 @@
   <string name="glance_menu_add_widget">Egyéni widget hozzáadása</string>
   <string name="glance_menu_move_resize_widget">Widget áthelyezése / átméretezése</string>
   <string name="glance_menu_show_media">Médialejátszó megjelenítése</string>
-  <string name="glance_menu_battery_percentage">Akkumulátor-százalék megjelenítése</string>
-  <string name="glance_menu_battery_percentage_summary">Az akkumulátor mindig látszik a fejlécben</string>
+  <string name="glance_menu_battery_percentage">Töltöttség megjelenítése százalékban</string>
+  <string name="glance_menu_battery_percentage_summary">A töltöttség mindig látható a fejlécben</string>
   <string name="glance_menu_move_block">Óra és kedvencek áthelyezése</string>
   <string name="glance_menu_go_to_favourites">Ugrás a kedvencekhez</string>
   <string name="glance_menu_settings">A DastLauncher beállításai</string>
@@ -50,7 +50,7 @@
   <string name="glance_slot_battery_percent">Akkumulátor %1$d %%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Következő esemény megjelenítése</string>
-  <string name="glance_do_not_disturb_on">Ne zavarjanak bekapcsolva</string>
+  <string name="glance_do_not_disturb_on">A Ne zavarjanak mód be van kapcsolva</string>
   <string name="glance_slot_event_range">%1$s–%2$s</string>
   <string name="glance_slot_event_starting_now">Most kezdődik</string>
   <plurals name="glance_slot_event_in_minutes">
@@ -64,7 +64,7 @@
   <string name="glance_summary_work">Munkahelyi</string>
   <string name="glance_summary_open_failed">Az értesítés nem nyitható meg</string>
   <string name="glance_summary_empty_title">Nincsenek értesítések</string>
-  <string name="glance_summary_empty_message">Minden elolvasva.</string>
+  <string name="glance_summary_empty_message">Nincs több olvasatlan értesítés.</string>
   <string name="glance_summary_access_message">Kapcsolja be az értesítési hozzáférést, hogy itt lássa az összefoglalót.</string>
   <string name="glance_summary_access_allow">Engedélyezés</string>
   <string name="glance_summary_access_not_now">Most nem</string>
@@ -78,11 +78,11 @@
   <string name="glance_summary_close">Összefoglaló bezárása</string>
   <string name="glance_summary_close_and_schedule">Bezárás és a következő ütemezése</string>
   <string name="glance_summary_next_at">Következő összefoglaló: %1$s</string>
-  <string name="glance_summary_schedule_hint">Ütemezett időpontokban egy csendes értesítésben megkapja az olvasatlanok számát.</string>
+  <string name="glance_summary_schedule_hint">A beállított időpontokban egy néma értesítés jelzi, hány olvasatlan értesítése van.</string>
   <string name="glance_summary_channel_name">Értesítési összefoglaló</string>
-  <string name="glance_summary_channel_description">Csendes értesítés az olvasatlanok számával</string>
+  <string name="glance_summary_channel_description">Néma értesítés az olvasatlan értesítések számával</string>
   <string name="glance_schedule_title">Napi összefoglaló</string>
-  <string name="glance_schedule_explanation">Csak az olvasatlanok számát tartalmazó csendes értesítést küld. Koppintson rá az összefoglaló megnyitásához.</string>
+  <string name="glance_schedule_explanation">Egyetlen néma értesítésben csak az olvasatlan értesítések száma jelenik meg. Az összefoglaló megnyitásához koppintson rá.</string>
   <string name="glance_schedule_turn_on">Bekapcsolás</string>
   <string name="glance_schedule_cancel">Mégse</string>
   <string name="glance_schedule_permission_denied">A DastLauncher értesítései ki vannak kapcsolva. Kapcsolja be őket a Beállításokban az összefoglalók használatához.</string>
@@ -199,7 +199,7 @@
   <string name="glance_bluetooth_show_on_home">Megjelenítés a kezdőképernyőn</string>
   <string name="glance_bluetooth_access">Bluetooth-hozzáférés</string>
   <string name="glance_bluetooth_access_missing">Nincs engedélyezve. Koppintson az engedélyezéshez.</string>
-  <string name="glance_bluetooth_access_blocked">Letiltva. Koppintson az Alkalmazásinformációk megnyitásához, és engedélyezze a Közeli eszközöket.</string>
+  <string name="glance_bluetooth_access_blocked">Letiltva. Koppintson ide az Alkalmazásinformációk megnyitásához, majd adja meg a Közeli eszközök engedélyt.</string>
   <string name="glance_bluetooth_off">Ki</string>
   <string name="glance_bluetooth_battery_unknown">Nem jelzi az akkumulátor töltöttségét</string>
   <string name="glance_bluetooth_allow_line">Bluetooth-hozzáférés engedélyezése</string>
@@ -230,10 +230,10 @@
   <string name="glance_menu_steps">Lépések</string>
   <string name="glance_menu_steps_summary">A Health Connectből</string>
   <string name="glance_action_open_steps">Lépések megnyitása</string>
-  <string name="glance_steps_privacy_title">A lépései ezen a telefonon maradnak</string>
-  <string name="glance_steps_privacy_reads">A DastLauncher beolvassa a mai lépések számát, és a dátum mellett jeleníti meg. Mást nem olvas ki a Health Connectből, és semmit sem ír bele.</string>
-  <string name="glance_steps_privacy_memory">A szám csak a memóriában marad, amíg a kezdőképernyő nyitva van. Nem mentjük el, nem kerül biztonsági mentésbe, és nem is küldjük sehová. A DastLaunchernek nincs internet-hozzáférése.</string>
-  <string name="glance_steps_privacy_off">A lépéseket a főmenüben kapcsolhatja ki, a hozzáférést pedig a Health Connectben vonhatja vissza.</string>
+  <string name="glance_steps_privacy_title">A lépésszám a telefonján marad</string>
+  <string name="glance_steps_privacy_reads">A DastLauncher a mai lépésszámot olvassa ki a Health Connectből, és a dátum mellett jeleníti meg. Más adatot nem olvas ki, és semmit sem ír bele.</string>
+  <string name="glance_steps_privacy_memory">A lépésszám csak addig marad a memóriában, amíg a kezdőképernyő nyitva van. A DastLauncher nem menti el és nem küldi el sehová. A lépésszám a biztonsági mentésbe sem kerül bele. A DastLaunchernek nincs internet-hozzáférése.</string>
+  <string name="glance_steps_privacy_off">A lépésszám megjelenítését a főmenüben kapcsolhatja ki, a hozzáférést pedig a Health Connectben vonhatja vissza.</string>
   <string name="glance_steps_privacy_close">Értem</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s lépés</item>
@@ -249,5 +249,5 @@
   <string name="glance_weather_storm">Vihar</string>
   <string name="glance_weather_fog">Köd</string>
   <string name="glance_menu_weather">Időjárás</string>
-  <string name="glance_menu_weather_summary">Időjárás megjelenítése egy telepített alkalmazásból</string>
+  <string name="glance_menu_weather_summary">Időjárás megjelenítése egy telepített, támogatott alkalmazásból</string>
 </resources>

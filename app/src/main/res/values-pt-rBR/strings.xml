@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Bloqueio de tela do DastLauncher</string>
-  <string name="lock_service_description">Bloqueia a tela com gestos. Nunca lê sua tela, o que você digita nem seus apps.</string>
+  <string name="lock_service_description">Permite bloquear a tela com um gesto. Nunca lê o que aparece na tela, o que você digita nem o conteúdo dos seus apps.</string>
   <string name="pin_request_title">Adicionar aos favoritos?</string>
   <string name="pin_request_from_app">De %1$s</string>
   <string name="pin_request_add">Adicionar</string>
@@ -16,7 +16,7 @@
   <string name="pin_request_add_widget">Adicionar widget</string>
   <string name="pin_request_widget_cannot_add">Não foi possível adicionar este widget</string>
   <string name="crash_title">O DastLauncher parou inesperadamente</string>
-  <string name="crash_body">O app fechou duas vezes seguidas. Você pode tentar novamente, copiar o registro técnico sem texto pessoal ou redefinir os dados do app.</string>
+  <string name="crash_body">O app fechou duas vezes seguidas. Você pode tentar de novo, copiar o registro técnico (que não contém textos pessoais) ou redefinir os dados do app.</string>
   <string name="crash_copy">Copiar registro</string>
   <string name="crash_copied">Registro copiado</string>
   <string name="crash_retry">Tentar novamente</string>

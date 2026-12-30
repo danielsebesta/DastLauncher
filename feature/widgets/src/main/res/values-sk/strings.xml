@@ -12,7 +12,7 @@
     <item quantity="other">%1$d widgetov</item>
   </plurals>
   <string name="widgets_picker_search">Hľadať widgety</string>
-  <string name="widgets_picker_empty">Žiadny widget nevyhovuje</string>
+  <string name="widgets_picker_empty">Nenašli sa žiadne widgety</string>
   <string name="widgets_picker_group_work">%1$s, pracovné</string>
   <string name="widgets_picker_size_cells">Bunky: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>

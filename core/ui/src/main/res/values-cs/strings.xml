@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="ui_notification_access_card">Chcete-li zde vidět oznámení, zapněte přístup k oznámením.</string>
+  <string name="ui_notification_access_card">Aby se tu zobrazovala oznámení, povolte k nim přístup.</string>
   <string name="ui_notification_access_allow">Povolit</string>
   <string name="ui_notification_access_not_now">Teď ne</string>
   <string name="ui_notification_access_title">Přístup k oznámením</string>
-  <string name="ui_notification_access_why">Zobrazuje náhledy oznámení, odznaky nepřečtených a ovládání médií.</string>
+  <string name="ui_notification_access_why">Umožní zobrazit náhledy oznámení, odznaky na ikonách a ovládání médií.</string>
   <string name="ui_notification_access_private">Text oznámení zůstává jen v paměti. Nikdy se neukládá ani se nikam neposílá a DastLauncher nemá přístup k internetu.</string>
   <string name="ui_notification_access_continue">Pokračovat</string>
   <string name="ui_notification_access_restricted_link">Blokuje to „Omezené nastavení“?</string>
@@ -12,10 +12,10 @@
   <string name="ui_notification_access_step_open">Otevřete Přístup k oznámením</string>
   <string name="ui_notification_access_step_open_body">Android tam zobrazí upozornění „Omezené nastavení“.</string>
   <string name="ui_notification_access_step_info">Otevřete informace o aplikaci</string>
-  <string name="ui_notification_access_step_info_body">V informacích o aplikaci otevřete nabídku, zvolte „Povolit omezená nastavení“ a potvrďte zámkem obrazovky.</string>
+  <string name="ui_notification_access_step_info_body">Vpravo nahoře otevřete nabídku, klepněte na „Povolit omezená nastavení“ a volbu potvrďte.</string>
   <string name="ui_notification_access_step_try">Zkuste to znovu</string>
   <string name="ui_notification_access_step_try_body">Otevřete nastavení znovu a zapněte přístup k oznámením.</string>
-  <string name="ui_notification_access_restricted_note">Android takto chrání aplikace nainstalované mimo obchod s aplikacemi. DastLauncher to nemůže obejít.</string>
+  <string name="ui_notification_access_restricted_note">U aplikací nainstalovaných mimo obchod s aplikacemi vyžaduje Android tento postup. DastLauncher ho nemůže obejít.</string>
   <string name="ui_notification_access_step_done">Hotovo</string>
   <string name="ui_attachment_photo">Fotka</string>
   <string name="ui_attachment_voice">Hlasová zpráva</string>

@@ -49,7 +49,7 @@
   <string name="widgets_label_work">%1$s, work</string>
   <string name="widgets_unavailable">Widget unavailable</string>
   <string name="widgets_unavailable_replace">Replace</string>
-  <string name="widgets_could_not_load">Widget couldn\'t load</string>
+  <string name="widgets_could_not_load">Couldn\'t load widget</string>
   <string name="widgets_reload">Reload</string>
   <string name="widgets_not_set_up">Widget not set up</string>
   <string name="widgets_app_not_installed">App not installed</string>
@@ -60,7 +60,7 @@
   <string name="widgets_stack_page">Page %1$d of %2$d</string>
   <string name="widgets_action_edit_stack">Edit stack</string>
   <string name="widgets_stack_title">Widget stack</string>
-  <string name="widgets_stack_summary">Swipe sideways on Home to flip through the pages.</string>
+  <string name="widgets_stack_summary">Swipe left or right on the stack to switch widgets.</string>
   <string name="widgets_stack_others">Already on Home</string>
   <string name="widgets_stack_add_new">Add a new widget</string>
 </resources>

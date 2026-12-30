@@ -10,7 +10,7 @@
   <string name="search_recently_installed_heading">Instalados recentemente</string>
   <string name="search_loading_apps">Carregando apps</string>
   <string name="search_no_results">Nenhum resultado para “%1$s”</string>
-  <string name="search_no_results_hint">Pressione Enter para pesquisar na web no navegador.</string>
+  <string name="search_no_results_hint">Pressione Enter para pesquisar na internet pelo navegador.</string>
   <string name="search_store_row">Pesquisar “%1$s” em %2$s</string>
   <string name="search_store_generic">uma loja de apps</string>
   <string name="search_show_all">Mostrar todos (%1$d)</string>
@@ -65,9 +65,9 @@
   <string name="search_message_nothing_can_open">Nenhum app pode abrir isso</string>
   <string name="search_message_copied">Copiado</string>
   <string name="search_banner_shortcuts">Defina o DastLauncher como app da tela inicial para pesquisar atalhos.</string>
-  <string name="search_banner_contacts">Permita o acesso aos contatos para pesquisar pessoas.</string>
+  <string name="search_banner_contacts">Permita o acesso aos contatos para pesquisar por nome ou número.</string>
   <string name="search_banner_calendar">Permita o acesso à Agenda para pesquisar eventos.</string>
-  <string name="search_banner_files">Permita o acesso à mídia para pesquisar arquivos.</string>
+  <string name="search_banner_files">Permita o acesso a fotos, vídeos e músicas para pesquisar arquivos.</string>
   <string name="search_banner_contacts_blocked">A permissão de contatos está desativada. Ative-a nas Configurações.</string>
   <string name="search_banner_open_settings">Abrir configurações</string>
   <string name="search_banner_allow">Permitir</string>

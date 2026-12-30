@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">DastLauncher képernyőzár</string>
-  <string name="lock_service_description">Kézmozdulattal zárolja a képernyőt. Soha nem olvassa ki a képernyőn látható szöveget, nem követi a gépelést, és nem néz bele az alkalmazásokba.</string>
+  <string name="lock_service_description">Kézmozdulattal zárolja a képernyőt. Nem olvassa a képernyő tartalmát, a beírt szöveget vagy az alkalmazások adatait.</string>
   <string name="pin_request_title">Hozzáadás a kedvencekhez?</string>
   <string name="pin_request_from_app">Forrás: %1$s</string>
   <string name="pin_request_add">Hozzáadás</string>
@@ -10,18 +10,18 @@
   <string name="pin_request_close">Bezárás</string>
   <string name="pin_request_already_pinned">Már a kedvencek között van</string>
   <string name="pin_request_cannot_add">A parancsikon nem adható hozzá</string>
-  <string name="pin_request_private_space">A Privát tér parancsikonjai nem adhatók hozzá</string>
+  <string name="pin_request_private_space">A privát területről nem adhat hozzá parancsikont</string>
   <string name="pin_request_work_profile">Munkahelyi</string>
   <string name="pin_request_widget_title">Widget hozzáadása a kezdőképernyőhöz?</string>
   <string name="pin_request_add_widget">Widget hozzáadása</string>
   <string name="pin_request_widget_cannot_add">A widget nem adható hozzá</string>
   <string name="crash_title">A DastLauncher váratlanul leállt</string>
-  <string name="crash_body">Az alkalmazás kétszer egymás után bezárult. Megpróbálhatja újra, másolhatja a személyes szöveg nélküli technikai naplót, vagy alaphelyzetbe állíthatja az adatokat.</string>
+  <string name="crash_body">Az alkalmazás egymás után kétszer bezárult. Újra próbálkozhat, kimásolhatja a műszaki naplót, vagy törölheti az alkalmazás adatait. A napló nem tartalmaz személyes szöveget.</string>
   <string name="crash_copy">Napló másolása</string>
   <string name="crash_copied">Napló másolva</string>
   <string name="crash_retry">Újrapróbálás</string>
   <string name="crash_reset">Gyorsítótár és adatok törlése</string>
   <string name="crash_reset_confirm_title">Törli a gyorsítótárat és az adatokat?</string>
-  <string name="crash_reset_confirm_body">Ez törli a DastLauncher beállításait, kedvenceit és gyorsítótárát ezen az eszközön. A telepített alkalmazásai érintetlenek maradnak.</string>
+  <string name="crash_reset_confirm_body">Ezzel törli a DastLauncher beállításait, kedvenceit és gyorsítótárát erről az eszközről. A telepített alkalmazások megmaradnak.</string>
   <string name="crash_reset_confirm">Törlés</string>
 </resources>

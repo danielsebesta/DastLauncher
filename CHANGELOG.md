@@ -3,9 +3,24 @@
 All notable changes to DastLauncher are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
-## [Unreleased]
+## [0.2.0]
+
+### Added
+- Find apps missing an icon in your active packs, choose a replacement and undo it.
+- Preview focus modes, choose a solid Home background, or set a one- or two-hour timer. Apps hidden by the active mode stay out of search, and eligible notifications go to the quiet summary.
+- Try your Home gestures and Dast Button actions in Settings without launching them.
+- Preview icon size and row spacing together and undo the last appearance change.
+- Reset individual channel rules. Snooze an active notification for 15 minutes, an hour or until 6 PM.
+- Group quiet notifications in one silent summary, with an option to clear them and undo.
+- Choose which apps and channels stay in the notification shade, go to the summary or hide on Home.
+- Preview wallpaper dimming while moving the slider.
+- Settings explain how to share weather from Breezy Weather, the recommended weather app.
 
 ### Changed
+- Notification counts change smoothly. A check mark confirms successful actions and replies.
+- A mode now gives Home a solid background instead of changing the phone's wallpaper, so a photo can no longer be chosen for a mode. DastLauncher no longer asks for the permission to set the wallpaper.
+- The notification summary shows sender pictures when available.
+- Switching pages in a widget stack gives one light tick when haptics are on.
 - The Change icon sheet no longer lists Material symbols. A symbol you chose before stays until you pick something else.
 - The clock header shows the temperature and the battery without a dot in front of the number.
 - The media card is a solid card in the colors of your wallpaper, with a hint of the cover next to it. The wallpaper no longer shows through it. The other cards on Home are solid too.
@@ -16,6 +31,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Fixed
 - Swipe down and long press on Home now do what you choose for them in Settings.
+- The star next to an app shortcut adds it to your favorites again instead of saying "Couldn't update shortcut".
 - An app's own themed symbol looks the same in the list, in menus and in the preview, and no longer comes out as an empty plate.
 - Themed icon packs such as Lawnicons show their symbols instead of blank circles.
 - Tapping the weather opens a weather app, also when the weather came from QuickWeather, Breezy Weather or another app that does not say who sent it.

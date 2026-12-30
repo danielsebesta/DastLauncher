@@ -1,0 +1,7 @@
+## New
+- Focus modes with solid backgrounds and one- or two-hour timers.
+- Apps hidden by a mode stay out of search. Their eligible alerts go to the quiet summary.
+- Snooze alerts or reset individual channel rules.
+- Find missing icons and choose replacements.
+- Try gestures and the Dast Button in Settings.
+- Preview icon size and spacing and undo the last appearance change.

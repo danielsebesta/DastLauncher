@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -29,7 +28,6 @@ import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
@@ -52,7 +50,7 @@ internal fun BackupScreen(
             SettingsPageColumn(modifier = Modifier.weight(1f)) {
                 IllustrationImage(
                     Illustration.Backup,
-                    Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
+                    Modifier.align(Alignment.CenterHorizontally),
                 )
                 BackupActionsGroup(!state.isBusy, onEvent, canUndoImport = state.canUndoImport)
                 BackupFileNote()
@@ -62,14 +60,7 @@ internal fun BackupScreen(
                     exit = fadeOut(effects) + shrinkVertically(spatial),
                     label = "backup notice",
                 ) { notice ->
-                    BackupNoticeLine(
-                        notice = notice,
-                        onUndoReset = if (notice == BackupNotice.SettingsReset || notice == BackupNotice.UndoFailed) {
-                            { onEvent(BackupEvent.UndoResetRequested) }
-                        } else {
-                            null
-                        },
-                    )
+                    BackupNoticeLine(notice = notice, onEvent = onEvent)
                 }
             }
             RetainedAnimatedVisibility(
@@ -140,8 +131,8 @@ internal fun BackupFileNote(modifier: Modifier = Modifier) {
 @Composable
 internal fun BackupNoticeLine(
     notice: BackupNotice,
+    onEvent: (BackupEvent) -> Unit,
     modifier: Modifier = Modifier,
-    onUndoReset: (() -> Unit)? = null,
 ) {
     Column(
         modifier = modifier
@@ -150,10 +141,18 @@ internal fun BackupNoticeLine(
             .semantics { liveRegion = LiveRegionMode.Polite },
     ) {
         Text(text = noticeText(notice), style = MaterialTheme.typography.bodyMedium)
-        if (onUndoReset != null) {
-            TextButton(onClick = onUndoReset) {
+        when (notice) {
+            BackupNotice.ResetFailed -> TextButton(onClick = { onEvent(BackupEvent.ResetRequested) }) {
+                Text(stringResource(R.string.wizard_access_retry))
+            }
+
+            BackupNotice.SettingsReset, BackupNotice.UndoFailed -> TextButton(
+                onClick = { onEvent(BackupEvent.UndoResetRequested) },
+            ) {
                 Text(stringResource(R.string.backup_reset_undo))
             }
+
+            else -> Unit
         }
     }
 }
@@ -208,7 +207,7 @@ private fun BackupFileNotePreview() {
 @Preview(widthDp = 360)
 @Composable
 private fun BackupNoticeLinePreview() {
-    DastLauncherTheme { BackupNoticeLine(notice = BackupNotice.Exported("DastLauncher backup 2026-12-13.json")) }
+    DastLauncherTheme { BackupNoticeLine(notice = BackupNotice.ResetFailed, onEvent = {}) }
 }
 
 @Preview(widthDp = 360)

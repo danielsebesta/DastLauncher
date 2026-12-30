@@ -16,6 +16,7 @@ dependencies {
     implementation(project(":core:datastore"))
     implementation(project(":core:model"))
     implementation(project(":data:apps"))
+    implementation(project(":data:library"))
     implementation(libs.androidx.core.ktx)
 
     testImplementation(project(":core:testing"))

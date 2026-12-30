@@ -165,49 +165,16 @@ A note that repeats the title is left out. A row has no values joined with dots,
 - Once read, the tag is ignored until it is taken away, so no other app opens for it.
 - Home reads tags only while a mode has one.
 
-25e. **What a mode changes.** "Favorites in this mode" and "Hidden in this mode" open a list of the apps with a search field.
-- Ticks go into the draft at once; favorites are kept in the order they were ticked. Private Space apps are never offered.
-- A mode without its own favorites keeps those of Home. So a mode that only hides apps or changes the wallpaper never empties Home.
-- "Wallpaper" opens the system photo picker and keeps read access to the chosen picture only.
-- Since Android 13 an app cannot read the current wallpaper, so the wallpaper cannot be put back when the mode ends, and the row says so.
-
-25f. **Introduction to modes** (maintainer request, 2026-12-24). While there is no mode, the Modes page explains modes on four cards, which the user swipes or steps through with "Next".
-- The cards: what a mode is, fewer distractions, the schedule, and the NFC tag (left out on a phone without NFC).
-- Under them, "Work" (weekdays 9–17) and "Evening" (every day 20–23) open the editor with a name and a schedule filled in, and "Add mode" opens an empty one. Nothing is stored before "Save".
-- The cards and their dots move with the expressive scheme, the one exception to calm settings (maintainer request, 2026-12-24).
-- When the first mode is saved, the list replaces the cards.
-- It is the one settings page with text longer than a line (rule 25c).
-
-25g. **Illustrations** are drawn in code with the theme's colors (`Illustration` in `:core:designsystem`).
-- Colors: strong blue is `primary`, light blue `primaryContainer`, cream `tertiaryContainer`, outlines `onSurface`.
-- They show only what carries meaning: the phone on its backdrop and symbols from the Material icons, with no sparkles, loose lines or dots (maintainer decision, 2026-12-24).
-- They follow the wallpaper, stay legible in the light, dark and pure black themes, and are decorative, so TalkBack skips them.
-- The flower behind the phone turns slowly, once a minute, only while at least half of the picture is on screen. With animations turned off in the system it does not move (maintainer request, 2026-12-24).
-- The dialog that asks for a tag (rule 25d) shows the picture with the back of the phone. In a window lower than 480 dp, or with a font scale of 1.5 or more, it shows only an NFC icon, so there is room for the instructions.
-- Other illustrations are on: the origin, home app and access steps of the setup guide, the guide to restricted settings, What's new, Backup, the steps privacy page, the notification summary without notifications, a folder without visible apps, and a search without results.
-- The origin and access steps of the setup guide leave their picture out under the same conditions as the tag dialog, so the choices stay within reach.
-- The first step of the setup guide keeps its live demo (maintainer request, 2026-12-24).
-
-25h. **A mode and Do Not Disturb** (maintainer request, 2026-12-25). "When Do Not Disturb is on" in the mode editor turns the mode on together with the phone's Do Not Disturb.
-- It does not matter who turned Do Not Disturb on: the user, a schedule of the system or a system mode.
-- The launcher changes nothing in the phone; it only reads the state, and that needs no permission. While no mode uses it, it is not read at all.
-- The order of priority is: a mode pinned by hand, then the tag, then Do Not Disturb, then the schedule.
-- Do Not Disturb turning on or off ends the mode of a tag, as the start or end of a schedule does.
-- Only one mode at a time follows Do Not Disturb. The switch moves to the mode saved last.
-- The schedule and this switch are both in the group "Automatic".
-
-26. Every change takes effect immediately and is saved; there is no Save button. If a value fails to save, it reverts and a snackbar says so.
-27. Controls:
-    - a switch row for on/off (the whole row toggles);
-    - a slider with its value shown for ranges, where whatever the page or sheet shows of the change follows the thumb at every step and never waits for the finger to lift;
-    - a connected button group for two to four short exclusive choices;
-    - a list picker (a row that shows the value and opens a dialog of radio buttons that applies on tap) for longer choices;
-    - a reorderable list with drag handles and move actions for ordered choices;
-    - the app picker for app targets.
-
-    Destructive actions are error-colored text buttons with a confirmation dialog.
-28. Theme and wallpaper, Icons, Text and language, and Home screen open with a live sample pane of home over the real wallpaper, which redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge. Alphabet rail opens with a card that shows the upper part of the rail in its real size, with the letters the user has, on the chosen side. The card follows the "Letter size" and "Letter spacing" sliders while they move, and the choice is saved when the finger lifts.
-29. **Post-1.0** (PLAN section 3; 1.0 settings are one pane at every width). On windows 840 dp and wider, settings use list-detail: sections on the start side and the open section beside them; neither pane spans a hinge. Narrower windows show one pane at a time. Settings follow the layout direction and are not mirrored by thumb side, because they are read, not operated by the thumb.
+25e. **What a mode changes.** "Favorites in this mode" and "Hidden in this mode" open a list of the apps with a search field; ticks go into the draft at once, favorites in the order they were ticked. Private Space apps are never offered. A mode without favorites of its own keeps those of Home, so a mode that only hides apps or changes the wallpaper never empties Home. Choose the system wallpaper, pure black, the theme surface, slate, moss or clay. Solid backgrounds are drawn only on Home, with status bar icon contrast based on the background.
+25f. **Introduction to modes** (maintainer request, 2026-12-24). While there is no mode, the Modes page explains them on four cards to swipe or to walk through with "Next": what a mode is, fewer distractions, the schedule, and the NFC tag (left out on a phone without NFC). Under them, "Work" (weekdays 9–17) and "Evening" (every day 20–23) open the editor with a name and a schedule filled in, and "Add mode" an empty one; nothing is stored before "Save". The cards and their dots move with the expressive scheme, the one exception to calm settings (maintainer request, 2026-12-24). With the first mode saved the cards give way to the list. It is the one settings page with text longer than a line (rule 25c).
+25f.1. **Mode previews** are available from the mode list and Home switcher. Preview the visible app favourites, app list, wallpaper and dimming without changing the active mode. A preview omits Private Space, hidden apps and paused profiles. It never launches an app or sets a wallpaper.
+25f.2. **Focus timer.** Pin a mode indefinitely or start it for one or two hours from the Home mode switcher. When the timer ends, reevaluate automatic activation. A manual pin or timer takes priority over NFC, then Do Not Disturb, then a time schedule. Apps hidden by the active mode stay out of app and shortcut results. New eligible notifications from those apps go to the quiet summary. Urgent alerts, conversations and app exceptions that keep notifications in the shade retain their original delivery.
+25g. **Illustrations** are compact, decorative drawings in `:core:designsystem`. Each scene has one subject on a soft scalloped background. Only the NFC guide shows a phone, to explain where to hold the tag. Use the wallpaper theme’s `primaryContainer`, `primary`, `tertiary` and `onTertiary` roles, including in dark and pure black themes. The 128 × 88 drawing uses a width of 112 dp in empty states, sheets and settings, and 144 dp in setup and mode guides. TalkBack skips the artwork. The background turns once a minute while at least half the picture is visible and stays still with animations disabled. The dialog that asks for a tag (rule 25d) shows the one with the back of the phone, or only an NFC icon in a window lower than 480 dp or with a font scale of 1.5 or more, so the instructions keep their room. Others stand on the origin, home app, and access steps of the setup guide, the guide to restricted settings, What's new, Backup, the steps privacy page, the notification summary without notifications, a folder without visible apps, and a search without results. The origin, home app and access steps of the setup guide leave their picture out under the same conditions as the tag dialog, so the choices stay in reach. The first step of the setup guide keeps its live demo (maintainer request, 2026-12-24).
+25h. **A mode and Do Not Disturb** (maintainer request, 2026-12-25). "When Do Not Disturb is on" in the mode editor turns the mode on with the phone's Do Not Disturb, whoever turned that on: the user, a schedule of the system or a system mode. Nothing is changed in the phone, only read, and that needs no permission; while no mode uses it, it is not read at all. The order is: a mode pinned by hand, then the tag, then Do Not Disturb, then the schedule; Do Not Disturb turning on or off ends the mode of a tag, as the start or end of a schedule does. One mode at a time follows it, and the switch moves to the mode saved last. The schedule and this switch share the group "Automatic".
+26. Every change takes effect immediately and is saved; there is no Save button. A value that fails to save reverts and a snackbar says so.
+27. Controls: a switch row for on/off (the whole row toggles); a slider with its value shown for ranges, where whatever the page or sheet shows of the change follows the thumb at every step and never waits for the finger to lift; a connected button group for two to four short exclusive choices; a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices; a reorderable list with drag handles and move actions for ordered choices; the app picker for app targets. Destructive actions are error-coloured text buttons with a confirmation dialog.
+28. Theme and wallpaper, Icons, Text and language, and Home screen open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge. Alphabet rail opens with a card that shows the upper part of the rail in its real size, with the letters the user has, on the chosen side; it follows the "Letter size" and "Letter spacing" sliders while they move, and the choice is saved when the finger lifts.
+29. **Post-1.0** (PLAN section 3; 1.0 settings are one pane at every width). On windows 840 dp and wider, settings use list-detail: sections on the start side, the open section beside them; neither pane spans a hinge. Narrower windows show one pane at a time. Settings follow the layout direction and are not mirrored by thumb side, because they are read, not thumbed.
 30. Settings stay calm: standard motion only, no expressive shapes. The one exception is the rail in the Alphabet rail preview, which spreads on the expressive spring as the rail on Home does, and at once with animations off.
 
 ### Settings search

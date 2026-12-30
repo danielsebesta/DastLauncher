@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.NoticeOptions
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
@@ -15,6 +17,8 @@ import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 data class SettingsUiState(
     val page: SettingsPage = SettingsPage.Root,
     val appearance: AppearanceSettings = AppearanceSettings(),
+    val sampleApps: List<AppEntry> = emptyList(),
+    val canUndoAppearance: Boolean = false,
     val home: HomeSettings = HomeSettings(),
     val gestures: GestureBindings = GestureBindings.Defaults,
     val gestureAppOptions: List<GestureAppOption> = emptyList(),
@@ -24,6 +28,7 @@ data class SettingsUiState(
     val notificationAccessGranted: Boolean = false,
     val notificationAccessOutsideStore: Boolean = false,
     val respectDoNotDisturb: Boolean = true,
+    val noticeApps: List<NoticeOptions> = emptyList(),
     val summarySchedule: SummarySchedule = SummarySchedule(),
     val webEngineId: String = WebEngine.Default.id,
     val searchContacts: Boolean = true,

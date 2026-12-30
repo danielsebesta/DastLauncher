@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">כללי התראות</string>
+  <string name="ui_rules_whole_app">כל ההתראות מהאפליקציה הזו</string>
+  <string name="ui_rules_channel">הערוץ הזה</string>
+  <string name="ui_rules_default">שימוש בהתנהגות ברירת המחדל</string>
+  <string name="ui_rules_normal">השארה בלוח ההתראות</string>
+  <string name="ui_rules_summary">העברה לסיכום השקט</string>
+  <string name="ui_rules_hide">הסתרה במסך הבית</string>
+  <string name="ui_rules_system">הגדרות ההתראות של Android</string>
+  <string name="ui_rules_reset">איפוס כללי הערוצים</string>
+  <string name="ui_rules_disabled">כדי להשתמש בסיכום, יש להפעיל את „קיבוץ התראות שקטות”.</string>
+  <string name="ui_rules_protected">ההתראות מהאפליקציה הזו תמיד נשארות בלוח ההתראות.</string>
+  <string name="ui_rules_description">הכללים חלים על התראות חדשות. שיחות טלפון, התכתבויות והתראות דחופות נשארות בלוח ההתראות.</string>
+  <string name="ui_rules_search">חיפוש אפליקציה</string>
+  <string name="ui_rules_channels">כללי ערוצים מותאמים אישית</string>
+  <string name="ui_rules_clear_quiet">ניקוי ההתראות השקטות</string>
+  <string name="ui_rules_cleared">ההתראות השקטות נוקו</string>
+  <string name="ui_rules_undo">ביטול</string>
+  <string name="ui_rules_close">סגירה</string>
+</resources>

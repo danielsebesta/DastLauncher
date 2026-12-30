@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">A moment before %1$s</string>
+  <string name="usagebreaker_finished">You can open %1$s now</string>
   <string name="usagebreaker_message">Take a breath before opening.</string>
   <string name="usagebreaker_breathe_in">Breathe in</string>
   <string name="usagebreaker_breathe_out">Breathe out</string>

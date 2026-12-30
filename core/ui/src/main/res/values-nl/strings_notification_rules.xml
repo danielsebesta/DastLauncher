@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">Meldingsregels</string>
+  <string name="ui_rules_whole_app">Alle meldingen van deze app</string>
+  <string name="ui_rules_channel">Dit kanaal</string>
+  <string name="ui_rules_default">Standaardgedrag gebruiken</string>
+  <string name="ui_rules_normal">In het meldingenpaneel houden</string>
+  <string name="ui_rules_summary">Naar stil overzicht verplaatsen</string>
+  <string name="ui_rules_hide">Verbergen op startscherm</string>
+  <string name="ui_rules_system">Meldingsinstellingen van Android</string>
+  <string name="ui_rules_reset">Kanaalregels resetten</string>
+  <string name="ui_rules_disabled">Zet ‘Stille meldingen bundelen’ aan om het overzicht te gebruiken.</string>
+  <string name="ui_rules_protected">Meldingen van deze app blijven altijd in het meldingenpaneel.</string>
+  <string name="ui_rules_description">De regels gelden voor nieuwe meldingen. Oproepen, gesprekken en dringende waarschuwingen blijven in het meldingenpaneel.</string>
+  <string name="ui_rules_search">App zoeken</string>
+  <string name="ui_rules_channels">Aangepaste kanaalregels</string>
+  <string name="ui_rules_clear_quiet">Stille meldingen wissen</string>
+  <string name="ui_rules_cleared">Stille meldingen gewist</string>
+  <string name="ui_rules_undo">Ongedaan maken</string>
+  <string name="ui_rules_close">Sluiten</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Hintergrund</string>
+  <string name="settings_mode_black">Reines Schwarz</string>
+  <string name="settings_mode_surface">Designfarbe</string>
+  <string name="settings_mode_slate">Schiefer</string>
+  <string name="settings_mode_moss">Moos</string>
+  <string name="settings_mode_clay">Ton</string>
+</resources>

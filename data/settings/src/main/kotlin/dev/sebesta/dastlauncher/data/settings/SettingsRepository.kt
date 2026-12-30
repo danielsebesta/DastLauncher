@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.data.settings
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -31,6 +32,7 @@ interface SettingsRepository {
         setIconShape(next.iconShape)
         setFont(next.font)
         setFontSize(next.fontSize)
+        setListDensity(next.listDensity)
         setIconTweaks(next.iconTweaks)
         setOriginalIcons(next.originalIcons)
         next.customFont?.let { setCustomFont(it) }
@@ -47,6 +49,8 @@ interface SettingsRepository {
     suspend fun setFont(font: LauncherFont)
 
     suspend fun setFontSize(size: FontSize) = Unit
+
+    suspend fun setListDensity(density: ListDensity) = Unit
 
     suspend fun setCustomFont(font: CustomFont?) = Unit
 

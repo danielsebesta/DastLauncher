@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.gesture
 
-import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.feature.home.HomeEvent
 
 sealed interface HomePressDecision {
     data object CloseSettings : HomePressDecision
@@ -9,5 +9,5 @@ sealed interface HomePressDecision {
 
     data object ShowHomeAtRest : HomePressDecision
 
-    data class Run(val action: GestureAction) : HomePressDecision
+    data class Run(val event: HomeEvent) : HomePressDecision
 }

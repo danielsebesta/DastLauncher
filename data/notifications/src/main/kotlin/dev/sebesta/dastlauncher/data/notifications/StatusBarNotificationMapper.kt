@@ -8,6 +8,7 @@ import android.service.notification.StatusBarNotification
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppDisplayName
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.NoticeOptions
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
@@ -41,6 +42,15 @@ internal class StatusBarNotificationMapper @Inject constructor(
         val facts = profile.id.toLongOrNull()?.let(index::notificationPrivateFacts)
         return IncomingNotification(
             key = notification.key,
+            options = index.entriesOf(notification.packageName, profile.id.toLongOrNull() ?: -1L)
+                .firstOrNull { it.acceptsRules() }?.let {
+                    NoticeOptions(
+                        notification.packageName,
+                        it.label,
+                        notification.notification.channelId,
+                        hints.channelName,
+                    )
+                },
             app = AppTarget(
                 packageName = notification.packageName,
                 label = if (facts.skipLabelLookup(profile.kind, index.status)) {
@@ -54,7 +64,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
             ),
             postedAtMillis = notification.postTime,
             content = contents.read(notification, hints.conversationShortcutId),
-            ranking = NotificationRanking(importance, matchesInterruptionFilter, hints.showsBadge),
+            ranking = NotificationRanking(importance, matchesInterruptionFilter, hints.showsBadge, hints.ranked),
             flags = flagsOf(notification),
             contentIntent = notification.notification.run { contentIntent ?: fullScreenIntent },
             actions = NotificationActionReader.actions(notification.notification, hints.actions),

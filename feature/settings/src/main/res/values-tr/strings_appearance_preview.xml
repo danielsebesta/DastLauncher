@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Simge boyutu ve aralığı</string>
+  <string name="settings_density_compact">Küçük</string>
+  <string name="settings_density_normal">Varsayılan</string>
+  <string name="settings_density_large">Büyük</string>
+  <string name="settings_undo_appearance">Son görünüm değişikliğini geri al</string>
+</resources>

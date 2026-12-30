@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="rule_channel_number">Kanál %1$d</string>
+  <string name="rule_reset_channel">Zrušit pravidlo pro %1$s</string>
+  <string name="rule_no_matches">Žádné výsledky</string>
+</resources>

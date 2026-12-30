@@ -63,38 +63,9 @@ fun UsageBreakerScreen(
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                if (state.canOpenAnyway) Spacer(modifier = Modifier.weight(1f))
                 PauseHeading(state)
-                BreathCircle(state)
-                Text(
-                    text = stringResource(
-                        if (state.breathPhase == BreathPhase.Inhale) {
-                            R.string.usagebreaker_breathe_in
-                        } else {
-                            R.string.usagebreaker_breathe_out
-                        },
-                    ),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                val progressDescription = stringResource(R.string.usagebreaker_progress, state.appLabel)
-                val secondsDescription = stringResource(R.string.usagebreaker_seconds_remaining, state.remainingSeconds)
-                LinearProgressIndicator(
-                    progress = { state.progress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = Spacing.Large)
-                        .semantics {
-                            contentDescription = progressDescription
-                            stateDescription = secondsDescription
-                            progressBarRangeInfo = ProgressBarRangeInfo(state.progress, 0f..1f)
-                        },
-                )
-                Text(
-                    text = stringResource(R.string.usagebreaker_progress, state.appLabel),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = Spacing.Small),
-                )
+                if (!state.canOpenAnyway) PauseCountdown(state)
                 Spacer(modifier = Modifier.weight(1f))
                 Spacer(modifier = Modifier.height(Spacing.ExtraLarge))
                 PauseActions(state, onEvent)
@@ -105,18 +76,57 @@ fun UsageBreakerScreen(
 
 @Composable
 private fun PauseHeading(state: UsageBreakerUiState) {
+    val title = if (state.canOpenAnyway) R.string.usagebreaker_finished else R.string.usagebreaker_title
+    Text(
+        text = stringResource(title, state.appLabel),
+        style = MaterialTheme.typography.headlineSmall,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.semantics {
+            heading()
+            if (state.canOpenAnyway) liveRegion = LiveRegionMode.Polite
+        },
+    )
+}
+
+@Composable
+private fun PauseCountdown(state: UsageBreakerUiState) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = stringResource(R.string.usagebreaker_title, state.appLabel),
-            style = MaterialTheme.typography.headlineSmall,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
-        )
         Text(
             text = stringResource(R.string.usagebreaker_message),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = Spacing.Small),
+        )
+        BreathCircle(state)
+        Text(
+            text = stringResource(
+                if (state.breathPhase == BreathPhase.Inhale) {
+                    R.string.usagebreaker_breathe_in
+                } else {
+                    R.string.usagebreaker_breathe_out
+                },
+            ),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        val progressDescription = stringResource(R.string.usagebreaker_progress, state.appLabel)
+        val secondsDescription = stringResource(R.string.usagebreaker_seconds_remaining, state.remainingSeconds)
+        LinearProgressIndicator(
+            progress = { state.progress },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = Spacing.Large)
+                .semantics {
+                    contentDescription = progressDescription
+                    stateDescription = secondsDescription
+                    progressBarRangeInfo = ProgressBarRangeInfo(state.progress, 0f..1f)
+                },
+        )
+        Text(
+            text = progressDescription,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = Spacing.Small),
         )
     }

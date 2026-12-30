@@ -3,17 +3,16 @@ package dev.sebesta.dastlauncher.feature.settings.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
-import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
@@ -28,6 +27,7 @@ internal fun ThemeSettingsPage(
 ) {
     var choosingTheme by rememberSaveable { mutableStateOf(false) }
     val appearance = state.appearance
+    var density by remember(appearance.listDensity) { mutableStateOf(appearance.listDensity) }
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
         SettingsCardGroup {
@@ -48,14 +48,22 @@ internal fun ThemeSettingsPage(
                     enabled = enabled && appearance.theme != ThemeMode.Light,
                 )
             }
+            setting(SearchableSetting.ListDensity) {
+                ListDensitySetting(
+                    density = density,
+                    onSelect = {
+                        density = it
+                        onEvent(SettingsEvent.ListDensitySelected(it))
+                    },
+                    enabled = enabled,
+                )
+            }
             setting(SearchableSetting.WallpaperDim) {
-                SettingsSliderRow(
-                    title = stringResource(R.string.settings_wallpaper_dim_title),
-                    value = appearance.homeDimPercent,
-                    valueRange = 0..AppearanceSettings.MAX_HOME_DIM_PERCENT,
-                    step = AppearanceSettings.HOME_DIM_STEP_PERCENT,
-                    valueLabel = { stringResource(R.string.settings_wallpaper_dim_value, it) },
-                    onValueChangeFinished = { onEvent(SettingsEvent.WallpaperDimChanged(it)) },
+                WallpaperDimSetting(
+                    percent = appearance.homeDimPercent,
+                    density = density,
+                    apps = state.sampleApps,
+                    onCommit = { onEvent(SettingsEvent.WallpaperDimChanged(it)) },
                     enabled = enabled,
                 )
             }

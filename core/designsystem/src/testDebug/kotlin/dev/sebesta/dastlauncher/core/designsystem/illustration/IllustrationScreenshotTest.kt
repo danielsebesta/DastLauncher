@@ -3,8 +3,8 @@ package dev.sebesta.dastlauncher.core.designsystem.illustration
 import android.view.View
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
@@ -53,7 +53,7 @@ internal class IllustrationScreenshotTest(private val look: Look) {
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
-                        Illustration.entries.forEach { IllustrationImage(it, Modifier.height(200.dp)) }
+                        Illustration.entries.forEach { IllustrationImage(it, Modifier.width(200.dp)) }
                     }
                 }
             }

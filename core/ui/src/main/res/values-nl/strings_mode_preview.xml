@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_mode_preview">Voorbeeld van %1$s</string>
+  <string name="ui_mode_activate">Modus inschakelen</string>
+  <string name="ui_mode_back">Terug</string>
+  <string name="ui_mode_favourites">Favorieten</string>
+  <string name="ui_mode_apps">Apps</string>
+  <string name="ui_mode_empty">Geen zichtbare apps</string>
+  <string name="ui_mode_loading">Apps laden</string>
+  <string name="ui_mode_wallpaper_missing">Achtergrond niet beschikbaar</string>
+</resources>

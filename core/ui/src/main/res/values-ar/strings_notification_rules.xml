@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">قواعد الإشعارات</string>
+  <string name="ui_rules_whole_app">جميع الإشعارات من هذا التطبيق</string>
+  <string name="ui_rules_channel">هذه القناة</string>
+  <string name="ui_rules_default">استخدام السلوك التلقائي</string>
+  <string name="ui_rules_normal">الإبقاء في لوحة الإشعارات</string>
+  <string name="ui_rules_summary">النقل إلى الملخص الصامت</string>
+  <string name="ui_rules_hide">الإخفاء في الشاشة الرئيسية</string>
+  <string name="ui_rules_system">إعدادات إشعارات Android</string>
+  <string name="ui_rules_reset">إعادة ضبط قواعد القنوات</string>
+  <string name="ui_rules_disabled">لاستخدام الملخص، فعِّل «تجميع الإشعارات الصامتة».</string>
+  <string name="ui_rules_protected">تبقى إشعارات هذا التطبيق دائمًا في لوحة الإشعارات.</string>
+  <string name="ui_rules_description">تنطبق القواعد على الإشعارات الجديدة. تبقى المكالمات والمحادثات والتنبيهات العاجلة في لوحة الإشعارات.</string>
+  <string name="ui_rules_search">البحث عن تطبيق</string>
+  <string name="ui_rules_channels">قواعد القنوات المخصّصة</string>
+  <string name="ui_rules_clear_quiet">محو الإشعارات الصامتة</string>
+  <string name="ui_rules_cleared">تم محو الإشعارات الصامتة</string>
+  <string name="ui_rules_undo">تراجع</string>
+  <string name="ui_rules_close">إغلاق</string>
+</resources>

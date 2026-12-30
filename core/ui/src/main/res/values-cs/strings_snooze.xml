@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_snooze">Odložit oznámení</string>
+  <string name="ui_snooze_short">15 minut</string>
+  <string name="ui_snooze_hour">1 hodina</string>
+  <string name="ui_snooze_today">Dnes v %1$s</string>
+  <string name="ui_snooze_tomorrow">Zítra v %1$s</string>
+</resources>

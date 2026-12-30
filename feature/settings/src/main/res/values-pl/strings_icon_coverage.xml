@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_icon_coverage_title">Brakujące ikony</string>
+  <string name="settings_icon_coverage_summary">Wybierz ikony aplikacji, których nie ma w pakiecie</string>
+  <string name="settings_icon_coverage_intro">Aplikacje bez pasującej ikony: %1$d</string>
+  <string name="settings_icon_coverage_loading">Sprawdzanie ikon…</string>
+  <string name="settings_icon_coverage_no_pack_title">Brak aktywnego pakietu</string>
+  <string name="settings_icon_coverage_no_pack_body">Najpierw wybierz pakiet ikon.</string>
+  <string name="settings_icon_coverage_complete_title">Nie brakuje żadnej ikony</string>
+  <string name="settings_icon_coverage_complete_body">Każda aplikacja ma ikonę z pakietu lub własną.</string>
+  <string name="settings_icon_coverage_notice">Zmieniono ikonę aplikacji %1$s</string>
+  <string name="settings_icon_coverage_undo">Cofnij</string>
+  <string name="settings_icon_coverage_suggested">Propozycje</string>
+  <string name="settings_icon_coverage_pack_heading">%1$s (%2$d)</string>
+  <string name="settings_icon_coverage_picker_title">Ikona aplikacji %1$s</string>
+  <string name="settings_icon_coverage_search_hint">Szukaj ikon</string>
+  <string name="settings_icon_coverage_no_match">Brak pasujących ikon</string>
+  <string name="settings_icon_coverage_work_profile">Profil służbowy</string>
+</resources>

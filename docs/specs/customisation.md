@@ -160,7 +160,8 @@ Words used in this spec:
 
 ### 2.7 List density
 
-37. "List density" is a connected button group: Compact, Comfortable (default), Spacious. It sets the minimum row height and the icon size:
+36a. The appearance toolbar can undo the most recent change during the settings session. An external change invalidates a stale undo. The preview uses visible personal apps and updates as the selection changes.
+37. "Icon size and spacing" is a connected button group with Compact, Default and Spacious. It sets the minimum row height and the icon size:
 
 | Density | Minimum row height | Icon size |
 |---|---|---|
@@ -189,7 +190,7 @@ Words used in this spec:
 
 ### 2.9 Wallpaper dim and text on the wallpaper
 
-46. "Wallpaper dim" is a slider from 0 % to 80 % in steps of 5 %, default 25 %, with its value shown.
+46. "Wallpaper dim" is a slider from 0 % to 80 % in steps of 5 %, default 25 %, with its value shown. The sample updates while dragging. The choice is saved on release.
     - It draws a black layer between the wallpaper and everything on home and in the app list.
     - It stays under the overlay of the app list and search (home-and-rail.md rule 31).
     - It is not drawn behind sheets or settings, which have their own scrims and surfaces.

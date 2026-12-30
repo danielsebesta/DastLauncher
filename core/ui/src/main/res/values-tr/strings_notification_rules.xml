@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">Bildirim kuralları</string>
+  <string name="ui_rules_whole_app">Bu uygulamanın tüm bildirimleri</string>
+  <string name="ui_rules_channel">Bu kanal</string>
+  <string name="ui_rules_default">Varsayılan davranışı kullan</string>
+  <string name="ui_rules_normal">Bildirim panelinde tut</string>
+  <string name="ui_rules_summary">Sessiz özete taşı</string>
+  <string name="ui_rules_hide">Ana ekranda gizle</string>
+  <string name="ui_rules_system">Android bildirim ayarları</string>
+  <string name="ui_rules_reset">Kanal kurallarını sıfırla</string>
+  <string name="ui_rules_disabled">Özeti kullanmak için “Sessiz bildirimleri grupla” ayarını açın.</string>
+  <string name="ui_rules_protected">Bu uygulamanın bildirimleri her zaman bildirim panelinde kalır.</string>
+  <string name="ui_rules_description">Kurallar yeni bildirimler için geçerlidir. Aramalar, görüşmeler ve acil uyarılar bildirim panelinde kalır.</string>
+  <string name="ui_rules_search">Uygulama bul</string>
+  <string name="ui_rules_channels">Özel kanal kuralları</string>
+  <string name="ui_rules_clear_quiet">Sessiz bildirimleri temizle</string>
+  <string name="ui_rules_cleared">Sessiz bildirimler temizlendi</string>
+  <string name="ui_rules_undo">Geri al</string>
+  <string name="ui_rules_close">Kapat</string>
+</resources>

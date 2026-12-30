@@ -10,13 +10,11 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
-import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import dev.sebesta.dastlauncher.data.library.LibraryStore
-import dev.sebesta.dastlauncher.data.library.ModesStore
-import dev.sebesta.dastlauncher.data.search.apps.activeModeForSearch
 import dev.sebesta.dastlauncher.data.search.apps.appStandings
 import dev.sebesta.dastlauncher.data.search.apps.privateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.apps.toSearchEntries
@@ -47,7 +45,6 @@ import dev.sebesta.dastlauncher.data.search.tools.TimeZoneConverter
 import dev.sebesta.dastlauncher.data.search.tools.currentClockFormat
 import dev.sebesta.dastlauncher.data.search.tools.currentNumberTools
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -111,16 +108,14 @@ internal interface SearchModule {
             index: AppIndexRepository,
             factory: EntryProviderFactory,
             @SearchScope scope: CoroutineScope,
-            modesStore: ModesStore,
-            modesOverride: ModesOverrideStore,
-            doNotDisturb: DoNotDisturbSource,
+            focusMode: ActiveFocusMode,
             history: LaunchHistory,
             library: LibraryStore,
         ): SearchProvider = factory.create(
             SearchSource.Apps,
             combine(
                 index.index,
-                activeModeForSearch(modesStore.modes, modesOverride.manualModeId, doNotDisturb.doNotDisturbOn),
+                focusMode.mode,
                 appStandings(history.ranked(), library.favourites, library.folders),
             ) { appIndex, mode, standings ->
                 appIndex.toSearchEntries(mode, standings) +
@@ -148,9 +143,7 @@ internal interface SearchModule {
             factory: EntryProviderFactory,
             normalizer: TextNormalizer,
             @SearchScope scope: CoroutineScope,
-            modesStore: ModesStore,
-            modesOverride: ModesOverrideStore,
-            doNotDisturb: DoNotDisturbSource,
+            focusMode: ActiveFocusMode,
         ): SearchProvider {
             val settingPages = LocaleKeyed(context) { it.settingPageShortcuts(normalizer) }
             return ShortcutsProvider(
@@ -158,11 +151,7 @@ internal interface SearchModule {
                 shortcuts = shortcuts,
                 factory = factory,
                 scope = scope,
-                activeMode = activeModeForSearch(
-                    modesStore.modes,
-                    modesOverride.manualModeId,
-                    doNotDisturb.doNotDisturbOn,
-                ),
+                activeMode = focusMode.mode,
                 settingPages = { settingPages.get() },
                 listedShortcuts = library.listedShortcuts,
                 customLabels = library.customLabels,

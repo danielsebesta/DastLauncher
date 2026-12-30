@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_icon_coverage_title">Icone mancanti</string>
+  <string name="settings_icon_coverage_summary">Scegli le icone per le app non incluse nel pacchetto</string>
+  <string name="settings_icon_coverage_intro">App senza icona corrispondente: %1$d</string>
+  <string name="settings_icon_coverage_loading">Verifica delle icone…</string>
+  <string name="settings_icon_coverage_no_pack_title">Nessun pacchetto attivo</string>
+  <string name="settings_icon_coverage_no_pack_body">Prima scegli un pacchetto di icone.</string>
+  <string name="settings_icon_coverage_complete_title">Non manca nessuna icona</string>
+  <string name="settings_icon_coverage_complete_body">Ogni app ha un’icona del pacchetto o personalizzata.</string>
+  <string name="settings_icon_coverage_notice">Icona di %1$s modificata</string>
+  <string name="settings_icon_coverage_undo">Annulla</string>
+  <string name="settings_icon_coverage_suggested">Suggerimenti</string>
+  <string name="settings_icon_coverage_pack_heading">%1$s (%2$d)</string>
+  <string name="settings_icon_coverage_picker_title">Icona di %1$s</string>
+  <string name="settings_icon_coverage_search_hint">Cerca icone</string>
+  <string name="settings_icon_coverage_no_match">Nessuna icona corrispondente</string>
+  <string name="settings_icon_coverage_work_profile">Profilo di lavoro</string>
+</resources>

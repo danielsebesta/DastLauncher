@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Icon size and spacing</string>
+  <string name="settings_density_compact">Compact</string>
+  <string name="settings_density_normal">Default</string>
+  <string name="settings_density_large">Spacious</string>
+  <string name="settings_undo_appearance">Undo last appearance change</string>
+</resources>

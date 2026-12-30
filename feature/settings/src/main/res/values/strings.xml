@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Previews, unread badges, and media controls</string>
   <string name="settings_notifications_dnd_title">Respect Do Not Disturb</string>
   <string name="settings_summary_enabled_title">Scheduled summary</string>
+  <string name="settings_summary_quiet_title">Group quiet notifications</string>
+  <string name="settings_summary_quiet_detail">Move low-priority notifications into one silent summary. They may appear briefly. The list is lost if the launcher stops.</string>
   <string name="settings_summary_times_title">Summary times</string>
   <string name="settings_summary_permission_title">Allow notifications?</string>
   <string name="settings_summary_permission_message">Needed to post scheduled summaries with only unread counts.</string>

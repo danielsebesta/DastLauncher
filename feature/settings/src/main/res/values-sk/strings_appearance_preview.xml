@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Veľkosť ikon a rozstupy</string>
+  <string name="settings_density_compact">Malé</string>
+  <string name="settings_density_normal">Predvolené</string>
+  <string name="settings_density_large">Veľké</string>
+  <string name="settings_undo_appearance">Vrátiť poslednú zmenu vzhľadu</string>
+</resources>

@@ -55,7 +55,7 @@ internal fun PrivateSpaceHeader(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = Sizes.HomeRowMinHeight)
+            .heightIn(min = DastTheme.listDensity.rowMinHeight)
             .fadesWith(alpha)
             .padding(vertical = HomeTokens.RowVerticalPadding),
     ) {

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Rozmiar ikon i odstępy</string>
+  <string name="settings_density_compact">Małe</string>
+  <string name="settings_density_normal">Domyślne</string>
+  <string name="settings_density_large">Duże</string>
+  <string name="settings_undo_appearance">Cofnij ostatnią zmianę wyglądu</string>
+</resources>

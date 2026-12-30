@@ -86,7 +86,15 @@ internal fun RowNotificationsBlock(
     var expanded by rememberSaveable { mutableStateOf(false) }
     val undo = rememberNotificationDismissUndo { key -> onEvent(AppPopupEvent.DismissNotification(key)) }
     val ordered = notifications.filterNot { it.silent } + notifications.filter { it.silent }
-    LaunchedEffect(ordered) { undo.retain(ordered.map { it.key }.toSet()) }
+    val drafts = remember { mutableMapOf<String, ReplyDraft>() }
+    LaunchedEffect(ordered) {
+        val keys = ordered.map { it.key }.toSet()
+        undo.retain(keys)
+        drafts.keys.retainAll(keys)
+    }
+    LaunchedEffect(replies) {
+        replies.forEach { (key, status) -> if (status == ReplyStatus.Sent) drafts[key]?.finish() }
+    }
     val shown = if (expanded || notificationsOnly) ordered else ordered.take(PopupMetrics.MAX_NOTIFICATION_CARDS)
     val visible = shown.filter { it.key !in undo.hidden }
     val clearable = ordered.filter { it.clearable && it.key !in undo.hidden }.map { it.key }
@@ -94,6 +102,7 @@ internal fun RowNotificationsBlock(
         nowMillis = rememberTickingNow(nowMillis, ticks = notifications.any { it.chronometer != null }),
         onEvent = onEvent,
         undo = undo,
+        drafts = drafts,
         segmented = segmented,
         replies = replies,
         performed = performed,
@@ -119,10 +128,11 @@ internal fun RowNotificationsBlock(
     }
 }
 
-private data class CardParams(
+private class CardParams(
     val nowMillis: Long,
     val onEvent: (AppPopupEvent) -> Unit,
     val undo: NotificationDismissUndo,
+    val drafts: MutableMap<String, ReplyDraft>,
     val segmented: Boolean,
     val replies: Map<String, ReplyStatus>,
     val performed: Map<String, String>,
@@ -182,7 +192,7 @@ private fun NotificationEntry(
         label = "row notification",
     ) {
         val dismissed = notification.key in params.undo.pending || notification.key in params.undo.hidden
-        val draft = remember(notification.key) { ReplyDraft() }
+        val draft = remember(notification.key) { params.drafts.getOrPut(notification.key, ::ReplyDraft) }
         AnimatedContent(
             targetState = dismissed,
             transitionSpec = {

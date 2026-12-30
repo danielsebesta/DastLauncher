@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_snooze">דחיית ההתראה</string>
+  <string name="ui_snooze_short">15 דקות</string>
+  <string name="ui_snooze_hour">שעה</string>
+  <string name="ui_snooze_today">היום בשעה %1$s</string>
+  <string name="ui_snooze_tomorrow">מחר בשעה %1$s</string>
+</resources>

@@ -10,4 +10,5 @@
   <string name="usagebreaker_open_anyway_waiting">K dispozícii za %1$d s</string>
   <string name="usagebreaker_skip_pause">Preskočiť pauzu</string>
   <string name="usagebreaker_not_now">Teraz nie</string>
+    <string name="usagebreaker_finished">Teraz môžete otvoriť aplikáciu %1$s</string>
 </resources>

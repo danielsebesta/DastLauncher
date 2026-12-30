@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.rail.AlphabetRail
@@ -24,6 +25,7 @@ internal fun HomeRail(
     modifier: Modifier = Modifier,
     restVisibility: () -> Float = { 1f },
     keepsBackAway: Boolean = false,
+    backdrop: Backdrop = Backdrop.Wallpaper,
 ) {
     AlphabetRail(
         entries = entries,
@@ -37,6 +39,7 @@ internal fun HomeRail(
             .testTag(HomeTestTags.RAIL)
             .then(if (keepsBackAway) Modifier.systemGestureExclusion() else Modifier),
         restVisibility = restVisibility,
+        backdrop = backdrop,
     )
 }
 

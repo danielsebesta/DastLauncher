@@ -42,7 +42,7 @@ internal sealed interface ResultItem {
         override val key: String get() = "loading"
     }
 
-    data class NoResults(val text: String) : ResultItem {
+    data class NoResults(val text: String, val showWebHint: Boolean) : ResultItem {
         override val key: String get() = "none"
     }
 

@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
@@ -52,6 +53,8 @@ internal class FakeRowNotificationsSource : RowNotificationsSource {
     val openable = mutableSetOf<String>()
     val opened = mutableListOf<String>()
     val dismissed = mutableListOf<String>()
+    val clearedCollected = mutableListOf<Set<String>>()
+    val ruleChanges = mutableListOf<NoticeRuleChange>()
 
     override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = MutableStateFlow(emptyMap())
 
@@ -64,6 +67,17 @@ internal class FakeRowNotificationsSource : RowNotificationsSource {
 
     override fun dismiss(key: String) {
         dismissed += key
+    }
+
+    override fun changeRule(change: NoticeRuleChange) {
+        ruleChanges += change
+    }
+
+    override fun clearCollected(keys: Set<String>) {
+        clearedCollected += keys
+        sheetState.value = sheetState.value.mapValues { (_, sheet) ->
+            sheet.copy(primary = sheet.primary.filterNot { it.collected && it.key in keys })
+        }
     }
 
     fun show(vararg sheets: AppSheet) {

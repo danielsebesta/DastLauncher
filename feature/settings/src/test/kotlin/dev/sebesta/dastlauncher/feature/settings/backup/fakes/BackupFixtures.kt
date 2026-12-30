@@ -88,10 +88,12 @@ internal object BackupFixtures {
 }
 
 internal class FakeExportRequests : ExportRequestSource {
+    var failure: Exception? = null
     var writtenOn: LocalDate? = null
         private set
 
     override suspend fun exportRequest(writtenOn: LocalDate): ExportRequest {
+        failure?.let { throw it }
         this.writtenOn = writtenOn
         return BackupFixtures.exportRequest(writtenOn)
     }

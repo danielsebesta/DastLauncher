@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
 
 sealed interface AppPopupEvent {
@@ -82,6 +84,12 @@ sealed interface AppPopupEvent {
     data object DismissNotice : AppPopupEvent
 
     data object MoreOptions : AppPopupEvent
+
+    data class Snooze(val key: String, val duration: NoticeSnooze) : AppPopupEvent {
+        override fun toString() = "Snooze(duration=$duration)"
+    }
+
+    data class RuleChanged(val change: NoticeRuleChange) : AppPopupEvent
 
     data class OpenNotification(val key: String) : AppPopupEvent
 

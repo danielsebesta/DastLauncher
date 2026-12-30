@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Előnézetek, olvasatlan jelvények és médiavezérlők</string>
   <string name="settings_notifications_dnd_title">Ne zavarjanak figyelembevétele</string>
   <string name="settings_summary_enabled_title">Ütemezett összefoglaló</string>
+  <string name="settings_summary_quiet_title">Csendes értesítések együtt</string>
+  <string name="settings_summary_quiet_detail">Az alacsony prioritású értesítések egyetlen csendes összesítőbe kerülnek. Rövid időre megjelenhetnek. Az indító leállásakor a lista elvész.</string>
   <string name="settings_summary_times_title">Összefoglaló időpontjai</string>
   <string name="settings_summary_permission_title">Engedélyezi az értesítéseket?</string>
   <string name="settings_summary_permission_message">Csak az olvasatlanok számát tartalmazó ütemezett összefoglalók küldéséhez kell.</string>

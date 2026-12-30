@@ -18,7 +18,6 @@ internal fun ModesSettingsPage(
     onDeleteMode: (String) -> Unit,
     onPickFavourites: () -> Unit,
     onPickHide: () -> Unit,
-    onChooseWallpaper: () -> Unit,
     onBindTag: () -> Unit,
     modifier: Modifier = Modifier,
     highlight: SearchableSetting? = null,
@@ -56,7 +55,6 @@ internal fun ModesSettingsPage(
                 nfcAvailable = state.nfcAvailable,
                 onPickFavourites = onPickFavourites,
                 onPickHide = onPickHide,
-                onChooseWallpaper = onChooseWallpaper,
                 onBindTag = onBindTag,
                 onSave = { saved ->
                     onSaveMode(saved)

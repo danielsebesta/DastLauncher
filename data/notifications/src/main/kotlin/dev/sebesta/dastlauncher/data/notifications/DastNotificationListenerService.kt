@@ -50,6 +50,8 @@ class DastNotificationListenerService : NotificationListenerService() {
 
     @Inject internal lateinit var companions: InMemoryCompanionBatteries
 
+    @Inject internal lateinit var quiet: QuietRouting
+
     private var intentHandler: NotificationIntentHandler? = null
 
     private val resyncs = ResyncWorker(RESYNC_COALESCE_MS, ::readActive)
@@ -97,13 +99,17 @@ class DastNotificationListenerService : NotificationListenerService() {
     }
 
     override fun onListenerConnected() {
-        synchronized(lifecycleLock) { accepting = true }
+        synchronized(lifecycleLock) {
+            if (!accepting) quiet.reset()
+            accepting = true
+        }
         resync()
     }
 
     override fun onListenerDisconnected() {
         synchronized(lifecycleLock) {
             accepting = false
+            quiet.reset()
             notifications.clear()
             companions.clear()
         }
@@ -111,15 +117,22 @@ class DastNotificationListenerService : NotificationListenerService() {
 
     override fun onInterruptionFilterChanged(interruptionFilter: Int) = resync()
 
-    override fun onNotificationPosted(sbn: StatusBarNotification?) = resync()
+    override fun onNotificationPosted(sbn: StatusBarNotification?) {
+        if (sbn != null) runCatching { quiet.posted(sbn, packageName) }
+        resync()
+    }
 
-    override fun onNotificationRemoved(sbn: StatusBarNotification?) = resync()
+    override fun onNotificationRemoved(sbn: StatusBarNotification?) {
+        if (sbn != null) quiet.removed(sbn.key)
+        resync()
+    }
 
     override fun onNotificationRankingUpdate(rankingMap: RankingMap?) = resync()
 
     override fun onDestroy() {
         synchronized(lifecycleLock) {
             accepting = false
+            quiet.reset()
             notifications.clear()
             companions.clear()
         }
@@ -149,12 +162,15 @@ class DastNotificationListenerService : NotificationListenerService() {
                     importance = notificationImportanceOf(scratch.importance.takeIf { ranked }),
                     matchesInterruptionFilter = !ranked || scratch.matchesInterruptionFilter(),
                     labels = labels,
-                    hints = if (ranked) scratch.hints() else NotificationHints(),
+                    hints = if (ranked) scratch.hints() else NotificationHints(ranked = false),
                 )
             }
             synchronized(lifecycleLock) {
                 if (accepting) {
-                    notifications.replaceAll(records, filter)
+                    val moved = runCatching {
+                        quiet.route(records, active.asList(), packageName, ::cancelNotification)
+                    }.getOrDefault(emptySet())
+                    notifications.replaceAll(records.filterNot { it.key in moved }, filter)
                     companions.readFrom(active.asList())
                 }
             }
@@ -173,6 +189,7 @@ private fun NotificationListenerService.Ranking.hints() = NotificationHints(
     conversationShortcutId =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) conversationShortcutInfo?.id else null,
     showsBadge = canShowBadge(),
+    channelName = channel?.name?.toString(),
 )
 
 private const val RESYNC_COALESCE_MS = 250L

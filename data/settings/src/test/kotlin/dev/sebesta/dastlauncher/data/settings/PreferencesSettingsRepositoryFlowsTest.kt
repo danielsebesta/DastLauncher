@@ -377,6 +377,16 @@ class PreferencesSettingsRepositoryFlowsTest {
     }
 
     @Test
+    fun `collecting quiet notifications requires a separate opt in`() = runTest {
+        val harness = Harness()
+        assertEquals(false, harness.repository.summarySchedule.first().collectQuiet)
+        harness.repository.setSummarySchedule(SummarySchedule(collectQuiet = true))
+        assertEquals(SummarySchedule(collectQuiet = true), harness.repository.summarySchedule.first())
+        harness.repository.setSummarySchedule(SummarySchedule(enabled = true))
+        assertEquals(false, harness.repository.summarySchedule.first().collectQuiet)
+    }
+
+    @Test
     fun `summary schedule writes canonical form and reads back`() = runTest {
         val harness = Harness()
         val messy = SummarySchedule(

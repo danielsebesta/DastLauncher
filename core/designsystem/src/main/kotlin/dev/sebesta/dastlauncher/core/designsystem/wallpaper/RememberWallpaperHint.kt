@@ -48,7 +48,7 @@ fun rememberWallpaperHint(): WallpaperHint {
     return hint
 }
 
-internal fun wallpaperHintOrNone(read: () -> WallpaperColors?): WallpaperHint =
+fun wallpaperHintOrNone(read: () -> WallpaperColors?): WallpaperHint =
     runCatching(read).getOrNull().toHint()
 
 internal fun estimatesDarkText(colors: List<Color>): Boolean =

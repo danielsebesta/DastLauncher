@@ -24,7 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -218,7 +218,7 @@ private fun RowIcon(app: AppEntry, states: AppRowStates, place: IconPlace?) {
         label = app.label,
         modifier = placed
             .then(if (states.dimmed) Modifier.graphicsLayer { alpha = DIMMED_ICON_ALPHA } else Modifier),
-        size = Sizes.HomeRowIcon,
+        size = DastTheme.listDensity.iconSize,
         desaturated = states.suspended,
         badge = when {
             states.showsWorkBadge -> {

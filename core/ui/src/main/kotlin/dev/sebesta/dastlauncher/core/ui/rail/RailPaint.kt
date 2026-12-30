@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.core.ui.rail
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -10,14 +11,18 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import androidx.core.graphics.ColorUtils
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OnWallpaperColors
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.overlayScrimColor
 import dev.sebesta.dastlauncher.core.model.RailLook
 import kotlin.math.roundToInt
 
@@ -58,6 +63,15 @@ class RailPaint(
 }
 
 private const val SHADOW_STEPS = 32
+private const val MIN_LETTER_CONTRAST = 4.5
+
+internal fun ColorScheme.railAccent(): Color {
+    val scrim = overlayScrimColor(this)
+    val backgrounds = listOf(scrim.compositeOver(Color.Black), scrim.compositeOver(Color.White))
+    return listOf(primary, onPrimaryContainer).firstOrNull { candidate ->
+        backgrounds.all { ColorUtils.calculateContrast(candidate.toArgb(), it.toArgb()) >= MIN_LETTER_CONTRAST }
+    } ?: onSurface
+}
 
 @Composable
 fun rememberRailPaint(
@@ -70,7 +84,11 @@ fun rememberRailPaint(
     val onWallpaper = backdrop == Backdrop.Wallpaper
     val scheme = MaterialTheme.colorScheme
     val letters = if (onWallpaper) DastTheme.onWallpaperColors.onWallpaper else scheme.onSurface
-    val highlight = if (onWallpaper) DastTheme.onWallpaperColors.accents.accent else scheme.primary
+    val highlight = if (onWallpaper) {
+        DastTheme.onWallpaperColors.accents.accent
+    } else {
+        remember(scheme) { scheme.railAccent() }
+    }
     val color = animateColorAsState(letters, effects, label = "rail letters")
     val accent = animateColorAsState(
         highlight.takeOrElse { scheme.primary },

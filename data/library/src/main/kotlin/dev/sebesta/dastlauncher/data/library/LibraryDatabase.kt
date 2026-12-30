@@ -18,7 +18,7 @@ import androidx.sqlite.execSQL
         ModeEntity::class,
         ModeEntryEntity::class,
     ],
-    version = 5,
+    version = 7,
     exportSchema = true,
 )
 internal abstract class LibraryDatabase : RoomDatabase() {
@@ -33,6 +33,40 @@ internal abstract class LibraryDatabase : RoomDatabase() {
     abstract fun modeDao(): ModeDao
 
     companion object {
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override suspend fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    """
+                    CREATE TABLE mode_focus (
+                        id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, position INTEGER NOT NULL,
+                        wallpaperRef TEXT, scheduleDays TEXT, scheduleStartMinute INTEGER, scheduleEndMinute INTEGER,
+                        nfcTagId TEXT, followsDoNotDisturb INTEGER NOT NULL DEFAULT 0, background TEXT
+                    )
+                    """.trimIndent(),
+                )
+                connection.execSQL(
+                    """
+                    INSERT INTO mode_focus (
+                        id, name, position, scheduleDays, scheduleStartMinute, scheduleEndMinute,
+                        nfcTagId, followsDoNotDisturb
+                    )
+                    SELECT id, name, position, scheduleDays, scheduleStartMinute, scheduleEndMinute,
+                        nfcTagId, followsDoNotDisturb FROM mode
+                    """.trimIndent(),
+                )
+                connection.execSQL("DROP TABLE mode")
+                connection.execSQL("ALTER TABLE mode_focus RENAME TO mode")
+            }
+        }
+
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override suspend fun migrate(connection: SQLiteConnection) {
+                connection.execSQL("ALTER TABLE `mode` ADD COLUMN `onHeadphones` INTEGER NOT NULL DEFAULT 0")
+                connection.execSQL("ALTER TABLE `mode` ADD COLUMN `onCharging` INTEGER NOT NULL DEFAULT 0")
+                connection.execSQL("ALTER TABLE `mode` ADD COLUMN `bluetoothKey` TEXT")
+            }
+        }
+
         val MIGRATION_4_5 = object : Migration(4, 5) {
             override suspend fun migrate(connection: SQLiteConnection) {
                 connection.execSQL("ALTER TABLE `mode` ADD COLUMN `followsDoNotDisturb` INTEGER NOT NULL DEFAULT 0")

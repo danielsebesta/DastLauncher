@@ -27,6 +27,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
@@ -34,6 +35,10 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.NoticeOptions
+import dev.sebesta.dastlauncher.core.model.NoticeRule
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.core.model.NotificationActionKind
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -58,6 +63,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import dev.sebesta.dastlauncher.core.ui.R as UiR
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w700dp-h900dp-mdpi")
@@ -209,6 +215,31 @@ class RowPopupTest {
     }
 
     @Test
+    fun snoozeTargetsOnlyTheSelectedNotification() {
+        val options = NoticeOptions("maps", "Maps", "news", "News")
+        show(state(notifications = listOf(card("a").copy(options = options))))
+
+        compose.onNodeWithContentDescription(string(UiR.string.ui_rules_title)).performScrollTo().performClick()
+        compose.onNodeWithText(string(UiR.string.ui_snooze)).performScrollTo().performClick()
+        compose.onNodeWithText(string(UiR.string.ui_snooze_short)).performScrollTo().performClick()
+
+        assertEquals(listOf(AppPopupEvent.Snooze("a", NoticeSnooze.QuarterHour)), events)
+    }
+
+    @Test
+    fun theMenuCanKeepAnEntireAppInTheShade() {
+        val options = NoticeOptions("maps", "Maps", "news", "News", collectionEnabled = true)
+        show(state(notifications = listOf(card("a").copy(options = options))))
+
+        compose.onNodeWithContentDescription(string(UiR.string.ui_rules_title)).performScrollTo().performClick()
+        compose.onNodeWithText(string(UiR.string.ui_rules_whole_app)).performClick()
+        compose.onNodeWithText(string(UiR.string.ui_rules_normal)).performScrollTo().performClick()
+
+        val change = NoticeRuleChange(options, NoticeRule.Normal, wholeApp = true)
+        assertEquals(listOf(AppPopupEvent.RuleChanged(change)), events)
+    }
+
+    @Test
     fun aCardOpensAndRunsItsOwnAction() {
         show(state())
 
@@ -342,6 +373,42 @@ class RowPopupTest {
         compose.onNodeWithText(string(R.string.apppopup_reply_sent)).assertIsDisplayed()
 
         show(base)
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
+        assertEquals("", draftText())
+    }
+
+    @Test
+    fun aDraftFollowsItsNotificationBeyondTheFiveCardLimit() {
+        val reply = RowNotificationReply("reply-fifth", "Reply")
+        val cards = (1..4).map { card("n$it") } + card("fifth", reply = reply)
+        show(state(notifications = cards))
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasSetTextAction()).performTextInput(SENTINEL_REPLY_TEXT)
+
+        show(state(notifications = listOf(card("new")) + cards))
+        compose.onNodeWithText("Title fifth").assertDoesNotExist()
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.apppopup_show_all, 6)).performSemanticsAction(SemanticsActions.OnClick)
+
+        assertEquals(SENTINEL_REPLY_TEXT, draftText())
+        compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply))
+            .performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf(AppPopupEvent.ReplyNotification("fifth", "reply-fifth", SENTINEL_REPLY_TEXT)), events)
+    }
+
+    @Test
+    fun removingANotificationDiscardsItsDraftEvenWhenTheKeyIsReused() {
+        val chat = card("chat", reply = RowNotificationReply("reply", "Reply"))
+        val other = card("other")
+        val both = state(notifications = listOf(chat, other))
+        show(both)
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput(SENTINEL_REPLY_TEXT)
+
+        show(state(notifications = listOf(other)))
+        compose.onNodeWithText("Title chat").assertDoesNotExist()
+        show(both)
         compose.onNode(hasSetTextAction()).assertDoesNotExist()
         compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
         assertEquals("", draftText())

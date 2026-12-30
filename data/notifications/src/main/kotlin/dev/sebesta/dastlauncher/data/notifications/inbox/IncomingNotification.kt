@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.notifications.inbox
 
 import android.app.PendingIntent
+import dev.sebesta.dastlauncher.core.model.NoticeOptions
 
 internal data class IncomingNotification(
     val key: String,
@@ -12,6 +13,7 @@ internal data class IncomingNotification(
     val contentIntent: PendingIntent? = null,
     val actions: List<IncomingAction> = emptyList(),
     val replyAction: IncomingReplyAction? = null,
+    val options: NoticeOptions? = null,
 ) {
     override fun toString(): String =
         "IncomingNotification(keyHash=${key.hashCode()}, app=$app, postedAtMillis=$postedAtMillis, " +

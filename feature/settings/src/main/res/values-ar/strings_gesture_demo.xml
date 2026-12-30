@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">تجربة إيماءة</string>
+  <string name="settings_gesture_demo_hint">مرّر هنا أو انقر مرتين أو اضغط مطولًا. لن تُنفّذ أي إجراءات.</string>
+  <string name="settings_gesture_demo_press_home">تجربة زر الشاشة الرئيسية</string>
+  <string name="settings_gesture_demo_no_action">لم يُحدّد إجراء</string>
+  <string name="settings_gesture_demo_would_run">الإجراء المحدّد: %1$s</string>
+  <string name="settings_gesture_demo_pane">مساحة لتجربة الإيماءات</string>
+  <string name="settings_gesture_demo_sample_app">الكاميرا</string>
+  <string name="settings_dast_demo_sample">تجربة زر Dast</string>
+  <string name="settings_dast_demo_hint">انقر أو مرّر للأعلى أو اضغط مطولًا لمعرفة الإجراء المحدّد.</string>
+  <string name="settings_dast_demo_choose">اختيار إجراء</string>
+</resources>

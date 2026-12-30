@@ -43,35 +43,30 @@ internal fun SummarySettingsGroup(
 ) {
     val schedule = state.summarySchedule
     var explaining by rememberSaveable { mutableStateOf(false) }
+    var requestingQuiet by rememberSaveable { mutableStateOf(false) }
     var refused by rememberSaveable { mutableStateOf(false) }
     var accessCardDismissed by rememberSaveable { mutableStateOf(false) }
     val permission = rememberSummaryNotificationPermission { result ->
         refused = !result
-        if (result) onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)))
+        if (result) {
+            val updated = if (requestingQuiet) schedule.copy(collectQuiet = true) else schedule.copy(enabled = true)
+            onEvent(SettingsEvent.SummaryScheduleChanged(updated))
+        }
     }
     var bannerDismissed by rememberSaveable(permission.granted) { mutableStateOf(false) }
-    val blocked = summaryBlockedBannerShown(refused, schedule.enabled, permission.granted, bannerDismissed)
+    val active = schedule.enabled || schedule.collectQuiet
+    val blocked = summaryBlockedBannerShown(refused, active, permission.granted, bannerDismissed)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-        SettingsCardGroup {
-            setting(SearchableSetting.NotificationSummary) {
-                SettingsSwitchRow(
-                    title = stringResource(R.string.settings_summary_enabled_title),
-                    checked = schedule.enabled,
-                    onCheckedChange = { on ->
-                        when {
-                            !on -> onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = false)))
-
-                            permission.granted -> onEvent(
-                                SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)),
-                            )
-
-                            else -> explaining = true
-                        }
-                    },
-                    enabled = !state.isLoading,
-                )
+        SummarySwitches(schedule, enabled = !state.isLoading) { on, quiet ->
+            if (on && (quiet || !permission.granted)) {
+                requestingQuiet = quiet
+                explaining = true
+            } else {
+                val updated = if (quiet) schedule.copy(collectQuiet = on) else schedule.copy(enabled = on)
+                onEvent(SettingsEvent.SummaryScheduleChanged(updated))
             }
         }
+        NotificationRulesRow(state.noticeApps, onEvent)
         if (blocked) {
             SummaryBlockedBanner(
                 onDismiss = {
@@ -80,7 +75,7 @@ internal fun SummarySettingsGroup(
                 },
             )
         }
-        if (schedule.enabled && !state.notificationAccessGranted && !accessCardDismissed) {
+        if (active && !state.notificationAccessGranted && !accessCardDismissed) {
             NotificationAccessCard(
                 onAllow = onAllowNotificationAccess,
                 onNotNow = { accessCardDismissed = true },
@@ -93,12 +88,35 @@ internal fun SummarySettingsGroup(
     }
     if (explaining) {
         SummaryPermissionDialog(
+            quiet = requestingQuiet,
             onExplain = {
                 explaining = false
                 permission.request()
             },
             onNotNow = { explaining = false },
         )
+    }
+}
+
+@Composable
+private fun SummarySwitches(schedule: SummarySchedule, enabled: Boolean, onChange: (Boolean, Boolean) -> Unit) {
+    SettingsCardGroup {
+        setting(SearchableSetting.NotificationSummary) {
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_summary_enabled_title),
+                checked = schedule.enabled,
+                onCheckedChange = { onChange(it, false) },
+                enabled = enabled,
+            )
+        }
+        setting(SearchableSetting.QuietNotifications) {
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_summary_quiet_title),
+                checked = schedule.collectQuiet,
+                enabled = enabled,
+                onCheckedChange = { onChange(it, true) },
+            )
+        }
     }
 }
 
@@ -142,11 +160,20 @@ private fun SummaryTimesSection(
 }
 
 @Composable
-private fun SummaryPermissionDialog(onExplain: () -> Unit, onNotNow: () -> Unit) {
+private fun SummaryPermissionDialog(onExplain: () -> Unit, onNotNow: () -> Unit, quiet: Boolean = false) {
     AlertDialog(
         onDismissRequest = onNotNow,
-        title = { Text(text = stringResource(R.string.settings_summary_permission_title)) },
-        text = { Text(text = stringResource(R.string.settings_summary_permission_message)) },
+        title = {
+            val title = if (quiet) R.string.settings_summary_quiet_title else R.string.settings_summary_permission_title
+            Text(stringResource(title))
+        },
+        text = {
+            Text(
+                stringResource(
+                    if (quiet) R.string.settings_summary_quiet_detail else R.string.settings_summary_permission_message,
+                ),
+            )
+        },
         confirmButton = {
             TextButton(onClick = onExplain) {
                 Text(text = stringResource(R.string.settings_summary_permission_continue))

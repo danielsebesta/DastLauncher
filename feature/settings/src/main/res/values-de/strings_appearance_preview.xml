@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Symbolgröße und Abstand</string>
+  <string name="settings_density_compact">Klein</string>
+  <string name="settings_density_normal">Standard</string>
+  <string name="settings_density_large">Groß</string>
+  <string name="settings_undo_appearance">Letzte Änderung am Aussehen rückgängig machen</string>
+</resources>

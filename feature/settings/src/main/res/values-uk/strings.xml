@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Попередній перегляд сповіщень, позначки непрочитаного й керування медіа</string>
   <string name="settings_notifications_dnd_title">Зважати на «Не турбувати»</string>
   <string name="settings_summary_enabled_title">Запланований підсумок</string>
+  <string name="settings_summary_quiet_title">Групувати тихі сповіщення</string>
+  <string name="settings_summary_quiet_detail">Сповіщення з низьким пріоритетом потраплятимуть до одного тихого зведення. Вони можуть ненадовго з’явитися. Якщо лаунчер зупиниться, список зникне.</string>
   <string name="settings_summary_times_title">Час підсумків</string>
   <string name="settings_summary_permission_title">Дозволити сповіщення?</string>
   <string name="settings_summary_permission_message">Щоб надсилати підсумки за розкладом, DastLauncher потрібен дозвіл на сповіщення. У підсумку лише кількість непрочитаних.</string>

@@ -1,8 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.gesture
 
+import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
+import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -49,7 +51,7 @@ class HomePressDeciderTest {
         decider.onUnsettled()
         advance(1500)
 
-        assertEquals(HomePressDecision.Run(GestureAction.OpenSearch), atRest())
+        assertEquals(HomePressDecision.Run(HomeEvent.OpenSearchRequested), atRest())
     }
 
     @Test
@@ -67,7 +69,7 @@ class HomePressDeciderTest {
     fun everyPressRestartsTheWindowSoAPressWithin1500MsOfItRunsNoBinding() {
         decider.onUnsettled()
         advance(5000)
-        assertEquals(HomePressDecision.Run(GestureAction.OpenSearch), atRest())
+        assertEquals(HomePressDecision.Run(HomeEvent.OpenSearchRequested), atRest())
 
         advance(1499)
 
@@ -82,7 +84,7 @@ class HomePressDeciderTest {
 
         advance(1500)
 
-        assertEquals(HomePressDecision.Run(GestureAction.OpenSearch), atRest())
+        assertEquals(HomePressDecision.Run(HomeEvent.OpenSearchRequested), atRest())
     }
 
     @Test
@@ -113,6 +115,31 @@ class HomePressDeciderTest {
             HomePressDecision.CloseSettings,
             decider.onHomePressed(HomePressSituation.SettingsOrOnboardingOpen, GestureBindings.Defaults),
         )
+    }
+
+    @Test
+    fun eachHomeBindingProducesTheSameEventAsTheGestureDispatcher() {
+        val app = GestureAction.OpenApp("preview.maps", "Main", BoundAppProfile.Personal)
+        val cases = mapOf(
+            GestureAction.OpenSearch to HomeEvent.OpenSearchRequested,
+            GestureAction.OpenAppList to HomeEvent.OpenAppListRequested,
+            GestureAction.OpenWidgetPage to HomeEvent.AddWidgetRequested,
+            GestureAction.OpenHomeMenu to HomeEvent.HomeMenuRequested,
+            GestureAction.NotificationShade to HomeEvent.NotificationShadeRequested,
+            GestureAction.QuickSettings to HomeEvent.QuickSettingsRequested,
+            GestureAction.LockScreen to HomeEvent.LockScreenRequested,
+            GestureAction.OpenSettings to HomeEvent.OpenSettingsRequested,
+            app to HomeEvent.BoundAppRequested(app),
+        )
+        decider.onUnsettled()
+        for ((action, event) in cases) {
+            advance(5000)
+            val decision = decider.onHomePressed(
+                HomePressSituation.HomeAtRestAlreadyInFront,
+                GestureBindings(homeWhileHome = action),
+            )
+            assertEquals(action.toString(), HomePressDecision.Run(event), decision)
+        }
     }
 
     @Test

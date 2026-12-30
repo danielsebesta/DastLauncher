@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothSheetState
 import dev.sebesta.dastlauncher.feature.glance.weather.WeatherSettingsState
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
 import dev.sebesta.dastlauncher.feature.settings.hiddenapps.HiddenAppsRoute
+import dev.sebesta.dastlauncher.feature.settings.iconcoverage.IconCoverageRoute
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesRoute
 import dev.sebesta.dastlauncher.feature.settings.ui.AboutSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.DastButtonSettingsPage
@@ -65,6 +66,7 @@ internal fun SettingsSubPage(
     ) {
         SettingsHeader(
             title = stringResource(state.page.title),
+            onUndoAppearance = if (state.canUndoAppearance) ({ onEvent(SettingsEvent.UndoAppearance) }) else null,
             scroll = scroll,
             onBack = {
                 if (backDispatcher != null) backDispatcher.onBackPressed() else onEvent(SettingsEvent.PageClosed)
@@ -115,6 +117,8 @@ private fun SettingsSubPageBody(
         SettingsPage.Backup -> BackupRoute(viewModel = hiltViewModel(), modifier = modifier)
 
         SettingsPage.HiddenApps -> HiddenAppsRoute(viewModel = hiltViewModel(), modifier = modifier)
+
+        SettingsPage.IconCoverage -> IconCoverageRoute(viewModel = hiltViewModel(), modifier = modifier)
 
         else -> SettingsRowsPage(state, onEvent, modifier)
     }

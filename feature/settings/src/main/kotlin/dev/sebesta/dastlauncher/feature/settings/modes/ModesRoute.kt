@@ -35,7 +35,6 @@ internal fun ModesRoute(
     LaunchedEffect(highlight, state.isLoaded) {
         ModesNavigation.modeToOpenFor(highlight, state, editing = draft != null)?.let { draft = it }
     }
-    val pickWallpaper = rememberWallpaperPicker { picture -> edit { it.copy(wallpaperRef = picture) } }
     ModesSettingsPage(
         state = state,
         draft = draft,
@@ -46,7 +45,6 @@ internal fun ModesRoute(
         onDeleteMode = viewModel::deleteMode,
         onPickFavourites = { picking = ModeAppList.Favourites },
         onPickHide = { picking = ModeAppList.Hidden },
-        onChooseWallpaper = pickWallpaper,
         onBindTag = { bindingTag = true },
         modifier = modifier,
         highlight = highlight,

@@ -67,12 +67,12 @@
         <item quantity="one">%1$d App in einem Modus ist noch nicht installiert und bleibt im Modus.</item>
         <item quantity="other">%1$d Apps in Modi sind noch nicht installiert und bleiben in ihren Modi.</item>
     </plurals>
-    <string name="settings_modes_intro">Modi ändern Favoriten, ausgeblendete Apps und Hintergrund.</string>
+    <string name="settings_modes_intro">Modi ändern Favoriten, ausgeblendete Apps und den Hintergrund.</string>
     <string name="settings_mode_app_work">Arbeit</string>
     <string name="settings_modes_scene_work">Arbeit</string>
     <string name="settings_modes_scene_evening">Abend</string>
     <string name="settings_modes_intro_title">Ein Startbildschirm für jede Tageszeit</string>
-    <string name="settings_modes_intro_text">Ein Modus tauscht deine Favoriten, blendet gerade unnötige Apps aus und kann den Hintergrund ändern.</string>
+    <string name="settings_modes_intro_text">Ein Modus kann Favoriten austauschen, ablenkende Apps ausblenden und einen einfarbigen Hintergrund anzeigen.</string>
     <string name="settings_modes_card_calm">Weniger Ablenkung</string>
     <string name="settings_modes_card_calm_text">Abends keine Arbeit, bei der Arbeit keine Spiele. Ausgeblendete Apps bleiben installiert.</string>
     <string name="settings_modes_card_schedule">Nach deinem Tagesablauf</string>

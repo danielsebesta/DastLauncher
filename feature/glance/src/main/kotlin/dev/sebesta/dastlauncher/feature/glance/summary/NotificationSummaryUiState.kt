@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 @Immutable
 data class NotificationSummaryUiState(
     val open: Boolean = false,
+    val quietOnly: Boolean = false,
     val accessGranted: Boolean = false,
     val explanationShown: Boolean = false,
     val outsideStore: Boolean = false,
@@ -18,6 +19,10 @@ data class NotificationSummaryUiState(
     val nextSummaryMillis: Long? = null,
     val pickerOpen: Boolean = false,
     val permissionDenied: Boolean = false,
+    val pendingQuietClearId: Long? = null,
 ) {
     val total: Int get() = groups.sumOf { it.count }
+
+    val hasQuietNotifications: Boolean
+        get() = groups.any { group -> group.notifications.any { it.collected } }
 }

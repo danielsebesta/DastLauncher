@@ -151,5 +151,8 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
 }
 
 private fun SummaryOpenRequests.requestWhenAsked(intent: Intent) {
-    if (intent.action == SummaryDigestIntents.ACTION_OPEN) request()
+    when (intent.action) {
+        SummaryDigestIntents.ACTION_OPEN -> request()
+        SummaryDigestIntents.ACTION_OPEN_QUIET -> request(quiet = true)
+    }
 }

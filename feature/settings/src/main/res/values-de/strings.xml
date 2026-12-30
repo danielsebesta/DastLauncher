@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Vorschauen unter App-Einträgen, Symbole mit Zähler und Mediensteuerung</string>
   <string name="settings_notifications_dnd_title">„Bitte nicht stören“ beachten</string>
   <string name="settings_summary_enabled_title">Geplante Übersicht</string>
+  <string name="settings_summary_quiet_title">Stille Hinweise bündeln</string>
+  <string name="settings_summary_quiet_detail">Benachrichtigungen mit niedriger Priorität werden in eine stille Übersicht verschoben. Sie können kurz erscheinen. Wird der Launcher beendet, geht die Liste verloren.</string>
   <string name="settings_summary_times_title">Zeiten der Übersicht</string>
   <string name="settings_summary_permission_title">Benachrichtigungen erlauben?</string>
   <string name="settings_summary_permission_message">DastLauncher benötigt die Berechtigung, Benachrichtigungen anzuzeigen. Die Übersicht enthält nur die Anzahl, nie den Inhalt.</string>

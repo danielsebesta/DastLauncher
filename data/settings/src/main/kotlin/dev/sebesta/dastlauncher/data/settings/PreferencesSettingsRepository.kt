@@ -14,6 +14,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.CustomFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFontState
+import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -72,6 +73,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             homeDimPercent = stored.homeDimPercent,
             iconTweaks = preferences.iconTweaks(),
             fontSize = preferences[StoredKeys.FontSize].toFontSize(),
+            listDensity = ListDensity.fromKey(preferences[StoredKeys.ListDensity]),
         ).withImportedFont(
             preferences.customFont()?.takeIf { reference -> customFonts.file(reference) != null },
             active = preferences[StoredKeys.CustomFontInactive] != true,
@@ -108,13 +110,14 @@ internal class PreferencesSettingsRepository @Inject constructor(
         SummarySchedule.fromStored(
             enabled = preferences[StoredKeys.NotificationSummaryEnabled],
             times = preferences[StoredKeys.NotificationSummaryTimes]?.split(','),
-        )
+        ).copy(collectQuiet = preferences[StoredKeys.CollectQuietNotifications] ?: false)
     }
 
     override suspend fun setSummarySchedule(schedule: SummarySchedule) {
         val canonical = schedule.normalized()
         dataStore.edit { preferences ->
             preferences[StoredKeys.NotificationSummaryEnabled] = canonical.enabled
+            preferences[StoredKeys.CollectQuietNotifications] = canonical.collectQuiet
             preferences[StoredKeys.NotificationSummaryTimes] = canonical.times.joinToString(",") { it.format() }
         }
     }
@@ -153,6 +156,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
     override suspend fun setFont(font: LauncherFont) {
         launcherSettings.setUseSystemFont(font == LauncherFont.System)
         dataStore.edit { it[StoredKeys.FontFamily] = font.key }
+    }
+
+    override suspend fun setListDensity(density: ListDensity) {
+        dataStore.edit { it[StoredKeys.ListDensity] = density.key }
     }
 
     override suspend fun setFontSize(size: FontSize) {

@@ -1,11 +1,24 @@
 package dev.sebesta.dastlauncher.data.notifications
 
+import android.app.Notification
+import android.os.Process
+import android.service.notification.StatusBarNotification
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.ModeEntry
+import dev.sebesta.dastlauncher.core.model.NoticeOptions
+import dev.sebesta.dastlauncher.core.model.NoticeRule
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
+import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
@@ -282,6 +295,250 @@ class InMemoryRowNotificationsSourceTest {
         assertTrue(source.sheets.first().isEmpty())
     }
 
+    @Test
+    fun snoozeWaitsForTheSystemAndIgnoresMissingAndOngoingItems() = runTest {
+        val requests = mutableListOf<Pair<String, Long>>()
+        source.intentHandlers.register(
+            object : NotificationIntentHandler {
+                override fun fire(intent: android.app.PendingIntent) = false
+
+                override fun cancel(key: String) = error("Unexpected cancellation")
+
+                override fun cancelAll(keys: List<String>) = error("Unexpected cancellation")
+
+                override fun snooze(key: String, durationMillis: Long) {
+                    requests += key to durationMillis
+                }
+            },
+        )
+        val active = message("a")
+        val ongoing = message("b", flags = NotificationFlags(ongoingEvent = true))
+        source.replaceAll(listOf(active, ongoing), InterruptionFilter.ALL)
+        source.snooze("a", NoticeSnooze.QuarterHour)
+        source.snooze("b", NoticeSnooze.QuarterHour)
+        source.snooze("gone", NoticeSnooze.Hour)
+        assertEquals(listOf("a" to 900_000L), requests)
+        assertTrue(source.sheets.first().values.any { sheet -> sheet.primary.any { it.key == "a" } })
+    }
+
+    @Test
+    fun channelRulesAreScopedRedactedAndResettable() {
+        val target = NoticeOptions(chat.packageName, "Chat", "private-id", "News")
+        val stored = NoticePolicy().changed(NoticeRuleChange(target, NoticeRule.Summary, false))
+        val selected = NoticePolicy(stored)
+        assertTrue(stored.none { "private-id" in it || "News" in it })
+        assertEquals(NoticeRule.Summary, selected.apply(target).effective)
+        assertEquals(NoticeRule.Default, selected.apply(target.copy(channelId = "other")).effective)
+        assertEquals(NoticeRule.Default, selected.apply(target.copy(packageName = "another")).effective)
+        val protected = NoticePolicy(selected.changed(NoticeRuleChange(target, NoticeRule.Normal, true)))
+        assertEquals(NoticeRule.Normal, protected.apply(target).effective)
+        assertTrue(protected.changed(NoticeRuleChange(target, NoticeRule.Default, true, true)).isEmpty())
+    }
+
+    @Test
+    fun hidingOneChannelUpdatesHomeWithoutDismissingAnything() = runTest {
+        val target = NoticeOptions(chat.packageName, "Chat", "news")
+        val first = message(key = "one", postedAt = 1).copy(options = target.copy(channelId = "chat"))
+        val second = message(key = "two", postedAt = 2).copy(options = target)
+        source.replaceAll(listOf(first, second), InterruptionFilter.ALL)
+        source.applyPolicy(NoticePolicy(NoticePolicy().changed(NoticeRuleChange(target, NoticeRule.Hide, false))))
+        assertEquals("one", source.rows.first()[chat]?.preview?.key)
+        assertEquals(1, source.rows.first()[chat]?.count)
+        assertEquals(2, source.sheets.first()[chat]?.primary?.size)
+        source.applyPolicy(NoticePolicy.Default)
+        assertEquals(2, source.rows.first()[chat]?.count)
+    }
+
+    @Test
+    fun anAppExceptionWinsEvenWhenAQuietChannelIsSelected() {
+        val routing = quietRouter(FakeDelivery())
+        val target = NoticeOptions(chat.packageName, "Chat", "news")
+        val rule = NoticeRuleChange(target, NoticeRule.Normal, true)
+        source.applyPolicy(NoticePolicy(NoticePolicy().changed(rule)))
+        val post = posted(chat.packageName)
+        val low = message(key = post.key, importance = NotificationImportance.LOW).copy(options = target)
+        routing.posted(post, OWN_PACKAGE)
+        val moved = routing.route(listOf(low), listOf(post), OWN_PACKAGE) { error("Protected") }
+        assertTrue(moved.isEmpty())
+        assertTrue(!low.canBundle(appIndex.index.value, NoticeRule.Normal))
+        assertTrue(message().canBundle(appIndex.index.value, NoticeRule.Summary))
+        assertTrue(
+            !message(importance = NotificationImportance.HIGH).canBundle(appIndex.index.value, NoticeRule.Summary),
+        )
+    }
+
+    @Test
+    fun missingMetadataNeverStartsAQuietDelivery() {
+        val delivery = FakeDelivery()
+        val routing = quietRouter(delivery)
+        val post = posted(chat.packageName)
+        val low = message(key = post.key, importance = NotificationImportance.LOW)
+        val unranked = low.copy(ranking = low.ranking.copy(ranked = false))
+        for (record in listOf(unranked, low.copy(options = null))) {
+            routing.posted(post, OWN_PACKAGE)
+            routing.route(listOf(record), listOf(post), OWN_PACKAGE) { error("Missing metadata") }
+        }
+        assertEquals(0L, delivery.ticket)
+    }
+
+    @Test
+    fun focusRoutesHiddenAppsEvenWhenGeneralGroupingIsOff() {
+        val delivery = FakeDelivery().also { it.enabled.value = false }
+        val hidden = ModeEntry(chat.packageName, "Main", ModelProfileKind.Personal)
+        val selected = LauncherMode("focus", "Focus", hidden = listOf(hidden))
+        val focus = object : ActiveFocusMode {
+            override val mode = MutableStateFlow<LauncherMode?>(selected)
+        }
+        val routing = quietRouter(delivery, focus)
+        val post = posted(chat.packageName)
+        val record = message(key = post.key)
+        val cancelled = mutableListOf<String>()
+        routing.posted(post, OWN_PACKAGE)
+        routing.route(listOf(record), listOf(post), OWN_PACKAGE) { cancelled.add(it) }
+        assertTrue(delivery.ticket != 0L)
+        assertTrue(cancelled.isEmpty())
+
+        val receipt = posted(OWN_PACKAGE)
+        receipt.notification.extras.putLong(QuietSummaryDelivery.RECEIPT, delivery.ticket)
+        val moved = routing.route(listOf(record), listOf(post, receipt), OWN_PACKAGE) { cancelled.add(it) }
+        assertEquals(setOf(record.key), moved)
+        assertEquals(listOf(record.key), cancelled)
+    }
+
+    @Test
+    fun quietNoticesMoveOnlyAfterAndroidConfirmsTheSummary() = runTest {
+        val delivery = FakeDelivery()
+        val routing = quietRouter(delivery)
+        val post = posted(chat.packageName)
+        val record = message(
+            key = post.key,
+            importance = NotificationImportance.LOW,
+            flags = NotificationFlags(group = NotificationGroup("system-autogroup")),
+        )
+        val cancelled = mutableListOf<String>()
+        routing.posted(post, OWN_PACKAGE)
+        routing.route(listOf(record), listOf(post), OWN_PACKAGE) { cancelled.add(it) }
+        assertTrue(delivery.ticket != 0L)
+        assertTrue(cancelled.isEmpty())
+        val receipt = posted(OWN_PACKAGE)
+        receipt.notification.extras.putLong(QuietSummaryDelivery.RECEIPT, delivery.ticket)
+        val moved = routing.route(listOf(record), listOf(post, receipt), OWN_PACKAGE) { cancelled.add(it) }
+        assertEquals(setOf(record.key), moved)
+        assertEquals(listOf(record.key), cancelled)
+        source.replaceAll(emptyList(), InterruptionFilter.ALL)
+        assertTrue(source.rows.first().isEmpty())
+        assertTrue(source.sheets.first().isEmpty())
+        val collected = requireNotNull(source.summarySheets.first()[chat]).primary.single()
+        assertEquals("On my way", collected.summary.text)
+        assertTrue(!collected.toString().contains("On my way"))
+        source.dismiss(collected.key)
+        assertTrue(source.summarySheets.first().isEmpty())
+        assertTrue(delivery.cleared)
+    }
+
+    @Test
+    fun blockedOrMissingSummaryNeverCancelsOriginals() {
+        val delivery = FakeDelivery()
+        val routing = quietRouter(delivery)
+        val post = posted(chat.packageName)
+        val record = message(key = post.key, importance = NotificationImportance.MIN)
+        val cancelled = mutableListOf<String>()
+        delivery.allowed = false
+        routing.posted(post, OWN_PACKAGE)
+        routing.route(listOf(record), listOf(post), OWN_PACKAGE) { cancelled.add(it) }
+        delivery.allowed = true
+        routing.posted(post, OWN_PACKAGE)
+        repeat(2) { routing.route(listOf(record), listOf(post), OWN_PACKAGE) { cancelled.add(it) } }
+        assertTrue(cancelled.isEmpty())
+        assertTrue(source.quiet.sheets.value.isEmpty())
+    }
+
+    @Test
+    fun disablingCollectionWhileTheCardIsInFlightKeepsTheOriginal() {
+        val delivery = FakeDelivery()
+        val routing = quietRouter(delivery)
+        val post = posted(chat.packageName)
+        val record = message(key = post.key, importance = NotificationImportance.LOW)
+        routing.posted(post, OWN_PACKAGE)
+        routing.route(listOf(record), listOf(post), OWN_PACKAGE) { error("Premature dismissal") }
+        val receipt = posted(OWN_PACKAGE)
+        receipt.notification.extras.putLong(QuietSummaryDelivery.RECEIPT, delivery.ticket)
+        delivery.enabled.value = false
+        val cancelled = mutableListOf<String>()
+        routing.route(listOf(record), listOf(post, receipt), OWN_PACKAGE) { cancelled.add(it) }
+        assertTrue(cancelled.isEmpty())
+        assertTrue(delivery.cleared)
+        assertTrue(source.quiet.sheets.value.isEmpty())
+    }
+
+    @Test
+    fun importantProtectedOrUnrequestedNotificationsStayInAndroid() {
+        val delivery = FakeDelivery()
+        val routing = quietRouter(delivery)
+        val post = posted(chat.packageName)
+        val record = message(key = post.key, importance = NotificationImportance.LOW)
+        val cancelled = mutableListOf<String>()
+        routing.route(listOf(record), listOf(post), OWN_PACKAGE) { cancelled.add(it) }
+        listOf(
+            message(key = post.key),
+            record.copy(flags = NotificationFlags(clearable = false)),
+            record.copy(flags = NotificationFlags(ongoingEvent = true)),
+            record.copy(flags = NotificationFlags(mediaSession = true)),
+            record.copy(flags = NotificationFlags(secret = true)),
+            record.copy(flags = NotificationFlags(group = NotificationGroup("summary", summary = true))),
+            record.copy(content = NotificationContent(body = "Hidden", systemRedacted = true)),
+            record.copy(app = record.app.copy(profile = ProfileRef("0", ProfileKind.PRIVATE))),
+            record.copy(app = record.app.copy(profile = ProfileRef("0", ProfileKind.WORK))),
+        ).forEach {
+            routing.posted(post, OWN_PACKAGE)
+            routing.route(listOf(it), listOf(post), OWN_PACKAGE) { key -> cancelled.add(key) }
+        }
+        listOf(Notification.CATEGORY_CALL, Notification.CATEGORY_ALARM, Notification.CATEGORY_MESSAGE).forEach {
+            post.notification.category = it
+            routing.posted(post, OWN_PACKAGE)
+            routing.route(listOf(record), listOf(post), OWN_PACKAGE) { key -> cancelled.add(key) }
+        }
+        assertTrue(cancelled.isEmpty())
+        assertEquals(0L, delivery.ticket)
+    }
+
+    @Test
+    fun clearingAccessDropsTheCollectedListAndItsIntents() = runTest {
+        val record = message(importance = NotificationImportance.LOW)
+        source.quiet.collect(record) {}
+        source.replaceAll(listOf(message(key = "regular")), InterruptionFilter.ALL)
+        assertEquals(2, source.summarySheets.first()[chat]?.primary?.size)
+        source.clear()
+        assertTrue(source.summarySheets.first().isEmpty())
+    }
+
+    private fun quietRouter(delivery: FakeDelivery, focus: ActiveFocusMode? = null): QuietRouting {
+        val entry = AppEntry(AppEntryId(chat.packageName, "Main", 0), "Chat", ModelProfileKind.Personal, "C")
+        appIndex.state.value = readyIndex(false).copy(sections = listOf(AppSection("C", listOf(entry))))
+        return QuietRouting(delivery, appIndex, source, CoroutineScope(SupervisorJob() + Dispatchers.Unconfined), focus)
+    }
+
+    private class FakeDelivery : QuietSummaryDelivery {
+        override val enabled = MutableStateFlow(true)
+        var ticket = 0L
+        var allowed = true
+        var cleared = false
+
+        override fun show(count: Int, apps: Int, ticket: Long): Boolean {
+            this.ticket = ticket
+            return allowed
+        }
+
+        override fun clear() {
+            cleared = true
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun posted(pkg: String) = StatusBarNotification(
+        pkg, pkg, 1, null, 10_000, 10_000, 0, Notification(), Process.myUserHandle(), 1_000L,
+    )
+
     private fun message(
         key: String = "chat-1",
         packageName: String = "com.example.chat",
@@ -296,6 +553,7 @@ class InMemoryRowNotificationsSourceTest {
         flags: NotificationFlags = NotificationFlags(),
     ) = IncomingNotification(
         key = key,
+        options = if (profileKind == ProfileKind.PERSONAL) NoticeOptions(packageName, "Chat", "general") else null,
         app = AppTarget(
             packageName = packageName,
             label = "Chat",

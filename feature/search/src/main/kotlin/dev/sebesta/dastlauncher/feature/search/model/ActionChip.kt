@@ -10,6 +10,8 @@ internal sealed interface ActionChip {
 
     data class Typed(val action: TypedAction, val value: TypedValue) : ActionChip {
         override val key: String get() = "typed:${action.name}"
+
+        override fun toString(): String = "Typed(action=$action, value=redacted)"
     }
 
     data class Web(val engineId: String, val engineName: String, val text: String, val url: String?) : ActionChip {

@@ -120,6 +120,8 @@ internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) 
 
     AppPopupEvent.DismissNotice -> HomeEvent.OptionsNoticeDismissed
 
+    is AppPopupEvent.Snooze,
+    is AppPopupEvent.RuleChanged,
     is AppPopupEvent.OpenNotification,
     is AppPopupEvent.DismissNotification,
     is AppPopupEvent.ClearNotifications,

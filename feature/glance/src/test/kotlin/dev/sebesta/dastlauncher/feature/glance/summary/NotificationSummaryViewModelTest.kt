@@ -1,5 +1,9 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
+import androidx.lifecycle.ViewModelStore
+import dev.sebesta.dastlauncher.core.model.NoticeOptions
+import dev.sebesta.dastlauncher.core.model.NoticeRule
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.SummaryTime
@@ -78,7 +82,24 @@ class NotificationSummaryViewModelTest {
         advanceUntilIdle()
 
         assertTrue(viewModel.uiState.value.open)
-        assertFalse("the request is taken once", openRequests.requested.value)
+        assertNull(openRequests.requested.value)
+    }
+
+    @Test
+    fun eachSystemCardOpensOnlyWhatItCountedAndTheMenuShowsBoth() = runTest {
+        val viewModel = viewModel()
+        val notices = listOf(entry("ordinary", 1), entry("quiet", 2).copy(collected = true))
+        notifications.show(sheet(chat.id.packageName, notices))
+        openRequests.request(quiet = true)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.quietOnly)
+        assertEquals("quiet", viewModel.uiState.value.groups.single().notifications.single().key)
+        openRequests.request()
+        advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.quietOnly)
+        assertEquals("ordinary", viewModel.uiState.value.groups.single().notifications.single().key)
+        viewModel.onEvent(NotificationSummaryEvent.Opened)
+        assertEquals(2, viewModel.uiState.value.total)
     }
 
     @Test
@@ -315,5 +336,128 @@ class NotificationSummaryViewModelTest {
         assertFalse(viewModel.uiState.value.pickerOpen)
         assertFalse(viewModel.uiState.value.permissionDenied)
         assertTrue(viewModel.uiState.value.open)
+    }
+
+    private fun quiet(key: String, postedAtMillis: Long) = entry(key, postedAtMillis).copy(collected = true)
+
+    private fun shownKeys(viewModel: NotificationSummaryViewModel) =
+        viewModel.uiState.value.groups.flatMap { group -> group.notifications.map { it.key } }
+
+    private fun openWithQuietAndNormal(): NotificationSummaryViewModel {
+        notifications.show(sheet(chat.id.packageName, listOf(entry("normal", 1), quiet("q1", 2), quiet("q2", 3))))
+        return viewModel().also { it.onEvent(NotificationSummaryEvent.Opened) }
+    }
+
+    private fun pendingId(viewModel: NotificationSummaryViewModel): Long =
+        checkNotNull(viewModel.uiState.value.pendingQuietClearId)
+
+    @Test
+    fun `clearing quiet notifications hides them but removes nothing yet`() {
+        val viewModel = openWithQuietAndNormal()
+
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Requested)
+
+        assertEquals(listOf("normal"), shownKeys(viewModel))
+        assertFalse(viewModel.uiState.value.hasQuietNotifications)
+        assertTrue(notifications.clearedCollected.isEmpty())
+        assertTrue(notifications.dismissed.isEmpty())
+    }
+
+    @Test
+    fun `undo brings the quiet notifications back and a late expiry removes nothing`() {
+        val viewModel = openWithQuietAndNormal()
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Requested)
+        val id = pendingId(viewModel)
+
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Undone(id))
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Expired(id))
+        viewModel.onEvent(NotificationSummaryEvent.Dismissed)
+
+        assertEquals(listOf("q2", "q1", "normal"), shownKeys(viewModel))
+        assertNull(viewModel.uiState.value.pendingQuietClearId)
+        assertTrue(notifications.clearedCollected.isEmpty())
+    }
+
+    @Test
+    fun `expiry removes only the captured quiet notifications and keeps fresh arrivals`() {
+        val viewModel = openWithQuietAndNormal()
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Requested)
+        notifications.show(
+            sheet(
+                chat.id.packageName,
+                listOf(entry("normal", 1), quiet("q1", 2), quiet("q2", 3), quiet("fresh", 4), entry("new", 5)),
+            ),
+        )
+        assertEquals(listOf("new", "fresh", "normal"), shownKeys(viewModel))
+
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Expired(pendingId(viewModel)))
+
+        assertEquals(listOf(setOf("q1", "q2")), notifications.clearedCollected)
+        assertEquals(listOf("new", "fresh", "normal"), shownKeys(viewModel))
+        assertNull(viewModel.uiState.value.pendingQuietClearId)
+        assertTrue(notifications.dismissed.isEmpty())
+    }
+
+    @Test
+    fun `clearing again commits the first batch and ignores its stale expiry`() {
+        val viewModel = openWithQuietAndNormal()
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Requested)
+        val first = pendingId(viewModel)
+        notifications.show(
+            sheet(chat.id.packageName, listOf(quiet("q1", 2), quiet("q2", 3), quiet("fresh", 4))),
+        )
+
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Requested)
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Expired(first))
+
+        assertEquals(listOf(setOf("q1", "q2")), notifications.clearedCollected)
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Undone(pendingId(viewModel)))
+        assertEquals(listOf("fresh"), shownKeys(viewModel))
+    }
+
+    @Test
+    fun `closing the sheet commits a pending clear once`() {
+        val viewModel = openWithQuietAndNormal()
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Requested)
+
+        viewModel.onEvent(NotificationSummaryEvent.Dismissed)
+        viewModel.onEvent(NotificationSummaryEvent.Dismissed)
+
+        assertEquals(listOf(setOf("q1", "q2")), notifications.clearedCollected)
+    }
+
+    @Test
+    fun `destroying the view model commits a pending clear`() {
+        val viewModel = openWithQuietAndNormal()
+        val store = ViewModelStore().apply { put("summary", viewModel) }
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Requested)
+
+        store.clear()
+
+        assertEquals(listOf(setOf("q1", "q2")), notifications.clearedCollected)
+    }
+
+    @Test
+    fun `without quiet notifications there is nothing to clear`() {
+        notifications.show(sheet(chat.id.packageName, listOf(entry("normal", 1))))
+        val viewModel = viewModel()
+
+        viewModel.onEvent(NotificationSummaryEvent.QuietClear.Requested)
+
+        assertNull(viewModel.uiState.value.pendingQuietClearId)
+        assertEquals(listOf("normal"), shownKeys(viewModel))
+    }
+
+    @Test
+    fun `a rule change goes straight to the notifications`() {
+        val change = NoticeRuleChange(
+            target = NoticeOptions(packageName = chat.id.packageName, appName = "Chat"),
+            rule = NoticeRule.Summary,
+            wholeApp = true,
+        )
+
+        viewModel().onEvent(NotificationSummaryEvent.RuleChanged(change))
+
+        assertEquals(listOf(change), notifications.ruleChanges)
     }
 }

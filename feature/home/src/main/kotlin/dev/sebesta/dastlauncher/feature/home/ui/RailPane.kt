@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.util.lerp
+import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
@@ -35,6 +36,7 @@ private fun CommittedRail(scene: HomeScene, backIsIdle: Boolean, presence: () ->
         layout = scene.metrics.layout,
         controller = scene.gestures.controller,
         committedEntry = scene.column.shownEntry,
+        backdrop = if (scene.scrim.carriesText) Backdrop.Surface else Backdrop.Wallpaper,
         onJump = scene.column::jumpTo,
         modifier = Modifier.graphicsLayer {
             translationX = outward * HomeTokens.RailLeaveShift.toPx() * (1f - presence())

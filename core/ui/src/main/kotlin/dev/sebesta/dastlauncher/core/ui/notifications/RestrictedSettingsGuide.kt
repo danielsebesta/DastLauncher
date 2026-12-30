@@ -50,7 +50,7 @@ fun RestrictedSettingsGuide(
         if (pictured) {
             IllustrationImage(
                 Illustration.RestrictedSettings,
-                Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
+                Modifier.align(Alignment.CenterHorizontally),
             )
         }
         Text(

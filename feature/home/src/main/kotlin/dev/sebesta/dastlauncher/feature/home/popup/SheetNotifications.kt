@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.popup
 
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
@@ -23,6 +25,10 @@ internal class SheetNotifications(private val store: NotificationStoreSource) : 
             sheet.primary.map { it.toCard(silent = false) } + sheet.silent.map { it.toCard(silent = true) }
         }
 
+    override fun snooze(key: String, duration: NoticeSnooze) = store.snooze(key, duration)
+
+    override fun changeRule(change: NoticeRuleChange) = store.changeRule(change)
+
     override fun open(key: String): Boolean = store.open(key)
 
     override fun dismiss(key: String) {
@@ -41,6 +47,7 @@ internal class SheetNotifications(private val store: NotificationStoreSource) : 
 private fun SheetEntry.toCard(silent: Boolean): RowNotification = RowNotification(
     key = key,
     title = title,
+    options = options,
     body = body,
     postedAtMillis = writtenAtMillis,
     clearable = clearable,

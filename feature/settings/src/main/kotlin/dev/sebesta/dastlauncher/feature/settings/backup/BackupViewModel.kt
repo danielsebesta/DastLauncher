@@ -372,23 +372,21 @@ internal class BackupViewModel @Inject constructor(
     }
 
     private fun resetSettings() {
+        if (machine.value.step != BackupStep.ConfirmReset) return
         viewModelScope.launch {
             machine.update { it.copy(step = BackupStep.Applying, notice = null) }
-            val snapshot = guarded { plainBytes(exportRequests.exportRequest(today())) }
-            resetUndoBytes = snapshot.getOrNull()
-            val cleared = guarded { settingsDefaultsReset.reset() }
-            machine.update {
-                it.copy(
-                    step = BackupStep.Idle,
-                    notice = if (cleared.isSuccess) BackupNotice.SettingsReset else null,
-                )
+            val reset = guarded {
+                val snapshot = plainBytes(exportRequests.exportRequest(today()))
+                settingsDefaultsReset.reset()
+                snapshot
             }
-            if (cleared.isFailure) {
-                resetUndoBytes = null
-            } else {
+            resetUndoBytes = reset.getOrNull()
+            if (reset.isSuccess) {
                 guarded { undoCopy.clear() }
                 refreshUndoImport()
             }
+            val notice = if (reset.isSuccess) BackupNotice.SettingsReset else BackupNotice.ResetFailed
+            machine.update { it.copy(step = BackupStep.Idle, notice = notice) }
         }
     }
 
@@ -415,6 +413,8 @@ internal class BackupViewModel @Inject constructor(
     }
 
     private fun forget() {
+        planning?.cancel()
+        planning = null
         ready = null
         plan = null
         selected = BackupSection.entries.toSet()

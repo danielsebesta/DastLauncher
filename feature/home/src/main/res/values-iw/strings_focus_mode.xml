@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_mode_timer">טיימר ריכוז</string>
+  <string name="home_mode_one_hour">שעה אחת</string>
+  <string name="home_mode_two_hours">שעתיים</string>
+</resources>

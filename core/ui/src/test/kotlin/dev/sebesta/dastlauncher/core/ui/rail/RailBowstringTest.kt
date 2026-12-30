@@ -50,6 +50,15 @@ class RailBowstringTest {
     }
 
     @Test
+    fun theSelectedLetterKeepsFullOpacityAtRestAndThroughoutTheWave() {
+        for (strength in listOf(0f, 0.5f, 1f, -0.2f)) {
+            val wave = frame(24f, strength = strength)
+            assertEquals(1f, wave.glyphOpacity(14, selected = true), 0f)
+            assertTrue(wave.glyphOpacity(0) < 1f)
+        }
+    }
+
+    @Test
     fun theReleaseOvershootStaysInsideTheEdge() {
         assertTrue(frame(300f, strength = -0.2f).glyphOffset(14) in -24f..0f)
     }

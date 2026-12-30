@@ -10,4 +10,5 @@
   <string name="settings_rail_preview_description">Попередній перегляд літерної смуги з вибраним розміром літер і відстанню між ними</string>
   <string name="backup_reset_undo_failed">Не вдалося повернути налаштування. Спробуйте «Повернути» ще раз.</string>
   <string name="settings_search_contacts_needs_access">Потрібен доступ до контактів</string>
+    <string name="backup_reset_failed">Не вдалося скинути налаштування.</string>
 </resources>

@@ -64,6 +64,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.toSize
+import dev.sebesta.dastlauncher.core.designsystem.motion.confirmationMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -227,7 +228,7 @@ private fun ReplyProgress(status: ReplyStatus, modifier: Modifier = Modifier) {
             Icon(
                 imageVector = Icons.Filled.Check,
                 contentDescription = null,
-                modifier = Modifier.size(Sizes.SmallIcon),
+                modifier = Modifier.size(Sizes.SmallIcon).confirmationMotion(confirmed = true, animateInitial = true),
                 tint = MaterialTheme.colorScheme.primary,
             )
         } else {

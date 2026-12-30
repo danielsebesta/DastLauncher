@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -14,6 +15,8 @@ import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
@@ -39,6 +42,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfile
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModelTest {
@@ -160,6 +164,87 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.PageClosed)
             assertEquals(SettingsPage.Home, awaitItem().page)
+        }
+    }
+
+    @Test
+    fun undoRestoresOnlyTheLatestAppearanceChangeAndIgnoresRepeatSelections() = runTest {
+        val model = viewModel()
+        model.uiState.test {
+            awaitItem()
+            model.onEvent(SettingsEvent.PageOpened(SettingsPage.Theme))
+            model.onEvent(SettingsEvent.ThemeSelected(ThemeMode.Dark))
+            model.onEvent(SettingsEvent.ListDensitySelected(ListDensity.Large))
+            model.onEvent(SettingsEvent.ListDensitySelected(ListDensity.Large))
+            advanceUntilIdle()
+            assertTrue(model.uiState.value.canUndoAppearance)
+
+            model.onEvent(SettingsEvent.UndoAppearance)
+            advanceUntilIdle()
+            assertEquals(ListDensity.Normal, model.uiState.value.appearance.listDensity)
+            assertEquals(ThemeMode.Dark, model.uiState.value.appearance.theme)
+            assertEquals(false, model.uiState.value.canUndoAppearance)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun undoCannotOverwriteAnExternalChange() = runTest {
+        val model = viewModel()
+        model.onEvent(SettingsEvent.WallpaperDimChanged(40))
+        advanceUntilIdle()
+        settings.setWallpaperDim(65)
+        model.onEvent(SettingsEvent.UndoAppearance)
+        advanceUntilIdle()
+        assertEquals(65, settings.appearance.value.homeDimPercent)
+    }
+
+    @Test
+    fun undoRestoresFallbackPacksAndFontSelection() = runTest {
+        val model = viewModel()
+        val original = listOf("pack.one", "pack.two")
+        iconPackSettings.selectAll(original)
+        model.onEvent(SettingsEvent.IconPackSelected("pack.three"))
+        model.onEvent(SettingsEvent.UndoAppearance)
+        advanceUntilIdle()
+        assertEquals(original, iconPackSettings.selectedValue)
+
+        val custom = CustomFont("font-1", "Example")
+        settings.setCustomFont(custom)
+        model.onEvent(SettingsEvent.FontSelected(LauncherFont.System))
+        model.onEvent(SettingsEvent.UndoAppearance)
+        advanceUntilIdle()
+        assertEquals(custom, settings.appearance.value.customFont)
+        assertEquals(LauncherFont.Allo, settings.appearance.value.font)
+    }
+
+    @Test
+    fun densitySampleStartsWithPinnedAppsAndFillsFromTheVisibleList() {
+        val camera = entry("camera", "Camera")
+        val chat = entry("chat", "Chat")
+        val maps = entry("maps", "Maps")
+        val music = entry("music", "Music")
+        val favourites = listOf(
+            FavouriteItem.App(AppKey("music", "music.Main", LibraryProfile.Personal)),
+            FavouriteItem.App(AppKey("chat", "chat.Main", LibraryProfile.Personal)),
+        )
+
+        val sample = readyIndex(camera, chat, maps, music).appearanceSample(favourites)
+
+        assertEquals(listOf(music, chat, camera), sample)
+    }
+
+    @Test
+    fun densitySampleDoesNotExposePrivateOrHiddenApps() = runTest {
+        val visible = entry("com.example.visible", "Visible")
+        val index = readyIndex(
+            entry("com.example.hidden", "Hidden").copy(hiddenLevel = HiddenLevel.SearchOnly),
+            entry("com.example.private", "Private", kind = ProfileKind.Private),
+            entry("com.example.work", "Work", kind = ProfileKind.Work),
+            visible,
+        )
+        viewModel(appIndex = FakeAppIndexRepository(index)).uiState.test {
+            assertEquals(listOf(visible), awaitItem().sampleApps)
         }
     }
 

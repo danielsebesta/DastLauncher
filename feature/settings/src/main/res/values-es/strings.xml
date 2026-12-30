@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Vistas previas, puntos de notificación y controles multimedia</string>
   <string name="settings_notifications_dnd_title">Respetar No molestar</string>
   <string name="settings_summary_enabled_title">Resumen programado</string>
+  <string name="settings_summary_quiet_title">Agrupar avisos silenciosos</string>
+  <string name="settings_summary_quiet_detail">Las notificaciones de baja prioridad pasan a un único resumen silencioso. Pueden aparecer por un instante. La lista se pierde si se detiene el lanzador.</string>
   <string name="settings_summary_times_title">Horas del resumen</string>
   <string name="settings_summary_permission_title">¿Permitir notificaciones?</string>
   <string name="settings_summary_permission_message">Necesario para mostrar resúmenes programados solo con el recuento de no leídas.</string>

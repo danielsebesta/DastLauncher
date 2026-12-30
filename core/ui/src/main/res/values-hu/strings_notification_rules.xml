@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">Értesítési szabályok</string>
+  <string name="ui_rules_whole_app">Az alkalmazás összes értesítése</string>
+  <string name="ui_rules_channel">Ez a csatorna</string>
+  <string name="ui_rules_default">Alapértelmezett működés használata</string>
+  <string name="ui_rules_normal">Maradjon az értesítési panelen</string>
+  <string name="ui_rules_summary">Áthelyezés a csendes összesítőbe</string>
+  <string name="ui_rules_hide">Elrejtés a kezdőképernyőn</string>
+  <string name="ui_rules_system">Android értesítési beállítások</string>
+  <string name="ui_rules_reset">Csatornaszabályok visszaállítása</string>
+  <string name="ui_rules_disabled">Az összesítő használatához kapcsolja be a „Csendes értesítések együtt” beállítást.</string>
+  <string name="ui_rules_protected">Az alkalmazás értesítései mindig az értesítési panelen maradnak.</string>
+  <string name="ui_rules_description">A szabályok az új értesítésekre vonatkoznak. A hívások, a beszélgetések és a sürgős riasztások az értesítési panelen maradnak.</string>
+  <string name="ui_rules_search">Alkalmazás keresése</string>
+  <string name="ui_rules_channels">Egyéni csatornaszabályok</string>
+  <string name="ui_rules_clear_quiet">Csendes értesítések törlése</string>
+  <string name="ui_rules_cleared">Csendes értesítések törölve</string>
+  <string name="ui_rules_undo">Visszavonás</string>
+  <string name="ui_rules_close">Bezárás</string>
+</resources>

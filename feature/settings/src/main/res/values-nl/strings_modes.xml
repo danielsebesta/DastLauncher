@@ -67,12 +67,12 @@
         <item quantity="one">%1$d app in een modus is nog niet geïnstalleerd. De app blijft in de modus.</item>
         <item quantity="other">%1$d apps in modi zijn nog niet geïnstalleerd. Ze blijven in hun modus.</item>
     </plurals>
-    <string name="settings_modes_intro">Modi wijzigen je favorieten, verborgen apps en achtergrond.</string>
+    <string name="settings_modes_intro">Modi wijzigen je favorieten, verborgen apps en de achtergrond van je startscherm.</string>
     <string name="settings_mode_app_work">Werk</string>
     <string name="settings_modes_scene_work">Werk</string>
     <string name="settings_modes_scene_evening">Avond</string>
     <string name="settings_modes_intro_title">Een startscherm voor elk deel van je dag</string>
-    <string name="settings_modes_intro_text">Een modus wisselt je favorieten, verbergt apps die je nu niet nodig hebt en kan de achtergrond wijzigen.</string>
+    <string name="settings_modes_intro_text">Een modus kan je favorieten wijzigen, afleidende apps verbergen en een effen achtergrond tonen.</string>
     <string name="settings_modes_card_calm">Minder afleiding</string>
     <string name="settings_modes_card_calm_text">’s Avonds geen werk, op het werk geen spellen. Verborgen apps blijven geïnstalleerd.</string>
     <string name="settings_modes_card_schedule">Loopt mee met je dag</string>

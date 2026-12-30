@@ -86,7 +86,9 @@
     <string name="settings_notifications_access_details">Önizlemeler, okunmamış rozetler ve medya denetimleri</string>
     <string name="settings_notifications_dnd_title">Rahatsız Etmeyin’e uy</string>
     <string name="settings_summary_enabled_title">Planlanmış özet</string>
-    <string name="settings_summary_times_title">Özet saatleri</string>
+    <string name="settings_summary_quiet_title">Sessiz bildirimleri grupla</string>
+  <string name="settings_summary_quiet_detail">Düşük öncelikli bildirimler tek bir sessiz özete taşınır. Kısa süreliğine görünebilirler. Başlatıcı durursa liste kaybolur.</string>
+  <string name="settings_summary_times_title">Özet saatleri</string>
     <string name="settings_summary_permission_title">Bildirimlere izin verilsin mi?</string>
     <string name="settings_summary_permission_message">Yalnızca okunmamış sayılarını içeren planlanmış özetler göndermek için gerekli.</string>
     <string name="settings_summary_permission_continue">Devam</string>

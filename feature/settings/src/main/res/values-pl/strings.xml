@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Podglądy pod wierszami, plakietki na ikonach i sterowanie multimediami</string>
   <string name="settings_notifications_dnd_title">Uwzględniaj „Nie przeszkadzać”</string>
   <string name="settings_summary_enabled_title">Zaplanowane podsumowanie</string>
+  <string name="settings_summary_quiet_title">Grupuj ciche powiadomienia</string>
+  <string name="settings_summary_quiet_detail">Powiadomienia o niskim priorytecie trafią do jednego cichego podsumowania. Mogą pojawić się na chwilę. Po zatrzymaniu launchera lista zniknie.</string>
   <string name="settings_summary_times_title">Pory podsumowania</string>
   <string name="settings_summary_permission_title">Zezwolić na powiadomienia?</string>
   <string name="settings_summary_permission_message">Żeby wyświetlać podsumowanie, DastLauncher potrzebuje uprawnienia do powiadomień. Pokazuje ono tylko liczbę nieprzeczytanych powiadomień, bez ich treści.</string>

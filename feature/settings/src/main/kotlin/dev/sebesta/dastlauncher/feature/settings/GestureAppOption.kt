@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
@@ -13,6 +14,13 @@ data class GestureAppOption(
     val label: String,
     val profile: BoundAppProfile,
 )
+
+internal fun List<GestureAppOption>.optionFor(target: GestureAction.OpenApp): GestureAppOption? =
+    firstOrNull { option ->
+        option.packageName == target.packageName &&
+            option.activityName == target.activityName &&
+            option.profile == target.profile
+    }
 
 internal fun AppIndex.toGestureAppOptions(): List<GestureAppOption> = entries
     .filter { !it.isSuspended && !it.isArchived && it.profileKind != ProfileKind.Private }

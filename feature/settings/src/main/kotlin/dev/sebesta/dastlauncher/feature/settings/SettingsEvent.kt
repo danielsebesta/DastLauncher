@@ -4,9 +4,11 @@ import android.net.Uri
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
@@ -33,6 +35,10 @@ sealed interface SettingsEvent {
     data object PageClosed : SettingsEvent
 
     data object Resumed : SettingsEvent
+
+    data class ListDensitySelected(val density: ListDensity) : SettingsEvent
+
+    data object UndoAppearance : SettingsEvent
 
     data class ThemeSelected(val theme: ThemeMode) : SettingsEvent
 
@@ -105,6 +111,8 @@ sealed interface SettingsEvent {
     data class DastButtonChanged(val button: DastButtonSettings) : SettingsEvent
 
     data class RespectDoNotDisturbChanged(val on: Boolean) : SettingsEvent
+
+    data class NotificationRuleChanged(val change: NoticeRuleChange) : SettingsEvent
 
     data class SummaryScheduleChanged(val schedule: SummarySchedule) : SettingsEvent
 

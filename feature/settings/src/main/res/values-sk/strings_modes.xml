@@ -71,12 +71,12 @@
     <item quantity="many">%1$d aplikácií v režimoch zatiaľ nie je nainštalovaných. Zostanú v režimoch.</item>
     <item quantity="other">%1$d aplikácií v režimoch zatiaľ nie je nainštalovaných. Zostanú v režimoch.</item>
   </plurals>
-  <string name="settings_modes_intro">Režimy menia obľúbené, skryté aplikácie a tapetu.</string>
+  <string name="settings_modes_intro">Režimy menia obľúbené, skryté aplikácie a pozadie plochy.</string>
   <string name="settings_mode_app_work">Pracovné</string>
   <string name="settings_modes_scene_work">Práca</string>
   <string name="settings_modes_scene_evening">Večer</string>
   <string name="settings_modes_intro_title">Plocha pre každú časť dňa</string>
-  <string name="settings_modes_intro_text">Režim vymení obľúbené, skryje aplikácie, ktoré teraz nepotrebujete, a môže zmeniť aj tapetu.</string>
+  <string name="settings_modes_intro_text">Režim môže zmeniť obľúbené aplikácie, skryť tie rušivé a nastaviť jednofarebné pozadie plochy.</string>
   <string name="settings_modes_card_calm">Menej rozptyľovania</string>
   <string name="settings_modes_card_calm_text">Večer bez práce, v práci bez hier. Skryté aplikácie zostávajú nainštalované.</string>
   <string name="settings_modes_card_schedule">Podľa vášho dňa</string>

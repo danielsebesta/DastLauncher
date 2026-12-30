@@ -145,6 +145,8 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
     - A card on screen asks the listener for the notification again. It decodes the picture off the main thread, two at a time, center-crops it to the size on screen and keeps it in a 4 MB in-memory cache.
     - The cache drops a picture with its notification, halves itself when the launcher is hidden and empties itself in the background.
     - Only bitmaps, resources and `content://` pictures are read. A refused, missing, broken or oversized picture falls back to the initials without a log line.
+24c. **Snooze** in the notification menu sends an active, clearable item to Android for 15 minutes, one hour or until the next 18:00 in the local time zone. The last choice shows today or tomorrow and uses the system time format. The listener waits for system removal. The launcher never cancels the notification to simulate snoozing and never stores a copy. Items already moved into the quiet summary cannot be snoozed.
+24d. **Channel exceptions** appear under the app in Notification rules. Search includes known channel names. Resetting one exception preserves the app rule and all other exceptions. Names come from the listener session. After a disconnect, unnamed channels are numbered until their names are available again.
 
 ### 2.6 Media controls on Home
 
@@ -241,29 +243,17 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
 
 The summary answers "what is waiting for me?" in one list, on request. It is not a scheduled digest. Nothing is batched, delayed or held back, and it lists only what the listener holds in memory at that moment (parity item N5, narrowed for 1.0).
 
-37. **Entry:** the glance / home menu (the header's long-press sheet, [glance-header.md](glance-header.md) and parity G2) has a `"Notification summary"` row at the top of its quick actions. A tap closes the menu and opens the summary as a modal bottom sheet. The menu can be reached without a gesture through the header's labeled long-press accessibility action, so the summary never depends on a gesture. Home itself gets no new control. The summary is on demand and is never shown by itself.
-38. **Access:** while notification access is off, the sheet lists nothing and shows an inline banner, `"Turn on notification access to see a summary of your notifications here"`, with `"Allow"` and `"Not now"`.
-    - `"Allow"` replaces the banner with the explanation of rule 3 (and the restricted-settings guide of rule 4).
-    - `"Not now"` closes the sheet.
-    - Returning to Home reads the grant again, so the list appears at once.
-39. **Grouping:** one row per app, keyed by `(package, profile)`, built from the Row popup's normal (non-silent) notifications after rules 8–10.
-    - Silent notifications stay in the Row popup, as they stay off Home.
-    - Private Space notifications never appear (rule 32).
-    - A work app is its own row with the work badge and is announced as `"Work"`.
-    - An app with no launcher entry (for example, the Android system) and DastLauncher itself are left out, because the summary has no name, icon or app to open for them.
-40. **Row:** app icon, app name, the count of that app's notifications (`"99+"` cap as in rule 18), and one line: the newest notification's title and its relative time (`"5 min. ago"`). Rows are ordered by their newest notification, newest first; equal times are ordered by name.
-41. **Contents:** each line shows what the Home Preview shows for that notification:
-    - the title or the chat, and the newest text on one line (at most 240 characters);
-    - the sender in a group;
-    - `"You: "` before an own reply;
-    - the kind of a message that is only a photo, a voice message or a file.
-
-    `VISIBILITY_PRIVATE` and `VISIBILITY_SECRET` hide a notification from a locked screen. The summary opens only on request on an unlocked phone, like the Row popup, so they change nothing here. Text that the system itself hid (rule 10) stays the system's placeholder. The scheduled summary's own notification can appear on a locked screen and carries counts only. **Reason:** private is the platform default, so nearly every chat read `"Contents hidden"` and the summary said nothing (maintainer feedback, 2026-12-24).
-42. **Actions:**
-    - A tap on a row fires the newest notification's `contentIntent` as rule 17 does (auto-cancel removed at once), falls back to launching the app, and closes the sheet. If neither works, the sheet stays and says `"Can't open notification"`.
-    - When the app has clearable notifications, a 48 dp `"Dismiss <app> notifications"` icon button at the row's end, also offered as an accessibility action, cancels every clearable one through `cancelNotification` (rule 24). Non-clearable ones stay, and an app with no clearable notification shows no button.
+37. **Entry:** the glance / home menu (the header's long-press sheet, [glance-header.md](glance-header.md) and parity G2) has a `"Notification summary"` row at the top of its quick actions. A tap closes the menu and opens the summary as a modal bottom sheet. The menu is reached without a gesture through the header's labelled long-press accessibility action, so the summary never depends on a gesture. Home itself gains no new control: the summary is on demand, never shown by itself.
+38. **Access:** while notification access is off, the sheet lists nothing and shows an inline banner, `"Turn on notification access to see a summary of your notifications here"`, with `"Allow"` and `"Not now"`. `"Allow"` replaces the banner with the explanation of rule 3 (and the restricted-settings guide of rule 4); `"Not now"` closes the sheet. Returning to Home re-reads the grant, so the list appears at once.
+39. **Grouping:** one row per app, keyed by `(package, profile)`, built from the Row popup's normal (non-silent) notifications after rules 8–10 — silent notifications normally stay in the Row popup. Rule 39a describes the explicit exception. Private Space notifications never appear (rule 32); a work app is its own row with the work badge and is announced as `"Work"`. An app with no launcher entry (for example the Android system) and DastLauncher itself are left out, because the summary has no name, icon or app to open for them.
+39a. **Group quiet notifications** is a separate, local opt-in under Notifications. With access and posting enabled, new standalone, clearable low or minimum importance notifications from visible personal apps can move into one silent notification with counts only. Skip calls, alarms, conversations, ongoing, app-grouped, foreground, sensitive, hidden, system, work and private notices. Android automatic grouping alone does not disqualify an individual item. A system card opens only its own set of notifications. The Home menu opens the combined list. Process only plain uncategorized, promotional and recommendation notices without actions. Fail open if ranking, the app index or delivery is unavailable. Android sends the listener an event after posting, so the original can appear briefly. Only dismiss originals once the corresponding summary is visible in the listener snapshot. Keep up to 100 compact previews and original opening intents in memory, separate from Home and popup projections. Once full, leave new items in Android. Opening or dismissing a collected row removes only its retained copy. Disconnecting or stopping the process loses this list. The option never travels in backups. Scheduled counts continue to cover ordinary unread notifications.
+39b. Long press a notification in the app popup or the summary, or use its menu, to choose a rule for the channel or the app. Settings also lists eligible apps, with customized apps first. The default follows the app rule and then automatic grouping. Keeping the whole app in the shade overrides any channel choice. Otherwise channel rules take precedence. Hide on Home removes previews, badges and progress from Home while leaving the original in Android and the app popup. A summary rule additionally admits ordinary default-importance notifications when collection is enabled, with all other safeguards in 39a. Rules do not move previously posted items. Open the corresponding Android notification settings from the same dialog. Store only personal app package names, rules and package-scoped channel fingerprints locally, outside backups.
+39c. Show a sender picture in the summary when available and space allows. Clear quiet notifications affects only the collected items displayed in the current summary, including collapsed rows. Undo restores those items until the snackbar expires, a second clear starts or the sheet closes. Preserve ordinary notifications and later arrivals.
+40. **Group header.** Each group shows the app icon, name and a count badge next to the name with the same cap as rule 18. The newest item determines group order, with ties sorted by name. Show up to five entries initially. Users can expand a longer group or collapse it again. Each entry has a title and a quieter trailing time. At large font sizes the time moves below the title.
+41. **Contents:** each line shows what the Home Preview shows for that notification: the title or the chat, and the newest text on one line (at most 240 characters), with the sender in a group, `"You: "` before an own reply and the kind of a message that is only a photo, a voice message or a file. `VISIBILITY_PRIVATE` and `VISIBILITY_SECRET` hide a notification from a locked screen; the summary opens only on request on an unlocked phone, like the Row popup, so they change nothing here. Text that the system itself hid (rule 10) stays the system's placeholder. The scheduled summary's own notification can appear on a locked screen and carries counts only. **Reason:** private is the platform default, so nearly every chat read `"Contents hidden"` and the summary said nothing (maintainer feedback, 2026-12-24).
+42. **Actions.** Tapping a group header opens the app. Tapping an entry opens its notification or falls back to opening the app. If both attempts fail, keep the sheet open and show the error. A clearable entry has a separate 48 dp dismiss button and a matching accessibility action. Each dismiss affects only that entry.
 43. **Empty:** with access on and nothing waiting, the sheet shows `"No notifications"` and `"You're all caught up."`.
-44. **Privacy:** the summary is computed from the in-memory snapshot each time the snapshot changes, and is held only in the view model's state. Nothing about it is stored, exported or logged. Its group model overrides `toString()` per rule 36 and prints counts and flags only.
+44. **Privacy:** the summary is computed from the in-memory snapshot each time it changes and held only in memory; nothing about it is stored, exported or logged. Its group model overrides `toString()` per rule 36, printing counts and flags only.
 
 ## 3. States
 
@@ -357,20 +347,14 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 15. After a scripted session that receives notifications with distinctive sentinel strings and plays media with album art, an inspection of the app's data directory (`Room`, `DataStore`, `cache/`, `files/`, `logcat`) finds zero occurrences of any notification text, sender, package notification key, or media title.
 15a. Fixtures shaped like Gmail, Messenger, WhatsApp, Instagram and Discord notifications give the cards of rules 15 and 21: no summary beside its children; sender, subject and snippet apart; the right sender on each message; and a refused `content://` avatar falls back to initials.
 16. `toString()` of every type in rule 36 contains none of its sentinel strings (one unit test each), and no image file exists in the cache or files directory after a session with avatars and album art (rule 35).
-17. The home menu's `"Notification summary"` row opens the summary. With access off it shows the access banner and no rows. With access on and nothing waiting it shows the empty state.
-18. Three notifications from one app and one from another give two rows, counts `3` and `1`, ordered by their newest notification. A silent or Private Space notification adds no row and no count.
-19. A notification marked `VISIBILITY_PRIVATE` or `VISIBILITY_SECRET` shows its own title and text in the summary, not its public version. The scheduled summary's notification prints counts only.
-20. A tap on a row fires the newest notification's intent (or launches the app) and closes the sheet. Its dismiss button cancels exactly the app's clearable notifications.
+17. The home menu's `"Notification summary"` row opens the summary; with access off it shows the access banner and no rows; with access on and nothing waiting it shows the empty state.
+18. Three notifications from one app and one from another give two rows, counts `3` and `1`, ordered by their newest notification; a Private Space notification adds no row and no count. Silent notifications stay out unless collected under rule 39a.
+19. A notification marked `VISIBILITY_PRIVATE` or `VISIBILITY_SECRET` shows its own title and text in the summary, not its public version; the scheduled summary's notification prints counts only.
+20. Tapping a row fires the newest notification's intent (or launches the app) and closes the sheet; its dismiss button cancels exactly the app's clearable notifications.
 
 ## 9. Out of scope for 1.0
 
-- Notification history persisted on disk.
-- Scheduled notification batching/digest. The on-demand summary of §2.9 is in scope; holding notifications back for a timed digest is not.
-- Per-app notification mute rules inside DastLauncher.
-- Notification snoozing.
-- Inline reply directly on Home rows without opening the Row popup.
-- Fetching remote album art over the network.
-- A persistent `"last played"` media card after a session ends.
+Notification history persisted on disk; scheduled notification batching/digest (the on-demand summary of §2.9 is in scope; holding notifications back for a timed digest is not); inline reply directly on Home rows without opening the Row popup; fetching remote album art over the network; displaying a persistent `"last played"` media card after a session ends.
 
 ## 10. Open questions
 

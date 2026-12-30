@@ -3,6 +3,9 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -24,12 +27,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeMessage
+import dev.sebesta.dastlauncher.feature.home.HomePressRequest
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
@@ -241,6 +246,67 @@ class HomeGesturesUiTest {
         compose.runOnUiThread { action.action() }
 
         assertTrue(HomeEvent.LockScreenRequested in events)
+    }
+
+    @Test
+    fun homeMenuStaysReachableWithoutGesturesAndBoundActionsUpdateWithoutDuplicates() {
+        var bindings by mutableStateOf(GestureBindings.AllNothing)
+        compose.setContent {
+            DastLauncherTheme { HomeScreen(ready(bindings), onEvent = ::record) }
+        }
+        fun actions() = compose.onNodeWithContentDescription(string(R.string.home_rail_action_home))
+            .fetchSemanticsNode().config[SemanticsActions.CustomActions].associateBy { it.label }
+
+        val fixed = actions()
+        assertTrue(string(R.string.home_action_notifications) !in fixed)
+        assertTrue(string(R.string.home_action_quick_settings) !in fixed)
+        compose.runOnUiThread { fixed.getValue(string(R.string.home_menu_title)).action() }
+        assertEquals(listOf(HomeEvent.HomeMenuRequested), events)
+
+        val maps = PreviewData.apps.first { it.label == "Maps" }
+        val app = GestureAction.OpenApp(maps.id.packageName, maps.id.activityName, BoundAppProfile.Personal)
+        bindings = GestureBindings(
+            swipeUp = GestureAction.QuickSettings,
+            doubleTap = app,
+            homeWhileHome = GestureAction.QuickSettings,
+        )
+        val updated = actions()
+        assertEquals(fixed.size + 3, updated.size)
+        val all = compose.onNodeWithContentDescription(string(R.string.home_rail_action_home))
+            .fetchSemanticsNode().config[SemanticsActions.CustomActions]
+        assertEquals(updated.size, all.size)
+        compose.runOnUiThread {
+            updated.getValue(string(R.string.home_action_quick_settings)).action()
+            updated.getValue(string(R.string.home_action_notifications)).action()
+            updated.getValue(string(R.string.home_dast_open_app, maps.label)).action()
+        }
+        assertEquals(
+            listOf(
+                HomeEvent.HomeMenuRequested,
+                HomeEvent.QuickSettingsRequested,
+                HomeEvent.NotificationShadeRequested,
+                HomeEvent.BoundAppRequested(app),
+            ),
+            events,
+        )
+    }
+
+    @Test
+    fun homePressRequestsUseTheColumnAndHostDispatchersOnceEach() {
+        var state by mutableStateOf(ready())
+        compose.setContent {
+            DastLauncherTheme { HomeScreen(state, onEvent = ::record) }
+        }
+        compose.waitForIdle()
+        state = state.copy(homePressRequest = HomePressRequest(1, HomeEvent.QuickSettingsRequested))
+        compose.waitForIdle()
+        state = state.copy(gestures = GestureBindings.AllNothing)
+        compose.waitForIdle()
+        state = state.copy(homePressRequest = HomePressRequest(2, HomeEvent.OpenAppListRequested))
+        compose.waitForIdle()
+
+        assertEquals(listOf(HomeEvent.QuickSettingsRequested, HomeEvent.OpenAppListRequested), events)
+        assertTrue(railProgress() > 0f)
     }
 
     @Test

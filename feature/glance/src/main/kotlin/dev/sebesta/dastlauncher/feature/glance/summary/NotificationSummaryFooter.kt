@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -17,31 +18,44 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.R
 import java.util.Date
+import dev.sebesta.dastlauncher.core.ui.R as UiR
 
 @Composable
 internal fun NotificationSummaryFooter(
     nextSummaryMillis: Long?,
     onEvent: (NotificationSummaryEvent) -> Unit,
     modifier: Modifier = Modifier,
+    quietOnly: Boolean = false,
+    hasQuietNotifications: Boolean = false,
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-        Text(
-            text = if (nextSummaryMillis == null) {
-                stringResource(R.string.glance_summary_schedule_hint)
-            } else {
-                stringResource(
-                    R.string.glance_summary_next_at,
-                    DateFormat.getTimeFormat(LocalContext.current).format(Date(nextSummaryMillis)),
-                )
-            },
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Button(
-            onClick = { onEvent(NotificationSummaryEvent.CloseAndScheduleNext) },
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(text = stringResource(R.string.glance_summary_close_and_schedule))
+        if (hasQuietNotifications) {
+            OutlinedButton(
+                onClick = { onEvent(NotificationSummaryEvent.QuietClear.Requested) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(UiR.string.ui_rules_clear_quiet))
+            }
+        }
+        if (!quietOnly) {
+            Text(
+                text = if (nextSummaryMillis == null) {
+                    stringResource(R.string.glance_summary_schedule_hint)
+                } else {
+                    stringResource(
+                        R.string.glance_summary_next_at,
+                        DateFormat.getTimeFormat(LocalContext.current).format(Date(nextSummaryMillis)),
+                    )
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(
+                onClick = { onEvent(NotificationSummaryEvent.CloseAndScheduleNext) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(R.string.glance_summary_close_and_schedule))
+            }
         }
         TextButton(onClick = { onEvent(NotificationSummaryEvent.Dismissed) }, modifier = Modifier.fillMaxWidth()) {
             Text(text = stringResource(R.string.glance_summary_close))
@@ -60,5 +74,18 @@ private fun NotificationSummaryFooterPreview() {
 private fun NotificationSummaryFooterScheduledPreview() {
     DastLauncherTheme {
         NotificationSummaryFooter(nextSummaryMillis = NotificationSummaryPreviewData.NOW_MILLIS, onEvent = {})
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun NotificationSummaryFooterQuietPreview() {
+    DastLauncherTheme {
+        NotificationSummaryFooter(
+            nextSummaryMillis = null,
+            onEvent = {},
+            quietOnly = true,
+            hasQuietNotifications = true,
+        )
     }
 }

@@ -50,8 +50,8 @@ class UsageBreakerScreenTest {
 
     private fun state(canOpenAnyway: Boolean) = UsageBreakerUiState(
         appLabel = "News",
-        remainingSeconds = 3,
-        progress = 0.4f,
+        remainingSeconds = if (canOpenAnyway) 0 else 3,
+        progress = if (canOpenAnyway) 1f else 0.4f,
         canOpenAnyway = canOpenAnyway,
         breathPhase = BreathPhase.Inhale,
         breathScale = 1f,
@@ -146,10 +146,37 @@ class UsageBreakerScreenTest {
     }
 
     @Test
-    fun notNowScrollsIntoViewAtDoubleFontScaleWhenFinished() {
+    fun bothChoicesFitAtDoubleFontScaleWhenFinished() {
         showAtDoubleFontScale(canOpenAnyway = true)
 
-        assertNotNowReachableByScrolling()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_not_now)).assertIsDisplayed().performClick()
+        assertEquals(listOf(UsageBreakerEvent.NotNow), events)
+    }
+
+    @Test
+    fun finishingReplacesTheCountdownWithOnePoliteAnnouncementAndWaitsForAChoice() {
+        var finished by mutableStateOf(false)
+        compose.setContent {
+            DastLauncherTheme {
+                UsageBreakerScreen(state(finished), onEvent = events::add)
+            }
+        }
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_in)).assertIsDisplayed()
+        finished = true
+
+        val polite = SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)
+        val message = context.getString(R.string.usagebreaker_finished, "News")
+        compose.onAllNodes(polite).assertCountEquals(1)
+        compose.onNode(polite and hasText(message)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_message)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_in)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_out)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_progress, "News")).assertDoesNotExist()
+        compose.onNodeWithTag(UsageBreakerTestTags.BREATH_CIRCLE).assertDoesNotExist()
+        compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsEnabled()
+        assertTrue(events.isEmpty())
     }
 
     @Test

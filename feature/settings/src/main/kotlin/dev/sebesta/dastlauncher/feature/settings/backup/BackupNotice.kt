@@ -9,5 +9,7 @@ internal sealed interface BackupNotice {
 
     data object SettingsReset : BackupNotice
 
+    data object ResetFailed : BackupNotice
+
     data object UndoFailed : BackupNotice
 }

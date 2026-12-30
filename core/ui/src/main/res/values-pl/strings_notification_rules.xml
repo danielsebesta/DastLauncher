@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_rules_title">Reguły powiadomień</string>
+  <string name="ui_rules_whole_app">Wszystkie powiadomienia z tej aplikacji</string>
+  <string name="ui_rules_channel">Ten kanał</string>
+  <string name="ui_rules_default">Użyj domyślnego działania</string>
+  <string name="ui_rules_normal">Pozostaw w panelu powiadomień</string>
+  <string name="ui_rules_summary">Przenieś do cichego podsumowania</string>
+  <string name="ui_rules_hide">Ukryj na ekranie głównym</string>
+  <string name="ui_rules_system">Ustawienia powiadomień Androida</string>
+  <string name="ui_rules_reset">Zresetuj reguły kanałów</string>
+  <string name="ui_rules_disabled">Włącz „Grupuj ciche powiadomienia”, aby korzystać z podsumowania.</string>
+  <string name="ui_rules_protected">Powiadomienia z tej aplikacji zawsze pozostają w panelu powiadomień.</string>
+  <string name="ui_rules_description">Reguły dotyczą nowych powiadomień. Połączenia, rozmowy i pilne alerty pozostają w panelu powiadomień.</string>
+  <string name="ui_rules_search">Znajdź aplikację</string>
+  <string name="ui_rules_channels">Własne reguły kanałów</string>
+  <string name="ui_rules_clear_quiet">Wyczyść ciche powiadomienia</string>
+  <string name="ui_rules_cleared">Wyczyszczono ciche powiadomienia</string>
+  <string name="ui_rules_undo">Cofnij</string>
+  <string name="ui_rules_close">Zamknij</string>
+</resources>

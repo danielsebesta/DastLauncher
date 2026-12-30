@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">Velikost ikon a rozestupy</string>
+  <string name="settings_density_compact">Malé</string>
+  <string name="settings_density_normal">Výchozí</string>
+  <string name="settings_density_large">Velké</string>
+  <string name="settings_undo_appearance">Vrátit poslední změnu vzhledu</string>
+</resources>

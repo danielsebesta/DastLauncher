@@ -98,6 +98,13 @@ internal class IconPackSource @Inject constructor(
         null
     }
 
+    @Suppress("TooGenericExceptionCaught")
+    fun hasDrawable(packPackage: String, drawableName: String): Boolean = try {
+        platform.hasDrawable(packPackage, drawableName)
+    } catch (_: RuntimeException) {
+        false
+    }
+
     fun activePackRevision(): String {
         val catalogs = active.value.filter { it.installed && it.readable }
         if (catalogs.isEmpty()) return IconPlatform.PLATFORM_PACK_REVISION

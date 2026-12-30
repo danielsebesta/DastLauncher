@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Náhľady, odznaky neprečítaných a ovládanie médií</string>
   <string name="settings_notifications_dnd_title">Rešpektovať režim Nerušiť</string>
   <string name="settings_summary_enabled_title">Plánovaný súhrn</string>
+  <string name="settings_summary_quiet_title">Zoskupiť tiché upozornenia</string>
+  <string name="settings_summary_quiet_detail">Upozornenia s nízkou prioritou sa presunú do jedného tichého súhrnu. Môžu sa nakrátko zobraziť. Po ukončení launchera sa zoznam stratí.</string>
   <string name="settings_summary_times_title">Časy súhrnu</string>
   <string name="settings_summary_permission_title">Povoliť oznámenia?</string>
   <string name="settings_summary_permission_message">Potrebné na zobrazovanie plánovaných súhrnov len s počtom neprečítaných.</string>

@@ -154,7 +154,7 @@ private fun ResultItemContent(
 
         ResultItem.LoadingApps -> MessageLine(stringResource(R.string.search_loading_apps))
 
-        is ResultItem.NoResults -> NoResultsMessage(item.text)
+        is ResultItem.NoResults -> NoResultsMessage(item)
 
         is ResultItem.StoreSearch -> StoreSearchRow(
             text = item.text,
@@ -190,6 +190,7 @@ private fun RowContent(
             highlighted = item.highlighted,
             onClick = { onEvent(SearchEvent.ContactClicked(row)) },
             photoLoader = contactPhotoLoader,
+            onPhoneAction = { onEvent(SearchEvent.ChipClicked(it)) },
         )
 
         is SearchRow.Shortcut ->
@@ -275,10 +276,10 @@ private fun MessageLine(text: String) {
 }
 
 @Composable
-private fun NoResultsMessage(text: String) {
+private fun NoResultsMessage(item: ResultItem.NoResults) {
     EmptyState(
-        title = stringResource(R.string.search_no_results, text),
-        message = stringResource(R.string.search_no_results_hint),
+        title = stringResource(R.string.search_no_results, item.text),
+        message = if (item.showWebHint) stringResource(R.string.search_no_results_hint) else null,
         backdrop = Backdrop.Surface,
         announce = true,
         illustration = Illustration.NothingFound,

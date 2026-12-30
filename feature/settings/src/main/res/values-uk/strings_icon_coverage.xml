@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_icon_coverage_title">Відсутні значки</string>
+  <string name="settings_icon_coverage_summary">Виберіть значки для додатків, яких немає в наборі</string>
+  <string name="settings_icon_coverage_intro">Додатки без відповідного значка: %1$d</string>
+  <string name="settings_icon_coverage_loading">Перевірка значків…</string>
+  <string name="settings_icon_coverage_no_pack_title">Немає активного набору</string>
+  <string name="settings_icon_coverage_no_pack_body">Спершу виберіть набір значків.</string>
+  <string name="settings_icon_coverage_complete_title">Усі значки на місці</string>
+  <string name="settings_icon_coverage_complete_body">Кожен додаток має значок із набору або власний.</string>
+  <string name="settings_icon_coverage_notice">Значок для %1$s змінено</string>
+  <string name="settings_icon_coverage_undo">Скасувати</string>
+  <string name="settings_icon_coverage_suggested">Пропозиції</string>
+  <string name="settings_icon_coverage_pack_heading">%1$s (%2$d)</string>
+  <string name="settings_icon_coverage_picker_title">Значок для %1$s</string>
+  <string name="settings_icon_coverage_search_hint">Шукати значки</string>
+  <string name="settings_icon_coverage_no_match">Відповідних значків немає</string>
+  <string name="settings_icon_coverage_work_profile">Робочий профіль</string>
+</resources>

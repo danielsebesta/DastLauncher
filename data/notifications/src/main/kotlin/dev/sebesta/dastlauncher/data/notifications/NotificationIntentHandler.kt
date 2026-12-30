@@ -26,6 +26,8 @@ internal interface NotificationIntentHandler {
 
     fun conversationIcon(key: String): Drawable? = null
 
+    fun snooze(key: String, durationMillis: Long) = Unit
+
     fun cancel(key: String)
 
     fun cancelAll(keys: List<String>)
@@ -67,6 +69,10 @@ internal class ListenerNotificationIntentHandler(
                 service.getSystemService(LauncherApps::class.java).getShortcutIconDrawable(shortcut, 0)
             }
         }.getOrNull()
+    }
+
+    override fun snooze(key: String, durationMillis: Long) {
+        runCatching { service.snoozeNotification(key, durationMillis) }
     }
 
     override fun cancel(key: String) {

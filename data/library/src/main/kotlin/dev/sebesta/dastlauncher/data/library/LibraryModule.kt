@@ -25,6 +25,8 @@ internal object LibraryModule {
                 LibraryDatabase.MIGRATION_2_3,
                 LibraryDatabase.MIGRATION_3_4,
                 LibraryDatabase.MIGRATION_4_5,
+                LibraryDatabase.MIGRATION_5_6,
+                LibraryDatabase.MIGRATION_6_7,
             )
             .fallbackToDestructiveMigrationOnDowngrade()
             .setDriver(RecreateOnCorruptionDriver())

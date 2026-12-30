@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">Kézmozdulat kipróbálása</string>
+  <string name="settings_gesture_demo_hint">Húzza el az ujját, koppintson kétszer, vagy tartsa lenyomva. A művelet nem indul el.</string>
+  <string name="settings_gesture_demo_press_home">Kezdőlap gomb kipróbálása</string>
+  <string name="settings_gesture_demo_no_action">Nincs hozzárendelt művelet</string>
+  <string name="settings_gesture_demo_would_run">Hozzárendelt művelet: %1$s</string>
+  <string name="settings_gesture_demo_pane">Gyakorlófelület</string>
+  <string name="settings_gesture_demo_sample_app">Kamera</string>
+  <string name="settings_dast_demo_sample">Dast gomb kipróbálása</string>
+  <string name="settings_dast_demo_hint">Koppintson, húzza felfelé az ujját, vagy tartsa lenyomva a gombot a művelet megtekintéséhez.</string>
+  <string name="settings_dast_demo_choose">Művelet kiválasztása</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">الخلفية</string>
+  <string name="settings_mode_black">أسود خالص</string>
+  <string name="settings_mode_surface">لون المظهر</string>
+  <string name="settings_mode_slate">أردوازي</string>
+  <string name="settings_mode_moss">طحلبي</string>
+  <string name="settings_mode_clay">طيني</string>
+</resources>

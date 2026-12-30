@@ -7,15 +7,17 @@ import javax.inject.Singleton
 
 @Singleton
 class SummaryOpenRequests @Inject constructor() {
-    private val pending = MutableStateFlow(false)
+    internal enum class Target { Scheduled, Quiet }
 
-    internal val requested: StateFlow<Boolean> = pending
+    private val pending = MutableStateFlow<Target?>(null)
 
-    fun request() {
-        pending.value = true
+    internal val requested: StateFlow<Target?> = pending
+
+    fun request(quiet: Boolean = false) {
+        pending.value = if (quiet) Target.Quiet else Target.Scheduled
     }
 
     internal fun consume() {
-        pending.value = false
+        pending.value = null
     }
 }

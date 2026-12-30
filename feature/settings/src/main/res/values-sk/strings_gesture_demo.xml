@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">Vyskúšať gesto</string>
+  <string name="settings_gesture_demo_hint">Potiahnite prstom, dvakrát klepnite alebo prst podržte. Akcie sa nespustia.</string>
+  <string name="settings_gesture_demo_press_home">Vyskúšať tlačidlo Domov</string>
+  <string name="settings_gesture_demo_no_action">Bez priradenej akcie</string>
+  <string name="settings_gesture_demo_would_run">Priradená akcia: %1$s</string>
+  <string name="settings_gesture_demo_pane">Plocha na skúšanie gest</string>
+  <string name="settings_gesture_demo_sample_app">Fotoaparát</string>
+  <string name="settings_dast_demo_sample">Vyskúšať tlačidlo Dast</string>
+  <string name="settings_dast_demo_hint">Klepnite, potiahnite nahor alebo tlačidlo podržte. Uvidíte, čo by sa stalo.</string>
+  <string name="settings_dast_demo_choose">Vybrať akciu</string>
+</resources>

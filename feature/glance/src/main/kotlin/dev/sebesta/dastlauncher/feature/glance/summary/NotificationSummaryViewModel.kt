@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -47,6 +47,7 @@ class NotificationSummaryViewModel @Inject internal constructor(
     @DefaultDispatcher private val derivationDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     private val sheet = MutableStateFlow(SheetFlags())
+    private val quietClearing = QuietNotificationsClearing(notifications)
 
     private val schedule = combine(settings.summarySchedule, clock.changes.onStart { emit(Unit) }) { stored, _ ->
         stored to scheduler.nextFire(stored)?.toEpochMilli()
@@ -54,17 +55,19 @@ class NotificationSummaryViewModel @Inject internal constructor(
 
     val uiState: StateFlow<NotificationSummaryUiState> = combine(
         access.granted,
-        notifications.sheets,
+        notifications.summarySheets,
         appIndex.index,
-        sheet,
+        combine(sheet, quietClearing.pending, ::Pair),
         schedule,
-    ) { granted, sheets, index, flags, (stored, nextFire) ->
+    ) { granted, sheets, index, (flags, pendingClear), (stored, nextFire) ->
+        val visibleSheets = pendingClear?.hideFrom(sheets.values) ?: sheets.values
         NotificationSummaryUiState(
             open = flags.open,
+            quietOnly = flags.target == SummaryOpenRequests.Target.Quiet,
             accessGranted = granted,
             explanationShown = flags.explanationShown && !granted,
             outsideStore = flags.outsideStore,
-            groups = if (granted) summarizeNotifications(sheets.values, index) else emptyList(),
+            groups = if (granted) summarizeNotifications(visibleSheets, index, flags.target) else emptyList(),
             expanded = flags.expanded,
             nowMillis = clock.nowMillis(),
             openFailed = flags.openFailed,
@@ -72,6 +75,7 @@ class NotificationSummaryViewModel @Inject internal constructor(
             nextSummaryMillis = nextFire,
             pickerOpen = flags.pickerOpen,
             permissionDenied = flags.permissionDenied,
+            pendingQuietClearId = pendingClear?.id,
         )
     }
         .flowOn(derivationDispatcher)
@@ -83,9 +87,10 @@ class NotificationSummaryViewModel @Inject internal constructor(
 
     init {
         viewModelScope.launch {
-            openRequests.requested.filter { it }.collect {
+            openRequests.requested.filterNotNull().collect { target ->
                 openRequests.consume()
-                onEvent(NotificationSummaryEvent.Opened)
+                access.refresh()
+                sheet.value = SheetFlags(open = true, target = target)
             }
         }
     }
@@ -97,7 +102,7 @@ class NotificationSummaryViewModel @Inject internal constructor(
                 sheet.value = SheetFlags(open = true)
             }
 
-            NotificationSummaryEvent.Dismissed -> sheet.value = SheetFlags()
+            NotificationSummaryEvent.Dismissed -> close()
 
             NotificationSummaryEvent.Resumed -> access.refresh()
 
@@ -113,6 +118,18 @@ class NotificationSummaryViewModel @Inject internal constructor(
 
             is NotificationSummaryEvent.GroupExpansionToggled -> sheet.update { it.toggled(event.appId) }
 
+            is NotificationSummaryEvent.Schedule -> onScheduleEvent(event)
+
+            is NotificationSummaryEvent.Snooze -> notifications.snooze(event.key, event.duration)
+
+            is NotificationSummaryEvent.RuleChanged -> notifications.changeRule(event.change)
+
+            is NotificationSummaryEvent.QuietClear -> quietClearing.onEvent(event, uiState.value.groups)
+        }
+    }
+
+    private fun onScheduleEvent(event: NotificationSummaryEvent.Schedule) {
+        when (event) {
             NotificationSummaryEvent.CloseAndScheduleNext -> closeAndScheduleNext()
 
             is NotificationSummaryEvent.SchedulePicked -> turnOn(event.schedule)
@@ -124,13 +141,22 @@ class NotificationSummaryViewModel @Inject internal constructor(
         }
     }
 
+    override fun onCleared() = quietClearing.commit()
+
+    private fun close() {
+        quietClearing.commit()
+        sheet.value = SheetFlags()
+    }
+
     private fun open(key: String) {
         val group = groupOf(key) ?: return
-        finishOpening(notifications.open(key) || launchApp(group.appId))
+        val opened = notifications.open(key) || launchApp(group.appId)
+        if (opened) notifications.markSummaryRead(key)
+        finishOpening(opened)
     }
 
     private fun finishOpening(opened: Boolean) {
-        sheet.value = if (opened) SheetFlags() else sheet.value.copy(openFailed = true)
+        if (opened) close() else sheet.update { it.copy(openFailed = true) }
     }
 
     private fun launchApp(appId: AppEntryId): Boolean = appLauncher.launch(appId).also { launched ->
@@ -148,7 +174,7 @@ class NotificationSummaryViewModel @Inject internal constructor(
         val stored = uiState.value.schedule
         if (stored.enabled) {
             scheduler.arm(stored)
-            sheet.value = SheetFlags()
+            close()
         } else {
             sheet.update { it.copy(pickerOpen = true, permissionDenied = false) }
         }
@@ -158,7 +184,7 @@ class NotificationSummaryViewModel @Inject internal constructor(
         val enabled = picked.copy(enabled = true).normalized()
         viewModelScope.launch { settings.setSummarySchedule(enabled) }
         scheduler.arm(enabled)
-        sheet.value = SheetFlags()
+        close()
     }
 
     private fun groupOf(key: String): NotificationSummaryGroup? =
@@ -166,6 +192,7 @@ class NotificationSummaryViewModel @Inject internal constructor(
 
     private data class SheetFlags(
         val open: Boolean = false,
+        val target: SummaryOpenRequests.Target? = null,
         val explanationShown: Boolean = false,
         val outsideStore: Boolean = false,
         val openFailed: Boolean = false,

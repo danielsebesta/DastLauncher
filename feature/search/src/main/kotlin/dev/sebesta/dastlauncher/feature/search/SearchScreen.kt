@@ -15,6 +15,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
@@ -83,7 +84,9 @@ internal fun SearchScreen(
     ApplySearchSystemBars()
     val listState = rememberLazyListState()
     val entries = remember(state) { state.resultEntries(state.fieldPosition == FieldPosition.Bottom) }
-    KeepResultsAtStart(listState = listState, text = state.text, results = entries)
+    key(state.selectedFilter) {
+        KeepResultsAtStart(listState = listState, text = state.text, results = entries)
+    }
     HideKeyboardWhenListIsDragged(listState)
     val snackbarHost = rememberSnackbarHost(state, onEvent)
 

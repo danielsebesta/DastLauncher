@@ -3,6 +3,8 @@ package dev.sebesta.dastlauncher.data.notifications
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.notifications.inbox.HomePreview
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
@@ -18,6 +20,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -30,10 +33,12 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     private val appIndex: AppIndexRepository,
     private val pictures: NotificationPictureCache,
     internal val intentHandlers: NotificationIntentHandlerRegistration,
-    @NotificationsScope scope: CoroutineScope,
+    @NotificationsScope private val scope: CoroutineScope,
+    private val rules: StoredNotificationRules? = null,
 ) : RowNotificationsSource {
     private val lock = Any()
     private val summaries = GroupSummaries()
+    internal val quiet = QuietInbox()
     private var storedKeys: Set<String> = emptySet()
     private var settings = NotificationSettings()
     private var unlockedPrivateSerial: Long? = null
@@ -44,7 +49,43 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
 
     override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = sheetsState.asStateFlow()
 
+    private val policies = MutableStateFlow(if (rules == null) NoticePolicy.Default else null)
+    internal val policy get() = policies.value
+
+    override val summarySheets = combine(sheets, quiet.sheets, policies) { active, saved, policy ->
+        mergeSummarySheets(
+            active,
+            saved.mapValues { (_, sheet) ->
+                sheet.copy(
+                    primary = sheet.primary.map { entry ->
+                        entry.copy(options = entry.options?.let { policy?.apply(it) })
+                    },
+                )
+            },
+        )
+    }
+
+    override fun snooze(key: String, duration: NoticeSnooze) {
+        val handler = synchronized(lock) {
+            val entry = store.find(key) ?: return
+            if (!entry.flags.clearable || entry.flags.ongoingEvent || entry.flags.group?.summary == true) return
+            intentHandlers.current() ?: return
+        }
+        handler.snooze(key, duration.delay(java.time.ZonedDateTime.now()).toMillis())
+    }
+
+    override fun changeRule(change: NoticeRuleChange) {
+        scope.launch { rules?.change(change) }
+    }
+
+    override fun clearCollected(keys: Set<String>) = quiet.dismissAll(keys)
+
+    override fun markSummaryRead(key: String) {
+        quiet.dismiss(key)
+    }
+
     override fun open(key: String): Boolean = synchronized(lock) {
+        quiet.intent(key)?.let { return@synchronized intentHandlers.current()?.fire(it) == true }
         val intent = store.find(key)?.contentIntent ?: return@synchronized false
         val handler = intentHandlers.current() ?: return@synchronized false
         if (!handler.fire(intent)) return@synchronized false
@@ -71,6 +112,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     }
 
     override fun dismiss(key: String) = synchronized(lock) {
+        if (quiet.dismiss(key)) return@synchronized
         val record = store.find(key) ?: return@synchronized
         if (!record.flags.clearable) return@synchronized
         val handler = intentHandlers.current()
@@ -91,12 +133,21 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     }
 
     init {
+        scope.launch { rules?.policy?.collect(::applyPolicy) }
         scope.launch { settingsStore.respectDoNotDisturb.collect(::setRespectDoNotDisturb) }
         scope.launch { appIndex.index.collect(::applyIndex) }
     }
 
+    internal fun applyPolicy(policy: NoticePolicy) = synchronized(lock) {
+        policies.value = policy
+        settings = settings.copy(policy = policy)
+        store.updateSettings(settings)
+        publish()
+    }
+
     internal fun applyIndex(index: AppIndex) = synchronized(lock) {
         if (index.status != AppIndexStatus.Ready) return@synchronized
+        quiet.retain(index::canCollect)
         index.profiles.forEach { profile ->
             store.setProfileAvailable(profile.serial.toString(), available = !profile.isPaused)
         }
@@ -158,6 +209,8 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     fun clear() = synchronized(lock) {
         store.revokeAccess()
         summaries.clear()
+        quiet.clear()
+        rules?.forgetChannels()
         storedKeys = emptySet()
         publish()
     }
@@ -165,6 +218,13 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     private fun publish() {
         pictures.retain(storedKeys)
         val snapshot = store.snapshot()
+        policy?.let { active ->
+            rules?.observeChannels(
+                active,
+                snapshot.sheets.asSequence().flatMap { it.primary.asSequence() + it.silent.asSequence() }
+                    .mapNotNull { it.options },
+            )
+        }
         val previews = snapshot.homePreviews.associateByApp { it.packageName to it.profile }
         val counts = (snapshot.badges + snapshot.privateSpaceBadges).associateByApp { it.packageName to it.profile }
         val sheets = (snapshot.sheets + snapshot.privateSpaceSheets).associateByApp { it.packageName to it.profile }

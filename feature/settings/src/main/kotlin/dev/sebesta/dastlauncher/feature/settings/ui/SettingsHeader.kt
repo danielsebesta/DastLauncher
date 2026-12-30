@@ -1,5 +1,9 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Undo
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -16,8 +20,15 @@ internal fun SettingsHeader(
     scroll: DastTopAppBarScroll,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    onUndoAppearance: (() -> Unit)? = null,
 ) {
-    DastTopAppBar(title = title, scroll = scroll, modifier = modifier, onBack = onBack)
+    DastTopAppBar(title = title, scroll = scroll, modifier = modifier, onBack = onBack) {
+        if (onUndoAppearance != null) {
+            IconButton(onClick = onUndoAppearance) {
+                Icon(Icons.AutoMirrored.Outlined.Undo, stringResource(R.string.settings_undo_appearance))
+            }
+        }
+    }
 }
 
 @Preview(widthDp = 360)
@@ -36,6 +47,7 @@ private fun SettingsHeaderWithBackPreview() {
             title = stringResource(R.string.settings_section_theme),
             scroll = rememberDastTopAppBarScroll(),
             onBack = {},
+            onUndoAppearance = {},
         )
     }
 }

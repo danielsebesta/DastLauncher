@@ -38,6 +38,7 @@ internal fun IncomingNotification.toSheetEntry(): SheetEntry {
             )
         },
         summary = summary(),
+        options = options,
         subject = if (conversation == null) reading.subject else "",
         conversation = conversation,
         lines = lines(),

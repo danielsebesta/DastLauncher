@@ -92,6 +92,10 @@ internal class AndroidIconPackPlatform @Inject constructor(
         return packResources.getDrawableForDensity(id, densityDpi, null)
     }
 
+    @SuppressLint("DiscouragedApi")
+    override fun hasDrawable(packPackage: String, drawableName: String): Boolean =
+        resourcesOf(packPackage)?.getIdentifier(drawableName, "drawable", packPackage)?.let { it != 0 } ?: false
+
     @Synchronized
     override fun forget(packPackage: String) {
         resources.keys.removeAll { key -> key.packPackage == packPackage }
@@ -143,11 +147,6 @@ internal class AndroidIconPackPlatform @Inject constructor(
         return resources.getOrPut(key) { loadPackResources(packageManager, packPackage, host) }
     }
 
-    private fun opened(stream: InputStream): OpenedXml {
-        val parser = Xml.newPullParser().apply { setInput(stream, null) }
-        return OpenedXml(parser, stream::close)
-    }
-
     private companion object {
         const val APP_FILTER = "appfilter"
         const val DRAWABLE_LIST = "drawable"
@@ -162,4 +161,9 @@ internal class AndroidIconPackPlatform @Inject constructor(
         )
         const val THEMED_SIGNATURE = "app.lawnchair.icons.THEMED_ICON"
     }
+}
+
+private fun opened(stream: InputStream): OpenedXml {
+    val parser = Xml.newPullParser().apply { setInput(stream, null) }
+    return OpenedXml(parser, stream::close)
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_snooze">تأجيل الإشعار</string>
+  <string name="ui_snooze_short">١٥ دقيقة</string>
+  <string name="ui_snooze_hour">ساعة واحدة</string>
+  <string name="ui_snooze_today">اليوم الساعة %1$s</string>
+  <string name="ui_snooze_tomorrow">غدًا الساعة %1$s</string>
+</resources>

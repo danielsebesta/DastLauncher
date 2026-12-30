@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.data.settings
 data class SummarySchedule(
     val enabled: Boolean = false,
     val times: List<SummaryTime> = DEFAULT_TIMES,
+    val collectQuiet: Boolean = false,
 ) {
     val canAddTime: Boolean get() = times.size < MAX_TIMES
 

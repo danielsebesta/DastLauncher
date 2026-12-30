@@ -69,8 +69,11 @@ internal fun Modifier.reorderPlate(shown: Boolean, lifted: Boolean): Modifier {
 
 private const val LIFTED_PLATE_LAYERS = 3
 
-internal fun reorderMinHeight(reorderable: Boolean): Dp =
-    if (reorderable) Sizes.HomeRowMinHeight - HomeTokens.ReorderRowGap * 2 else Sizes.HomeRowMinHeight
+@Composable
+internal fun reorderMinHeight(reorderable: Boolean): Dp {
+    val height = DastTheme.listDensity.rowMinHeight
+    return if (reorderable) (height - HomeTokens.ReorderRowGap * 2).coerceAtLeast(Sizes.MinTouchTarget) else height
+}
 
 internal fun reorderHandle(shown: Boolean, key: String): (@Composable () -> Unit)? =
     if (shown) ({ ReorderHandle(Modifier.testTag(HomeTestTags.reorderHandle(key))) }) else null
@@ -78,7 +81,7 @@ internal fun reorderHandle(shown: Boolean, key: String): (@Composable () -> Unit
 @Composable
 internal fun ReorderHandle(modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier.size(width = Sizes.MinTouchTarget, height = Sizes.HomeRowIcon),
+        modifier = modifier.size(width = Sizes.MinTouchTarget, height = DastTheme.listDensity.iconSize),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

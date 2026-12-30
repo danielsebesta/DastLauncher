@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">תצוגות מקדימות, תגי התראות שלא נקראו ובקרי מדיה</string>
   <string name="settings_notifications_dnd_title">התחשבות במצב נא לא להפריע</string>
   <string name="settings_summary_enabled_title">סיכום מתוזמן</string>
+  <string name="settings_summary_quiet_title">קיבוץ התראות שקטות</string>
+  <string name="settings_summary_quiet_detail">התראות בעדיפות נמוכה יועברו לסיכום שקט אחד. הן עשויות להופיע לרגע. הרשימה תימחק אם פעילות המשגר תיפסק.</string>
   <string name="settings_summary_times_title">שעות הסיכום</string>
   <string name="settings_summary_permission_title">לאפשר התראות?</string>
   <string name="settings_summary_permission_message">כדי לשלוח סיכומים מתוזמנים עם מספר ההתראות שלא נקראו בלבד.</string>

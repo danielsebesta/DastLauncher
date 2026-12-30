@@ -67,12 +67,12 @@
         <item quantity="one">%1$d módban lévő alkalmazás még nincs telepítve. A módban marad.</item>
         <item quantity="other">%1$d módban lévő alkalmazás még nincs telepítve. A módokban maradnak.</item>
     </plurals>
-    <string name="settings_modes_intro">A módok megváltoztatják a kedvenceket, a rejtett alkalmazásokat és a háttérképet.</string>
+    <string name="settings_modes_intro">A módok a kedvenceket, a rejtett alkalmazásokat és a kezdőképernyő hátterét módosítják.</string>
     <string name="settings_mode_app_work">Munkahelyi</string>
     <string name="settings_modes_scene_work">Munka</string>
     <string name="settings_modes_scene_evening">Este</string>
     <string name="settings_modes_intro_title">Kezdőképernyő a nap minden szakaszára</string>
-    <string name="settings_modes_intro_text">A mód lecseréli a kedvenceket, elrejti az éppen nem szükséges alkalmazásokat, és a háttérképet is megváltoztathatja.</string>
+    <string name="settings_modes_intro_text">Egy mód megváltoztathatja a kedvenceket, elrejtheti a zavaró alkalmazásokat és egyszínű hátteret adhat a kezdőképernyőnek.</string>
     <string name="settings_modes_card_calm">Kevesebb zavaró tényező</string>
     <string name="settings_modes_card_calm_text">Este nincs munka, munkában nincs játék. A rejtett alkalmazások telepítve maradnak.</string>
     <string name="settings_modes_card_schedule">A napirendjéhez igazodik</string>

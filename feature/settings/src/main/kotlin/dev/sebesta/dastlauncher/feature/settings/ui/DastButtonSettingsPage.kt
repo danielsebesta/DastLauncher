@@ -16,6 +16,9 @@ import dev.sebesta.dastlauncher.data.settings.with
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
+import dev.sebesta.dastlauncher.feature.settings.ui.gesturedemo.DastButtonDemo
+import dev.sebesta.dastlauncher.feature.settings.ui.gesturedemo.GestureDemoRow
 
 @Composable
 internal fun DastButtonSettingsPage(
@@ -25,6 +28,13 @@ internal fun DastButtonSettingsPage(
 ) {
     var choosing by rememberSaveable { mutableStateOf<DastButtonSlot?>(null) }
     SettingsPageColumn(modifier = modifier) {
+        GestureDemoRow(SearchableSetting.DastButtonDemo) {
+            DastButtonDemo(
+                button = state.home.dastButton,
+                apps = state.gestureAppOptions,
+                lockServiceEnabled = state.lockServiceEnabled,
+            )
+        }
         DastButtonSettingsGroup(
             state = state,
             onEvent = onEvent,

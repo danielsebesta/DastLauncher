@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">Спробувати жест</string>
+  <string name="settings_gesture_demo_hint">Проведіть пальцем, торкніться двічі або натисніть і утримуйте. Дії не виконуватимуться.</string>
+  <string name="settings_gesture_demo_press_home">Спробувати кнопку «Додому»</string>
+  <string name="settings_gesture_demo_no_action">Дію не призначено</string>
+  <string name="settings_gesture_demo_would_run">Призначена дія: %1$s</string>
+  <string name="settings_gesture_demo_pane">Область для перевірки жестів</string>
+  <string name="settings_gesture_demo_sample_app">Камера</string>
+  <string name="settings_dast_demo_sample">Спробувати кнопку Dast</string>
+  <string name="settings_dast_demo_hint">Торкніться, проведіть угору або натисніть і утримуйте, щоб побачити призначену дію.</string>
+  <string name="settings_dast_demo_choose">Вибрати дію</string>
+</resources>

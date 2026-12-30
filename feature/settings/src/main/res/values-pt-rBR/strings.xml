@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Prévias, indicadores de não lidas e controles de mídia</string>
   <string name="settings_notifications_dnd_title">Respeitar Não perturbe</string>
   <string name="settings_summary_enabled_title">Resumo programado</string>
+  <string name="settings_summary_quiet_title">Agrupar notificações silenciosas</string>
+  <string name="settings_summary_quiet_detail">As notificações de baixa prioridade vão para um único resumo silencioso. Elas podem aparecer por um instante. A lista é perdida se o launcher parar.</string>
   <string name="settings_summary_times_title">Horários do resumo</string>
   <string name="settings_summary_permission_title">Permitir notificações?</string>
   <string name="settings_summary_permission_message">Necessário para enviar resumos programados só com a contagem de não lidas.</string>

@@ -13,6 +13,7 @@
   <string name="home_action_open_app_list">Otvoriť zoznam aplikácií</string>
   <string name="home_action_search">Hľadať</string>
   <string name="home_action_notifications">Oznámenia</string>
+  <string name="home_action_quick_settings">Rýchle nastavenia</string>
   <string name="home_action_lock_screen">Zamknúť obrazovku</string>
   <string name="home_screen_lock_unavailable">Zapnite službu zámku obrazovky v Nastaveniach › Gestá.</string>
   <string name="home_notification_shade_unavailable">Toto zariadenie to nepodporuje. Potiahnite prstom nadol od horného okraja.</string>

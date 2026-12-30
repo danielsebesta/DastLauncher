@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.ModeBackground
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ModeSchedule
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -21,6 +22,7 @@ internal val LauncherModeSaver: Saver<LauncherMode?, Any> = listSaver(
                 mode.favourites.saved(),
                 mode.hidden.saved(),
                 mode.followsDoNotDisturb.toString(),
+                mode.background.name,
             )
         }
     },
@@ -38,6 +40,7 @@ internal val LauncherModeSaver: Saver<LauncherMode?, Any> = listSaver(
                 favourites = saved[FAVOURITES].entries(),
                 hidden = saved[HIDDEN].entries(),
                 followsDoNotDisturb = saved[DO_NOT_DISTURB].toBoolean(),
+                background = ModeBackground.fromStored(saved.getOrNull(BACKGROUND)),
             )
         }
     },
@@ -63,3 +66,4 @@ private fun String.schedule(): ModeSchedule {
 private const val FAVOURITES = 5
 private const val HIDDEN = 6
 private const val DO_NOT_DISTURB = 7
+private const val BACKGROUND = 8

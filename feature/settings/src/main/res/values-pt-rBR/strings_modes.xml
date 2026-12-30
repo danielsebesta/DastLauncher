@@ -69,12 +69,12 @@
     <item quantity="many">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
     <item quantity="other">%1$d apps de modos ainda não estão instalados. Eles continuam nos modos.</item>
   </plurals>
-  <string name="settings_modes_intro">Os modos mudam seus favoritos, apps ocultos e papel de parede.</string>
+  <string name="settings_modes_intro">Os modos mudam os favoritos, os apps ocultos e o fundo da tela inicial.</string>
   <string name="settings_mode_app_work">Trabalho</string>
   <string name="settings_modes_scene_work">Trabalho</string>
   <string name="settings_modes_scene_evening">Noite</string>
   <string name="settings_modes_intro_title">Uma tela inicial para cada parte do dia</string>
-  <string name="settings_modes_intro_text">Um modo troca seus favoritos, oculta apps que você não precisa agora e pode mudar o papel de parede.</string>
+  <string name="settings_modes_intro_text">Um modo pode trocar seus favoritos, ocultar apps que distraem e usar um fundo de cor sólida.</string>
   <string name="settings_modes_card_calm">Menos distrações</string>
   <string name="settings_modes_card_calm_text">À noite sem trabalho, no trabalho sem jogos. Os apps ocultos continuam instalados.</string>
   <string name="settings_modes_card_schedule">De acordo com o seu dia</string>

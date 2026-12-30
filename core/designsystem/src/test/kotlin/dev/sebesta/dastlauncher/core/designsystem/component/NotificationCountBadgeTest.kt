@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -31,6 +32,24 @@ class NotificationCountBadgeTest {
     val composeRule = createComposeRule()
 
     private val context: Context = ApplicationProvider.getApplicationContext()
+
+    @Test
+    fun successiveChangesAnnounceOnlyTheCurrentCountAndSettleOnTheLatestLabel() {
+        val count = mutableIntStateOf(8)
+        composeRule.setContent { BadgeInTheme(count = count.intValue) }
+        composeRule.mainClock.autoAdvance = false
+        composeRule.runOnIdle { count.intValue = 9 }
+        composeRule.mainClock.advanceTimeBy(48)
+        composeRule.runOnIdle { count.intValue = 10 }
+        composeRule.mainClock.advanceTimeByFrame()
+        val description = context.resources.getQuantityString(R.plurals.designsystem_notification_count, 10, 10)
+        composeRule.onNodeWithContentDescription(description).assertExists()
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("8", useUnmergedTree = true).assertDoesNotExist()
+        composeRule.onNodeWithText("9", useUnmergedTree = true).assertDoesNotExist()
+        composeRule.onNodeWithText("10", useUnmergedTree = true).assertIsDisplayed()
+    }
 
     @Test
     fun normalCountExposesPluralDescriptionAndDigits() {

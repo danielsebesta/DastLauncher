@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="rule_channel_number">Kanal %1$d</string>
+  <string name="rule_reset_channel">Regel für %1$s zurücksetzen</string>
+  <string name="rule_no_matches">Keine Treffer</string>
+</resources>

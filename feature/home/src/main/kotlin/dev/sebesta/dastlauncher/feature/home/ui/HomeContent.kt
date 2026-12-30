@@ -39,8 +39,6 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OverlayScrim
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
-import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
 import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
@@ -51,6 +49,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeSearchTransition
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.OncePerRequest
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -167,12 +166,12 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         hasActionButton = state.dastButton != null || column.showsList,
     )
     val forwardEvent = remember(column, entries, currentOnEvent) { forwardingEvents(column, entries, currentOnEvent) }
+    OncePerRequest(state.homePressRequest.sequence) { state.homePressRequest.event?.let(forwardEvent) }
     val gestures =
         rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent, searchTransition)
     val contentDirection = LocalLayoutDirection.current
-    val widgetPlaced = gestures.widgetSlot.bounds != null || gestures.clockWidgetSlot.bounds != null
-    val menuHost = remember(gestures, column, forwardEvent, contentDirection, widgetPlaced) {
-        glanceMenuHost(gestures, column, forwardEvent, contentDirection, widgetPlaced)
+    val menuHost = remember(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget) {
+        glanceMenuHost(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget)
     }
     val scene =
         HomeScene(state, metrics, entries, gestures, column, scrim, covered, loadShortcutRowIcon, returnLayer)
@@ -180,13 +179,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         LocalLayoutDirection provides LayoutDirection.Ltr,
         LocalGlanceHomeMenuHost provides menuHost,
     ) {
-        WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
-            ApplyHomeSystemBars(
-                dim = state.preferences.homeDimPercent / PERCENT,
-                statusBarScrim = state.preferences.statusBarVisible,
-                cover = MaterialTheme.colorScheme.surface.takeIf { scrim.coversWallpaper },
-            )
-            StatusBarScrim(visible = state.preferences.statusBarVisible)
+        HomeReadyBackdrop(state, cover = MaterialTheme.colorScheme.surface.takeIf { scrim.coversWallpaper }) {
             OverlayScrim(progress = { max(scrim.visible, searchTransition.shownProgress()) })
             Box(Modifier.matchParentSize().leavesUnder(searchTransition::shownProgress)) {
                 HomeSurface(
@@ -259,7 +252,7 @@ private fun HomeOverlaySheets(
                 showWidgetsRow = true,
                 onEvent = onEvent,
                 onDismiss = { onEvent(HomeEvent.HomeMenuDismissed) },
-                showLockScreenRow = GestureAction.LockScreen in state.gestures.actions(),
+                boundActions = boundHomeActions(state),
                 modeSwitcher = state.modeSwitcher,
             )
         }
@@ -270,6 +263,7 @@ private fun HomeOverlaySheets(
                 state = state.modeSwitcher,
                 onChoose = { modeId -> onEvent(HomeEvent.ModeChosen(modeId)) },
                 onDismiss = { onEvent(HomeEvent.ModeSwitcherDismissed) },
+                onTimer = { id, duration -> onEvent(HomeEvent.ModeChosen(id, duration)) },
             )
         }
     }
@@ -374,5 +368,3 @@ private fun rememberHomeItemIndexes(
 private fun HomeUiState.Ready.hasLeadingCard(hasSetupCards: Boolean): Boolean =
     showNotHomeCard || mediaCard != null ||
         musicSuggestion != null || hasSetupCards
-
-private const val PERCENT = 100f

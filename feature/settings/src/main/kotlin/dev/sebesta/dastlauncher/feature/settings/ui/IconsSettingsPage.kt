@@ -33,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import androidx.core.graphics.drawable.toBitmap
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -41,6 +42,7 @@ import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
+import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.pickerSummaryRes
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
@@ -97,6 +99,18 @@ internal fun IconsSettingsPage(
                                 )
                             }
                         }
+                    }
+                }
+            }
+            if (selectedPack != null) {
+                SettingsCardGroup {
+                    setting(SearchableSetting.IconCoverage) {
+                        SettingsNavigationRow(
+                            title = stringResource(R.string.settings_icon_coverage_title),
+                            summary = stringResource(R.string.settings_icon_coverage_summary),
+                            onClick = { onEvent(SettingsEvent.PageOpened(SettingsPage.IconCoverage)) },
+                            enabled = !state.isLoading,
+                        )
                     }
                 }
             }

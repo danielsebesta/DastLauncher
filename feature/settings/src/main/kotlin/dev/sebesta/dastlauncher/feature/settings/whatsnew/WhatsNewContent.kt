@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -31,7 +30,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.illustration.IllustrationImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.WizardPrimaryAction
@@ -50,7 +48,7 @@ internal fun WhatsNewContent(state: WhatsNewState, onClose: () -> Unit, modifier
         ) {
             IllustrationImage(
                 Illustration.WhatsNew,
-                Modifier.align(Alignment.CenterHorizontally).size(Sizes.Illustration),
+                Modifier.align(Alignment.CenterHorizontally),
             )
             if (state.latest.isEmpty()) EmptyNotes()
             Sections(state.latest)

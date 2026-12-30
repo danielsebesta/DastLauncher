@@ -6,13 +6,13 @@ import androidx.compose.ui.graphics.Color
 internal class IllustrationColors(
     val strong: Color,
     val soft: Color,
-    val warm: Color,
-    val line: Color,
+    val accent: Color,
+    val onAccent: Color,
 )
 
 internal fun ColorScheme.illustrationColors(): IllustrationColors = IllustrationColors(
     strong = primary,
     soft = primaryContainer,
-    warm = tertiaryContainer,
-    line = onSurface,
+    accent = tertiary,
+    onAccent = onTertiary,
 )

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_gesture_demo_title">ניסיון של מחווה</string>
+  <string name="settings_gesture_demo_hint">אפשר להחליק, להקיש פעמיים או ללחוץ לחיצה ארוכה. הפעולות לא יופעלו.</string>
+  <string name="settings_gesture_demo_press_home">ניסיון של לחצן הבית</string>
+  <string name="settings_gesture_demo_no_action">לא הוגדרה פעולה</string>
+  <string name="settings_gesture_demo_would_run">הפעולה שהוגדרה: %1$s</string>
+  <string name="settings_gesture_demo_pane">אזור לתרגול מחוות</string>
+  <string name="settings_gesture_demo_sample_app">מצלמה</string>
+  <string name="settings_dast_demo_sample">ניסיון של לחצן Dast</string>
+  <string name="settings_dast_demo_hint">אפשר להקיש, להחליק למעלה או ללחוץ לחיצה ארוכה כדי לראות מה יקרה.</string>
+  <string name="settings_dast_demo_choose">בחירת פעולה</string>
+</resources>

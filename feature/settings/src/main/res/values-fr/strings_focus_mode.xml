@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Arrière-plan</string>
+  <string name="settings_mode_black">Noir pur</string>
+  <string name="settings_mode_surface">Couleur du thème</string>
+  <string name="settings_mode_slate">Ardoise</string>
+  <string name="settings_mode_moss">Mousse</string>
+  <string name="settings_mode_clay">Argile</string>
+</resources>

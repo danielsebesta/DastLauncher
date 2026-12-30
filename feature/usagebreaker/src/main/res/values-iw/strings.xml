@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">רגע לפני %1$s</string>
+  <string name="usagebreaker_finished">עכשיו אפשר לפתוח את %1$s</string>
   <string name="usagebreaker_message">אפשר לקחת נשימה לפני הפתיחה.</string>
   <string name="usagebreaker_breathe_in">שאיפה</string>
   <string name="usagebreaker_breathe_out">נשיפה</string>

@@ -6,54 +6,36 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 
 internal fun IllustrationScope.flower() =
-    scallop(Offset(500f, 500f), radius = 399f, wave = 14f, lobes = 16, color = colors.warm)
+    scallop(Offset(64f, 44f), radius = 37f, wave = 2.4f, lobes = 8, color = colors.soft)
 
-internal fun IllustrationScope.backdrop() {
-    circle(691f, 324f, 198f, colors.soft)
-    circle(327f, 691f, 198f, colors.soft)
-    fill(colors.soft) {
-        moveTo(551f, 184f)
-        lineTo(831f, 464f)
-        lineTo(467f, 831f)
-        lineTo(187f, 551f)
+internal fun IllustrationScope.folder() {
+    fill(colors.strong) {
+        moveTo(29f, 34f)
+        quadraticTo(29f, 26f, 37f, 26f)
+        lineTo(49f, 26f)
+        cubicTo(55f, 26f, 54f, 32f, 60f, 32f)
+        lineTo(80f, 32f)
+        quadraticTo(87f, 32f, 87f, 39f)
+        lineTo(87f, 57f)
+        quadraticTo(87f, 65f, 79f, 65f)
+        lineTo(37f, 65f)
+        quadraticTo(29f, 65f, 29f, 57f)
         close()
     }
 }
 
-internal fun IllustrationScope.phone(screen: IllustrationScope.() -> Unit = {}) {
-    box(PhoneBody, PHONE_CORNER, colors.soft)
-    screen()
-    box(Rect(453f, 231f, 546f, 260f), corner = 14f, color = colors.strong)
-    frame(PhoneBody, PHONE_CORNER, PHONE_FRAME, colors.line)
-}
-
-internal fun IllustrationScope.launcherPhone() = phone {
-    clock()
-    favourites()
-    rail()
-    searchButton()
-}
-
-internal fun IllustrationScope.clock() {
-    box(Rect(382f, 331f, 512f, 387f), corner = 11f, color = colors.line)
-    box(Rect(382f, 400f, 474f, 417f), corner = 8f, color = colors.line)
-}
-
-internal fun IllustrationScope.favourites(top: Float = 514f, widths: List<Float> = listOf(70f, 70f, 70f)) {
-    widths.forEachIndexed { row, width ->
-        val y = top + row * ROW_STEP
-        scallop(Offset(401f, y), radius = 18f, wave = 1.6f, lobes = 9, color = colors.strong)
-        box(Rect(434f, y - 8.5f, 434f + width, y + 8.5f), corner = 8.5f, color = colors.strong)
+internal fun IllustrationScope.lock(x: Float, y: Float, open: Boolean = false) {
+    stroke(colors.onAccent, 3.5f) {
+        moveTo(x - 6, y)
+        lineTo(x - 6, y - 5)
+        cubicTo(x - 6, y - 13, x + 6, y - 13, x + 6, y - 5)
+        if (!open) lineTo(x + 6, y)
     }
+    box(Rect(x - 10, y - 1, x + 10, y + 11), 4f, colors.onAccent)
+    circle(x, y + 5, 2f, colors.accent)
 }
 
-internal fun IllustrationScope.rail() =
-    box(Rect(607f, 343f, 616f, 632f), corner = 4.5f, color = colors.line)
-
-internal fun IllustrationScope.searchButton() =
-    scallop(Offset(590f, 736f), radius = 24.5f, wave = 2f, lobes = 11, color = colors.strong)
-
-private val PhoneBody = Rect(343f, 198f, 656f, 801f)
-private const val PHONE_CORNER = 46f
-private const val PHONE_FRAME = 17f
-private const val ROW_STEP = 55.5f
+internal fun IllustrationScope.moon(x: Float, y: Float) {
+    circle(x, y, 16f, colors.accent)
+    circle(x + 7, y - 6, 13f, colors.soft)
+}

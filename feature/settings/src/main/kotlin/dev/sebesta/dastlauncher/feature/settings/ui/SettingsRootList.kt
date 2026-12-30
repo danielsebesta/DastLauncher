@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.directEvent
@@ -55,6 +56,20 @@ internal fun SettingsRootList(
     ) {
         item(key = "search") { SettingsSearchField(query) }
         if (state.searchQuery.isBlank()) {
+            if (!state.isLoading && !state.isHomeApp) {
+                item(key = "not-home") {
+                    SettingsCardGroup(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) {
+                        unindexed {
+                            SettingsNavigationRow(
+                                title = stringResource(R.string.onboarding_welcome_set_as_home),
+                                summary = stringResource(R.string.settings_home_app_is_not_home),
+                                onClick = { onEvent(SettingsEvent.OpenHomeSettingsRequested) },
+                                leadingContent = { SettingsSectionIcon(SettingsSection.Home) },
+                            )
+                        }
+                    }
+                }
+            }
             SettingsRootGroup.entries.forEach { group ->
                 item(key = "group-${group.name}") {
                     Box(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) {
@@ -128,14 +143,17 @@ private fun SettingsSectionRow(
         },
         summary = stringResource(section.summary),
         enabled = !state.isLoading,
-        leadingContent = {
-            Icon(
-                imageVector = section.icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(Sizes.RowIcon),
-            )
-        },
+        leadingContent = { SettingsSectionIcon(section) },
+    )
+}
+
+@Composable
+private fun SettingsSectionIcon(section: SettingsSection) {
+    Icon(
+        imageVector = section.icon,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.size(Sizes.RowIcon),
     )
 }
 

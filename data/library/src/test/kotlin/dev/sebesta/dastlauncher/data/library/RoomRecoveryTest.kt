@@ -48,7 +48,7 @@ class RoomRecoveryTest {
                 database.favouriteDao().insert(slot("one"))
             }
             SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { raw ->
-                raw.version = CURRENT_VERSION + 1
+                raw.version += 1
             }
 
             open(file).useDatabase { database ->
@@ -131,7 +131,6 @@ class RoomRecoveryTest {
     )
 
     private companion object {
-        const val CURRENT_VERSION = 5
         const val TEST_TIMEOUT_MILLIS = 20_000L
     }
 }

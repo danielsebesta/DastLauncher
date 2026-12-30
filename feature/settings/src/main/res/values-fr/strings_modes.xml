@@ -69,12 +69,12 @@
     <item quantity="many">%1$d applis de modes ne sont pas encore installées. Elles restent dans leurs modes.</item>
     <item quantity="other">%1$d applis de modes ne sont pas encore installées. Elles restent dans leurs modes.</item>
   </plurals>
-  <string name="settings_modes_intro">Les modes changent vos favoris, applis masquées et fond d’écran.</string>
+  <string name="settings_modes_intro">Les modes changent les favoris, les applis masquées et l’arrière-plan de l’accueil.</string>
   <string name="settings_mode_app_work">Travail</string>
   <string name="settings_modes_scene_work">Travail</string>
   <string name="settings_modes_scene_evening">Soirée</string>
   <string name="settings_modes_intro_title">Un écran d’accueil pour chaque moment de la journée</string>
-  <string name="settings_modes_intro_text">Un mode change vos favoris, masque les applis inutiles sur le moment et peut changer le fond d’écran.</string>
+  <string name="settings_modes_intro_text">Un mode peut changer vos favoris, masquer les applis gênantes et afficher un arrière-plan uni.</string>
   <string name="settings_modes_card_calm">Moins de distractions</string>
   <string name="settings_modes_card_calm_text">Pas d\'applis de travail le soir, pas de jeux au travail. Les applis masquées restent installées.</string>
   <string name="settings_modes_card_schedule">Selon votre journée</string>

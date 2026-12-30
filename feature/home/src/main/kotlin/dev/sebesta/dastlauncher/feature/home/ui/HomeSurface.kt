@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
@@ -267,13 +268,13 @@ private fun ColumnPane(
     val state = scene.state
     val column = scene.column
     val metrics = scene.metrics
-    val actions = columnActions(scene, onEvent)
-    val widgetSlot = scene.gestures.widgetSlot
+    val home = stringResource(R.string.home_rail_action_home)
+    val actions = columnActions(state, onEvent)
     val profileRows = rememberProfileRows(state, onEvent)
     val topPadding = metrics.columnTopPadding(column.coversHome)
     column.landingLift = metrics.landingLift()
     val spare = with(density) { metrics.columnSpareHeight(column.listOpen, topPadding).toDp() }
-    val mask = rememberColumnMask(scene)
+    val widgetSlot = scene.gestures.widgetSlot
     val horizontalPadding = scene.columnPadding(density, contentDirection)
     InDirection(contentDirection) {
         HomeColumn(
@@ -289,7 +290,7 @@ private fun ColumnPane(
                 },
                 suggestions = state.suggestedApps,
             ),
-            mask = mask,
+            mask = rememberColumnMask(scene),
             listState = column.listState,
             environment = environment,
             contentPadding = PaddingValues(
@@ -315,7 +316,10 @@ private fun ColumnPane(
                     bottomInset = metrics.bottomInset,
                     fadeBottom = { column.listState.canScrollForward },
                 )
-                .semantics { customActions = actions },
+                .semantics {
+                    contentDescription = home
+                    customActions = actions
+                },
         )
     }
 }
@@ -388,44 +392,18 @@ private fun HomeRestPane(
 }
 
 @Composable
-private fun columnActions(scene: HomeScene, onEvent: (HomeEvent) -> Unit): List<CustomAccessibilityAction> {
-    val openAppList = stringResource(R.string.home_action_open_app_list)
-    val search = stringResource(R.string.home_action_search)
-    val notifications = stringResource(R.string.home_action_notifications)
-    val addWidget = stringResource(R.string.home_action_add_widget)
-    val openSettings = stringResource(R.string.home_settings_row)
-    val lockScreen = stringResource(R.string.home_action_lock_screen)
-    val lockBound = GestureAction.LockScreen in scene.state.gestures.actions()
-    return listOfNotNull(
-        CustomAccessibilityAction(openAppList) {
-            scene.column.jumpTo(entry = 1.coerceAtMost(scene.entries.lastIndex))
-            true
-        },
-        CustomAccessibilityAction(search) {
-            onEvent(HomeEvent.OpenSearchRequested)
-            true
-        },
-        CustomAccessibilityAction(notifications) {
-            onEvent(HomeEvent.NotificationShadeRequested)
-            true
-        },
-        CustomAccessibilityAction(addWidget) {
-            onEvent(HomeEvent.AddWidgetRequested)
-            true
-        },
-        if (lockBound) {
-            CustomAccessibilityAction(lockScreen) {
-                onEvent(HomeEvent.LockScreenRequested)
-                true
-            }
-        } else {
-            null
-        },
-        CustomAccessibilityAction(openSettings) {
-            onEvent(HomeEvent.OpenSettingsRequested)
-            true
-        },
-    )
+private fun columnActions(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit): List<CustomAccessibilityAction> {
+    fun action(label: String, event: HomeEvent) = CustomAccessibilityAction(label) {
+        onEvent(event)
+        true
+    }
+    return listOf(
+        action(stringResource(R.string.home_action_open_app_list), HomeEvent.OpenAppListRequested),
+        action(stringResource(R.string.home_action_search), HomeEvent.OpenSearchRequested),
+        action(stringResource(R.string.home_menu_title), HomeEvent.HomeMenuRequested),
+        action(stringResource(R.string.home_action_add_widget), HomeEvent.AddWidgetRequested),
+        action(stringResource(R.string.home_settings_row), HomeEvent.OpenSettingsRequested),
+    ) + boundHomeActions(state).map { action(it.label, it.event) }
 }
 
 @Composable

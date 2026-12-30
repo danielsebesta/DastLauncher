@@ -9,6 +9,9 @@ internal fun SearchableSetting.rowShownIn(state: SettingsUiState): SearchableSet
     SearchableSetting.PrivateSpaceHideWhenLocked ->
         if (state.privateSpaceHideSwitchShown) this else SearchableSetting.PrivateSpace
 
+    SearchableSetting.IconCoverage ->
+        if (state.selectedIconPacks.isNotEmpty()) this else SearchableSetting.IconPacks.rowShownIn(state)
+
     SearchableSetting.IconPacks ->
         if (state.installedIconPacks.isNotEmpty()) this else SearchableSetting.IconsMaterialYou
 

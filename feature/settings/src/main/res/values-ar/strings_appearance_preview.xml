@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_list_density_title">حجم الرموز والمسافة بينها</string>
+  <string name="settings_density_compact">صغير</string>
+  <string name="settings_density_normal">عادي</string>
+  <string name="settings_density_large">كبير</string>
+  <string name="settings_undo_appearance">التراجع عن آخر تغيير في المظهر</string>
+</resources>

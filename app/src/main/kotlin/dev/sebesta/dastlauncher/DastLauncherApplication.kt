@@ -5,7 +5,6 @@ import android.util.Log
 import dagger.hilt.android.HiltAndroidApp
 import dev.sebesta.dastlauncher.core.datastore.InstallIdGuard
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.crash.CrashGuard
 import dev.sebesta.dastlauncher.data.apps.AppIconCatalog
 import dev.sebesta.dastlauncher.data.icons.AppIconLoader
@@ -20,6 +19,7 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -65,13 +65,7 @@ class DastLauncherApplication : Application() {
             Log.i(TAG, "Stored data came from another install and was discarded")
         }
         summaryScheduleArmer.start(applicationScope)
-        applicationScope.launch {
-            val ids = withContext(Dispatchers.IO) { appIconCatalog.readWarmupIds(Int.MAX_VALUE) }
-            if (ids.isNotEmpty()) {
-                val rowSizePx = (Sizes.HomeRowIcon.value * resources.displayMetrics.density).roundToInt()
-                appIconPreloader.requestWarmup(ids, rowSizePx)
-            }
-        }
+        scheduleIconWarmup()
         applicationScope.launch {
             combine(
                 launcherSettingsStore.iconPacks,
@@ -103,7 +97,9 @@ class DastLauncherApplication : Application() {
     private fun scheduleIconWarmup() {
         applicationScope.launch {
             val ids = withContext(Dispatchers.IO) { appIconCatalog.readWarmupIds(Int.MAX_VALUE) }
-            val rowSizePx = (Sizes.HomeRowIcon.value * resources.displayMetrics.density).roundToInt()
+            if (ids.isEmpty()) return@launch
+            val iconSize = settingsRepository.appearance.first().listDensity.iconSize
+            val rowSizePx = (iconSize.value * resources.displayMetrics.density).roundToInt()
             appIconPreloader.requestWarmup(ids, rowSizePx)
         }
     }

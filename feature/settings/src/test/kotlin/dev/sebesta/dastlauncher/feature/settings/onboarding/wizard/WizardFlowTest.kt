@@ -107,6 +107,7 @@ class WizardFlowTest {
         val restored = WizardState(step = WizardStep.Origin, isHomeApp = true).on(WizardEvent.BackupRestored)
 
         assertEquals(WizardStep.Gestures, restored.step)
+        assertEquals(restored, restored.on(WizardEvent.BackupRestored))
         assertFalse(WizardStep.Look in restored.steps)
         assertFalse(WizardStep.Favourites in restored.steps)
         assertEquals(WizardStep.HomeApp, restored.on(WizardEvent.Continued).step)

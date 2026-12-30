@@ -10,4 +10,5 @@
   <string name="settings_rail_preview_description">A betűsáv előnézete a választott betűmérettel és betűközzel</string>
   <string name="backup_reset_undo_failed">A beállításokat nem sikerült visszaállítani. Próbálja újra a Visszavonást.</string>
   <string name="settings_search_contacts_needs_access">Névjegyhozzáférés szükséges</string>
+    <string name="backup_reset_failed">Nem sikerült alaphelyzetbe állítani a beállításokat.</string>
 </resources>

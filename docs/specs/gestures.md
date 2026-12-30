@@ -157,6 +157,8 @@ Words used in this spec:
 
 ### 2.6 Settings > Gestures
 
+“Try a gesture” and “Try the Dast Button” show the current binding without running it. The practice area supports the actual gestures, their accessibility actions and a separate control for Home while already on Home. Changing a binding updates the next practice result.
+
 26. The section has three groups:
     - **Home:** Swipe up, Swipe down, Double-tap on empty space, Long-press on empty space, Home pressed while home.
     - **App rows:** Swipe row right, Swipe row left.
@@ -326,7 +328,7 @@ Settings search finds these by their titles and these hidden synonyms: swipe, fl
 - **Haptics.** Every haptic in this spec has no spoken equivalent and carries no information that is not on the screen. One rule applies to the whole app: a tap is silent and responds with a visible press; a gesture gives one haptic per beat and never two.
   - A long-press gives the platform's long-press haptic.
   - Crossing the distance at which something will happen gives the gesture-threshold haptic, also when a swipe closes Search, the Row popup or the player card.
-  - A step gives a tick: a letter of the rail, a step of a slider, a swapped row, a new widget height, the next page of a widget stack reached by a swipe.
+  - A step gives a tick: a letter of the rail, a step of a slider, a widget stack changing pages, a swapped row, a new widget height, the next page of a widget stack reached by a swipe.
   - A failure without Undo gives the reject haptic. A finished reply or action gives the confirm haptic.
   - Folding back, canceling and Undo are silent.
 

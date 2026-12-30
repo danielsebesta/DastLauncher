@@ -86,6 +86,8 @@
   <string name="settings_notifications_access_details">Aperçus, pastilles de notifications non lues et commandes multimédias</string>
   <string name="settings_notifications_dnd_title">Respecter Ne pas déranger</string>
   <string name="settings_summary_enabled_title">Résumé planifié</string>
+  <string name="settings_summary_quiet_title">Regrouper les alertes muettes</string>
+  <string name="settings_summary_quiet_detail">Les notifications peu prioritaires sont réunies dans un seul résumé silencieux. Elles peuvent apparaître brièvement. La liste est perdue à l’arrêt du lanceur.</string>
   <string name="settings_summary_times_title">Heures du résumé</string>
   <string name="settings_summary_permission_title">Autoriser les notifications\u00A0?</string>
   <string name="settings_summary_permission_message">Nécessaire pour afficher le résumé planifié, qui n\'indique que le nombre de notifications non lues.</string>

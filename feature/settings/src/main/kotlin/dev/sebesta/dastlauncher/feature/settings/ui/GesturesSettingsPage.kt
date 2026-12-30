@@ -19,6 +19,8 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
+import dev.sebesta.dastlauncher.feature.settings.ui.gesturedemo.GestureDemoRow
+import dev.sebesta.dastlauncher.feature.settings.ui.gesturedemo.GestureSandbox
 
 @Composable
 internal fun GesturesSettingsPage(
@@ -73,6 +75,14 @@ private fun GesturesSettingsList(
 ) {
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
+        GestureDemoRow(SearchableSetting.GestureDemo) {
+            GestureSandbox(
+                bindings = state.gestures,
+                apps = state.gestureAppOptions,
+                thumbSide = state.home.thumbSide,
+                lockServiceEnabled = state.lockServiceEnabled,
+            )
+        }
         GestureBindingGroup(
             heading = stringResource(R.string.settings_gesture_group_home),
             gestures = HomeGestures,
@@ -207,19 +217,9 @@ private fun BindingRow(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
-    val action = state.gestures[gesture]
-    val value = when (action) {
-        is GestureAction.OpenApp -> state.gestureAppOptions.firstOrNull { option ->
-            option.packageName == action.packageName &&
-                option.activityName == action.activityName &&
-                option.profile == action.profile
-        }?.label ?: action.packageName
-
-        else -> stringResource(action.labelRes() ?: R.string.settings_action_nothing)
-    }
     SettingsValueRow(
         title = stringResource(gesture.label(state.home.thumbSide)),
-        value = value,
+        value = state.gestures[gesture].label(state.gestureAppOptions),
         onClick = onClick,
         enabled = enabled,
     )

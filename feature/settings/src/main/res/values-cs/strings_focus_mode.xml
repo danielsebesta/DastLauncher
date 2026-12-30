@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_mode_background">Pozadí</string>
+  <string name="settings_mode_black">Čistě černá</string>
+  <string name="settings_mode_surface">Podle motivu</string>
+  <string name="settings_mode_slate">Břidlice</string>
+  <string name="settings_mode_moss">Mech</string>
+  <string name="settings_mode_clay">Jíl</string>
+</resources>

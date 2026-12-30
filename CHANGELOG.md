@@ -17,6 +17,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Settings explain how to share weather from Breezy Weather, the recommended weather app.
 
 ### Changed
+- The lines under the clock sit closer together, and Home starts lower on the screen, closer to your thumb. If you moved Home yourself, it stays where you put it. "Move clock and favorites" is now near the top of the clock's menu.
 - Notification counts change smoothly. A check mark confirms successful actions and replies.
 - A mode now gives Home a solid background instead of changing the phone's wallpaper, so a photo can no longer be chosen for a mode. DastLauncher no longer asks for the permission to set the wallpaper.
 - The notification summary shows sender pictures when available.

@@ -152,6 +152,16 @@ private fun GlanceAndWidgetsGroup(
             )
         }
         item {
+            SettingsNavigationRow(
+                title = stringResource(R.string.glance_menu_move_block),
+                onClick = {
+                    onDismiss()
+                    host.onMoveClockAndFavourites()
+                },
+                icon = menuIcon(Icons.Outlined.SwapVert),
+            )
+        }
+        item {
             SettingsSwitchRow(
                 title = stringResource(R.string.glance_menu_calendar),
                 summary = stringResource(R.string.glance_menu_calendar_summary),
@@ -270,16 +280,6 @@ private fun QuickActionsGroup(
                     onOpenNotificationSummary()
                 },
                 icon = menuIcon(Icons.Outlined.Notifications),
-            )
-        }
-        item {
-            SettingsNavigationRow(
-                title = stringResource(R.string.glance_menu_move_block),
-                onClick = {
-                    onDismiss()
-                    host.onMoveClockAndFavourites()
-                },
-                icon = menuIcon(Icons.Outlined.SwapVert),
             )
         }
         item {

@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
 import dev.sebesta.dastlauncher.core.model.ActiveMode
@@ -1469,7 +1470,9 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeBlockEvent.Moved -> viewModelScope.launch { settings.setHomeBlockOffset(event.offsetDp) }
 
-            HomeBlockEvent.Reset -> viewModelScope.launch { settings.setHomeBlockOffset(0) }
+            HomeBlockEvent.Reset -> viewModelScope.launch {
+                settings.setHomeBlockOffset(LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
+            }
         }
     }
 

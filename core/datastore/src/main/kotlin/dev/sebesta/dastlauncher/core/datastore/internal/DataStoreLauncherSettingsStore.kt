@@ -115,13 +115,18 @@ internal class DataStoreLauncherSettingsStore(
     }
 
     override val homeBlockOffsetDp: Flow<Int> = store.data.map { preferences ->
-        (preferences[HOME_BLOCK_OFFSET] ?: 0).coerceIn(LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP)
+        (preferences[HOME_BLOCK_OFFSET] ?: LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
+            .coerceIn(LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP)
     }
 
     override suspend fun setHomeBlockOffsetDp(offsetDp: Int) {
         val clamped = offsetDp.coerceIn(LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP)
         store.edit { preferences ->
-            if (clamped == 0) preferences.remove(HOME_BLOCK_OFFSET) else preferences[HOME_BLOCK_OFFSET] = clamped
+            if (clamped == LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP) {
+                preferences.remove(HOME_BLOCK_OFFSET)
+            } else {
+                preferences[HOME_BLOCK_OFFSET] = clamped
+            }
         }
     }
 

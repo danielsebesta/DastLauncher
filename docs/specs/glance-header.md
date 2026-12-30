@@ -35,8 +35,8 @@ Tapping the time, date or slot opens the right app at once. The header does not 
    - **Line 3 (Adaptive slot):** shows at most **one** context item at a time (2.3), or collapses to zero height when nothing qualifies.
    - **One item, one geometry:** the date, battery, steps, Do Not Disturb moon, slot, Bluetooth device and Bluetooth access are all drawn by the same `GlanceItem`.
      - An item is an optional icon and then the text, with a 4 dp gap. All icons have one size (`Sizes.GlanceIcon`, 20 dp, growing with the font). The icon is centered on the first line of the text, also when the text wraps.
-     - Items on one line are 16 dp apart and lines are 12 dp apart. The spacing always comes from the same item padding, so no item adds its own.
-     - The visible item stays compact; its touch area is at least 48 dp.
+     - Items on one line are 12 dp apart and lines are 4 dp apart, so the header reads as one block (maintainer decision, 2026-12-30; before, 16 dp and 12 dp). The spacing always comes from the same item padding, so no item adds its own.
+     - The visible item stays compact. Its touch area grows to 48 dp where no other item is in the way; between two lines, the nearer one gets the touch.
      - The battery icon fills in eight steps with the charge.
      - The moon is on the date line, so the slot and the Bluetooth device always start at the same edge and have the full width.
      - A text has at most two lines. A long event or device name is shortened, while the time or the percentage after it stays whole and keeps its dot with it.
@@ -57,7 +57,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 8. **Timer tap** (when a running timer replaces the date, rule 12): fires the timer notification's `contentIntent` (fallback: `AlarmClock.ACTION_SHOW_TIMERS`).
 9. **Search button:** opens Search (`search.md`). It cannot be disabled if no home gesture is bound to `"Open search"` (`settings-backup-onboarding.md` rule 36).
 10. **Unavailable target:** every tap tries its targets in order and stops at the first one that starts. If an app that the user chose is gone, the tap falls back to the default target of that line. The user's choice stays saved, so reinstalling the app brings it back. If nothing resolves, Home stays open and nothing happens.
-11. **Long-press:** long-pressing empty header text (clock, date, or adaptive slot) opens a compact Glance quick-settings modal bottom sheet. It has switches for Next event, Alarm, Battery and Weather, and a `"More options"` row that goes to Settings > Home > Glance header. The sheet also has `"Move clock and favorites"` ([home-and-rail.md](home-and-rail.md) rule 3).
+11. **Long-press:** long-pressing empty header text (clock, date, or adaptive slot) opens a compact Glance quick-settings modal bottom sheet. It has switches for Next event, Alarm, Battery and Weather, and a `"More options"` row that goes to Settings > Home > Glance header. `"Move clock and favorites"` is its second row, right after the clock style ([home-and-rail.md](home-and-rail.md) rule 3).
 
 ### 2.3 How the header adapts
 

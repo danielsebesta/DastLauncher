@@ -26,7 +26,7 @@ internal fun DefaultClock(
         text = quietMarker(clock),
         modifier = modifier
             .opens(glanceTap(tapActionLabel(action), onClick, onLongClick))
-            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
+            .padding(start = Spacing.Small, top = Spacing.ExtraSmall, end = Spacing.Small)
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
         style = DastTheme.onWallpaperColors.shadowed(glanceClockTextStyle()),
         color = DastTheme.onWallpaperColors.onWallpaper,

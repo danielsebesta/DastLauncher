@@ -77,6 +77,6 @@ class HomeHeaderPlacementTest {
     private companion object {
         const val HEADER = "glance header"
 
-        const val HEADER_TOP_PX = 96f
+        const val HEADER_TOP_PX = 336f
     }
 }

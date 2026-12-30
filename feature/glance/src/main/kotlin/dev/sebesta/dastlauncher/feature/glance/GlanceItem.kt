@@ -33,7 +33,12 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-private val ItemPadding = PaddingValues(horizontal = Spacing.Large / 2, vertical = Spacing.Medium / 2)
+private val ItemPadding = PaddingValues(
+    start = Spacing.Small,
+    top = Spacing.ExtraSmall / 2,
+    end = Spacing.ExtraSmall,
+    bottom = Spacing.ExtraSmall / 2,
+)
 
 @Composable
 internal fun GlanceItem(

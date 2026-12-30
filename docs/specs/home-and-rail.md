@@ -47,10 +47,10 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - The first favorite's place stays fixed at the column's top line, because favorites come first and do not depend on the length of the list. Home, Back and the rail's home entry bring the column back to rest (rules 9 and 32).
 3. The column's **top line** is where its first item starts at rest.
     - It is 4 dp under the header's measured bottom, whatever the header holds (a one-line or two-line clock, the date, the slot, any font scale). Home therefore stacks from the header down with no reserved gap (maintainer decision, 2026-12-14, replacing the fixed line a third of the way down).
-    - The header's own bottom paddings are 4 dp each, and a row has 8 dp of space above its icon. With these, the visible free space between the last header line and the first icon is 32 dp. This is inside the design brief's 28–40 dp.
+    - The last header line has 2 dp under it, the header 4 dp, and a row has 8 dp of space above its icon. With the line height of the text, the visible free space between the last header line and the first icon is about 28 dp, the lower end of the design brief's 28–40 dp.
     - An empty slot above the favorites (setup cards, media card, widget) takes no height and no padding.
     - **Reason for the choice:** with 32 dp under the measured bottom, plus setup-card padding drawn with no card, the visible gap measured 69 dp on a phone (polish audit, 2026-12-15).
-    - The header starts 32 dp under the status-bar inset (design brief section 1). It is left-aligned with the rows (rule 6) and, like the column, is the same for both thumb sides. It is a reserved slot that the glance header fills ([glance-header.md](glance-header.md)).
+    - The header starts 112 dp under the status-bar inset: a 32 dp margin (design brief section 1) and the default offset of 80 dp, which brings the clock closer to the thumb (maintainer decision, 2026-12-30). In a window shorter than 480 dp the margin is 8 dp and the default offset is 0. It is left-aligned with the rows (rule 6) and, like the column, is the same for both thumb sides. It is a reserved slot that the glance header fills ([glance-header.md](glance-header.md)).
     - Everything above the header is bare wallpaper: no title, no bar and nothing in the status-bar inset.
     - The header scrolls away with the column (it is a layer above the first favorite, moved by the column's scroll). It is hidden while the rail scrubs (rule 31).
     - The gap was 16 dp until 2026-12-24. The last line of the header brings its own touch room, so the favorites looked detached from it (maintainer request).
@@ -60,7 +60,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
    - A bar between the header and the favorites holds a reset button and a drag handle. A tap outside it, or Back, leaves this mode.
    - The handle also responds to the arrow keys and to the "Move up", "Move down" and "Done" accessibility actions.
    - The header can go up to 4 dp under the status bar and down to 38 % of the window height, or less where the favorites would lose their last two rows.
-   - The offset is stored in dp and narrowed to the current window when shown.
+   - The offset is stored in dp and narrowed to the current window when shown. A position the user chose stays when the default changes. The reset button returns to the default.
 4. Favorites are rows at the start of the column, in the user's manual order.
     - The first favorite's top edge is at the top line.
     - Before the first favorite, the column may hold the media card ([notifications-and-media.md](notifications-and-media.md) rule 27) and the inline widget ([widgets.md](widgets.md) rule 2). Each takes no height when absent.

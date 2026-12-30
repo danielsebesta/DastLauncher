@@ -30,11 +30,11 @@ class SettingsDefaultsTest {
     }
 
     @Test
-    fun `the inherited defaults are themed icons and no offset`() = runTest {
+    fun `the inherited defaults are themed icons and the lowered home`() = runTest {
         val store = MinimalStore()
 
         assertFalse(store.originalIcons.first())
-        assertEquals(0, store.homeBlockOffsetDp.first())
+        assertEquals(80, store.homeBlockOffsetDp.first())
         store.setOriginalIcons(true)
         store.setHomeBlockOffsetDp(120)
         assertFalse(store.originalIcons.first())

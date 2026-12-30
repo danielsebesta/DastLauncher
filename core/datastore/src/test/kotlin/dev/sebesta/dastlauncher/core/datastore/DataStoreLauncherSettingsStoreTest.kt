@@ -44,7 +44,7 @@ class DataStoreLauncherSettingsStoreTest {
 
     @Test
     fun `the home block offset is clamped, kept and reset to the default`() = runBlocking {
-        assertEquals(0, store.homeBlockOffsetDp.first())
+        assertEquals(80, store.homeBlockOffsetDp.first())
 
         store.setHomeBlockOffsetDp(120)
         assertEquals(120, store.homeBlockOffsetDp.first())

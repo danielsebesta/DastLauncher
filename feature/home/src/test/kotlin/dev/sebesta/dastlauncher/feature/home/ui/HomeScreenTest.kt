@@ -107,7 +107,7 @@ class HomeScreenTest {
 
     private fun rowTop(label: String) = compose.onNodeWithText(label).fetchSemanticsNode().boundsInRoot.top
 
-    private val topLine = 96f
+    private val topLine = 336f
 
     private fun windowSize() = compose.onRoot().fetchSemanticsNode().boundsInRoot
 
@@ -248,7 +248,7 @@ class HomeScreenTest {
         show(ready(), header = { Text("Header", Modifier.testTag("header")) })
         val header = compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot
 
-        assertEquals(32f * 3f, header.top, 1f)
+        assertEquals(topLine, header.top, 1f)
         assertEquals(header.bottom + HomeTokens.HeaderGap.value * 3f, rowTop("Phone"), 2f)
         assertEquals((24f - 8f) * 3f, header.left, 1f)
     }

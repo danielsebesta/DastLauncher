@@ -329,7 +329,7 @@ class HomeGesturesUiTest {
     }
 
     private companion object {
-        const val TOP_LINE = 96f
+        const val TOP_LINE = 336f
     }
 }
 

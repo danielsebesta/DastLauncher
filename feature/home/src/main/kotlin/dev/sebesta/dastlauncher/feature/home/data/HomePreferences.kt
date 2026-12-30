@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.data
 
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.rail.extraTouchWidth
@@ -22,7 +23,7 @@ data class HomePreferences(
     val showFavouriteLabels: Boolean = true,
     val showSuggestions: Boolean = true,
     val sortWithinSectionByUsage: Boolean = false,
-    val blockOffsetDp: Int = 0,
+    val blockOffsetDp: Int = LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP,
     val statusBarVisible: Boolean = true,
     val privateSpaceHideWhenLocked: Boolean = false,
 ) {

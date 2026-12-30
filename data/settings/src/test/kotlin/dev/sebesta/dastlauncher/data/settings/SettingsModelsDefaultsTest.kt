@@ -38,7 +38,7 @@ class SettingsModelsDefaultsTest {
         assertTrue(home.tickPerLetter)
         assertTrue(home.showSuggestions)
         assertFalse(home.sortWithinSectionByUsage)
-        assertEquals(0, home.blockOffsetDp)
+        assertEquals(80, home.blockOffsetDp)
         assertFalse(home.hideStatusBar)
         assertEquals(HomeRotation.FollowSystem, home.rotation)
         assertEquals(DastButtonSettings(), home.dastButton)

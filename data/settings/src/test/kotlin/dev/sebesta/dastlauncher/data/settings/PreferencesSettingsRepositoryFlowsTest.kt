@@ -57,7 +57,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         val shapeKey = MutableStateFlow<String?>(null)
         val systemFont = MutableStateFlow(false)
         val originals = MutableStateFlow(false)
-        val blockOffset = MutableStateFlow(0)
+        val blockOffset = MutableStateFlow(LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
 
         override val iconPacks: Flow<List<String>> = MutableStateFlow(emptyList())
         override val respectDoNotDisturb: Flow<Boolean> = MutableStateFlow(true)

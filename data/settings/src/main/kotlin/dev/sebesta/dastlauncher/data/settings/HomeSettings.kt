@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.settings
 
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 
@@ -12,7 +13,7 @@ data class HomeSettings(
     val tickPerLetter: Boolean = true,
     val showSuggestions: Boolean = true,
     val sortWithinSectionByUsage: Boolean = false,
-    val blockOffsetDp: Int = 0,
+    val blockOffsetDp: Int = LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP,
     val hideStatusBar: Boolean = false,
     val rotation: HomeRotation = HomeRotation.FollowSystem,
     val dastButton: DastButtonSettings = DastButtonSettings(),

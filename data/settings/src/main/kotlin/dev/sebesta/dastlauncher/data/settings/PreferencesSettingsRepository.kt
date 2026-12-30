@@ -84,7 +84,8 @@ internal class PreferencesSettingsRepository @Inject constructor(
     }
 
     private val blockOffset: Flow<Int> = launcherSettings.homeBlockOffsetDp.catch { cause ->
-        if (cause is IOException || cause is CorruptionException) emit(0) else throw cause
+        if (cause !is IOException && cause !is CorruptionException) throw cause
+        emit(LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
     }
 
     override val home: Flow<HomeSettings> =

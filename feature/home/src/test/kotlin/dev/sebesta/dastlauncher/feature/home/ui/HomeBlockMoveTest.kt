@@ -87,14 +87,14 @@ class HomeBlockMoveTest {
 
         assertEquals(header + STEP_PX, headerTop(), 1f)
         assertEquals(favourite + STEP_PX, favouriteTop(), 1f)
-        assertEquals(listOf(HomeBlockEvent.Moved(STEP_DP)), blockEvents)
+        assertEquals(listOf(HomeBlockEvent.Moved(FIRST_STEP_DOWN_DP)), blockEvents)
     }
 
     @Test
     fun moveUpStopsJustUnderTheStatusBar() {
         show()
 
-        repeat(3) { perform(R.string.home_app_action_move_up) }
+        repeat(5) { perform(R.string.home_app_action_move_up) }
 
         assertEquals(TOP_GAP_PX, headerTop(), 1f)
         assertEquals(HomeBlockEvent.Moved(HIGHEST_DP), blockEvents.last())
@@ -137,7 +137,7 @@ class HomeBlockMoveTest {
 
     private companion object {
         const val HEADER = "glance header"
-        const val STEP_DP = 24
+        const val FIRST_STEP_DOWN_DP = 104
         const val STEP_PX = 72f
         const val HIGHEST_DP = -28
         const val TOP_GAP_PX = 12f

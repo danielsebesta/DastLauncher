@@ -28,6 +28,11 @@ internal fun WeatherSettingsGroup(
     var choosingToken by rememberSaveable { mutableStateOf(false) }
     var choosingUnit by rememberSaveable { mutableStateOf(false) }
     val enabled = !state.isLoading
+    val tokenStatus = if (weather.hasToken) {
+        R.string.settings_weather_token_set
+    } else {
+        R.string.settings_weather_token_unset
+    }
     SettingsCardGroup {
         setting(SearchableSetting.Weather) {
             SettingsSwitchRow(
@@ -50,13 +55,7 @@ internal fun WeatherSettingsGroup(
             unindexed {
                 SettingsValueRow(
                     title = stringResource(R.string.settings_weather_token_title),
-                    value = stringResource(
-                        if (weather.hasToken) {
-                            R.string.settings_weather_token_set
-                        } else {
-                            R.string.settings_weather_token_unset
-                        },
-                    ),
+                    value = stringResource(tokenStatus),
                     onClick = { choosingToken = true },
                     enabled = enabled,
                 )
@@ -71,6 +70,7 @@ internal fun WeatherSettingsGroup(
             }
         }
     }
+    BreezyWeatherSetup(weather.enabled && weather.snapshot == null)
     WeatherSettingsDialogs(
         state = state,
         weather = weather,

@@ -486,6 +486,8 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">En attente de l’appli météo</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (recommandé)</string>
+  <string name="settings_weather_breezy_setup">Dans les paramètres de Breezy Weather, ouvrez les modules externes. Dans le partage des données Gadgetbridge, sélectionnez DastLauncher, puis actualisez les prévisions.\n\nIci, choisissez « %1$s » comme application météo et laissez le jeton partagé vide.</string>
   <string name="settings_weather_fresh">Données à jour</string>
   <string name="settings_weather_outdated">Données périmées. Ouvrez l’appli</string>
   <string name="settings_search_synonyms_weather">forecast, temperature, rain, glance, provider, prévisions, température, pluie, météo</string>

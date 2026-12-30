@@ -494,6 +494,8 @@
   <string name="settings_weather_unit_celsius">Stupne Celzia</string>
   <string name="settings_weather_unit_fahrenheit">Stupne Fahrenheita</string>
   <string name="settings_weather_waiting">Čaká sa na aplikáciu počasia</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (odporúčané)</string>
+  <string name="settings_weather_breezy_setup">V nastaveniach Breezy Weather otvorte externé moduly, vyberte zdieľanie údajov cez Gadgetbridge a začiarknite DastLauncher. Potom obnovte predpoveď.\n\nTu nastavte aplikáciu počasia na „%1$s“ a zdieľaný token nechajte prázdny.</string>
   <string name="settings_weather_fresh">Aktuálne údaje</string>
   <string name="settings_weather_outdated">Zastarané, otvorte aplikáciu</string>
   <string name="settings_search_synonyms_weather">predpoveď, teplota, dážď, počasie</string>

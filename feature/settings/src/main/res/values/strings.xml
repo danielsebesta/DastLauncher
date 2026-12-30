@@ -478,6 +478,8 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">Waiting for the weather app</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (recommended)</string>
+  <string name="settings_weather_breezy_setup">In Breezy Weather, go to Settings → External modules → Send Gadgetbridge data. Select DastLauncher, then refresh the forecast.\n\nHere, set Weather app to “%1$s” and leave the shared token unset.</string>
   <string name="settings_weather_fresh">Up to date</string>
   <string name="settings_weather_outdated">Outdated. Open the weather app.</string>
   <string name="settings_search_synonyms_weather">forecast, temperature, rain, glance, provider</string>

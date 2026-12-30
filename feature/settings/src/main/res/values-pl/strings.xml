@@ -540,6 +540,8 @@
   <string name="settings_weather_unit_celsius">Celsjusza</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheita</string>
   <string name="settings_weather_waiting">Czekanie na aplikację pogodową</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (zalecana)</string>
+  <string name="settings_weather_breezy_setup">W ustawieniach Breezy Weather otwórz moduły zewnętrzne. Wybierz DastLauncher w ustawieniach udostępniania danych przez Gadgetbridge, a potem odśwież prognozę.\n\nTutaj jako aplikację pogodową wybierz „%1$s” i zostaw pusty token udostępniania.</string>
   <string name="settings_weather_fresh">Dane są aktualne</string>
   <string name="settings_weather_outdated">Nieaktualne, otwórz aplikację</string>
   <string name="settings_search_synonyms_weather">prognoza, temperatura, deszcz, pogoda</string>

@@ -478,6 +478,8 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">Wachten op de weer-app</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (aanbevolen)</string>
+  <string name="settings_weather_breezy_setup">Open de externe modules in de instellingen van Breezy Weather. Selecteer DastLauncher bij het delen van gegevens via Gadgetbridge en vernieuw daarna de voorspelling.\n\nKies hier ‘%1$s’ als weerapp en laat het gedeelde token leeg.</string>
   <string name="settings_weather_fresh">Gegevens zijn actueel</string>
   <string name="settings_weather_outdated">Verouderd, open de weer-app</string>
   <string name="settings_search_synonyms_weather">verwachting, temperatuur, regen, weer</string>

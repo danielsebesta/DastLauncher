@@ -494,6 +494,8 @@
   <string name="settings_weather_unit_celsius">Цельсія</string>
   <string name="settings_weather_unit_fahrenheit">Фаренгейта</string>
   <string name="settings_weather_waiting">Очікування додатка погоди</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (рекомендовано)</string>
+  <string name="settings_weather_breezy_setup">У налаштуваннях Breezy Weather відкрийте зовнішні модулі. У налаштуваннях надсилання даних через Gadgetbridge виберіть DastLauncher, а потім оновіть прогноз.\n\nТут виберіть «%1$s» як застосунок погоди, а спільний токен залиште порожнім.</string>
   <string name="settings_weather_fresh">Дані актуальні</string>
   <string name="settings_weather_outdated">Дані застаріли. Відкрийте додаток</string>
   <string name="settings_search_synonyms_weather">прогноз, температура, дощ, погода, заголовок, forecast, temperature, rain, glance, provider</string>

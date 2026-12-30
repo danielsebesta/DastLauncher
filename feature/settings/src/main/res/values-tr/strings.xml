@@ -478,6 +478,8 @@
   <string name="settings_weather_unit_celsius">Santigrat</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenhayt</string>
   <string name="settings_weather_waiting">Uygulama bekleniyor</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (önerilen)</string>
+  <string name="settings_weather_breezy_setup">Breezy Weather ayarlarında harici modülleri açın. Gadgetbridge üzerinden veri paylaşımında DastLauncher’ı seçin, ardından hava tahminini yenileyin.\n\nBurada hava durumu uygulaması için “%1$s” seçeneğini belirleyin ve paylaşım anahtarını boş bırakın.</string>
   <string name="settings_weather_fresh">Veriler güncel</string>
   <string name="settings_weather_outdated">Veri eski. Uygulamayı açın</string>
   <string name="settings_search_synonyms_weather">tahmin, sıcaklık, yağmur, hava durumu</string>

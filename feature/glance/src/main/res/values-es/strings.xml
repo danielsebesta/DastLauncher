@@ -19,7 +19,9 @@
   <string name="glance_clock_style_tonal_two_line">Dos líneas en dos tonos</string>
   <string name="glance_clock_style_weight_contrast">Negrita y fina</string>
   <string name="glance_clock_style_spaced_thin">Fina y espaciada</string>
-  <string name="glance_clock_style_spelled_out">Con letras</string>
+  <string name="glance_clock_style_segments">Segmentos</string>
+  <string name="glance_clock_style_stripes">Rayas</string>
+  <string name="glance_clock_style_rings">Anillos</string>
   <string name="glance_clock_style_divider">Dividido</string>
   <string name="glance_clock_style_dot_matrix">Matriz de puntos</string>
   <string name="glance_dot_matrix_brightness">Brillo de los puntos</string>
@@ -29,12 +31,6 @@
   <string name="glance_dot_matrix_date">Mostrar fecha en puntos</string>
   <string name="glance_dot_matrix_date_summary">La fecha aparece debajo de la hora, con puntos en vez de texto</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
-  <plurals name="glance_clock_hours_zero">
-    <item quantity="one">en punto</item>
-    <item quantity="many">en punto</item>
-    <item quantity="other">en punto</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">cero %1$s</string>
   <string name="glance_menu_calendar">Calendario</string>
   <string name="glance_menu_calendar_summary">Mostrar el próximo evento</string>
   <string name="glance_menu_add_widget">Añadir widget personalizado</string>
@@ -108,94 +104,6 @@
     <item quantity="many">%1$s de %2$d apps</item>
     <item quantity="other">%1$s de %2$d apps</item>
   </plurals>
-  <string-array name="glance_clock_numbers">
-    <item>cero</item>
-    <item>uno</item>
-    <item>dos</item>
-    <item>tres</item>
-    <item>cuatro</item>
-    <item>cinco</item>
-    <item>seis</item>
-    <item>siete</item>
-    <item>ocho</item>
-    <item>nueve</item>
-    <item>diez</item>
-    <item>once</item>
-    <item>doce</item>
-    <item>trece</item>
-    <item>catorce</item>
-    <item>quince</item>
-    <item>dieciséis</item>
-    <item>diecisiete</item>
-    <item>dieciocho</item>
-    <item>diecinueve</item>
-    <item>veinte</item>
-    <item>veintiuno</item>
-    <item>veintidós</item>
-    <item>veintitrés</item>
-    <item>veinticuatro</item>
-    <item>veinticinco</item>
-    <item>veintiséis</item>
-    <item>veintisiete</item>
-    <item>veintiocho</item>
-    <item>veintinueve</item>
-    <item>treinta</item>
-    <item>treinta y uno</item>
-    <item>treinta y dos</item>
-    <item>treinta y tres</item>
-    <item>treinta y cuatro</item>
-    <item>treinta y cinco</item>
-    <item>treinta y seis</item>
-    <item>treinta y siete</item>
-    <item>treinta y ocho</item>
-    <item>treinta y nueve</item>
-    <item>cuarenta</item>
-    <item>cuarenta y uno</item>
-    <item>cuarenta y dos</item>
-    <item>cuarenta y tres</item>
-    <item>cuarenta y cuatro</item>
-    <item>cuarenta y cinco</item>
-    <item>cuarenta y seis</item>
-    <item>cuarenta y siete</item>
-    <item>cuarenta y ocho</item>
-    <item>cuarenta y nueve</item>
-    <item>cincuenta</item>
-    <item>cincuenta y uno</item>
-    <item>cincuenta y dos</item>
-    <item>cincuenta y tres</item>
-    <item>cincuenta y cuatro</item>
-    <item>cincuenta y cinco</item>
-    <item>cincuenta y seis</item>
-    <item>cincuenta y siete</item>
-    <item>cincuenta y ocho</item>
-    <item>cincuenta y nueve</item>
-  </string-array>
-  <string-array name="glance_clock_hours">
-    <item>cero</item>
-    <item>una</item>
-    <item>dos</item>
-    <item>tres</item>
-    <item>cuatro</item>
-    <item>cinco</item>
-    <item>seis</item>
-    <item>siete</item>
-    <item>ocho</item>
-    <item>nueve</item>
-    <item>diez</item>
-    <item>once</item>
-    <item>doce</item>
-    <item>trece</item>
-    <item>catorce</item>
-    <item>quince</item>
-    <item>dieciséis</item>
-    <item>diecisiete</item>
-    <item>dieciocho</item>
-    <item>diecinueve</item>
-    <item>veinte</item>
-    <item>veintiuna</item>
-    <item>veintidós</item>
-    <item>veintitrés</item>
-  </string-array>
   <string name="glance_action_open_bluetooth">Abrir los ajustes de Bluetooth</string>
   <string name="glance_action_open_do_not_disturb">Abrir los ajustes de No molestar</string>
   <string name="glance_bluetooth_device">Dispositivo Bluetooth</string>

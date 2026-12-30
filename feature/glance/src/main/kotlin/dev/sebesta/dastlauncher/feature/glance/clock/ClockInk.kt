@@ -13,6 +13,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.GLANCE_CLOCK_MUTED_ALPHA
 @Immutable
 internal class ClockInk(val primary: Color, val muted: Color, private val shadow: Shadow) {
     fun style(base: TextStyle): TextStyle = base.copy(shadow = shadow)
+
+    fun withoutShadow(): ClockInk = ClockInk(primary, muted, Shadow.None)
 }
 
 @Composable

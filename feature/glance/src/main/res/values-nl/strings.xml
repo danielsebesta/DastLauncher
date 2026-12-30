@@ -19,7 +19,9 @@
   <string name="glance_clock_style_tonal_two_line">Twee kleurtinten op twee regels</string>
   <string name="glance_clock_style_weight_contrast">Vet en licht</string>
   <string name="glance_clock_style_spaced_thin">Dun met extra tussenruimte</string>
-  <string name="glance_clock_style_spelled_out">Uitgeschreven</string>
+  <string name="glance_clock_style_segments">Segmenten</string>
+  <string name="glance_clock_style_stripes">Gestreept</string>
+  <string name="glance_clock_style_rings">Ringen</string>
   <string name="glance_clock_style_divider">Gesplitst</string>
   <string name="glance_clock_style_dot_matrix">Puntmatrix</string>
   <string name="glance_dot_matrix_brightness">Helderheid van de punten</string>
@@ -29,11 +31,6 @@
   <string name="glance_dot_matrix_date">Datum in punten tonen</string>
   <string name="glance_dot_matrix_date_summary">Toon de datum onder de tijd als een patroon van stippen in plaats van tekst</string>
   <string name="glance_dot_matrix_percent">%1$d %%</string>
-  <plurals name="glance_clock_hours_zero">
-    <item quantity="one">uur</item>
-    <item quantity="other">uur</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">nul %1$s</string>
   <string name="glance_menu_calendar">Agenda</string>
   <string name="glance_menu_calendar_summary">Volgende afspraak tonen</string>
   <string name="glance_menu_add_widget">Aangepaste widget toevoegen</string>
@@ -103,94 +100,6 @@
     <item quantity="one">%1$s van %2$d app</item>
     <item quantity="other">%1$s van %2$d apps</item>
   </plurals>
-  <string-array name="glance_clock_numbers">
-    <item>nul</item>
-    <item>één</item>
-    <item>twee</item>
-    <item>drie</item>
-    <item>vier</item>
-    <item>vijf</item>
-    <item>zes</item>
-    <item>zeven</item>
-    <item>acht</item>
-    <item>negen</item>
-    <item>tien</item>
-    <item>elf</item>
-    <item>twaalf</item>
-    <item>dertien</item>
-    <item>veertien</item>
-    <item>vijftien</item>
-    <item>zestien</item>
-    <item>zeventien</item>
-    <item>achttien</item>
-    <item>negentien</item>
-    <item>twintig</item>
-    <item>eenentwintig</item>
-    <item>tweeëntwintig</item>
-    <item>drieëntwintig</item>
-    <item>vierentwintig</item>
-    <item>vijfentwintig</item>
-    <item>zesentwintig</item>
-    <item>zevenentwintig</item>
-    <item>achtentwintig</item>
-    <item>negenentwintig</item>
-    <item>dertig</item>
-    <item>eenendertig</item>
-    <item>tweeëndertig</item>
-    <item>drieëndertig</item>
-    <item>vierendertig</item>
-    <item>vijfendertig</item>
-    <item>zesendertig</item>
-    <item>zevenendertig</item>
-    <item>achtendertig</item>
-    <item>negenendertig</item>
-    <item>veertig</item>
-    <item>eenenveertig</item>
-    <item>tweeënveertig</item>
-    <item>drieënveertig</item>
-    <item>vierenveertig</item>
-    <item>vijfenveertig</item>
-    <item>zesenveertig</item>
-    <item>zevenenveertig</item>
-    <item>achtenveertig</item>
-    <item>negenenveertig</item>
-    <item>vijftig</item>
-    <item>eenenvijftig</item>
-    <item>tweeënvijftig</item>
-    <item>drieënvijftig</item>
-    <item>vierenvijftig</item>
-    <item>vijfenvijftig</item>
-    <item>zesenvijftig</item>
-    <item>zevenenvijftig</item>
-    <item>achtenvijftig</item>
-    <item>negenenvijftig</item>
-  </string-array>
-  <string-array name="glance_clock_hours">
-    <item>nul</item>
-    <item>één</item>
-    <item>twee</item>
-    <item>drie</item>
-    <item>vier</item>
-    <item>vijf</item>
-    <item>zes</item>
-    <item>zeven</item>
-    <item>acht</item>
-    <item>negen</item>
-    <item>tien</item>
-    <item>elf</item>
-    <item>twaalf</item>
-    <item>dertien</item>
-    <item>veertien</item>
-    <item>vijftien</item>
-    <item>zestien</item>
-    <item>zeventien</item>
-    <item>achttien</item>
-    <item>negentien</item>
-    <item>twintig</item>
-    <item>eenentwintig</item>
-    <item>tweeëntwintig</item>
-    <item>drieëntwintig</item>
-  </string-array>
   <string name="glance_action_open_bluetooth">Bluetooth-instellingen openen</string>
   <string name="glance_action_open_do_not_disturb">Instellingen voor Niet storen openen</string>
   <string name="glance_bluetooth_device">Bluetooth-apparaat</string>

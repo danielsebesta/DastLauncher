@@ -64,8 +64,8 @@ internal class ClockStyleGridTest {
     @Test
     fun tappingAStyleSelectsIt() {
         show()
-        compose.onNodeWithText(name(GlanceClockStyle.SpelledOut)).performClick()
-        assertEquals(listOf(GlanceClockStyle.SpelledOut), selections)
+        compose.onNodeWithText(name(GlanceClockStyle.Rings)).performClick()
+        assertEquals(listOf(GlanceClockStyle.Rings), selections)
     }
 
     @Test

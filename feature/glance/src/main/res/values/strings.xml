@@ -21,7 +21,9 @@
   <string name="glance_clock_style_tonal_two_line">Tonal two-line</string>
   <string name="glance_clock_style_weight_contrast">Bold and light</string>
   <string name="glance_clock_style_spaced_thin">Spaced thin</string>
-  <string name="glance_clock_style_spelled_out">Spelled out</string>
+  <string name="glance_clock_style_segments">Segments</string>
+  <string name="glance_clock_style_stripes">Stripes</string>
+  <string name="glance_clock_style_rings">Rings</string>
   <string name="glance_clock_style_divider">Divided</string>
   <string name="glance_clock_style_dot_matrix" tools:ignore="MissingTranslation">Dot matrix</string>
   <string name="glance_dot_matrix_brightness" tools:ignore="MissingTranslation">Dot brightness</string>
@@ -31,11 +33,6 @@
   <string name="glance_dot_matrix_date" tools:ignore="MissingTranslation">Show date in dots</string>
   <string name="glance_dot_matrix_date_summary" tools:ignore="MissingTranslation">The date under the time, in dots instead of text</string>
   <string name="glance_dot_matrix_percent" tools:ignore="MissingTranslation">%1$d%%</string>
-  <plurals name="glance_clock_hours_zero">
-    <item quantity="one">o\'clock</item>
-    <item quantity="other">o\'clock</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">oh %1$s</string>
   <string name="glance_menu_calendar">Calendar</string>
   <string name="glance_menu_calendar_summary">Show next event</string>
   <string name="glance_menu_add_widget">Add custom widget</string>
@@ -105,94 +102,6 @@
     <item quantity="one">%1$s from %2$d app</item>
     <item quantity="other">%1$s from %2$d apps</item>
   </plurals>
-  <string-array name="glance_clock_numbers">
-    <item>zero</item>
-    <item>one</item>
-    <item>two</item>
-    <item>three</item>
-    <item>four</item>
-    <item>five</item>
-    <item>six</item>
-    <item>seven</item>
-    <item>eight</item>
-    <item>nine</item>
-    <item>ten</item>
-    <item>eleven</item>
-    <item>twelve</item>
-    <item>thirteen</item>
-    <item>fourteen</item>
-    <item>fifteen</item>
-    <item>sixteen</item>
-    <item>seventeen</item>
-    <item>eighteen</item>
-    <item>nineteen</item>
-    <item>twenty</item>
-    <item>twenty-one</item>
-    <item>twenty-two</item>
-    <item>twenty-three</item>
-    <item>twenty-four</item>
-    <item>twenty-five</item>
-    <item>twenty-six</item>
-    <item>twenty-seven</item>
-    <item>twenty-eight</item>
-    <item>twenty-nine</item>
-    <item>thirty</item>
-    <item>thirty-one</item>
-    <item>thirty-two</item>
-    <item>thirty-three</item>
-    <item>thirty-four</item>
-    <item>thirty-five</item>
-    <item>thirty-six</item>
-    <item>thirty-seven</item>
-    <item>thirty-eight</item>
-    <item>thirty-nine</item>
-    <item>forty</item>
-    <item>forty-one</item>
-    <item>forty-two</item>
-    <item>forty-three</item>
-    <item>forty-four</item>
-    <item>forty-five</item>
-    <item>forty-six</item>
-    <item>forty-seven</item>
-    <item>forty-eight</item>
-    <item>forty-nine</item>
-    <item>fifty</item>
-    <item>fifty-one</item>
-    <item>fifty-two</item>
-    <item>fifty-three</item>
-    <item>fifty-four</item>
-    <item>fifty-five</item>
-    <item>fifty-six</item>
-    <item>fifty-seven</item>
-    <item>fifty-eight</item>
-    <item>fifty-nine</item>
-  </string-array>
-  <string-array name="glance_clock_hours">
-    <item>zero</item>
-    <item>one</item>
-    <item>two</item>
-    <item>three</item>
-    <item>four</item>
-    <item>five</item>
-    <item>six</item>
-    <item>seven</item>
-    <item>eight</item>
-    <item>nine</item>
-    <item>ten</item>
-    <item>eleven</item>
-    <item>twelve</item>
-    <item>thirteen</item>
-    <item>fourteen</item>
-    <item>fifteen</item>
-    <item>sixteen</item>
-    <item>seventeen</item>
-    <item>eighteen</item>
-    <item>nineteen</item>
-    <item>twenty</item>
-    <item>twenty-one</item>
-    <item>twenty-two</item>
-    <item>twenty-three</item>
-  </string-array>
   <string name="glance_bluetooth_device">Bluetooth device</string>
   <string name="glance_bluetooth_spoken">%1$s connected</string>
   <string name="glance_bluetooth_spoken_battery">%1$s connected, battery at %2$d%%</string>

@@ -10,22 +10,19 @@ internal class GlanceClockStyleTest {
         assertEquals(
             listOf(
                 "default",
-                "compact",
+                "dot_matrix",
+                "segments",
+                "stripes",
+                "rings",
                 "bold_two_line",
                 "tonal_two_line",
                 "weight_contrast",
                 "spaced_thin",
-                "spelled_out",
                 "divider",
-                "dot_matrix",
+                "compact",
             ),
             GlanceClockStyle.entries.map { it.id },
         )
-    }
-
-    @Test
-    fun nineStylesExistAndTheGridPadsItsLastRow() {
-        assertEquals(9, GlanceClockStyle.entries.size)
     }
 
     @Test
@@ -104,6 +101,8 @@ internal class GlanceClockStyleTest {
         assertEquals(GlanceClockStyle.Default, GlanceClockStyle.fromStored(null))
     }
 
-    private val retiredIds = listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes")
-    private val retiredNames = listOf("OutlineTwoLine", "DigitGrid", "VerticalColumn", "Pill", "SideMinutes")
+    private val retiredIds =
+        listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes", "spelled_out")
+    private val retiredNames =
+        listOf("OutlineTwoLine", "DigitGrid", "VerticalColumn", "Pill", "SideMinutes", "SpelledOut")
 }

@@ -33,7 +33,7 @@ internal fun StyledClock(
                 start = Spacing.Small,
                 top = Spacing.ExtraSmall,
                 end = Spacing.Small,
-                bottom = if (style == GlanceClockStyle.DotMatrix) Spacing.Small else 0.dp,
+                bottom = if (style.drawn) Spacing.Small else 0.dp,
             )
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
     ) {

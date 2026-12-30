@@ -1,15 +1,21 @@
 package dev.sebesta.dastlauncher.feature.glance
 
-enum class GlanceClockStyle(val id: String, internal val stacked: Boolean = false) {
+enum class GlanceClockStyle(
+    val id: String,
+    internal val stacked: Boolean = false,
+    internal val drawn: Boolean = false,
+) {
     Default("default"),
-    Compact("compact"),
+    DotMatrix("dot_matrix", drawn = true),
+    Segments("segments", drawn = true),
+    Stripes("stripes"),
+    Rings("rings", stacked = true, drawn = true),
     BoldTwoLine("bold_two_line", stacked = true),
     TonalTwoLine("tonal_two_line", stacked = true),
     WeightContrast("weight_contrast"),
     SpacedThin("spaced_thin"),
-    SpelledOut("spelled_out", stacked = true),
     Divider("divider"),
-    DotMatrix("dot_matrix"),
+    Compact("compact"),
     ;
 
     companion object {

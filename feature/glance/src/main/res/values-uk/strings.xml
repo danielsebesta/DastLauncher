@@ -19,7 +19,9 @@
   <string name="glance_clock_style_tonal_two_line">Тоновий дворядковий</string>
   <string name="glance_clock_style_weight_contrast">Жирний і тонкий</string>
   <string name="glance_clock_style_spaced_thin">Тонкий з інтервалами</string>
-  <string name="glance_clock_style_spelled_out">Словами</string>
+  <string name="glance_clock_style_segments">Сегментний</string>
+  <string name="glance_clock_style_stripes">Смугастий</string>
+  <string name="glance_clock_style_rings">Кільця</string>
   <string name="glance_clock_style_divider">З розділювачем</string>
   <string name="glance_clock_style_dot_matrix">Точкова матриця</string>
   <string name="glance_dot_matrix_brightness">Яскравість точок</string>
@@ -29,13 +31,6 @@
   <string name="glance_dot_matrix_date">Показувати дату точками</string>
   <string name="glance_dot_matrix_date_summary">Під годинником дата відображатиметься точками замість тексту</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
-  <plurals name="glance_clock_hours_zero" tools:ignore="ImpliedQuantity">
-    <item quantity="one">рівно</item>
-    <item quantity="few">рівно</item>
-    <item quantity="many">рівно</item>
-    <item quantity="other">рівно</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">нуль %1$s</string>
   <string name="glance_menu_calendar">Календар</string>
   <string name="glance_menu_calendar_summary">Показати наступну подію</string>
   <string name="glance_menu_add_widget">Додати власний віджет</string>
@@ -113,94 +108,6 @@
     <item quantity="many">%1$s з %2$d додатків</item>
     <item quantity="other">%1$s з %2$d додатка</item>
   </plurals>
-  <string-array name="glance_clock_numbers">
-    <item>нуль</item>
-    <item>одна</item>
-    <item>дві</item>
-    <item>три</item>
-    <item>чотири</item>
-    <item>п\'ять</item>
-    <item>шість</item>
-    <item>сім</item>
-    <item>вісім</item>
-    <item>дев\'ять</item>
-    <item>десять</item>
-    <item>одинадцять</item>
-    <item>дванадцять</item>
-    <item>тринадцять</item>
-    <item>чотирнадцять</item>
-    <item>п\'ятнадцять</item>
-    <item>шістнадцять</item>
-    <item>сімнадцять</item>
-    <item>вісімнадцять</item>
-    <item>дев\'ятнадцять</item>
-    <item>двадцять</item>
-    <item>двадцять одна</item>
-    <item>двадцять дві</item>
-    <item>двадцять три</item>
-    <item>двадцять чотири</item>
-    <item>двадцять п\'ять</item>
-    <item>двадцять шість</item>
-    <item>двадцять сім</item>
-    <item>двадцять вісім</item>
-    <item>двадцять дев\'ять</item>
-    <item>тридцять</item>
-    <item>тридцять одна</item>
-    <item>тридцять дві</item>
-    <item>тридцять три</item>
-    <item>тридцять чотири</item>
-    <item>тридцять п\'ять</item>
-    <item>тридцять шість</item>
-    <item>тридцять сім</item>
-    <item>тридцять вісім</item>
-    <item>тридцять дев\'ять</item>
-    <item>сорок</item>
-    <item>сорок одна</item>
-    <item>сорок дві</item>
-    <item>сорок три</item>
-    <item>сорок чотири</item>
-    <item>сорок п\'ять</item>
-    <item>сорок шість</item>
-    <item>сорок сім</item>
-    <item>сорок вісім</item>
-    <item>сорок дев\'ять</item>
-    <item>п\'ятдесят</item>
-    <item>п\'ятдесят одна</item>
-    <item>п\'ятдесят дві</item>
-    <item>п\'ятдесят три</item>
-    <item>п\'ятдесят чотири</item>
-    <item>п\'ятдесят п\'ять</item>
-    <item>п\'ятдесят шість</item>
-    <item>п\'ятдесят сім</item>
-    <item>п\'ятдесят вісім</item>
-    <item>п\'ятдесят дев\'ять</item>
-  </string-array>
-  <string-array name="glance_clock_hours">
-    <item>нуль</item>
-    <item>перша</item>
-    <item>друга</item>
-    <item>третя</item>
-    <item>четверта</item>
-    <item>п\'ята</item>
-    <item>шоста</item>
-    <item>сьома</item>
-    <item>восьма</item>
-    <item>дев\'ята</item>
-    <item>десята</item>
-    <item>одинадцята</item>
-    <item>дванадцята</item>
-    <item>тринадцята</item>
-    <item>чотирнадцята</item>
-    <item>п\'ятнадцята</item>
-    <item>шістнадцята</item>
-    <item>сімнадцята</item>
-    <item>вісімнадцята</item>
-    <item>дев\'ятнадцята</item>
-    <item>двадцята</item>
-    <item>двадцять перша</item>
-    <item>двадцять друга</item>
-    <item>двадцять третя</item>
-  </string-array>
   <string name="glance_action_open_bluetooth">Відкрити налаштування Bluetooth</string>
   <string name="glance_action_open_do_not_disturb">Відкрити налаштування режиму «Не турбувати»</string>
   <string name="glance_bluetooth_device">Пристрій Bluetooth</string>

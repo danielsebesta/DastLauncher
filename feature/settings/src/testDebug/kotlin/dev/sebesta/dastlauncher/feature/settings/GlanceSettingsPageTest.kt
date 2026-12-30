@@ -7,7 +7,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
-import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothAccess
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceDevice
@@ -40,14 +39,13 @@ internal class GlanceSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theClockStyleRowOffersTheSameChoiceAsTheGlanceMenu() {
+    fun theClockStyleRowOpensThePickerWithSamples() {
         show(SettingsPreviewData.glance)
 
         composeRule.onNodeWithText("Clock style").performScrollTo()
         composeRule.onNodeWithText("Clock style").performClick()
-        composeRule.onAllNodesWithText("Bold two-line").onFirst().performClick()
 
-        assertEquals(SettingsEvent.GlanceClockStyleSelected(GlanceClockStyle.BoldTwoLine), events.single())
+        assertEquals(SettingsEvent.ClockStyleRequested, events.single())
     }
 
     @Test

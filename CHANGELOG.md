@@ -13,10 +13,13 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Reset individual channel rules. Snooze an active notification for 15 minutes, an hour or until 6 PM.
 - Group quiet notifications in one silent summary, with an option to clear them and undo.
 - Choose which apps and channels stay in the notification shade, go to the summary or hide on Home.
+- Three new clock styles: Segments, like a digital watch; Stripes; and Rings, which show how much of the hour has passed.
+- Settings show the clock styles with a live preview, like the clock's menu. The options of the dot matrix are there too.
 - Preview wallpaper dimming while moving the slider.
 - Settings explain how to share weather from Breezy Weather, the recommended weather app.
 
 ### Changed
+- The clock style that spelled the time out in words is gone. If you used it, the clock switches to the default style.
 - The lines under the clock sit closer together, and Home starts lower on the screen, closer to your thumb. If you moved Home yourself, it stays where you put it. "Move clock and favorites" is now near the top of the clock's menu.
 - Notification counts change smoothly. A check mark confirms successful actions and replies.
 - A mode now gives Home a solid background instead of changing the phone's wallpaper, so a photo can no longer be chosen for a mode. DastLauncher no longer asks for the permission to set the wallpaper.
@@ -32,6 +35,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Fixed
 - Swipe down and long press on Home now do what you choose for them in Settings.
+- A backup keeps the dot matrix clock. Restoring one used to switch to the default clock.
 - The star next to an app shortcut adds it to your favorites again instead of saying "Couldn't update shortcut".
 - An app's own themed symbol looks the same in the list, in menus and in the preview, and no longer comes out as an empty plate.
 - Themed icon packs such as Lawnicons show their symbols instead of blank circles.

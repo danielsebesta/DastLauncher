@@ -36,7 +36,6 @@ internal fun GlanceSettingsPage(
     bluetooth: BluetoothSheetState = BluetoothSheetState(),
     weather: WeatherSettingsState = WeatherSettingsState(),
 ) {
-    var choosingClockStyle by rememberSaveable { mutableStateOf(false) }
     var choosingTap by rememberSaveable { mutableStateOf<TapTarget?>(null) }
     var pickingAppFor by rememberSaveable { mutableStateOf<TapTarget?>(null) }
     var explainingLock by rememberSaveable { mutableStateOf(false) }
@@ -47,7 +46,7 @@ internal fun GlanceSettingsPage(
                 SettingsValueRow(
                     title = stringResource(R.string.settings_clock_style_title),
                     value = stringResource(clockStyle.labelRes()),
-                    onClick = { choosingClockStyle = true },
+                    onClick = { onEvent(SettingsEvent.ClockStyleRequested) },
                     enabled = enabled,
                 )
             }
@@ -71,7 +70,6 @@ internal fun GlanceSettingsPage(
         }
         WeatherSettingsGroup(state, weather, onEvent)
     }
-    if (choosingClockStyle) ClockStyleDialog(clockStyle, onEvent, onClose = { choosingClockStyle = false })
     TapActionDialogs(
         state = state,
         choosing = choosingTap,
@@ -140,20 +138,6 @@ private fun BluetoothSheetState.summary(): String {
         pinnedAddress == null -> stringResource(GlanceR.string.glance_bluetooth_automatic)
         else -> pinned?.displayName ?: stringResource(GlanceR.string.glance_bluetooth_device)
     }
-}
-
-@Composable
-private fun ClockStyleDialog(selected: GlanceClockStyle, onEvent: (SettingsEvent) -> Unit, onClose: () -> Unit) {
-    SettingsChoiceDialog(
-        title = stringResource(R.string.settings_clock_style_title),
-        choices = GlanceClockStyle.entries.map { SettingsChoice(it, stringResource(it.labelRes())) },
-        selected = selected,
-        onSelect = { style ->
-            onClose()
-            onEvent(SettingsEvent.GlanceClockStyleSelected(style))
-        },
-        onDismiss = onClose,
-    )
 }
 
 private enum class TapTarget { Clock, Date }

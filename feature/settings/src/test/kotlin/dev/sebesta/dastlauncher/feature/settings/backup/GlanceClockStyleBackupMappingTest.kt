@@ -14,7 +14,9 @@ class GlanceClockStyleBackupMappingTest {
         SettingKey.CLOCK_STYLE_TONAL_TWO_LINE,
         SettingKey.CLOCK_STYLE_WEIGHT_CONTRAST,
         SettingKey.CLOCK_STYLE_SPACED_THIN,
-        SettingKey.CLOCK_STYLE_SPELLED_OUT,
+        SettingKey.CLOCK_STYLE_SEGMENTS,
+        SettingKey.CLOCK_STYLE_STRIPES,
+        SettingKey.CLOCK_STYLE_RINGS,
         SettingKey.CLOCK_STYLE_DIVIDER,
         SettingKey.CLOCK_STYLE_DOT_MATRIX,
     )
@@ -50,7 +52,14 @@ class GlanceClockStyleBackupMappingTest {
 
     @Test
     fun aRetiredStyleFromAnOlderBackupReadsAsTheDefault() {
-        listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes").forEach { id ->
+        listOf(
+            "outline_two_line",
+            "digit_grid",
+            "vertical_column",
+            "pill",
+            "side_minutes",
+            "spelled_out",
+        ).forEach { id ->
             assertEquals(id, GlanceClockStyle.Default, GlanceClockStyleBackupMapping.fromWire(wire(id)))
         }
     }

@@ -12,7 +12,9 @@ fun GlanceClockStyle.labelRes(): Int = when (this) {
     GlanceClockStyle.TonalTwoLine -> R.string.glance_clock_style_tonal_two_line
     GlanceClockStyle.WeightContrast -> R.string.glance_clock_style_weight_contrast
     GlanceClockStyle.SpacedThin -> R.string.glance_clock_style_spaced_thin
-    GlanceClockStyle.SpelledOut -> R.string.glance_clock_style_spelled_out
+    GlanceClockStyle.Segments -> R.string.glance_clock_style_segments
+    GlanceClockStyle.Stripes -> R.string.glance_clock_style_stripes
+    GlanceClockStyle.Rings -> R.string.glance_clock_style_rings
     GlanceClockStyle.Divider -> R.string.glance_clock_style_divider
     GlanceClockStyle.DotMatrix -> R.string.glance_clock_style_dot_matrix
 }

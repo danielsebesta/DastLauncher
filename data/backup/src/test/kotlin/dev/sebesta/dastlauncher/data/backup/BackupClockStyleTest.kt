@@ -14,7 +14,10 @@ class BackupClockStyleTest {
         SettingKey.CLOCK_STYLE_TONAL_TWO_LINE,
         SettingKey.CLOCK_STYLE_WEIGHT_CONTRAST,
         SettingKey.CLOCK_STYLE_SPACED_THIN,
-        SettingKey.CLOCK_STYLE_SPELLED_OUT,
+        SettingKey.CLOCK_STYLE_DOT_MATRIX,
+        SettingKey.CLOCK_STYLE_SEGMENTS,
+        SettingKey.CLOCK_STYLE_STRIPES,
+        SettingKey.CLOCK_STYLE_RINGS,
         SettingKey.CLOCK_STYLE_DIVIDER,
     )
 
@@ -28,7 +31,7 @@ class BackupClockStyleTest {
     @Test
     fun theIdsAreTheStylesOwnStableIds() {
         assertEquals("compact", roundTrip("compact"))
-        assertEquals("spelled_out", roundTrip("spelled_out"))
+        assertEquals("dot_matrix", roundTrip("dot_matrix"))
         assertEquals("divider", roundTrip("divider"))
     }
 
@@ -112,7 +115,8 @@ class BackupClockStyleTest {
     )
 
     private companion object {
-        val retiredIds = listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes")
+        val retiredIds =
+            listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes", "spelled_out")
         val CLOCK_STYLE_VALUE = Regex("""("glance_clock_style"\s*:\s*)"compact"""")
     }
 }

@@ -18,7 +18,9 @@
   <string name="glance_clock_style_tonal_two_line">Tonale su due righe</string>
   <string name="glance_clock_style_weight_contrast">Grassetto e sottile</string>
   <string name="glance_clock_style_spaced_thin">Sottile e distanziato</string>
-  <string name="glance_clock_style_spelled_out">In lettere</string>
+  <string name="glance_clock_style_segments">A segmenti</string>
+  <string name="glance_clock_style_stripes">A strisce</string>
+  <string name="glance_clock_style_rings">Anelli</string>
   <string name="glance_clock_style_divider">Diviso</string>
   <string name="glance_clock_style_dot_matrix">Matrice di punti</string>
   <string name="glance_dot_matrix_brightness">Luminosità punti</string>
@@ -28,12 +30,6 @@
   <string name="glance_dot_matrix_date">Mostra la data a punti</string>
   <string name="glance_dot_matrix_date_summary">Sotto l’ora, la data è composta da punti anziché da testo</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
-  <plurals name="glance_clock_hours_zero">
-    <item quantity="one">in punto</item>
-    <item quantity="many">in punto</item>
-    <item quantity="other">in punto</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">e %1$s</string>
   <string name="glance_menu_calendar">Calendario</string>
   <string name="glance_menu_calendar_summary">Mostra il prossimo evento</string>
   <string name="glance_menu_add_widget">Aggiungi widget personalizzato</string>
@@ -103,94 +99,6 @@
     <item quantity="other">%1$s da %2$d app</item>
     <item quantity="many">%1$s da %2$d app</item>
   </plurals>
-  <string-array name="glance_clock_numbers">
-    <item>zero</item>
-    <item>uno</item>
-    <item>due</item>
-    <item>tre</item>
-    <item>quattro</item>
-    <item>cinque</item>
-    <item>sei</item>
-    <item>sette</item>
-    <item>otto</item>
-    <item>nove</item>
-    <item>dieci</item>
-    <item>undici</item>
-    <item>dodici</item>
-    <item>tredici</item>
-    <item>quattordici</item>
-    <item>quindici</item>
-    <item>sedici</item>
-    <item>diciassette</item>
-    <item>diciotto</item>
-    <item>diciannove</item>
-    <item>venti</item>
-    <item>ventuno</item>
-    <item>ventidue</item>
-    <item>ventitré</item>
-    <item>ventiquattro</item>
-    <item>venticinque</item>
-    <item>ventisei</item>
-    <item>ventisette</item>
-    <item>ventotto</item>
-    <item>ventinove</item>
-    <item>trenta</item>
-    <item>trentuno</item>
-    <item>trentadue</item>
-    <item>trentatré</item>
-    <item>trentaquattro</item>
-    <item>trentacinque</item>
-    <item>trentasei</item>
-    <item>trentasette</item>
-    <item>trentotto</item>
-    <item>trentanove</item>
-    <item>quaranta</item>
-    <item>quarantuno</item>
-    <item>quarantadue</item>
-    <item>quarantatré</item>
-    <item>quarantaquattro</item>
-    <item>quarantacinque</item>
-    <item>quarantasei</item>
-    <item>quarantasette</item>
-    <item>quarantotto</item>
-    <item>quarantanove</item>
-    <item>cinquanta</item>
-    <item>cinquantuno</item>
-    <item>cinquantadue</item>
-    <item>cinquantatré</item>
-    <item>cinquantaquattro</item>
-    <item>cinquantacinque</item>
-    <item>cinquantasei</item>
-    <item>cinquantasette</item>
-    <item>cinquantotto</item>
-    <item>cinquantanove</item>
-  </string-array>
-  <string-array name="glance_clock_hours">
-    <item>zero</item>
-    <item>una</item>
-    <item>due</item>
-    <item>tre</item>
-    <item>quattro</item>
-    <item>cinque</item>
-    <item>sei</item>
-    <item>sette</item>
-    <item>otto</item>
-    <item>nove</item>
-    <item>dieci</item>
-    <item>undici</item>
-    <item>dodici</item>
-    <item>tredici</item>
-    <item>quattordici</item>
-    <item>quindici</item>
-    <item>sedici</item>
-    <item>diciassette</item>
-    <item>diciotto</item>
-    <item>diciannove</item>
-    <item>venti</item>
-    <item>ventuna</item>
-    <item>ventidue</item>
-    <item>ventitré</item>
-  </string-array>
   <string name="glance_action_open_bluetooth">Apri impostazioni Bluetooth</string>
   <string name="glance_action_open_do_not_disturb">Apri impostazioni Non disturbare</string>
   <string name="glance_bluetooth_device">Dispositivo Bluetooth</string>

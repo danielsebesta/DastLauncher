@@ -19,17 +19,10 @@
   <string name="glance_clock_style_tonal_two_line">درجات لونية على سطرين</string>
   <string name="glance_clock_style_weight_contrast">عريض وخفيف</string>
   <string name="glance_clock_style_spaced_thin">خفيف متباعد</string>
-  <string name="glance_clock_style_spelled_out">بالكلمات</string>
+  <string name="glance_clock_style_segments">شرائح رقمية</string>
+  <string name="glance_clock_style_stripes">مخطّط</string>
+  <string name="glance_clock_style_rings">حلقات</string>
   <string name="glance_clock_style_divider">مقسّم</string>
-  <plurals name="glance_clock_hours_zero">
-    <item quantity="zero">تمامًا</item>
-    <item quantity="one">تمامًا</item>
-    <item quantity="two">تمامًا</item>
-    <item quantity="few">تمامًا</item>
-    <item quantity="many">تمامًا</item>
-    <item quantity="other">تمامًا</item>
-  </plurals>
-  <string name="glance_clock_minutes_single">و%1$s</string>
   <string name="glance_menu_calendar">التقويم</string>
   <string name="glance_menu_calendar_summary">إظهار الحدث التالي</string>
   <string name="glance_menu_add_widget">إضافة أداة مخصصة</string>
@@ -115,94 +108,6 @@
     <item quantity="many">%1$s من %2$d تطبيقًا</item>
     <item quantity="other">%1$s من %2$d تطبيق</item>
   </plurals>
-  <string-array name="glance_clock_numbers">
-    <item>صفر</item>
-    <item>واحدة</item>
-    <item>اثنتان</item>
-    <item>ثلاث</item>
-    <item>أربع</item>
-    <item>خمس</item>
-    <item>ست</item>
-    <item>سبع</item>
-    <item>ثمانٍ</item>
-    <item>تسع</item>
-    <item>عشر</item>
-    <item>إحدى عشرة</item>
-    <item>اثنتا عشرة</item>
-    <item>ثلاث عشرة</item>
-    <item>أربع عشرة</item>
-    <item>خمس عشرة</item>
-    <item>ست عشرة</item>
-    <item>سبع عشرة</item>
-    <item>ثماني عشرة</item>
-    <item>تسع عشرة</item>
-    <item>عشرون</item>
-    <item>إحدى وعشرون</item>
-    <item>اثنتان وعشرون</item>
-    <item>ثلاث وعشرون</item>
-    <item>أربع وعشرون</item>
-    <item>خمس وعشرون</item>
-    <item>ست وعشرون</item>
-    <item>سبع وعشرون</item>
-    <item>ثمانٍ وعشرون</item>
-    <item>تسع وعشرون</item>
-    <item>ثلاثون</item>
-    <item>إحدى وثلاثون</item>
-    <item>اثنتان وثلاثون</item>
-    <item>ثلاث وثلاثون</item>
-    <item>أربع وثلاثون</item>
-    <item>خمس وثلاثون</item>
-    <item>ست وثلاثون</item>
-    <item>سبع وثلاثون</item>
-    <item>ثمانٍ وثلاثون</item>
-    <item>تسع وثلاثون</item>
-    <item>أربعون</item>
-    <item>إحدى وأربعون</item>
-    <item>اثنتان وأربعون</item>
-    <item>ثلاث وأربعون</item>
-    <item>أربع وأربعون</item>
-    <item>خمس وأربعون</item>
-    <item>ست وأربعون</item>
-    <item>سبع وأربعون</item>
-    <item>ثمانٍ وأربعون</item>
-    <item>تسع وأربعون</item>
-    <item>خمسون</item>
-    <item>إحدى وخمسون</item>
-    <item>اثنتان وخمسون</item>
-    <item>ثلاث وخمسون</item>
-    <item>أربع وخمسون</item>
-    <item>خمس وخمسون</item>
-    <item>ست وخمسون</item>
-    <item>سبع وخمسون</item>
-    <item>ثمانٍ وخمسون</item>
-    <item>تسع وخمسون</item>
-  </string-array>
-  <string-array name="glance_clock_hours">
-    <item>صفر</item>
-    <item>الواحدة</item>
-    <item>الثانية</item>
-    <item>الثالثة</item>
-    <item>الرابعة</item>
-    <item>الخامسة</item>
-    <item>السادسة</item>
-    <item>السابعة</item>
-    <item>الثامنة</item>
-    <item>التاسعة</item>
-    <item>العاشرة</item>
-    <item>الحادية عشرة</item>
-    <item>الثانية عشرة</item>
-    <item>الثالثة عشرة</item>
-    <item>الرابعة عشرة</item>
-    <item>الخامسة عشرة</item>
-    <item>السادسة عشرة</item>
-    <item>السابعة عشرة</item>
-    <item>الثامنة عشرة</item>
-    <item>التاسعة عشرة</item>
-    <item>العشرون</item>
-    <item>الحادية والعشرون</item>
-    <item>الثانية والعشرون</item>
-    <item>الثالثة والعشرون</item>
-  </string-array>
   <string name="glance_clock_style_dot_matrix">مصفوفة نقطية</string>
   <string name="glance_dot_matrix_brightness">سطوع النقاط</string>
   <string name="glance_dot_matrix_dot_size">حجم النقطة</string>

@@ -142,20 +142,23 @@ Words used in this spec:
 
 ### 2.6 Clock style
 
-32. "Clock style" is a grid of eight typographic styles, two per row. Each is a live sample of the real time with its name under it. It changes only the clock on the first line of the glance header ([glance-header.md](glance-header.md) rule 3). The date, slot and search button do not change. The same grid opens from the header menu.
-33. The eight styles, in grid order:
+32. "Clock style" is a grid of eleven styles, two per row. Each is a live sample of the real time with its name under it. It changes only the clock on the first line of the glance header ([glance-header.md](glance-header.md) rule 3). The date, slot and search button do not change. The same grid opens from the header menu and from Settings (maintainer decision, 2026-12-30; Settings had a plain list of names before). For Dot matrix it also shows that style's options.
+33. The eleven styles, in grid order. The four with a character of their own come right after Default:
     - **Default:** the device's time, one line.
-    - **Compact:** one step smaller than Default, for a minimal Home.
+    - **Dot matrix:** a grid of lit dots ([glance-header.md](glance-header.md) rule 3).
+    - **Segments:** slanted seven-segment digits, like a digital watch. The segments that are off stay faintly visible (12 % of the ink). On a minute change, only the segments that differ fade; reduced motion swaps them at once.
+    - **Stripes:** heavy digits cut by thin, even horizontal lines, like an old screen.
+    - **Rings:** the hours and the minutes in two rings. The arc of the left ring shows how much of the twelve hours has passed, the right one how much of the hour. When the width is short, the rings shrink instead of wrapping.
     - **Bold two-line:** hours over minutes in the heaviest weight, with the lines close but not touching.
     - **Tonal two-line:** the same, with the minutes in a muted tone of the same ink.
     - **Bold and light:** heavy hours, regular minutes, one line.
     - **Spaced thin:** regular digits with open, even tracking.
-    - **Spelled out:** the hour and the minutes in words, the minutes muted.
     - **Divided:** hours and minutes on either side of a hairline rule.
+    - **Compact:** one step smaller than Default, for a minimal Home.
 
     Every style uses the system's 12-hour or 24-hour format, never shows seconds, keeps its digits in left-to-right order in every locale, and uses `onWallpaper` for the main digits and a fixed share of it for the muted ones.
 34. The glance spec defines the step-down at large font scale. Every style follows it, so digits never wrap.
-35. **Choice:** typographic styles only, no analog face and no clock designer. Reason: the glance spec keeps clock faces out of 1.0, and each face has to be readable, spoken and kept up to date. Typographic styles cost none of that. There are eight styles, not a dozen: each one should be one that a person would keep, and the grid has no single leftover tile. A style that the app no longer offers, in settings or in an older backup, is read as Default. It never makes an import fail and never makes the file lose its other settings. A retired style ID is never reused.
+35. **Choice:** no analog face and no clock designer. Every style shows the time in digits, in one ink, without a container, so each one stays readable and spoken. "Spelled out", the time in words, was retired in 0.2.0 (maintainer decision, 2026-12-30: not useful). A style that the app no longer offers, in settings or in an older backup, is read as Default. It never makes an import fail and never makes the file lose its other settings. A retired style ID is never reused.
 36. The clock tap target and every other clock behavior are the same in every style.
 
 ### 2.7 List density
@@ -258,7 +261,7 @@ Defaults here win over the table in [settings-backup-onboarding.md](settings-bac
 | Theme and wallpaper | Black background in dark theme | Switch | Off |
 | Theme and wallpaper | Wallpaper dim | Slider, 0–80 %, step 5 | 25 % |
 | Text and language | Font | List picker | Roboto Flex |
-| Clock and header | Clock style (new) | Grid of eight typographic samples (rules 32–35) | Default |
+| Clock and header | Clock style (new) | Grid of eleven live samples (rules 32–35) | Default |
 | Theme and wallpaper | List density (new) | Button group: Compact, Comfortable, Spacious | Comfortable |
 | Icons | Icon pack, Icon shape | As [icon-packs.md](icon-packs.md) | Material You, System |
 | Alphabet rail | Position | Button group: Left, Right | Right |

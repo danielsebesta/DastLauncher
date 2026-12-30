@@ -42,7 +42,7 @@ class DataStoreLauncherSettingsStoreTest {
         assertEquals(ThemeMode.System, store.themeMode.first())
         assertNull(store.iconShape.first())
         assertFalse(store.useSystemFont.first())
-        assertEquals(0, store.homeBlockOffsetDp.first())
+        assertEquals(80, store.homeBlockOffsetDp.first())
     }
 
     @Test
@@ -183,7 +183,7 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
-    fun `the home block offset is clamped on write and zero removes it`() = runTest {
+    fun `the home block offset is clamped on write and only the default removes it`() = runTest {
         val fake = FakeStore()
         val store = DataStoreLauncherSettingsStore(fake)
 
@@ -195,6 +195,10 @@ class DataStoreLauncherSettingsStoreTest {
 
         store.setHomeBlockOffsetDp(0)
         assertEquals(0, store.homeBlockOffsetDp.first())
+        assertEquals(0, fake.raw()[intPreferencesKey("home_block_offset_dp")])
+
+        store.setHomeBlockOffsetDp(80)
+        assertEquals(80, store.homeBlockOffsetDp.first())
         assertNull(fake.raw()[intPreferencesKey("home_block_offset_dp")])
     }
 

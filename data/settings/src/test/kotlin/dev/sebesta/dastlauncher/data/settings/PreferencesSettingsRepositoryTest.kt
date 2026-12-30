@@ -561,7 +561,7 @@ class PreferencesSettingsRepositoryTest {
         private val respectDnd = MutableStateFlow(true)
         private val shape = MutableStateFlow<String?>(null)
         private val systemFont = MutableStateFlow(false)
-        private val blockOffset = MutableStateFlow(0)
+        private val blockOffset = MutableStateFlow(LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
 
         override val homeBlockOffsetDp: Flow<Int> = blockOffset
         override val iconPacks: Flow<List<String>> = packs

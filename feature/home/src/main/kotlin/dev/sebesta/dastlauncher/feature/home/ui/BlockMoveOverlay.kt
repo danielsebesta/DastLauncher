@@ -48,7 +48,7 @@ internal fun BlockMoveOverlay(
                     store()
                 },
                 onReset = {
-                    onOffsetChange(0f)
+                    onOffsetChange(restingBlockOffsetDp(metrics.compactHeight).toFloat())
                     currentOnEvent(HomeBlockEvent.Reset)
                 },
                 onDone = { currentOnEvent(HomeBlockEvent.Done) },

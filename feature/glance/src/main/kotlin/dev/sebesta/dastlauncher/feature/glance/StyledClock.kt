@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.clock.ClockFace
@@ -28,7 +29,12 @@ internal fun StyledClock(
         modifier = modifier
             .opens(glanceTap(tapActionLabel(action), onClick, onLongClick))
             .semantics(mergeDescendants = true) { contentDescription = clock }
-            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
+            .padding(
+                start = Spacing.Small,
+                top = Spacing.ExtraSmall,
+                end = Spacing.Small,
+                bottom = if (style == GlanceClockStyle.DotMatrix) Spacing.Small else 0.dp,
+            )
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
     ) {
         ClockFace(

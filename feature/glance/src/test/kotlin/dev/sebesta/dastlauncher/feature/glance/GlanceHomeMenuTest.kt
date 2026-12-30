@@ -132,6 +132,20 @@ internal class GlanceHomeMenuTest {
     }
 
     @Test
+    fun theMoveRowFollowsTheClockStyle() {
+        show()
+
+        val tops = listOf(
+            R.string.glance_menu_clock_style,
+            R.string.glance_menu_move_block,
+            R.string.glance_menu_calendar,
+        ).map { compose.onNodeWithText(context.getString(it)).fetchSemanticsNode().positionInRoot.y }
+
+        assertEquals(tops.sorted(), tops)
+        assertEquals(tops.size, tops.toSet().size)
+    }
+
+    @Test
     fun theMoveRowOpensHomesEditModeAndDismisses() {
         show()
 

@@ -37,11 +37,12 @@ interface LauncherSettingsStore {
 
     suspend fun setUseSystemFont(value: Boolean)
 
-    val homeBlockOffsetDp: Flow<Int> get() = flowOf(0)
+    val homeBlockOffsetDp: Flow<Int> get() = flowOf(DEFAULT_HOME_BLOCK_OFFSET_DP)
 
     suspend fun setHomeBlockOffsetDp(offsetDp: Int) = Unit
 
     companion object {
+        const val DEFAULT_HOME_BLOCK_OFFSET_DP = 80
         val HOME_BLOCK_OFFSET_RANGE_DP = -32..600
     }
 }

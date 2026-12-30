@@ -51,6 +51,6 @@ class HomeBlockViewModelTest {
 
         viewModel.onEvent(HomeBlockEvent.Reset)
         advanceUntilIdle()
-        assertEquals(0, settings.homeState.value.blockOffsetDp)
+        assertEquals(80, settings.homeState.value.blockOffsetDp)
     }
 }

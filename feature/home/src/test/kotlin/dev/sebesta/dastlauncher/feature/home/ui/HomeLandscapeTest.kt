@@ -28,7 +28,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w780dp-h360dp-land-xxhdpi")
+@Config(qualifiers = "w780dp-h320dp-land-xxhdpi")
 class HomeLandscapeTest {
     @get:Rule
     val compose = createComposeRule()

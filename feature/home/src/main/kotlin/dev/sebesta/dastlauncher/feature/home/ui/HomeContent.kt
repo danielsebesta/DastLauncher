@@ -133,8 +133,8 @@ internal fun HomeContent(
 }
 
 @Composable
-private fun rememberBlockOffset(storedDp: Int): MutableFloatState =
-    remember(storedDp) { mutableFloatStateOf(storedDp.toFloat()) }
+private fun rememberBlockOffset(shownDp: Int): MutableFloatState =
+    remember(shownDp) { mutableFloatStateOf(shownDp.toFloat()) }
 
 @Composable
 private fun BoxWithConstraintsScope.HomeReadySurface(
@@ -155,7 +155,9 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     returnLayer: () -> ReturnLayer,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
-    var blockOffsetDp by rememberBlockOffset(state.preferences.blockOffsetDp)
+    var blockOffsetDp by rememberBlockOffset(
+        shownBlockOffsetDp(state.preferences.blockOffsetDp, compactHeight = maxHeight < HomeTokens.CompactHeight),
+    )
     val metrics = rememberHomeMetrics(
         width = constraints.maxWidth.toFloat(),
         height = constraints.maxHeight.toFloat(),

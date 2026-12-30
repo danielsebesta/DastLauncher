@@ -486,6 +486,8 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">In attesa dell’app meteo</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (consigliata)</string>
+  <string name="settings_weather_breezy_setup">Nelle impostazioni di Breezy Weather, apri i moduli esterni. Nell’invio dei dati tramite Gadgetbridge, seleziona DastLauncher e poi aggiorna le previsioni.\n\nQui, imposta «%1$s» come app meteo e lascia vuoto il token condiviso.</string>
   <string name="settings_weather_fresh">Dati aggiornati</string>
   <string name="settings_weather_outdated">Dati vecchi, apri l’app meteo</string>
   <string name="settings_search_synonyms_weather">previsioni, temperatura, pioggia, meteo</string>

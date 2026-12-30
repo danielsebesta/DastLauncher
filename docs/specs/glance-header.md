@@ -194,7 +194,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 | Normal idle (nothing in adaptive slot) | Clock + Date (and inline weather if enabled and fresh) + Search button; Line 3 collapsed | Normal state |
 | Running timer active | Timer replaces Date on Line 2; Line 3 continues to show the highest-priority slot item | Timer finishes and is dismissed, or stops |
 | Calendar permission missing (Next event On) | Inline outlined card in Line 3 with `"Allow"` and `"Turn off"` | Grant `READ_CALENDAR` or tap `"Turn off"` |
-| Weather enabled, no update received | Line 2 shows Date without weather; Settings row states that it is waiting for an update | Send an update from the weather app or turn Weather off |
+| Weather enabled, no update received | Line 2 shows Date without weather; Settings links to a short Breezy Weather setup guide below the weather controls | Share weather with DastLauncher in Breezy Weather, then refresh, or turn Weather off |
 | Weather enabled, data missing or stale (> 3 h) | Line 2 omits weather; Settings notes `"Weather data outdated"` | Open weather app to refresh |
 | Tap target app uninstalled | The tap opens the line's default target; the choice stays saved | Reinstall the app or pick another in Settings > Clock and header |
 | Contrast below 4.5:1 on bright wallpaper | Adaptive translucent scrim behind header text | Automatic |

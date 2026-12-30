@@ -510,6 +510,8 @@
   <string name="settings_weather_unit_celsius">مئوية</string>
   <string name="settings_weather_unit_fahrenheit">فهرنهايت</string>
   <string name="settings_weather_waiting">في انتظار تطبيق الطقس</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (موصى به)</string>
+  <string name="settings_weather_breezy_setup">افتح الوحدات الخارجية في إعدادات Breezy Weather. اختر DastLauncher عند مشاركة البيانات عبر Gadgetbridge، ثم حدّث توقعات الطقس.\n\nهنا، اضبط تطبيق الطقس على «%1$s» واترك رمز المشاركة فارغًا.</string>
   <string name="settings_weather_fresh">البيانات محدّثة</string>
   <string name="settings_weather_outdated">قديمة، افتح تطبيق الطقس</string>
   <string name="settings_search_synonyms_weather">forecast, temperature, rain, glance, provider, توقعات, حرارة, مطر, طقس, الترويسة, مزوّد</string>

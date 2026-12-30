@@ -486,6 +486,8 @@
   <string name="settings_weather_unit_celsius">צלזיוס</string>
   <string name="settings_weather_unit_fahrenheit">פרנהייט</string>
   <string name="settings_weather_waiting">בהמתנה לאפליקציית מזג האוויר</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (מומלץ)</string>
+  <string name="settings_weather_breezy_setup">בהגדרות של Breezy Weather, פתחו את המודולים החיצוניים. בחרו ב‑DastLauncher בשיתוף נתונים דרך Gadgetbridge, ואז רעננו את התחזית.\n\nכאן בחרו באפשרות ״%1$s״ ליישום מזג האוויר והשאירו את אסימון השיתוף ריק.</string>
   <string name="settings_weather_fresh">הנתונים עדכניים</string>
   <string name="settings_weather_outdated">לא עדכני, פתחו את האפליקציה</string>
   <string name="settings_search_synonyms_weather">תחזית, טמפרטורה, גשם, מזג אוויר</string>

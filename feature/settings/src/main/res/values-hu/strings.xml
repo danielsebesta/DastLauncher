@@ -478,6 +478,8 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">Várakozás az időjárás-alkalmazásra</string>
+  <string name="settings_weather_breezy_title">Breezy Weather (ajánlott)</string>
+  <string name="settings_weather_breezy_setup">A Breezy Weather beállításaiban nyisd meg a külső modulokat. A Gadgetbridge-adatok megosztásánál válaszd ki a DastLaunchert, majd frissítsd az előrejelzést.\n\nItt válaszd a(z) „%1$s” lehetőséget az időjárás-alkalmazásnál, a megosztási tokent pedig hagyd üresen.</string>
   <string name="settings_weather_fresh">Naprakész adatok</string>
   <string name="settings_weather_outdated">Elavult, nyissa meg az appot</string>
   <string name="settings_search_synonyms_weather">előrejelzés, hőmérséklet, eső, időjárás, fejléc, szolgáltató</string>

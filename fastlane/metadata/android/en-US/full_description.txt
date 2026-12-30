@@ -10,7 +10,7 @@ DastLauncher is a list-first Android launcher you can use with one thumb.
 
 <b>Privacy.</b> No INTERNET permission, no account, no analytics. Notification content stays in memory and is never written to disk. An optional local backup is encrypted with your password (AES-256-GCM): you export one file and keep it.
 
-<b>Customization.</b> Nine clock styles, light, dark, and pure black themes with colors taken from your wallpaper, icon shapes and icon packs, fonts, and a configurable corner button. Every gesture has a tap alternative.
+<b>Customization.</b> Eleven clock styles, light, dark, and pure black themes with colors taken from your wallpaper, icon shapes and icon packs, fonts, and a configurable corner button. Every gesture has a tap alternative.
 
 <b>Accessibility and profiles.</b> Work profile, Android's Private space, TalkBack, and large text, in 15 languages.
 

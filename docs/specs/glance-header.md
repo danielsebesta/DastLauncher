@@ -211,7 +211,7 @@ All settings are in **Settings > Clock and header** (with quick toggles in the l
 | Battery status | Connected button group: Smart (charging / low / saver), Always, Off | Smart |
 | Show running timer | Switch (active when notification access is on) | On |
 | Weather from an installed app | Switch + app picker + optional token + temperature unit | Off |
-| Clock style | Style grid in the long-press sheet; list picker in Settings | Default |
+| Clock style | The same grid of live samples in the long-press sheet and in Settings | Default |
 | Dot-matrix brightness and dot size | Sliders in the clock-style sheet, shown for that style; the clock follows them while the thumb moves | 100 % / 75 % |
 | Dot-matrix seconds and date | Switches in the clock-style sheet, shown for that style | Off / Off |
 | Clock tap opens | App picker | System Clock (alarms) |

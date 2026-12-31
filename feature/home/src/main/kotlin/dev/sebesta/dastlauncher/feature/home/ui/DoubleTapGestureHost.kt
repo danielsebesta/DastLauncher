@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.ui.geometry.Offset
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.ui.rail.RailController
 import dev.sebesta.dastlauncher.core.ui.rail.RailInput
@@ -17,7 +18,7 @@ import kotlin.math.hypot
 internal class RailDoubleTapHost(
     private val controller: RailController,
     private val column: HomeColumnState,
-    private val onHighlight: (Float) -> Unit,
+    private val onHighlight: (Offset) -> Unit,
     private val onEvent: () -> (HomeEvent) -> Unit,
 ) {
     var config: RailDoubleTapConfig = RailDoubleTapConfig()
@@ -49,7 +50,7 @@ internal class RailDoubleTapHost(
 
             is RailDoubleTapEffect.ForwardMove -> {
                 controller.onMove(effect.x, effect.y)
-                if (controller.choosing.value) onHighlight(effect.y)
+                if (controller.choosing.value) onHighlight(Offset(effect.x, effect.y))
             }
 
             RailDoubleTapEffect.ForwardUp -> controller.onEnd(RailInput.Up)

@@ -8,12 +8,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
+import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.withoutVisualEffect
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -81,7 +84,7 @@ internal class ColumnMask(
 internal fun HomeColumn(
     content: ColumnContent,
     mask: ColumnMask,
-    listState: LazyListState,
+    listState: LazyGridState,
     environment: RowEnvironment,
     contentPadding: PaddingValues,
     userScrollEnabled: Boolean,
@@ -89,6 +92,7 @@ internal fun HomeColumn(
     modifier: Modifier = Modifier,
     horizontalPadding: PaddingValues = PaddingValues(),
     testTag: String? = HomeTestTags.APP_LIST,
+    columns: Int = 1,
 ) {
     val horizontalPaddingModifier = remember(horizontalPadding) { Modifier.padding(horizontalPadding) }
     val itemEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>().takeUnless { environment.reducedMotion }
@@ -96,7 +100,8 @@ internal fun HomeColumn(
         environment.reducedMotion
     }
     val tagged = if (testTag != null) modifier.testTag(testTag) else modifier
-    LazyColumn(
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(columns),
         modifier = tagged.fillMaxSize(),
         state = listState,
         contentPadding = contentPadding,
@@ -104,13 +109,13 @@ internal fun HomeColumn(
         overscrollEffect = overscroll?.withoutVisualEffect(),
     ) {
         content.widget?.let { widget ->
-            item(key = "widget", contentType = "widget") {
+            item(key = "widget", span = FullHomeRow, contentType = "widget") {
                 PinnedInList()
                 Box(Modifier.zIndex(1f).graphicsLayer { alpha = mask.alphaOf(0) }) { widget() }
             }
         }
         content.card?.let { card ->
-            item(key = "card", contentType = "card") {
+            item(key = "card", span = FullHomeRow, contentType = "card") {
                 PinnedInList()
                 Box(
                     horizontalPaddingModifier
@@ -122,7 +127,9 @@ internal fun HomeColumn(
         favouriteItems(content.favourites, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
         suggestionItems(content.suggestions, environment, mask, horizontalPaddingModifier, itemEffects)
         if (content.showList) {
-            item(key = "list-gap", contentType = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
+            item(key = "list-gap", span = FullHomeRow, contentType = "list-gap") {
+                Spacer(Modifier.height(HomeTokens.ListGap))
+            }
             sectionItems(content.sections, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
             val profileAlpha = mask.alphaLambda(rowEntry = PROFILE_MASK_ENTRY)
             profileItems(
@@ -146,8 +153,10 @@ internal fun HomeColumn(
 
 private const val PROFILE_MASK_ENTRY = Int.MAX_VALUE
 
+internal val FullHomeRow: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
+
 @Suppress("LongMethod")
-private fun LazyListScope.favouriteItems(
+private fun LazyGridScope.favouriteItems(
     favourites: List<HomeFavourite>,
     environment: RowEnvironment,
     mask: ColumnMask,
@@ -157,7 +166,7 @@ private fun LazyListScope.favouriteItems(
 ) {
     val alpha = mask.alphaLambda(rowEntry = 0)
     if (favourites.isEmpty()) {
-        item(key = "no-favourites", contentType = "favourites-empty") {
+        item(key = "no-favourites", span = FullHomeRow, contentType = "favourites-empty") {
             Box(itemPadding.animateItem(fadeInSpec = effectsSpec, placementSpec = null, fadeOutSpec = effectsSpec)) {
                 NoFavouritesLine(alpha)
             }
@@ -223,7 +232,7 @@ private fun LazyListScope.favouriteItems(
     }
 }
 
-private fun LazyListScope.suggestionItems(
+private fun LazyGridScope.suggestionItems(
     suggestions: List<AppEntry>,
     environment: RowEnvironment,
     mask: ColumnMask,
@@ -232,7 +241,7 @@ private fun LazyListScope.suggestionItems(
 ) {
     val alpha = mask.alphaLambda(rowEntry = 0)
     if (suggestions.isNotEmpty()) {
-        item(key = "suggestions-heading", contentType = "suggestions-heading") {
+        item(key = "suggestions-heading", span = FullHomeRow, contentType = "suggestions-heading") {
             Box(itemPadding) {
                 Text(
                     text = stringResource(R.string.home_suggestions_heading),
@@ -260,7 +269,7 @@ internal fun favouriteRowKey(favourite: HomeFavourite): String = when (favourite
     is HomeFavourite.Folder -> folderRowId(favourite.id)
 }
 
-private fun LazyListScope.sectionItems(
+private fun LazyGridScope.sectionItems(
     sections: List<HomeSection>,
     environment: RowEnvironment,
     mask: ColumnMask,
@@ -270,7 +279,7 @@ private fun LazyListScope.sectionItems(
 ) {
     sections.forEachIndexed { index, section ->
         val alpha = mask.alphaLambda(rowEntry = index + 1)
-        item(key = "section:${section.label}", contentType = "section-header") {
+        item(key = "section:${section.label}", span = FullHomeRow, contentType = "section-header") {
             val description = if (section.label == dev.sebesta.dastlauncher.core.model.AppSection.OTHER) {
                 stringResource(R.string.home_rail_symbols)
             } else {
@@ -307,7 +316,7 @@ private fun LazyListScope.sectionItems(
     }
 }
 
-private fun LazyListScope.profileItems(
+private fun LazyGridScope.profileItems(
     rows: ProfileRows,
     environment: RowEnvironment,
     alpha: () -> Float,
@@ -316,7 +325,7 @@ private fun LazyListScope.profileItems(
     placementSpec: FiniteAnimationSpec<IntOffset>?,
 ) {
     rows.workApps?.let { workApps ->
-        item(key = "work-apps", contentType = "work-apps") {
+        item(key = "work-apps", span = FullHomeRow, contentType = "work-apps") {
             Box(
                 itemPadding.animateItem(
                     fadeInSpec = effectsSpec,
@@ -329,7 +338,7 @@ private fun LazyListScope.profileItems(
         }
     }
     rows.privateSpace?.let { space ->
-        item(key = "private-space", contentType = "private-space") {
+        item(key = "private-space", span = FullHomeRow, contentType = "private-space") {
             Box(
                 itemPadding.animateItem(
                     fadeInSpec = effectsSpec,
@@ -379,19 +388,20 @@ private fun NoFavouritesLine(alpha: () -> Float) {
     )
 }
 
-@Preview(widthDp = 360, heightDp = 640)
+@Preview(widthDp = 700, heightDp = 840)
 @Composable
 private fun HomeColumnPreview() {
     DastLauncherTheme {
         HomeColumn(
             content = ColumnContent(PreviewData.favouriteItems, PreviewData.homeSections, onOpenSettings = {}),
             mask = ColumnMask.None,
-            listState = rememberLazyListState(),
+            listState = rememberLazyGridState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
             contentPadding = PaddingValues(),
             horizontalPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = true,
             overscroll = null,
+            columns = 2,
         )
     }
 }
@@ -403,7 +413,7 @@ private fun HomeColumnNoFavouritesLeftPreview() {
         HomeColumn(
             content = ColumnContent(emptyList(), PreviewData.homeSections, onOpenSettings = {}),
             mask = ColumnMask.None,
-            listState = rememberLazyListState(),
+            listState = rememberLazyGridState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Left),
             contentPadding = PaddingValues(),
             horizontalPadding = railPadding(ThumbSide.Left, stripWidth = Sizes.MinTouchTarget),
@@ -429,7 +439,7 @@ private fun HomeColumnScrubbingPreview() {
                 ),
             ),
             mask = ColumnMask(entry = { 1 }, othersAlpha = { HomeTokens.SCRUB_DIMMED_ALPHA }),
-            listState = rememberLazyListState(),
+            listState = rememberLazyGridState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
             contentPadding = PaddingValues(),
             horizontalPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),

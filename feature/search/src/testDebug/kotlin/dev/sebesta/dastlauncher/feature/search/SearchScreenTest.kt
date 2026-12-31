@@ -6,12 +6,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -21,8 +27,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
@@ -54,11 +63,15 @@ internal class SearchScreenTest {
     val composeRule = createComposeRule()
 
     private val events = mutableListOf<SearchEvent>()
+    private var inputMode: InputModeManager? = null
 
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     private fun show(state: SearchUiState) {
-        composeRule.setContent { SearchPreviewTheme { SearchScreen(state = state, onEvent = { events += it }) } }
+        composeRule.setContent {
+            inputMode = LocalInputModeManager.current
+            SearchPreviewTheme { SearchScreen(state = state, onEvent = { events += it }) }
+        }
     }
 
     @Test
@@ -393,5 +406,43 @@ internal class SearchScreenTest {
 
     private companion object {
         const val FILLER_ROWS = 20
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun anArrowGoesFromTheFieldToTheNearestResultAndEnterOpensIt() {
+        show(SearchPreviewData.suggestions)
+        focusTheField()
+
+        composeRule.onRoot().performKeyInput {
+            pressKey(Key.DirectionUp)
+            pressKey(Key.Enter)
+        }
+        composeRule.waitForIdle()
+
+        assertEquals(1, events.count { it is SearchEvent.AppClicked })
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun typingOnAResultGoesBackToTheField() {
+        show(SearchPreviewData.suggestions)
+        focusTheField()
+        composeRule.onNode(hasSetTextAction()).performTextInput("c")
+
+        composeRule.onRoot().performKeyInput {
+            pressKey(Key.DirectionUp)
+            pressKey(Key.A)
+        }
+        composeRule.waitForIdle()
+
+        composeRule.onNode(hasSetTextAction()).assertIsFocused()
+        assertEquals(SearchEvent.TextChanged("ca"), events.last { it is SearchEvent.TextChanged })
+    }
+
+    private fun focusTheField() {
+        composeRule.runOnUiThread { inputMode?.requestInputMode(InputMode.Keyboard) }
+        composeRule.onNode(hasSetTextAction()).requestFocus()
+        composeRule.onNode(hasSetTextAction()).assertIsFocused()
     }
 }

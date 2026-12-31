@@ -22,6 +22,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -29,6 +31,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -52,6 +55,7 @@ internal fun SearchField(
     onMenuEvent: (SearchEvent) -> Unit = {},
 ) {
     val label = stringResource(R.string.search_field_label)
+    val focus = LocalFocusManager.current
     val searchBarState = rememberSearchBarState(SearchBarValue.Expanded)
     val searchBarColors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
     Surface(
@@ -67,7 +71,7 @@ internal fun SearchField(
             onSearch = { onEnter() },
             modifier = Modifier
                 .fillMaxWidth()
-                .onPreviewKeyEvent { event -> event.escapes(fieldState, onClose) },
+                .onPreviewKeyEvent { event -> event.escapes(fieldState, onClose) || event.leaves(focus) },
             placeholder = { Text(text = label) },
             leadingIcon = {
                 IconButton(onClick = onClose) {
@@ -116,6 +120,15 @@ private fun KeyEvent.escapes(fieldState: TextFieldState, onClose: () -> Unit): B
         if (fieldState.text.isEmpty()) onClose() else fieldState.clearText()
     }
     return true
+}
+
+private fun KeyEvent.leaves(focus: FocusManager): Boolean {
+    val direction = when (key) {
+        Key.DirectionUp -> FocusDirection.Up
+        Key.DirectionDown -> FocusDirection.Down
+        else -> return false
+    }
+    return type == KeyEventType.KeyDown && focus.moveFocus(direction)
 }
 
 @Preview(widthDp = 360)

@@ -33,7 +33,7 @@ fun SectionHeader(
             .fillMaxWidth()
             .heightIn(min = minHeight)
             .padding(contentPadding)
-            .semantics {
+            .semantics(mergeDescendants = true) {
                 heading()
                 if (contentDescription != null) this.contentDescription = contentDescription
             },

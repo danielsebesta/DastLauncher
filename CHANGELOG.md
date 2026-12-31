@@ -3,6 +3,16 @@
 All notable changes to DastLauncher are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Fixed
+- With a keyboard, Tab stays inside search and popups. Before, it moved to Home behind them, and Enter opened something you could not see.
+- The arrow keys move from the search field to the results.
+- Page Up and Page Down switch letters whichever item on Home has focus.
+- TalkBack reads letters and group titles as headings, and the clock before the apps.
+- Double-tap and hold in TalkBack opens the options of an app or shortcut on Home.
+- TalkBack reads each day of a mode's schedule once.
+
 ## [0.2.0]
 
 ### Added

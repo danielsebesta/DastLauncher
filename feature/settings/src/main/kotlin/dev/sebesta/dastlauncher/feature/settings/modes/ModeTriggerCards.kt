@@ -17,8 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.DastTimePickerDialog
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
@@ -144,8 +144,12 @@ private fun ScheduleDays(days: Set<Int>, onDaysChange: (Set<Int>) -> Unit) {
             FilterChip(
                 selected = day.value in days,
                 onClick = { onDaysChange(if (day.value in days) days - day.value else days + day.value) },
-                label = { Text(day.getDisplayName(TextStyle.SHORT_STANDALONE, locale)) },
-                modifier = Modifier.semantics { contentDescription = fullName },
+                label = {
+                    Text(
+                        text = day.getDisplayName(TextStyle.SHORT_STANDALONE, locale),
+                        modifier = Modifier.clearAndSetSemantics { contentDescription = fullName },
+                    )
+                },
             )
         }
     }

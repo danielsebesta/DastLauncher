@@ -45,9 +45,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
@@ -60,6 +60,8 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentC
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.core.ui.input.currentLauncherKeyHost
+import dev.sebesta.dastlauncher.core.ui.input.sendsSectionKeysBeforeScrolling
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
@@ -68,6 +70,8 @@ import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
 import kotlin.math.max
+
+private const val HEADER_ORDER = -1f
 
 @Composable
 @Suppress("LongMethod")
@@ -316,10 +320,8 @@ private fun ColumnPane(
                     bottomInset = metrics.bottomInset,
                     fadeBottom = { column.listState.canScrollForward },
                 )
-                .semantics {
-                    contentDescription = home
-                    customActions = actions
-                },
+                .sendsSectionKeysBeforeScrolling(currentLauncherKeyHost())
+                .describedAs(home, actions),
         )
     }
 }
@@ -496,6 +498,10 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 enabled = !column.masked && !column.coversHome && !editing,
                 interactionSource = drag,
             )
+            .semantics {
+                isTraversalGroup = true
+                traversalIndex = HEADER_ORDER
+            }
             .silencedWhen(column.coversHome || editing)
             .blockTouches(editing)
             .headerLayer(scene, dropOffsetPx, overscrollMaxTravelPx, headerExtraMaxPx),

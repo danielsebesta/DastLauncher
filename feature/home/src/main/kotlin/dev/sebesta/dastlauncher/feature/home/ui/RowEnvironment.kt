@@ -43,6 +43,7 @@ internal data class RowEnvironment(
     val onShortcutLaunch: (HomeShortcut, SourceBounds?) -> Unit = { _, _ -> },
     val onShortcutOptions: (HomeShortcut, ShortcutSheetOriginState) -> Unit = { _, _ -> },
     val loadShortcutIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
+    val popupOpen: () -> Boolean = { false },
 )
 
 internal fun RowEnvironment.rowInUse(layer: RowLayer, id: String): Boolean =
@@ -72,6 +73,7 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
     val reorderMode = scene.state.editingFavourites
     val wrappedNotifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) }
     val notifications = rememberUpdatedState(wrappedNotifications)
+    val popupOpen = rememberUpdatedState(scene.state.rowPopup != null)
     return remember(
         thumbSide,
         gestures.bounds,
@@ -84,6 +86,7 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
         scene.column.reducedMotion,
         handlers,
         scene.loadShortcutRowIcon,
+        popupOpen,
     ) {
         RowEnvironment(
             thumbSide = thumbSide,
@@ -107,6 +110,7 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
             onShortcutLaunch = if (reorderMode) { _, _ -> } else handlers.onShortcutLaunch,
             onShortcutOptions = handlers.onShortcutOptions,
             loadShortcutIcon = scene.loadShortcutRowIcon,
+            popupOpen = { popupOpen.value },
         )
     }
 }

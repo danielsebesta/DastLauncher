@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,7 +32,9 @@ internal fun SearchKeyboardButton(
     ) {
         SmallFloatingActionButton(
             onClick = onShowKeyboard,
-            modifier = Modifier.sizeIn(minWidth = Sizes.MinTouchTarget, minHeight = Sizes.MinTouchTarget),
+            modifier = Modifier
+                .sizeIn(minWidth = Sizes.MinTouchTarget, minHeight = Sizes.MinTouchTarget)
+                .focusProperties { canFocus = false },
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ) {

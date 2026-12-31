@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onPlaced
@@ -57,7 +58,8 @@ internal fun AppRow(
 ) {
     val id = idPrefix + rowId(app.id)
     val bounds = environment.bounds
-    val openRowPopup = rememberRowPopup(app, layer, id, environment)
+    val focusReturn = rememberPopupFocusReturn(environment.popupOpen)
+    val openRowPopup = rememberRowPopup(app, layer, id, environment, focusReturn)
     val openPreview = remember(bounds, layer, id, app, environment) {
         { key: String ->
             environment.onPreviewOpen(app, key, bounds.boundsOf(layer, id)?.toSourceBounds())
@@ -95,7 +97,7 @@ internal fun AppRow(
         modifier = modifier
             .reorderRow(reorderable, id, environment)
             .rowPlateBleed(bleed)
-            .rowChrome(environment, layer, id, alpha, openRowPopup)
+            .rowChrome(environment, layer, id, alpha, openRowPopup, focusReturn) { environment.onOptions(app) }
             .testTag(HomeTestTags.appRow(id))
             .reorderPlate(reorderable, lifted = environment.drag.isDragged(id)),
         preview = preview?.let { shown -> { AppRowPreview(shown) } },
@@ -190,6 +192,8 @@ private fun Modifier.rowChrome(
     id: String,
     alpha: () -> Float,
     openRowPopup: () -> Unit,
+    focusReturn: PopupFocusReturn,
+    onOptions: () -> Unit,
 ): Modifier {
     val dragged by remember(environment, id) {
         derivedStateOf { environment.drag.isDragged(id) }
@@ -201,8 +205,10 @@ private fun Modifier.rowChrome(
         graphics
     } else {
         graphics
+            .focusRequester(focusReturn.row)
             .onContextMenuKey(openRowPopup)
             .onSecondaryClick(openRowPopup)
+            .longPressAction(stringResource(R.string.home_app_action_options), onOptions)
     }
 }
 

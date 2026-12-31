@@ -81,7 +81,7 @@ internal fun ShortcutRow(
             .rowMotion(environment, id, alpha)
             .zIndex(if (environment.drag.isDragged(id)) 1f else 0f)
             .onPlaced { bounds.update(layer, id, it) }
-            .rowMenuKeys(enabled = !environment.reorderMode, onMenu = onOptions)
+            .rowMenuKeys(enabled = !environment.reorderMode, label = optionsLabel, onMenu = onOptions)
             .testTag("home-shortcut-row:$id")
             .reorderPlate(reorderable, lifted = environment.drag.isDragged(id)),
         preview = null,
@@ -123,8 +123,12 @@ private fun rememberShortcutActions(
 }
 
 @Composable
-private fun Modifier.rowMenuKeys(enabled: Boolean, onMenu: () -> Unit): Modifier =
-    if (enabled) onContextMenuKey(onMenu).onSecondaryClick(onMenu) else this
+private fun Modifier.rowMenuKeys(enabled: Boolean, label: String, onMenu: () -> Unit): Modifier =
+    if (enabled) {
+        onContextMenuKey(onMenu).onSecondaryClick(onMenu).longPressAction(label, onMenu)
+    } else {
+        this
+    }
 
 @Composable
 internal fun ShortcutIcon(

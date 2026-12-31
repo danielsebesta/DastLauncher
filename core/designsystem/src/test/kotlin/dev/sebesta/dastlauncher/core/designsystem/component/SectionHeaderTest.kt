@@ -51,4 +51,15 @@ class SectionHeaderTest {
         val left = composeRule.onNodeWithText("C", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.left
         assertEquals(32f, left, 2f)
     }
+
+    @Test
+    fun theTextItselfIsReadAsAHeading() {
+        composeRule.setContent {
+            DastLauncherTheme {
+                SectionHeader(text = "C")
+            }
+        }
+
+        composeRule.onNodeWithText("C").assertIsHeading()
+    }
 }

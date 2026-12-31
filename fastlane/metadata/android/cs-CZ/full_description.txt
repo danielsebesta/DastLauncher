@@ -1,6 +1,8 @@
 DastLauncher pro Android zobrazí aplikace v jednom seznamu, který ovládáte jednou rukou.
 
-<b>Seznam aplikací.</b> Oblíbené aplikace máte na dosah palce. Klepněte na písmeno nebo přejeďte po abecední liště na okraji obrazovky. Seznam se posune na vybrané písmeno. Lištu si můžete dát vlevo i vpravo.
+<b>Seznam aplikací.</b> Oblíbené aplikace máte na dosah palce. Klepněte na písmeno nebo přejeďte po abecední liště na okraji obrazovky. Seznam se posune na vybrané písmeno. Lištu si můžete dát vlevo i vpravo. Na rozevřených skládačkách a tabletech jsou aplikace ve dvou sloupcích.
+
+<b>Nejdřív na zkoušku.</b> Nechcete hned přecházet? Klepněte na „Nejdřív vyzkoušet“ a rozhlédněte se. Váš dosavadní launcher zůstane výchozí.
 
 <b>Hledání.</b> Stačí pár písmen a najdete aplikace, nastavení telefonu i zkratky. Pokud povolíte přístup ke kontaktům, můžete hledat i v nich. Hledání si poradí s překlepy a řadí názvy podle pravidel vašeho jazyka. Klávesou Enter otevřete nejlepší výsledek. Ve stejném poli můžete počítat a převádět jednotky.
 

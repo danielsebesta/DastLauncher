@@ -1,0 +1,13 @@
+## Novinky
+- DastLauncher si můžete vyzkoušet, než ho nastavíte jako výchozí.
+- Hledání ukáže pět naposledy otevřených aplikací.
+- Dva sloupce aplikací na rozevřených skládačkách a tabletech.
+- Přejeďte po aplikaci bez oznámení a akcí a přidejte widget.
+
+## Vylepšení
+- Přehlednější karta po připojení sluchátek.
+
+## Opravy
+- Hvězdička a Zpět fungují i u rychlých akcí.
+- S klávesnicí zůstane Tab v hledání a šipkami projdete výsledky.
+- TalkBack čte nadpisy a hodiny před aplikacemi.

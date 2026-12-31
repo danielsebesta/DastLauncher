@@ -62,7 +62,7 @@ It's pre-1.0: defaults change and things occasionally break. Bug reports with lo
 
 ## Features
 
-- Favorites, folders and the A–Z app list in one column, with the alphabet rail on the right or left
+- Favorites, folders and the A–Z app list in one column, or two on unfolded foldables and tablets, with the alphabet rail on the right or left
 - Dast Button with configurable tap and swipe actions
 - Eleven clock styles; next event, alarm, battery and steps from Health Connect in the header
 - Notification previews, quick replies and a media card
@@ -83,6 +83,8 @@ There is no icon grid, no account, no analytics, no ads and no paid tier. The ap
 - **Manually:** download the APK from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) and install it.
 
 Pick DastLauncher when Android asks for a home app, or open its settings from your current launcher's app drawer. Android 10 or newer.
+
+Not ready to switch? Tap "Try it first" and look around while your current launcher stays the default.
 
 <details>
 <summary>Verify what you downloaded</summary>

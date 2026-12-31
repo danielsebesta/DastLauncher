@@ -1,6 +1,8 @@
 DastLauncher is a list-first Android launcher you can use with one thumb.
 
-<b>One-handed use.</b> Favorites sit in a list near your thumb, and an alphabet rail on the screen edge takes you to any app in one gesture. For left-handed use, the layout can be mirrored.
+<b>One-handed use.</b> Favorites sit in a list near your thumb, and an alphabet rail on the screen edge takes you to any app in one gesture. For left-handed use, the layout can be mirrored. On unfolded foldables and tablets, apps sit in two columns.
+
+<b>Try it first.</b> Not ready to switch? Tap "Try it first" and look around while your current launcher stays the default.
 
 <b>Search.</b> One field finds apps, device settings, contacts, and shortcuts, and does calculations and unit conversions. Enter opens the best match. Search accepts typos and sorts names the way your language does.
 

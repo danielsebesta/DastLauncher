@@ -338,8 +338,8 @@ internal class HomeGestures(
         }
     }
 
-    private fun updateHighlight(y: Float) {
-        val row = bounds.rowAtHeight(y)
+    private fun updateHighlight(finger: Offset) {
+        val row = bounds.rowBeside(finger)
         if (row != highlighted) {
             highlighted = row
             haptics.tick(TickStrength.Letter)

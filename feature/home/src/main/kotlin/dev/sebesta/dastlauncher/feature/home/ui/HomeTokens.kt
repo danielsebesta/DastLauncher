@@ -59,6 +59,7 @@ internal object HomeTokens {
     val HeaderGap = 4.dp
 
     val CompactHeight = RailTokens.ShortWindowHeight
+    val TwoColumnMinWidth = 600.dp
     val HeaderTopMarginCompact = 8.dp
     val HeaderGapCompact = 2.dp
 

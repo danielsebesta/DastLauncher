@@ -116,6 +116,13 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - A folder with exactly one visible member is still shown as a folder, so the user's arrangement never changes silently. This answers rule 19 of the app index spec.
     - [folders.md](folders.md) says what home draws and does.
 
+12a. **Two columns.** In a window at least 600 dp wide and 480 dp tall, the column shows favorites, suggestions and app rows side by side in pairs. Any smaller window has one column.
+    - The pairs run in reading order. A section with an odd number of apps leaves its last place empty, and the next header starts a new line.
+    - The glance header, cards, widgets, section headers, the work apps row, the Private Space header and the Settings row keep the full width.
+    - It is still one scrolling surface, and the rail lands on the same section headers.
+    - While favorites are edited, there is one column, because a dragged row only moves up and down.
+    - When the window changes size, an open list stays at its section.
+
 ### 2.2 The app list
 
 13. The app list is the part of the column after the favorites.
@@ -235,7 +242,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 33. **Release on a letter:** the column stays parked at the section, the mask fades away (rule 31) and normal scrolling returns.
 34. **Release over an app (off by default):** this applies with "Lifting over an app opens it" on.
     - Moving the finger more than 72 dp inward from the strip's inner edge switches the gesture from choosing a section to choosing an app.
-    - The rail stays on the last letter. The row under the finger is highlighted, and a tick marks each row change.
+    - The rail stays on the last letter. The row under the finger is highlighted, and a tick marks each row change. In two columns (rule 12a), it is the row at the finger's height that is nearest to the finger.
     - The gesture switches back when the finger is less than 48 dp from the strip's inner edge.
     - Lifting over a highlighted row opens that app. Lifting over nothing leaves the list where it is.
 

@@ -3,6 +3,11 @@
 All notable changes to DastLauncher are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Added
+- On unfolded foldables and tablets, Home and the app list show two columns of apps.
+
 ## [0.2.0]
 
 ### Added

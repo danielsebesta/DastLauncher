@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -28,6 +29,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.rail.SETTINGS_RAIL_KEY
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -95,10 +97,7 @@ class HomeSettingsTest {
         setRailProgress(3f)
         assertTrue(headingNodes("C").isNotEmpty())
 
-        val list = compose.onNode(hasScrollAction())
-        val lastIndex = list.fetchSemanticsNode().config[SemanticsProperties.CollectionInfo].rowCount - 1
-        list.performSemanticsAction(SemanticsActions.ScrollToIndex) { it(lastIndex) }
-        compose.waitForIdle()
+        compose.onNode(hasScrollAction()).performScrollToKey(SETTINGS_RAIL_KEY)
         compose.onAllNodesWithText(string(R.string.home_settings_row)).onLast().assertIsDisplayed().performClick()
 
         assertEquals(listOf<HomeEvent>(HomeEvent.OpenSettingsRequested), events)

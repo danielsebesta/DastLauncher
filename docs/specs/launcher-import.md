@@ -6,7 +6,7 @@ Status: planned for **1.1**. It is deliberately not in 1.0.
 - The 1.0 release ships a clean `main`. Reverse engineering other apps' formats and their edge cases would put the
   release at risk, with no gain before the first phone test.
 
-Sources: the plan, [settings, backup and onboarding](settings-backup-onboarding.md),
+Sources: [settings, backup and onboarding](settings-backup-onboarding.md),
 [icon packs](icon-packs.md).
 
 ## 1. Purpose
@@ -145,7 +145,7 @@ It never takes how the home screen looks.
 ## 8. Acceptance criteria
 
 1. A Nova test fixture gives the expected favorites, folders, hidden apps, renames and icon pack. Grid data is not in
-   the plan.
+   the import plan.
 2. A Lawnchair fixture gives the same five outputs.
 3. A Kvaesitso fixture gives favorites, hidden apps and folders.
 4. A file with Niagara's header, whole or cut short, is refused with the sentence for an encrypted backup of another
@@ -155,7 +155,7 @@ It never takes how the home screen looks.
 6. A package that is not installed appears in the skipped list and is not written.
 7. A planner test proves that the import produces the same `ImportPlan` as a native backup with the same five sections.
 8. Screenshot tests cover the preview with counts, the refusal state and the Settings row.
-9. `tools/check-translations.py` stays at 0 problems, and the new strings exist in English and Czech only, as usual.
+9. `tools/check-translations.py` stays at 0 problems, and the new strings exist in all 15 languages.
 
 ## 9. Out of scope for 1.0
 

@@ -337,27 +337,27 @@ class AppSheetViewModelTest {
     }
 
     @Test
-    fun unpinningAShortcutAnnouncesItWithoutAnUndoOffer() = runTest {
+    fun undoingAnUnpinnedShortcutPutsItBackInItsPlace() = runTest {
         shortcuts.shortcuts = listOf(shortcut("navigate"))
-        library.rows.value = listOf(pinnedRow(maps, "navigate"))
+        val rows = listOf(pinnedRow(maps, "navigate"), pinnedRow(maps, "home"))
+        library.rows.value = rows
+        library.keepsSnapshots = true
         val repository = FakeShortcutRepository()
         val viewModel = started(pins = ShortcutPins(library, repository))
-
         viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
         runCurrent()
+
         viewModel.onEvent(HomeEvent.SetShortcutPinned(maps, "navigate", pinned = false))
         runCurrent()
-
         assertEquals(OptionsNotice.ShortcutUnpinned, viewModel.options()!!.notice)
-        assertEquals(listOf(maps.id to emptyList<String>()), repository.reportedSets)
         assertFalse(viewModel.options()!!.content.shortcuts.single().pinned)
+        assertTrue("the system still holds the shortcut", repository.reportedSets.isEmpty())
 
         viewModel.onEvent(HomeEvent.OptionsUndone)
         runCurrent()
-
-        assertEquals(OptionsNotice.ShortcutUnpinned, viewModel.options()!!.notice)
-        assertEquals(1, repository.reportedSets.size)
-        assertFalse(viewModel.options()!!.content.shortcuts.single().pinned)
+        assertNull(viewModel.options()!!.notice)
+        assertTrue(viewModel.options()!!.content.shortcuts.single().pinned)
+        assertEquals(rows, library.rows.value)
     }
 
     @Test

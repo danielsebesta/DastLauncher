@@ -3,6 +3,13 @@
 All notable changes to DastLauncher are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Fixed
+- The star next to an app's quick actions shows the right state after you remove one, and a second tap no longer fails.
+- Undo brings a removed quick action back to the same place, with its folder and name.
+- The star works for web apps that are only in the app list.
+
 ## [0.2.0]
 
 ### Added

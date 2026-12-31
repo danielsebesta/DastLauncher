@@ -20,6 +20,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 private val ShortcutReadWait = 150.milliseconds
 
+@Suppress("TooManyFunctions")
 internal class RowPopupModel(
     private val data: RowPopupData,
     private val scope: CoroutineScope,
@@ -31,7 +32,6 @@ internal class RowPopupModel(
     private var job: Job? = null
     private var openFor: AppEntryId? = null
     private var openEntry: AppEntry? = null
-    private var undoPinShortcut: String? = null
     private var held = false
     private var emptyWhileHeld: AppEntry? = null
     private var pinnedWrites = 0
@@ -62,8 +62,9 @@ internal class RowPopupModel(
         emptyWhileHeld = null
         openFor = app.id
         openEntry = app
-        undoPinShortcut = null
+        settleRemoval()
         val pinsAtOpen = pinnedWrites
+        val stars = scope.async { data.pins?.starredIds(app).orEmpty() }
         job = scope.launch {
             val hidden = data.popupContent?.hiddenBlocks(app) ?: emptySet()
             val readShortcuts = PopupContentBlock.Shortcuts !in hidden
@@ -88,12 +89,14 @@ internal class RowPopupModel(
                 return@launch
             }
             shown = firstCards.orEmpty()
+            val firstStars = withTimeoutOrNull(ShortcutReadWait) { stars.await() }.orEmpty()
             publish {
                 RowPopupSession(
                     app.id,
                     bounds,
                     shortcuts = first.orEmpty(),
                     notifications = firstCards.orEmpty(),
+                    pinnedIds = firstStars,
                     shortcutsRead = first != null || !readShortcuts,
                     hadNotifications = !firstCards.isNullOrEmpty(),
                 )
@@ -105,8 +108,8 @@ internal class RowPopupModel(
             }
         }
         scope.launch {
-            val ids = data.pins?.pinnedIds(app)
-            if (ids != null && pinnedWrites == pinsAtOpen) publish { it?.copy(pinnedIds = ids) }
+            val ids = stars.await()
+            if (pinnedWrites == pinsAtOpen) publish { it?.copy(pinnedIds = ids) }
         }
     }
 
@@ -123,7 +126,7 @@ internal class RowPopupModel(
         job = null
         openFor = null
         openEntry = null
-        undoPinShortcut = null
+        settleRemoval()
         shown = emptyList()
         publish { null }
     }
@@ -143,11 +146,11 @@ internal class RowPopupModel(
 
             is AppPopupEvent.PinShortcut -> pinShortcut(event.shortcutId, event.pinned)
 
-            AppPopupEvent.Undo -> undoPin()
+            AppPopupEvent.Undo -> undoRemoval()
 
             AppPopupEvent.DismissNotice -> {
-                undoPinShortcut = null
-                publish { it?.copy(notice = null, undoPinShortcut = null) }
+                settleRemoval()
+                publish { it?.copy(notice = null) }
             }
 
             else -> handleNotification(event)
@@ -201,33 +204,32 @@ internal class RowPopupModel(
         val pins = data.pins ?: return publish { it?.copy(notice = PopupNotice.PinFailed) }
         pinnedWrites++
         scope.launch {
-            val reported = pins.setPinned(entry, shortcutId, pinned)
-            if (reported == null) {
-                publish { it?.copy(notice = PopupNotice.PinFailed) }
-            } else {
-                undoPinShortcut = if (pinned) null else shortcutId
-                publish {
-                    it?.copy(
-                        pinnedIds = reported,
-                        undoPinShortcut = undoPinShortcut,
-                        notice = if (pinned) null else PopupNotice.RemovedFromFavourites,
-                    )
-                }
+            val starred = pins.setStarred(entry, shortcutId, pinned)
+            val notice = when {
+                starred == null -> PopupNotice.PinFailed
+                pinned -> null
+                else -> PopupNotice.RemovedFromFavourites
+            }
+            publish { it?.copy(pinnedIds = starred ?: it.pinnedIds, notice = notice) }
+        }
+    }
+
+    private fun undoRemoval() {
+        val pins = data.pins ?: return
+        pinnedWrites++
+        scope.launch {
+            val starred = pins.undoRemoval()
+            publish {
+                it?.copy(
+                    pinnedIds = starred ?: it.pinnedIds,
+                    notice = PopupNotice.PinFailed.takeIf { starred == null },
+                )
             }
         }
     }
 
-    private fun undoPin() {
-        val shortcutId = undoPinShortcut ?: return
-        val entry = openEntry ?: return
-        val pins = data.pins ?: return
-        pinnedWrites++
-        scope.launch {
-            pins.setPinned(entry, shortcutId, pinned = true)?.let { reported ->
-                undoPinShortcut = null
-                publish { it?.copy(pinnedIds = reported, undoPinShortcut = null, notice = null) }
-            }
-        }
+    private fun settleRemoval() {
+        scope.launch { data.pins?.settle() }
     }
 
     private inline fun leave(action: () -> Unit) {

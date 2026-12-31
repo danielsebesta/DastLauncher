@@ -52,16 +52,15 @@ internal fun AppIndex.folderMembers(
     }
 }
 
-internal fun pinnedShortcutIds(
+internal fun starredShortcutIds(
     app: AppEntry,
     rows: List<FavouriteItem>,
     folders: List<Folder>,
     listed: Collection<ShortcutKey> = emptyList(),
 ): Set<String> {
     if (app.profileKind == ProfileKind.Private) return emptySet()
-    val keys = rows.filterIsInstance<FavouriteItem.Shortcut>().map { it.key } +
-        folders.flatMap { it.members }.filterIsInstance<FolderMember.Shortcut>().map { it.key } +
-        listed
+    val inFolders = folders.flatMap { it.members }.filterIsInstance<FolderMember.Shortcut>().map { it.key }
+    val keys = rows.filterIsInstance<FavouriteItem.Shortcut>().map { it.key } + (inFolders - listed.toSet())
     return pinnedIdsIn(keys, app.id.packageName, app.profileKind.storedProfile())
 }
 

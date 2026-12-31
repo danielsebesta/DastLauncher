@@ -91,7 +91,7 @@ import dev.sebesta.dastlauncher.feature.home.data.favouriteRows
 import dev.sebesta.dastlauncher.feature.home.data.homeListSections
 import dev.sebesta.dastlauncher.feature.home.data.homeShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.iconChoiceId
-import dev.sebesta.dastlauncher.feature.home.data.pinnedShortcutIds
+import dev.sebesta.dastlauncher.feature.home.data.starredShortcutIds
 import dev.sebesta.dastlauncher.feature.home.data.toFolderDeletedAction
 import dev.sebesta.dastlauncher.feature.home.data.undoModeEntry
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
@@ -1127,8 +1127,10 @@ class HomeViewModel @Inject internal constructor(
                     moveFavourite(event.movedKey, event.anchorKey)
                 }
 
-            HomeEvent.OptionsUndone ->
-                if (pendingUndoKind == UndoAnnouncementKind.AppHidden) undoTapped()
+            HomeEvent.OptionsUndone -> when {
+                local.value.sheet.notice == OptionsNotice.ShortcutUnpinned -> sheet.undoShortcutRemoval()
+                pendingUndoKind == UndoAnnouncementKind.AppHidden -> undoTapped()
+            }
 
             else -> return false
         }
@@ -1893,7 +1895,7 @@ class HomeViewModel @Inject internal constructor(
             notice.iconPacks.packs,
             notice.iconPacks.drawableNames,
         ),
-        pinnedShortcutIds = pinnedShortcutIds(
+        pinnedShortcutIds = starredShortcutIds(
             this,
             rows.library.favourites,
             rows.library.folders,

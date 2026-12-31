@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.gestures.ScrollableState
 import dev.sebesta.dastlauncher.core.ui.rail.RailHaptics
 import dev.sebesta.dastlauncher.core.ui.rail.TickStrength
 
@@ -8,7 +8,7 @@ internal class FavouriteReorder(
     private val bounds: RowBoundsRegistry,
     private val haptics: RailHaptics,
     private val drag: FavouriteDragState,
-    listState: LazyListState,
+    listState: ScrollableState,
     private val keys: () -> List<String>,
     private val onMoved: (movedKey: String, anchorKey: String) -> Unit,
 ) {

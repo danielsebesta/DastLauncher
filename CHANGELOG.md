@@ -6,6 +6,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- On unfolded foldables and tablets, Home and the app list show two columns of apps.
 - Search shows the five apps you opened last before you type anything.
 
 ### Changed

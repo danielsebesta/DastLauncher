@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">Alapértelmezett kezdőalkalmazás</string>
   <string name="settings_home_group_screen">Kezdőképernyő</string>
   <string name="settings_home_app_is_not_home">Nincs alapértelmezettként beállítva</string>
+  <string name="settings_try_home_title">A DastLauncher kipróbálása</string>
+  <string name="settings_try_home_summary">A kezdőképernyő megnyitása alapértelmezettként való beállítás nélkül</string>
   <string name="settings_thumb_side_title">Pozíció</string>
   <string name="settings_thumb_side_left">Bal oldalon</string>
   <string name="settings_thumb_side_right">Jobb oldalon</string>
@@ -392,8 +394,9 @@
   <string name="wizard_look_text">A színek a háttérképhez igazodnak. Válassza ki az ikonok formáját.</string>
   <string name="wizard_look_demo">Bemutató: az alkalmazások ikonjai a kiválasztott formában és a háttérkép színeiben</string>
   <string name="wizard_home_title">Tegye kezdőképernyővé</string>
-  <string name="wizard_home_text">Állítsa be a DastLaunchert alapértelmezett kezdőalkalmazásként. Az alkalmazásai, a háttérképe és a fájljai változatlanok maradnak. Bármikor visszaválthat.</string>
+  <string name="wizard_home_text">Állítsa be a DastLaunchert alapértelmezett kezdőalkalmazásként, vagy előbb próbálja ki. Az alkalmazásai, a háttérképe és a fájljai változatlanok maradnak. Bármikor visszaválthat.</string>
   <string name="wizard_home_set">Beállítás kezdőalkalmazásként</string>
+  <string name="wizard_home_try">Előbb kipróbálom</string>
   <string name="wizard_home_settings">Rendszerbeállítások megnyitása</string>
   <string name="wizard_home_done_title">Megérkezett</string>
   <string name="wizard_home_done_text">A DastLauncher most a kezdőképernyője.</string>

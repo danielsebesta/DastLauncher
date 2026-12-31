@@ -3,6 +3,11 @@
 All notable changes to DastLauncher are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Added
+- Try DastLauncher without making it your default home app, from the setup guide or Settings.
+
 ## [0.2.0]
 
 ### Added

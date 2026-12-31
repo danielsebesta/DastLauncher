@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">Default home app</string>
   <string name="settings_home_group_screen">Home screen</string>
   <string name="settings_home_app_is_not_home">Not set as default</string>
+  <string name="settings_try_home_title">Try DastLauncher</string>
+  <string name="settings_try_home_summary">Open the home screen without making it your default</string>
   <string name="settings_thumb_side_title">Position</string>
   <string name="settings_thumb_side_left">Left</string>
   <string name="settings_thumb_side_right">Right</string>
@@ -391,8 +393,9 @@
   <string name="wizard_look_text">Colors come from your wallpaper. Pick a shape for your icons.</string>
   <string name="wizard_look_demo">Demo: your app icons in the chosen shape and the colors of your wallpaper</string>
   <string name="wizard_home_title">Make it your home screen</string>
-  <string name="wizard_home_text">DastLauncher needs to be your default home app. Your apps, wallpaper, and files stay as they are, and you can switch back anytime.</string>
+  <string name="wizard_home_text">Set DastLauncher as your default home app, or try it first. Your apps, wallpaper, and files stay as they are, and you can switch back anytime.</string>
   <string name="wizard_home_set">Set as home app</string>
+  <string name="wizard_home_try">Try it first</string>
   <string name="wizard_home_settings">Open system settings</string>
   <string name="wizard_home_done_title">You\'re home</string>
   <string name="wizard_home_done_text">DastLauncher is now your home screen.</string>

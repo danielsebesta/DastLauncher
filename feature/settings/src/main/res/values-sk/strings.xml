@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">Predvolená domovská aplikácia</string>
   <string name="settings_home_group_screen">Domovská obrazovka</string>
   <string name="settings_home_app_is_not_home">Nie je nastavená ako predvolená</string>
+  <string name="settings_try_home_title">Vyskúšať DastLauncher</string>
+  <string name="settings_try_home_summary">Otvorí domovskú obrazovku bez nastavenia ako predvolenej</string>
   <string name="settings_thumb_side_title">Pozícia</string>
   <string name="settings_thumb_side_left">Vľavo</string>
   <string name="settings_thumb_side_right">Vpravo</string>
@@ -406,8 +408,9 @@
   <string name="wizard_look_text">Farby vychádzajú z vašej tapety. Vyberte tvar ikon.</string>
   <string name="wizard_look_demo">Ukážka: ikony vašich aplikácií vo zvolenom tvare a farby vašej tapety</string>
   <string name="wizard_home_title">Nastavte si domovskú obrazovku</string>
-  <string name="wizard_home_text">Nastavte DastLauncher ako predvolenú domovskú aplikáciu. Aplikácie, tapeta aj súbory zostanú bez zmeny. K pôvodnej domovskej obrazovke sa môžete kedykoľvek vrátiť.</string>
+  <string name="wizard_home_text">Nastavte DastLauncher ako predvolenú domovskú aplikáciu alebo ho najprv vyskúšajte. Aplikácie, tapeta aj súbory zostanú bez zmeny. K pôvodnej domovskej obrazovke sa môžete kedykoľvek vrátiť.</string>
   <string name="wizard_home_set">Nastaviť ako domovskú aplikáciu</string>
+  <string name="wizard_home_try">Najprv vyskúšať</string>
   <string name="wizard_home_settings">Otvoriť systémové nastavenia</string>
   <string name="wizard_home_done_title">Ste doma</string>
   <string name="wizard_home_done_text">DastLauncher je teraz vaša domovská obrazovka.</string>

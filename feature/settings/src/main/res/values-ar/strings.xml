@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">تطبيق الشاشة الرئيسية الافتراضي</string>
   <string name="settings_home_group_screen">الشاشة الرئيسية</string>
   <string name="settings_home_app_is_not_home">غير معيّن كافتراضي</string>
+  <string name="settings_try_home_title">تجربة DastLauncher</string>
+  <string name="settings_try_home_summary">فتح الشاشة الرئيسية من دون تعيينها كشاشة افتراضية</string>
   <string name="settings_thumb_side_title">الموضع</string>
   <string name="settings_thumb_side_left">يسار</string>
   <string name="settings_thumb_side_right">يمين</string>
@@ -420,8 +422,9 @@
   <string name="wizard_look_text">تتناسق الألوان مع خلفيتك. اختر شكل الأيقونات.</string>
   <string name="wizard_look_demo">عرض توضيحي: أيقونات تطبيقاتك بالشكل المختار وألوان خلفيتك</string>
   <string name="wizard_home_title">اجعله شاشتك الرئيسية</string>
-  <string name="wizard_home_text">عيّن DastLauncher تطبيقًا افتراضيًا للشاشة الرئيسية. ستبقى تطبيقاتك وخلفيتك وملفاتك كما هي، ويمكنك الرجوع إلى المشغّل السابق في أي وقت.</string>
+  <string name="wizard_home_text">عيّن DastLauncher تطبيقًا افتراضيًا للشاشة الرئيسية، أو جرّبه أولًا. ستبقى تطبيقاتك وخلفيتك وملفاتك كما هي، ويمكنك الرجوع إلى المشغّل السابق في أي وقت.</string>
   <string name="wizard_home_set">تعيين كتطبيق الشاشة الرئيسية</string>
+  <string name="wizard_home_try">جرّبه أولًا</string>
   <string name="wizard_home_settings">فتح إعدادات النظام</string>
   <string name="wizard_home_done_title">شاشتك الرئيسية جاهزة</string>
   <string name="wizard_home_done_text">أصبح DastLauncher شاشتك الرئيسية.</string>

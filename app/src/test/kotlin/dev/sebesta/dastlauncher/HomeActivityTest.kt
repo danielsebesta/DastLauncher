@@ -91,8 +91,22 @@ class HomeActivityTest {
     }
 
     @Test
+    fun backLeavesAHomeThatIsOnlyBeingTried() {
+        SharedPreferencesOnboardingPreferences(context).markFinished()
+
+        Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
+            composeRule.waitUntil(timeoutMillis = WIZARD_TIMEOUT_MILLIS) {
+                shadowOf(Looper.getMainLooper()).idle()
+                controller.get().onBackPressedDispatcher.onBackPressed()
+                controller.get().isFinishing
+            }
+        }
+    }
+
+    @Test
     fun backOnHomeAtRestKeepsTheActivity() {
         SharedPreferencesOnboardingPreferences(context).markFinished()
+        holdTheHomeRole()
 
         Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
             controller.get().onBackPressedDispatcher.onBackPressed()

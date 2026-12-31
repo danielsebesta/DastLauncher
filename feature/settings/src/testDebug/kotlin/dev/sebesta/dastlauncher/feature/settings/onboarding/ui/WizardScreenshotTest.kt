@@ -149,7 +149,7 @@ private fun WizardSample(screen: WizardScreenshotTest.ScreenState) {
 
         WizardStep.Look -> LookStep(AppIconShape.SoftBurst, sampleApps, {}, {})
 
-        WizardStep.HomeApp -> HomeAppStep(state, {}, {})
+        WizardStep.HomeApp -> HomeAppStep(state, {}, {}, {})
 
         WizardStep.Access -> AccessStep(state, {}, {}, {}, {})
 

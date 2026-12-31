@@ -64,6 +64,7 @@ internal fun WizardRoute(
             WizardStep.HomeApp -> HomeAppStep(
                 state = state,
                 onRequestHome = { if (state.opensHomeSettings) context.openHomeAppSettings() else requestHome() },
+                onTryFirst = { onEvent(WizardEvent.HomePutOff) },
                 onContinue = advance,
             )
 

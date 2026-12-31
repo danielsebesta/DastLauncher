@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SettingsRoute(
     onOpenHomeSettings: () -> Unit,
+    onTryHome: () -> Unit,
     onOpenAppInfo: () -> Unit,
     onOpenLink: (SettingsLink) -> Unit,
     onOpenAccessibilitySettings: () -> Unit,
@@ -46,6 +47,7 @@ fun SettingsRoute(
     }
 
     val currentOnOpenHomeSettings by rememberUpdatedState(onOpenHomeSettings)
+    val currentOnTryHome by rememberUpdatedState(onTryHome)
     val currentOnOpenAppInfo by rememberUpdatedState(onOpenAppInfo)
     val currentOnOpenLink by rememberUpdatedState(onOpenLink)
     val currentOnOpenAccessibilitySettings by rememberUpdatedState(onOpenAccessibilitySettings)
@@ -57,7 +59,7 @@ fun SettingsRoute(
         state = uiState.withSteps(glanceState.steps),
         onEvent = { event ->
             when (event) {
-                SettingsEvent.OpenHomeSettingsRequested -> currentOnOpenHomeSettings()
+                is SettingsEvent.HomeAppEvent -> event.open(currentOnOpenHomeSettings, currentOnTryHome)
 
                 SettingsEvent.OpenAppInfoRequested -> currentOnOpenAppInfo()
 
@@ -102,6 +104,11 @@ fun SettingsRoute(
     )
     StepsPermissionEffect(glanceState.stepsPermissionToAsk, glanceViewModel::onEvent)
     whatsNew?.let { WhatsNewSheet(it, onClose = whatsNewViewModel::close) }
+}
+
+private fun SettingsEvent.HomeAppEvent.open(settings: () -> Unit, trial: () -> Unit) = when (this) {
+    SettingsEvent.OpenHomeSettingsRequested -> settings()
+    SettingsEvent.TryHomeRequested -> trial()
 }
 
 private fun SettingsEvent.glanceEvent(): GlanceEvent? = when (this) {

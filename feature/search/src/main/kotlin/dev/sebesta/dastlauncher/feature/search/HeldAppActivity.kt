@@ -14,9 +14,6 @@ internal class HeldAppActivity(private val source: AppActivitySource) {
 
     suspend fun followWhileClosed(isOpen: Flow<Boolean>) = isOpen.collectLatest { open ->
         val updates = source.activity()
-        when {
-            !open -> updates.collect { held.value = it }
-            held.value == null -> held.value = updates.first()
-        }
+        if (open) held.value = updates.first() else updates.collect { held.value = it }
     }
 }

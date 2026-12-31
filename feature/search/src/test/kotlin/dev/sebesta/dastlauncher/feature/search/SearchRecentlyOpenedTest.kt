@@ -94,4 +94,13 @@ class SearchRecentlyOpenedTest : SearchViewModelFixture() {
 
         assertTrue(viewModel().idle().isEmpty)
     }
+
+    @Test
+    fun `nothing is suggested before the favorites are known`() = runTest {
+        usage.recordOpen(maps.usageKey()!!)
+        val apps = EmptySearchApps(usage)
+
+        assertTrue(apps.from(indexOf(maps), mode = null, activity = null).isEmpty)
+        assertEquals(listOf("Maps"), apps.from(indexOf(maps), mode = null, AppActivity()).suggestions.labels())
+    }
 }

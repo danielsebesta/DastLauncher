@@ -10,11 +10,12 @@ internal class EmptySearchApps(usage: UsageStore) {
     private val suggested = SuggestedApps(usage)
 
     suspend fun from(index: AppIndex, mode: LauncherMode?, activity: AppActivity?): SearchBody.Idle {
+        if (activity == null) return SearchBody.Idle()
         val offered = index.offeredApps(mode)
-        val opened = activity?.let { recentlyOpenedApps(offered, it) }.orEmpty()
-        val fresh = activity?.let { installed.from(offered, it) }.orEmpty()
+        val opened = recentlyOpenedApps(offered, activity)
+        val fresh = installed.from(offered, activity)
         val shown = (opened + fresh).mapTo(HashSet()) { it.id }
-        val others = offered.filter { it.id !in shown && activity?.isFavourite(it) != true }
+        val others = offered.filter { it.id !in shown && !activity.isFavourite(it) }
         return SearchBody.Idle(
             suggestions = suggested.from(others).rows(),
             recentlyInstalled = fresh.rows(),

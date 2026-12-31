@@ -18,7 +18,6 @@ internal data class RowPopupSession(
     val performed: Map<String, String> = emptyMap(),
     val shortcutsRead: Boolean = false,
     val hadNotifications: Boolean = false,
-    val undoPinShortcut: String? = null,
 ) {
     override fun toString(): String =
         "RowPopupSession(shortcuts=${shortcuts.size}, notifications=${notifications.size}, " +

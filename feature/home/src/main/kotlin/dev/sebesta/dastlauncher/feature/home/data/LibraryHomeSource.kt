@@ -99,6 +99,9 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
     override suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean =
         if (key.profile == StoredProfileKind.Private) false else store.setHiddenLevel(key, level)
 
+    override suspend fun starredShortcutIds(app: AppEntry): Set<String> =
+        starredShortcutIds(app, store.favourites.first(), store.folders.first(), store.listedShortcuts.first())
+
     override suspend fun pinnedShortcutIds(app: AppEntry): Set<String> {
         if (app.profileKind == ProfileKind.Private) return emptySet()
         val packageName = app.id.packageName

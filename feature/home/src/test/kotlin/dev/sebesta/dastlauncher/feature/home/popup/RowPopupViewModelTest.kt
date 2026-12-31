@@ -312,8 +312,9 @@ class RowPopupViewModelTest {
 
     @Test
     fun unpinningFromThePopupOffersUndoWhichPinsItAgain() = runTest {
-        shortcuts.cache = listOf(shortcut("navigate"))
+        shortcuts.cache = listOf(shortcut("navigate").copy(isPinned = true))
         library.rows.value = listOf(pinnedRow(maps, "navigate"))
+        library.keepsSnapshots = true
         val repository = FakeShortcutRepository()
         val viewModel = viewModel(pins = ShortcutPins(library, repository))
         viewModel.uiState.test {
@@ -328,7 +329,7 @@ class RowPopupViewModelTest {
             val unpinned = expectMostRecentItem().popup()!!
             assertFalse(unpinned.ui.content.shortcuts.single().pinned)
             assertEquals(PopupNotice.RemovedFromFavourites, unpinned.ui.notice)
-            assertEquals(maps.id to emptyList<String>(), repository.reportedSets.single())
+            assertTrue(repository.reportedSets.isEmpty())
 
             viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.Undo))
             runCurrent()

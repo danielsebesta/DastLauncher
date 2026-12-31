@@ -185,6 +185,8 @@ class UndoWiringTest {
             shortcutId: String,
         ): Boolean = false
         override suspend fun pinnedShortcutIds(app: AppEntry): Set<String> = emptySet()
+
+        override suspend fun starredShortcutIds(app: AppEntry): Set<String> = emptySet()
         override suspend fun addShortcutFavourite(key: ShortcutKey): Boolean = false
         override suspend fun removeShortcutFavourite(key: ShortcutKey): Boolean = false
         override suspend fun removeListedShortcut(key: ShortcutKey): Boolean = false

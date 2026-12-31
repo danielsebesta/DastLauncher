@@ -26,6 +26,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 private val ShortcutWait = 150.milliseconds
 
+@Suppress("TooManyFunctions")
 internal class AppSheetCoordinator(
     private val appIndex: AppIndexRepository,
     private val writes: LibraryController,
@@ -43,6 +44,7 @@ internal class AppSheetCoordinator(
 
     fun open(app: AppEntry) {
         opening?.cancel()
+        settleRemoval()
         change { SheetState(entry = app.id) }
         opening = scope.launch {
             val read = if (isHomeApp.first()) async { shortcuts.read(app.id) } else null
@@ -60,6 +62,7 @@ internal class AppSheetCoordinator(
 
     fun close() {
         cancelOpening()
+        settleRemoval()
         change { SheetState() }
     }
 
@@ -74,13 +77,19 @@ internal class AppSheetCoordinator(
     fun setShortcutPinned(app: AppEntry, shortcutId: String, pinned: Boolean) {
         val pins = pins ?: return setNotice(OptionsNotice.PinFailed)
         scope.launch {
-            val reported = pins.setPinned(app, shortcutId, pinned)
-            if (reported == null) {
-                setNotice(OptionsNotice.PinFailed)
-            } else if (!pinned) {
-                setNotice(OptionsNotice.ShortcutUnpinned)
-            }
+            val starred = pins.setStarred(app, shortcutId, pinned)
+            showNotice(
+                when {
+                    starred == null -> OptionsNotice.PinFailed
+                    pinned -> null
+                    else -> OptionsNotice.ShortcutUnpinned
+                },
+            )
         }
+    }
+
+    fun undoShortcutRemoval() {
+        scope.launch { showNotice(OptionsNotice.PinFailed.takeIf { pins?.undoRemoval() == null }) }
     }
 
     fun setPerformed(key: String, actionId: String?) {
@@ -121,7 +130,14 @@ internal class AppSheetCoordinator(
     }
 
     fun setNotice(notice: OptionsNotice?) {
-        change { it.copy(notice = notice) }
+        settleRemoval()
+        showNotice(notice)
+    }
+
+    private fun showNotice(notice: OptionsNotice?) = change { it.copy(notice = notice) }
+
+    private fun settleRemoval() {
+        scope.launch { pins?.settle() }
     }
 }
 

@@ -58,7 +58,7 @@ A folder groups apps into one named favorites row, so a set of related apps take
    - Home and the sheet share one definition of the swipe's distances and bias (`RowSwipeRule` in `:core:ui`).
 8. **Storage.** `:data:library` keeps folders with the favorites (`FolderDao`, `LibraryStore.createFolder` and the
    other folder calls, including `moveFolderMember`). So folders survive a restart and are wiped on a fresh install
-   with the rest of the library. Pinned shortcuts as members are stored but not drawn yet: home has no shortcut rows.
+   with the rest of the library. A pinned shortcut as a member has its own icon, in the closed folder and in the sheet ([icon-packs.md](icon-packs.md) rule 35b).
 
 ## 3. Accessibility
 
@@ -82,4 +82,4 @@ A folder groups apps into one named favorites row, so a set of related apps take
 ## 5. Not yet
 
 - Undo after the last member is removed or the folder is deleted (app-popup rule 39): the sheet closes without one.
-- Pinned shortcuts as members and as favorite rows, and folders in the app list.
+- Folders in the app list.

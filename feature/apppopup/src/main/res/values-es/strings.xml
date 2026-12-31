@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">Abrir el menú de %1$s</string>
   <string name="apppopup_app_options">Opciones de la app</string>
   <string name="apppopup_shortcut_options">Opciones del atajo</string>
+  <string name="apppopup_shortcut_of">Atajo de %1$s</string>
   <string name="apppopup_undo">Deshacer</string>
   <string name="apppopup_notice_search_only">Solo en la búsqueda</string>
   <string name="apppopup_notice_never">Oculta en todas partes. Está en Ajustes &gt; Pantalla principal &gt; Apps ocultas</string>

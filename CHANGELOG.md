@@ -3,6 +3,14 @@
 All notable changes to DastLauncher are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Added
+- An app's quick action on Home and in folders shows a small icon of its app in the corner. TalkBack reads the app too.
+
+### Fixed
+- Quick actions and web apps in a folder show their own icon, not a letter.
+
 ## [0.2.1] - 2026-12-31
 
 ### Added

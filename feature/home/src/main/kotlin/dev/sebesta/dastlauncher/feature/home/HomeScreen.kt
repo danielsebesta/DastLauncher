@@ -187,6 +187,8 @@ private fun HomeReadyOverlays(
             popupWidgets = popupWidgets,
             gestures = readyState.gestures,
             covered = readyState.rowPopup != null,
+            shortcuts = remember(readyState.favouriteItems) { readyState.favouriteItems.folderShortcuts() },
+            loadShortcutIcon = loadShortcutRowIcon,
         )
         RowPopupHost(
             popup = readyState.rowPopup,

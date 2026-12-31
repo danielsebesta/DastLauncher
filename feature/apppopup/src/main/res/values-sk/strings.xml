@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">Otvoriť ponuku pre %1$s</string>
   <string name="apppopup_app_options">Možnosti aplikácie</string>
   <string name="apppopup_shortcut_options">Možnosti skratky</string>
+  <string name="apppopup_shortcut_of">Skratka aplikácie %1$s</string>
   <string name="apppopup_undo">Vrátiť</string>
   <string name="apppopup_notice_search_only">Len vo vyhľadávaní</string>
   <string name="apppopup_notice_never">Skryté všade. Nájdete ju v Nastaveniach › Domovská obrazovka › Skryté aplikácie</string>

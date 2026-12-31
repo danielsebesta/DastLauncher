@@ -34,7 +34,9 @@ import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
+import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.FolderNotifications
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ofFolder
@@ -72,7 +74,7 @@ internal fun FolderRow(
     DesignSystemAppRow(
         label = folder.name,
         onClick = onClick,
-        icon = { FolderIcons(folder.members, environment.landsInIcons) },
+        icon = { FolderIcons(folder.members, environment.landsInIcons, environment.loadShortcutIcon) },
         modifier = modifier
             .reorderRow(reorderable, key, environment)
             .rowPlateBleed(bleed)
@@ -115,7 +117,11 @@ private fun FolderCount(count: String) {
 }
 
 @Composable
-private fun FolderIcons(members: List<HomeFolderMember>, landsInIcons: Boolean) {
+private fun FolderIcons(
+    members: List<HomeFolderMember>,
+    landsInIcons: Boolean,
+    loadShortcutIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
+) {
     val shownRows = remember(members) { members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW) }
     AppIconContainer(size = DastTheme.listDensity.iconSize, plate = true) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -153,16 +159,13 @@ private fun FolderIcons(members: List<HomeFolderMember>, landsInIcons: Boolean) 
                                     size = iconSize,
                                 )
 
-                                is HomeFolderMember.Shortcut -> dev.sebesta.dastlauncher.core.ui.AppIcon(
-                                    label = member.shortcut.label,
-                                    modifier = if (landsInIcons) {
-                                        Modifier.launchIcon(member.shortcut.stableKey, IconPlace.Home)
-                                    } else {
-                                        Modifier
-                                    },
-                                    shape = AppIconShape.System,
+                                is HomeFolderMember.Shortcut -> ShortcutIcon(
+                                    shortcut = member.shortcut,
+                                    load = loadShortcutIcon,
+                                    place = IconPlace.Home.takeIf { landsInIcons },
                                     size = iconSize,
-                                    showLetter = true,
+                                    shape = AppIconShape.System,
+                                    corner = ShortcutIconCorner.Empty,
                                 )
                             }
                         }

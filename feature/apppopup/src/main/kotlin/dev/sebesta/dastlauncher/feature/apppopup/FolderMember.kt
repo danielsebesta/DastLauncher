@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
 import androidx.compose.runtime.Immutable
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
 @Immutable
@@ -16,7 +15,7 @@ data class FolderMember(
     val archived: Boolean = false,
     val hidden: Boolean = false,
     val preview: String? = null,
-    val customIconEntryId: AppEntryId? = null,
+    val ownerName: String? = null,
 ) {
     enum class Kind { App, Shortcut }
 }

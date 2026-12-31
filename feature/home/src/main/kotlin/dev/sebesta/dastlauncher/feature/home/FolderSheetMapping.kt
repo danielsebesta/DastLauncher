@@ -25,6 +25,12 @@ internal fun AppIndex.toFolderSheet(
     members = folderMembers(folder, shortcuts).map { it.toSheetMember(notifications) },
 )
 
+internal fun List<HomeFavourite>.folderShortcuts(): Map<String, HomeShortcut> = asSequence()
+    .filterIsInstance<HomeFavourite.Folder>()
+    .flatMap { it.members }
+    .filterIsInstance<HomeFolderMember.Shortcut>()
+    .associate { it.stableKey to it.shortcut }
+
 internal fun AppIndex.appsForFolder(openFolder: Long?): List<AppSection> =
     if (openFolder == null) emptyList() else sections
 
@@ -45,7 +51,7 @@ private fun HomeFolderMember.toSheetMember(notifications: RowNotifications): She
         kind = SheetMember.Kind.Shortcut,
         profile = shortcut.profileKind,
         paused = shortcut.isProfilePaused,
-        customIconEntryId = shortcut.customIconEntryId,
+        ownerName = shortcut.originLabel,
     )
 }
 

@@ -132,7 +132,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - A section that holds only a listed shortcut exists in the list and on the rail.
     - The shortcut's row is drawn like an app row. Its icon follows themed icons and derived glyphs exactly as an app row's icon does (a color icon is never tinted as if it were monochrome).
     - Search finds it under the same shown name.
-    - TalkBack reads it as "{name}, shortcut" in one focus stop.
+    - TalkBack reads it in one focus stop: the name, then "{app} shortcut", or "Shortcut" for a web app that a browser pinned ([icon-packs.md](icon-packs.md) rule 35b). "Work" comes before that and "Paused" after it. The visible name stays as it is.
     - Its long-press, row swipe and "Shortcut options" action open the Shortcut sheet instead of a Row popup.
     - A shortcut pinned from an App sheet is not listed and stays out of the list.
     - A header is plain text, with no pill, and is announced as a heading.

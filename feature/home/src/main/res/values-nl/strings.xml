@@ -98,8 +98,6 @@
   <string name="home_add_favourites_search">Apps zoeken</string>
   <string name="home_add_favourites_no_match">Geen apps gevonden</string>
   <string name="home_shortcut_state">Snelkoppeling</string>
-  <string name="home_shortcut_work_state">Werk, snelkoppeling</string>
-  <string name="home_shortcut_paused_state">Snelkoppeling, gepauzeerd</string>
   <string name="home_shortcut_action_options">Snelkoppelingsopties</string>
   <string name="home_shortcut_removed_from_list">%1$s uit de lijst verwijderd</string>
   <string name="home_shortcut_removed_from_favourites">%1$s uit favorieten verwijderd</string>

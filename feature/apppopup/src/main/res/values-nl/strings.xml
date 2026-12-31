@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">Menu van %1$s openen</string>
   <string name="apppopup_app_options">App-opties</string>
   <string name="apppopup_shortcut_options">Snelkoppelingsopties</string>
+  <string name="apppopup_shortcut_of">Snelkoppeling van %1$s</string>
   <string name="apppopup_undo">Ongedaan maken</string>
   <string name="apppopup_notice_search_only">Alleen in zoekresultaten</string>
   <string name="apppopup_notice_never">Overal verborgen. Je vindt de app via Instellingen › Startscherm › Verborgen apps</string>

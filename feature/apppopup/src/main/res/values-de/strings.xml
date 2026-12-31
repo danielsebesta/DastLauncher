@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">Menü für %1$s öffnen</string>
   <string name="apppopup_app_options">App-Optionen</string>
   <string name="apppopup_shortcut_options">Verknüpfungsoptionen</string>
+  <string name="apppopup_shortcut_of">Verknüpfung von %1$s</string>
   <string name="apppopup_undo">Rückgängig</string>
   <string name="apppopup_notice_search_only">Nur in der Suche</string>
   <string name="apppopup_notice_never">Überall ausgeblendet. Du findest die App unter Einstellungen › Startbildschirm › Ausgeblendete Apps</string>

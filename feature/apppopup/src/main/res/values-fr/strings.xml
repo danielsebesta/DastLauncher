@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">Ouvrir le menu de %1$s</string>
   <string name="apppopup_app_options">Options de l\'appli</string>
   <string name="apppopup_shortcut_options">Options du raccourci</string>
+  <string name="apppopup_shortcut_of">Raccourci de %1$s</string>
   <string name="apppopup_undo">Annuler</string>
   <string name="apppopup_notice_search_only">Recherche uniquement</string>
   <string name="apppopup_notice_never">Masquée partout. Retrouvez-la dans Paramètres › Écran d\'accueil › Applis masquées</string>

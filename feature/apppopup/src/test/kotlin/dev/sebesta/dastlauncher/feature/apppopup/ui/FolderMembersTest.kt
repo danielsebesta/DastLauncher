@@ -6,9 +6,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyPress
 import androidx.compose.ui.test.performSemanticsAction
@@ -84,6 +88,47 @@ class FolderMembersTest {
             .first { it.label == label }
         compose.runOnUiThread { action.action() }
         compose.waitForIdle()
+    }
+
+    @Test
+    fun aQuickActionNamesItsApp() {
+        compose.setContent {
+            DastLauncherTheme {
+                FolderMemberRow(
+                    member = member("cart", "Cart").copy(kind = FolderMember.Kind.Shortcut, ownerName = "Alza"),
+                    onEvent = {},
+                    icon = {},
+                )
+            }
+        }
+
+        compose.onNodeWithText("Cart").assert(hasStateDescription("Alza shortcut"))
+    }
+
+    @Test
+    fun twoQuickActionsWithOneNameStayApartWhileEditing() {
+        compose.setContent {
+            DastLauncherTheme {
+                FolderMemberBlock(
+                    members = listOf("Alza", "Lidl").map { app ->
+                        member(app, "Cart").copy(kind = FolderMember.Kind.Shortcut, ownerName = app)
+                    },
+                    editing = true,
+                    onEvent = { events += it },
+                    onAddApps = {},
+                    onDone = {},
+                )
+            }
+        }
+
+        listOf(R.string.apppopup_remove_member, R.string.apppopup_move_member).forEach { control ->
+            listOf("Alza shortcut", "Lidl shortcut").forEach { origin ->
+                compose.onNode(
+                    hasContentDescription(context.getString(control, "Cart")) and hasStateDescription(origin),
+                )
+                    .assertExists()
+            }
+        }
     }
 
     @Test

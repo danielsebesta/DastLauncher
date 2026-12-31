@@ -99,8 +99,6 @@
     <item quantity="other">%1$d itens</item>
   </plurals>
   <string name="home_shortcut_state">Atalho</string>
-  <string name="home_shortcut_work_state">Trabalho, atalho</string>
-  <string name="home_shortcut_paused_state">Atalho, pausado</string>
   <string name="home_shortcut_action_options">Opções do atalho</string>
   <string name="home_shortcut_removed_from_list">%1$s removido da lista</string>
   <string name="home_shortcut_removed_from_favourites">%1$s removido dos favoritos</string>

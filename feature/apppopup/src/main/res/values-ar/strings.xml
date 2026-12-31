@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">فتح قائمة %1$s</string>
   <string name="apppopup_app_options">خيارات التطبيق</string>
   <string name="apppopup_shortcut_options">خيارات الاختصار</string>
+  <string name="apppopup_shortcut_of">اختصار من %1$s</string>
   <string name="apppopup_undo">تراجع</string>
   <string name="apppopup_notice_search_only">البحث فقط</string>
   <string name="apppopup_notice_never">التطبيق مخفي في كل مكان. ستجده في الإعدادات › الشاشة الرئيسية › التطبيقات المخفية</string>

@@ -13,6 +13,7 @@ data class ResolvedShortcut(
     val profileKind: ProfileKind,
     val profileSerial: Long?,
     val state: State,
+    val isWebApp: Boolean = false,
 ) {
     sealed interface State {
         data object Ready : State

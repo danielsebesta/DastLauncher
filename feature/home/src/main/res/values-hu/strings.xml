@@ -98,8 +98,6 @@
   <string name="home_add_favourites_search">Alkalmazások keresése</string>
   <string name="home_add_favourites_no_match">Nincs egyező alkalmazás</string>
   <string name="home_shortcut_state">Parancsikon</string>
-  <string name="home_shortcut_work_state">Munkahelyi, parancsikon</string>
-  <string name="home_shortcut_paused_state">Parancsikon, szüneteltetve</string>
   <string name="home_shortcut_action_options">Parancsikon műveletei</string>
   <string name="home_shortcut_removed_from_list">%1$s eltávolítva a listáról</string>
   <string name="home_shortcut_removed_from_favourites">%1$s eltávolítva a kedvencek közül</string>

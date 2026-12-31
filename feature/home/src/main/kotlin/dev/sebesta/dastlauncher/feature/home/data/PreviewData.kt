@@ -80,6 +80,7 @@ internal object PreviewData {
         profileKind = ProfileKind.Personal,
         isListed = true,
         state = ResolvedShortcut.State.Ready,
+        isWebApp = true,
     )
 
     val homeSections: List<HomeSection> = sections.map { section ->

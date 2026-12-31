@@ -97,6 +97,7 @@ private fun EditingMemberRow(
     onEvent: (AppPopupEvent) -> Unit,
     icon: @Composable (FolderMember) -> Unit,
 ) {
+    val origin = member.originText()
     val onto = { place: Int -> order.getOrNull(place)?.let { onEvent(AppPopupEvent.MoveMember(member.id, it)) } }
     Row(
         modifier = Modifier
@@ -114,7 +115,10 @@ private fun EditingMemberRow(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        IconButton(onClick = { onEvent(AppPopupEvent.RemoveMember(member.id)) }) {
+        IconButton(
+            onClick = { onEvent(AppPopupEvent.RemoveMember(member.id)) },
+            modifier = Modifier.speaksOrigin(origin),
+        ) {
             Icon(
                 imageVector = Icons.Filled.Close,
                 contentDescription = stringResource(R.string.apppopup_remove_member, member.name),
@@ -125,7 +129,7 @@ private fun EditingMemberRow(
             name = member.name,
             onUp = if (index > 0) ({ onto(index - 1) }) else null,
             onDown = if (index < order.lastIndex) ({ onto(index + 1) }) else null,
-            modifier = Modifier.dragsMember(member.id, order, reorder) { taken ->
+            modifier = Modifier.speaksOrigin(origin).dragsMember(member.id, order, reorder) { taken ->
                 onEvent(AppPopupEvent.MoveMember(member.id, taken))
             },
         )

@@ -31,6 +31,7 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
     @ApplicationContext context: Context,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
     private val origin: LaunchOrigin,
+    private val browsers: InstalledBrowsers,
 ) : ShortcutResolver {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
@@ -215,6 +216,7 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
                     profileKind = profile.kind,
                     profileSerial = profile.serial,
                     state = state,
+                    isWebApp = info.isOnlyPinned && browsers.mayInclude(key.packageName),
                 ),
                 info = info,
                 user = user,
@@ -274,6 +276,9 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
         const val CHANGE_BUFFER = 64
     }
 }
+
+private val ShortcutInfo.isOnlyPinned: Boolean
+    get() = !isDynamic && !isDeclaredInManifest
 
 internal const val WEBAPP_ICON_ADAPTIVE_EXTRA = "org.chromium.chrome.browser.webapp_icon_adaptive"
 

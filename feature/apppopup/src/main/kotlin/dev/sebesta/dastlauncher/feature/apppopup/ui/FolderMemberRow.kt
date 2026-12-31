@@ -44,6 +44,7 @@ internal fun FolderMemberRow(
             },
         )
     }
+    val origin = member.originText()
     Column(modifier.fillMaxWidth().memberSwipe(row, member.kind, swipe)) {
         PopupRow(
             label = member.name,
@@ -55,7 +56,7 @@ internal fun FolderMemberRow(
             ),
             leading = { icon(member) },
             modifier = if (actions.isEmpty()) {
-                Modifier
+                Modifier.speaksOrigin(origin)
             } else {
                 Modifier.onContextMenuKey { row.openPopup(held = false) }.semantics { customActions = actions }
             },

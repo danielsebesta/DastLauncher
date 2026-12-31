@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">Apri il menu di %1$s</string>
   <string name="apppopup_app_options">Opzioni app</string>
   <string name="apppopup_shortcut_options">Opzioni scorciatoia</string>
+  <string name="apppopup_shortcut_of">Scorciatoia di %1$s</string>
   <string name="apppopup_undo">Annulla</string>
   <string name="apppopup_notice_search_only">Visibile solo nella ricerca</string>
   <string name="apppopup_notice_never">Nascosta ovunque. La trovi in Impostazioni › Schermata Home › App nascoste</string>

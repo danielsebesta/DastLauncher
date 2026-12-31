@@ -89,4 +89,12 @@
   <string name="settings_mode_group_home">Na tela inicial</string>
   <string name="settings_mode_schedule_switch">Ativar por programação</string>
   <string name="settings_mode_dnd_switch">Com o Não perturbe ativado</string>
+  <string name="settings_modes_scene_detox">Detox</string>
+  <string name="settings_mode_apps_distracting">Costumam distrair</string>
+  <string name="settings_mode_apps_others">Outros apps</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">Oculta %1$d app</item>
+    <item quantity="many">Oculta %1$d apps</item>
+    <item quantity="other">Oculta %1$d apps</item>
+  </plurals>
 </resources>

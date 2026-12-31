@@ -87,4 +87,11 @@
     <string name="settings_mode_group_home">Op het startscherm</string>
     <string name="settings_mode_schedule_switch">Inschakelen volgens schema</string>
     <string name="settings_mode_dnd_switch">Als Niet storen aan staat</string>
+  <string name="settings_modes_scene_detox">Detox</string>
+  <string name="settings_mode_apps_distracting">Leiden vaak af</string>
+  <string name="settings_mode_apps_others">Andere apps</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">Verbergt %1$d app</item>
+    <item quantity="other">Verbergt %1$d apps</item>
+  </plurals>
 </resources>

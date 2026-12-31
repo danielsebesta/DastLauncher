@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
@@ -42,6 +44,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.FilledSearchFieldDefaults
+import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -59,13 +62,14 @@ internal fun ModeAppsSheet(
     chosen: List<ModeEntry>,
     onToggle: (ModeEntry, Boolean) -> Unit,
     onDismiss: () -> Unit,
+    suggested: List<ModeAppOption> = emptyList(),
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     DastBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        ModeAppsContent(title, apps, chosen, onToggle)
+        ModeAppsContent(title, apps, chosen, onToggle, suggested = suggested)
     }
 }
 
@@ -76,12 +80,16 @@ internal fun ModeAppsContent(
     chosen: List<ModeEntry>,
     onToggle: (ModeEntry, Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    suggested: List<ModeAppOption> = emptyList(),
 ) {
     var query by rememberSaveable { mutableStateOf("") }
-    val shown = remember(apps, query) { apps.filter { it.label.contains(query.trim(), ignoreCase = true) } }
+    val offered = if (query.isBlank()) suggested else emptyList()
+    val shown = remember(apps, query, offered) {
+        apps.filter { it.label.contains(query.trim(), ignoreCase = true) } - offered.toSet()
+    }
     Column(modifier.fillMaxHeight()) {
         PickerHeading(title, query, onQueryChange = { query = it })
-        if (shown.isEmpty()) {
+        if (shown.isEmpty() && offered.isEmpty()) {
             EmptyState(
                 title = stringResource(R.string.settings_gesture_app_picker_no_match),
                 modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -92,12 +100,34 @@ internal fun ModeAppsContent(
                 modifier = Modifier.weight(1f),
                 contentPadding = WindowInsets.navigationBars.asPaddingValues(),
             ) {
-                items(shown, key = { "${it.id.packageName}/${it.id.activityName}/${it.id.profileSerial}" }) { app ->
-                    ModeAppRow(app, chosen = app.entry in chosen, onToggle = { onToggle(app.entry, it) })
+                if (offered.isNotEmpty()) {
+                    item { ModeAppsHeading(R.string.settings_mode_apps_distracting) }
+                    modeAppRows(offered, chosen, onToggle)
+                    item { ModeAppsHeading(R.string.settings_mode_apps_others) }
                 }
+                modeAppRows(shown, chosen, onToggle)
             }
         }
     }
+}
+
+private fun LazyListScope.modeAppRows(
+    apps: List<ModeAppOption>,
+    chosen: List<ModeEntry>,
+    onToggle: (ModeEntry, Boolean) -> Unit,
+) {
+    items(apps, key = { "${it.id.packageName}/${it.id.activityName}/${it.id.profileSerial}" }) { app ->
+        ModeAppRow(app, chosen = app.entry in chosen, onToggle = { onToggle(app.entry, it) })
+    }
+}
+
+@Composable
+private fun ModeAppsHeading(@StringRes text: Int) {
+    SectionHeader(
+        text = stringResource(text),
+        backdrop = Backdrop.Surface,
+        minHeight = Sizes.SectionHeaderCompact,
+    )
 }
 
 @Composable

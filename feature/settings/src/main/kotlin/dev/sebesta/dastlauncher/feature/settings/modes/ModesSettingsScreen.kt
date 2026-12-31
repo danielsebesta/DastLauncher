@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.IntOffset
@@ -30,6 +31,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeActivation
+import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ScheduleDaysKind
 import dev.sebesta.dastlauncher.core.model.summaryTokens
 import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewButton
@@ -59,9 +61,12 @@ fun ModesSettingsContent(
     onEditMode: (LauncherMode) -> Unit,
     modifier: Modifier = Modifier,
     highlight: SearchableSetting? = null,
+    distracting: List<ModeEntry> = emptyList(),
 ) {
     SettingsPageColumn(modifier = modifier) {
         if (!state.isLoaded) return@SettingsPageColumn
+        val detoxName = stringResource(ModeStarter.Detox.title)
+        val offersDetox = !state.showsIntro && state.canAddMode && state.modes.none { it.name == detoxName }
         if (state.showsIntro) {
             ModesIntro(IntroCard.shown(withTag = state.nfcAvailable))
         } else {
@@ -84,7 +89,7 @@ fun ModesSettingsContent(
         ) {
             SettingsCardGroup {
                 if (state.showsIntro) {
-                    unindexed(ModeStarter.entries) { starter -> StarterRow(starter, onEditMode) }
+                    unindexed(ModeStarter.entries) { starter -> StarterRow(starter, distracting, onEditMode) }
                 }
                 unindexed(state.modes) { mode ->
                     SettingsNavigationRow(
@@ -105,16 +110,26 @@ fun ModesSettingsContent(
                 }
             }
         }
+        if (offersDetox) {
+            SettingsGroup(stringResource(R.string.settings_modes_group_start)) {
+                SettingsCardGroup { unindexed { StarterRow(ModeStarter.Detox, distracting, onEditMode) } }
+            }
+        }
     }
 }
 
 @Composable
-private fun StarterRow(starter: ModeStarter, onStart: (LauncherMode) -> Unit) {
+private fun StarterRow(starter: ModeStarter, distracting: List<ModeEntry>, onStart: (LauncherMode) -> Unit) {
     val name = stringResource(starter.title)
-    val draft = remember(starter, name) { starter.draft(UUID.randomUUID().toString(), name) }
+    val draft = remember(starter, name, distracting) {
+        starter.draft(UUID.randomUUID().toString(), name, distracting)
+    }
+    val hides = distracting.size.takeIf { it > 0 }
+        ?.let { pluralStringResource(R.plurals.settings_modes_starter_hides, it, it) }
     SettingsNavigationRow(
         title = name,
-        summary = modeSummary(draft),
+        summary = listOfNotNull(modeSummary(draft).takeIf { draft.schedule != null || hides == null }, hides)
+            .joinToString(" · "),
         leadingContent = { Icon(imageVector = starter.icon, contentDescription = null) },
         onClick = { onStart(draft) },
     )

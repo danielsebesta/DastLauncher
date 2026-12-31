@@ -89,4 +89,12 @@
   <string name="settings_mode_group_home">Sur l\'écran d\'accueil</string>
   <string name="settings_mode_schedule_switch">Activer aux heures choisies</string>
   <string name="settings_mode_dnd_switch">Quand le mode Ne pas déranger est activé</string>
+  <string name="settings_modes_scene_detox">Détox</string>
+  <string name="settings_mode_apps_distracting">Souvent distrayantes</string>
+  <string name="settings_mode_apps_others">Autres applis</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">Masque %1$d appli</item>
+    <item quantity="many">Masque %1$d applis</item>
+    <item quantity="other">Masque %1$d applis</item>
+  </plurals>
 </resources>

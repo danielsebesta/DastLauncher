@@ -89,4 +89,12 @@
     <string name="settings_mode_group_home">במסך הבית</string>
     <string name="settings_mode_schedule_switch">הפעלה לפי לוח זמנים</string>
     <string name="settings_mode_dnd_switch">כשמצב ״נא לא להפריע״ פעיל</string>
+  <string name="settings_modes_scene_detox">דיטוקס</string>
+  <string name="settings_mode_apps_distracting">מסיחות דעת לעיתים קרובות</string>
+  <string name="settings_mode_apps_others">אפליקציות אחרות</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">מסתיר אפליקציה אחת</item>
+    <item quantity="two">מסתיר שתי אפליקציות</item>
+    <item quantity="other">מסתיר %1$d אפליקציות</item>
+  </plurals>
 </resources>

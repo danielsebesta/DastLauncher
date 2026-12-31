@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import java.util.UUID
 
@@ -21,6 +22,7 @@ internal fun ModesSettingsPage(
     onBindTag: () -> Unit,
     modifier: Modifier = Modifier,
     highlight: SearchableSetting? = null,
+    distracting: List<ModeEntry> = emptyList(),
 ) {
     val shownHighlight = ModesNavigation.highlightFor(
         entry = highlight,
@@ -44,6 +46,7 @@ internal fun ModesSettingsPage(
                 onEditMode = onDraftChange,
                 modifier = modifier,
                 highlight = shownHighlight,
+                distracting = distracting,
             )
         },
         editor = { initial ->

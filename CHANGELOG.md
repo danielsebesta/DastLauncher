@@ -7,6 +7,8 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ### Added
 - An app's quick action on Home and in folders shows a small icon of its app in the corner. TalkBack reads the app too.
+- A Detox mode that starts with your distracting apps hidden, such as Instagram, TikTok and YouTube. Work and Evening suggest the same apps.
+- The list of apps to hide in a mode puts often distracting apps first.
 
 ### Fixed
 - Quick actions and web apps in a folder show their own icon, not a letter.

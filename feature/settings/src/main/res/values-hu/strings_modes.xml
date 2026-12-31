@@ -87,4 +87,11 @@
     <string name="settings_mode_group_home">A kezdőképernyőn</string>
     <string name="settings_mode_schedule_switch">Bekapcsolás ütemezés szerint</string>
     <string name="settings_mode_dnd_switch">Ne zavarjanak módban</string>
+  <string name="settings_modes_scene_detox">Detox</string>
+  <string name="settings_mode_apps_distracting">Gyakran elvonják a figyelmet</string>
+  <string name="settings_mode_apps_others">Többi alkalmazás</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">%1$d alkalmazást rejt el</item>
+    <item quantity="other">%1$d alkalmazást rejt el</item>
+  </plurals>
 </resources>

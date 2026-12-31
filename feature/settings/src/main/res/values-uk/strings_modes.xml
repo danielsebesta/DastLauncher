@@ -91,4 +91,13 @@
   <string name="settings_mode_group_home">На головному екрані</string>
   <string name="settings_mode_schedule_switch">Вмикати за розкладом</string>
   <string name="settings_mode_dnd_switch">У режимі «Не турбувати»</string>
+  <string name="settings_modes_scene_detox">Детокс</string>
+  <string name="settings_mode_apps_distracting">Часто відволікають</string>
+  <string name="settings_mode_apps_others">Інші додатки</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">Приховує %1$d додаток</item>
+    <item quantity="few">Приховує %1$d додатки</item>
+    <item quantity="many">Приховує %1$d додатків</item>
+    <item quantity="other">Приховує %1$d додатка</item>
+  </plurals>
 </resources>

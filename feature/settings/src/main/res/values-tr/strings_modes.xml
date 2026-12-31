@@ -87,4 +87,11 @@
     <string name="settings_mode_group_home">Ana ekranda</string>
     <string name="settings_mode_schedule_switch">Zamanlamaya göre aç</string>
     <string name="settings_mode_dnd_switch">Rahatsız Etmeyin açıkken</string>
+  <string name="settings_modes_scene_detox">Detoks</string>
+  <string name="settings_mode_apps_distracting">Sık dikkat dağıtanlar</string>
+  <string name="settings_mode_apps_others">Diğer uygulamalar</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">%1$d uygulamayı gizler</item>
+    <item quantity="other">%1$d uygulamayı gizler</item>
+  </plurals>
 </resources>

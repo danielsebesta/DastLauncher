@@ -53,7 +53,7 @@
     <string name="home_mode_pinned" tools:ignore="MissingTranslation">%1$s is pinned. Choose Automatic to use schedules and NFC tags.</string>
     <string name="home_mode_switcher" tools:ignore="MissingTranslation">Mode: %1$s</string>
     <string name="backup_section_modes" tools:ignore="MissingTranslation">Modes</string>
-    <string name="settings_search_synonyms_modes" tools:ignore="MissingTranslation">modes, profiles, work mode, evening, weekend, focus, routines</string>
+    <string name="settings_search_synonyms_modes" tools:ignore="MissingTranslation">modes, profiles, work mode, evening, weekend, focus, detox, distracting apps, routines</string>
     <string name="settings_search_synonyms_modes_automatic" tools:ignore="MissingTranslation">automatic, schedule, nfc, unpin, pin, manual</string>
     <string name="settings_search_synonyms_mode_add" tools:ignore="MissingTranslation">add mode, new mode, create mode</string>
     <string name="settings_search_synonyms_mode_name" tools:ignore="MissingTranslation">mode name, rename mode</string>
@@ -87,4 +87,11 @@
     <string name="settings_mode_group_home" tools:ignore="MissingTranslation">On Home</string>
     <string name="settings_mode_schedule_switch" tools:ignore="MissingTranslation">Use a schedule</string>
     <string name="settings_mode_dnd_switch" tools:ignore="MissingTranslation">When Do Not Disturb is on</string>
+  <string name="settings_modes_scene_detox">Detox</string>
+  <string name="settings_mode_apps_distracting">Often distracting</string>
+  <string name="settings_mode_apps_others">Other apps</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">Hides %1$d app</item>
+    <item quantity="other">Hides %1$d apps</item>
+  </plurals>
 </resources>

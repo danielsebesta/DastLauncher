@@ -3,6 +3,15 @@
 All notable changes to DastLauncher are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Added
+- Search shows the five apps you opened last before you type anything.
+
+### Changed
+- Recently installed apps show only until you open them, for a week at most, and take less space.
+- Suggested apps in search no longer include hidden apps or your favorites.
+
 ## [0.2.0]
 
 ### Added

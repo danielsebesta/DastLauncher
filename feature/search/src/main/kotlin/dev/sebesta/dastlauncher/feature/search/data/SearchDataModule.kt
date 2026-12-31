@@ -51,6 +51,9 @@ internal interface SearchDataModule {
     @Binds
     fun swipeUpSearch(search: SettingsSwipeUpSearch): SwipeUpSearch
 
+    @Binds
+    fun appActivitySource(source: StoredAppActivitySource): AppActivitySource
+
     companion object {
         @Provides
         @Singleton

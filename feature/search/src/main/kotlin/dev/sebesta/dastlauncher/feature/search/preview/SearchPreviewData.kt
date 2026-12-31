@@ -65,6 +65,22 @@ internal object SearchPreviewData {
         body = SearchBody.Idle(suggestions = listOf(maps, messages), recentlyInstalled = listOf(camera, music)),
     )
 
+    val recentlyOpenedApps = listOf(
+        messages,
+        calculator,
+        camera,
+        app("Docs", ProfileKind.Work),
+        app("Voice Recorder"),
+    )
+
+    val recentlyOpened = SearchUiState(
+        body = SearchBody.Idle(
+            suggestions = listOf(maps),
+            recentlyInstalled = listOf(music),
+            recentlyOpened = recentlyOpenedApps,
+        ),
+    )
+
     val results = SearchUiState(
         text = "ma",
         body = SearchBody.Results(

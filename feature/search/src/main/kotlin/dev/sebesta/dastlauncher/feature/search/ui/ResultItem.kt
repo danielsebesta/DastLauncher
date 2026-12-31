@@ -22,6 +22,14 @@ internal sealed interface ResultItem {
         override val key: String get() = "heading:$RECENTLY_INSTALLED_KEY_PREFIX"
     }
 
+    data object RecentlyOpenedHeading : ResultItem {
+        override val key: String get() = "heading:recently_opened"
+    }
+
+    data class RecentlyOpened(val apps: List<SearchRow.App>) : ResultItem {
+        override val key: String get() = "recently_opened"
+    }
+
     data class Row(val row: SearchRow, val highlighted: Boolean, val keyPrefix: String = "") : ResultItem {
         override val key: String get() = keyPrefix + row.key
     }

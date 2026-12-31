@@ -60,19 +60,30 @@ Words used in this spec:
 5. Closing without opening a result keeps the text and the filter in memory for 30 seconds. Reopening within that time restores them with the whole text selected, so typing replaces it. After 30 seconds search opens empty. Restored text never triggers auto-launch.
 6. Opening a result closes search and discards the text. If the result cannot be opened, search stays open and a snackbar says why. Copying a calculator or converter result keeps search open.
 7. Scrolling the results hides the keyboard. Tapping the field shows it again. Each change of the text scrolls the results back to the best match.
-8. With empty text, the view first shows **Recently installed**.
-    - It lists up to 6 apps whose package was first installed (`PackageInfo.firstInstallTime`, never the update time) in the last 21 days, newest first.
-    - Preinstalled apps are excluded by the system flag, not by comparison with DastLauncher's first run. The reason: that first-run mark is kept in memory and resets whenever the launcher process restarts.
-    - It excludes: DastLauncher itself; system apps (updated ones included); hidden apps of either level; apps that a mode hides; Private Space apps; and apps that are suspended or in a paused profile. Work apps stay, with their badge.
-    - The section follows the app index, so an app appears as soon as it is installed and disappears when it is uninstalled. With no such app there is no heading at all.
-    - Its rows behave like every app row (tap opens, long-press opens the app sheet). They have the `recent_install:` key prefix, so they never collide with results.
-    - The constants are in `RecentlyInstalledApps`.
+8. With empty text, the view shows up to three sections: **Recently opened**, **Recently installed** and **Suggested apps** (maintainer decision, 2026-12-31).
+    - All three leave out hidden apps of either hidden level, apps that a mode hides, Private Space apps, and apps that are suspended or in a paused work profile. Work apps stay, with their badge.
+    - No app is shown twice. An app takes its place in the first section that lists it.
+    - In every section a tap opens the app and a long press opens the app sheet.
     - The first typed character replaces the view with results in one frame, and clearing the text brings it back the same way. The two are never drawn over each other (8b).
 
-    Below it come up to 8 suggested apps, highest usage level first (2.5), then most recently used.
-    - They exclude favorites, apps already listed under Recently installed, hidden apps of either hidden level, Private Space apps, and apps that are suspended or in a paused work profile.
+    **Recently opened** is one row of icons with names.
+    - It shows the 5 apps opened last from DastLauncher, newest first. With text at 150 % or larger it shows 4 in two lines, so that the names have room. A name of one word stays on one line and never breaks inside the word.
+    - It uses the launch history of rule 23, so it needs no permission. It does not know about apps opened from links, notifications in the shade or Recents.
+    - Favorites are included, because the row answers "what did I just use".
+    - The order does not change while search is open.
 
-    If neither section has anything to show, or if suggestions are turned off (which hides both), the view shows a one-line hint instead. The empty-text view never shows permission cards, chips or a highlight, and Enter does nothing.
+    **Recently installed** helps the user find a new app once.
+    - It lists up to 3 apps whose package was first installed (`PackageInfo.firstInstallTime`, never the update time) in the last 7 days, newest first.
+    - An app leaves the section after it was opened from DastLauncher for the first time.
+    - Preinstalled apps are excluded by the system flag, not by comparison with DastLauncher's first run. The reason: that first-run mark is kept in memory and resets whenever the launcher process restarts.
+    - It excludes DastLauncher itself and system apps (updated ones included).
+    - The section follows the app index, so an app appears as soon as it is installed and disappears when it is uninstalled.
+    - Its rows have the `recent_install:` key prefix, so they never collide with results.
+    - The constants are in `RecentlyInstalledApps`.
+
+    **Suggested apps** lists up to 5 apps, highest usage level first (2.5), then most recently used. It leaves out favorites, because they are on Home.
+
+    A section with nothing to show has no heading. If no section has anything to show, or if suggestions are turned off (which hides all three), the view shows a one-line hint instead. The empty-text view never shows permission cards, chips or a highlight, and Enter does nothing.
 
 ### 2.2 Sources
 

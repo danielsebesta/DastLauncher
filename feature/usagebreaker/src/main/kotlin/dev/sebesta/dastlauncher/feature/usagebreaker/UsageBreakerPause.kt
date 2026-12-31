@@ -19,9 +19,10 @@ fun UsageBreakerPause(
     onEvent: (UsageBreakerEvent) -> Unit,
     modifier: Modifier = Modifier,
     pauseLength: Duration = BreakerCountdown.DEFAULT_DURATION,
+    reason: PauseReason = PauseReason.OpenApp,
 ) {
     val reducedMotion = rememberReducedMotion()
-    val countdown = remember(appLabel, pauseLength) { BreakerCountdown(duration = pauseLength) }
+    val countdown = remember(appLabel, pauseLength, reason) { BreakerCountdown(duration = pauseLength) }
     LaunchedEffect(countdown) {
         while (!countdown.isFinished) {
             delay(BreakerCountdown.TICK_INTERVAL)
@@ -38,6 +39,7 @@ fun UsageBreakerPause(
             canOpenAnyway = countdown.canOpenAnyway,
             breathPhase = countdown.breathPhase,
             breathScale = countdown.breathScale(reducedMotion),
+            reason = reason,
         ),
         onEvent = onEvent,
         modifier = modifier,

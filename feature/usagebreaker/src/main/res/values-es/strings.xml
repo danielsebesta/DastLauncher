@@ -11,4 +11,9 @@
   <string name="usagebreaker_open_anyway_waiting">Disponible en %1$d s</string>
   <string name="usagebreaker_skip_pause">Omitir pausa</string>
   <string name="usagebreaker_not_now">Ahora no</string>
+  <string name="usagebreaker_leave_title">Un momento antes de salir de %1$s</string>
+  <string name="usagebreaker_leave_finished">Ya puedes salir de %1$s</string>
+  <string name="usagebreaker_leave_message">Respira antes de salir de este modo.</string>
+  <string name="usagebreaker_leave_progress">Pausa antes de salir de %1$s</string>
+  <string name="usagebreaker_leave_anyway">Salir de todos modos</string>
 </resources>

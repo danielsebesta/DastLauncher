@@ -101,6 +101,7 @@ import dev.sebesta.dastlauncher.feature.home.gesture.dispatchHomeBoundGesture
 import dev.sebesta.dastlauncher.feature.home.modes.ModeAnnouncementTracker
 import dev.sebesta.dastlauncher.feature.home.modes.endsAt
 import dev.sebesta.dastlauncher.feature.home.modes.isHeldModeTagRediscovery
+import dev.sebesta.dastlauncher.feature.home.modes.isLeftEarlyBy
 import dev.sebesta.dastlauncher.feature.home.modes.modeChangeForgetsReturnPosition
 import dev.sebesta.dastlauncher.feature.home.modes.modeFavouriteEntries
 import dev.sebesta.dastlauncher.feature.home.modes.modeHiddenExtra
@@ -122,6 +123,7 @@ import dev.sebesta.dastlauncher.feature.home.suggestions.launchScores
 import dev.sebesta.dastlauncher.feature.home.suggestions.suggestedApps
 import dev.sebesta.dastlauncher.feature.home.ui.favouriteRowKey
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
+import dev.sebesta.dastlauncher.feature.usagebreaker.PauseReason
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -538,21 +540,7 @@ class HomeViewModel @Inject internal constructor(
                 local.update { it.copy(modeSwitcherOpen = false) }
             }
 
-            is HomeEvent.ModeChosen -> {
-                val modes = modeSnapshot.value?.modes.orEmpty()
-                if (event.modeId != null && modes.none { it.id == event.modeId }) return
-                nfcActiveModeId.value = null
-                local.update { it.copy(modeSwitcherOpen = false, homeMenuOpen = false) }
-                viewModelScope.launch {
-                    val duration = event.duration
-                    val modeId = event.modeId
-                    if (duration != null && modeId != null) {
-                        modesOverride.startTimer(modeId, duration)
-                    } else {
-                        modesOverride.setManualModeId(modeId)
-                    }
-                }
-            }
+            is HomeEvent.ModeChosen -> onModeChosen(event)
 
             HomeEvent.ModeBoundaryReached -> {
                 nfcActiveModeId.value = null
@@ -562,6 +550,34 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.ModeNfcTagTapped -> onModeNfcTap(event.tagId)
 
             else -> Unit
+        }
+    }
+
+    private fun onModeChosen(choice: HomeEvent.ModeChosen) {
+        val snapshot = modeSnapshot.value
+        val modes = snapshot?.modes.orEmpty()
+        if (choice.modeId != null && modes.none { it.id == choice.modeId }) return
+        val leaves = snapshot?.active?.isLeftEarlyBy(choice.modeId, modes, snapshot.endsAt, LocalDateTime.now()) == true
+        local.update {
+            it.copy(
+                modeSwitcherOpen = false,
+                homeMenuOpen = false,
+                pendingModeChoice = choice.takeIf { leaves },
+            )
+        }
+        if (!leaves) applyModeChoice(choice)
+    }
+
+    private fun applyModeChoice(choice: HomeEvent.ModeChosen) {
+        nfcActiveModeId.value = null
+        viewModelScope.launch {
+            val duration = choice.duration
+            val modeId = choice.modeId
+            if (duration != null && modeId != null) {
+                modesOverride.startTimer(modeId, duration)
+            } else {
+                modesOverride.setManualModeId(modeId)
+            }
         }
     }
 
@@ -1017,6 +1033,10 @@ class HomeViewModel @Inject internal constructor(
 
         HomeEvent.UsageBreakerOpenAnyway -> {
             homePress.onUnsettled()
+            local.value.pendingModeChoice?.let { choice ->
+                local.update { it.copy(pendingModeChoice = null) }
+                applyModeChoice(choice)
+            }
             local.value.breakerPause?.let { pending ->
                 local.update { it.copy(breakerPause = null) }
                 launches.launchNow(pending.entry, pending.bounds)
@@ -1026,7 +1046,7 @@ class HomeViewModel @Inject internal constructor(
 
         HomeEvent.UsageBreakerNotNow -> {
             homePress.onUnsettled()
-            local.update { it.copy(breakerPause = null) }
+            local.update { it.copy(breakerPause = null, pendingModeChoice = null) }
             true
         }
 
@@ -1616,9 +1636,7 @@ class HomeViewModel @Inject internal constructor(
                 index.rowPopupOf(it, isHomeApp, preferences.thumbSide, rows.switches.popupContent)
             },
             pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },
-            breakerPause = local.breakerPause?.let { pending ->
-                index.entryOf(pending.entry.id)?.let { BreakerPause(it.label) }
-            },
+            breakerPause = local.pauseIn(index, activeMode),
             message = local.message,
             restRequests = local.restRequests,
             homePressRequest = local.homePressRequest,
@@ -2023,6 +2041,7 @@ class HomeViewModel @Inject internal constructor(
         val rowPopup: RowPopupSession? = null,
         val pausedPrompt: AppEntryId? = null,
         val breakerPause: PendingBreakerPause? = null,
+        val pendingModeChoice: HomeEvent.ModeChosen? = null,
         val message: HomeMessage? = null,
         val notHomeCardDismissed: Boolean = false,
         val restRequests: Int = 0,
@@ -2046,7 +2065,15 @@ class HomeViewModel @Inject internal constructor(
                 rowPopup != null ||
                 pausedPrompt != null ||
                 breakerPause != null ||
+                pendingModeChoice != null ||
                 modeSwitcherOpen
+
+        fun pauseIn(index: AppIndex, activeMode: LauncherMode?): BreakerPause? =
+            if (pendingModeChoice != null && activeMode != null) {
+                BreakerPause(activeMode.name, PauseReason.LeaveMode)
+            } else {
+                breakerPause?.let { pending -> index.entryOf(pending.entry.id)?.let { BreakerPause(it.label) } }
+            }
 
         fun afterStop(keepPlace: Boolean = false) = LocalState(
             folderSheet = if (keepPlace) folderSheet else null,

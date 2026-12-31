@@ -11,4 +11,9 @@
   <string name="usagebreaker_skip_pause">Ignorer la pause</string>
   <string name="usagebreaker_not_now">Plus tard</string>
     <string name="usagebreaker_finished">Vous pouvez maintenant ouvrir %1$s</string>
+  <string name="usagebreaker_leave_title">Un instant avant de quitter %1$s</string>
+  <string name="usagebreaker_leave_finished">Vous pouvez maintenant quitter %1$s</string>
+  <string name="usagebreaker_leave_message">Respirez avant de quitter ce mode.</string>
+  <string name="usagebreaker_leave_progress">Pause avant de quitter %1$s</string>
+  <string name="usagebreaker_leave_anyway">Quitter quand même</string>
 </resources>

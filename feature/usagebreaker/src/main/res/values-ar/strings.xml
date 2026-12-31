@@ -11,4 +11,9 @@
   <string name="usagebreaker_open_anyway_waiting">يمكنك الفتح بعد %1$d ث</string>
   <string name="usagebreaker_skip_pause">تخطي التوقف</string>
   <string name="usagebreaker_not_now">ليس الآن</string>
+  <string name="usagebreaker_leave_title">لحظة قبل مغادرة وضع %1$s</string>
+  <string name="usagebreaker_leave_finished">يمكنك الآن مغادرة وضع %1$s</string>
+  <string name="usagebreaker_leave_message">خذ نفسًا قبل مغادرة هذا الوضع.</string>
+  <string name="usagebreaker_leave_progress">توقف مؤقت قبل مغادرة وضع %1$s</string>
+  <string name="usagebreaker_leave_anyway">المغادرة على أي حال</string>
 </resources>

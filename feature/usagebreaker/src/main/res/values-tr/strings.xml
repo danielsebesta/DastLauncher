@@ -11,4 +11,9 @@
     <string name="usagebreaker_open_anyway_waiting">%1$d sn sonra açılabilir</string>
     <string name="usagebreaker_skip_pause">Beklemeyi atla</string>
     <string name="usagebreaker_not_now">Şimdi değil</string>
+  <string name="usagebreaker_leave_title">Çıkmadan önce kısa bir an: %1$s</string>
+  <string name="usagebreaker_leave_finished">Artık çıkabilirsiniz: %1$s</string>
+  <string name="usagebreaker_leave_message">Bu moddan çıkmadan önce bir nefes alın.</string>
+  <string name="usagebreaker_leave_progress">Çıkmadan önce duraklatılıyor: %1$s</string>
+  <string name="usagebreaker_leave_anyway">Yine de çık</string>
 </resources>

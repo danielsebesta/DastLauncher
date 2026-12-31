@@ -5,20 +5,21 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -30,6 +31,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperCardSurface
@@ -88,7 +91,7 @@ private fun SuggestionBody(
             verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
         ) {
             SuggestionHeader(suggestion = suggestion, onEvent = onEvent)
-            SuggestionActions(suggestion = suggestion, onEvent = onEvent)
+            OpenMusicAppButton(suggestion = suggestion, onEvent = onEvent)
         }
     }
 }
@@ -101,67 +104,80 @@ private fun SuggestionHeader(
     val dismissLabel = stringResource(R.string.music_suggestion_dismiss_icon)
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
-        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            painter = painterResource(R.drawable.mediacard_ic_headphones),
-            contentDescription = stringResource(R.string.music_suggestion_headphones_icon),
-            modifier = Modifier.size(Sizes.RowIcon),
-        )
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text =
-                stringResource(
-                    when (suggestion.connection.kind) {
-                        HeadphoneKind.Wired -> R.string.music_suggestion_title_wired
-                        HeadphoneKind.Bluetooth -> R.string.music_suggestion_title_bluetooth
-                    },
-                ),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(
-                text = stringResource(R.string.music_suggestion_message, suggestion.appLabel),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        HeadphonesMark()
+        SuggestionText(suggestion, Modifier.weight(1f))
         IconButton(
             onClick = { onEvent(MusicAppSuggestionEvent.Dismiss) },
             modifier = Modifier
+                .align(Alignment.Top)
                 .size(Sizes.MinTouchTarget)
                 .semantics { contentDescription = dismissLabel },
         ) {
             Icon(
                 painter = painterResource(R.drawable.mediacard_ic_close),
                 contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
 }
 
 @Composable
-private fun SuggestionActions(
-    suggestion: MusicAppSuggestion,
-    onEvent: (MusicAppSuggestionEvent) -> Unit,
-) {
-    FlowRow(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.Small, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+private fun HeadphonesMark() {
+    Box(
+        modifier = Modifier
+            .size(Sizes.MediaCoverSize)
+            .background(MaterialTheme.colorScheme.primaryContainer, AppIconShape.Cookie7.toShape()),
+        contentAlignment = Alignment.Center,
     ) {
-        FilledTonalButton(
-            onClick = { onEvent(MusicAppSuggestionEvent.Open(suggestion.packageName)) },
-            modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),
-        ) {
-            Text(text = stringResource(R.string.music_suggestion_open, suggestion.appLabel))
-        }
-        TextButton(
-            onClick = { onEvent(MusicAppSuggestionEvent.Dismiss) },
-            modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),
-        ) {
-            Text(text = stringResource(R.string.music_suggestion_not_now))
-        }
+        Icon(
+            painter = painterResource(R.drawable.mediacard_ic_headphones),
+            contentDescription = null,
+            modifier = Modifier.size(Sizes.RowIcon),
+            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+        )
+    }
+}
+
+@Composable
+private fun SuggestionText(suggestion: MusicAppSuggestion, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Text(
+            text = stringResource(
+                when (suggestion.connection.kind) {
+                    HeadphoneKind.Wired -> R.string.music_suggestion_title_wired
+                    HeadphoneKind.Bluetooth -> R.string.music_suggestion_title_bluetooth
+                },
+            ),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(R.string.music_suggestion_message, suggestion.appLabel),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() },
+        )
+    }
+}
+
+@Composable
+private fun OpenMusicAppButton(suggestion: MusicAppSuggestion, onEvent: (MusicAppSuggestionEvent) -> Unit) {
+    Button(
+        onClick = { onEvent(MusicAppSuggestionEvent.Open(suggestion.packageName)) },
+        modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.MinTouchTarget),
+        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.mediacard_ic_play),
+            contentDescription = null,
+            modifier = Modifier.size(ButtonDefaults.IconSize),
+        )
+        Text(
+            text = stringResource(R.string.music_suggestion_open, suggestion.appLabel),
+            modifier = Modifier.padding(start = ButtonDefaults.IconSpacing),
+        )
     }
 }

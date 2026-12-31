@@ -3,6 +3,11 @@
 All notable changes to DastLauncher are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Changed
+- The card that appears when headphones connect is clearer: one button opens your music app and the cross hides it.
+
 ## [0.2.0]
 
 ### Added

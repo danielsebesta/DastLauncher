@@ -13,7 +13,5 @@
   <string name="music_suggestion_title_bluetooth">Casque Bluetooth connecté</string>
   <string name="music_suggestion_message">Lancer l\'écoute dans %1$s\u00A0?</string>
   <string name="music_suggestion_open">Ouvrir %1$s</string>
-  <string name="music_suggestion_not_now">Plus tard</string>
   <string name="music_suggestion_dismiss_icon">Ignorer la suggestion</string>
-  <string name="music_suggestion_headphones_icon">Casque</string>
 </resources>

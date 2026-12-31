@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">App Home predefinita</string>
   <string name="settings_home_group_screen">Schermata Home</string>
   <string name="settings_home_app_is_not_home">Non impostata come predefinita</string>
+  <string name="settings_try_home_title">Prova DastLauncher</string>
+  <string name="settings_try_home_summary">Apri la schermata Home senza renderla predefinita</string>
   <string name="settings_thumb_side_title">Posizione</string>
   <string name="settings_thumb_side_left">Sinistra</string>
   <string name="settings_thumb_side_right">Destra</string>
@@ -399,8 +401,9 @@
   <string name="wizard_look_text">I colori riprendono quelli dello sfondo. Scegli la forma delle icone.</string>
   <string name="wizard_look_demo">Demo: le icone delle tue app con la forma scelta e i colori dello sfondo</string>
   <string name="wizard_home_title">Imposta DastLauncher come app Home</string>
-  <string name="wizard_home_text">DastLauncher deve essere l’app Home predefinita. Le app, lo sfondo e i file restano invariati. Puoi tornare al launcher precedente quando vuoi.</string>
+  <string name="wizard_home_text">Imposta DastLauncher come app Home predefinita o provalo prima. Le app, lo sfondo e i file restano invariati. Puoi tornare al launcher precedente quando vuoi.</string>
   <string name="wizard_home_set">Imposta come app Home</string>
+  <string name="wizard_home_try">Prova prima</string>
   <string name="wizard_home_settings">Apri le impostazioni di sistema</string>
   <string name="wizard_home_done_title">Schermata Home impostata</string>
   <string name="wizard_home_done_text">Ora DastLauncher è la tua schermata Home.</string>

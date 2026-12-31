@@ -13,7 +13,7 @@ internal enum class SearchBodyPhase(val isAnswer: Boolean) {
 
 internal fun SearchUiState.bodyPhase(): SearchBodyPhase = when (val current = body) {
     is SearchBody.Idle -> {
-        if (current.suggestions.isEmpty() && current.recentlyInstalled.isEmpty()) {
+        if (current.isEmpty) {
             SearchBodyPhase.IdleEmpty
         } else {
             SearchBodyPhase.IdleSuggestions

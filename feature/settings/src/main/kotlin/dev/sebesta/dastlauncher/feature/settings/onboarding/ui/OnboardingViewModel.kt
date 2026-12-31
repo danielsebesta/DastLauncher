@@ -131,6 +131,7 @@ class OnboardingViewModel @Inject internal constructor(
                 )
             },
             revisit = revisit,
+            triesFirst = saved.triesFirst,
         )
     }
 }

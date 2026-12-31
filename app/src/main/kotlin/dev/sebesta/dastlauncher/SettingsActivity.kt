@@ -44,13 +44,17 @@ class SettingsActivity : ComponentActivity(), LauncherKeyHostOwner {
             AppTheme {
                 ProvideLauncherIcons {
                     OnboardingRoute(
-                        onOpenHome = ::openHome,
+                        onOpenHome = {
+                            openHome()
+                            finish()
+                        },
                         homeDemo = { description, demo -> HomeDemo(description, demo) },
                         settings = { openGuide ->
                             SettingsRoute(
                                 onOpenGuide = openGuide,
                                 onRestart = { LauncherRestart(this).restart() },
                                 onOpenHomeSettings = { startSafely(Intent(Settings.ACTION_HOME_SETTINGS)) },
+                                onTryHome = ::openHome,
                                 onOpenAppInfo = {
                                     startSafely(
                                         Intent(
@@ -89,6 +93,5 @@ class SettingsActivity : ComponentActivity(), LauncherKeyHostOwner {
             Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             fade.toBundle(),
         )
-        finish()
     }
 }

@@ -58,16 +58,7 @@ internal fun SettingsRootList(
         if (state.searchQuery.isBlank()) {
             if (!state.isLoading && !state.isHomeApp) {
                 item(key = "not-home") {
-                    SettingsCardGroup(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) {
-                        unindexed {
-                            SettingsNavigationRow(
-                                title = stringResource(R.string.onboarding_welcome_set_as_home),
-                                summary = stringResource(R.string.settings_home_app_is_not_home),
-                                onClick = { onEvent(SettingsEvent.OpenHomeSettingsRequested) },
-                                leadingContent = { SettingsSectionIcon(SettingsSection.Home) },
-                            )
-                        }
-                    }
+                    Box(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) { NotHomeGroup(onEvent) }
                 }
             }
             SettingsRootGroup.entries.forEach { group ->
@@ -92,6 +83,28 @@ internal fun SettingsRootList(
             }
         }
         item(key = "end") { Spacer(Modifier.endsAboveNavigationBar()) }
+    }
+}
+
+@Composable
+private fun NotHomeGroup(onEvent: (SettingsEvent) -> Unit) {
+    SettingsCardGroup {
+        unindexed {
+            SettingsNavigationRow(
+                title = stringResource(R.string.onboarding_welcome_set_as_home),
+                summary = stringResource(R.string.settings_home_app_is_not_home),
+                onClick = { onEvent(SettingsEvent.OpenHomeSettingsRequested) },
+                leadingContent = { SettingsSectionIcon(SettingsSection.Home) },
+            )
+        }
+        unindexed {
+            SettingsNavigationRow(
+                title = stringResource(R.string.settings_try_home_title),
+                summary = stringResource(R.string.settings_try_home_summary),
+                onClick = { onEvent(SettingsEvent.TryHomeRequested) },
+                leadingContent = { SettingsSectionIcon(SettingsSection.Gestures) },
+            )
+        }
     }
 }
 

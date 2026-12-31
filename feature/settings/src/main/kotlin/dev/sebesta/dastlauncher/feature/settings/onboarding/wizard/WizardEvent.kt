@@ -13,6 +13,8 @@ internal sealed interface WizardEvent {
 
     data object HomeDeclined : WizardEvent
 
+    data object HomePutOff : WizardEvent
+
     data class AccessChecked(val granted: Set<AccessKind>) : WizardEvent
 
     data class AccessWanted(val kind: AccessKind) : WizardEvent

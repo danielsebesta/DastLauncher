@@ -5,6 +5,15 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- On unfolded foldables and tablets, Home and the app list show two columns of apps.
+- Search shows the five apps you opened last from DastLauncher before you type anything.
+- Try DastLauncher without making it your default home app, from the setup guide or Settings.
+
+### Changed
+- Recently installed apps show only until you open them from DastLauncher, for a week at most, and take less space.
+- Suggested apps in search no longer include hidden apps or your favorites.
+
 ### Fixed
 - The star next to an app's quick actions shows the right state after you remove one, and a second tap no longer fails.
 - Undo brings a removed quick action back to the same place, with its folder and name.

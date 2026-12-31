@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">Start-App</string>
   <string name="settings_home_group_screen">Startbildschirm</string>
   <string name="settings_home_app_is_not_home">Nicht als Standard festgelegt</string>
+  <string name="settings_try_home_title">DastLauncher ausprobieren</string>
+  <string name="settings_try_home_summary">Startbildschirm öffnen, ohne ihn als Standard festzulegen</string>
   <string name="settings_thumb_side_title">Position</string>
   <string name="settings_thumb_side_left">Links</string>
   <string name="settings_thumb_side_right">Rechts</string>
@@ -392,8 +394,9 @@
   <string name="wizard_look_text">Die Farben richten sich nach deinem Hintergrundbild. Wähle eine Form für deine App-Symbole.</string>
   <string name="wizard_look_demo">Demo: deine App-Symbole in der gewählten Form und die Farben deines Hintergrunds</string>
   <string name="wizard_home_title">DastLauncher als Start-App festlegen</string>
-  <string name="wizard_home_text">DastLauncher muss deine Start-App sein. Deine Apps, dein Hintergrund und deine Dateien bleiben, wie sie sind, und du kannst jederzeit zurückwechseln.</string>
+  <string name="wizard_home_text">Lege DastLauncher als deine Start-App fest oder probiere es erst aus. Deine Apps, dein Hintergrund und deine Dateien bleiben, wie sie sind, und du kannst jederzeit zurückwechseln.</string>
   <string name="wizard_home_set">Als Start-App festlegen</string>
+  <string name="wizard_home_try">Erst ausprobieren</string>
   <string name="wizard_home_settings">Systemeinstellungen öffnen</string>
   <string name="wizard_home_done_title">Start-App festgelegt</string>
   <string name="wizard_home_done_text">DastLauncher ist jetzt dein Startbildschirm.</string>

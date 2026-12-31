@@ -162,7 +162,7 @@ class RowsStayStillWhileScrubbingTest {
         const val FIRST_LETTER_SLOT = 2
         const val SETTLE_FRAMES = 4
         const val CAUSE_LENGTH = 120
-        const val ITEM_PROVIDER = "LazyListItemProvider"
+        const val ITEM_PROVIDER = "LazyGridItemProvider"
         const val MIN_ROWS_ON_SCREEN = 8
     }
 }

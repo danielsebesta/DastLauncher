@@ -8,6 +8,7 @@
   <string name="search_hint_empty">חיפוש אפליקציות, חישוב או המרת יחידות</string>
   <string name="search_suggestions_heading">אפליקציות מוצעות</string>
   <string name="search_recently_installed_heading">הותקנו לאחרונה</string>
+  <string name="search_recently_opened_heading">נפתחו לאחרונה</string>
   <string name="search_loading_apps">טוען אפליקציות</string>
   <string name="search_no_results">אין תוצאות עבור ״%1$s״</string>
   <string name="search_no_results_hint">לחצו על Enter כדי לחפש באינטרנט דרך הדפדפן.</string>

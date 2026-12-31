@@ -4,8 +4,8 @@ import android.os.PowerManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 @Stable
 @Suppress("TooManyFunctions")
 internal class HomeColumnState(
-    val listState: LazyListState,
+    val listState: LazyGridState,
     private val scope: CoroutineScope,
     initialList: AppListState = AppListState.Closed,
 ) {
@@ -241,7 +241,7 @@ internal class HomeColumnState(
     private data class ScrollPosition(val item: Int, val offset: Int)
 
     companion object {
-        fun saver(listState: LazyListState, scope: CoroutineScope): Saver<HomeColumnState, List<Boolean>> = Saver(
+        fun saver(listState: LazyGridState, scope: CoroutineScope): Saver<HomeColumnState, List<Boolean>> = Saver(
             save = { listOf(it.list.open, it.list.hasLeftTop) },
             restore = { (open, hasLeftTop) -> HomeColumnState(listState, scope, AppListState(open, hasLeftTop)) },
         )
@@ -262,7 +262,7 @@ internal fun rememberHomeColumnState(
     reducedMotion: Boolean,
 ): HomeColumnState {
     val scope = rememberCoroutineScope()
-    val listState = rememberLazyListState()
+    val listState = rememberLazyGridState()
     val column = rememberSaveable(listState, saver = HomeColumnState.saver(listState, scope)) {
         HomeColumnState(listState, scope)
     }

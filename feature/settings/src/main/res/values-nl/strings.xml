@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">Startapp</string>
   <string name="settings_home_group_screen">Startscherm</string>
   <string name="settings_home_app_is_not_home">Niet als standaard ingesteld</string>
+  <string name="settings_try_home_title">DastLauncher proberen</string>
+  <string name="settings_try_home_summary">Open het startscherm zonder het als standaard in te stellen</string>
   <string name="settings_thumb_side_title">Positie</string>
   <string name="settings_thumb_side_left">Links</string>
   <string name="settings_thumb_side_right">Rechts</string>
@@ -392,8 +394,9 @@
   <string name="wizard_look_text">Je achtergrond bepaalt de kleuren. Kies een vorm voor je pictogrammen.</string>
   <string name="wizard_look_demo">Demo: je app-pictogrammen in de gekozen vorm en de kleuren van je achtergrond</string>
   <string name="wizard_home_title">DastLauncher instellen als startapp</string>
-  <string name="wizard_home_text">DastLauncher moet als startapp ingesteld staan. Je apps, achtergrond en bestanden blijven zoals ze zijn, en je kunt altijd terugschakelen.</string>
+  <string name="wizard_home_text">Stel DastLauncher in als je standaard startapp of probeer het eerst uit. Je apps, achtergrond en bestanden blijven zoals ze zijn, en je kunt altijd terugschakelen.</string>
   <string name="wizard_home_set">Instellen als startapp</string>
+  <string name="wizard_home_try">Eerst proberen</string>
   <string name="wizard_home_settings">Systeeminstellingen openen</string>
   <string name="wizard_home_done_title">Startapp ingesteld</string>
   <string name="wizard_home_done_text">DastLauncher is nu je startscherm.</string>

@@ -8,6 +8,7 @@
   <string name="search_hint_empty">Szukaj aplikacji, obliczaj lub przeliczaj jednostki</string>
   <string name="search_suggestions_heading">Sugerowane aplikacje</string>
   <string name="search_recently_installed_heading">Ostatnio zainstalowane</string>
+  <string name="search_recently_opened_heading">Ostatnio otwarte</string>
   <string name="search_loading_apps">Wczytywanie aplikacji</string>
   <string name="search_no_results">Brak wyników dla „%1$s”</string>
   <string name="search_no_results_hint">Naciśnij Enter, żeby wyszukać w internecie przez przeglądarkę.</string>

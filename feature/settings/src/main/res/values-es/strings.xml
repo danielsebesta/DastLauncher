@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">App de inicio predeterminada</string>
   <string name="settings_home_group_screen">Pantalla principal</string>
   <string name="settings_home_app_is_not_home">No es la predeterminada</string>
+  <string name="settings_try_home_title">Probar DastLauncher</string>
+  <string name="settings_try_home_summary">Abre la pantalla de inicio sin hacerla predeterminada</string>
   <string name="settings_thumb_side_title">Posición</string>
   <string name="settings_thumb_side_left">Izquierda</string>
   <string name="settings_thumb_side_right">Derecha</string>
@@ -399,8 +401,9 @@
   <string name="wizard_look_text">Los colores se adaptan a tu fondo de pantalla. Elige la forma de los iconos.</string>
   <string name="wizard_look_demo">Demostración: los iconos de tus apps con la forma elegida y los colores de tu fondo de pantalla</string>
   <string name="wizard_home_title">Conviértelo en tu pantalla principal</string>
-  <string name="wizard_home_text">DastLauncher tiene que ser tu app de inicio predeterminada. Tus apps, tu fondo de pantalla y tus archivos se quedan como están. Puedes volver a tu app de inicio anterior cuando quieras.</string>
+  <string name="wizard_home_text">Establece DastLauncher como tu app de inicio predeterminada o pruébalo primero. Tus apps, tu fondo de pantalla y tus archivos se quedan como están. Puedes volver a tu app de inicio anterior cuando quieras.</string>
   <string name="wizard_home_set">Establecer como app de inicio</string>
+  <string name="wizard_home_try">Probar primero</string>
   <string name="wizard_home_settings">Abrir ajustes del sistema</string>
   <string name="wizard_home_done_title">Todo listo</string>
   <string name="wizard_home_done_text">DastLauncher ya es tu pantalla principal.</string>

@@ -9,6 +9,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -51,7 +53,7 @@ class RowBoundsRegistryTest {
         assertNotNull(bounds)
         assertTrue(bounds!!.width > 0f && bounds.height > 0f)
         assertEquals(RowRef(RowLayer.AppList, "row"), registry.rowAt(bounds.center.x, bounds.center.y))
-        assertEquals(RowRef(RowLayer.AppList, "row"), registry.rowAtHeight(bounds.center.y))
+        assertEquals(RowRef(RowLayer.AppList, "row"), registry.rowBeside(Offset(bounds.right + 100f, bounds.center.y)))
         assertNull(registry.rowAt(bounds.left - 1f, bounds.center.y))
     }
 
@@ -80,6 +82,20 @@ class RowBoundsRegistryTest {
         val after = registry.boundsOf(RowLayer.AppList, "row")!!
         assertTrue(after.left > before.left)
         assertEquals(RowRef(RowLayer.AppList, "row"), registry.rowAt(after.center.x, after.center.y))
+    }
+
+    @Test
+    fun `the nearest row at the finger's height wins`() {
+        val registry = RowBoundsRegistry()
+        registry.update(RowLayer.AppList, "left") { Rect(0f, 100f, 300f, 156f) }
+        registry.update(RowLayer.AppList, "right") { Rect(300f, 100f, 600f, 156f) }
+        registry.update(RowLayer.AppList, "below") { Rect(0f, 156f, 300f, 212f) }
+
+        assertEquals("right", registry.rowBeside(Offset(640f, 120f))?.id)
+        assertEquals("right", registry.rowBeside(Offset(420f, 120f))?.id)
+        assertEquals("left", registry.rowBeside(Offset(120f, 120f))?.id)
+        assertEquals("below", registry.rowBeside(Offset(640f, 170f))?.id)
+        assertNull(registry.rowBeside(Offset(120f, 40f)))
     }
 
     @Test

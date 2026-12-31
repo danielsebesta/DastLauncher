@@ -138,6 +138,14 @@ private fun ResultItemContent(
 
         ResultItem.RecentlyInstalledHeading -> BlockHeading(stringResource(R.string.search_recently_installed_heading))
 
+        ResultItem.RecentlyOpenedHeading -> BlockHeading(stringResource(R.string.search_recently_opened_heading))
+
+        is ResultItem.RecentlyOpened -> RecentlyOpenedRow(
+            apps = item.apps,
+            onOpen = { onEvent(SearchEvent.AppClicked(it)) },
+            onOptions = { onOpenAppOptions(it.appId) },
+        )
+
         is ResultItem.Row -> RowContent(item, onEvent, contactPhotoLoader, onOpenAppOptions)
 
         is ResultItem.ShowAll -> ShowAllRow(item, onEvent)
@@ -230,7 +238,8 @@ private fun RowContent(
 }
 
 private val ResultItem.isInset: Boolean
-    get() = this is ResultItem.Row || this is ResultItem.StoreSearch || this is ResultItem.Banner
+    get() = this is ResultItem.Row || this is ResultItem.RecentlyOpened || this is ResultItem.StoreSearch ||
+        this is ResultItem.Banner
 
 @Composable
 private fun BlockHeading(text: String) {

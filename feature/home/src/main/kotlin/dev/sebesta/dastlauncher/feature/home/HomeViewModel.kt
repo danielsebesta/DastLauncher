@@ -99,6 +99,7 @@ import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
 import dev.sebesta.dastlauncher.feature.home.gesture.dispatchHomeBoundGesture
 import dev.sebesta.dastlauncher.feature.home.modes.ModeAnnouncementTracker
+import dev.sebesta.dastlauncher.feature.home.modes.endsAt
 import dev.sebesta.dastlauncher.feature.home.modes.isHeldModeTagRediscovery
 import dev.sebesta.dastlauncher.feature.home.modes.modeChangeForgetsReturnPosition
 import dev.sebesta.dastlauncher.feature.home.modes.modeFavouriteEntries
@@ -470,9 +471,10 @@ class HomeViewModel @Inject internal constructor(
             modesStore.modes.withDoNotDisturb(doNotDisturb.doNotDisturbOn),
             modesOverride.manualModeId,
             nfcActiveModeId,
+            modesOverride.timerEndsAt,
             modeTick,
-        ) { under, manualModeId, nfcId, _ ->
-            ModeInputs(under.modes, manualModeId, nfcId, under.doNotDisturbOn)
+        ) { under, manualModeId, nfcId, timerEndsAt, _ ->
+            ModeInputs(under.modes, manualModeId, nfcId, under.doNotDisturbOn, timerEndsAt)
         }
             .collect { inputs ->
                 val now = LocalDateTime.now()
@@ -494,7 +496,13 @@ class HomeViewModel @Inject internal constructor(
                         if (it.message is HomeMessage.Undoable) it.copy(message = null) else it
                     }
                 }
-                modeSnapshot.value = ModeSnapshot(inputs.modes, inputs.manualModeId, active)
+                modeSnapshot.value =
+                    ModeSnapshot(
+                        inputs.modes,
+                        inputs.manualModeId,
+                        active,
+                        active.endsAt(inputs.modes, now, inputs.timerEndsAt),
+                    )
                 pendingModeTagId?.let { tagId ->
                     pendingModeTagId = null
                     onModeNfcTap(tagId, heldGuardAlreadyApplied = true)
@@ -1627,6 +1635,7 @@ class HomeViewModel @Inject internal constructor(
                 activeModeId = activeMode?.id,
                 activeModeName = activeMode?.name,
                 activeActivation = snapshot.active.activation,
+                activeEndsAt = snapshot.endsAt,
                 open = local.modeSwitcherOpen,
             ),
             modeAnnouncement = local.modeAnnouncement,
@@ -1851,6 +1860,7 @@ class HomeViewModel @Inject internal constructor(
         val modes: List<LauncherMode>,
         val manualModeId: String?,
         val active: ActiveMode,
+        val endsAt: Long?,
     )
 
     private data class ModeInputs(
@@ -1858,6 +1868,7 @@ class HomeViewModel @Inject internal constructor(
         val manualModeId: String?,
         val nfcActiveModeId: String?,
         val doNotDisturbOn: Boolean,
+        val timerEndsAt: Long?,
     )
 
     private data class NoticeState(

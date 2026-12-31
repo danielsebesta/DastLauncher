@@ -43,7 +43,14 @@ fun GlanceRoute(
     GlancePermissionEffects(state, actions.onGlanceEvent)
     GlanceResumeEffects(actions.onGlanceEvent, actions.onSummaryEvent)
     val onEvent = rememberGlanceEventHandler(state, host, actions.onGlanceEvent)
-    GlanceHeader(state = state, onEvent = onEvent, modifier = modifier, clockReplacement = clockReplacement)
+    GlanceHeader(
+        state = state,
+        onEvent = onEvent,
+        modifier = modifier,
+        clockReplacement = clockReplacement,
+        modeEnd = host.modeEnd,
+        onChangeMode = host.onChangeMode,
+    )
     GlanceOverlays(state, summary, host, actions)
 }
 

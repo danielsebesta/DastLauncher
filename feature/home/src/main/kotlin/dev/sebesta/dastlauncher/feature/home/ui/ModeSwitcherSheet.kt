@@ -28,6 +28,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewButton
+import dev.sebesta.dastlauncher.core.ui.rememberClockTime
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.ModeOption
 import dev.sebesta.dastlauncher.feature.home.ModeSwitcherState
@@ -56,7 +57,8 @@ internal fun modeSwitcherSummary(state: ModeSwitcherState): String = when {
     state.activeModeId == null -> stringResource(R.string.home_mode_automatic_summary)
 
     state.activeActivation == ModeActivation.Manual ->
-        stringResource(R.string.home_mode_active_manual)
+        state.activeEndsAt?.let { stringResource(R.string.home_mode_active_until, rememberClockTime(it)) }
+            ?: stringResource(R.string.home_mode_active_manual)
 
     state.activeActivation == ModeActivation.Nfc ->
         stringResource(R.string.home_mode_active_nfc)
@@ -126,7 +128,7 @@ internal fun ModeSwitcherContent(
                         title = mode.name,
                         summary = modeRowDetail(
                             activeSummary.takeIf { state.activeModeId == mode.id },
-                            pinnedSummary.takeIf { state.manualModeId == mode.id },
+                            pinnedSummary.takeIf { state.manualModeId == mode.id && state.activeEndsAt == null },
                         ),
                         selected = state.manualModeId == mode.id,
                         leadingContent = {

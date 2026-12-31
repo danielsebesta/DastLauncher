@@ -10,6 +10,7 @@
     <string name="home_mode_automatic_summary">המצבים מתחלפים אוטומטית</string>
     <string name="home_mode_active">פעיל</string>
     <string name="home_mode_active_manual">פעיל, הוצמד ידנית</string>
+    <string name="home_mode_active_until">פעיל עד %1$s</string>
     <string name="home_mode_active_nfc">פעיל, תג NFC</string>
     <string name="home_mode_active_dnd">פעיל, נא לא להפריע</string>
     <string name="home_mode_active_schedule">פעיל, לפי לוח זמנים</string>

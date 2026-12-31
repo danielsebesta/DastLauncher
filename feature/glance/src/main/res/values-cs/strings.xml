@@ -174,4 +174,6 @@
   <string name="glance_weather_fog">Mlha</string>
   <string name="glance_menu_weather">Počasí</string>
   <string name="glance_menu_weather_summary">Zobrazit počasí z podporované aplikace</string>
+  <string name="glance_mode_until">%1$s do %2$s</string>
+  <string name="glance_action_change_mode">Změnit režim</string>
 </resources>

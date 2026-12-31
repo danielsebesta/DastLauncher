@@ -10,6 +10,7 @@
     <string name="home_mode_automatic_summary">Modi wechseln von selbst</string>
     <string name="home_mode_active">Aktiv</string>
     <string name="home_mode_active_manual">Aktiv, von dir angeheftet</string>
+    <string name="home_mode_active_until">Aktiv bis %1$s</string>
     <string name="home_mode_active_nfc">Aktiv, NFC-Tag</string>
     <string name="home_mode_active_dnd">Aktiv, Bitte nicht stören</string>
     <string name="home_mode_active_schedule">Aktiv, Zeitplan</string>

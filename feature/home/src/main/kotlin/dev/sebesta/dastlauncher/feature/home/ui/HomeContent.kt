@@ -43,6 +43,7 @@ import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
 import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.glance.GlanceHomeMenuHost
+import dev.sebesta.dastlauncher.feature.glance.GlanceModeEnd
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.HomeBlockEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
@@ -172,8 +173,9 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     val gestures =
         rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent, searchTransition)
     val contentDirection = LocalLayoutDirection.current
-    val menuHost = remember(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget) {
-        glanceMenuHost(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget)
+    val modeEnd = state.modeSwitcher.glanceModeEnd()
+    val menuHost = remember(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd) {
+        glanceMenuHost(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd)
     }
     val columns = if (state.editingFavourites) 1 else homeColumnCount(maxWidth, maxHeight)
     val scene =
@@ -323,6 +325,7 @@ private fun glanceMenuHost(
     onEvent: (HomeEvent) -> Unit,
     sheetDirection: LayoutDirection,
     widgetPlaced: Boolean,
+    modeEnd: GlanceModeEnd?,
 ) = GlanceHomeMenuHost(
     onAddWidget = { onEvent(HomeEvent.AddWidgetRequested) },
     onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
@@ -337,6 +340,8 @@ private fun glanceMenuHost(
     onMoveClockAndFavourites = { onEvent(HomeBlockEvent.MoveRequested) },
     clockWidgetSlot = gestures.clockWidgetSlot,
     sheetLayoutDirection = sheetDirection,
+    modeEnd = modeEnd,
+    onChangeMode = { onEvent(HomeEvent.ModeSwitcherRequested) },
 )
 
 @Composable

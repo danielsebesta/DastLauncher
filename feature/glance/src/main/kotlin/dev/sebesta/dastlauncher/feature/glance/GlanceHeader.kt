@@ -16,6 +16,8 @@ fun GlanceHeader(
     modifier: Modifier = Modifier,
     clockReplacement: (@Composable () -> Unit)? = null,
     dotMatrixSecondOverride: Int? = null,
+    modeEnd: GlanceModeEnd? = null,
+    onChangeMode: () -> Unit = {},
 ) {
     Column(
         modifier = modifier.padding(vertical = Spacing.ExtraSmall),
@@ -29,6 +31,7 @@ fun GlanceHeader(
             clockReplacement,
             dotMatrixSecondOverride,
         )
+        if (modeEnd != null) GlanceModeLine(modeEnd, onClick = onChangeMode, onLongClick = onLongPress)
         GlanceSlotLine(
             slot = state.event,
             onClick = { onEvent(GlanceEvent.EventTapped) },

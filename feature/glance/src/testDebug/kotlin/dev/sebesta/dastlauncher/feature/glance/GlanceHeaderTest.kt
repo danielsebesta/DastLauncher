@@ -38,6 +38,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.time.LocalDate
+import java.time.ZoneId
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -56,6 +58,47 @@ internal class GlanceHeaderTest {
 
     private fun label(text: String): String? =
         compose.onNodeWithText(text).fetchSemanticsNode().config[SemanticsActions.OnClick].label
+
+    @Test
+    fun theEndOfAModeIsShownAndLeadsToTheModes() {
+        var changes = 0
+        val end = LocalDate.now().atTime(14, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        compose.setContent {
+            GlancePreviewTheme {
+                GlanceHeader(
+                    state = GlancePreviewData.alarm,
+                    onEvent = { events += it },
+                    modeEnd = GlanceModeEnd("Detox", end),
+                    onChangeMode = { changes++ },
+                )
+            }
+        }
+
+        compose.onNodeWithContentDescription("Detox until 2:00", substring = true).performClick()
+
+        assertEquals(1, changes)
+        assertEquals(emptyList<GlanceEvent>(), events)
+    }
+
+    @Test
+    fun aLongNameIsShortenedSoThatTheTimeStaysWhole() {
+        val name = "Quiet evening with the family"
+        compose.setContent {
+            GlancePreviewTheme {
+                GlanceHeader(state = GlancePreviewData.alarm, onEvent = {}, modeEnd = GlanceModeEnd(name, 0))
+            }
+        }
+
+        assertEquals("Quiet evening with t…", name.shortenedModeName())
+        assertEquals("Detox", "Detox".shortenedModeName())
+        compose.onNodeWithContentDescription("$name until", substring = true).assertExists()
+    }
+
+    @Test
+    fun withoutAKnownEndThereIsNoLineAboutTheMode() {
+        show()
+        compose.onNodeWithText("until", substring = true).assertDoesNotExist()
+    }
 
     @Test
     fun tappingTheClockAsksForTheClock() {

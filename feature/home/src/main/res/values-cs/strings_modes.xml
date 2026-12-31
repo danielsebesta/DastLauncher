@@ -10,6 +10,7 @@
   <string name="home_mode_automatic_summary">Režimy se přepínají samy</string>
   <string name="home_mode_active">Aktivní</string>
   <string name="home_mode_active_manual">Aktivní, ručně připnutý</string>
+  <string name="home_mode_active_until">Aktivní do %1$s</string>
   <string name="home_mode_active_nfc">Aktivní, NFC štítek</string>
   <string name="home_mode_active_dnd">Aktivní, Nerušit</string>
   <string name="home_mode_active_schedule">Aktivní, plán</string>

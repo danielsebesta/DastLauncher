@@ -165,4 +165,6 @@
   <string name="glance_weather_fog">Fog</string>
   <string name="glance_menu_weather">Weather</string>
   <string name="glance_menu_weather_summary">Show weather from a supported app</string>
+  <string name="glance_mode_until">%1$s until %2$s</string>
+  <string name="glance_action_change_mode">Change mode</string>
 </resources>

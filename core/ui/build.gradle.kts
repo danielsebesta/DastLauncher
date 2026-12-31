@@ -15,6 +15,7 @@ dependencies {
     api(project(":core:model"))
 
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.compose.material.icons.extended)
 
     testImplementation(platform(libs.androidx.compose.bom))

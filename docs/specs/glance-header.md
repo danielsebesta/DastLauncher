@@ -31,6 +31,7 @@ Tapping the time, date or slot opens the right app at once. The header does not 
      - **Size:** at a 200 % font or on a narrow display, the cells shrink to the given width instead of clipping.
      - **TalkBack:** it reads the time, and the date as its own stop, in words, whatever the dots show.
    - **Line 2 (Date, optional weather, battery and steps):** the formatted date in the user's locale (short weekday, day, month, e.g. `"Sat 12 Dec"` / `"so 12. 12."`). When weather sharing is active and the data is fresh, a short weather summary (condition icon and `"8 °C"`) follows on the same line.
+   - **Mode:** directly under the date, "{mode} until {time}" while a mode with a known end is on ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 25f.2). A name longer than 20 characters is shortened so the time stays whole; TalkBack reads it in full. A tap opens the mode switcher. It is not one of the numbered lines, because it is there only during a mode.
    - **Line 3 (Calendar):** the next calendar event (rule 13).
    - **Line 4 (Adaptive slot):** shows at most **one** context item at a time (rule 13a).
    - **Line 5 (Bluetooth):** one connected device (2.6).

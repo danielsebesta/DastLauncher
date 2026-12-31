@@ -10,6 +10,7 @@
   <string name="home_mode_automatic_summary">Tryby przełączają się same</string>
   <string name="home_mode_active">Aktywny</string>
   <string name="home_mode_active_manual">Aktywny, przypięty przez Ciebie</string>
+  <string name="home_mode_active_until">Aktywny do %1$s</string>
   <string name="home_mode_active_nfc">Aktywny, tag NFC</string>
   <string name="home_mode_active_dnd">Aktywny, Nie przeszkadzać</string>
   <string name="home_mode_active_schedule">Aktywny zgodnie z harmonogramem</string>

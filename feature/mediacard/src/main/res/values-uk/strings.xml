@@ -13,7 +13,5 @@
   <string name="music_suggestion_title_bluetooth">Навушники Bluetooth підключено</string>
   <string name="music_suggestion_message">Почати слухати в %1$s?</string>
   <string name="music_suggestion_open">Відкрити %1$s</string>
-  <string name="music_suggestion_not_now">Не зараз</string>
   <string name="music_suggestion_dismiss_icon">Відхилити рекомендацію</string>
-  <string name="music_suggestion_headphones_icon">Навушники</string>
 </resources>

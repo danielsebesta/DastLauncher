@@ -54,7 +54,6 @@ class MusicAppSuggestionCardTest {
         compose.onNodeWithText(string(R.string.music_suggestion_title_wired)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.music_suggestion_message, "Music")).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.music_suggestion_open, "Music")).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.music_suggestion_not_now)).assertIsDisplayed()
         compose.onNodeWithContentDescription(string(R.string.music_suggestion_dismiss_icon)).assertIsDisplayed()
     }
 
@@ -76,16 +75,12 @@ class MusicAppSuggestionCardTest {
     }
 
     @Test
-    fun notNowAndCloseIconBothDismiss() {
+    fun theCrossDismisses() {
         show(MusicAppSuggestionPreviewData.wired)
 
-        compose.onNodeWithText(string(R.string.music_suggestion_not_now)).performClick()
         compose.onNodeWithContentDescription(string(R.string.music_suggestion_dismiss_icon)).performClick()
 
-        assertEquals(
-            listOf(MusicAppSuggestionEvent.Dismiss, MusicAppSuggestionEvent.Dismiss),
-            events,
-        )
+        assertEquals(listOf<MusicAppSuggestionEvent>(MusicAppSuggestionEvent.Dismiss), events)
     }
 
     @Test
@@ -103,13 +98,10 @@ class MusicAppSuggestionCardTest {
 
         val open = compose.onNodeWithText(string(R.string.music_suggestion_open, "Music"))
             .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-        val notNow = compose.onNodeWithText(string(R.string.music_suggestion_not_now))
-            .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         val close = compose.onNodeWithContentDescription(string(R.string.music_suggestion_dismiss_icon))
             .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         val min = 48f * context.resources.displayMetrics.density
         assertTrue(open.height >= min)
-        assertTrue(notNow.height >= min)
         assertTrue(close.width >= min && close.height >= min)
     }
 

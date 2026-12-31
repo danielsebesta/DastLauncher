@@ -13,7 +13,5 @@
   <string name="music_suggestion_title_bluetooth">Slúchadlá Bluetooth sú pripojené</string>
   <string name="music_suggestion_message">Začať počúvať v aplikácii %1$s?</string>
   <string name="music_suggestion_open">Otvoriť %1$s</string>
-  <string name="music_suggestion_not_now">Teraz nie</string>
   <string name="music_suggestion_dismiss_icon">Zamietnuť návrh</string>
-  <string name="music_suggestion_headphones_icon">Slúchadlá</string>
 </resources>

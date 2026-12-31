@@ -13,7 +13,5 @@
   <string name="music_suggestion_title_bluetooth">Bluetooth-fejhallgató csatlakoztatva</string>
   <string name="music_suggestion_message">Lejátszás indítása: %1$s?</string>
   <string name="music_suggestion_open">%1$s megnyitása</string>
-  <string name="music_suggestion_not_now">Most nem</string>
   <string name="music_suggestion_dismiss_icon">Javaslat elvetése</string>
-  <string name="music_suggestion_headphones_icon">Fejhallgató</string>
 </resources>

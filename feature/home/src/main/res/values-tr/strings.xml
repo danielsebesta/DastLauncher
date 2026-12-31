@@ -98,8 +98,6 @@
     <item quantity="other">%1$d öğe</item>
   </plurals>
   <string name="home_shortcut_state">Kısayol</string>
-  <string name="home_shortcut_work_state">İş, kısayol</string>
-  <string name="home_shortcut_paused_state">Kısayol, duraklatıldı</string>
   <string name="home_shortcut_action_options">Kısayol seçenekleri</string>
   <string name="home_shortcut_removed_from_list">%1$s listeden çıkarıldı</string>
   <string name="home_shortcut_removed_from_favourites">%1$s favorilerden çıkarıldı</string>

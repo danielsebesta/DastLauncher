@@ -34,8 +34,10 @@ import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupPage
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
+import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
 import dev.sebesta.dastlauncher.feature.apppopup.R as PopupR
@@ -49,6 +51,8 @@ internal fun HomeFolderSheet(
     apps: List<AppSection> = emptyList(),
     gestures: GestureBindings = GestureBindings.Defaults,
     covered: Boolean = false,
+    shortcuts: Map<String, HomeShortcut> = emptyMap(),
+    loadShortcutIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     var retained by remember { mutableStateOf(content) }
     if (content != null) retained = content
@@ -88,7 +92,7 @@ internal fun HomeFolderSheet(
         },
         visible = content != null,
         onExit = { if (content == null) retained = null },
-        memberIcon = { member -> FolderMemberIcon(member) },
+        memberIcon = { member -> FolderMemberIcon(member, shortcuts[member.id], loadShortcutIcon) },
         appPicker = { onDone -> FolderAppPicker(active, apps, onEvent, onDone) },
         memberSwipe = memberSwipe,
         folderWidget = if (popupWidgets != null && widgetOwner != null) {
@@ -118,7 +122,26 @@ private fun FolderAppPicker(
 }
 
 @Composable
-private fun FolderMemberIcon(member: FolderMember) {
+private fun FolderMemberIcon(
+    member: FolderMember,
+    shortcut: HomeShortcut?,
+    loadShortcutIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
+) {
+    if (shortcut == null) {
+        FolderAppIcon(member)
+    } else {
+        ShortcutIcon(
+            shortcut = shortcut,
+            load = loadShortcutIcon,
+            place = IconPlace.Folder,
+            size = Sizes.AppIcon,
+            corner = ShortcutIconCorner.Origin,
+        )
+    }
+}
+
+@Composable
+private fun FolderAppIcon(member: FolderMember) {
     val id = entryIdOf(member.id)
     val badge: (@Composable () -> Unit)? = when (member.profile) {
         ProfileKind.Work, ProfileKind.Clone -> {
@@ -131,17 +154,7 @@ private fun FolderMemberIcon(member: FolderMember) {
 
         ProfileKind.Personal -> null
     }
-    val customIconId = member.customIconEntryId
-    if (customIconId != null) {
-        AppIcon(
-            id = customIconId,
-            label = member.name,
-            modifier = Modifier.launchIcon(member.id, IconPlace.Folder),
-            size = Sizes.AppIcon,
-            badge = badge,
-            desaturated = member.suspended,
-        )
-    } else if (id != null) {
+    if (id != null) {
         AppIcon(
             id = id,
             label = member.name,

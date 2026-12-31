@@ -34,6 +34,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 import dev.sebesta.dastlauncher.core.model.NotificationPictureKind
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
@@ -42,11 +43,13 @@ import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.core.ui.notifications.LocalNotificationPictureLoader
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationPreview
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
+import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import kotlinx.coroutines.Dispatchers
@@ -56,6 +59,7 @@ import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -92,6 +96,36 @@ internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVarian
         ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current, dispatcher = Dispatchers.Unconfined)) {
             FolderRow(folder = folder, environment = environment, alpha = { 1f })
         }
+    }
+
+    @Test
+    fun quickActionsShowTheirApp() = capture("QuickActions", variant) {
+        val scope = rememberCoroutineScope()
+        val environment = remember(scope) {
+            previewEnvironment(scope, ThumbSide.Right).copy(loadShortcutIcon = { _, sizePx -> basket(sizePx) })
+        }
+        val folder = HomeFavourite.Folder(1, "Nákupy", QUICK_ACTIONS.map(HomeFolderMember::Shortcut))
+        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current, dispatcher = Dispatchers.Unconfined)) {
+            Column(modifier = Modifier.padding(vertical = Spacing.Large)) {
+                QUICK_ACTIONS.forEach { shortcut ->
+                    ShortcutRow(
+                        shortcut = shortcut,
+                        layer = RowLayer.Favourites,
+                        environment = environment,
+                        alpha = { 1f },
+                    )
+                }
+                FolderRow(folder = folder, environment = environment, alpha = { 1f })
+            }
+        }
+    }
+
+    private fun basket(sizePx: Int): ShortcutRowIcon {
+        val bitmap = PortraitLoader.cached(
+            NotificationPicture("basket", NotificationPictureKind.Image, 1),
+            sizePx,
+        ).asAndroidBitmap()
+        return ShortcutRowIcon(bitmap = bitmap, needsPlate = false, themed = false, maskable = true)
     }
 
     private fun notifications() = RowNotifications(
@@ -144,6 +178,19 @@ internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVarian
         private val APPS = listOf("Messenger", "Gmail", "WhatsApp", "Instagram", "Kalendář", "Pinterest").map {
             PreviewData.entry(it, it.take(1))
         }
+
+        private val QUICK_ACTIONS = listOf(
+            quickAction("Košík", ProfileKind.Personal),
+            quickAction("Mastodon", ProfileKind.Personal).copy(isWebApp = true),
+            quickAction("Nový úkol", ProfileKind.Work),
+        )
+
+        private fun quickAction(label: String, profile: ProfileKind) = PreviewData.previewShortcut.copy(
+            key = ShortcutKey("preview.browser", label, StoredProfileKind.Personal),
+            label = label,
+            profileKind = profile,
+            isWebApp = false,
+        )
 
         private val PREVIEWS = listOf(
             preview("Alice Nováková", "V sedm u kina, lístky mám. Vezmi bundu, bude zima.", identity = 0),

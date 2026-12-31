@@ -102,8 +102,6 @@
     <item quantity="other">%1$d عنصر</item>
   </plurals>
   <string name="home_shortcut_state">اختصار</string>
-  <string name="home_shortcut_work_state">العمل، اختصار</string>
-  <string name="home_shortcut_paused_state">اختصار، متوقف مؤقتًا</string>
   <string name="home_shortcut_action_options">خيارات الاختصار</string>
   <string name="home_shortcut_removed_from_list">تمت إزالة %1$s من القائمة</string>
   <string name="home_shortcut_removed_from_favourites">تمت إزالة %1$s من المفضلة</string>

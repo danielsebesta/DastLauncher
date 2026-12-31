@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">פתיחת תפריט %1$s</string>
   <string name="apppopup_app_options">אפשרויות אפליקציה</string>
   <string name="apppopup_shortcut_options">אפשרויות קיצור דרך</string>
+  <string name="apppopup_shortcut_of">קיצור דרך של %1$s</string>
   <string name="apppopup_undo">ביטול</string>
   <string name="apppopup_notice_search_only">בחיפוש בלבד</string>
   <string name="apppopup_notice_never">מוסתרת בכל מקום. אפשר למצוא אותה בהגדרות › מסך הבית › אפליקציות מוסתרות</string>

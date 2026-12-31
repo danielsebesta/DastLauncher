@@ -99,8 +99,6 @@
   <string name="home_add_favourites_search">Search apps</string>
   <string name="home_add_favourites_no_match">No matching apps</string>
   <string name="home_shortcut_state" tools:ignore="MissingTranslation">Shortcut</string>
-  <string name="home_shortcut_work_state" tools:ignore="MissingTranslation">Work, shortcut</string>
-  <string name="home_shortcut_paused_state" tools:ignore="MissingTranslation">Shortcut, paused</string>
   <string name="home_shortcut_action_options" tools:ignore="MissingTranslation">Shortcut options</string>
   <string name="home_shortcut_removed_from_list" tools:ignore="MissingTranslation">%1$s removed from the list</string>
   <string name="home_shortcut_removed_from_favourites" tools:ignore="MissingTranslation">%1$s removed from favorites</string>

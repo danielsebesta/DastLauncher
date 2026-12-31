@@ -155,7 +155,37 @@ class ShortcutRowsTest {
 
         assertNull(shortcut.customIconEntryId)
     }
+
+    @Test
+    fun `a quick action names and shows the app it comes from`() {
+        val shortcut = shortcutOf(resolved("Cart", ResolvedShortcut.State.Ready))
+
+        assertEquals("Browser", shortcut.originLabel)
+        assertEquals(BROWSER.id, shortcut.originEntryId)
+    }
+
+    @Test
+    fun `a web app says nothing about the browser that pinned it`() {
+        val shortcut = shortcutOf(resolved("Mastodon", ResolvedShortcut.State.Ready).copy(isWebApp = true))
+
+        assertNull(shortcut.originLabel)
+        assertNull(shortcut.originEntryId)
+    }
+
+    @Test
+    fun `a work quick action keeps the work badge and still names its app`() {
+        val shortcut = shortcutOf(resolved("Cart", ResolvedShortcut.State.Ready).copy(profileKind = ProfileKind.Work))
+
+        assertEquals("Browser", shortcut.originLabel)
+        assertNull(shortcut.originEntryId)
+    }
+
+    private fun shortcutOf(resolved: ResolvedShortcut) =
+        index(AppSection("B", listOf(BROWSER))).homeShortcuts(mapOf(resolved.key to resolved), emptyList(), emptyList())
+            .values.single()
 }
+
+private val BROWSER = entry("Browser", "B")
 
 private object FakeLabelSections : LabelSections {
     override fun sectionOf(label: String): String =

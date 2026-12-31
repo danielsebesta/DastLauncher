@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">Otwórz menu aplikacji: %1$s</string>
   <string name="apppopup_app_options">Opcje aplikacji</string>
   <string name="apppopup_shortcut_options">Opcje skrótu</string>
+  <string name="apppopup_shortcut_of">Skrót aplikacji %1$s</string>
   <string name="apppopup_undo">Cofnij</string>
   <string name="apppopup_notice_search_only">Tylko w wyszukiwaniu</string>
   <string name="apppopup_notice_never">Ukryto wszędzie. Aplikację znajdziesz tutaj: Ustawienia › Ekran główny › Ukryte aplikacje</string>

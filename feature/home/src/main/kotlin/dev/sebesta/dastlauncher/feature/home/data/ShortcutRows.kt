@@ -29,6 +29,7 @@ internal fun AppIndex.homeShortcut(
         state = resolved.state,
         isProfilePaused = profiles.firstOrNull { it.serial == resolved.profileSerial }?.isPaused == true,
         customIconEntryId = customIconId(resolved.key, iconChoices),
+        isWebApp = resolved.isWebApp,
     )
 }
 

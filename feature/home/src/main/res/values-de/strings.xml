@@ -98,8 +98,6 @@
   <string name="home_add_favourites_search">Apps suchen</string>
   <string name="home_add_favourites_no_match">Keine passende App</string>
   <string name="home_shortcut_state">Verknüpfung</string>
-  <string name="home_shortcut_work_state">Arbeit, Verknüpfung</string>
-  <string name="home_shortcut_paused_state">Verknüpfung, pausiert</string>
   <string name="home_shortcut_action_options">Verknüpfungsoptionen</string>
   <string name="home_shortcut_removed_from_list">%1$s aus der Liste entfernt</string>
   <string name="home_shortcut_removed_from_favourites">%1$s aus den Favoriten entfernt</string>

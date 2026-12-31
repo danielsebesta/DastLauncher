@@ -38,6 +38,7 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
 import dev.sebesta.dastlauncher.data.icons.AppIcon as LoadedAppIcon
+import dev.sebesta.dastlauncher.feature.apppopup.R as PopupR
 
 @Composable
 internal fun ShortcutRow(
@@ -73,7 +74,7 @@ internal fun ShortcutRow(
         onClick = onClick,
         icon = {
             val place = layer.iconPlace.takeIf { environment.landsInIcons }
-            ShortcutIcon(shortcut, environment.loadShortcutIcon, place)
+            ShortcutIcon(shortcut, environment.loadShortcutIcon, place, corner = ShortcutIconCorner.Origin)
         },
         modifier = modifier
             .reorderRow(reorderable, id, environment)
@@ -87,7 +88,8 @@ internal fun ShortcutRow(
         preview = null,
         trailing = reorderHandle(reorderable, id),
         notificationCount = 0,
-        profileLabel = shortcut.spokenState(),
+        profileLabel = if (shortcut.isFromWork) stringResource(R.string.home_profile_work) else null,
+        spokenStates = shortcut.spokenStates(),
         dimmed = shortcut.isDimmed,
         customActions = customActions,
         onClickLabel = stringResource(R.string.home_app_action_open),
@@ -98,15 +100,15 @@ internal fun ShortcutRow(
     )
 }
 
+private val HomeShortcut.isFromWork: Boolean
+    get() = profileKind == ProfileKind.Work || profileKind == ProfileKind.Clone
+
 @Composable
-private fun HomeShortcut.spokenState(): String = when {
-    isProfilePaused -> stringResource(R.string.home_shortcut_paused_state)
-
-    profileKind == ProfileKind.Work || profileKind == ProfileKind.Clone ->
-        stringResource(R.string.home_shortcut_work_state)
-
-    else -> stringResource(R.string.home_shortcut_state)
-}
+private fun HomeShortcut.spokenStates(): List<String> = listOfNotNull(
+    originLabel?.let { stringResource(PopupR.string.apppopup_shortcut_of, it) }
+        ?: stringResource(R.string.home_shortcut_state),
+    if (isProfilePaused) stringResource(R.string.home_tag_paused) else null,
+)
 
 @Composable
 private fun rememberShortcutActions(
@@ -129,68 +131,6 @@ private fun Modifier.rowMenuKeys(enabled: Boolean, label: String, onMenu: () -> 
     } else {
         this
     }
-
-@Composable
-internal fun ShortcutIcon(
-    shortcut: HomeShortcut,
-    load: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
-    place: IconPlace?,
-    size: Dp = DastTheme.listDensity.iconSize,
-) {
-    val badge: (@Composable () -> Unit)? =
-        if (shortcut.profileKind == ProfileKind.Work || shortcut.profileKind == ProfileKind.Clone) {
-            { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
-        } else {
-            null
-        }
-    val placed = if (place == null) Modifier else Modifier.launchIcon(shortcut.stableKey, place)
-    val customIconId = shortcut.customIconEntryId
-    if (customIconId != null) {
-        LoadedAppIcon(
-            id = customIconId,
-            label = shortcut.label,
-            modifier = placed,
-            size = size,
-            badge = badge,
-            desaturated = shortcut.isDimmed,
-        )
-        return
-    }
-    val density = LocalDensity.current
-    val sizePx = with(density) { size.roundToPx() }
-    val icon by produceState<ShortcutRowIcon?>(null, shortcut.key, load, sizePx) {
-        value = load?.invoke(shortcut, sizePx)
-    }
-    val shown = icon
-    if (shown == null) {
-        AppIcon(
-            label = shortcut.label,
-            modifier = placed,
-            size = size,
-            badge = badge,
-            desaturated = shortcut.isDimmed,
-            showLetter = true,
-        )
-    } else {
-        AppIcon(
-            label = shortcut.label,
-            modifier = placed,
-            size = size,
-            badge = badge,
-            desaturated = shortcut.isDimmed,
-            legacy = shown.needsPlate,
-            themed = shown.themed,
-            maskable = shown.maskable,
-            icon = {
-                Image(
-                    bitmap = shown.bitmap.asImageBitmap(),
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                )
-            },
-        )
-    }
-}
 
 @Preview(widthDp = 360)
 @Composable

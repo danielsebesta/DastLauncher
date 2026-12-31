@@ -99,8 +99,6 @@
     <item quantity="other">%1$d éléments</item>
   </plurals>
   <string name="home_shortcut_state">Raccourci</string>
-  <string name="home_shortcut_work_state">Travail, raccourci</string>
-  <string name="home_shortcut_paused_state">Raccourci, en pause</string>
   <string name="home_shortcut_action_options">Options du raccourci</string>
   <string name="home_shortcut_removed_from_list">%1$s retiré de la liste</string>
   <string name="home_shortcut_removed_from_favourites">%1$s retiré des favoris</string>

@@ -99,8 +99,6 @@
     <item quantity="other">%1$d elementi</item>
   </plurals>
   <string name="home_shortcut_state">Scorciatoia</string>
-  <string name="home_shortcut_work_state">Lavoro, scorciatoia</string>
-  <string name="home_shortcut_paused_state">Scorciatoia, in pausa</string>
   <string name="home_shortcut_action_options">Opzioni scorciatoia</string>
   <string name="home_shortcut_removed_from_list">%1$s non è più nell’elenco</string>
   <string name="home_shortcut_removed_from_favourites">%1$s non è più tra i preferiti</string>

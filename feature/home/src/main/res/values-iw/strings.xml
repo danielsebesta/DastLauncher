@@ -99,8 +99,6 @@
     <item quantity="other">%1$d פריטים</item>
   </plurals>
   <string name="home_shortcut_state">קיצור דרך</string>
-  <string name="home_shortcut_work_state">עבודה, קיצור דרך</string>
-  <string name="home_shortcut_paused_state">קיצור דרך, מושהה</string>
   <string name="home_shortcut_action_options">אפשרויות קיצור דרך</string>
   <string name="home_shortcut_removed_from_list">%1$s הוסר מהרשימה</string>
   <string name="home_shortcut_removed_from_favourites">%1$s הוסר מהמועדפים</string>

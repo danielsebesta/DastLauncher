@@ -16,6 +16,9 @@ internal object HomeTokens {
 
     val FolderIconGap = 2.dp
 
+    val OriginBadgeRing = 1.5.dp
+    const val ORIGIN_BADGE_SHARE = 0.4f
+
     val IconLabelGap = 16.dp
 
     val RowEndMargin = 16.dp

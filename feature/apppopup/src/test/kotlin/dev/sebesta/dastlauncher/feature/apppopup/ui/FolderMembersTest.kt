@@ -6,9 +6,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyPress
 import androidx.compose.ui.test.performSemanticsAction
@@ -84,6 +87,22 @@ class FolderMembersTest {
             .first { it.label == label }
         compose.runOnUiThread { action.action() }
         compose.waitForIdle()
+    }
+
+    @Test
+    fun aQuickActionNamesItsApp() {
+        compose.setContent {
+            DastLauncherTheme {
+                FolderMemberRow(
+                    member = member("cart", "Cart").copy(kind = FolderMember.Kind.Shortcut, ownerName = "Alza"),
+                    onEvent = {},
+                    icon = {},
+                )
+            }
+        }
+
+        compose.onNodeWithText("Cart")
+            .assert(hasStateDescription(context.getString(R.string.apppopup_shortcut_of, "Alza")))
     }
 
     @Test

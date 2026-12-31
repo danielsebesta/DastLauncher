@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">Abrir o menu de %1$s</string>
   <string name="apppopup_app_options">Opções do app</string>
   <string name="apppopup_shortcut_options">Opções do atalho</string>
+  <string name="apppopup_shortcut_of">Atalho de %1$s</string>
   <string name="apppopup_undo">Desfazer</string>
   <string name="apppopup_notice_search_only">Somente na pesquisa</string>
   <string name="apppopup_notice_never">Oculto em todos os lugares. Está em Configurações &gt; Tela inicial &gt; Apps ocultos</string>

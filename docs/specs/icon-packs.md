@@ -128,6 +128,11 @@ Words used in this spec:
       - In the "Material You" look it becomes a glyph in the wallpaper's colors.
       - Contrast and inversion apply as well.
     - A badge that a browser draws into the picture itself is not removed: nothing tells it apart from the picture, and cutting a corner would damage every other icon (maintainer decision, 2026-12-24).
+35b. **The app of a quick action** (maintainer decision, 2026-12-31). A shortcut row on Home, in the app list and in an open folder has a small icon of its app in the bottom end corner, because a picture such as a basket does not say which app it belongs to.
+    - The small icon follows the same icon choice, icon style and shape as the app's own row. It is 40 % of the size of the large one, on a thin `surfaceContainerHighest` ring.
+    - A web app that a browser pinned has none, because the browser says nothing about it. A shortcut is such a web app when it is only pinned (neither dynamic nor in the manifest) and its app opens any web page.
+    - A work shortcut keeps the work badge in that corner.
+    - The Shortcut sheet and the app's own menu and popup have none: they name the app. A closed folder has none either, because its icons are too small.
 36. An adaptive icon never gets a plate. Its own background layer fills the shape.
 37. Notification dots, progress rings and badges sit above the shaped icon and are not clipped by it.
 38. Icons are themed on every API level unless "Default" is chosen ([customisation.md](customisation.md) rule 20). There is no switch per pack.

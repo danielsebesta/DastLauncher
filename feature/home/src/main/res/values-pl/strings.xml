@@ -100,8 +100,6 @@
   <string name="home_add_favourites_search">Szukaj aplikacji</string>
   <string name="home_add_favourites_no_match">Brak pasujących aplikacji</string>
   <string name="home_shortcut_state">Skrót</string>
-  <string name="home_shortcut_work_state">Skrót służbowy</string>
-  <string name="home_shortcut_paused_state">Skrót, wstrzymany</string>
   <string name="home_shortcut_action_options">Opcje skrótu</string>
   <string name="home_shortcut_removed_from_list">Usunięto %1$s z listy</string>
   <string name="home_shortcut_removed_from_favourites">Usunięto %1$s z ulubionych</string>

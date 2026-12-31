@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">%1$s menüjének megnyitása</string>
   <string name="apppopup_app_options">Alkalmazásműveletek</string>
   <string name="apppopup_shortcut_options">Parancsikon műveletei</string>
+  <string name="apppopup_shortcut_of">Parancsikon: %1$s</string>
   <string name="apppopup_undo">Visszavonás</string>
   <string name="apppopup_notice_search_only">Csak kereséssel található meg</string>
   <string name="apppopup_notice_never">Mindenhol elrejtve. Itt találja: Beállítások › Kezdőképernyő › Rejtett alkalmazások</string>

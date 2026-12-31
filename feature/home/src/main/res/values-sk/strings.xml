@@ -100,8 +100,6 @@
   <string name="home_add_favourites_search">Hľadať aplikácie</string>
   <string name="home_add_favourites_no_match">Nenašli sa žiadne aplikácie</string>
   <string name="home_shortcut_state">Skratka</string>
-  <string name="home_shortcut_work_state">Pracovné, skratka</string>
-  <string name="home_shortcut_paused_state">Skratka, pozastavená</string>
   <string name="home_shortcut_action_options">Možnosti skratky</string>
   <string name="home_shortcut_removed_from_list">Odstránené zo zoznamu: %1$s</string>
   <string name="home_shortcut_removed_from_favourites">Odstránené z obľúbených: %1$s</string>

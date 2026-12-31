@@ -66,6 +66,7 @@
   <string name="apppopup_open_app_sheet">Open menu for %1$s</string>
   <string name="apppopup_app_options">App options</string>
   <string name="apppopup_shortcut_options">Shortcut options</string>
+  <string name="apppopup_shortcut_of">%1$s shortcut</string>
   <string name="apppopup_undo">Undo</string>
   <string name="apppopup_notice_search_only">Search only</string>
   <string name="apppopup_notice_never">Hidden everywhere. Find it in Settings › Home screen › Hidden apps</string>

@@ -10,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -44,6 +45,7 @@ internal fun FolderMemberRow(
             },
         )
     }
+    val origin = member.ownerName?.let { stringResource(R.string.apppopup_shortcut_of, it) }
     Column(modifier.fillMaxWidth().memberSwipe(row, member.kind, swipe)) {
         PopupRow(
             label = member.name,
@@ -55,7 +57,7 @@ internal fun FolderMemberRow(
             ),
             leading = { icon(member) },
             modifier = if (actions.isEmpty()) {
-                Modifier
+                Modifier.semantics { if (origin != null) stateDescription = origin }
             } else {
                 Modifier.onContextMenuKey { row.openPopup(held = false) }.semantics { customActions = actions }
             },

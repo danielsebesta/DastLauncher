@@ -19,12 +19,19 @@ data class HomeShortcut(
     val state: ResolvedShortcut.State,
     val isProfilePaused: Boolean = false,
     val customIconEntryId: AppEntryId? = null,
+    val isWebApp: Boolean = false,
 ) {
     val isDimmed: Boolean
         get() = isProfilePaused || state != ResolvedShortcut.State.Ready
 
     val stableKey: String
         get() = key.stableId
+
+    val originLabel: String?
+        get() = ownerLabel.takeUnless { isWebApp }
+
+    val originEntryId: AppEntryId?
+        get() = ownerEntry?.id.takeIf { profileKind == ProfileKind.Personal && !isWebApp }
 
     override fun toString(): String = "HomeShortcut(profileKind=$profileKind, isListed=$isListed, count=1)"
 }

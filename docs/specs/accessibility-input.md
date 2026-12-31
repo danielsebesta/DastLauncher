@@ -1,8 +1,7 @@
 # Keyboard, gamepad and assistive input
 
-Status: rules 1 to 11 are implemented, except where a rule says planned. Rules 12 to 14 are targets that the audit in
-../research/input-and-assistive-audit.md still has to deliver. Every gesture already has a non-gesture alternative
-(AGENTS.md). This spec adds the input methods other than touch.
+Status: rules 1 to 11 are built, except where a rule says planned. Rules 12 to 14 are targets that are not fully met
+yet. Every gesture already has a non-gesture alternative (AGENTS.md). This spec adds the input methods other than touch.
 
 ## Rules
 
@@ -30,7 +29,7 @@ Status: rules 1 to 11 are implemented, except where a rule says planned. Rules 1
    They work whichever control on Home has focus (`Modifier.sendsSectionKeys`, and `sendsSectionKeysBeforeScrolling` on the column, which
    would otherwise scroll by a page); a focused rail answers first (rule 7).
 6. **Long-press equivalent.** Shift+Enter, Shift+F10, Menu and gamepad X do what a long press does on the focused
-   control: a row opens its popup, the Dast Button opens its chooser, empty space opens home's menu. Both phases of the
+   control: a row opens its Row popup ("More options" in it opens the App sheet), the Dast Button opens its chooser, empty space opens home's menu. Both phases of the
    key are consumed, so the Enter release does not also click.
 7. **Rail.** A focused alphabet rail (the rail on home and the one in the widget picker) moves as follows (`RailKeys`):
    - Up and Down, L1 and R1: one entry;
@@ -51,10 +50,10 @@ Status: rules 1 to 11 are implemented, except where a rule says planned. Rules 1
 12. *(planned)* **Windows.** Sheets and dialogs are their own windows and bypass the activity: gamepad A and the stick
     need the same translation there.
 13. **No gesture as the only path, no timed control.**
-    - Every swipe, drag and long press has a semantics action (see the audit).
+    - Every swipe, drag and long press has a semantics action.
     - 48 dp is the smallest target (`Sizes.MinTouchTarget`).
     - The long-press time is the system's.
-    - No control disappears on a timer. The usage breaker always offers "Skip the pause".
+    - No control disappears on a timer. The usage breaker always offers "Skip pause".
 14. **Not by color or sound alone.** Selected, paused, new and error states use text, an icon or a semantics state as
     well as color. Haptics are optional and never the only feedback. Nothing is communicated by sound.
 

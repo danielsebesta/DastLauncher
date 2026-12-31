@@ -30,12 +30,13 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 
 ### Rail
 
-- Fixed strip **40 dp** wide at the thumb edge; transparent, no background.
-- Glyphs: only sections that exist, a star at the top (favorites) and a small circle at the bottom (`#`).
+- Strip **48 dp** wide at the thumb edge, up to 64 dp with large letters; transparent, no background.
+- Glyphs: a star at the top (favorites), the sections that exist, `#` after the letters and a gear at the bottom
+  (Settings).
 - The rail spans from under the status bar to above the action button (section 3). With few entries or less letter
   spacing, it is shorter and keeps its lower end (home-and-rail.md rule 21).
 - Scrubbing:
-  - glyphs move sideways only, in a bell curve whose peak stays **72 dp** ahead of the finger;
+  - glyphs bow sideways in a bell curve whose peak starts at 25 % of the safe width and stays ahead of the finger;
   - the letter bubble is level with the finger, **11 dp** beyond the peak, so the thumb never covers it
     (home-and-rail.md rules 28 and 29);
   - haptic tick on each section change.
@@ -77,7 +78,7 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 
 ## 3. The action button (bottom corner on the thumb side)
 
-This replaces the "No FAB" line in `docs/PLAN.md` section 4 (a deliberate change by the maintainer).
+A deliberate change by the maintainer: the first plan had no floating action button.
 
 - 56 dp, `primaryContainer` / `onPrimaryContainer`, bottom corner on the thumb side, `navigationBarsPadding()` + 16 dp
   from the bottom, 20 dp from the side edge.
@@ -99,17 +100,17 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (a deliberate change
 |---|---|
 | Swipe up anywhere on home | Search, keyboard up at once, field at the bottom above the keyboard |
 | Swipe down anywhere on home | notification shade (#73); never conflicts with the list scroll |
-| Swipe a row toward the thumb | Row popup (shortcuts, notifications, widget) growing from the row |
+| Swipe a row to either side | Row popup (shortcuts, notifications, widget) growing from the row |
 | Long-press a row | App sheet (rename, change icon, hide, remove from favorites, info, uninstall) |
 | Home key while on home at rest | Search after 1500 ms settle (D3, #73); closes an open sheet/list first |
-| Long-press empty space or the header | launcher settings / edit favorites |
+| Long-press empty space | Home menu (search, app list, widgets, settings and more) |
+| Long-press the header | Header menu (clock style, calendar, battery, weather and more) |
 | Touch and drag the rail strip | scrub the A–Z list |
 
 ## 5. Layers: wallpaper, dimming, Material You scrim
 
 1. **Wallpaper**: always visible behind home (`Theme.Wallpaper`, transparent Compose root, no opaque `Surface`).
-2. **Home dim**: optional, by default about 20–30 % black or a soft vertical gradient behind text only; adjustable in
-   settings (0–60 %). On light wallpapers, on-wallpaper text gets a light shadow.
+2. **Home dim**: a black layer, 25 % by default; adjustable in settings (0–80 %). On light wallpapers, on-wallpaper text gets a light shadow.
 3. **One Material You overlay** for the scrub, the A–Z list and search:
    - `surface` from the dynamic scheme at 77–78 % (home-and-rail.md rule 31);
    - animated in once (about 200 ms, effects spec), so the wallpaper still shows through and body text keeps 4.5:1 on a
@@ -123,8 +124,8 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (a deliberate change
 - Rows stay plain on the wallpaper. Color is in the controls: action button, letter bubble, active rail glyph,
   notification dot, media card, search field, sheet containers. All of it comes from the dynamic scheme (API 31+), with
   the fallback palette below.
-- Themed (monochrome) icons on API 33+ when the user enables them, tinted to `secondaryContainer` /
-  `onSecondaryContainer`; one shared icon mask for adaptive icons; legacy icons without a white plate.
+- Themed (single-color) icons are the default on every API level ([customisation.md](customisation.md) rule 20), tinted
+  to `secondaryContainer` / `onSecondaryContainer`; one shared icon mask for adaptive icons; legacy icons without a white plate.
 - Sheets and the search surface: 28 dp corners, `surfaceContainer`.
 - A sheet's title is `SheetTitle`: `titleLarge` with heading semantics, 16 dp from the sides and 12 dp below the drag
   handle, with its content 16 dp below it (a subtitle or a search field that belongs to the title sits closer). The name
@@ -160,8 +161,8 @@ This replaces the "No FAB" line in `docs/PLAN.md` section 4 (a deliberate change
 
 ## 8. Settings entry points
 
-- `SettingsActivity` (its own activity, opaque M3 Expressive theme) with these groups: Appearance and wallpaper, Icons
-  and font, Button and gestures, Favorites and hidden apps, Notifications and glance, Backup.
+- `SettingsActivity` is its own activity with an opaque M3 Expressive theme. Its groups are listed in
+  [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 25.
 - Reached from: the last item of the A–Z list, the launcher's own app entry, long-press on empty home space, and search
   ("DastLauncher settings").
 
@@ -214,7 +215,7 @@ gesture and three-button navigation.
 
 - A notification whose `Ranking.matchesInterruptionFilter()` is false (suppressed by DND / modes) gets no row badge or
   preview on home; setting "Respect Do Not Disturb", default on. It still appears in the Row popup.
-- `NotificationManager.currentInterruptionFilter` drives a small moon glyph in the header's context line while DND is on.
+- `NotificationManager.currentInterruptionFilter` drives a small moon glyph on the header's date line while DND is on.
 - Bedtime switches the system to dark and suspends apps; the two rules above cover it.
 - Battery saver (`PowerManager.isPowerSaveMode`, `ACTION_POWER_SAVE_MODE_CHANGED`): with "Follow system" the theme goes
   dark; heavy effects pause (wallpaper zoom, rail wave animation reduced, no return pulse).

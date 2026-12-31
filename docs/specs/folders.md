@@ -20,7 +20,7 @@ A folder groups apps into one named favorites row, so a set of related apps take
    `:feature:apppopup` (app-popup rule 35). A folder has no Row popup and no App sheet of its own. The sheet is the
    centered card of the Row popup: 28 dp corners on `surfaceContainerHigh`, equal margins, at most 360 dp wide. The rail
    moves out of the way while the sheet is open.
-3. **Folder sheet.** It has a header with the name and member count, the member rows, and **Rename**, **Edit members**
+3. **Folder sheet.** It has a header with the name and member count, the member rows, and **Rename**, **Edit apps**
    and **Delete folder** (app-popup rules 36–39). Every change applies at once. The home host handles the sheet's
    events:
    - A tap on a member launches it and closes the sheet.
@@ -54,7 +54,7 @@ A folder groups apps into one named favorites row, so a set of related apps take
    - Launching anything from the popup leaves both (app-popup rule 37).
    - A swipe on a pinned shortcut member opens its Shortcut sheet on release at 72 dp.
    - A vertical drag scrolls the sheet, and a long-press keeps its App sheet.
-   - In Edit members the swipe does nothing.
+   - In Edit apps the swipe does nothing.
    - Home and the sheet share one definition of the swipe's distances and bias (`RowSwipeRule` in `:core:ui`).
 8. **Storage.** `:data:library` keeps folders with the favorites (`FolderDao`, `LibraryStore.createFolder` and the
    other folder calls, including `moveFolderMember`). So folders survive a restart and are wiped on a fresh install
@@ -77,9 +77,9 @@ A folder groups apps into one named favorites row, so a set of related apps take
 4. "New folder" from an App sheet adds a folder that holds that app. The picker checks and unchecks membership.
 5. A Private Space app has no Folder action and never becomes a member.
 6. Swiping an app member opens its Row popup while the finger moves. Moving back or a cancel folds it. Closing it
-   leaves the sheet open and unchanged. In Edit members the swipe does nothing. TalkBack offers the same as an action.
+   leaves the sheet open and unchanged. In Edit apps the swipe does nothing. TalkBack offers the same as an action.
 
 ## 5. Not yet
 
 - Undo after the last member is removed or the folder is deleted (app-popup rule 39): the sheet closes without one.
-- Pinned shortcuts as members and as favorite rows, and folders in the app list (parity P11).
+- Pinned shortcuts as members and as favorite rows, and folders in the app list.

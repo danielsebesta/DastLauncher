@@ -216,7 +216,7 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
                     profileKind = profile.kind,
                     profileSerial = profile.serial,
                     state = state,
-                    isWebApp = info.isOnlyPinned && browsers.contains(key.packageName),
+                    isWebApp = info.isOnlyPinned && browsers.mayInclude(key.packageName),
                 ),
                 info = info,
                 user = user,

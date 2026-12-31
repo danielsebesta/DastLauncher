@@ -11,8 +11,17 @@ import javax.inject.Inject
 internal class InstalledBrowsers @Inject constructor(@ApplicationContext context: Context) {
     private val packageManager = context.packageManager
 
+    fun mayInclude(packageName: String): Boolean = !isVisible(packageName) || opensAnyWebPage(packageName)
+
+    private fun isVisible(packageName: String): Boolean = try {
+        packageManager.getPackageInfo(packageName, 0)
+        true
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
+    }
+
     @SuppressLint("QueryPermissionsNeeded")
-    fun contains(packageName: String): Boolean =
+    private fun opensAnyWebPage(packageName: String): Boolean =
         packageManager.queryIntentActivities(anyWebPage.setPackage(packageName), PackageManager.MATCH_ALL).isNotEmpty()
 
     private val anyWebPage: Intent

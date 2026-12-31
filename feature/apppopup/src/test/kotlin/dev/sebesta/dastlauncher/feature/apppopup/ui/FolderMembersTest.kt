@@ -8,6 +8,7 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -101,8 +102,33 @@ class FolderMembersTest {
             }
         }
 
-        compose.onNodeWithText("Cart")
-            .assert(hasStateDescription(context.getString(R.string.apppopup_shortcut_of, "Alza")))
+        compose.onNodeWithText("Cart").assert(hasStateDescription("Alza shortcut"))
+    }
+
+    @Test
+    fun twoQuickActionsWithOneNameStayApartWhileEditing() {
+        compose.setContent {
+            DastLauncherTheme {
+                FolderMemberBlock(
+                    members = listOf("Alza", "Lidl").map { app ->
+                        member(app, "Cart").copy(kind = FolderMember.Kind.Shortcut, ownerName = app)
+                    },
+                    editing = true,
+                    onEvent = { events += it },
+                    onAddApps = {},
+                    onDone = {},
+                )
+            }
+        }
+
+        listOf(R.string.apppopup_remove_member, R.string.apppopup_move_member).forEach { control ->
+            listOf("Alza shortcut", "Lidl shortcut").forEach { origin ->
+                compose.onNode(
+                    hasContentDescription(context.getString(control, "Cart")) and hasStateDescription(origin),
+                )
+                    .assertExists()
+            }
+        }
     }
 
     @Test

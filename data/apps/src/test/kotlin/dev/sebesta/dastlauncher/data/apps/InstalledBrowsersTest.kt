@@ -23,14 +23,19 @@ class InstalledBrowsersTest {
     fun `an app that opens any web page is a browser`() {
         install("dev.example.browser", webFilter())
 
-        assertTrue(browsers.contains("dev.example.browser"))
+        assertTrue(browsers.mayInclude("dev.example.browser"))
     }
 
     @Test
     fun `an app that opens only its own links is not a browser`() {
         install("dev.example.shop", webFilter().apply { addDataAuthority("shop.example", null) })
 
-        assertFalse(browsers.contains("dev.example.shop"))
+        assertFalse(browsers.mayInclude("dev.example.shop"))
+    }
+
+    @Test
+    fun `an app that only another profile has may be a browser`() {
+        assertTrue(browsers.mayInclude("dev.example.work"))
     }
 
     private fun webFilter() = IntentFilter(Intent.ACTION_VIEW).apply {

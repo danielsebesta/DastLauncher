@@ -1,122 +1,76 @@
-# Privacy statement
+# Privacy Policy
 
-DastLauncher is designed to collect nothing.
+*Last updated: December 31, 2026 · Applies to DastLauncher 0.2.0*
 
-- **No network access.** The app declares no `INTERNET` permission,
-  so Android itself prevents it from opening network connections.
-  There is no server, no account, no sign-in, and no cloud sync.
-- **No telemetry or analytics.** No usage statistics, crash reports,
-  advertising identifiers, or diagnostics are sent anywhere, because
-  there is nowhere for them to be sent.
-- **No third-party trackers.** The app does not embed advertising or
-  analytics SDKs.
+Hi, I'm Daniel. I make DastLauncher.
 
-If a future version changes any of the above, this document and
-the permission list must be changed publicly before that version
-is released.
+**The short version:** I don't collect any of your data. DastLauncher has no internet permission, so it can't go online or send me anything. There are no ads, accounts, analytics, or trackers.
 
-## What stays on the device
+## What DastLauncher saves on your phone
 
-All data the launcher has stays in the app's private storage on
-your phone unless you explicitly export it:
+- **Your setup:** settings, favorites, folders, custom names, hidden apps, icons, widgets, and focus modes.
+- **App launches:** which apps you open from DastLauncher, with a score and the last time you opened each one. This powers suggestions and sorting.
+- **Search ranking:** which shortcuts, settings, and contacts you open from search. For a contact, it saves Android's ID for that contact, not the name or number. What you type is never saved.
+- **Notification rules:** the app's package name, your choice, and a scrambled channel ID. Notification text is never saved.
+- **Weather:** the last update from your weather app, including the place name if the app sends one.
+- **Bluetooth:** the address, name, and icon of devices you customize or pin.
+- **NFC tags:** the ID of a tag you link to a focus mode.
+- **Crash log:** technical details about the last crash and your phone model. It stays on your phone unless you copy and share it.
 
-- **Launcher settings and layout** — your configuration, folders,
-  icon choices, and similar preferences.
-- **App usage information** — if you grant usage access (see below),
-  the launcher can read how recently and how often apps were used in
-  order to order and surface them. This is read from Android on the
-  device and is not transmitted anywhere.
-- **Notification content** — notification features operate on
-  notifications delivered to the device. Notification text is
-  sensitive: it is handled on-device only and must never be written
-  into backups or logs. If you turn on **Group quiet notifications**, the launcher
-  dismisses eligible low-priority notifications after Android posts a silent
-  summary with counts only. You may briefly see the original. The list and
-  opening actions stay in memory and are lost when notification access is
-  disconnected or the launcher process stops. Turning the option off stops
-  future grouping. Android cannot restore dismissed originals.
-  An explicit summary rule can also group eligible notifications of normal
-  importance. Rules stay on this device. They store the personal app's package
-  name, the choice and, for a channel, a fingerprint of its identifier.
-  Notification text and channel names are never saved. Rules stay out of backups.
-  When you snooze a notification, Android handles its return. DastLauncher
-  keeps no copy for later delivery.
-- **Contacts matched in search** — if you grant the contacts
-  permission, search can match contact names in memory so you can
-  find people alongside apps. Contacts are not copied into the
-  launcher's storage and are not transmitted anywhere.
-- **Private Space / private profile** — where Android provides a
-  private profile, the launcher must not surface its apps, icons, or
-  content outside the places Android itself exposes them, and must
-  respect the profile being locked or hidden. The launcher does not
-  copy private-profile data into its own storage, backups, or logs.
-  This is discretion in the UI, not a security boundary against
-  someone who can unlock the device.
+DastLauncher also keeps temporary files, such as app icons, so it runs faster. Android's automatic cloud backup is turned off for all of this.
 
-## Backups are user-controlled
+## What stays in memory only
 
-Backup and restore work with files you choose: you decide whether to
-create a backup, what password protects it, and where the file goes
-(local storage, a computer, a cloud drive you pick). The launcher
-does not upload backups anywhere by itself. Anyone who obtains a
-backup file and its password can read what is in it, so store it
-like you would any other personal file. Notification content and
-Private Space data do not belong in backups.
+DastLauncher uses these while it runs and doesn't save them:
 
-## Permissions and why they exist
+- Notification text and sender pictures
+- Contact names, numbers, and photos
+- Calendar events
+- Your step count
 
-The setup guide explains four of them and asks for a clear yes or no to
-each. Everything else is requested only by the feature that needs it.
-If you decline one, the feature that needs it is limited or stays off, and
-the rest of the launcher works:
+## Permissions
 
-- **Notification access** — an access you grant in Android system
-  settings. Shows message previews, unread counts and the music
-  player. Notification text stays in memory and is never saved.
-- **Usage access (`PACKAGE_USAGE_STATS`)** — an app-op you grant in
-  Android system settings, not a runtime prompt. Lets the launcher
-  suggest the apps you use most, order apps by recent/frequent use and
-  show screen-time style information. Without it, ordering falls back
-  to non-usage signals.
-- **Calendar (`READ_CALENDAR`)** — shows your next event under the
-  clock and finds events in search. Events are read when shown and are
-  not stored.
-- **Nearby devices (`BLUETOOTH_CONNECT`, Android 12 and newer)** — optional
-  permission for the Bluetooth battery display. If you decline or revoke
-  access, the display is unavailable. The launcher never scans for devices.
-- **Steps (`android.permission.health.READ_STEPS`)** — shows today's
-  number of steps from Health Connect next to the date, on Android 14
-  and newer. Off until you turn it on. The number is read only while
-  the home screen or Settings is open, stays in memory, and is never
-  saved, backed up or sent. No other health data is read, and nothing
-  is written to Health Connect.
-- **Contacts (`READ_CONTACTS`)** — lets search match contact names
-  in memory. Nothing is written to disk from your contacts. Without
-  it, search simply does not return people.
-- **Access hidden profiles (`ACCESS_HIDDEN_PROFILES`)** — lets the
-  private profile appear through Android's launcher APIs on versions
-  that require it, together with the home role. It does not grant
-  access to the contents of private-profile apps.
-- **Home role** — a launcher has to be the default home app.
-  Android asks you to confirm this.
+All of these are optional. If you say no, only that feature stops working. The setup guide asks about the first four.
 
-The app intentionally does not request `INTERNET` or the broad
-`QUERY_ALL_PACKAGES` package-visibility permission. The launcher
-discovers launchable apps and icon packs through narrow intent
-queries instead.
+| Permission | What it's for |
+|---|---|
+| **Notification access** | Message previews, unread counts, replies, and the music player |
+| **Usage access** | Better app suggestions and screen time |
+| **Calendar** | Your next event under the clock |
+| **Nearby devices (Bluetooth)** | Battery level of your headphones or watch. DastLauncher never scans for devices. |
+| **Contacts** | Finding people in search |
+| **Steps (Health Connect)** | Today's step count. DastLauncher reads no other health data and never writes any. |
+| **Send notifications** | The notification summary |
+| **Accessibility service** | Locking the screen with a gesture. It can't read your screen. |
 
-<!-- Maintainer: before first release, re-check this list line by
-     line against the merged release manifest. This draft is grounded
-     in the module manifests available offline at writing time; the
-     app module manifest was not part of that snapshot. -->
+Android grants a few basic permissions on its own. They let DastLauncher open the notification shade, read NFC tags for focus modes, ask Android to uninstall an app you choose, and show your Private Space when DastLauncher is your home app.
 
-## Data deletion
+## A few things worth knowing
 
-Uninstalling the app removes its private storage from the device.
-Backup files you exported are yours and remain wherever you put
-them until you delete them. There is no account to close and no
-server-side data to request deletion of, because none exists.
+**Weather without internet?** Yes. Another app on your phone, such as Breezy Weather, gets the forecast and passes it to DastLauncher.
 
-## Changes to this statement
+**Quiet notifications.** If you turn on grouping, DastLauncher posts one silent summary and then dismisses the originals. You may see an original for a moment. The list is only in memory, so it's lost if DastLauncher restarts, and Android can't bring the originals back.
 
-Changes to this statement are recorded in the repository history.
+**Private Space.** DastLauncher never saves or backs up anything about your private apps. It keeps them out of sight, but it can't protect them from someone who can unlock your phone.
+
+**Other apps.** When you search the web, reply to a message, call someone, or open an app, that app takes over and its own privacy policy applies. The same goes for widgets. DastLauncher asks before it first sends a search to a search engine. If you picked System web search and no app on your phone can handle it, the search opens in DuckDuckGo without asking.
+
+## Backups
+
+DastLauncher only makes a backup when you ask, and you choose where to save it. **Backups aren't encrypted unless you set a password.** Without one, anyone who gets the file can read it.
+
+Backups never include notifications, contacts, app launch history, weather updates, or anything from Private Space. NFC tag IDs are included only if you set a password.
+
+## Deleting your data
+
+Uninstall DastLauncher or clear its data in Android settings, and everything it saved is gone. Backup files stay where you put them until you delete them. I have nothing to delete because I never had your data.
+
+## This website
+
+dastlauncher.app has no ads, analytics, or cookies. It remembers your language in your browser. The site runs on GitHub Pages, and [GitHub logs visitors' IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) for security.
+
+## Changes and contact
+
+If this policy changes, I'll update the date at the top. You can see [every past version on GitHub](https://github.com/danielsebesta/DastLauncher/commits/main/docs/privacy.md).
+
+Questions? [Open an issue](https://github.com/danielsebesta/DastLauncher/issues) or email [daniel@sebesta.dev](mailto:daniel@sebesta.dev). Please don't post private information in a public issue.

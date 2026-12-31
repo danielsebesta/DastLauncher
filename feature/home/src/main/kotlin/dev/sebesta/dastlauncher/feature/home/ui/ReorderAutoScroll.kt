@@ -1,7 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.scrollBy
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.unit.Density
 import kotlinx.coroutines.CoroutineScope
@@ -9,7 +9,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 internal class ReorderAutoScroll(
-    private val listState: LazyListState,
+    private val listState: ScrollableState,
     private val onScrolled: (Float) -> Unit,
 ) {
     private var scope: CoroutineScope? = null

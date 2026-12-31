@@ -131,7 +131,11 @@ sealed interface SettingsEvent {
 
     data object OpenAccessibilitySettingsRequested : SettingsEvent
 
-    data object OpenHomeSettingsRequested : SettingsEvent
+    sealed interface HomeAppEvent : SettingsEvent
+
+    data object OpenHomeSettingsRequested : HomeAppEvent
+
+    data object TryHomeRequested : HomeAppEvent
 
     data object OpenAppInfoRequested : SettingsEvent
 

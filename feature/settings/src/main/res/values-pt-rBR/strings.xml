@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">App padrão da tela inicial</string>
   <string name="settings_home_group_screen">Tela inicial</string>
   <string name="settings_home_app_is_not_home">Não definido como padrão</string>
+  <string name="settings_try_home_title">Experimentar o DastLauncher</string>
+  <string name="settings_try_home_summary">Abra a tela inicial sem defini-la como padrão</string>
   <string name="settings_thumb_side_title">Posição</string>
   <string name="settings_thumb_side_left">À esquerda</string>
   <string name="settings_thumb_side_right">À direita</string>
@@ -399,8 +401,9 @@
   <string name="wizard_look_text">As cores vêm do seu papel de parede. Escolha o formato dos ícones.</string>
   <string name="wizard_look_demo">Demonstração: os ícones dos seus apps no formato escolhido e as cores do seu papel de parede</string>
   <string name="wizard_home_title">Defina como sua tela inicial</string>
-  <string name="wizard_home_text">O DastLauncher precisa ser o app padrão da tela inicial. Seus apps, papel de parede e arquivos ficam como estão. Você pode voltar ao launcher anterior quando quiser.</string>
+  <string name="wizard_home_text">Defina o DastLauncher como app padrão da tela inicial ou experimente primeiro. Seus apps, papel de parede e arquivos ficam como estão. Você pode voltar ao launcher anterior quando quiser.</string>
   <string name="wizard_home_set">Definir como app da tela inicial</string>
+  <string name="wizard_home_try">Experimentar primeiro</string>
   <string name="wizard_home_settings">Abrir configurações do sistema</string>
   <string name="wizard_home_done_title">Tudo pronto</string>
   <string name="wizard_home_done_text">O DastLauncher agora é sua tela inicial.</string>

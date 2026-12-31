@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -64,7 +64,7 @@ internal fun SettingsEntryRow(
 
 private const val SETTINGS_ICON_GEAR_SHARE = 0.62f
 
-internal fun LazyListScope.settingsSection(
+internal fun LazyGridScope.settingsSection(
     sectionCount: Int,
     onOpenSettings: () -> Unit,
     mask: ColumnMask,
@@ -73,7 +73,7 @@ internal fun LazyListScope.settingsSection(
 ) {
     val settingsEntry = sectionCount + 1
     val alpha = mask.alphaLambda(rowEntry = settingsEntry)
-    item(key = "section:$SETTINGS_RAIL_KEY", contentType = "section-header") {
+    item(key = "section:$SETTINGS_RAIL_KEY", span = FullHomeRow, contentType = "section-header") {
         val label = stringResource(R.string.home_settings_row)
         Box(Modifier.padding(horizontalPadding)) {
             SectionHeader(
@@ -85,7 +85,7 @@ internal fun LazyListScope.settingsSection(
             )
         }
     }
-    item(key = SETTINGS_RAIL_KEY, contentType = "settings-row") {
+    item(key = SETTINGS_RAIL_KEY, span = FullHomeRow, contentType = "settings-row") {
         Box(Modifier.padding(horizontalPadding)) {
             SettingsEntryRow(alpha, onOpenSettings, thumbSide = thumbSide)
         }

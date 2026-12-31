@@ -91,7 +91,7 @@ import dev.sebesta.dastlauncher.feature.home.data.favouriteRows
 import dev.sebesta.dastlauncher.feature.home.data.homeListSections
 import dev.sebesta.dastlauncher.feature.home.data.homeShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.iconChoiceId
-import dev.sebesta.dastlauncher.feature.home.data.pinnedShortcutIds
+import dev.sebesta.dastlauncher.feature.home.data.starredShortcutIds
 import dev.sebesta.dastlauncher.feature.home.data.toFolderDeletedAction
 import dev.sebesta.dastlauncher.feature.home.data.undoModeEntry
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
@@ -216,10 +216,6 @@ class HomeViewModel @Inject internal constructor(
         data = rowPopupData,
         scope = viewModelScope,
         publish = { change -> local.update { it.copy(rowPopup = change(it.rowPopup)) } },
-        onEmpty = { app, felt ->
-            if (!felt) local.update { it.copy(popupFallbacks = it.popupFallbacks + 1) }
-            sheet.open(app)
-        },
         onLaunch = { app ->
             folders.close()
             launches.launch(app, bounds = null)
@@ -744,8 +740,7 @@ class HomeViewModel @Inject internal constructor(
             rowPopups.close()
         },
         memberPopup = MemberPopupCalls(
-            open = { app, row, held -> rowPopups.open(app, row, held) },
-            release = { rowPopups.onReleased() },
+            open = { app, row -> rowPopups.open(app, row) },
             fold = { rowPopups.close() },
         ),
         openShortcutSheet = { shortcut, folderId ->
@@ -1127,8 +1122,10 @@ class HomeViewModel @Inject internal constructor(
                     moveFavourite(event.movedKey, event.anchorKey)
                 }
 
-            HomeEvent.OptionsUndone ->
-                if (pendingUndoKind == UndoAnnouncementKind.AppHidden) undoTapped()
+            HomeEvent.OptionsUndone -> when {
+                local.value.sheet.notice == OptionsNotice.ShortcutUnpinned -> sheet.undoShortcutRemoval()
+                pendingUndoKind == UndoAnnouncementKind.AppHidden -> undoTapped()
+            }
 
             else -> return false
         }
@@ -1143,9 +1140,7 @@ class HomeViewModel @Inject internal constructor(
                 sheet.open(event.app)
             }
 
-            is HomeEvent.RowPopupRequested -> rowPopups.open(event.app, event.bounds, event.held)
-
-            HomeEvent.RowPopupReleased -> rowPopups.onReleased()
+            is HomeEvent.RowPopupRequested -> rowPopups.open(event.app, event.bounds)
 
             HomeEvent.RowPopupDismissed -> rowPopups.close()
 
@@ -1618,7 +1613,6 @@ class HomeViewModel @Inject internal constructor(
             },
             message = local.message,
             restRequests = local.restRequests,
-            popupFallbacks = local.popupFallbacks,
             homePressRequest = local.homePressRequest,
             lockRequests = local.lockRequests,
             underlyingFavouriteItems = stable.underlyingFavouriteItems,
@@ -1893,7 +1887,7 @@ class HomeViewModel @Inject internal constructor(
             notice.iconPacks.packs,
             notice.iconPacks.drawableNames,
         ),
-        pinnedShortcutIds = pinnedShortcutIds(
+        pinnedShortcutIds = starredShortcutIds(
             this,
             rows.library.favourites,
             rows.library.folders,
@@ -2022,7 +2016,6 @@ class HomeViewModel @Inject internal constructor(
         val notHomeCardDismissed: Boolean = false,
         val restRequests: Int = 0,
         val homePressRequest: HomePressRequest = HomePressRequest(),
-        val popupFallbacks: Int = 0,
         val lockRequests: Int = 0,
         val launchHistory: List<LaunchHistoryEntry> = emptyList(),
         val dismissedSuggestions: Set<AppKey> = emptySet(),
@@ -2049,7 +2042,6 @@ class HomeViewModel @Inject internal constructor(
             notHomeCardDismissed = notHomeCardDismissed,
             restRequests = if (keepPlace) restRequests else restRequests + 1,
             homePressRequest = homePressRequest,
-            popupFallbacks = popupFallbacks,
             lockRequests = lockRequests,
             launchHistory = launchHistory,
             dismissedSuggestions = dismissedSuggestions,

@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">Domyślna aplikacja ekranu głównego</string>
   <string name="settings_home_group_screen">Ekran główny</string>
   <string name="settings_home_app_is_not_home">Nie ustawiono jako domyślnej</string>
+  <string name="settings_try_home_title">Wypróbuj DastLauncher</string>
+  <string name="settings_try_home_summary">Otwórz ekran główny bez ustawiania go jako domyślny</string>
   <string name="settings_thumb_side_title">Pozycja</string>
   <string name="settings_thumb_side_left">Po lewej</string>
   <string name="settings_thumb_side_right">Po prawej</string>
@@ -452,8 +454,9 @@
   <string name="wizard_look_text">Kolory pochodzą z tapety. Wybierz kształt ikon.</string>
   <string name="wizard_look_demo">Demo: ikony Twoich aplikacji w wybranym kształcie i kolory tapety</string>
   <string name="wizard_home_title">Ustaw DastLauncher jako ekran główny</string>
-  <string name="wizard_home_text">DastLauncher musi być domyślną aplikacją ekranu głównego. Aplikacje, tapeta i pliki pozostaną bez zmian. W każdej chwili możesz wrócić do poprzedniego launchera.</string>
+  <string name="wizard_home_text">Ustaw DastLauncher jako domyślną aplikację ekranu głównego albo najpierw go wypróbuj. Aplikacje, tapeta i pliki pozostaną bez zmian. W każdej chwili możesz wrócić do poprzedniego launchera.</string>
   <string name="wizard_home_set">Ustaw jako ekran główny</string>
+  <string name="wizard_home_try">Najpierw wypróbuj</string>
   <string name="wizard_home_settings">Otwórz ustawienia systemowe</string>
   <string name="wizard_home_done_title">Jesteś u siebie</string>
   <string name="wizard_home_done_text">DastLauncher jest teraz Twoim ekranem głównym.</string>

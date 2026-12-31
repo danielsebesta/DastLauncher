@@ -139,7 +139,8 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
 
         Snapshot.withMutableSnapshot { state = SettingsPreviewData.root.copy(isHomeApp = false) }
         action.assertIsDisplayed().performClick()
-        assertEquals(SettingsEvent.OpenHomeSettingsRequested, events.single())
+        composeRule.onNodeWithText("Try DastLauncher").assertIsDisplayed().performClick()
+        assertEquals(listOf(SettingsEvent.OpenHomeSettingsRequested, SettingsEvent.TryHomeRequested), events)
 
         Snapshot.withMutableSnapshot { state = SettingsPreviewData.root }
         action.assertDoesNotExist()

@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
@@ -42,7 +42,7 @@ class HomeGesturesTest {
         thumbSide = ThumbSide.Right,
         look = RailLook(spacingPercent = 100),
     )
-    private val column = HomeColumnState(LazyListState(), scope)
+    private val column = HomeColumnState(LazyGridState(), scope)
     private val bounds = RowBoundsRegistry()
     private val gestures = HomeGestures(
         controller = RailController(

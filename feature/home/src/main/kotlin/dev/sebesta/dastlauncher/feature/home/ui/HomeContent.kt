@@ -175,8 +175,9 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     val menuHost = remember(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget) {
         glanceMenuHost(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget)
     }
+    val columns = if (state.editingFavourites) 1 else homeColumnCount(maxWidth, maxHeight)
     val scene =
-        HomeScene(state, metrics, entries, gestures, column, scrim, covered, loadShortcutRowIcon, returnLayer)
+        HomeScene(state, metrics, entries, gestures, column, columns, scrim, covered, loadShortcutRowIcon, returnLayer)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Ltr,
         LocalGlanceHomeMenuHost provides menuHost,

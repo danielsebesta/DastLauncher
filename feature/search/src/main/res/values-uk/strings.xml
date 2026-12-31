@@ -8,6 +8,7 @@
   <string name="search_hint_empty">Шукайте додатки, рахуйте й перетворюйте одиниці</string>
   <string name="search_suggestions_heading">Рекомендовані додатки</string>
   <string name="search_recently_installed_heading">Нещодавно встановлені</string>
+  <string name="search_recently_opened_heading">Нещодавно відкриті</string>
   <string name="search_loading_apps">Завантаження додатків</string>
   <string name="search_no_results">Немає результатів для «%1$s»</string>
   <string name="search_no_results_hint">Натисніть Enter, щоб шукати в інтернеті через браузер.</string>

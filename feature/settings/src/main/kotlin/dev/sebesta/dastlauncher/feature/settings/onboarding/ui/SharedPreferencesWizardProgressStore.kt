@@ -14,6 +14,7 @@ import javax.inject.Inject
 private const val KEY_STEP = "wizard_step"
 private const val KEY_ORIGIN = "wizard_origin"
 private const val KEY_HOME_DECLINES = "wizard_home_declines"
+private const val KEY_TRIES_FIRST = "wizard_tries_first"
 
 internal class SharedPreferencesWizardProgressStore @Inject constructor(
     @ApplicationContext context: Context,
@@ -27,12 +28,14 @@ internal class SharedPreferencesWizardProgressStore @Inject constructor(
             preferences.getString(kind.preferenceKey, null).named(AccessDecision.entries)?.let { kind to it }
         }.toMap(),
         homeDeclines = preferences.getInt(KEY_HOME_DECLINES, 0),
+        triesFirst = preferences.getBoolean(KEY_TRIES_FIRST, false),
     )
 
     override fun write(progress: WizardProgress) = preferences.edit {
         putString(KEY_STEP, progress.step.name)
         putString(KEY_ORIGIN, progress.origin?.name)
         putInt(KEY_HOME_DECLINES, progress.homeDeclines)
+        putBoolean(KEY_TRIES_FIRST, progress.triesFirst)
         progress.decisions.forEach { (kind, decision) -> putString(kind.preferenceKey, decision.name) }
     }
 
@@ -40,6 +43,7 @@ internal class SharedPreferencesWizardProgressStore @Inject constructor(
         remove(KEY_STEP)
         remove(KEY_ORIGIN)
         remove(KEY_HOME_DECLINES)
+        remove(KEY_TRIES_FIRST)
         AccessKind.entries.forEach { remove(it.preferenceKey) }
     }
 

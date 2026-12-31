@@ -32,6 +32,7 @@ internal fun RowPopupSession.toHomeRowPopup(
         notifications = notifications,
         thumbSide = thumbSide,
         notice = notice,
+        reading = !shortcutsRead,
         outOfNotifications = hadNotifications && notifications.isEmpty() && shortcutsRead,
     ),
 )
@@ -68,5 +69,5 @@ private fun AppShortcut.toPopupShortcut(pinnedIds: Set<String>) = PopupShortcut(
     rank = rank,
     manifest = isManifest,
     enabled = isEnabled,
-    pinned = isPinned || id in pinnedIds,
+    pinned = id in pinnedIds,
 )

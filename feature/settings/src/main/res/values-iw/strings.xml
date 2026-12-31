@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">אפליקציית הבית כברירת מחדל</string>
   <string name="settings_home_group_screen">מסך הבית</string>
   <string name="settings_home_app_is_not_home">לא הוגדר כברירת מחדל</string>
+  <string name="settings_try_home_title">לנסות את DastLauncher</string>
+  <string name="settings_try_home_summary">פתיחת מסך הבית בלי להגדיר אותו כברירת מחדל</string>
   <string name="settings_thumb_side_title">מיקום</string>
   <string name="settings_thumb_side_left">שמאל</string>
   <string name="settings_thumb_side_right">ימין</string>
@@ -399,8 +401,9 @@
   <string name="wizard_look_text">הצבעים מתאימים לטפט שלכם. בחרו צורה לסמלים.</string>
   <string name="wizard_look_demo">הדגמה: סמלי האפליקציות שלכם בצורה שבחרתם ובצבעי הטפט</string>
   <string name="wizard_home_title">הגדרה כמסך הבית</string>
-  <string name="wizard_home_text">צריך להגדיר את DastLauncher כאפליקציית הבית כברירת מחדל. האפליקציות, הטפט והקבצים שלכם יישארו כמו שהם, ותמיד אפשר לחזור למסך הבית הקודם.</string>
+  <string name="wizard_home_text">אפשר להגדיר את DastLauncher כאפליקציית הבית כברירת מחדל, או לנסות אותו קודם. האפליקציות, הטפט והקבצים שלכם יישארו כמו שהם, ותמיד אפשר לחזור למסך הבית הקודם.</string>
   <string name="wizard_home_set">הגדרה כאפליקציית הבית</string>
+  <string name="wizard_home_try">לנסות קודם</string>
   <string name="wizard_home_settings">פתיחת הגדרות המערכת</string>
   <string name="wizard_home_done_title">הגעתם הביתה</string>
   <string name="wizard_home_done_text">DastLauncher הוא עכשיו מסך הבית שלכם.</string>

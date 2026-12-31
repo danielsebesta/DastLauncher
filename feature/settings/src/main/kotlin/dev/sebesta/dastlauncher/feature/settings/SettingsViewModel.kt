@@ -184,7 +184,7 @@ class SettingsViewModel @Inject internal constructor(
                 notificationAccess.refresh()
             }
 
-            SettingsEvent.OpenHomeSettingsRequested,
+            is SettingsEvent.HomeAppEvent,
             SettingsEvent.OpenAppInfoRequested,
             SettingsEvent.OpenAccessibilitySettingsRequested,
             SettingsEvent.FontFilePickRequested,

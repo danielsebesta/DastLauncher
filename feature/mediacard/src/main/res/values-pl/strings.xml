@@ -13,7 +13,5 @@
   <string name="music_suggestion_title_bluetooth">Podłączono słuchawki Bluetooth</string>
   <string name="music_suggestion_message">Zacząć słuchać w aplikacji %1$s?</string>
   <string name="music_suggestion_open">Otwórz %1$s</string>
-  <string name="music_suggestion_not_now">Nie teraz</string>
   <string name="music_suggestion_dismiss_icon">Odrzuć sugestię</string>
-  <string name="music_suggestion_headphones_icon">Słuchawki</string>
 </resources>

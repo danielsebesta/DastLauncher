@@ -7,7 +7,6 @@ import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
 import androidx.activity.ComponentActivity
-import androidx.activity.addCallback
 import androidx.activity.compose.setContent
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
@@ -19,6 +18,7 @@ import dev.sebesta.dastlauncher.core.ui.input.launcherInputBridge
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIconOwner
 import dev.sebesta.dastlauncher.core.ui.launch.LaunchIcons
 import dev.sebesta.dastlauncher.data.apps.LaunchOrigin
+import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryDigestIntents
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryOpenRequests
@@ -31,6 +31,7 @@ import dev.sebesta.dastlauncher.home.LaunchTouchGuard
 import dev.sebesta.dastlauncher.home.PlacedIconSource
 import dev.sebesta.dastlauncher.home.applyHomeWindowPolicy
 import dev.sebesta.dastlauncher.home.drawFirstFrameOnlyWhenFinished
+import dev.sebesta.dastlauncher.home.keepBackWhileHomeApp
 import dev.sebesta.dastlauncher.theme.AppTheme
 import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
 import kotlinx.coroutines.Dispatchers
@@ -42,6 +43,9 @@ import javax.inject.Inject
 class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOwner, LaunchIconOwner {
     @Inject
     internal lateinit var firstRunGate: dagger.Lazy<FirstRunGate>
+
+    @Inject
+    internal lateinit var homeRole: dagger.Lazy<HomeRoleRepository>
 
     @Inject
     internal lateinit var launchOrigin: LaunchOrigin
@@ -103,7 +107,7 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        onBackPressedDispatcher.addCallback(this) {}
+        keepBackWhileHomeApp(homeRole)
         enableLauncherEdgeToEdge(darkTheme = true)
         lifecycle.addObserver(touchGuard)
         launchOrigin.attach(window.decorView, PlacedIconSource(launchIcons, touchGuard))

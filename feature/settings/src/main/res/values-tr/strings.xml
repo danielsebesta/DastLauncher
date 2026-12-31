@@ -53,6 +53,8 @@
     <string name="settings_home_app_title">Varsayılan ana ekran uygulaması</string>
     <string name="settings_home_group_screen">Ana ekran</string>
     <string name="settings_home_app_is_not_home">Varsayılan olarak ayarlanmadı</string>
+    <string name="settings_try_home_title">DastLauncher’ı dene</string>
+    <string name="settings_try_home_summary">Ana ekranı varsayılan yapmadan açın</string>
     <string name="settings_thumb_side_title">Konum</string>
     <string name="settings_thumb_side_left">Sol</string>
     <string name="settings_thumb_side_right">Sağ</string>
@@ -392,8 +394,9 @@
   <string name="wizard_look_text">Renkler duvar kâğıdınıza göre belirlenir. Simgeleriniz için bir şekil seçin.</string>
   <string name="wizard_look_demo">Örnek: Seçtiğiniz şekle ve duvar kâğıdınızın renklerine göre düzenlenmiş uygulama simgeleri</string>
   <string name="wizard_home_title">Ana ekranınız olsun</string>
-  <string name="wizard_home_text">DastLauncher’ın varsayılan ana ekran uygulamanız olması gerekir. Uygulamalarınız, duvar kâğıdınız ve dosyalarınız olduğu gibi kalır ve istediğiniz zaman geri dönebilirsiniz.</string>
+  <string name="wizard_home_text">DastLauncher’ı varsayılan ana ekran uygulamanız yapın veya önce deneyin. Uygulamalarınız, duvar kâğıdınız ve dosyalarınız olduğu gibi kalır ve istediğiniz zaman geri dönebilirsiniz.</string>
   <string name="wizard_home_set">Ana ekran uygulaması yap</string>
+  <string name="wizard_home_try">Önce dene</string>
   <string name="wizard_home_settings">Sistem ayarlarını aç</string>
   <string name="wizard_home_done_title">Ana ekranınız hazır</string>
   <string name="wizard_home_done_text">DastLauncher artık ana ekranınız.</string>

@@ -69,7 +69,7 @@ class SearchRecentlyInstalledTest : SearchViewModelFixture() {
 
     @Test
     fun `recent apps do not take the places of suggestions`() = runTest {
-        val used = (1..8).map { app("App$it") }
+        val used = (1..SUGGESTED_MAX).map { app("App$it") }
         index.index.value = indexOf(chat, *used.toTypedArray())
         usage.recordOpen(chat.usageKey()!!)
         used.forEach { usage.recordOpen(it.usageKey()!!) }
@@ -77,7 +77,7 @@ class SearchRecentlyInstalledTest : SearchViewModelFixture() {
         viewModel.onEvent(SearchEvent.Opened(""))
 
         assertEquals(listOf("Chat"), viewModel.idle().recentlyInstalled.labels())
-        assertEquals(8, viewModel.idle().suggestions.size)
+        assertEquals(SUGGESTED_MAX, viewModel.idle().suggestions.size)
         assertFalse("Chat" in viewModel.idle().suggestions.labels())
     }
 

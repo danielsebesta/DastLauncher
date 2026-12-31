@@ -28,14 +28,14 @@ S2. The guide shows one step per screen, with a segmented progress bar and Back 
 | Origin | "Start fresh", "From another launcher", "Restore a DastLauncher backup" | After a choice |
 | Gestures | A looped demo of tap, swipe, hold and reorder; each can be chosen | Always |
 | Look | The icon shape on the wallpaper's own colors; the choice is saved at once | Always |
-| Home app | Makes DastLauncher the home app | Only with the home role |
+| Home app | Makes DastLauncher the home app, or lets the user try it first | With the home role, or after "Try it first" |
 | Access | Notifications, app usage, calendar, Bluetooth | After every one is settled |
 | Favorites | The app picker with suggestions | With at least one favorite |
 
 S3. **Demos are the real thing.** The home demo draws the real rail and bubble with the phone's own personal, visible apps, and responds to the user's finger. The look demo shows the real icons. Work, hidden and Private Space apps never appear. Each demo is one TalkBack stop with a sentence that says what it shows.
 S4. **Coming from another launcher.** The step offers a quick way to rebuild the list. The favorites step lists the default apps, already ticked, and the most used apps first, and tells the user to tick what was on their previous home screen. No text in the app names another launcher (maintainer decision, 2026-12-24).
 S5. **Restoring a backup** uses the import flow (rules 51–62) without leaving the guide. The report is shown as in Settings. After the report is closed, the Look and Favorites steps are left out, because the backup already decided them. If the restore is canceled, or changed nothing, the guide stays on the step.
-S6. **The home app step cannot be skipped.** The button opens the system's home-role dialog. If the role is unavailable, or was declined twice in a row, the button opens the system's default-home-app screen, because the system may stop showing the dialog. After a decline, a card explains what to choose and where. If the role is lost before the guide ends, the user is brought back to this step.
+S6. **The home app step can be put off.** "Try it first" moves on without the home role, and the guide then ends on a home that works as rules 9 and 10 say (maintainer decision, 2026-12-31; it replaces a step that could not be skipped). The main button opens the system's home-role dialog. If the role is unavailable, or was declined twice in a row, the button opens the system's default-home-app screen, because the system may stop showing the dialog. After a decline, a card explains what to choose and where. If the role is lost before the guide ends, the user is brought back to this step, unless they chose to try first.
 S7. **Access.** Each access has a card that says what it is for and offers two answers, "Allow" and "Don't use now".
 
 - "Allow" opens the system dialog or page.
@@ -85,6 +85,7 @@ W8. "What's new" on the About page opens the same sheet with every version that 
     - Pin requests never arrive.
     - The work Profile shows its paused or running state but no pause control.
     - Private Space is not shown, and on Android 15+ Settings > Profiles and privacy says why.
+    Without the role, the settings root starts with "Set as home app" and "Try DastLauncher". The second opens home in DastLauncher's own task. Back at rest then leaves DastLauncher, because it is not the screen that Home returns to.
 11. The role is checked again on every start and resume. If it is lost, the user is moved to the state of rule 10 with no dialog.
 
 ### Leaving DastLauncher and reaching settings
@@ -460,7 +461,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 2. On the reference emulator, "Set as home screen" shows the system role dialog; accepting lets the guide continue, and declining explains what to do.
 3. Declining twice makes the button open the system default-home-app screen.
 4. When DastLauncher loses the home role after the guide, home shows the "not home" card; the app list, launching and search work; the App sheet's shortcut area shows the home-role line.
-5. The guide cannot end while it is not the home app or while an access has no answer; every "Don't use now" and every grant enables Continue without a restart.
+5. The guide cannot end while an access has no answer, or while it is not the home app and the user did not choose "Try it first"; every "Don't use now" and every grant enables Continue without a restart.
 6. Settings > Home > "Home screen app" opens the system default-home-app screen; choosing another launcher there makes Home open it.
 7. Each route in rule 13 opens settings, including with every gesture set to nothing and every optional switch off.
 8. Turning on Previews without notification access opens the explanation sheet, then the listener page for DastLauncher; after granting, Previews appear without further steps.

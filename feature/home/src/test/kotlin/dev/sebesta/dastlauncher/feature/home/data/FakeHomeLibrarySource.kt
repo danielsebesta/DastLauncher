@@ -142,9 +142,28 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
         return true
     }
 
-    override suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? = null
+    var keepsSnapshots = false
 
-    override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean = true
+    override suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? {
+        if (!keepsSnapshots) return null
+        return ShortcutSnapshot(
+            key = key,
+            wasListed = key in listed.value,
+            favouriteIndex = rows.value.indexOf(FavouriteItem.Shortcut(key)).takeIf { it >= 0 },
+            folders = emptyList(),
+            customLabel = null,
+        )
+    }
+
+    override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean {
+        val row = FavouriteItem.Shortcut(snapshot.key)
+        snapshot.favouriteIndex?.let { index ->
+            rows.update { if (row in it) it else it.toMutableList().apply { add(index.coerceAtMost(size), row) } }
+        }
+        return true
+    }
+
+    override suspend fun starredShortcutIds(app: AppEntry): Set<String> = pinnedShortcutIds(app)
 
     override suspend fun pinnedShortcutIds(key: ShortcutKey): Set<String> =
         rows.value.filterIsInstance<FavouriteItem.Shortcut>()

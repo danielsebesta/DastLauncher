@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">Стандартний додаток головного екрана</string>
   <string name="settings_home_group_screen">Головний екран</string>
   <string name="settings_home_app_is_not_home">Не вибрано за замовчуванням</string>
+  <string name="settings_try_home_title">Спробувати DastLauncher</string>
+  <string name="settings_try_home_summary">Відкрити головний екран, не роблячи його стандартним</string>
   <string name="settings_thumb_side_title">Положення</string>
   <string name="settings_thumb_side_left">Ліворуч</string>
   <string name="settings_thumb_side_right">Праворуч</string>
@@ -406,8 +408,9 @@
   <string name="wizard_look_text">Кольори залежать від шпалер. Виберіть форму значків.</string>
   <string name="wizard_look_demo">Демонстрація: значки ваших додатків вибраної форми та кольори ваших шпалер</string>
   <string name="wizard_home_title">Зробіть DastLauncher головним екраном</string>
-  <string name="wizard_home_text">Виберіть DastLauncher як стандартний додаток головного екрана. Додатки, шпалери й файли залишаться без змін. До попереднього лаунчера можна повернутися будь-коли.</string>
+  <string name="wizard_home_text">Виберіть DastLauncher як стандартний додаток головного екрана або спершу спробуйте його. Додатки, шпалери й файли залишаться без змін. До попереднього лаунчера можна повернутися будь-коли.</string>
   <string name="wizard_home_set">Зробити головним</string>
+  <string name="wizard_home_try">Спершу спробувати</string>
   <string name="wizard_home_settings">Відкрити системні налаштування</string>
   <string name="wizard_home_done_title">Ви вдома</string>
   <string name="wizard_home_done_text">DastLauncher тепер ваш головний екран.</string>

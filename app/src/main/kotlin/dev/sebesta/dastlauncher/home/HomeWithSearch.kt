@@ -22,6 +22,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.HomeActivity
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.ui.input.currentLauncherKeyHost
+import dev.sebesta.dastlauncher.core.ui.input.sendsSectionKeys
 import dev.sebesta.dastlauncher.core.ui.power.ScreenOffEffect
 import dev.sebesta.dastlauncher.feature.home.HomeSearchTransition
 import androidx.core.util.Consumer as IntentConsumer
@@ -64,7 +66,7 @@ internal fun HomeWithSearch(
     ScreenOffEffect { if (transition.mounted) closeSearch(true) }
     OpenOnSearchKey(openSearch)
 
-    Box(modifier.fillMaxSize()) {
+    Box(modifier.fillMaxSize().sendsSectionKeys(currentLauncherKeyHost())) {
         home(
             openSearch,
             transition.mounted,

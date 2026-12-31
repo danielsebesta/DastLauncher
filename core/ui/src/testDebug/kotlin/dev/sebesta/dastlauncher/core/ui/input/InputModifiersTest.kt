@@ -1,8 +1,11 @@
 package dev.sebesta.dastlauncher.core.ui.input
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
@@ -166,5 +169,60 @@ class InputModifiersTest {
         assertEquals(2, deltas.size)
         assertEquals(true, deltas[0] > 0f)
         assertEquals(true, deltas[1] < 0f)
+    }
+
+    @Test
+    fun pageKeysReachTheLauncherWhileARowHasFocus() {
+        val sent = mutableListOf<LauncherKeyAction>()
+        val host = LauncherKeyHost().apply { register { action -> sent.add(action) } }
+        composeRule.setContent {
+            inputMode = LocalInputModeManager.current
+            Box(Modifier.sendsSectionKeys(host)) {
+                Box(Modifier.size(100.dp).testTag("row").clickable { clicks++ })
+            }
+        }
+        val row = composeRule.onNodeWithTag("row")
+        focus(row)
+
+        row.performKeyInput {
+            keyDown(Key.PageDown)
+            keyUp(Key.PageDown)
+            keyDown(Key.PageUp)
+            keyUp(Key.PageUp)
+            keyDown(Key.Enter)
+            keyUp(Key.Enter)
+        }
+
+        assertEquals(listOf(LauncherKeyAction.NextSection, LauncherKeyAction.PreviousSection), sent)
+        assertEquals(1, clicks)
+    }
+
+    @Test
+    fun pageKeysSwitchSectionsInsteadOfScrollingTheColumn() {
+        val sent = mutableListOf<LauncherKeyAction>()
+        val host = LauncherKeyHost().apply { register { action -> sent.add(action) } }
+        val scroll = ScrollState(0)
+        composeRule.setContent {
+            inputMode = LocalInputModeManager.current
+            Column(
+                Modifier
+                    .size(100.dp)
+                    .sendsSectionKeysBeforeScrolling(host)
+                    .verticalScroll(scroll),
+            ) {
+                Box(Modifier.size(100.dp).testTag("row").clickable { clicks++ })
+                Box(Modifier.size(400.dp))
+            }
+        }
+        val row = composeRule.onNodeWithTag("row")
+        focus(row)
+
+        row.performKeyInput {
+            keyDown(Key.PageDown)
+            keyUp(Key.PageDown)
+        }
+
+        assertEquals(listOf(LauncherKeyAction.NextSection), sent)
+        assertEquals(0, scroll.value)
     }
 }

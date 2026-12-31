@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextRange
 import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
+import dev.sebesta.dastlauncher.core.designsystem.focus.keepsFocusInside
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -51,6 +52,7 @@ import dev.sebesta.dastlauncher.feature.search.ui.pullToClose
 import dev.sebesta.dastlauncher.feature.search.ui.resultEntries
 import dev.sebesta.dastlauncher.feature.search.ui.searchEngineLabel
 import dev.sebesta.dastlauncher.feature.search.ui.text
+import dev.sebesta.dastlauncher.feature.search.ui.typesIntoField
 import kotlinx.coroutines.flow.filterIsInstance
 
 private const val FIELD_ORDER = 0f
@@ -146,6 +148,8 @@ private fun SearchColumn(
     Column(
         modifier = modifier
             .searchWindowInsetsPadding(fieldAtBottom = state.fieldPosition == FieldPosition.Bottom)
+            .typesIntoField(fieldState, requester)
+            .keepsFocusInside()
             .semantics {
                 isTraversalGroup = true
             },

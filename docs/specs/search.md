@@ -222,7 +222,7 @@ An item takes the best tier that any of its fields reaches. T1 to T4 are **stron
     - (i) the default web engine's chip.
 30. Candidates (a) and (b) come from leading sources. So Enter opens the first shown app at once, and the best match does not change for that text. Otherwise the decision waits until every source has answered, or until 300 ms after the keystroke, whichever comes first. The decision is then final for that text. If Enter is pressed before the answer for the last letter is ready, it acts as soon as the answer is there. It always acts for the text in the field.
 31. The best match is highlighted with a tonal container and an Enter-key icon. Enter, or the keyboard's action key, opens it: an app launches; a tool result is copied; a typed-value chip runs; a web chip opens the browser.
-32. Arrow keys or a D-pad move the highlight to another row or chip; Enter then opens that one. Changing the text moves the highlight back to the best match.
+32. Arrow keys or a D-pad move the focus from the field to the rows and chips; Enter then opens the focused one. Typing goes on in the field, where Enter opens the best match again.
 
 ### 2.7 Ranking examples
 
@@ -478,7 +478,7 @@ The parser is our own. The text is a calculation only if all of it parses and it
 - **Large text.** At 200 % font scale, rows grow, names wrap to two lines and then truncate, chips scroll sideways, and tool results wrap. No row has a fixed height.
 - **Reduced motion.** Opening and closing become a fade, rows do not animate into place, and the highlight changes without motion.
 - **RTL.** The layout mirrors. Expressions, numbers and URLs are laid out left to right. The thumb side setting stays independent of text direction.
-- **Keyboard.** Focus order is field, action chips, results, filter chips. Tab moves between these groups; arrow keys move the highlight in the visual direction; Enter opens the highlighted item; Esc clears the text and then closes.
+- **Keyboard.** Focus order is field, action chips, results, filter chips. Tab moves between these groups; arrow keys move the focus in the visual direction; Enter opens the focused item, or the best match while the field has focus; Esc clears the text and then closes.
 - **Not color alone.** The best match has an Enter-key icon as well as its container color. Work, private, hidden and paused are icons with text alternatives. Every target is at least 48 dp.
 - **Large screens.** At expanded width, search is a pane 480 to 640 dp wide on the thumb side, with home dimmed and inactive behind it. Tapping outside closes it and keeps the text as rule 5 says. The pane lies completely on one side of a hinge. With a hardware keyboard attached, the on-screen keyboard is not requested.
 

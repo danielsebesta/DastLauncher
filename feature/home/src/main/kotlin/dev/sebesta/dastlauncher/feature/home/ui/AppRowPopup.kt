@@ -10,11 +10,15 @@ internal fun rememberRowPopup(
     layer: RowLayer,
     id: String,
     environment: RowEnvironment,
+    focusReturn: PopupFocusReturn,
 ): () -> Unit {
     val bounds = environment.bounds
-    return remember(bounds, layer, id, app, environment) {
+    return remember(bounds, layer, id, app, environment, focusReturn) {
         {
-            bounds.boundsOf(layer, id)?.let { environment.onRowPopup(app, it.toSourceBounds()) }
+            bounds.boundsOf(layer, id)?.let {
+                focusReturn.waits = true
+                environment.onRowPopup(app, it.toSourceBounds())
+            }
             Unit
         }
     }

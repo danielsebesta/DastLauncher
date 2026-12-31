@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.focus.keepsFocusInside
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -66,6 +67,7 @@ internal fun CenteredPopup(
         Box(
             modifier
                 .fillMaxSize()
+                .keepsFocusInside()
                 .onPreviewKeyEvent { event ->
                     val escape = event.key == Key.Escape && event.type == KeyEventType.KeyUp
                     if (escape) reveal.close()

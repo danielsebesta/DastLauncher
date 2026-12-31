@@ -1,6 +1,6 @@
 # Keyboard, gamepad and assistive input
 
-Status: rules 1 to 10 are implemented on `feat/input-keyboard-gamepad`. Rules 11 to 14 are targets that the audit in
+Status: rules 1 to 11 are implemented, except where a rule says planned. Rules 12 to 14 are targets that the audit in
 ../research/input-and-assistive-audit.md still has to deliver. Every gesture already has a non-gesture alternative
 (AGENTS.md). This spec adds the input methods other than touch.
 
@@ -27,6 +27,8 @@ Status: rules 1 to 10 are implemented on `feat/input-keyboard-gamepad`. Rules 11
    - Escape never closes home at rest; in settings it closes like Back.
 5. **Home keys.** Start, Menu and X open home's menu. Y and Select open search. L1, R1, Page Up and Page Down step one
    section (from the favorites, the next section opens the list). Home and End go to the first and last section.
+   They work whichever control on Home has focus (`Modifier.sendsSectionKeys`, and `sendsSectionKeysBeforeScrolling` on the column, which
+   would otherwise scroll by a page); a focused rail answers first (rule 7).
 6. **Long-press equivalent.** Shift+Enter, Shift+F10, Menu and gamepad X do what a long press does on the focused
    control: a row opens its popup, the Dast Button opens its chooser, empty space opens home's menu. Both phases of the
    key are consumed, so the Enter release does not also click.
@@ -42,12 +44,10 @@ Status: rules 1 to 10 are implemented on `feat/input-keyboard-gamepad`. Rules 11
    does. Once the list is open, the column scrolls itself.
 10. **Dismiss.** Escape and gamepad B close, in this order: the popup, the search field's text and then search, the app
     list, a settings page. They use the same Back route as the system button.
-11. *(planned)* **Overlays trap focus.** A popup that is not a window:
-    - takes focus when it opens;
-    - keeps Tab and the arrows inside it (`focusProperties { exit = Cancel }` on a focus group);
-    - hides the surface behind it from focus;
-    - consumes printable keys, so search does not open behind it;
-    - gives focus back to the row it came from when it closes.
+11. **Overlays keep focus.** A popup that is not a window takes focus when it opens. The popup and search keep Tab and
+    the arrows inside (`Modifier.keepsFocusInside`): Tab after the last control goes back to the first one, Shift+Tab and
+    the arrows stop at the edge. Nothing behind them can be focused or opened by a key. When a row's popup
+    closes, the row has the keyboard focus again. *(planned)* The same for TalkBack without a keyboard.
 12. *(planned)* **Windows.** Sheets and dialogs are their own windows and bypass the activity: gamepad A and the stick
     need the same translation there.
 13. **No gesture as the only path, no timed control.**

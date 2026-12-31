@@ -10,6 +10,7 @@
     <string name="home_mode_automatic_summary">Modlar kendiliğinden değişir</string>
     <string name="home_mode_active">Etkin</string>
     <string name="home_mode_active_manual">Etkin, siz sabitlediniz</string>
+    <string name="home_mode_active_until">Etkin, bitiş: %1$s</string>
     <string name="home_mode_active_nfc">Etkin, NFC etiketi</string>
     <string name="home_mode_active_dnd">Etkin, Rahatsız Etmeyin</string>
     <string name="home_mode_active_schedule">Etkin, zamanlama</string>

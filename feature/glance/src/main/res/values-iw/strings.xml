@@ -169,4 +169,6 @@
   <string name="glance_weather_fog">ערפל</string>
   <string name="glance_menu_weather">מזג אוויר</string>
   <string name="glance_menu_weather_summary">הצגת מזג האוויר מאפליקציה נתמכת שמותקנת במכשיר</string>
+  <string name="glance_mode_until">%1$s עד %2$s</string>
+  <string name="glance_action_change_mode">שינוי מצב</string>
 </resources>

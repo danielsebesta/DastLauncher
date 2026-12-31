@@ -159,4 +159,6 @@
   <string name="glance_weather_fog">Köd</string>
   <string name="glance_menu_weather">Időjárás</string>
   <string name="glance_menu_weather_summary">Időjárás megjelenítése egy telepített, támogatott alkalmazásból</string>
+  <string name="glance_mode_until">%1$s eddig: %2$s</string>
+  <string name="glance_action_change_mode">Módváltás</string>
 </resources>

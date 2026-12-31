@@ -10,6 +10,7 @@
     <string name="home_mode_automatic_summary">A módok maguktól váltanak</string>
     <string name="home_mode_active">Aktív</string>
     <string name="home_mode_active_manual">Aktív, kézzel rögzítve</string>
+    <string name="home_mode_active_until">Aktív eddig: %1$s</string>
     <string name="home_mode_active_nfc">Aktív, NFC-címke</string>
     <string name="home_mode_active_dnd">Aktív, Ne zavarjanak</string>
     <string name="home_mode_active_schedule">Aktív, ütemezés</string>

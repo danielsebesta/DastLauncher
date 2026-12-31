@@ -10,6 +10,7 @@
   <string name="home_mode_automatic_summary">Les modes changent automatiquement</string>
   <string name="home_mode_active">Actif</string>
   <string name="home_mode_active_manual">Actif, épinglé manuellement</string>
+  <string name="home_mode_active_until">Actif jusqu\'à %1$s</string>
   <string name="home_mode_active_nfc">Actif, tag NFC</string>
   <string name="home_mode_active_dnd">Actif, Ne pas déranger</string>
   <string name="home_mode_active_schedule">Actif, planifié</string>

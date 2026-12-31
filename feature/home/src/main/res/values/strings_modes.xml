@@ -10,6 +10,7 @@
     <string name="home_mode_automatic_summary" tools:ignore="MissingTranslation">Switch modes automatically</string>
     <string name="home_mode_active" tools:ignore="MissingTranslation">Active</string>
     <string name="home_mode_active_manual" tools:ignore="MissingTranslation">Active, pinned by you</string>
+    <string name="home_mode_active_until">Active until %1$s</string>
     <string name="home_mode_active_nfc" tools:ignore="MissingTranslation">Active, NFC tag</string>
     <string name="home_mode_active_dnd" tools:ignore="MissingTranslation">Active, Do Not Disturb</string>
     <string name="home_mode_active_schedule" tools:ignore="MissingTranslation">Active, on schedule</string>

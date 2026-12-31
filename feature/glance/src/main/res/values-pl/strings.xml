@@ -174,4 +174,6 @@
   <string name="glance_weather_fog">Mgła</string>
   <string name="glance_menu_weather">Pogoda</string>
   <string name="glance_menu_weather_summary">Pokazuj pogodę ze zgodnej aplikacji na telefonie</string>
+  <string name="glance_mode_until">%1$s do %2$s</string>
+  <string name="glance_action_change_mode">Zmień tryb</string>
 </resources>

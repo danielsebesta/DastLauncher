@@ -184,4 +184,6 @@
   <string name="glance_weather_fog">ضباب</string>
   <string name="glance_menu_weather">الطقس</string>
   <string name="glance_menu_weather_summary">عرض الطقس من تطبيق متوافق مثبّت على هاتفك</string>
+  <string name="glance_mode_until">%1$s حتى %2$s</string>
+  <string name="glance_action_change_mode">تغيير الوضع</string>
 </resources>

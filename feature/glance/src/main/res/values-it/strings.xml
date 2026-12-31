@@ -164,4 +164,6 @@
   <string name="glance_weather_fog">Nebbia</string>
   <string name="glance_menu_weather">Meteo</string>
   <string name="glance_menu_weather_summary">Mostra il meteo di un’app compatibile installata sul telefono</string>
+  <string name="glance_mode_until">%1$s fino alle ore %2$s</string>
+  <string name="glance_action_change_mode">Cambia modalità</string>
 </resources>

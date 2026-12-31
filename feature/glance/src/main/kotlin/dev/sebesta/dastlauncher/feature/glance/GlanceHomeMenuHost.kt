@@ -15,6 +15,8 @@ data class GlanceHomeMenuHost(
     val onMoveClockAndFavourites: () -> Unit = {},
     val clockWidgetSlot: WidgetSlotState? = null,
     val sheetLayoutDirection: LayoutDirection? = null,
+    val modeEnd: GlanceModeEnd? = null,
+    val onChangeMode: () -> Unit = {},
 )
 
 @Suppress("CompositionLocalAllowlist")

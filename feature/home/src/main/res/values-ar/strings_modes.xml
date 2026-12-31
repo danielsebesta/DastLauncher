@@ -10,6 +10,7 @@
     <string name="home_mode_automatic_summary">تتبدّل الأوضاع تلقائيًا</string>
     <string name="home_mode_active">نشط</string>
     <string name="home_mode_active_manual">نشط، مثبّت يدويًا</string>
+    <string name="home_mode_active_until">نشط حتى %1$s</string>
     <string name="home_mode_active_nfc">نشط، بطاقة NFC</string>
     <string name="home_mode_active_dnd">نشط، عدم الإزعاج</string>
     <string name="home_mode_active_schedule">نشط، حسب الجدول</string>

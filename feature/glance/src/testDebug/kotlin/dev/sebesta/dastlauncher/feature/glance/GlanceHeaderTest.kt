@@ -38,6 +38,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.time.LocalDate
+import java.time.ZoneId
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -56,6 +58,33 @@ internal class GlanceHeaderTest {
 
     private fun label(text: String): String? =
         compose.onNodeWithText(text).fetchSemanticsNode().config[SemanticsActions.OnClick].label
+
+    @Test
+    fun theEndOfAModeIsShownAndLeadsToTheModes() {
+        var changes = 0
+        val end = LocalDate.now().atTime(14, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        compose.setContent {
+            GlancePreviewTheme {
+                GlanceHeader(
+                    state = GlancePreviewData.alarm,
+                    onEvent = { events += it },
+                    modeEnd = GlanceModeEnd("Detox", end),
+                    onChangeMode = { changes++ },
+                )
+            }
+        }
+
+        compose.onNodeWithText("Detox until 2:00", substring = true).performClick()
+
+        assertEquals(1, changes)
+        assertEquals(emptyList<GlanceEvent>(), events)
+    }
+
+    @Test
+    fun withoutAKnownEndThereIsNoLineAboutTheMode() {
+        show()
+        compose.onNodeWithText("until", substring = true).assertDoesNotExist()
+    }
 
     @Test
     fun tappingTheClockAsksForTheClock() {

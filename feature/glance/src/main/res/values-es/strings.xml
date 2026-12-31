@@ -169,4 +169,6 @@
   <string name="glance_weather_fog">Niebla</string>
   <string name="glance_menu_weather">Tiempo</string>
   <string name="glance_menu_weather_summary">Mostrar el tiempo de una app compatible</string>
+  <string name="glance_mode_until">%1$s hasta las %2$s</string>
+  <string name="glance_action_change_mode">Cambiar de modo</string>
 </resources>

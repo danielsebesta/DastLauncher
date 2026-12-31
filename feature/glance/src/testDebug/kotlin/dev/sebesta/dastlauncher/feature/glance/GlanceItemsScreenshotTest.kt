@@ -30,6 +30,8 @@ import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.time.LocalDate
+import java.time.ZoneId
 
 private val ScreenshotVariant.wallpaper: GlancePreviewWallpaper
     get() = when (this) {
@@ -61,7 +63,12 @@ internal class GlanceItemsScreenshotTest(
             ) {
                 GlancePreviewTheme(wallpaper = variant.wallpaper, darkTheme = variant.darkTheme) {
                     Box(modifier = Modifier.fillMaxSize().testTag(HEADER_TAG)) {
-                        GlanceHeader(state = state.state, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+                        GlanceHeader(
+                            state = state.state,
+                            onEvent = {},
+                            modifier = Modifier.padding(Spacing.Large),
+                            modeEnd = state.modeEnd,
+                        )
                     }
                 }
             }
@@ -78,8 +85,15 @@ internal class GlanceItemsScreenshotTest(
         )
     }
 
-    internal enum class ScreenState(val state: GlanceUiState) {
+    internal enum class ScreenState(val state: GlanceUiState, val modeEnd: GlanceModeEnd? = null) {
         Together(GlancePreviewData.everything),
+        DuringMode(
+            GlancePreviewData.everything,
+            GlanceModeEnd(
+                "Detox",
+                LocalDate.of(2026, 1, 5).atTime(14, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(),
+            ),
+        ),
         LongTexts(GlancePreviewData.longTexts),
     }
 

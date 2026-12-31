@@ -10,6 +10,9 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 import java.io.IOException
 import java.time.Duration
@@ -18,6 +21,8 @@ import javax.inject.Singleton
 
 interface ModesOverrideStore {
     val manualModeId: Flow<String?>
+
+    val timerEndsAt: Flow<Long?> get() = flowOf(null)
 
     suspend fun setManualModeId(modeId: String?)
 
@@ -28,11 +33,15 @@ interface ModesOverrideStore {
 internal class DataStoreModesOverrideStore @Inject constructor(
     @SettingsDataStore private val dataStore: DataStore<Preferences>,
 ) : ModesOverrideStore {
-    @OptIn(ExperimentalCoroutinesApi::class)
-    override val manualModeId: Flow<String?> = dataStore.data
+    private val stored: Flow<Preferences> = dataStore.data
         .catch { cause ->
             if (cause is IOException || cause is CorruptionException) emit(emptyPreferences()) else throw cause
         }
+
+    override val timerEndsAt: Flow<Long?> = stored.map { it[StoredKeys.ModesExpiresAt] }.distinctUntilChanged()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    override val manualModeId: Flow<String?> = stored
         .transformLatest { preferences ->
             val mode = preferences[StoredKeys.ModesManualId]?.takeIf { it.isNotBlank() }
             val until = preferences[StoredKeys.ModesExpiresAt]

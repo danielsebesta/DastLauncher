@@ -164,4 +164,6 @@
   <string name="glance_weather_fog">Neblina</string>
   <string name="glance_menu_weather">Clima</string>
   <string name="glance_menu_weather_summary">Mostrar o clima de um app compatível</string>
+  <string name="glance_mode_until">%1$s até %2$s</string>
+  <string name="glance_action_change_mode">Mudar de modo</string>
 </resources>

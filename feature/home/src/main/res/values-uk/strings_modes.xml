@@ -10,6 +10,7 @@
   <string name="home_mode_automatic_summary">Режими перемикаються самі</string>
   <string name="home_mode_active">Активний</string>
   <string name="home_mode_active_manual">Активний, закріплено вами</string>
+  <string name="home_mode_active_until">Активний до %1$s</string>
   <string name="home_mode_active_nfc">Активний, мітка NFC</string>
   <string name="home_mode_active_dnd">Активний, Не турбувати</string>
   <string name="home_mode_active_schedule">Активний за розкладом</string>

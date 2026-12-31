@@ -183,6 +183,7 @@ data class ModeSwitcherState(
     val activeModeId: String? = null,
     val activeModeName: String? = null,
     val activeActivation: ModeActivation = ModeActivation.None,
+    val activeEndsAt: Long? = null,
     val background: ModeBackground = ModeBackground.Wallpaper,
     val open: Boolean = false,
     val previewSource: ModePreviewSource? = null,

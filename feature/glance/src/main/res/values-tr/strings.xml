@@ -159,4 +159,6 @@
   <string name="glance_weather_fog">Sis</string>
   <string name="glance_menu_weather">Hava durumu</string>
   <string name="glance_menu_weather_summary">Hava durumunu yüklü ve desteklenen bir uygulamadan göster</string>
+  <string name="glance_mode_until">%1$s, bitiş: %2$s</string>
+  <string name="glance_action_change_mode">Modu değiştir</string>
 </resources>

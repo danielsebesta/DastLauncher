@@ -7,6 +7,7 @@
   <string name="search_hint_empty">Hledejte aplikace, počítejte nebo převádějte jednotky</string>
   <string name="search_suggestions_heading">Navrhované aplikace</string>
   <string name="search_recently_installed_heading">Nedávno nainstalované</string>
+  <string name="search_recently_opened_heading">Nedávno otevřené</string>
   <string name="search_loading_apps">Načítání aplikací</string>
   <string name="search_no_results">Žádné výsledky pro „%1$s“</string>
   <string name="search_no_results_hint">Stisknutím klávesy Enter spustíte hledání na webu. Dotaz vyhledávači odešle váš prohlížeč, ne DastLauncher.</string>

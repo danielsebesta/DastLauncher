@@ -77,6 +77,7 @@
   <string name="apppopup_row_popup_title">התראות וקיצורי דרך של %1$s</string>
   <string name="apppopup_more_options">אפשרויות נוספות</string>
   <string name="apppopup_nothing_to_show">אין מה להציג</string>
+  <string name="apppopup_widget_invitation">אפשר לבחור כל וידג׳ט שיוצג כאן.</string>
   <string name="apppopup_heading_silent">שקטות</string>
   <string name="apppopup_dismiss_notification">הסרה</string>
   <string name="apppopup_clear_all">מחיקת הכל</string>

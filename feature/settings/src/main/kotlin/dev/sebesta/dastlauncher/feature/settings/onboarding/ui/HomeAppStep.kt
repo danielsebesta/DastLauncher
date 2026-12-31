@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardStep
 internal fun HomeAppStep(
     state: WizardState,
     onRequestHome: () -> Unit,
+    onTryFirst: () -> Unit,
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -44,7 +45,11 @@ internal fun HomeAppStep(
                     ),
                     onRequestHome,
                 )
-                if (state.revisit) WizardSecondaryAction(stringResource(R.string.wizard_continue), onContinue)
+                if (state.revisit) {
+                    WizardSecondaryAction(stringResource(R.string.wizard_continue), onContinue)
+                } else {
+                    WizardSecondaryAction(stringResource(R.string.wizard_home_try), onTryFirst)
+                }
             }
         },
     ) {
@@ -74,7 +79,7 @@ private fun HomeHelp() {
 @Composable
 private fun HomeAppStepPreview() {
     DastLauncherTheme {
-        Surface { HomeAppStep(WizardState(step = WizardStep.HomeApp, homeDeclines = 1), {}, {}) }
+        Surface { HomeAppStep(WizardState(step = WizardStep.HomeApp, homeDeclines = 1), {}, {}, {}) }
     }
 }
 
@@ -82,6 +87,6 @@ private fun HomeAppStepPreview() {
 @Composable
 private fun HomeAppStepDonePreview() {
     DastLauncherTheme {
-        Surface { HomeAppStep(WizardState(step = WizardStep.HomeApp, isHomeApp = true), {}, {}) }
+        Surface { HomeAppStep(WizardState(step = WizardStep.HomeApp, isHomeApp = true), {}, {}, {}) }
     }
 }

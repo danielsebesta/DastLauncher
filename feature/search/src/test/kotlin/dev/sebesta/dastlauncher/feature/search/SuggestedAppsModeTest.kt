@@ -33,18 +33,20 @@ class SuggestedAppsModeTest {
     )
 
     @Test
-    fun `a mode hidden app is not suggested, others are`() = runBlocking {
+    fun `apps hidden by the user or by a mode are not suggested`() = runBlocking {
         val game = app("Game")
-        val mail = app("Mail", HiddenLevel.SearchOnly)
+        val mail = app("Mail")
+        val secret = app("Secret", HiddenLevel.SearchOnly)
         val usage = InMemoryUsageStore(clock = { 0L })
         usage.recordOpen(game.usageKey()!!)
         usage.recordOpen(mail.usageKey()!!)
+        usage.recordOpen(secret.usageKey()!!)
         val mode = LauncherMode(
             id = "work",
             name = "Work",
             hidden = listOf(ModeEntry("com.example.game", "Main", ProfileKind.Personal)),
         )
-        val suggested = SuggestedApps(usage).from(indexOf(game, mail), mode)
+        val suggested = SuggestedApps(usage).from(indexOf(game, mail, secret).offeredApps(mode))
         assertEquals(listOf("Mail"), suggested.map { it.label })
     }
 
@@ -53,7 +55,7 @@ class SuggestedAppsModeTest {
         val game = app("Game")
         val usage = InMemoryUsageStore(clock = { 0L })
         usage.recordOpen(game.usageKey()!!)
-        val suggested = SuggestedApps(usage).from(indexOf(game), null)
+        val suggested = SuggestedApps(usage).from(indexOf(game).offeredApps(mode = null))
         assertEquals(listOf("Game"), suggested.map { it.label })
     }
 }

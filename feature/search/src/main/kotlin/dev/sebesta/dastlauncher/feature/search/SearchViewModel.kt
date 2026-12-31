@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.data.search.apps.activeModeForSearch
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.usage.UsageStore
+import dev.sebesta.dastlauncher.feature.search.data.AppActivitySource
 import dev.sebesta.dastlauncher.feature.search.data.AppSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
@@ -68,6 +69,7 @@ class SearchViewModel @Inject internal constructor(
     private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
     private val doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
     private val focusMode: ActiveFocusMode? = null,
+    activitySource: AppActivitySource = AppActivitySource.None,
 ) : ViewModel() {
     private val local = MutableStateFlow(
         LocalState(
@@ -82,8 +84,8 @@ class SearchViewModel @Inject internal constructor(
 
     private val commandRequests = MutableSharedFlow<SearchCommand>(extraBufferCapacity = 1)
     internal val confirmedCommands: SharedFlow<SearchCommand> = commandRequests
-    private val suggestedApps = SuggestedApps(usage)
-    private val recentlyInstalledApps = RecentlyInstalledApps()
+    private val emptySearchApps = EmptySearchApps(usage)
+    private val activity = HeldAppActivity(activitySource)
 
     private val activeMode = MutableStateFlow<LauncherMode?>(null)
     private val isOpen = MutableStateFlow(false)
@@ -120,8 +122,8 @@ class SearchViewModel @Inject internal constructor(
         response,
         appIndex.index,
         bannerSource.banners,
-        combine(menuState, activeMode) { options, mode -> options to mode },
-    ) { local, response, index, banners, (options, mode) -> build(local, response, index, banners, options, mode) }
+        combine(menuState, activeMode, activity.current, ::Conditions),
+    ) { local, response, index, banners, conditions -> build(local, response, index, banners, conditions) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber), SearchUiState())
 
     init {
@@ -135,6 +137,7 @@ class SearchViewModel @Inject internal constructor(
         }
         viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch { isOpen.collectLatest { open -> if (open) engine.warmUp() } }
+        viewModelScope.launch { activity.followWhileClosed(isOpen) }
         viewModelScope.launch {
             engine.search(local.map { it.searchKey }.distinctUntilChanged().map { it.first }).collect {
                 response.value = it
@@ -231,26 +234,20 @@ class SearchViewModel @Inject internal constructor(
         response: SearchResponse?,
         index: AppIndex,
         banners: List<SearchBanner>,
-        options: SearchMenuState,
-        mode: LauncherMode?,
+        conditions: Conditions,
     ): SearchUiState {
+        val options = conditions.options
         val answered = response?.takeIf { it.text.isNotBlank() }
         val isWaitingForTheFirstAnswer = answered == null && index.status != AppIndexStatus.Loading
         if (local.text.isBlank() || isWaitingForTheFirstAnswer) {
-            val recent = if (options.suggestions) {
-                recentlyInstalledApps.from(index, mode).map { it.toRow() }
+            val idle = if (options.suggestions) {
+                emptySearchApps.from(index, conditions.mode, conditions.activity)
             } else {
-                emptyList()
-            }
-            val recentIds = recent.mapTo(HashSet()) { it.appId }
-            val suggestions = if (options.suggestions) {
-                suggestedApps.from(index, mode, excluded = recentIds)
-            } else {
-                emptyList()
+                SearchBody.Idle()
             }
             return SearchUiState(
                 text = local.text,
-                body = SearchBody.Idle(suggestions, recent),
+                body = idle,
                 message = local.message,
                 fieldText = local.fieldText,
                 permissionToAsk = local.permissionToAsk,
@@ -414,6 +411,8 @@ class SearchViewModel @Inject internal constructor(
     private companion object {
         const val KEY_EDITED = "searchTextEdited"
     }
+
+    private class Conditions(val options: SearchMenuState, val mode: LauncherMode?, val activity: AppActivity?)
 
     private data class LocalState(
         val text: String = "",

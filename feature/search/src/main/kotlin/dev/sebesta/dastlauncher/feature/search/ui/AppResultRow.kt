@@ -70,13 +70,13 @@ internal fun AppResultRow(
 }
 
 @Composable
-private fun ProfileKind.label(): String? = when (this) {
+internal fun ProfileKind.label(): String? = when (this) {
     ProfileKind.Personal -> null
     ProfileKind.Work, ProfileKind.Clone -> stringResource(R.string.search_profile_work)
     ProfileKind.Private -> stringResource(R.string.search_profile_private)
 }
 
-private fun ProfileKind.badge(): (@Composable () -> Unit)? = when (this) {
+internal fun ProfileKind.badge(): (@Composable () -> Unit)? = when (this) {
     ProfileKind.Personal -> null
 
     ProfileKind.Work, ProfileKind.Clone -> {

@@ -37,6 +37,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import dev.sebesta.dastlauncher.feature.apppopup.logic.RowPopupBlocks
 import dev.sebesta.dastlauncher.feature.apppopup.logic.blocks
+import dev.sebesta.dastlauncher.feature.apppopup.logic.invitesWidget
 
 @Composable
 internal fun RowPopupContent(
@@ -99,6 +100,11 @@ internal fun RowPopupContent(
                 onEvent = onEvent,
                 headingStyle = headingStyle,
                 loadShortcutIcon = loadShortcutIcon,
+                empty = when {
+                    state.reading -> null
+                    state.invitesWidget(hasWidgetSlot = widget != null) -> EmptyPopup.WidgetInvitation
+                    else -> EmptyPopup.Nothing
+                },
             )
         }
     }
@@ -159,6 +165,7 @@ private fun ShortcutsOrNothing(
     onEvent: (AppPopupEvent) -> Unit,
     headingStyle: TextStyle,
     loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)?,
+    empty: EmptyPopup?,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
@@ -170,20 +177,30 @@ private fun ShortcutsOrNothing(
             headingStyle = headingStyle,
             loadIcon = loadShortcutIcon,
         )
-        AnimatedVisibility(
-            visible = blocks.isEmpty,
+        RetainedAnimatedVisibility(
+            value = empty.takeIf { blocks.isEmpty },
             enter = fadeIn(effects) + expandVertically(spatial),
             exit = fadeOut(effects) + shrinkVertically(spatial),
             label = "row popup empty",
-        ) {
-            Text(
-                text = stringResource(R.string.apppopup_nothing_to_show),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        ) { shown ->
+            when (shown) {
+                EmptyPopup.WidgetInvitation -> WidgetInvitation(onClick = { onEvent(AppPopupEvent.AddWidget) })
+                EmptyPopup.Nothing -> NothingLine()
+            }
         }
     }
+}
+
+private enum class EmptyPopup { WidgetInvitation, Nothing }
+
+@Composable
+private fun NothingLine() {
+    Text(
+        text = stringResource(R.string.apppopup_nothing_to_show),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Preview

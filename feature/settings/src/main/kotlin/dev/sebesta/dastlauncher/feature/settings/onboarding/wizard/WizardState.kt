@@ -10,6 +10,7 @@ internal data class WizardState(
     val homeDeclines: Int = 0,
     val access: List<AccessState> = emptyList(),
     val revisit: Boolean = false,
+    val triesFirst: Boolean = false,
 ) {
     val steps: List<WizardStep>
         get() = WizardStep.entries.filter { step ->
@@ -35,7 +36,7 @@ internal data class WizardState(
     val canContinue: Boolean
         get() = when (step) {
             WizardStep.Origin -> origin != null
-            WizardStep.HomeApp -> isHomeApp || revisit
+            WizardStep.HomeApp -> isHomeApp || revisit || triesFirst
             WizardStep.Access -> access.all { it.settled }
             else -> true
         }

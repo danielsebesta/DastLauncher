@@ -37,7 +37,13 @@ internal class RowBoundsRegistry {
 
     fun rowAt(x: Float, y: Float): RowRef? = find { it.contains(Offset(x, y)) }
 
-    fun rowAtHeight(y: Float): RowRef? = find { y >= it.top && y < it.bottom }
+    fun rowBeside(position: Offset): RowRef? = RowLayer.entries.firstNotNullOfOrNull { layer ->
+        val ids = coordinates.getValue(layer).keys + providers.getValue(layer).keys
+        ids.mapNotNull { id -> boundsOf(layer, id)?.let { RowRef(layer, id) to it } }
+            .filter { (_, bounds) -> position.y >= bounds.top && position.y < bounds.bottom }
+            .minByOrNull { (_, bounds) -> bounds.horizontalDistanceTo(position.x) }
+            ?.first
+    }
 
     private fun find(matches: (Rect) -> Boolean): RowRef? = RowLayer.entries.firstNotNullOfOrNull { layer ->
         val coordMatch = coordinates.getValue(layer).entries.firstNotNullOfOrNull { (id, coords) ->
@@ -47,6 +53,8 @@ internal class RowBoundsRegistry {
             provider()?.let { bounds -> if (matches(bounds)) RowRef(layer, id) else null }
         }
     }
+
+    private fun Rect.horizontalDistanceTo(x: Float): Float = maxOf(left - x, x - right, 0f)
 
     private fun LayoutCoordinates.windowBounds(): Rect? =
         if (isAttached) runCatching { boundsInWindow() }.getOrNull() else null

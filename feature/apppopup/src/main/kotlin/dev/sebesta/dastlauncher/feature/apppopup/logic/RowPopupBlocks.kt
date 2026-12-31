@@ -39,6 +39,9 @@ internal fun RowPopupUiState.blocks(hasWidgetSlot: Boolean): RowPopupBlocks {
     )
 }
 
+internal fun RowPopupUiState.invitesWidget(hasWidgetSlot: Boolean): Boolean =
+    hasWidgetSlot && content.publishesWidgets && content.popupContent.shows(PopupContentBlock.Widget)
+
 private fun RowPopupUiState.notificationCards(choice: PopupContentChoice): NotificationCards {
     val allowed = choice.shows(PopupContentBlock.Notifications)
     val cards = if (content.workPaused || !allowed) emptyList() else notifications

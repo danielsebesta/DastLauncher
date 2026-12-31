@@ -9,7 +9,10 @@ internal sealed interface SearchBody {
     data class Idle(
         val suggestions: List<SearchRow.App> = emptyList(),
         val recentlyInstalled: List<SearchRow.App> = emptyList(),
-    ) : SearchBody
+        val recentlyOpened: List<SearchRow.App> = emptyList(),
+    ) : SearchBody {
+        val isEmpty: Boolean get() = suggestions.isEmpty() && recentlyInstalled.isEmpty() && recentlyOpened.isEmpty()
+    }
 
     data class Results(val blocks: List<SearchBlock>, val appsLoading: Boolean = false) : SearchBody
 

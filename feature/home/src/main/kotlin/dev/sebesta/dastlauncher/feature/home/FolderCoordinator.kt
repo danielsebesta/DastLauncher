@@ -96,10 +96,8 @@ internal class FolderCoordinator(
     private fun onMemberPopupEvent(event: AppPopupEvent) {
         when (event) {
             is AppPopupEvent.OpenMemberPopup -> member(event.memberId)?.let { app ->
-                memberPopup.open(app, event.row.toSourceBounds(), event.held)
+                memberPopup.open(app, event.row.toSourceBounds())
             }
-
-            AppPopupEvent.ReleaseMemberPopup -> memberPopup.release()
 
             AppPopupEvent.FoldMemberPopup -> memberPopup.fold()
 

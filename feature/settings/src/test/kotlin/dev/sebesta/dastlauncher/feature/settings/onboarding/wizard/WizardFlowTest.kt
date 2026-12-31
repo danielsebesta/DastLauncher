@@ -49,6 +49,23 @@ class WizardFlowTest {
     }
 
     @Test
+    fun tryingFirstPassesTheHomeStepAndKeepsTheGuideOpen() {
+        val trying = at(WizardStep.HomeApp).on(WizardEvent.HomePutOff)
+
+        assertEquals(WizardStep.Access, trying.step)
+        assertTrue(trying.progress.triesFirst)
+        assertEquals(WizardStep.Access, trying.on(WizardEvent.HomeChecked(false)).step)
+    }
+
+    @Test
+    fun becomingTheHomeAppEndsTheTrial() {
+        val home = at(WizardStep.HomeApp).on(WizardEvent.HomePutOff, WizardEvent.HomeChecked(true))
+
+        assertFalse(home.triesFirst)
+        assertEquals(WizardStep.HomeApp, home.on(WizardEvent.HomeChecked(false)).step)
+    }
+
+    @Test
     fun twoRefusalsLeadToTheSystemSettings() {
         val once = at(WizardStep.HomeApp).on(WizardEvent.HomeDeclined)
 

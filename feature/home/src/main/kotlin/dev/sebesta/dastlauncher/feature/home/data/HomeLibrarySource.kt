@@ -37,6 +37,8 @@ interface HomeLibrarySource {
 
     suspend fun pinnedShortcutIds(app: AppEntry): Set<String>
 
+    suspend fun starredShortcutIds(app: AppEntry): Set<String>
+
     val listedShortcuts: Flow<List<ShortcutKey>>
 
     val customLabels: Flow<List<CustomLabel>>

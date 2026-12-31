@@ -44,14 +44,20 @@ internal class WizardStepsTest {
     fun theHomeStepOffersNoWayPastIt() {
         compose.setContent {
             DastLauncherTheme {
-                HomeAppStep(WizardState(step = WizardStep.HomeApp), { calls += "request" }, { calls += "continue" })
+                HomeAppStep(
+                    state = WizardState(step = WizardStep.HomeApp),
+                    onRequestHome = { calls += "request" },
+                    onTryFirst = { calls += "try" },
+                    onContinue = { calls += "continue" },
+                )
             }
         }
 
         button(R.string.wizard_continue).assertDoesNotExist()
         button(R.string.wizard_home_set).performClick()
+        button(R.string.wizard_home_try).performClick()
 
-        assertEquals(listOf("request"), calls)
+        assertEquals(listOf("request", "try"), calls)
     }
 
     @Test

@@ -53,6 +53,8 @@
   <string name="settings_home_app_title">Appli d\'accueil par défaut</string>
   <string name="settings_home_group_screen">Écran d\'accueil</string>
   <string name="settings_home_app_is_not_home">Non définie par défaut</string>
+  <string name="settings_try_home_title">Essayer DastLauncher</string>
+  <string name="settings_try_home_summary">Ouvrir l\'écran d\'accueil sans le définir par défaut</string>
   <string name="settings_thumb_side_title">Position</string>
   <string name="settings_thumb_side_left">Gauche</string>
   <string name="settings_thumb_side_right">Droite</string>
@@ -399,8 +401,9 @@
   <string name="wizard_look_text">Les couleurs viennent de votre fond d\'écran. Choisissez une forme pour vos icônes.</string>
   <string name="wizard_look_demo">Démo : les icônes de vos applis dans la forme choisie et les couleurs de votre fond d\'écran</string>
   <string name="wizard_home_title">Faites-en votre écran d\'accueil</string>
-  <string name="wizard_home_text">DastLauncher doit être votre appli d\'accueil par défaut. Vos applis, votre fond d\'écran et vos fichiers restent en place, et vous pouvez revenir en arrière à tout moment.</string>
+  <string name="wizard_home_text">Définissez DastLauncher comme appli d\'accueil par défaut ou essayez-le d\'abord. Vos applis, votre fond d\'écran et vos fichiers restent en place, et vous pouvez revenir en arrière à tout moment.</string>
   <string name="wizard_home_set">Définir comme appli d\'accueil</string>
+  <string name="wizard_home_try">Essayer d\'abord</string>
   <string name="wizard_home_settings">Ouvrir les paramètres système</string>
   <string name="wizard_home_done_title">Vous y êtes</string>
   <string name="wizard_home_done_text">DastLauncher est maintenant votre écran d\'accueil.</string>

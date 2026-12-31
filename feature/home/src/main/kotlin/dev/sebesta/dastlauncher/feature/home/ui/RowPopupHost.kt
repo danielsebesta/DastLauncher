@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.ui.launch.currentLaunchIcons
 import dev.sebesta.dastlauncher.core.ui.launch.iconInRow
 import dev.sebesta.dastlauncher.data.icons.AppIcon
@@ -35,11 +36,12 @@ internal fun RowPopupHost(
     val active = retained ?: return
     val app = active.app
     val widgetOwner = PopupWidgetOwner.App(app.id.packageName, app.id.profileSerial)
+    val takesWidgets = app.profileKind != ProfileKind.Private
     val state = if (popupWidgets != null) {
         active.ui.copy(
             content = active.ui.content.copy(
                 hasWidget = popupWidgets.hasWidget(widgetOwner),
-                publishesWidgets = popupWidgets.offersWidgets(widgetOwner),
+                publishesWidgets = takesWidgets && popupWidgets.offersWidgets(),
             ),
         )
     } else {
@@ -47,7 +49,13 @@ internal fun RowPopupHost(
     }
     RowPopup(
         state = state,
-        onEvent = { event -> event.toHomeEvent(active)?.let(onEvent) },
+        onEvent = { event ->
+            if (event == AppPopupEvent.AddWidget) {
+                popupWidgets?.openPicker?.invoke(widgetOwner)
+            } else {
+                event.toHomeEvent(active)?.let(onEvent)
+            }
+        },
         modifier = modifier,
         visible = popup != null,
         onExit = { if (popup == null) retained = null },

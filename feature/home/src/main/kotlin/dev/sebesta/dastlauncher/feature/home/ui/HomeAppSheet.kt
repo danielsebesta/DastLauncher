@@ -55,7 +55,7 @@ internal fun HomeAppSheet(
         PopupWidgetOwner.App(app.id.packageName, app.id.profileSerial)
     }
     val hasPopupWidget = popupWidgets?.hasWidget(widgetOwner) == true
-    val offersPopupWidget = popupWidgets?.offersWidgets(widgetOwner) == true
+    val offersPopupWidget = app.profileKind != ProfileKind.Private && popupWidgets?.offersWidgets() == true
     val shortcutIcons = rememberShortcutIcons(app, loadShortcutIcon)
     var explanationShown by rememberSaveable(app.id) { mutableStateOf(false) }
     var cardDismissed by rememberSaveable(app.id) { mutableStateOf(false) }

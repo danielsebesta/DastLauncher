@@ -59,7 +59,6 @@ import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
 import dev.sebesta.dastlauncher.feature.home.ui.HomeFolderSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeShortcutSheet
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
-import dev.sebesta.dastlauncher.feature.home.ui.PopupFallbackTick
 import dev.sebesta.dastlauncher.feature.home.ui.RowPopupHost
 import dev.sebesta.dastlauncher.feature.home.ui.leavesUnder
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerEvent
@@ -134,7 +133,6 @@ internal fun HomeScreen(
                         searchTransition = searchTransition,
                     )
                     Box(Modifier.fillMaxSize().leavesUnder(cover)) {
-                        PopupFallbackTick(readyState.popupFallbacks)
                         HomeReadyOverlays(
                             readyState = readyState,
                             overlayDirection = overlayDirection,

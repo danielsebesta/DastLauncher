@@ -15,6 +15,8 @@ internal object WizardFlow {
 
         WizardEvent.HomeDeclined -> state.copy(homeDeclines = state.homeDeclines + 1)
 
+        WizardEvent.HomePutOff -> if (state.step == WizardStep.HomeApp) next(state.copy(triesFirst = true)) else state
+
         is WizardEvent.AccessChecked -> state.withAccess { it.copy(granted = it.kind in event.granted) }
 
         is WizardEvent.AccessWanted -> state.withAccess(event.kind) {
@@ -37,11 +39,12 @@ internal object WizardFlow {
         state.copy(step = state.steps[(state.position - 1).coerceAtLeast(0)])
 
     private fun homeChecked(state: WizardState, isHomeApp: Boolean): WizardState {
-        val lost = !isHomeApp && !state.revisit && state.step > WizardStep.HomeApp
+        val lost = !isHomeApp && !state.revisit && !state.triesFirst && state.step > WizardStep.HomeApp
         return state.copy(
             isHomeApp = isHomeApp,
             step = if (lost) WizardStep.HomeApp else state.step,
             homeDeclines = if (isHomeApp) 0 else state.homeDeclines,
+            triesFirst = state.triesFirst && !isHomeApp,
         )
     }
 

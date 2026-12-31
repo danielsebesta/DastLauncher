@@ -84,9 +84,8 @@ internal class AndroidWidgetCatalog @Inject constructor(
         return when (owner) {
             is PopupWidgetOwner.Folder -> all
 
-            is PopupWidgetOwner.App -> all.filter { group ->
-                group.packageName == owner.packageName &&
-                    profiles.serialOf(group.profile) == owner.profileSerial
+            is PopupWidgetOwner.App -> all.sortedByDescending { group ->
+                group.packageName == owner.packageName && profiles.serialOf(group.profile) == owner.profileSerial
             }
         }
     }

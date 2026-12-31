@@ -77,6 +77,7 @@
   <string name="apppopup_row_popup_title">Értesítések és parancsikonok: %1$s</string>
   <string name="apppopup_more_options">További lehetőségek</string>
   <string name="apppopup_nothing_to_show">Nincs mit megjeleníteni</string>
+  <string name="apppopup_widget_invitation">Válasszon bármilyen widgetet, amely itt jelenik meg.</string>
   <string name="apppopup_heading_silent">Néma</string>
   <string name="apppopup_dismiss_notification">Elvetés</string>
   <string name="apppopup_clear_all">Összes törlése</string>

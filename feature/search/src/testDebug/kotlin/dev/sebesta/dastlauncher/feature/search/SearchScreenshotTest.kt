@@ -84,6 +84,7 @@ internal class SearchScreenshotTest(
         Empty(SearchPreviewData.empty),
         Suggestions(SearchPreviewData.suggestions),
         RecentlyInstalled(SearchPreviewData.recentlyInstalled),
+        RecentlyOpened(SearchPreviewData.recentlyOpened),
         Results(SearchPreviewData.results),
         ResultsFieldAtTop(SearchPreviewData.resultsFieldAtTop),
         Calculator(SearchPreviewData.calculation),

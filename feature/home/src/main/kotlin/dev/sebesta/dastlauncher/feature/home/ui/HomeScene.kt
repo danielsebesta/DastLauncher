@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.ui.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -16,11 +17,15 @@ internal class HomeScene(
     val entries: List<RailEntry>,
     val gestures: HomeGestures,
     val column: HomeColumnState,
+    val columnCount: Int,
     val scrim: ListScrim,
     val covered: Boolean = false,
     val loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
     val returnLayer: () -> ReturnLayer = { ReturnLayer.Home },
 )
+
+internal fun homeColumnCount(width: Dp, height: Dp): Int =
+    if (width >= HomeTokens.TwoColumnMinWidth && height >= HomeTokens.CompactHeight) 2 else 1
 
 internal fun HomeScene.headerShift(): Float = column.scrolledFromRest.coerceAtMost(metrics.topLine)
 

@@ -8,6 +8,7 @@
   <string name="search_hint_empty">Apps zoeken, rekenen of eenheden omrekenen</string>
   <string name="search_suggestions_heading">Voorgestelde apps</string>
   <string name="search_recently_installed_heading">Onlangs geïnstalleerd</string>
+  <string name="search_recently_opened_heading">Onlangs geopend</string>
   <string name="search_loading_apps">Apps laden</string>
   <string name="search_no_results">Geen resultaten voor ‘%1$s’</string>
   <string name="search_no_results_hint">Druk op Enter om op internet te zoeken. Je browser stuurt je zoekopdracht naar de zoekmachine.</string>

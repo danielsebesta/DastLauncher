@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -270,7 +270,6 @@ private fun ColumnPane(
     val metrics = scene.metrics
     val home = stringResource(R.string.home_rail_action_home)
     val actions = columnActions(state, onEvent)
-    val profileRows = rememberProfileRows(state, onEvent)
     val topPadding = metrics.columnTopPadding(column.coversHome)
     column.landingLift = metrics.landingLift()
     val spare = with(density) { metrics.columnSpareHeight(column.listOpen, topPadding).toDp() }
@@ -282,7 +281,7 @@ private fun ColumnPane(
                 favourites = state.favouriteItems,
                 sections = state.sections,
                 onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
-                profileRows = profileRows,
+                profileRows = rememberProfileRows(state, onEvent),
                 card = leadingCard(state, scene.gestures, onEvent, setupCards),
                 showList = column.listOpen,
                 widget = widget?.let { slot ->
@@ -292,6 +291,7 @@ private fun ColumnPane(
             ),
             mask = rememberColumnMask(scene),
             listState = column.listState,
+            columns = scene.columnCount,
             environment = environment,
             contentPadding = PaddingValues(
                 top = with(density) { topPadding.toDp() },
@@ -338,7 +338,7 @@ private fun HomeRestPane(
     val state = scene.state
     val metrics = scene.metrics
     val profileRows = rememberProfileRows(state, onEvent)
-    val restState = rememberLazyListState()
+    val restState = rememberLazyGridState()
     val restEnvironment =
         remember(environment) { environment.copy(bounds = RowBoundsRegistry(), landsInIcons = false) }
     val topPadding = metrics.columnTopPadding(coversHome = false)
@@ -365,6 +365,7 @@ private fun HomeRestPane(
             ),
             mask = ColumnMask.None,
             listState = restState,
+            columns = scene.columnCount,
             environment = restEnvironment,
             contentPadding = PaddingValues(
                 top = with(density) { topPadding.toDp() },

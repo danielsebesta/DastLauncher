@@ -8,6 +8,7 @@
   <string name="search_hint_empty">ابحث عن تطبيق أو احسب أو حوّل الوحدات</string>
   <string name="search_suggestions_heading">تطبيقات مقترحة</string>
   <string name="search_recently_installed_heading">المثبّتة مؤخرًا</string>
+  <string name="search_recently_opened_heading">المفتوحة مؤخرًا</string>
   <string name="search_loading_apps">جارٍ تحميل التطبيقات</string>
   <string name="search_no_results">لا توجد نتائج للبحث عن «%1$s»</string>
   <string name="search_no_results_hint">اضغط على Enter للبحث على الويب في متصفحك.</string>

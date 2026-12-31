@@ -19,12 +19,17 @@ internal fun GlanceModeLine(
 ) {
     val time = rememberClockTime(end.endsAtMillis)
     GlanceItem(
-        text = stringResource(R.string.glance_mode_until, end.name, time),
+        text = stringResource(R.string.glance_mode_until, end.name.shortenedModeName(), time),
         tap = glanceTap(stringResource(R.string.glance_action_change_mode), onClick, onLongClick),
         modifier = modifier,
         icon = rememberVectorPainter(Icons.Outlined.Layers),
+        description = stringResource(R.string.glance_mode_until, end.name, time),
     )
 }
+
+internal fun String.shortenedModeName(): String = if (length <= SHOWN_NAME) this else take(SHOWN_NAME).trimEnd() + "…"
+
+private const val SHOWN_NAME = 20
 
 @Preview
 @Composable

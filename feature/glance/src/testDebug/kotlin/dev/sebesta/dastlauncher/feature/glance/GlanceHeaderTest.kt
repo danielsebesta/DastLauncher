@@ -74,10 +74,24 @@ internal class GlanceHeaderTest {
             }
         }
 
-        compose.onNodeWithText("Detox until 2:00", substring = true).performClick()
+        compose.onNodeWithContentDescription("Detox until 2:00", substring = true).performClick()
 
         assertEquals(1, changes)
         assertEquals(emptyList<GlanceEvent>(), events)
+    }
+
+    @Test
+    fun aLongNameIsShortenedSoThatTheTimeStaysWhole() {
+        val name = "Quiet evening with the family"
+        compose.setContent {
+            GlancePreviewTheme {
+                GlanceHeader(state = GlancePreviewData.alarm, onEvent = {}, modeEnd = GlanceModeEnd(name, 0))
+            }
+        }
+
+        assertEquals("Quiet evening with t…", name.shortenedModeName())
+        assertEquals("Detox", "Detox".shortenedModeName())
+        compose.onNodeWithContentDescription("$name until", substring = true).assertExists()
     }
 
     @Test

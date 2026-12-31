@@ -497,7 +497,12 @@ class HomeViewModel @Inject internal constructor(
                     }
                 }
                 modeSnapshot.value =
-                    ModeSnapshot(inputs.modes, inputs.manualModeId, active, active.endsAt(now, inputs.timerEndsAt))
+                    ModeSnapshot(
+                        inputs.modes,
+                        inputs.manualModeId,
+                        active,
+                        active.endsAt(inputs.modes, now, inputs.timerEndsAt),
+                    )
                 pendingModeTagId?.let { tagId ->
                     pendingModeTagId = null
                     onModeNfcTap(tagId, heldGuardAlreadyApplied = true)

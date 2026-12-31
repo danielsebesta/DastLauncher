@@ -35,7 +35,8 @@ private fun List<List<ResultItem>>.withoutRepeatedKeys(): List<List<ResultItem>>
 
 private fun ResultItem.isHeading() = this is ResultItem.SourceHeading ||
     this is ResultItem.SuggestionsHeading ||
-    this is ResultItem.RecentlyInstalledHeading
+    this is ResultItem.RecentlyInstalledHeading ||
+    this is ResultItem.RecentlyOpenedHeading
 
 private fun SearchUiState.groups(): List<List<ResultItem>> = when (val body = body) {
     is SearchBody.Idle -> body.idleGroups()
@@ -51,8 +52,11 @@ private fun SearchUiState.groups(): List<List<ResultItem>> = when (val body = bo
 }
 
 private fun SearchBody.Idle.idleGroups(): List<List<ResultItem>> {
-    if (suggestions.isEmpty() && recentlyInstalled.isEmpty()) return listOf(listOf(ResultItem.Hint))
-    val recent = recentlyInstalled.takeIf { it.isNotEmpty() }?.let { rows ->
+    if (isEmpty) return listOf(listOf(ResultItem.Hint))
+    val opened = recentlyOpened.takeIf { it.isNotEmpty() }?.let { apps ->
+        listOf(ResultItem.RecentlyOpenedHeading, ResultItem.RecentlyOpened(apps))
+    }
+    val installed = recentlyInstalled.takeIf { it.isNotEmpty() }?.let { rows ->
         listOf(ResultItem.RecentlyInstalledHeading) + rows.map {
             ResultItem.Row(it, highlighted = false, keyPrefix = "$RECENTLY_INSTALLED_KEY_PREFIX:")
         }
@@ -60,7 +64,7 @@ private fun SearchBody.Idle.idleGroups(): List<List<ResultItem>> {
     val suggested = suggestions.takeIf { it.isNotEmpty() }?.let { rows ->
         listOf(ResultItem.SuggestionsHeading) + rows.map { ResultItem.Row(it, highlighted = false) }
     }
-    return listOfNotNull(recent, suggested)
+    return listOfNotNull(opened, installed, suggested)
 }
 
 private fun SearchBlock.items(bestMatchKey: String?, permissionBlocked: Boolean): List<ResultItem> = when (this) {

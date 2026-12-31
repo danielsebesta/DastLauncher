@@ -8,6 +8,7 @@
     <string name="search_hint_empty">Uygulama arayın, hesap yapın veya birim dönüştürün</string>
     <string name="search_suggestions_heading">Önerilen uygulamalar</string>
     <string name="search_recently_installed_heading">Son yüklenenler</string>
+    <string name="search_recently_opened_heading">Son açılanlar</string>
     <string name="search_loading_apps">Uygulamalar yükleniyor</string>
     <string name="search_no_results">“%1$s” için sonuç yok</string>
     <string name="search_no_results_hint">Tarayıcınızda arama yapmak için Enter’a basın.</string>

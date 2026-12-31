@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.apps.launchHistoryKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -38,8 +39,8 @@ class RecentlyInstalledAppsTest {
         privateSpace = null,
     )
 
-    private fun labels(vararg apps: AppEntry, mode: LauncherMode? = null) =
-        recent.from(indexOf(*apps), mode).map { it.label }
+    private fun labels(vararg apps: AppEntry, mode: LauncherMode? = null, activity: AppActivity = AppActivity()) =
+        recent.from(indexOf(*apps).offeredApps(mode), activity).map { it.label }
 
     @Test
     fun `the newest install comes first`() {
@@ -114,6 +115,15 @@ class RecentlyInstalledAppsTest {
         )
 
         assertEquals(listOf("Chat"), labels(game, chat, mode = mode))
+    }
+
+    @Test
+    fun `an app leaves the section once it was opened`() {
+        val chat = app("Chat", 1)
+        val maps = app("Maps", 2)
+        val opened = AppActivity(openedMillis = mapOf(launchHistoryKey(chat.id, chat.profileKind)!! to NOW))
+
+        assertEquals(listOf("Maps"), labels(chat, maps, activity = opened))
     }
 
     @Test

@@ -60,6 +60,7 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -100,6 +101,7 @@ abstract class SearchViewModelFixture {
     internal val engines = FakeMenuEngines()
     internal val privacy = FakeWebPrivacy()
     internal val swipeUp = FakeSwipeUpSearch()
+    internal val activity = MutableStateFlow(AppActivity())
     internal var now = 0L
     internal val memory = SearchTextMemory { now }
 
@@ -129,6 +131,7 @@ abstract class SearchViewModelFixture {
             PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
             appSettingsOpener,
             savedState,
+            activitySource = { activity },
         )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel

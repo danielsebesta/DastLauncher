@@ -8,6 +8,7 @@
   <string name="search_hint_empty">Busca apps, calcula o convierte unidades</string>
   <string name="search_suggestions_heading">Apps sugeridas</string>
   <string name="search_recently_installed_heading">Instaladas recientemente</string>
+  <string name="search_recently_opened_heading">Abiertas recientemente</string>
   <string name="search_loading_apps">Cargando apps</string>
   <string name="search_no_results">No hay resultados para «%1$s»</string>
   <string name="search_no_results_hint">Pulsa Intro para buscar en internet con tu navegador.</string>

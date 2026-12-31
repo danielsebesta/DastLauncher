@@ -3,7 +3,7 @@
 All notable changes to DastLauncher are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
-## [Unreleased]
+## [0.2.1] - 2026-12-31
 
 ### Added
 - On unfolded foldables and tablets, Home and the app list show two columns of apps.
@@ -28,7 +28,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Double-tap and hold in TalkBack opens the options of an app or shortcut on Home.
 - TalkBack reads each day of a mode's schedule once.
 
-## [0.2.0]
+## [0.2.0] - 2026-12-30
 
 ### Added
 - Find apps missing an icon in your active packs, choose a replacement and undo it.

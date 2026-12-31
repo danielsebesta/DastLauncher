@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Last updated: December 31, 2026 · Applies to DastLauncher 0.2.0*
+*Last updated: December 31, 2026 · Applies to DastLauncher 0.2.1*
 
 Hi, I'm Daniel. I make DastLauncher.
 
@@ -9,7 +9,7 @@ Hi, I'm Daniel. I make DastLauncher.
 ## What DastLauncher saves on your phone
 
 - **Your setup:** settings, favorites, folders, custom names, hidden apps, icons, widgets, and focus modes.
-- **App launches:** which apps you open from DastLauncher, with a score and the last time you opened each one. This powers suggestions and sorting.
+- **App launches:** which apps you open from DastLauncher, with a score and the last time you opened each one. This powers suggestions, sorting, and the recently opened apps in search.
 - **Search ranking:** which shortcuts, settings, and contacts you open from search. For a contact, it saves Android's ID for that contact, not the name or number. What you type is never saved.
 - **Notification rules:** the app's package name, your choice, and a scrambled channel ID. Notification text is never saved.
 - **Weather:** the last update from your weather app, including the place name if the app sends one.

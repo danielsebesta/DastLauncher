@@ -1,0 +1,13 @@
+## New
+- Try DastLauncher before you make it your home app.
+- Search shows the five apps you opened last.
+- Two columns of apps on unfolded foldables and tablets.
+- Swipe an app with no notifications or actions to add a widget.
+
+## Improved
+- A clearer card when headphones connect.
+
+## Fixed
+- The star and Undo work for quick actions.
+- With a keyboard, Tab stays in search and popups, and arrows reach the results.
+- TalkBack reads headings, and the clock before the apps.

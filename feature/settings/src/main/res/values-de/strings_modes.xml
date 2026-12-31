@@ -87,4 +87,11 @@
     <string name="settings_mode_group_home">Auf dem Startbildschirm</string>
     <string name="settings_mode_schedule_switch">Nach Zeitplan einschalten</string>
     <string name="settings_mode_dnd_switch">Bei „Bitte nicht stören“</string>
+  <string name="settings_modes_scene_detox">Detox</string>
+  <string name="settings_mode_apps_distracting">Lenken oft ab</string>
+  <string name="settings_mode_apps_others">Andere Apps</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">Blendet %1$d App aus</item>
+    <item quantity="other">Blendet %1$d Apps aus</item>
+  </plurals>
 </resources>

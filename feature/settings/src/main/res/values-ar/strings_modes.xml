@@ -95,4 +95,15 @@
     <string name="settings_mode_group_home">على الشاشة الرئيسية</string>
     <string name="settings_mode_schedule_switch">التشغيل حسب الجدول</string>
     <string name="settings_mode_dnd_switch">عند تفعيل عدم الإزعاج</string>
+  <string name="settings_modes_scene_detox">ديتوكس</string>
+  <string name="settings_mode_apps_distracting">تشتت الانتباه غالبًا</string>
+  <string name="settings_mode_apps_others">تطبيقات أخرى</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="zero">لا يخفي أي تطبيق</item>
+    <item quantity="one">يخفي تطبيقًا واحدًا</item>
+    <item quantity="two">يخفي تطبيقين</item>
+    <item quantity="few">يخفي %1$d تطبيقات</item>
+    <item quantity="many">يخفي %1$d تطبيقًا</item>
+    <item quantity="other">يخفي %1$d تطبيق</item>
+  </plurals>
 </resources>

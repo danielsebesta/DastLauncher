@@ -4,8 +4,10 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.SelfImprovement
 import androidx.compose.ui.graphics.vector.ImageVector
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ModeSchedule
 import dev.sebesta.dastlauncher.feature.settings.R
 import java.time.DayOfWeek
@@ -13,8 +15,9 @@ import java.time.DayOfWeek
 internal enum class ModeStarter(
     @param:StringRes val title: Int,
     val icon: ImageVector,
-    private val schedule: ModeSchedule,
+    private val schedule: ModeSchedule?,
 ) {
+    Detox(title = R.string.settings_modes_scene_detox, icon = Icons.Outlined.SelfImprovement, schedule = null),
     Work(
         title = R.string.settings_modes_scene_work,
         icon = Icons.Outlined.Schedule,
@@ -35,7 +38,8 @@ internal enum class ModeStarter(
     ),
     ;
 
-    fun draft(id: String, name: String): LauncherMode = LauncherMode(id = id, name = name, schedule = schedule)
+    fun draft(id: String, name: String, hidden: List<ModeEntry> = emptyList()): LauncherMode =
+        LauncherMode(id = id, name = name, hidden = hidden, schedule = schedule)
 }
 
 private const val MINUTES_IN_HOUR = 60

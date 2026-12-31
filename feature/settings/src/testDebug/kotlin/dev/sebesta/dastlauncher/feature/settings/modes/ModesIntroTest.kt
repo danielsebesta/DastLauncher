@@ -4,15 +4,22 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.filter
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.ModeEntry
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,6 +77,32 @@ internal class ModesIntroTest {
     }
 
     @Test
+    fun detoxStartsWithTheDistractingAppsHidden() {
+        val instagram = ModeEntry("com.instagram.android", "Main", ProfileKind.Personal)
+        show(ModesUiState(), distracting = listOf(instagram))
+
+        composeRule.onNodeWithText("Hides 1 app").assertExists()
+        composeRule.onNodeWithText("Detox").performScrollTo().performClick()
+
+        val draft = opened.single()
+        assertEquals(listOf(instagram), draft.hidden)
+        assertNull(draft.schedule)
+    }
+
+    @Test
+    fun detoxStaysOnOfferNextToOtherModesUntilThereIsOne() {
+        show(ModesUiState(modes = listOf(LauncherMode("work", "Work"))))
+        composeRule.onNodeWithText("Detox").assertExists()
+    }
+
+    @Test
+    fun aDetoxModeIsNotOfferedTwice() {
+        show(ModesUiState(modes = listOf(LauncherMode("detox", "Detox"))))
+        composeRule.onAllNodesWithText("Detox").filter(hasText("Manual only")).assertCountEquals(1)
+        composeRule.onNodeWithText("Hides", substring = true).assertDoesNotExist()
+    }
+
+    @Test
     fun theIntroWaitsForTheStoredModes() {
         show(ModesUiState(isLoaded = false))
         composeRule.onNodeWithText(OVERVIEW).assertDoesNotExist()
@@ -81,13 +114,17 @@ internal class ModesIntroTest {
         composeRule.onNodeWithText(OVERVIEW).assertDoesNotExist()
     }
 
-    private fun show(state: ModesUiState) {
+    private fun show(state: ModesUiState, distracting: List<ModeEntry> = emptyList()) {
         composeRule.setContent {
             DastLauncherTheme {
-                ModesSettingsContent(state, onAutomatic = {}, onPinMode = {}, onAddMode = {}, onEditMode = {
-                    opened +=
-                        it
-                })
+                ModesSettingsContent(
+                    state = state,
+                    onAutomatic = {},
+                    onPinMode = {},
+                    onAddMode = {},
+                    onEditMode = { opened += it },
+                    distracting = distracting,
+                )
             }
         }
     }

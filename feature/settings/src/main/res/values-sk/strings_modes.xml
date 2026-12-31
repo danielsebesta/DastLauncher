@@ -91,4 +91,13 @@
   <string name="settings_mode_group_home">Na domovskej obrazovke</string>
   <string name="settings_mode_schedule_switch">Zapínať podľa plánu</string>
   <string name="settings_mode_dnd_switch">Keď je zapnuté Nerušiť</string>
+  <string name="settings_modes_scene_detox">Detox</string>
+  <string name="settings_mode_apps_distracting">Často rozptyľujú</string>
+  <string name="settings_mode_apps_others">Ostatné aplikácie</string>
+  <plurals name="settings_modes_starter_hides">
+    <item quantity="one">Skryje %1$d aplikáciu</item>
+    <item quantity="few">Skryje %1$d aplikácie</item>
+    <item quantity="many">Skryje %1$d aplikácií</item>
+    <item quantity="other">Skryje %1$d aplikácií</item>
+  </plurals>
 </resources>

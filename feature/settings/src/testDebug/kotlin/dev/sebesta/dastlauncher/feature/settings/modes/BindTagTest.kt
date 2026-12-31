@@ -116,7 +116,7 @@ internal class BindTagTest {
 
     private fun openNewMode() {
         val viewModel = ModesViewModel(store, NoManualMode)
-        composeRule.setContent { DastLauncherTheme { ModesRoute(viewModel = viewModel) } }
+        composeRule.setContent { DastLauncherTheme { ModesRoute(viewModel = viewModel, appsOf = { emptyList() }) } }
         tap("Add mode")
         composeRule.onNode(hasSetTextAction()).performTextInput("Work")
     }

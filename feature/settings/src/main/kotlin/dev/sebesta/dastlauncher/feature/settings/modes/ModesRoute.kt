@@ -26,6 +26,7 @@ internal fun ModesRoute(
     val context = LocalContext.current
     val nfcAvailable = remember(context) { NfcAdapter.getDefaultAdapter(context) != null }
     val state = viewModel.state.collectAsStateWithLifecycle().value.copy(nfcAvailable = nfcAvailable)
+    val apps = appsOf()
     var draft by rememberSaveable(stateSaver = LauncherModeSaver) { mutableStateOf(null) }
     var picking by rememberSaveable { mutableStateOf<ModeAppList?>(null) }
     var bindingTag by rememberSaveable { mutableStateOf(false) }
@@ -48,12 +49,14 @@ internal fun ModesRoute(
         onBindTag = { bindingTag = true },
         modifier = modifier,
         highlight = highlight,
+        distracting = remember(apps) { DistractingApps.hiddenAtStartFrom(apps) },
     )
     val editing = draft ?: return
     picking?.let { list ->
         ModeAppsSheet(
             title = stringResource(list.title),
-            apps = appsOf(),
+            apps = apps,
+            suggested = remember(apps, list) { list.suggestedFrom(apps) },
             chosen = list.of(editing),
             onToggle = { app, chosen -> edit { list.toggled(it, app, chosen) } },
             onDismiss = { picking = null },

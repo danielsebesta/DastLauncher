@@ -14,6 +14,9 @@ internal enum class ModeAppList(
     Hidden(R.string.settings_mode_hidden, { it.hidden }, { mode, apps -> mode.copy(hidden = apps) }),
     ;
 
+    fun suggestedFrom(apps: List<ModeAppOption>): List<ModeAppOption> =
+        if (this == Hidden) DistractingApps.suggestedFrom(apps) else emptyList()
+
     fun toggled(mode: LauncherMode, app: ModeEntry, chosen: Boolean): LauncherMode {
         val others = of(mode).filter { it != app }
         return replace(mode, if (chosen) others + app else others)

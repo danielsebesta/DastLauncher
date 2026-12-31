@@ -32,6 +32,7 @@ internal fun RowPopupSession.toHomeRowPopup(
         notifications = notifications,
         thumbSide = thumbSide,
         notice = notice,
+        reading = !shortcutsRead,
         outOfNotifications = hadNotifications && notifications.isEmpty() && shortcutsRead,
     ),
 )

@@ -59,7 +59,7 @@ internal fun HomeFolderSheet(
     val adjusted = if (popupWidgets != null && widgetOwner != null) {
         active.copy(
             hasWidget = popupWidgets.hasWidget(widgetOwner),
-            canAddWidget = popupWidgets.offersWidgets(widgetOwner),
+            canAddWidget = popupWidgets.offersWidgets(),
         )
     } else {
         active

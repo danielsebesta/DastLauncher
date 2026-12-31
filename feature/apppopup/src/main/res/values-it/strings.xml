@@ -77,6 +77,7 @@
   <string name="apppopup_row_popup_title">Notifiche e scorciatoie di %1$s</string>
   <string name="apppopup_more_options">Altre opzioni</string>
   <string name="apppopup_nothing_to_show">Nessun contenuto da mostrare</string>
+  <string name="apppopup_widget_invitation">Scegli un widget qualsiasi da mostrare qui.</string>
   <string name="apppopup_heading_silent">Silenziose</string>
   <string name="apppopup_dismiss_notification">Cancella</string>
   <string name="apppopup_clear_all">Cancella tutte</string>

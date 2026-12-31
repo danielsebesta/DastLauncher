@@ -77,6 +77,7 @@
   <string name="apppopup_row_popup_title">Notifications and shortcuts for %1$s</string>
   <string name="apppopup_more_options">More options</string>
   <string name="apppopup_nothing_to_show">Nothing to show</string>
+  <string name="apppopup_widget_invitation">Pick any widget to show here.</string>
   <string name="apppopup_heading_silent">Silent</string>
   <string name="apppopup_dismiss_notification">Dismiss</string>
   <string name="apppopup_clear_all">Clear all</string>

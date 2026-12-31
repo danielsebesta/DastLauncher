@@ -55,7 +55,6 @@ sealed interface HomeUiState {
         val message: HomeMessage? = null,
         val restRequests: Int = 0,
         val homePressRequest: HomePressRequest = HomePressRequest(),
-        val popupFallbacks: Int = 0,
         val lockRequests: Int = 0,
         val mediaCard: HomeMediaCard? = null,
         val musicSuggestion: MusicAppSuggestion? = null,

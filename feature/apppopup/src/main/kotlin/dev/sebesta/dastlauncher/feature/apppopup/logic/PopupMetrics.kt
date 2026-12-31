@@ -4,6 +4,7 @@ import androidx.compose.ui.unit.dp
 
 internal object PopupMetrics {
     val WideWindow = 600.dp
+    val WidgetInvitationHeight = 120.dp
     val MaxSheetWidth = 640.dp
     const val MAX_HEIGHT_FRACTION = 0.85f
     const val ROW_POPUP_HEIGHT_FRACTION = 0.6f

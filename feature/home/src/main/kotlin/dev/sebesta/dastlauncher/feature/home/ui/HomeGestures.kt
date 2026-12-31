@@ -143,10 +143,10 @@ internal class HomeGestures(
 
     private var touchedRow: RowRef? = null
     private val popup = HeldRowPopup(
-        requestFor = { key, held ->
+        requestFor = { key ->
             val row = touchedRow?.takeIf { it.id == key }
             val place = row?.let { bounds.boundsOf(it.layer, it.id) }?.translate(-swipe.offsetOf(key), 0f)
-            rowPopupRequest(appsById[key], place, held)
+            rowPopupRequest(appsById[key], place)
         },
         onEvent = { onEvent(it) },
     )
@@ -407,8 +407,8 @@ internal class HomeGestures(
 
 private fun ThumbSide.signOf(towardThumb: Boolean): Float = if (towardThumb) edgeSign else -edgeSign
 
-private fun rowPopupRequest(app: AppEntry?, place: Rect?, held: Boolean): HomeEvent? =
-    if (app == null || place == null) null else HomeEvent.RowPopupRequested(app, place.toSourceBounds(), held)
+private fun rowPopupRequest(app: AppEntry?, place: Rect?): HomeEvent? =
+    if (app == null || place == null) null else HomeEvent.RowPopupRequested(app, place.toSourceBounds())
 
 internal fun HomeGestures.reorder(fromIndex: Int, toIndex: Int) {
     val shown = drag.order(favouriteKeys)

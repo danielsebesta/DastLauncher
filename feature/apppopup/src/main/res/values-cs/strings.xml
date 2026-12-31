@@ -77,6 +77,7 @@
   <string name="apppopup_row_popup_title">Oznámení a zkratky pro %1$s</string>
   <string name="apppopup_more_options">Další možnosti</string>
   <string name="apppopup_nothing_to_show">Pro tuto aplikaci není co zobrazit</string>
+  <string name="apppopup_widget_invitation">Vyberte libovolný widget, který se tu má zobrazovat.</string>
   <string name="apppopup_heading_silent">Tichá oznámení</string>
   <string name="apppopup_dismiss_notification">Zrušit oznámení</string>
   <string name="apppopup_clear_all">Vymazat vše</string>

@@ -75,6 +75,7 @@ internal class RowPopupScreenshotTest(private val case: Case) {
                             state = case.scene.state,
                             onEvent = {},
                             nowMillis = { NOW },
+                            widget = if (case.scene == RowPopupScene.WidgetInvitation) ({}) else null,
                             loadShortcutIcon = if (case.scene == RowPopupScene.ShortcutsOnly) {
                                 { id: String, size: Int -> sampleIcon(id, size) }
                             } else {
@@ -125,7 +126,7 @@ internal class RowPopupScreenshotTest(private val case: Case) {
                 ScreenshotVariant.SeedColour,
                 ScreenshotVariant.ReducedMotion,
             ).forEach { add(arrayOf(Case(RowPopupScene.Full, it))) }
-            val quietScenes = listOf(RowPopupScene.ShortcutsOnly, RowPopupScene.Empty)
+            val quietScenes = listOf(RowPopupScene.ShortcutsOnly, RowPopupScene.Empty, RowPopupScene.WidgetInvitation)
             quietScenes.forEach { scene ->
                 listOf(
                     ScreenshotVariant.Light,

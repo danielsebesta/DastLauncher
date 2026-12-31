@@ -21,11 +21,5 @@ class PopupWidgets(
         placedKeys.collectAsStateWithLifecycle().value.contains(owner.key)
 
     @Composable
-    fun offersWidgets(owner: PopupWidgetOwner): Boolean {
-        val owners = publishingKeys.collectAsStateWithLifecycle().value
-        return when (owner) {
-            is PopupWidgetOwner.App -> owner.key in owners
-            is PopupWidgetOwner.Folder -> owners.isNotEmpty()
-        }
-    }
+    fun offersWidgets(): Boolean = publishingKeys.collectAsStateWithLifecycle().value.isNotEmpty()
 }

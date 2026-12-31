@@ -25,15 +25,12 @@ internal class RowPopupModel(
     private val data: RowPopupData,
     private val scope: CoroutineScope,
     private val publish: ((RowPopupSession?) -> RowPopupSession?) -> Unit,
-    private val onEmpty: (app: AppEntry, felt: Boolean) -> Unit = { _, _ -> },
     private val onLaunch: (AppEntry) -> Unit = {},
     private val onGone: (AppEntry) -> Unit = {},
 ) {
     private var job: Job? = null
     private var openFor: AppEntryId? = null
     private var openEntry: AppEntry? = null
-    private var held = false
-    private var emptyWhileHeld: AppEntry? = null
     private var pinnedWrites = 0
     private var shown: List<RowNotification> = emptyList()
     private val commands = NotificationCommands(
@@ -56,10 +53,8 @@ internal class RowPopupModel(
         },
     )
 
-    fun open(app: AppEntry, bounds: SourceBounds, held: Boolean = false) {
+    fun open(app: AppEntry, bounds: SourceBounds) {
         job?.cancel()
-        this.held = held
-        emptyWhileHeld = null
         openFor = app.id
         openEntry = app
         settleRemoval()
@@ -82,12 +77,6 @@ internal class RowPopupModel(
             val first = read?.let { withTimeoutOrNull(ShortcutReadWait) { it.await() } }
             val firstCards = popupFirstCards(cards)
             cards?.cancel()
-            if (popupOpensToSheet(app, data.shortcuts.isHost(), readShortcuts, first, firstCards)) {
-                openFor = null
-                openEntry = null
-                if (this@RowPopupModel.held) emptyWhileHeld = app else onEmpty(app, held)
-                return@launch
-            }
             shown = firstCards.orEmpty()
             val firstStars = withTimeoutOrNull(ShortcutReadWait) { stars.await() }.orEmpty()
             publish {
@@ -113,15 +102,7 @@ internal class RowPopupModel(
         }
     }
 
-    fun onReleased() {
-        held = false
-        emptyWhileHeld?.let { onEmpty(it, true) }
-        emptyWhileHeld = null
-    }
-
     fun close() {
-        held = false
-        emptyWhileHeld = null
         job?.cancel()
         job = null
         openFor = null

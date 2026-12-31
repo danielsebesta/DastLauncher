@@ -4,7 +4,7 @@
 
 Hi, I'm Daniel. I make DastLauncher.
 
-**The short version:** I don't collect any of your data. DastLauncher has no internet permission, so it can't send your data to me or anyone else. There are no ads, accounts, analytics, or trackers.
+**The short version:** I don't collect any of your data. DastLauncher has no internet permission, so it can't go online or send me anything. There are no ads, accounts, analytics, or trackers.
 
 ## What DastLauncher saves on your phone
 
@@ -53,7 +53,7 @@ Android grants a few basic permissions on its own. They let DastLauncher open th
 
 **Private Space.** DastLauncher never saves or backs up anything about your private apps. It keeps them out of sight, but it can't protect them from someone who can unlock your phone.
 
-**Other apps.** When you search the web, reply to a message, call someone, or open an app, that app takes over and its own privacy policy applies. The same goes for widgets. DastLauncher asks before it first sends a search to a search engine.
+**Other apps.** When you search the web, reply to a message, call someone, or open an app, that app takes over and its own privacy policy applies. The same goes for widgets. DastLauncher asks before it first sends a search to a search engine. If you picked System web search and no app on your phone can handle it, the search opens in DuckDuckGo without asking.
 
 ## Backups
 

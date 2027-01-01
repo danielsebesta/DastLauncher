@@ -18,6 +18,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.util.lerp
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -45,7 +46,7 @@ internal fun Modifier.reorderRow(enabled: Boolean, key: String, environment: Row
 
 internal fun Modifier.rowMotion(environment: RowEnvironment, key: String, alpha: () -> Float): Modifier =
     graphicsLayer {
-        val scale = if (environment.drag.isDragged(key)) HomeTokens.REORDER_DRAGGED_SCALE else 1f
+        val scale = lerp(1f, HomeTokens.REORDER_DRAGGED_SCALE, environment.drag.liftOf(key))
         compositingStrategy = CompositingStrategy.ModulateAlpha
         this.alpha = alpha()
         translationX = environment.swipe.offsetOf(key)

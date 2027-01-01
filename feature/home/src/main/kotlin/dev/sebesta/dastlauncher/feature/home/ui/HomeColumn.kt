@@ -196,16 +196,19 @@ private fun LazyGridScope.favouriteItems(
         },
     ) { index, favourite ->
         PinnedInList()
-        val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placementSpec) else Modifier
         val lifted = drag.isDragged(favouriteRowKey(favourite))
-        Box(itemPadding.zIndex(if (lifted) 1f else 0f)) {
+        val makesRoom = if (drag.rowsMove && !lifted) {
+            Modifier.animateItem(fadeInSpec = null, placementSpec = placementSpec, fadeOutSpec = null)
+        } else {
+            Modifier
+        }
+        Box(itemPadding.then(makesRoom).zIndex(if (lifted) 1f else 0f)) {
             when (favourite) {
                 is HomeFavourite.App -> AppRow(
                     favourite.entry,
                     RowLayer.Favourites,
                     environment,
                     alpha,
-                    modifier = rowModifier,
                     favouriteIndex = index,
                     favouriteCount = favourites.size,
                 )
@@ -215,7 +218,6 @@ private fun LazyGridScope.favouriteItems(
                     RowLayer.Favourites,
                     environment,
                     alpha,
-                    modifier = rowModifier,
                     favouriteIndex = index,
                     favouriteCount = favourites.size,
                 )
@@ -224,7 +226,6 @@ private fun LazyGridScope.favouriteItems(
                     favourite,
                     environment,
                     alpha,
-                    rowModifier,
                     favouriteIndex = index,
                     favouriteCount = favourites.size,
                 )

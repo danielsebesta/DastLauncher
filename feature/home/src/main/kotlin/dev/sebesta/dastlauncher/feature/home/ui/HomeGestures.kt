@@ -490,6 +490,7 @@ internal fun rememberHomeGestures(
     gestures.favouriteKeys = if (movable) favouriteKeys else emptyList()
     LaunchedEffect(state.editingFavourites) { if (!state.editingFavourites) gestures.favouriteReorder.reset() }
     SideEffect { gestures.drag.sync(gestures.favouriteKeys) }
+    SettleDroppedRow(gestures.drag.landing)
     gestures.optionsOpen = state.sheetOpen
     gestures.swipeUpAction = state.gestures.swipeUp
     gestures.swipeDownAction = state.gestures.swipeDown
@@ -571,3 +572,9 @@ private fun touchTargetAt(
 
 private fun rowSwipeEvent(action: GestureAction, app: AppEntry): HomeEvent? =
     if (action == GestureAction.OpenAppInfo) HomeEvent.AppInfoRequested(app) else action.toHomeEvent()
+
+@Composable
+private fun SettleDroppedRow(landing: RowLanding) {
+    val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    LaunchedEffect(landing.row) { landing.settle(spec) }
+}

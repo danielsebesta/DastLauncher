@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.common.startActivityOrSettings
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -71,7 +72,7 @@ internal fun NotificationsSettingsPage(
             onAllowNotificationAccess = { showAccessExplanation = true },
         )
     }
-    if (showAccessExplanation) {
+    RetainedSheet(visible = showAccessExplanation) {
         NotificationAccessSheet(state = state, onDismiss = { showAccessExplanation = false })
     }
 }

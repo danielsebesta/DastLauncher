@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.IntSize
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
@@ -101,7 +102,7 @@ private fun FolderSheetDialogs(
     onDismissDelete: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
 ) {
-    if (renaming) {
+    RetainedSheet(visible = renaming) {
         PopupSheet(environment = environment, onDismiss = onDismissRename, onEvent = onEvent) {
             FolderRenamePage(
                 name = content.name,

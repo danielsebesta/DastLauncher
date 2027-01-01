@@ -74,8 +74,8 @@ private fun leavesWithItsOwner(sheetState: SheetState): Boolean {
     var gone by remember { mutableStateOf(false) }
     if (!gone) {
         DisposableEffect(exit) {
-            exit.openSheets++
-            onDispose { exit.openSheets-- }
+            exit.opened()
+            onDispose { exit.closed() }
         }
     }
     LaunchedEffect(exit.leaving) {

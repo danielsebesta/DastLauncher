@@ -13,10 +13,11 @@ import androidx.compose.runtime.setValue
 fun <T : Any> RetainedSheet(value: T?, content: @Composable (T) -> Unit) {
     var retained by remember { mutableStateOf(value) }
     if (value != null) retained = value
-    val exit = remember { SheetExit() }
-    val leaving = value == null
-    SideEffect { exit.leaving = leaving }
-    LaunchedEffect(leaving, exit.openSheets) { if (leaving && exit.openSheets == 0) retained = null }
+    val owner = LocalSheetExit.current
+    val exit = remember(owner) { SheetExit(owner) }
+    val released = value == null
+    SideEffect { exit.released = released }
+    LaunchedEffect(released, exit.openSheets) { if (released && exit.openSheets == 0) retained = null }
     val shown = retained ?: return
     CompositionLocalProvider(LocalSheetExit provides exit) { content(shown) }
 }

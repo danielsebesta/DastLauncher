@@ -28,10 +28,13 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -52,6 +55,14 @@ class WidgetsViewModel @Inject internal constructor(
     private val pendingState = WidgetsPendingState(savedState)
     private val state = MutableStateFlow(WidgetsUiState())
     internal val uiState: StateFlow<WidgetsUiState> = state.asStateFlow()
+
+    internal val popupWidgetKeys: StateFlow<Set<String>> = state
+        .map { current -> current.popupWidgets.mapNotNullTo(HashSet<String>()) { it.hostAppKey } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+
+    internal val providerOwnerKeys: StateFlow<Set<String>> = state
+        .map { it.providerOwners }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
 
     private val effectChannel = Channel<WidgetsEffect>(Channel.BUFFERED)
     internal val effects: Flow<WidgetsEffect> = effectChannel.receiveAsFlow()

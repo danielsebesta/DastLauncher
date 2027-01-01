@@ -18,7 +18,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
 import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
 import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
@@ -42,10 +41,7 @@ import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetFillHost
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetOptionsSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetPickerSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.hostedWidgetOptionActions
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 
 @Stable
 class HomeWidgets internal constructor(
@@ -125,13 +121,12 @@ fun rememberHomeWidgets(
     WidgetSheets(state, viewModel.session, viewModel::onEvent, viewModel::preview, railSetup)
     FillScreenOverlay(state, viewModel.session, viewModel::onEvent)
     val snackbarHost = rememberWidgetMessages(state, viewModel)
-    val popupSignals = rememberPopupWidgetSignals(viewModel)
-    return remember(viewModel, snackbarHost, popupSignals) {
+    return remember(viewModel, snackbarHost) {
         HomeWidgets(
             openPicker = { viewModel.onEvent(WidgetsEvent.PickerOpened) },
             openPopupPicker = { viewModel.onEvent(WidgetsEvent.PopupWidgetPickerOpened(it)) },
-            popupWidgetKeys = popupSignals.keys,
-            widgetProviderOwners = popupSignals.owners,
+            popupWidgetKeys = viewModel.popupWidgetKeys,
+            widgetProviderOwners = viewModel.providerOwnerKeys,
             session = viewModel.session,
             onEvent = viewModel::onEvent,
             exitFillScreen = {
@@ -173,26 +168,6 @@ private fun rememberWidgetMessages(
         }
     }
     return snackbarHost
-}
-
-private class PopupWidgetSignals(
-    val keys: StateFlow<Set<String>>,
-    val owners: StateFlow<Set<String>>,
-)
-
-@Composable
-private fun rememberPopupWidgetSignals(viewModel: WidgetsViewModel): PopupWidgetSignals {
-    val keys = remember(viewModel) {
-        viewModel.uiState
-            .map { it.popupWidgets.mapNotNullTo(HashSet<String>()) { placement -> placement.hostAppKey } }
-            .stateIn(viewModel.viewModelScope, SharingStarted.Eagerly, emptySet<String>())
-    }
-    val owners = remember(viewModel) {
-        viewModel.uiState
-            .map { it.providerOwners }
-            .stateIn(viewModel.viewModelScope, SharingStarted.Eagerly, emptySet<String>())
-    }
-    return remember(keys, owners) { PopupWidgetSignals(keys, owners) }
 }
 
 @Composable

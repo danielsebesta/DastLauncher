@@ -162,11 +162,11 @@ internal object BackupDecisions {
         "column:popup_content.identity" to ROW_KEY,
         "column:mode.wallpaperRef" to "out a picture permission granted on this phone only",
         "column:launch_history.identity" to ROW_KEY,
-        "column:launch_history.packageName" to "layout usageHistory, only when the user includes it",
-        "column:launch_history.activityClass" to "layout usageHistory, only when the user includes it",
-        "column:launch_history.profile" to "layout usageHistory, only when the user includes it",
-        "column:launch_history.score" to "layout usageHistory, only when the user includes it",
-        "column:launch_history.lastLaunchedMillis" to "layout usageHistory, only when the user includes it",
+        "column:launch_history.packageName" to HABITS,
+        "column:launch_history.activityClass" to HABITS,
+        "column:launch_history.profile" to HABITS,
+        "column:launch_history.score" to HABITS,
+        "column:launch_history.lastLaunchedMillis" to HABITS,
     )
 
     private fun widgetColumns(): Map<String, String> = listOf(
@@ -199,7 +199,7 @@ internal object BackupDecisions {
         "store:WHATS_NEW_STORE" to DEVICE,
         "store:ONBOARDING_PREFERENCES" to DEVICE,
         "store:DATABASE_NAME" to "store library.db and widgets.db: see their columns",
-        "store:LAUNCH_HISTORY_DATABASE_NAME" to "layout usageHistory, only when the user includes it",
+        "store:LAUNCH_HISTORY_DATABASE_NAME" to HABITS,
         "store:CUSTOM_FONTS_DIR" to "out file on this phone: an imported font stays only where it was imported",
         "store:FileBackupUndoCopyStore.FILE_NAME" to DEVICE,
     )

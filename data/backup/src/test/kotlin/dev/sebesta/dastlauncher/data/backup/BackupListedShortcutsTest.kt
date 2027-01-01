@@ -86,7 +86,6 @@ class BackupListedShortcutsTest {
             ExportRequest(
                 appVersion = "1.0.0",
                 writtenOn = LocalDate.of(2026, 12, 12),
-                includeUsageHistory = false,
                 settings = BackupSettings(),
                 webSearch = document().webSearch,
                 stored = StoredLauncherData(

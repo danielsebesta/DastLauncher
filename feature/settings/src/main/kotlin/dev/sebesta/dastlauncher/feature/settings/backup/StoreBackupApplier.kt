@@ -404,7 +404,6 @@ internal class StoreBackupApplier @Inject constructor(
         val request = ExportRequest(
             appVersion = appVersion.versionName(),
             writtenOn = LocalDate.now(),
-            includeUsageHistory = false,
             settings = before.settings,
             webSearch = before.webSearch,
             stored = before.stored,

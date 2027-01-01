@@ -17,7 +17,6 @@ import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
 import dev.sebesta.dastlauncher.data.backup.StoredListedShortcut
 import dev.sebesta.dastlauncher.data.backup.StoredListedShortcutFolder
 import dev.sebesta.dastlauncher.data.backup.StoredProfile
-import dev.sebesta.dastlauncher.data.backup.StoredUsage
 import dev.sebesta.dastlauncher.data.backup.UsageKind
 import dev.sebesta.dastlauncher.data.backup.UsageRecord
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
@@ -197,18 +196,6 @@ internal class StoreBackupReader @Inject constructor(
                 key.toStoredListedShortcut(favourites, folders, labels)
             },
             modes = ModesBackupBridge.exportModes(modesStore.modes.first()),
-            usage = storedUsage(),
-        )
-    }
-
-    private suspend fun storedUsage(): List<StoredUsage> = usage().map { record ->
-        StoredUsage(
-            kind = record.kind,
-            key = record.key,
-            profile = record.profileKind.toStoredProfile(),
-            profileSerial = UNKNOWN_PROFILE_SERIAL,
-            score = record.score,
-            lastUsedEpochMillis = record.lastUsedEpochMillis,
         )
     }
 }
@@ -328,11 +315,6 @@ private fun LibraryProfileKind.toBackupKind(): BackupProfileKind? = when (this) 
     LibraryProfileKind.Personal -> BackupProfileKind.PERSONAL
     LibraryProfileKind.Work -> BackupProfileKind.WORK
     LibraryProfileKind.Private -> null
-}
-
-private fun BackupProfileKind.toStoredProfile(): StoredProfile = when (this) {
-    BackupProfileKind.PERSONAL -> StoredProfile.PERSONAL
-    BackupProfileKind.WORK -> StoredProfile.WORK
 }
 
 private fun LibraryProfileKind.toStoredProfile(): StoredProfile? = when (this) {

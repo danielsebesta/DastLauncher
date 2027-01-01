@@ -12,7 +12,6 @@ internal class StoreExportRequestSource @Inject constructor(
     override suspend fun exportRequest(writtenOn: LocalDate): ExportRequest = ExportRequest(
         appVersion = appVersion.versionName(),
         writtenOn = writtenOn,
-        includeUsageHistory = false,
         settings = reader.backupSettings(),
         webSearch = reader.webSearch(),
         stored = reader.stored(),

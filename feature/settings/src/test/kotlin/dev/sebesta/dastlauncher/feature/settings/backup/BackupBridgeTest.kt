@@ -75,7 +75,6 @@ class BackupBridgeTest {
 
         assertEquals("0.9.0", request.appVersion)
         assertEquals(writtenOn, request.writtenOn)
-        assertFalse(request.includeUsageHistory)
         val settings = request.settings
         assertEquals(SettingKey.THEME_DARK, settings.choices[SettingKey.THEME])
         assertEquals(false, settings.flags[SettingKey.BLACK_BACKGROUND])
@@ -117,9 +116,6 @@ class BackupBridgeTest {
         assertEquals(BackupWidgetSurface.HOME_INLINE, widget.layout.surface)
         assertEquals(false, widget.layout.fullWidth)
         assertEquals(0, widget.layout.sortOrder)
-        val usage = request.stored.usage.single()
-        assertEquals("com.example.mail/.Inbox", usage.key)
-        assertEquals(3L, usage.score)
 
         val document = BackupCodec.export(request)
         assertNull(document.usageHistory)

@@ -18,6 +18,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
@@ -28,6 +35,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.R
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -36,6 +44,24 @@ import dev.sebesta.dastlauncher.data.shortcuts.PinProfileKind
 import dev.sebesta.dastlauncher.data.shortcuts.PinRequestKind
 import dev.sebesta.dastlauncher.data.shortcuts.PinSheet
 import dev.sebesta.dastlauncher.data.shortcuts.PinSheetVariant
+
+@Composable
+internal fun PinRequestFlow(
+    state: PinRequestUiState,
+    onEvent: (PinRequestUiEvent) -> Unit,
+    onFinish: () -> Unit,
+) {
+    val currentOnFinish by rememberUpdatedState(onFinish)
+    var onScreen by remember { mutableStateOf(false) }
+    RetainedSheet(state.takeIf { it.sheet != null }) { shown ->
+        DisposableEffect(Unit) {
+            onScreen = true
+            onDispose { onScreen = false }
+        }
+        PinRequestSheet(state = shown, onEvent = onEvent)
+    }
+    if (state.isDone && !onScreen) LaunchedEffect(Unit) { currentOnFinish() }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

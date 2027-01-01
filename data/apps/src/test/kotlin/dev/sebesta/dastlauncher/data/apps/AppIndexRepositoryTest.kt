@@ -19,7 +19,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -62,7 +61,6 @@ class AppIndexRepositoryTest {
     private fun TestScope.repository(
         icons: AppIconLoader = RecordingAppIconLoader(),
         history: FakeLaunchHistory = FakeLaunchHistory(),
-        hideWhenLocked: Flow<Boolean> = MutableStateFlow(false),
     ): PlatformAppIndexRepository {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
@@ -75,7 +73,6 @@ class AppIndexRepositoryTest {
             scope,
             dispatcher,
             history,
-            hideWhenLocked,
         )
     }
 
@@ -679,7 +676,6 @@ class AppIndexRepositoryTest {
             scope,
             dispatcher,
             FakeLaunchHistory(),
-            MutableStateFlow(false),
             failingStore,
         )
         advanceUntilIdle()

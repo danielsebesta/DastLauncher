@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
@@ -19,11 +20,12 @@ import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 @Composable
 internal fun SettingsCardGroup(
     modifier: Modifier = Modifier,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     content: SettingsCardGroupScope.() -> Unit,
 ) {
     SegmentedCardGroup(
         modifier = modifier.padding(horizontal = Spacing.Large),
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        containerColor = containerColor,
     ) {
         IndexedRows(this).content()
     }

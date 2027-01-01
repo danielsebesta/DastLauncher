@@ -7,10 +7,10 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ApplicationProvider
-import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
+import dev.sebesta.dastlauncher.feature.home.DoNotDisturbOff
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertFalse
@@ -29,7 +29,7 @@ class ModeTagReaderTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val modes = InMemoryModesStore()
-    private val controller = ModeLifecycleController(context, modes, NoManualMode, DoNotDisturbSource.AlwaysOff)
+    private val controller = ModeLifecycleController(context, modes, NoManualMode, DoNotDisturbOff)
     private val plain = LauncherMode("work", "Work")
     private val tagged = LauncherMode("home", "Home", nfcTagId = "04a2")
     private val nfc by lazy { shadowOf(NfcAdapter.getDefaultAdapter(composeRule.activity)) }

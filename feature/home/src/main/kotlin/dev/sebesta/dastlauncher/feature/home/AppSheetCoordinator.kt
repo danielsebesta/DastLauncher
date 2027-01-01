@@ -31,7 +31,7 @@ internal class AppSheetCoordinator(
     private val appIndex: AppIndexRepository,
     private val writes: LibraryController,
     private val shortcuts: AppShortcuts,
-    private val pins: ShortcutPins?,
+    private val pins: ShortcutPins,
     private val screenTime: ScreenTime,
     private val launcher: AppLauncher,
     private val isHomeApp: Flow<Boolean>,
@@ -55,7 +55,7 @@ internal class AppSheetCoordinator(
                 val late = read.await()
                 change { if (it.entry == app.id) it.copy(shortcuts = late) else it }
             }
-            val screenTime = withTimeoutOrNull(ShortcutWait) { screenRead.await() } ?: screenRead.await()
+            val screenTime = screenRead.await()
             change { if (it.entry == app.id && it.screenTime == null) it.copy(screenTime = screenTime) else it }
         }
     }
@@ -75,7 +75,6 @@ internal class AppSheetCoordinator(
     }
 
     fun setShortcutPinned(app: AppEntry, shortcutId: String, pinned: Boolean) {
-        val pins = pins ?: return setNotice(OptionsNotice.PinFailed)
         scope.launch {
             val starred = pins.setStarred(app, shortcutId, pinned)
             showNotice(
@@ -89,7 +88,7 @@ internal class AppSheetCoordinator(
     }
 
     fun undoShortcutRemoval() {
-        scope.launch { showNotice(OptionsNotice.PinFailed.takeIf { pins?.undoRemoval() == null }) }
+        scope.launch { showNotice(OptionsNotice.PinFailed.takeIf { pins.undoRemoval() == null }) }
     }
 
     fun setPerformed(key: String, actionId: String?) {
@@ -137,7 +136,7 @@ internal class AppSheetCoordinator(
     private fun showNotice(notice: OptionsNotice?) = change { it.copy(notice = notice) }
 
     private fun settleRemoval() {
-        scope.launch { pins?.settle() }
+        scope.launch { pins.settle() }
     }
 }
 

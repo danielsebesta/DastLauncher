@@ -5,38 +5,21 @@ import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
-import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FolderMember
-import dev.sebesta.dastlauncher.data.notifications.AppNotifications
-import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
-import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
-import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
-import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
-import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
-import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
-import dev.sebesta.dastlauncher.feature.home.data.FakeLaunchHistory
-import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
-import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.returning.ClosingApp
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
 import dev.sebesta.dastlauncher.feature.home.returning.ReturnLayer
-import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -49,7 +32,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfile
-import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class FolderViewModelTest {
@@ -73,39 +55,16 @@ class FolderViewModelTest {
 
     private fun app(label: String) = PreviewData.apps.first { it.label == label }
 
-    private fun viewModel() = HomeViewModel(
+    private fun viewModel() = testHomeViewModel(
+        settings = FakeSettingsRepository(),
+        launcher = launcher,
         appIndex = index,
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
         library = library,
         homeFolders = folderSource,
-        preferencesSource = object : HomePreferencesSource {
-            override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
-        },
-        homeRoleRepository = object : HomeRoleRepository {
-            override val isHomeApp: StateFlow<Boolean> = homeRole
-
-            override fun refresh() = Unit
-        },
-        appLauncher = launcher,
-        rowNotifications = object : RowNotificationsSource {
-            override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = flowOf(emptyMap())
-
-            override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
-        },
-        notificationAccess = object : NotificationAccess {
-            override val granted: Flow<Boolean> = flowOf(true)
-
-            override fun refresh() = Unit
-
-            override fun rebind() = Unit
-        },
-        usageBreakerRepository = FakeUsageBreakerRepository(),
-        appShortcuts = FakeAppShortcuts(),
-        rowPopupData = RowPopupData(shortcuts, PopupNotificationsSource.None),
-        mediaPlayback = FakeMediaPlaybackRepository(),
-        suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
-        settings = FakeSettingsRepository(),
-        derivationDispatcher = mainDispatcherRule.testDispatcher,
-        returnPolicy = LaunchReturnPolicy(ResumedApps.None, elapsedClock = { elapsed }, wallClock = { elapsed }),
+        homeRole = homeRole,
+        shortcuts = shortcuts,
+        returnPolicy = LaunchReturnPolicy(NoResumedApps, elapsedClock = { elapsed }, wallClock = { elapsed }),
     )
 
     private fun TestScope.started(): HomeViewModel = viewModel().also { viewModel ->

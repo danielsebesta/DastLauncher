@@ -59,9 +59,9 @@ internal class RowPopupModel(
         openEntry = app
         settleRemoval()
         val pinsAtOpen = pinnedWrites
-        val stars = scope.async { data.pins?.starredIds(app).orEmpty() }
+        val stars = scope.async { data.pins.starredIds(app) }
         job = scope.launch {
-            val hidden = data.popupContent?.hiddenBlocks(app) ?: emptySet()
+            val hidden = data.popupContent.hiddenBlocks(app)
             val readShortcuts = PopupContentBlock.Shortcuts !in hidden
             val readNotifications = PopupContentBlock.Notifications !in hidden
             val read = if (readShortcuts) {
@@ -182,10 +182,9 @@ internal class RowPopupModel(
 
     private fun pinShortcut(shortcutId: String, pinned: Boolean) {
         val entry = openEntry ?: return
-        val pins = data.pins ?: return publish { it?.copy(notice = PopupNotice.PinFailed) }
         pinnedWrites++
         scope.launch {
-            val starred = pins.setStarred(entry, shortcutId, pinned)
+            val starred = data.pins.setStarred(entry, shortcutId, pinned)
             val notice = when {
                 starred == null -> PopupNotice.PinFailed
                 pinned -> null
@@ -196,10 +195,9 @@ internal class RowPopupModel(
     }
 
     private fun undoRemoval() {
-        val pins = data.pins ?: return
         pinnedWrites++
         scope.launch {
-            val starred = pins.undoRemoval()
+            val starred = data.pins.undoRemoval()
             publish {
                 it?.copy(
                     pinnedIds = starred ?: it.pinnedIds,
@@ -210,7 +208,7 @@ internal class RowPopupModel(
     }
 
     private fun settleRemoval() {
-        scope.launch { data.pins?.settle() }
+        scope.launch { data.pins.settle() }
     }
 
     private inline fun leave(action: () -> Unit) {

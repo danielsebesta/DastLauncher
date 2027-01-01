@@ -170,3 +170,5 @@ DastLauncher takes ideas from Niagara Launcher, Kvaesitso, Pixel Launcher and AR
 ## License
 
 [Apache License 2.0](LICENSE)
+
+If DastLauncher is useful to you, a star on GitHub helps other people find it.

@@ -7,7 +7,6 @@
   <string name="home_mode_switcher">Modalità: %1$s</string>
   <string name="home_mode_switcher_title">Modalità</string>
   <string name="home_mode_automatic_option">Automatica</string>
-  <string name="home_mode_automatic_summary">Le modalità cambiano automaticamente</string>
   <string name="home_mode_active">Attiva</string>
   <string name="home_mode_active_manual">Attiva, impostata manualmente</string>
   <string name="home_mode_active_until">Attiva fino alle ore %1$s</string>

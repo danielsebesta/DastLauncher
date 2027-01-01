@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -126,7 +127,7 @@ class DastButtonHomeTest {
 
         assertEquals(listOf(HomeEvent.DastButtonChooserRequested), events)
         compose.onNodeWithTag(HomeTestTags.DAST_CHOOSER).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_dast_chooser_current)).assertIsDisplayed()
+        compose.onNode(hasStateDescription(string(R.string.home_dast_chooser_current))).assertIsDisplayed()
     }
 
     @Test

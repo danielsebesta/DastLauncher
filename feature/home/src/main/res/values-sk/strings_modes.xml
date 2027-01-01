@@ -7,7 +7,6 @@
   <string name="home_mode_switcher">Režim: %1$s</string>
   <string name="home_mode_switcher_title">Režim</string>
   <string name="home_mode_automatic_option">Automaticky</string>
-  <string name="home_mode_automatic_summary">Režimy sa prepínajú samy</string>
   <string name="home_mode_active">Aktívny</string>
   <string name="home_mode_active_manual">Aktívny, ručne pripnutý</string>
   <string name="home_mode_active_until">Aktívny do %1$s</string>

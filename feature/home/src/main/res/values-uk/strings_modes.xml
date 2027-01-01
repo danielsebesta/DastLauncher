@@ -7,7 +7,6 @@
   <string name="home_mode_switcher">Режим: %1$s</string>
   <string name="home_mode_switcher_title">Режим</string>
   <string name="home_mode_automatic_option">Автоматично</string>
-  <string name="home_mode_automatic_summary">Режими перемикаються самі</string>
   <string name="home_mode_active">Активний</string>
   <string name="home_mode_active_manual">Активний, закріплено вами</string>
   <string name="home_mode_active_until">Активний до %1$s</string>

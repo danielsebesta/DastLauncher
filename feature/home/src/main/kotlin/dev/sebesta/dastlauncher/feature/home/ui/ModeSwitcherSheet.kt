@@ -49,13 +49,12 @@ internal fun ModeSwitcherRow(
         onClick = onClick,
         modifier = modifier,
         icon = rememberVectorPainter(Icons.Outlined.Layers),
-        showChevron = true,
     )
 }
 
 @Composable
-internal fun modeSwitcherSummary(state: ModeSwitcherState): String = when {
-    state.activeModeId == null -> stringResource(R.string.home_mode_automatic_summary)
+internal fun modeSwitcherSummary(state: ModeSwitcherState): String? = when {
+    state.activeModeId == null -> null
 
     state.activeActivation == ModeActivation.Manual ->
         state.activeEndsAt?.let { stringResource(R.string.home_mode_active_until, rememberClockTime(it)) }
@@ -101,7 +100,6 @@ internal fun ModeSwitcherContent(
     onTimer: ((String, Duration) -> Unit)? = null,
 ) {
     val automaticActive = stringResource(R.string.home_mode_active).takeIf { state.activeModeId == null }
-    val automaticSummary = stringResource(R.string.home_mode_automatic_summary)
     val pinnedSummary = stringResource(R.string.home_mode_pinned_summary)
     val activeSummary = modeSwitcherSummary(state)
     Column(
@@ -118,19 +116,17 @@ internal fun ModeSwitcherContent(
             item {
                 SettingsRadioRow(
                     title = stringResource(R.string.home_mode_automatic_option),
-                    summary = modeRowDetail(automaticActive, automaticSummary),
+                    summary = automaticActive,
                     selected = state.manualModeId == null,
                     onClick = { onChoose(null) },
                 )
             }
             state.modes.forEach { mode ->
+                val pinned = state.manualModeId == mode.id && state.activeEndsAt == null
                 item {
                     SettingsRadioRow(
                         title = mode.name,
-                        summary = modeRowDetail(
-                            activeSummary.takeIf { state.activeModeId == mode.id },
-                            pinnedSummary.takeIf { state.manualModeId == mode.id && state.activeEndsAt == null },
-                        ),
+                        summary = if (pinned) pinnedSummary else activeSummary.takeIf { state.activeModeId == mode.id },
                         selected = state.manualModeId == mode.id,
                         leadingContent = {
                             mode.previewMode?.let { preview ->
@@ -153,9 +149,6 @@ internal fun ModeSwitcherContent(
         }
     }
 }
-
-private fun modeRowDetail(active: String?, summary: String?): String? =
-    listOfNotNull(active, summary).joinToString(" · ").ifEmpty { null }
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable

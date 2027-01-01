@@ -7,7 +7,6 @@
     <string name="home_mode_switcher">Mód: %1$s</string>
     <string name="home_mode_switcher_title">Mód</string>
     <string name="home_mode_automatic_option">Automatikus</string>
-    <string name="home_mode_automatic_summary">A módok maguktól váltanak</string>
     <string name="home_mode_active">Aktív</string>
     <string name="home_mode_active_manual">Aktív, kézzel rögzítve</string>
     <string name="home_mode_active_until">Aktív eddig: %1$s</string>

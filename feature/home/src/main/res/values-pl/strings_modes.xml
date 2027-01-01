@@ -7,7 +7,6 @@
   <string name="home_mode_switcher">Tryb: %1$s</string>
   <string name="home_mode_switcher_title">Tryb</string>
   <string name="home_mode_automatic_option">Automatycznie</string>
-  <string name="home_mode_automatic_summary">Tryby przełączają się same</string>
   <string name="home_mode_active">Aktywny</string>
   <string name="home_mode_active_manual">Aktywny, przypięty przez Ciebie</string>
   <string name="home_mode_active_until">Aktywny do %1$s</string>

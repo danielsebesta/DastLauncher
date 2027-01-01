@@ -25,7 +25,7 @@ internal fun ModeTimerRow(modes: List<ModeOption>, onStart: (String, Duration) -
     var open by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     val title = stringResource(R.string.home_mode_timer)
-    SettingsNavigationRow(title = title, onClick = { open = true }, showChevron = true)
+    SettingsNavigationRow(title = title, onClick = { open = true })
     if (!open) return
     val choice = modes.firstOrNull { it.id == selected }
     val close = {

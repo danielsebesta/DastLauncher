@@ -26,8 +26,9 @@ internal class StoreImportRequestSource @Inject constructor(
     private val launcherSettings: LauncherSettingsStore,
     private val iconPacks: InstalledIconPackCatalog,
 ) : ImportRequestSource {
-    override suspend fun importRequest(ready: BackupReady, selected: Set<BackupSection>): ImportRequest =
-        ImportRequest(
+    override suspend fun importRequest(ready: BackupReady, selected: Set<BackupSection>): ImportRequest {
+        reader.requireLoaded()
+        return ImportRequest(
             ready = ready,
             device = device(ready),
             currentSettings = reader.backupSettings(),
@@ -36,6 +37,7 @@ internal class StoreImportRequestSource @Inject constructor(
             currentUsage = reader.usage(),
             selectedSections = selected,
         )
+    }
 
     private suspend fun device(ready: BackupReady): DeviceSnapshot {
         val index = appIndex.index.value

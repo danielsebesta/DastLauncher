@@ -52,6 +52,7 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchOptions
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchPreferences
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutResolver
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeStoredDataCheck
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUndoCopyStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreaker
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreakerPauseSettings
@@ -257,6 +258,7 @@ internal class BridgeFixture(
     val weatherPreferences = FakeBackupWeatherPreferences()
     val usageBreaker = FakeUsageBreaker()
     val iconChoices = FakeIconChoices()
+    val storedData = FakeStoredDataCheck()
 
     fun extras(using: SettingsRepository = settingsRepo): SettingsExtrasBridge = SettingsExtrasBridge(
         settings = using,
@@ -306,6 +308,7 @@ internal class BridgeFixture(
         modesStore = modesStore,
         extras = extras(using),
         icons = icons(),
+        storedData = storedData,
     )
 
     fun exportSource(): StoreExportRequestSource =

@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.datastore.StoredDataCheck
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.AppRename
@@ -43,8 +44,11 @@ import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesBackupBridge
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import java.io.IOException
 import javax.inject.Inject
 import kotlin.math.roundToLong
+import kotlin.time.Duration.Companion.seconds
 import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
 import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
 import dev.sebesta.dastlauncher.data.backup.PopupContentBlock as BackupPopupContentBlock
@@ -66,11 +70,17 @@ internal class StoreBackupReader @Inject constructor(
     private val modesStore: ModesStore,
     private val extras: SettingsExtrasBridge,
     private val icons: IconChoiceBackupBridge,
+    private val storedData: StoredDataCheck,
 ) {
-    suspend fun backupSettings(): BackupSettings {
-        extras.awaitLoaded()
-        return extras.addTo(liveSettings())
+    suspend fun requireLoaded() {
+        storedData.requireReadable()
+        withTimeoutOrNull(LoadingTimeout) {
+            musicApps.awaitLoaded()
+            extras.awaitLoaded()
+        } ?: throw IOException(STILL_UNREAD)
     }
+
+    suspend fun backupSettings(): BackupSettings = extras.addTo(liveSettings())
 
     private suspend fun liveSettings(): BackupSettings = BackupSettingsMapping.fromLive(
         appearance = settings.appearance.first(),
@@ -295,6 +305,10 @@ private class EntryBuilder(
 }
 
 private const val UNKNOWN_PROFILE_SERIAL: Long = 0L
+
+private const val STILL_UNREAD: String = "A settings store has not been read yet"
+
+private val LoadingTimeout = 5.seconds
 
 private fun folderOrderIn(favourites: List<FavouriteItem>, folder: Folder, folderIndex: Int): Int {
     val rowIndex = favourites.indexOfFirst { item -> item is FavouriteItem.Folder && item.id == folder.id }

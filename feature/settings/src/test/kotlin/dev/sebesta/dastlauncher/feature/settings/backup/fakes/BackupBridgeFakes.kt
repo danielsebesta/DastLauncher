@@ -44,6 +44,7 @@ import dev.sebesta.dastlauncher.feature.widgets.data.WidgetCommit
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -492,10 +493,13 @@ internal class FakeMusicAppStore : MusicAppRepository, MusicAppPackageWriter {
     val connectionFlow = MutableStateFlow<HeadphoneConnection?>(null)
     val suggestionFlow = MutableStateFlow<MusicAppSuggestion?>(null)
     val replacedPackages = mutableListOf<Set<String>>()
+    var loaded: CompletableDeferred<Unit> = CompletableDeferred(Unit)
 
     override val markedPackages: StateFlow<Set<String>> = marked
     override val connection: StateFlow<HeadphoneConnection?> = connectionFlow
     override val suggestion: StateFlow<MusicAppSuggestion?> = suggestionFlow
+
+    override suspend fun awaitLoaded() = loaded.await()
 
     override suspend fun setMarked(entry: AppEntry, marked: Boolean) {
         this.marked.value = if (marked) {

@@ -92,6 +92,7 @@ internal class StoreBackupApplier @Inject constructor(
 
     @Suppress("TooGenericExceptionCaught")
     override suspend fun apply(plan: ImportPlan): Unit = applyMutex.withLock {
+        reader.requireLoaded()
         val before = capture()
         undoCopy.save(undoBytes(before))
         val attempted = mutableSetOf<BackupSection>()

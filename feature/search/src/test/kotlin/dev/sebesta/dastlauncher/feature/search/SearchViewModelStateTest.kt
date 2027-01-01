@@ -4,12 +4,14 @@ import androidx.lifecycle.SavedStateHandle
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeActiveFocusMode
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactPhotoLoader
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeLauncherSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeMenuEngines
 import dev.sebesta.dastlauncher.feature.search.fakes.FakePrivateSpaceSettingsOpener
@@ -28,6 +30,7 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -88,6 +91,9 @@ class SearchViewModelStateTest {
             privateSpaceOpener,
             appSettingsOpener,
             savedState,
+            FakeContactPhotoLoader,
+            FakeActiveFocusMode(),
+            { flowOf(AppActivity()) },
         )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel

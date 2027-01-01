@@ -4,13 +4,11 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
-import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEngine
@@ -18,9 +16,7 @@ import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
-import dev.sebesta.dastlauncher.data.search.apps.activeModeForSearch
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import dev.sebesta.dastlauncher.feature.search.data.AppActivitySource
 import dev.sebesta.dastlauncher.feature.search.data.AppSettingsOpener
@@ -41,7 +37,6 @@ import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -64,12 +59,9 @@ class SearchViewModel @Inject internal constructor(
     private val privateSpaceOpener: PrivateSpaceSearchOpener,
     private val appSettingsOpener: AppSettingsOpener,
     private val savedState: SavedStateHandle,
-    internal val contactPhotoLoader: ContactPhotoLoader = ContactPhotoLoader.NoOp,
-    private val modesStore: ModesStore = IdleModesStore,
-    private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
-    private val doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
-    private val focusMode: ActiveFocusMode? = null,
-    activitySource: AppActivitySource = AppActivitySource.None,
+    internal val contactPhotoLoader: ContactPhotoLoader,
+    private val focusMode: ActiveFocusMode,
+    activitySource: AppActivitySource,
 ) : ViewModel() {
     private val local = MutableStateFlow(
         LocalState(
@@ -127,14 +119,7 @@ class SearchViewModel @Inject internal constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber), SearchUiState())
 
     init {
-        viewModelScope.launch {
-            val mode = focusMode?.mode ?: activeModeForSearch(
-                modesStore.modes,
-                modesOverride.manualModeId,
-                doNotDisturb.doNotDisturbOn,
-            )
-            mode.collect { activeMode.value = it }
-        }
+        viewModelScope.launch { focusMode.mode.collect { activeMode.value = it } }
         viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch { isOpen.collectLatest { open -> if (open) engine.warmUp() } }
         viewModelScope.launch { activity.followWhileClosed(isOpen) }
@@ -431,16 +416,4 @@ class SearchViewModel @Inject internal constructor(
     ) {
         val searchKey: Pair<String, Int> get() = text to openings
     }
-}
-
-private object IdleModesStore : ModesStore {
-    override val modes = flowOf(emptyList<LauncherMode>())
-
-    override suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode> = next
-}
-
-private object IdleModesOverrideStore : ModesOverrideStore {
-    override val manualModeId = flowOf<String?>(null)
-
-    override suspend fun setManualModeId(modeId: String?) = Unit
 }

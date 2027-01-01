@@ -7,16 +7,11 @@ import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeEntry
-import dev.sebesta.dastlauncher.core.model.ModeSchedule
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDateTime
 import dev.sebesta.dastlauncher.core.model.HiddenLevel as ModelHiddenLevel
 import dev.sebesta.dastlauncher.data.search.HiddenLevel as SearchHiddenLevel
 
@@ -109,39 +104,5 @@ class ModeHiddenSearchTest {
             entries.map { it.hidden },
         )
         assertNull(entries.last().usageKey)
-    }
-
-    @Test
-    fun `the manual pin beats the schedule and automatic follows it`() = runBlocking {
-        val scheduled = LauncherMode(
-            id = "day",
-            name = "Day",
-            schedule = ModeSchedule(days = setOf(1), startMinute = 9 * 60, endMinute = 17 * 60),
-        )
-        val pinned = LauncherMode(id = "pin", name = "Pin")
-        val mondayTen = { LocalDateTime.of(2026, 12, 14, 10, 0) }
-        val dndOff = flowOf(false)
-        assertEquals(
-            "pin",
-            activeModeForSearch(flowOf(listOf(scheduled, pinned)), flowOf("pin"), dndOff, mondayTen).first()?.id,
-        )
-        assertEquals(
-            "day",
-            activeModeForSearch(flowOf(listOf(scheduled, pinned)), flowOf(null), dndOff, mondayTen).first()?.id,
-        )
-        assertEquals(
-            "day",
-            activeModeForSearch(flowOf(listOf(scheduled)), flowOf("gone"), dndOff, mondayTen).first()?.id,
-        )
-        val mondayEvening = { LocalDateTime.of(2026, 12, 14, 20, 0) }
-        assertNull(activeModeForSearch(flowOf(listOf(scheduled)), flowOf(null), dndOff, mondayEvening).first())
-    }
-
-    @Test
-    fun `search follows the mode that do not disturb turned on`() = runBlocking {
-        val quiet = LauncherMode(id = "quiet", name = "Quiet", followsDoNotDisturb = true)
-
-        assertEquals("quiet", activeModeForSearch(flowOf(listOf(quiet)), flowOf(null), flowOf(true)).first()?.id)
-        assertNull(activeModeForSearch(flowOf(listOf(quiet)), flowOf(null), flowOf(false)).first())
     }
 }

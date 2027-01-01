@@ -40,5 +40,4 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel)
 
     testImplementation(project(":core:testing"))
-    testImplementation(libs.turbine)
 }

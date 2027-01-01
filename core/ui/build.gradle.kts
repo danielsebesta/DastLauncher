@@ -21,7 +21,6 @@ dependencies {
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(project(":core:testing"))
     testImplementation(project(":data:icons"))
-    testImplementation(libs.androidx.activity.compose)
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.junit)

@@ -27,5 +27,4 @@ dependencies {
     implementation(libs.coil.compose)
 
     testImplementation(project(":core:testing"))
-    testImplementation(libs.turbine)
 }

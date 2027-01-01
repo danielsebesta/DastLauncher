@@ -15,7 +15,6 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":data:homerole"))
     implementation(project(":data:icons"))
-    implementation(project(":data:library"))
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(project(":core:testing"))

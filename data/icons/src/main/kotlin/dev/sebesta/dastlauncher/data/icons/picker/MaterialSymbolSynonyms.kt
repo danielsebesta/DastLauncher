@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.data.icons.picker
 
-import android.content.pm.ApplicationInfo
-
 object MaterialSymbolSynonyms {
     private val bySymbol: Map<String, List<String>> = mapOf(
         "phone" to listOf("call", "dialer", "telephone", "handset"),
@@ -67,17 +65,4 @@ object MaterialSymbolSynonyms {
     )
 
     fun synonymsOf(symbolName: String): List<String> = bySymbol[symbolName].orEmpty()
-
-    fun categoryTerms(category: Int?): List<String> = when (category) {
-        ApplicationInfo.CATEGORY_GAME -> listOf("games", "game", "play", "controller")
-        ApplicationInfo.CATEGORY_AUDIO -> listOf("music", "audio", "song", "radio", "podcast")
-        ApplicationInfo.CATEGORY_VIDEO -> listOf("video", "movie", "film", "player")
-        ApplicationInfo.CATEGORY_IMAGE -> listOf("photo", "gallery", "image", "camera", "pictures")
-        ApplicationInfo.CATEGORY_SOCIAL -> listOf("chat", "message", "social", "talk")
-        ApplicationInfo.CATEGORY_NEWS -> listOf("news", "newspaper", "articles", "feed")
-        ApplicationInfo.CATEGORY_MAPS -> listOf("map", "navigation", "directions", "location", "travel")
-        ApplicationInfo.CATEGORY_PRODUCTIVITY -> listOf("tasks", "notes", "calendar", "work", "documents")
-        ApplicationInfo.CATEGORY_ACCESSIBILITY -> listOf("accessibility", "shield", "health", "assist")
-        else -> emptyList()
-    }
 }

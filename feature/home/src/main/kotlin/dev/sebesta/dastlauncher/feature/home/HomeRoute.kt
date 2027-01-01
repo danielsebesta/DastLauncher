@@ -18,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.common.tryStartActivity
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameReadyWhen
@@ -78,12 +79,23 @@ fun HomeRoute(
         widget = widget,
         popupWidgets = popupWidgets,
         loadIconPackPreview = viewModel::loadIconPackPreview,
-        loadShortcutIcon = viewModel::loadShortcutIcon,
+        loadShortcutIcon = rememberShortcutIconLoader(viewModel),
         loadShortcutRowIcon = rememberShortcutRowIcons(viewModel),
         covered = covered,
         returnLayer = viewModel::returnLayer,
         searchTransition = searchTransition,
     )
+}
+
+@Composable
+private fun rememberShortcutIconLoader(
+    viewModel: HomeViewModel,
+): suspend (AppEntry, String, Int) -> ShortcutRowIcon? {
+    val look by viewModel.shortcutLook.collectAsStateWithLifecycle()
+    val bare = DastTheme.monochrome
+    return remember(viewModel, look, bare) {
+        { app, shortcutId, sizePx -> viewModel.loadShortcutIcon(app, shortcutId, sizePx, bare) }
+    }
 }
 
 @Composable

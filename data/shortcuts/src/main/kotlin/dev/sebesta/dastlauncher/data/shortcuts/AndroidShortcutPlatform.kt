@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
 import android.graphics.Bitmap
+import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
 import android.os.UserHandle
@@ -82,15 +83,28 @@ internal class AndroidShortcutPlatform @Inject constructor(
         }
     }
 
-    override fun icon(app: AppEntryId, shortcutId: String, sizePx: Int): Bitmap? {
+    override fun icon(app: AppEntryId, shortcutId: String, sizePx: Int): Bitmap? =
+        drawableOf(app, shortcutId) { _, drawable -> drawable.toCircleBitmap(sizePx) }
+
+    override fun symbol(app: AppEntryId, shortcutId: String): Drawable? =
+        drawableOf(app, shortcutId) { info, drawable ->
+            drawable.takeIf { info.isDeclaredInManifest || !it.isPicture() }
+        }
+
+    private fun <T> drawableOf(
+        app: AppEntryId,
+        shortcutId: String,
+        read: (ShortcutInfo, Drawable) -> T?,
+    ): T? {
         val user = user(app.profileSerial) ?: return null
         val query = LauncherApps.ShortcutQuery()
             .setQueryFlags(QUERY_FLAGS)
             .setPackage(app.packageName)
             .setShortcutIds(listOf(shortcutId))
         return try {
-            val info = launcherApps.getShortcuts(query, user)?.firstOrNull() ?: return null
-            launcherApps.getShortcutIconDrawable(info, densityDpi)?.toCircleBitmap(sizePx)
+            launcherApps.getShortcuts(query, user)?.firstOrNull()?.let { info ->
+                launcherApps.getShortcutIconDrawable(info, densityDpi)?.let { read(info, it) }
+            }
         } catch (_: SecurityException) {
             null
         } catch (_: IllegalStateException) {

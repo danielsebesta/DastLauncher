@@ -618,6 +618,8 @@ internal class FakeShortcutRepository : ShortcutRepository {
 
     override suspend fun icon(app: AppEntry, shortcutId: String, sizePx: Int): android.graphics.Bitmap? = null
 
+    override suspend fun symbol(app: AppEntry, shortcutId: String): android.graphics.drawable.Drawable? = null
+
     override fun start(app: AppEntryId, shortcutId: String): Boolean = false
 
     override fun canPin(app: AppEntryId, shortcutId: String): Boolean = false

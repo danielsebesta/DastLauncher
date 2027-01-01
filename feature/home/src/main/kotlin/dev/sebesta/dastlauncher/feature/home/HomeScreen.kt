@@ -2,7 +2,6 @@
 
 package dev.sebesta.dastlauncher.feature.home
 
-import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -75,7 +74,7 @@ internal fun HomeScreen(
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     popupWidgets: PopupWidgets? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
-    loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
+    loadShortcutIcon: (suspend (AppEntry, String, Int) -> ShortcutRowIcon?)? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
     covered: Boolean = false,
     returnLayer: () -> ReturnLayer = { ReturnLayer.Home },
@@ -169,7 +168,7 @@ private fun HomeReadyOverlays(
     onEvent: (HomeEvent) -> Unit,
     popupWidgets: PopupWidgets?,
     loadIconPackPreview: (suspend (String) -> Drawable?)?,
-    loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)?,
+    loadShortcutIcon: (suspend (AppEntry, String, Int) -> ShortcutRowIcon?)?,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()

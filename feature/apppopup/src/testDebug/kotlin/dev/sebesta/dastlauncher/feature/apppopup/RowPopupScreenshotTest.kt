@@ -77,7 +77,7 @@ internal class RowPopupScreenshotTest(private val case: Case) {
                             nowMillis = { NOW },
                             widget = if (case.scene == RowPopupScene.WidgetInvitation) ({}) else null,
                             loadShortcutIcon = if (case.scene == RowPopupScene.ShortcutsOnly) {
-                                { id: String, size: Int -> sampleIcon(id, size) }
+                                { id: String, size: Int -> sampleIcon(id, size)?.let { ShortcutImage(it) } }
                             } else {
                                 null
                             },

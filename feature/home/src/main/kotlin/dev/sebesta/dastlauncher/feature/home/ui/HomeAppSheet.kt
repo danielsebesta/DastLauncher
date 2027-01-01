@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Lock
@@ -34,6 +33,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.OptionsNotice
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.toHomeEvent
 import dev.sebesta.dastlauncher.feature.home.toSheetContent
@@ -48,7 +48,7 @@ internal fun HomeAppSheet(
     notificationAccessGranted: Boolean = true,
     popupWidgets: PopupWidgets? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
-    loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
+    loadShortcutIcon: (suspend (AppEntry, String, Int) -> ShortcutRowIcon?)? = null,
 ) {
     val app = options.app
     val widgetOwner = remember(app.id) {

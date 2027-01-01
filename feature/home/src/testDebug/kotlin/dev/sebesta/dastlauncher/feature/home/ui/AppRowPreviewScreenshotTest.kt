@@ -30,6 +30,7 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.ProvideAppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
+import dev.sebesta.dastlauncher.core.designsystem.theme.MonochromeLook
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
@@ -99,10 +100,20 @@ internal class AppRowPreviewScreenshotTest(private val variant: ScreenshotVarian
     }
 
     @Test
-    fun quickActionsShowTheirApp() = capture("QuickActions", variant) {
+    fun quickActionsShowTheirApp() = capture("QuickActions", variant) { QuickActions() }
+
+    @Test
+    fun quickActionsHaveNoPlatesInMonochrome() = capture("QuickActionsMonochrome", variant) {
+        MonochromeLook(enabled = true) { QuickActions(themed = true) }
+    }
+
+    @Composable
+    private fun QuickActions(themed: Boolean = false) {
         val scope = rememberCoroutineScope()
         val environment = remember(scope) {
-            previewEnvironment(scope, ThumbSide.Right).copy(loadShortcutIcon = { _, sizePx -> basket(sizePx) })
+            previewEnvironment(scope, ThumbSide.Right).copy(loadShortcutIcon = { _, sizePx ->
+                basket(sizePx).copy(themed = themed)
+            })
         }
         val folder = HomeFavourite.Folder(1, "Nákupy", QUICK_ACTIONS.map(HomeFolderMember::Shortcut))
         ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current, dispatcher = Dispatchers.Unconfined)) {

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -24,6 +23,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.ShortcutImage
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.logic.actions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.headerTags
@@ -42,7 +42,7 @@ internal fun AppSheetPage(
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
     nowMillis: Long = System.currentTimeMillis(),
-    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)? = null,
 ) {
     val ownPackageName = LocalContext.current.packageName
     val offered = content.actions(ownPackageName)
@@ -87,7 +87,7 @@ private fun AppSheetFeedbackBlocks(
     onOverlay: (AppOverlay) -> Unit,
     notifications: (@Composable () -> Unit)?,
     nowMillis: Long,
-    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)?,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)?,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()

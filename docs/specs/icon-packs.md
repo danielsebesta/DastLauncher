@@ -129,7 +129,7 @@ Words used in this spec:
       - Contrast and inversion apply as well.
     - A badge that a browser draws into the picture itself is not removed: nothing tells it apart from the picture, and cutting a corner would damage every other icon.
 35b. **The app of a quick action**. A shortcut row on Home, in the app list and in an open folder has a small icon of its app in the bottom end corner, because a picture such as a basket does not say which app it belongs to.
-    - The small icon follows the same icon choice, icon style and shape as the app's own row. It is 40 % of the size of the large one, on a thin `surfaceContainerHighest` ring.
+    - The small icon follows the same icon choice, icon style and shape as the app's own row. It is 40 % of the size of the large one, on a thin `surfaceContainerHighest` ring. In the monochrome look the ring has no color: it is cut out of the large icon.
     - A web app that a browser pinned has none, because the browser says nothing about it. A shortcut is such a web app when it is only pinned (neither dynamic nor in the manifest) and its app opens any web page. An app that only the work profile has cannot be checked for that, so its pinned shortcuts count as web apps and TalkBack says only "Shortcut".
     - A work shortcut keeps the work badge in that corner.
     - While a folder is being edited, TalkBack also reads the app on the remove button and the drag handle.

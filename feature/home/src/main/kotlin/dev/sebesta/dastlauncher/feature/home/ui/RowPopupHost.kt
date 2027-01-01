@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +20,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowPopup
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeRowPopup
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
+import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 
 @Composable
 internal fun RowPopupHost(
@@ -29,7 +29,7 @@ internal fun RowPopupHost(
     modifier: Modifier = Modifier,
     overFolder: Boolean = false,
     popupWidgets: PopupWidgets? = null,
-    loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
+    loadShortcutIcon: (suspend (AppEntry, String, Int) -> ShortcutRowIcon?)? = null,
 ) {
     var retained by remember { mutableStateOf(popup) }
     if (popup != null) retained = popup.copy(ui = popup.ui.copy(overCard = overFolder))

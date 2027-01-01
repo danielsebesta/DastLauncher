@@ -619,8 +619,15 @@ class HomeViewModel @Inject internal constructor(
 
     suspend fun loadIconPackPreview(packageName: String) = iconPacks.previewIcon(packageName)
 
-    suspend fun loadShortcutIcon(app: AppEntry, shortcutId: String, sizePx: Int) =
-        rowPopupData.shortcuts.icon(app, shortcutId, sizePx)
+    suspend fun loadShortcutIcon(app: AppEntry, shortcutId: String, sizePx: Int, bare: Boolean): ShortcutRowIcon? {
+        val glyph = if (bare) {
+            rowPopupData.shortcuts.bareGlyph(app, shortcutId, sizePx, shortcutLook.value, derivationDispatcher)
+        } else {
+            null
+        }
+        return glyph
+            ?: rowPopupData.shortcuts.icon(app, shortcutId, sizePx)?.let { ShortcutRowIcon(it, themed = false) }
+    }
 
     suspend fun loadShortcutRowIcon(shortcut: HomeShortcut, sizePx: Int): ShortcutRowIcon? {
         if (sizePx <= 0) return null

@@ -19,7 +19,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -35,6 +34,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
+import dev.sebesta.dastlauncher.feature.apppopup.ShortcutImage
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import dev.sebesta.dastlauncher.feature.apppopup.logic.RowPopupBlocks
 import dev.sebesta.dastlauncher.feature.apppopup.logic.blocks
@@ -50,7 +50,7 @@ internal fun RowPopupContent(
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     header: @Composable (content: @Composable () -> Unit) -> Unit = { it() },
-    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)? = null,
 ) {
     val content = state.content
     val blocks = state.blocks(hasWidgetSlot = widget != null)
@@ -165,7 +165,7 @@ private fun ShortcutsOrNothing(
     blocks: RowPopupBlocks,
     onEvent: (AppPopupEvent) -> Unit,
     headingStyle: TextStyle,
-    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)?,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)?,
     empty: EmptyPopup?,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()

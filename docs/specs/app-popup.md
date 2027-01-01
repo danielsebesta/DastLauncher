@@ -72,6 +72,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 12. The block lists the entry's manifest and dynamic shortcuts for that activity and profile: manifest shortcuts first, then dynamic ones, each group in the app's own rank order. It shows at most 5. **Choice:** 5. Reason: most apps publish 4 or fewer, and more rows push the actions out of thumb reach. The Row popup shows the same block with the same rows (rule 55).
 13. A row shows the shortcut's own icon and its short label.
     - The icon has no profile badge and is drawn as a circle (a conversation shortcut's contact photo fills it). When the app gave no icon, a letter is shown.
+    - In the monochrome look it is a plain glyph without a circle, like the app icons. A picture the app supplied, such as a contact photo, stays a gray circle.
     - The long label is used instead of the short label when it fits on one line.
     - Tapping the row starts the shortcut and closes the sheet.
 14. Each row has a trailing icon button, "Add to favorites".

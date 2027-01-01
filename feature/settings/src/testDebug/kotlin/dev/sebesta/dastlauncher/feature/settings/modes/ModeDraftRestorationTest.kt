@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeBackground
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.DoNotDisturbOff
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeActiveFocusMode
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -36,7 +37,7 @@ internal class ModeDraftRestorationTest {
 
     @Before
     fun openANewMode() {
-        val viewModel = ModesViewModel(store, FakeModesOverrideStore(), DoNotDisturbOff)
+        val viewModel = ModesViewModel(store, FakeModesOverrideStore(), FakeActiveFocusMode(), DoNotDisturbOff)
         restoration.setContent {
             DastLauncherTheme { ModesRoute(viewModel = viewModel, appsOf = { ModeAppsPreviewData }) }
         }

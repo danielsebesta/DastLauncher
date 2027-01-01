@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ModeEditorRules
+import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.withManualOverride
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
@@ -43,6 +44,7 @@ data class ModesUiState(
 class ModesViewModel @Inject constructor(
     private val modesStore: ModesStore,
     private val overrideStore: ModesOverrideStore,
+    private val focusMode: ActiveFocusMode,
     doNotDisturb: DoNotDisturbSource,
 ) : ViewModel() {
     val state: StateFlow<ModesUiState> =
@@ -93,6 +95,7 @@ class ModesViewModel @Inject constructor(
     }
 
     fun setManualMode(modeId: String?) {
+        if (modeId == null) focusMode.endTagMode()
         viewModelScope.launch { overrideStore.setManualModeId(modeId) }
     }
 

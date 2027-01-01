@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.DoNotDisturbOff
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeActiveFocusMode
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -16,6 +17,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 
@@ -24,6 +26,7 @@ class ModesViewModelLoadingTest {
     private val dispatcher = StandardTestDispatcher()
     private val home = LauncherMode("home", "Home")
     private val work = LauncherMode("work", "Work")
+    private val focus = FakeActiveFocusMode()
     private val stored = MutableStateFlow<List<LauncherMode>?>(null)
     private val store = object : ModesStore {
         override val modes: Flow<List<LauncherMode>> = stored.filterNotNull()
@@ -39,7 +42,7 @@ class ModesViewModelLoadingTest {
 
     @Test
     fun aDraftSavedBeforeTheStoredModesLoadedKeepsThem() = runTest(dispatcher) {
-        ModesViewModel(store, FakeModesOverrideStore(), DoNotDisturbOff).saveMode(work)
+        modesViewModel().saveMode(work)
         runCurrent()
 
         stored.value = listOf(home)
@@ -52,7 +55,7 @@ class ModesViewModelLoadingTest {
     fun theLastModeSavedWithDoNotDisturbTakesItFromTheOthers() = runTest(dispatcher) {
         stored.value = listOf(home.copy(followsDoNotDisturb = true, nfcTagId = "tag-1"))
 
-        ModesViewModel(store, FakeModesOverrideStore(), DoNotDisturbOff).saveMode(work.copy(followsDoNotDisturb = true))
+        modesViewModel().saveMode(work.copy(followsDoNotDisturb = true))
         runCurrent()
 
         assertEquals(
@@ -63,7 +66,7 @@ class ModesViewModelLoadingTest {
 
     @Test
     fun aModeDeletedBeforeTheStoredModesLoadedIsTheOnlyOneGone() = runTest(dispatcher) {
-        ModesViewModel(store, FakeModesOverrideStore(), DoNotDisturbOff).deleteMode(work.id)
+        modesViewModel().deleteMode(work.id)
         runCurrent()
 
         stored.value = listOf(home, work)
@@ -71,4 +74,19 @@ class ModesViewModelLoadingTest {
 
         assertEquals(listOf(home), stored.value)
     }
+
+    @Test
+    fun choosingAutomaticEndsTheTagModeEvenWhenNoModeIsPinned() = runTest(dispatcher) {
+        focus.tagModeId.value = home.id
+
+        modesViewModel().setManualMode(work.id)
+        runCurrent()
+        assertEquals(home.id, focus.tagModeId.value)
+
+        modesViewModel().setManualMode(null)
+        runCurrent()
+        assertNull(focus.tagModeId.value)
+    }
+
+    private fun modesViewModel() = ModesViewModel(store, FakeModesOverrideStore(), focus, DoNotDisturbOff)
 }

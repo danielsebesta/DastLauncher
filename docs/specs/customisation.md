@@ -142,7 +142,7 @@ Words used in this spec:
     - **Divided:** hours and minutes on either side of a hairline rule.
     - **Compact:** one step smaller than Default, for a minimal Home.
 
-    Every style uses the system's 12-hour or 24-hour format, never shows seconds, keeps its digits in left-to-right order in every locale, and uses `onWallpaper` for the main digits and a fixed share of it for the muted ones.
+    Every style uses the system's 12-hour or 24-hour format, keeps its digits in left-to-right order in every locale, and uses `onWallpaper` for the main digits and a fixed share of it for the muted ones. Only Dot matrix can show seconds, as an option that is off by default.
 34. The glance spec defines the step-down at large font scale. Every style follows it, so digits never wrap.
 35. **Choice:** no analog face and no clock designer. Every style shows the time in digits, in one ink, without a container, so each one stays readable and spoken. "Spelled out", the time in words, was retired in 0.2.0. A style that the app no longer offers, in settings or in an older backup, is read as Default. It never makes an import fail and never makes the file lose its other settings. A retired style ID is never reused.
 36. The clock tap target and every other clock behavior are the same in every style.
@@ -168,12 +168,11 @@ Words used in this spec:
 42. **Mirrored with Left:**
     - the rail and its touch strip;
     - the letter bubble;
-    - search results alignment;
-    - the action grid and placement of a sheet on wide windows ([app-popup.md](app-popup.md) rule 4);
-    - widget placement;
-    - the glance header's alignment ([glance-header.md](glance-header.md) rule 1);
+    - the Dast Button;
+    - the side on which the rows, the header and the widgets on Home leave room for the strip;
+    - the placement of a sheet on wide windows ([app-popup.md](app-popup.md) rule 4);
     - the meaning of "toward the thumb side" in every gesture ([gestures.md](gestures.md)).
-43. **Not mirrored:** settings and the setup guide; the system bars; the order of icon and label inside a row, which follows the language's layout direction; digits and times; the inside of hosted widgets.
+43. **Not mirrored:** the alignment of the rows and the glance header, which follows the language ([home-and-rail.md](home-and-rail.md) rule 6); search results; the Row popup and the Folder sheet, which are centered; the action grid; settings and the setup guide; the system bars; the order of icon and label inside a row, which follows the language's layout direction; digits and times; the inside of hosted widgets.
 44. Thumb side is a physical edge. It does not flip with the layout direction. With a right-to-left language and Right selected, the rail is on the physical right and the text in each row runs from right to left.
 45. The change is live. No restart is needed.
 
@@ -207,17 +206,6 @@ Words used in this spec:
     - The minimum is a theme token. It is chosen on worst-case wallpapers (a near-white patch behind favorites under light text, a near-black patch under dark text). The theme computes its alpha, and a screen never sets it.
     - A text shadow may be added for icons and glyphs, but it is not counted toward the 4.5:1 minimum, because contrast is measured against the background with the scrim.
     - "Wallpaper dim" (rule 46) stays the user's own way to make the wallpaper darker.
-
-### 2.10 Choices made
-
-| Choice | Instead of | Why |
-|---|---|---|
-| Everything free | A paid tier | Features matter most |
-| Theme is System, Light or Dark | A mode that follows the wallpaper | One source of truth; no switching between light and dark when a wallpaper changes |
-| Wallpaper accent uses the platform scheme on API 31+ | Our own extraction everywhere | Matches the rest of the phone; one path for seeds below 31 |
-| Typographic clock styles | A clock designer or face gallery | Out of scope in the glance spec; no new accessibility work |
-| Bundled fonts, the system font and one checked font file from the phone | Downloading fonts, a font catalog | Offline, safe and licensed |
-| Icon packs defer to icon-packs.md | A second description here | One owner for the rules |
 
 ## 3. States
 
@@ -342,7 +330,6 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 10. Open questions
 
-1. **Bundled fonts.** Settled: Allo and Plus Jakarta Sans ship with the app, with their licenses in `NOTICE`.
-2. **A theme that follows the wallpaper.** *Recommended:* not in 1.0 (rule 8). Consider it again only if testing shows that users ask for it.
-3. **Contrast setting and the dynamic palette.** The documentation gives `getContrast()` but does not say whether the platform's palette follows it. *Recommended:* promise it for seed schemes only, and test on an Android 14 and an Android 17 emulator.
-4. **Wallpaper cut-out in settings.** Open until the live sample is built: whether a transparent window region shows the real wallpaper on every phone.
+1. **A theme that follows the wallpaper.** *Recommended:* not in 1.0 (rule 8). Consider it again only if testing shows that users ask for it.
+2. **Contrast setting and the dynamic palette.** The documentation gives `getContrast()` but does not say whether the platform's palette follows it. *Recommended:* promise it for seed schemes only, and test on an Android 14 and an Android 17 emulator.
+3. **Wallpaper cut-out in settings.** Open until the live sample is built: whether a transparent window region shows the real wallpaper on every phone.

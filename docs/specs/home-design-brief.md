@@ -9,8 +9,8 @@ The design is our own. Never copy assets, code or pixel-identical visuals from o
 
 - Every dimension is a multiple of 4 dp and comes from `HomeTokens` / design-system tokens. No literal `dp` values in
   feature code.
-- One vertical axis: header, rows, section letters and cards all start at **24 dp** from the start edge (mirrored for
-  the left thumb, where the rail is on the left and rows start after the rail strip).
+- One vertical axis: header, rows, section letters and cards all start at **24 dp** from the start edge, or after the
+  rail strip where the rail is on that side (home-and-rail.md rule 6).
 
 ### App row
 
@@ -20,9 +20,9 @@ The design is our own. Never copy assets, code or pixel-identical visuals from o
 | Start padding | 24 dp |
 | Icon | 40 dp, one shared mask shape |
 | Gap between icon and label | 16 dp |
-| Label | 1 line, ellipsis, `Medium` weight (see typography) |
-| Notification preview | 1 line under the label, 2 dp gap, smaller, `onWallpaperVariant` |
-| Row height | 56 dp; 64 dp with a preview line |
+| Label | up to 2 lines, then an ellipsis; as many lines as it needs from 150 % font; `Medium` weight (see typography) |
+| Notification preview | under the label, 4 dp gap, smaller: a bold first line and up to 2 lines of text in `onWallpaperVariant` |
+| Row height | 56 dp; taller when the label wraps or a preview shows |
 | Decoration | none at rest (no cards, no borders); press feedback is a rounded-rect ripple, 16 dp corners |
 | Label end | at least 8 dp before the rail strip |
 
@@ -45,11 +45,12 @@ The design is our own. Never copy assets, code or pixel-identical visuals from o
 ### Vertical layout of home
 
 - Header (glance):
-  - starts at status-bar inset + 32 dp, on the 24 dp axis;
+  - starts 112 dp under the status-bar inset: a 32 dp margin and the default offset of 80 dp (home-and-rail.md rule 3),
+    on the 24 dp axis;
   - at most 4 dp between clock and date, and at most 8 dp between date and context line (battery, alarm, calendar);
-  - about 20 dp of free space under the header, measured as it looks: from the text of the last header line to the first
-    icon, paddings included. The token is `HomeTokens.HeaderGap`,
-    4 dp, because the header and the row bring 16 dp of their own.
+  - about 23 dp of free space under the header, measured as it looks: from the baseline of the last header line to the
+    first icon, paddings included. The token `HomeTokens.HeaderGap` is only 4 dp, because the header and the row bring
+    14 dp of their own and the text about 5 dp under its baseline.
 - Favorites are directly under the header, however short it is. "Move clock and favorites" moves both down into
   thumb reach.
 - At rest, home shows only: the header, the optional media card / widget, the favorites and the action button. No

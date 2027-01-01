@@ -95,7 +95,7 @@ Words used in this spec:
     - Only personal and work entries write one. A Private Space entry never does.
     - The cache is capped at 20 MB. The least recently used bitmap is removed first.
 27. **Memory**
-    - **Finished icons** are kept, keyed by entry, source, shape, accent, effective theme and size. Platform icons are not cached on disk in 1.0 (open question 2). A change of shape, accent or source drops the affected keys and redraws in one step.
+    - **Finished icons** are kept, keyed by entry, source, shape, accent, effective theme and size. Platform icons are not cached on disk in 1.0 (open question 1). A change of shape, accent or source drops the affected keys and redraws in one step.
     - **Prefetch:** icons are fetched ahead through one queue with two lanes.
       - The rows on screen (and the next few) go first and replace any older window that is still waiting.
       - The warmup of every listed app follows in small batches. It pauses whenever rows on screen ask, resumes where it stopped, and starts only once the shape and colors that Home draws with are known, so its icons are the ones Home asks for.
@@ -223,7 +223,7 @@ Settings search finds these rows by their titles and these synonyms:
 
 - **TalkBack.** A pack row reads its name, its second line and whether it is selected. Rows in the app list and on Home read the app's label, as before; their icons are not announced. Section headers are headings.
 - **Switch Access.** Each source is one selectable row. Nothing needs dragging.
-- **Large text.** Pack rows wrap. Picker cells stay at 48 dp or larger and the grid has fewer columns.
+- **Large text.** Pack rows wrap. In the picker of the Missing icons page, icons stay at 48 dp or larger.
 - **Reduced motion.** Icon changes swap with no transition, as in [customisation.md](customisation.md) section 5. Otherwise there is a short crossfade.
 - **RTL.** The pack list and the picker follow the layout direction. Icons are never mirrored; a pack's art is drawn as it is.
 - **Contrast.** The themed glyph and plate use the scheme's `onSecondaryContainer` and `secondaryContainer`, so the 4.5:1 of [customisation.md](customisation.md) rule 17 applies to them. Tags are text, never color alone.
@@ -266,13 +266,12 @@ What is confirmed and what is not:
 
 - Confirmed:
   - `<queries>` entries match by action, category and data and make the matching apps visible.
-  - `getUserBadgedIcon` badges a managed profile.
+  - `getUserBadgedIcon` badges a managed profile. In the platform source, private and clone profiles have a badge too.
   - Adaptive layers are 108 dp with a 66 dp safe zone that is never clipped.
   - `getMonochrome` is API 33 and `createWithAdaptiveBitmap` is API 26.
 - **Not confirmed in official documentation:**
   - Every signature above and every convention under "Mapping files", including whether a pack declares a signature as an action or a category (hence both forms).
   - The 72 dp visible window inside the 108 dp layers, which rule 31 assumes only as "the part the mask shows".
-  - Whether `getUserBadgedIcon` badges private and clone profiles (open question 5).
   - Whether the platform's own theming of apps without a monochrome layer (Android 16 QPR 2) is available to a third-party launcher.
   - That reading a pack's resources by name works for every pack. It works in practice and is the only way the platform offers.
   - Which API reports a pack-only package change when the pack has no launcher activity. The snapshot on return to Home covers it (rule 29).
@@ -331,12 +330,9 @@ What is confirmed and what is not:
 
 ## 10. Open questions
 
-1. **Pack author.** Settled: a pack shows its label only (rule 4).
-2. **Platform icons on disk.** Rule 27 keeps them in memory only, so a cold start reads about 300 icons from the system. *Recommended:* measure on a phone. Add a disk cache of platform icons for personal and work entries only if the cold start is slower than the label cache's.
-3. **Picker search.** Open until the search is built.
-4. **Signature set.** Seven strings are declared, each in two forms (rule 1 and section 6). *Recommended:* ship these. Add one only when a real pack fails to appear, and keep a test per string.
-5. **Badge for private and clone entries.** It is not confirmed whether `getUserBadgedIcon` badges them. *Recommended:* test on an Android 15 and an Android 16 emulator. If it does not, show those entries' platform icon from `getBadgedIcon` unchanged and skip the pack for them.
-6. **Automatic theming of apps with no monochrome layer.** Settled: DastLauncher lifts a glyph itself (rule 39).
+1. **Platform icons on disk.** Rule 27 keeps them in memory only, so a cold start reads about 300 icons from the system. *Recommended:* measure on a phone. Add a disk cache of platform icons for personal and work entries only if the cold start is slower than the label cache's.
+2. **Picker search.** Open until the search is built.
+3. **Signature set.** Seven strings are declared, each in two forms (rule 1 and section 6). *Recommended:* ship these. Add one only when a real pack fails to appear, and keep a test per string.
 
 ## 11. Pack conventions (implementation)
 
@@ -358,4 +354,4 @@ These clauses extend section 2.
 
 ## 12. Missing icons
 
-When a pack is selected, Missing icons lists visible apps without usable artwork across the configured pack order. A valid per-app choice takes precedence. Selecting an app opens the replacement picker and offers Undo after a successful change. Hidden, archived, paused and Private Space apps stay out of the list.
+When a pack is chosen, Missing icons lists the visible apps for which it has no usable artwork. An old list of several packs (rule 18) counts as a whole: an app is missing only when none of them covers it. A valid per-app choice takes precedence. Selecting an app opens the replacement picker and offers Undo after a successful change. Hidden, archived, paused and Private Space apps stay out of the list.

@@ -273,8 +273,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 ## 10. Open questions
 
-1. **Home capacity.** Settled: Home holds several widgets and stacks (rule 2). A stack has at most 6 pages.
-2. **Widget page entry gesture.** Open until the Widget page is built. *Recommended:* swipe toward the non-thumb side on Home.
+1. **Widget page entry gesture.** Open until the Widget page is built. *Recommended:* swipe toward the non-thumb side on Home.
 
 ## Platform references
 

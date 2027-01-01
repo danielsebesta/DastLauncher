@@ -16,8 +16,8 @@ A folder groups apps into one named favorites row, so a set of related apps take
    - no card and no border.
 
    It dims and scrubs with the other favorites.
-2. **Opening.** Tapping the row, long-pressing it, or swiping it toward the thumb side opens the Folder sheet of
-   `:feature:apppopup` (app-popup rule 35). A folder has no Row popup and no App sheet of its own. The sheet is the
+2. **Opening.** Tapping the row, long-pressing it, or swiping it to either side opens the Folder sheet of
+   `:feature:apppopup` (app-popup rule 35). A side whose row swipe is bound to Nothing does nothing. A folder has no Row popup and no App sheet of its own. The sheet is the
    centered card of the Row popup: 28 dp corners on `surfaceContainerHigh`, equal margins, at most 360 dp wide. The rail
    moves out of the way while the sheet is open.
 3. **Folder sheet.** It has a header with the name and member count, the member rows, and **Rename**, **Edit apps**
@@ -31,7 +31,7 @@ A folder groups apps into one named favorites row, so a set of related apps take
    - Add apps opens the same picker as Add favorites, with real icons, letters and a search field. It lists every
      personal and work app, with the members checked.
    - Removing the last member, or confirming Delete folder, deletes the folder and closes the sheet. The apps stay
-     installed and in the app list.
+     installed and in the app list. After Delete folder, a snackbar offers Undo.
 4. **Creating and joining.** The App sheet of a personal or work app offers **Folder**: a picker with every folder
    (checked where the app is a member) and "New folder".
    - Checking applies at once.
@@ -66,14 +66,16 @@ A folder groups apps into one named favorites row, so a set of related apps take
   are shortcuts to the same sheet, so nothing needs a gesture.
 - An app member row has the same "Notifications and shortcuts" custom action as the home rows. It opens the member's
   Row popup.
-- Reordering uses the sheet's "Move up" and "Move down" buttons; nothing needs a drag.
+- In Edit apps, each row has a drag handle with the TalkBack actions "Move up" and "Move down". On a keyboard, the up and
+  down arrows move the focused handle's row. Nothing needs a drag.
 
 ## 4. Acceptance criteria
 
 1. A folder row shows the icons of its first apps, its name and "N apps", among the favorites in the stored order.
-2. Tap, long-press and swipe toward the thumb each open that folder's sheet and nothing else.
+2. Tap, long-press and a swipe to either side each open that folder's sheet and nothing else.
 3. Rename, move, add, remove, delete and launch from the sheet change the library and the sheet at once. Removing the
-   last member or deleting the folder closes the sheet.
+   last member or deleting the folder closes the sheet. Undo after Delete folder brings back the folder, its members and
+   its place.
 4. "New folder" from an App sheet adds a folder that holds that app. The picker checks and unchecks membership.
 5. A Private Space app has no Folder action and never becomes a member.
 6. Swiping an app member opens its Row popup while the finger moves. Moving back or a cancel folds it. Closing it
@@ -81,5 +83,5 @@ A folder groups apps into one named favorites row, so a set of related apps take
 
 ## 5. Not built yet
 
-- Undo after the last member is removed or the folder is deleted (app-popup rule 39): the sheet closes without one.
+- Undo after the last member is removed in Edit apps (app-popup rule 39): the sheet closes without one.
 - Folders in the app list.

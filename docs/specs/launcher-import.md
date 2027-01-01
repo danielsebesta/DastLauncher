@@ -166,12 +166,11 @@ It never takes how the home screen looks.
 
 ## 10. Open questions
 
-1. **Niagara.** Settled: rule 11.
-2. **Lawnchair variants.** The database name changed between Lawnchair generations. *Recommended:* accept both
+1. **Lawnchair variants.** The database name changed between Lawnchair generations. *Recommended:* accept both
    names and pick the first database that contains a workspace table.
-3. **Kvaesitso and KISS versioning.** Their formats are public but can still change. *Recommended:* one reader per
+2. **Kvaesitso and KISS versioning.** Their formats are public but can still change. *Recommended:* one reader per
    project, and each reader refuses a version it does not know.
-4. **Work profile and Private Space.** Other launchers may include work apps. *Recommended:* import them as skipped
+3. **Work profile and Private Space.** Other launchers may include work apps. *Recommended:* import them as skipped
    items, with a line that names the profile, because Private Space data is never carried over.
-5. **Where the picker is in the flow.** *Recommended:* the Origin step of the setup guide and Settings > Backup,
+4. **Where the picker is in the flow.** *Recommended:* the Origin step of the setup guide and Settings > Backup,
    one row, no second step.

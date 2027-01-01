@@ -12,9 +12,9 @@ Sources:
 Every app row has two second layers:
 
 - A long-press opens the **App sheet**: the app's shortcuts and everything the user can do to the app.
-- A swipe toward the thumb edge opens the **Row popup**. It grows out of the row itself and shows that app's notifications, shortcuts and widget.
+- A sideways swipe opens the **Row popup**. It grows out of the row itself and shows that app's notifications, shortcuts and widget.
 
-A home row stays one simple line. Nothing the user needs is more than one gesture or one accessibility action away. Folders open as a centered popup. When another app asks to put a shortcut on the home screen, DastLauncher asks the user and adds it to favorites.
+A home row stays one simple line. Nothing the user needs is more than one gesture or one accessibility action away. Folders open as a centered popup. When another app puts a shortcut on the home screen, DastLauncher adds it to favorites and to the app list.
 
 ## 2. Behavior
 
@@ -150,7 +150,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
     - Checking or unchecking applies at once.
     - "New folder" asks for a name (prefilled "Folder", up to 30 characters, not empty), creates the folder with this entry as its first member, and places it where [home-and-rail.md](home-and-rail.md) places new folders.
     - An entry may be in favorites and in any number of folders.
-35. **Opening.** Tapping a folder row, long-pressing it, swiping it toward the thumb side, or its "Open folder" accessibility action opens the Folder sheet. **Choice:** the Row popup's card, centered in the window and not anchored to the row. Reason: the row can be high on a tall screen, and a card in the middle of the window keeps every member within reach without a second layout. Rename and Add apps still open as bottom sheets over it.
+35. **Opening.** Tapping a folder row, long-pressing it, swiping it to either side, or its "Open folder" accessibility action opens the Folder sheet. **Choice:** the Row popup's card, centered in the window and not anchored to the row. Reason: the row can be high on a tall screen, and a card in the middle of the window keeps every member within reach without a second layout. Rename and Add apps still open as bottom sheets over it.
 36. **Folder sheet content,** from top to bottom:
     - the header (folder name and member count)
     - the member rows in the user's order, each like a favorite row with icon, name, badges and the newest Preview, as [notifications-and-media.md](notifications-and-media.md) rule 12 shows on favorites
@@ -169,27 +169,27 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
     - TalkBack offers "Move up" and "Move down" on the handle, and the arrow keys do the same.
     - An "Add apps" row at the end opens the app picker of the favorites (personal and work apps, no private ones) with the current members checked.
     - Done leaves edit mode. Changes apply at once.
-39. Removing the last member deletes the folder and shows a snackbar with Undo. "Delete folder" asks for confirmation in a dialog that says the apps stay installed and stay in the app list. It removes the folder, and pinned shortcuts that were only in that folder are unpinned.
+39. Removing the last member deletes the folder and closes the sheet. In Edit apps there is no Undo for it yet ([folders.md](folders.md) section 5). "Delete folder" asks for confirmation in a dialog that says the apps stay installed. It removes the folder, and a snackbar offers Undo. Pinned shortcuts that were only in that folder are unpinned.
 40. Hidden members stay in the folder and show as usual. A member that is uninstalled becomes a tombstone ([app-index-and-profiles.md](app-index-and-profiles.md) rule 13). [home-and-rail.md](home-and-rail.md) decides what a folder row shows when fewer than two members are visible.
 
 ### 2.8 Pin-shortcut requests
 
 41. While DastLauncher holds the home role, the system sends it every request that another app makes to pin a shortcut (for example a browser's "Add to home screen"). DastLauncher receives it in a dedicated, translucent confirmation activity, so the request is answered over the requesting app without bringing home to the front.
-42. A shortcut that the user already confirmed in the requesting app (a browser's "Install app" or "Add to home screen") is accepted at once and added to the end of favorites. The launcher asks for no second confirmation: the prompt stays in the browser. Removing it from favorites later leaves the pinned shortcut itself to the system shortcut options. Only these cases show the modal bottom sheet: a duplicate, a lapsed request, a Private Space refusal and pin-widget requests. The sheet shows:
+42. A shortcut is accepted at once and added to the end of favorites and to the app list. Reason: the requesting app has normally asked already (a browser's "Install app" or "Add to home screen"), and a second question would repeat it. The system does not say whether an app asked, so this applies to every app outside Private Space. Removing it from favorites later keeps it in the app list (rule 28). Only these cases show a modal bottom sheet: a duplicate, a lapsed request, a Private Space refusal and pin-widget requests. The sheet shows:
     - the item's icon and label
     - the requesting app's name and profile badge
-    - the line "Add to favorites?" where there is still a choice to make
-    - the buttons "Add" (filled) and "Cancel" (text)
+    - for a widget, the question and the two buttons of [widgets.md](widgets.md) rule 20
+    - in the other cases, one line that says why nothing was added, and the button "Close"
 
     Back, a scrim tap and Home cancel.
 43. Accepting first checks that the request is still valid, then accepts it. If the system confirms, the shortcut is added to the end of favorites and the user stays in the requesting app. The next time home shows, the new row is highlighted once (a static tint under reduced motion).
 44. If the request is no longer valid, or the system refuses it, the sheet shows "Can't add this shortcut" with "Close", and nothing is stored.
-45. If the same shortcut (package, shortcut ID, profile) is already pinned, the sheet says "Already in favorites" and offers "Close". No duplicate is created.
+45. If the same shortcut (package, shortcut ID, profile) is already in favorites or in a folder, the sheet says "Already in favorites" and offers "Close". No duplicate is created. A shortcut that is only in the app list becomes a favorite again, without a sheet.
 46. If a new request arrives while a confirmation is open, the newer request replaces the older one, which is treated as canceled. The platform leaves this choice to the launcher.
 47. A request from a work app is added with the work badge. A request from a Private Space app is answered with "Can't add shortcuts from Private space" and "Close", and is never accepted, because nothing about private apps may be stored.
 48. Cancel stores nothing and tells the requesting app nothing; the platform sends no answer for a refusal.
 49. Pin-widget requests use the same entry point and are specified in [widgets.md](widgets.md) section 2.5.
-50. **Without the home role** the system does not send requests to DastLauncher. When apps ask whether pinning is supported, the system tells them whether the current home app supports it. Nothing shows and nothing is stored. Shortcuts that the user pinned while DastLauncher was home stay in favorites; whether they still start is checked on the device (section 6). If one cannot start, tapping it shows a snackbar "Set DastLauncher as your home app to open shortcuts" with "Set as home app".
+50. **Without the home role** the system does not send requests to DastLauncher. When apps ask whether pinning is supported, the system tells them whether the current home app supports it. Nothing shows and nothing is stored. Shortcuts that the user pinned while DastLauncher was home stay in favorites, but they do not start: DastLauncher looks a shortcut up before it starts it, and the system answers only the home app (section 6). Tapping one shows a snackbar "Set DastLauncher as your home app to open shortcuts" with "Set as home app".
 51. DastLauncher tells the system the complete set of its pinned shortcuts for a package and profile every time that set changes, because the platform call replaces the whole set. The set is the union of pinned shortcuts in favorites, folders and the alphabetical list. Leaving a listed shortcut out would unpin it on the platform while it stays in the list.
 52. Shortcuts pinned in another launcher are not imported: no public API exposes them to a different launcher.
 
@@ -197,12 +197,10 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 
 | Choice | Instead of | Why |
 |---|---|---|
-| App sheet for long-press, Row popup for the swipe | One sheet for both | The swipe is a quick look at the app's notifications and shortcuts beside its row; the long-press manages the app. Shortcuts are in both, and the popup leads to the sheet, so the user can continue from either one |
 | App sheet anchored to the screen bottom; Row popup anchored to its row | A bottom sheet for both | The sheet is reachable with the thumb wherever the row is. The popup stays attached to the app it describes, so a notification is read next to its app; it moves to stay in the window, and holds a widget and a reply field |
 | Actions as a fixed grid at the bottom | A long list with an "Advanced" group | Rename and icon are one tap away, not hidden behind a header tap or in a collapsed group |
 | Long-press opens the sheet; reordering is in reorder mode | Long-press-and-drag to reorder | No conflict between a long-press and a drag, and no accidental moves |
 | Hiding offers both levels by name | A single "hide" | The user chooses between still searchable and invisible, in words from search |
-| Folders as one-level popups | Inline expansion; nested folders | Thumb reach and a structure that stays easy to understand |
 | Pinned shortcuts become favorites | A separate shortcut area | A list launcher has one place for things the user chose |
 
 ### 2.10 The Row popup
@@ -211,7 +209,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
     - The row springs back to its place at that moment. Lifting the finger beyond the threshold leaves the popup open.
     - Moving the finger back to 70 % of the distance folds the popup into the row, without a tick, and lifting then leaves nothing open. The same touch can open it again. A gesture that the system takes over folds it as well.
     - The popup also opens from the "Notifications and shortcuts" accessibility action and from the context-menu key, Shift+F10 or Shift+Enter on a focused app row.
-    - Both row swipes are bound to "Open row popup" by default. A side bound to something else keeps the 72 dp swipe that is decided on release. A side bound to Nothing is not a row swipe at all ([gestures.md](gestures.md) rule 8).
+    - Both row swipes are bound to "Open row popup" by default, because for some thumbs the swipe away from the thumb side is the more natural flick. A side bound to something else keeps the 72 dp swipe that is decided on release. A side bound to Nothing is not a row swipe at all ([gestures.md](gestures.md) rule 8).
     - The popup's content and its fallback are the same whichever side opened it.
     - Search results have no row swipe and so no popup.
     - A pinned shortcut row and a folder row do not open a popup: their swipe opens the Shortcut sheet and the Folder sheet on release (rules 27 and 35). A suggested app's swipe dismisses the suggestion.
@@ -268,7 +266,8 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 | Pinned shortcut disabled or removed by its app | Dimmed row; a tap shows the app's message | Shortcut sheet "Remove from favorites" |
 | Pin request no longer valid | "Can't add this shortcut" | "Close" |
 | Pin request from Private Space | Refusal message | "Close" |
-| Empty folder after last removal | Folder deleted, snackbar with Undo | Undo |
+| Empty folder after last removal | Folder deleted, its sheet closes | Create it again |
+| Folder deleted with "Delete folder" | Snackbar with Undo | Undo |
 
 ## 4. Settings
 
@@ -295,12 +294,12 @@ The App sheet itself has no settings. Related options are elsewhere:
 Checked against developer.android.com on 2026-12-12.
 
 - **Shortcut access.** `LauncherApps.getShortcuts` with a `ShortcutQuery` (API 25) whose flags combine `FLAG_MATCH_MANIFEST`, `FLAG_MATCH_DYNAMIC` and `FLAG_MATCH_PINNED`, restricted with `setPackage` and `setActivity`. `FLAG_MATCH_CACHED` (API 30) is not used. `FLAG_MATCH_PINNED_BY_ANY_LAUNCHER` is ignored for a launcher that is not the assistant, so other launchers' pins cannot be read. Every shortcut call needs `hasShortcutHostPermission()`, which is true for the current default launcher, and throws `IllegalStateException` while the profile is locked or not running. Confirmed.
-- **Shortcut fields and icons.** `ShortcutInfo` gives short and long label, rank, whether it is dynamic, declared in the manifest or pinned, whether it is enabled and its disabled message. `LauncherApps.getShortcutIconDrawable` and `getShortcutBadgedIconDrawable` draw the icon. `LauncherApps.Callback.onShortcutsChanged` reports changes. Confirmed for the methods named on the `LauncherApps` page; the `ShortcutInfo` field names are to be rechecked when building.
+- **Shortcut fields and icons.** `ShortcutInfo` gives short and long label, rank, whether it is dynamic, declared in the manifest or pinned, whether it is enabled and its disabled message. `LauncherApps.getShortcutIconDrawable` and `getShortcutBadgedIconDrawable` draw the icon. `LauncherApps.Callback.onShortcutsChanged` reports changes. Confirmed.
 - **Starting.** `LauncherApps.startShortcut` (API 25) throws `ActivityNotFoundException` when the shortcut is gone or disabled and `IllegalStateException` when the profile is locked. Confirmed.
-- **Pinning.** `LauncherApps.pinShortcuts(package, ids, user)` is not cumulative: it replaces all of this launcher's pinned shortcuts for the package (rule 51). Confirmed. The reference also says that a launcher that loses the shortcut host permission keeps its pinned shortcuts and they "still work". Whether `startShortcut` still succeeds without the home role is not confirmed (rule 50). Test on an emulator.
+- **Pinning.** `LauncherApps.pinShortcuts(package, ids, user)` is not cumulative: it replaces all of this launcher's pinned shortcuts for the package (rule 51). Confirmed. The reference also says that a launcher that loses the shortcut host permission keeps its pinned shortcuts and they "still work", and the platform source starts a pinned shortcut without that permission. `getShortcuts` still needs it, so DastLauncher cannot look the shortcut up without the home role (rule 50).
 - **Pin requests.** The system sends `LauncherApps.ACTION_CONFIRM_PIN_SHORTCUT` (API 26) to the default launcher only. `getPinItemRequest(intent)` returns a `PinItemRequest`; `isValid()` says whether it can still be accepted, `accept()` returns false when the request was canceled meanwhile, and `getShortcutInfo()` gives the shortcut. A refusal needs no call and sends nothing to the requester. `ShortcutManager.requestPinShortcut` and `isRequestPinShortcutSupported` (API 26) report support of the current default launcher; the reference leaves the handling of repeated requests to the launcher (rule 46). Confirmed. The reference adds that `isRequestPinShortcutSupported` also returns false for an app that the user has put behind the platform's App Lock; there is nothing to do on our side.
 - **Shortcut-creation screens.** `LauncherApps.getShortcutConfigActivityList(package, user)` lists them. `getShortcutConfigActivityIntent(info)` returns an `IntentSender` to start one (needed for other profiles) and throws `SecurityException` without the shortcut host permission. The result in `onActivityResult` carries a `PinItemRequest`. Confirmed.
-- **Uninstall and app info.** See [app-index-and-profiles.md](app-index-and-profiles.md) section 6: `Intent.ACTION_DELETE` with `REQUEST_DELETE_PACKAGES` (normal), and `LauncherApps.startAppDetailsActivity`. Its open items (whether `ACTION_DELETE` honors a profile extra) apply here too.
+- **Uninstall and app info.** See [app-index-and-profiles.md](app-index-and-profiles.md) section 6: `Intent.ACTION_DELETE` with `REQUEST_DELETE_PACKAGES` (normal) and the profile in `Intent.EXTRA_USER`, and `LauncherApps.startAppDetailsActivity`.
 - **Notification cards in the Row popup.** When the launcher sends a card's `PendingIntent`, it opts in to passing on its foreground start privilege through `ActivityOptions.setPendingIntentBackgroundActivityStartMode` (API 33). The mode `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` is API 34 and `MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS` is API 36. Confirmed. [notifications-and-media.md](notifications-and-media.md) owns the rest.
 - **Photo picker for a custom icon.** See [customisation.md](customisation.md) section 6.
 - **Legacy install-shortcut broadcast.** Apps on Android 8 and later pin through `requestPinShortcut`; the old broadcast is not supported. Confirmed in the `ShortcutManager` reference, which names the broadcast only for versions below Android 8.
@@ -330,15 +329,15 @@ Checked against developer.android.com on 2026-12-12.
 10. A system app's sheet has no Uninstall button unless an update is installed over it; a downloaded app's Uninstall opens the system confirmation, Cancel changes nothing, and confirming removes every row of it within 1 s.
 11. A paused work app's sheet and popup show "Work apps are paused" with "Turn on"; the sheet hides shortcuts, the popup hides shortcuts, widget and notifications; both fill in after the profile resumes, without closing.
 12. A Private Space app's sheet (Android 15+ emulator) offers only header, shortcuts, App info and Uninstall, and its popup only notifications and shortcuts; locking the space while either is open closes it within 1 s; a grep of storage afterward finds nothing about the app.
-13. Folder: create it from the App sheet with "New folder", add a second app and a pinned shortcut, reorder with "Move up", remove members down to zero and see the folder deleted with Undo; a folder never offers a folder as a member.
+13. Folder: create it from the App sheet with "New folder", add a second app and a pinned shortcut, reorder with "Move up", remove members down to zero and see the folder deleted and its sheet closed; "Delete folder" offers Undo, which brings the folder back; a folder never offers a folder as a member.
 14. Tapping a folder member launches it; long-pressing it opens its App sheet over the Folder sheet, swiping it opens its Row popup, and Back returns to the Folder sheet.
-15. Pin request (a test app calls `requestPinShortcut` while DastLauncher is home): the confirmation shows over the test app; "Add" adds the shortcut to the end of favorites and the test app receives its result intent; "Cancel" adds nothing and the test app receives nothing.
-16. A request canceled before "Add" (fake `isValid` false, or `accept` false) shows "Can't add this shortcut" and stores nothing; a duplicate request shows "Already in favorites" and creates no second row; two requests in a row leave only the second on screen.
+15. Pin request (a test app calls `requestPinShortcut` while DastLauncher is home): no sheet shows, the shortcut is at the end of favorites and in the app list, and the test app receives its result intent. Removing it from favorites leaves it in the app list.
+16. A request that is no longer valid (fake `isValid` false, or `accept` false) shows "Can't add this shortcut" and stores nothing; a duplicate request shows "Already in favorites" and creates no second row; two requests that need a sheet leave only the second on screen.
 17. A pin request from a Private Space app is refused with its message and leaves no record on disk.
 18. With another launcher as home, a pin request from a test app never reaches DastLauncher: no confirmation shows and no record is created.
 19. Every control named in sections 2.1 to 2.8 is reachable with Switch Access and TalkBack without a long-press or swipe; screenshot tests of the App sheet, Row popup, Shortcut sheet and Folder sheet pass in light, dark, 200 % font scale, RTL, and with the thumb side on the left.
 20. After a scripted session with notifications open in a Row popup, no notification text is found on disk (shared check with [notifications-and-media.md](notifications-and-media.md) criterion 15).
-21. Row swipe past 32 dp: the row springs back and, with the finger still down, the popup grows from the row's bounds, with the row as its header; with the row near the bottom of the window the popup opens upward; both stay inside the window insets and on the thumb side, and under reduced motion it fades in with no growth.
+21. Row swipe past 32 dp: the row springs back and, with the finger still down, the popup grows from the row's bounds, with the row as its header; with the row near the bottom of the window the popup opens upward; both stay inside the window insets and are centered in the window, whichever the thumb side, and under reduced motion it fades in with no growth.
 22. The popup closes on Back, a tap outside and Home; a swipe of 30 dp opens nothing; "More options" replaces the popup with the same entry's App sheet; opening a second popup or sheet leaves one on screen.
 23. The popup of an app with no notifications, no shortcuts and no widget shows the "Add widget" box and "More options"; an app that cannot hold a widget shows "Nothing to show" instead of the box.
 24. DastLauncher's own entry opens settings on tap, and its sheet offers no Edit (rename), Hide or Uninstall, whatever hidden level an outdated record names for its package.
@@ -359,6 +358,4 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 10. Open questions
 
-1. **Row swipe direction (settled).** For some thumbs, a swipe away from the thumb side is the more natural flick, so both directions open the Row popup by default.
-2. **Shortcut count.** *Recommended:* 5, as written; raise to 6 only if testing shows common apps with 6 useful shortcuts.
-3. **Pinned shortcuts after losing the home role.** The platform text suggests that they keep working. *Recommended:* keep them on home and rely on the snackbar of rule 50 if a start fails; confirm on an emulator.
+1. **Shortcut count.** *Recommended:* 5, as written; raise to 6 only if testing shows common apps with 6 useful shortcuts.

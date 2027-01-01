@@ -18,11 +18,11 @@ Tapping the time, date or slot opens the right app at once. The header does not 
 ### 2.1 Layout and typography
 
 1. **Placement:**
-   - On compact and medium windows (`< 840 dp`), the Glance header is at the top of Home in the header zone, above the home column ([home-and-rail.md](home-and-rail.md) rule 3). It is directly above the first favorite and left-aligned with the rows ([home-and-rail.md](home-and-rail.md) rules 3 and 6), whichever the thumb side.
+   - On compact and medium windows (`< 840 dp`), the Glance header is at the top of Home in the header zone, above the home column ([home-and-rail.md](home-and-rail.md) rule 3). It is directly above the first favorite and has the alignment of the rows ([home-and-rail.md](home-and-rail.md) rules 3 and 6), whichever the thumb side.
    - On expanded windows (`>= 840 dp`), it is at the top of the supporting pane, opposite Favorites and the Rail. This is post-1.0.
 2. **Typography and contrast:** the clock uses Material 3's emphasized display/headline typography roles, which are reserved for the Glance header only. Text and icons use `onWallpaper` and `onWallpaperVariant`. An adaptive contrast scrim is added whenever the contrast against the wallpaper luminance falls below 4.5:1 (or a fixed scrim when the wallpaper reports no color hints).
 3. **Up to five lines at rest:**
-   - **Line 1 (Clock):** current local time in the device's 12-hour or 24-hour format (`DateFormat.is24HourFormat`), without seconds. It updates immediately on `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, and `ACTION_TIMEZONE_CHANGED`.
+   - **Line 1 (Clock):** current local time in the device's 12-hour or 24-hour format (`DateFormat.is24HourFormat`). Only the dot matrix style can show seconds. It updates immediately on `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, and `ACTION_TIMEZONE_CHANGED`.
    - **Clock styles:** the time can be drawn in the typographic styles or as a **dot matrix**: a grid of lit dots whose glyphs are written in code, with no font or asset.
      - **Look:** the dots use the same one-color ink as the text clock styles, with no background, outline or glow. There is no container, card, wash or unlit grid, only solid dots directly on the wallpaper. Brightness adjusts dot opacity, and dot size is adjustable.
      - **Options:** it can show seconds in smaller dots after the minutes, and the numeric date in dots under the time in place of the text date. The date in dots is a separate item, so a tap on it opens the date target, not the clock.
@@ -82,7 +82,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 
 ### 2.5 Weather integration (optional, no network)
 
-18. DastLauncher declares no `INTERNET` permission and no location permission. Weather is **Off by default** and comes only from an installed weather app that implements the local broadcast contract in [weather-provider.md](../weather-provider.md). DastLauncher never fetches weather itself and draws no forecast of its own: tapping the weather opens the weather app (rule 6).
+18. DastLauncher declares no `INTERNET` permission and no location permission. Weather is **Off by default** and comes only from an installed weather app that implements the local broadcast contract in [weather-provider.md](../weather-provider.md). DastLauncher never fetches weather itself, never reads a provider's `ContentProvider` and draws no forecast of its own: tapping the weather opens the weather app (rule 6).
 19. The exported receiver listens for `dev.sebesta.dastlauncher.action.WEATHER_UPDATE` without a sender permission, so any installed provider can reach it. Package visibility uses the existing launcher intent query. There is no per-app weather `<queries>` list, because any installed app may send the broadcast.
 20. When the user turns weather On in settings, they may pick one trusted provider app (or leave it as any app). Enabling needs no extra permission. Android cannot authenticate a broadcast sender, so the optional shared token is the real protection, and the package name is only a routing label.
 21. Weather reads: the current temperature (formatted in the chosen unit), a condition icon mapped to a local Material vector icon, and the `updatedAt` timestamp. A short place label may be shown. Location coordinates are never stored on disk.
@@ -218,7 +218,7 @@ The settings are in **Settings > Clock & header** and in the header's long-press
 - **Switch Access:** Clock, Date, Adaptive slot, the Do Not Disturb moon on its own, and the Bluetooth line are standard focusable stops (`>= 48 dp` touch target height). Glance settings are reachable through Settings > Clock & header without long-pressing.
 - **Large text (200 %):** the Clock scales up but stays on a single line (`maxLines = 1`, stepping down the display size if needed, so digits never wrap across lines). Date, weather and Adaptive slot wrap cleanly up to 2 lines and push the column's top line down instead of clipping or overlapping.
 - **Reduced motion:** when animations are disabled in system settings, `MotionScheme.expressive()` transitions become an instant swap with no spring motion.
-- **RTL:** header alignment mirrors (unless overridden by `Thumb side` rules on compact Home), icons and text mirror, and numeric clock strings (`14:30`) keep left-to-right digit order.
+- **RTL:** the header is aligned to the right edge with the rows, whichever the thumb side. Icons and text mirror, and numeric clock strings (`14:30`) keep left-to-right digit order.
 
 ## 6. Platform notes
 
@@ -250,7 +250,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 7. An alarm scheduled 18 hours away does not show in Line 4; an alarm scheduled 4 hours away shows `"Alarm <time>"`.
 8. Plugging in the charger shows `"Charging <n>%"` in Line 4 (when no alarm outranks it); unplugging above 20% collapses Line 4.
 9. With Weather Off (default), incoming weather broadcasts are dropped. With Weather On and a fake weather provider returning data > 3 hours old, Home omits the stale weather and Settings reports it as outdated.
-10. Screenshot tests pass at 200% font scale, RTL, light/dark wallpaper contrast scrim (< 4.5:1 test wallpaper), and expanded width (`>= 840 dp`) with the Glance header in the supporting pane.
+10. Screenshot tests pass at 200% font scale, RTL, and light/dark wallpaper contrast scrim (< 4.5:1 test wallpaper).
 11. TalkBack navigates Clock, Date, Calendar line, Adaptive slot and Bluetooth line in order.
 12. With system animations disabled, the transitions of Lines 3 to 5 complete with no motion overshoot.
 
@@ -273,8 +273,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 ## 10. Open questions
 
 1. **Next event default (Off vs On).** The settings spec requires no permission prompts until the user enables a feature that needs a permission. *Recommended:* default **Off** here (this spec owns the default), so the first run never shows a calendar permission card until requested.
-2. **Weather data-sharing contract.** Settled: weather apps push the JSON broadcast in [weather-provider.md](../weather-provider.md). DastLauncher never pulls from a provider `ContentProvider` and never uses the network.
-3. **Non-clock apps that use `setAlarmClock()`.** Some reminder or automation apps use `setAlarmClock()` and show up in `AlarmManager.getNextAlarmClock()`. *Recommended:* show `getNextAlarmClock()` as it is in 1.0, and add an optional package filter only if testing shows real clutter.
+2. **Non-clock apps that use `setAlarmClock()`.** Some reminder or automation apps use `setAlarmClock()` and show up in `AlarmManager.getNextAlarmClock()`. *Recommended:* show `getNextAlarmClock()` as it is in 1.0, and add an optional package filter only if testing shows real clutter.
 
 ## Platform references
 

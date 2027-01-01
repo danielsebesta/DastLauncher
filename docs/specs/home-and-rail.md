@@ -15,7 +15,7 @@ Home is one surface over the wallpaper. From top to bottom:
 - the glance header, directly above the favorites;
 - one continuous column. It holds the user's favorites first and then, below the fold, every app.
 
-Rows are left-aligned with a wide start margin, for left-handed and right-handed use alike. The thumb side moves only the rail.
+Rows start at the side where the language starts, with a wide margin, for left-handed and right-handed use alike. The thumb side moves only the rail and the action button.
 
 The rail on the thumb edge reaches any app in one continuous gesture. It can also be reached from the other edge (rule 23).
 
@@ -42,11 +42,11 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - Cost: favorites scroll out of reach when the list is scrolled.
     - The first favorite's place stays fixed at the column's top line, because favorites come first and do not depend on the length of the list. Home, Back and the rail's home entry bring the column back to rest (rules 9 and 32).
 3. The column's **top line** is where its first item starts at rest.
-    - It is 4 dp under the header's measured bottom, whatever the header holds (a one-line or two-line clock, the date, the slot, any font scale). Home therefore stacks from the header down with no reserved gap.
-    - The last header line has 2 dp under it, the header 4 dp, and a row has 8 dp of space above its icon. With the line height of the text, the visible free space between the last header line and the first icon is about 28 dp, the lower end of the design brief's 28–40 dp.
+    - It is 4 dp under the header's measured bottom (2 dp in a window shorter than 480 dp), whatever the header holds (a one-line or two-line clock, the date, the slot, any font scale). Home therefore stacks from the header down with no reserved gap.
+    - The last header line has 2 dp under it, the header 4 dp, and a row has 8 dp of space above its icon. With the 4 dp gap and the room under the baseline of the text, about 23 dp are free between the baseline of the last header line and the first icon.
     - An empty slot above the favorites (setup cards, media card, widget) takes no height and no padding.
     - **Reason:** with a larger gap, the favorites look detached from the header.
-    - The header starts 112 dp under the status-bar inset: a 32 dp margin (design brief section 1) and the default offset of 80 dp, which brings the clock closer to the thumb. In a window shorter than 480 dp the margin is 8 dp and the default offset is 0. It is left-aligned with the rows (rule 6) and, like the column, is the same for both thumb sides. It is a reserved slot that the glance header fills ([glance-header.md](glance-header.md)).
+    - The header starts 112 dp under the status-bar inset: a 32 dp margin (design brief section 1) and the default offset of 80 dp, which brings the clock closer to the thumb. In a window shorter than 480 dp the margin is 8 dp and the default offset is 0. It lines up with the rows (rule 6) and, like the column, is the same for both thumb sides. It is a reserved slot that the glance header fills ([glance-header.md](glance-header.md)).
     - Everything above the header is bare wallpaper: no title, no bar and nothing in the status-bar inset.
     - The header scrolls away with the column (it is a layer above the first favorite, moved by the column's scroll). It is hidden while the rail scrubs (rule 31).
 
@@ -64,13 +64,16 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - There is no divider and no heading for the favorites.
     - With no favorites, the list starts at the top line, after the line of text from the state table, because an empty home would give no way to the apps.
 5. A row is 56 dp tall (the row pitch; taller when the label wraps).
-    - It shows the icon (40 dp, circle) at its start and the label to the right of it.
+    - It shows the icon (40 dp, circle) at its start and the label after it.
     - The label uses the title-medium style (15 sp in the bundled faces, 16 sp in the system font), never a display size.
     - The names of favorites can be switched off in settings ("Show favorite names"). Icons always show.
-    - A long label wraps onto a second line instead of being cut.
+    - A long label wraps onto a second line. Only a label that needs more than two lines ends with an ellipsis. From a font scale of 150 %, a label takes as many lines as it needs.
     - Rows on home have no cards, no dividers and no elevation.
     - Tapping anywhere on the row opens the app.
-6. **Choice:** rows, section headers, the header slot and the "No favorites" line are **left-aligned**, by physical edge, for both thumb sides. The start margin is 24 dp with the rail on the right, and the strip width plus 8 dp with the rail on the left. Text is left-aligned in left-to-right scripts and follows its script inside the row. The thumb side moves only the rail. **Reason:** the rows read as one left-aligned block whichever hand holds the phone, and a margin as wide as the strip on both edges leaves too much empty space on the left. With the rail on the right the rows end at the strip.
+6. **Choice:** rows, section headers, the header slot and the "No favorites" line are aligned to the side where the language starts, for both thumb sides: left in a left-to-right language, right in a right-to-left one.
+    - The thumb side moves only the rail and the action button.
+    - The start margin is 24 dp. Where the rail is on the start side, it is the strip width plus 8 dp. Where the rail is on the end side, the rows end at the strip.
+    - **Reason:** the rows read as one aligned block whichever hand holds the phone, and a margin as wide as the strip on both edges leaves too much empty space on the side without the rail.
 7. The column scrolls as a whole, from the favorites through to the last app.
     - Home is one body: the header, the cards, the widget and the favorites move together.
     - A pull past either end of the column moves them with rubber-band resistance (at most 104 dp on Home). They spring back on the expressive fast spatial spring when the finger lifts.
@@ -185,7 +188,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - Version 0.1.7 had three sizes. Compact carries over as 15 sp and Large as 23 sp, both at full spacing. Default becomes the current default, also from a backup.
     - Only sections that have apps get an entry.
     - A capital takes at most 76 % of its slot, and the star and gear at most 92 %. So in a tight rail, large letters are drawn smaller instead of touching.
-    - The size follows the system font scale only up to 1.05 times.
+    - The size follows the system font scale only up to 1.05 times, so a large system font never thins the rail.
     - **Dots:**
         - Every entry draws its glyph while the pitch is at least 14 dp. This holds for ★ A–Z # ⚙ on any phone in portrait.
         - Below that, for example on a phone in landscape, only every second, third or further letter stays: as many as keep 22 dp between them. The letters between them become dots of 4 dp.
@@ -267,8 +270,9 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 ### 2.4 Mirroring
 
 38. **Thumb side** (settings spec rule 39) is Right or Left and is a physical edge.
-    - Left mirrors only the rail: the rail strip and glyphs, the wave direction, the letter bubble and the direction of the row swipe (rule 46).
-    - Rows, headers and the glance header stay left-aligned.
+    - Left moves only the rail (its strip and glyphs, the wave direction and the letter bubble) and the action button.
+    - Rows, headers and the glance header keep their alignment (rule 6).
+    - The row swipes keep their actions (settings spec rule 39).
     - A change takes effect live, also during a scrub, without losing the list position.
 
 ### 2.5 Touch ownership (the home touch arbiter)
@@ -491,7 +495,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
 |---|---|---|
 | Loading (first snapshot not done) | The column with an empty favorites area; rail at low emphasis and not responding | The snapshot completes |
 | Error (app index cannot be read) | Centered "Couldn't load apps" with a Retry button; rail hidden | Retry, or the index recovers by itself |
-| No favorites yet | A short line at the top of the column, left-aligned with the rows: "No favorites yet. Touch & hold an app to add it." The list follows it | Add a favorite; the line disappears |
+| No favorites yet | A short line at the top of the column, aligned with the rows: "No favorites yet. Touch & hold an app to add it." The list follows it | Add a favorite; the line disappears |
 | All apps hidden | List shows "All apps are hidden" with "Show hidden apps" (app index spec) | The hidden-apps page |
 | Scrubbing | Rail wave, bubble; the scrubbed section at full opacity, the rest of the column at 32 %; header hidden | Lift or cancel |
 | Choosing an app (opt-in) | Bubble stays; row under the finger highlighted | Lift, or move back toward the strip |
@@ -541,7 +545,7 @@ In 1.0 there is no setting for the landing line or the size of the wave: these a
     - The contrast of glyphs and rows on the wallpaper follows the on-wallpaper roles.
     - Rail glyphs also have a subtle drop shadow so they stay legible where a bright area of the wallpaper crosses the strip. The strip itself still has no background.
     - The shadow is the opposite of the letters (light under dark ones). It goes away while the app list lies under the rail, as it does for the rows.
-- **Right to left.** The thumb side is physical. Text inside rows follows the script direction. The rail's position does not move with layout direction.
+- **Right to left.** The thumb side is physical, so the rail does not move with the layout direction. Rows, headers and the glance header start at the right edge (rule 6). Text inside rows follows the script direction.
 - **Keyboard and D-pad.** The rail is focusable.
     - Up and Down move the selection by one entry, Page Up and Page Down by five, Home and End to the ends.
     - Escape or Back returns the column to rest.
@@ -638,7 +642,7 @@ Compose tests (JVM, Robolectric):
 14. The rail exposes one node with a range from 0 to the last entry, a state description that names the current entry, a set-progress action that moves the selection, and the custom actions in section 5.
 15. Setting progress to an entry reports a selection and a release. Setting it to the favorites entry reports a release on the favorites entry.
 16. The list shows a header node marked as a heading for every section, and each row has the "Open", "App options" and "Notifications and shortcuts" actions.
-17. With thumb side Left, the rail strip is at the left edge and the rail's exclusion rectangle is on the left; with Right, on the right. The rectangle is there only with home at rest: it goes when the list, search or any overlay opens, comes back when they close, and follows a rotation. Rows, headers and the glance header are left-aligned with the same start margin in both (with Left, after the strip).
+17. With thumb side Left, the rail strip is at the left edge and the rail's exclusion rectangle is on the left; with Right, on the right. The rectangle is there only with home at rest: it goes when the list, search or any overlay opens, comes back when they close, and follows a rotation. Rows, headers and the glance header are left-aligned in both (with Left, after the strip), and right-aligned in both in a right-to-left language.
 18. A simulated touch-down on a letter moves the column to that section before the touch is lifted. A lift keeps it there. Lifting on the favorites entry leaves the column at rest.
 19. A simulated scrub keeps the selected section at full opacity and every other row above 0 and under 1. After the lift, all of them return to 1, at once under reduced motion.
 
@@ -664,7 +668,7 @@ Scripted scenarios on a phone or emulator (manual checks, not automated):
     - no section header or list row is visible at rest, and the rail glyphs are visible at rest by default;
     - touching the rail opens the list behind the scrim, and Back, Home or scrolling it back to the start closes it;
     - with the header taller than the space above the top line (200 % font), the column starts below it and nothing overlaps;
-    - rows show a 40 dp icon at the left and the label to the right of it in title medium, on a 56 dp pitch; a letter heading in the list is 40 dp high.
+    - rows show a 40 dp icon at the start and the label after it in title medium, on a 56 dp pitch; a letter heading in the list is 40 dp high.
 32. On a phone: with the column scrolled deep into the list, Home and Back each return it to rest. With it at rest they do not. A launched app does not make the column jump before the launch animation ends.
 33. Live Home motion: the overscroll curve is monotonic, soft and saturates at 96 dp, rejects negative and non-finite input, and the header moves up to 8 dp less. Search progress clamps to 0–1 and commits at the 0.42 threshold, or on a 900 dp/s flick past 0.30. Home lifts, scales and fades while Search enters from below. The state resets cleanly on cancel and close.
 34. Compose motion: dragging down on Home moves it clearly below rest, and releasing returns it to zero. A partial upward drag lifts Home, and returning the finger lowers it again. Leaving the app list keeps the Home rest layer mounted with semantics hidden, starts the drop from a negative `translationY` and settles at rest. Reduced motion skips the drop immediately.
@@ -673,7 +677,6 @@ Scripted scenarios on a phone or emulator (manual checks, not automated):
 
 ## 9. Out of scope for 1.0
 
-- Free movement of the rail past its ends.
 - Arming a close action by dragging off the ends.
 - Holding to walk through a letter's apps.
 - A rail that recenters itself.
@@ -692,9 +695,4 @@ Scripted scenarios on a phone or emulator (manual checks, not automated):
 
 ## 10. Open questions
 
-1. **200 dp limit and the home activity.** Settled: the exemption holds on a phone with Android 14, so the whole strip is excluded (rules 54 and 55).
-2. **The landing line at the column's top line (settled).** The top line is 4 dp under the header's measured bottom (rule 3). It stays a layout constant, not a setting (rule 15).
-3. **Row swipe direction (settled).** The swipe runs toward the thumb edge, matching [app-popup.md](app-popup.md) and [gestures.md](gestures.md). The swipe toward the middle also opens the Row popup by default. The back gesture cannot take it: the touch on a row cannot start inside the strip (rule 6), and the strip is the exclusion rectangle (section 6).
-4. **Choosing an app by lifting over it.** Off by default. Recommended: keep it off in the first release and decide on a default after more testing.
-5. **Rail thinning.** Settled: every entry draws its glyph while the pitch is at least 14 dp, which holds for ★ A–Z # ⚙ on any phone in portrait. Below that, dots replace letters (rule 22). Glyphs follow the font scale only up to 1.05 times, so a large system font never thins the rail.
-6. **Row swipe numbers (settled).** The numbers are rules 41 and 42 here: 1.5:1 horizontal bias, 1:1 following, armed at 72 dp. [gestures.md](gestures.md) rule 8 defers to them. They are `ArbiterConfig` values (`horizontalBias`, `swipeArmDistance`, `thumbSide`), so a later change touches only the defaults.
+1. **Choosing an app by lifting over it.** Off by default. Recommended: keep it off in the first release and decide on a default after more testing.

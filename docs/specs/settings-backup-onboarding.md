@@ -126,7 +126,6 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 | Hidden profiles | Install-time | Never | None | Private Space handling (profiles spec) |
 | Status bar | Install-time | Never | None | Opens the notification shade and the quick settings (gestures spec) |
 | NFC | Install-time | Never | None | Reads the tag of a mode (rule 25d) |
-| Wallpaper | Install-time | Never | None | Sets the wallpaper of a mode (rule 25e) |
 
 20. DastLauncher declares no internet, all-files or all-packages permission.
 
@@ -167,7 +166,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 - Once read, the tag is ignored until it is taken away, so no other app opens for it.
 - Home reads tags only while a mode has one.
 
-25e. **What a mode changes.** "Favorites in this mode" and "Hidden in this mode" open a list of the apps with a search field; ticks go into the draft at once, favorites in the order they were ticked. Private Space apps are never offered. A mode without favorites of its own keeps those of Home, so a mode that only hides apps or changes the wallpaper never empties Home. The background is the system wallpaper, pure black, the theme surface, slate, moss or clay. Solid backgrounds are drawn only on Home, with status bar icon contrast based on the background.
+25e. **What a mode changes.** "Favorites in this mode" and "Hidden in this mode" open a list of the apps with a search field; ticks go into the draft at once, favorites in the order they were ticked. Private Space apps are never offered. A mode without favorites of its own keeps those of Home, so a mode that only hides apps or changes the background never empties Home. The background is the system wallpaper, pure black, the theme surface, slate, moss or clay. Solid backgrounds are drawn only on Home, with status bar icon contrast based on the background.
 25f. **Introduction to modes**. While there is no mode, the Modes page explains them on four cards to swipe or to walk through with "Next": what a mode is, fewer distractions, the schedule, and the NFC tag (left out on a phone without NFC). Under them, "Detox" (no schedule), "Work" (weekdays 9–17) and "Evening" (every day 20–23) open the editor with a name, a schedule and hidden apps (rule 25f.3) filled in, and "Add mode" an empty one; nothing is stored before "Save". The cards and their dots move with the expressive scheme, an exception to rule 30. With the first mode saved the cards give way to the list. It is the one settings page with text longer than a line (rule 25c).
 25f.1. **Mode previews** are available from the mode list and the Home switcher. They show the visible app favorites, app list, wallpaper and dimming without changing the active mode. A preview omits Private Space, hidden apps and paused profiles. It never launches an app or sets a wallpaper.
 25f.2. **Focus timer.** The Home mode switcher pins a mode indefinitely or starts it for one or two hours. When the timer ends, automatic activation is evaluated again. A manual pin or timer takes priority over NFC, then Do Not Disturb, then a time schedule. Apps hidden by the active mode stay out of app and shortcut results. New eligible notifications from those apps go to the quiet summary. Urgent alerts, conversations and app exceptions that keep notifications in the shade retain their original delivery.
@@ -229,7 +228,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 ### Thumb side, language, reset
 
 39. The alphabet's "Position" (thumb side in these specs) is a physical edge. It is Right by default in every locale, because handedness does not change with script direction.
-    - Left mirrors the rail and what is attached to it: rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. The favorites and the list stay left-aligned, after the strip.
+    - Left moves the rail with its letter bubble, the Dast Button and, on wide windows, the App sheet. The favorites, the list and the clock keep their alignment and start after the strip ([customisation.md](customisation.md) rules 42 and 43).
     - It changes live.
     - The row swipes are named by their direction, "Swipe row right" and "Swipe row left", and keep their actions when the position changes.
     - No setting names the thumb.
@@ -251,14 +250,13 @@ A note that repeats the title is left out. A row has no values joined with dots,
         - theme, font, font size, icon shape, icon packs and the global icon adjustments.
     - **Icon choices:** per app, the chosen icon (app icon, icon from a pack, symbol or letters) and its adjustments (invert, size, thickness, background, original colors), written in the icon-choice notation of rule 50c. A picture picked from the gallery is not included: it is a file on this phone.
     - **Widgets:** provider, profile kind, surface, host app, height, full width, in place of the clock, filling the screen, order, and the stacks with the order of their pages.
-    - **Modes:** name, order, favorites and hidden apps in their order, the schedule, following Do Not Disturb, and, only in a password-protected file, the NFC tag (rule 50b).
+    - **Modes:** name, order, favorites and hidden apps in their order, the background, the schedule, following Do Not Disturb, and, only in a password-protected file, the NFC tag (rule 50b).
 45. Never included:
     - notification content;
     - anything about Private Space apps (also the switch that hides it when locked);
     - permission grants and the home role;
     - widget IDs and profile IDs;
     - caches and crash data;
-    - a mode's wallpaper (a picture permission granted on this phone only);
     - a mode's NFC tag number, unless the file is password-protected (rule 50b);
     - Bluetooth device addresses with the names and icons given to them;
     - an imported font file;
@@ -443,14 +441,14 @@ A note that repeats the title is left out. A row has no values joined with dots,
 
 ## 6. Platform notes
 
-- **Home role:** `RoleManager` (API 29) with `isRoleAvailable`, `isRoleHeld` and `createRequestRoleIntent` for `ROLE_HOME`; fallback `Settings.ACTION_HOME_SETTINGS`. Confirmed in the API reference.
+- **Home role:** `RoleManager` (API 29) with `isRoleAvailable`, `isRoleHeld` and `createRequestRoleIntent` for `ROLE_HOME`; fallback `Settings.ACTION_HOME_SETTINGS`. Confirmed in the API reference. In the platform source, the dialog offers "Don't ask again" after a first decline; once the user declines with it ticked, later requests end without a dialog (rule S6).
 - **Per-app language:** `Settings.ACTION_APP_LOCALE_SETTINGS` (API 33) with the package as data, and a declared locale configuration listing the app's 15 languages. Confirmed.
 - **Notification access:** `ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS` (API 30) opens our component's page; API 29 uses the general listener list. Confirmed.
 - **Locking:** an accessibility service performing `GLOBAL_ACTION_LOCK_SCREEN`, opened through `ACTION_ACCESSIBILITY_SETTINGS`. Confirmed.
 - **Restricted settings:** the Android Help page "Learn about restricted settings" documents App info > More > Allow restricted settings. The Android 15 and 17 CDDs (section 2.2.5) require it for notification listener and accessibility when the install source is a local or downloaded file. `InstallSourceInfo.getPackageSource` (API 33) reports that source. Confirmed.
 - **Runtime permissions:** `READ_CONTACTS`, `READ_CALENDAR`, `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` and `READ_MEDIA_AUDIO` (API 33), `READ_MEDIA_VISUAL_USER_SELECTED` (API 34), `READ_EXTERNAL_STORAGE` up to API 32. The media-store guide confirms that other apps' non-media files, Downloads included, need the system picker: file search can only cover photos, video and audio.
 - **Install-time:** `REQUEST_DELETE_PACKAGES` and `ACCESS_HIDDEN_PROFILES` are both normal protection level. Confirmed.
-- **Widgets:** `bindAppWidgetIdIfAllowed`, then `ACTION_APPWIDGET_BIND` if it fails; the user can allow a host always. Confirmed.
+- **Widgets:** `bindAppWidgetIdIfAllowed`, then `ACTION_APPWIDGET_BIND` if it fails; the user can allow a host always. Confirmed. The home role does not replace that consent: the platform source checks only the system permission `BIND_APPWIDGET` and the consent.
 - **Settings gear:** `Intent.ACTION_APPLICATION_PREFERENCES` (API 24) is documented as recommended. Confirmed.
 - **Files:** the create-document and open-document pickers need no permission.
 - **Backup:** `allowBackup="false"` plus `dataExtractionRules` (API 31+), which exclude everything from cloud backup and device transfer. The Android 12 behavior changes and the `<application>` reference confirm that some manufacturers do not let apps disable device transfer, hence rule 64.
@@ -463,11 +461,9 @@ A note that repeats the title is left out. A row has no values joined with dots,
     - `android:stateNotNeeded` tells the system that the activity may be restarted without its state, which settings must not claim.
     - `android:taskAffinity` decides which task a new-task launch goes to.
 - **Not confirmed in official documentation:**
-    - whether the system stops showing the home-role dialog after repeated declines (rule S6 assumes it may);
     - whether "Allow restricted settings" appears only after a blocked attempt, as third-party reports say (rule 22 orders the steps so it works either way);
     - whether installs through the F-Droid client count as app-store installs (the CDD implies yes);
     - where Settings shows the app-preferences gear;
-    - whether the home role allows binding widgets silently;
     - any Android 17 change to restricted settings beyond the CDD text.
 
 ## 7. Data
@@ -497,7 +493,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 14. Post-1.0 (rule 29): at 840 dp and wider, settings show two panes; at 600 dp, one. In 1.0 settings show one pane at every width.
 15. With every gesture binding set to Nothing, search opens from the Search button of the open app list.
 16. Importing a file that hides both the icons and the names of favorites turns the names on and says so in the report.
-17. Switching to Left mirrors rail, favorites, results, App sheet and Row popup; screenshot tests cover both sides, in LTR and RTL.
+17. Switching to Left moves the rail, the letter bubble and the Dast Button to the left edge. The favorites, the list and the clock keep their alignment and start after the strip, and the Row popup stays centered. Screenshot tests cover both sides, in LTR and RTL.
 18. "Reset all settings" restores section 4 defaults, keeps favorites and widgets, and Undo restores the previous values.
 19. A backup exported on one emulator and imported on a fresh one restores settings, favorites, folders, renames, hidden apps and icon choices, and widgets as "Set up" placeholders.
 20. An export never contains a Private Space record, notification text, widget ID or Profile ID, checked by a test with all four present in storage.
@@ -515,7 +511,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 
 ## 9. Out of scope
 
-The following are out of scope: scheduled or automatic exports, merging imports, an in-app language picker on Android 10–12, settings deep links, multiple home layouts, sharing theme files, downloadable theme or font catalogs, and anything else that needs a network (the app declares no `INTERNET` permission). Password-protected export is in scope (rules 47 and 52). What stays out of scope is anything beyond the optional per-file password.
+The following are out of scope: scheduled or automatic exports, merging imports, an in-app language picker on Android 10–12, settings deep links, multiple home layouts, sharing theme files, downloadable theme or font catalogs, and anything else that needs a network (the app declares no `INTERNET` permission). Password-protected export is in scope (rules 47 and 52). What stays out of scope is anything beyond the optional per-file password, such as the device key store or biometrics.
 
 ### Not built yet
 
@@ -528,6 +524,5 @@ The following are out of scope: scheduled or automatic exports, merging imports,
 ## 10. Open questions
 
 1. **Files search scope.** Open until file search is built. Without all-files access, search could reach only photos, video and audio; documents in Downloads are unreachable.
-2. **Encrypted exports.** *Resolved:* optional password protection shipped (rules 47 and 52); key-chain or biometric wrapping stays out of scope.
-3. **Missing apps on import.** Skipping and re-importing (rule 57) is simpler than keeping pending entries for apps not yet installed. *Recommended:* keep skipping for 1.0.
-4. **Play build and the lock service.** The prominent disclosure is specified here; dropping the service in the Play build is still open. *Recommended:* keep the service, with the disclosure.
+2. **Missing apps on import.** Skipping and re-importing (rule 57) is simpler than keeping pending entries for apps not yet installed. *Recommended:* keep skipping for 1.0.
+3. **Play build and the lock service.** The prominent disclosure is specified here; dropping the service in the Play build is still open. *Recommended:* keep the service, with the disclosure.

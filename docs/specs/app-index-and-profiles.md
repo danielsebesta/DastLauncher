@@ -175,7 +175,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 ### Uninstall and app info
 
 58. The app sheet offers "App info" for every entry. It opens the system's app details page for that app in its profile.
-59. The app sheet offers "Uninstall" for every app that is not part of the system image. It opens the system's uninstall confirmation for that app in its profile. DastLauncher never uninstalls without that confirmation.
+59. The app sheet offers "Uninstall" for every app that is not part of the system image, and for a system app with an update installed over it (the system then removes the updates). It opens the system's uninstall confirmation for that app in its profile. DastLauncher never uninstalls without that confirmation.
 60. Canceling leaves everything as it was. After confirmation, the entry is gone from every surface within 1 s of the removal event (rule 9). When a package has several entries, they are all removed.
 61. When device policy or a work-profile restriction forbids uninstalling, the system's dialog explains why.
 
@@ -235,7 +235,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 | States | `ApplicationInfo.FLAG_SUSPENDED` (24), `isArchived` (35), `FLAG_SYSTEM`; `LauncherActivityInfo.getFirstInstallTime` (21), `getLoadingProgress` (31) | 21–35 |
 | Archived apps | The system's cloud overlay and unarchive confirmation are on by default (`LauncherApps.ArchiveCompatibilityParams`); we keep both | 35 |
 | Restore progress | `registerPackageInstallerSessionCallback`, `getAllPackageInstallerSessions` (29); `SessionInfo.isUnarchival` (35) | 29 |
-| Uninstall | `Intent.ACTION_DELETE` with the package URI; `REQUEST_DELETE_PACKAGES` (normal, 26). `ACTION_UNINSTALL_PACKAGE` has been deprecated since 29 | 26 |
+| Uninstall | `Intent.ACTION_DELETE` with the package URI and the profile in `Intent.EXTRA_USER`; `REQUEST_DELETE_PACKAGES` (normal, 26). `ACTION_UNINSTALL_PACKAGE` has been deprecated since 29 | 26 |
 | Badge and spoken profile | `LauncherActivityInfo.getBadgedIcon`, `PackageManager.getUserBadgedLabel` | 21 |
 | Sorting | `android.icu.text.Collator` and `RuleBasedCollator.setNumericCollation`; `AlphabeticIndex` with `addLabels`, `getBucketIndex` and `buildImmutableIndex`; `android.icu.lang.UScript` (all 24); `Transliterator` with `getAvailableIDs` (29) | 24–29 |
 
@@ -245,14 +245,15 @@ Android 15's launcher requirements are confirmed on the behavior changes page: a
 
 - App list: the platform source shows that `LauncherApps` results and callbacks are filtered by package visibility; the documentation does not say so. A `<queries>` intent for `MAIN` with `LAUNCHER` makes every app that has a launcher activity visible, which is what the index needs.
 - Icon packs: `<queries>` intents for the actions that icon packs declare, listed in the customization spec.
-- Weather: a `<queries>` package or provider entry for each supported weather app, listed in the glance spec.
+- Weather: no entry of its own. Any installed app may send the weather broadcast (glance spec rule 19), and the launcher entry above makes weather apps visible.
 - Install sessions: the documentation says session details need the package named in `<queries>`, `QUERY_ALL_PACKAGES`, or ownership of the session. This is why rule 3 exists.
 - Play policy limits `QUERY_ALL_PACKAGES` to uses such as device search, antivirus apps, file managers and browsers, and rejects it "when the required task can be done with a less broad app-visibility method". Here it can.
+
+**Uninstalling.** The documentation names `REQUEST_DELETE_PACKAGES` only for the deprecated action and for `PackageInstaller.uninstall`. In the platform source, one activity handles both actions: it requires the permission from target SDK 28 and reads the profile from `Intent.EXTRA_USER`, for the user's own profiles only.
 
 **Not confirmed in official documentation** (to be verified on an emulator):
 
 - That `LauncherApps` is visibility-filtered, and that the launcher-intent query also reveals archived apps.
-- That `ACTION_DELETE` requires `REQUEST_DELETE_PACKAGES` (the documentation names only the deprecated action and `PackageInstaller.uninstall`), and that it honors a profile extra for work and private apps.
 - What the system shows when a paused work app is launched (rule 46).
 - What `getPrivateSpaceSettingsIntent` does when no space exists, and which settings page rule 55 should open on Android 15.
 - That every device ships the Han, Kana, Hangul, Greek and Arabic transliterators. They are checked at runtime, and if one is missing, the names go to "#".
@@ -292,7 +293,7 @@ Android 15's launcher requirements are confirmed on the behavior changes page: a
 16. Unlock the space, launch a private app, lock the space, kill the process and export a backup. After these steps, no private package name or label appears anywhere in the database, settings, files, cache directories, logs or the export (grep).
 17. On Android 16+ with the system's hide setting on, the locked space shows no header, and searching "soukromý prostor" offers unlock.
 18. An archived app shows the archived look; a tap leads to the system confirmation and an "n %" tag, then the normal look.
-19. Uninstall opens the system dialog: Cancel changes nothing, and confirming removes the entry. A system app offers no Uninstall.
+19. Uninstall opens the system dialog: Cancel changes nothing, and confirming removes the entry. A system app without an installed update offers no Uninstall.
 20. TalkBack reads "Gmail, work, paused" for a paused work app.
 21. The merged manifest contains no `QUERY_ALL_PACKAGES` and no `INTERNET` (build check).
 22. A scripted private-space session (unlock, scroll, launch, lock) leaves the following:
@@ -307,14 +308,12 @@ Android 15's launcher requirements are confirmed on the behavior changes page: a
 - Filing CJK names by the app's English label.
 - Japanese kana-row sections and readings for kanji (kanji in a non-Japanese language take Mandarin readings).
 - A recently-installed section.
-- "Uninstall updates" for system apps.
 - The platform app lock.
 - Special handling of clone profiles beyond the badge.
 - A user-defined letter mapping.
 
 ## 10. Open questions
 
-1. **Czech letters on the rail.** Settled: the rail shows the basic A to Z; Č, Ch, Ř, Š and Ž fold into C, C, R, S and Z (rule 22).
-2. **Readable Cyrillic romanization.** ICU's ISO 9 style files "Яндекс" under A (Â). A readable scheme (Я becomes Ya) would need our own tables. Recommended: ship ICU's output in 1.0.
-3. **`QUERY_ALL_PACKAGES` in the F-Droid build**, only to show first-time installs. Recommended: no; one manifest for every channel.
-4. **Retention.** 30 days for tombstones. Recommended: as written.
+1. **Readable Cyrillic romanization.** ICU's ISO 9 style files "Яндекс" under A (Â). A readable scheme (Я becomes Ya) would need our own tables. Recommended: ship ICU's output in 1.0.
+2. **`QUERY_ALL_PACKAGES` in the F-Droid build**, only to show first-time installs. Recommended: no; one manifest for every channel.
+3. **Retention.** 30 days for tombstones. Recommended: as written.

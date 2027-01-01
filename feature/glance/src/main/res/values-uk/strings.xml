@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
   <string name="glance_action_open_clock">Відкрити годинник</string>
   <string name="glance_action_open_calendar">Відкрити календар</string>
   <string name="glance_action_open_alarm">Відкрити будильник</string>

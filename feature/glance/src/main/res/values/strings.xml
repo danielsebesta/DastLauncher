@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
   <string name="glance_action_open_clock">Open clock</string>
   <string name="glance_action_open_calendar">Open calendar</string>
   <string name="glance_action_open_alarm">Open alarm</string>
@@ -25,14 +25,14 @@
   <string name="glance_clock_style_stripes">Stripes</string>
   <string name="glance_clock_style_rings">Rings</string>
   <string name="glance_clock_style_divider">Divided</string>
-  <string name="glance_clock_style_dot_matrix" tools:ignore="MissingTranslation">Dot matrix</string>
-  <string name="glance_dot_matrix_brightness" tools:ignore="MissingTranslation">Dot brightness</string>
-  <string name="glance_dot_matrix_dot_size" tools:ignore="MissingTranslation">Dot size</string>
-  <string name="glance_dot_matrix_seconds" tools:ignore="MissingTranslation">Show seconds</string>
-  <string name="glance_dot_matrix_seconds_summary" tools:ignore="MissingTranslation">Seconds in smaller dots after the minutes</string>
-  <string name="glance_dot_matrix_date" tools:ignore="MissingTranslation">Show date in dots</string>
-  <string name="glance_dot_matrix_date_summary" tools:ignore="MissingTranslation">The date under the time, in dots instead of text</string>
-  <string name="glance_dot_matrix_percent" tools:ignore="MissingTranslation">%1$d%%</string>
+  <string name="glance_clock_style_dot_matrix">Dot matrix</string>
+  <string name="glance_dot_matrix_brightness">Dot brightness</string>
+  <string name="glance_dot_matrix_dot_size">Dot size</string>
+  <string name="glance_dot_matrix_seconds">Show seconds</string>
+  <string name="glance_dot_matrix_seconds_summary">Seconds in smaller dots after the minutes</string>
+  <string name="glance_dot_matrix_date">Show date in dots</string>
+  <string name="glance_dot_matrix_date_summary">The date under the time, in dots instead of text</string>
+  <string name="glance_dot_matrix_percent">%1$d%%</string>
   <string name="glance_menu_calendar">Calendar</string>
   <string name="glance_menu_calendar_summary">Show next event</string>
   <string name="glance_menu_add_widget">Add custom widget</string>

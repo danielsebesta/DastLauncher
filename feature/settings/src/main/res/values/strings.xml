@@ -233,7 +233,7 @@
     <item quantity="one">%d item needs a work profile that isn\'t on this phone</item>
     <item quantity="other">%d items need a work profile that isn\'t on this phone</item>
   </plurals>
-  <plurals name="backup_missing_shortcuts" tools:ignore="MissingTranslation">
+  <plurals name="backup_missing_shortcuts">
     <item quantity="one">%d shortcut is no longer available from its app</item>
     <item quantity="other">%d shortcuts are no longer available from their apps</item>
   </plurals>
@@ -250,7 +250,7 @@
   <string name="backup_skip_missing_app">app not installed</string>
   <string name="backup_skip_missing_icon_pack">icon pack not installed</string>
   <string name="backup_skip_missing_work_profile">no work profile on this phone</string>
-  <string name="backup_skip_missing_shortcut" tools:ignore="MissingTranslation">shortcut no longer offered by its app</string>
+  <string name="backup_skip_missing_shortcut">shortcut no longer offered by its app</string>
   <string name="backup_section_settings">Settings</string>
   <string name="backup_section_favourites">Favorites and folders</string>
   <string name="backup_section_renames">Custom names</string>
@@ -259,7 +259,7 @@
   <string name="backup_section_icons">Icon choices</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Usage history</string>
-  <string name="backup_section_listed_shortcuts" tools:ignore="MissingTranslation">Listed shortcuts</string>
+  <string name="backup_section_listed_shortcuts">Listed shortcuts</string>
   <string name="backup_theme_system">System</string>
   <string name="backup_theme_light">Light</string>
   <string name="backup_theme_dark">Dark</string>

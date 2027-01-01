@@ -34,9 +34,6 @@ internal interface NotificationsModule {
     fun notificationPictures(pictures: ListenerNotificationPictures): NotificationPictures
 
     @Binds
-    fun listenerComponentProvider(provider: AppListenerComponent): ListenerComponentProvider
-
-    @Binds
     fun installSource(source: PackageManagerInstallSource): InstallSource
 
     companion object {

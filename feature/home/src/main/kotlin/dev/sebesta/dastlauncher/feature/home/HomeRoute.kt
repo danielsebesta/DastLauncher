@@ -28,7 +28,7 @@ import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryEvent
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryViewModel
 import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
-import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
+import dev.sebesta.dastlauncher.feature.home.gesture.LockAccessibilityService
 import dev.sebesta.dastlauncher.feature.home.modes.ModeTriggersEffect
 import dev.sebesta.dastlauncher.feature.home.returning.ClosingApp
 import dev.sebesta.dastlauncher.feature.home.returning.ClosingAppReader
@@ -65,9 +65,8 @@ fun HomeRoute(
     ScreenOffEffect { viewModel.onEvent(HomeEvent.ScreenTurnedOff) }
 
     val ready = uiState as? HomeUiState.Ready
-    val screenLocker = remember { AndroidScreenLocker() }
     OncePerRequest(ready?.lockRequests ?: 0) {
-        if (!screenLocker.lock()) viewModel.onEvent(HomeEvent.ScreenLockUnavailable)
+        if (!LockAccessibilityService.lock()) viewModel.onEvent(HomeEvent.ScreenLockUnavailable)
     }
 
     val onEvent = rememberHostEvents(viewModel, summaryViewModel, onOpenSearch, onOpenSettings, onAddWidget)

@@ -27,21 +27,18 @@ class DataStoreHomeSettingsStoreTest {
     }
 
     @Test
-    fun `a fresh install shows the alphabet and searches on tap and opens the camera on swipe up`() = runBlocking {
+    fun `a fresh install shows the alphabet`() = runBlocking {
         assertEquals(HomeSettings(), store.settings.first())
         assertEquals(true, store.settings.first().showAlphabetOnHome)
-        assertEquals(ActionButtonAction.Search, store.settings.first().actionButtonTap)
-        assertEquals(ActionButtonAction.Camera, store.settings.first().actionButtonSwipeUp)
     }
 
     @Test
     fun `written values are read back`() = runBlocking {
         store.setShowAlphabetOnHome(true)
         store.setHomeDimPercent(40)
-        store.setActionButtonActions(tap = ActionButtonAction.Camera, swipeUp = ActionButtonAction.Search)
 
         assertEquals(
-            HomeSettings(true, 40, ActionButtonAction.Camera, ActionButtonAction.Search),
+            HomeSettings(true, 40),
             store.settings.first(),
         )
     }

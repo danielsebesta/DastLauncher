@@ -112,11 +112,6 @@ class PreferencesSettingsRepositoryFlowsTest {
             dimWrites += percent
             stored.value = stored.value.copy(homeDimPercent = percent)
         }
-
-        override suspend fun setActionButtonActions(
-            tap: dev.sebesta.dastlauncher.core.datastore.ActionButtonAction,
-            swipeUp: dev.sebesta.dastlauncher.core.datastore.ActionButtonAction,
-        ) = Unit
     }
 
     private class FakeCustomFontStore : CustomFontStore {

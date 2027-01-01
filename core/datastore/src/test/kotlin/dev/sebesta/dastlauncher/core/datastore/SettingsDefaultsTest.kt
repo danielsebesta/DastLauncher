@@ -54,9 +54,4 @@ class SettingsDefaultsTest {
         assertFalse(InstallState.SettingsCopyRestored.transferredDataFound)
         assertEquals(4, InstallState.entries.size)
     }
-
-    @Test
-    fun `the action button offers exactly search and camera`() {
-        assertEquals(listOf(ActionButtonAction.Search, ActionButtonAction.Camera), ActionButtonAction.entries)
-    }
 }

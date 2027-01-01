@@ -4,9 +4,6 @@ import android.net.Uri
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
@@ -88,10 +85,6 @@ class IconTweaksSettingsRepositoryTest {
 
         override suspend fun setHomeDimPercent(percent: Int) {
             stored.value = stored.value.copy(homeDimPercent = percent)
-        }
-
-        override suspend fun setActionButtonActions(tap: ActionButtonAction, swipeUp: ActionButtonAction) {
-            stored.value = stored.value.copy(actionButtonTap = tap, actionButtonSwipeUp = swipeUp)
         }
     }
 

@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.data
 
-import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
@@ -112,9 +111,6 @@ class StoredHomePreferencesSourceTest {
         override suspend fun setShowAlphabetOnHome(show: Boolean) = error("Not written in this test")
 
         override suspend fun setHomeDimPercent(percent: Int) = error("Not written in this test")
-
-        override suspend fun setActionButtonActions(tap: ActionButtonAction, swipeUp: ActionButtonAction) =
-            error("Not written in this test")
     }
 
     private class FixedSettings(

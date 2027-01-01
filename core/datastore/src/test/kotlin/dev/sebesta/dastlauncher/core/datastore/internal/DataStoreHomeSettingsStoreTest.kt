@@ -5,8 +5,6 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.core.stringPreferencesKey
-import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,14 +40,11 @@ class DataStoreHomeSettingsStoreTest {
 
         store.setShowAlphabetOnHome(false)
         store.setHomeDimPercent(40)
-        store.setActionButtonActions(ActionButtonAction.Camera, ActionButtonAction.Search)
 
         assertEquals(
             HomeSettings(
                 showAlphabetOnHome = false,
                 homeDimPercent = 40,
-                actionButtonTap = ActionButtonAction.Camera,
-                actionButtonSwipeUp = ActionButtonAction.Search,
             ),
             store.settings.first(),
         )
@@ -73,28 +68,5 @@ class DataStoreHomeSettingsStoreTest {
         val store = DataStoreHomeSettingsStore(fake)
 
         assertEquals(HomeSettings.MAX_DIM_PERCENT, store.settings.first().homeDimPercent)
-    }
-
-    @Test
-    fun `an unknown stored action falls back to its own default`() = runTest {
-        val fake = FakeStore()
-        fake.edit { preferences ->
-            preferences[stringPreferencesKey("home_action_button_tap")] = "Flashlight"
-            preferences[stringPreferencesKey("home_action_button_swipe_up")] = "Camera"
-        }
-        val store = DataStoreHomeSettingsStore(fake)
-
-        val settings = store.settings.first()
-        assertEquals(ActionButtonAction.Search, settings.actionButtonTap)
-        assertEquals(ActionButtonAction.Camera, settings.actionButtonSwipeUp)
-    }
-
-    @Test
-    fun `a stored action name is case sensitive`() = runTest {
-        val fake = FakeStore()
-        fake.edit { it[stringPreferencesKey("home_action_button_tap")] = "camera" }
-        val store = DataStoreHomeSettingsStore(fake)
-
-        assertEquals(ActionButtonAction.Search, store.settings.first().actionButtonTap)
     }
 }

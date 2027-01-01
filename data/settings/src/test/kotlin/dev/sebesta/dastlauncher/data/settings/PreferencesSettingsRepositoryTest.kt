@@ -8,7 +8,6 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
@@ -548,10 +547,6 @@ class PreferencesSettingsRepositoryTest {
 
         override suspend fun setHomeDimPercent(percent: Int) {
             stored.value = stored.value.copy(homeDimPercent = percent)
-        }
-
-        override suspend fun setActionButtonActions(tap: ActionButtonAction, swipeUp: ActionButtonAction) {
-            stored.value = stored.value.copy(actionButtonTap = tap, actionButtonSwipeUp = swipeUp)
         }
     }
 

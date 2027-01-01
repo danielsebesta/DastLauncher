@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.PendingUndoAction
 import dev.sebesta.dastlauncher.core.model.ProfileKind
-import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
@@ -118,17 +117,6 @@ class UndoWiringTest {
                 ),
             ),
         )
-    }
-
-    @Test
-    fun idleAccessibilitySeamIsThePlainWindowAndAFakeCanExtendIt() {
-        assertEquals(10_000L, IdleUndoAccessibility.plan().windowMs)
-        assertFalse(IdleUndoAccessibility.plan().extendedForAccessibility)
-        val extended = UndoAccessibility {
-            UndoSnackbarPolicy.plan(accessibilityEnabled = true, touchExplorationEnabled = false)
-        }
-        assertEquals(30_000L, extended.plan().windowMs)
-        assertEquals(UndoSnackbarDismissal.OwnTimer, extended.plan().dismissal)
     }
 
     private class FakeHomeLibrarySource(

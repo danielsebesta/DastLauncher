@@ -107,7 +107,6 @@ private fun FavouriteItem.matches(target: LibraryTarget): Boolean = when {
 class LibraryUndoRestore(
     private val store: HomeLibrarySource,
     private val restoreSuggestion: suspend (AppKey) -> Unit = {},
-    private val onCommitted: suspend (PendingUndoAction) -> Unit = {},
 ) : UndoRestorePort {
     override suspend fun restore(action: PendingUndoAction): Boolean = when (action) {
         is PendingUndoAction.FolderDeleted -> store.restoreFolder(
@@ -138,6 +137,4 @@ class LibraryUndoRestore(
             restored
         }
     }
-
-    override suspend fun committed(action: PendingUndoAction) = onCommitted(action)
 }

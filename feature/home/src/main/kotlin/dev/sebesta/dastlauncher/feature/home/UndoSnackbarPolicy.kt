@@ -2,15 +2,8 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.UndoTracker
 
-enum class UndoSnackbarDismissal {
-    SnackbarTimeout,
-
-    OwnTimer,
-}
-
 data class UndoSnackbarPlan(
     val windowMs: Long,
-    val dismissal: UndoSnackbarDismissal,
     val extendedForAccessibility: Boolean,
 )
 
@@ -21,17 +14,12 @@ object UndoSnackbarPolicy {
         if (accessibilityEnabled || touchExplorationEnabled) {
             UndoSnackbarPlan(
                 windowMs = ACCESSIBILITY_WINDOW_MS,
-                dismissal = UndoSnackbarDismissal.OwnTimer,
                 extendedForAccessibility = true,
             )
         } else {
             UndoSnackbarPlan(
                 windowMs = UndoTracker.DEFAULT_WINDOW_MS,
-                dismissal = UndoSnackbarDismissal.SnackbarTimeout,
                 extendedForAccessibility = false,
             )
         }
-
-    fun remainingMs(plan: UndoSnackbarPlan, offeredAtElapsedMs: Long, nowElapsedMs: Long): Long =
-        (plan.windowMs - (nowElapsedMs - offeredAtElapsedMs)).coerceIn(0, plan.windowMs)
 }

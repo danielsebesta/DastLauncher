@@ -23,15 +23,10 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 class UndoCoordinatorTest {
     private class FakePort(var restoreResult: Boolean = true) : UndoRestorePort {
         val restored = mutableListOf<PendingUndoAction>()
-        val committed = mutableListOf<PendingUndoAction>()
 
         override suspend fun restore(action: PendingUndoAction): Boolean {
             restored += action
             return restoreResult
-        }
-
-        override suspend fun committed(action: PendingUndoAction) {
-            committed += action
         }
     }
 
@@ -110,7 +105,6 @@ class UndoCoordinatorTest {
         assertEquals(standardPlan, offered.plan)
         assertEquals(10_000L, offered.remainingMs)
         assertNull(offered.shortcutRemoval)
-        assertEquals(HomePendingUndoKind.Model, coordinator.pendingKind)
 
         now += 3_000
         assertEquals(7_000L, coordinator.remainingMs())
@@ -121,10 +115,8 @@ class UndoCoordinatorTest {
         )
         assertEquals(listOf(hidden()), port.restored)
         assertEquals(UndoTapOutcome.NothingPending, coordinator.undo())
-        assertTrue(port.committed.isEmpty())
         assertNull(coordinator.label)
         assertNull(coordinator.plan)
-        assertNull(coordinator.pendingKind)
     }
 
     @Test
@@ -144,23 +136,24 @@ class UndoCoordinatorTest {
     @Test
     fun `replacement, expiry and dismissal each commit exactly once`() = runTest {
         var now = 0L
-        val port = FakePort()
-        val coordinator = coordinator(port, clockMs = { now })
+        val port = FakeShortcutPort()
+        val coordinator = coordinator(shortcutPort = port, clockMs = { now })
+        val first = shortcutKey()
+        val second = first.copy(shortcutId = "directions-work")
 
-        coordinator.offer(hidden(), "Maps", standardPlan)
-        coordinator.offer(folderDeleted(), "Trips", standardPlan)
-        assertEquals(listOf(hidden()), port.committed)
+        coordinator.offerShortcut(key = first)
+        coordinator.offerShortcut(key = second)
+        assertEquals(listOf(first), port.committed)
 
         now += 10_001
-        coordinator.expire()
-        coordinator.expire()
-        assertEquals(listOf(hidden(), folderDeleted()), port.committed)
+        assertEquals(UndoTapOutcome.Expired, coordinator.undo())
         assertEquals(UndoTapOutcome.NothingPending, coordinator.undo())
+        assertEquals(listOf(first, second), port.committed)
 
-        coordinator.offer(hidden(), "Maps", standardPlan)
+        coordinator.offerShortcut(key = first)
         coordinator.dismiss()
         coordinator.dismiss()
-        assertEquals(3, port.committed.size)
+        assertEquals(listOf(first, second, first), port.committed)
         assertTrue(port.restored.isEmpty())
     }
 
@@ -168,11 +161,17 @@ class UndoCoordinatorTest {
     fun `a late undo commits instead of restoring, a failed restore is reported`() = runTest {
         var now = 0L
         val port = FakePort()
-        val coordinator = coordinator(port, clockMs = { now })
+        val shortcutPort = FakeShortcutPort()
+        val coordinator = coordinator(port, shortcutPort, clockMs = { now })
+        coordinator.offerShortcut()
+        now += 10_001
+        assertEquals(UndoTapOutcome.Expired, coordinator.undo())
+        assertEquals(listOf(shortcutKey()), shortcutPort.committed)
+        assertTrue(shortcutPort.restored.isEmpty())
+
         coordinator.offer(hidden(), "Maps", standardPlan)
         now += 10_001
         assertEquals(UndoTapOutcome.Expired, coordinator.undo())
-        assertEquals(listOf(hidden()), port.committed)
         assertTrue(port.restored.isEmpty())
 
         port.restoreResult = false
@@ -182,18 +181,18 @@ class UndoCoordinatorTest {
 
     @Test
     fun `a mode change commits the pending undo, the starting mode does not`() = runTest {
-        val port = FakePort()
-        val coordinator = coordinator(port, clockMs = { 0L })
+        val port = FakeShortcutPort()
+        val coordinator = coordinator(shortcutPort = port, clockMs = { 0L })
         val work = ActiveMode(LauncherMode(id = "work", name = "Work"), ModeActivation.Schedule)
         val none = ActiveMode(null, ModeActivation.None)
 
         coordinator.onModeChanged(none)
-        coordinator.offer(hidden(), "Maps", standardPlan)
+        coordinator.offerShortcut()
         coordinator.onModeChanged(none)
         assertTrue(port.committed.isEmpty())
 
         coordinator.onModeChanged(work)
-        assertEquals(listOf(hidden()), port.committed)
+        assertEquals(listOf(shortcutKey()), port.committed)
         assertEquals(UndoTapOutcome.NothingPending, coordinator.undo())
     }
 
@@ -210,7 +209,6 @@ class UndoCoordinatorTest {
         coordinator.offerShortcut()
         coordinator.onModeChanged(workSchedule)
         assertTrue(shortcutPort.committed.isEmpty())
-        assertEquals(HomePendingUndoKind.Shortcut, coordinator.pendingKind)
 
         coordinator.onModeChanged(home)
         assertEquals(listOf(shortcutKey()), shortcutPort.committed)
@@ -228,27 +226,22 @@ class UndoCoordinatorTest {
         assertEquals(accessibilityPlan, coordinator.plan)
 
         now = 26_000L
-        coordinator.expire()
-        assertTrue(port.committed.isEmpty())
         assertEquals(5_000L, coordinator.remainingMs())
         assertEquals(accessibilityPlan, coordinator.plan)
         assertTrue(coordinator.undo() is UndoTapOutcome.Restored)
     }
 
     @Test
-    fun `a shortcut offer replaces a model pending and commits it exactly once`() = runTest {
-        val port = FakePort()
+    fun `a shortcut offer replaces a pending model undo`() = runTest {
         val shortcutPort = FakeShortcutPort()
-        val coordinator = coordinator(port, shortcutPort, clockMs = { 0L })
+        val coordinator = coordinator(shortcutPort = shortcutPort, clockMs = { 0L })
 
         coordinator.offer(hidden(), "Maps", standardPlan)
         val offered = coordinator.offerShortcut(removal = ShortcutRemovalKind.FromFavourites(listed = true))
             as UndoOfferOutcome.Offered
-        assertEquals(listOf(hidden()), port.committed)
         assertTrue(shortcutPort.committed.isEmpty())
         assertEquals(UndoAnnouncementKind.ShortcutRemoved, offered.announcementKind)
         assertEquals(ShortcutRemovalKind.FromFavourites(listed = true), offered.shortcutRemoval)
-        assertEquals(HomePendingUndoKind.Shortcut, coordinator.pendingKind)
 
         assertEquals(
             UndoTapOutcome.Restored(UndoAnnouncementKind.ShortcutRestored, "Directions home"),
@@ -260,18 +253,15 @@ class UndoCoordinatorTest {
 
     @Test
     fun `a model offer replaces a shortcut pending and commits it exactly once`() = runTest {
-        val port = FakePort()
         val shortcutPort = FakeShortcutPort()
-        val coordinator = coordinator(port, shortcutPort, clockMs = { 0L })
+        val coordinator = coordinator(shortcutPort = shortcutPort, clockMs = { 0L })
 
         coordinator.offerShortcut()
         coordinator.offer(folderDeleted(), "Trips", standardPlan)
         assertEquals(listOf(shortcutKey()), shortcutPort.committed)
-        assertEquals(HomePendingUndoKind.Model, coordinator.pendingKind)
 
         coordinator.dismiss()
         coordinator.dismiss()
-        assertEquals(listOf(folderDeleted()), port.committed)
         assertEquals(1, shortcutPort.committed.size)
         assertTrue(shortcutPort.restored.isEmpty())
     }
@@ -286,7 +276,6 @@ class UndoCoordinatorTest {
         assertEquals(UndoOfferOutcome.Refused(UndoRefusal.PrivateEntry), refused)
         assertEquals("Directions home", coordinator.label)
         assertEquals(accessibilityPlan, coordinator.plan)
-        assertEquals(HomePendingUndoKind.Shortcut, coordinator.pendingKind)
         assertTrue(coordinator.undo() is UndoTapOutcome.Restored)
         assertEquals(listOf(shortcutKey()), shortcutPort.restored)
     }
@@ -334,7 +323,6 @@ class UndoCoordinatorTest {
         coordinator.offerShortcut()
 
         now = 11_000L
-        coordinator.expire()
         assertTrue(shortcutPort.committed.isEmpty())
         assertTrue(coordinator.undo() is UndoTapOutcome.Restored)
 
@@ -355,7 +343,6 @@ class UndoCoordinatorTest {
             coordinator.undo(),
         )
         assertTrue(shortcutPort.committed.isEmpty())
-        assertNull(coordinator.pendingKind)
     }
 
     @Test

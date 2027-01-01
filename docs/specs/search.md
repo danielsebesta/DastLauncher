@@ -1,8 +1,6 @@
 # Search
 
-Functional spec for milestone M4. It follows the template and vocabulary in [README.md](README.md). Sources:
-
-- official Android documentation (section 6 says what was confirmed).
+This spec follows the template and vocabulary in [README.md](README.md). Source: official Android documentation (section 6 says what was confirmed).
 
 ## 1. Purpose
 
@@ -34,7 +32,7 @@ Words used in this spec:
     - a hardware keyboard: any printable key pressed on home opens search with that character typed, and the Search key or Ctrl+F opens it empty;
     - the "Search" accessibility action on home.
 2. When search opens, the field has focus, the on-screen keyboard is requested and the empty-text view shows. Keys pressed during the opening transition are not lost.
-3. The field is at the bottom of the screen, directly above the keyboard. Results start next to the field with the best first and grow away from it. A row of action chips is between the field and the results. A row of filter chips is at the far end of the results.
+3. The field is at the bottom of the screen, directly above the keyboard. Results start next to the field with the best first and grow away from it. Reason: frequent actions belong in the lower two thirds of the screen, and with the keyboard open, a field at the top puts the best results out of the thumb's reach. A row of action chips is between the field and the results. A row of filter chips is at the far end of the results.
 4. Search closes on:
     - Back (the system hides the keyboard first; the next Back closes search);
     - the back arrow in the field;
@@ -57,7 +55,7 @@ Words used in this spec:
 5. Closing without opening a result keeps the text and the filter in memory for 30 seconds. Reopening within that time restores them with the whole text selected, so typing replaces it. After 30 seconds search opens empty. Restored text never triggers auto-launch.
 6. Opening a result closes search and discards the text. If the result cannot be opened, search stays open and a snackbar says why. Copying a calculator or converter result keeps search open.
 7. Scrolling the results hides the keyboard. Tapping the field shows it again. Each change of the text scrolls the results back to the best match.
-8. With empty text, the view shows up to three sections: **Recently opened**, **Recently installed** and **Suggested apps** (maintainer decision, 2026-12-31).
+8. With empty text, the view shows up to three sections: **Recently opened**, **Recently installed** and **Suggested apps**.
     - All three leave out hidden apps of either hidden level, apps that a mode hides, Private Space apps, and apps that are suspended or in a paused work profile. Work apps stay, with their badge.
     - No app is shown twice. An app takes its place in the first section that lists it.
     - In every section a tap opens the app and a long press opens the app sheet.
@@ -75,8 +73,6 @@ Words used in this spec:
     - Preinstalled apps are excluded by the system flag, not by comparison with DastLauncher's first run. The reason: that first-run mark is kept in memory and resets whenever the launcher process restarts.
     - It excludes DastLauncher itself and system apps (updated ones included).
     - The section follows the app index, so an app appears as soon as it is installed and disappears when it is uninstalled.
-    - Its rows have the `recent_install:` key prefix, so they never collide with results.
-    - The constants are in `RecentlyInstalledApps`.
 
     **Suggested apps** lists up to 5 apps, highest usage level first (2.5), then most recently used. It leaves out favorites, because they are on Home.
 
@@ -95,7 +91,7 @@ Words used in this spec:
 | Typed value | The whole text, when it is a phone number, email address or URL (2.10) | Action chips | Runs the action | Nothing | n/a |
 | Web search | Any non-empty text | One chip for the chosen engine | Opens the browser with that engine's results | A browser | Snackbar: no app can open this |
 
-8a. **One keystroke, one change** (maintainer request, 2026-12-25). There is no debounce.
+8a. **One keystroke, one change**. There is no debounce.
 - The index of names is ready before the first letter. Names are split into words and folded only when the apps, their labels or the settings change. Opening search reads the shortcuts, settings and contacts; typing never does.
 - All sources answer for the same text and reach the screen as one state.
 - The rows of the previous text stay until then, so the list is never empty between two letters.
@@ -169,14 +165,14 @@ An item takes the best tier that any of its fields reaches. T1 to T4 are **stron
 ### 2.5 Ranking inside a block
 
 23. **Usage score.** An app counts every launch from the launcher, wherever it was opened: Home, the list, a folder, a notification or search. Each launch adds 1, and the score halves every 7 days. So it shows how often and how recently the app is used. It is the same launch history that Home's suggestions use, and it is kept only on the phone. Shortcuts, settings and contacts count what was opened from search, with a half-life of 14 days. Private Space items always have the score 0.
-24. **Usage level.** The suggestions for the empty text (rule 8) group the score of rule 23 for what was opened from search:
+24. **Usage level.** The suggestions for the empty text (rule 8) do not use the launch history of rule 23. They use a second score that counts only the apps opened from search, with a half-life of 14 days, in these levels:
     - level 0: score below 1
     - level 1: 1 to below 3
     - level 2: 3 to below 7
     - level 3: 7 to below 15
     - level 4: 15 to below 31
     - level 5: 31 and above
-25. **The match decides; habits only break ties** (maintainer decision, 2026-12-25). A better tier always comes first, no matter how much a worse match is used. The order is: exact, prefix, word start, initials, wildcard, substring, letters in order, package name, typo.
+25. **The match decides; habits only break ties**. A better tier always comes first, no matter how much a worse match is used. The order is: exact, prefix, word start, initials, wildcard, substring, letters in order, package name, typo.
 26. Rows in the apps block are ordered by these keys, in this order:
     - (a) better tier;
     - (b) fewer typo edits;
@@ -242,7 +238,7 @@ If no usage is given, no item was used. "No match" means that the apps block is 
 | 17 | `whtasapp` | WhatsApp | WhatsApp | T8: eight letters allow two edits; this swap is one |
 | 18 | `cmr` | Camera, Chrome | Camera | T6 within 5 letters. Chrome has no "r" after its "m" |
 | 19 | `tgm` | Telegram | No match | The letters are in order but need 8 letters, more than twice 3 |
-| 20 | `sig` | Chat (renamed from Signal), Sigma Calc | Sigma Calc, Chat | Both T2; key (e) puts the shown-name match first. The Chat row shows "Signal" beneath |
+| 20 | `sig` | Chat (renamed from Signal), Sigma Calc | Sigma Calc, Chat | Both T2; key (c) puts the shown-name match first. The Chat row shows "Signal" beneath |
 | 21 | `geo` | Geocaching, George (hidden: search only) | Geocaching, George | A search-only app ranks like any other and carries the hidden badge |
 | 22 | `tinder` | Tinder (hidden: never) | No match | A never-shown app is not found even by its exact name |
 | 23 | `outl` | Outlook (work, paused), Outlook (personal) | Outlook personal, Outlook work | Equal until key (g); the paused row is dimmed |
@@ -400,10 +396,10 @@ The parser is our own. The text is a calculation only if all of it parses and it
 
 ### 2.12 Privacy
 
-65. The app has no `INTERNET` permission (maintainer decision, 2026-12-12: the ban stays). Typed text leaves DastLauncher only when the user opens a web chip, a typed-value chip or a result, and then it goes to the app that handles it.
+65. The app has no `INTERNET` permission. Typed text leaves DastLauncher only when the user opens a web chip, a typed-value chip or a result, and then it goes to the app that handles it.
 66. No history of typed text exists. The only copy is the one that rule 5 keeps in memory for 30 seconds. Typed text is never written to a log.
 67. The only stored trace of searching is the usage record of items that the user opened: an item key, a score and a last-used time.
-68. Contact data read for matching is kept in memory only, and is dropped when the permission is revoked, the source is turned off or the process ends.
+68. Contact data read for matching is kept in memory only, and is dropped when the permission is revoked, the source is turned off or the process ends. Names, numbers and photos never reach the disk. The usage record of a contact that the user opened (rule 67) names it only by Android's lookup key.
 
 ### 2.13 Performance
 
@@ -419,11 +415,8 @@ The parser is our own. The text is a calculation only if all of it parses and it
 | Restore the text for 30 s after closing | Kvaesitso's hold-to-close; openLauncher's two-step Back | Nothing to learn, and it also covers the Home button |
 | No stored query history | openLauncher's frequent searches | Typed text can be a person's name; suggested apps cover the empty view |
 | Tiers, with one typo tier that always ranks last | Kvaesitso's blended fuzzy score | Every result can still be explained and tested, and a correctly spelled name is never pushed down by a misspelled one |
-| The match first, habits only for ties | A blended score; usage that moves a worse match up | The order can be explained, and the same text always gives the same first result (I1–I9) |
-| Enter opens the first shown app | Waiting for contacts when the app matches only inside its name | What is first on the screen is what opens, at once (maintainer decision, 2026-12-25) |
 | "Never" hidden apps cannot be shown from search | Kvaesitso's hidden chip; openLauncher's exact-name rule | A control that shows them would tell anyone holding the phone that something is hidden |
 | Web and typed-value actions as chips by the field | Rows in the list | Late results cannot move them, and the thumb can still reach them |
-| Contacts matched by our own matcher | The providers' filter queries | Their accent and case rules are not documented, and Czech names must match |
 
 ### 2.15 Images in results
 
@@ -463,7 +456,7 @@ The settings are in Settings > Search. The search menu has the same four rows an
     - After typing pauses for 500 ms, one polite announcement gives the number of results and the best match, at most once a second.
     - Call and Message on a contact row, and the app sheet on an app row, are custom actions.
     - A permission card is announced as a group with its two buttons.
-- **Switch Access.** Search opens from the glance header button. Every row, chip and card button is a focus stop. Nothing needs a swipe: the back arrow closes, the clear button empties the field.
+- **Switch Access.** Search opens from the Dast Button, the Search button of the open app list, or the "Search" accessibility action on home. Every row, chip and card button is a focus stop. Nothing needs a swipe: the back arrow closes, the clear button empties the field.
 - **Large text.** At 200 % font scale, rows grow, names wrap to two lines and then truncate, chips scroll sideways, and tool results wrap. No row has a fixed height.
 - **Reduced motion.** Opening and closing become a fade, rows do not animate into place, and the highlight changes without motion.
 - **RTL.** The layout mirrors. Expressions, numbers and URLs are laid out left to right. The thumb side setting stays independent of text direction.
@@ -476,7 +469,7 @@ The settings are in Settings > Search. The search menu has the same four rows an
 Checked against developer.android.com and source.android.com on 2026-12-12.
 
 - **App shortcuts.** `LauncherApps.getShortcuts` and `startShortcut` (API 25) require `hasShortcutHostPermission()`. It is true for the current launcher and for the active voice interaction service. They throw `IllegalStateException` while the user is locked or not running. Confirmed.
-- **App list and package visibility.** Search reads apps only from the launcher's app index. The `LauncherApps` reference says nothing about package-visibility filtering. So it is not confirmed that `getActivityList` returns every launchable app without `QUERY_ALL_PACKAGES`. Google Play's page on that permission lists "device search" as a permitted use and does not mention launchers. Verify on the emulator in M3.
+- **App list and package visibility.** Search reads apps only from the launcher's app index. The index sees every app with a launcher activity through a `<queries>` entry, without `QUERY_ALL_PACKAGES` ([app-index-and-profiles.md](app-index-and-profiles.md) section 6). Google Play's page on that permission lists "device search" as a permitted use and does not mention launchers.
 - **Starting other apps and settings screens.**
     - Starting an activity with an intent needs no package visibility. The documented pattern is to start it and handle `ActivityNotFoundException`.
     - Knowing in advance whether a browser exists needs a `<queries>` entry for `VIEW` + `BROWSABLE` + `https`. Confirmed.
@@ -492,7 +485,7 @@ Checked against developer.android.com and source.android.com on 2026-12-12.
     - Not confirmed: whether a launcher's search qualifies; whether the audio permission is covered; whether search text can be passed to the system picker (no such option was found); whether a URI returned by the picker can be passed on to a viewer app with a read grant; and whether the media index ignores case for non-ASCII letters. Test the last three.
 - **Private Space.** Needs the normal permission `ACCESS_HIDDEN_PROFILES` (API 35) together with the home role. When the space is locked, its user is stopped, and its apps must not appear on any surface. The state is read with `UserManager.isQuietModeEnabled`. Confirmed.
 - **Dialing and clipboard.** `ACTION_DIAL` opens the dialer and needs no permission; `ACTION_CALL` needs `CALL_PHONE`. Android 13 (API 33) and later show a system confirmation on copy, and the documentation asks apps not to add their own. Older versions need app feedback. Confirmed.
-- **Transliteration.** `android.icu.text.Transliterator` is available at our minSdk, but its reference does not promise which transliterator IDs a device ships. Check at start-up and fall back to accent folding alone. Not confirmed.
+- **Transliteration.** `android.icu.text.Transliterator` is available at our minSdk, but its reference does not promise which transliterator IDs a device ships. So DastLauncher asks for it at run time and falls back to accent folding alone when it is missing.
 - **Keyboard composition.** We found no documentation that guarantees that keyboards follow the no-suggestions request and stop composing Latin words. If a keyboard keeps composing, auto-launch waits until the word is committed. Test with Gboard and one other keyboard. Not confirmed.
 
 ## 7. Data
@@ -507,11 +500,11 @@ Checked against developer.android.com and source.android.com on 2026-12-12.
 1. Every row of the table in 2.7 passes as a table-driven test of the ranking function, given names, usage scores and item states.
 2. Invariants I1 to I9 hold in property tests over generated names, texts and usage scores.
 3. Normalization tests cover rules 13 to 19, including "Šachy", "ČHMÚ", "Chytrá domácnost", "WhatsApp", "PDFReader", a Cyrillic name, and a device without transliteration.
-4. Usage tests cover rules 23 to 25: level boundaries, and halving after 7 days for apps and 14 days for the other sources.
+4. Usage tests cover rules 23 to 25: level boundaries, and halving after 7 days for the launch history and 14 days for what was opened from search.
 5. Every row of the table in 2.10 passes under the stated locale, and rules 45 to 53 each have at least one test.
 6. Typed-value tests cover rules 55 to 57, including "777-123-456", "100-50", "112", "+420 777 123 456", "3.14" (not a URL) and "ahoj.cz".
 7. With fake sources that throw, never answer or answer late, all other blocks render, no error appears, and results for an earlier text are never rendered after a later keystroke.
-8. A late streaming answer does not change the position of any app, tool, shortcut or settings row. A tap within 300 ms of a row changing under it opens nothing.
+8. Sources that answer within 50 ms arrive as one state. A following source that answers later is added behind the apps and the tools and moves none of them. A tap within 300 ms of a row changing under it opens nothing.
 9. Enter opens the right thing for each candidate kind in rule 29, and an Enter pressed during the wait of rule 30 acts once on the final best match.
 10. Auto-launch is off by default. When on, it fires in the case of rule 40 and does not fire while composing, after a deletion, on restored text, for a hidden app, or when two apps match.
 11. Close and reopen within 30 seconds restores the text selected; after 30 seconds, or after opening a result, the field is empty.
@@ -524,7 +517,7 @@ Checked against developer.android.com and source.android.com on 2026-12-12.
 18. A web search for "žluťoučký kůň & co" opens the browser with the text correctly encoded; with no browser installed a snackbar appears and search stays open.
 19. Screenshot tests pass in light, dark, 200 % font scale and RTL; with animations disabled every state is reachable; at expanded width the pane is on the thumb side and does not cross a hinge.
 20. With TalkBack, the reading order is field, chips, results best first; with Switch Access, a result can be opened from home without a gesture; with a hardware keyboard, typing on home, arrows, Enter and Esc work as specified.
-21. The M4 benchmark records the targets of 2.13 and they are met on the reference emulator.
+21. A benchmark records the targets of 2.13 and they are met on the reference emulator.
 22. Switching the system language between Czech and English rebuilds the index, and the device-settings entries are found by their names and synonyms in both languages.
 
 ## 9. Out of scope for 1.0
@@ -557,9 +550,8 @@ The following are out of scope:
 
 ## 10. Open questions
 
-1. **Field at the bottom with results growing upward.** Settled: yes. Principle 1 asks for frequent actions in the lower two thirds of the screen. With the keyboard open, a field at the top puts the best results out of the thumb's reach.
-2. **Files on Google Play.** Open until file search is built. The image and video permissions need a Play declaration that a launcher may not get. Recommended: keep files off by default; in the Play build search audio only and keep "Browse files"; the F-Droid and GitHub builds search all three.
-3. **Default web engine.** Recommended: DuckDuckGo, in line with principle 5, with the full list one tap away in settings.
-4. **Work-profile contacts and events.** The platform offers them through managed-profile URIs, if the IT admin allows it. Recommended: not in 1.0; revisit with real work-profile users.
-5. **Package-name matching (T7).** It lets English words find apps on a Czech phone, at the cost of some weak matches. Recommended: keep it, and review it after the maintainer has used it on the Czech-language test phone.
-6. **Remembering the choice per text** (typing "s" and picking Spotify makes Spotify first for "s" next time). It helps muscle memory more than anything else, but it needs typed prefixes stored on disk. Recommended: after 1.0, opt-in.
+1. **Files on Google Play.** Open until file search is built. The image and video permissions need a Play declaration that a launcher may not get. Recommended: keep files off by default; in the Play build search audio only and keep "Browse files"; the F-Droid and GitHub builds search all three.
+2. **Default web engine.** Recommended: DuckDuckGo, with the full list one tap away in settings.
+3. **Work-profile contacts and events.** The platform offers them through managed-profile URIs, if the IT admin allows it. Recommended: not in 1.0; revisit with real work-profile users.
+4. **Package-name matching (T7).** It lets English words find apps on a Czech phone, at the cost of some weak matches. Recommended: keep it, and review it after more use on a phone set to Czech.
+5. **Remembering the choice per text** (typing "s" and picking Spotify makes Spotify first for "s" next time). It helps muscle memory more than anything else, but it needs typed prefixes stored on disk. Recommended: after 1.0, opt-in.

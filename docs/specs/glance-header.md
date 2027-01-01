@@ -1,6 +1,6 @@
 # Glance header
 
-Functional spec for milestone M5. It follows the template and vocabulary in [README.md](README.md). Source: official Android documentation (section 6 and Platform references).
+This spec follows the template and vocabulary in [README.md](README.md). Source: official Android documentation (section 6 and Platform references).
 
 ## 1. Purpose
 
@@ -18,11 +18,11 @@ Tapping the time, date or slot opens the right app at once. The header does not 
 ### 2.1 Layout and typography
 
 1. **Placement:**
-   - On compact and medium windows (`< 840 dp`), the Glance header is at the top of Home in the header zone, above the home column ([home-and-rail.md](home-and-rail.md) rule 3). It is directly above the first favorite and left-aligned with the rows ([home-and-rail.md](home-and-rail.md) rules 3 and 6), whichever the thumb side.
+   - On compact and medium windows (`< 840 dp`), the Glance header is at the top of Home in the header zone, above the home column ([home-and-rail.md](home-and-rail.md) rule 3). It is directly above the first favorite and has the alignment of the rows ([home-and-rail.md](home-and-rail.md) rules 3 and 6), whichever the thumb side.
    - On expanded windows (`>= 840 dp`), it is at the top of the supporting pane, opposite Favorites and the Rail. This is post-1.0.
 2. **Typography and contrast:** the clock uses Material 3's emphasized display/headline typography roles, which are reserved for the Glance header only. Text and icons use `onWallpaper` and `onWallpaperVariant`. An adaptive contrast scrim is added whenever the contrast against the wallpaper luminance falls below 4.5:1 (or a fixed scrim when the wallpaper reports no color hints).
 3. **Up to five lines at rest:**
-   - **Line 1 (Clock):** current local time in the device's 12-hour or 24-hour format (`DateFormat.is24HourFormat`), without seconds. It updates immediately on `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, and `ACTION_TIMEZONE_CHANGED`.
+   - **Line 1 (Clock):** current local time in the device's 12-hour or 24-hour format (`DateFormat.is24HourFormat`). Only the dot matrix style can show seconds. It updates immediately on `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, and `ACTION_TIMEZONE_CHANGED`.
    - **Clock styles:** the time can be drawn in the typographic styles or as a **dot matrix**: a grid of lit dots whose glyphs are written in code, with no font or asset.
      - **Look:** the dots use the same one-color ink as the text clock styles, with no background, outline or glow. There is no container, card, wash or unlit grid, only solid dots directly on the wallpaper. Brightness adjusts dot opacity, and dot size is adjustable.
      - **Options:** it can show seconds in smaller dots after the minutes, and the numeric date in dots under the time in place of the text date. The date in dots is a separate item, so a tap on it opens the date target, not the clock.
@@ -36,12 +36,12 @@ Tapping the time, date or slot opens the right app at once. The header does not 
    - **Line 4 (Adaptive slot):** shows at most **one** context item at a time (rule 13a).
    - **Line 5 (Bluetooth):** one connected device (2.6).
    - Lines 3 to 5 collapse to zero height when they have nothing to show.
-   - **One item, one geometry:** the date, battery, steps, Do Not Disturb moon, slot, Bluetooth device and Bluetooth access are all drawn by the same `GlanceItem`.
-     - An item is an optional icon and then the text, with a 4 dp gap. All icons have one size (`Sizes.GlanceIcon`, 20 dp, growing with the font). The icon is centered on the first line of the text, also when the text wraps.
-     - Items on one line are 12 dp apart and lines are 4 dp apart, so the header reads as one block (maintainer decision, 2026-12-30; before, 16 dp and 12 dp). The spacing always comes from the same item padding, so no item adds its own.
+   - **One item, one geometry:** the date, battery, steps, Do Not Disturb moon, slot, Bluetooth device and Bluetooth access are all drawn the same way.
+     - An item is an optional icon and then the text, with a 4 dp gap. All icons have one size (20 dp, growing with the font). The icon is centered on the first line of the text, also when the text wraps.
+     - Items on one line are 12 dp apart and lines are 4 dp apart, so the header reads as one block. The spacing always comes from the same item padding, so no item adds its own.
      - The visible item stays compact. Its touch area grows to 48 dp where no other item is in the way; between two lines, the nearer one gets the touch.
      - The battery icon fills in eight steps with the charge.
-     - The moon is on the date line, so the slot and the Bluetooth device always start at the same edge and have the full width.
+     - The moon shows while Do Not Disturb is on, in any of its modes. Reading that needs no permission. It is on the date line, so the slot and the Bluetooth device always start at the same edge and have the full width.
      - A text has at most two lines. A long event or device name is shortened, while the time or the percentage after it stays whole and keeps its dot with it.
      - A line that does not fit wraps a whole item. An icon is never separated from its text.
 
@@ -72,7 +72,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 13a. **Adaptive slot priority (Line 4):** evaluates the enabled items in a fixed priority order and shows the highest-priority item that currently qualifies:
     1. **Next alarm within 12 hours** (`AlarmManager.getNextAlarmClock()`): shows the alarm icon and trigger time (`"Alarm 07:00"`). Alarms more than 12 hours ahead are left out, so daily alarms do not occupy the slot all the time.
     2. **Battery / charging status** (when Battery is On and the mode is Smart): shows when charging or full on power (`"Charging 68%"`), when the battery is `<= 20%` (`"Low battery 15%"`), or when Battery Saver is active (`"Battery saver 34%"`). With `"Show battery percentage"` on (mode Always), the percentage always shows.
-14. **Motion:** transitions on Lines 3 to 5 (empty <-> item, or switching between items) use Compose `AnimatedContent` driven by `MaterialTheme.motionScheme` (`MotionScheme.expressive()`). This is one of the moments with expressive motion. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
+14. **Motion:** transitions on Lines 3 to 5 (an item appears, disappears or replaces another) use the expressive motion scheme. This is one of the moments with expressive motion. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
 
 ### 2.4 Calendar source
 
@@ -82,18 +82,18 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 
 ### 2.5 Weather integration (optional, no network)
 
-18. DastLauncher declares no `INTERNET` permission and no location permission (the ban stays, decided 2026-12-12). Weather is **Off by default** and comes only from an installed weather app that implements the local broadcast contract in [weather-provider.md](../weather-provider.md). DastLauncher never fetches weather itself and draws no forecast of its own: tapping the weather opens the weather app (rule 6).
+18. DastLauncher declares no `INTERNET` permission and no location permission. Weather is **Off by default** and comes only from an installed weather app that implements the local broadcast contract in [weather-provider.md](../weather-provider.md). DastLauncher never fetches weather itself, never reads a provider's `ContentProvider` and draws no forecast of its own: tapping the weather opens the weather app (rule 6).
 19. The exported receiver listens for `dev.sebesta.dastlauncher.action.WEATHER_UPDATE` without a sender permission, so any installed provider can reach it. Package visibility uses the existing launcher intent query. There is no per-app weather `<queries>` list, because any installed app may send the broadcast.
 20. When the user turns weather On in settings, they may pick one trusted provider app (or leave it as any app). Enabling needs no extra permission. Android cannot authenticate a broadcast sender, so the optional shared token is the real protection, and the package name is only a routing label.
 21. Weather reads: the current temperature (formatted in the chosen unit), a condition icon mapped to a local Material vector icon, and the `updatedAt` timestamp. A short place label may be shown. Location coordinates are never stored on disk.
 22. Data older than 3 hours is treated as stale. It is left out of Line 2 on Home (so Home never shows misleading old weather) and marked `"Outdated. Open the weather app."` in Settings.
 
-### 2.6 Bluetooth device line (queue item 24)
+### 2.6 Bluetooth device line
 
 - **Off by default.** The home menu sheet has a "Bluetooth device" switch. Turning it on asks for
   `BLUETOOTH_CONNECT` on Android 12+ (below that, the normal `BLUETOOTH` permission, capped at API 30,
   needs no prompt). No scanning, no location, no `INTERNET`: only devices that are already connected are named.
-  The same sheet opens from Settings > Clock and header.
+  The same sheet opens from Settings > Clock & header.
 - **Access.** The setup guide asks once and turns the switch on when access is granted. Later, while the switch is on and access is missing, line 5 reads "Allow
   Bluetooth access" and a tap asks for it. After a denial that Android no longer asks about, the tap and
   the sheet's access row open the app info instead.
@@ -152,7 +152,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 
 ### 2.7 Steps
 
-- **Off by default.** The home menu and Settings > Clock and header have a "Steps" switch with the line "Today's steps from Health
+- **Off by default.** The home menu and Settings > Clock & header have a "Steps" switch with the line "Today's steps from Health
   Connect". It is offered only where Health Connect is part of the system (Android 14 and newer). Elsewhere the switch,
   its search result and the item do not exist.
 - **Place.** The number follows the date on the same line, behind the Material Symbols "steps" shoe: "Tue, Dec 22" and "6,240 steps". When the
@@ -177,7 +177,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
   holds it does not print it. Only the switch is stored, and it is not part of a backup, because the new phone has to
   ask again.
 
-### 2.8 Inline permission handling (not a top banner)
+### 2.8 Inline permission handling
 
 23. **Fresh install:** Next event defaults to **Off**. This spec owns the default and overrides the table in `settings-backup-onboarding.md` §4, so a fresh install never shows a permission prompt on Home. Allowing the calendar in the setup guide turns it on. Alarm and Battery default to **On** and need no runtime permission.
 24. **Missing calendar permission when Next event is On** (for example, after `READ_CALENDAR` is revoked in system settings, or after importing a backup with Next event On):
@@ -216,9 +216,9 @@ The settings are in **Settings > Clock & header** and in the header's long-press
 
 - **TalkBack:** Clock, Date, Weather chip, Calendar line, Adaptive slot and Bluetooth line are separate focus stops in top-to-bottom, start-to-end reading order. Each element announces its tap action (`"Open clock"`).
 - **Switch Access:** Clock, Date, Adaptive slot, the Do Not Disturb moon on its own, and the Bluetooth line are standard focusable stops (`>= 48 dp` touch target height). Glance settings are reachable through Settings > Clock & header without long-pressing.
-- **Large text (200 %):** the Clock scales up but stays on a single line (`maxLines = 1`, stepping down the display size if needed, so digits never wrap across lines). Date, weather and Adaptive slot wrap cleanly up to 2 lines and push the column's top line down instead of clipping or overlapping.
-- **Reduced motion:** when animations are disabled in system settings, `MotionScheme.expressive()` transitions become an instant swap with no spring motion.
-- **RTL:** header alignment mirrors (unless overridden by `Thumb side` rules on compact Home), icons and text mirror, and numeric clock strings (`14:30`) keep left-to-right digit order.
+- **Large text (200 %):** the Clock scales up but stays on a single line (stepping down the display size if needed, so digits never wrap across lines). Date, weather and Adaptive slot wrap cleanly up to 2 lines and push the column's top line down instead of clipping or overlapping.
+- **Reduced motion:** when animations are disabled in system settings, the expressive transitions become an instant swap with no spring motion.
+- **RTL:** the header is aligned to the right edge with the rows, whichever the thumb side. Icons and text mirror, and numeric clock strings (`14:30`) keep left-to-right digit order.
 
 ## 6. Platform notes
 
@@ -250,7 +250,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 7. An alarm scheduled 18 hours away does not show in Line 4; an alarm scheduled 4 hours away shows `"Alarm <time>"`.
 8. Plugging in the charger shows `"Charging <n>%"` in Line 4 (when no alarm outranks it); unplugging above 20% collapses Line 4.
 9. With Weather Off (default), incoming weather broadcasts are dropped. With Weather On and a fake weather provider returning data > 3 hours old, Home omits the stale weather and Settings reports it as outdated.
-10. Screenshot tests pass at 200% font scale, RTL, light/dark wallpaper contrast scrim (< 4.5:1 test wallpaper), and expanded width (`>= 840 dp`) with the Glance header in the supporting pane.
+10. Screenshot tests pass at 200% font scale, RTL, and light/dark wallpaper contrast scrim (< 4.5:1 test wallpaper).
 11. TalkBack navigates Clock, Date, Calendar line, Adaptive slot and Bluetooth line in order.
 12. With system animations disabled, the transitions of Lines 3 to 5 complete with no motion overshoot.
 
@@ -272,9 +272,8 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 ## 10. Open questions
 
-1. **Next event default (Off vs On).** An early draft had `"Next event: On"`, but the settings spec requires no permission prompts until the user enables a feature that needs a permission. *Recommended:* default **Off** here (this spec owns the default), so the first run never shows a calendar permission card until requested.
-2. **Weather data-sharing contract.** Settled: weather apps push the JSON broadcast in [weather-provider.md](../weather-provider.md). DastLauncher never pulls from a provider `ContentProvider` and never uses the network.
-3. **Non-clock apps that use `setAlarmClock()`.** Some reminder or automation apps use `setAlarmClock()` and show up in `AlarmManager.getNextAlarmClock()`. *Recommended:* show `getNextAlarmClock()` as it is in 1.0, and add an optional package filter only if testing shows real clutter.
+1. **Next event default (Off vs On).** The settings spec requires no permission prompts until the user enables a feature that needs a permission. *Recommended:* default **Off** here (this spec owns the default), so the first run never shows a calendar permission card until requested.
+2. **Non-clock apps that use `setAlarmClock()`.** Some reminder or automation apps use `setAlarmClock()` and show up in `AlarmManager.getNextAlarmClock()`. *Recommended:* show `getNextAlarmClock()` as it is in 1.0, and add an optional package filter only if testing shows real clutter.
 
 ## Platform references
 
@@ -282,5 +281,5 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - [AlarmManager (Android Developers)](https://developer.android.com/reference/android/app/AlarmManager)
 - [AlarmClock (Android Developers)](https://developer.android.com/reference/android/provider/AlarmClock)
 - [Monitor the battery level and charging state (Android Developers)](https://developer.android.com/training/monitoring-device-state/battery-monitoring)
-- [Notification (Android Developers — EXTRA_CHRONOMETER_COUNT_DOWN)](https://developer.android.com/reference/android/app/Notification#EXTRA_CHRONOMETER_COUNT_DOWN)
+- [Notification (Android Developers, EXTRA_CHRONOMETER_COUNT_DOWN)](https://developer.android.com/reference/android/app/Notification#EXTRA_CHRONOMETER_COUNT_DOWN)
 - [Material 3 MotionScheme (Android Developers)](https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme)

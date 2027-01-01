@@ -1,13 +1,13 @@
 # Customization: theme, color, icons, fonts, clock and hand side
 
-Functional spec for milestone M7. The hand side is already needed in M3. It follows the template and vocabulary in [README.md](README.md).
+This spec follows the template and vocabulary in [README.md](README.md).
 
 Sources:
 
 - the specs [settings-backup-onboarding.md](settings-backup-onboarding.md), [app-index-and-profiles.md](app-index-and-profiles.md), [glance-header.md](glance-header.md), [app-popup.md](app-popup.md) and [icon-packs.md](icon-packs.md);
 - official Android documentation (section 6 says what was confirmed).
 
-Everything here is free. There is no paid tier, no theme store and no unlock.
+Everything here is free.
 
 ## 1. Purpose
 
@@ -29,11 +29,11 @@ Words used in this spec:
    - Text & language: Font, Font size and Language ([settings-backup-onboarding.md](settings-backup-onboarding.md)).
    - Clock & header: Clock style.
    - Alphabet rail: Position (the hand side, rule 41).
-2. Rules 2 to 5 described a live sample of home above the controls. Only Wallpaper dim has a small one, with three app rows. The rest is not built yet (section 9).
+2. Only Wallpaper dim has a live sample above its control, a small one with three app rows. A sample of the whole home (rules 2 to 5) is not built yet (section 9).
 
 ### 2.2 Theme
 
-6. "Theme" is a connected button group: System (default), Light, Dark. System follows the platform's night mode and changes within 1 s of the system switching. At 200 % font scale, the group becomes a list picker.
+6. "Theme" is a connected button group: System (default), Light, Dark. System follows the platform's night mode and changes within 1 s of the system switching. Battery Saver also makes it dark. At 200 % font scale, the group becomes a list picker.
 7. "Pure black" is a separate switch next to the theme, independent of it. Its default is Off.
    - It has an effect only while the effective theme is dark. Its supporting line says "For dark theme", and it is inactive while the theme is Light.
    - An earlier version had it as a fourth theme. That stored value is read as Dark with the switch on.
@@ -45,7 +45,7 @@ Words used in this spec:
 
 ### 2.3 Accent color
 
-10. **Choice:** color always comes from the wallpaper. There is no accent setting, no preset catalog and no Themes page (maintainer decision, 2026-12-20). Reason: a launcher with one Material 3 Expressive look that follows the wallpaper looks right with no setup, and static presets did not fit well with either the wallpaper or the expressive look. The user can still choose the theme (rules 6–7), the icon shape and style, and the clock.
+10. **Choice:** color always comes from the wallpaper. There is no accent setting, no preset catalog and no Themes page. Reason: a launcher with one Material 3 Expressive look that follows the wallpaper looks right with no setup, and static presets do not fit well with either the wallpaper or the expressive look. The user can still choose the theme (rules 6–7), the icon shape and style, and the clock.
 11. **Wallpaper** colors depend on the Android version:
     - On Android 12 and later (API 31+), DastLauncher uses the platform's dynamic color scheme. So it follows the colors that the system derived, including a basic color that the user picked in the system wallpaper settings. The row says so.
     - At standard and reduced contrast, the accent container pairs (`primaryContainer`, `secondaryContainer`, `tertiaryContainer` and their `on*` roles) are rebuilt from the platform's tone 30 and tone 90 accent shades. Reason: from API 36, the platform scheme follows the 2025 color spec, whose dark containers are bright mid tones with black content, which turns every plate and the Dast Button into a filled button. At medium and high contrast, the platform's own containers stay.
@@ -65,13 +65,13 @@ Words used in this spec:
 
 19. The two Appearance rows are the ones defined in that spec, with its defaults.
     - Icon style or an icon pack: one choice from two lists. The default is Material You.
-    - "Icon shape": a list picker with System, Circle, Squircle, Rounded square, Square and Teardrop, then the six expressive shapes: Cookie 4, Cookie 7, Clover 4, Arch, Soft burst, Pebble ([home-design-brief.md](home-design-brief.md) section 12). The default is System.
-20. **Icons are themed by default** (maintainer decisions, 2026-12-22 and 2026-12-23).
+    - "Icon shape": a list picker with System, Circle, Squircle, Rounded square, Square and Teardrop, then the six expressive shapes: Cookie 4, Cookie 7, Clover 4, Arch, Soft burst, Pebble. The default is System.
+20. **Icons are themed by default**.
     - "Icon style" offers two looks: "Material You", where every icon is a glyph in the wallpaper's colors on a plate, and "Default", where every app shows its own icon in the chosen shape.
     - With wallpaper colors, on API 33+, the glyph is the app's monochrome layer. Where an app has none, DastLauncher creates one from its icon (rule 21a). Listed shortcut rows are drawn the same way.
     - Two choices of the user stay as they are: an ordinary icon pack keeps its own art ([icon-packs.md](icon-packs.md) rule 43), and one app can be set back to its color icon in the icon picker.
 21. Plate color:
-    - A plate behind a single-layer icon uses `surfaceContainerHigh`.
+    - A plate behind a single-layer icon uses `surfaceContainerHighest`.
     - A plate behind a themed glyph uses `secondaryContainer`, with the glyph in `onSecondaryContainer`. This is the least prominent accent container, so themed icons look like a light tint, not like filled buttons.
     - Every container pair is tonal: tone 30 under tone 90 content in the dark theme, tone 90 under tone 30 in the light theme, also with wallpaper color (rule 11).
     - [icon-packs.md](icon-packs.md) rule 34 decides whether a pack's own bitmap gets a plate.
@@ -94,7 +94,7 @@ Words used in this spec:
     - A lifted glyph is discarded when it covers almost nothing, or when it fills more than 82 % of its own bounding box. In the second case it is a plate or a blob, not a drawing (for example, an opaque white square with a logo).
     - A tonal version is discarded when the icon is one flat color.
 
-    Reason: a hard silhouette destroys logos made of shading, and a solid square looks like a broken icon (maintainer decision, 2026-12-20).
+    Reason: a hard silhouette destroys logos made of shading, and a solid square looks like a broken icon.
 22. **The icon picker** opens from the icon in the edit sheet ([app-popup.md](app-popup.md) rule 23), for personal and work entries and not for any private entry. It is a page of the edit sheet, with the entry's current icon at the top. From top to bottom it has:
     - "System default", which uses the chosen source ("Reset icon" does the same);
     - "Adjust icon" (rule 23a);
@@ -114,21 +114,31 @@ Words used in this spec:
 ### 2.5 Fonts
 
 26. "Font" is a list picker that shows each option in its own typeface, with a name and summary: **Allo** (bundled, default), **Plus Jakarta Sans** (bundled), **System font** and, after one was added, the user's own font file.
-27. The font applies to all of DastLauncher's own text: home, sheets, search and settings. Hosted widgets are drawn by their own apps and are not changed. A glyph that the chosen font does not have is drawn from the system font, per character, so app names in any script stay readable.
-28. Only the weight axis of a bundled variable font is used. The emphasized styles use heavier weights from the same family. With "System font", the same roles ask the family for those weights and take the nearest one the family has.
+27. The font applies to all of DastLauncher's own text: home, sheets, search and settings. Hosted widgets are drawn by their own apps and are not changed. A glyph that the chosen font does not have is drawn from the system font, per character, so app names in any script stay readable. Allo has Latin letters, Czech included, and Cyrillic, but no Greek. Plus Jakarta Sans has Latin letters only.
+28. The bundled fonts are variable fonts. Every text style takes one of these settings:
+
+    | Text | Weight | Allo optical size | Allo roundness | Digits |
+    |---|---|---|---|---|
+    | Display styles, large and medium headlines and every emphasized headline, such as the clock | 600 | 32 | 90 | Same width |
+    | The heavy clock styles | 800 | 32 | 90 | Same width |
+    | Small headlines | 500 | 14 | 50 | Same width |
+    | Titles and labels, such as app names | 500 | 14 | 50 | As drawn |
+    | Body text, such as previews and descriptions | 400 | 14 | 50 | As drawn |
+
+    Plus Jakarta Sans has only the weight axis. Other emphasized styles have the same weight as the plain ones. With "System font", the Material 3 type scale is used as it is, and the system takes the nearest weight that the font has.
 29. **Choice:** bundled fonts, the system font, and one font file that the user picks from the phone with "Add font file".
     - A file that is not a usable font is refused before it is stored.
     - Picking another font keeps the stored file in the list, so the user can compare and come back to it.
     - Only "Remove font file" deletes it, after a confirmation dialog with an error-colored "Remove".
     - Nothing is downloaded: there is no font catalog and no theme catalog either.
 
-    Reason: the app has no network (the ban stays, decided 2026-12-12), and each bundled font has its license recorded in `NOTICE`.
+    Reason: the app has no network access, and each bundled font has its license recorded in `NOTICE`.
 30. "Font size" (Small, Default, Large, Larger) scales DastLauncher's own text by 0.875, 1, 1.125 or 1.25 on top of the system font scale. The system font scale is honored at every size, and so is the system's bold-text option on Android 12 and later. Layouts work at 200 %.
 31. Changing the font redraws every open screen at once, without recreating the activity.
 
 ### 2.6 Clock style
 
-32. "Clock style" is a grid of eleven styles, two per row. Each is a live sample of the real time with its name under it. It changes only the clock on the first line of the glance header ([glance-header.md](glance-header.md) rule 3). The date and the lines under it do not change. The same grid opens from the header menu and from Settings (maintainer decision, 2026-12-30; Settings had a plain list of names before). For Dot matrix it also shows that style's options.
+32. "Clock style" is a grid of eleven styles, two per row. Each is a live sample of the real time with its name under it. It changes only the clock on the first line of the glance header ([glance-header.md](glance-header.md) rule 3). The date and the lines under it do not change. The same grid opens from the header menu and from Settings. For Dot matrix it also shows that style's options.
 33. The eleven styles, in grid order. The four with a character of their own come right after Default:
     - **Default:** the device's time, one line.
     - **Dot matrix:** a grid of lit dots ([glance-header.md](glance-header.md) rule 3).
@@ -142,9 +152,9 @@ Words used in this spec:
     - **Divided:** hours and minutes on either side of a hairline rule.
     - **Compact:** one step smaller than Default, for a minimal Home.
 
-    Every style uses the system's 12-hour or 24-hour format, never shows seconds, keeps its digits in left-to-right order in every locale, and uses `onWallpaper` for the main digits and a fixed share of it for the muted ones.
+    Every style uses the system's 12-hour or 24-hour format, keeps its digits in left-to-right order in every locale, and uses `onWallpaper` for the main digits and a fixed share of it for the muted ones. Only Dot matrix can show seconds, as an option that is off by default.
 34. The glance spec defines the step-down at large font scale. Every style follows it, so digits never wrap.
-35. **Choice:** no analog face and no clock designer. Every style shows the time in digits, in one ink, without a container, so each one stays readable and spoken. "Spelled out", the time in words, was retired in 0.2.0 (maintainer decision, 2026-12-30: not useful). A style that the app no longer offers, in settings or in an older backup, is read as Default. It never makes an import fail and never makes the file lose its other settings. A retired style ID is never reused.
+35. **Choice:** no analog face and no clock designer. Every style shows the time in digits, in one ink, without a container, so each one stays readable and spoken. "Spelled out", the time in words, was retired in 0.2.0. A style that the app no longer offers, in settings or in an older backup, is read as Default. It never makes an import fail and never makes the file lose its other settings. A retired style ID is never reused.
 36. The clock tap target and every other clock behavior are the same in every style.
 
 ### 2.7 Icon size and spacing
@@ -168,12 +178,11 @@ Words used in this spec:
 42. **Mirrored with Left:**
     - the rail and its touch strip;
     - the letter bubble;
-    - search results alignment;
-    - the action grid and placement of a sheet on wide windows ([app-popup.md](app-popup.md) rule 4);
-    - widget placement;
-    - the glance header's alignment ([glance-header.md](glance-header.md) rule 1);
+    - the Dast Button;
+    - the side on which the rows, the header and the widgets on Home leave room for the strip;
+    - the placement of a sheet on wide windows ([app-popup.md](app-popup.md) rule 4);
     - the meaning of "toward the thumb side" in every gesture ([gestures.md](gestures.md)).
-43. **Not mirrored:** settings and the setup guide; the system bars; the order of icon and label inside a row, which follows the language's layout direction; digits and times; the inside of hosted widgets.
+43. **Not mirrored:** the alignment of the rows and the glance header, which follows the language ([home-and-rail.md](home-and-rail.md) rule 6); search results; the Row popup and the Folder sheet, which are centered; the action grid; settings and the setup guide; the system bars; the order of icon and label inside a row, which follows the language's layout direction; digits and times; the inside of hosted widgets.
 44. Thumb side is a physical edge. It does not flip with the layout direction. With a right-to-left language and Right selected, the rail is on the physical right and the text in each row runs from right to left.
 45. The change is live. No restart is needed.
 
@@ -204,20 +213,24 @@ Words used in this spec:
 51. **A global hint does not describe every region.** The platform computes the wallpaper colors for the whole picture, and they are at most a primary, a secondary and a tertiary color. So a wallpaper that is dark overall can have a bright patch behind the favorites, and rules 47–48 would pick light text with no scrim. The wallpaper's pixels cannot be read to check this (from Android 14, `getDrawable` throws a `SecurityException` unless the app has all-files access, which DastLauncher never asks for).
     - So the text zones (the favorites block, the glance header and the notification previews) always keep a **minimum scrim** behind the text, even when rule 48 computes none.
     - The glance and favorites zones use a soft edge (a gradient that fades out beyond the text), so that it looks like shading and not like a box.
-    - The minimum is a theme token. It is chosen in the M2 audit on worst-case wallpapers (a near-white patch behind favorites under light text, a near-black patch under dark text). The theme computes its alpha, and a screen never sets it.
+    - The minimum is a theme token. It is chosen on worst-case wallpapers (a near-white patch behind favorites under light text, a near-black patch under dark text). The theme computes its alpha, and a screen never sets it.
     - A text shadow may be added for icons and glyphs, but it is not counted toward the 4.5:1 minimum, because contrast is measured against the background with the scrim.
     - "Wallpaper dim" (rule 46) stays the user's own way to make the wallpaper darker.
 
-### 2.10 Choices made
+### 2.10 Pages, sheets, lists and snackbars
 
-| Choice | Instead of | Why |
-|---|---|---|
-| Everything free | A paid tier, as Niagara has | The maintainer's decision; features matter most |
-| Theme is System, Light or Dark | A mode that follows the wallpaper | One source of truth; no switching between light and dark when a wallpaper changes |
-| Wallpaper accent uses the platform scheme on API 31+ | Our own extraction everywhere | Matches the rest of the phone; one path for seeds below 31 |
-| Typographic clock styles | A clock designer or face gallery | Out of scope in the glance spec; no new accessibility work |
-| Bundled fonts, the system font and one checked font file from the phone | Downloading fonts, a font catalog | Offline, safe and licensed |
-| Icon packs defer to icon-packs.md | A second description here | One owner for the rules |
+These rules apply on every surface of DastLauncher.
+
+52. **Edge to edge.** Pages and sheets run to the bottom edge of the screen. Scrolling content passes under the gesture bar, and only the end of the content stays above it. A page or a sheet is never cut off in a line above the bar. Only the keyboard shortens it.
+53. **Sheets** use `surfaceContainer` and 28 dp top corners.
+    - The title is `titleLarge` and a heading. It is 16 dp from the sides and 12 dp below the drag handle, and the content starts 16 dp under it. A subtitle or a search field that belongs to the title sits closer.
+    - The name in the header of the App sheet has the same style. The headers of the Shortcut sheet, the Row popup and the Folder sheet use `titleMedium`.
+    - A sheet always leaves the way it came, also when an item in it was chosen: it slides down while the chosen action begins, and takes no touch on the way. Reason: a sheet that vanishes in one frame breaks the visible link between an action and its result.
+54. **Grouped lists**, in Settings and in sheets, are columns of `surfaceContainerHigh` items with 2 dp between them. The first and the last item have 20 dp outer corners, and the inner corners are 4 dp. A single choice in such a list is a row with the radio button at its end.
+55. **Snackbars** are 16 dp from the edges, at most 560 dp wide and have `large` corners. From 130 % font scale, the action is on its own line.
+    - On Home, they sit above the Dast Button and the gesture bar.
+    - In search, they sit between the results and the field.
+    - In a sheet, they sit at its bottom, above the gesture bar. With the Row popup or the Folder sheet open, they sit at the bottom of the screen.
 
 ## 3. States
 
@@ -323,7 +336,16 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 9. Out of scope for 1.0
 
-A theme store or catalog, whether downloaded or bundled as a feed, sharing or importing theme files; paid or locked options; downloaded fonts, more than one imported font file; analog clocks, clock faces and a clock designer; a theme that follows the wallpaper's brightness or a schedule; per-app colors or themes; wallpaper blur and a wallpaper picker; custom icon shapes and per-app shapes; scheme style pickers; sound and haptic themes.
+- a theme store or catalog, whether downloaded or bundled as a feed, sharing or importing theme files;
+- paid or locked options;
+- downloaded fonts, more than one imported font file;
+- analog clocks, clock faces and a clock designer;
+- a theme that follows the wallpaper's brightness or a schedule;
+- per-app colors or themes;
+- wallpaper blur and a wallpaper picker;
+- custom icon shapes and per-app shapes;
+- scheme style pickers;
+- sound and haptic themes.
 
 ### Not built yet
 
@@ -333,7 +355,6 @@ A theme store or catalog, whether downloaded or bundled as a feed, sharing or im
 
 ## 10. Open questions
 
-1. **Bundled fonts.** Settled: Allo and Plus Jakarta Sans ship with the app, with their licenses in `NOTICE`.
-2. **A theme that follows the wallpaper.** Niagara offers "device plus wallpaper". *Recommended:* not in 1.0 (rule 8). Consider it again only if testing shows that users ask for it.
-3. **Contrast setting and the dynamic palette.** The documentation gives `getContrast()` but does not say whether the platform's palette follows it. *Recommended:* promise it for seed schemes only, and test on an Android 14 and an Android 17 emulator in M7.
-4. **Wallpaper cut-out in settings.** Open until the live sample is built: whether a transparent window region shows the real wallpaper on every phone.
+1. **A theme that follows the wallpaper.** *Recommended:* not in 1.0 (rule 8). Consider it again only if testing shows that users ask for it.
+2. **Contrast setting and the dynamic palette.** The documentation gives `getContrast()` but does not say whether the platform's palette follows it. *Recommended:* promise it for seed schemes only, and test on an Android 14 and an Android 17 emulator.
+3. **Wallpaper cut-out in settings.** Open until the live sample is built: whether a transparent window region shows the real wallpaper on every phone.

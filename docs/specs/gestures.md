@@ -1,6 +1,6 @@
 # Gestures: the gesture map, bindings and lock-out prevention
 
-Functional spec for milestone M7. It also covers the fixed gestures and the home menu that M3 needs. It follows the template and vocabulary in [README.md](README.md).
+This spec covers the configurable gestures, the fixed gestures and the home menu. It follows the template and vocabulary in [README.md](README.md).
 
 Sources:
 
@@ -51,7 +51,7 @@ Words used in this spec:
 3. **Choice:** seven bindings, no more. Reasons:
    - Swipe up, swipe down, double-tap and long-press are the basic gestures of a home screen.
    - The two row swipes were already specified in [app-popup.md](app-popup.md).
-   - Home-while-home is a gesture that other launchers offer, and it costs one extra row in settings. Its default is Open search, as in Niagara (decided by the maintainer, 2026-12-12). Rule 13 and section 2.12 say how accidents are prevented.
+   - Home-while-home is a gesture that other launchers offer, and it costs one extra row in settings. Its default is Open search. Rules 13 and 14 say how accidents are prevented.
 
    Sideways swipes on empty space do nothing.
 
@@ -71,7 +71,7 @@ Words used in this spec:
      - Moving back under the mark before release cancels with no action, unless the finger then leaves with such a flick.
      - Flinging the finger back cancels at any distance.
 6. **A swipe never starts as a scroll.** A vertical swipe is recognized only when, at touch-down, the content under the finger cannot scroll in that direction.
-   - **Up:** The home column ends in the whole app list, so it can always scroll up, and a swipe up on a row or in the column scrolls it. At rest (and with the list closed at its end), a swipe up from the header, a favorite or bare wallpaper drives the live Search transition of rule 5 instead.
+   - **Up:** In the open app list, a swipe up always scrolls. With the list closed, favorites that overflow the screen scroll. Where nothing is left to scroll, a swipe up from the header, a favorite or bare wallpaper drives the live Search transition of rule 5.
    - **Down:** At rest the column cannot scroll down. So a swipe down on a row, in the column, on the glance header or in the header zone moves Home under the finger and is recognized.
    - If the content can scroll, the touch scrolls and no binding runs, even if the list reaches its end during the touch. The user lifts the finger and swipes again.
    - A touch that stops a list that is still gliding from a fling runs no binding either.
@@ -82,7 +82,7 @@ Words used in this spec:
    - It counts when armed at 72 dp (at 32 dp, during the drag, for the Row popup), with one tick at the arm and a spring back below it.
    - The numbers and the feedback are the same in both directions, mirrored.
 
-   This spec binds an action to each direction. Each direction runs the binding that settings name for it, "Swipe row right" or "Swipe row left". Both open the Row popup by default ([app-popup.md](app-popup.md) rule 53, decided by the maintainer, 2026-12-14), so the popup opens whichever way the row is swiped.
+   This spec binds an action to each direction. Each direction runs the binding that settings name for it, "Swipe row right" or "Swipe row left". Both open the Row popup by default ([app-popup.md](app-popup.md) rule 53), so the popup opens whichever way the row is swiped.
 
    The row does not claim a swipe toward a side whose binding is Nothing, and nothing happens. Both directions are physical, so a right-to-left language flips neither.
 9. **Double-tap.** Two taps on empty space count when:
@@ -151,7 +151,7 @@ Words used in this spec:
 
 ### 2.6 Settings > Gestures
 
-“Try a gesture” and “Try the Dast Button” show the current binding without running it. The practice area supports the actual gestures, their accessibility actions and a separate control for Home while already on Home. Changing a binding updates the next practice result.
+"Try a gesture" and "Try the Dast Button" show the current binding without running it. The practice area supports the actual gestures, their accessibility actions and a separate control for Home while already on Home. Changing a binding updates the next practice result.
 
 26. The section has three groups:
     - **Home:** "Swipe up on home", "Swipe down on home", "Double-tap on empty space", "Touch & hold empty space", and "Home button on home screen" (Home pressed while home in this spec).
@@ -175,12 +175,15 @@ Words used in this spec:
 33. Turning the row on opens the explanation sheet ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 15) as the prominent disclosure, titled "Allow DastLauncher to lock the screen?": "DastLauncher uses Android's accessibility service only to lock the screen with a gesture. It never reads your screen, typing, or apps, and you can turn it off anytime." Buttons: "Continue" (filled) and "Not now". "Continue" opens the system accessibility settings.
 34. When the user returns from the system page, DastLauncher reads the state again and updates the row in place. It never asks again on its own.
 35. The service is the only way DastLauncher's lock action works. With the service on, Lock screen runs at once. Turning the service off in system settings returns the row to Off and keeps the bindings.
+
+Rule 56 belongs here. It has this number so that the other rules keep theirs.
+
 56. **No Device Admin fallback.** Locking through `DevicePolicyManager.lockNow()` is deliberately not offered.
     - Its reference says the call "secures the device in response to an urgent situation, such as a lost or stolen device" and that afterward the device "must be unlocked using strong authentication (PIN, pattern, or password)". So a biometric unlock stops working until the user has typed the code.
     - It also needs a device-admin component with the force-lock policy.
     - On a device with no screen lock, it only puts the screen to sleep.
 
-    A launcher gesture that stops the fingerprint unlock every time is worse than the snackbar of rule 39. (This rule has this number so that the other rules keep their numbers; it belongs with rules 31–35.)
+    A launcher gesture that stops the fingerprint unlock every time is worse than the snackbar of rule 39.
 
 ### 2.8 Non-gesture alternatives
 
@@ -211,7 +214,7 @@ Words used in this spec:
 | Notification shade, Quick settings | The platform refused or the call is not available | "Not supported on this device. Swipe down from the top instead." |
 
 40. An "Open an app" binding whose app is not installed does nothing.
-41. Rules 41 to 44 described a failure sheet. It is not built yet (section 9).
+41. A failure sheet (rules 41 to 44) is not built yet (section 9).
 
 ### 2.10 Lock-out prevention
 
@@ -240,12 +243,8 @@ Words used in this spec:
 
 | Choice | Instead of | Why |
 |---|---|---|
-| Swipes act on release, with one haptic when the action starts | Acting as soon as the distance is met, or a haptic at the mark | A small pull or a wiggle of the thumb never causes a vibration (decided by the maintainer, 2026-12-23) |
+| Swipes act on release, with one haptic when the action starts | Acting as soon as the distance is met, or a haptic at the mark | A small pull or a wiggle of the thumb never causes a vibration |
 | A swipe never starts as a scroll | Reaching the end of a list fires the binding | No accidental search while scrolling favorites |
-| Shade through a permission, lock through the service | One service for everything | The service stays optional and narrow |
-| Home pressed while home opens search, but only on a settled home | Doing nothing (the earlier default), or opening search on every second press | Follows Niagara (decided 2026-12-12). The risk is an accidental search when the user presses Home out of habit, for example twice to go home. The settle rule of rule 13 blocks the binding for 1500 ms after resuming, closing anything, touching home or pressing Home, and the binding can be set to Nothing. Search opened this way closes with Back or Home and leaves home as it was |
-| Back not bindable | Back as an action | An accidental press must not run an action |
-| No sensitivity setting | A distance slider | Thresholds follow system settings; revisit after real use |
 
 ## 3. States
 
@@ -310,7 +309,7 @@ Checked against developer.android.com on 2026-12-12 unless a row says otherwise.
 | Wallpaper chooser | `Intent.ACTION_SET_WALLPAPER` | 1 |
 | Predictive back | `OnBackInvokedCallback` | 33 |
 
-- **Exclusion limit.** The `View.setSystemGestureExclusionRects` reference says the system limits the vertical extent of exclusions that it takes into account to 200 dp, and that the limit "does not apply while the navigation bar is stickily hidden, nor to the input method and home activity". Confirmed from the reference and, on 2026-12-22, on a phone with Android 14.
+- **Exclusion limit.** The `View.setSystemGestureExclusionRects` reference says the system limits the vertical extent of exclusions that it takes into account to 200 dp, and that the limit "does not apply while the navigation bar is stickily hidden, nor to the input method and home activity". Confirmed from the reference and on a phone with Android 14.
 - **Home and quick-switch gestures.** The gesture-navigation guide says apps cannot opt out of them and tells apps to use the mandatory-system-gesture insets. Confirmed.
 - **Notification shade and quick settings without the service.**
   - `EXPAND_STATUS_BAR` is documented ("Allows an application to expand or collapse the status bar"), protection level normal.
@@ -319,11 +318,11 @@ Checked against developer.android.com on 2026-12-12 unless a row says otherwise.
   - The non-SDK-interface guide says that list is currently usable but "subject to change without notice" and may be blocked in a future version.
 
   So the swipe-down default depends on a non-public call. If the call is missing or throws, the snackbar of rule 39 appears. Not confirmed on a device.
-- **Accessibility service.** `GLOBAL_ACTION_LOCK_SCREEN` is documented as "Action to lock the screen" (API 28). The `isAccessibilityTool` reference says that when the flag is false "system will show a notification after a duration to inform the user about the privacy implications of the service" (rule 31). Confirmed. Whether a service can load with no accessibility event types declared is to be checked when the service is built.
+- **Accessibility service.** `GLOBAL_ACTION_LOCK_SCREEN` is documented as "Action to lock the screen" (API 28). The `isAccessibilityTool` reference says that when the flag is false "system will show a notification after a duration to inform the user about the privacy implications of the service" (rule 31). Confirmed. In the platform source, the system binds an enabled service and runs its global actions whether or not it declares event types.
 - **Restricted settings.** See [settings-backup-onboarding.md](settings-backup-onboarding.md) section 6.
-- **Home press.** The activity-element reference confirms that a `singleTask` activity already at the root of its task, and a `singleTop` activity at the top, receive a new intent through `onNewIntent`. It does not say that the system sends the home intent when Home is pressed with the home app already in front, or how that behaves from recents or in three-button navigation. Rule 13 depends on both. Try them in M3, with gesture and three-button navigation.
-- **Back at rest on home.** The references that were read do not confirm that the system ignores Back on the home activity and shows no back-to-home animation. Tried in M3.
-- **Haptic constants.** Pick the system's gesture-threshold and long-press haptic constants from the current `HapticFeedbackConstants` reference when building. This spec asks only for a light tick and a long-press tick.
+- **Home press.** The activity-element reference confirms that a `singleTask` activity already at the root of its task, and a `singleTop` activity at the top, receive a new intent through `onNewIntent`. It does not say that the system sends the home intent when Home is pressed with the home app already in front, or how that behaves from recents or in three-button navigation. Rule 13 depends on both. Test both with gesture and three-button navigation.
+- **Back at rest on home.** The references do not say what the system does with Back on the home activity. DastLauncher does not depend on it: while it is the home app, the callback of rule 15 takes Back and does nothing.
+- **Haptic constants.** Compose `HapticFeedbackType`: `GestureThresholdActivate` for the gesture threshold, `LongPress` for a long-press, `SegmentTick` for a step, `Confirm` for a finished reply or action and `Reject` for a failure.
 
 ## 7. Data
 
@@ -393,8 +392,6 @@ Checked against developer.android.com on 2026-12-12 unless a row says otherwise.
 ## 10. Open questions
 
 1. **A visible route to the home menu.** The menu opens with a long-press by default or with a key. *Recommended:* add a "Home menu" row beside "Settings" at the end of the app list.
-2. **The shade call.** The default swipe down depends on a hidden platform method (section 6). *Recommended:* keep the default, try it on the maintainer's phone (Android 14) and on an Android 17 emulator in M3, and change the default to Nothing, with a line in the welcome screen, only if it is blocked on either.
-3. **The exclusion cap.** Resolved on 2026-12-22: the home activity is exempt on a phone with Android 14, so the rail excludes its whole strip.
-4. **Home pressed while home.** Rule 13 depends on how the system delivers the press, and the 1500 ms settle time is a guess. *Recommended:* keep the rule, try recents, gesture and three-button navigation in M3, and tune the settle time after the maintainer has used it for a week. If the system gives no reliable signal, remove the binding row from 1.0; Open search stays reachable by the swipe up, the Dast Button and the keyboard.
-5. **Swipe sensitivity.** Grace offers a sensitivity setting. *Recommended:* no setting in 1.0, since the thresholds follow the system; add one only if the maintainer's week of use shows that swipes are missed or fire by mistake.
-6. **Swipe up in a one-column home.** *Decided* (design brief section 4): at rest the list is closed, so a swipe up anywhere on home opens search. Favorites that overflow the screen still scroll, and an open list always scrolls.
+2. **The shade call.** The default swipe down depends on a hidden platform method (section 6). *Recommended:* keep the default, try it on a phone with Android 14 and on an Android 17 emulator, and change the default to Nothing, with a line in the welcome screen, only if it is blocked on either.
+3. **Home pressed while home.** Rule 13 depends on how the system delivers the press, and the 1500 ms settle time is a guess. *Recommended:* keep the rule, try recents, gesture and three-button navigation, and tune the settle time after real use. If the system gives no reliable signal, remove the binding row from 1.0; Open search stays reachable by the swipe up, the Dast Button and the keyboard.
+4. **Swipe sensitivity.** Grace offers a sensitivity setting. *Recommended:* no setting in 1.0, since the thresholds follow the system; add one only if real use shows that swipes are missed or fire by mistake.

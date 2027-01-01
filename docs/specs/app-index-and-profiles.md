@@ -1,6 +1,6 @@
 # App index and profiles
 
-Milestones: M3 (index, sorting, hiding, work profile) and M8 (Private Space). The home, rail and app list, search, app sheet and backup specs read this spec.
+The home, rail and app list, search, app sheet and backup specs read this spec.
 
 ## 1. Purpose
 
@@ -30,7 +30,7 @@ Every surface (favorites, the app list, the rail, search and the app sheet) read
 | DastLauncher's own entry | Yes, in the personal profile | Icon and label | Opens DastLauncher settings (rule 2) |
 | App the system lists as an "app info" entry (it requests permissions, but its launcher activity is turned off) | Yes | Like an ordinary app | The system opens the app's info page |
 | Disabled app | No | Not shown | Returns when it is enabled again (rule 14) |
-| Suspended app (app timer, focus mode, device policy) | Yes | Desaturated; TalkBack reads "paused" (rule 39) | Asks the system to open it; the system shows its own explanation |
+| Suspended app (app timer, focus mode, Extreme Battery Saver, device policy) | Yes | Desaturated; TalkBack reads "paused" (rule 39) | Asks the system to open it; the system shows its own explanation |
 | Archived app (Android 15+) | Yes | Dimmed, with the system's cloud overlay and an "Archived" tag | The system confirms and restores it; an "n %" tag shows the progress until it is installed |
 | App still loading after an incremental install (Android 12+) | Yes | A "n %" tag | Opens; the system handles the wait |
 | App being installed for the first time | No | Not shown | Appears once it is installed (rule 9) |
@@ -45,7 +45,7 @@ Every surface (favorites, the app list, the rail, search and the app sheet) read
    - A readable name is made from the package name if the label is empty, or is only the package name or the app's class name. Android falls back to one of these names when a label cannot be loaded, for example from a notification posted before an update.
    - The readable name is the last part of the package name that is not a generic word such as `com`, `android`, `app` or `debug`, with camel case split and the first letter capitalized (`com.sameerasw.essentials` reads Essentials).
    - The same rule applies everywhere DastLauncher shows another app's name: rows, notifications and their summary, the media card, pinned shortcuts, widgets and icon packs.
-   - A package name is never shown as a name (maintainer feedback, 2026-12-21).
+   - A package name is never shown as a name.
 
 ### Keeping it fresh
 
@@ -77,7 +77,7 @@ Every surface (favorites, the app list, the rail, search and the app sheet) read
 
 20. **Choice:** sorting and sections follow the system language list, not DastLauncher's own UI language. Reason: app labels arrive in the system language, so the sort rules should match them.
 21. Order comes from the platform collator for the first system language. Case and accents only break ties. Digits compare by value, so "Mail 2" comes before "Mail 10".
-22. **Choice:** Latin sections are the basic A to Z only. Reason: the maintainer wants a rail with the plain English alphabet.
+22. **Choice:** Latin sections are the basic A to Z only. Reason: the rail shows the plain English alphabet.
     - Each entry is filed under the section that the platform's alphabetic index assigns to its first character in that language.
     - A Latin section that the language adds on top of A to Z (Czech Č, Ch, Ř, Š and Ž, Polish Ł, Spanish Ñ) folds into its base letter.
     - Inside a section the language's own order still applies, so in Czech "Čtečka" follows every other C name and "Chat" follows "Čtečka".
@@ -145,8 +145,8 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 
 ### State tags on rows
 
-38. **Choice:** rows have no "New" tag. Reason: the person who installed the app already knows it is new, and search's "Recently installed" section ([search.md](search.md) rule 8) finds it again. Maintainer decision, 2026-12-21.
-39. A row shows a text tag only for a state that changes what a tap does and that the icon does not already show: "Archived" and the loading "n %". A suspended app is desaturated and an app in a paused profile is dimmed, with no tag. TalkBack still reads "paused" after the label. Search rows follow the same rule.
+38. **Choice:** rows have no "New" tag. Reason: the person who installed the app already knows it is new, and search's "Recently installed" section ([search.md](search.md) rule 8) finds it again.
+39. A row shows a text tag only for a state that changes what a tap does and that the icon does not already show: "Archived" and the loading "n %". A suspended app has a gray icon at 60 % opacity and its label in the muted tone (`onWallpaperVariant` on Home). An app in a paused profile is dimmed. Neither has a tag. TalkBack still reads "paused" after the label. Search rows follow the same rule.
 40. The app sheet keeps its state tags and state line ([app-popup.md](app-popup.md) rows 1 and 2), because that is where the user goes for an app's details.
 
 ### Work profile
@@ -175,7 +175,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 ### Uninstall and app info
 
 58. The app sheet offers "App info" for every entry. It opens the system's app details page for that app in its profile.
-59. The app sheet offers "Uninstall" for every app that is not part of the system image. It opens the system's uninstall confirmation for that app in its profile. DastLauncher never uninstalls without that confirmation.
+59. The app sheet offers "Uninstall" for every app that is not part of the system image, and for a system app with an update installed over it (the system then removes the updates). It opens the system's uninstall confirmation for that app in its profile. DastLauncher never uninstalls without that confirmation.
 60. Canceling leaves everything as it was. After confirmation, the entry is gone from every surface within 1 s of the removal event (rule 9). When a package has several entries, they are all removed.
 61. When device policy or a work-profile restriction forbids uninstalling, the system's dialog explains why.
 
@@ -185,7 +185,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 
 ### Private Space in memory
 
-63. **Private entries never reach a disk cache or the image loader's memory cache.** A private entry's icon is requested with the loader's memory cache policy disabled and the disk cache policy disabled. So the icon exists only in the index's own private state and in the composable that draws it. (The app-icon loader already has no disk cache; the memory policy is the new part.) As a second guard, when the space locks, the loader's memory cache entries for the private profile are removed by key, not by clearing the whole cache.
+63. **Private entries never reach a disk cache or the image loader's memory cache.** A private entry's icon is requested with the loader's memory cache policy disabled and the disk cache policy disabled. So the icon exists only in the index's own private state and in the composable that draws it. (The app-icon loader has no disk cache.) As a second guard, when the space locks, the loader's memory cache entries for the private profile are removed by key, not by clearing the whole cache.
 64. **Eviction on lock.** The platform sends `ACTION_PROFILE_UNAVAILABLE` for the private profile when quiet mode is turned on for it, and only to registered receivers. On this broadcast, the index drops every private entry, the icon state, the shortcut cache and any open private app sheet within the 1 s of rule 53. The receiver is registered while the process is alive. A process that starts while the space is locked starts without private entries.
 65. **No content in text form.** The private-space model and every private entry override `toString()` to print only a type name and a count. The same applies to the entry's shortcut and badge types. The reason and the test are the same as in notifications spec rule 36. Private apps cannot be favorited, put in folders, hidden, renamed, given a custom icon or counted in usage (rule 56). There is no override to store, so nothing can reach the database, the settings store or an export.
 
@@ -235,24 +235,25 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 | States | `ApplicationInfo.FLAG_SUSPENDED` (24), `isArchived` (35), `FLAG_SYSTEM`; `LauncherActivityInfo.getFirstInstallTime` (21), `getLoadingProgress` (31) | 21–35 |
 | Archived apps | The system's cloud overlay and unarchive confirmation are on by default (`LauncherApps.ArchiveCompatibilityParams`); we keep both | 35 |
 | Restore progress | `registerPackageInstallerSessionCallback`, `getAllPackageInstallerSessions` (29); `SessionInfo.isUnarchival` (35) | 29 |
-| Uninstall | `Intent.ACTION_DELETE` with the package URI; `REQUEST_DELETE_PACKAGES` (normal, 26). `ACTION_UNINSTALL_PACKAGE` has been deprecated since 29 | 26 |
+| Uninstall | `Intent.ACTION_DELETE` with the package URI and the profile in `Intent.EXTRA_USER`; `REQUEST_DELETE_PACKAGES` (normal, 26). `ACTION_UNINSTALL_PACKAGE` has been deprecated since 29 | 26 |
 | Badge and spoken profile | `LauncherActivityInfo.getBadgedIcon`, `PackageManager.getUserBadgedLabel` | 21 |
 | Sorting | `android.icu.text.Collator` and `RuleBasedCollator.setNumericCollation`; `AlphabeticIndex` with `addLabels`, `getBucketIndex` and `buildImmutableIndex`; `android.icu.lang.UScript` (all 24); `Transliterator` with `getAvailableIDs` (29) | 24–29 |
 
 Android 15's launcher requirements are confirmed on the behavior changes page: a separate container, the ability to hide and show it, lock and unlock, and nothing visible or searchable while locked.
 
-**Package visibility.** Recommendation: no `QUERY_ALL_PACKAGES`, which matches the locked plan decision.
+**Package visibility.** DastLauncher does not use `QUERY_ALL_PACKAGES`.
 
 - App list: the platform source shows that `LauncherApps` results and callbacks are filtered by package visibility; the documentation does not say so. A `<queries>` intent for `MAIN` with `LAUNCHER` makes every app that has a launcher activity visible, which is what the index needs.
 - Icon packs: `<queries>` intents for the actions that icon packs declare, listed in the customization spec.
-- Weather: a `<queries>` package or provider entry for each supported weather app, listed in the glance spec.
+- Weather: no entry of its own. Any installed app may send the weather broadcast (glance spec rule 19), and the launcher entry above makes weather apps visible.
 - Install sessions: the documentation says session details need the package named in `<queries>`, `QUERY_ALL_PACKAGES`, or ownership of the session. This is why rule 3 exists.
 - Play policy limits `QUERY_ALL_PACKAGES` to uses such as device search, antivirus apps, file managers and browsers, and rejects it "when the required task can be done with a less broad app-visibility method". Here it can.
 
-**Not confirmed in official documentation** (to be verified on the emulator in M3 or M8):
+**Uninstalling.** The documentation names `REQUEST_DELETE_PACKAGES` only for the deprecated action and for `PackageInstaller.uninstall`. In the platform source, one activity handles both actions: it requires the permission from target SDK 28 and reads the profile from `Intent.EXTRA_USER`, for the user's own profiles only.
+
+**Not confirmed in official documentation** (to check on an emulator):
 
 - That `LauncherApps` is visibility-filtered, and that the launcher-intent query also reveals archived apps.
-- That `ACTION_DELETE` requires `REQUEST_DELETE_PACKAGES` (the documentation names only the deprecated action and `PackageInstaller.uninstall`), and that it honors a profile extra for work and private apps.
 - What the system shows when a paused work app is launched (rule 46).
 - What `getPrivateSpaceSettingsIntent` does when no space exists, and which settings page rule 55 should open on Android 15.
 - That every device ships the Han, Kana, Hangul, Greek and Arabic transliterators. They are checked at runtime, and if one is missing, the names go to "#".
@@ -292,7 +293,7 @@ Android 15's launcher requirements are confirmed on the behavior changes page: a
 16. Unlock the space, launch a private app, lock the space, kill the process and export a backup. After these steps, no private package name or label appears anywhere in the database, settings, files, cache directories, logs or the export (grep).
 17. On Android 16+ with the system's hide setting on, the locked space shows no header, and searching "soukromý prostor" offers unlock.
 18. An archived app shows the archived look; a tap leads to the system confirmation and an "n %" tag, then the normal look.
-19. Uninstall opens the system dialog: Cancel changes nothing, and confirming removes the entry. A system app offers no Uninstall.
+19. Uninstall opens the system dialog: Cancel changes nothing, and confirming removes the entry. A system app without an installed update offers no Uninstall.
 20. TalkBack reads "Gmail, work, paused" for a paused work app.
 21. The merged manifest contains no `QUERY_ALL_PACKAGES` and no `INTERNET` (build check).
 22. A scripted private-space session (unlock, scroll, launch, lock) leaves the following:
@@ -307,14 +308,12 @@ Android 15's launcher requirements are confirmed on the behavior changes page: a
 - Filing CJK names by the app's English label.
 - Japanese kana-row sections and readings for kanji (kanji in a non-Japanese language take Mandarin readings).
 - A recently-installed section.
-- "Uninstall updates" for system apps.
 - The platform app lock.
 - Special handling of clone profiles beyond the badge.
 - A user-defined letter mapping.
 
 ## 10. Open questions
 
-1. **Czech letters on the rail.** Decided 2026-12-18: the rail shows the basic A to Z; Č, Ch, Ř, Š and Ž fold into C, C, R, S and Z (rule 22).
-2. **Readable Cyrillic romanization.** ICU's ISO 9 style files "Яндекс" under A (Â). A readable scheme (Я becomes Ya) would need our own tables. Recommended: ship ICU's output in 1.0.
-3. **`QUERY_ALL_PACKAGES` in the F-Droid build**, only to show first-time installs. Recommended: no; one manifest for every channel.
-4. **Retention.** 30 days for tombstones. Recommended: as written.
+1. **Readable Cyrillic romanization.** ICU's ISO 9 style files "Яндекс" under A (Â). A readable scheme (Я becomes Ya) would need our own tables. Recommended: ship ICU's output in 1.0.
+2. **`QUERY_ALL_PACKAGES` in the F-Droid build**, only to show first-time installs. Recommended: no; one manifest for every channel.
+3. **Retention.** 30 days for tombstones. Recommended: as written.

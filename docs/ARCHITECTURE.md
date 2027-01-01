@@ -2,7 +2,7 @@
 
 ## Decisions
 
-These choices are settled. Changing one needs the maintainer's agreement first.
+These choices are settled. To propose a change, open an issue first.
 
 | Area | Choice |
 |---|---|
@@ -28,7 +28,7 @@ These choices are settled. Changing one needs the maintainer's agreement first.
 
 - **Unidirectional data flow.** A screen is `Screen(state, onEvent)`; its ViewModel exposes one `StateFlow<UiState>`.
 - **Data modules expose interfaces and `Flow`s.** Implementations are `internal` and bound with Hilt.
-- **Nothing sensitive is persisted.** Notification content, contacts matched in search and Private Space apps stay in memory and never reach disk, logs or backups.
+- **Nothing sensitive is persisted.** Notification content, the names, numbers and photos of contacts, and Private Space apps stay in memory and never reach disk, logs or backups. Search keeps Android's lookup key of a contact that the user opened, for ranking, and never exports it.
 - **Every persistent store is resettable.** It registers a `ResettableStore` with `InstallResetRegistry`, so data restored from another install is discarded. `StoreRegistrationTest` enforces this.
 
 ## Modules
@@ -70,6 +70,7 @@ feature/
   usagebreaker/ the pause screen before a flagged app opens
   widgets/      widget hosting, picker, placement, stacks and resizing
 docs/
+  proposals/    planned features that do not exist yet
   specs/        functional specs, one per area
 ```
 

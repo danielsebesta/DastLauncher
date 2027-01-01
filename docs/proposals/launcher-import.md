@@ -1,13 +1,11 @@
 # Importing a layout from another launcher
 
-Status: planned for **1.1**. It is deliberately not in 1.0.
+Status: planned for **1.1**, not part of 1.0.
 
-- Niagara cannot be read at all (rule 11). Instead, the setup guide offers a quick way to rebuild its list.
-- The 1.0 release ships a clean `main`. Reverse engineering other apps' formats and their edge cases would put the
-  release at risk, with no gain before the first phone test.
+Niagara cannot be read at all (rule 11). Instead, the setup guide offers a quick way to rebuild its list.
 
-Sources: [settings, backup and onboarding](settings-backup-onboarding.md),
-[icon packs](icon-packs.md).
+Sources: [settings, backup and onboarding](../specs/settings-backup-onboarding.md),
+[icon packs](../specs/icon-packs.md).
 
 ## 1. Purpose
 
@@ -39,10 +37,9 @@ It never takes how the home screen looks.
 ### Preview and write
 
 4. Before anything is written, the preview states the result: "Found 8 favorites, 3 folders, 14 hidden apps and one
-   icon pack — import?" It has the same section toggles that the backup restore uses.
+   icon pack. Import?" It has the same section toggles that the backup restore uses.
 5. Apps that are not installed are listed as skipped, with their label and package. They are never written.
-6. An icon pack that is not installed is skipped, with one line about it. An installed one becomes the
-   `ICON_PACK_PACKAGES` setting.
+6. An icon pack that is not installed is skipped, with one line about it. An installed one becomes the chosen icon pack.
 7. The import replaces the sections it covers and does not change the rest of the current layout. If the user already
    has favorites, the preview says so and offers to keep the current ones instead.
 8. Every failure has its own sentence: unreadable archive, no layout found, a newer format version, and a file over
@@ -66,27 +63,23 @@ It never takes how the home screen looks.
     - Two backups of the same layout share no more bytes than random data does.
 
     Only Niagara has the key. So there is no reader, and none may be written that needs a key taken from another app.
-    DastLauncher recognizes the header and says so in one sentence, both in the backup import and in the setup guide.
-    It offers the default and most used apps to tick instead
-    ([settings, backup and onboarding](settings-backup-onboarding.md) rule S4). If Niagara ever offers an open export,
-    this is the rule to change.
+    The app already recognizes the header and says so in one sentence, both in the backup import and in the setup guide.
+    The guide offers the default and most used apps to tick instead
+    ([settings, backup and onboarding](../specs/settings-backup-onboarding.md) rules 52 and S4).
+    If Niagara ever offers an open export, this is the rule to change.
 12. **Small open-source launchers (Kvaesitso, KISS, Olauncher)**: their formats can be read in their repositories, so
     each reader is a small module for favorites, hidden apps, and tags or folders. Kvaesitso documents its backup and
     setup files. Use the documented format, not an internal one.
 
-### Shape in the code
+### How it fits the backup
 
-13. The backup module already models these five things, and it already validates, previews and applies them. So an
-    import is a decoder, not a second storage path.
-    - A reader fills `BackupLayout` (`Favourite`, `BackupFolder`, `AppRename`, `HiddenApp`, `IconChoice`) and the
-      `ICON_PACK_PACKAGES` setting.
-    - It wraps the result in a `BackupDocument` that names the sections it filled.
-    - The intermediate type is `ExternalImportPlan` in `data/backup/external`. It is not persisted.
-14. `planBackupImport` then does what it already does for a backup file: it drops packages that are missing on this
-    phone, resolves profiles, counts what fits and reports each skip with a reason. `BackupPreviewData` and
-    `BackupApplier` render the preview and write the layout. So the import shares the backup's confirmation and undo,
-    and there is no second, parallel screen.
-15. Only one part is really new: a source picker and the readers themselves.
+13. The backup already describes these five things, and it already validates, previews and applies them. So an import
+    only decodes a file into a backup that names the sections it filled. It is not a second way to store a layout, and
+    the decoded result is never saved.
+14. From there the import of a DastLauncher backup does the rest: it drops packages that are missing on this phone,
+    resolves profiles, counts what fits and reports each skip with a reason. So the import shares the backup's
+    preview, confirmation and undo, and there is no second, parallel screen.
+15. The new parts are a source picker and the readers.
 
 ## 3. States
 
@@ -153,7 +146,7 @@ It never takes how the home screen looks.
 5. An entry named `../../escape` makes the reader refuse the archive. The same happens for a 100 MB entry, a
    1 000-entry archive, an SQLite file that is not a database, and XML that declares a DTD.
 6. A package that is not installed appears in the skipped list and is not written.
-7. A planner test proves that the import produces the same `ImportPlan` as a native backup with the same five sections.
+7. A test proves that the import produces the same plan as a DastLauncher backup with the same five sections.
 8. Screenshot tests cover the preview with counts, the refusal state and the Settings row.
 9. `tools/check-translations.py` stays at 0 problems, and the new strings exist in all 15 languages.
 
@@ -168,12 +161,11 @@ It never takes how the home screen looks.
 
 ## 10. Open questions
 
-1. **Niagara.** Settled: rule 11.
-2. **Lawnchair variants.** The database name changed between Lawnchair generations. *Recommended:* accept both
+1. **Lawnchair variants.** The database name changed between Lawnchair generations. *Recommended:* accept both
    names and pick the first database that contains a workspace table.
-3. **Kvaesitso and KISS versioning.** Their formats are public but can still change. *Recommended:* one reader per
+2. **Kvaesitso and KISS versioning.** Their formats are public but can still change. *Recommended:* one reader per
    project, and each reader refuses a version it does not know.
-4. **Work profile and Private Space.** Other launchers may include work apps. *Recommended:* import them as skipped
+3. **Work profile and Private Space.** Other launchers may include work apps. *Recommended:* import them as skipped
    items, with a line that names the profile, because Private Space data is never carried over.
-5. **Where the picker is in the flow.** *Recommended:* the Origin step of the setup guide and Settings > Backup,
+4. **Where the picker is in the flow.** *Recommended:* the Origin step of the setup guide and Settings > Backup,
    one row, no second step.

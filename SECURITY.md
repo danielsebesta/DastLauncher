@@ -1,52 +1,28 @@
 # Security policy
 
-DastLauncher is a strictly offline Android launcher: it declares no
-`INTERNET` permission, has no accounts, and sends no telemetry. This
-rules out many kinds of network vulnerabilities, but local issues
-are still important. An example is anything that could leak
-notification content, usage data, contacts matched in search, or
-Private Space apps to another app, or to a backup or log the user did
-not choose.
+## Supported versions
+
+Only the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) gets security fixes. Fixes ship in a new release, and older versions are not patched.
 
 ## Reporting a vulnerability
 
-Please report security issues privately through GitHub's private
-vulnerability reporting for this repository:
+Please do not open a public issue. [Report it privately on GitHub](https://github.com/danielsebesta/DastLauncher/security/advisories/new) instead. Only you and the maintainer can see the report.
 
-1. Open the repository on GitHub.
-2. Go to the **Security** tab.
-3. Choose **Report a vulnerability** and describe the issue there.
+Include:
 
-That creates a private advisory visible only to the reporter and the
-maintainer. Please do not open a public issue for a security problem,
-and do not include other people's personal data (notification text,
-contact details, screenshots of a Private Space) in a report — a
-minimal reproduction with dummy data is enough.
+- the app version or commit
+- your device and Android version
+- the steps to reproduce the problem
+- the data or permission that is exposed
 
-Useful reports include: the app version or commit, the Android
-version and device, the exact steps to reproduce, and what data or
-boundary you believe is exposed. Reports about the absence of
-network access, or about features working as documented in
-`docs/privacy.md`, are not vulnerabilities.
+Use made-up data in your example. Leave out real notifications, contacts and screenshots of a Private Space.
 
-## Supported versions
+## What counts
 
-Only the latest
-[release](https://github.com/danielsebesta/DastLauncher/releases/latest)
-gets security fixes. A fix ships in a new release; older versions are
-not patched. If you can, check that the problem is still there in the
-latest release before you report it.
+DastLauncher has no internet permission, no accounts and no telemetry, so most reports will be about data on the phone. We want to hear about anything that leaks notification content, usage data, contacts or Private Space apps to another app, a log or a backup the user did not choose. Signing keys or release credentials found in this repository count too.
 
-## Scope notes
+These are not vulnerabilities in DastLauncher:
 
-- The launcher cannot protect data from a compromised operating
-  system, a rooted device, or someone who can unlock the phone.
-  Private Space support is about not surfacing private-profile apps
-  and content in the launcher UI. It does not protect them like a
-  secure vault.
-- Backups are user-controlled files. Their protection depends on the
-  password the user sets and where the user stores the file; see
-  `docs/privacy.md`.
-- Signing keys and release credentials are never stored in this
-  repository. A report claiming to have found one here is welcome
-  via the private channel above.
+- Data exposed by a rooted or compromised system, or by someone who can unlock the phone. DastLauncher keeps Private Space apps out of sight, but it can't protect them from someone who has access to the phone.
+- A backup that someone else can read because it has no password or a weak one. See the [privacy policy](docs/privacy.md).
+- Behavior described in the privacy policy.

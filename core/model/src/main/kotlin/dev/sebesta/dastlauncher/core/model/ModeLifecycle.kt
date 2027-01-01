@@ -7,6 +7,8 @@ sealed interface ModeLifecycleEvent {
 
     data class TagDiscovered(val tagId: String, val atMs: Long) : ModeLifecycleEvent
 
+    data object TagModeEnded : ModeLifecycleEvent
+
     data object BoundaryFired : ModeLifecycleEvent
 
     data object ModesOrPinChanged : ModeLifecycleEvent
@@ -73,7 +75,10 @@ object ModeLifecycle {
 
         is ModeLifecycleEvent.TagDiscovered -> afterTag(state, event, modes, manualModeId)
 
-        ModeLifecycleEvent.BoundaryFired, ModeLifecycleEvent.ClockChanged -> state.copy(nfcActiveModeId = null)
+        ModeLifecycleEvent.TagModeEnded,
+        ModeLifecycleEvent.BoundaryFired,
+        ModeLifecycleEvent.ClockChanged,
+        -> state.copy(nfcActiveModeId = null)
 
         ModeLifecycleEvent.ModesOrPinChanged ->
             if (manualModeId != null) state.copy(nfcActiveModeId = null) else state.withoutUnboundTagMode(modes)

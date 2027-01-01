@@ -44,6 +44,7 @@ import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.ShortcutPicture
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
+import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
@@ -174,6 +175,7 @@ class HomeViewModel @Inject internal constructor(
     private val modesStore: ModesStore,
     private val modesOverride: ModesOverrideStore,
     private val doNotDisturb: DoNotDisturbSource,
+    private val focusMode: ActiveFocusMode,
     private val returnPolicy: LaunchReturnPolicy,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
@@ -564,6 +566,7 @@ class HomeViewModel @Inject internal constructor(
 
     private fun applyModeChoice(choice: HomeEvent.ModeChosen) {
         nfcActiveModeId.value = null
+        if (choice.modeId == null) focusMode.endTagMode()
         viewModelScope.launch {
             val duration = choice.duration
             val modeId = choice.modeId

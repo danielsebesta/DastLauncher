@@ -5,4 +5,6 @@ import kotlinx.coroutines.flow.StateFlow
 
 interface ActiveFocusMode {
     val mode: StateFlow<LauncherMode?>
+
+    fun endTagMode()
 }

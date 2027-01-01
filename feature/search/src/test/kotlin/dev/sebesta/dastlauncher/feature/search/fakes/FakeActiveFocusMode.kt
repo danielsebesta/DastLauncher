@@ -6,4 +6,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 
 internal class FakeActiveFocusMode : ActiveFocusMode {
     override val mode = MutableStateFlow<LauncherMode?>(null)
+
+    override fun endTagMode() = Unit
 }

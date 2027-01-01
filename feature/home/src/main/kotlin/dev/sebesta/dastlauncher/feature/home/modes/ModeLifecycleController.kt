@@ -93,6 +93,10 @@ class ModeLifecycleController @Inject constructor(
         scope.launch { dispatch(ModeLifecycleEvent.TagDiscovered(tagId, atMs)) }
     }
 
+    override fun endTagMode() {
+        scope.launch { dispatch(ModeLifecycleEvent.TagModeEnded) }
+    }
+
     suspend fun handleBoundaryFired() {
         start()
         if (!snapshotLoaded) {

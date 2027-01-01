@@ -509,6 +509,8 @@ class InMemoryRowNotificationsSourceTest {
 
     private fun focusOn(selected: LauncherMode?) = object : ActiveFocusMode {
         override val mode = MutableStateFlow(selected)
+
+        override fun endTagMode() = Unit
     }
 
     private fun quietRouter(delivery: FakeQuietDelivery, focus: ActiveFocusMode = focusOn(null)): QuietRouting {

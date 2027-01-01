@@ -220,4 +220,15 @@ class ModeLifecycleTest {
         )
         assertEquals("quiet", first.active.mode?.id)
     }
+
+    @Test
+    fun `choosing automatic ends the tag mode and the schedule takes over`() {
+        val tapped = step(foregrounded(), ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 10_000))
+        assertEquals("evening", tapped.active.mode?.id)
+
+        val ended = step(tapped.state, ModeLifecycleEvent.TagModeEnded, minute = 10 * 60)
+        assertNull(ended.state.nfcActiveModeId)
+        assertEquals("work", ended.active.mode?.id)
+        assertEquals(ModeActivation.Schedule, ended.active.activation)
+    }
 }

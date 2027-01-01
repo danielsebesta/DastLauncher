@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.apps.PrivateSpaceActions
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
+import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.media.MediaPlaybackRepository
@@ -81,6 +82,7 @@ internal fun testHomeViewModel(
     ),
     modesStore: ModesStore = InMemoryModesStore(),
     modesOverride: ModesOverrideStore = FakeModesOverrideStore(),
+    focusMode: ActiveFocusMode = FakeActiveFocusMode(),
 ): HomeViewModel = HomeViewModel(
     appIndex = appIndex,
     library = library,
@@ -117,6 +119,7 @@ internal fun testHomeViewModel(
     modesStore = modesStore,
     modesOverride = modesOverride,
     doNotDisturb = DoNotDisturbOff,
+    focusMode = focusMode,
     returnPolicy = returnPolicy,
 )
 

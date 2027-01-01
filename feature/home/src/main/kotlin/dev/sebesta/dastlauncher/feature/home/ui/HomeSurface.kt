@@ -10,7 +10,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.absolutePadding
@@ -59,9 +58,6 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
-import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
-import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
-import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
 import kotlin.math.max
 
 private const val HEADER_ORDER = -1f
@@ -403,47 +399,6 @@ private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float, fad
     val top = if (reducedMotion) 0f else with(density) { HomeTokens.TopFade.toPx() }
     val bottom = if (reducedMotion) 0f else max(with(density) { HomeTokens.BottomFade.toPx() }, bottomInset)
     return columnEdgeFades(topHeight = top, bottomHeight = bottom, fadeBottom = fadeBottom)
-}
-
-private fun leadingCard(
-    state: HomeUiState.Ready,
-    gestures: HomeGestures,
-    onEvent: (HomeEvent) -> Unit,
-    tracked: Boolean = true,
-): (@Composable () -> Unit)? {
-    val media = state.mediaCard
-    val suggestion = state.musicSuggestion
-    if (media == null && suggestion == null && !state.showNotHomeCard) return null
-    return {
-        Column {
-            media?.let { card ->
-                MediaCard(
-                    state = card.toCardState(),
-                    onEvent = { action ->
-                        val bounds = if (action == MediaCardEvent.OpenSession) gestures.mediaCardBounds() else null
-                        onEvent(HomeEvent.MediaCardAction(action, bounds))
-                    },
-                    modifier = if (tracked) {
-                        Modifier.onGloballyPositioned { gestures.mediaCard = it }
-                    } else {
-                        Modifier
-                    },
-                )
-            }
-            suggestion?.let {
-                MusicAppSuggestionCard(
-                    suggestion = it,
-                    onEvent = { event -> onEvent(HomeEvent.MusicSuggestionEvent(event)) },
-                )
-            }
-            if (state.showNotHomeCard) {
-                NotHomeCard(
-                    onSetAsHome = { onEvent(HomeEvent.SetAsHomeRequested) },
-                    onDismiss = { onEvent(HomeEvent.NotHomeCardDismissed) },
-                )
-            }
-        }
-    }
 }
 
 @Composable

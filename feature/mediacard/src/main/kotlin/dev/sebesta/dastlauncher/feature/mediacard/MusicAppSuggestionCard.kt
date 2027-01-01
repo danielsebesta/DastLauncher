@@ -1,10 +1,9 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,8 +20,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -30,7 +27,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import androidx.compose.ui.unit.IntSize
+import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -38,7 +36,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperCardSurface
 import dev.sebesta.dastlauncher.data.media.HeadphoneKind
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
-import kotlinx.coroutines.flow.StateFlow
 
 @Composable
 fun MusicAppSuggestionCard(
@@ -46,32 +43,17 @@ fun MusicAppSuggestionCard(
     onEvent: (MusicAppSuggestionEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    ExpressiveMotion {
-        val enter =
-            fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()) +
-                slideInVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()) { it / 2 }
-        val exit =
-            fadeOut(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()) +
-                slideOutVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()) { it / 2 }
-        AnimatedVisibility(
-            visible = suggestion != null,
-            enter = enter,
-            exit = exit,
-            modifier = modifier,
-        ) {
-            suggestion?.let { SuggestionBody(suggestion = it, onEvent = onEvent) }
-        }
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
+    RetainedAnimatedVisibility(
+        value = suggestion,
+        enter = fadeIn(effects) + expandVertically(spatial),
+        exit = fadeOut(effects) + shrinkVertically(spatial),
+        modifier = modifier,
+        label = "music suggestion",
+    ) { shown ->
+        SuggestionBody(suggestion = shown, onEvent = onEvent)
     }
-}
-
-@Composable
-fun MusicAppSuggestionCard(
-    suggestion: StateFlow<MusicAppSuggestion?>,
-    onEvent: (MusicAppSuggestionEvent) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val current by suggestion.collectAsState()
-    MusicAppSuggestionCard(suggestion = current, onEvent = onEvent, modifier = modifier)
 }
 
 @Composable

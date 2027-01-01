@@ -29,13 +29,3 @@ private fun MusicAppSuggestionBluetoothPreview() {
         }
     }
 }
-
-@PreviewMediaCardConditions
-@Composable
-private fun MusicAppSuggestionHiddenPreview() {
-    MediaCardPreviewTheme {
-        Box(modifier = Modifier.padding(Spacing.Large).fillMaxWidth()) {
-            MusicAppSuggestionCard(suggestion = null, onEvent = {})
-        }
-    }
-}

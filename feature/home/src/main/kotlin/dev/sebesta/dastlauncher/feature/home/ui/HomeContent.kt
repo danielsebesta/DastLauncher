@@ -78,7 +78,7 @@ internal fun HomeContent(
     val itemIndexes = rememberHomeItemIndexes(state, widget != null)
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)
     val privateHeader = privateSpaceHeaderIndex(
-        leadingItems = (if (state.hasLeadingCard()) 1 else 0) +
+        leadingItems = LEADING_CARD_ITEMS +
             (if (widget != null) 1 else 0),
         favouriteCount = state.favouriteItems.size,
         sections = state.sections,
@@ -341,13 +341,11 @@ private fun rememberHomeItemIndexes(
     state: HomeUiState.Ready,
     hasWidget: Boolean,
 ): List<Int> {
-    val hasLeadingCard = state.hasLeadingCard()
     val privateItems = state.privateSpace?.let { space ->
         1 + if (state.privateSection.expanded) space.entries.size else 0
     } ?: 0
     val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) + privateItems
     return remember(
-        hasLeadingCard,
         hasWidget,
         state.favouriteItems.size,
         state.suggestedApps.size,
@@ -355,7 +353,7 @@ private fun rememberHomeItemIndexes(
         trailingBeforeSettings,
     ) {
         entryItemIndexes(
-            leadingItems = (if (hasLeadingCard) 1 else 0) + (if (hasWidget) 1 else 0),
+            leadingItems = LEADING_CARD_ITEMS + (if (hasWidget) 1 else 0),
             state.favouriteItems.size,
             state.sections,
             suggestionCount = state.suggestedApps.size,
@@ -364,5 +362,4 @@ private fun rememberHomeItemIndexes(
     }
 }
 
-private fun HomeUiState.Ready.hasLeadingCard(): Boolean =
-    showNotHomeCard || mediaCard != null || musicSuggestion != null
+private const val LEADING_CARD_ITEMS = 1

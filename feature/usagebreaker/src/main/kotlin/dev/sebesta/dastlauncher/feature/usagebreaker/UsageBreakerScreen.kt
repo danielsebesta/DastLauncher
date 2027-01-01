@@ -39,7 +39,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -48,28 +47,28 @@ import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreathPhase
 @Composable
 fun UsageBreakerScreen(
     state: UsageBreakerUiState,
+    progress: () -> Float,
+    breathScale: () -> Float,
     onEvent: (UsageBreakerEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     BackHandler { onEvent(UsageBreakerEvent.NotNow) }
-    ExpressiveMotion {
-        Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .padding(Spacing.ExtraLarge)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                if (state.canOpenAnyway) Spacer(modifier = Modifier.weight(1f))
-                PauseHeading(state)
-                if (!state.canOpenAnyway) PauseCountdown(state)
-                Spacer(modifier = Modifier.weight(1f))
-                Spacer(modifier = Modifier.height(Spacing.ExtraLarge))
-                PauseActions(state, onEvent)
-            }
+    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .padding(Spacing.ExtraLarge)
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (state.canOpenAnyway) Spacer(modifier = Modifier.weight(1f))
+            PauseHeading(state)
+            if (!state.canOpenAnyway) PauseCountdown(state, progress, breathScale)
+            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(Spacing.ExtraLarge))
+            PauseActions(state, onEvent)
         }
     }
 }
@@ -89,9 +88,9 @@ private fun PauseHeading(state: UsageBreakerUiState) {
 }
 
 @Composable
-private fun PauseCountdown(state: UsageBreakerUiState) {
+private fun PauseCountdown(state: UsageBreakerUiState, progress: () -> Float, breathScale: () -> Float) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        BreathCircle(state)
+        BreathCircle(state.remainingSeconds, breathScale)
         Text(
             text = stringResource(
                 if (state.breathPhase == BreathPhase.Inhale) {
@@ -106,14 +105,14 @@ private fun PauseCountdown(state: UsageBreakerUiState) {
         val progressDescription = stringResource(state.reason.progress, state.appLabel)
         val secondsDescription = stringResource(R.string.usagebreaker_seconds_remaining, state.remainingSeconds)
         LinearProgressIndicator(
-            progress = { state.progress },
+            progress = progress,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = Spacing.Large)
                 .semantics {
                     contentDescription = progressDescription
                     stateDescription = secondsDescription
-                    progressBarRangeInfo = ProgressBarRangeInfo(state.progress, 0f..1f)
+                    progressBarRangeInfo = ProgressBarRangeInfo(state.progressInSeconds, 0f..1f)
                 },
         )
     }
@@ -150,7 +149,7 @@ private fun PauseActions(state: UsageBreakerUiState, onEvent: (UsageBreakerEvent
 }
 
 @Composable
-private fun BreathCircle(state: UsageBreakerUiState) {
+private fun BreathCircle(remainingSeconds: Int, breathScale: () -> Float) {
     Box(
         modifier = Modifier
             .padding(vertical = Spacing.ExtraExtraLarge)
@@ -164,14 +163,15 @@ private fun BreathCircle(state: UsageBreakerUiState) {
                 .sizeIn(minWidth = UsageBreakerTokens.BreathCircle, minHeight = UsageBreakerTokens.BreathCircle)
                 .squareAtLeast()
                 .graphicsLayer {
-                    scaleX = state.breathScale
-                    scaleY = state.breathScale
+                    val scale = breathScale()
+                    scaleX = scale
+                    scaleY = scale
                 }
                 .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = stringResource(R.string.usagebreaker_seconds_remaining, state.remainingSeconds),
+                text = stringResource(R.string.usagebreaker_seconds_remaining, remainingSeconds),
                 style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier
@@ -197,11 +197,12 @@ private fun UsageBreakerScreenPreview() {
             state = UsageBreakerUiState(
                 appLabel = "News",
                 remainingSeconds = 3,
-                progress = 0.4f,
+                progressInSeconds = 0.4f,
                 canOpenAnyway = false,
                 breathPhase = BreathPhase.Inhale,
-                breathScale = 1.05f,
             ),
+            progress = { 0.4f },
+            breathScale = { 1.05f },
             onEvent = {},
         )
     }

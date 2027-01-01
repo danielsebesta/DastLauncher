@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.usagebreaker
 
 import android.content.Context
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,18 +51,25 @@ class UsageBreakerScreenTest {
     private fun state(canOpenAnyway: Boolean) = UsageBreakerUiState(
         appLabel = "News",
         remainingSeconds = if (canOpenAnyway) 0 else 3,
-        progress = if (canOpenAnyway) 1f else 0.4f,
+        progressInSeconds = if (canOpenAnyway) 1f else 0.4f,
         canOpenAnyway = canOpenAnyway,
         breathPhase = BreathPhase.Inhale,
-        breathScale = 1f,
     )
 
-    private fun show(canOpenAnyway: Boolean) {
-        compose.setContent {
-            DastLauncherTheme {
-                UsageBreakerScreen(state(canOpenAnyway), onEvent = { events += it })
-            }
+    @Composable
+    private fun Screen(state: UsageBreakerUiState) {
+        DastLauncherTheme {
+            UsageBreakerScreen(
+                state,
+                progress = { state.progressInSeconds },
+                breathScale = { 1f },
+                onEvent = { events += it },
+            )
         }
+    }
+
+    private fun show(canOpenAnyway: Boolean) {
+        compose.setContent { Screen(state(canOpenAnyway)) }
     }
 
     @Test
@@ -76,12 +84,7 @@ class UsageBreakerScreenTest {
     @Test
     fun leavingAModeSpeaksAboutTheModeAndNotAboutAnApp() {
         compose.setContent {
-            DastLauncherTheme {
-                UsageBreakerScreen(
-                    state(canOpenAnyway = true).copy(appLabel = "Detox", reason = PauseReason.LeaveMode),
-                    onEvent = { events += it },
-                )
-            }
+            Screen(state(canOpenAnyway = true).copy(appLabel = "Detox", reason = PauseReason.LeaveMode))
         }
 
         compose.onNodeWithText("You can leave Detox mode now").assertIsDisplayed()
@@ -133,9 +136,7 @@ class UsageBreakerScreenTest {
             CompositionLocalProvider(
                 LocalDensity provides Density(density.density, fontScale = FONT_SCALE_DOUBLE),
             ) {
-                DastLauncherTheme {
-                    UsageBreakerScreen(state(canOpenAnyway), onEvent = { events += it })
-                }
+                Screen(state(canOpenAnyway))
             }
         }
     }
@@ -174,9 +175,7 @@ class UsageBreakerScreenTest {
     fun finishingReplacesTheCountdownWithOnePoliteAnnouncementAndWaitsForAChoice() {
         var finished by mutableStateOf(false)
         compose.setContent {
-            DastLauncherTheme {
-                UsageBreakerScreen(state(finished), onEvent = events::add)
-            }
+            Screen(state(finished))
         }
         compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_in)).assertIsDisplayed()
         finished = true

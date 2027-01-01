@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.usagebreaker.logic
 
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -36,7 +37,10 @@ class BreakerCountdown(
         get() = (elapsed / duration).toFloat().coerceIn(0f, 1f)
 
     val remainingSeconds: Int
-        get() = ceil(remaining.inWholeMilliseconds.toDouble() / MILLISECONDS_PER_SECOND).toInt()
+        get() = remaining.startedSeconds()
+
+    val progressInSeconds: Float
+        get() = 1f - remainingSeconds.toFloat() / duration.startedSeconds()
 
     val breathPhase: BreathPhase
         get() = if ((elapsed / BREATH_HALF_CYCLE).toInt() % PHASES_PER_CYCLE == 0) {
@@ -57,16 +61,20 @@ class BreakerCountdown(
     fun breathScale(reducedMotion: Boolean): Float {
         if (reducedMotion) return STILL_SCALE
         val withinHalf = (elapsed - BREATH_HALF_CYCLE * (elapsed / BREATH_HALF_CYCLE).toInt()) / BREATH_HALF_CYCLE
-        val grown = (BREATH_MIN_SCALE + (BREATH_MAX_SCALE - BREATH_MIN_SCALE) * withinHalf.toFloat())
+        val eased = FastOutSlowInEasing.transform(withinHalf.toFloat())
+        val grown = BREATH_MIN_SCALE + (BREATH_MAX_SCALE - BREATH_MIN_SCALE) * eased
         return if (breathPhase == BreathPhase.Inhale) grown else BREATH_MAX_SCALE + BREATH_MIN_SCALE - grown
     }
+
+    private fun Duration.startedSeconds(): Int =
+        ceil(inWholeMilliseconds.toDouble() / MILLISECONDS_PER_SECOND).toInt()
 
     companion object {
         val DEFAULT_DURATION: Duration = 5.seconds
 
         val BREATH_HALF_CYCLE: Duration = 2.seconds
 
-        val TICK_INTERVAL: Duration = 100.milliseconds
+        val STILL_STEP: Duration = 100.milliseconds
 
         private const val PHASES_PER_CYCLE = 2
         private const val MILLISECONDS_PER_SECOND = 1000.0

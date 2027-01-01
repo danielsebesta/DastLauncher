@@ -78,6 +78,28 @@ class BreakerCountdownTest {
         assertEquals(1f, countdown.breathScale(reducedMotion = true), EPSILON)
     }
 
+    @Test
+    fun theBreathSlowsDownBeforeItTurns() {
+        val sizes = (0..40).map {
+            countdown.breathScale(reducedMotion = false).also { countdown.tick(50.milliseconds) }
+        }
+        val steps = sizes.zipWithNext { before, after -> after - before }
+
+        assertTrue(steps.all { it >= 0f })
+        assertTrue(steps.last() < steps.max() / 4)
+    }
+
+    @Test
+    fun theSpokenProgressChangesOnceASecond() {
+        assertEquals(0f, countdown.progressInSeconds, EPSILON)
+        countdown.tick(900.milliseconds)
+        assertEquals(0f, countdown.progressInSeconds, EPSILON)
+        countdown.tick(100.milliseconds)
+        assertEquals(0.2f, countdown.progressInSeconds, EPSILON)
+        countdown.tick(4.seconds)
+        assertEquals(1f, countdown.progressInSeconds, EPSILON)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun zeroDurationIsRejected() {
         BreakerCountdown(duration = Duration.ZERO)

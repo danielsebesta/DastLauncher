@@ -7,9 +7,8 @@ import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreathPhase
 data class UsageBreakerUiState(
     val appLabel: String,
     val remainingSeconds: Int,
-    val progress: Float,
+    val progressInSeconds: Float,
     val canOpenAnyway: Boolean,
     val breathPhase: BreathPhase,
-    val breathScale: Float,
     val reason: PauseReason = PauseReason.OpenApp,
 )

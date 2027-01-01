@@ -63,7 +63,13 @@ internal class UsageBreakerScreenshotTest(
                     reducedMotion = false,
                 ) {
                     Box(modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG)) {
-                        UsageBreakerScreen(state = scene.state, onEvent = {}, modifier = Modifier.fillMaxSize())
+                        UsageBreakerScreen(
+                            state = scene.state,
+                            progress = { scene.state.progressInSeconds },
+                            breathScale = { scene.breathScale },
+                            onEvent = {},
+                            modifier = Modifier.fillMaxSize(),
+                        )
                     }
                 }
             }
@@ -80,26 +86,26 @@ internal class UsageBreakerScreenshotTest(
         )
     }
 
-    internal enum class PauseScene(val state: UsageBreakerUiState) {
+    internal enum class PauseScene(val state: UsageBreakerUiState, val breathScale: Float) {
         Pausing(
             UsageBreakerUiState(
                 appLabel = "News",
                 remainingSeconds = 3,
-                progress = 0.4f,
+                progressInSeconds = 0.4f,
                 canOpenAnyway = false,
                 breathPhase = BreathPhase.Inhale,
-                breathScale = 1.05f,
             ),
+            breathScale = 1.05f,
         ),
         Finished(
             UsageBreakerUiState(
                 appLabel = "News",
                 remainingSeconds = 0,
-                progress = 1f,
+                progressInSeconds = 1f,
                 canOpenAnyway = true,
                 breathPhase = BreathPhase.Inhale,
-                breathScale = 1.075f,
             ),
+            breathScale = 1.075f,
         ),
     }
 

@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.search
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
+import dev.sebesta.dastlauncher.data.apps.LauncherSettingsOpener
 import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchResult
@@ -18,7 +19,6 @@ import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
 import dev.sebesta.dastlauncher.feature.search.data.ContactOpener
-import dev.sebesta.dastlauncher.feature.search.data.LauncherSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch

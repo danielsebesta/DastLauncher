@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home
 
-import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
@@ -19,6 +17,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.core.common.tryStartActivity
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameReadyWhen
@@ -129,9 +128,9 @@ private fun rememberHostEvents(
                 }
             },
             openScreenTime = { app ->
-                viewModel.screenTimeIntent(app)?.let { context.startActivityOrFalse(it) } ?: true
+                viewModel.screenTimeIntent(app)?.let { context.tryStartActivity(it) } ?: true
             },
-            openUsageAccess = { context.startActivityOrFalse(viewModel.usageAccessIntent()) },
+            openUsageAccess = { context.tryStartActivity(viewModel.usageAccessIntent()) },
             installPrivateApps = { viewModel.installPrivateApps(context) },
             openPrivateSettings = { viewModel.openPrivateSpaceSettings(context) },
             forward = viewModel::onEvent,
@@ -206,13 +205,6 @@ private class HomeHostActions(
         }
         if (!opened) forward(unavailable)
     }
-}
-
-private fun Context.startActivityOrFalse(intent: Intent): Boolean = try {
-    startActivity(intent)
-    true
-} catch (_: ActivityNotFoundException) {
-    false
 }
 
 @Composable

@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
 import android.Manifest
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -17,6 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
+import dev.sebesta.dastlauncher.core.common.tryStartActivity
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccessPages
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessKind
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessState
@@ -80,14 +80,5 @@ private fun accessPages(context: Context, kind: AccessKind): List<Intent> = when
 }
 
 internal fun Context.openFirst(pages: List<Intent>) {
-    (pages + Intent(Settings.ACTION_SETTINGS)).firstOrNull { page ->
-        try {
-            startActivity(page)
-            true
-        } catch (_: ActivityNotFoundException) {
-            false
-        } catch (_: SecurityException) {
-            false
-        }
-    }
+    (pages + Intent(Settings.ACTION_SETTINGS)).firstOrNull { page -> tryStartActivity(page) }
 }

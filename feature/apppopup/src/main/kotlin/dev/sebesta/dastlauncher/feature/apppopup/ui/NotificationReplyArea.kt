@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -72,6 +73,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 internal fun NotificationReplyArea(
@@ -205,9 +207,13 @@ private fun Modifier.keepClearOfKeyboard(): Modifier {
     val view = remember { BringIntoViewRequester() }
     var size by remember { mutableStateOf(Size.Zero) }
     val density = LocalDensity.current
-    val keyboard = WindowInsets.ime.getBottom(density)
+    val keyboard = WindowInsets.ime
     val clearance = with(density) { Spacing.ExtraExtraLarge.toPx() }
-    LaunchedEffect(keyboard, size) { view.bringIntoView(Rect(0f, 0f, size.width, size.height + clearance)) }
+    LaunchedEffect(view, keyboard, density, clearance) {
+        snapshotFlow { keyboard.getBottom(density) to size }.collectLatest { (_, field) ->
+            view.bringIntoView(Rect(0f, 0f, field.width, field.height + clearance))
+        }
+    }
     return bringIntoViewRequester(view).onSizeChanged { size = it.toSize() }
 }
 

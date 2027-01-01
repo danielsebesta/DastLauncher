@@ -11,7 +11,7 @@
   <string name="usagebreaker_open_anyway_waiting">In %1$d Sek. verfügbar</string>
   <string name="usagebreaker_skip_pause">Pause überspringen</string>
   <string name="usagebreaker_not_now">Jetzt nicht</string>
-  <string name="usagebreaker_leave_title">Kurz innehalten: %1$s</string>
+  <string name="usagebreaker_leave_title">Kurz innehalten vor dem Beenden des Modus %1$s</string>
   <string name="usagebreaker_leave_finished">Du kannst den Modus %1$s jetzt beenden</string>
   <string name="usagebreaker_leave_message">Atme durch, bevor du den Modus beendest.</string>
   <string name="usagebreaker_leave_progress">Pause vor dem Beenden des Modus %1$s</string>

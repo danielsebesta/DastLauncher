@@ -86,7 +86,7 @@ class UsageBreakerScreenTest {
             }
         }
 
-        compose.onNodeWithText("You can leave Detox now").assertIsDisplayed()
+        compose.onNodeWithText("You can leave Detox mode now").assertIsDisplayed()
         compose.onNodeWithText("Open anyway").assertDoesNotExist()
         compose.onNodeWithText("Leave anyway").performClick()
 

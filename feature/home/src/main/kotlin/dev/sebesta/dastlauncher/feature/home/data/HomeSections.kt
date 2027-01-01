@@ -23,10 +23,6 @@ internal fun AppIndex.homeSections(
     if (visible.isEmpty()) null else section.copy(entries = visible)
 }
 
-internal fun AppSection.toHomeSection(): HomeSection = HomeSection(label, entries.map(HomeListRow::App))
-
-internal fun List<AppSection>.toHomeSections(): List<HomeSection> = map { it.toHomeSection() }
-
 internal fun AppIndex.homeSections(sortByUsage: Boolean, scores: Map<AppKey, Double>): List<AppSection> {
     val visible = homeSections()
     return if (sortByUsage) visible.sortedWithinSectionsByUsage(scores) else visible

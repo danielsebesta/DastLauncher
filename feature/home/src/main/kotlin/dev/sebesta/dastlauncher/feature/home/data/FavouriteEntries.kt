@@ -14,12 +14,6 @@ import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 
-internal fun AppIndex.favouriteItems(
-    rows: List<FavouriteItem>,
-    folders: List<Folder>,
-    shortcuts: Map<ShortcutKey, HomeShortcut>,
-): List<HomeFavourite> = favouriteRows(rows, folders, shortcuts).map { it.first }
-
 internal fun AppIndex.favouriteRows(
     rows: List<FavouriteItem>,
     folders: List<Folder>,

@@ -49,7 +49,30 @@ class PopupRevealBackTest {
         assertEquals(0, closes)
     }
 
+    @Test
+    fun `a closing folder only gets smaller and lets go of Home soon`() {
+        var exits = 0
+        compose.setContent {
+            reveal = rememberPopupReveal(onClose = { closes++ }, onExit = { exits++ })
+            Box(Modifier)
+        }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+
+        compose.runOnUiThread { reveal.close() }
+        val path = List(FRAMES_TO_CLOSE) {
+            compose.mainClock.advanceTimeByFrame()
+            reveal.growth
+        }
+
+        assertTrue(path.toString(), path.zipWithNext().all { (before, after) -> after <= before })
+        assertEquals(0f, path.last(), TOLERANCE)
+        assertEquals(1, closes)
+        assertEquals(1, exits)
+    }
+
     private companion object {
+        const val FRAMES_TO_CLOSE = 13
         const val TOLERANCE = 0.001f
     }
 }

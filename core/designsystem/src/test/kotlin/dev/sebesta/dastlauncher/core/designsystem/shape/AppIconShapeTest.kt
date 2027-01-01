@@ -47,14 +47,11 @@ class AppIconShapeTest {
     }
 
     @Test
-    fun `the classic shapes come before the expressive ones and the system mask is classic`() {
-        val firstExpressive = AppIconShape.entries.indexOfFirst { it.isExpressive }
-
-        assertTrue(AppIconShape.entries.drop(firstExpressive).all { it.isExpressive })
-        assertFalse(AppIconShape.System.isExpressive)
+    fun `the system mask comes first and the expressive shapes come last`() {
+        assertEquals(AppIconShape.System, AppIconShape.entries.first())
         assertEquals(
             listOf("Cookie4", "Cookie7", "Clover4", "Arch", "SoftBurst", "Pebble"),
-            AppIconShape.entries.filter { it.isExpressive }.map { it.name },
+            AppIconShape.entries.takeLast(6).map { it.name },
         )
     }
 

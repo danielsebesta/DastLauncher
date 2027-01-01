@@ -37,7 +37,7 @@ class IconSafeZoneTest {
             AppIconShape.Squircle.glyphSafeZoneFraction() >
                 AppIconShape.Circle.glyphSafeZoneFraction(),
         )
-        for (shape in AppIconShape.entries.filter { it.isExpressive }) {
+        for (shape in AppIconShape.entries.filter { it >= AppIconShape.Cookie4 }) {
             assertTrue(
                 "$shape",
                 shape.glyphSafeZoneFraction() <= AppIconShape.Circle.glyphSafeZoneFraction() + 0.01f,

@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Leisteen</string>
   <string name="settings_mode_moss">Mos</string>
   <string name="settings_mode_clay">Klei</string>
+  <string name="settings_mode_monochrome">Monochrome weergave</string>
 </resources>

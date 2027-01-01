@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Slate</string>
   <string name="settings_mode_moss">Moss</string>
   <string name="settings_mode_clay">Clay</string>
+  <string name="settings_mode_monochrome">Monochrome look</string>
 </resources>

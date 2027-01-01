@@ -6,9 +6,11 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
@@ -22,6 +24,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -30,16 +34,37 @@ class AppThemeViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val settings = FakeSettingsRepository()
+    private val focus = FakeFocusMode()
 
     @Test
     fun theFontChoiceComesThroughTheAppearanceSettings() = runTest {
-        val viewModel = AppThemeViewModel(settings)
+        val viewModel = AppThemeViewModel(settings, focus)
 
         assertEquals(LauncherFont.Allo, viewModel.appearance.value.font)
 
         settings.appearance.value = AppearanceSettings(font = LauncherFont.System)
 
         assertEquals(LauncherFont.System, viewModel.appearance.value.font)
+    }
+
+    @Test
+    fun theMonochromeLookLastsAsLongAsItsMode() = runTest {
+        val viewModel = AppThemeViewModel(settings, focus)
+        assertFalse(viewModel.monochrome.value)
+
+        focus.mode.value = LauncherMode("detox", "Detox", monochrome = true)
+        assertTrue(viewModel.monochrome.value)
+
+        focus.mode.value = LauncherMode("work", "Work")
+        assertFalse(viewModel.monochrome.value)
+    }
+
+    private class FakeFocusMode : ActiveFocusMode {
+        override val mode = MutableStateFlow<LauncherMode?>(null)
+
+        override val tagModeId = MutableStateFlow<String?>(null)
+
+        override fun endTagMode() = Unit
     }
 
     private class FakeSettingsRepository : SettingsRepository {

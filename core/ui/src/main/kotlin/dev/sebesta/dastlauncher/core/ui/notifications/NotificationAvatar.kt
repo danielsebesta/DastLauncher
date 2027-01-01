@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.greyInMonochrome
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 
 @Composable
@@ -51,7 +52,7 @@ fun NotificationAvatar(
             Image(
                 bitmap = shown,
                 contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().greyInMonochrome(),
                 contentScale = ContentScale.Crop,
             )
         } else {

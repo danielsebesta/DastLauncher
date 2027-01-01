@@ -209,6 +209,17 @@ class HomeReorderModeTest {
     }
 
     @Test
+    fun oneTapTakesAnAppOffTheFavouritesAndStaysInTheMode() {
+        show(ready().copy(editingFavourites = true))
+
+        compose.onNodeWithTag(HomeTestTags.reorderRemove(rowId(phone.id)), useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+
+        assertEquals(phone.id, events.filterIsInstance<HomeEvent.RemoveFavourite>().single().app.id)
+        assertTrue(state.editingFavourites)
+    }
+
+    @Test
     fun theOtherRowsGlideAndTheDroppedRowSettles() {
         show(ready().copy(editingFavourites = true))
         val phoneAtRest = rowTop("Phone")

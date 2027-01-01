@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.sebesta.dastlauncher.R
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.home.ui.LocalBuildMark
 
 const val BUILD_MARK_OFF_ALIAS = "dev.sebesta.dastlauncher.BuildMarkOff"
@@ -25,7 +26,7 @@ internal fun BuildMarked(content: @Composable () -> Unit) {
         mark = context.buildMark()
         onPauseOrDispose {}
     }
-    CompositionLocalProvider(LocalBuildMark provides mark, content = content)
+    CompositionLocalProvider(LocalBuildMark provides mark.takeUnless { DastTheme.monochrome }, content = content)
 }
 
 private fun Context.buildMark(): Color? {

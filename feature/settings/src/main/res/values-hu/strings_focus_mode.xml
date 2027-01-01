@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Pala</string>
   <string name="settings_mode_moss">Moha</string>
   <string name="settings_mode_clay">Agyag</string>
+  <string name="settings_mode_monochrome">Monokróm megjelenés</string>
 </resources>

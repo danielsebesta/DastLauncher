@@ -20,8 +20,9 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.resolveTheme
 @Composable
 fun AppTheme(viewModel: AppThemeViewModel = hiltViewModel(), content: @Composable () -> Unit) {
     val appearance by viewModel.appearance.collectAsStateWithLifecycle()
+    val monochrome by viewModel.monochrome.collectAsStateWithLifecycle()
     val barIcons = remember { SystemBarIconsHost() }
-    AppearanceTheme(appearance = appearance) {
+    AppearanceTheme(appearance = appearance, monochrome = monochrome) {
         ApplyLauncherSystemBars(themeMode = appearance.theme, host = barIcons)
         CompositionLocalProvider(LocalSystemBarIconsHost provides barIcons, content = content)
     }

@@ -3,14 +3,15 @@ package dev.sebesta.dastlauncher.core.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,7 +22,10 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.LocalAppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.GreyscaleFilter
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.greyInMonochrome
 
 @Composable
 fun AppIcon(
@@ -37,7 +41,11 @@ fun AppIcon(
     showLetter: Boolean = false,
     icon: (@Composable () -> Unit)? = null,
 ) {
-    val effectiveModifier = if (desaturated) modifier.suspendedIcon() else modifier
+    val effectiveModifier = when {
+        desaturated -> modifier.suspendedIcon()
+        themed -> modifier
+        else -> modifier.greyInMonochrome()
+    }
     val platformCuts = shape == AppIconShape.System
     AppIconContainer(
         shape = shape,
@@ -58,8 +66,9 @@ fun AppIcon(
 
 @Composable
 private fun ThemedGlyph(shape: AppIconShape, icon: @Composable () -> Unit) {
-    val plateColour = MaterialTheme.colorScheme.secondaryContainer
-    val glyphTint = MaterialTheme.colorScheme.onSecondaryContainer
+    val bare = DastTheme.monochrome
+    val plateColour = if (bare) Color.Transparent else MaterialTheme.colorScheme.secondaryContainer
+    val glyphTint = if (bare) LocalContentColor.current else MaterialTheme.colorScheme.onSecondaryContainer
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -79,17 +88,8 @@ private fun ThemedGlyph(shape: AppIconShape, icon: @Composable () -> Unit) {
 
 private fun Modifier.suspendedIcon(): Modifier = graphicsLayer {
     alpha = SUSPENDED_ICON_ALPHA
-    colorFilter = ColorFilter.colorMatrix(GREYSCALE_MATRIX)
+    colorFilter = GreyscaleFilter
 }
-
-private val GREYSCALE_MATRIX = ColorMatrix(
-    floatArrayOf(
-        0.213f, 0.715f, 0.072f, 0f, 0f,
-        0.213f, 0.715f, 0.072f, 0f, 0f,
-        0.213f, 0.715f, 0.072f, 0f, 0f,
-        0f, 0f, 0f, 1f, 0f,
-    ),
-)
 
 @Composable
 private fun LetterIcon(label: String, shape: AppIconShape, size: Dp) {

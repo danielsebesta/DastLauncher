@@ -21,6 +21,7 @@ data class ModeRecord(
     val nfcTagId: String? = null,
     val followsDoNotDisturb: Boolean = false,
     val background: String? = null,
+    val monochrome: Boolean = false,
 ) {
     override fun toString(): String =
         "ModeRecord(position=$position, scheduled=${scheduleDays != null}, nfc=${nfcTagId != null}, " +
@@ -82,6 +83,7 @@ object LauncherModeStorage {
                 nfcTagId = tag,
                 followsDoNotDisturb = mode.id == quietId,
                 background = mode.background.name.takeUnless { mode.background == ModeBackground.Wallpaper },
+                monochrome = mode.monochrome,
             )
         }
         val entries = usable.flatMap { mode ->
@@ -114,6 +116,7 @@ object LauncherModeStorage {
                 nfcTagId = record.nfcTagId?.takeIf { it.isNotBlank() && seenTags.add(it) },
                 followsDoNotDisturb = record.id == quietId,
                 background = ModeBackground.fromStored(record.background),
+                monochrome = record.monochrome,
             ).sanitised()
         }
         return RestoredModes(

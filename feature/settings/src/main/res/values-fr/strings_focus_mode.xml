@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Ardoise</string>
   <string name="settings_mode_moss">Mousse</string>
   <string name="settings_mode_clay">Argile</string>
+  <string name="settings_mode_monochrome">Apparence monochrome</string>
 </resources>

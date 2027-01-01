@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.theme.greyInMonochrome
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAvatar
 import dev.sebesta.dastlauncher.core.ui.notifications.attachmentLabel
@@ -198,7 +199,8 @@ private fun NotificationThumbnail(
         modifier = modifier
             .padding(top = Spacing.ExtraSmall)
             .size(Sizes.NotificationImage)
-            .clip(MaterialTheme.shapes.medium),
+            .clip(MaterialTheme.shapes.medium)
+            .greyInMonochrome(),
         contentScale = ContentScale.Crop,
     )
 }

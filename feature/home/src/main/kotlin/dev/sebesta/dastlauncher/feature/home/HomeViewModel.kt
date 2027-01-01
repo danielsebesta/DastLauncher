@@ -1137,10 +1137,7 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.ChangeAppIcon -> changeIcon(event)
 
-            is HomeEvent.Reorder ->
-                if (modeSnapshot.value?.active?.mode == null || local.value.editingFavourites) {
-                    moveFavourite(event.movedKey, event.anchorKey)
-                }
+            is HomeEvent.Reorder -> reorder(event)
 
             HomeEvent.OptionsUndone -> when {
                 local.value.sheet.notice == OptionsNotice.ShortcutUnpinned -> sheet.undoShortcutRemoval()
@@ -1150,6 +1147,12 @@ class HomeViewModel @Inject internal constructor(
             else -> return false
         }
         return true
+    }
+
+    private fun reorder(event: HomeEvent.Reorder) {
+        if (modeSnapshot.value?.active?.mode == null || local.value.editingFavourites) {
+            moveFavourite(event.movedKey, event.anchorKey)
+        }
     }
 
     @Suppress("CyclomaticComplexMethod", "LongMethod")

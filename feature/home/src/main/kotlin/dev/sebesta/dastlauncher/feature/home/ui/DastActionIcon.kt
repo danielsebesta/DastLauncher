@@ -19,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.greyInMonochrome
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
@@ -38,7 +39,11 @@ internal fun DastActionIcon(
     val shortcutIcon = rememberShortcutIcon(action as? DastButtonAction.Shortcut, app, size, loadShortcutIcon)
     when {
         shortcutIcon != null ->
-            Image(bitmap = shortcutIcon, contentDescription = null, modifier = modifier.size(size).clip(CircleShape))
+            Image(
+                bitmap = shortcutIcon,
+                contentDescription = null,
+                modifier = modifier.size(size).clip(CircleShape).greyInMonochrome(),
+            )
 
         app != null -> AppIcon(id = app.id, label = app.label, modifier = modifier, size = size)
 

@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Bridlica</string>
   <string name="settings_mode_moss">Mach</string>
   <string name="settings_mode_clay">Íl</string>
+  <string name="settings_mode_monochrome">Čiernobiely vzhľad</string>
 </resources>

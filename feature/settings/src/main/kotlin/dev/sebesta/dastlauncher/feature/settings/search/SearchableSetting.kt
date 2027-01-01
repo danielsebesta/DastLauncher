@@ -302,6 +302,7 @@ enum class SearchableSetting(
         listOf(R.string.settings_mode_wallpaper, R.string.settings_mode_black, R.string.settings_mode_surface),
         R.string.settings_search_synonyms_mode_wallpaper,
     ),
+    ModeMonochrome(SettingsPage.Modes, R.string.settings_mode_monochrome),
     ModeSchedule(
         SettingsPage.Modes,
         R.string.settings_mode_schedule,

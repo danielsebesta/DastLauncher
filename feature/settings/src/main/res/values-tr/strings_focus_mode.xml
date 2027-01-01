@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Arduvaz</string>
   <string name="settings_mode_moss">Yosun</string>
   <string name="settings_mode_clay">Kil</string>
+  <string name="settings_mode_monochrome">Tek renkli görünüm</string>
 </resources>

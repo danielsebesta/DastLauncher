@@ -33,6 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.DastLoadingIndicator
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.MonochromeLook
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -91,20 +92,22 @@ private fun ModePreviewContent(
     icon: @Composable (AppEntry) -> Unit,
 ) {
     val rows = remember(source, mode) { source.rows(mode) }
-    ModePreviewBackdrop(mode.background, source.dimPercent) {
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Medium),
-        ) {
-            if (rows.favourites.isNotEmpty()) {
-                item { PreviewHeading(stringResource(R.string.ui_mode_favourites)) }
-                items(rows.favourites) { app -> PreviewRow(app, source.showLabels, icon) }
-            }
-            if (rows.apps.isEmpty()) {
-                item { PreviewHeading(stringResource(R.string.ui_mode_empty)) }
-            } else {
-                item { PreviewHeading(stringResource(R.string.ui_mode_apps)) }
-                items(rows.apps) { app -> PreviewRow(app, true, icon) }
+    MonochromeLook(mode.monochrome) {
+        ModePreviewBackdrop(mode.background, source.dimPercent) {
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Medium),
+            ) {
+                if (rows.favourites.isNotEmpty()) {
+                    item { PreviewHeading(stringResource(R.string.ui_mode_favourites)) }
+                    items(rows.favourites) { app -> PreviewRow(app, source.showLabels, icon) }
+                }
+                if (rows.apps.isEmpty()) {
+                    item { PreviewHeading(stringResource(R.string.ui_mode_empty)) }
+                } else {
+                    item { PreviewHeading(stringResource(R.string.ui_mode_apps)) }
+                    items(rows.apps) { app -> PreviewRow(app, true, icon) }
+                }
             }
         }
     }

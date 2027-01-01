@@ -71,7 +71,10 @@ internal fun WhatsNewContent(state: WhatsNewState, onClose: () -> Unit, modifier
 private fun WhatsNewHeader(versionName: String) {
     Text(
         text = stringResource(R.string.whats_new_in, versionName),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large).semantics { heading() },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.Large, vertical = Spacing.Small)
+            .semantics { heading() },
         style = MaterialTheme.typography.headlineSmall,
     )
 }

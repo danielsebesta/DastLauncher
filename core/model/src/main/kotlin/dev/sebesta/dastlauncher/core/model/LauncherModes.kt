@@ -50,6 +50,7 @@ data class LauncherMode(
     val nfcTagId: String? = null,
     val followsDoNotDisturb: Boolean = false,
     val background: ModeBackground = ModeBackground.Wallpaper,
+    val monochrome: Boolean = false,
 ) {
     fun sanitised(): LauncherMode = copy(
         name = name.trim().take(MAX_NAME_LENGTH),

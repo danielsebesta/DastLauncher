@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import dev.sebesta.dastlauncher.core.designsystem.theme.greyInMonochrome
 import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
 
 @Composable
@@ -65,6 +66,7 @@ internal fun HostedWidgetView(
                 }
             },
             modifier = modifier
+                .greyInMonochrome()
                 .fillMaxWidth()
                 .heightIn(min = minHeightDp.dp, max = maxOf(minHeightDp, maxHeightDp).dp)
                 .onGloballyPositioned { currentOnBoundsChange(it.boundsInWindow()) }

@@ -188,6 +188,12 @@ A note that repeats the title is left out. A row has no values joined with dots,
     - "Open app" or "Leave mode" fills as the time passes. Until it is full it is disabled, and TalkBack reads how long is left.
     - There is no "Skip pause". "Not now" or "Stay in mode" is always available.
     - With reduced motion the flower stands still; the words, the taps and the button go on.
+25f.4. **Monochrome look.** A switch in the mode editor, under "Background". It is on in the "Detox" template, together with the black background, and off elsewhere.
+    - While such a mode is on, DastLauncher uses the neutral Material scheme instead of the wallpaper's colors, on Home, in Search, in every sheet and in Settings.
+    - Themed icons lose their plate and take the color of the text beside them, so they follow the brightness of the wallpaper. Other icons, shortcut icons, contact and notification pictures, album covers and widgets are drawn in gray. Nothing in the icon cache changes.
+    - The phone's wallpaper, other apps and the notification shade keep their colors, because the system draws them. A mode with its own background hides the wallpaper.
+    - Errors and "Uninstall" keep the error color.
+    - Backups include the switch. Modes saved before it existed keep their colors.
 25f.3. **Distracting apps**. Android has no category for most of these apps, so the app has its own list of package names. It works offline and is written for DastLauncher, not copied from another project.
     - The templates start with the installed ones hidden: social networks, short videos, video streaming, and open-source clients of the same services. The template says how many, for example "Hides 6 apps". Nothing is stored before "Save".
     - "Hidden in this mode" shows them first, under "Often distracting", for every mode. WhatsApp, Messenger, Telegram and Discord are there too, but no template hides them, because people need them to reach each other. A search shows one list without headings.

@@ -11,6 +11,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The list of apps to hide in a mode puts often distracting apps first.
 - Under the date, Home shows when the current mode ends, for example "Detox until 2:00 PM". Tap it to change the mode.
 - Before you leave a mode that hides apps, DastLauncher pauses for a breath, on Home and in Settings.
+- A mode can have a monochrome look: gray colors, plain icons, and gray widgets and album covers. Detox starts with it, on a black background.
 - You can resize the widget in an app's popup or in a folder. Hold it and choose Resize.
 - Settings > Clock & header has the Calendar and battery percentage switches, and settings search finds them.
 

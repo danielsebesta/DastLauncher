@@ -149,6 +149,7 @@ internal object BackupDecisions {
             "followsDoNotDisturb",
             "background",
             "nfcTagId",
+            "monochrome",
         ),
     ).flatMap { (table, columns) -> columns.map { "column:$table.$it" to "layout $table" } }.toMap() + mapOf(
         "column:custom_label.identity" to ROW_KEY,

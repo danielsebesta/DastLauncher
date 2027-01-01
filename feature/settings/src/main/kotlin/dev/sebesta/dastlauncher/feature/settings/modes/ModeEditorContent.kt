@@ -27,6 +27,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.LauncherMode
@@ -68,6 +69,7 @@ fun ModeEditorContent(
                 onPickFavourites = onPickFavourites,
                 onPickHide = onPickHide,
                 onSelectBackground = { update(draft.copy(background = it, wallpaperRef = null)) },
+                onMonochromeChange = { update(draft.copy(monochrome = it)) },
             )
         }
         SettingsGroup(stringResource(R.string.settings_modes_automatic)) {
@@ -134,6 +136,7 @@ private fun ModeHomeCards(
     onPickFavourites: () -> Unit,
     onPickHide: () -> Unit,
     onSelectBackground: (ModeBackground) -> Unit,
+    onMonochromeChange: (Boolean) -> Unit,
 ) {
     SettingsCardGroup {
         unindexed {
@@ -158,6 +161,14 @@ private fun ModeHomeCards(
         }
         unindexed {
             ModeBackgroundRow(draft.background, onSelectBackground, highlight == SearchableSetting.ModeWallpaper)
+        }
+        unindexed {
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_mode_monochrome),
+                checked = draft.monochrome,
+                onCheckedChange = onMonochromeChange,
+                highlighted = highlight == SearchableSetting.ModeMonochrome,
+            )
         }
     }
 }

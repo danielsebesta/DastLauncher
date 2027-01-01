@@ -17,11 +17,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalDensity
@@ -95,7 +97,9 @@ fun AppRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.dipsWhenTouched(touch)) { icon() }
+        CompositionLocalProvider(LocalContentColor provides rowContentColor(backdrop, suspended)) {
+            Box(Modifier.dipsWhenTouched(touch)) { icon() }
+        }
         if (showLabel) {
             Column(
                 modifier = Modifier
@@ -138,11 +142,7 @@ private fun AppRowTitle(
     exceedsCap: Boolean,
 ) {
     val colors = DastTheme.onWallpaperColors
-    val scheme = MaterialTheme.colorScheme
-    val color = when (backdrop) {
-        Backdrop.Wallpaper -> if (suspended) colors.onWallpaperVariant else colors.onWallpaper
-        Backdrop.Surface -> if (suspended) scheme.onSurfaceVariant else scheme.onSurface
-    }
+    val color = rowContentColor(backdrop, suspended)
     val title = MaterialTheme.typography.titleMedium
     val style = if (backdrop == Backdrop.Wallpaper) colors.shadowed(title) else title
     CompositionLocalProvider(LocalContentColor provides color) {
@@ -165,6 +165,17 @@ private fun AppRowTitle(
                 StatusTag(text = tag, modifier = Modifier.clearAndSetSemantics { })
             }
         }
+    }
+}
+
+@Composable
+@ReadOnlyComposable
+private fun rowContentColor(backdrop: Backdrop, suspended: Boolean): Color {
+    val colors = DastTheme.onWallpaperColors
+    val scheme = MaterialTheme.colorScheme
+    return when (backdrop) {
+        Backdrop.Wallpaper -> if (suspended) colors.onWallpaperVariant else colors.onWallpaper
+        Backdrop.Surface -> if (suspended) scheme.onSurfaceVariant else scheme.onSurface
     }
 }
 

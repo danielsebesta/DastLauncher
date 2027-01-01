@@ -19,6 +19,7 @@ internal fun modeNode(mode: BackupMode): JsonValue.Obj {
         fields["scheduleEndMinute"] = JsonValue.Num(end.toString())
     }
     mode.background?.let { fields["background"] = JsonValue.Str(it) }
+    if (mode.monochrome) fields["monochrome"] = JsonValue.Bool(true)
     if (mode.followsDoNotDisturb) fields["followsDoNotDisturb"] = JsonValue.Bool(true)
     mode.nfcTagId?.let { fields["nfcTagId"] = JsonValue.Str(it) }
     return JsonValue.Obj(fields)
@@ -50,6 +51,7 @@ internal fun readMode(value: JsonValue): ItemRead<BackupMode> {
             scheduleEndMinute = schedule?.endMinute,
             followsDoNotDisturb = obj.fields["followsDoNotDisturb"] == JsonValue.Bool(true),
             background = obj.string("background"),
+            monochrome = obj.fields["monochrome"] == JsonValue.Bool(true),
             nfcTagId = obj.string("nfcTagId")?.takeIf(NFC_TAG_NUMBER::matches),
         ),
     )

@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -35,8 +36,10 @@ internal fun SettingsEntryRow(
 ) {
     val bleed = RowPlateBleed.of(thumbSide, LocalLayoutDirection.current)
     val label = stringResource(R.string.home_settings_row)
-    val iconColor = MaterialTheme.colorScheme.onSecondaryContainer
-    val plateColor = MaterialTheme.colorScheme.secondaryContainer
+    val bare = DastTheme.monochrome
+    val colors = MaterialTheme.colorScheme
+    val iconColor = if (bare) DastTheme.onWallpaperColors.onWallpaper else colors.onSecondaryContainer
+    val plateColor = if (bare) Color.Transparent else colors.secondaryContainer
     AppRow(
         label = label,
         onClick = onClick,

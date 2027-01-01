@@ -18,7 +18,7 @@ import androidx.sqlite.execSQL
         ModeEntity::class,
         ModeEntryEntity::class,
     ],
-    version = 7,
+    version = 8,
     exportSchema = true,
 )
 internal abstract class LibraryDatabase : RoomDatabase() {
@@ -33,6 +33,12 @@ internal abstract class LibraryDatabase : RoomDatabase() {
     abstract fun modeDao(): ModeDao
 
     companion object {
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override suspend fun migrate(connection: SQLiteConnection) {
+                connection.execSQL("ALTER TABLE `mode` ADD COLUMN `monochrome` INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         val MIGRATION_6_7 = object : Migration(6, 7) {
             override suspend fun migrate(connection: SQLiteConnection) {
                 connection.execSQL(

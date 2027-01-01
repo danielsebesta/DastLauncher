@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.greyInMonochrome
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
 @Composable
@@ -41,7 +42,7 @@ internal fun ShortcutIcon(
         is LoadedIcon.Shown -> Image(
             bitmap = shown.bitmap,
             contentDescription = null,
-            modifier = modifier.size(Sizes.AppIcon).clip(CircleShape),
+            modifier = modifier.size(Sizes.AppIcon).clip(CircleShape).greyInMonochrome(),
         )
     }
 }

@@ -75,7 +75,7 @@ internal fun AppRow(
     val inUse by remember(environment, layer, id) { derivedStateOf { environment.rowInUse(layer, id) } }
     val reorderable = environment.reorders(layer, favouriteIndex)
     val preview = notifications?.preview
-    val showsLabel = layer != RowLayer.Favourites || environment.showFavouriteLabels
+    val menu = openRowPopup.takeIf { preview != null }
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
     val customActions = rememberAppRowCustomActions(
         app = app,
@@ -101,9 +101,7 @@ internal fun AppRow(
             .testTag(HomeTestTags.appRow(id))
             .reorderPlate(reorderable, lifted = environment.drag.isDragged(id)),
         preview = preview?.let { shown -> { AppRowPreview(shown) } },
-        trailing = rowTrailing(reorderable, id, openRowPopup.takeIf { preview != null }) {
-            environment.onRemoveFavourite(app)
-        },
+        trailing = rowTrailing(reorderable, id, menu) { environment.onRemoveFavourite(app) },
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
         statusTags = states.tags,
@@ -111,7 +109,7 @@ internal fun AppRow(
         suspended = states.suspended,
         customActions = customActions,
         onClickLabel = stringResource(R.string.home_app_action_open),
-        showLabel = showsLabel,
+        showLabel = layer != RowLayer.Favourites || environment.showFavouriteLabels,
         notificationCountExceedsCap = notifications?.exceedsCap ?: false,
         minHeight = reorderMinHeight(reorderable),
         contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),

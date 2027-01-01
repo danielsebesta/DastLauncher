@@ -78,6 +78,7 @@ class ModesViewModelLoadingTest {
 
     @Test
     fun choosingAutomaticEndsTheTagModeEvenWhenNoModeIsPinned() = runTest(dispatcher) {
+        stored.value = listOf(home, work)
         focus.tagModeId.value = home.id
 
         modesViewModel().chooseMode(work.id)

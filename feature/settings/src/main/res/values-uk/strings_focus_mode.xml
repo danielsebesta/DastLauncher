@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Сланець</string>
   <string name="settings_mode_moss">Мох</string>
   <string name="settings_mode_clay">Глина</string>
+  <string name="settings_mode_monochrome">Монохромний вигляд</string>
 </resources>

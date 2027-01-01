@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Ardósia</string>
   <string name="settings_mode_moss">Musgo</string>
   <string name="settings_mode_clay">Argila</string>
+  <string name="settings_mode_monochrome">Visual monocromático</string>
 </resources>

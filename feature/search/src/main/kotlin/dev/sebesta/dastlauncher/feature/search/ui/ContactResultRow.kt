@@ -30,6 +30,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.greyInMonochrome
 import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.feature.search.R
@@ -145,6 +146,7 @@ private fun ContactIcon(row: SearchRow.Contact, photoLoader: ContactPhotoLoader?
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxSize()
+                        .greyInMonochrome()
                         .graphicsLayer { alpha = if (loaded) 1f else 0f },
                     onSuccess = { loaded = true },
                     onError = { loaded = false },

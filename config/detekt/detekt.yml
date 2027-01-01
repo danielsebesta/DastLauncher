@@ -89,6 +89,7 @@ Compose:
       - LocalReducedEffects
       - LocalHapticsEnabled
       - LocalListDensity
+      - LocalMonochrome
       - LocalSampleWallpaper
       - LocalPreviewDarkTheme
       - LocalAppIconLoader

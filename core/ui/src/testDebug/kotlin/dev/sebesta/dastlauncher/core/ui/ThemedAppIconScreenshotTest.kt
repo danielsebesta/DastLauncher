@@ -2,11 +2,11 @@ package dev.sebesta.dastlauncher.core.ui
 
 import android.view.View
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,7 +53,13 @@ internal class ThemedAppIconScreenshotTest {
     private var hostView: View? = null
 
     @Test
-    fun theThemedGlyphIsTintedOnItsPlate() {
+    fun theThemedGlyphIsTintedOnItsPlate() = matchesGolden("ThemedAppIcon", monochrome = false)
+
+    @Test
+    fun theMonochromeLookDropsThePlateAndTakesTheTextColor() =
+        matchesGolden("ThemedAppIconMonochrome", monochrome = true)
+
+    private fun matchesGolden(name: String, monochrome: Boolean) {
         composeRule.setContent {
             val hostComposeView = LocalView.current
             SideEffect { hostView = hostComposeView }
@@ -62,10 +68,12 @@ internal class ThemedAppIconScreenshotTest {
                 colorSource = ColorSource.Seed(DefaultSeedColor),
                 wallpaper = WallpaperHint.NoColors,
                 reducedMotion = false,
+                monochrome = monochrome,
             ) {
-                plateColour = MaterialTheme.colorScheme.secondaryContainer
-                glyphColour = MaterialTheme.colorScheme.onSecondaryContainer
-                Box(modifier = Modifier.fillMaxSize().testTag(SCENE_TAG)) {
+                val scheme = MaterialTheme.colorScheme
+                plateColour = if (monochrome) scheme.surface else scheme.secondaryContainer
+                glyphColour = if (monochrome) scheme.onSurface else scheme.onSecondaryContainer
+                Surface(modifier = Modifier.fillMaxSize().testTag(SCENE_TAG)) {
                     Row(
                         modifier = Modifier.padding(Spacing.Large),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
@@ -92,7 +100,7 @@ internal class ThemedAppIconScreenshotTest {
         waitForThemedGlyph()
         assertThemedGlyph()
         composeRule.onNodeWithTag(SCENE_TAG).captureRoboImageWhenSettled(
-            filePath = "src/test/screenshots/ThemedAppIcon.png",
+            filePath = "src/test/screenshots/$name.png",
             roborazziOptions = screenshotOptions(),
             waitForIdle = composeRule::waitForIdle,
         )

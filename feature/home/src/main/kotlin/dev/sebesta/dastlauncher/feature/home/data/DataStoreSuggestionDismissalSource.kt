@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.ProfileKind
 import kotlinx.coroutines.flow.Flow
@@ -31,7 +32,7 @@ internal class DataStoreSuggestionDismissalSource internal constructor(
     constructor(@ApplicationContext context: Context) : this(context.suggestedAppsStore)
 
     override val dismissed: Flow<Set<AppKey>> =
-        store.data.map { preferences -> preferences[DISMISSED_KEY].orEmpty().mapNotNull(::decode).toSet() }
+        store.readableData().map { preferences -> preferences[DISMISSED_KEY].orEmpty().mapNotNull(::decode).toSet() }
 
     override suspend fun dismiss(key: AppKey) {
         store.edit { preferences ->

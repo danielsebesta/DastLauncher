@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -46,7 +47,7 @@ internal class DataStoreMusicAppRepository internal constructor(
         @MediaScope scope: CoroutineScope,
     ) : this(context.musicAppsStore, appIndex, source, scope)
 
-    override val markedPackages: StateFlow<Set<String>> = dataStore.data
+    override val markedPackages: StateFlow<Set<String>> = dataStore.readableData()
         .map { it[MusicAppPackagesKey] ?: emptySet() }
         .stateIn(scope, SharingStarted.Eagerly, emptySet())
 

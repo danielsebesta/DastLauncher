@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -71,7 +72,7 @@ internal class DataStoreBluetoothGlancePreferences internal constructor(
 
     init {
         scope.launch {
-            store.data.map(::decode).collect {
+            store.readableData().map(::decode).collect {
                 snapshot.value = it
                 loaded.complete(Unit)
             }
@@ -101,12 +102,11 @@ internal class DataStoreBluetoothGlancePreferences internal constructor(
             alias = override.alias?.trim()?.takeIf { it.isNotEmpty() }?.take(MAX_ALIAS_LENGTH),
             icon = override.icon,
         )
-        val next = if (cleaned.isEmpty) {
-            snapshot.value.overrides - address
-        } else {
-            snapshot.value.overrides + (address to cleaned)
+        store.edit { preferences ->
+            val stored = BluetoothOverrideCodec.decode(preferences[OVERRIDES])
+            val next = if (cleaned.isEmpty) stored - address else stored + (address to cleaned)
+            preferences[OVERRIDES] = BluetoothOverrideCodec.encode(next)
         }
-        store.edit { preferences -> preferences[OVERRIDES] = BluetoothOverrideCodec.encode(next) }
     }
 
     private companion object {

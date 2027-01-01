@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -22,9 +23,11 @@ internal class DataStoreLauncherSettingsStore(
     @Inject
     constructor(@ApplicationContext context: Context) : this(context.settingsStore)
 
+    private val data = store.readableData()
+
     private val rulesKey = stringSetPreferencesKey("personal_notification_rules")
 
-    override val notificationRules = store.data.map { it[rulesKey].orEmpty() }
+    override val notificationRules = data.map { it[rulesKey].orEmpty() }
 
     override suspend fun updateNotificationRules(transform: (Set<String>) -> Set<String>) {
         store.edit { preferences ->
@@ -33,7 +36,7 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
-    override val iconPacks: Flow<List<String>> = store.data.map { preferences ->
+    override val iconPacks: Flow<List<String>> = data.map { preferences ->
         preferences[ICON_PACKS]?.split(PACK_SEPARATOR)?.filter { it.isNotBlank() } ?: emptyList()
     }
 
@@ -48,7 +51,7 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
-    override val originalIcons: Flow<Boolean> = store.data.map { preferences ->
+    override val originalIcons: Flow<Boolean> = data.map { preferences ->
         preferences[ORIGINAL_ICONS] ?: false
     }
 
@@ -58,7 +61,7 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
-    override val respectDoNotDisturb: Flow<Boolean> = store.data.map { preferences ->
+    override val respectDoNotDisturb: Flow<Boolean> = data.map { preferences ->
         preferences[RESPECT_DO_NOT_DISTURB] ?: DEFAULT_RESPECT_DO_NOT_DISTURB
     }
 
@@ -66,7 +69,7 @@ internal class DataStoreLauncherSettingsStore(
         store.edit { preferences -> preferences[RESPECT_DO_NOT_DISTURB] = respect }
     }
 
-    override val themeMode: Flow<ThemeMode> = store.data.map { preferences ->
+    override val themeMode: Flow<ThemeMode> = data.map { preferences ->
         if (preferences.hasLegacyPureBlack()) {
             ThemeMode.Dark
         } else {
@@ -81,7 +84,7 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
-    override val pitchBlack: Flow<Boolean> = store.data.map { preferences ->
+    override val pitchBlack: Flow<Boolean> = data.map { preferences ->
         preferences[PITCH_BLACK] ?: preferences.hasLegacyPureBlack()
     }
 
@@ -100,13 +103,13 @@ internal class DataStoreLauncherSettingsStore(
         this[PITCH_BLACK] = true
     }
 
-    override val iconShape: Flow<String?> = store.data.map { preferences -> preferences[ICON_SHAPE] }
+    override val iconShape: Flow<String?> = data.map { preferences -> preferences[ICON_SHAPE] }
 
     override suspend fun setIconShape(key: String) {
         store.edit { preferences -> preferences[ICON_SHAPE] = key }
     }
 
-    override val useSystemFont: Flow<Boolean> = store.data.map { preferences ->
+    override val useSystemFont: Flow<Boolean> = data.map { preferences ->
         preferences[USE_SYSTEM_FONT] ?: false
     }
 
@@ -114,7 +117,7 @@ internal class DataStoreLauncherSettingsStore(
         store.edit { preferences -> preferences[USE_SYSTEM_FONT] = value }
     }
 
-    override val homeBlockOffsetDp: Flow<Int> = store.data.map { preferences ->
+    override val homeBlockOffsetDp: Flow<Int> = data.map { preferences ->
         (preferences[HOME_BLOCK_OFFSET] ?: LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
             .coerceIn(LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP)
     }

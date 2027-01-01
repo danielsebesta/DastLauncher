@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.feature.glance.GlanceScope
 import dev.sebesta.dastlauncher.feature.glance.glancePreferencesStore
 import kotlinx.coroutines.CoroutineScope
@@ -27,7 +28,7 @@ internal class DataStoreStepsPreferences internal constructor(
         @GlanceScope scope: CoroutineScope,
     ) : this(context.glancePreferencesStore, scope)
 
-    override val enabled: StateFlow<Boolean> = store.data
+    override val enabled: StateFlow<Boolean> = store.readableData()
         .map { it[STEPS] ?: false }
         .stateIn(scope, SharingStarted.Eagerly, false)
 

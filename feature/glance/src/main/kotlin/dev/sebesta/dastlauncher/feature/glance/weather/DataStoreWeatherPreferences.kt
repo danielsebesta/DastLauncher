@@ -14,6 +14,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.core.model.WeatherCondition
 import dev.sebesta.dastlauncher.core.model.WeatherSnapshot
 import kotlinx.coroutines.CompletableDeferred
@@ -56,7 +57,7 @@ internal class DataStoreWeatherPreferences internal constructor(
 
     init {
         scope.launch {
-            store.data.collect { preferences ->
+            store.readableData().collect { preferences ->
                 storedToken = preferences[TOKEN]?.takeIf { it.isNotEmpty() }
                 snapshotFlow.value = decode(preferences).copy(hasToken = storedToken != null)
                 loaded.complete(Unit)

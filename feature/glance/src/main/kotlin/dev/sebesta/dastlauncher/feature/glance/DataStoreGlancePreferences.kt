@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -46,7 +47,7 @@ internal class DataStoreGlancePreferences internal constructor(
 
     init {
         scope.launch {
-            store.data.map(::decode).collect {
+            store.readableData().map(::decode).collect {
                 snapshot.value = it
                 loaded.complete(Unit)
             }

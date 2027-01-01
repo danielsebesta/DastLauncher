@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -20,7 +21,9 @@ internal class DataStoreHomeSettingsStore(
     @Inject
     constructor(@ApplicationContext context: Context) : this(context.settingsStore)
 
-    override val settings: Flow<HomeSettings> = store.data.map { preferences ->
+    private val data = store.readableData()
+
+    override val settings: Flow<HomeSettings> = data.map { preferences ->
         val defaults = HomeSettings()
         HomeSettings(
             showAlphabetOnHome = preferences[SHOW_ALPHABET] ?: defaults.showAlphabetOnHome,

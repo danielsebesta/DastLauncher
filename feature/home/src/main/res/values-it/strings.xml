@@ -24,7 +24,6 @@
   <string name="home_block_handle">Sposta orologio e preferiti</string>
   <string name="home_block_done">Termina lo spostamento</string>
   <string name="home_menu_title">Menu Home</string>
-  <string name="home_menu_widgets">Widget</string>
   <string name="home_menu_edit_favourites">Riordina preferiti</string>
   <string name="home_menu_edit_favourites_summary">Aggiungi app o trascina le righe per riordinarle</string>
   <string name="home_menu_wallpaper">Sfondo</string>

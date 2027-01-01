@@ -53,7 +53,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 ### 2.3 Adding, binding and configuration
 
 9. **Widget picker:**
-   - It opens from `"Widgets"` in the Home menu, `"Add custom widget"` in the header's menu, `"Add another widget"` in the widget's options, or `"Add widget"` in an App sheet (filtered to that app).
+   - It opens from `"Add widget"` in the Home menu and in the header's menu, `"Add another widget"` in the widget's options, or `"Add widget"` in an App sheet (filtered to that app).
    - It lists the installed providers from `AppWidgetManager.getInstalledProvidersForProfile` for the personal profile and any active work or clone profile. Work providers have the work badge.
    - Providers are grouped by app. The user can search by app label or widget label.
 9a. **Picker rail:** the picker's alphabet is Home's rail ([home-and-rail.md](home-and-rail.md) section 2.3), drawn on the sheet's surface (maintainer decision, 2026-12-24).

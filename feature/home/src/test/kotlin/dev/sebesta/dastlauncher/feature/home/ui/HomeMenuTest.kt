@@ -92,8 +92,7 @@ class HomeMenuTest {
         show(open = true)
 
         compose.onNodeWithText(string(R.string.home_menu_title)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_menu_widgets)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_action_add_widget)).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.home_action_add_widget)).assertIsDisplayed()
     }
 
     @Test
@@ -116,7 +115,7 @@ class HomeMenuTest {
     fun choosingWidgetsFromTheOpenMenuRequestsThePicker() {
         show(open = true)
 
-        compose.onNodeWithText(string(R.string.home_menu_widgets)).performClick()
+        compose.onNodeWithText(string(R.string.home_action_add_widget)).performClick()
 
         assertEquals(
             listOf(HomeEvent.HomeMenuDismissed, HomeEvent.AddWidgetRequested),

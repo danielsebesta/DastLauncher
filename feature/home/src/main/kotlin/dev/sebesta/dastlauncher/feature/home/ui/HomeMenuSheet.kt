@@ -40,7 +40,6 @@ import dev.sebesta.dastlauncher.feature.home.R
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HomeMenuSheet(
-    showWidgetsRow: Boolean,
     onEvent: (HomeEvent) -> Unit,
     onDismiss: () -> Unit,
     boundActions: List<BoundHomeAction> = emptyList(),
@@ -55,7 +54,6 @@ internal fun HomeMenuSheet(
         sheetState = sheetState,
     ) {
         HomeMenuContent(
-            showWidgetsRow = showWidgetsRow,
             onEvent = onEvent,
             onDismiss = onDismiss,
             boundActions = boundActions,
@@ -66,7 +64,6 @@ internal fun HomeMenuSheet(
 
 @Composable
 internal fun HomeMenuContent(
-    showWidgetsRow: Boolean,
     onEvent: (HomeEvent) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
@@ -91,7 +88,6 @@ internal fun HomeMenuContent(
         )
         SegmentedCardGroup {
             homeMenuRows(
-                showWidgetsRow = showWidgetsRow,
                 wallpaperAvailable = wallpaperAvailable,
                 boundActions = boundActions,
                 modeSwitcher = modeSwitcher,
@@ -102,7 +98,6 @@ internal fun HomeMenuContent(
 }
 
 private fun SegmentedCardGroupScope.homeMenuRows(
-    showWidgetsRow: Boolean,
     wallpaperAvailable: Boolean,
     boundActions: List<BoundHomeAction>,
     modeSwitcher: ModeSwitcherState,
@@ -117,11 +112,7 @@ private fun SegmentedCardGroupScope.homeMenuRows(
             )
         }
     }
-    if (showWidgetsRow) {
-        menuRow(R.string.home_menu_widgets, Icons.Outlined.Widgets) { onChoose(HomeEvent.AddWidgetRequested) }
-    } else {
-        menuRow(R.string.home_action_add_widget, Icons.Outlined.Widgets) { onChoose(HomeEvent.AddWidgetRequested) }
-    }
+    menuRow(R.string.home_action_add_widget, Icons.Outlined.Widgets) { onChoose(HomeEvent.AddWidgetRequested) }
     item {
         SettingsNavigationRow(
             title = stringResource(R.string.home_menu_edit_favourites),
@@ -180,7 +171,6 @@ private fun menuIcon(image: ImageVector) = rememberVectorPainter(image)
 private fun HomeMenuContentPreview() {
     DastLauncherTheme {
         HomeMenuContent(
-            showWidgetsRow = true,
             onEvent = {},
             onDismiss = {},
             wallpaperAvailable = true,
@@ -193,7 +183,6 @@ private fun HomeMenuContentPreview() {
 private fun HomeMenuContentMinimalPreview() {
     DastLauncherTheme {
         HomeMenuContent(
-            showWidgetsRow = false,
             onEvent = {},
             onDismiss = {},
             wallpaperAvailable = false,

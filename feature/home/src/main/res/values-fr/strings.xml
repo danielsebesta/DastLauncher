@@ -24,7 +24,6 @@
   <string name="home_block_handle">Déplacer l\'horloge et les favoris</string>
   <string name="home_block_done">Terminé</string>
   <string name="home_menu_title">Menu de l\'accueil</string>
-  <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Réorganiser les favoris</string>
   <string name="home_menu_edit_favourites_summary">Ajoutez des applis ou faites glisser les favoris pour les réorganiser</string>
   <string name="home_menu_wallpaper">Fond d\'écran</string>

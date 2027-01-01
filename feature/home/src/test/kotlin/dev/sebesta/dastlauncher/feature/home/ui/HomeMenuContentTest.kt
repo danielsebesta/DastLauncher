@@ -28,11 +28,10 @@ class HomeMenuContentTest {
 
     private fun string(id: Int) = context.getString(id)
 
-    private fun show(showWidgetsRow: Boolean = true, wallpaperAvailable: Boolean = true) {
+    private fun show(wallpaperAvailable: Boolean = true) {
         compose.setContent {
             DastLauncherTheme {
                 HomeMenuContent(
-                    showWidgetsRow = showWidgetsRow,
                     onEvent = { events += it },
                     onDismiss = { dismissed++ },
                     wallpaperAvailable = wallpaperAvailable,
@@ -48,27 +47,24 @@ class HomeMenuContentTest {
         compose.onNodeWithText(string(R.string.home_menu_title)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_action_search)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_action_open_app_list)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_menu_widgets)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_action_add_widget)).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.home_action_add_widget)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_menu_edit_favourites)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_menu_wallpaper)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_settings_row)).assertIsDisplayed()
     }
 
     @Test
-    fun widgetsAndWallpaperAreOmittedWhenTheyDoNotApply() {
-        show(showWidgetsRow = false, wallpaperAvailable = false)
+    fun wallpaperIsOmittedWhenNoAppHandlesIt() {
+        show(wallpaperAvailable = false)
 
-        compose.onNodeWithText(string(R.string.home_menu_widgets)).assertDoesNotExist()
         compose.onNodeWithText(string(R.string.home_menu_wallpaper)).assertDoesNotExist()
-        compose.onNodeWithText(string(R.string.home_action_add_widget)).assertIsDisplayed()
     }
 
     @Test
     fun widgetsRequestsThePickerOnce() {
         show()
 
-        compose.onNodeWithText(string(R.string.home_menu_widgets)).performClick()
+        compose.onNodeWithText(string(R.string.home_action_add_widget)).performClick()
 
         assertEquals(1, dismissed)
         assertEquals(listOf(HomeEvent.AddWidgetRequested), events)

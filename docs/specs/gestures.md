@@ -120,7 +120,7 @@ Words used in this spec:
     - "Search"
     - "Open app list"
     - the mode switcher, which names the current mode (when a mode exists)
-    - "Widgets" (opens the widget picker, [widgets.md](widgets.md) rule 9)
+    - "Add widget" (opens the widget picker, [widgets.md](widgets.md) rule 9)
     - "Reorder favorites" (starts reorder mode, [home-and-rail.md](home-and-rail.md) rule 43a)
     - "Wallpaper"
     - "Settings"
@@ -156,11 +156,11 @@ Words used in this spec:
 “Try a gesture” and “Try the Dast Button” show the current binding without running it. The practice area supports the actual gestures, their accessibility actions and a separate control for Home while already on Home. Changing a binding updates the next practice result.
 
 26. The section has three groups:
-    - **Home:** "Swipe up on home", "Swipe down on home", "Double-tap on empty space", "Touch & hold empty space", and "Home button on home screen" (Home pressed while home in this spec).
+    - **Home:** "Swipe up on Home", "Swipe down on Home", "Double-tap on empty space", "Touch & hold empty space", and "Home button on home screen" (Home pressed while home in this spec).
     - **App rows:** Swipe row right, Swipe row left.
     - **Other:** the status row of the lock screen service (section 2.7) and "Reset gestures". "Reset gestures" is an error-colored row that asks for confirmation before every binding returns to its default.
 
-27. Each binding row shows the gesture in words ("Swipe up on home") as its title and the current action as its value.
+27. Each binding row shows the gesture in words ("Swipe up on Home") as its title and the current action as its value.
     - It opens a list picker of the actions in section 2.5. A choice applies on tap ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 27).
     - "Open an app" then opens the app picker, and the row's value shows the app's name.
     - An action that needs something that is not yet in place has a short tag in the picker ("Needs Lock screen service"). It can still be chosen.
@@ -192,7 +192,7 @@ Words used in this spec:
 |---|---|
 | Open search | The Dast Button (tap); the Search button of the open app list; "Search" in the home menu; typing on a hardware keyboard; the "Search" accessibility action |
 | Open app list | The rail; "Open app list" in the home menu; the "Open app list" accessibility action |
-| Open widget page (the widget picker) | "Widgets" in the home menu; the "Add widget" accessibility action |
+| Open widget page (the widget picker) | "Add widget" in the home menu; the "Add widget" accessibility action |
 | Open home menu | The "Home menu" accessibility action; the context-menu key, or Start on a gamepad; "Quick actions" on the Dast Button for the main entries |
 | Notification shade, Quick settings | The system's own swipe from the top edge; while a gesture is bound to it, the item in the home menu and the matching accessibility action |
 | Lock screen | The phone's power button; "Lock screen" in the home menu; the "Lock screen" accessibility action |
@@ -266,8 +266,8 @@ All rows are in Settings > Gestures. The defaults here take priority over [setti
 
 | Setting | Control | Default |
 |---|---|---|
-| Swipe up on home | List picker (section 2.5) | Open search |
-| Swipe down on home | List picker | Notification shade |
+| Swipe up on Home | List picker (section 2.5) | Open search |
+| Swipe down on Home | List picker | Notification shade |
 | Double-tap on empty space | List picker | Nothing |
 | Touch & hold empty space | List picker | Open home menu |
 | Home button on home screen | List picker | Open search |
@@ -357,7 +357,7 @@ Checked against developer.android.com on 2026-12-12 unless a row says otherwise.
    - from another app, shows home and runs nothing
    - a second time within 1500 ms of any earlier press, of resuming, of closing a sheet or of lifting a finger on home, runs nothing
 10. Back closes a sheet or popup, then search, then returns a scrolled column to its start; on home at rest it does nothing; it never runs a binding.
-11. The home menu lists, in order, Search, Open app list, the mode switcher (when a mode exists), Widgets, Reorder favorites, Wallpaper and Settings, then each bound action not already listed; binding swipe down to Quick settings and double-tap to Lock screen adds "Quick settings" and "Lock screen".
+11. The home menu lists, in order, Search, Open app list, the mode switcher (when a mode exists), Add widget, Reorder favorites, Wallpaper and Settings, then each bound action not already listed; binding swipe down to Quick settings and double-tap to Lock screen adds "Quick settings" and "Lock screen".
 12. Every action in section 2.5 has the route named in rule 36, and a test with all gestures disabled in the test harness reaches search, the app list, settings and the home menu with taps only.
 13. Binding Lock screen without the service opens the disclosure sheet; "Not now" keeps the binding; the next use shows the snackbar of rule 39. After the service is enabled in the test environment, the binding locks the screen with no sheet.
 14. With the service enabled but disconnected, using Lock screen shows the snackbar of rule 39.

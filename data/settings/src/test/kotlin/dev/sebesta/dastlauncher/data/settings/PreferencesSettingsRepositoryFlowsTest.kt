@@ -5,8 +5,6 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.mutablePreferencesOf
-import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
-import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
@@ -17,11 +15,8 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -31,89 +26,8 @@ import org.junit.Assert.fail
 import org.junit.Test
 import java.io.File
 import java.io.IOException
-import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
 class PreferencesSettingsRepositoryFlowsTest {
-    private class FakeDataStore(
-        initial: Preferences = emptyPreferences(),
-    ) : DataStore<Preferences> {
-        private val state = MutableStateFlow(initial)
-        private val mutex = Mutex()
-
-        override val data: Flow<Preferences> = state
-
-        override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences =
-            mutex.withLock {
-                val updated = transform(state.value)
-                state.value = updated
-                updated
-            }
-
-        fun current(): Preferences = state.value
-    }
-
-    private class FakeLauncherSettings : LauncherSettingsStore {
-        val theme = MutableStateFlow(ThemeMode.System)
-        val shapeKey = MutableStateFlow<String?>(null)
-        val systemFont = MutableStateFlow(false)
-        val originals = MutableStateFlow(false)
-        val blockOffset = MutableStateFlow(LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
-
-        override val iconPacks: Flow<List<String>> = MutableStateFlow(emptyList())
-        override val respectDoNotDisturb: Flow<Boolean> = MutableStateFlow(true)
-        val black = MutableStateFlow(false)
-
-        override val themeMode: Flow<ThemeMode> = theme
-        override val pitchBlack: Flow<Boolean> = black
-
-        override suspend fun setPitchBlack(on: Boolean) {
-            black.value = on
-        }
-
-        override val iconShape: Flow<String?> = shapeKey
-        override val useSystemFont: Flow<Boolean> = systemFont
-        override val originalIcons: Flow<Boolean> = originals
-        override val homeBlockOffsetDp: Flow<Int> = blockOffset
-
-        override suspend fun setIconPacks(ordered: List<String>) = Unit
-
-        override suspend fun setRespectDoNotDisturb(respect: Boolean) = Unit
-
-        override suspend fun setThemeMode(mode: ThemeMode) {
-            theme.value = mode
-        }
-
-        override suspend fun setIconShape(key: String) {
-            shapeKey.value = key
-        }
-
-        override suspend fun setUseSystemFont(value: Boolean) {
-            systemFont.value = value
-        }
-
-        override suspend fun setOriginalIcons(on: Boolean) {
-            originals.value = on
-        }
-
-        override suspend fun setHomeBlockOffsetDp(offsetDp: Int) {
-            blockOffset.value = offsetDp
-        }
-    }
-
-    private class FakeHomeSettingsStore : HomeSettingsStore {
-        val stored = MutableStateFlow(StoredHomeSettings())
-        var dimWrites = mutableListOf<Int>()
-
-        override val settings: Flow<StoredHomeSettings> = stored
-
-        override suspend fun setShowAlphabetOnHome(show: Boolean) = Unit
-
-        override suspend fun setHomeDimPercent(percent: Int) {
-            dimWrites += percent
-            stored.value = stored.value.copy(homeDimPercent = percent)
-        }
-    }
-
     private class FakeCustomFontStore : CustomFontStore {
         val present = mutableSetOf<String>()
         val deleted = mutableListOf<CustomFont>()
@@ -133,8 +47,8 @@ class PreferencesSettingsRepositoryFlowsTest {
     private class Harness(
         initial: Preferences = emptyPreferences(),
     ) {
-        val dataStore = FakeDataStore(initial)
-        val launcher = FakeLauncherSettings()
+        val dataStore = InMemoryPreferencesStore(initial)
+        val launcher = FakeLauncherSettingsStore()
         val homeStore = FakeHomeSettingsStore()
         val fonts = FakeCustomFontStore()
         val repository = PreferencesSettingsRepository(dataStore, launcher, homeStore, fonts)
@@ -225,7 +139,7 @@ class PreferencesSettingsRepositoryFlowsTest {
 
         repository.setFont(LauncherFont.PlusJakartaSans)
         assertEquals(LauncherFont.PlusJakartaSans, repository.appearance.first().font)
-        assertFalse(harness.launcher.systemFont.value)
+        assertFalse(harness.launcher.useSystemFont.value)
     }
 
     @Test
@@ -446,7 +360,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         }
         val repository = PreferencesSettingsRepository(
             broken,
-            FakeLauncherSettings(),
+            FakeLauncherSettingsStore(),
             FakeHomeSettingsStore(),
             FakeCustomFontStore(),
         )
@@ -467,7 +381,7 @@ class PreferencesSettingsRepositoryFlowsTest {
         }
         val repository = PreferencesSettingsRepository(
             broken,
-            FakeLauncherSettings(),
+            FakeLauncherSettingsStore(),
             FakeHomeSettingsStore(),
             FakeCustomFontStore(),
         )

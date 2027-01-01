@@ -27,9 +27,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
@@ -532,62 +529,6 @@ class PreferencesSettingsRepositoryTest {
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         scopes += scope
         return PreferenceDataStoreFactory.create(scope = scope) { File(temporaryFolder.root, FILE_NAME) }
-    }
-
-    private class FakeHomeSettingsStore(
-        initial: StoredHomeSettings = StoredHomeSettings(),
-    ) : HomeSettingsStore {
-        private val stored = MutableStateFlow(initial)
-
-        override val settings: Flow<StoredHomeSettings> = stored
-
-        override suspend fun setShowAlphabetOnHome(show: Boolean) {
-            stored.value = stored.value.copy(showAlphabetOnHome = show)
-        }
-
-        override suspend fun setHomeDimPercent(percent: Int) {
-            stored.value = stored.value.copy(homeDimPercent = percent)
-        }
-    }
-
-    private class FakeLauncherSettingsStore : LauncherSettingsStore {
-        private val theme = MutableStateFlow(ThemeMode.System)
-        private val packs = MutableStateFlow<List<String>>(emptyList())
-        private val respectDnd = MutableStateFlow(true)
-        private val shape = MutableStateFlow<String?>(null)
-        private val systemFont = MutableStateFlow(false)
-        private val blockOffset = MutableStateFlow(LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
-
-        override val homeBlockOffsetDp: Flow<Int> = blockOffset
-        override val iconPacks: Flow<List<String>> = packs
-        override val respectDoNotDisturb: Flow<Boolean> = respectDnd
-        override val themeMode: StateFlow<ThemeMode> = theme
-        override val iconShape: Flow<String?> = shape
-        override val useSystemFont: Flow<Boolean> = systemFont
-
-        override suspend fun setIconPacks(ordered: List<String>) {
-            packs.value = ordered
-        }
-
-        override suspend fun setRespectDoNotDisturb(respect: Boolean) {
-            respectDnd.value = respect
-        }
-
-        override suspend fun setThemeMode(mode: ThemeMode) {
-            theme.value = mode
-        }
-
-        override suspend fun setIconShape(key: String) {
-            shape.value = key
-        }
-
-        override suspend fun setUseSystemFont(value: Boolean) {
-            systemFont.value = value
-        }
-
-        override suspend fun setHomeBlockOffsetDp(offsetDp: Int) {
-            blockOffset.value = offsetDp
-        }
     }
 
     private class FakeCustomFontStore(

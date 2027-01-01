@@ -15,9 +15,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeBackground
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -36,7 +35,7 @@ internal class ModeDraftRestorationTest {
 
     @Before
     fun openANewMode() {
-        val viewModel = ModesViewModel(store, NoManualMode)
+        val viewModel = ModesViewModel(store, FakeModesOverrideStore())
         restoration.setContent {
             DastLauncherTheme { ModesRoute(viewModel = viewModel, appsOf = { ModeAppsPreviewData }) }
         }
@@ -82,10 +81,4 @@ internal class ModeDraftRestorationTest {
     }
 
     private fun saved(): LauncherMode = runBlocking { store.modes.first() }.single()
-
-    private object NoManualMode : ModesOverrideStore {
-        override val manualModeId = flowOf<String?>(null)
-
-        override suspend fun setManualModeId(modeId: String?) = Unit
-    }
 }

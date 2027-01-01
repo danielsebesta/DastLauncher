@@ -1,11 +1,6 @@
 package dev.sebesta.dastlauncher.data.library
 
-import android.content.Context
-import androidx.room3.Room
-import androidx.test.core.app.ApplicationProvider
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -258,43 +253,3 @@ class LibraryStoreOrderingCleanupTest {
 }
 
 private const val TEST_TIMEOUT_MILLIS = 20_000L
-
-private const val OWN_PACKAGE = "dev.sebesta.dastlauncher"
-
-private fun runStore(body: suspend LibraryStore.() -> Unit) = runTest {
-    val context = ApplicationProvider.getApplicationContext<Context>()
-    val database = Room.inMemoryDatabaseBuilder<LibraryDatabase>(context)
-        .setQueryCoroutineContext(Dispatchers.Unconfined)
-        .build()
-    try {
-        val store: LibraryStore = RoomLibraryStore(database, OWN_PACKAGE)
-        store.body()
-    } finally {
-        database.close()
-    }
-}
-
-private fun runStoreWithDatabase(body: suspend (LibraryStore, LibraryDatabase) -> Unit) = runTest {
-    val context = ApplicationProvider.getApplicationContext<Context>()
-    val database = Room.inMemoryDatabaseBuilder<LibraryDatabase>(context)
-        .setQueryCoroutineContext(Dispatchers.Unconfined)
-        .build()
-    try {
-        val store: LibraryStore = RoomLibraryStore(database, OWN_PACKAGE)
-        body(store, database)
-    } finally {
-        database.close()
-    }
-}
-
-private fun app(
-    activityClass: String,
-    profile: ProfileKind = ProfileKind.Personal,
-    packageName: String = "dev.example",
-) = LibraryTarget.App(
-    AppKey(packageName = packageName, activityClass = activityClass, profile = profile),
-)
-
-private fun shortcut(shortcutId: String, profile: ProfileKind = ProfileKind.Personal) = LibraryTarget.Shortcut(
-    ShortcutKey(packageName = "dev.example", shortcutId = shortcutId, profile = profile),
-)

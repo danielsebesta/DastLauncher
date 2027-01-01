@@ -37,7 +37,6 @@ import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
@@ -59,6 +58,7 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreakerPa
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryBackupLibraryStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryWidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
@@ -351,15 +351,5 @@ class FakeModesStore : ModesStore {
     override suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode> {
         state.value = next
         return next
-    }
-}
-
-class FakeModesOverrideStore : ModesOverrideStore {
-    private val pin = MutableStateFlow<String?>(null)
-
-    override val manualModeId: Flow<String?> = pin
-
-    override suspend fun setManualModeId(modeId: String?) {
-        pin.value = modeId
     }
 }

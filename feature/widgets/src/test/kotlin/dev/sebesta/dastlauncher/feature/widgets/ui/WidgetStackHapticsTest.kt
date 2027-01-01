@@ -1,10 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets.ui
 
-import android.app.Activity
-import android.appwidget.AppWidgetHostView
-import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
-import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.CompositionLocalProvider
@@ -26,17 +22,13 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.feature.widgets.FakeWidgetHostGateway
 import dev.sebesta.dastlauncher.feature.widgets.FakeWidgetManagerGateway
-import dev.sebesta.dastlauncher.feature.widgets.FakeWidgetProfiles
-import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProviderLookup
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
 import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
-import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
-import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostLifecycle
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
-import dev.sebesta.dastlauncher.feature.widgets.host.WidgetOrphanSweeper
 import dev.sebesta.dastlauncher.feature.widgets.placement
-import kotlinx.coroutines.flow.MutableStateFlow
+import dev.sebesta.dastlauncher.feature.widgets.widgetSession
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -160,30 +152,7 @@ class WidgetStackHapticsTest {
 
     private fun emptySession(): WidgetHostSession {
         val manager = FakeWidgetManagerGateway()
-        val gateway = object : WidgetHostGateway {
-            override val providerChanges = MutableStateFlow(0)
-            override fun startListening() = Unit
-            override fun stopListening() = Unit
-            override fun allocateAppWidgetId(): Int = 1
-            override fun deleteAppWidgetId(appWidgetId: Int) = Unit
-            override fun getAppWidgetIds(): Set<Int> = setOf(1, 2, 3)
-            override fun createView(appWidgetId: Int, info: AppWidgetProviderInfo): AppWidgetHostView =
-                DastAppWidgetHostView(ApplicationProvider.getApplicationContext<Context>())
-
-            override fun startConfigureActivity(
-                activity: Activity,
-                appWidgetId: Int,
-                requestCode: Int,
-                options: Bundle?,
-            ) = Unit
-        }
-        return WidgetHostSession(
-            host = gateway,
-            manager = manager,
-            lifecycle = WidgetHostLifecycle(gateway),
-            sweeper = WidgetOrphanSweeper(gateway),
-            lookup = WidgetProviderLookup(manager, FakeWidgetProfiles()),
-        )
+        return widgetSession(FakeWidgetHostGateway { DastAppWidgetHostView(ApplicationProvider.getApplicationContext<Context>()) }, manager)
     }
 
     private companion object {

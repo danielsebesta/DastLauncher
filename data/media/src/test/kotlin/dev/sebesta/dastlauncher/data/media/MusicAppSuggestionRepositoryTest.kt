@@ -8,16 +8,9 @@ import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
-import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
-import dev.sebesta.dastlauncher.data.apps.PackageChange
-import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
@@ -209,20 +202,6 @@ class MusicAppSuggestionRepositoryTest {
         fun disconnect() {
             listener?.invoke(null)
         }
-    }
-
-    private class FakeAppIndexRepository : AppIndexRepository {
-        val indexFlow = MutableStateFlow<AppIndex>(AppIndex.Loading)
-        override val index: StateFlow<AppIndex> = indexFlow
-        override val packageChanges: Flow<PackageChange> = emptyFlow()
-
-        override fun refresh() = Unit
-
-        override fun recheckPackage(packageName: String, profileSerial: Long) = Unit
-
-        override fun markLaunched(id: AppEntryId) = Unit
-
-        override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean) = ProfilePauseResult.Failed
     }
 
     private companion object {

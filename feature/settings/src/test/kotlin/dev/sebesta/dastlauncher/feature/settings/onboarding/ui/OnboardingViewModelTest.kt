@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.feature.settings.FakeAppVersionSource
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessDecision
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessKind
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardEvent

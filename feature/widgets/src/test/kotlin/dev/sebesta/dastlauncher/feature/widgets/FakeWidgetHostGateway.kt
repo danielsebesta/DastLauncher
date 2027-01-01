@@ -7,8 +7,10 @@ import android.os.Bundle
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
 import kotlinx.coroutines.flow.MutableStateFlow
 
-internal class FakeWidgetHostGateway : WidgetHostGateway {
-    override val providerChanges = MutableStateFlow(0)
+internal class FakeWidgetHostGateway(
+    override val providerChanges: MutableStateFlow<Int> = MutableStateFlow(0),
+    private val view: () -> AppWidgetHostView = { error("Views are not created in these tests") },
+) : WidgetHostGateway {
     private val ids = linkedSetOf<Int>()
     private var nextId = 1
 
@@ -36,8 +38,7 @@ internal class FakeWidgetHostGateway : WidgetHostGateway {
 
     override fun getAppWidgetIds(): Set<Int> = ids.toSet()
 
-    override fun createView(appWidgetId: Int, info: AppWidgetProviderInfo): AppWidgetHostView =
-        error("Views are not created in these tests")
+    override fun createView(appWidgetId: Int, info: AppWidgetProviderInfo): AppWidgetHostView = view()
 
     override fun startConfigureActivity(activity: Activity, appWidgetId: Int, requestCode: Int, options: Bundle?) {
         configureLaunches += appWidgetId

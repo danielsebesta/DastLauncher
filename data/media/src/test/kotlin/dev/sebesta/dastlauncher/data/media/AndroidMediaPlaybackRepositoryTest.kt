@@ -4,7 +4,6 @@ import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Intent
 import android.media.MediaMetadata
-import android.media.session.MediaController
 import android.media.session.PlaybackState
 import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
@@ -15,18 +14,11 @@ import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
-import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
-import dev.sebesta.dastlauncher.data.apps.PackageChange
 import dev.sebesta.dastlauncher.data.apps.PendingIntentOpener
-import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -568,77 +560,6 @@ class AndroidMediaPlaybackRepositoryTest {
         assertEquals(160, artwork?.height)
     }
 
-    private class FakeSessionController(
-        override val packageName: String,
-        override val key: String,
-    ) : SessionController {
-        var playback: PlaybackState? = null
-        var media: MediaMetadata? = null
-        val transport = FakeTransport()
-        val callbacks = mutableListOf<MediaController.Callback>()
-
-        fun emitPlayback(state: PlaybackState) {
-            playback = state
-            callbacks.forEach { it.onPlaybackStateChanged(state) }
-        }
-
-        fun emitMetadata(value: MediaMetadata) {
-            media = value
-            callbacks.forEach { it.onMetadataChanged(value) }
-        }
-
-        override fun playbackState(): PlaybackState? = playback
-
-        var metadataReads = 0
-
-        override fun metadata(): MediaMetadata? {
-            metadataReads++
-            return media
-        }
-
-        override fun transportControls(): SessionTransport = transport
-
-        var playerScreen: PendingIntent? = null
-
-        override fun sessionActivity() = playerScreen
-
-        override fun addCallback(callback: MediaController.Callback) {
-            callbacks += callback
-        }
-
-        override fun removeCallback(callback: MediaController.Callback) {
-            callbacks -= callback
-        }
-    }
-
-    private class FakeTransport : SessionTransport {
-        val calls = mutableListOf<String>()
-
-        override fun play() {
-            calls += "play"
-        }
-
-        override fun pause() {
-            calls += "pause"
-        }
-
-        override fun skipToNext() {
-            calls += "next"
-        }
-
-        override fun skipToPrevious() {
-            calls += "previous"
-        }
-
-        override fun stop() {
-            calls += "stop"
-        }
-
-        override fun seekTo(positionMs: Long) {
-            calls += "seek $positionMs"
-        }
-    }
-
     private class FakeAppLauncher : AppLauncher {
         val launched = mutableListOf<Pair<AppEntryId, SourceBounds?>>()
 
@@ -650,20 +571,6 @@ class AndroidMediaPlaybackRepositoryTest {
         override fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?) = false
 
         override fun uninstall(id: AppEntryId) = false
-    }
-
-    private class FakeAppIndexRepository : AppIndexRepository {
-        val indexFlow = MutableStateFlow(AppIndex.Loading)
-        override val index: StateFlow<AppIndex> = indexFlow
-        override val packageChanges: Flow<PackageChange> = emptyFlow()
-
-        override fun refresh() = Unit
-
-        override fun recheckPackage(packageName: String, profileSerial: Long) = Unit
-
-        override fun markLaunched(id: AppEntryId) = Unit
-
-        override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean) = ProfilePauseResult.Failed
     }
 
     private companion object {

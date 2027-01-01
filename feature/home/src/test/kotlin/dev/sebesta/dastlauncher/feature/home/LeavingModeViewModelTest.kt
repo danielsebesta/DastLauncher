@@ -78,6 +78,17 @@ class LeavingModeViewModelTest {
         assertEquals("work", override.manualModeId.value)
     }
 
+    @Test
+    fun `a mode pinned without a timer pauses too`() {
+        override.timerEndsAt.value = null
+        whilePaused {
+            viewModel.onEvent(HomeEvent.UsageBreakerNotNow)
+
+            awaitNoPause()
+            assertEquals("detox", override.manualModeId.value)
+        }
+    }
+
     private fun whilePaused(check: suspend ReceiveTurbine<HomeUiState>.() -> Unit) = runTest {
         viewModel.uiState.test {
             awaitReadyState { it.modeSwitcher.activeModeId == "detox" }

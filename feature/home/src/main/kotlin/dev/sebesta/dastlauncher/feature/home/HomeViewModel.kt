@@ -101,7 +101,7 @@ import dev.sebesta.dastlauncher.feature.home.gesture.dispatchHomeBoundGesture
 import dev.sebesta.dastlauncher.feature.home.modes.ModeAnnouncementTracker
 import dev.sebesta.dastlauncher.feature.home.modes.endsAt
 import dev.sebesta.dastlauncher.feature.home.modes.isHeldModeTagRediscovery
-import dev.sebesta.dastlauncher.feature.home.modes.isLeftEarlyBy
+import dev.sebesta.dastlauncher.feature.home.modes.isLeftBy
 import dev.sebesta.dastlauncher.feature.home.modes.modeChangeForgetsReturnPosition
 import dev.sebesta.dastlauncher.feature.home.modes.modeFavouriteEntries
 import dev.sebesta.dastlauncher.feature.home.modes.modeHiddenExtra
@@ -559,10 +559,9 @@ class HomeViewModel @Inject internal constructor(
         val snapshot = modeSnapshot.value
         val modes = snapshot?.modes.orEmpty()
         if (choice.modeId != null && modes.none { it.id == choice.modeId }) return
-        val leaves = snapshot?.active?.isLeftEarlyBy(
+        val leaves = snapshot?.active?.isLeftBy(
             chosenModeId = choice.modeId,
             modes = modes,
-            endsAt = snapshot.endsAt,
             now = LocalDateTime.now(),
             doNotDisturbOn = snapshot.doNotDisturbOn,
         ) == true

@@ -5,15 +5,14 @@ import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
 import java.time.LocalDateTime
 
-internal fun ActiveMode.isLeftEarlyBy(
+internal fun ActiveMode.isLeftBy(
     chosenModeId: String?,
     modes: List<LauncherMode>,
-    endsAt: Long?,
     now: LocalDateTime,
     doNotDisturbOn: Boolean,
 ): Boolean {
     val current = mode ?: return false
-    if (endsAt == null || current.hidden.isEmpty()) return false
+    if (current.hidden.isEmpty()) return false
     val next = LauncherModes.active(
         modes = modes,
         manualModeId = chosenModeId,

@@ -74,8 +74,6 @@ Words used in this spec:
     - Preinstalled apps are excluded by the system flag, not by comparison with DastLauncher's first run. The reason: that first-run mark is kept in memory and resets whenever the launcher process restarts.
     - It excludes DastLauncher itself and system apps (updated ones included).
     - The section follows the app index, so an app appears as soon as it is installed and disappears when it is uninstalled.
-    - Its rows have the `recent_install:` key prefix, so they never collide with results.
-    - The constants are in `RecentlyInstalledApps`.
 
     **Suggested apps** lists up to 5 apps, highest usage level first (2.5), then most recently used. It leaves out favorites, because they are on Home.
 

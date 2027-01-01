@@ -106,7 +106,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - A glimpse of home during the predictive back gesture decides nothing.
     - An app opened from search never brings search back (search rule 4), and it leaves home at rest.
     - The folder or list stays on screen while the app opens.
-    - A launch is forgotten when home is not left within `LEAVING_MILLIS` (5 s).
+    - A launch is forgotten when home is not left within 5 s.
 11. After an app is launched from anywhere in the column, the column stays where it is while the launch animation runs and, by rule 10, when the user comes back. This prevents a jump behind the launch animation.
 12. **Choice:** a folder is a favorites row. It opens the **Folder sheet** ([app-popup.md](app-popup.md) rule 35) instead of expanding inline in the column: one folder at a time, closing after a launch.
     - Reason: a sheet keeps every member within thumb reach wherever the row is, and folder behavior stays in one spec.
@@ -485,9 +485,8 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
     - A touch on the rail or a jump during the close cancels it and keeps the list open.
     - On `ACTION_SCREEN_OFF` the cleanup happens silently with no animation, so Home is already settled on wake.
     - Reduced motion and animator duration scale 0 skip the drop and close directly.
-59. **Tuning and draw phase.**
-    - All motion constants live in one object, `HomeMotionDefaults` in `core:designsystem`: overscroll travel/resistance/header extra, spring damping and stiffness, Search travel/threshold/flick/shift/scale/alpha, A–Z exit duration/shift and Home drop offset/scale/alpha.
-    - Every translation, scale and alpha is applied in `graphicsLayer` (draw phase) from state read in the layer, with no per-frame recomposition of Home or the list.
+59. **Draw phase.**
+    - Every translation, scale and alpha is applied while drawing, with no recomposition of Home or the list per frame.
     - The interactions never block taps, long-presses, rail scrubbing, row swipes or Dast Button gestures.
 
 ### 2.10 The Dast Button
@@ -695,7 +694,7 @@ Scripted scenarios on a phone or emulator (manual checks, not automated):
     - rows show a 40 dp icon at the start and the label after it in title medium, on a 56 dp pitch; a letter heading in the list is 40 dp high.
 32. On a phone: with the column scrolled deep into the list, Home and Back each return it to rest. With it at rest they do not. A launched app does not make the column jump before the launch animation ends.
 33. Live Home motion: the overscroll curve is monotonic, soft and saturates at 96 dp, rejects negative and non-finite input, and the header moves up to 8 dp less. Search progress clamps to 0–1 and commits at the 0.42 threshold, or on a 900 dp/s flick past 0.30. Home lifts, scales and fades while Search enters from below. The state resets cleanly on cancel and close.
-34. Compose motion: dragging down on Home moves it clearly below rest, and releasing returns it to zero. A partial upward drag lifts Home, and returning the finger lowers it again. Leaving the app list keeps the Home rest layer mounted with semantics hidden, starts the drop from a negative `translationY` and settles at rest. Reduced motion skips the drop immediately.
+34. Compose motion: dragging down on Home moves it clearly below rest, and releasing returns it to zero. A partial upward drag lifts Home, and returning the finger lowers it again. Leaving the app list keeps the Home rest layer mounted with semantics hidden, starts the drop from above its place and settles at rest. Reduced motion skips the drop immediately.
 35. Search keyboard timing: while a drag preview is mounted, the Search screen is visible with keyboard input disabled. The keyboard is enabled only after the commit settles.
 36. On `ACTION_SCREEN_OFF` while the app list is open, the column closes to rest without starting the drop animation. On wake Home is already settled, and `onResume` does not replay the drop.
 

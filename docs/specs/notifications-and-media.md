@@ -81,7 +81,7 @@ When a notification arrives or updates, it passes through these rules in order:
 
 The Row popup is the popup that grows out of an app row on a row swipe ([app-popup.md](app-popup.md) rules 53 to 59). It, and not the long-press App sheet, holds an app's notifications.
 
-20. Inside the Row popup (`feature:apppopup`), active notifications for `(package, profile)` appear newest-first above shortcuts. It shows up to 5 cards, with a `"Show all (n)"` expander when more exist.
+20. Inside the Row popup, active notifications for `(package, profile)` appear newest-first above shortcuts. It shows up to 5 cards, with a `"Show all (n)"` expander when more exist.
 21. Each card has:
     - the sender's avatar (rule 24a);
     - the title in one line, with a short localized age beside it (`"2m"`, `"1h"`; TalkBack reads the full form). The age is that of the newest message, else the time the app shows (`Notification.when`), else the post time. Cards are still ordered by post time.
@@ -149,7 +149,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
     - Only the chosen session has a card. There is no player switcher. When the user hides it (rule 28), the next qualifying session takes the card. Reason: stepping between players reads as clutter.
 27. **Card layout and motion:**
     - **Position:** the card is an item at the head of the home column, directly above the first favorite and below the inline widget when there is one. It scrolls with the column (under the Glance header on compact/medium widths; in the supporting pane on expanded widths 840 dp+).
-    - **Motion:** it uses Material 3 Expressive `MotionScheme.expressive()` when it appears, changes track state, or collapses.
+    - **Motion:** it uses the expressive motion scheme when it appears, changes track state, or collapses.
     - **Controls:**
       - They sit at the trailing end of the card's single row, as 48 dp Material 3 icon buttons: `Play/Pause` (filled) and `Next`. `Stop` is added only if neither `Previous` nor `Next` is supported in `PlaybackState.actions`. Unsupported buttons are disabled or omitted according to `PlaybackState.getActions()`.
       - `Previous` is not a button. It is an accessibility action on the track, so the row stays wide enough for the title.
@@ -217,12 +217,12 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
 
 ### 2.8 Memory-only privacy rule
 
-33. Notification keys, titles, body text, sender names, actions, `PendingIntent`s, `RemoteInput`s, reply drafts, `MediaController` tokens, and album-art bitmaps live strictly in RAM (`StateFlow`s inside `data:notifications` and `data:media`).
-34. None of this data is ever written to Room, DataStore, SharedPreferences, internal/external files, Coil disk caches, or `Log` output.
+33. Notification keys, titles, body text, sender names, actions, `PendingIntent`s, `RemoteInput`s, reply drafts, `MediaController` tokens, and album-art bitmaps live strictly in RAM.
+34. None of this data is ever written to Room, DataStore, SharedPreferences, internal/external files, the disk cache of an image loader, or `Log` output.
 35. **No disk cache for any image from a notification.**
     - Large icons, sender avatars (`Person` icons), message images and album art are decoded from the platform's `Icon` or `Bitmap` straight into memory.
     - They are never given to an image loader that has a disk cache.
-    - Any loader used for them is built by the one shared factory that sets the disk cache to none and the disk cache policy to disabled (the app-icon loader in `data:icons` already does). The notification and media code has no other way to make a loader.
+    - There is one shared way to make an image loader, and it turns the disk cache off. The notification and media code uses no other.
     - A test lists the app's cache and files directories after a scripted session with avatars and album art and finds them empty of image files.
 36. **Models do not print their content.**
     - Every type that holds notification content (the notification record, its actions, a message, a person, a media session's metadata and a reply draft) overrides `toString()`.
@@ -239,7 +239,7 @@ With "Scheduled summary" on, DastLauncher also posts one silent notification at 
 
 37. **Entry:** the glance / home menu (the header's long-press sheet, [glance-header.md](glance-header.md) rule 11) has a `"Notification summary"` row in its quick actions. A tap closes the menu and opens the summary as a modal bottom sheet. The menu is reached without a gesture through the header's labeled long-press accessibility action, so the summary never depends on a gesture. Home itself gains no new control: the summary is on demand, never shown by itself.
 38. **Access:** while notification access is off, the sheet lists nothing and shows an inline banner, `"Turn on notification access to see your summary here"`, with `"Allow"` and `"Not now"`. `"Allow"` replaces the banner with the explanation of rule 3 (and the restricted-settings guide of rule 4); `"Not now"` closes the sheet. Returning to Home re-reads the grant, so the list appears at once.
-39. **Grouping:** one row per app, keyed by `(package, profile)`, built from the Row popup's normal (non-silent) notifications after rules 8–10 — silent notifications normally stay in the Row popup. Rule 39a describes the explicit exception. Private Space notifications never appear (rule 32); a work app is its own row with the work badge and is announced as `"Work"`. An app with no launcher entry (for example the Android system) and DastLauncher itself are left out, because the summary has no name, icon or app to open for them.
+39. **Grouping:** one row per app, keyed by `(package, profile)`, built from the Row popup's normal (non-silent) notifications after rules 8–10. Silent notifications normally stay in the Row popup. Rule 39a describes the explicit exception. Private Space notifications never appear (rule 32); a work app is its own row with the work badge and is announced as `"Work"`. An app with no launcher entry (for example the Android system) and DastLauncher itself are left out, because the summary has no name, icon or app to open for them.
 39a. **Group quiet notifications** is a separate, local opt-in under Notifications. With access and posting enabled, new standalone, clearable low or minimum importance notifications from visible personal apps can move into one silent notification with counts only.
     - Skip calls, alarms, conversations, ongoing, app-grouped, foreground, sensitive, hidden, system, work and private notices. Android automatic grouping alone does not disqualify an individual item.
     - A system card opens only its own set of notifications. The Home menu opens the combined list.
@@ -296,7 +296,7 @@ The rows are in **Settings > Notifications**, except the last one. Every switch 
   - Row popup notification cards group title and body in reading order and offer `"Dismiss"` as a custom action. The action chips and `"Reply"` follow.
   - Media card buttons have explicit content descriptions (`"Previous track"`, `"Play"` / `"Pause"`, `"Next track"`, `"Open Spotify"`).
 - **Switch Access:** the arrow button is a separate focus stop from the app row launch target. Every Row popup action, `"Reply"`, `"Send reply"`, `"Clear all"`, and every media button is a `>= 48 dp` focus stop with no swipe required.
-- **Large text (200 %):** Previews wrap to 2 lines without horizontal clipping. Badge shapes scale without covering row labels. Media card artwork and `ButtonGroup` stack vertically if buttons do not fit on one row.
+- **Large text (200 %):** Previews wrap to 2 lines without horizontal clipping. Badge shapes scale without covering row labels. Media card artwork and buttons stack vertically if the buttons do not fit on one row.
 - **Reduced motion:** Preview appearances, badge updates, swipe-to-dismiss snap-backs, and media card appearance/collapse snap or crossfade without spring overshoot.
 - **RTL:** Previews, badges, relative timestamps, and Row popup actions mirror for RTL layout direction. Playback transport buttons (`Previous`, `Play/Pause`, `Next`) remain left-to-right per Android media convention.
 - **Summary:**
@@ -318,7 +318,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 ## 7. Data
 
-- **Memory only:** active notification snapshots, de-duplicated Preview strings, badge counts, inline reply drafts, active `MediaController` references, and decoded album-art bitmaps (Coil disk cache explicitly disabled for media/notification bitmaps).
+- **Memory only:** active notification snapshots, de-duplicated Preview strings, badge counts, inline reply drafts, active `MediaController` references, and decoded album-art bitmaps (never in a disk cache).
 - **Settings (DataStore):** all values in section 4 plus permission-intent flags (`Previews` and `Media controls` user intent).
 - **Room:** nothing stored.
 - **Backup:** section 4 settings are exported. No notification content, counts, reply drafts, or media history are ever exported.

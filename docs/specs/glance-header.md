@@ -36,8 +36,8 @@ Tapping the time, date or slot opens the right app at once. The header does not 
    - **Line 4 (Adaptive slot):** shows at most **one** context item at a time (rule 13a).
    - **Line 5 (Bluetooth):** one connected device (2.6).
    - Lines 3 to 5 collapse to zero height when they have nothing to show.
-   - **One item, one geometry:** the date, battery, steps, Do Not Disturb moon, slot, Bluetooth device and Bluetooth access are all drawn by the same `GlanceItem`.
-     - An item is an optional icon and then the text, with a 4 dp gap. All icons have one size (`Sizes.GlanceIcon`, 20 dp, growing with the font). The icon is centered on the first line of the text, also when the text wraps.
+   - **One item, one geometry:** the date, battery, steps, Do Not Disturb moon, slot, Bluetooth device and Bluetooth access are all drawn the same way.
+     - An item is an optional icon and then the text, with a 4 dp gap. All icons have one size (20 dp, growing with the font). The icon is centered on the first line of the text, also when the text wraps.
      - Items on one line are 12 dp apart and lines are 4 dp apart, so the header reads as one block. The spacing always comes from the same item padding, so no item adds its own.
      - The visible item stays compact. Its touch area grows to 48 dp where no other item is in the way; between two lines, the nearer one gets the touch.
      - The battery icon fills in eight steps with the charge.
@@ -72,7 +72,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 13a. **Adaptive slot priority (Line 4):** evaluates the enabled items in a fixed priority order and shows the highest-priority item that currently qualifies:
     1. **Next alarm within 12 hours** (`AlarmManager.getNextAlarmClock()`): shows the alarm icon and trigger time (`"Alarm 07:00"`). Alarms more than 12 hours ahead are left out, so daily alarms do not occupy the slot all the time.
     2. **Battery / charging status** (when Battery is On and the mode is Smart): shows when charging or full on power (`"Charging 68%"`), when the battery is `<= 20%` (`"Low battery 15%"`), or when Battery Saver is active (`"Battery saver 34%"`). With `"Show battery percentage"` on (mode Always), the percentage always shows.
-14. **Motion:** transitions on Lines 3 to 5 (empty <-> item, or switching between items) use Compose `AnimatedContent` driven by `MaterialTheme.motionScheme` (`MotionScheme.expressive()`). This is one of the moments with expressive motion. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
+14. **Motion:** transitions on Lines 3 to 5 (empty <-> item, or switching between items) use the expressive motion scheme. This is one of the moments with expressive motion. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
 
 ### 2.4 Calendar source
 
@@ -216,8 +216,8 @@ The settings are in **Settings > Clock & header** and in the header's long-press
 
 - **TalkBack:** Clock, Date, Weather chip, Calendar line, Adaptive slot and Bluetooth line are separate focus stops in top-to-bottom, start-to-end reading order. Each element announces its tap action (`"Open clock"`).
 - **Switch Access:** Clock, Date, Adaptive slot, the Do Not Disturb moon on its own, and the Bluetooth line are standard focusable stops (`>= 48 dp` touch target height). Glance settings are reachable through Settings > Clock & header without long-pressing.
-- **Large text (200 %):** the Clock scales up but stays on a single line (`maxLines = 1`, stepping down the display size if needed, so digits never wrap across lines). Date, weather and Adaptive slot wrap cleanly up to 2 lines and push the column's top line down instead of clipping or overlapping.
-- **Reduced motion:** when animations are disabled in system settings, `MotionScheme.expressive()` transitions become an instant swap with no spring motion.
+- **Large text (200 %):** the Clock scales up but stays on a single line (stepping down the display size if needed, so digits never wrap across lines). Date, weather and Adaptive slot wrap cleanly up to 2 lines and push the column's top line down instead of clipping or overlapping.
+- **Reduced motion:** when animations are disabled in system settings, the expressive transitions become an instant swap with no spring motion.
 - **RTL:** the header is aligned to the right edge with the rows, whichever the thumb side. Icons and text mirror, and numeric clock strings (`14:30`) keep left-to-right digit order.
 
 ## 6. Platform notes

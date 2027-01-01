@@ -156,7 +156,7 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 - a title of one to four words;
 - under it, at most one line: either the value of that one setting or a short note.
 
-A note that repeats the title is left out. A row has no values joined with dots, no sentences and no sample text. `SettingsRowRhythmTest` checks in every language that no text on a settings page takes more than one line at the default font size.
+A note that repeats the title is left out. A row has no values joined with dots, no sentences and no sample text. A test checks in every language that no text on a settings page takes more than one line at the default font size.
 
 25d. **A mode's NFC tag.** "Bind tag…" in the mode editor opens a dialog that asks for the tag.
 - The phone reads tags only while this dialog is open and in front. Nothing is written to the tag.
@@ -173,13 +173,13 @@ A note that repeats the title is left out. A row has no values joined with dots,
     While a mode with a known end is on, Home shows it under the date, for example "Detox until 2:00 PM" ([glance-header.md](glance-header.md) rule 3). The end is known for a timer and for a schedule that stops within a day; a later end would need a date too. A mode higher in the list ends the one below it when its own schedule starts. A pinned mode, an NFC tag and Do Not Disturb have none, so they show no line. The mode switcher also says when a timer ends, and calls only a mode without a timer pinned.
 
     **Leaving early.** On Home, a choice that ends such a mode before its time first shows the breathing pause of the "Pause before opening" setting, for as long as that setting says. "Skip pause" and "Leave anyway" go on, "Not now", Back and Home keep the mode. If the mode ends or changes during the pause, the pause closes and the choice is dropped. There is no pause for a mode that hides no apps or has no known end, for picking the same mode again, or for "Automatic" while the schedule of the mode is running, because the mode stays on.
-25f.3. **Distracting apps**. Android has no category for most of these apps, so the app has its own list of package names (`DistractingApps`). It works offline and is written for DastLauncher, not copied from another project.
+25f.3. **Distracting apps**. Android has no category for most of these apps, so the app has its own list of package names. It works offline and is written for DastLauncher, not copied from another project.
     - The templates start with the installed ones hidden: social networks, short videos, video streaming, and open-source clients of the same services. The template says how many, for example "Hides 6 apps". Nothing is stored before "Save".
     - "Hidden in this mode" shows them first, under "Often distracting", for every mode. WhatsApp, Messenger, Telegram and Discord are there too, but no template hides them, because people need them to reach each other. A search shows one list without headings.
     - Games are not on the list yet: Android knows their category, so they can become a choice of their own.
     - Next to saved modes, the "Detox" template stays on offer in its own group, "Start with", until a mode has that name.
     - A mode puts apps out of sight. It cannot stop a link or a notification from opening one, so no text says "blocked".
-25g. **Illustrations** are compact, decorative drawings in `:core:designsystem`. Each scene has one subject on a soft scalloped background. Only the NFC guide shows a phone, to explain where to hold the tag.
+25g. **Illustrations** are compact, decorative drawings. Each scene has one subject on a soft scalloped background. Only the NFC guide shows a phone, to explain where to hold the tag.
     - They use the wallpaper theme's `primaryContainer`, `primary`, `tertiary` and `onTertiary` roles, including in dark and pure black themes. The 128 × 88 drawing uses a width of 112 dp in empty states, sheets and settings, and 144 dp in setup and mode guides. TalkBack skips the artwork. The background turns once a minute while at least half the picture is visible and stays still with animations disabled.
     - The dialog that asks for a tag (rule 25d) shows the one with the back of the phone, or only an NFC icon in a window lower than 480 dp or with a font scale of 1.5 or more, so the instructions keep their room.
     - Others stand on the origin, home app, and access steps of the setup guide, the guide to restricted settings, What's new, Backup, the steps privacy page, the notification summary without notifications, a folder without visible apps, and a search without results. The origin, home app and access steps of the setup guide leave their picture out under the same conditions as the tag dialog, so the choices stay in reach.
@@ -468,7 +468,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 
 ## 7. Data
 
-- **What's new (DataStore `whats_new`):** the last version code whose notes were closed.
+- **What's new (DataStore):** the last version code whose notes were closed.
 - **Settings (DataStore):** every value in section 4, the onboarding-finished flag, the thumb side and the second copy of the install ID. Read failures are salvaged value by value.
 - **Room (owned by other specs):** favorites, folders, renames, hidden levels, icon choices, widget placements, usage counts.
 - **No-backup storage:** the install ID file (rules 66–68) and the pre-import copy (rule 59), deleted on the next import or reset.

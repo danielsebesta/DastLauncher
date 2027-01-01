@@ -37,7 +37,7 @@ It never takes how the home screen looks.
 ### Preview and write
 
 4. Before anything is written, the preview states the result: "Found 8 favorites, 3 folders, 14 hidden apps and one
-   icon pack — import?" It has the same section toggles that the backup restore uses.
+   icon pack. Import?" It has the same section toggles that the backup restore uses.
 5. Apps that are not installed are listed as skipped, with their label and package. They are never written.
 6. An icon pack that is not installed is skipped, with one line about it. An installed one becomes the
    chosen icon pack.

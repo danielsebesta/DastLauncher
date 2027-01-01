@@ -16,7 +16,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 
 ### 2.1 Where widgets live (no grid)
 
-1. DastLauncher uses **one `AppWidgetHost`** instance (with one fixed host ID) across every surface. There is no 2D cell grid and no multi-page home desktop.
+1. DastLauncher uses **one widget host** with one fixed ID across every surface. There is no 2D cell grid and no multi-page home desktop.
 2. Widgets live in these places:
    - **Home:** in the home column, under the Glance header and above the Media card (when present) and the Favorites.
      - Home can hold several widgets and widget stacks ("Add another widget").
@@ -33,14 +33,14 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 ### 2.2 Widget stacks
 
 4. Widget stacks are supported on Home. A stack holds **2 to 6** widgets. Row popup widgets do not stack.
-5. A stack is a horizontal pager (`HorizontalPager`).
+5. A stack is paged sideways.
    - The page that leaves shrinks to 92 % and fades, while the next page grows in. With reduced motion, pages only slide.
    - Under the stack, outside the height of the widgets, a 24 dp row shows one dot per page. The current page's dot is a pill that stretches from dot to dot as the page moves.
    - Tapping a dot opens its page. TalkBack also has "Next widget" and "Previous widget".
 6. **Uniform height:** a stack's height is the height of its tallest member (or the stack height that the user set), limited to the viewport bounds. So paging between widgets never moves the Favorites or widgets below the stack.
 7. **Touch arbitration:**
    - A horizontal drag inside a stack pages the stack. A drag that starts inside the Rail's touch strip is the exception: it belongs to the Rail.
-   - A vertical drag inside a scrollable widget (`ListView` / `GridView` / collection widget) goes to the widget if the widget can scroll in that direction. Otherwise it triggers Home's vertical gestures.
+   - A vertical drag inside a scrollable widget (a list, a grid or another collection) goes to the widget if the widget can scroll in that direction. Otherwise it triggers Home's vertical gestures.
 8. **Stack management:** "Add to stack" (for a single widget) and "Edit stack" (for a stacked one) in the widget's options open the stack editor.
    - The editor is a sheet that lists the pages in their order, each with a picture, its name and its position.
    - A page's buttons move it up or down, or remove it from the stack.
@@ -53,8 +53,8 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 
 9. **Widget picker:**
    - It opens from `"Widgets"` in the Home menu, `"Add custom widget"` in the header's menu, `"Add another widget"` in the widget's options, or `"Add widget"` in an App sheet (filtered to that app).
-   - It lists the installed providers from `AppWidgetManager.getInstalledProvidersForProfile` for the personal profile and any active work or clone profile. Work providers have the work badge.
-   - Providers are grouped by app. The user can search by app label or widget label.
+   - It lists the installed widgets of the personal profile and of any active work or clone profile. Work widgets have the work badge.
+   - Widgets are grouped by app. The user can search by app label or widget label.
 9a. **Picker rail:** the picker's alphabet is Home's rail ([home-and-rail.md](home-and-rail.md) section 2.3), drawn on the sheet's surface.
     - It has the same letters at the same height on the screen, with the same size, spacing, bow, letter bubble and haptics, on the thumb side set for Home.
     - So the sheet always takes the whole height, and the rail runs beside its title and search field.
@@ -66,39 +66,36 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
     - The star stands for the suggestions.
     - As in the open app list, the screen edge is left for Back.
 10. **Picker previews:** the picker uses the first of these that applies:
-    - On Android 15+ (API 35+), if `providerInfo.generatedPreviewCategories` includes `WIDGET_CATEGORY_HOME_SCREEN`: the dynamic preview from `AppWidgetManager.getWidgetPreview()`.
-    - Otherwise, on Android 12+ (API 31+): the provider's `previewLayout`, drawn the way the system launcher draws it.
-    - Otherwise: `providerInfo.loadPreviewImage()`.
+    - On Android 15 and later: the preview that the provider generated for the home screen.
+    - Otherwise, on Android 12 and later: the provider's preview layout, drawn the way the system launcher draws it.
+    - Otherwise: the provider's preview image.
 
-    The first two are real widgets. They are laid out at the size they would get and scaled down as a whole into a box 144 dp high. They take no touches, and TalkBack ignores them. A provider that has none of these previews, or whose preview layout fails, shows the app icon. Under the preview, every row shows the name and the widget dimensions (`targetCellWidth × targetCellHeight` or `minWidth × minHeight`).
+    The first two are real widgets. They are laid out at the size they would get and scaled down as a whole into a box 144 dp high. They take no touches, and TalkBack ignores them. A provider that has none of these previews, or whose preview layout fails, shows the app icon. Under the preview, every row shows the name and the size of the widget, in cells where the provider gives them, otherwise its minimum width and height.
 11. **Binding per profile:**
-    - Allocate a new ID via `appWidgetHost.allocateAppWidgetId()`.
-    - Build initial size options (`2.4`) and attempt `appWidgetManager.bindAppWidgetIdIfAllowed(appWidgetId, profile, provider, options)`.
-    - If `true`: continue with configuration (rule 12).
-    - If `false`: launch `AppWidgetManager.ACTION_APPWIDGET_BIND` with `EXTRA_APPWIDGET_ID`, `EXTRA_APPWIDGET_PROVIDER`, and `EXTRA_APPWIDGET_PROVIDER_PROFILE` (`UserHandle`). Note: consent is per profile (unless the user checks `"Always allow"` in the system dialog for that profile).
-    - If the bind dialog returns `RESULT_CANCELED`: call `appWidgetHost.deleteAppWidgetId(appWidgetId)` immediately, add nothing, and show a snackbar `"Widget wasn't added"` (`settings-backup-onboarding.md` rule 19).
-12. **Configuration activity through the host:**
-    - Check `providerInfo.configure != null`.
-    - If Android 12+ (API 31+) `WIDGET_FEATURE_CONFIGURATION_OPTIONAL` is set on `providerInfo.widgetFeatures`, skip mandatory configuration on add and place the widget immediately (it remains reconfigurable later).
-    - Otherwise, launch the configuration activity **through the host** with `appWidgetHost.startAppWidgetConfigureActivityForResult(activity, appWidgetId, 0, requestCode, options)`. On Android 14+ (`targetSdk 37`), pass `ActivityOptions` with `MODE_BACKGROUND_ACTIVITY_START_ALLOWED`, so that background activity launch restrictions never block a configuration launch into another app or profile.
-    - On `RESULT_OK`: commit the placement in Room and display the widget.
-    - On `RESULT_CANCELED`: call `appWidgetHost.deleteAppWidgetId(appWidgetId)`, delete the pending record (rule 13), and place nothing.
+    - DastLauncher takes a new widget ID, prepares the size (section 2.4) and asks Android to bind the widget in its profile.
+    - If Android allows it, configuration follows (rule 12).
+    - If not, the system's consent dialog opens for that widget and profile. Consent is per profile, unless the user checks `"Always allow"` in the dialog for that profile.
+    - If the user cancels the dialog, the ID is deleted at once, nothing is added and a snackbar says `"Widget wasn't added"` (`settings-backup-onboarding.md` rule 19).
+12. **Configuration:**
+    - If the widget has a configuration screen, it opens before the widget is placed. On Android 12 and later, a provider can mark the configuration as optional. Then the widget is placed at once and can be configured later.
+    - The screen is opened through the widget host, because that also works for a provider in another profile. On Android 14 and later, DastLauncher passes on its right to start activities. Without it, the system blocks the start of a screen in another app.
+    - When the user finishes, the placement is saved and the widget shows.
+    - When the user cancels, the widget ID and the pending record (rule 13) are deleted, and nothing is placed.
 13. **Process death during configuration:**
-    - Before calling `startAppWidgetConfigureActivityForResult`, DastLauncher saves a **pending-config** row in Room with `appWidgetId`, the target surface or stack, `provider`, `profileKind`, and `heightDp`. It also stores `requestCode -> placementUuid` in `SavedStateHandle`.
-    - Android may kill DastLauncher while the user is on the provider's configuration screen, and then recreate the activity when configuration finishes. In that case, DastLauncher matches the returned `requestCode` against the saved pending-config row. On `RESULT_OK`, it commits the row. On `RESULT_CANCELED`, it calls `deleteAppWidgetId(appWidgetId)` and removes the row.
-    - The user may also leave configuration without an activity result (for example, by a force-stop or a device reboot during configuration). On a cold start, DastLauncher first confirms that no configuration result is pending. It then finds leftover pending-config rows and removes them with `deleteAppWidgetId(appWidgetId)`.
-14. **Reconfiguration:** whenever `providerInfo.configure != null` and `WIDGET_FEATURE_RECONFIGURABLE` (API 28+) is set, the widget's options show `"Configure"`, which launches `startAppWidgetConfigureActivityForResult` for the existing `appWidgetId`.
+    - Before the configuration screen opens, DastLauncher saves a **pending record** with the widget ID, the target place or stack, the provider, the profile kind and the height. It also remembers which request belongs to it.
+    - Android may kill DastLauncher while the user is on the provider's configuration screen, and start it again when configuration ends. DastLauncher then matches the result with the pending record: finishing places the widget, and canceling deletes the ID and the record.
+    - The user may also leave configuration without a result (for example, by a force-stop or a reboot). On a cold start, DastLauncher first confirms that no result is pending. It then deletes leftover pending records with their IDs.
+14. **Reconfiguration:** when a widget has a configuration screen and the provider allows changing it later (Android 9 and later), the widget's options show `"Configure"`, which opens that screen again.
 
 ### 2.4 Sizing, resize and rounded corners
 
 15. **Initial height:**
-    - It comes from `providerInfo.targetCellHeight` (API 31+, at 72 dp per cell) when that is not zero, otherwise from `providerInfo.minHeight` dp.
-    - It is limited to the range from `minAllowedHeight` to `maxAllowedHeight`.
-    - `minAllowedHeight` is `max(64 dp, providerInfo.minResizeHeight)`.
-    - `maxAllowedHeight` is the smaller of `70 %` of the safe window height and `providerInfo.maxResizeHeight` (on API 31+, when > 0).
-16. **Reporting size to providers:** call `AppWidgetHostView.updateAppWidgetSize(options, sizes)` on creation, on resize, and when the orientation or window size changes:
-    - On API 31+, pass `List<SizeF>` (`OPTION_APPWIDGET_SIZES`) along with `OPTION_APPWIDGET_MIN_WIDTH`, `MAX_WIDTH`, `MIN_HEIGHT`, and `MAX_HEIGHT` matching the single-column width and assigned height in dp.
-    - Below API 31, pass the `minWidth`, `minHeight`, `maxWidth`, `maxHeight` bounds.
+    - It comes from the provider's target height in cells (Android 12 and later, at 72 dp per cell) when there is one, otherwise from its minimum height.
+    - The lowest height is 64 dp, or the provider's minimum resize height if that is more.
+    - The greatest height is 70 % of the safe window height, or the provider's maximum resize height (Android 12 and later) if that is less.
+16. **Reporting the size:** the provider is told the size of its widget when it is created, when it is resized, and when the orientation or the window size changes.
+    - On Android 12 and later, it gets the exact size in dp (the width of the column and the chosen height) together with the minimum and maximum.
+    - On older versions, it gets only the minimum and maximum width and height.
 17. **Resizing:**
     - Resizing starts when the user taps `"Resize"` in the widget's options.
     - **Outline:** an outline with top and bottom drag handles is drawn around the widget. It lies over the widget and takes no space, so nothing on Home moves when resizing starts or ends. It fades in and out.
@@ -116,36 +113,37 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
     - At 100 % font scale, the widget is drawn at exactly the saved height. Only with enlarged text may wrapping content grow past it.
     - **Stacks:** the outline goes around the whole stack, whose pages all have one height. The new height is saved for every page that can be resized. The lower limit is set by the tallest page that cannot shrink. Paging is off during resizing.
     - A widget that replaces the clock is resized the same way, in the header. A widget that fills the screen cannot be resized.
-    - DastLauncher respects `providerInfo.resizeMode`. If `RESIZE_VERTICAL` is absent (`RESIZE_NONE` or `RESIZE_HORIZONTAL` only), resizing is disabled and `"Fixed height"` is shown. There is no horizontal resizing in 1.0, because DastLauncher uses a single-column layout.
-    - The height is limited to the range from `effectiveMinHeight` to `effectiveMaxHeight`. `heightDp` is saved in Room when resizing is idle, or at once for an accessibility action.
-18. **Rounded corners on API 31+:**
-    - On Android 12 (API 31) and later, DastLauncher reads `@android:dimen/system_app_widget_background_radius`, limits it to the host's corner cap, and clips each `AppWidgetHostView` container to that corner radius with `clipToOutline = true`. Providers that use `system_app_widget_background_radius` and `system_app_widget_inner_radius` line up naturally. Old rectangular widgets get clean rounded corners with no overlapping edges.
+    - If the provider does not allow vertical resizing, resizing is off and `"Fixed height"` is shown. There is no horizontal resizing in 1.0, because DastLauncher uses a single-column layout.
+    - The height stays in the range of rule 15. It is saved when resizing is idle, or at once for an accessibility action.
+18. **Rounded corners:** on Android 12 and later, each widget is clipped to the system's corner radius for widgets. So widgets that use the system's radii line up, and old rectangular widgets get rounded corners too.
 
 ### 2.5 Pin-widget requests
 
-19. When another app sends `LauncherApps.ACTION_CONFIRM_PIN_APPWIDGET` (requires DastLauncher to hold the Home role), DastLauncher reads `LauncherApps.getPinItemRequest(intent)`. If null or `requestType != PinItemRequest.REQUEST_TYPE_APPWIDGET`, it finishes immediately.
-20. Shows a confirmation modal bottom sheet showing the provider's name, app icon/work badge and preview (`2.3` rule 10), with the title `"Add widget to home screen?"`, `"Add widget"` (filled) and `"Cancel"` (text).
-21. On `"Add widget"`: allocates `appWidgetId`, calls `request.accept(Bundle().apply { putInt(EXTRA_APPWIDGET_ID, appWidgetId) })`, runs configuration if required (`2.3` rule 12), and persists the placement. If `accept()` returns `false` or the user taps `"Cancel"`, deletes `appWidgetId` and closes.
+19. Another app can ask the home app to add its widget. The system sends these requests only while DastLauncher holds the home role. A request that is empty or not about a widget is ignored.
+20. A modal bottom sheet asks for confirmation. It shows the provider's name, its app icon with the work badge where it applies, and the preview (rule 10), with the title `"Add widget to home screen?"`, `"Add widget"` (filled) and `"Cancel"` (text).
+21. On `"Add widget"`, DastLauncher takes a widget ID, accepts the request with it, runs configuration if the widget needs it (rule 12) and saves the placement. If the system refuses or the user taps `"Cancel"`, the ID is deleted and the sheet closes.
 
 ### 2.6 Recovery cases and lifecycle
 
-22. `appWidgetHost.startListening()` runs in `onStart()` (whenever Home is active) and `appWidgetHost.stopListening()` runs in `onStop()`.
-23. **Orphan ID sweep:** on startup, after the Room placements and the app index are loaded, compare `appWidgetHost.getAppWidgetIds()` with the IDs saved in Room (excluding active pending-config rows). Call `deleteAppWidgetId(id)` on every orphan ID.
-24. **Provider uninstalled vs updating:**
-    - When `AppWidgetManager.getAppWidgetInfo(id)` returns `null` (or `onAppWidgetRemoved` fires), check `App index` / `LauncherApps.Callback`. If the provider's package is in the middle of an update (`ACTION_PACKAGE_REPLACED` / `onProviderChanged`), show `"Updating widget…"` for a short time, and create the `AppWidgetHostView` again when the update finishes.
-    - If the provider package is uninstalled, or no longer lists that `ComponentName` in `getInstalledProvidersForProfile`, keep the slot as a **"Widget unavailable"** card. The card shows the saved app or widget name, `"Replace"` (opens the picker) and `"Remove"`. If the app is later reinstalled with the same provider, the card changes to `"Set up"` (rule 27). Otherwise it stays until the user removes it, so a widget never disappears without notice.
-25. **Stale ID** (for a saved `appWidgetId`, `getAppWidgetInfo(id) == null`, but the exact provider `ComponentName` IS installed in that profile):
-    - Allocate a new `appWidgetId` and try `bindAppWidgetIdIfAllowed(newId, profile, provider, options)`.
-    - If `true` and configuration is absent or optional: update the persisted `appWidgetId` in Room without telling the user, and render the widget.
-    - If `false` or mandatory configuration is required: clear the stale `appWidgetId` (`null`) and render the `"Set up"` placeholder card (rule 27).
+22. DastLauncher listens for widget updates from the moment Home starts until it stops, and not while Settings is in front.
+23. **Orphan IDs:** on startup, after the placements and the app index are loaded, DastLauncher deletes every widget ID of its host that belongs to no placement and no pending record.
+24. **Provider uninstalled or updating.** Android no longer knows the widget, or reports it as removed:
+    - If the provider's package is in the middle of an update, `"Updating widget…"` shows for a short time, and the widget is created again when the update finishes.
+    - If the package is uninstalled, or no longer offers that widget, the slot stays as a **"Widget unavailable"** card. The card shows the saved app or widget name, `"Replace"` (opens the picker) and `"Remove"`. If the app is later reinstalled with the same widget, the card changes to `"Set up"` (rule 27). Otherwise it stays until the user removes it, so a widget never disappears without notice.
+25. **Stale ID.** Android does not know the saved widget ID, but exactly that widget is installed in its profile:
+    - DastLauncher takes a new ID and tries to bind the widget again.
+    - If Android allows it and the widget has no configuration, or only an optional one, the new ID is saved without telling the user, and the widget shows.
+    - Otherwise, the stale ID is cleared and the `"Set up"` card shows (rule 27).
 26. **Provider crash:**
-    - `AppWidgetHost.createView()` and `AppWidgetHostView` updates/layouts run inside an error boundary (catching `RuntimeException`, `RemoteViews.ActionException`, `DeadObjectException`).
-    - A widget that fails never crashes DastLauncher. The slot shows `"Widget couldn't load"` with `"Reload"` (re-creates the `AppWidgetHostView`) and `"Remove"` buttons.
-27. **Restore / re-bind after backup import:**
-    - Backups export `provider`, `profile` (`"personal"` or `"work"`), `surface`, `stackId`/`stackOrder`, and `heightDp` — **never** `appWidgetId` (`settings-backup-onboarding.md` rules 44–45, 60).
-    - Imported placements start with `appWidgetId = null` and render as `"Set up"` placeholder cards showing the saved widget label, `"Set up"`, and `"Remove"`.
-    - Tapping `"Set up"` runs the single-widget bind and configure flow (`2.3`) for that slot only, which avoids many system dialogs at once. If the provider app is not installed yet, the card reads `"App not installed"` with `"Remove"` (and changes to `"Set up"` when the app is installed).
-    - Tapping `"Set up"` binds the saved provider in the saved profile (`2.3` rules 11–12). It does this silently when `bindAppWidgetIdIfAllowed` allows it, otherwise through the consent and configuration screens. The new widget takes the card's place, with the same position, page in its stack, height, full width setting, and clock or full-screen role. If the user cancels consent or configuration, the card stays exactly as it was. A stale ID found while the provider is installed is handled by rule 25 when the placements load, when Home starts and whenever the providers change.
+    - Creating, updating and laying out a widget run inside an error boundary, so a widget that fails never crashes DastLauncher.
+    - The slot shows `"Widget couldn't load"` with `"Reload"` (creates the widget again) and `"Remove"`.
+27. **After a backup import:**
+    - A backup holds the provider, the profile kind, the place, the stack and the height, never the widget ID (`settings-backup-onboarding.md` rules 44–45, 60).
+    - An imported widget therefore starts without an ID, as a card with the saved widget label, `"Set up"` and `"Remove"`. If the provider app is not installed yet, the card reads `"App not installed"` with `"Remove"`, and changes to `"Set up"` when the app is installed.
+    - `"Set up"` binds the saved widget in the saved profile (rules 11 and 12), for that slot only, so the system dialogs open one at a time. It does this silently when Android allows it, otherwise through the consent and configuration screens.
+    - The new widget takes the card's place, with the same position, page in its stack, height, full width setting, and clock or full-screen role. If the user cancels consent or configuration, the card stays exactly as it was.
+    - A stale ID found while the provider is installed is handled by rule 25 when the placements load, when Home starts and whenever the providers change.
+
 27a. **The recovery card.** When a widget cannot show itself, every place a widget can live shows the same card: the Home column, a stack page, the clock's place, the full-screen widget and a widget in a popup.
     - The card sits on the wallpaper card surface.
     - It is at least as tall as the saved height, so Home does not move.
@@ -159,16 +157,16 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 | View could not be created | `"Widget couldn't load"` | `"Reload"`, `"Remove"` |
 | Provider updating | `"Updating widget…"` | none |
 
-TalkBack reads the label and status line as one stop and each button as its own stop. The texts are string resources of `feature/widgets`; the decision itself (`WidgetRecoveryDecision`) holds no text.
+TalkBack reads the label and status line as one stop and each button as its own stop.
 
 ### 2.7 Work profile and Private Space
 
-28. **Work profile (and clone profiles):** work widgets are listed in the picker with the system work badge, bound with the work profile's `UserHandle`, and configured via `startAppWidgetConfigureActivityForResult`. While the work profile is **paused** (`UserManager.isQuietModeEnabled`), work widgets stay in place. When the profile is resumed, the views refresh automatically.
+28. **Work profile (and clone profiles):** work widgets are listed in the picker with the system work badge, and bound and configured in the work profile. While the work profile is **paused**, work widgets stay in place. When the profile is resumed, the views refresh automatically.
 29. **Private Space (Android 15+):** Android does not allow home-screen widgets from Private Space apps, and DastLauncher stores nothing about Private Space. Private Space profiles are excluded from the widget picker, Home, Row popups, and pin requests.
 
 ### 2.8 The host view and touches
 
-30. **Own host view.** Hosted widgets are created with `AppWidgetHost.createView` and shown as a DastLauncher subclass of `AppWidgetHostView`. The platform class is a plain `FrameLayout`. It does not intercept touches, so every child of the widget gets them first. The subclass is responsible for three things:
+30. **Own host view.** Hosted widgets are shown in DastLauncher's own subclass of the platform's `AppWidgetHostView`. The platform class does not intercept touches, so every child of the widget gets them first. The subclass is responsible for three things:
     - (a) It overrides touch interception, so that the gesture arbiter ([home-and-rail.md](home-and-rail.md) section 2.5) can claim a touch. This is used for the long-press that opens the widget's edit menu and for the horizontal drag that pages a stack. A vertical drag on a scrollable child stays with the widget (rule 7).
     - (b) It passes the arbiter's cancel on to the children.
     - (c) It clips itself to the system corner radius (rule 18).
@@ -177,7 +175,7 @@ TalkBack reads the label and status line as one stop and each button as its own 
     - When the arbiter claims the touch, the subclass takes it from the children, who receive a cancel.
     - A widget can ask its parent not to intercept (a child calls the platform's disallow-intercept request). It then keeps the touch for as long as it asks. The long-press is the exception: the user can always use it to reach "Resize", "Configure" and "Remove" (rule 8).
     - That long-press is also offered as the custom accessibility action "Widget options".
-32. **Lifecycle and sizing.** `startListening` runs in `onStart` and `stopListening` in `onStop` of the home activity (rule 22), and not while the settings activity is in front. Size is reported through `updateAppWidgetSize` as in rule 16. The app does not subtract the host's own padding again. The platform already subtracts the host view's default padding, so the app passes the view's full size.
+32. **Sizing.** The size is reported as in rule 16. The app does not subtract the host's own padding again. The platform already subtracts the host view's default padding, so the app passes the view's full size.
 
 ## 3. States
 
@@ -185,8 +183,8 @@ TalkBack reads the label and status line as one stop and each button as its own 
 |---|---|---|
 | No widget on Home | Zero height; Favorites start at the column's top line | Add a widget to Home or accept a pin request |
 | Binding permission denied | Snackbar `"Widget wasn't added"`; ID deleted | Try adding again and allow |
-| Configuration pending / interrupted | Persisted pending-config row awaits result; abandoned rows swept on next cold start | Complete or cancel configure activity |
-| Restored / unconfigured (`appWidgetId == null`) | `"Widget not set up"` card with `"Set up"` and `"Remove"` | Tap `"Set up"` to bind & configure, or `"Remove"` |
+| Configuration pending or interrupted | The pending record waits for the result; an abandoned one is deleted on the next cold start | Finish or cancel the configuration |
+| Restored or not set up | `"Widget not set up"` card with `"Set up"` and `"Remove"` | Tap `"Set up"` to bind & configure, or `"Remove"` |
 | Restored, provider not installed | `"App not installed"` placeholder card with `"Remove"` | Install the app (turns into `"Set up"`), or `"Remove"` |
 | Provider uninstalled | `"Widget unavailable"` card with `"Replace"` and `"Remove"` | Tap `"Replace"` or `"Remove"` |
 | Provider crashed | `"Widget couldn't load"` card with `"Reload"` and `"Remove"` | Tap `"Reload"` or `"Remove"` |
@@ -231,29 +229,34 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 ## 7. Data
 
-- **Room (`widget_placements`):** `uuid`, nullable `appWidgetId` (`Int?`), `providerPackage`, `providerClass`, `profileKind` (`personal` / `work`), `profileSerial`, `surface` (`home_inline` / `row_popup`, and `widget_page`, which the app does not use yet), optional `hostAppKey` (for Row popup widgets), `stackId`, `stackOrder`, `heightDp`, `savedLabel`, and `isPendingConfig` (`Boolean`).
-- **Memory only:** `AppWidgetHostView` instances, picker preview bitmaps, and transient crash/update status per slot.
+- **Database:** one record per widget, with:
+  - its own stable ID, and Android's widget ID when there is one;
+  - the provider, the profile kind (personal or work) and the serial number of the profile;
+  - the place (Home or a Row popup), and for a Row popup the app it belongs to;
+  - the order, the stack and the page in it, the height, full width, and whether it replaces the clock or fills the screen;
+  - the saved label, and whether its configuration is pending.
+- **Memory only:** the widget views, the preview pictures of the picker, and the crash or update status of each slot.
 - **Settings (DataStore):** nothing.
-- **Backup:** exports `widget_placements` with `providerPackage`, `providerClass`, `profileKind`, `surface`, `hostAppKey`, `stackId`, `stackOrder`, `heightDp`, `savedLabel`, `fullWidth`, and `sortOrder` (position within the surface; a file without the last two reads as not full width, in file order). Never exports `appWidgetId`, `profileSerial`, `isPendingConfig`, or Private Space data. On restore, work widgets map to the current work profile or are skipped if none exists (`settings-backup-onboarding.md` rule 57).
+- **Backup:** the record without Android's widget ID, the serial number of the profile and the pending state, and nothing from Private Space. A file without full width or order reads as not full width, in file order. On restore, work widgets go to the current work profile, or are skipped if there is none (`settings-backup-onboarding.md` rule 57).
 
 ## 8. Acceptance criteria
 
-1. Adding a widget without prior bind consent triggers `ACTION_APPWIDGET_BIND`; canceling cleans up `allocateAppWidgetId` (`getAppWidgetIds()` shrinks back) and shows `"Widget wasn't added"`.
-2. Adding a widget whose provider requires configuration launches configuration via `startAppWidgetConfigureActivityForResult` (including on API 34–37 without being blocked by the background activity launch (BAL) restrictions); canceling `RESULT_CANCELED` deletes the `appWidgetId` and adds no slot.
-3. Adding a widget with `WIDGET_FEATURE_CONFIGURATION_OPTIONAL` on API 31+ places it immediately without forcing configuration, while `"Configure"` remains available in its options.
-4. Process death simulation: start configuration, kill the DastLauncher process (`am kill`), return `RESULT_OK` from configure: the widget finishes binding and appears. Repeat and return `RESULT_CANCELED`: no slot appears and the ID is deleted. Force-stop without finishing: the cold start removes the orphan ID.
-5. Resizing updates `heightDp`, snapped to the 16 dp grid on release and clamped to `minResizeHeight` / `maxResizeHeight`, calls `updateAppWidgetSize` with `OPTION_APPWIDGET_SIZES` on API 31+, and survives configuration change and process restart.
-6. A stack holds up to 6 widgets, keeps the same height on all pages without moving the Favorites below it, lets scrollable inner `RemoteViews` scroll vertically, and becomes a single widget when reduced to 1 item.
-7. On API 31+, a widget without its own rounded background is clipped to `system_app_widget_background_radius`.
-8. Sending `ACTION_CONFIRM_PIN_APPWIDGET` while DastLauncher holds `ROLE_HOME` shows the confirmation sheet with preview; accepting binds and places the widget, declining cleans up the ID.
-9. Uninstalling a placed widget's provider turns the slot into `"Widget unavailable"` (no crash, and it does not disappear without notice); updating the provider retains the slot and refreshes the view.
-10. Simulating a stale `appWidgetId` while the provider remains installed rebinds automatically and silently when allowed, or shows `"Set up"` when consent/configuration is needed.
-11. Injecting a throwing `RemoteViews` / view inflation failure shows `"Widget couldn't load"` with `"Reload"` and `"Remove"` without crashing Home.
-12. Exporting a backup contains zero `appWidgetId` or `profileSerial` integers; importing it onto a fresh emulator creates `"Set up"` placeholders (or `"App not installed"` when absent), and tapping `"Set up"` binds and configures one widget at a time.
+1. Adding a widget without earlier consent opens the system's consent dialog. Canceling it deletes the new widget ID (the list of the host's IDs shrinks back) and shows `"Widget wasn't added"`.
+2. Adding a widget that needs configuration opens its configuration screen, also on API 34–37, where the system restricts starts from the background. Canceling deletes the widget ID and adds no slot.
+3. Adding a widget with optional configuration on API 31+ places it at once, while `"Configure"` stays available in its options.
+4. Process death simulation: start configuration, kill the DastLauncher process (`am kill`), finish the configuration: the widget is bound and appears. Repeat and cancel: no slot appears and the ID is deleted. Force-stop without finishing: the cold start removes the orphan ID.
+5. Resizing changes the saved height, snapped to the 16 dp grid on release and kept between the provider's limits. The provider is told the new size (the exact sizes on API 31+), and the height survives a configuration change and a process restart.
+6. A stack holds up to 6 widgets, keeps the same height on all pages without moving the Favorites below it, lets a scrollable widget scroll vertically, and becomes a single widget when reduced to 1 item.
+7. On API 31+, a widget without its own rounded background is clipped to the system's corner radius.
+8. A pin-widget request while DastLauncher holds the home role shows the confirmation sheet with the preview. Accepting binds and places the widget, and declining deletes the ID.
+9. Uninstalling a placed widget's provider turns the slot into `"Widget unavailable"` (no crash, and it does not disappear without notice); updating the provider keeps the slot and refreshes the view.
+10. Simulating a stale widget ID while the provider stays installed binds the widget again silently when allowed, or shows `"Set up"` when consent or configuration is needed.
+11. A widget whose content throws while it is drawn shows `"Widget couldn't load"` with `"Reload"` and `"Remove"` without crashing Home.
+12. A backup contains no widget ID and no profile serial number. Importing it on a fresh emulator creates `"Set up"` cards (or `"App not installed"` when the app is absent), and tapping `"Set up"` binds and configures one widget at a time.
 13. Private Space exposes zero providers in the picker and accepts zero widgets.
 14. Switch Access can add, page a stack, resize height via the "Increase height" / "Decrease height" actions, reorder widgets on Home, and remove a widget without dragging or swiping.
 15. The host view subclass (rules 30–31): a vertical drag on a scrollable test widget scrolls the widget and not Home; a horizontal drag on a stack pages it; a long-press on a widget opens its edit menu even when the child consumes touches; a system back-gesture cancel reaches the child as a cancel. Tested with a fake child view in Robolectric and once on a device with a real collection widget.
-16. `startListening` is not called while the settings activity is in front (rule 32), checked with a fake host.
+16. DastLauncher does not listen for widget updates while Settings is in front (rule 22), checked with a fake host.
 
 ## 9. Out of scope for 1.0
 

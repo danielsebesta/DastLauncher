@@ -95,7 +95,7 @@ Words used in this spec:
     - Only personal and work entries write one. A Private Space entry never does.
     - The cache is capped at 20 MB. The least recently used bitmap is removed first.
 27. **Memory**
-    - **Finished icons** are kept, keyed by entry, source, shape, accent, effective theme and size. Platform icons are not cached on disk in 1.0 (open question 1). A change of shape, accent or source drops the affected keys and redraws in one step.
+    - **Finished icons** are kept, keyed by entry, source, shape, accent, effective theme and size. Platform icons are not cached on disk in 1.0 (open question 1). A change of shape, accent, source, or between light and dark drops the affected keys and redraws in one step.
     - **Prefetch:** icons are fetched ahead through one queue with two lanes.
       - The rows on screen (and the next few) go first and replace any older window that is still waiting.
       - The warmup of every listed app follows in small batches. It pauses whenever rows on screen ask, resumes where it stopped, and starts only once the shape and colors that Home draws with are known, so its icons are the ones Home asks for.
@@ -334,23 +334,17 @@ What is confirmed and what is not:
 2. **Picker search.** Open until the search is built.
 3. **Signature set.** Seven strings are declared, each in two forms (rule 1 and section 6). *Recommended:* ship these. Add one only when a real pack fails to appear, and keep a test per string.
 
-## 11. Pack conventions (implementation)
+## 11. Pack conventions
 
-These clauses extend section 2.
+These rules extend section 2.
 
-1. **Manifest.** `data/icons` declares every signature in section 6, including `com.fede.launcher.THEME_ICONPACK`, each as an action and as a main intent with that category. The merged app manifest is audited with `tools/check-merged-manifest.ps1`.
+1. **Night drawables.** Pack drawables are read for the launcher's effective theme (the user's theme, or the system's when the theme is System). So a pack's own night variants follow the theme, without a setting for the pack. A change between light and dark redraws the icons in one step (rule 27).
 
-2. **Night drawables.** Pack drawables are read through `Resources` whose `Configuration.uiMode` matches the launcher's effective night mode (the user theme, plus the system setting when the theme is System). Night `-night` variants follow the system without a separate pack setting.
+2. **Generic fallback keys.** After an exact `ComponentInfo{package/activity}` match and before the platform icon, each pack is tried for generic keys. Items may use a lone `:KEY` component or `ComponentInfo{…}:KEY`. Keys are tried only in this order: `:FOLDER`, `:PHONE`, `:SMS`, `:CAMERA`, `:BROWSER`, `:CALENDAR`, `:CONTACTS`, `:EMAIL`, `:GALLERY`, `:MAPS`, `:MUSIC`, `:NEWS`, `:NOTES`, `:SETTINGS`, `:TODO`. A key is used only when the launcher classifies the entry as that kind (package, activity name, or Play category).
 
-3. **Finished-icon memory cache.** Keys include shape, accent inputs and effective night mode. A change of night mode, wallpaper colors (when the accent follows the wallpaper), or non-wallpaper accent raises the icon loader revision and clears the in-memory cache in one step (rule 27).
+3. **Legacy composition ignored.** When the drawable that an item names cannot be loaded, `iconback`, `iconmask`, `iconupon` and `scale` are not composed. The pack does not match that entry and lookup continues (rule 15).
 
-4. **Generic fallback keys.** After an exact `ComponentInfo{package/activity}` match and before the platform icon, each pack is tried for generic keys. Items may use a lone `:KEY` component or `ComponentInfo{…}:KEY`. Keys are tried only in this order: `:FOLDER`, `:PHONE`, `:SMS`, `:CAMERA`, `:BROWSER`, `:CALENDAR`, `:CONTACTS`, `:EMAIL`, `:GALLERY`, `:MAPS`, `:MUSIC`, `:NEWS`, `:NOTES`, `:SETTINGS`, `:TODO`. A key is used only when the launcher classifies the entry as that kind (package, activity name, or Play category).
-
-5. **Legacy composition ignored.** When the drawable that an item names cannot be loaded, `iconback`, `iconmask`, `iconupon` and `scale` are not composed. The pack does not match that entry and lookup continues (rule 15).
-
-6. **Adaptive pack art.** A pack drawable that decodes as an adaptive icon follows rule 17: Icon shape applies. With the System shape the device's mask is used. With any other shape the pack layers are rasterized and clipped to that shape. Ordinary pack bitmaps and vectors still follow rule 34 (no plate, fitted, not cropped).
-
-7. **Built-in icon sources.** `IconSourcePreset` in `data/icons` lists the two built-in sources: `material_you` (themed glyphs, the default) and `original` (the apps' own icons, shown as "Default"). The Icons page shows them under "Icon style".
+4. **Adaptive pack art.** A pack drawable that decodes as an adaptive icon follows rule 17: Icon shape applies. With the System shape the device's mask is used. With any other shape the pack layers are rasterized and clipped to that shape. Ordinary pack bitmaps and vectors still follow rule 34 (no plate, fitted, not cropped).
 
 ## 12. Missing icons
 

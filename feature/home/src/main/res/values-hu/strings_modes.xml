@@ -1,26 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="home_mode_on">A(z) %1$s mód bekapcsolva</string>
-    <string name="home_mode_automatic">Automatikus módok</string>
     <string name="home_mode_unknown_tag">Ehhez a címkéhez nincs mód rendelve</string>
-    <string name="home_mode_pinned">A(z) %1$s rögzítve van. Az ütemezés és az NFC használatához válassza az Automatikus lehetőséget.</string>
+    <string name="home_mode_pinned">A(z) %1$s rögzítve van. Az NFC-címkék használatához válassza a Normál lehetőséget.</string>
     <string name="home_mode_switcher">Mód: %1$s</string>
     <string name="home_mode_switcher_title">Mód</string>
-    <string name="home_mode_automatic_option">Automatikus</string>
-    <string name="home_mode_automatic_summary">A módok maguktól váltanak</string>
     <string name="home_mode_active">Aktív</string>
     <string name="home_mode_active_manual">Aktív, kézzel rögzítve</string>
     <string name="home_mode_active_until">Aktív eddig: %1$s</string>
     <string name="home_mode_active_nfc">Aktív, NFC-címke</string>
     <string name="home_mode_active_dnd">Aktív, Ne zavarjanak</string>
     <string name="home_mode_active_schedule">Aktív, ütemezés</string>
-    <string name="home_mode_pinned_summary">Rögzítve, amíg az Automatikus lehetőséget nem választja</string>
-    <string name="mode_lifecycle_on">A(z) %1$s mód bekapcsolva</string>
-    <string name="mode_lifecycle_on_pinned">A(z) %1$s mód bekapcsolva, kézzel rögzítve</string>
-    <string name="mode_lifecycle_on_nfc">A(z) %1$s mód bekapcsolva, NFC-címke</string>
-    <string name="mode_lifecycle_on_dnd">A(z) %1$s mód bekapcsolva, Ne zavarjanak</string>
-    <string name="mode_lifecycle_on_schedule">A(z) %1$s mód bekapcsolva, ütemezés</string>
-    <string name="mode_lifecycle_automatic">Automatikus módok</string>
-    <string name="mode_lifecycle_kept_pinned">A(z) %1$s rögzítve van. Az ütemezés és az NFC használatához válassza az Automatikus lehetőséget.</string>
-    <string name="mode_lifecycle_unknown_tag">Ehhez a címkéhez nincs mód rendelve</string>
+    <string name="home_mode_pinned_summary">Rögzítve, amíg meg nem változtatja</string>
+    <string name="home_mode_none">Normál</string>
+    <string name="home_mode_none_summary">A következő mód kezdetéig</string>
+    <string name="home_mode_follow_schedule">Ütemezés követése</string>
+    <string name="home_mode_follow_dnd">A Ne zavarjanak követése</string>
 </resources>

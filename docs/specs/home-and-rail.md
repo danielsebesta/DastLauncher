@@ -44,7 +44,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 3. The column's **top line** is where its first item starts at rest.
     - It is 4 dp under the header's measured bottom (2 dp in a window shorter than 480 dp), whatever the header holds (a one-line or two-line clock, the date, the slot, any font scale). Home therefore stacks from the header down with no reserved gap.
     - The last header line has 2 dp under it, the header 4 dp, and a row has 8 dp of space above its icon. With the 4 dp gap and the room under the baseline of the text, about 23 dp are free between the baseline of the last header line and the first icon.
-    - An empty slot above the favorites (setup cards, media card, widget) takes no height and no padding.
+    - An empty slot above the favorites (media card, widget) takes no height and no padding.
     - **Reason:** with a larger gap, the favorites look detached from the header.
     - The header starts 112 dp under the status-bar inset: a 32 dp margin and the default offset of 80 dp, which brings the clock closer to the thumb. In a window shorter than 480 dp the margin is 8 dp and the default offset is 0. It lines up with the rows (rule 6) and, like the column, is the same for both thumb sides. It is a reserved slot that the glance header fills ([glance-header.md](glance-header.md)).
     - Everything above the header is bare wallpaper: no title, no bar and nothing in the status-bar inset.
@@ -89,7 +89,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - While the column scrolls, and for 0.7 s after, the current letter shows in a bubble in the middle of the window beside the rail (not for the favorites). This way it is visible even where the rail's glyphs sit low, as in a short landscape window. The scrub bubble takes over while a finger is on the strip.
 8. Nothing swaps.
     - Selecting a section on the rail moves the column to it without an animated scroll, so the section is at the landing line (rule 15) in the first frame after touch-down.
-    - Returning to rest (rules 9 and 32) scrolls the column to its start with the expressive fast spatial spring. With reduced motion the move is immediate.
+    - Returning to rest (rules 9 and 32) scrolls the column to its start. With reduced motion the move is immediate.
 9. Home and Back:
     - Pressing Home while the column is away from rest returns it to rest.
     - Pressing Home while it is at rest runs the "Home pressed while home" binding of the [gestures spec](gestures.md) rule 13.
@@ -165,7 +165,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - The settings row has the icon shape the user chose, and it is the only Settings row.
     - Home shows no recently installed apps, neither as a card nor as a section at the end of the list. They are in the empty search view (search rule 8).
     - Scrubbing or tapping the gear jumps to the last section of the column, Settings. Lifting leaves the column there, as for every other section.
-    - The Settings section is assembled only in home. It is a plain "Settings" / "Nastavení" heading and one row that looks like a normal app row (gear icon tile + the same short label).
+    - The Settings section is assembled only in home. It has no heading, only a gap above it, and is one row that looks like a normal app row (gear icon tile + the same short label).
     - It is not an app-index entry. It is not in search, backup or favorites, cannot be dragged or dismissed, and is not counted in the favorites cap.
     - The short home label stays "Settings" / "Nastavení". Search keeps the longer "DastLauncher settings" name so that hits stay distinct.
 
@@ -303,12 +303,13 @@ Every touch has one owner from the moment it lands until the last finger lifts. 
 
 43a. **Reorder mode:** a long-press or a vertical drag on Home never moves a favorite. Reordering is a separate mode.
 
-- It is opened with "Reorder favorites" in a favorite's App sheet or in the home menu.
+- It is opened with "Edit favorites" in a favorite's App sheet or in the home menu.
 - Home stays in place, the rail and the action button slide away, and every favorite (app, shortcut or folder) gets a plate and a drag handle at its end.
 - A drag on the row or its handle starts at once. The row lifts to 1.03 and the others make room on the spatial spring.
 - There is one tick on pick-up and one per swapped place.
 - Near the top or bottom edge, the column scrolls along.
 - Every drop is saved at once.
+- Apps and shortcuts have a remove button before the handle. One tap takes them off the favorites, with Undo. A folder has none, because removing it deletes it.
 - Taps open nothing. Search, the rail and the home gestures are off.
 - "Add apps" at the bottom, beside "Done", opens a sheet with every app of the list except Private Space, with a search field and a checkbox on each row:
     - ticking an app puts it at the end of the favorites at once;
@@ -433,10 +434,9 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
 - When home comes back because the screen turned on (unlocking, or waking with no lock), it is drawn settled, with nothing replayed.
 - The first start of Home, and a recreation after a rotation, are drawn settled.
 - On a cold start, the system splash screen stays until:
-    - Home has its stored state;
-    - the setup cards know which ones were dismissed; and
+    - Home has its stored state; and
     - the icons for the favorites and suggested apps on the first screen (at most 12) are ready in the shape and colors they are shown in.
-- It stays at most 1 s, and then leaves without its exit animation. So the first frame drawn is the finished Home: no loading spinner, no letter standing in for a favorite's icon, and no setup card that was already dismissed.
+- It stays at most 1 s, and then leaves without its exit animation. So the first frame drawn is the finished Home: no loading spinner, and no letter standing in for a favorite's icon.
 - Reason: fading in from nothing looks like a blink on every return and every unlock.
 
 ### 2.7 App sheet and Row popup requests
@@ -471,15 +471,15 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
     - A drag from anywhere on Home (header included) then drives one shared `progress` value from 0 (Home) to 1 (Search) over 190 dp of travel, clamped to 0–1.
     - Home lifts up to 90 dp, scales to 0.96 and fades to 0. On the same value, Search enters from 64 dp below and fades in.
     - Dragging back cancels all of it smoothly, with no flash.
-    - Releasing commits at progress 0.42 (about 80 dp), or on a flick of at least 900 dp/s with progress at least 0.30. Committing springs to full; canceling springs to zero.
-    - The software keyboard opens only after a committed Search settles (never during the drag).
+    - Releasing commits at progress 0.42 (about 80 dp), or on a flick of at least 900 dp/s with progress at least 0.30. Committing and canceling settle on the default spatial spec of the standard motion scheme, without a bounce.
+    - The software keyboard opens when the swipe is released and Search opens, never during the drag.
     - A column that can still scroll up scrolls instead.
     - With the binding set to anything else, Home does not lift, and the action runs on release as the gestures spec says (rule 5 there).
     - With animator duration scale 0 or reduced motion, the settle is a direct jump and no spring runs.
 58. **Leaving the app list drops Home in from above.**
     - While the A–Z list is open, a mounted Home rest layer stays under it, so closing never detaches Home. The layer has alpha 0, semantics disabled and no touches. It registers no row bounds, launch icons or media card. Instead of a second widget host, it draws the last picture of the widget in a space of the widget's height.
-    - On every close (Back, predictive back commit, Home, the rail's favorites entry, closing the list), the A–Z layer fades out and slides down 28 dp over 180 ms.
-    - At the same time, Home starts immediately from 60 dp above, scales from 0.97 and fades in with M3E spatial spring and effects motion.
+    - On every close (Back, predictive back commit, Home, the rail's favorites entry, closing the list), the A–Z layer fades out and slides down 28 dp on the default effects spec of the standard motion scheme.
+    - At the same time, Home starts immediately from 60 dp above, scales from 0.97 and fades in, on the default spatial and effects specs of the standard motion scheme.
     - The two overlap, so no frame with bare wallpaper appears.
     - After the A–Z exit completes, the main Home column takes over on the same drop progress without a jump.
     - A touch on the rail or a jump during the close cancels it and keeps the list open.
@@ -498,7 +498,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
     - It has the icon shape that the user chose, and shrinks to 90 % while it is pressed. With the System shape it is a rounded square whose corners go from 20 dp to 12 dp. Both use the expressive fast spatial spring.
     - It shows the glyph of its tap action, or the app's icon when the action opens an app. "Show Dast logo" shows the logo instead.
 62. **Actions.** A tap runs one action and a swipe up that starts on the button runs another. The defaults are Search and Camera.
-    - Each can be Search, Flashlight, Camera, Notification summary, Quick actions, Lock screen, Notification shade, Add widget, DastLauncher settings, Calculator, Alarms, Calendar, Voice assistant or an app. Only the swipe can also be Nothing.
+    - Each can be Search, Flashlight, Camera, Notification summary, Open home menu, Lock screen, Notification shade, Add widget, DastLauncher settings, Calculator, Alarms, Calendar, Voice assistant or an app. Only the swipe can also be Nothing.
     - An action that the phone does not support is not offered on Home. If a stored action cannot run, for example because its app is gone, the tap opens search and the swipe does nothing.
     - The swipe counts from 42 dp, or from half of that at 600 dp/s. The glyph rises by up to 10 dp under the finger, and one haptic marks the distance.
     - TalkBack offers the swipe as the action "Swipe up: {action}".
@@ -695,7 +695,7 @@ Scripted scenarios on a phone or emulator (manual checks, not automated):
 32. On a phone: with the column scrolled deep into the list, Home and Back each return it to rest. With it at rest they do not. A launched app does not make the column jump before the launch animation ends.
 33. Live Home motion: the overscroll curve is monotonic, soft and saturates at 96 dp, rejects negative and non-finite input, and the header moves up to 8 dp less. Search progress clamps to 0–1 and commits at the 0.42 threshold, or on a 900 dp/s flick past 0.30. Home lifts, scales and fades while Search enters from below. The state resets cleanly on cancel and close.
 34. Compose motion: dragging down on Home moves it clearly below rest, and releasing returns it to zero. A partial upward drag lifts Home, and returning the finger lowers it again. Leaving the app list keeps the Home rest layer mounted with semantics hidden, starts the drop from above its place and settles at rest. Reduced motion skips the drop immediately.
-35. Search keyboard timing: while a drag preview is mounted, the Search screen is visible with keyboard input disabled. The keyboard is enabled only after the commit settles.
+35. Search keyboard timing: while a drag preview is mounted, the Search screen is visible with keyboard input disabled. The keyboard is enabled when the swipe is released and Search commits.
 36. On `ACTION_SCREEN_OFF` while the app list is open, the column closes to rest without starting the drop animation. On wake Home is already settled, and `onResume` does not replay the drop.
 
 ## 9. Out of scope for 1.0

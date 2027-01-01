@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -49,7 +50,7 @@ class DastQuickPickSheetTest {
         show(DastButtonState(tap = DastButtonAction.Camera))
 
         compose.onNodeWithText(string(R.string.home_action_search)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_dast_chooser_current)).assertIsDisplayed()
+        compose.onNode(hasStateDescription(string(R.string.home_dast_chooser_current))).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_dast_nothing)).assertDoesNotExist()
     }
 
@@ -77,7 +78,7 @@ class DastQuickPickSheetTest {
         show(DastButtonState(tap = DastButtonAction.Flashlight, torchOn = true))
 
         compose.onNodeWithText(string(R.string.home_quickpick_flashlight)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_dast_chooser_current)).assertIsDisplayed()
+        compose.onNode(hasStateDescription(string(R.string.home_dast_chooser_current))).assertIsDisplayed()
     }
 
     @Test

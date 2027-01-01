@@ -5,13 +5,6 @@ data class PendingUndo<T>(
     val offeredAtElapsedMs: Long,
     val windowMs: Long,
 ) {
-    val expiresAtElapsedMs: Long
-        get() = if (offeredAtElapsedMs > Long.MAX_VALUE - windowMs) {
-            Long.MAX_VALUE
-        } else {
-            offeredAtElapsedMs + windowMs
-        }
-
     fun isUndoableAt(nowElapsedMs: Long): Boolean = nowElapsedMs - offeredAtElapsedMs in 0..windowMs
 
     fun remainingMs(nowElapsedMs: Long): Long =
@@ -71,13 +64,6 @@ class UndoTracker<T>(
         }
     }
 
-    fun expire(nowElapsedMs: Long): T? {
-        val current = pending ?: return null
-        if (current.isUndoableAt(nowElapsedMs)) return null
-        pending = null
-        return current.action
-    }
-
     fun dismiss(): T? {
         val current = pending ?: return null
         pending = null
@@ -94,9 +80,6 @@ class UndoTracker<T>(
         const val MAX_FOLDER_MEMBERS: Int = 512
     }
 }
-
-fun pendingUndoTracker(windowMs: Long = UndoTracker.DEFAULT_WINDOW_MS): UndoTracker<PendingUndoAction> =
-    UndoTracker(windowMs = windowMs, refusal = { it.undoRefusalOrNull() })
 
 fun PendingUndoAction.undoRefusalOrNull(): UndoRefusal? = when (this) {
     is PendingUndoAction.FolderDeleted -> refusalOrNull()

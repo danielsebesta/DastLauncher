@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeActivation
+import dev.sebesta.dastlauncher.core.model.ModeAutomation
 import dev.sebesta.dastlauncher.core.model.ModeBackground
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
@@ -42,7 +43,6 @@ sealed interface HomeUiState {
         val optionsFor: AppOptions? = null,
         val shortcutSheet: ShortcutSheetState? = null,
         val homeMenuOpen: Boolean = false,
-        val cornerActionsOpen: Boolean = false,
         val dastButton: DastButtonState? = DastButtonState(),
         val dastChooserOpen: Boolean = false,
         val movingBlock: Boolean = false,
@@ -73,7 +73,6 @@ sealed interface HomeUiState {
                 folderSheet != null ||
                 rowPopup != null ||
                 homeMenuOpen ||
-                cornerActionsOpen ||
                 dastChooserOpen ||
                 modeSwitcher.open
 
@@ -179,6 +178,7 @@ data class ModeOption(
 @Immutable
 data class ModeSwitcherState(
     val modes: List<ModeOption> = emptyList(),
+    val automation: ModeAutomation = ModeAutomation.None,
     val manualModeId: String? = null,
     val activeModeId: String? = null,
     val activeModeName: String? = null,

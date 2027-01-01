@@ -54,9 +54,6 @@ internal interface AppsModule {
     @Binds
     fun privateSpaceActions(actions: AndroidPrivateSpaceActions): PrivateSpaceActions
 
-    @Binds
-    fun privateSpaceHidePreference(preference: DefaultPrivateSpaceHidePreference): PrivateSpaceHidePreference
-
     companion object {
         @Provides
         @Singleton

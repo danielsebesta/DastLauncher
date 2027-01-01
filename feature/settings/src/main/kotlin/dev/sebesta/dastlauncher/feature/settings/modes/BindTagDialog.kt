@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
-import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
@@ -28,6 +26,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.sebesta.dastlauncher.core.common.startActivityOrSettings
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
@@ -57,7 +56,7 @@ internal fun BindTagDialog(onBind: (String) -> Unit, onDismiss: () -> Unit) {
             changingTag -> BindTagStep.ChangingTag
             else -> BindTagStep.Waiting
         },
-        onOpenNfcSettings = { openNfcSettings(context) },
+        onOpenNfcSettings = { context.startActivityOrSettings(Intent(Settings.ACTION_NFC_SETTINGS)) },
         onDismiss = onDismiss,
     )
 }
@@ -103,14 +102,6 @@ internal fun BindTagPrompt(step: BindTagStep, onOpenNfcSettings: () -> Unit, onD
             TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
         },
     )
-}
-
-private fun openNfcSettings(context: Context) {
-    try {
-        context.startActivity(Intent(Settings.ACTION_NFC_SETTINGS))
-    } catch (_: ActivityNotFoundException) {
-        context.startActivity(Intent(Settings.ACTION_SETTINGS))
-    }
 }
 
 @Preview

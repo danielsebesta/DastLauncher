@@ -8,14 +8,4 @@ interface PrivateSpaceActions {
     fun installApps(host: Context, profileSerial: Long): Boolean
 
     fun openSettings(host: Context): Boolean
-
-    companion object {
-        val None: PrivateSpaceActions = object : PrivateSpaceActions {
-            override val offersSettings: Boolean = false
-
-            override fun installApps(host: Context, profileSerial: Long): Boolean = false
-
-            override fun openSettings(host: Context): Boolean = false
-        }
-    }
 }

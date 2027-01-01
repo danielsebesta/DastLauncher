@@ -19,14 +19,12 @@
   <string name="home_notification_shade_unavailable">هذا الجهاز لا يدعم هذا الإجراء. اسحب لأسفل من أعلى الشاشة.</string>
   <string name="home_quick_settings_unavailable">هذا الجهاز لا يدعم هذا الإجراء. اسحب لأسفل من أعلى الشاشة.</string>
   <string name="home_action_add_widget">إضافة أداة</string>
-  <string name="home_corner_actions">إجراءات سريعة</string>
   <string name="home_block_reset">إعادة تعيين الموضع</string>
   <string name="home_block_handle">نقل الساعة والمفضلة</string>
   <string name="home_block_done">تم</string>
   <string name="home_menu_title">قائمة الشاشة الرئيسية</string>
   <string name="home_menu_widgets">الأدوات</string>
-  <string name="home_menu_edit_favourites">إعادة ترتيب المفضلة</string>
-  <string name="home_menu_edit_favourites_summary">أضف تطبيقات أو اسحب الصفوف لترتيبها</string>
+  <string name="home_menu_edit_favourites">تعديل المفضلة</string>
   <string name="home_menu_wallpaper">الخلفية</string>
   <string name="home_settings_row">الإعدادات</string>
   <string name="home_app_action_open">فتح</string>

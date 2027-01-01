@@ -20,7 +20,6 @@ import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.LayersClear
 import androidx.compose.material.icons.outlined.OpenInFull
 import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Tune
@@ -106,13 +105,6 @@ private fun SegmentedCardGroupScope.layoutAndSettingsRows(
     state: WidgetOptionsState,
     onEvent: (WidgetsEvent) -> Unit,
 ) {
-    if (state.canOpenSettings) {
-        actionRow(
-            titleRes = R.string.widgets_action_settings,
-            icon = Icons.Outlined.Settings,
-            onClick = { onEvent(WidgetsEvent.SettingsRequested) },
-        )
-    }
     if (!state.popup) toggleRows(state = state, onEvent = onEvent)
     if (state.canMove) {
         item {
@@ -149,7 +141,6 @@ private fun SegmentedCardGroupScope.toggleRows(
     item {
         SettingsSwitchRow(
             title = stringResource(R.string.widgets_action_replace_clock),
-            summary = stringResource(R.string.widgets_action_replace_clock_summary),
             checked = state.replacesClock,
             onCheckedChange = { onEvent(WidgetsEvent.ReplacesClockChanged(it)) },
             icon = rememberVectorPainter(Icons.Outlined.Schedule),
@@ -158,7 +149,6 @@ private fun SegmentedCardGroupScope.toggleRows(
     item {
         SettingsSwitchRow(
             title = stringResource(R.string.widgets_action_fill_screen),
-            summary = stringResource(R.string.widgets_action_fill_screen_summary),
             checked = state.fillsScreen,
             onCheckedChange = { onEvent(WidgetsEvent.FillsScreenChanged(it)) },
             icon = rememberVectorPainter(Icons.Outlined.OpenInFull),
@@ -168,7 +158,6 @@ private fun SegmentedCardGroupScope.toggleRows(
         item {
             SettingsSwitchRow(
                 title = stringResource(R.string.widgets_action_full_width),
-                summary = stringResource(R.string.widgets_action_full_width_summary),
                 checked = state.fullWidth,
                 onCheckedChange = { onEvent(WidgetsEvent.FullWidthChanged(it)) },
                 icon = rememberVectorPainter(Icons.Outlined.AspectRatio),
@@ -293,7 +282,6 @@ private fun WidgetOptionsSheetPreview() {
                 label = "Weather",
                 canResize = true,
                 canReconfigure = true,
-                canOpenSettings = true,
                 fullWidth = false,
                 canMoveUp = true,
                 canMoveDown = true,
@@ -314,7 +302,6 @@ private fun WidgetOptionsContentPreview() {
                 label = "Weather",
                 canResize = true,
                 canReconfigure = true,
-                canOpenSettings = true,
                 fullWidth = false,
                 canMoveUp = true,
                 canMoveDown = true,
@@ -334,7 +321,6 @@ private fun WidgetOptionsFixedHeightPreview() {
                 label = "Clock",
                 canResize = false,
                 canReconfigure = false,
-                canOpenSettings = false,
                 fullWidth = true,
                 fillsScreen = true,
                 canMoveUp = false,

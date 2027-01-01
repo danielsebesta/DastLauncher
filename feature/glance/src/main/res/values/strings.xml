@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
   <string name="glance_action_open_clock">Open clock</string>
   <string name="glance_action_open_calendar">Open calendar</string>
   <string name="glance_action_open_alarm">Open alarm</string>
@@ -8,12 +8,12 @@
   <string name="glance_action_open_do_not_disturb">Open Do Not Disturb settings</string>
   <string name="glance_action_open_event">Open event</string>
   <string name="glance_action_allow_calendar">Allow calendar access</string>
-  <string name="glance_action_open_menu">Open home menu</string>
+  <string name="glance_action_open_menu">Open clock and header menu</string>
   <string name="glance_action_open_search">Open search</string>
   <string name="glance_action_lock_screen">Lock screen</string>
   <string name="glance_action_open_app">Open app</string>
 
-  <string name="glance_menu_title">Home menu</string>
+  <string name="glance_menu_title">Clock &amp; header</string>
   <string name="glance_menu_clock_style">Clock style</string>
   <string name="glance_menu_clock_style_default">Default</string>
   <string name="glance_menu_clock_style_bold">Bold two-line</string>
@@ -25,23 +25,20 @@
   <string name="glance_clock_style_stripes">Stripes</string>
   <string name="glance_clock_style_rings">Rings</string>
   <string name="glance_clock_style_divider">Divided</string>
-  <string name="glance_clock_style_dot_matrix" tools:ignore="MissingTranslation">Dot matrix</string>
-  <string name="glance_dot_matrix_brightness" tools:ignore="MissingTranslation">Dot brightness</string>
-  <string name="glance_dot_matrix_dot_size" tools:ignore="MissingTranslation">Dot size</string>
-  <string name="glance_dot_matrix_seconds" tools:ignore="MissingTranslation">Show seconds</string>
-  <string name="glance_dot_matrix_seconds_summary" tools:ignore="MissingTranslation">Seconds in smaller dots after the minutes</string>
-  <string name="glance_dot_matrix_date" tools:ignore="MissingTranslation">Show date in dots</string>
-  <string name="glance_dot_matrix_date_summary" tools:ignore="MissingTranslation">The date under the time, in dots instead of text</string>
-  <string name="glance_dot_matrix_percent" tools:ignore="MissingTranslation">%1$d%%</string>
+  <string name="glance_clock_style_dot_matrix">Dot matrix</string>
+  <string name="glance_dot_matrix_brightness">Dot brightness</string>
+  <string name="glance_dot_matrix_dot_size">Dot size</string>
+  <string name="glance_dot_matrix_seconds">Show seconds</string>
+  <string name="glance_dot_matrix_date">Show date in dots</string>
+  <string name="glance_dot_matrix_percent">%1$d%%</string>
   <string name="glance_menu_calendar">Calendar</string>
   <string name="glance_menu_calendar_summary">Show next event</string>
-  <string name="glance_menu_add_widget">Add custom widget</string>
+  <string name="glance_menu_add_widget">Add widget</string>
   <string name="glance_menu_move_resize_widget">Move or resize widget</string>
   <string name="glance_menu_show_media">Show media player</string>
   <string name="glance_menu_battery_percentage">Show battery percentage</string>
   <string name="glance_menu_battery_percentage_summary">Always show battery in the header</string>
   <string name="glance_menu_move_block">Move clock and favorites</string>
-  <string name="glance_menu_go_to_favourites">Go to favorites</string>
   <string name="glance_menu_settings">DastLauncher settings</string>
 
   <string name="glance_slot_alarm">Alarm %1$s</string>
@@ -68,7 +65,6 @@
   <string name="glance_summary_work">Work</string>
   <string name="glance_summary_open_failed">Can\'t open notification</string>
   <string name="glance_summary_empty_title">No notifications</string>
-  <string name="glance_summary_empty_message">You\'re all caught up.</string>
   <string name="glance_summary_access_message">Turn on notification access to see your summary here</string>
   <string name="glance_summary_access_allow">Allow</string>
   <string name="glance_summary_access_not_now">Not now</string>
@@ -80,13 +76,10 @@
   </plurals>
   <string name="glance_summary_show_less">Show less</string>
   <string name="glance_summary_close">Close summary</string>
-  <string name="glance_summary_close_and_schedule">Close and schedule next</string>
   <string name="glance_summary_next_at">Next summary at %1$s</string>
   <string name="glance_summary_schedule_hint">Get a silent notification with unread counts at the times you choose.</string>
   <string name="glance_summary_channel_name">Notification summary</string>
   <string name="glance_summary_channel_description">Silent notification with unread counts</string>
-  <string name="glance_schedule_title">Daily summary</string>
-  <string name="glance_schedule_explanation">The silent notification shows only unread counts. Tap it to see the full summary.</string>
   <string name="glance_schedule_turn_on">Turn on</string>
   <string name="glance_schedule_cancel">Cancel</string>
   <string name="glance_schedule_permission_denied">Notifications are turned off for DastLauncher. Turn them on in Settings to use summaries.</string>
@@ -124,7 +117,6 @@
   <string name="glance_bluetooth_battery_percent">Battery %1$d%%</string>
   <string name="glance_bluetooth_edit_title">Name and icon</string>
   <string name="glance_bluetooth_alias">Name</string>
-  <string name="glance_bluetooth_alias_summary">Shown instead of the device name</string>
   <string name="glance_bluetooth_icon">Icon</string>
   <string name="glance_bluetooth_icon_automatic">Automatic</string>
   <string name="glance_bluetooth_save">Save</string>
@@ -148,7 +140,7 @@
   <string name="glance_steps_privacy_title">Your steps stay on this phone</string>
   <string name="glance_steps_privacy_reads">DastLauncher only reads today\'s step count from Health\u00a0Connect. It shows the count next to the date and never writes anything back.</string>
   <string name="glance_steps_privacy_memory">The number stays in memory while the home screen is open. It isn\'t saved, backed up, or sent anywhere. DastLauncher has no internet access.</string>
-  <string name="glance_steps_privacy_off">Turn off steps in the home menu or remove access in Health Connect.</string>
+  <string name="glance_steps_privacy_off">Turn off Steps in Settings › Clock &amp; header, or remove access in Health Connect.</string>
   <string name="glance_steps_privacy_close">Got it</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s step</item>
@@ -164,7 +156,7 @@
   <string name="glance_weather_storm">Storm</string>
   <string name="glance_weather_fog">Fog</string>
   <string name="glance_menu_weather">Weather</string>
-  <string name="glance_menu_weather_summary">Show weather from a supported app</string>
+  <string name="glance_menu_weather_summary">From a supported app</string>
   <string name="glance_mode_until">%1$s until %2$s</string>
   <string name="glance_action_change_mode">Change mode</string>
 </resources>

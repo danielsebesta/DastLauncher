@@ -5,7 +5,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -22,7 +21,7 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun choosingLockScreenStoresItAndOpensTheDisclosure() {
         show(SettingsPreviewData.gestures)
-        composeRule.onNodeWithText("Swipe up on home").performClick()
+        composeRule.onNodeWithText("Swipe up on Home").performClick()
         composeRule.onAllNodesWithText("Needs Lock screen service", substring = true).onFirst()
             .performScrollTo().performClick()
 

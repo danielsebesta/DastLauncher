@@ -19,14 +19,12 @@
   <string name="home_notification_shade_unavailable">Este dispositivo não aceita essa ação. Deslize de cima para baixo a partir da borda superior.</string>
   <string name="home_quick_settings_unavailable">Este dispositivo não aceita essa ação. Deslize de cima para baixo a partir da borda superior.</string>
   <string name="home_action_add_widget">Adicionar widget</string>
-  <string name="home_corner_actions">Ações rápidas</string>
   <string name="home_block_reset">Redefinir posição</string>
   <string name="home_block_handle">Mover relógio e favoritos</string>
   <string name="home_block_done">Concluído</string>
   <string name="home_menu_title">Menu inicial</string>
   <string name="home_menu_widgets">Widgets</string>
-  <string name="home_menu_edit_favourites">Reordenar favoritos</string>
-  <string name="home_menu_edit_favourites_summary">Adicione apps ou arraste as linhas para reordená-las</string>
+  <string name="home_menu_edit_favourites">Editar favoritos</string>
   <string name="home_menu_wallpaper">Papel de parede</string>
   <string name="home_settings_row">Configurações</string>
   <string name="home_app_action_open">Abrir</string>

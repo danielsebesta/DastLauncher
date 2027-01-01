@@ -160,7 +160,7 @@ class IconWithoutMonochromeLayerTest {
     @Test
     fun `pack art still beats the platform icon in themed mode`() {
         val packPlatform = FakeIconPackPlatform()
-        val packSource = IconPackSource(packPlatform, Dispatchers.Unconfined)
+        val packSource = IconPackSource(packPlatform, Dispatchers.Unconfined, unwritableFilterCache())
         val pipeline = IconPipeline(platform, packSource)
         packPlatform.packs += InstalledIconPack("pack.high", versionCode = 1, lastUpdateTime = 1, themed = false)
         packPlatform.appFilters["pack.high"] = """

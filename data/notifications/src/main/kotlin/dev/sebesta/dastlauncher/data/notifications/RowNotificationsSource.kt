@@ -6,10 +6,10 @@ import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import kotlinx.coroutines.flow.Flow
 
 interface RowNotificationsSource {
-    fun snooze(key: String, duration: NoticeSnooze) = Unit
+    fun snooze(key: String, duration: NoticeSnooze)
 
-    fun changeRule(change: NoticeRuleChange) = Unit
-    fun clearCollected(keys: Set<String>) = Unit
+    fun changeRule(change: NoticeRuleChange)
+    fun clearCollected(keys: Set<String>)
 
     val rows: Flow<Map<NotificationAppKey, AppNotifications>>
 
@@ -17,15 +17,15 @@ interface RowNotificationsSource {
 
     val summarySheets: Flow<Map<NotificationAppKey, AppSheet>> get() = sheets
 
-    fun markSummaryRead(key: String) = Unit
+    fun markSummaryRead(key: String)
 
-    fun open(key: String): Boolean = false
+    fun open(key: String): Boolean
 
-    fun dismiss(key: String) = Unit
+    fun dismiss(key: String)
 
-    fun dismissAll(keys: List<String>) = Unit
+    fun dismissAll(keys: List<String>)
 
-    fun perform(key: String, actionId: String): Boolean = false
+    fun perform(key: String, actionId: String): Boolean
 
-    fun reply(key: String, actionId: String, text: String): Boolean = false
+    fun reply(key: String, actionId: String, text: String): Boolean
 }

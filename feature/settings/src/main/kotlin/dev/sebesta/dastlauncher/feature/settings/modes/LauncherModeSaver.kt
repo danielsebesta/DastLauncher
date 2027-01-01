@@ -23,6 +23,7 @@ internal val LauncherModeSaver: Saver<LauncherMode?, Any> = listSaver(
                 mode.hidden.saved(),
                 mode.followsDoNotDisturb.toString(),
                 mode.background.name,
+                mode.monochrome.toString(),
             )
         }
     },
@@ -41,6 +42,7 @@ internal val LauncherModeSaver: Saver<LauncherMode?, Any> = listSaver(
                 hidden = saved[HIDDEN].entries(),
                 followsDoNotDisturb = saved[DO_NOT_DISTURB].toBoolean(),
                 background = ModeBackground.fromStored(saved.getOrNull(BACKGROUND)),
+                monochrome = saved.getOrNull(MONOCHROME).toBoolean(),
             )
         }
     },
@@ -67,3 +69,4 @@ private const val FAVOURITES = 5
 private const val HIDDEN = 6
 private const val DO_NOT_DISTURB = 7
 private const val BACKGROUND = 8
+private const val MONOCHROME = 9

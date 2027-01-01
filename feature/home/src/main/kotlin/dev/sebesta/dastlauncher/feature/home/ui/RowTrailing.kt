@@ -13,9 +13,10 @@ internal fun rowTrailing(
     reorderable: Boolean,
     id: String,
     openNotifications: (() -> Unit)?,
+    onRemove: () -> Unit,
 ): (@Composable () -> Unit)? =
     when {
-        reorderable -> reorderHandle(shown = true, key = id)
+        reorderable -> reorderHandle(shown = true, key = id, onRemove = onRemove)
         openNotifications != null -> ({ NotificationDetailButton(openNotifications) })
         else -> null
     }

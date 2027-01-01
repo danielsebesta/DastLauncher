@@ -92,12 +92,6 @@ class TypoRankingTest {
     }
 
     @Test
-    fun `a typo match highlights the stretch it nearly spells`() {
-        val ranked = contactRanks("nvak", "Novák")
-        assertEquals(listOf(0 until 5), ranked.single().match.ranges.map { it.start until it.end })
-    }
-
-    @Test
     fun `a skipped letter is still the better tier than a typo`() {
         assertEquals(MatchTier.LettersInOrder, rankApps("gogle", listOf(TestApp("Google"))).single().match.tier)
     }

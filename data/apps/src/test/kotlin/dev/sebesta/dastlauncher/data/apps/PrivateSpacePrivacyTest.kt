@@ -30,7 +30,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as LibraryHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -217,7 +216,7 @@ class PrivateSpacePrivacyTest {
                 ),
             ),
             hidden = listOf(
-                HiddenApp(AppKey("secret", "secret.Main", LibraryProfileKind.Private), LibraryHiddenLevel.Never),
+                HiddenApp(AppKey("secret", "secret.Main", LibraryProfileKind.Private), HiddenLevel.Never),
             ),
         )
         assertNull(read.labelOf("secret", "secret.Main", ProfileKind.Private))

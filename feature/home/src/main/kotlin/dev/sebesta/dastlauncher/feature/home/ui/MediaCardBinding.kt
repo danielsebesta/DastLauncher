@@ -18,7 +18,6 @@ internal fun HomeMediaCard.toCardState(): MediaCardState {
         motion = motion,
         title = content.title,
         artist = content.artist,
-        showAlbumArt = true,
         albumArt = albumArt,
         progress = MediaCardProgress(
             positionMs = content.positionMs,

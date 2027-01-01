@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -59,7 +57,6 @@ internal class HomeMenuScreenshotTest(
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
                     ) {
                         HomeMenuContent(
-                            showWidgetsRow = scene.showWidgetsRow,
                             onEvent = {},
                             onDismiss = {},
                             wallpaperAvailable = scene.wallpaperAvailable,
@@ -76,9 +73,9 @@ internal class HomeMenuScreenshotTest(
         )
     }
 
-    internal enum class Scene(val showWidgetsRow: Boolean, val wallpaperAvailable: Boolean) {
-        Full(showWidgetsRow = true, wallpaperAvailable = true),
-        Minimal(showWidgetsRow = false, wallpaperAvailable = false),
+    internal enum class Scene(val wallpaperAvailable: Boolean) {
+        Full(wallpaperAvailable = true),
+        Minimal(wallpaperAvailable = false),
     }
 
     companion object {

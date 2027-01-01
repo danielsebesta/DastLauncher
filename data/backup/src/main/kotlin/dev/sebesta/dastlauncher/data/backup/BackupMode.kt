@@ -10,6 +10,7 @@ data class BackupMode(
     val scheduleEndMinute: Int? = null,
     val followsDoNotDisturb: Boolean = false,
     val background: String? = null,
+    val monochrome: Boolean = false,
     val nfcTagId: String? = null,
 ) {
     override fun toString(): String =

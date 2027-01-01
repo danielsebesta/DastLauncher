@@ -3,17 +3,7 @@ package dev.sebesta.dastlauncher.data.icons.resolve
 internal object SpecificIconLookup {
     fun find(request: IconResolveRequest): ResolvedIcon? {
         val packs = request.packs.filter { pack -> pack.installed && pack.readable && pack.counts(request) }
-        return packs.firstNotNullOfOrNull { pack -> fromPack(pack, request) } ?: appCalendar(request)
-    }
-
-    private fun appCalendar(request: IconResolveRequest): ResolvedIcon? {
-        val series = request.appCalendar
-        val name = series?.let { CalendarSeries.drawableName(it.prefix, request.dayOfMonth, it.drawableNames) }
-        return if (series == null || name == null) {
-            null
-        } else {
-            ResolvedIcon.AppCalendarDrawable(packageName = request.packageName, drawableName = name)
-        }
+        return packs.firstNotNullOfOrNull { pack -> fromPack(pack, request) }
     }
 
     private fun fromPack(pack: IconPackCatalog, request: IconResolveRequest): ResolvedIcon? {

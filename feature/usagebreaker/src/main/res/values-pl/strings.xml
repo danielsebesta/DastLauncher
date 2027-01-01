@@ -2,18 +2,13 @@
 <resources>
   <string name="usagebreaker_title">Chwila przed otwarciem aplikacji %1$s</string>
   <string name="usagebreaker_finished">Możesz już otworzyć aplikację %1$s</string>
-  <string name="usagebreaker_message">Weź spokojny oddech przed otwarciem aplikacji.</string>
   <string name="usagebreaker_breathe_in">Wdech</string>
   <string name="usagebreaker_breathe_out">Wydech</string>
-  <string name="usagebreaker_seconds_remaining">%1$d</string>
-  <string name="usagebreaker_progress">Przerwa przed otwarciem aplikacji %1$s</string>
-  <string name="usagebreaker_open_anyway">Otwórz mimo to</string>
-  <string name="usagebreaker_open_anyway_waiting">Dostępne za %1$d s</string>
-  <string name="usagebreaker_skip_pause">Pomiń przerwę</string>
   <string name="usagebreaker_not_now">Nie teraz</string>
   <string name="usagebreaker_leave_title">Chwila przed wyjściem z trybu %1$s</string>
   <string name="usagebreaker_leave_finished">Możesz już wyjść z trybu %1$s</string>
-  <string name="usagebreaker_leave_message">Weź oddech, zanim wyjdziesz z tego trybu.</string>
-  <string name="usagebreaker_leave_progress">Pauza przed wyjściem z trybu %1$s</string>
-  <string name="usagebreaker_leave_anyway">Wyjdź mimo to</string>
+  <string name="usagebreaker_open">Otwórz aplikację</string>
+  <string name="usagebreaker_waiting">Dostępne za %1$d s</string>
+  <string name="usagebreaker_leave">Wyjdź z trybu</string>
+  <string name="usagebreaker_stay">Zostań w trybie</string>
 </resources>

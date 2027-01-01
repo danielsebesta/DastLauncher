@@ -6,8 +6,4 @@ interface OnboardingPreferences {
     val isFinished: Flow<Boolean>
 
     fun markFinished()
-
-    val dismissedSetupCards: Flow<Set<SetupCard>>
-
-    fun dismissSetupCard(card: SetupCard)
 }

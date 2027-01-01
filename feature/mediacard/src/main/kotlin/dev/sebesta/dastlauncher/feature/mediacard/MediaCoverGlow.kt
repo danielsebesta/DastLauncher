@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.greyInMonochrome
 
 private const val CONTAINER_SHARE_AT_COVER = 0.15f
 private const val FADE_START = 0.1f
@@ -46,6 +47,7 @@ internal fun MediaCoverGlow(art: ImageBitmap?, modifier: Modifier = Modifier) {
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
+                    .greyInMonochrome()
                     .blur(Sizes.MediaCoverGlowBlur, BlurredEdgeTreatment.Rectangle),
             )
         }

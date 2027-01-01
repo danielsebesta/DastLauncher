@@ -3,7 +3,6 @@
   <string name="settings_hidden_apps_title">التطبيقات المخفية</string>
   <string name="settings_hidden_apps_none">لا توجد تطبيقات مخفية</string>
   <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, إخفاء, إظهار, غير مرئي, سري</string>
-  <string name="settings_hidden_apps_intro">انقر على تطبيق لاختيار مكان ظهوره. لن تجد التطبيقات المخفية في كل مكان إلا هنا.</string>
   <string name="settings_hidden_apps_level_search_only">مخفي من قائمة التطبيقات، ويظهر في البحث</string>
   <string name="settings_hidden_apps_level_never">مخفي في كل مكان</string>
   <string name="settings_hidden_apps_summary_work">%1$s، ملف العمل</string>

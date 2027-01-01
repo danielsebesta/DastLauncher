@@ -33,7 +33,6 @@
   <string name="apppopup_reset_icon">Resetuj ikonę</string>
   <string name="apppopup_change_icon">Zmień ikonę</string>
   <string name="apppopup_adjust_icon">Dostosuj ikonę</string>
-  <string name="apppopup_adjust_icon_summary">Odwróć kolory, zmień rozmiar lub wybierz inną wersję ikony</string>
   <string name="apppopup_adjust_source_automatic">Automatycznie</string>
   <string name="apppopup_adjust_source_symbol">Tylko symbol</string>
   <string name="apppopup_adjust_source_whole">Cała ikona</string>
@@ -60,7 +59,7 @@
   <string name="apppopup_move_up">Przesuń w górę</string>
   <string name="apppopup_move_down">Przesuń w dół</string>
   <string name="apppopup_move_member">Przenieś %1$s</string>
-  <string name="apppopup_reorder_favourites">Zmień kolejność ulubionych</string>
+  <string name="apppopup_reorder_favourites">Edytuj ulubione</string>
   <string name="apppopup_remove_member">Usuń %1$s</string>
   <string name="apppopup_add_apps">Dodaj aplikacje</string>
   <string name="apppopup_open_app_sheet">Otwórz menu aplikacji: %1$s</string>
@@ -72,13 +71,10 @@
   <string name="apppopup_notice_never">Ukryto wszędzie. Aplikację znajdziesz tutaj: Ustawienia › Ekran główny › Ukryte aplikacje</string>
   <string name="apppopup_notice_shown">Widoczna wszędzie</string>
   <string name="apppopup_notice_removed_favourite">Usunięto z ulubionych</string>
-  <string name="apppopup_notice_folder_deleted">Folder usunięty</string>
-  <string name="apppopup_notice_unavailable">Aplikacja %1$s nie jest już dostępna</string>
   <string name="apppopup_notice_shortcut_unavailable">Ten skrót jest już niedostępny</string>
   <string name="apppopup_row_popup_title">Powiadomienia i skróty aplikacji %1$s</string>
   <string name="apppopup_more_options">Więcej opcji</string>
   <string name="apppopup_nothing_to_show">Nic do wyświetlenia</string>
-  <string name="apppopup_widget_invitation">Wybierz dowolny widget, który ma się tu pojawiać.</string>
   <string name="apppopup_heading_silent">Ciche</string>
   <string name="apppopup_dismiss_notification">Odrzuć</string>
   <string name="apppopup_clear_all">Wyczyść wszystko</string>
@@ -101,15 +97,11 @@
   <string name="apppopup_music_app">Aplikacja muzyczna</string>
   <string name="apppopup_music_app_summary">Sugeruj tę aplikację po podłączeniu słuchawek</string>
   <string name="apppopup_pause_before_opening">Wstrzymaj przed otwarciem</string>
-  <string name="apppopup_pause_before_opening_summary">Dodaje krótką przerwę</string>
   <string name="apppopup_dont_suggest">Nie sugeruj tej aplikacji</string>
   <string name="apppopup_popup_content">Zawartość menu aplikacji</string>
   <string name="apppopup_popup_widget">Widget</string>
-  <string name="apppopup_popup_widget_summary">Przypięty widget tej aplikacji</string>
   <string name="apppopup_popup_notifications">Powiadomienia</string>
-  <string name="apppopup_popup_notifications_summary">Aktywne powiadomienia</string>
   <string name="apppopup_popup_shortcuts">Skróty</string>
-  <string name="apppopup_popup_shortcuts_summary">Skróty aplikacji</string>
   <string name="apppopup_popup_content_reset">Przywróć ustawienia domyślne</string>
   <string name="apppopup_pin_failed">Nie udało się zaktualizować skrótu</string>
   <plurals name="apppopup_screen_time_minutes">
@@ -127,9 +119,6 @@
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">Jedna lub dwie litery</string>
   <string name="apppopup_monogram_apply">Użyj monogramu</string>
-  <string name="apppopup_notification_access">Włącz dostęp do powiadomień, żeby wyświetlały się tutaj</string>
-  <string name="apppopup_notification_access_allow">Zezwól</string>
-  <string name="apppopup_notification_access_not_now">Nie teraz</string>
   <string name="apppopup_notification_dismissed">Powiadomienie odrzucone</string>
   <string name="apppopup_cant_dismiss">Nie można odrzucić</string>
   <plurals name="apppopup_member_count">

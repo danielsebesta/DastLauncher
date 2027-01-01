@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">צפחה</string>
   <string name="settings_mode_moss">טחב</string>
   <string name="settings_mode_clay">חימר</string>
+  <string name="settings_mode_monochrome">מראה בגוני אפור</string>
 </resources>

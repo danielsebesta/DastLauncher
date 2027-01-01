@@ -19,14 +19,12 @@
   <string name="home_notification_shade_unavailable">הפעולה לא נתמכת במכשיר הזה. החליקו מטה מהקצה העליון של המסך.</string>
   <string name="home_quick_settings_unavailable">הפעולה לא נתמכת במכשיר הזה. החליקו מטה מהקצה העליון של המסך.</string>
   <string name="home_action_add_widget">הוספת וידג׳ט</string>
-  <string name="home_corner_actions">פעולות מהירות</string>
   <string name="home_block_reset">איפוס המיקום</string>
   <string name="home_block_handle">הזזת השעון והמועדפים</string>
   <string name="home_block_done">סיום</string>
   <string name="home_menu_title">תפריט הבית</string>
   <string name="home_menu_widgets">וידג׳טים</string>
-  <string name="home_menu_edit_favourites">שינוי סדר המועדפים</string>
-  <string name="home_menu_edit_favourites_summary">אפשר להוסיף אפליקציות או לגרור שורות כדי לסדר אותן</string>
+  <string name="home_menu_edit_favourites">עריכת המועדפים</string>
   <string name="home_menu_wallpaper">טפט</string>
   <string name="home_settings_row">הגדרות</string>
   <string name="home_app_action_open">פתיחה</string>

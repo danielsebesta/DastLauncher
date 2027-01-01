@@ -29,9 +29,7 @@ object ModeTriggers {
     }
 
     fun minutesUntilNextBoundary(modes: List<LauncherMode>, day: Int, minute: Int): Int? {
-        if (day !in ModeSchedule.MONDAY..ModeSchedule.SUNDAY) return null
-        if (minute !in 0 until ModeSchedule.MINUTES_PER_DAY) return null
-        val edges = modes.take(LauncherMode.MAX_MODES).mapNotNull { it.schedule }.flatMap { schedule ->
+        val edges = modes.schedules().flatMap { schedule ->
             schedule.days.flatMap { startDay ->
                 val endDay = if (schedule.endMinute > schedule.startMinute) {
                     startDay
@@ -41,7 +39,21 @@ object ModeTriggers {
                 listOf(startDay to schedule.startMinute, endDay to schedule.endMinute)
             }
         }
-        if (edges.isEmpty()) return null
+        return minutesUntilFirst(edges, day, minute)
+    }
+
+    fun minutesUntilNextStart(modes: List<LauncherMode>, day: Int, minute: Int): Int? = minutesUntilFirst(
+        edges = modes.schedules().flatMap { schedule -> schedule.days.map { it to schedule.startMinute } },
+        day = day,
+        minute = minute,
+    )
+
+    private fun List<LauncherMode>.schedules(): List<ModeSchedule> =
+        take(LauncherMode.MAX_MODES).mapNotNull { it.schedule }
+
+    private fun minutesUntilFirst(edges: List<Pair<Int, Int>>, day: Int, minute: Int): Int? {
+        if (edges.isEmpty() || day !in ModeSchedule.MONDAY..ModeSchedule.SUNDAY) return null
+        if (minute !in 0 until ModeSchedule.MINUTES_PER_DAY) return null
         val now = (day - 1) * ModeSchedule.MINUTES_PER_DAY + minute
         val week = 7 * ModeSchedule.MINUTES_PER_DAY
         return edges.minOf { (edgeDay, edgeMinute) ->
@@ -86,7 +98,6 @@ data class ModeSummaryTokens(
     val customDays: List<Int>,
     val startMinute: Int?,
     val endMinute: Int?,
-    val overnight: Boolean,
     val hasNfcTag: Boolean,
     val followsDoNotDisturb: Boolean,
     val isActive: Boolean,
@@ -108,7 +119,6 @@ fun LauncherMode.summaryTokens(active: ActiveMode): ModeSummaryTokens {
         customDays = if (kind == ScheduleDaysKind.Custom) days.sorted() else emptyList(),
         startMinute = schedule?.startMinute,
         endMinute = schedule?.endMinute,
-        overnight = schedule != null && schedule.endMinute <= schedule.startMinute,
         hasNfcTag = nfcTagId != null,
         followsDoNotDisturb = followsDoNotDisturb,
         isActive = active.mode?.id == id,

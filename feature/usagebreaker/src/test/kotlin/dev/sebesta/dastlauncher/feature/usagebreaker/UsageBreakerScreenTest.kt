@@ -14,9 +14,12 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -51,10 +54,8 @@ class UsageBreakerScreenTest {
     private fun state(canOpenAnyway: Boolean) = UsageBreakerUiState(
         appLabel = "News",
         remainingSeconds = if (canOpenAnyway) 0 else 3,
-        progress = if (canOpenAnyway) 1f else 0.4f,
-        canOpenAnyway = canOpenAnyway,
+        isFinished = canOpenAnyway,
         breathPhase = BreathPhase.Inhale,
-        breathScale = 1f,
     )
 
     private fun show(canOpenAnyway: Boolean) {
@@ -70,9 +71,8 @@ class UsageBreakerScreenTest {
         show(canOpenAnyway = false)
 
         compose.onNodeWithText(context.getString(R.string.usagebreaker_title, "News")).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_message)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_in)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_seconds_remaining, 3)).assertIsDisplayed()
+        compose.onNodeWithTag(UsageBreakerTestTags.BLOOM).assertIsDisplayed()
     }
 
     @Test
@@ -87,8 +87,8 @@ class UsageBreakerScreenTest {
         }
 
         compose.onNodeWithText("You can leave Detox mode now").assertIsDisplayed()
-        compose.onNodeWithText("Open anyway").assertDoesNotExist()
-        compose.onNodeWithText("Leave anyway").performClick()
+        compose.onNodeWithText("Open app").assertDoesNotExist()
+        compose.onNodeWithText("Leave mode").performClick()
 
         assertEquals(listOf<UsageBreakerEvent>(UsageBreakerEvent.OpenAnyway), events)
     }
@@ -116,7 +116,7 @@ class UsageBreakerScreenTest {
     fun openAnywayStaysDisabledUntilTheCountdownFinishes() {
         show(canOpenAnyway = false)
 
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsNotEnabled()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_open)).assertIsNotEnabled()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_not_now)).assertIsEnabled()
     }
 
@@ -124,7 +124,7 @@ class UsageBreakerScreenTest {
     fun openAnywayReportsWhenFinished() {
         show(canOpenAnyway = true)
 
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsEnabled().performClick()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_open)).assertIsEnabled().performClick()
 
         assertEquals(listOf(UsageBreakerEvent.OpenAnyway), events)
     }
@@ -145,10 +145,9 @@ class UsageBreakerScreenTest {
     private fun assertNotNowReachableByScrolling() {
         val notNowText = context.getString(R.string.usagebreaker_not_now)
         val scrollable = compose.onNode(hasScrollAction())
-        val viewportBottom = scrollable.fetchSemanticsNode().boundsInRoot.bottom
         val notNow = compose.onNodeWithText(notNowText)
 
-        assertTrue(notNow.fetchSemanticsNode().boundsInRoot.bottom >= viewportBottom)
+        notNow.assertIsNotDisplayed()
 
         scrollable.performScrollToNode(hasText(notNowText))
 
@@ -157,6 +156,7 @@ class UsageBreakerScreenTest {
     }
 
     @Test
+    @Config(qualifiers = "w320dp-h480dp-xxhdpi")
     fun notNowScrollsIntoViewAtDoubleFontScaleWhilePausing() {
         showAtDoubleFontScale(canOpenAnyway = false)
 
@@ -167,7 +167,7 @@ class UsageBreakerScreenTest {
     fun bothChoicesFitAtDoubleFontScaleWhenFinished() {
         showAtDoubleFontScale(canOpenAnyway = true)
 
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_open)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_not_now)).assertIsDisplayed().performClick()
         assertEquals(listOf(UsageBreakerEvent.NotNow), events)
     }
@@ -187,13 +187,9 @@ class UsageBreakerScreenTest {
         val message = context.getString(R.string.usagebreaker_finished, "News")
         compose.onAllNodes(polite).assertCountEquals(1)
         compose.onNode(polite and hasText(message)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_message)).assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_in)).assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_out)).assertDoesNotExist()
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_progress, "News")).assertDoesNotExist()
-        compose.onNodeWithTag(UsageBreakerTestTags.BREATH_CIRCLE).assertDoesNotExist()
-        compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).assertDoesNotExist()
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsEnabled()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_open)).assertIsEnabled()
         assertTrue(events.isEmpty())
     }
 
@@ -207,18 +203,6 @@ class UsageBreakerScreenTest {
     }
 
     @Test
-    fun theCountdownStaysInsideTheCircleAtDoubleFontScale() {
-        showAtDoubleFontScale(canOpenAnyway = false)
-
-        val circle = compose.onNodeWithTag(UsageBreakerTestTags.BREATH_CIRCLE).fetchSemanticsNode().boundsInRoot
-        val seconds = compose.onNodeWithText(context.getString(R.string.usagebreaker_seconds_remaining, 3))
-            .fetchSemanticsNode().boundsInRoot
-        assertEquals(circle.width, circle.height, 1f)
-        assertTrue(circle.left <= seconds.left && seconds.right <= circle.right)
-        assertTrue(circle.top <= seconds.top && seconds.bottom <= circle.bottom)
-    }
-
-    @Test
     fun notNowReportsEvenWhileTheCountdownRuns() {
         show(canOpenAnyway = false)
 
@@ -228,57 +212,32 @@ class UsageBreakerScreenTest {
     }
 
     @Test
-    fun skipThePauseIsShownWhilePausingAndOpensTheAppAtOnce() {
-        show(canOpenAnyway = false)
-
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_skip_pause)).assertIsDisplayed().performClick()
-
-        assertEquals(listOf(UsageBreakerEvent.OpenAnyway), events)
-    }
-
-    @Test
-    fun skipThePauseIsHiddenOnceTheCountdownFinishes() {
-        show(canOpenAnyway = true)
-
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_skip_pause)).assertDoesNotExist()
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsEnabled()
-    }
-
-    @Test
     fun disabledOpenAnywaySaysHowLongIsLeft() {
         show(canOpenAnyway = false)
 
-        val openAnyway = compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway))
+        val openAnyway = compose.onNodeWithText(context.getString(R.string.usagebreaker_open))
             .assertIsNotEnabled()
             .fetchSemanticsNode()
-        val waiting = context.getString(R.string.usagebreaker_open_anyway_waiting, 3)
+        val waiting = context.getString(R.string.usagebreaker_waiting, 3)
         assertEquals(waiting, openAnyway.config[SemanticsProperties.StateDescription])
     }
 
     @Test
-    fun progressBarCarriesItsRangeAndRemainingSeconds() {
+    fun onlyWaitingOrStayingIsPossibleWhilePausing() {
         show(canOpenAnyway = false)
 
-        val withRange = SemanticsMatcher("has progress range") {
-            it.config.contains(SemanticsProperties.ProgressBarRangeInfo)
-        }
-        val progress = compose.onAllNodes(withRange).assertCountEquals(1).fetchSemanticsNodes().single()
-        val range = progress.config[SemanticsProperties.ProgressBarRangeInfo]
-        assertEquals(0.4, range.current.toDouble(), 0.001)
-        assertTrue(range.range.start == 0f && range.range.endInclusive == 1f)
-        assertEquals(
-            context.getString(R.string.usagebreaker_seconds_remaining, 3),
-            progress.config[SemanticsProperties.StateDescription],
-        )
+        compose.onAllNodes(hasClickAction() and isEnabled()).assertCountEquals(1)
+        compose.onNode(hasClickAction() and isEnabled()).performClick()
+
+        assertEquals(listOf(UsageBreakerEvent.NotNow), events)
     }
 
     @Test
-    fun remainingSecondsAreAPoliteLiveRegion() {
+    fun theBreathingGuideIsAPoliteLiveRegion() {
         show(canOpenAnyway = false)
 
-        val seconds = compose.onNodeWithText(context.getString(R.string.usagebreaker_seconds_remaining, 3))
-            .fetchSemanticsNode()
-        assertEquals(LiveRegionMode.Polite, seconds.config[SemanticsProperties.LiveRegion])
+        val guide = compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_in)).fetchSemanticsNode()
+        assertEquals(LiveRegionMode.Polite, guide.config[SemanticsProperties.LiveRegion])
     }
 
     private companion object {

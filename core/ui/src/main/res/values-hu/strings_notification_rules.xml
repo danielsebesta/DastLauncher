@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">Az alkalmazás értesítései mindig az értesítési panelen maradnak.</string>
   <string name="ui_rules_description">A szabályok az új értesítésekre vonatkoznak. A hívások, a beszélgetések és a sürgős riasztások az értesítési panelen maradnak.</string>
   <string name="ui_rules_search">Alkalmazás keresése</string>
-  <string name="ui_rules_channels">Egyéni csatornaszabályok</string>
   <string name="ui_rules_clear_quiet">Csendes értesítések törlése</string>
   <string name="ui_rules_cleared">Csendes értesítések törölve</string>
   <string name="ui_rules_undo">Visszavonás</string>

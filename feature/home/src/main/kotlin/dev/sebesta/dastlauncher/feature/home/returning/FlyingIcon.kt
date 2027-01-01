@@ -5,6 +5,7 @@ import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.view.Surface
 import android.view.SurfaceControl
+import androidx.compose.ui.geometry.Rect as ComposeRect
 
 internal class FlyingIcon(parent: SurfaceControl, private val picture: Bitmap) : AutoCloseable {
     private val control = SurfaceControl.Builder()
@@ -23,7 +24,7 @@ internal class FlyingIcon(parent: SurfaceControl, private val picture: Bitmap) :
         surface.unlockCanvasAndPost(canvas)
     }
 
-    fun place(bounds: androidx.compose.ui.geometry.Rect) {
+    fun place(bounds: ComposeRect) {
         placed.set(bounds.left.toInt(), bounds.top.toInt(), bounds.right.toInt(), bounds.bottom.toInt())
         SurfaceControl.Transaction().use { transaction ->
             transaction.setGeometry(control, whole, placed, Surface.ROTATION_0)

@@ -23,7 +23,6 @@ internal fun ModeBackgroundRow(selected: ModeBackground, onSelect: (ModeBackgrou
         summary = stringResource(selected.label()),
         highlighted = highlighted,
         onClick = { open = true },
-        showChevron = true,
     )
     if (open) {
         SettingsChoiceDialog(

@@ -1,10 +1,9 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import android.app.Notification
+import android.graphics.drawable.Drawable
 import android.os.Process
 import android.service.notification.StatusBarNotification
-import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
-import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
@@ -22,19 +21,18 @@ import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationContent
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationFlags
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationGroup
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationImportance
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationRanking
-import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationStore
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -53,14 +51,7 @@ class InMemoryRowNotificationsSourceTest {
     private val chat = NotificationAppKey("com.example.chat", PERSONAL_SERIAL)
     private val settings = FakeLauncherSettingsStore()
     private val appIndex = FakeAppIndexRepository()
-    private val source = InMemoryRowNotificationsSource(
-        NotificationStore(OWN_PACKAGE),
-        settings,
-        appIndex,
-        NotificationPictureCache(),
-        NotificationIntentHandlerRegistration(),
-        CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
-    )
+    private val source = testNotificationsSource(settings, appIndex)
 
     @Test
     fun `a normal notification counts once and previews its text`() = runTest {
@@ -309,6 +300,12 @@ class InMemoryRowNotificationsSourceTest {
                 override fun snooze(key: String, durationMillis: Long) {
                     requests += key to durationMillis
                 }
+
+                override fun fireReply(reply: IncomingReplyAction, text: String): Boolean = false
+
+                override fun active(key: String): Notification? = null
+
+                override fun conversationIcon(key: String): Drawable? = null
             },
         )
         val active = message("a")
@@ -351,7 +348,7 @@ class InMemoryRowNotificationsSourceTest {
 
     @Test
     fun anAppExceptionWinsEvenWhenAQuietChannelIsSelected() {
-        val routing = quietRouter(FakeDelivery())
+        val routing = quietRouter(FakeQuietDelivery())
         val target = NoticeOptions(chat.packageName, "Chat", "news")
         val rule = NoticeRuleChange(target, NoticeRule.Normal, true)
         source.applyPolicy(NoticePolicy(NoticePolicy().changed(rule)))
@@ -369,7 +366,7 @@ class InMemoryRowNotificationsSourceTest {
 
     @Test
     fun missingMetadataNeverStartsAQuietDelivery() {
-        val delivery = FakeDelivery()
+        val delivery = FakeQuietDelivery()
         val routing = quietRouter(delivery)
         val post = posted(chat.packageName)
         val low = message(key = post.key, importance = NotificationImportance.LOW)
@@ -383,12 +380,10 @@ class InMemoryRowNotificationsSourceTest {
 
     @Test
     fun focusRoutesHiddenAppsEvenWhenGeneralGroupingIsOff() {
-        val delivery = FakeDelivery().also { it.enabled.value = false }
+        val delivery = FakeQuietDelivery().also { it.enabled.value = false }
         val hidden = ModeEntry(chat.packageName, "Main", ModelProfileKind.Personal)
         val selected = LauncherMode("focus", "Focus", hidden = listOf(hidden))
-        val focus = object : ActiveFocusMode {
-            override val mode = MutableStateFlow<LauncherMode?>(selected)
-        }
+        val focus = focusOn(selected)
         val routing = quietRouter(delivery, focus)
         val post = posted(chat.packageName)
         val record = message(key = post.key)
@@ -407,7 +402,7 @@ class InMemoryRowNotificationsSourceTest {
 
     @Test
     fun quietNoticesMoveOnlyAfterAndroidConfirmsTheSummary() = runTest {
-        val delivery = FakeDelivery()
+        val delivery = FakeQuietDelivery()
         val routing = quietRouter(delivery)
         val post = posted(chat.packageName)
         val record = message(
@@ -438,7 +433,7 @@ class InMemoryRowNotificationsSourceTest {
 
     @Test
     fun blockedOrMissingSummaryNeverCancelsOriginals() {
-        val delivery = FakeDelivery()
+        val delivery = FakeQuietDelivery()
         val routing = quietRouter(delivery)
         val post = posted(chat.packageName)
         val record = message(key = post.key, importance = NotificationImportance.MIN)
@@ -455,7 +450,7 @@ class InMemoryRowNotificationsSourceTest {
 
     @Test
     fun disablingCollectionWhileTheCardIsInFlightKeepsTheOriginal() {
-        val delivery = FakeDelivery()
+        val delivery = FakeQuietDelivery()
         val routing = quietRouter(delivery)
         val post = posted(chat.packageName)
         val record = message(key = post.key, importance = NotificationImportance.LOW)
@@ -473,7 +468,7 @@ class InMemoryRowNotificationsSourceTest {
 
     @Test
     fun importantProtectedOrUnrequestedNotificationsStayInAndroid() {
-        val delivery = FakeDelivery()
+        val delivery = FakeQuietDelivery()
         val routing = quietRouter(delivery)
         val post = posted(chat.packageName)
         val record = message(key = post.key, importance = NotificationImportance.LOW)
@@ -512,26 +507,18 @@ class InMemoryRowNotificationsSourceTest {
         assertTrue(source.summarySheets.first().isEmpty())
     }
 
-    private fun quietRouter(delivery: FakeDelivery, focus: ActiveFocusMode? = null): QuietRouting {
+    private fun focusOn(selected: LauncherMode?) = object : ActiveFocusMode {
+        override val mode = MutableStateFlow(selected)
+
+        override val tagModeId = MutableStateFlow<String?>(null)
+
+        override fun endTagMode() = Unit
+    }
+
+    private fun quietRouter(delivery: FakeQuietDelivery, focus: ActiveFocusMode = focusOn(null)): QuietRouting {
         val entry = AppEntry(AppEntryId(chat.packageName, "Main", 0), "Chat", ModelProfileKind.Personal, "C")
         appIndex.state.value = readyIndex(false).copy(sections = listOf(AppSection("C", listOf(entry))))
         return QuietRouting(delivery, appIndex, source, CoroutineScope(SupervisorJob() + Dispatchers.Unconfined), focus)
-    }
-
-    private class FakeDelivery : QuietSummaryDelivery {
-        override val enabled = MutableStateFlow(true)
-        var ticket = 0L
-        var allowed = true
-        var cleared = false
-
-        override fun show(count: Int, apps: Int, ticket: Long): Boolean {
-            this.ticket = ticket
-            return allowed
-        }
-
-        override fun clear() {
-            cleared = true
-        }
     }
 
     @Suppress("DEPRECATION")
@@ -571,34 +558,5 @@ class InMemoryRowNotificationsSourceTest {
         const val WORK_SERIAL = 10L
         const val PRIVATE_SERIAL = 20L
         const val UNKNOWN_SERIAL = 99L
-    }
-}
-
-private class FakeLauncherSettingsStore : LauncherSettingsStore {
-    private val respect = MutableStateFlow(true)
-    private val systemFont = MutableStateFlow(false)
-
-    override val iconPacks: Flow<List<String>> = MutableStateFlow(emptyList())
-
-    override suspend fun setIconPacks(ordered: List<String>) = Unit
-
-    override val respectDoNotDisturb: Flow<Boolean> = respect
-
-    override suspend fun setRespectDoNotDisturb(respect: Boolean) {
-        this.respect.value = respect
-    }
-
-    override val themeMode: Flow<ThemeMode> = MutableStateFlow(ThemeMode.System)
-
-    override suspend fun setThemeMode(mode: ThemeMode) = Unit
-
-    override val iconShape: Flow<String?> = MutableStateFlow(null)
-
-    override suspend fun setIconShape(key: String) = Unit
-
-    override val useSystemFont: Flow<Boolean> = systemFont
-
-    override suspend fun setUseSystemFont(value: Boolean) {
-        systemFont.value = value
     }
 }

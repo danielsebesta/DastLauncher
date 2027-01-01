@@ -64,11 +64,6 @@ internal class SummaryModelRedactionTest {
     }
 
     @Test
-    fun `five notifications show before the group expands`() {
-        assertEquals(5, NotificationSummaryGroup.COLLAPSED_COUNT)
-    }
-
-    @Test
     fun `the sheet starts closed without access and totals across groups`() {
         val empty = NotificationSummaryUiState()
         assertFalse(empty.open)

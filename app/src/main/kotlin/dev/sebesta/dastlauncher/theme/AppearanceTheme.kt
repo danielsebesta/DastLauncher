@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 @Composable
 internal fun AppearanceTheme(
     appearance: AppearanceSettings,
+    monochrome: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     DastLauncherTheme(
@@ -15,6 +16,7 @@ internal fun AppearanceTheme(
         font = appearance.font,
         fontSize = appearance.fontSize,
         listDensity = appearance.listDensity,
+        monochrome = monochrome,
         content = content,
     )
 }

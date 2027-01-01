@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home
 
-import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
@@ -19,6 +17,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.core.common.tryStartActivity
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.firstframe.FirstFrameReadyWhen
@@ -29,8 +29,8 @@ import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryEvent
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryViewModel
 import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
-import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
-import dev.sebesta.dastlauncher.feature.home.modes.ModeLifecycleEffect
+import dev.sebesta.dastlauncher.feature.home.gesture.LockAccessibilityService
+import dev.sebesta.dastlauncher.feature.home.modes.ModeTriggersEffect
 import dev.sebesta.dastlauncher.feature.home.returning.ClosingApp
 import dev.sebesta.dastlauncher.feature.home.returning.ClosingAppReader
 
@@ -45,7 +45,6 @@ fun HomeRoute(
     header: @Composable () -> Unit = {},
     onAddWidget: (() -> Unit)? = null,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
-    setupCards: (@Composable () -> Unit)? = null,
     popupWidgets: PopupWidgets? = null,
     summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
 ) {
@@ -58,18 +57,16 @@ fun HomeRoute(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) viewModel.onEvent(HomeEvent.Stopped)
     }
-    ModeLifecycleEffect(
+    ModeTriggersEffect(
         onTagDiscover = { tagId -> viewModel.onEvent(HomeEvent.ModeNfcTagTapped(tagId)) },
         onScheduleReevaluate = { viewModel.onEvent(HomeEvent.ModeBoundaryReached) },
-        renderAnnouncements = false,
     )
     LaunchedEffect(covered) { viewModel.onEvent(HomeEvent.SearchCoveredChanged(covered)) }
     ScreenOffEffect { viewModel.onEvent(HomeEvent.ScreenTurnedOff) }
 
     val ready = uiState as? HomeUiState.Ready
-    val screenLocker = remember { AndroidScreenLocker() }
     OncePerRequest(ready?.lockRequests ?: 0) {
-        if (!screenLocker.lock()) viewModel.onEvent(HomeEvent.ScreenLockUnavailable)
+        if (!LockAccessibilityService.lock()) viewModel.onEvent(HomeEvent.ScreenLockUnavailable)
     }
 
     val onEvent = rememberHostEvents(viewModel, summaryViewModel, onOpenSearch, onOpenSettings, onAddWidget)
@@ -80,15 +77,25 @@ fun HomeRoute(
         modifier = modifier,
         header = header,
         widget = widget,
-        setupCards = setupCards,
         popupWidgets = popupWidgets,
         loadIconPackPreview = viewModel::loadIconPackPreview,
-        loadShortcutIcon = viewModel::loadShortcutIcon,
+        loadShortcutIcon = rememberShortcutIconLoader(viewModel),
         loadShortcutRowIcon = rememberShortcutRowIcons(viewModel),
         covered = covered,
         returnLayer = viewModel::returnLayer,
         searchTransition = searchTransition,
     )
+}
+
+@Composable
+private fun rememberShortcutIconLoader(
+    viewModel: HomeViewModel,
+): suspend (AppEntry, String, Int) -> ShortcutRowIcon? {
+    val look by viewModel.shortcutLook.collectAsStateWithLifecycle()
+    val bare = DastTheme.monochrome
+    return remember(viewModel, look, bare) {
+        { app, shortcutId, sizePx -> viewModel.loadShortcutIcon(app, shortcutId, sizePx, bare) }
+    }
 }
 
 @Composable
@@ -130,9 +137,9 @@ private fun rememberHostEvents(
                 }
             },
             openScreenTime = { app ->
-                viewModel.screenTimeIntent(app)?.let { context.startActivityOrFalse(it) } ?: true
+                viewModel.screenTimeIntent(app)?.let { context.tryStartActivity(it) } ?: true
             },
-            openUsageAccess = { context.startActivityOrFalse(viewModel.usageAccessIntent()) },
+            openUsageAccess = { context.tryStartActivity(viewModel.usageAccessIntent()) },
             installPrivateApps = { viewModel.installPrivateApps(context) },
             openPrivateSettings = { viewModel.openPrivateSpaceSettings(context) },
             forward = viewModel::onEvent,
@@ -207,13 +214,6 @@ private class HomeHostActions(
         }
         if (!opened) forward(unavailable)
     }
-}
-
-private fun Context.startActivityOrFalse(intent: Intent): Boolean = try {
-    startActivity(intent)
-    true
-} catch (_: ActivityNotFoundException) {
-    false
 }
 
 @Composable

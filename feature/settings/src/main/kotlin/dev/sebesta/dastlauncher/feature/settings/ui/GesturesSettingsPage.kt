@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -19,8 +20,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
-import dev.sebesta.dastlauncher.feature.settings.ui.gesturedemo.GestureDemoRow
-import dev.sebesta.dastlauncher.feature.settings.ui.gesturedemo.GestureSandbox
 
 @Composable
 internal fun GesturesSettingsPage(
@@ -75,14 +74,6 @@ private fun GesturesSettingsList(
 ) {
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
-        GestureDemoRow(SearchableSetting.GestureDemo) {
-            GestureSandbox(
-                bindings = state.gestures,
-                apps = state.gestureAppOptions,
-                thumbSide = state.home.thumbSide,
-                lockServiceEnabled = state.lockServiceEnabled,
-            )
-        }
         GestureBindingGroup(
             heading = stringResource(R.string.settings_gesture_group_home),
             gestures = HomeGestures,
@@ -191,7 +182,7 @@ private fun GestureDialogHost(
             onDismiss = { onPickingAppFor(null) },
         )
     }
-    if (showDisclosure) {
+    RetainedSheet(visible = showDisclosure) {
         LockDisclosureSheet(
             onContinue = {
                 onShowDisclosure(false)

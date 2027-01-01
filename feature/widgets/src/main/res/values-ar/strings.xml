@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">اختيار أداة</string>
-  <string name="widgets_picker_subtitle">انقر على أداة لإضافتها</string>
   <string name="widgets_picker_suggestions">مقترحات</string>
   <string name="widgets_picker_expanded">موسّعة</string>
   <string name="widgets_picker_collapsed">مطوية</string>
@@ -28,15 +27,11 @@
   <string name="widgets_picker_rail_action_last">القسم الأخير</string>
   <string name="widgets_not_added">لم تتم إضافة الأداة</string>
   <string name="widgets_options">خيارات الأداة</string>
-  <string name="widgets_action_settings">إعدادات الأداة</string>
   <string name="widgets_action_replace_clock">استبدال الساعة</string>
-  <string name="widgets_action_replace_clock_summary">إظهار هذه الأداة بدلًا من الساعة</string>
   <string name="widgets_action_show_clock">إظهار الساعة</string>
   <string name="widgets_action_fill_screen">ملء الشاشة</string>
-  <string name="widgets_action_fill_screen_summary">التوسيع لملء الشاشة</string>
   <string name="widgets_fill_screen_close">إغلاق</string>
   <string name="widgets_action_full_width">كامل العرض</string>
-  <string name="widgets_action_full_width_summary">إزالة الهوامش الجانبية</string>
   <string name="widgets_action_move">نقل</string>
   <string name="widgets_action_move_up">نقل لأعلى</string>
   <string name="widgets_action_move_down">نقل لأسفل</string>

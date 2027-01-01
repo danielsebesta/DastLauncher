@@ -26,7 +26,6 @@ internal fun BreezyWeatherSetup(waitingForWeather: Boolean) {
             SettingsNavigationRow(
                 title = stringResource(R.string.settings_weather_breezy_title),
                 onClick = { showGuide = true },
-                showChevron = true,
             )
         }
     }

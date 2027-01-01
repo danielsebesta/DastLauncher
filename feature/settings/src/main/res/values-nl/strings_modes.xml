@@ -12,7 +12,6 @@
     <string name="settings_modes_weekend">Weekend</string>
     <string name="settings_modes_every_day">Elke dag</string>
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-    <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, tot de volgende ochtend</string>
     <string name="settings_modes_nfc_bound">NFC-tag</string>
     <string name="settings_modes_dnd">Niet storen</string>
     <string name="settings_mode_name">Naam</string>
@@ -25,10 +24,6 @@
       <item quantity="other">%1$d apps</item>
     </plurals>
     <string name="settings_mode_wallpaper">Achtergrond</string>
-    <string name="settings_mode_wallpaper_none">Geen</string>
-    <string name="settings_mode_wallpaper_set">Wordt gebruikt zolang deze modus actief is</string>
-    <string name="settings_mode_wallpaper_stays">Blijft ook staan als de modus eindigt</string>
-    <string name="settings_mode_wallpaper_clear">Verwijderen</string>
     <string name="settings_mode_schedule">Schema</string>
     <string name="settings_mode_schedule_start">Begint</string>
     <string name="settings_mode_schedule_end">Eindigt</string>
@@ -44,14 +39,9 @@
     <string name="settings_mode_nfc_off_text">Zet NFC aan om de tag te lezen.</string>
     <string name="settings_mode_nfc_open">NFC-instellingen</string>
     <string name="settings_mode_delete">Modus verwijderen</string>
-    <string name="settings_mode_delete_active">%1$s is actief. Als je deze modus verwijdert, schakelt het startscherm terug naar ‘Automatisch’.</string>
+    <string name="settings_mode_delete_active">%1$s is actief. Als je deze modus verwijdert, gaat hij uit.</string>
     <string name="settings_mode_delete_scheduled">%1$s heeft een schema of een NFC-tag. Als je de modus verwijdert, vervallen ook het schema en de koppeling met de tag.</string>
     <string name="settings_mode_save">Opslaan</string>
-    <string name="home_mode_on">Modus %1$s staat aan</string>
-    <string name="home_mode_automatic">Modi wisselen automatisch</string>
-    <string name="home_mode_unknown_tag">Aan deze tag is geen modus gekoppeld</string>
-    <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies ‘Automatisch’ om het schema en NFC te gebruiken.</string>
-    <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="backup_section_modes">Modi</string>
     <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, modi, profielen, werkmodus, avond, weekend, focus, routines, detox, digitale detox, afleidende apps</string>
     <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatisch, schema, nfc, loszetten, vastzetten, handmatig</string>
@@ -67,31 +57,24 @@
         <item quantity="one">%1$d app in een modus is nog niet geïnstalleerd. De app blijft in de modus.</item>
         <item quantity="other">%1$d apps in modi zijn nog niet geïnstalleerd. Ze blijven in hun modus.</item>
     </plurals>
-    <string name="settings_modes_intro">Modi wijzigen je favorieten, verborgen apps en de achtergrond van je startscherm.</string>
     <string name="settings_mode_app_work">Werk</string>
-    <string name="settings_modes_scene_work">Werk</string>
-    <string name="settings_modes_scene_evening">Avond</string>
-    <string name="settings_modes_intro_title">Een startscherm voor elk deel van je dag</string>
-    <string name="settings_modes_intro_text">Een modus kan je favorieten wijzigen, afleidende apps verbergen en een effen achtergrond tonen.</string>
-    <string name="settings_modes_card_calm">Minder afleiding</string>
-    <string name="settings_modes_card_calm_text">Verberg je werkapps in de avond en je games op het werk. De apps blijven geïnstalleerd.</string>
-    <string name="settings_modes_card_schedule">Volgens jouw schema</string>
-    <string name="settings_modes_card_schedule_text">Je kiest zelf de dagen en tijden. Zodra de modus eindigt, zie je je eigen favorieten en alle apps weer.</string>
-    <string name="settings_modes_card_tag">Of met een tik</string>
-    <string name="settings_modes_card_tag_text">Plak een NFC-tag in de auto of naast je bed en houd je telefoon ertegen. Doe dat nog eens om terug te gaan naar ‘Automatisch’.</string>
-    <string name="settings_modes_intro_next">Volgende</string>
-    <string name="settings_modes_intro_position">Kaart %1$d van %2$d</string>
     <string name="settings_modes_group_start">Begin met</string>
     <string name="settings_modes_group_current">Modus in gebruik</string>
     <string name="settings_modes_group_list">Je modi</string>
     <string name="settings_mode_group_home">Op het startscherm</string>
     <string name="settings_mode_schedule_switch">Inschakelen volgens schema</string>
     <string name="settings_mode_dnd_switch">Als Niet storen aan staat</string>
-  <string name="settings_modes_scene_detox">Detox</string>
   <string name="settings_mode_apps_distracting">Leiden vaak af</string>
   <string name="settings_mode_apps_others">Andere apps</string>
   <plurals name="settings_modes_starter_hides">
     <item quantity="one">Verbergt %1$d app</item>
     <item quantity="other">Verbergt %1$d apps</item>
   </plurals>
+    <string name="settings_modes_none">Normaal</string>
+    <string name="settings_modes_none_summary">Tot de volgende modus begint</string>
+    <string name="settings_modes_follow_schedule">Schema volgen</string>
+    <string name="settings_modes_follow_dnd">Niet storen volgen</string>
+    <string name="settings_modes_scene_work">Werk</string>
+    <string name="settings_modes_scene_evening">Avond</string>
+  <string name="settings_modes_scene_detox">Detox</string>
 </resources>

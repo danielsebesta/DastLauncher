@@ -69,7 +69,7 @@ internal class SpringOverscrollEffect(
 
     private suspend fun settleAxis(from: Float, velocity: Float, onValue: (Float) -> Unit) {
         if (from == 0f && velocity == 0f) return
-        animate(from, 0f, velocity.coerceIn(-MAX_KICK * limitPx, MAX_KICK * limitPx), settleSpec) { value, _ ->
+        animate(from, 0f, rubberBandKick(velocity, limitPx), settleSpec) { value, _ ->
             onValue(value)
         }
     }
@@ -91,9 +91,5 @@ internal class SpringOverscrollEffect(
                 }
             }
         }
-    }
-
-    private companion object {
-        const val MAX_KICK = 8f
     }
 }

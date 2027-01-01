@@ -14,7 +14,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 class CustomisationAndKeysTest {
@@ -30,7 +29,7 @@ class CustomisationAndKeysTest {
         val customisation = customisationOf(
             labels = listOf(appLabel("Renamed")),
             hidden = listOf(
-                HiddenApp(AppKey("example.alpha", "example.Main", StoredProfileKind.Personal), StoredHiddenLevel.Never),
+                HiddenApp(AppKey("example.alpha", "example.Main", StoredProfileKind.Personal), HiddenLevel.Never),
             ),
         )
 
@@ -53,7 +52,7 @@ class CustomisationAndKeysTest {
             hidden = listOf(
                 HiddenApp(
                     AppKey("example.alpha", "example.Main", StoredProfileKind.Work),
-                    StoredHiddenLevel.SearchOnly,
+                    HiddenLevel.SearchOnly,
                 ),
             ),
         )
@@ -70,7 +69,7 @@ class CustomisationAndKeysTest {
         val customisation = customisationOf(
             labels = listOf(appLabel("Secret name", StoredProfileKind.Private)),
             hidden = listOf(
-                HiddenApp(AppKey("example.alpha", "example.Main", StoredProfileKind.Private), StoredHiddenLevel.Never),
+                HiddenApp(AppKey("example.alpha", "example.Main", StoredProfileKind.Private), HiddenLevel.Never),
             ),
         )
 
@@ -107,8 +106,8 @@ class CustomisationAndKeysTest {
         val customisation = customisationOf(
             labels = listOf(appLabel("First"), appLabel("Second")),
             hidden = listOf(
-                HiddenApp(AppKey("example.alpha", "example.Main", StoredProfileKind.Personal), StoredHiddenLevel.Never),
-                HiddenApp(AppKey("example.alpha", "example.Main", StoredProfileKind.Personal), StoredHiddenLevel.Shown),
+                HiddenApp(AppKey("example.alpha", "example.Main", StoredProfileKind.Personal), HiddenLevel.Never),
+                HiddenApp(AppKey("example.alpha", "example.Main", StoredProfileKind.Personal), HiddenLevel.Shown),
             ),
         )
 
@@ -146,7 +145,7 @@ class CustomisationAndKeysTest {
     }
 
     @Test
-    fun `library keys and levels round trip with clone stored as work`() {
+    fun `library keys store a clone as work`() {
         val entry = AppEntry(
             id = AppEntryId("example.alpha", "example.Main", 11),
             label = "Alpha",
@@ -158,9 +157,6 @@ class CustomisationAndKeysTest {
         assertTrue(entry.hasLibraryKey(AppKey("example.alpha", "example.Main", StoredProfileKind.Work)))
         assertFalse(entry.hasLibraryKey(AppKey("example.alpha", "example.Other", StoredProfileKind.Work)))
         assertFalse(entry.hasLibraryKey(AppKey("example.alpha", "example.Main", StoredProfileKind.Personal)))
-        for (level in HiddenLevel.entries) {
-            assertEquals(level, level.storedLevel().modelLevel())
-        }
         assertEquals(StoredProfileKind.Personal, ProfileKind.Personal.storedProfile())
         assertEquals(StoredProfileKind.Work, ProfileKind.Work.storedProfile())
         assertEquals(StoredProfileKind.Work, ProfileKind.Clone.storedProfile())

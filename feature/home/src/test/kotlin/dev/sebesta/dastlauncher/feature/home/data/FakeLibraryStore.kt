@@ -1,11 +1,11 @@
 package dev.sebesta.dastlauncher.feature.home.data
 
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.HiddenApp
-import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
@@ -80,4 +80,16 @@ internal class FakeLibraryStore(initial: List<FavouriteItem> = emptyList()) : Li
     override suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? = null
 
     override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean = false
+
+    override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean =
+        false
 }

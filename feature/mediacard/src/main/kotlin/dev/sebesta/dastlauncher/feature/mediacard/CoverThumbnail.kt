@@ -26,6 +26,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.greyInMonochrome
 
 @Composable
 internal fun CoverThumbnail(
@@ -72,7 +73,12 @@ private fun Modifier.coverReveal(
 @Composable
 private fun CoverArt(art: ImageBitmap?, modifier: Modifier = Modifier) {
     if (art != null) {
-        Image(bitmap = art, contentDescription = null, modifier = modifier, contentScale = ContentScale.Crop)
+        Image(
+            bitmap = art,
+            contentDescription = null,
+            modifier = modifier.greyInMonochrome(),
+            contentScale = ContentScale.Crop,
+        )
     } else {
         Box(
             modifier = modifier.background(MaterialTheme.colorScheme.surface),

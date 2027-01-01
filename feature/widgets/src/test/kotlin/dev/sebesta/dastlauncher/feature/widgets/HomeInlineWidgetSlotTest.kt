@@ -1,10 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
-import android.app.Activity
 import android.appwidget.AppWidgetHostView
-import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
-import android.os.Bundle
 import android.util.TypedValue
 import android.view.ViewGroup
 import android.widget.TextView
@@ -35,14 +32,9 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.ui.LocalWidgetColumnPadding
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
-import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProviderLookup
 import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
-import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
-import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostLifecycle
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
-import dev.sebesta.dastlauncher.feature.widgets.host.WidgetOrphanSweeper
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineSlotActions
-import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetSlot
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetsSlot
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
@@ -81,13 +73,11 @@ class HomeInlineWidgetSlotTest {
         compose.setContent {
             DastLauncherTheme {
                 Column(Modifier.width(360.dp)) {
-                    HomeInlineWidgetSlot(
-                        placement = placement(appWidgetId = 7).copy(heightDp = 0, fullWidth = false),
+                    HomeInlineWidgetsSlot(
+                        placements = listOf(placement(appWidgetId = 7).copy(heightDp = 0, fullWidth = false)),
                         session = session,
                         slot = WidgetSlotState(),
-                        onOptions = {},
-                        onReplace = {},
-                        onRemove = {},
+                        actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                         windowHeightDp = 720,
                     )
                     Text(
@@ -115,13 +105,11 @@ class HomeInlineWidgetSlotTest {
         compose.setContent {
             DastLauncherTheme {
                 CompositionLocalProvider(LocalWidgetColumnPadding provides PaddingValues(start = 24.dp, end = 48.dp)) {
-                    HomeInlineWidgetSlot(
-                        placement = placement(appWidgetId = 7).copy(heightDp = 120, fullWidth = fullWidth),
+                    HomeInlineWidgetsSlot(
+                        placements = listOf(placement(appWidgetId = 7).copy(heightDp = 120, fullWidth = fullWidth)),
                         session = session,
                         slot = slot,
-                        onOptions = {},
-                        onReplace = {},
-                        onRemove = {},
+                        actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                         windowHeightDp = 720,
                     )
                 }
@@ -150,13 +138,11 @@ class HomeInlineWidgetSlotTest {
         compose.setContent {
             DastLauncherTheme {
                 Box(Modifier.width(360.dp)) {
-                    HomeInlineWidgetSlot(
-                        placement = placement(appWidgetId = 7).copy(heightDp = 120, fullWidth = true),
+                    HomeInlineWidgetsSlot(
+                        placements = listOf(placement(appWidgetId = 7).copy(heightDp = 120, fullWidth = true)),
                         session = session,
                         slot = WidgetSlotState(),
-                        onOptions = {},
-                        onReplace = {},
-                        onRemove = {},
+                        actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                         windowHeightDp = 720,
                     )
                 }
@@ -197,13 +183,11 @@ class HomeInlineWidgetSlotTest {
             CompositionLocalProvider(LocalDensity provides Density(baseDensity, fontScale = 2f)) {
                 DastLauncherTheme {
                     Box(Modifier.fillMaxWidth().testTag("slot")) {
-                        HomeInlineWidgetSlot(
-                            placement = placement(appWidgetId = 7).copy(heightDp = 64),
+                        HomeInlineWidgetsSlot(
+                            placements = listOf(placement(appWidgetId = 7).copy(heightDp = 64)),
                             session = session,
                             slot = WidgetSlotState(),
-                            onOptions = {},
-                            onReplace = {},
-                            onRemove = {},
+                            actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                             windowHeightDp = 720,
                         )
                     }
@@ -272,13 +256,11 @@ class HomeInlineWidgetSlotTest {
         val session = sessionFor(DastAppWidgetHostView(context), manager)
         compose.setContent {
             DastLauncherTheme {
-                HomeInlineWidgetSlot(
-                    placement = placement(appWidgetId = 7).copy(heightDp = 120),
+                HomeInlineWidgetsSlot(
+                    placements = listOf(placement(appWidgetId = 7).copy(heightDp = 120)),
                     session = session,
                     slot = WidgetSlotState(),
-                    onOptions = {},
-                    onReplace = {},
-                    onRemove = {},
+                    actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                     windowHeightDp = 720,
                 )
             }
@@ -291,28 +273,6 @@ class HomeInlineWidgetSlotTest {
         compose.onNodeWithText(context.getString(R.string.widgets_unavailable)).assertExists()
     }
 
-    private fun sessionFor(view: AppWidgetHostView, manager: FakeWidgetManagerGateway): WidgetHostSession {
-        val gateway = object : WidgetHostGateway {
-            override val providerChanges = this@HomeInlineWidgetSlotTest.providerChanges
-            override fun startListening() = Unit
-            override fun stopListening() = Unit
-            override fun allocateAppWidgetId(): Int = 7
-            override fun deleteAppWidgetId(appWidgetId: Int) = Unit
-            override fun getAppWidgetIds(): Set<Int> = setOf(7)
-            override fun createView(appWidgetId: Int, info: AppWidgetProviderInfo): AppWidgetHostView = view
-            override fun startConfigureActivity(
-                activity: Activity,
-                appWidgetId: Int,
-                requestCode: Int,
-                options: Bundle?,
-            ) = Unit
-        }
-        return WidgetHostSession(
-            host = gateway,
-            manager = manager,
-            lifecycle = WidgetHostLifecycle(gateway),
-            sweeper = WidgetOrphanSweeper(gateway),
-            lookup = WidgetProviderLookup(manager, FakeWidgetProfiles()),
-        )
-    }
+    private fun sessionFor(view: AppWidgetHostView, manager: FakeWidgetManagerGateway): WidgetHostSession =
+        widgetSession(FakeWidgetHostGateway(providerChanges) { view }, manager)
 }

@@ -5,17 +5,49 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.2.2] - 2027-01-01
+
 ### Added
 - An app's quick action on Home and in folders shows a small icon of its app in the corner. TalkBack reads the app too.
 - A Detox mode that starts with your distracting apps hidden, such as Instagram, TikTok and YouTube. Work and Evening suggest the same apps.
 - The list of apps to hide in a mode puts often distracting apps first.
 - Under the date, Home shows when the current mode ends, for example "Detox until 2:00 PM". Tap it to change the mode.
-- Before you leave a mode that hides apps ahead of its end, DastLauncher pauses for a breath. You can skip it.
+- Before you leave a mode that hides apps, DastLauncher pauses for a breath, on Home and in Settings.
+- A mode can have a monochrome look: gray colors, plain icons and shortcuts, and gray widgets and album covers. Detox starts with it, on a black background.
+- You can resize the widget in an app's popup or in a folder. Hold it and choose Resize.
+- Settings > Clock & header has the Calendar and battery percentage switches, and settings search finds them.
+
+### Changed
+- The pause before an app opens is a real breathing exercise: a flower opens and closes, and you feel the breath as soft taps. It can no longer be skipped.
+- An app's menu starts with "Add to favorites", or "Edit favorites" when the app is one.
+- The Home menu is shorter: mode, widgets, favorites, wallpaper and settings.
+- Modes have a "Normal" choice. It shows the normal Home until the next mode starts, even during a schedule.
+- "Automatic" is now called "Follow schedule" or "Follow Do Not Disturb", and shows only when a mode uses one of them.
+- The widget in an app's popup or in a folder fills the width of the card.
+- Settings, menus and sheets have fewer captions that only repeat the title, and their rows look the same everywhere.
+- The menu you open from the clock is called "Clock & header". "Go to favorites" is gone from it, because it did nothing there.
+- A widget's options have one Configure row instead of two that opened the same screen.
+- Search commands such as /settings run at once, without a question first.
+- Search shows filter chips only when there is something to filter.
+- While you edit favorites, one tap removes an app or a shortcut.
+- The Dast Button's "Quick actions" opens the Home menu. Its own smaller menu is gone.
+- Gone: the gesture practice in Settings, the light wave on the music card, the introduction cards on the Modes page, and pictures on pages that have other content.
+- The setup guide is shorter, and the tip cards on Home are gone.
+- Calmer motion: numbers in the header change in place, pictures stand still, and mode settings fade like the other pages.
+- The keyboard comes up together with Search, and Search keeps the speed of your swipe.
+- Taps on the clock, the lines under it and notification rules no longer vibrate.
+- With animations set to half speed in the developer options, DastLauncher keeps its motion. Only 0 turns it off.
 
 ### Fixed
+- Search no longer opens by itself when a mode with its own background starts or ends.
+- A focus timer ends on time after the phone was asleep.
 - The list of modes says when a focus timer ends. Before, it said the mode stays on until you change it.
 - Quick actions and web apps in a folder show their own icon, not a letter.
 - The Home button closes the pause before opening an app, like any other window on Home.
+- The keyboard stays open while you type the name of a mode.
+- While you reorder favorites, the other rows glide out of the way and the row you drop settles in its place.
+- The music card and the headphones card open smoothly instead of pushing your favorites down at once.
+- Sheets slide away when you tap a button in them, not only when you swipe them down.
 
 ## [0.2.1] - 2026-12-31
 

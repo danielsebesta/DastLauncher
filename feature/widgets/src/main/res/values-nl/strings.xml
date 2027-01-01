@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Kies een widget</string>
-  <string name="widgets_picker_subtitle">Tik op een widget om hem toe te voegen.</string>
   <string name="widgets_picker_suggestions">Suggesties</string>
   <string name="widgets_picker_expanded">Uitgevouwen</string>
   <string name="widgets_picker_collapsed">Samengevouwen</string>
@@ -24,15 +23,11 @@
   <string name="widgets_picker_rail_action_last">Laatste sectie</string>
   <string name="widgets_not_added">Widget is niet toegevoegd</string>
   <string name="widgets_options">Widget-opties</string>
-  <string name="widgets_action_settings">Widget-instellingen</string>
   <string name="widgets_action_replace_clock">Klok vervangen</string>
-  <string name="widgets_action_replace_clock_summary">Deze widget tonen in plaats van de klok</string>
   <string name="widgets_action_show_clock">Klok tonen</string>
   <string name="widgets_action_fill_screen">Scherm vullen</string>
-  <string name="widgets_action_fill_screen_summary">Op volledig scherm tonen</string>
   <string name="widgets_fill_screen_close">Sluiten</string>
   <string name="widgets_action_full_width">Volledige breedte</string>
-  <string name="widgets_action_full_width_summary">Zonder marges aan de zijkanten</string>
   <string name="widgets_action_move">Verplaatsen</string>
   <string name="widgets_action_move_up">Omhoog</string>
   <string name="widgets_action_move_down">Omlaag</string>

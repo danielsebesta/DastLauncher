@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Pizarra</string>
   <string name="settings_mode_moss">Musgo</string>
   <string name="settings_mode_clay">Arcilla</string>
+  <string name="settings_mode_monochrome">Aspecto monocromo</string>
 </resources>

@@ -1,14 +1,13 @@
 package dev.sebesta.dastlauncher.data.settings
 
-import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.CustomFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
@@ -22,12 +21,10 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -39,9 +36,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
     private val homeSettings: HomeSettingsStore,
     private val customFonts: CustomFontStore,
 ) : SettingsRepository {
-    private val values: Flow<Preferences> = dataStore.data.catch { cause ->
-        if (cause is IOException || cause is CorruptionException) emit(emptyPreferences()) else throw cause
-    }
+    private val values: Flow<Preferences> = dataStore.readableData()
 
     private val launcherAppearance: Flow<AppearanceSettings> = combine(
         launcherSettings.themeMode,
@@ -83,13 +78,8 @@ internal class PreferencesSettingsRepository @Inject constructor(
         LauncherFontState.font = appearance.font
     }
 
-    private val blockOffset: Flow<Int> = launcherSettings.homeBlockOffsetDp.catch { cause ->
-        if (cause !is IOException && cause !is CorruptionException) throw cause
-        emit(LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
-    }
-
     override val home: Flow<HomeSettings> =
-        combine(values, blockOffset, homeSettings.settings) { preferences, offsetDp, stored ->
+        combine(values, launcherSettings.homeBlockOffsetDp, homeSettings.settings) { preferences, offsetDp, stored ->
             HomeSettings(
                 thumbSide = preferences[StoredKeys.ThumbSide].toThumbSide(),
                 showFavouriteLabels = preferences[StoredKeys.ShowLabels] ?: true,

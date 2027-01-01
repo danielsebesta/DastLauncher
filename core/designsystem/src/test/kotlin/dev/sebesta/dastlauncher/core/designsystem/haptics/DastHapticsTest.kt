@@ -13,6 +13,7 @@ class DastHapticsTest {
         assertEquals(HapticFeedbackType.GestureThresholdActivate, DastHaptic.GestureThreshold.toFeedbackType())
         assertEquals(HapticFeedbackType.LongPress, DastHaptic.LongPress.toFeedbackType())
         assertEquals(HapticFeedbackType.SegmentTick, DastHaptic.Snap.toFeedbackType())
+        assertEquals(HapticFeedbackType.SegmentFrequentTick, DastHaptic.Breath.toFeedbackType())
         assertEquals(HapticFeedbackType.Confirm, DastHaptic.Success.toFeedbackType())
         assertEquals(HapticFeedbackType.Reject, DastHaptic.Error.toFeedbackType())
     }

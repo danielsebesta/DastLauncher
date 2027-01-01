@@ -1,11 +1,12 @@
 package dev.sebesta.dastlauncher.core.datastore.internal
 
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
+import dev.sebesta.dastlauncher.core.datastore.StoredDataCheck
 import javax.inject.Inject
 
 internal class InstallResetRegistry @Inject constructor(
     stores: Set<@JvmSuppressWildcards ResettableStore>,
-) {
+) : StoredDataCheck {
     private val stores: List<ResettableStore> = stores.sortedBy { it.name }
 
     init {
@@ -15,6 +16,8 @@ internal class InstallResetRegistry @Inject constructor(
 
     val names: List<String>
         get() = stores.map { it.name }
+
+    override suspend fun requireReadable() = stores.forEach { it.requireReadable() }
 
     suspend fun resetAll() {
         reset(stores)

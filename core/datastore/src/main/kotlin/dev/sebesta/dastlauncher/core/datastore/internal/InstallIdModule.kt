@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
 import dev.sebesta.dastlauncher.core.datastore.SettingsDefaultsReset
+import dev.sebesta.dastlauncher.core.datastore.StoredDataCheck
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -25,6 +26,9 @@ internal interface InstallIdModule {
 
     @Binds
     fun settingsDefaultsReset(reset: RegistrySettingsDefaultsReset): SettingsDefaultsReset
+
+    @Binds
+    fun storedDataCheck(registry: InstallResetRegistry): StoredDataCheck
 
     @Multibinds
     fun resettableStores(): Set<ResettableStore>

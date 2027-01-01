@@ -6,10 +6,9 @@ import dev.sebesta.dastlauncher.data.search.SearchProvider
 import dev.sebesta.dastlauncher.data.search.SearchQuery
 import dev.sebesta.dastlauncher.data.search.contacts.ContactRecord
 import dev.sebesta.dastlauncher.data.search.contacts.ContactSource
+import dev.sebesta.dastlauncher.data.search.support.testEntryProviderFactory
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
-import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageKind
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -39,7 +38,7 @@ class ContactsProviderTest {
     ) = ContactsProvider(
         permission,
         source,
-        EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined),
+        testEntryProviderFactory(),
         backgroundScope,
         contactsOn,
     )

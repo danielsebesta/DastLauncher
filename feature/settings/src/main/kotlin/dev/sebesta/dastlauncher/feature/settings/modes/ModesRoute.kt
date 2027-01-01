@@ -40,8 +40,8 @@ internal fun ModesRoute(
         state = state,
         draft = draft,
         onDraftChange = { draft = it },
-        onAutomatic = { viewModel.setManualMode(null) },
-        onPinMode = viewModel::setManualMode,
+        onAutomatic = { viewModel.chooseMode(null) },
+        onPinMode = viewModel::chooseMode,
         onSaveMode = viewModel::saveMode,
         onDeleteMode = viewModel::deleteMode,
         onPickFavourites = { picking = ModeAppList.Favourites },
@@ -51,6 +51,9 @@ internal fun ModesRoute(
         highlight = highlight,
         distracting = remember(apps) { DistractingApps.hiddenAtStartFrom(apps) },
     )
+    viewModel.leavingMode.collectAsStateWithLifecycle().value?.let { leaving ->
+        LeavingModePause(leaving = leaving, onLeave = viewModel::leaveMode, onStay = viewModel::stayInMode)
+    }
     val editing = draft ?: return
     picking?.let { list ->
         ModeAppsSheet(

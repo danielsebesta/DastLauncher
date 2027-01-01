@@ -34,8 +34,6 @@ internal sealed interface BackupEvent {
 
     data object Dismissed : BackupEvent
 
-    data object NoticeShown : BackupEvent
-
     data object PickerMissing : BackupEvent
 
     data object ResetRequested : BackupEvent

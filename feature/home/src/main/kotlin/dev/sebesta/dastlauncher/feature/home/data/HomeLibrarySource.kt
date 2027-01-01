@@ -10,7 +10,6 @@ import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock as StoredPopupContentBlock
 
 @Suppress("TooManyFunctions")
@@ -57,16 +56,16 @@ interface HomeLibrarySource {
 
     suspend fun pinnedShortcutIds(key: ShortcutKey): Set<String>
 
-    suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+    suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean
 
-    suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+    suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean
 
     suspend fun restoreFolder(
         folderId: Long,
         name: String,
         members: List<LibraryTarget>,
         favouriteIndex: Int?,
-    ): Boolean = false
+    ): Boolean
 
-    suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean = false
+    suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean
 }

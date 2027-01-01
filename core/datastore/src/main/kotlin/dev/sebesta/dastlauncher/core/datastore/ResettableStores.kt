@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import kotlinx.coroutines.flow.first
 
 object ResettableStores {
     fun dataStore(name: String, store: DataStore<Preferences>): ResettableStore = object : ResettableStore {
@@ -12,6 +13,10 @@ object ResettableStores {
 
         override suspend fun reset() {
             store.edit { preferences -> preferences.clear() }
+        }
+
+        override suspend fun requireReadable() {
+            store.data.first()
         }
     }
 

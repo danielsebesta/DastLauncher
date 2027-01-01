@@ -29,7 +29,6 @@ fun DastTimePickerDialog(
     dismissLabel: String,
     modifier: Modifier = Modifier,
     is24Hour: Boolean? = null,
-    title: String? = null,
 ) {
     val context = LocalContext.current
     val state = rememberTimePickerState(
@@ -45,13 +44,7 @@ fun DastTimePickerDialog(
                 Text(text = confirmLabel)
             }
         },
-        title = {
-            if (title != null) {
-                Text(text = title)
-            } else {
-                TimePickerDialogDefaults.Title(displayMode = displayMode)
-            }
-        },
+        title = { TimePickerDialogDefaults.Title(displayMode = displayMode) },
         modifier = modifier,
         modeToggleButton = {
             TimePickerDialogDefaults.DisplayModeToggle(

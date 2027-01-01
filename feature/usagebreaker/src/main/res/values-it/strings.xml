@@ -2,18 +2,13 @@
 <resources>
   <string name="usagebreaker_title">Un momento prima di aprire %1$s</string>
   <string name="usagebreaker_finished">Ora puoi aprire %1$s</string>
-  <string name="usagebreaker_message">Fai un respiro prima di aprirla.</string>
   <string name="usagebreaker_breathe_in">Inspira</string>
   <string name="usagebreaker_breathe_out">Espira</string>
-  <string name="usagebreaker_seconds_remaining">%1$d</string>
-  <string name="usagebreaker_progress">Pausa prima di aprire %1$s</string>
-  <string name="usagebreaker_open_anyway">Apri comunque</string>
-  <string name="usagebreaker_open_anyway_waiting">Disponibile tra %1$d s</string>
-  <string name="usagebreaker_skip_pause">Salta la pausa</string>
   <string name="usagebreaker_not_now">Non ora</string>
   <string name="usagebreaker_leave_title">Un momento prima di uscire dalla modalità %1$s</string>
   <string name="usagebreaker_leave_finished">Ora puoi uscire dalla modalità %1$s</string>
-  <string name="usagebreaker_leave_message">Fai un respiro prima di uscire da questa modalità.</string>
-  <string name="usagebreaker_leave_progress">Pausa prima di uscire dalla modalità %1$s</string>
-  <string name="usagebreaker_leave_anyway">Esci comunque</string>
+  <string name="usagebreaker_open">Apri l\'app</string>
+  <string name="usagebreaker_waiting">Disponibile tra %1$d s</string>
+  <string name="usagebreaker_leave">Esci dalla modalità</string>
+  <string name="usagebreaker_stay">Resta nella modalità</string>
 </resources>

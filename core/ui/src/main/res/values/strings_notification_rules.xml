@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">This app always stays in the notification shade.</string>
   <string name="ui_rules_description">Rules apply to new notifications. Calls, conversations and urgent alerts stay in the notification shade.</string>
   <string name="ui_rules_search">Find an app</string>
-  <string name="ui_rules_channels">Custom channel rules</string>
   <string name="ui_rules_clear_quiet">Clear quiet notifications</string>
   <string name="ui_rules_cleared">Quiet notifications cleared</string>
   <string name="ui_rules_undo">Undo</string>

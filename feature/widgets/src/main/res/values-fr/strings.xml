@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Sélectionner un widget</string>
-  <string name="widgets_picker_subtitle">Touchez un widget pour l\'ajouter</string>
   <string name="widgets_picker_suggestions">Suggestions</string>
   <string name="widgets_picker_expanded">Déplié</string>
   <string name="widgets_picker_collapsed">Replié</string>
@@ -25,15 +24,11 @@
   <string name="widgets_picker_rail_action_last">Dernière section</string>
   <string name="widgets_not_added">Le widget n\'a pas été ajouté</string>
   <string name="widgets_options">Options du widget</string>
-  <string name="widgets_action_settings">Paramètres du widget</string>
   <string name="widgets_action_replace_clock">Remplacer l\'horloge</string>
-  <string name="widgets_action_replace_clock_summary">Afficher ce widget à la place de l\'horloge</string>
   <string name="widgets_action_show_clock">Afficher l\'horloge</string>
   <string name="widgets_action_fill_screen">Remplir l\'écran</string>
-  <string name="widgets_action_fill_screen_summary">Afficher en plein écran</string>
   <string name="widgets_fill_screen_close">Fermer</string>
   <string name="widgets_action_full_width">Pleine largeur</string>
-  <string name="widgets_action_full_width_summary">Supprimer les marges latérales</string>
   <string name="widgets_action_move">Déplacer</string>
   <string name="widgets_action_move_up">Déplacer vers le haut</string>
   <string name="widgets_action_move_down">Déplacer vers le bas</string>

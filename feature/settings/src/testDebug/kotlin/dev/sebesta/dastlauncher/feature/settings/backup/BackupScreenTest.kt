@@ -81,8 +81,6 @@ internal class BackupScreenTest {
         show(BackupPreviewData.confirm)
 
         composeRule.onNodeWithText("Replace the selected sections?").assertIsDisplayed()
-        composeRule.onNodeWithText("Theme: Dark").assertIsDisplayed()
-        composeRule.onNodeWithText("Wallpaper dim: 30%").assertIsDisplayed()
         composeRule.onNodeWithText("Some settings from a newer version will be skipped").assertIsDisplayed()
         composeRule.onNodeWithText("Some apps may still be installing. Importing this file again later is safe.")
             .assertIsDisplayed()
@@ -144,7 +142,7 @@ internal class BackupScreenTest {
         composeRule.onNodeWithText("Restored").assertIsDisplayed()
         composeRule.onNodeWithText("Settings · 12 changes").assertIsDisplayed()
         composeRule.onNodeWithText("com.example.maps · app not installed").assertIsDisplayed()
-        composeRule.onNodeWithText("The search button was turned on so settings stay reachable")
+        composeRule.onNodeWithText("Swipe up opens search again")
             .assertIsDisplayed()
 
         composeRule.onNodeWithText("Close").performClick()

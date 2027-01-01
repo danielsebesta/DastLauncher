@@ -5,7 +5,6 @@ import android.graphics.drawable.Drawable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -31,7 +30,7 @@ fun AppPopupScreen(
     folderWidget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
-    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)? = null,
 ) {
     val environment = SheetEnvironment(
         thumbSide = state.thumbSide,

@@ -3,7 +3,9 @@ package dev.sebesta.dastlauncher.feature.home
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeEntry
+import dev.sebesta.dastlauncher.core.model.ModeSchedule
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
@@ -24,11 +26,13 @@ class LeavingModeViewModelTest {
     private val detox = LauncherMode("detox", "Detox", hidden = hidden)
     private val work = LauncherMode("work", "Work", hidden = hidden)
     private val override = FakeModesOverrideStore("detox", System.currentTimeMillis() + HOUR_MS)
+    private val allDay = ModeSchedule((1..7).toSet(), startMinute = 0, endMinute = 0)
+    private var everyDay = false
     private val viewModel by lazy {
         testHomeViewModel(
             settings = FakeSettingsRepository(),
             derivationDispatcher = mainDispatcherRule.testDispatcher,
-            modesStore = InMemoryModesStore(listOf(detox, work)),
+            modesStore = InMemoryModesStore(listOf(detox.copy(schedule = allDay.takeIf { everyDay }), work)),
             modesOverride = override,
         )
     }
@@ -78,11 +82,33 @@ class LeavingModeViewModelTest {
         assertEquals("work", override.manualModeId.value)
     }
 
-    private fun whilePaused(check: suspend ReceiveTurbine<HomeUiState>.() -> Unit) = runTest {
+    @Test
+    fun `a mode pinned without a timer pauses too`() {
+        override.timerEndsAt.value = null
+        whilePaused {
+            viewModel.onEvent(HomeEvent.UsageBreakerNotNow)
+
+            awaitNoPause()
+            assertEquals("detox", override.manualModeId.value)
+        }
+    }
+
+    @Test
+    fun `no mode pauses and then keeps a running schedule away`() {
+        everyDay = true
+        whilePaused(choice = LauncherModes.NO_MODE) {
+            viewModel.onEvent(HomeEvent.UsageBreakerOpenAnyway)
+
+            awaitReadyState { it.breakerPause == null && it.modeSwitcher.activeModeId == null }
+            assertEquals(LauncherModes.NO_MODE, override.manualModeId.value)
+        }
+    }
+
+    private fun whilePaused(choice: String? = null, check: suspend ReceiveTurbine<HomeUiState>.() -> Unit) = runTest {
         viewModel.uiState.test {
             awaitReadyState { it.modeSwitcher.activeModeId == "detox" }
             viewModel.onEvent(HomeEvent.Started)
-            viewModel.onEvent(HomeEvent.ModeChosen(null))
+            viewModel.onEvent(HomeEvent.ModeChosen(choice))
             val pause = awaitReadyState { it.breakerPause != null }.breakerPause
             assertEquals(BreakerPause("Detox", PauseReason.LeaveMode), pause)
             assertFalse(viewModel.isAtRest)

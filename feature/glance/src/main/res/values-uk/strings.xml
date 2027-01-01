@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
   <string name="glance_action_open_clock">Відкрити годинник</string>
   <string name="glance_action_open_calendar">Відкрити календар</string>
   <string name="glance_action_open_alarm">Відкрити будильник</string>
   <string name="glance_action_open_battery">Відкрити налаштування акумулятора</string>
   <string name="glance_action_open_event">Відкрити подію</string>
   <string name="glance_action_allow_calendar">Дозволити доступ до календаря</string>
-  <string name="glance_action_open_menu">Відкрити меню головного екрана</string>
+  <string name="glance_action_open_menu">Відкрити меню годинника й заголовка</string>
   <string name="glance_action_open_search">Відкрити пошук</string>
   <string name="glance_action_lock_screen">Заблокувати екран</string>
   <string name="glance_action_open_app">Відкрити додаток</string>
 
-  <string name="glance_menu_title">Меню головного екрана</string>
+  <string name="glance_menu_title">Годинник і заголовок</string>
   <string name="glance_menu_clock_style">Стиль годинника</string>
   <string name="glance_menu_clock_style_default">За замовчуванням</string>
   <string name="glance_menu_clock_style_bold">Жирний дворядковий</string>
@@ -27,19 +27,16 @@
   <string name="glance_dot_matrix_brightness">Яскравість точок</string>
   <string name="glance_dot_matrix_dot_size">Розмір точок</string>
   <string name="glance_dot_matrix_seconds">Показувати секунди</string>
-  <string name="glance_dot_matrix_seconds_summary">Секунди після хвилин показано меншими точками</string>
   <string name="glance_dot_matrix_date">Показувати дату точками</string>
-  <string name="glance_dot_matrix_date_summary">Під годинником дата відображатиметься точками замість тексту</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <string name="glance_menu_calendar">Календар</string>
   <string name="glance_menu_calendar_summary">Показати наступну подію</string>
-  <string name="glance_menu_add_widget">Додати власний віджет</string>
+  <string name="glance_menu_add_widget">Додати віджет</string>
   <string name="glance_menu_move_resize_widget">Перемістити віджет або змінити його розмір</string>
   <string name="glance_menu_show_media">Показувати програвач</string>
   <string name="glance_menu_battery_percentage">Показувати відсоток заряду</string>
   <string name="glance_menu_battery_percentage_summary">Завжди показувати заряд у заголовку</string>
   <string name="glance_menu_move_block">Перемістити годинник і обране</string>
-  <string name="glance_menu_go_to_favourites">Перейти до обраного</string>
   <string name="glance_menu_settings">Налаштування DastLauncher</string>
 
   <string name="glance_slot_alarm">Будильник %1$s</string>
@@ -68,7 +65,6 @@
   <string name="glance_summary_work">Робочий</string>
   <string name="glance_summary_open_failed">Не вдалося відкрити сповіщення</string>
   <string name="glance_summary_empty_title">Немає сповіщень</string>
-  <string name="glance_summary_empty_message">Ви нічого не пропустили.</string>
   <string name="glance_summary_access_message">Увімкніть доступ до сповіщень, щоб бачити тут підсумок</string>
   <string name="glance_summary_access_allow">Дозволити</string>
   <string name="glance_summary_access_not_now">Не зараз</string>
@@ -82,13 +78,10 @@
   </plurals>
   <string name="glance_summary_show_less">Показати менше</string>
   <string name="glance_summary_close">Закрити підсумок</string>
-  <string name="glance_summary_close_and_schedule">Закрити й запланувати наступний</string>
   <string name="glance_summary_next_at">Наступний підсумок о %1$s</string>
   <string name="glance_summary_schedule_hint">У вибраний час ви отримаєте одне беззвучне сповіщення з кількістю непрочитаних сповіщень.</string>
   <string name="glance_summary_channel_name">Підсумок сповіщень</string>
   <string name="glance_summary_channel_description">Беззвучне сповіщення з кількістю непрочитаних сповіщень</string>
-  <string name="glance_schedule_title">Щоденний підсумок</string>
-  <string name="glance_schedule_explanation">Беззвучне сповіщення показує лише кількість непрочитаних сповіщень. Торкніться його, щоб переглянути повний підсумок.</string>
   <string name="glance_schedule_turn_on">Увімкнути</string>
   <string name="glance_schedule_cancel">Скасувати</string>
   <string name="glance_schedule_permission_denied">Сповіщення для DastLauncher вимкнено. Увімкніть їх у налаштуваннях, щоб користуватися підсумками.</string>
@@ -131,7 +124,6 @@
   <string name="glance_bluetooth_battery_percent">Заряд %1$d%%</string>
   <string name="glance_bluetooth_edit_title">Назва та значок</string>
   <string name="glance_bluetooth_alias">Назва</string>
-  <string name="glance_bluetooth_alias_summary">Показується замість назви пристрою</string>
   <string name="glance_bluetooth_icon">Значок</string>
   <string name="glance_bluetooth_icon_automatic">Автоматично</string>
   <string name="glance_bluetooth_save">Зберегти</string>
@@ -155,7 +147,7 @@
   <string name="glance_steps_privacy_title">Дані про кроки залишаються на цьому телефоні</string>
   <string name="glance_steps_privacy_reads">DastLauncher зчитує з Health Connect лише кількість кроків за сьогодні й показує її поруч із датою. Він нічого не записує в Health Connect.</string>
   <string name="glance_steps_privacy_memory">Кількість кроків залишається в пам\'яті, лише поки відкрито головний екран. DastLauncher не зберігає ці дані, не додає їх до резервної копії й нікуди не надсилає. Він не має доступу до інтернету.</string>
-  <string name="glance_steps_privacy_off">Показ кроків можна вимкнути в меню головного екрана, а доступ скасувати в Health Connect.</string>
+  <string name="glance_steps_privacy_off">Кроки можна вимкнути в розділі «Налаштування» › «Годинник і заголовок», а доступ скасувати в Health Connect.</string>
   <string name="glance_steps_privacy_close">Зрозуміло</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s крок</item>
@@ -173,7 +165,7 @@
   <string name="glance_weather_storm">Гроза</string>
   <string name="glance_weather_fog">Туман</string>
   <string name="glance_menu_weather">Погода</string>
-  <string name="glance_menu_weather_summary">Показувати погоду із сумісного додатка на телефоні</string>
+  <string name="glance_menu_weather_summary">Із сумісного додатка погоди</string>
   <string name="glance_mode_until">%1$s до %2$s</string>
   <string name="glance_action_change_mode">Змінити режим</string>
 </resources>

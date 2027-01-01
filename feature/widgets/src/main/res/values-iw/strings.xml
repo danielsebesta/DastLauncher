@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">בחירת וידג׳ט</string>
-  <string name="widgets_picker_subtitle">הקישו על וידג׳ט כדי להוסיף אותו</string>
   <string name="widgets_picker_suggestions">הצעות</string>
   <string name="widgets_picker_expanded">מורחב</string>
   <string name="widgets_picker_collapsed">מכווץ</string>
@@ -25,15 +24,11 @@
   <string name="widgets_picker_rail_action_last">המקטע האחרון</string>
   <string name="widgets_not_added">הווידג׳ט לא נוסף</string>
   <string name="widgets_options">אפשרויות וידג׳ט</string>
-  <string name="widgets_action_settings">הגדרות וידג׳ט</string>
   <string name="widgets_action_replace_clock">החלפת השעון</string>
-  <string name="widgets_action_replace_clock_summary">הצגה במקום השעון</string>
   <string name="widgets_action_show_clock">הצגת שעון</string>
   <string name="widgets_action_fill_screen">מילוי המסך</string>
-  <string name="widgets_action_fill_screen_summary">הרחבה למסך מלא</string>
   <string name="widgets_fill_screen_close">סגירה</string>
   <string name="widgets_action_full_width">רוחב מלא</string>
-  <string name="widgets_action_full_width_summary">הסרת השוליים מהצדדים</string>
   <string name="widgets_action_move">הזזה</string>
   <string name="widgets_action_move_up">הזזה למעלה</string>
   <string name="widgets_action_move_down">הזזה למטה</string>

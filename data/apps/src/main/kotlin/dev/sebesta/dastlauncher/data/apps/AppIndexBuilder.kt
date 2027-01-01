@@ -20,7 +20,6 @@ internal class AppIndexBuilder(
         activities: Map<Long, List<PlatformActivity>>,
         isHomeApp: Boolean,
         customisation: AppCustomisation = AppCustomisation(),
-        hideWhenLocked: Boolean = false,
     ): AppIndex {
         val shared = profiles.filter { it.kind != ProfileKind.Private }.sortedWith(profileOrder)
         val private = profiles.firstOrNull { it.kind == ProfileKind.Private }
@@ -35,7 +34,7 @@ internal class AppIndexBuilder(
                 PrivateSpace(
                     serial = profile.serial,
                     isLocked = profile.isQuietModeEnabled,
-                    isHiddenWhenLocked = profile.isHiddenWhenLocked ?: hideWhenLocked,
+                    isHiddenWhenLocked = profile.isHiddenWhenLocked ?: false,
                     entries = if (profile.isQuietModeEnabled) {
                         emptyList()
                     } else {

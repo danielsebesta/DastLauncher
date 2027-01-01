@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -45,7 +46,7 @@ internal fun SheetAction.asItem(appName: String = ""): ActionItem = ActionItem(
 )
 
 @Composable
-internal fun SheetAction.tileLabel(appName: String = ""): String = when (this) {
+internal fun SheetAction.tileLabel(): String = when (this) {
     SheetAction.Favourite, SheetAction.RemoveFavourite -> stringResource(R.string.apppopup_tile_favourite)
     SheetAction.ChangeIcon -> stringResource(R.string.apppopup_tile_icon)
     SheetAction.OpenApp -> stringResource(R.string.apppopup_open_app_menu)
@@ -81,7 +82,7 @@ private val actionIcons = mapOf(
     SheetAction.Favourite to Icons.Outlined.StarBorder,
     SheetAction.RemoveFavourite to Icons.Filled.Star,
     SheetAction.Folder to Icons.Filled.Folder,
-    SheetAction.ReorderFavourites to Icons.Filled.Reorder,
+    SheetAction.ReorderFavourites to Icons.Outlined.SwapVert,
     SheetAction.Edit to Icons.Filled.Edit,
     SheetAction.ChangeIcon to Icons.Filled.Palette,
     SheetAction.Hide to Icons.Filled.VisibilityOff,

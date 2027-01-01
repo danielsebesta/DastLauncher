@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.settings.whatsnew
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -25,15 +24,6 @@ internal class WhatsNewContentTest {
         show()
 
         composeRule.onNodeWithText("Got it").performClick()
-
-        assertEquals(1, closed)
-    }
-
-    @Test
-    fun oneTapOnTheCrossCloses() {
-        show()
-
-        composeRule.onNodeWithContentDescription("Close").performClick()
 
         assertEquals(1, closed)
     }

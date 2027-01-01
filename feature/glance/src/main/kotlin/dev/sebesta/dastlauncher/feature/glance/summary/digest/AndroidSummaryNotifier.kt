@@ -84,9 +84,7 @@ internal class AndroidSummaryNotifier @Inject constructor(
         )?.activityInfo
         val action = if (quiet) SummaryDigestIntents.ACTION_OPEN_QUIET else SummaryDigestIntents.ACTION_OPEN
         val intent = Intent(action).apply {
-            if (home !=
-                null
-            ) {
+            if (home != null) {
                 component = ComponentName(home.packageName, home.name)
             } else {
                 setPackage(context.packageName)

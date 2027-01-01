@@ -9,12 +9,14 @@ internal class StoreExportRequestSource @Inject constructor(
     private val reader: StoreBackupReader,
     private val appVersion: AppVersionSource,
 ) : ExportRequestSource {
-    override suspend fun exportRequest(writtenOn: LocalDate): ExportRequest = ExportRequest(
-        appVersion = appVersion.versionName(),
-        writtenOn = writtenOn,
-        includeUsageHistory = false,
-        settings = reader.backupSettings(),
-        webSearch = reader.webSearch(),
-        stored = reader.stored(),
-    )
+    override suspend fun exportRequest(writtenOn: LocalDate): ExportRequest {
+        reader.requireLoaded()
+        return ExportRequest(
+            appVersion = appVersion.versionName(),
+            writtenOn = writtenOn,
+            settings = reader.backupSettings(),
+            webSearch = reader.webSearch(),
+            stored = reader.stored(),
+        )
+    }
 }

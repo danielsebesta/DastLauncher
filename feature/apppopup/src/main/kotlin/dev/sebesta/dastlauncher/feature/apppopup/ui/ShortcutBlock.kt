@@ -21,13 +21,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -36,6 +36,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.ShortcutImage
 import dev.sebesta.dastlauncher.feature.apppopup.logic.ShortcutSection
 import dev.sebesta.dastlauncher.feature.apppopup.logic.shortcutLabel
 
@@ -59,10 +60,10 @@ internal fun ShortcutBlock(
     modifier: Modifier = Modifier,
     grouped: Boolean = false,
     headingStyle: TextStyle? = null,
-    loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+    loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)? = null,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntSize>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
     AnimatedStateContent(
         state = section,
         key = { it.kind() },
@@ -138,7 +139,7 @@ private fun ListedShortcuts(
     modifier: Modifier = Modifier,
     grouped: Boolean = false,
     headingStyle: TextStyle? = null,
-    loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+    loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)? = null,
 ) {
     Column(modifier.fillMaxWidth()) {
         BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts), style = headingStyle)
@@ -190,7 +191,7 @@ private fun ShortcutRow(
     canPin: Boolean,
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
-    loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+    loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)? = null,
 ) {
     val style = MaterialTheme.typography.bodyLarge
     val measurer = rememberTextMeasurer()

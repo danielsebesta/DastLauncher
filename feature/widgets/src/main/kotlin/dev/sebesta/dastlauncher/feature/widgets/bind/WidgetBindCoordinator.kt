@@ -116,9 +116,7 @@ internal class WidgetBindCoordinator @Inject constructor(
         mode: WidgetPlacementMode = WidgetPlacementMode.ReplaceAll,
     ): WidgetBindStep {
         val pending = pendingRow(uuid) ?: return WidgetBindStep.Cancelled(CancelReason.Unknown)
-        return if (resultCode ==
-            Activity.RESULT_OK
-        ) {
+        return if (resultCode == Activity.RESULT_OK) {
             place(pending, mode)
         } else {
             discard(pending, CancelReason.ConfigureCancelled)

@@ -155,14 +155,20 @@ internal class NotificationSummaryContentTest {
     }
 
     @Test
-    fun theFooterSchedulesTheNextSummary() {
+    fun withoutAScheduleTheFooterOffersToTurnItOn() {
         show(withGroups(group(note("a", "Alice"))))
 
-        compose.onNodeWithText(context.getString(R.string.glance_summary_close_and_schedule))
-            .performScrollTo()
-            .performClick()
+        compose.onNodeWithText(context.getString(R.string.glance_schedule_turn_on)).performScrollTo().performClick()
 
-        assertEquals(listOf(NotificationSummaryEvent.CloseAndScheduleNext), events)
+        assertEquals(listOf(NotificationSummaryEvent.ScheduleRequested), events)
+    }
+
+    @Test
+    fun withAScheduleTheFooterOnlyCloses() {
+        show(withGroups(group(note("a", "Alice"))).copy(nextSummaryMillis = 3_000L))
+
+        compose.onNodeWithText(context.getString(R.string.glance_schedule_turn_on)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.glance_summary_close)).performScrollTo().assertIsDisplayed()
     }
 
     @Test

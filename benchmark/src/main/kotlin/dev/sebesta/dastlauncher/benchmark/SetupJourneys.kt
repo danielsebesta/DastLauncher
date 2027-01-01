@@ -17,7 +17,7 @@ private const val SCROLL_TO_PERCENT = 35
 private const val PERCENT = 100
 
 private val FRESH = By.text("Start fresh")
-private val NOT_NOW = By.text("Don't use now")
+private val NOT_NOW = By.text("Not now")
 private val DECISIONS_LEFT = By.text(Pattern.compile(".*decision(s)? left"))
 private val NO_FAVORITES = By.text("0 apps selected")
 private val FAVORITE_ROW = By.checkable(true).checked(false)

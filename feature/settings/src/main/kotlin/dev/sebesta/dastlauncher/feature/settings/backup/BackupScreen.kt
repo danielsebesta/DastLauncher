@@ -48,10 +48,6 @@ internal fun BackupScreen(
     Surface(modifier = modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             SettingsPageColumn(modifier = Modifier.weight(1f)) {
-                IllustrationImage(
-                    Illustration.Backup,
-                    Modifier.align(Alignment.CenterHorizontally),
-                )
                 BackupActionsGroup(!state.isBusy, onEvent, canUndoImport = state.canUndoImport)
                 BackupFileNote()
                 RetainedAnimatedVisibility(

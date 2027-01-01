@@ -1,5 +1,3 @@
-@file:Suppress("TooManyFunctions")
-
 package dev.sebesta.dastlauncher.feature.home.modes
 
 import dev.sebesta.dastlauncher.core.model.ActiveMode
@@ -98,9 +96,6 @@ class ModeAnnouncementTracker {
         return waiting
     }
 }
-
-fun selectedSwitcherModeId(modes: List<LauncherMode>, manualModeId: String?): String? =
-    manualModeId?.takeIf { id -> modes.any { it.id == id } }
 
 fun modeChangeForgetsReturnPosition(previous: ActiveMode?, next: ActiveMode): Boolean =
     previous != null && previous.mode?.id != next.mode?.id

@@ -12,7 +12,6 @@
     <string name="settings_modes_weekend">عطلة نهاية الأسبوع</string>
     <string name="settings_modes_every_day">كل يوم</string>
     <string name="settings_modes_schedule">%1$s من %2$s إلى %3$s</string>
-    <string name="settings_modes_schedule_overnight">%1$s من %2$s إلى %3$s، ينتهي صباح اليوم التالي</string>
     <string name="settings_modes_nfc_bound">بطاقة NFC</string>
     <string name="settings_modes_dnd">عدم الإزعاج</string>
     <string name="settings_mode_name">الاسم</string>
@@ -29,10 +28,6 @@
       <item quantity="other">%1$d تطبيق</item>
     </plurals>
     <string name="settings_mode_wallpaper">الخلفية</string>
-    <string name="settings_mode_wallpaper_none">لا شيء</string>
-    <string name="settings_mode_wallpaper_set">ستظهر الخلفية المختارة عند تفعيل الوضع</string>
-    <string name="settings_mode_wallpaper_stays">تبقى بعد انتهاء الوضع</string>
-    <string name="settings_mode_wallpaper_clear">إزالة</string>
     <string name="settings_mode_schedule">الجدول</string>
     <string name="settings_mode_schedule_start">يبدأ</string>
     <string name="settings_mode_schedule_end">ينتهي</string>
@@ -48,14 +43,9 @@
     <string name="settings_mode_nfc_off_text">شغّل NFC لقراءة البطاقة.</string>
     <string name="settings_mode_nfc_open">إعدادات NFC</string>
     <string name="settings_mode_delete">حذف الوضع</string>
-    <string name="settings_mode_delete_active">وضع %1$s نشط. عند حذفه، ستعود الشاشة الرئيسية إلى «تلقائي».</string>
+    <string name="settings_mode_delete_active">وضع %1$s نشط. عند حذفه، سيتوقف.</string>
     <string name="settings_mode_delete_scheduled">يرتبط وضع %1$s بجدول أو بطاقة NFC. سيؤدي حذفه إلى إزالة الجدول وإلغاء ربط البطاقة.</string>
     <string name="settings_mode_save">حفظ</string>
-    <string name="home_mode_on">وضع %1$s مفعّل</string>
-    <string name="home_mode_automatic">الأوضاع تلقائية</string>
-    <string name="home_mode_unknown_tag">لا يوجد وضع مرتبط بهذه البطاقة</string>
-    <string name="home_mode_pinned">وضع %1$s مثبّت. اختر «تلقائي» لاستخدام الجدول وبطاقة NFC.</string>
-    <string name="home_mode_switcher">الوضع: %1$s</string>
     <string name="backup_section_modes">الأوضاع</string>
     <string name="settings_search_synonyms_modes">أوضاع، ملفات تعريف، وضع العمل، المساء، عطلة نهاية الأسبوع، تركيز، روتين، ديتوكس، تطبيقات مشتتة للانتباه</string>
     <string name="settings_search_synonyms_modes_automatic">تلقائي، جدول، nfc، إلغاء التثبيت، تثبيت، يدوي</string>
@@ -75,27 +65,13 @@
         <item quantity="many">لم يُثبّت %1$d تطبيقًا بعد. ستبقى هذه التطبيقات ضمن الأوضاع المرتبطة بها.</item>
         <item quantity="other">لم يُثبّت %1$d تطبيق بعد. ستبقى هذه التطبيقات ضمن الأوضاع المرتبطة بها.</item>
     </plurals>
-    <string name="settings_modes_intro">تغيّر الأوضاع المفضّلة والتطبيقات المخفية وخلفية الشاشة الرئيسية.</string>
     <string name="settings_mode_app_work">العمل</string>
-    <string name="settings_modes_scene_work">العمل</string>
-    <string name="settings_modes_scene_evening">المساء</string>
-    <string name="settings_modes_intro_title">شاشة رئيسية تناسب كل وقت</string>
-    <string name="settings_modes_intro_text">يمكن للوضع تغيير المفضّلة وإخفاء التطبيقات المشتّتة وعرض خلفية بلون واحد.</string>
-    <string name="settings_modes_card_calm">تشتيت أقل</string>
-    <string name="settings_modes_card_calm_text">أخفِ تطبيقات العمل في المساء والألعاب في وقت العمل. ستبقى التطبيقات المخفية مثبّتة.</string>
-    <string name="settings_modes_card_schedule">حسب جدولك</string>
-    <string name="settings_modes_card_schedule_text">يعمل الوضع في الأيام والساعات التي تختارها. وعند انتهائه، تعود قائمة المفضلة وتظهر كل التطبيقات من جديد.</string>
-    <string name="settings_modes_card_tag">أو بلمسة واحدة</string>
-    <string name="settings_modes_card_tag_text">ألصق بطاقة NFC في السيارة أو بجانب السرير وقرّب هاتفك منها. قرّبه مرة أخرى للعودة إلى «تلقائي».</string>
-    <string name="settings_modes_intro_next">التالي</string>
-    <string name="settings_modes_intro_position">البطاقة %1$d من %2$d</string>
     <string name="settings_modes_group_start">اختر وضعًا للبدء</string>
     <string name="settings_modes_group_current">الوضع المستخدم</string>
     <string name="settings_modes_group_list">أوضاعك</string>
     <string name="settings_mode_group_home">على الشاشة الرئيسية</string>
     <string name="settings_mode_schedule_switch">التشغيل حسب الجدول</string>
     <string name="settings_mode_dnd_switch">عند تفعيل عدم الإزعاج</string>
-  <string name="settings_modes_scene_detox">ديتوكس</string>
   <string name="settings_mode_apps_distracting">تشتت الانتباه غالبًا</string>
   <string name="settings_mode_apps_others">تطبيقات أخرى</string>
   <plurals name="settings_modes_starter_hides">
@@ -106,4 +82,11 @@
     <item quantity="many">يخفي %1$d تطبيقًا</item>
     <item quantity="other">يخفي %1$d تطبيق</item>
   </plurals>
+    <string name="settings_modes_none">عادي</string>
+    <string name="settings_modes_none_summary">حتى يبدأ الوضع التالي</string>
+    <string name="settings_modes_follow_schedule">اتباع الجدول</string>
+    <string name="settings_modes_follow_dnd">اتباع «عدم الإزعاج»</string>
+    <string name="settings_modes_scene_work">العمل</string>
+    <string name="settings_modes_scene_evening">المساء</string>
+  <string name="settings_modes_scene_detox">ديتوكس</string>
 </resources>

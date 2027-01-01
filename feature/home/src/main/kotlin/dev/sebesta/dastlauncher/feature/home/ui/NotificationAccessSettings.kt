@@ -1,23 +1,13 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
-import android.provider.Settings
+import dev.sebesta.dastlauncher.core.common.startActivityOrSettings
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccessPages
 
 internal fun Context.openNotificationAccessSettings() {
-    try {
-        startActivity(NotificationAccessPages.access(this))
-    } catch (_: ActivityNotFoundException) {
-        startActivity(Intent(Settings.ACTION_SETTINGS))
-    }
+    startActivityOrSettings(NotificationAccessPages.access(this))
 }
 
 internal fun Context.openAppInfoSettings() {
-    try {
-        startActivity(NotificationAccessPages.appInfo(this))
-    } catch (_: ActivityNotFoundException) {
-        startActivity(Intent(Settings.ACTION_SETTINGS))
-    }
+    startActivityOrSettings(NotificationAccessPages.appInfo(this))
 }

@@ -62,7 +62,7 @@ class HomeMotionPhysicsTest {
     }
 
     @Test
-    fun homeSearchLayersMoveInOppositeDirectionsAndFadeTogether() {
+    fun homeMovesUpShrinksAndFadesWhileSearchOpens() {
         assertEquals(0f, searchHomeTranslationPx(0f, 270f), 0f)
         assertEquals(-270f, searchHomeTranslationPx(1f, 270f), 0f)
         assertEquals(-135f, searchHomeTranslationPx(0.5f, 270f), 0f)
@@ -70,12 +70,29 @@ class HomeMotionPhysicsTest {
         assertEquals(HomeMotionDefaults.SEARCH_HOME_SCALE, searchHomeScale(1f, 0.96f), 0f)
         assertEquals(1f, searchHomeAlpha(0f, 0f), 0f)
         assertEquals(0f, searchHomeAlpha(1f, 0f), 0f)
+    }
 
-        assertEquals(192f, searchEnterTranslationPx(0f, 192f), 0f)
-        assertEquals(0f, searchEnterTranslationPx(1f, 192f), 0f)
-        assertEquals(0f, searchEnterAlpha(0f, 0f), 0f)
-        assertEquals(1f, searchEnterAlpha(1f, 0f), 0f)
-        assertEquals(0.5f, searchEnterAlpha(0.5f, 0f), 0f)
-        assertEquals(0f, searchEnterTranslationPx(2f, 192f), 0f)
+    @Test
+    fun theOverscrollKeepsTheSpeedItHadUnderTheFinger() {
+        val step = 0.01f
+        val travel = 60f
+        val offset = overscrollOffsetPx(travel, 96f, 110f)
+        val slope = (overscrollOffsetPx(travel + step, 96f, 110f) - offset) / step
+
+        assertEquals(300f * slope, overscrollReleaseVelocity(300f, offset, 96f, 110f), 1f)
+        assertEquals(0f, overscrollReleaseVelocity(Float.NaN, offset, 96f, 110f), 0f)
+    }
+
+    @Test
+    fun aHardThrowOnlyKicksTheOverscrollALittle() {
+        assertEquals(768f, overscrollReleaseVelocity(20_000f, 0f, 96f, 110f), 0f)
+    }
+
+    @Test
+    fun aReleaseKeepsItsSpeedTowardTheTargetAndLimitsItAwayFromIt() {
+        assertEquals(4_000f, searchReleaseVelocity(commit = true, 4_000f, 900f), 0f)
+        assertEquals(-900f, searchReleaseVelocity(commit = true, -4_000f, 900f), 0f)
+        assertEquals(-4_000f, searchReleaseVelocity(commit = false, -4_000f, 900f), 0f)
+        assertEquals(900f, searchReleaseVelocity(commit = false, 4_000f, 900f), 0f)
     }
 }

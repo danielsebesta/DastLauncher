@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -32,6 +31,7 @@ import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.motion.rememberFollowThenSettle
 import dev.sebesta.dastlauncher.core.designsystem.shape.chosenIconShapeOrNull
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -61,7 +61,7 @@ internal fun DastButton(
     val swipeProgress = remember { mutableFloatStateOf(0f) }
     ExpressiveMotion {
         val look = rememberDastButtonLook { pressed.value }
-        val lift = easedLift { swipeProgress.floatValue }
+        val lift = rememberFollowThenSettle(MaterialTheme.motionScheme.fastSpatialSpec()) { swipeProgress.floatValue }
         Box(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
@@ -157,16 +157,6 @@ private fun Modifier.swipeUpToRun(enabled: Boolean, onProgress: (Float) -> Unit,
     } else {
         this
     }
-}
-
-@Composable
-private fun easedLift(progress: () -> Float): State<Float> {
-    val current = progress()
-    return animateFloatAsState(
-        targetValue = current,
-        animationSpec = if (current == 0f) MaterialTheme.motionScheme.fastSpatialSpec() else snap(),
-        label = "dast button lift",
-    )
 }
 
 @Preview

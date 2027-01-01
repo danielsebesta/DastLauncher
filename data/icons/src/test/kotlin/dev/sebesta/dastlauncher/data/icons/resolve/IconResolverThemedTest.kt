@@ -116,7 +116,6 @@ class IconResolverThemedTest {
                 themedIcons = true,
                 apiLevel = IconResolver.MONOCHROME_API,
                 platformHasMonochrome = true,
-                appCalendar = appSeries(),
             ),
         )
     }
@@ -126,7 +125,6 @@ class IconResolverThemedTest {
         themedIcons: Boolean,
         apiLevel: Int,
         platformHasMonochrome: Boolean,
-        appCalendar: AppCalendarSeries? = null,
     ): ResolvedIcon = IconResolver.resolve(
         IconResolveRequest(
             packageName = SAMPLE_PACKAGE,
@@ -135,7 +133,6 @@ class IconResolverThemedTest {
             apiLevel = apiLevel,
             platformHasMonochrome = platformHasMonochrome,
             packs = packs.toList(),
-            appCalendar = appCalendar,
             dayOfMonth = FIRST_DAY,
         ),
     )

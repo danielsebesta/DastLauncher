@@ -68,7 +68,6 @@ internal fun OriginStep(
 ) {
     WizardPage(
         title = stringResource(R.string.wizard_origin_title),
-        text = stringResource(R.string.wizard_origin_text),
         modifier = modifier,
         picture = Illustration.Welcome,
         actions = {
@@ -112,7 +111,7 @@ internal fun OriginStep(
 
 @Composable
 internal fun GesturesStep(apps: List<AppEntry>, onContinue: () -> Unit, modifier: Modifier = Modifier) {
-    var lesson by rememberSaveable { mutableStateOf(GestureLesson.Tap) }
+    var lesson by rememberSaveable { mutableStateOf(GestureLesson.Swipe) }
     var chosen by rememberSaveable { mutableStateOf(false) }
     val title = stringResource(lesson.title)
     val text = stringResource(lesson.text)

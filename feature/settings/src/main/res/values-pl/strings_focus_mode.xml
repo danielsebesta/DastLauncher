@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Łupek</string>
   <string name="settings_mode_moss">Mech</string>
   <string name="settings_mode_clay">Glina</string>
+  <string name="settings_mode_monochrome">Wygląd monochromatyczny</string>
 </resources>

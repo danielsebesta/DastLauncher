@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModeStorage
 import dev.sebesta.dastlauncher.core.model.RestoredModes
 import dev.sebesta.dastlauncher.core.model.StoredModes
+import dev.sebesta.dastlauncher.core.model.selectedManualModeId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -49,7 +50,7 @@ fun Flow<List<LauncherMode>>.withManualOverride(manualModeId: Flow<String?>): Fl
     combine(manualModeId) { modes, manual ->
         RestoredModes(
             modes = modes,
-            manualModeId = manual?.takeIf { id -> modes.any { it.id == id } },
+            manualModeId = selectedManualModeId(modes, manual),
         )
     }
 

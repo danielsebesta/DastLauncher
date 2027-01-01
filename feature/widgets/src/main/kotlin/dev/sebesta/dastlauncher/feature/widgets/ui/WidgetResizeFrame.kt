@@ -16,7 +16,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,16 +56,18 @@ internal fun WidgetResizeFrame(
     modifier: Modifier = Modifier,
     outlinePadding: PaddingValues = PaddingValues(),
     onBoundsChange: (Rect?) -> Unit = {},
+    endsWhenGone: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val state = rememberWidgetResizeState()
     val limits = bounds.takeIf { resizing }
-    val presence by animateFloatAsState(
+    val presence = animateFloatAsState(
         targetValue = if (limits != null) 1f else 0f,
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "resize outline",
     )
-    ResizeSession(state, limits != null, heightDp, onHeightChange, onDone)
+    val outlined by remember { derivedStateOf { presence.value > 0f } }
+    ResizeSession(state, limits != null, heightDp, onHeightChange, onDone, endsWhenGone)
     val reportBounds by rememberUpdatedState(onBoundsChange)
     DisposableEffect(limits != null) { onDispose { reportBounds(null) } }
     val reach = with(LocalDensity.current) { (Sizes.MinTouchTarget / 2).toPx() }
@@ -82,11 +86,11 @@ internal fun WidgetResizeFrame(
         propagateMinConstraints = true,
     ) {
         content()
-        if (presence > 0f || limits != null) {
+        if (outlined || limits != null) {
             Box(
                 Modifier.matchParentSize().padding(outlinePadding).graphicsLayer {
                     compositingStrategy = CompositingStrategy.ModulateAlpha
-                    alpha = presence
+                    alpha = presence.value
                 },
             ) {
                 Box(
@@ -109,6 +113,7 @@ private fun ResizeSession(
     heightDp: Int,
     onHeightChange: (Int) -> Unit,
     onDone: () -> Unit,
+    endsWhenGone: Boolean,
 ) {
     val savedDp by rememberUpdatedState(heightDp)
     val save by rememberUpdatedState(onHeightChange)
@@ -117,6 +122,8 @@ private fun ResizeSession(
         if (state.chosenDp != savedDp) save(state.chosenDp)
         finish()
     }
+    val open by rememberUpdatedState(resizing)
+    DisposableEffect(endsWhenGone) { onDispose { if (endsWhenGone && open) end() } }
     LaunchedEffect(resizing) { if (resizing) state.begin() }
     LaunchedEffect(resizing, heightDp) {
         if (resizing) {

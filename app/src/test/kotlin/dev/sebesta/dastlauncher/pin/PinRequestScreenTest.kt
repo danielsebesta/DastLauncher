@@ -1,6 +1,10 @@
 package dev.sebesta.dastlauncher.pin
 
 import android.app.Application
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -89,23 +93,64 @@ class PinRequestScreenTest {
         composeRule.onNodeWithText(context.getString(R.string.pin_request_close)).assertIsDisplayed()
     }
 
+    @Test
+    fun theSheetSlidesAwayBeforeTheRequestEnds() {
+        var state by mutableStateOf(PinRequestUiState(sheet = sheet(PinSheetVariant.Confirm)))
+        var finished = 0
+        composeRule.setContent {
+            DastLauncherTheme(reducedMotion = false) {
+                PinRequestFlow(state, onEvent = {}, onFinish = { finished++ })
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.mainClock.autoAdvance = false
+
+        state = PinRequestUiState(isDone = true)
+        Snapshot.sendApplyNotifications()
+        repeat(4) { composeRule.mainClock.advanceTimeByFrame() }
+        composeRule.onNodeWithText("Example site").assertExists()
+        assertEquals(0, finished)
+
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Example site").assertDoesNotExist()
+        assertEquals(1, finished)
+    }
+
+    @Test
+    fun aRequestThatNeverShowedASheetEndsAtOnce() {
+        var finished = 0
+        composeRule.setContent {
+            DastLauncherTheme {
+                PinRequestFlow(PinRequestUiState(isDone = true), onEvent = {}, onFinish = { finished++ })
+            }
+        }
+        composeRule.waitForIdle()
+
+        assertEquals(1, finished)
+    }
+
+    private fun sheet(
+        variant: PinSheetVariant,
+        profileKind: PinProfileKind = PinProfileKind.Personal,
+        kind: PinRequestKind = PinRequestKind.Shortcut,
+    ) = PinSheet(
+        variant = variant,
+        kind = kind,
+        label = "Example site",
+        requestingAppLabel = "Browser",
+        profileKind = profileKind,
+    )
+
     private fun show(
         variant: PinSheetVariant,
         profileKind: PinProfileKind = PinProfileKind.Personal,
         kind: PinRequestKind = PinRequestKind.Shortcut,
     ) {
-        val sheet = PinSheet(
-            variant = variant,
-            kind = kind,
-            label = "Example site",
-            requestingAppLabel = "Browser",
-            profileKind = profileKind,
-        )
-
         composeRule.setContent {
             DastLauncherTheme {
                 PinRequestContent(
-                    state = PinRequestUiState(sheet = sheet),
+                    state = PinRequestUiState(sheet = sheet(variant, profileKind, kind)),
                     onEvent = { lastEvent = it },
                 )
             }

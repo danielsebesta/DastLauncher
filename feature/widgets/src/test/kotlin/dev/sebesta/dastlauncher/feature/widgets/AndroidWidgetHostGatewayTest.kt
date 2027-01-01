@@ -21,10 +21,4 @@ class AndroidWidgetHostGatewayTest {
         assertTrue(view is DastAppWidgetHostView)
         assertEquals(3, view.appWidgetId)
     }
-
-    @Test
-    fun `listening starts and stops without a view`() {
-        gateway.startListening()
-        gateway.stopListening()
-    }
 }

@@ -3,7 +3,6 @@
   <string name="settings_hidden_apps_title">App nascoste</string>
   <string name="settings_hidden_apps_none">Nessuna app nascosta</string>
   <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, nascondi, mostra app, invisibile, segreta</string>
-  <string name="settings_hidden_apps_intro">Tocca un’app per scegliere dove compare. Le app nascoste ovunque si trovano solo qui.</string>
   <string name="settings_hidden_apps_level_search_only">Nascosta nell’elenco, visibile nella ricerca</string>
   <string name="settings_hidden_apps_level_never">Nascosta ovunque</string>
   <string name="settings_hidden_apps_summary_work">%1$s, profilo di lavoro</string>

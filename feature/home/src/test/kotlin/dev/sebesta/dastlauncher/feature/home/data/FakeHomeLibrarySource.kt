@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
@@ -15,14 +16,13 @@ import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 
 internal class FakeHomeLibrarySource : HomeLibrarySource {
     val rows = MutableStateFlow<List<FavouriteItem>>(emptyList())
     val added = mutableListOf<AppEntry>()
     val removed = mutableListOf<AppEntry>()
     val hidden = mutableListOf<Pair<AppEntry, HiddenLevel>>()
-    val restoredLevels = mutableListOf<Pair<AppKey, StoredHiddenLevel>>()
+    val restoredLevels = mutableListOf<Pair<AppKey, HiddenLevel>>()
     val renamed = mutableListOf<Pair<AppEntry, String>>()
     val moves = mutableListOf<Pair<FavouriteItem, FavouriteItem>>()
     val shortcutPins = mutableListOf<Triple<AppEntry, String, Boolean>>()
@@ -59,7 +59,7 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
         return true
     }
 
-    override suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean {
+    override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean {
         restoredLevels += key to level
         return true
     }
@@ -174,4 +174,16 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
 
     private fun shortcutKey(app: AppEntry, shortcutId: String) =
         ShortcutKey(app.id.packageName, shortcutId, app.profileKind.storedProfile())
+
+    override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean =
+        false
 }

@@ -3,8 +3,8 @@ package dev.sebesta.dastlauncher.core.designsystem.wallpaper
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
+import dev.sebesta.dastlauncher.core.designsystem.theme.seedColorsAroundTheWheel
 import dev.sebesta.dastlauncher.core.designsystem.theme.seededColorScheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.toPitchBlack
 import org.junit.Assert.assertTrue
@@ -31,7 +31,7 @@ class OverlayScrimContrastTest {
     }
 
     private fun schemes(): List<Pair<String, ColorScheme>> =
-        (listOf(DefaultSeedColor) + AccentPreset.entries.map { it.seed }).flatMap { seed ->
+        (listOf(DefaultSeedColor) + seedColorsAroundTheWheel.map { it.second }).flatMap { seed ->
             val light = seededColorScheme(seed, darkTheme = false, contrastLevel = 0.0)
             val dark = seededColorScheme(seed, darkTheme = true, contrastLevel = 0.0)
             listOf("$seed light" to light, "$seed dark" to dark, "$seed pitch black" to dark.toPitchBlack())

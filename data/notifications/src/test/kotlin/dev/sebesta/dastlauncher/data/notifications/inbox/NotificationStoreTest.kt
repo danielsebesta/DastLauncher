@@ -72,7 +72,6 @@ class NotificationStoreTest {
         assertTrue(cleared.homePreviews.isEmpty())
         assertTrue(cleared.badges.isEmpty())
         assertTrue(cleared.sheets.isEmpty())
-        assertTrue(cleared.progress.isEmpty())
 
         store.post(sampleNotification(key = "after"))
         assertEquals("after", store.snapshot().homePreviews.single().key)

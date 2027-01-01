@@ -20,13 +20,13 @@ import javax.inject.Singleton
 internal interface NotificationIntentHandler {
     fun fire(intent: PendingIntent): Boolean
 
-    fun fireReply(reply: IncomingReplyAction, text: String): Boolean = false
+    fun fireReply(reply: IncomingReplyAction, text: String): Boolean
 
-    fun active(key: String): Notification? = null
+    fun active(key: String): Notification?
 
-    fun conversationIcon(key: String): Drawable? = null
+    fun conversationIcon(key: String): Drawable?
 
-    fun snooze(key: String, durationMillis: Long) = Unit
+    fun snooze(key: String, durationMillis: Long)
 
     fun cancel(key: String)
 

@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.common.StopSharingAfterLastSubscriber
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessDecision
@@ -24,9 +25,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
-
-private val StopSharingAfterLastSubscriber = 5.seconds
 
 @HiltViewModel
 class OnboardingViewModel @Inject internal constructor(
@@ -100,7 +98,6 @@ class OnboardingViewModel @Inject internal constructor(
         val state = wizard.value ?: return
         if (!state.revisit) {
             leaving.value = true
-            SetupCard.entries.forEach(preferences::dismissSetupCard)
             preferences.markFinished()
             viewModelScope.launch { seenChangelog.markSeen(version.versionCode()) }
             progressStore.clear()

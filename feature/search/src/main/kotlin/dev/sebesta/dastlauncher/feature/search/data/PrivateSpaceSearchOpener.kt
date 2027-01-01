@@ -25,9 +25,7 @@ internal class PrivateSpaceSearchOpener @Inject constructor(
 
         PrivateSpaceSearchEntry.ID_SETUP ->
             if (settingsOpener.open()) {
-                SearchOutcome.Opened(
-                    null,
-                )
+                SearchOutcome.Opened()
             } else {
                 SearchOutcome.Kept(SearchMessage.NothingCanOpen)
             }

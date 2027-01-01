@@ -46,6 +46,8 @@ data class SettingsUiState(
     val highlight: SearchableSetting? = null,
     val fontImportError: FontImportResult.Rejection? = null,
     val steps: StepsState = StepsState(),
+    val nextEvent: Boolean = false,
+    val batteryPercentage: Boolean = false,
 ) {
     fun withSteps(steps: StepsState): SettingsUiState = copy(
         steps = steps,

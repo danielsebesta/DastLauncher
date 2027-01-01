@@ -5,31 +5,20 @@ import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.libraryKey
-import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
-import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
-import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
-import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
-import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.FakeLaunchHistory
 import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
-import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
-import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -37,7 +26,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeSuggestionsViewModelTest {
@@ -54,38 +42,17 @@ class HomeSuggestionsViewModelTest {
     private val suggestionDismissals = FakeSuggestionDismissalSource()
     private val suggestedAppsHolder = SuggestedAppsHolder(launchHistory, suggestionDismissals)
 
-    private fun viewModel(preferences: HomePreferences = HomePreferences()) = HomeViewModel(
+    private fun viewModel(preferences: HomePreferences = HomePreferences()) = testHomeViewModel(
+        settings = FakeSettingsRepository(),
+        launcher = launcher,
         appIndex = index,
+        homePreferences = preferences,
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
         library = library,
         homeFolders = folderSource,
-        preferencesSource = object : HomePreferencesSource {
-            override val preferences: Flow<HomePreferences> = flowOf(preferences)
-        },
-        homeRoleRepository = object : HomeRoleRepository {
-            override val isHomeApp: StateFlow<Boolean> = homeRole
-
-            override fun refresh() = Unit
-        },
-        appLauncher = launcher,
-        rowNotifications = object : RowNotificationsSource {
-            override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = notificationRows
-
-            override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
-        },
-        notificationAccess = object : NotificationAccess {
-            override val granted: Flow<Boolean> = flowOf(true)
-
-            override fun refresh() = Unit
-
-            override fun rebind() = Unit
-        },
-        usageBreakerRepository = FakeUsageBreakerRepository(),
-        appShortcuts = FakeAppShortcuts(),
-        rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
-        mediaPlayback = FakeMediaPlaybackRepository(),
+        homeRole = homeRole,
+        rowNotifications = FixedRowNotifications(notificationRows),
         suggestedAppsHolder = suggestedAppsHolder,
-        settings = FakeSettingsRepository(),
-        derivationDispatcher = mainDispatcherRule.testDispatcher,
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {

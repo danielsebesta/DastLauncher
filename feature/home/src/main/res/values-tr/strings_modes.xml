@@ -1,26 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_mode_on">%1$s modu açık</string>
-    <string name="home_mode_automatic">Otomatik mod geçişi</string>
     <string name="home_mode_unknown_tag">Bu etikete bağlı bir mod yok</string>
-    <string name="home_mode_pinned">%1$s sabitlendi. Zamanlamayı ve NFC’yi kullanmak için Otomatik seçeneğini belirleyin.</string>
+    <string name="home_mode_pinned">%1$s sabitlendi. NFC etiketlerini kullanmak için Normal seçeneğini belirleyin.</string>
     <string name="home_mode_switcher">Mod: %1$s</string>
     <string name="home_mode_switcher_title">Mod</string>
-    <string name="home_mode_automatic_option">Otomatik</string>
-    <string name="home_mode_automatic_summary">Modlar kendiliğinden değişir</string>
     <string name="home_mode_active">Etkin</string>
     <string name="home_mode_active_manual">Etkin, siz sabitlediniz</string>
     <string name="home_mode_active_until">Etkin, bitiş: %1$s</string>
     <string name="home_mode_active_nfc">Etkin, NFC etiketi</string>
     <string name="home_mode_active_dnd">Etkin, Rahatsız Etmeyin</string>
     <string name="home_mode_active_schedule">Etkin, zamanlama</string>
-    <string name="home_mode_pinned_summary">Otomatik seçeneğini belirleyene kadar sabit kalır</string>
-    <string name="mode_lifecycle_on">%1$s modu açık</string>
-    <string name="mode_lifecycle_on_pinned">%1$s modu açık, siz sabitlediniz</string>
-    <string name="mode_lifecycle_on_nfc">%1$s modu açık, NFC etiketi</string>
-    <string name="mode_lifecycle_on_dnd">%1$s modu açık, Rahatsız Etmeyin</string>
-    <string name="mode_lifecycle_on_schedule">%1$s modu açık, zamanlama</string>
-    <string name="mode_lifecycle_automatic">Otomatik mod geçişi</string>
-    <string name="mode_lifecycle_kept_pinned">%1$s sabitlendi. Zamanlamayı ve NFC’yi kullanmak için Otomatik seçeneğini belirleyin.</string>
-    <string name="mode_lifecycle_unknown_tag">Bu etikete bağlı bir mod yok</string>
+    <string name="home_mode_pinned_summary">Siz değiştirene kadar sabit kalır</string>
+    <string name="home_mode_none">Normal</string>
+    <string name="home_mode_none_summary">Sonraki mod başlayana kadar</string>
+    <string name="home_mode_follow_schedule">Zamanlamayı izle</string>
+    <string name="home_mode_follow_dnd">Rahatsız Etmeyin’i izle</string>
 </resources>

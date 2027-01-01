@@ -7,6 +7,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.longOrNull
+import kotlin.math.floor
 
 internal class WeatherJson private constructor(private val fields: JsonObject) {
     fun string(name: String): String? {
@@ -23,7 +24,7 @@ internal class WeatherJson private constructor(private val fields: JsonObject) {
         val primitive = number(name) ?: return null
         primitive.longOrNull?.let { return it }
         val value = primitive.doubleOrNull ?: return null
-        return if (value.isFinite() && value == kotlin.math.floor(value)) value.toLong() else null
+        return if (value.isFinite() && value == floor(value)) value.toLong() else null
     }
 
     fun int(name: String): Int? {

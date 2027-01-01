@@ -18,7 +18,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
 import dev.sebesta.dastlauncher.core.designsystem.component.DastSnackbarHost
 import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
@@ -29,7 +28,6 @@ import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.feature.widgets.bind.BackgroundActivityOptions
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
-import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
@@ -43,10 +41,7 @@ import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetFillHost
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetOptionsSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetPickerSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.hostedWidgetOptionActions
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 
 @Stable
 class HomeWidgets internal constructor(
@@ -79,6 +74,8 @@ class HomeWidgets internal constructor(
             session = session,
             onEvent = onEvent,
             windowHeightDp = current.windowHeightDp,
+            resizing = current.resizingUuid == placement.uuid,
+            resizeBounds = current.resizeBounds,
         )
     }
 
@@ -104,10 +101,6 @@ class HomeWidgets internal constructor(
 @Composable
 fun rememberHomeWidgets(
     viewModel: WidgetsViewModel = hiltViewModel(),
-    onReplaceClock: (uuid: String, replacesClock: Boolean) -> Unit = { _, _ -> },
-    onFillScreen: (uuid: String, fillsScreen: Boolean) -> Unit = { _, _ -> },
-    onAddAnother: () -> Unit = {},
-    onRemove: (uuid: String) -> Unit = {},
     railSetup: RailSetup? = null,
 ): HomeWidgets {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -122,27 +115,20 @@ fun rememberHomeWidgets(
     LaunchedEffect(widthDp, heightDp, density.density) {
         viewModel.onEvent(WidgetsEvent.WindowSized(widthDp, heightDp, density.density))
     }
-    val hooks = remember(onReplaceClock, onFillScreen, onAddAnother, onRemove) {
-        HostHooks(onReplaceClock, onFillScreen, onAddAnother, onRemove)
-    }
     LaunchedEffect(viewModel, activity) {
         val host = activity ?: return@LaunchedEffect
         viewModel.effects.collect { open(host, viewModel, it) }
-    }
-    LaunchedEffect(viewModel, hooks) {
-        viewModel.hostSignals.collect { deliverHostSignal(it, hooks) }
     }
 
     WidgetSheets(state, viewModel.session, viewModel::onEvent, viewModel::preview, railSetup)
     FillScreenOverlay(state, viewModel.session, viewModel::onEvent)
     val snackbarHost = rememberWidgetMessages(state, viewModel)
-    val popupSignals = rememberPopupWidgetSignals(viewModel)
-    return remember(viewModel, snackbarHost, popupSignals) {
+    return remember(viewModel, snackbarHost) {
         HomeWidgets(
             openPicker = { viewModel.onEvent(WidgetsEvent.PickerOpened) },
             openPopupPicker = { viewModel.onEvent(WidgetsEvent.PopupWidgetPickerOpened(it)) },
-            popupWidgetKeys = popupSignals.keys,
-            widgetProviderOwners = popupSignals.owners,
+            popupWidgetKeys = viewModel.popupWidgetKeys,
+            widgetProviderOwners = viewModel.providerOwnerKeys,
             session = viewModel.session,
             onEvent = viewModel::onEvent,
             exitFillScreen = {
@@ -184,50 +170,6 @@ private fun rememberWidgetMessages(
         }
     }
     return snackbarHost
-}
-
-private class PopupWidgetSignals(
-    val keys: StateFlow<Set<String>>,
-    val owners: StateFlow<Set<String>>,
-)
-
-@Composable
-private fun rememberPopupWidgetSignals(viewModel: WidgetsViewModel): PopupWidgetSignals {
-    val keys = remember(viewModel) {
-        viewModel.uiState
-            .map { it.popupWidgets.mapNotNullTo(HashSet<String>()) { placement -> placement.hostAppKey } }
-            .stateIn(viewModel.viewModelScope, SharingStarted.Eagerly, emptySet<String>())
-    }
-    val owners = remember(viewModel) {
-        viewModel.uiState
-            .map { it.providerOwners }
-            .stateIn(viewModel.viewModelScope, SharingStarted.Eagerly, emptySet<String>())
-    }
-    return remember(keys, owners) { PopupWidgetSignals(keys, owners) }
-}
-
-private class HostHooks(
-    val onReplaceClock: (String, Boolean) -> Unit,
-    val onFillScreen: (String, Boolean) -> Unit,
-    val onAddAnother: () -> Unit,
-    val onRemove: (String) -> Unit,
-)
-
-private fun deliverHostSignal(
-    signal: WidgetHostSignal,
-    hooks: HostHooks,
-) {
-    when (signal) {
-        is WidgetHostSignal.ReplaceClock -> {
-            hooks.onReplaceClock(signal.uuid, signal.replacesClock)
-        }
-
-        is WidgetHostSignal.FillScreen -> hooks.onFillScreen(signal.uuid, signal.fillsScreen)
-
-        is WidgetHostSignal.AddAnother -> hooks.onAddAnother()
-
-        is WidgetHostSignal.Remove -> hooks.onRemove(signal.uuid)
-    }
 }
 
 @Composable

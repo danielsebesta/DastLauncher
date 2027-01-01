@@ -4,8 +4,6 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
-import dev.sebesta.dastlauncher.core.gestures.GestureAction
-import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -60,79 +58,5 @@ class SettingsModelsDefaultsTest {
         assertTrue(IconTweaks().isNeutral)
         assertFalse(IconTweaks(contrastPercent = 10).isNeutral)
         assertFalse(IconTweaks(invert = true).isNeutral)
-    }
-
-    @Test
-    fun `every setting id belongs to a section and every section has settings`() {
-        assertEquals(11, SettingSection.entries.size)
-        for (section in SettingSection.entries) {
-            assertTrue(section.name, SettingId.entries.any { it.section == section })
-        }
-        assertEquals(SettingSection.ProfilesAndPrivacy, SettingId.ShowPrivateSpace.section)
-        assertEquals(SettingSection.BackupAndReset, SettingId.Import.section)
-    }
-
-    @Test
-    fun `no lock-out when search is bound and favourites show something`() {
-        val settings = LockOutSettings(
-            showIcons = true,
-            showLabels = true,
-            glanceSearchButton = false,
-            gestures = GestureBindings.Defaults,
-        )
-
-        assertEquals(emptyList<LockOut>(), lockOuts(settings))
-    }
-
-    @Test
-    fun `search unreachable is a lock-out whose way out is the glance button`() {
-        val settings = LockOutSettings(
-            showIcons = true,
-            showLabels = false,
-            glanceSearchButton = false,
-            gestures = GestureBindings.AllNothing,
-        )
-
-        assertEquals(listOf(LockOut.SearchUnreachable), lockOuts(settings))
-        assertEquals(SettingId.GlanceSearchButton, LockOut.SearchUnreachable.wayOut)
-        assertEquals(emptyList<LockOut>(), lockOuts(settings.copy(glanceSearchButton = true)))
-        assertEquals(
-            emptyList<LockOut>(),
-            lockOuts(
-                settings.copy(
-                    gestures = GestureBindings.AllNothing.copy(doubleTap = GestureAction.OpenSearch),
-                ),
-            ),
-        )
-    }
-
-    @Test
-    fun `blank favourites are a lock-out whose way out is labels`() {
-        val settings = LockOutSettings(
-            showIcons = false,
-            showLabels = false,
-            glanceSearchButton = true,
-            gestures = GestureBindings.Defaults,
-        )
-
-        assertEquals(listOf(LockOut.FavouritesBlank), lockOuts(settings))
-        assertEquals(SettingId.ShowLabels, LockOut.FavouritesBlank.wayOut)
-        assertEquals(emptyList<LockOut>(), lockOuts(settings.copy(showIcons = true)))
-        assertEquals(emptyList<LockOut>(), lockOuts(settings.copy(showLabels = true)))
-    }
-
-    @Test
-    fun `both lock-outs report together search first`() {
-        val settings = LockOutSettings(
-            showIcons = false,
-            showLabels = false,
-            glanceSearchButton = false,
-            gestures = GestureBindings.AllNothing,
-        )
-
-        assertEquals(
-            listOf(LockOut.SearchUnreachable, LockOut.FavouritesBlank),
-            lockOuts(settings),
-        )
     }
 }

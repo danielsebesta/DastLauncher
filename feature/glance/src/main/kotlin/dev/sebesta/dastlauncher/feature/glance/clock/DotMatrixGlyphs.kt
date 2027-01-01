@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.glance.clock
 
 internal object DotMatrixGlyphs {
     const val ROWS = 7
-    const val DIGIT_COLUMNS = 5
 
     const val GLYPH_GAP = 1
 

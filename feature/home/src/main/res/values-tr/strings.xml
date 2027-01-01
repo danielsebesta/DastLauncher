@@ -19,14 +19,12 @@
     <string name="home_notification_shade_unavailable">Bu cihazda desteklenmiyor. Parmağınızı ekranın üst kenarından aşağı kaydırın.</string>
     <string name="home_quick_settings_unavailable">Bu cihazda desteklenmiyor. Parmağınızı ekranın üst kenarından aşağı kaydırın.</string>
     <string name="home_action_add_widget">Widget ekle</string>
-    <string name="home_corner_actions">Hızlı işlemler</string>
     <string name="home_block_reset">Konumu sıfırla</string>
     <string name="home_block_handle">Saati ve favorileri taşı</string>
     <string name="home_block_done">Bitti</string>
     <string name="home_menu_title">Ana ekran menüsü</string>
     <string name="home_menu_widgets">Widget’lar</string>
-    <string name="home_menu_edit_favourites">Favorileri yeniden sırala</string>
-    <string name="home_menu_edit_favourites_summary">Uygulama ekleyin veya satırları yerlerine sürükleyin</string>
+    <string name="home_menu_edit_favourites">Favorileri düzenle</string>
     <string name="home_menu_wallpaper">Duvar kâğıdı</string>
     <string name="home_settings_row">Ayarlar</string>
     <string name="home_app_action_open">Aç</string>

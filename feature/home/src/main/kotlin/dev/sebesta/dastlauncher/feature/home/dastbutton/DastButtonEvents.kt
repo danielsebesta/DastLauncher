@@ -12,7 +12,7 @@ internal fun DastButtonAction.toHomeEvent(): HomeEvent? = when (this) {
 
     DastButtonAction.NotificationSummary -> HomeEvent.NotificationSummaryRequested
 
-    DastButtonAction.QuickActions -> HomeEvent.CornerActionsRequested
+    DastButtonAction.QuickActions -> HomeEvent.HomeMenuRequested
 
     DastButtonAction.LockScreen -> HomeEvent.LockScreenRequested
 

@@ -1,9 +1,11 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -36,14 +38,39 @@ internal fun ShortcutIcon(
     shape: AppIconShape = LocalAppIconShape.current,
     corner: ShortcutIconCorner = ShortcutIconCorner.Profile,
 ) {
-    val badge = shortcut.cornerBadge(corner, size)
     val placed = if (place == null) modifier else modifier.launchIcon(shortcut.stableKey, place)
+    val origin = shortcut.originEntryId.takeIf { corner == ShortcutIconCorner.Origin && !shortcut.hasProfileBadge }
+    if (origin != null && DastTheme.monochrome) {
+        Box(modifier = placed) {
+            ShortcutImage(shortcut, load, shape, size, badge = null, Modifier.leavesRoomForOrigin(size))
+            OriginAppBadge(
+                id = origin,
+                label = shortcut.originLabel.orEmpty(),
+                iconSize = size,
+                modifier = Modifier.align(Alignment.BottomEnd),
+                dimmed = shortcut.isDimmed,
+            )
+        }
+    } else {
+        ShortcutImage(shortcut, load, shape, size, shortcut.cornerBadge(corner, size), placed)
+    }
+}
+
+@Composable
+private fun ShortcutImage(
+    shortcut: HomeShortcut,
+    load: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
+    shape: AppIconShape,
+    size: Dp,
+    badge: (@Composable () -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     val customIconId = shortcut.customIconEntryId
     if (customIconId != null) {
         LoadedAppIcon(
             id = customIconId,
             label = shortcut.label,
-            modifier = placed,
+            modifier = modifier,
             shape = shape,
             size = size,
             badge = badge,
@@ -58,7 +85,7 @@ internal fun ShortcutIcon(
     val shown = icon
     AppIcon(
         label = shortcut.label,
-        modifier = placed,
+        modifier = modifier,
         shape = shape,
         size = size,
         badge = badge,
@@ -76,12 +103,15 @@ private fun ShortcutPictureImage(icon: ShortcutRowIcon) {
     Image(bitmap = icon.bitmap.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Fit)
 }
 
+private val HomeShortcut.hasProfileBadge: Boolean
+    get() = profileKind == ProfileKind.Work || profileKind == ProfileKind.Clone
+
 private fun HomeShortcut.cornerBadge(corner: ShortcutIconCorner, size: Dp): (@Composable () -> Unit)? {
     val origin = originEntryId
     return when {
         corner == ShortcutIconCorner.Empty -> null
 
-        profileKind == ProfileKind.Work || profileKind == ProfileKind.Clone -> {
+        hasProfileBadge -> {
             { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
         }
 

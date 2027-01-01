@@ -67,7 +67,6 @@ internal fun AppIndex.notificationVisibilityInput(
         hasMediaSession = notification.flags.mediaSession,
         importance = notification.ranking.importance.toNoticeImportance(),
         isOngoing = notification.flags.ongoingEvent,
-        hasActiveProgress = notification.content.progress?.isPresent() == true,
         isSecretVisibility = notification.flags.secret,
         isSystemRedacted = notification.content.systemRedacted,
         isSuppressedByDnd = !notification.ranking.matchesInterruptionFilter,

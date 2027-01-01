@@ -19,9 +19,11 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.DoNotDisturbOff
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeActiveFocusMode
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FixedPauseSettings
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -115,7 +117,13 @@ internal class BindTagTest {
     }
 
     private fun openNewMode() {
-        val viewModel = ModesViewModel(store, NoManualMode)
+        val viewModel = ModesViewModel(
+            store,
+            FakeModesOverrideStore(),
+            FakeActiveFocusMode(),
+            DoNotDisturbOff,
+            FixedPauseSettings,
+        )
         composeRule.setContent { DastLauncherTheme { ModesRoute(viewModel = viewModel, appsOf = { emptyList() }) } }
         tap("Add mode")
         composeRule.onNode(hasSetTextAction()).performTextInput("Work")
@@ -151,10 +159,4 @@ internal class BindTagTest {
 
     private fun savedTags(): Map<String, String?> =
         runBlocking { store.modes.first() }.associate { it.name to it.nfcTagId }
-
-    private object NoManualMode : ModesOverrideStore {
-        override val manualModeId = flowOf<String?>(null)
-
-        override suspend fun setManualModeId(modeId: String?) = Unit
-    }
 }

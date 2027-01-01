@@ -166,8 +166,6 @@ internal class BackupViewModel @Inject constructor(
 
             BackupEvent.RestoreCancelled, BackupEvent.Dismissed -> forget()
 
-            BackupEvent.NoticeShown -> machine.update { it.copy(notice = null) }
-
             BackupEvent.PickerMissing -> machine.update {
                 it.copy(step = BackupStep.Idle, notice = BackupNotice.PickerMissing)
             }

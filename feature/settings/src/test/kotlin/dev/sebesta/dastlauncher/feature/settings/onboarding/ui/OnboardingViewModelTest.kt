@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.feature.settings.FakeAppVersionSource
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessDecision
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.AccessKind
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardEvent
@@ -108,7 +109,7 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun finishingEndsTheFirstRunWithoutShowingSettingsAndLeavesNoTips() = runTest {
+    fun finishingEndsTheFirstRunWithoutShowingSettings() = runTest {
         val preferences = FakeOnboardingPreferences()
         val viewModel = viewModel(preferences)
 
@@ -116,7 +117,6 @@ class OnboardingViewModelTest {
         advanceUntilIdle()
 
         assertTrue(preferences.isFinishedNow)
-        assertEquals(SetupCard.entries.toSet(), preferences.dismissedSetupCards.first())
         assertTrue(viewModel.uiState.value is OnboardingUiState.Wizard)
         assertEquals(WizardProgress(), progress.saved)
         assertEquals("a clean install has no news", 6, seenChangelog.version)

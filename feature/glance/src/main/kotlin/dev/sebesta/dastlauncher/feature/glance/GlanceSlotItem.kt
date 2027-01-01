@@ -44,6 +44,7 @@ internal fun GlanceSlotLine(
                     spatialFadeOut(effects, spatialScale, transformOrigin = origin)
                 fade.using(SizeTransform(clip = false) { _, _ -> spatial })
             },
+            contentKey = { it?.itemKey() },
             label = "glance slot",
         ) { current ->
             if (current != null) {
@@ -55,6 +56,13 @@ internal fun GlanceSlotLine(
             }
         }
     }
+}
+
+private fun GlanceSlot.itemKey(): Any = when (this) {
+    is GlanceSlot.CalendarEvent -> eventId to beginMillis
+    GlanceSlot.CalendarPrompt -> this
+    is GlanceSlot.Alarm -> GlanceSlot.Alarm::class
+    is GlanceSlot.Battery -> kind
 }
 
 @Composable

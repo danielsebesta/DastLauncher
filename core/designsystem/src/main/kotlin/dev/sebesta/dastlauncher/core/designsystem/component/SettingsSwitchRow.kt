@@ -23,6 +23,7 @@ fun SettingsSwitchRow(
     summary: String? = null,
     icon: Painter? = null,
     enabled: Boolean = true,
+    highlighted: Boolean = false,
 ) {
     ListItem(
         onClick = { onCheckedChange(!checked) },
@@ -35,7 +36,7 @@ fun SettingsSwitchRow(
         trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
         supportingContent = summary?.let { { Text(text = it) } },
         verticalAlignment = Alignment.CenterVertically,
-        colors = calmListItemColors(),
+        colors = if (highlighted) highlightedListItemColors() else calmListItemColors(),
         shapes = calmListItemShapes(),
     ) {
         Text(text = title)

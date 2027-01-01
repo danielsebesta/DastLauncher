@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.apppopup
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -26,7 +25,7 @@ fun RowPopup(
     widget: (@Composable () -> Unit)? = null,
     rowIcon: () -> Rect? = { null },
     nowMillis: () -> Long = System::currentTimeMillis,
-    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)? = null,
 ) {
     CenteredPopup(
         title = stringResource(R.string.apppopup_row_popup_title, state.content.shownName),

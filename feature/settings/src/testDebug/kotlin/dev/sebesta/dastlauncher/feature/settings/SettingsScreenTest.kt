@@ -119,7 +119,7 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
             "Backup & reset" to "Export, import, reset",
             "Setup guide" to "Tour and permissions",
             "Profiles & privacy" to "Private space",
-            "About DastLauncher" to "Version, what\u2019s new, restart",
+            "About DastLauncher" to "Version, what's new, restart",
         )
         rows.forEach { (title, value) ->
             val row = hasText(title) and hasText(value, substring = true, ignoreCase = true) and hasClickAction()

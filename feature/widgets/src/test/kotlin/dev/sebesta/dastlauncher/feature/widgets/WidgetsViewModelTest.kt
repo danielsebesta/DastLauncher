@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
 import android.app.Activity
+import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import androidx.lifecycle.SavedStateHandle
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
@@ -9,20 +10,15 @@ import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindCoordinator
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindStep
-import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProviderLookup
 import dev.sebesta.dastlauncher.feature.widgets.data.RoomWidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetDatabase
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
-import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostLifecycle
-import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
-import dev.sebesta.dastlauncher.feature.widgets.host.WidgetOrphanSweeper
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetCatalog
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -85,13 +81,7 @@ class WidgetsViewModelTest {
         coordinator = WidgetBindCoordinator(host, manager, store, FakeWidgetProfiles()),
         actions = PlacedWidgetActions(manager, store),
         catalog = catalog,
-        session = WidgetHostSession(
-            host = host,
-            manager = manager,
-            lifecycle = WidgetHostLifecycle(host),
-            sweeper = WidgetOrphanSweeper(host),
-            lookup = WidgetProviderLookup(manager, FakeWidgetProfiles()),
-        ),
+        session = widgetSession(host, manager),
         results = results,
         dispatcher = dispatcher,
         savedState = saved,
@@ -216,9 +206,9 @@ class WidgetsViewModelTest {
         val viewModel = viewModel()
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened("missing"))
 
-        assertEquals(false, viewModel.uiState.value.optionsOpen)
+        assertNull(viewModel.uiState.value.options)
     }
 
     @Test
@@ -236,7 +226,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
 
         assertTrue(viewModel.uiState.value.canResize)
         assertTrue(viewModel.uiState.value.canReconfigure)
@@ -252,7 +242,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
         viewModel.onEvent(WidgetsEvent.ResizeRequested)
 
         assertEquals(false, viewModel.uiState.value.canResize)
@@ -274,7 +264,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
         viewModel.onEvent(WidgetsEvent.ResizeRequested)
         assertTrue(viewModel.uiState.value.resizing)
 
@@ -303,7 +293,7 @@ class WidgetsViewModelTest {
         advanceUntilIdle()
         val placedId = viewModel.uiState.value.homeInline?.appWidgetId
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
         viewModel.onEvent(WidgetsEvent.ReconfigureRequested)
         advanceUntilIdle()
 
@@ -330,7 +320,7 @@ class WidgetsViewModelTest {
     }
 
     @Test
-    fun `widget settings opens the configure screen and backing out keeps the widget`() = runTest(dispatcher) {
+    fun `reconfigure opens the configure screen and backing out keeps the widget`() = runTest(dispatcher) {
         val info = providerInfo(
             configure = configure,
             features = android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL,
@@ -342,9 +332,9 @@ class WidgetsViewModelTest {
         advanceUntilIdle()
         val placedId = viewModel.uiState.value.homeInline?.appWidgetId
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
-        assertEquals(true, viewModel.uiState.value.options?.canOpenSettings)
-        viewModel.onEvent(WidgetsEvent.SettingsRequested)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
+        assertEquals(true, viewModel.uiState.value.options?.canReconfigure)
+        viewModel.onEvent(WidgetsEvent.ReconfigureRequested)
         advanceUntilIdle()
 
         val effect = viewModel.effects.first() as WidgetsEffect.OpenConfigure
@@ -364,7 +354,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
         assertEquals(false, viewModel.uiState.value.options?.fullWidth)
 
         viewModel.onEvent(WidgetsEvent.FullWidthChanged(true))
@@ -482,12 +472,10 @@ class WidgetsViewModelTest {
         }
 
     @Test
-    fun `fill screen is exclusive and replace clock add and remove notify the host`() = runTest(dispatcher) {
+    fun `fill screen and replace clock are exclusive and remove deletes the widget`() = runTest(dispatcher) {
         val firstInfo = providerInfo(ComponentName("dev.example", "dev.example.First"))
         val secondInfo = providerInfo(ComponentName("dev.example", "dev.example.Second"))
         val viewModel = viewModel()
-        val signals = mutableListOf<WidgetHostSignal>()
-        backgroundScope.launch { viewModel.hostSignals.collect { signals += it } }
         advanceUntilIdle()
         manager.offer(firstInfo)
         manager.offer(secondInfo)
@@ -533,19 +521,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.RemoveWidgetRequested(secondUuid))
         advanceUntilIdle()
 
-        assertTrue(signals.any { it is WidgetHostSignal.AddAnother })
-        assertTrue(signals.any { it is WidgetHostSignal.FillScreen && it.fillsScreen && it.uuid == secondUuid })
-        assertTrue(
-            signals.any {
-                it is WidgetHostSignal.ReplaceClock && it.uuid == secondUuid && it.replacesClock
-            },
-        )
-        assertTrue(
-            signals.any {
-                it is WidgetHostSignal.ReplaceClock && it.uuid == firstUuid && !it.replacesClock
-            },
-        )
-        assertTrue(signals.any { it is WidgetHostSignal.Remove && it.uuid == secondUuid })
+        assertNull(store.get(secondUuid))
     }
 
     @Test
@@ -619,6 +595,37 @@ class WidgetsViewModelTest {
 
         assertEquals(owner, asked.last())
         assertTrue(viewModel.uiState.value.picker != null)
+    }
+
+    @Test
+    fun `a popup widget is resized within the popup and home changes do not stop it`() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        val info = providerInfo().apply { resizeMode = AppWidgetProviderInfo.RESIZE_VERTICAL }
+        manager.offer(info)
+        viewModel.onEvent(WidgetsEvent.PopupWidgetPickerOpened(PopupWidgetOwner.App("dev.example", 0L)))
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+        val uuid = viewModel.uiState.value.popupWidgets.single().uuid
+
+        viewModel.onEvent(WidgetsEvent.WindowSized(400, 800, 1f))
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(uuid))
+        viewModel.onEvent(WidgetsEvent.ResizeRequested)
+        assertEquals(uuid, viewModel.uiState.value.resizingUuid)
+        assertEquals(320, viewModel.uiState.value.resizeBounds?.maxDp)
+
+        viewModel.onEvent(WidgetsEvent.HeightChanged(208))
+        advanceUntilIdle()
+        assertEquals(208, store.get(uuid)?.heightDp)
+        assertEquals(uuid, viewModel.uiState.value.resizingUuid)
+
+        viewModel.onEvent(WidgetsEvent.PickerOpened)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(uuid))
+        store.resize(viewModel.uiState.value.homeWidgets.single().uuid, 96)
+        advanceUntilIdle()
+        assertEquals(uuid, viewModel.uiState.value.options?.uuid)
     }
 
     @Test

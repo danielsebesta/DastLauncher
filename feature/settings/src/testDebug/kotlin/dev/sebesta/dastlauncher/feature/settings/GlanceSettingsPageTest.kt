@@ -29,6 +29,19 @@ internal class GlanceSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
+    fun theCalendarAndBatterySwitchesReportTheirChange() {
+        show(SettingsPreviewData.glance)
+
+        composeRule.onNodeWithText("Calendar").performScrollTo().performClick()
+        composeRule.onNodeWithText("Show battery percentage").performScrollTo().performClick()
+
+        assertEquals(
+            listOf(SettingsEvent.NextEventChanged(on = true), SettingsEvent.BatteryPercentageChanged(on = true)),
+            events,
+        )
+    }
+
+    @Test
     fun aPhoneWithoutHealthConnectHasNoStepsRowAndNoSearchResult() {
         val found = SettingsPreviewData.glance.copy(searchResults = listOf(SearchableSetting.Steps))
         show(found.withSteps(StepsState()))

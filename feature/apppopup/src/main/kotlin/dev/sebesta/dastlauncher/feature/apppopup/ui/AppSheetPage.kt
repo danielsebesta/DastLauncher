@@ -5,23 +5,25 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.ShortcutImage
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.logic.actions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.headerTags
@@ -40,7 +42,7 @@ internal fun AppSheetPage(
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
     nowMillis: Long = System.currentTimeMillis(),
-    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)? = null,
 ) {
     val ownPackageName = LocalContext.current.packageName
     val offered = content.actions(ownPackageName)
@@ -85,7 +87,7 @@ private fun AppSheetFeedbackBlocks(
     onOverlay: (AppOverlay) -> Unit,
     notifications: (@Composable () -> Unit)?,
     nowMillis: Long,
-    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)?,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)?,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
@@ -127,13 +129,28 @@ private fun AppSheetManagementSection(
     onOverlay: (AppOverlay) -> Unit,
 ) {
     if (management.isEmpty()) return
-    BlockHeading(text = stringResource(R.string.apppopup_heading_actions))
-    AppSheetActionGroup(
-        actions = management,
-        favouriteSelected = content.isFavourite,
-        onAction = { onAppAction(it, content, onEvent, onOverlay) },
-        modifier = Modifier.padding(horizontal = Spacing.Large),
-    )
+    val first = management.firstOrNull { it == SheetAction.Favourite || it == SheetAction.ReorderFavourites }
+    Column(
+        Modifier.padding(horizontal = Spacing.Large).padding(top = Spacing.Small),
+        verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+    ) {
+        if (first != null) {
+            SegmentedCardGroup {
+                item {
+                    SheetOptionRow(
+                        label = first.asItem().label,
+                        icon = first.asItem().icon,
+                        onClick = { onAppAction(first, content, onEvent, onOverlay) },
+                    )
+                }
+            }
+        }
+        AppSheetActionGroup(
+            actions = management - setOfNotNull(first),
+            favouriteSelected = content.isFavourite,
+            onAction = { onAppAction(it, content, onEvent, onOverlay) },
+        )
+    }
 }
 
 @Composable

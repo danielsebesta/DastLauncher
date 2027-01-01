@@ -4,7 +4,6 @@ import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
-import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.returning.ClosingApp
 import dev.sebesta.dastlauncher.feature.home.returning.LaunchReturnPolicy
@@ -26,7 +25,7 @@ class HomeKeepListAfterLaunchTest {
     private fun viewModel() = testHomeViewModel(
         FakeSettingsRepository(),
         returnPolicy = LaunchReturnPolicy(
-            resumedApps = ResumedApps.None,
+            resumedApps = NoResumedApps,
             elapsedClock = { elapsed },
             wallClock = { elapsed },
         ),
@@ -147,7 +146,7 @@ class HomeKeepListAfterLaunchTest {
         elapsed += 500
         viewModel.returnWithTheHomeGesture()
 
-        viewModel.onEvent(HomeEvent.HomePressed)
+        viewModel.onHomePressed()
 
         assertComesToRest(viewModel)
     }

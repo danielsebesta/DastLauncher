@@ -17,22 +17,6 @@ class WithinSectionSortTest {
     private val czech: Collator = Collator.getInstance(Locale.forLanguageTag("cs"))
 
     @Test
-    fun `alphabetical mode ignores scores and uses the given collation`() {
-        val chat = entry("org.chat", "Chat")
-        val hry = entry("org.hry", "Hry")
-        val scores = mapOf(chat.id to 100.0, hry.id to 0.0)
-
-        val sorted = sortWithinSection(
-            listOf(chat, hry),
-            WithinSectionSortMode.Alphabetical,
-            scoreOf = { scores[it.id] ?: 0.0 },
-            labelComparator = czech,
-        )
-
-        assertEquals(listOf(hry, chat), sorted)
-    }
-
-    @Test
     fun `usage mode puts the highest score first`() {
         val alpha = entry("org.alpha", "Alpha")
         val beta = entry("org.beta", "Beta")
@@ -41,7 +25,6 @@ class WithinSectionSortTest {
 
         val sorted = sortWithinSection(
             listOf(alpha, beta, gamma),
-            WithinSectionSortMode.Usage,
             scoreOf = { scores[it.id] ?: 0.0 },
             labelComparator = czech,
         )
@@ -58,7 +41,6 @@ class WithinSectionSortTest {
 
         val sorted = sortWithinSection(
             listOf(chat, cervena, hry),
-            WithinSectionSortMode.Usage,
             scoreOf = { scores[it.id] ?: 0.0 },
             labelComparator = czech,
         )
@@ -74,7 +56,6 @@ class WithinSectionSortTest {
 
         val sorted = sortWithinSection(
             listOf(beta, used, alpha),
-            WithinSectionSortMode.Usage,
             scoreOf = { if (it == used) 1.0 else 0.0 },
             labelComparator = czech,
         )
@@ -90,7 +71,6 @@ class WithinSectionSortTest {
 
         val sorted = sortWithinSection(
             listOf(work, personalB, personalA),
-            WithinSectionSortMode.Alphabetical,
             labelComparator = czech,
         )
 
@@ -103,20 +83,20 @@ class WithinSectionSortTest {
         val alpha = entry("org.alpha", "Alpha")
         val input = listOf(beta, alpha)
 
-        val sorted = sortWithinSection(input, WithinSectionSortMode.Alphabetical, labelComparator = czech)
+        val sorted = sortWithinSection(input, labelComparator = czech)
 
         assertEquals(listOf(beta, alpha), input)
         assertEquals(listOf(alpha, beta), sorted)
     }
 
     @Test
-    fun `the two argument form sorts alphabetically`() {
+    fun `without scores the order is alphabetical`() {
         val beta = entry("org.beta", "Beta")
         val alpha = entry("org.alpha", "Alpha")
 
         assertEquals(
             listOf(alpha, beta),
-            sortWithinSection(listOf(beta, alpha), WithinSectionSortMode.Alphabetical),
+            sortWithinSection(listOf(beta, alpha)),
         )
     }
 

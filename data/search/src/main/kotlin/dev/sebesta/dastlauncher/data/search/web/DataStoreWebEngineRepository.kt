@@ -3,18 +3,16 @@ package dev.sebesta.dastlauncher.data.search.web
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.WebPrivacyAcknowledgements
 import dev.sebesta.dastlauncher.data.search.canAcknowledgeWebTarget
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import java.io.IOException
 
 private val EngineIdKey = stringPreferencesKey("web_engine")
 private val AcknowledgedEnginesKey = stringSetPreferencesKey("acknowledged_web_engines")
@@ -22,8 +20,7 @@ private val AcknowledgedEnginesKey = stringSetPreferencesKey("acknowledged_web_e
 internal class DataStoreWebEngineRepository(private val store: DataStore<Preferences>) :
     WebEngineRepository,
     WebPrivacyAcknowledgements {
-    private val preferences = store.data
-        .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
+    private val preferences = store.readableData()
 
     override val engine: Flow<WebEngine> = preferences
         .map { WebEngine.byId(it[EngineIdKey]) ?: WebEngine.Default }

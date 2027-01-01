@@ -8,8 +8,6 @@ interface LabelSections {
     fun sectionOf(label: String): String
 
     fun compare(first: String, second: String): Int
-
-    val labelComparator: Comparator<String> get() = Comparator { first, second -> compare(first, second) }
 }
 
 @Singleton

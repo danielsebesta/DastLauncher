@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
@@ -15,7 +14,6 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
-import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
@@ -25,29 +23,17 @@ import dev.sebesta.dastlauncher.data.media.MediaTransportButtons
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
-import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
-import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
-import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
-import dev.sebesta.dastlauncher.feature.home.data.FakeLaunchHistory
-import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
-import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
-import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
-import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardMotion
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.advanceTimeBy
@@ -61,7 +47,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
-import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 @Suppress("LargeClass")
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -84,32 +69,19 @@ class HomeViewModelTest {
     private val maps = PreviewData.apps.first { it.label == "Maps" }
     private val teams = PreviewData.apps.first { it.label == "Teams" }
 
-    private fun viewModel() = HomeViewModel(
+    private fun viewModel() = testHomeViewModel(
+        settings = gestureSettings,
+        launcher = launcher,
         appIndex = index,
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
         library = library,
         homeFolders = folderSource,
-        preferencesSource = object : HomePreferencesSource {
-            override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
-        },
-        homeRoleRepository = object : HomeRoleRepository {
-            override val isHomeApp: StateFlow<Boolean> = homeRole
-
-            override fun refresh() = Unit
-        },
-        appLauncher = launcher,
-        rowNotifications = object : RowNotificationsSource {
-            override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = notificationRows
-
-            override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
-        },
+        homeRole = homeRole,
+        rowNotifications = FixedRowNotifications(notificationRows),
         notificationAccess = notificationAccess,
-        usageBreakerRepository = usageBreaker,
+        usageBreaker = usageBreaker,
         appShortcuts = shortcuts,
-        rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
-        mediaPlayback = media,
-        suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
-        settings = gestureSettings,
-        derivationDispatcher = mainDispatcherRule.testDispatcher,
+        media = media,
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {
@@ -267,7 +239,7 @@ class HomeViewModelTest {
         viewModel.uiState.test {
             assertEquals(0, awaitReady().restRequests)
 
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
             assertEquals(1, awaitReady().restRequests)
 
             viewModel.onEvent(HomeEvent.Stopped)
@@ -284,7 +256,7 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.AppListOpenChanged(open = true))
             Thread.sleep(PAST_SETTLE_MS)
 
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
 
             val ready = awaitReady()
             assertEquals(1, ready.restRequests)
@@ -301,7 +273,7 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.AppListOpenChanged(open = false))
             Thread.sleep(PAST_SETTLE_MS)
 
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
 
             val ready = awaitReady()
             assertEquals(0, ready.restRequests)
@@ -320,7 +292,7 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.Started)
             Thread.sleep(PAST_SETTLE_MS)
 
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
 
             assertEquals(maps.label, awaitReady().breakerPause?.appLabel)
             assertTrue(launcher.launched.isEmpty())
@@ -348,7 +320,7 @@ class HomeViewModelTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitReady()
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
             awaitReady()
             viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
             assertEquals(maps, awaitReady().optionsFor?.app)

@@ -121,7 +121,6 @@
   <string name="search_menu_calculator">Kalkulačka</string>
   <string name="search_menu_swipe_up">Potiahnutie nahor otvorí vyhľadávanie</string>
   <string name="search_engine_none">Žiadny</string>
-  <string name="search_engine_none_summary">Vyhľadávanie na webe je vypnuté</string>
   <string name="search_engine_system">Systémové vyhľadávanie na webe</string>
   <string name="search_menu_engine_note">Dopyt odošle vyhľadávaču váš prehliadač, nie DastLauncher.</string>
   <string name="search_privacy_title">Hľadať na webe</string>
@@ -133,7 +132,4 @@
   <string name="search_command_settings_desc">Otvoriť nastavenia DastLaunchera</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Zobraziť alebo skryť abecednú lištu</string>
-  <string name="search_command_dialog_title">Spustiť %1$s?</string>
-  <string name="search_command_run">Spustiť</string>
-  <string name="search_command_cancel">Zrušiť</string>
 </resources>

@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d%%</string>
   <string name="settings_themes_apply">Apply</string>
   <string name="settings_system_font_title">System font</string>
-  <string name="settings_system_font_summary">Use your phone\'s default font</string>
   <string name="settings_font_title">Font</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Default launcher font</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Wider geometric font</string>
   <string name="settings_font_custom_fallback">Custom font</string>
   <string name="settings_font_add_file">Add font file</string>
   <string name="settings_font_remove_file">Remove font file</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">Sort by usage</string>
   <string name="settings_web_engine_title">Web search engine</string>
   <string name="settings_web_engine_none">None</string>
-  <string name="settings_web_engine_none_summary">Turn off web search</string>
   <string name="settings_web_engine_system">System web search</string>
   <string name="settings_notifications_access_title">Notification access</string>
   <string name="settings_notifications_access_on">On</string>
@@ -108,17 +105,8 @@
   <string name="settings_choice_cancel">Cancel</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Pick favorites</string>
-  <string name="onboarding_picker_message">Choose apps for your home screen. Some may already be selected. You can change your picks anytime.</string>
   <string name="onboarding_picker_suggestions">Suggested</string>
   <string name="onboarding_picker_search">Search apps</string>
-  <string name="onboarding_setup_card_customisation_title">Make it yours</string>
-  <string name="onboarding_setup_card_customisation_message">Change the theme and icon shape in Settings.</string>
-  <string name="onboarding_setup_card_features_title">Turn features on</string>
-  <string name="onboarding_setup_card_features_message">Customize search, widgets, gestures, and the header in Settings.</string>
-  <string name="onboarding_setup_card_accessibility_title">Accessibility service</string>
-  <string name="onboarding_setup_card_accessibility_message">The accessibility service only locks the screen with a gesture. It\'s off by default and never reads your screen.</string>
-  <string name="onboarding_setup_card_open_settings">Open settings</string>
-  <string name="onboarding_setup_card_dismiss">Dismiss</string>
   <string name="onboarding_picker_loading">Loading apps…</string>
   <string name="onboarding_picker_no_match">No matching apps</string>
   <plurals name="onboarding_picker_selected">
@@ -127,8 +115,8 @@
   </plurals>
   <string name="settings_gesture_group_home">Home</string>
   <string name="settings_gesture_group_rows">App rows</string>
-  <string name="settings_gesture_swipe_up">Swipe up on home</string>
-  <string name="settings_gesture_swipe_down">Swipe down on home</string>
+  <string name="settings_gesture_swipe_up">Swipe up on Home</string>
+  <string name="settings_gesture_swipe_down">Swipe down on Home</string>
   <string name="settings_gesture_double_tap">Double-tap on empty space</string>
   <string name="settings_gesture_long_press">Touch &amp; hold empty space</string>
   <string name="settings_gesture_home_while_home">Home button on home screen</string>
@@ -190,8 +178,7 @@
   <string name="backup_error_app_list_not_loaded">Your app list hasn\'t loaded yet. Try again in a moment.</string>
   <string name="backup_error_other_install">The data on this phone came from another install. Restart DastLauncher so it can be cleared, then import the file again.</string>
   <string name="backup_error_read_failed">Couldn\'t read the file.</string>
-  <string name="backup_error_write_failed">Couldn\'t write the file.</string>
-  <string name="backup_error_restore_failed">Couldn\'t restore the backup. Nothing was changed.</string>
+  <string name="backup_error_restore_failed">Couldn\'t restore the backup.</string>
   <string name="backup_error_encryption_unsupported">This version of DastLauncher doesn\'t support this backup\'s encryption.</string>
   <string name="backup_password_export_title">Protect this backup with a password?</string>
   <string name="backup_password_export_body">Set a password to encrypt the backup and include your modes\' NFC tags. You\'ll need the password to restore it. Leave both fields blank for a backup anyone can read. It won\'t include NFC tags.</string>
@@ -206,8 +193,6 @@
   <string name="backup_password_import_confirm">Continue</string>
   <string name="backup_confirm_title">Replace the selected sections?</string>
   <string name="backup_confirm_written">Created on %1$s with DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">Theme: %1$s</string>
-  <string name="backup_confirm_dim">Wallpaper dim: %1$d%%</string>
   <string name="backup_confirm_sections">Sections</string>
   <string name="backup_confirm_invalid">Not restored: %1$s</string>
   <string name="backup_confirm_replace">Replace</string>
@@ -233,13 +218,13 @@
     <item quantity="one">%d item needs a work profile that isn\'t on this phone</item>
     <item quantity="other">%d items need a work profile that isn\'t on this phone</item>
   </plurals>
-  <plurals name="backup_missing_shortcuts" tools:ignore="MissingTranslation">
+  <plurals name="backup_missing_shortcuts">
     <item quantity="one">%d shortcut is no longer available from its app</item>
     <item quantity="other">%d shortcuts are no longer available from their apps</item>
   </plurals>
   <string name="backup_note_newer_version">Some settings from a newer version will be skipped</string>
   <string name="backup_note_apps_may_be_installing">Some apps may still be installing. Importing this file again later is safe.</string>
-  <string name="backup_note_search_button_repaired">The search button was turned on so settings stay reachable</string>
+  <string name="backup_note_search_button_repaired">Swipe up opens search again</string>
   <string name="backup_note_labels_repaired">App labels were turned on so every app has a name</string>
   <string name="backup_report_title">Restored</string>
   <string name="backup_report_nothing">Nothing changed. All selected sections already matched the backup.</string>
@@ -250,7 +235,7 @@
   <string name="backup_skip_missing_app">app not installed</string>
   <string name="backup_skip_missing_icon_pack">icon pack not installed</string>
   <string name="backup_skip_missing_work_profile">no work profile on this phone</string>
-  <string name="backup_skip_missing_shortcut" tools:ignore="MissingTranslation">shortcut no longer offered by its app</string>
+  <string name="backup_skip_missing_shortcut">shortcut no longer offered by its app</string>
   <string name="backup_section_settings">Settings</string>
   <string name="backup_section_favourites">Favorites and folders</string>
   <string name="backup_section_renames">Custom names</string>
@@ -259,10 +244,7 @@
   <string name="backup_section_icons">Icon choices</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Usage history</string>
-  <string name="backup_section_listed_shortcuts" tools:ignore="MissingTranslation">Listed shortcuts</string>
-  <string name="backup_theme_system">System</string>
-  <string name="backup_theme_light">Light</string>
-  <string name="backup_theme_dark">Dark</string>
+  <string name="backup_section_listed_shortcuts">Listed shortcuts</string>
   <string name="settings_icon_pack_preset_material_you_summary">Colors from your wallpaper</string>
   <string name="settings_icon_pack_picker_heading">Icon style</string>
   <string name="settings_search_hint">Search settings</string>
@@ -314,39 +296,24 @@
   <string name="settings_dast_picker_tap_title">Tap action</string>
   <string name="settings_dast_picker_swipe_title">Swipe-up action</string>
   <string name="settings_dast_action_search">Search</string>
-  <string name="settings_dast_action_search_summary">Search apps, contacts, and more</string>
   <string name="settings_dast_action_flashlight">Flashlight</string>
-  <string name="settings_dast_action_flashlight_summary">Turn the flashlight on or off</string>
   <string name="settings_dast_action_camera">Camera</string>
-  <string name="settings_dast_action_camera_summary">Open camera</string>
   <string name="settings_dast_action_notification_summary">Notification summary</string>
   <string name="settings_dast_action_notification_summary_summary">Unread notifications by app</string>
-  <string name="settings_dast_action_quick_actions">Quick actions</string>
-  <string name="settings_dast_action_quick_actions_summary">Menu for search, app list, widgets, and settings</string>
   <string name="settings_dast_action_lock_screen">Lock screen</string>
-  <string name="settings_dast_action_lock_screen_summary">Lock the screen</string>
   <string name="settings_dast_action_notification_shade">Notification shade</string>
-  <string name="settings_dast_action_notification_shade_summary">Open notifications</string>
   <string name="settings_dast_action_add_widget">Add widget</string>
-  <string name="settings_dast_action_add_widget_summary">Open widget picker</string>
   <string name="settings_dast_action_settings">DastLauncher settings</string>
-  <string name="settings_dast_action_settings_summary">Open DastLauncher settings</string>
   <string name="settings_dast_action_calculator">Calculator</string>
-  <string name="settings_dast_action_calculator_summary">Open calculator app</string>
   <string name="settings_dast_action_alarms">Alarms</string>
-  <string name="settings_dast_action_alarms_summary">Open alarms</string>
   <string name="settings_dast_action_calendar">Calendar</string>
-  <string name="settings_dast_action_calendar_summary">Open calendar app</string>
   <string name="settings_dast_action_app">An app</string>
-  <string name="settings_dast_action_app_summary">Open an app you choose</string>
   <string name="settings_dast_action_nothing">Nothing</string>
-  <string name="settings_dast_action_nothing_summary">Do nothing</string>
   <string name="settings_search_synonyms_dast_button_logo">dast, logo, mark, icon, brand, corner button</string>
   <string name="settings_search_synonyms_dast_button">dast, corner button, action button, fab, quick actions, search button, one-handed</string>
   <string name="settings_search_synonyms_dast_button_tap">dast, button tap, flashlight, torch, camera, lock, calculator, alarm, clock, calendar, notification summary</string>
   <string name="settings_search_synonyms_dast_button_swipe">dast, button swipe, swipe up, camera, secondary action</string>
   <string name="settings_dast_action_voice_assistant">Voice assistant</string>
-  <string name="settings_dast_action_voice_assistant_summary">Start voice assistant</string>
   <string name="settings_dast_action_shortcut">App shortcut</string>
   <string name="settings_dast_action_shortcut_of">%1$s shortcut</string>
   <string name="settings_language_title">Language</string>
@@ -371,25 +338,22 @@
   <string name="wizard_welcome_offline">Works offline. No ads, no account, and no internet access.</string>
   <string name="wizard_welcome_demo">Demo: a finger slides along the alphabet and the list jumps to each letter</string>
   <string name="wizard_origin_title">Set up your home screen</string>
-  <string name="wizard_origin_text">Choose how you\'d like to get started.</string>
   <string name="wizard_origin_fresh">Start fresh</string>
-  <string name="wizard_origin_fresh_text">Pick a few favorites and go</string>
+  <string name="wizard_origin_fresh_text">Pick favorites</string>
   <string name="wizard_origin_other">From another launcher</string>
   <string name="wizard_origin_other_text">Rebuild your list of favorites</string>
   <string name="wizard_origin_other_details">With usage access, DastLauncher can suggest your most-used apps. You pick your favorites.</string>
   <string name="wizard_origin_backup">Restore a DastLauncher backup</string>
   <string name="wizard_origin_backup_text">Review the backup before restoring it</string>
   <string name="wizard_origin_nothing_restored">Nothing was restored. You can try again later in Settings › Backup &amp; reset.</string>
-  <string name="wizard_gestures_title">Made for one hand</string>
-  <string name="wizard_gesture_tap">Tap</string>
-  <string name="wizard_gesture_tap_text">Tap an app to open it.</string>
+  <string name="wizard_gestures_title">Gestures</string>
   <string name="wizard_gesture_swipe">Swipe</string>
   <string name="wizard_gesture_swipe_text">Swipe an app for its shortcuts and notifications.</string>
   <string name="wizard_gesture_hold">Hold</string>
   <string name="wizard_gesture_hold_text">Touch &amp; hold an app for all its options.</string>
   <string name="wizard_gesture_reorder">Reorder</string>
   <string name="wizard_gesture_reorder_text">Choose Reorder favorites, then drag apps into place.</string>
-  <string name="wizard_look_title">Make it yours</string>
+  <string name="wizard_look_title">Icon shape</string>
   <string name="wizard_look_text">Colors come from your wallpaper. Pick a shape for your icons.</string>
   <string name="wizard_look_demo">Demo: your app icons in the chosen shape and the colors of your wallpaper</string>
   <string name="wizard_home_title">Make it your home screen</string>
@@ -397,8 +361,7 @@
   <string name="wizard_home_set">Set as home app</string>
   <string name="wizard_home_try">Try it first</string>
   <string name="wizard_home_settings">Open system settings</string>
-  <string name="wizard_home_done_title">You\'re home</string>
-  <string name="wizard_home_done_text">DastLauncher is now your home screen.</string>
+  <string name="wizard_home_done_text">DastLauncher is now your home screen</string>
   <string name="wizard_home_help_title">Not set yet</string>
   <string name="wizard_home_help_text">Choose DastLauncher in the list and confirm. If Android shows no list, open Default apps › Home app in system settings.</string>
   <string name="wizard_access_title">Choose what to allow</string>
@@ -425,7 +388,7 @@
     <item quantity="one">%1$d decision left</item>
     <item quantity="other">%1$d decisions left</item>
   </plurals>
-  <string name="wizard_favourites_other">Choose the apps from your old home screen. Some may already be selected. With usage access, your most-used apps appear near the top.</string>
+  <string name="wizard_favourites_other">Choose the apps from your old home screen. With usage access, your most-used apps appear near the top.</string>
   <string name="settings_guide_title">Setup guide</string>
   <string name="settings_search_synonyms_guide">onboarding wizard tour introduction import launcher permissions</string>
   <string name="backup_error_other_launcher">DastLauncher can\'t read this encrypted backup from another launcher. Choose “From another launcher” in the setup guide to rebuild your list.</string>
@@ -433,7 +396,6 @@
   <string name="whats_new_title">What\'s new</string>
   <string name="whats_new_in">What\'s new in %1$s</string>
   <string name="whats_new_done">Got it</string>
-  <string name="whats_new_close">Close</string>
   <string name="whats_new_empty">There are no release notes for this version.</string>
   <string name="whats_new_earlier">Earlier changes</string>
   <string name="settings_section_theme">Theme &amp; wallpaper</string>
@@ -444,7 +406,6 @@
   <string name="settings_icon_look_heading">Shape and color</string>
   <string name="settings_about_title">About DastLauncher</string>
   <string name="settings_restart_title">Restart launcher</string>
-  <string name="settings_restart_summary">Have you tried turning it off and on again?</string>
   <string name="settings_search_synonyms_restart">reload refresh relaunch</string>
   <string name="settings_root_theme">Dark theme, dimming</string>
   <string name="settings_root_icons">Icon pack, shape</string>
@@ -459,7 +420,7 @@
   <string name="settings_root_search">Web search, contacts, calculator</string>
   <string name="settings_root_backup">Export, import, reset</string>
   <string name="settings_root_guide">Tour and permissions</string>
-  <string name="settings_root_about">Version, what’s new, restart</string>
+  <string name="settings_root_about">Version, what\'s new, restart</string>
   <string name="settings_icon_packs_heading">Icon packs</string>
   <string name="settings_gesture_row_swipe_right">Swipe row right</string>
   <string name="settings_gesture_row_swipe_left">Swipe row left</string>
@@ -481,8 +442,8 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">Waiting for the weather app</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (recommended)</string>
-  <string name="settings_weather_breezy_setup">In Breezy Weather, go to Settings → External modules → Send Gadgetbridge data. Select DastLauncher, then refresh the forecast.\n\nHere, set Weather app to “%1$s” and leave the shared token unset.</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
+  <string name="settings_weather_breezy_setup">In Breezy Weather, go to Settings › External modules › Send Gadgetbridge data. Select DastLauncher, then refresh the forecast.\n\nHere, set Weather app to “%1$s” and leave the shared token unset.</string>
   <string name="settings_weather_fresh">Up to date</string>
   <string name="settings_weather_outdated">Outdated. Open the weather app.</string>
   <string name="settings_search_synonyms_weather">forecast, temperature, rain, glance, provider</string>

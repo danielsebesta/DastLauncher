@@ -1,26 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="home_mode_on">Zapnut režim %1$s</string>
-  <string name="home_mode_automatic">Automatické přepínání režimů</string>
   <string name="home_mode_unknown_tag">K tomuto štítku není přiřazen žádný režim</string>
-  <string name="home_mode_pinned">Režim %1$s je připnutý. Pokud chcete režimy přepínat podle plánu nebo přes NFC, zvolte „Automaticky“.</string>
+  <string name="home_mode_pinned">Režim %1$s je připnutý. Pokud chcete používat NFC štítky, zvolte „Normální“.</string>
   <string name="home_mode_switcher">Režim: %1$s</string>
   <string name="home_mode_switcher_title">Režim</string>
-  <string name="home_mode_automatic_option">Automaticky</string>
-  <string name="home_mode_automatic_summary">Režimy se přepínají samy</string>
   <string name="home_mode_active">Aktivní</string>
   <string name="home_mode_active_manual">Aktivní, ručně připnutý</string>
   <string name="home_mode_active_until">Aktivní do %1$s</string>
   <string name="home_mode_active_nfc">Aktivní, NFC štítek</string>
   <string name="home_mode_active_dnd">Aktivní, Nerušit</string>
   <string name="home_mode_active_schedule">Aktivní, plán</string>
-  <string name="home_mode_pinned_summary">Připnuto, dokud nezvolíte Automaticky</string>
-  <string name="mode_lifecycle_on">Zapnut režim %1$s</string>
-  <string name="mode_lifecycle_on_pinned">Režim %1$s je zapnutý a ručně připnutý</string>
-  <string name="mode_lifecycle_on_nfc">Zapnut režim %1$s, NFC štítek</string>
-  <string name="mode_lifecycle_on_dnd">Zapnut režim %1$s, Nerušit</string>
-  <string name="mode_lifecycle_on_schedule">Zapnut režim %1$s, plán</string>
-  <string name="mode_lifecycle_automatic">Automatické přepínání režimů</string>
-  <string name="mode_lifecycle_kept_pinned">Režim %1$s je připnutý. Pokud chcete režimy přepínat podle plánu nebo přes NFC, zvolte „Automaticky“.</string>
-  <string name="mode_lifecycle_unknown_tag">K tomuto štítku není přiřazen žádný režim</string>
+  <string name="home_mode_pinned_summary">Připnuto, dokud to nezměníte</string>
+  <string name="home_mode_none">Normální</string>
+  <string name="home_mode_none_summary">Dokud nezačne další režim</string>
+  <string name="home_mode_follow_schedule">Podle plánu</string>
+  <string name="home_mode_follow_dnd">Podle režimu Nerušit</string>
 </resources>

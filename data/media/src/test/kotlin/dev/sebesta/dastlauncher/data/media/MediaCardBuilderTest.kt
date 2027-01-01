@@ -1,14 +1,8 @@
 package dev.sebesta.dastlauncher.data.media
 
-import android.app.PendingIntent
-import android.media.MediaMetadata
-import android.media.session.MediaController
-import android.media.session.PlaybackState
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
 
@@ -82,36 +76,5 @@ class MediaCardBuilderTest {
         builder.reset()
 
         assertNull(builder.visibleKey)
-    }
-
-    private class FakeSessionController(
-        override val packageName: String,
-    ) : SessionController {
-        override val key: String = packageName
-
-        override fun playbackState(): PlaybackState? = null
-
-        override fun metadata(): MediaMetadata? = null
-
-        override fun transportControls(): SessionTransport =
-            object : SessionTransport {
-                override fun play() = Unit
-
-                override fun pause() = Unit
-
-                override fun skipToNext() = Unit
-
-                override fun skipToPrevious() = Unit
-
-                override fun stop() = Unit
-
-                override fun seekTo(positionMs: Long) = Unit
-            }
-
-        override fun sessionActivity(): PendingIntent? = null
-
-        override fun addCallback(callback: MediaController.Callback) = Unit
-
-        override fun removeCallback(callback: MediaController.Callback) = Unit
     }
 }

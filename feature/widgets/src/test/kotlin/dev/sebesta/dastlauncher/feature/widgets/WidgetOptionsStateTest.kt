@@ -16,7 +16,7 @@ class WidgetOptionsStateTest {
     private val configure = ComponentName("dev.example", "dev.example.Configure")
 
     @Test
-    fun `settings and reconfigure appear only when configure activity is declared`() {
+    fun `reconfigure appears only when configure activity is declared`() {
         val withConfigure = providerInfo(configure = configure)
         val withoutConfigure = providerInfo(configure = null)
         val widget = placement(uuid = "w1")
@@ -25,11 +25,8 @@ class WidgetOptionsStateTest {
         val absent = WidgetOptionsState.from(widget, listOf(widget), withoutConfigure)
         val nullInfo = WidgetOptionsState.from(widget, listOf(widget), null)
 
-        assertTrue(present.canOpenSettings)
         assertTrue(present.canReconfigure)
-        assertFalse(absent.canOpenSettings)
         assertFalse(absent.canReconfigure)
-        assertFalse(nullInfo.canOpenSettings)
         assertFalse(nullInfo.canReconfigure)
     }
 
@@ -107,6 +104,16 @@ class WidgetOptionsStateTest {
         assertTrue(WidgetOptionsState.from(inColumn, listOf(inColumn), providerInfo()).offersFullWidth)
         assertFalse(WidgetOptionsState.from(asClock, listOf(asClock), providerInfo()).offersFullWidth)
         assertFalse(WidgetOptionsState.from(inPopup, listOf(inPopup), providerInfo()).offersFullWidth)
+    }
+
+    @Test
+    fun `a popup widget can be resized when its provider allows it`() {
+        val inPopup = placement(uuid = "popup").copy(hostAppKey = "dev.example")
+        val resizable = providerInfo().apply { resizeMode = AppWidgetProviderInfo.RESIZE_VERTICAL }
+        val fixed = providerInfo().apply { resizeMode = AppWidgetProviderInfo.RESIZE_NONE }
+
+        assertTrue(WidgetOptionsState.from(inPopup, listOf(inPopup), resizable).canResize)
+        assertFalse(WidgetOptionsState.from(inPopup, listOf(inPopup), fixed).canResize)
     }
 
     @Test

@@ -17,18 +17,11 @@ internal class FakeLaunchHistory : LaunchHistory {
     override fun topApps(n: Int): Flow<List<LaunchHistoryEntry>> =
         state.map { it.sortedByDescending { entry -> entry.score }.take(n.coerceAtLeast(0)) }
 
-    override fun scoreOf(app: AppKey): Flow<Double> =
-        state.map { entries -> entries.firstOrNull { it.key == app }?.score ?: 0.0 }
-
     override suspend fun recordLaunch(app: AppKey): Boolean {
         recorded += app
         state.value = state.value.filterNot { it.key == app } +
             LaunchHistoryEntry(app, (state.value.firstOrNull { it.key == app }?.score ?: 0.0) + 1, 0L)
         return true
-    }
-
-    override suspend fun forgetApp(app: AppKey) {
-        state.value = state.value.filterNot { it.key == app }
     }
 
     override suspend fun forgetPackage(packageName: String, profile: ProfileKind) {

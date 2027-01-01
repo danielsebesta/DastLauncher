@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
   <string name="glance_action_open_clock">Ouvrir l\'horloge</string>
   <string name="glance_action_open_calendar">Ouvrir l\'agenda</string>
   <string name="glance_action_open_alarm">Ouvrir l\'alarme</string>
   <string name="glance_action_open_battery">Ouvrir les paramètres de la batterie</string>
   <string name="glance_action_open_event">Ouvrir l\'événement</string>
   <string name="glance_action_allow_calendar">Autoriser l\'accès à l\'agenda</string>
-  <string name="glance_action_open_menu">Ouvrir le menu de l\'accueil</string>
+  <string name="glance_action_open_menu">Ouvrir le menu de l\'horloge et de l\'en-tête</string>
   <string name="glance_action_open_search">Ouvrir la recherche</string>
   <string name="glance_action_lock_screen">Verrouiller l\'écran</string>
   <string name="glance_action_open_app">Ouvrir l\'appli</string>
 
-  <string name="glance_menu_title">Menu de l\'accueil</string>
+  <string name="glance_menu_title">Horloge et en-tête</string>
   <string name="glance_menu_clock_style">Style de l\'horloge</string>
   <string name="glance_menu_clock_style_default">Par défaut</string>
   <string name="glance_menu_clock_style_bold">Deux lignes en gras</string>
@@ -27,19 +27,16 @@
   <string name="glance_dot_matrix_brightness">Luminosité des points</string>
   <string name="glance_dot_matrix_dot_size">Taille des points</string>
   <string name="glance_dot_matrix_seconds">Afficher les secondes</string>
-  <string name="glance_dot_matrix_seconds_summary">Les secondes s\'affichent en petits points après les minutes</string>
   <string name="glance_dot_matrix_date">Afficher la date en points</string>
-  <string name="glance_dot_matrix_date_summary">La date s\'affiche en points sous l\'heure</string>
   <string name="glance_dot_matrix_percent">%1$d\u00A0%%</string>
   <string name="glance_menu_calendar">Agenda</string>
   <string name="glance_menu_calendar_summary">Afficher le prochain événement</string>
-  <string name="glance_menu_add_widget">Ajouter un widget personnalisé</string>
+  <string name="glance_menu_add_widget">Ajouter un widget</string>
   <string name="glance_menu_move_resize_widget">Déplacer ou redimensionner le widget</string>
   <string name="glance_menu_show_media">Afficher le lecteur multimédia</string>
-  <string name="glance_menu_battery_percentage">Afficher le pourcentage de batterie</string>
+  <string name="glance_menu_battery_percentage">Pourcentage de batterie</string>
   <string name="glance_menu_battery_percentage_summary">Toujours afficher le pourcentage de batterie dans l\'en-tête</string>
   <string name="glance_menu_move_block">Déplacer l\'horloge et les favoris</string>
-  <string name="glance_menu_go_to_favourites">Aller aux favoris</string>
   <string name="glance_menu_settings">Paramètres de DastLauncher</string>
 
   <string name="glance_slot_alarm">Alarme %1$s</string>
@@ -67,7 +64,6 @@
   <string name="glance_summary_work">Travail</string>
   <string name="glance_summary_open_failed">Impossible d\'ouvrir la notification</string>
   <string name="glance_summary_empty_title">Aucune notification</string>
-  <string name="glance_summary_empty_message">Rien de nouveau pour le moment.</string>
   <string name="glance_summary_access_message">Activez l\'accès aux notifications pour afficher votre résumé ici</string>
   <string name="glance_summary_access_allow">Autoriser</string>
   <string name="glance_summary_access_not_now">Plus tard</string>
@@ -80,13 +76,10 @@
   </plurals>
   <string name="glance_summary_show_less">Afficher moins</string>
   <string name="glance_summary_close">Fermer le résumé</string>
-  <string name="glance_summary_close_and_schedule">Fermer et programmer le prochain résumé</string>
   <string name="glance_summary_next_at">Prochain résumé à %1$s</string>
   <string name="glance_summary_schedule_hint">Aux heures choisies, une notification silencieuse indique uniquement le nombre de notifications non lues.</string>
   <string name="glance_summary_channel_name">Résumé des notifications</string>
   <string name="glance_summary_channel_description">Notification silencieuse indiquant le nombre de notifications non lues</string>
-  <string name="glance_schedule_title">Résumé quotidien</string>
-  <string name="glance_schedule_explanation">Une notification silencieuse indique uniquement le nombre de notifications non lues. Touchez-la pour ouvrir le résumé.</string>
   <string name="glance_schedule_turn_on">Activer</string>
   <string name="glance_schedule_cancel">Annuler</string>
   <string name="glance_schedule_permission_denied">Les notifications sont désactivées pour DastLauncher. Activez-les dans les paramètres pour utiliser les résumés.</string>
@@ -127,7 +120,6 @@
   <string name="glance_bluetooth_battery_percent">Batterie %1$d\u00A0%%</string>
   <string name="glance_bluetooth_edit_title">Nom et icône</string>
   <string name="glance_bluetooth_alias">Nom</string>
-  <string name="glance_bluetooth_alias_summary">Affiché à la place du nom de l\'appareil</string>
   <string name="glance_bluetooth_icon">Icône</string>
   <string name="glance_bluetooth_icon_automatic">Automatique</string>
   <string name="glance_bluetooth_save">Enregistrer</string>
@@ -151,7 +143,7 @@
   <string name="glance_steps_privacy_title">Le nombre de pas reste sur ce téléphone</string>
   <string name="glance_steps_privacy_reads">DastLauncher lit le nombre de pas du jour et l\'affiche à côté de la date. Il ne lit rien d\'autre dans Santé Connect et n\'y écrit rien.</string>
   <string name="glance_steps_privacy_memory">Ce nombre reste en mémoire tant que l\'écran d\'accueil est ouvert. Il n\'est ni enregistré, ni inclus dans les sauvegardes, ni envoyé. DastLauncher n\'a pas accès à Internet.</string>
-  <string name="glance_steps_privacy_off">Vous pouvez masquer le nombre de pas dans le menu de l\'accueil ou retirer l\'autorisation dans Santé\u00a0Connect.</string>
+  <string name="glance_steps_privacy_off">Vous pouvez désactiver les pas dans Paramètres › Horloge et en-tête ou retirer l\'autorisation dans Santé\u00a0Connect.</string>
   <string name="glance_steps_privacy_close">Compris</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s pas</item>
@@ -168,7 +160,7 @@
   <string name="glance_weather_storm">Orage</string>
   <string name="glance_weather_fog">Brouillard</string>
   <string name="glance_menu_weather">Météo</string>
-  <string name="glance_menu_weather_summary">Afficher la météo fournie par une appli compatible</string>
+  <string name="glance_menu_weather_summary">Depuis une appli météo compatible</string>
   <string name="glance_mode_until">%1$s jusqu\'à %2$s</string>
   <string name="glance_action_change_mode">Changer de mode</string>
 </resources>

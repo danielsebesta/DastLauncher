@@ -9,10 +9,10 @@ internal class AndroidNotificationShadeOpener(
     private val quickSettingsCall: () -> Boolean = {
         invokePanelMethod(context.applicationContext, "expandSettingsPanel")
     },
-) : NotificationShadeOpener {
-    override fun open(): Boolean = runCatching(call).getOrDefault(false)
+) {
+    fun open(): Boolean = runCatching(call).getOrDefault(false)
 
-    override fun openQuickSettings(): Boolean = runCatching(quickSettingsCall).getOrDefault(false)
+    fun openQuickSettings(): Boolean = runCatching(quickSettingsCall).getOrDefault(false)
 
     private companion object {
         fun invokePanelMethod(context: Context, methodName: String): Boolean {

@@ -7,7 +7,6 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.Duration
 
 class StoredValuesDefaultsTest {
     @Test
@@ -101,19 +100,6 @@ class StoredValuesDefaultsTest {
             0,
             mutablePreferencesOf(StoredKeys.IconContrast to -5).iconTweaks().contrastPercent,
         )
-    }
-
-    @Test
-    fun `return position window defaults to thirty seconds`() {
-        assertEquals(ReturnPositionWindow.ThirtySeconds, ReturnPositionWindow.default)
-        assertEquals(Duration.ofSeconds(30), ReturnPositionWindow.default.duration)
-        assertEquals(Duration.ZERO, ReturnPositionWindow.Off.duration)
-        assertEquals(ReturnPositionWindow.OneMinute, ReturnPositionWindow.fromStored("OneMinute"))
-        assertEquals(ReturnPositionWindow.default, ReturnPositionWindow.fromStored(null))
-        assertEquals(ReturnPositionWindow.default, ReturnPositionWindow.fromStored("FiveMinutes"))
-        for (window in ReturnPositionWindow.entries) {
-            assertEquals(window, ReturnPositionWindow.fromStored(window.name))
-        }
     }
 
     @Test

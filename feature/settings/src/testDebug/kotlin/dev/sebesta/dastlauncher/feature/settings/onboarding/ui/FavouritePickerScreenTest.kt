@@ -47,7 +47,7 @@ internal class FavouritePickerScreenTest {
     @Test
     fun tickingARowAndFinishingReportTheirEvents() {
         composeRule.setContent {
-            DastLauncherTheme { FavouritePickerScreen(state, { events.add(it) }, "Choose apps") }
+            DastLauncherTheme { FavouritePickerScreen(state, { events.add(it) }, text = "Choose apps") }
         }
 
         composeRule.onNodeWithText("Phone").assertIsOn()
@@ -68,7 +68,7 @@ internal class FavouritePickerScreenTest {
     @Test
     fun typingInTheSearchFieldReportsTheQuery() {
         composeRule.setContent {
-            DastLauncherTheme { FavouritePickerScreen(state, { events.add(it) }, "Choose apps") }
+            DastLauncherTheme { FavouritePickerScreen(state, { events.add(it) }, text = "Choose apps") }
         }
 
         composeRule.onNodeWithText("Search apps").performTextInput("map")
@@ -88,7 +88,7 @@ internal class FavouritePickerScreenTest {
             ),
         )
         composeRule.setContent {
-            DastLauncherTheme { FavouritePickerScreen(withSuggestions, { events.add(it) }, "Choose apps") }
+            DastLauncherTheme { FavouritePickerScreen(withSuggestions, { events.add(it) }, text = "Choose apps") }
         }
 
         composeRule.onNodeWithText("Suggested").assertExists()
@@ -101,7 +101,7 @@ internal class FavouritePickerScreenTest {
     @Test
     fun nothingTickedKeepsTheWayHomeLocked() {
         composeRule.setContent {
-            DastLauncherTheme { FavouritePickerScreen(state.copy(selectedCount = 0), {}, "Choose apps") }
+            DastLauncherTheme { FavouritePickerScreen(state.copy(selectedCount = 0), {}, text = "Choose apps") }
         }
 
         composeRule.onNodeWithText("Go to my home screen").assertIsNotEnabled()

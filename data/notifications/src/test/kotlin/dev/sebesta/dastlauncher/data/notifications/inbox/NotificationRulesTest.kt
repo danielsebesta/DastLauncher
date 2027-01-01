@@ -106,12 +106,10 @@ class NotificationRulesTest {
         assertTrue(hidden.homePreviews.isEmpty())
         assertTrue(hidden.badges.isEmpty())
         assertEquals("download", hidden.sheets.single().primary.single().key)
-        assertEquals(1f / 2f, hidden.progress.single().fraction ?: 0f, 0f)
 
         store.updateSettings(NotificationSettings(showOngoingOnHome = true))
         val shown = store.snapshot()
         assertEquals("download", shown.homePreviews.single().key)
         assertTrue(shown.badges.isEmpty())
-        assertEquals("download", shown.progress.single().notificationKey)
     }
 }

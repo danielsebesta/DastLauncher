@@ -3,13 +3,11 @@ package dev.sebesta.dastlauncher.data.usage
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
-import kotlinx.coroutines.flow.catch
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.io.IOException
 import java.util.Base64
 
 private const val RECORD_PREFIX = "usage_"
@@ -26,9 +24,7 @@ internal class DataStoreUsageStore(
     private val mutex = Mutex()
     private var decoded: Pair<Preferences, Map<UsageKey, UsageRecord>>? = null
 
-    private val preferences = store.data.catch { cause ->
-        if (cause is IOException) emit(emptyPreferences()) else throw cause
-    }
+    private val preferences = store.readableData()
 
     override suspend fun snapshot(): UsageSnapshot = mutex.withLock {
         val halfLife = speed().halfLifeDays

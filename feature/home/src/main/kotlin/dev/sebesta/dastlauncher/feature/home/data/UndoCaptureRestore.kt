@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.UndoFolderMembership
 import dev.sebesta.dastlauncher.core.model.UndoTarget
 import dev.sebesta.dastlauncher.data.apps.libraryKey
+import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
@@ -15,8 +16,6 @@ import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.feature.home.UndoRestorePort
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
-import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 fun Folder.toFolderDeletedAction(favourites: List<FavouriteItem>): PendingUndoAction.FolderDeleted =
     PendingUndoAction.FolderDeleted(
@@ -94,7 +93,7 @@ internal fun UndoTarget.toLibraryTarget(): LibraryTarget = when (this) {
     is UndoTarget.App -> LibraryTarget.App(entry.toAppKey())
 
     is UndoTarget.Shortcut -> LibraryTarget.Shortcut(
-        ShortcutKey(packageName = packageName, shortcutId = shortcutId, profile = profileKind.toStoredProfile()),
+        ShortcutKey(packageName = packageName, shortcutId = shortcutId, profile = profileKind.storedProfile()),
     )
 }
 
@@ -107,7 +106,6 @@ private fun FavouriteItem.matches(target: LibraryTarget): Boolean = when {
 class LibraryUndoRestore(
     private val store: HomeLibrarySource,
     private val restoreSuggestion: suspend (AppKey) -> Unit = {},
-    private val onCommitted: suspend (PendingUndoAction) -> Unit = {},
 ) : UndoRestorePort {
     override suspend fun restore(action: PendingUndoAction): Boolean = when (action) {
         is PendingUndoAction.FolderDeleted -> store.restoreFolder(
@@ -123,7 +121,7 @@ class LibraryUndoRestore(
         }
 
         is PendingUndoAction.AppHidden ->
-            store.setHiddenLevel(action.entry.toAppKey(), action.previousLevel.toStoredLevel())
+            store.setHiddenLevel(action.entry.toAppKey(), action.previousLevel)
 
         is PendingUndoAction.FavouriteRemoved -> {
             val target = action.target.toLibraryTarget()
@@ -138,6 +136,4 @@ class LibraryUndoRestore(
             restored
         }
     }
-
-    override suspend fun committed(action: PendingUndoAction) = onCommitted(action)
 }

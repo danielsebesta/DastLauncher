@@ -12,28 +12,17 @@ object IconPickerSearch {
     private const val SYNONYM_CONTAINS = 5
     private const val GLOB = 6
     private const val NO_MATCH = Int.MAX_VALUE
-    private const val PREFERRED_BOOST = 1
 
-    fun search(
-        items: List<IconPickerItem>,
-        query: String,
-        preferredTerms: List<String> = emptyList(),
-    ): List<IconPickerItem> {
+    fun search(items: List<IconPickerItem>, query: String): List<IconPickerItem> {
         val trimmed = query.trim()
         if (trimmed.isEmpty()) return items
-        val preferred = preferredTerms.map(::normalize).filter { it.isNotEmpty() }.toSet()
         val glob = Glob.parse(trimmed)
         val queryWords = normalize(trimmed).split(' ').filter { it.isNotEmpty() }
         if (glob == null && queryWords.isEmpty()) return items
         return items
             .mapIndexedNotNull { index, item ->
                 val rank = rankOf(item, queryWords, glob) ?: return@mapIndexedNotNull null
-                val boosted = if (rank > EXACT && isPreferred(item, preferred)) {
-                    maxOf(EXACT, rank - PREFERRED_BOOST)
-                } else {
-                    rank
-                }
-                Ranked(item, boosted, index)
+                Ranked(item, rank, index)
             }
             .sortedWith(compareBy<Ranked> { it.rank }.thenBy { it.index })
             .map { it.item }
@@ -65,14 +54,6 @@ object IconPickerSearch {
             if (rank > worst) worst = rank
         }
         return worst
-    }
-
-    private fun isPreferred(item: IconPickerItem, preferred: Set<String>): Boolean {
-        if (preferred.isEmpty()) return false
-        val words = (listOf(item.label) + item.searchTerms)
-            .flatMap { normalize(it).split(' ') }
-            .filter { it.isNotEmpty() }
-        return words.any { it in preferred }
     }
 
     internal fun normalize(text: String): String {

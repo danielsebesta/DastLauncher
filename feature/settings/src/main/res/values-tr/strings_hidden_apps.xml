@@ -3,7 +3,6 @@
   <string name="settings_hidden_apps_title">Gizli uygulamalar</string>
   <string name="settings_hidden_apps_none">Gizli uygulama yok</string>
   <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, gizle, göster, görünmez, gizli</string>
-  <string name="settings_hidden_apps_intro">Nerede görüneceğini seçmek için bir uygulamaya dokunun. Her yerde gizlenen uygulamalar yalnızca burada bulunur.</string>
   <string name="settings_hidden_apps_level_search_only">Uygulama listesinde gizli, aramada bulunur</string>
   <string name="settings_hidden_apps_level_never">Her yerde gizli</string>
   <string name="settings_hidden_apps_summary_work">%1$s, iş profili</string>

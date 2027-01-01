@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.shortcuts
 
 import android.graphics.Bitmap
+import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -118,6 +119,17 @@ class PlatformShortcutRepositoryTest {
     }
 
     @Test
+    fun aSymbolIsReadOnlyForTheHomeAppAndARunningProfile() = runTest {
+        val repository = repository()
+        repository.symbol(app(), "a")
+        repository.symbol(app().copy(isProfilePaused = true), "b")
+        platform.host = false
+        repository.symbol(app(), "c")
+
+        assertEquals(listOf("a"), platform.symbolReads)
+    }
+
+    @Test
     fun aPausedProfileReadsAsEmptyAndItsCachedRowsLeave() = runTest {
         val repository = repository()
         platform.shortcuts = listOf(shortcut("a"))
@@ -214,6 +226,7 @@ class PlatformShortcutRepositoryTest {
         var queries = 0
         var shortcutAvailable = true
         val started = mutableListOf<Pair<AppEntryId, String>>()
+        val symbolReads = mutableListOf<String>()
         val iconReads = mutableListOf<Pair<String, Int>>()
         val pinChecks = mutableListOf<Pair<AppEntryId, String>>()
         val pinnedSets = mutableListOf<Pair<AppEntryId, List<String>>>()
@@ -242,6 +255,11 @@ class PlatformShortcutRepositoryTest {
 
         override fun icon(app: AppEntryId, shortcutId: String, sizePx: Int): Bitmap? {
             iconReads += shortcutId to sizePx
+            return null
+        }
+
+        override fun symbol(app: AppEntryId, shortcutId: String): Drawable? {
+            symbolReads += shortcutId
             return null
         }
 

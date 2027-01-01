@@ -6,12 +6,12 @@
   <string name="glance_action_open_battery">Accu-instellingen openen</string>
   <string name="glance_action_open_event">De afspraak openen</string>
   <string name="glance_action_allow_calendar">Toegang tot je agenda toestaan</string>
-  <string name="glance_action_open_menu">Startschermmenu openen</string>
+  <string name="glance_action_open_menu">Menu voor klok en bovenbalk openen</string>
   <string name="glance_action_open_search">Zoeken openen</string>
   <string name="glance_action_lock_screen">Het scherm vergrendelen</string>
   <string name="glance_action_open_app">De app openen</string>
 
-  <string name="glance_menu_title">Startschermmenu</string>
+  <string name="glance_menu_title">Klok en bovenbalk</string>
   <string name="glance_menu_clock_style">Klokstijl</string>
   <string name="glance_menu_clock_style_default">Standaard</string>
   <string name="glance_menu_clock_style_bold">Vet op twee regels</string>
@@ -27,19 +27,16 @@
   <string name="glance_dot_matrix_brightness">Helderheid van de punten</string>
   <string name="glance_dot_matrix_dot_size">Puntgrootte</string>
   <string name="glance_dot_matrix_seconds">Seconden tonen</string>
-  <string name="glance_dot_matrix_seconds_summary">Seconden in kleinere punten na de minuten</string>
   <string name="glance_dot_matrix_date">Datum in punten tonen</string>
-  <string name="glance_dot_matrix_date_summary">Toon de datum onder de tijd als een patroon van stippen in plaats van tekst</string>
   <string name="glance_dot_matrix_percent">%1$d %%</string>
   <string name="glance_menu_calendar">Agenda</string>
   <string name="glance_menu_calendar_summary">Volgende afspraak tonen</string>
-  <string name="glance_menu_add_widget">Aangepaste widget toevoegen</string>
+  <string name="glance_menu_add_widget">Widget toevoegen</string>
   <string name="glance_menu_move_resize_widget">Widget verplaatsen of formaat wijzigen</string>
   <string name="glance_menu_show_media">Mediaspeler tonen</string>
   <string name="glance_menu_battery_percentage">Accupercentage tonen</string>
   <string name="glance_menu_battery_percentage_summary">Accupercentage altijd bovenaan tonen</string>
   <string name="glance_menu_move_block">Klok en favorieten verplaatsen</string>
-  <string name="glance_menu_go_to_favourites">Naar favorieten gaan</string>
   <string name="glance_menu_settings">DastLauncher-instellingen</string>
 
   <string name="glance_slot_alarm">Wekker %1$s</string>
@@ -66,7 +63,6 @@
   <string name="glance_summary_work">Werk</string>
   <string name="glance_summary_open_failed">Kan de melding niet openen</string>
   <string name="glance_summary_empty_title">Geen meldingen</string>
-  <string name="glance_summary_empty_message">Je bent helemaal bij.</string>
   <string name="glance_summary_access_message">Zet toegang tot meldingen aan om hier een overzicht te zien.</string>
   <string name="glance_summary_access_allow">Toestaan</string>
   <string name="glance_summary_access_not_now">Niet nu</string>
@@ -78,13 +74,10 @@
   </plurals>
   <string name="glance_summary_show_less">Minder tonen</string>
   <string name="glance_summary_close">Overzicht sluiten</string>
-  <string name="glance_summary_close_and_schedule">Sluiten en volgend overzicht plannen</string>
   <string name="glance_summary_next_at">Volgend overzicht om %1$s</string>
   <string name="glance_summary_schedule_hint">Op de gekozen tijden krijg je één stille melding met het aantal ongelezen meldingen.</string>
   <string name="glance_summary_channel_name">Meldingsoverzicht</string>
   <string name="glance_summary_channel_description">Stille melding met het aantal ongelezen meldingen</string>
-  <string name="glance_schedule_title">Dagelijks overzicht</string>
-  <string name="glance_schedule_explanation">In de stille melding staat alleen hoeveel ongelezen meldingen je hebt en van hoeveel apps. Tik erop om het volledige overzicht te openen.</string>
   <string name="glance_schedule_turn_on">Aanzetten</string>
   <string name="glance_schedule_cancel">Annuleren</string>
   <string name="glance_schedule_permission_denied">Meldingen voor DastLauncher staan uit. Zet ze aan in de instellingen om geplande overzichten te krijgen.</string>
@@ -123,7 +116,6 @@
   <string name="glance_bluetooth_battery_percent">Accu %1$d %%</string>
   <string name="glance_bluetooth_edit_title">Naam en pictogram</string>
   <string name="glance_bluetooth_alias">Naam</string>
-  <string name="glance_bluetooth_alias_summary">Wordt getoond in plaats van de apparaatnaam</string>
   <string name="glance_bluetooth_icon">Pictogram</string>
   <string name="glance_bluetooth_icon_automatic">Automatisch</string>
   <string name="glance_bluetooth_save">Opslaan</string>
@@ -147,7 +139,7 @@
   <string name="glance_steps_privacy_title">Je stappen blijven op deze telefoon</string>
   <string name="glance_steps_privacy_reads">DastLauncher leest alleen het aantal stappen van vandaag uit Health Connect en toont dit naast de datum. De app schrijft niets naar Health Connect.</string>
   <string name="glance_steps_privacy_memory">Het aantal stappen blijft alleen in het geheugen zolang je startscherm open is. DastLauncher slaat dit aantal niet op, neemt het niet op in back-ups en verstuurt het nooit. De app heeft geen internettoegang.</string>
-  <string name="glance_steps_privacy_off">Je kunt je stappen verbergen via het startschermmenu of de toegang intrekken in Health Connect.</string>
+  <string name="glance_steps_privacy_off">Je kunt je stappen uitzetten via Instellingen › Klok en bovenbalk of de toegang intrekken in Health Connect.</string>
   <string name="glance_steps_privacy_close">Begrepen</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s stap</item>
@@ -163,7 +155,7 @@
   <string name="glance_weather_storm">Onweer</string>
   <string name="glance_weather_fog">Mist</string>
   <string name="glance_menu_weather">Weer</string>
-  <string name="glance_menu_weather_summary">Weer uit een ondersteunde weer-app tonen</string>
+  <string name="glance_menu_weather_summary">Uit een weer-app</string>
   <string name="glance_mode_until">%1$s tot %2$s</string>
   <string name="glance_action_change_mode">Modus wijzigen</string>
 </resources>

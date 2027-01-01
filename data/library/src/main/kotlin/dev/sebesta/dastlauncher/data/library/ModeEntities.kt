@@ -2,13 +2,14 @@ package dev.sebesta.dastlauncher.data.library
 
 import androidx.room3.ColumnInfo
 import androidx.room3.Entity
+import androidx.room3.PrimaryKey
 import dev.sebesta.dastlauncher.core.model.ModeEntryList
 import dev.sebesta.dastlauncher.core.model.ModeEntryRecord
 import dev.sebesta.dastlauncher.core.model.ModeRecord
 
 @Entity(tableName = "mode")
 internal data class ModeEntity(
-    @androidx.room3.PrimaryKey val id: String,
+    @PrimaryKey val id: String,
     val name: String,
     val position: Int,
     val wallpaperRef: String?,
@@ -18,6 +19,7 @@ internal data class ModeEntity(
     val nfcTagId: String?,
     @ColumnInfo(defaultValue = "0") val followsDoNotDisturb: Boolean,
     val background: String?,
+    @ColumnInfo(defaultValue = "0") val monochrome: Boolean,
 ) {
     override fun toString(): String =
         "ModeEntity(position=$position, scheduled=${scheduleDays != null}, nfc=${nfcTagId != null}, " +
@@ -50,6 +52,7 @@ internal fun ModeRecord.toEntity(): ModeEntity = ModeEntity(
     nfcTagId = nfcTagId,
     followsDoNotDisturb = followsDoNotDisturb,
     background = background,
+    monochrome = monochrome,
 )
 
 internal fun ModeEntity.toRecord(): ModeRecord = ModeRecord(
@@ -63,6 +66,7 @@ internal fun ModeEntity.toRecord(): ModeRecord = ModeRecord(
     nfcTagId = nfcTagId,
     followsDoNotDisturb = followsDoNotDisturb,
     background = background,
+    monochrome = monochrome,
 )
 
 internal fun ModeEntryRecord.toEntity(): ModeEntryEntity = ModeEntryEntity(

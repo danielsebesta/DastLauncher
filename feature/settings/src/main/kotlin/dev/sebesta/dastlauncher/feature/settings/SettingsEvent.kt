@@ -73,6 +73,10 @@ sealed interface SettingsEvent {
 
     data object BluetoothDeviceRequested : SettingsEvent
 
+    data class NextEventChanged(val on: Boolean) : SettingsEvent
+
+    data class BatteryPercentageChanged(val on: Boolean) : SettingsEvent
+
     data class StepsChanged(val on: Boolean) : SettingsEvent
 
     data class WeatherEnabledChanged(val on: Boolean) : SettingsEvent

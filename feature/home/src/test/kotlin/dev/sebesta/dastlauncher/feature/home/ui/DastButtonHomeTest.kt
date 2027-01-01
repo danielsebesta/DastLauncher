@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -66,13 +67,7 @@ class DastButtonHomeTest {
             event is HomeEvent.AppListOpenChanged
         if (!settleSignal) events += event
         when (event) {
-            HomeEvent.CornerActionsRequested -> state = state.copy(cornerActionsOpen = true)
-
             HomeEvent.DastButtonChooserRequested -> state = state.copy(dastChooserOpen = true)
-
-            HomeEvent.CornerActionsDismissed, HomeEvent.OpenAppListRequested ->
-                state = state.copy(cornerActionsOpen = false)
-
             else -> Unit
         }
     }
@@ -107,15 +102,12 @@ class DastButtonHomeTest {
     }
 
     @Test
-    fun aQuickActionsTapOpensTheSheetAndTheSheetShowsItsActions() {
+    fun aTapSetToTheHomeMenuAsksForIt() {
         show(DastButtonState(tap = DastButtonAction.QuickActions))
 
         button().assertIsDisplayed().performClick()
 
-        assertEquals(listOf(HomeEvent.CornerActionsRequested), events)
-        assertTrue(state.cornerActionsOpen)
-        compose.onNodeWithText(string(R.string.home_corner_actions)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_action_search)).assertIsDisplayed()
+        assertEquals(listOf(HomeEvent.HomeMenuRequested), events)
     }
 
     @Test
@@ -126,7 +118,7 @@ class DastButtonHomeTest {
 
         assertEquals(listOf(HomeEvent.DastButtonChooserRequested), events)
         compose.onNodeWithTag(HomeTestTags.DAST_CHOOSER).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_dast_chooser_current)).assertIsDisplayed()
+        compose.onNode(hasStateDescription(string(R.string.home_dast_chooser_current))).assertIsDisplayed()
     }
 
     @Test

@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.PauseCircle
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
@@ -28,7 +27,6 @@ internal fun SegmentedCardGroupScope.appSheetSwitches(
     item {
         SettingsSwitchRow(
             title = stringResource(R.string.apppopup_pause_before_opening),
-            summary = stringResource(R.string.apppopup_pause_before_opening_summary),
             checked = content.pauseBeforeOpening,
             onCheckedChange = { onEvent(AppPopupEvent.SetPauseBeforeOpening(it)) },
             icon = rememberVectorPainter(Icons.Outlined.PauseCircle),

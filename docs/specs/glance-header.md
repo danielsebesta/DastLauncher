@@ -47,7 +47,7 @@ Tapping the time, date or slot opens the right app at once. The header does not 
 
 ### 2.2 Tap targets and quick settings
 
-Every item opens exactly one target of its own and vibrates lightly when it does. A failed start (`ActivityNotFoundException`, `SecurityException`) moves on to the next target in the list.
+Every item opens exactly one target of its own. A failed start (`ActivityNotFoundException`, `SecurityException`) moves on to the next target in the list.
 
 4. **Clock tap:** launches the target chosen in `"Clock tap opens"`. Default: the system Clock app via `AlarmClock.ACTION_SHOW_ALARMS`, then `AlarmClock.ACTION_SHOW_TIMERS`.
 5. **Date tap:** launches the target chosen in `"Date tap opens"`. Default: today in the Calendar app via `CalendarContract.CONTENT_URI/time/<now>`, then any Calendar app via `Intent.makeMainSelectorActivity(ACTION_MAIN, CATEGORY_APP_CALENDAR)`.
@@ -60,7 +60,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 8. Not built yet: the timer tap (section 9).
 9. Not built yet: a search button in the header (section 9).
 10. **Unavailable target:** every tap tries its targets in order and stops at the first one that starts. If an app that the user chose is gone, the tap falls back to the default target of that line. The user's choice stays saved, so reinstalling the app brings it back. If nothing resolves, Home stays open and nothing happens.
-11. **Long-press:** long-pressing the header (clock, date or a line under it) opens its "Home menu" sheet. In order, it has: "Clock style", "Move clock and favorites" ([home-and-rail.md](home-and-rail.md) rule 3), "Calendar" (the next event), "Add custom widget", "Move or resize widget" (with a widget on Home), "Show media player" (while there is a player), "Bluetooth device", "Steps" (where available), "Weather", "Show battery percentage", "Notification summary", "Go to favorites" and "DastLauncher settings".
+11. **Long-press:** long-pressing the header (clock, date or a line under it) opens the "Clock & header" sheet. In order, it has: "Clock style", "Move clock and favorites" ([home-and-rail.md](home-and-rail.md) rule 3), "Calendar" (the next event), "Add widget", "Move or resize widget" (with a widget on Home), "Show media player" (while there is a player), "Bluetooth device", "Steps" (where available), "Weather", "Show battery percentage", "Notification summary" and "DastLauncher settings".
 
 ### 2.3 How the header adapts
 
@@ -90,7 +90,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 
 ### 2.6 Bluetooth device line
 
-- **Off by default.** The home menu sheet has a "Bluetooth device" switch. Turning it on asks for
+- **Off by default.** The Clock & header sheet has a "Bluetooth device" switch. Turning it on asks for
   `BLUETOOTH_CONNECT` on Android 12+ (below that, the normal `BLUETOOTH` permission, capped at API 30,
   needs no prompt). No scanning, no location, no `INTERNET`: only devices that are already connected are named.
   The same sheet opens from Settings > Clock & header.
@@ -105,7 +105,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
   - It collapses when the switch is off, nothing is connected, or the pinned device is not connected.
   - Tapping it opens Bluetooth settings (`Settings.ACTION_BLUETOOTH_SETTINGS`, then Settings).
   - The menu's "Choose device" row, or the line's "Choose Bluetooth device" TalkBack action, opens the picker sheet.
-  - A long-press opens the home menu.
+  - A long-press opens the Clock & header sheet.
 - **Source:** no polling.
   - On resume, the connected devices are read once: bonded devices that the system reports as connected, the devices of
     the headset, A2DP, hearing-aid and LE Audio profiles (each profile proxy is closed as soon as it answers), and GATT.
@@ -152,7 +152,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 
 ### 2.7 Steps
 
-- **Off by default.** The home menu and Settings > Clock & header have a "Steps" switch with the line "Today's steps from Health
+- **Off by default.** The Clock & header sheet and Settings > Clock & header have a "Steps" switch with the line "Today's steps from Health
   Connect". It is offered only where Health Connect is part of the system (Android 14 and newer). Elsewhere the switch,
   its search result and the item do not exist.
 - **Place.** The number follows the date on the same line, behind the Material Symbols "steps" shoe: "Tue, Dec 22" and "6,240 steps". When the
@@ -172,7 +172,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
     wins. The apps are compared once an hour and again when they change.
   - Steps counted by the phone itself have no app, so the tap opens Health Connect, then the system settings.
   - The name of the app stays in memory with the number.
-  - A long-press opens the home menu.
+  - A long-press opens the Clock & header sheet.
 - **Privacy.** The number is health data. It is kept in memory only and is never stored, logged or exported; the state that
   holds it does not print it. Only the switch is stored, and it is not part of a backup, because the new phone has to
   ask again.
@@ -209,8 +209,8 @@ The settings are in **Settings > Clock & header** and in the header's long-press
 | Bluetooth device | Both | Switch and device picker | Off |
 | Steps | Both, only where Health Connect is part of the system | Switch | Off |
 | Weather | Both; the app, the shared token and the unit are in Settings | Switch | Off |
-| Calendar (the next event) | Menu | Switch | Off |
-| Show battery percentage | Menu | Switch: off shows the battery only when charging, low or in Battery Saver | Off |
+| Calendar (the next event) | Both | Switch | Off |
+| Show battery percentage | Both | Switch: off shows the battery only when charging, low or in Battery Saver | Off |
 
 ## 5. Accessibility
 

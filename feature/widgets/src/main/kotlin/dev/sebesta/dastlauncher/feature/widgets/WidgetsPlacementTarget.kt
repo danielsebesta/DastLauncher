@@ -2,12 +2,12 @@ package dev.sebesta.dastlauncher.feature.widgets
 
 @Suppress("TooManyFunctions")
 internal interface WidgetsPlacementTarget {
-    fun openOptions(uuid: String?)
+    fun openOptions(uuid: String)
     fun closeOptions()
     fun startResize()
     fun resizeHeight(heightDp: Int)
     fun finishResize()
-    fun openWidgetConfigure(isSettings: Boolean)
+    fun openWidgetConfigure()
 
     fun setReplacesClock(uuid: String?, replacesClock: Boolean)
     fun setFillsScreen(uuid: String?, fillsScreen: Boolean)

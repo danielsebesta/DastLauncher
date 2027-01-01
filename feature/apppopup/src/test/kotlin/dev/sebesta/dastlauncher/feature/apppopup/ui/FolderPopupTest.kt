@@ -144,4 +144,24 @@ class FolderPopupTest {
 
         assertTrue(events.contains(AppPopupEvent.Close))
     }
+
+    @Test
+    fun theRenameSheetSlidesAwayAfterDone() {
+        show()
+        compose.onNodeWithText(string(R.string.apppopup_rename)).performClick()
+        compose.waitForIdle()
+        val done = compose.onNodeWithText(string(R.string.apppopup_done), useUnmergedTree = true)
+        val open = done.fetchSemanticsNode().positionOnScreen.y
+
+        compose.mainClock.autoAdvance = false
+        done.performClick()
+        repeat(6) { compose.mainClock.advanceTimeByFrame() }
+
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.Rename("Work")), events)
+        assertTrue(done.fetchSemanticsNode().positionOnScreen.y > open)
+
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        done.assertDoesNotExist()
+    }
 }

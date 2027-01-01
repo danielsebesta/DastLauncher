@@ -4,7 +4,6 @@ class HomePressResolver {
     private var lastBindingRunAtMs: Long? = null
 
     fun onHomePressed(situation: HomePressSituation, nowMs: Long): HomePressResult = when (situation) {
-        HomePressSituation.SettingsOrOnboardingOpen -> HomePressResult.ReturnToHomeClosingSettings
         HomePressSituation.OverlayOpen -> HomePressResult.CloseOverlaysToHome
         HomePressSituation.ReturningFromElsewhere -> HomePressResult.ShowHomeAtRest
         HomePressSituation.HomeAtRestAlreadyInFront -> homeBinding(nowMs)

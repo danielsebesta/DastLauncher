@@ -8,10 +8,6 @@ sealed interface PopupNotice {
 
     data object RemovedFromFavourites : PopupNotice
 
-    data object FolderDeleted : PopupNotice
-
-    data class Unavailable(val name: String) : PopupNotice
-
     data class Failed(val message: String) : PopupNotice
 
     data class ShortcutDisabled(val message: String?) : PopupNotice

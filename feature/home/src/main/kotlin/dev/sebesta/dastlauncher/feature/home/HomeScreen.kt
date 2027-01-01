@@ -2,7 +2,6 @@
 
 package dev.sebesta.dastlauncher.feature.home
 
-import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -17,7 +16,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -28,7 +26,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.DastLoadingIndicator
@@ -75,10 +72,9 @@ internal fun HomeScreen(
     modifier: Modifier = Modifier,
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
-    setupCards: (@Composable () -> Unit)? = null,
     popupWidgets: PopupWidgets? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
-    loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
+    loadShortcutIcon: (suspend (AppEntry, String, Int) -> ShortcutRowIcon?)? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
     covered: Boolean = false,
     returnLayer: () -> ReturnLayer = { ReturnLayer.Home },
@@ -126,7 +122,6 @@ internal fun HomeScreen(
                         modifier = if (popupOpen) Modifier.clearAndSetSemantics {} else Modifier,
                         header = header,
                         widget = widget,
-                        setupCards = setupCards,
                         loadShortcutRowIcon = loadShortcutRowIcon,
                         covered = covered,
                         returnLayer = returnLayer,
@@ -173,7 +168,7 @@ private fun HomeReadyOverlays(
     onEvent: (HomeEvent) -> Unit,
     popupWidgets: PopupWidgets?,
     loadIconPackPreview: (suspend (String) -> Drawable?)?,
-    loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)?,
+    loadShortcutIcon: (suspend (AppEntry, String, Int) -> ShortcutRowIcon?)?,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -329,7 +324,7 @@ private fun MessageHost(
     LaunchedEffect(message) {
         if (text == null) return@LaunchedEffect
         if (message is HomeMessage.Undoable) {
-            val remainingMs = (message.deadlineElapsedMs - System.nanoTime() / NANOS_PER_MS)
+            val remainingMs = (message.deadlineElapsedMs - monotonicMs())
                 .coerceAtLeast(0)
             if (remainingMs == 0L) {
                 currentOnDismiss()
@@ -431,8 +426,6 @@ private fun undoRestoredText(kind: UndoAnnouncementKind, label: String): String 
     UndoAnnouncementKind.ShortcutRemoved,
     -> undoOfferText(kind, label, shortcutRemoval = null)
 }
-
-private const val NANOS_PER_MS = 1_000_000L
 
 @Composable
 private fun LoadingContent() {

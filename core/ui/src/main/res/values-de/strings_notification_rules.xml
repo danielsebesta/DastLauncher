@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">Benachrichtigungen dieser App bleiben immer in der Benachrichtigungsleiste.</string>
   <string name="ui_rules_description">Die Regeln gelten für neue Benachrichtigungen. Anrufe, Unterhaltungen und dringende Hinweise bleiben in der Benachrichtigungsleiste.</string>
   <string name="ui_rules_search">App suchen</string>
-  <string name="ui_rules_channels">Eigene Kanalregeln</string>
   <string name="ui_rules_clear_quiet">Stille Benachrichtigungen löschen</string>
   <string name="ui_rules_cleared">Stille Benachrichtigungen gelöscht</string>
   <string name="ui_rules_undo">Rückgängig</string>

@@ -1,5 +1,5 @@
 package dev.sebesta.dastlauncher.data.apps
 
-internal interface LauncherSettingsOpener {
+interface LauncherSettingsOpener {
     fun open(): Boolean
 }

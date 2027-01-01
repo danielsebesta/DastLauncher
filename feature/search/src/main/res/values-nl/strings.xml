@@ -109,7 +109,6 @@
   <string name="search_menu_calculator">Rekenmachine</string>
   <string name="search_menu_swipe_up">Omhoog vegen om te zoeken</string>
   <string name="search_engine_none">Geen</string>
-  <string name="search_engine_none_summary">Zoeken op internet staat uit</string>
   <string name="search_engine_system">Systeemzoekmachine</string>
   <string name="search_menu_engine_note">Je browser stuurt je zoekopdracht naar de zoekmachine. DastLauncher zelf heeft geen internettoegang.</string>
   <string name="search_privacy_title">Op internet zoeken</string>
@@ -121,7 +120,4 @@
   <string name="search_command_settings_desc">DastLauncher-instellingen openen</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">De alfabetbalk tonen of verbergen</string>
-  <string name="search_command_dialog_title">%1$s uitvoeren?</string>
-  <string name="search_command_run">Uitvoeren</string>
-  <string name="search_command_cancel">Annuleren</string>
 </resources>

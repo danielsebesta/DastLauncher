@@ -3,8 +3,8 @@
 </h1>
 
 <p align="center">
-  <strong>Yet another minimal list-based Android launcher.</strong><br>
-  Favorites on Home, all apps in one list with an alphabet rail.
+  <strong>A one-handed, list-first Android launcher in Material 3.</strong><br>
+  Favorites on Home, all apps on an alphabet rail, focus modes, and no internet permission.
 </p>
 
 <p align="center">
@@ -46,6 +46,22 @@
 
 <table>
   <tr>
+    <td width="33%" valign="top"><img src="docs/assets/readme/home.webp" alt="Home with a wallpaper, music and favorites"></td>
+    <td width="33%" valign="top"><img src="docs/assets/readme/detox.webp" alt="The same Home in Detox mode, black and gray"></td>
+    <td width="33%" valign="top"><img src="docs/assets/readme/breathing.webp" alt="A flower that opens and closes with your breath before you leave Detox mode"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Home</sub></td>
+    <td align="center"><sub>Detox mode</sub></td>
+    <td align="center"><sub>A breath before you leave it</sub></td>
+  </tr>
+</table>
+
+<details>
+<summary>More screenshots</summary>
+
+<table>
+  <tr>
     <td width="33%" valign="top"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_dast_button.png" alt="Dast Button actions"></td>
     <td width="33%" valign="top"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_app_sheet.png" alt="App sheet"></td>
     <td width="33%" valign="top"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_appearance.png" alt="Themed icons in the Soft burst shape, colored from the wallpaper"></td>
@@ -57,6 +73,8 @@
   </tr>
 </table>
 
+</details>
+
 ## Why
 
 I wanted a fast, offline, one-handed list launcher in Material 3 without paywalls, so I built one for my own phone.
@@ -66,6 +84,7 @@ It's pre-1.0: defaults change and things occasionally break. Bug reports with lo
 ## Features
 
 - Favorites, folders and the A–Z app list in one column, or two on unfolded foldables and tablets, with the alphabet rail on the right or left
+- Focus modes (Detox, Work, Evening, or custom) triggered by schedule, Do Not Disturb, Focus timer, or NFC tags, with an optional Monochrome look and a breathing pause before opening distracting apps or leaving a mode
 - Dast Button with configurable tap and swipe actions
 - Eleven clock styles, with the next event, alarm, battery and Health Connect steps below the clock
 - Notification previews, quick replies and media controls

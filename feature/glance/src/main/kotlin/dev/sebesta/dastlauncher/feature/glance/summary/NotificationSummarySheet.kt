@@ -1,14 +1,11 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import android.provider.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import dev.sebesta.dastlauncher.core.common.startActivityOrSettings
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccessPages
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummarySchedulePickerDialog
@@ -31,8 +28,8 @@ internal fun NotificationSummarySheet(
         NotificationSummaryContent(
             state = state,
             onEvent = onEvent,
-            onOpenAccessSettings = { context.startOrSettings(NotificationAccessPages.access(context)) },
-            onOpenAppInfo = { context.startOrSettings(NotificationAccessPages.appInfo(context)) },
+            onOpenAccessSettings = { context.startActivityOrSettings(NotificationAccessPages.access(context)) },
+            onOpenAppInfo = { context.startActivityOrSettings(NotificationAccessPages.appInfo(context)) },
         )
     }
     if (state.pickerOpen) {
@@ -43,13 +40,5 @@ internal fun NotificationSummarySheet(
             onDeny = { onEvent(NotificationSummaryEvent.SchedulePermissionDenied) },
             onDismiss = { onEvent(NotificationSummaryEvent.SchedulePickerDismissed) },
         )
-    }
-}
-
-private fun Context.startOrSettings(intent: Intent) {
-    try {
-        startActivity(intent)
-    } catch (_: ActivityNotFoundException) {
-        startActivity(Intent(Settings.ACTION_SETTINGS))
     }
 }

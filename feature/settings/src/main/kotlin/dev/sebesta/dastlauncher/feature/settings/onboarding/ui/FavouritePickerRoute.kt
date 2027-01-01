@@ -28,9 +28,7 @@ internal fun FavouritePickerRoute(
     FavouritePickerScreen(
         state = state,
         onEvent = viewModel::onEvent,
-        text = stringResource(
-            if (fromOtherLauncher) R.string.wizard_favourites_other else R.string.onboarding_picker_message,
-        ),
         modifier = modifier,
+        text = if (fromOtherLauncher) stringResource(R.string.wizard_favourites_other) else null,
     )
 }

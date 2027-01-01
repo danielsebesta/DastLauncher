@@ -10,19 +10,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -49,8 +46,8 @@ import dev.sebesta.dastlauncher.feature.settings.R
 internal fun FavouritePickerScreen(
     state: FavouritePickerState,
     onEvent: (FavouritePickerEvent) -> Unit,
-    text: String,
     modifier: Modifier = Modifier,
+    text: String? = null,
 ) {
     Surface(modifier = modifier.fillMaxSize()) {
         Column(
@@ -64,11 +61,13 @@ internal fun FavouritePickerScreen(
                 modifier = Modifier.semantics { heading() },
                 style = MaterialTheme.typography.headlineMedium,
             )
-            Text(
-                text = text,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (text != null) {
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Text(
                 text = pluralStringResource(
                     R.plurals.onboarding_picker_selected,
@@ -248,19 +247,19 @@ private fun previewId(packageName: String) = AppEntryId(
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
 private fun FavouritePickerScreenPreview() {
-    DastLauncherTheme { FavouritePickerScreen(PreviewPickerState, {}, PREVIEW_TEXT) }
+    DastLauncherTheme { FavouritePickerScreen(PreviewPickerState, {}, text = PREVIEW_TEXT) }
 }
 
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
 private fun FavouritePickerScreenLoadingPreview() {
-    DastLauncherTheme { FavouritePickerScreen(FavouritePickerState(), {}, PREVIEW_TEXT) }
+    DastLauncherTheme { FavouritePickerScreen(FavouritePickerState(), {}, text = PREVIEW_TEXT) }
 }
 
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
 private fun FavouritePickerScreenNoMatchPreview() {
     DastLauncherTheme {
-        FavouritePickerScreen(PreviewPickerState.copy(sections = emptyList(), query = "zz"), {}, PREVIEW_TEXT)
+        FavouritePickerScreen(PreviewPickerState.copy(sections = emptyList(), query = "zz"), {}, text = PREVIEW_TEXT)
     }
 }

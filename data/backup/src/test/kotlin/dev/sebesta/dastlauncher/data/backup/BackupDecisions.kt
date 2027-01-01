@@ -107,8 +107,6 @@ internal object BackupDecisions {
         "key:flagged_apps" to "setting usage_breaker_apps",
         "key:pause_seconds" to "setting usage_breaker_pause_seconds",
         "key:dismissed_suggestions" to "out owned by feature:home; proposed for a later change",
-        "key:recents" to "out icon picker history on this phone",
-        "key:favourites" to "out icon picker favourites on this phone",
         "key:last_seen_changelog_version_code" to DEVICE,
         "dynamic:DataStorePerAppIconChoiceRepository.kt" to "layout iconChoices",
         "dynamic:DataStoreUsageStore.kt" to HABITS,
@@ -151,6 +149,7 @@ internal object BackupDecisions {
             "followsDoNotDisturb",
             "background",
             "nfcTagId",
+            "monochrome",
         ),
     ).flatMap { (table, columns) -> columns.map { "column:$table.$it" to "layout $table" } }.toMap() + mapOf(
         "column:custom_label.identity" to ROW_KEY,
@@ -162,11 +161,11 @@ internal object BackupDecisions {
         "column:popup_content.identity" to ROW_KEY,
         "column:mode.wallpaperRef" to "out a picture permission granted on this phone only",
         "column:launch_history.identity" to ROW_KEY,
-        "column:launch_history.packageName" to "layout usageHistory, only when the user includes it",
-        "column:launch_history.activityClass" to "layout usageHistory, only when the user includes it",
-        "column:launch_history.profile" to "layout usageHistory, only when the user includes it",
-        "column:launch_history.score" to "layout usageHistory, only when the user includes it",
-        "column:launch_history.lastLaunchedMillis" to "layout usageHistory, only when the user includes it",
+        "column:launch_history.packageName" to HABITS,
+        "column:launch_history.activityClass" to HABITS,
+        "column:launch_history.profile" to HABITS,
+        "column:launch_history.score" to HABITS,
+        "column:launch_history.lastLaunchedMillis" to HABITS,
     )
 
     private fun widgetColumns(): Map<String, String> = listOf(
@@ -193,13 +192,12 @@ internal object BackupDecisions {
         "store:MUSIC_APPS_STORE" to "store music apps: see its keys",
         "store:USAGE_BREAKER_STORE" to "store usage breaker: see its keys",
         "store:PER_APP_ICON_CHOICE_STORE" to "layout iconChoices, without pictures picked from the gallery",
-        "store:ICON_PICKER_HISTORY_STORE" to "out icon picker history on this phone",
         "store:SUGGESTED_APPS_STORE" to "store suggestions: see its keys",
         "store:USAGE_STORE" to HABITS,
         "store:WHATS_NEW_STORE" to DEVICE,
         "store:ONBOARDING_PREFERENCES" to DEVICE,
         "store:DATABASE_NAME" to "store library.db and widgets.db: see their columns",
-        "store:LAUNCH_HISTORY_DATABASE_NAME" to "layout usageHistory, only when the user includes it",
+        "store:LAUNCH_HISTORY_DATABASE_NAME" to HABITS,
         "store:CUSTOM_FONTS_DIR" to "out file on this phone: an imported font stays only where it was imported",
         "store:FileBackupUndoCopyStore.FILE_NAME" to DEVICE,
     )

@@ -30,11 +30,11 @@ dependencies {
     implementation(project(":data:usagebreaker"))
     implementation(project(":data:widgets"))
     implementation(project(":feature:glance"))
+    implementation(project(":feature:usagebreaker"))
     implementation(project(":feature:widgets"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material.icons.extended)
-    implementation(libs.materialkolor)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)

@@ -1,9 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -14,6 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.common.startActivityOrSettings
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -51,7 +49,7 @@ internal fun NotificationsSettingsPage(
                     ),
                     onClick = {
                         if (state.notificationAccessGranted) {
-                            context.startOrSettings(NotificationAccessPages.access(context))
+                            context.startActivityOrSettings(NotificationAccessPages.access(context))
                         } else {
                             showAccessExplanation = true
                         }
@@ -74,7 +72,7 @@ internal fun NotificationsSettingsPage(
             onAllowNotificationAccess = { showAccessExplanation = true },
         )
     }
-    if (showAccessExplanation) {
+    RetainedSheet(visible = showAccessExplanation) {
         NotificationAccessSheet(state = state, onDismiss = { showAccessExplanation = false })
     }
 }
@@ -86,22 +84,14 @@ private fun NotificationAccessSheet(state: SettingsUiState, onDismiss: () -> Uni
         NotificationAccessExplanation(
             onContinue = {
                 onDismiss()
-                context.startOrSettings(NotificationAccessPages.access(context))
+                context.startActivityOrSettings(NotificationAccessPages.access(context))
             },
-            onOpenAccess = { context.startOrSettings(NotificationAccessPages.access(context)) },
-            onOpenAppInfo = { context.startOrSettings(NotificationAccessPages.appInfo(context)) },
+            onOpenAccess = { context.startActivityOrSettings(NotificationAccessPages.access(context)) },
+            onOpenAppInfo = { context.startActivityOrSettings(NotificationAccessPages.appInfo(context)) },
             onNotNow = onDismiss,
             outsideStore = state.notificationAccessOutsideStore,
             accessGranted = state.notificationAccessGranted,
         )
-    }
-}
-
-private fun Context.startOrSettings(intent: Intent) {
-    try {
-        startActivity(intent)
-    } catch (_: ActivityNotFoundException) {
-        startActivity(Intent(Settings.ACTION_SETTINGS))
     }
 }
 

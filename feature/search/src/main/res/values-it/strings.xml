@@ -81,7 +81,6 @@
   <string name="search_menu_calculator">Calcolatrice</string>
   <string name="search_menu_swipe_up">Scorri verso l’alto per cercare</string>
   <string name="search_engine_none">Nessuno</string>
-  <string name="search_engine_none_summary">Ricerca web disattivata</string>
   <string name="search_engine_system">Ricerca web di sistema</string>
   <string name="search_menu_engine_note">Le ricerche si aprono nel browser.</string>
   <string name="search_privacy_title">Cerca sul web</string>
@@ -92,9 +91,6 @@
   <string name="search_command_settings_desc">Apri le impostazioni di DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Mostra o nascondi l’indice alfabetico</string>
-  <string name="search_command_dialog_title">Eseguire %1$s?</string>
-  <string name="search_command_run">Esegui</string>
-  <string name="search_command_cancel">Annulla</string>
   <string name="search_date_offset_description">%1$s è %2$s</string>
   <string name="search_date_offset_result">= %1$s</string>
   <string name="search_date_offset_value">%1$s (%2$s)</string>

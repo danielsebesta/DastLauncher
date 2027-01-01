@@ -6,13 +6,14 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.AppShortcut
 import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.apps.storedProfile
-import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
@@ -24,11 +25,6 @@ import dev.sebesta.dastlauncher.data.media.HeadphoneConnection
 import dev.sebesta.dastlauncher.data.media.HeadphoneKind
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
-import dev.sebesta.dastlauncher.data.notifications.AppNotifications
-import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
-import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
-import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
-import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.usage.ScreenTime
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
@@ -40,23 +36,14 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
-import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
-import dev.sebesta.dastlauncher.feature.home.data.FakeLaunchHistory
-import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
-import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
-import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
-import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
+import dev.sebesta.dastlauncher.feature.home.popup.NoPopupNotifications
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -74,7 +61,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import kotlin.time.Duration.Companion.minutes
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 @RunWith(RobolectricTestRunner::class)
@@ -103,57 +89,36 @@ class AppSheetViewModelTest {
     private fun viewModel(
         iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
         iconPacks: InstalledIconPackCatalog = IdleIconPacks,
-        sheetNotifications: PopupNotificationsSource = PopupNotificationsSource.None,
-        pins: ShortcutPins? = null,
+        sheetNotifications: PopupNotificationsSource = NoPopupNotifications,
+        pins: ShortcutPins = ShortcutPins(library, FakeShortcutRepository()),
         screenTime: ScreenTime = IdleScreenTime,
         musicApps: MusicAppRepository = IdleMusicApps,
         pauseSettings: UsageBreakerPauseSettings = IdlePauseSettings,
         breaker: UsageBreakerRepository = FakeUsageBreakerRepository(),
-    ) = HomeViewModel(
+    ) = testHomeViewModel(
+        settings = FakeSettingsRepository(),
+        launcher = launcher,
         appIndex = index,
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
         library = library,
-        homeFolders = FakeHomeFolderSource(library),
-        preferencesSource = object : HomePreferencesSource {
-            override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
-        },
-        homeRoleRepository = object : HomeRoleRepository {
-            override val isHomeApp: StateFlow<Boolean> = homeRole
-
-            override fun refresh() = Unit
-        },
-        appLauncher = launcher,
-        rowNotifications = object : RowNotificationsSource {
-            override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = flowOf(emptyMap())
-
-            override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
-        },
-        notificationAccess = object : NotificationAccess {
-            override val granted: Flow<Boolean> = notificationAccessGranted
-
-            override fun refresh() = Unit
-
-            override fun rebind() = Unit
-        },
-        usageBreakerRepository = breaker,
+        homeRole = homeRole,
+        notificationAccess = FixedNotificationAccess(notificationAccessGranted),
+        usageBreaker = breaker,
         pauseSettings = pauseSettings,
         musicApps = musicApps,
         screenTime = screenTime,
         appShortcuts = shortcuts,
-        rowPopupData = RowPopupData(FakeShortcutRepository(), sheetNotifications),
-        shortcutPins = pins,
-        mediaPlayback = FakeMediaPlaybackRepository(),
-        suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
-        settings = FakeSettingsRepository(),
+        popupNotifications = sheetNotifications,
+        pins = pins,
         iconChoices = iconChoices,
         iconPacks = iconPacks,
-        derivationDispatcher = mainDispatcherRule.testDispatcher,
     )
 
     private fun TestScope.started(
         iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
         iconPacks: InstalledIconPackCatalog = IdleIconPacks,
-        sheetNotifications: PopupNotificationsSource = PopupNotificationsSource.None,
-        pins: ShortcutPins? = null,
+        sheetNotifications: PopupNotificationsSource = NoPopupNotifications,
+        pins: ShortcutPins = ShortcutPins(library, FakeShortcutRepository()),
         screenTime: ScreenTime = IdleScreenTime,
         musicApps: MusicAppRepository = IdleMusicApps,
         pauseSettings: UsageBreakerPauseSettings = IdlePauseSettings,
@@ -210,6 +175,10 @@ class AppSheetViewModelTest {
             calls += "reply:$key:$actionId:${text.length}"
             return replyResult
         }
+
+        override fun snooze(key: String, duration: NoticeSnooze) = Unit
+
+        override fun changeRule(change: NoticeRuleChange) = Unit
     }
 
     private fun withOwnEntry() {
@@ -584,7 +553,7 @@ class AppSheetViewModelTest {
 
         viewModel.onEvent(HomeEvent.OptionsUndone)
 
-        assertEquals(maps.libraryKey() to StoredHiddenLevel.Shown, library.restoredLevels.last())
+        assertEquals(maps.libraryKey() to HiddenLevel.Shown, library.restoredLevels.last())
         assertNull(viewModel.options()!!.notice)
     }
 

@@ -3,7 +3,6 @@
   <string name="settings_hidden_apps_title">Rejtett alkalmazások</string>
   <string name="settings_hidden_apps_none">Nincs rejtett alkalmazás</string>
   <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, elrejtés, megjelenítés, láthatatlan, titkos</string>
-  <string name="settings_hidden_apps_intro">Koppintson egy alkalmazásra, és válassza ki, hol jelenjen meg. A mindenhol elrejtett alkalmazások csak itt találhatók.</string>
   <string name="settings_hidden_apps_level_search_only">Az alkalmazáslistában rejtve, kereséssel megtalálható</string>
   <string name="settings_hidden_apps_level_never">Mindenhol elrejtve</string>
   <string name="settings_hidden_apps_summary_work">%1$s, munkahelyi profil</string>

@@ -29,7 +29,6 @@ Words used in this spec:
     - the home gesture bound to "Open search" (default: swipe up on home; the gestures spec owns the binding);
     - Home pressed while home on a settled home (the gestures spec's "Home pressed while home" binding, default Open search);
     - the Dast Button (by default with a tap), and the Search button of the open app list;
-    - "Search" in the home menu;
     - a hardware keyboard: any printable key pressed on home opens search with that character typed, and the Search key or Ctrl+F opens it empty;
     - the "Search" accessibility action on home.
 2. When search opens, the field has focus, the on-screen keyboard is requested and the empty-text view shows. Keys pressed during the opening transition are not lost.
@@ -111,7 +110,7 @@ Words used in this spec:
     Typed-value chips and web chips are in the action chip row, typed-value chips first. Every tool answer counts as asked for, except a quantity without a target unit: "3d" may be the start of "3D Viewer", so its conversions wait below the apps. The tool block has no heading; its card names itself with the expression. An empty block takes no space.
 
     Minimum text length: apps 1 character; shortcuts, settings and contacts 2.
-10. A block shows at most: apps 6, shortcuts 3, settings 2, contacts 3. A "Show all (n)" row at the end of a capped block selects that block's filter chip. The filter chips are "All" plus one per block that has results. Selecting one shows only that block, uncapped. The filter resets when the text is cleared.
+10. A block shows at most: apps 6, shortcuts 3, settings 2, contacts 3. A "Show all (n)" row at the end of a capped block selects that block's filter chip. The filter chips are "All" plus one per block that has results. They show when at least two blocks have results or a filter is selected. Selecting one shows only that block, uncapped. The filter resets when the text is cleared.
 11. Device settings is a fixed list that ships with the app. It has at least: Wi-Fi, Bluetooth, mobile network, data usage, airplane mode, NFC, display, sound, battery, storage, apps, default apps, notifications, location, security, privacy, accessibility, date and time, languages, keyboard, developer options, about phone, and DastLauncher's own settings. An entry whose screen does not exist on the device is left out.
 12. Not built yet: calendar and file search (section 9).
 

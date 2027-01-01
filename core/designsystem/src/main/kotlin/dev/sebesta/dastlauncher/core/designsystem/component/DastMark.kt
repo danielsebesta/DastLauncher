@@ -16,13 +16,12 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 @Composable
 fun DastMark(
     modifier: Modifier = Modifier,
-    contentDescription: String? = null,
     size: Dp = Sizes.RowIcon,
     tint: Color = LocalContentColor.current,
 ) {
     Icon(
         painter = painterResource(R.drawable.designsystem_ic_dast_mark),
-        contentDescription = contentDescription,
+        contentDescription = null,
         modifier = modifier.size(size),
         tint = tint,
     )

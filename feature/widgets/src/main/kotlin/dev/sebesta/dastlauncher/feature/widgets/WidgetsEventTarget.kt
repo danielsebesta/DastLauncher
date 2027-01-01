@@ -15,7 +15,6 @@ internal interface WidgetsEventTarget {
     fun togglePickerGroup(groupKey: String)
     fun addWidget(selection: ProviderSelection)
     fun setUpWidget(uuid: String)
-    fun noteAddAnother()
     fun clearMessage()
 }
 
@@ -59,12 +58,8 @@ private fun dispatchPickerEvent(
     target: WidgetsEventTarget,
 ) {
     when (event) {
-        WidgetsEvent.PickerOpened -> target.openPicker(WidgetPlacementMode.Append)
-
-        WidgetsEvent.AddAnotherRequested -> {
-            target.noteAddAnother()
+        WidgetsEvent.PickerOpened, WidgetsEvent.AddAnotherRequested ->
             target.openPicker(WidgetPlacementMode.Append)
-        }
 
         WidgetsEvent.ReplaceRequested -> {
             val replaceId = state.options?.uuid ?: state.homeInline?.uuid
@@ -96,14 +91,12 @@ private fun dispatchPlacedEvent(
 ) {
     val activeUuid = state.options?.uuid ?: state.homeInline?.uuid
     when (event) {
-        WidgetsEvent.OptionsOpened -> target.openOptions(state.homeInline?.uuid)
         is WidgetsEvent.WidgetOptionsOpened -> target.openOptions(event.uuid)
         WidgetsEvent.OptionsClosed -> target.closeOptions()
         WidgetsEvent.ResizeRequested -> target.startResize()
         is WidgetsEvent.HeightChanged -> target.resizeHeight(event.heightDp)
         WidgetsEvent.ResizeFinished -> target.finishResize()
-        WidgetsEvent.SettingsRequested -> target.openWidgetConfigure(isSettings = true)
-        WidgetsEvent.ReconfigureRequested -> target.openWidgetConfigure(isSettings = false)
+        WidgetsEvent.ReconfigureRequested -> target.openWidgetConfigure()
         else -> dispatchLayoutOrRemoveEvent(event, activeUuid, target)
     }
 }

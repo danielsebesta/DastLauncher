@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.data.widgets
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -120,37 +119,16 @@ class WidgetRecoveryDecisionTest {
 
     @Test
     fun privateSpaceIsExcluded() {
-        val decision = WidgetRecoveryDecision.from(
-            sample(WidgetProfileKind.PrivateSpace),
+        val decision = WidgetRecoveryDecision.of(
+            WidgetProfileKind.PrivateSpace,
             WidgetObservation(providerInstalled = true, binding = WidgetBindingState.Finished),
         )
 
-        assertEquals(WidgetRecovery.Excluded, decision.recovery)
-        assertFalse(decision.workProfilePaused)
-    }
-
-    @Test
-    fun pausedWorkProfileOverlaysTheSlot() {
-        val paused = WidgetObservation(
-            providerInstalled = true,
-            binding = WidgetBindingState.Finished,
-            workProfilePaused = true,
-        )
-        val decision = WidgetRecoveryDecision.from(sample(WidgetProfileKind.Work), paused)
-
-        assertEquals(WidgetRecovery.Show, decision.recovery)
-        assertTrue(decision.workProfilePaused)
-        assertFalse(WidgetRecoveryDecision.from(sample(), paused).workProfilePaused)
-
-        val missing = paused.copy(providerInstalled = false, binding = WidgetBindingState.Unbound)
-        val placeholder = WidgetRecoveryDecision.from(sample(WidgetProfileKind.Work), missing)
-        assertEquals(WidgetRecovery.AppNotInstalled, placeholder.recovery)
-        assertTrue(placeholder.workProfilePaused)
+        assertEquals(WidgetRecovery.Excluded, decision)
     }
 
     @Test
     fun placeholderActionsMatchTheSpec() {
-        assertTrue(WidgetRecovery.SetUp.hasCard)
         assertEquals(listOf(WidgetRecoveryAction.SetUp, WidgetRecoveryAction.Remove), WidgetRecovery.SetUp.actions)
         assertEquals(listOf(WidgetRecoveryAction.Remove), WidgetRecovery.AppNotInstalled.actions)
         assertEquals(
@@ -161,22 +139,8 @@ class WidgetRecoveryDecisionTest {
             listOf(WidgetRecoveryAction.Reload, WidgetRecoveryAction.Remove),
             WidgetRecovery.CouldNotLoad.actions,
         )
-        assertTrue(WidgetRecovery.Updating.hasCard)
         assertTrue(WidgetRecovery.Updating.actions.isEmpty())
-        assertFalse(WidgetRecovery.Show.hasCard)
         assertTrue(WidgetRecovery.Show.actions.isEmpty())
-        assertFalse(WidgetRecovery.SilentRebind.hasCard)
-        assertFalse(WidgetRecovery.AwaitConfiguration.hasCard)
-        assertFalse(WidgetRecovery.SweepInterruptedBinding.hasCard)
-    }
-
-    @Test
-    fun aProfileKindDecidesLikeTheSavedRecord() {
-        val missing = observed(installed = false, binding = WidgetBindingState.Unbound)
-        assertEquals(
-            WidgetRecoveryDecision.from(sample(WidgetProfileKind.Work), missing),
-            WidgetRecoveryDecision.of(WidgetProfileKind.Work, missing),
-        )
     }
 }
 

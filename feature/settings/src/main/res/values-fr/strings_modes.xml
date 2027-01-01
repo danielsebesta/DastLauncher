@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="home_mode_on">Mode %1$s activé</string>
-  <string name="home_mode_automatic">Modes automatiques</string>
-  <string name="home_mode_unknown_tag">Aucun mode n\'est associé à ce tag</string>
-  <string name="home_mode_pinned">%1$s est épinglé. Choisissez Automatique pour utiliser les horaires et les tags NFC.</string>
-  <string name="home_mode_switcher">Mode\u00A0: %1$s</string>
   <string name="settings_modes_title">Modes</string>
   <string name="settings_modes_summary_active">%1$s actif</string>
   <string name="settings_modes_add">Ajouter un mode</string>
@@ -17,7 +12,6 @@
   <string name="settings_modes_weekend">Week-end</string>
   <string name="settings_modes_every_day">Tous les jours</string>
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-  <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, se termine le lendemain matin</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
   <string name="settings_modes_dnd">Ne pas déranger</string>
   <string name="settings_mode_name">Nom</string>
@@ -31,10 +25,6 @@
     <item quantity="other">%1$d applis</item>
   </plurals>
   <string name="settings_mode_wallpaper">Fond d\'écran</string>
-  <string name="settings_mode_wallpaper_none">Aucun</string>
-  <string name="settings_mode_wallpaper_set">Appliqué quand ce mode est actif</string>
-  <string name="settings_mode_wallpaper_stays">Reste en place à la fin du mode</string>
-  <string name="settings_mode_wallpaper_clear">Retirer</string>
   <string name="settings_mode_schedule">Horaires</string>
   <string name="settings_mode_schedule_start">Début</string>
   <string name="settings_mode_schedule_end">Fin</string>
@@ -50,7 +40,7 @@
   <string name="settings_mode_nfc_off_text">Activez le NFC pour lire le tag.</string>
   <string name="settings_mode_nfc_open">Paramètres NFC</string>
   <string name="settings_mode_delete">Supprimer le mode</string>
-  <string name="settings_mode_delete_active">Le mode %1$s est actif. Si vous le supprimez, l\'écran d\'accueil repassera en mode automatique.</string>
+  <string name="settings_mode_delete_active">Le mode %1$s est actif. Si vous le supprimez, il sera désactivé.</string>
   <string name="settings_mode_delete_scheduled">Si vous supprimez le mode %1$s, ses horaires et son association à un tag NFC seront aussi supprimés.</string>
   <string name="settings_mode_save">Enregistrer</string>
   <string name="backup_section_modes">Modes</string>
@@ -69,27 +59,13 @@
     <item quantity="many">%1$d applis ne sont pas encore installées. Elles restent associées à leurs modes.</item>
     <item quantity="other">%1$d applis ne sont pas encore installées. Elles restent associées à leurs modes.</item>
   </plurals>
-  <string name="settings_modes_intro">Les modes changent les favoris, les applis masquées et l’arrière-plan de l’accueil.</string>
   <string name="settings_mode_app_work">Travail</string>
-  <string name="settings_modes_scene_work">Travail</string>
-  <string name="settings_modes_scene_evening">Soirée</string>
-  <string name="settings_modes_intro_title">Un écran d’accueil pour chaque moment de la journée</string>
-  <string name="settings_modes_intro_text">Un mode peut changer vos favoris, masquer les applis gênantes et afficher un arrière-plan uni.</string>
-  <string name="settings_modes_card_calm">Moins de distractions</string>
-  <string name="settings_modes_card_calm_text">Pas d\'applis de travail le soir, pas de jeux au travail. Les applis masquées restent installées.</string>
-  <string name="settings_modes_card_schedule">Selon vos horaires</string>
-  <string name="settings_modes_card_schedule_text">Choisissez les jours et les heures d’activation. À la fin du mode, vous retrouvez vos favoris et toutes vos applis.</string>
-  <string name="settings_modes_card_tag">Ou d’un simple contact</string>
-  <string name="settings_modes_card_tag_text">Collez un tag NFC dans la voiture ou près du lit et approchez-en votre téléphone. Répétez le geste pour revenir au mode automatique.</string>
-  <string name="settings_modes_intro_next">Suivant</string>
-  <string name="settings_modes_intro_position">Carte %1$d sur %2$d</string>
   <string name="settings_modes_group_start">Commencer avec</string>
   <string name="settings_modes_group_current">Mode utilisé</string>
   <string name="settings_modes_group_list">Vos modes</string>
   <string name="settings_mode_group_home">Sur l\'écran d\'accueil</string>
   <string name="settings_mode_schedule_switch">Activer aux heures choisies</string>
   <string name="settings_mode_dnd_switch">Quand le mode Ne pas déranger est activé</string>
-  <string name="settings_modes_scene_detox">Détox</string>
   <string name="settings_mode_apps_distracting">Souvent distrayantes</string>
   <string name="settings_mode_apps_others">Autres applis</string>
   <plurals name="settings_modes_starter_hides">
@@ -97,4 +73,11 @@
     <item quantity="many">Masque %1$d applis</item>
     <item quantity="other">Masque %1$d applis</item>
   </plurals>
+  <string name="settings_modes_none">Normal</string>
+  <string name="settings_modes_none_summary">Jusqu\'au début du prochain mode</string>
+  <string name="settings_modes_follow_schedule">Suivre les horaires</string>
+  <string name="settings_modes_follow_dnd">Suivre Ne pas déranger</string>
+  <string name="settings_modes_scene_work">Travail</string>
+  <string name="settings_modes_scene_evening">Soirée</string>
+  <string name="settings_modes_scene_detox">Détox</string>
 </resources>

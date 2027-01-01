@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
@@ -20,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.common.startActivityOrSettings
 import dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -189,11 +189,7 @@ private fun SummaryPermissionDialog(onExplain: () -> Unit, onNotNow: () -> Unit,
 
 private fun Context.openNotificationSettings() {
     val page = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-    try {
-        startActivity(page)
-    } catch (_: ActivityNotFoundException) {
-        startActivity(Intent(Settings.ACTION_SETTINGS))
-    }
+    startActivityOrSettings(page)
 }
 
 @Preview(widthDp = 360)

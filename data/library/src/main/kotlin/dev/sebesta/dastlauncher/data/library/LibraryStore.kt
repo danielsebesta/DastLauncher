@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.library
 
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import kotlinx.coroutines.flow.Flow
 
 @Suppress("TooManyFunctions")
@@ -50,14 +51,14 @@ interface LibraryStore {
 
     suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean
 
-    suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+    suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean
 
-    suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+    suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean
 
     suspend fun restoreFolder(
         folderId: Long,
         name: String,
         members: List<LibraryTarget>,
         favouriteIndex: Int?,
-    ): Boolean = false
+    ): Boolean
 }

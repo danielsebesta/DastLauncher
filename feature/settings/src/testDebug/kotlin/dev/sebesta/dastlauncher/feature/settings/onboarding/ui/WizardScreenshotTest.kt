@@ -141,7 +141,7 @@ private fun WizardSample(screen: WizardScreenshotTest.ScreenState) {
     val state = screen.state
     when (state.step) {
         WizardStep.Welcome -> WelcomeStep({
-        }, { text, demo -> GestureDemo(GestureLesson.Tap, sampleApps, {}, text, demo) })
+        }, { text, demo -> GestureDemo(GestureLesson.Swipe, sampleApps, {}, text, demo) })
 
         WizardStep.Origin -> OriginStep(state.origin, false, {}, {}, {})
 

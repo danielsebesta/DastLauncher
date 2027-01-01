@@ -9,6 +9,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sqrt
+import kotlin.math.cbrt as cubeRoot
 
 private const val CHANNEL_MAX = 255f
 private const val BORDER_BAND_FRACTION = 0.12f
@@ -159,9 +160,7 @@ internal object DerivedGlyphExtractor {
             val stronger = removeBackground(pixels, width, height, bounds, tolerance * 1.8f)
             if (coverage(stronger, bounds, width) < coverage(alpha, bounds, width)) alpha = stronger
         }
-        if (options.polarity == GlyphPolarity.Automatic &&
-            coverage(alpha, bounds, width) > HEALTHY_COVERAGE_MAX
-        ) {
+        if (options.polarity == GlyphPolarity.Automatic && coverage(alpha, bounds, width) > HEALTHY_COVERAGE_MAX) {
             innerPlateRemoved(pixels, width, height, bounds, tolerance, alpha)?.let { peeled ->
                 return finish(peeled, width, height, options)
             }
@@ -361,9 +360,7 @@ internal object DerivedGlyphExtractor {
                 val toPlate = toPlate(next)
                 val localStep = distance(lab[next], lab[index])
                 val stepLimit = maxOf(LOCAL_STEP, tolerance * PLATE_FADE_HIGH)
-                if (toPlate < tolerance ||
-                    (localStep < stepLimit && toPlate < tolerance * PLATE_TOLERANCE_FACTOR)
-                ) {
+                if (toPlate < tolerance || (localStep < stepLimit && toPlate < tolerance * PLATE_TOLERANCE_FACTOR)) {
                     flooded[next] = true
                     queue.add(next)
                 }
@@ -656,5 +653,5 @@ internal object DerivedGlyphExtractor {
         )
     }
 
-    private fun cbrt(value: Float): Float = value.toDouble().let { kotlin.math.cbrt(it) }.toFloat()
+    private fun cbrt(value: Float): Float = value.toDouble().let { cubeRoot(it) }.toFloat()
 }

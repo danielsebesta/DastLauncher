@@ -26,18 +26,14 @@ internal fun ConfigurableGesture.label(railSide: ThumbSide): Int = when (this) {
 }
 
 internal fun rowSwipeRight(railSide: ThumbSide): ConfigurableGesture =
-    if (railSide ==
-        ThumbSide.Right
-    ) {
+    if (railSide == ThumbSide.Right) {
         ConfigurableGesture.RowSwipeTowardThumb
     } else {
         ConfigurableGesture.RowSwipeTowardOther
     }
 
 internal fun rowSwipeLeft(railSide: ThumbSide): ConfigurableGesture =
-    if (railSide ==
-        ThumbSide.Right
-    ) {
+    if (railSide == ThumbSide.Right) {
         ConfigurableGesture.RowSwipeTowardOther
     } else {
         ConfigurableGesture.RowSwipeTowardThumb

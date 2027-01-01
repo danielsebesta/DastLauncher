@@ -2,16 +2,15 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.DoNotDisturbOn
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,23 +22,23 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeActivation
+import dev.sebesta.dastlauncher.core.model.ModeAutomation
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ScheduleDaysKind
+import dev.sebesta.dastlauncher.core.model.automation
 import dev.sebesta.dastlauncher.core.model.summaryTokens
 import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewButton
+import dev.sebesta.dastlauncher.core.ui.modes.ModeRowIcon
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.settings.R
-import dev.sebesta.dastlauncher.feature.settings.modes.intro.IntroCard
-import dev.sebesta.dastlauncher.feature.settings.modes.intro.ModeStarter
-import dev.sebesta.dastlauncher.feature.settings.modes.intro.ModesIntro
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsCardGroup
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsGroup
@@ -49,6 +48,7 @@ import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
+import java.time.temporal.WeekFields
 import java.util.Locale
 import java.util.UUID
 
@@ -68,10 +68,8 @@ fun ModesSettingsContent(
         val detoxName = stringResource(ModeStarter.Detox.title)
         val offersDetox = !state.showsIntro && state.canAddMode && state.modes.none { it.name == detoxName }
         if (state.showsIntro) {
-            ModesIntro(IntroCard.shown(withTag = state.nfcAvailable))
-        } else {
             Text(
-                text = stringResource(R.string.settings_modes_intro),
+                text = stringResource(R.string.settings_modes_empty),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = Spacing.Large),
@@ -145,14 +143,18 @@ private fun ModeInUseCards(
     val automaticSummary = state.active.mode
         ?.takeIf { state.manualModeId == null }
         ?.let { stringResource(R.string.settings_modes_summary_active, it.name) }
+    val automation = state.modes.automation()
     SettingsCardGroup {
         unindexed {
             SettingsRadioRow(
-                title = stringResource(R.string.settings_modes_automatic),
-                summary = automaticSummary,
-                selected = state.manualModeId == null,
+                title = stringResource(R.string.settings_modes_none),
+                summary = stringResource(R.string.settings_modes_none_summary)
+                    .takeIf { automation != ModeAutomation.None },
+                selected = state.manualModeId == LauncherModes.NO_MODE ||
+                    (automation == ModeAutomation.None && state.manualModeId == null),
                 highlighted = highlight == SearchableSetting.ModesAutomatic || highlight == SearchableSetting.Modes,
-                onClick = onAutomatic,
+                leadingContent = { ModeRowIcon(Icons.Outlined.Home) },
+                onClick = { onPinMode(LauncherModes.NO_MODE) },
             )
         }
         unindexed(state.modes) { mode ->
@@ -166,6 +168,31 @@ private fun ModeInUseCards(
                 },
                 onClick = { onPinMode(mode.id) },
             )
+        }
+        if (automation != ModeAutomation.None) {
+            unindexed {
+                SettingsRadioRow(
+                    title = stringResource(
+                        if (automation == ModeAutomation.DoNotDisturb) {
+                            R.string.settings_modes_follow_dnd
+                        } else {
+                            R.string.settings_modes_follow_schedule
+                        },
+                    ),
+                    summary = automaticSummary,
+                    selected = state.manualModeId == null,
+                    leadingContent = {
+                        ModeRowIcon(
+                            if (automation == ModeAutomation.DoNotDisturb) {
+                                Icons.Outlined.DoNotDisturbOn
+                            } else {
+                                Icons.Outlined.Schedule
+                            },
+                        )
+                    },
+                    onClick = onAutomatic,
+                )
+            }
         }
     }
 }
@@ -220,19 +247,11 @@ fun ModesAnimatedContent(
     list: @Composable () -> Unit,
     editor: @Composable (LauncherMode) -> Unit,
 ) {
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    val reducedMotion = DastTheme.reducedMotion
     AnimatedContent(
         targetState = editing,
-        transitionSpec = {
-            if (reducedMotion) {
-                EnterTransition.None togetherWith ExitTransition.None
-            } else {
-                (fadeIn(effects) + slideInVertically(spatial) { it / SLIDE_DIVISOR }) togetherWith
-                    (fadeOut(effects) + slideOutVertically(spatial) { it / SLIDE_DIVISOR })
-            }
-        },
+        transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+        contentKey = { it?.id },
         label = "modesListEditor",
     ) { target ->
         if (target == null) list() else editor(target)
@@ -240,10 +259,9 @@ fun ModesAnimatedContent(
 }
 
 internal fun localeDayOrder(): List<DayOfWeek> {
-    val first = java.time.temporal.WeekFields.of(Locale.getDefault()).firstDayOfWeek
+    val first = WeekFields.of(Locale.getDefault()).firstDayOfWeek
     return (0 until DAYS_PER_WEEK).map { first.plus(it.toLong()) }
 }
 
 internal const val MINUTES_PER_HOUR: Int = 60
 private const val DAYS_PER_WEEK: Int = 7
-private const val SLIDE_DIVISOR: Int = 8

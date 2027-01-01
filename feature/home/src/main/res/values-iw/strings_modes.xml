@@ -1,26 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_mode_on">מצב %1$s פעיל</string>
-    <string name="home_mode_automatic">מעבר אוטומטי בין מצבים</string>
     <string name="home_mode_unknown_tag">אין מצב המשויך לתג הזה</string>
-    <string name="home_mode_pinned">מצב %1$s מוצמד. כדי לחזור להפעלה לפי לוח זמנים או תג NFC, בחרו ״אוטומטי״.</string>
+    <string name="home_mode_pinned">מצב %1$s מוצמד. כדי להשתמש בתגי NFC, בחרו ״רגיל״.</string>
     <string name="home_mode_switcher">מצב: %1$s</string>
     <string name="home_mode_switcher_title">מצב</string>
-    <string name="home_mode_automatic_option">אוטומטי</string>
-    <string name="home_mode_automatic_summary">המצבים מתחלפים אוטומטית</string>
     <string name="home_mode_active">פעיל</string>
     <string name="home_mode_active_manual">פעיל, הוצמד ידנית</string>
     <string name="home_mode_active_until">פעיל עד %1$s</string>
     <string name="home_mode_active_nfc">פעיל, תג NFC</string>
     <string name="home_mode_active_dnd">פעיל, נא לא להפריע</string>
     <string name="home_mode_active_schedule">פעיל, לפי לוח זמנים</string>
-    <string name="home_mode_pinned_summary">מוצמד עד שתבחרו ״אוטומטי״</string>
-    <string name="mode_lifecycle_on">מצב %1$s פעיל</string>
-    <string name="mode_lifecycle_on_pinned">מצב %1$s פעיל, הוצמד ידנית</string>
-    <string name="mode_lifecycle_on_nfc">מצב %1$s פעיל, תג NFC</string>
-    <string name="mode_lifecycle_on_dnd">מצב %1$s פעיל, נא לא להפריע</string>
-    <string name="mode_lifecycle_on_schedule">מצב %1$s פעיל, לפי לוח זמנים</string>
-    <string name="mode_lifecycle_automatic">מעבר אוטומטי בין מצבים</string>
-    <string name="mode_lifecycle_kept_pinned">מצב %1$s מוצמד. כדי לחזור להפעלה לפי לוח זמנים או תג NFC, בחרו ״אוטומטי״.</string>
-    <string name="mode_lifecycle_unknown_tag">אין מצב המשויך לתג הזה</string>
+    <string name="home_mode_pinned_summary">מוצמד עד שתשנו</string>
+    <string name="home_mode_none">רגיל</string>
+    <string name="home_mode_none_summary">עד שהמצב הבא יתחיל</string>
+    <string name="home_mode_follow_schedule">לפי לוח הזמנים</string>
+    <string name="home_mode_follow_dnd">לפי ״נא לא להפריע״</string>
 </resources>

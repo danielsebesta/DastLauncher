@@ -6,4 +6,5 @@
   <string name="settings_mode_slate">Schiefer</string>
   <string name="settings_mode_moss">Moos</string>
   <string name="settings_mode_clay">Ton</string>
+  <string name="settings_mode_monochrome">Schwarz-weißes Design</string>
 </resources>

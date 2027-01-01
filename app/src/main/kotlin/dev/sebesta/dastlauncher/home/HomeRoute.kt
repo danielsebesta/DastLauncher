@@ -28,7 +28,6 @@ import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.home.homeMessagePlacement
 import dev.sebesta.dastlauncher.feature.home.rememberHomeRailSetup
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
-import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
 import dev.sebesta.dastlauncher.feature.settings.whatsnew.WhatsNewAfterUpdate
 import dev.sebesta.dastlauncher.feature.widgets.HomeWidgets
 import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
@@ -45,13 +44,7 @@ fun HomeRoute(
 ) {
     val openSettings = rememberOpenSettings()
     ProvideLauncherIcons {
-        val widgets = rememberHomeWidgets(
-            onReplaceClock = { _, _ -> },
-            onFillScreen = { _, _ -> },
-            onAddAnother = {},
-            onRemove = {},
-            railSetup = rememberHomeRailSetup(homeViewModel),
-        )
+        val widgets = rememberHomeWidgets(railSetup = rememberHomeRailSetup(homeViewModel))
         val popupWidgets = rememberPopupWidgets(widgets)
         val fillingWidget = widgets.fillingWidget()
         var newsShown by remember { mutableStateOf(false) }
@@ -70,9 +63,6 @@ fun HomeRoute(
                             onAddWidget = widgets.openPicker,
                             widget = { slot -> widgets.Slot(slot) },
                             popupWidgets = popupWidgets,
-                            setupCards = {
-                                SetupCardsRoute(onOpenSettings = { _ -> openSettings() })
-                            },
                         )
                     },
                     search = { initialText, onClose, openProgress, keyboardEnabled ->

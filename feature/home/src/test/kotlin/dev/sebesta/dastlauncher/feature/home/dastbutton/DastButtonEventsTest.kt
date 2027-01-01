@@ -16,7 +16,7 @@ class DastButtonEventsTest {
             DastButtonAction.Flashlight to HomeEvent.FlashlightRequested,
             DastButtonAction.Camera to HomeEvent.CameraRequested,
             DastButtonAction.NotificationSummary to HomeEvent.NotificationSummaryRequested,
-            DastButtonAction.QuickActions to HomeEvent.CornerActionsRequested,
+            DastButtonAction.QuickActions to HomeEvent.HomeMenuRequested,
             DastButtonAction.LockScreen to HomeEvent.LockScreenRequested,
             DastButtonAction.NotificationShade to HomeEvent.NotificationShadeRequested,
             DastButtonAction.AddWidget to HomeEvent.AddWidgetRequested,

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
+import dev.sebesta.dastlauncher.core.common.StopSharingAfterLastSubscriber
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
@@ -28,9 +29,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
-
-private val StopSharingAfterLastSubscriber = 5.seconds
 
 @Suppress("LongParameterList")
 @HiltViewModel
@@ -130,7 +128,8 @@ class NotificationSummaryViewModel @Inject internal constructor(
 
     private fun onScheduleEvent(event: NotificationSummaryEvent.Schedule) {
         when (event) {
-            NotificationSummaryEvent.CloseAndScheduleNext -> closeAndScheduleNext()
+            NotificationSummaryEvent.ScheduleRequested ->
+                sheet.update { it.copy(pickerOpen = true, permissionDenied = false) }
 
             is NotificationSummaryEvent.SchedulePicked -> turnOn(event.schedule)
 
@@ -168,16 +167,6 @@ class NotificationSummaryViewModel @Inject internal constructor(
             group.notifications.firstOrNull { it.key == key }
         }
         if (notification?.clearable == true) notifications.dismiss(key)
-    }
-
-    private fun closeAndScheduleNext() {
-        val stored = uiState.value.schedule
-        if (stored.enabled) {
-            scheduler.arm(stored)
-            close()
-        } else {
-            sheet.update { it.copy(pickerOpen = true, permissionDenied = false) }
-        }
     }
 
     private fun turnOn(picked: SummarySchedule) {

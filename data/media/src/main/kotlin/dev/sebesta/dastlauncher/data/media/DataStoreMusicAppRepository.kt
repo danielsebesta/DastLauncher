@@ -9,19 +9,22 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.isStored
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -47,9 +50,9 @@ internal class DataStoreMusicAppRepository internal constructor(
         @MediaScope scope: CoroutineScope,
     ) : this(context.musicAppsStore, appIndex, source, scope)
 
-    override val markedPackages: StateFlow<Set<String>> = dataStore.data
-        .map { it[MusicAppPackagesKey] ?: emptySet() }
-        .stateIn(scope, SharingStarted.Eagerly, emptySet())
+    private val loaded = CompletableDeferred<Unit>()
+    private val marked = MutableStateFlow<Set<String>>(emptySet())
+    override val markedPackages: StateFlow<Set<String>> = marked.asStateFlow()
 
     private val connectionFlow = MutableStateFlow<HeadphoneConnection?>(null)
     override val connection: StateFlow<HeadphoneConnection?> = connectionFlow
@@ -74,8 +77,16 @@ internal class DataStoreMusicAppRepository internal constructor(
         }.stateIn(scope, SharingStarted.Eagerly, null)
 
     init {
+        scope.launch {
+            dataStore.readableData().collect { preferences ->
+                marked.value = preferences[MusicAppPackagesKey] ?: emptySet()
+                if (preferences.isStored) loaded.complete(Unit)
+            }
+        }
         source.start { connectionFlow.value = it }
     }
+
+    override suspend fun awaitLoaded() = loaded.await()
 
     override suspend fun setMarked(entry: AppEntry, marked: Boolean) {
         if (entry.profileKind == ProfileKind.Private) return
@@ -92,14 +103,6 @@ internal class DataStoreMusicAppRepository internal constructor(
             preferences[MusicAppPackagesKey] = packages.filterTo(HashSet()) { it in installed }
         }
     }
-
-    override suspend fun toggleMarked(entry: AppEntry): Boolean {
-        val nowMarked = entry.id.packageName !in markedPackages.value
-        setMarked(entry, nowMarked)
-        return nowMarked
-    }
-
-    override fun isMarked(id: AppEntryId): Boolean = id.packageName in markedPackages.value
 
     override fun dismissSuggestion() {
         val current = connectionFlow.value ?: return

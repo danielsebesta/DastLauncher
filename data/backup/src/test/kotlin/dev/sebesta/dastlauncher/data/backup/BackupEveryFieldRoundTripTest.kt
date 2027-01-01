@@ -132,6 +132,7 @@ class BackupEveryFieldRoundTripTest {
                     scheduleEndMinute = 1380,
                     followsDoNotDisturb = true,
                     nfcTagId = "04a1b2c3d4e5f6",
+                    monochrome = true,
                 ),
             ),
         )

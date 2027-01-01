@@ -12,7 +12,6 @@
   <string name="settings_modes_weekend">Weekend</string>
   <string name="settings_modes_every_day">Codziennie</string>
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-  <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, do następnego ranka</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
   <string name="settings_modes_dnd">Nie przeszkadzać</string>
   <string name="settings_mode_name">Nazwa</string>
@@ -27,10 +26,6 @@
     <item quantity="other">%1$d aplikacji</item>
   </plurals>
   <string name="settings_mode_wallpaper">Tapeta</string>
-  <string name="settings_mode_wallpaper_none">Brak</string>
-  <string name="settings_mode_wallpaper_set">Widoczna, gdy tryb jest włączony</string>
-  <string name="settings_mode_wallpaper_stays">Pozostaje po wyłączeniu trybu</string>
-  <string name="settings_mode_wallpaper_clear">Usuń</string>
   <string name="settings_mode_schedule">Harmonogram</string>
   <string name="settings_mode_schedule_start">Początek</string>
   <string name="settings_mode_schedule_end">Koniec</string>
@@ -46,14 +41,9 @@
   <string name="settings_mode_nfc_off_text">Włącz NFC, aby odczytać tag.</string>
   <string name="settings_mode_nfc_open">Ustawienia NFC</string>
   <string name="settings_mode_delete">Usuń tryb</string>
-  <string name="settings_mode_delete_active">Tryb %1$s jest aktywny. Po jego usunięciu tryby znów będą się przełączać automatycznie.</string>
+  <string name="settings_mode_delete_active">Tryb %1$s jest aktywny. Po usunięciu zostanie wyłączony.</string>
   <string name="settings_mode_delete_scheduled">Razem z trybem %1$s usuniesz też jego harmonogram lub powiązanie z tagiem NFC, jeśli je ustawiono.</string>
   <string name="settings_mode_save">Zapisz</string>
-  <string name="home_mode_on">Włączono tryb %1$s</string>
-  <string name="home_mode_automatic">Włączono automatyczne przełączanie trybów</string>
-  <string name="home_mode_unknown_tag">Do tego tagu nie przypisano żadnego trybu</string>
-  <string name="home_mode_pinned">Tryb %1$s jest przypięty. Wybierz „Automatycznie”, żeby korzystać z harmonogramów i tagów NFC.</string>
-  <string name="home_mode_switcher">Tryb: %1$s</string>
   <string name="backup_section_modes">Tryby</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, tryby, profile, tryb służbowy, wieczór, skupienie, rutyny, detoks, detox, rozpraszające aplikacje</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatycznie, harmonogram, odepnij, przypnij, ręcznie</string>
@@ -71,27 +61,13 @@
     <item quantity="many">Nie zainstalowano jeszcze %1$d aplikacji. Pozostaną przypisane do swoich trybów.</item>
     <item quantity="other">Nie zainstalowano jeszcze %1$d aplikacji. Pozostaną przypisane do swoich trybów.</item>
   </plurals>
-  <string name="settings_modes_intro">Tryby zmieniają ulubione i ukryte aplikacje oraz tło ekranu głównego.</string>
   <string name="settings_mode_app_work">Służbowy</string>
-  <string name="settings_modes_scene_work">Praca</string>
-  <string name="settings_modes_scene_evening">Wieczór</string>
-  <string name="settings_modes_intro_title">Jak działają tryby</string>
-  <string name="settings_modes_intro_text">Tryb może zmienić ulubione, ukryć rozpraszające aplikacje i wyświetlić jednolite tło.</string>
-  <string name="settings_modes_card_calm">Mniej rozpraszaczy</string>
-  <string name="settings_modes_card_calm_text">Ukryj aplikacje służbowe wieczorem, a gry w pracy. Ukryte aplikacje pozostają zainstalowane.</string>
-  <string name="settings_modes_card_schedule">Ustaw harmonogram</string>
-  <string name="settings_modes_card_schedule_text">Wybierz dni i godziny. Po wyłączeniu trybu wrócą Twoje zwykłe ulubione i lista aplikacji.</string>
-  <string name="settings_modes_card_tag">Albo zbliż telefon</string>
-  <string name="settings_modes_card_tag_text">Naklej tag NFC w samochodzie lub przy łóżku. Zbliż telefon do tagu, żeby przełączyć tryb. Zbliż go ponownie, żeby wrócić do ustawienia „Automatycznie”.</string>
-  <string name="settings_modes_intro_next">Dalej</string>
-  <string name="settings_modes_intro_position">Karta %1$d z %2$d</string>
   <string name="settings_modes_group_start">Zacznij od</string>
   <string name="settings_modes_group_current">Używany tryb</string>
   <string name="settings_modes_group_list">Twoje tryby</string>
   <string name="settings_mode_group_home">Na ekranie głównym</string>
   <string name="settings_mode_schedule_switch">Włączaj według harmonogramu</string>
   <string name="settings_mode_dnd_switch">Gdy działa tryb „Nie przeszkadzać”</string>
-  <string name="settings_modes_scene_detox">Detoks</string>
   <string name="settings_mode_apps_distracting">Często rozpraszają</string>
   <string name="settings_mode_apps_others">Inne aplikacje</string>
   <plurals name="settings_modes_starter_hides">
@@ -100,4 +76,11 @@
     <item quantity="many">Ukrywa %1$d aplikacji</item>
     <item quantity="other">Ukrywa %1$d aplikacji</item>
   </plurals>
+  <string name="settings_modes_none">Normalny</string>
+  <string name="settings_modes_none_summary">Do rozpoczęcia następnego trybu</string>
+  <string name="settings_modes_follow_schedule">Zgodnie z harmonogramem</string>
+  <string name="settings_modes_follow_dnd">Zgodnie z „Nie przeszkadzać”</string>
+  <string name="settings_modes_scene_work">Praca</string>
+  <string name="settings_modes_scene_evening">Wieczór</string>
+  <string name="settings_modes_scene_detox">Detoks</string>
 </resources>

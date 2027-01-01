@@ -5,6 +5,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -30,6 +31,7 @@ class RetainedSheetTest {
     val compose = createComposeRule()
 
     private var item by mutableStateOf<String?>(null)
+    private var nested by mutableStateOf<String?>(null)
     private var picked = 0
 
     @Test
@@ -72,6 +74,58 @@ class RetainedSheetTest {
         compose.onNodeWithText("Remove").assertIsDisplayed()
     }
 
+    @Test
+    fun `a sheet on top of another one leaves with it and both are gone at the end`() {
+        showWithASheetOnTop()
+        item = "Resize"
+        nested = "Name"
+        compose.waitForIdle()
+        val open = top("Name")
+
+        compose.mainClock.autoAdvance = false
+        item = null
+        Snapshot.sendApplyNotifications()
+        repeat(8) { compose.mainClock.advanceTimeByFrame() }
+        assertTrue("the upper sheet is on its way down", top("Name") > open)
+
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        compose.onNodeWithText("Resize").assertDoesNotExist()
+        compose.onNodeWithText("Name").assertDoesNotExist()
+    }
+
+    @Test
+    fun `closing the upper sheet leaves the lower one open`() {
+        showWithASheetOnTop()
+        item = "Resize"
+        nested = "Name"
+        compose.waitForIdle()
+
+        nested = null
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Name").assertDoesNotExist()
+        compose.onNodeWithText("Resize").assertIsDisplayed()
+    }
+
+    private fun showWithASheetOnTop() = compose.setContent {
+        DastLauncherTheme {
+            RetainedSheet(item) { lower ->
+                PlainSheet(lower)
+                RetainedSheet(nested) { upper -> PlainSheet(upper) }
+            }
+        }
+    }
+
+    @Composable
+    private fun PlainSheet(text: String) = DastBottomSheet(
+        onDismissRequest = {},
+        sheetState = rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        ),
+    ) { Text(text) }
+
     private fun show() = compose.setContent {
         DastLauncherTheme {
             RetainedSheet(item) { shown ->
@@ -93,6 +147,6 @@ class RetainedSheetTest {
         }
     }
 
-    private fun top(): Float = compose.onNodeWithText("Resize", useUnmergedTree = true)
+    private fun top(text: String = "Resize"): Float = compose.onNodeWithText(text, useUnmergedTree = true)
         .fetchSemanticsNode().positionOnScreen.y
 }

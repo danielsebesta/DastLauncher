@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
   <string name="search_field_label">Search</string>
   <string name="search_action_close">Close search</string>
   <string name="search_action_clear">Clear text</string>
@@ -62,25 +62,25 @@
     <item quantity="one">\u2212%d day</item>
     <item quantity="other">\u2212%d days</item>
   </plurals>
-  <string name="search_date_offset_description" tools:ignore="MissingTranslation">%1$s is %2$s</string>
-  <string name="search_date_offset_result" tools:ignore="MissingTranslation">= %1$s</string>
-  <string name="search_date_offset_value" tools:ignore="MissingTranslation">%1$s (%2$s)</string>
-  <string name="search_date_offset_today" tools:ignore="MissingTranslation">today</string>
-  <plurals name="search_date_offset_days_ahead" tools:ignore="MissingTranslation">
+  <string name="search_date_offset_description">%1$s is %2$s</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_today">today</string>
+  <plurals name="search_date_offset_days_ahead">
     <item quantity="one">in %d day</item>
     <item quantity="other">in %d days</item>
   </plurals>
-  <plurals name="search_date_offset_days_ago" tools:ignore="MissingTranslation">
+  <plurals name="search_date_offset_days_ago">
     <item quantity="one">%d day ago</item>
     <item quantity="other">%d days ago</item>
   </plurals>
-  <string name="search_timezone_difference_description" tools:ignore="MissingTranslation">%1$s is %2$s</string>
-  <string name="search_timezone_difference_result" tools:ignore="MissingTranslation">= %1$s</string>
-  <plurals name="search_timezone_difference_hours" tools:ignore="MissingTranslation">
+  <string name="search_timezone_difference_description">%1$s is %2$s</string>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <plurals name="search_timezone_difference_hours">
     <item quantity="one">%d hour</item>
     <item quantity="other">%d hours</item>
   </plurals>
-  <plurals name="search_timezone_difference_minutes" tools:ignore="MissingTranslation">
+  <plurals name="search_timezone_difference_minutes">
     <item quantity="one">%d minute</item>
     <item quantity="other">%d minutes</item>
   </plurals>
@@ -115,7 +115,6 @@
   <string name="search_menu_calculator">Calculator</string>
   <string name="search_menu_swipe_up">Swipe up to search</string>
   <string name="search_engine_none">None</string>
-  <string name="search_engine_none_summary">Web search off</string>
   <string name="search_engine_system">System web search</string>
   <string name="search_menu_engine_note">Searches open in your browser.</string>
   <string name="search_privacy_title">Search the web</string>
@@ -127,7 +126,4 @@
   <string name="search_command_settings_desc">Open DastLauncher settings</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Show or hide the alphabet rail</string>
-  <string name="search_command_dialog_title">Run %1$s?</string>
-  <string name="search_command_run">Run</string>
-  <string name="search_command_cancel">Cancel</string>
 </resources>

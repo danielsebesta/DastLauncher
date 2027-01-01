@@ -32,11 +32,16 @@ internal fun rememberDastColorScheme(
     darkTheme: Boolean,
     pitchBlack: Boolean,
     wallpaperSeed: Color?,
+    monochrome: Boolean = false,
 ): ColorScheme {
     val context = LocalContext.current
     val contrastLevel = rememberSystemContrastLevel()
-    return remember(colorSource, darkTheme, pitchBlack, wallpaperSeed, context, contrastLevel) {
-        val scheme = baseColorScheme(context, colorSource, darkTheme, wallpaperSeed, contrastLevel)
+    return remember(colorSource, darkTheme, pitchBlack, wallpaperSeed, context, contrastLevel, monochrome) {
+        val scheme = if (monochrome) {
+            monochromeColorScheme(darkTheme, contrastLevel)
+        } else {
+            baseColorScheme(context, colorSource, darkTheme, wallpaperSeed, contrastLevel)
+        }
         if (darkTheme && pitchBlack) scheme.toPitchBlack() else scheme
     }
 }

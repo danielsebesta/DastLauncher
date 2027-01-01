@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
@@ -83,7 +84,7 @@ internal fun GlanceSettingsPage(
             explainingLock = event.bindsLockWithoutService(state.lockServiceEnabled)
         },
     )
-    if (explainingLock) {
+    RetainedSheet(visible = explainingLock) {
         LockDisclosureSheet(
             onContinue = {
                 explainingLock = false
@@ -108,6 +109,15 @@ private fun SettingsCardGroupScope.headerExtras(
     bluetooth: BluetoothSheetState,
     onEvent: (SettingsEvent) -> Unit,
 ) {
+    setting(SearchableSetting.NextEvent) {
+        SettingsSwitchRow(
+            title = stringResource(GlanceR.string.glance_menu_calendar),
+            summary = stringResource(GlanceR.string.glance_menu_calendar_summary),
+            checked = state.nextEvent,
+            onCheckedChange = { onEvent(SettingsEvent.NextEventChanged(it)) },
+            enabled = !state.isLoading,
+        )
+    }
     if (state.steps.available) {
         setting(SearchableSetting.Steps) {
             SettingsSwitchRow(
@@ -123,6 +133,14 @@ private fun SettingsCardGroupScope.headerExtras(
             title = stringResource(GlanceR.string.glance_menu_bluetooth),
             summary = bluetooth.summary(),
             onClick = { onEvent(SettingsEvent.BluetoothDeviceRequested) },
+            enabled = !state.isLoading,
+        )
+    }
+    setting(SearchableSetting.BatteryPercentage) {
+        SettingsSwitchRow(
+            title = stringResource(GlanceR.string.glance_menu_battery_percentage),
+            checked = state.batteryPercentage,
+            onCheckedChange = { onEvent(SettingsEvent.BatteryPercentageChanged(it)) },
             enabled = !state.isLoading,
         )
     }

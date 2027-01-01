@@ -19,14 +19,12 @@
   <string name="home_notification_shade_unavailable">Android na tomto telefonu neumožňuje DastLauncheru otevřít panel oznámení. Přejeďte prstem dolů od horního okraje.</string>
   <string name="home_quick_settings_unavailable">Android na tomto telefonu neumožňuje DastLauncheru otevřít rychlé nastavení. Přejeďte prstem dolů od horního okraje.</string>
   <string name="home_action_add_widget">Přidat widget</string>
-  <string name="home_corner_actions">Rychlé akce</string>
   <string name="home_block_reset">Obnovit polohu</string>
   <string name="home_block_handle">Přesunout hodiny a oblíbené</string>
   <string name="home_block_done">Ukončit přesouvání</string>
   <string name="home_menu_title">Nabídka domovské obrazovky</string>
   <string name="home_menu_widgets">Widgety</string>
-  <string name="home_menu_edit_favourites">Upravit pořadí oblíbených</string>
-  <string name="home_menu_edit_favourites_summary">Přidejte aplikace nebo přetažením změňte pořadí</string>
+  <string name="home_menu_edit_favourites">Upravit oblíbené</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Nastavení</string>
   <string name="home_app_action_open">Otevřít</string>

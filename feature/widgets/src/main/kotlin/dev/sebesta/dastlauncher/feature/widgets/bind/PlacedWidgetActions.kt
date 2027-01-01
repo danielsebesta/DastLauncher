@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets.bind
 
 import android.app.Activity
-import android.appwidget.AppWidgetProviderInfo
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
@@ -14,20 +13,11 @@ internal class PlacedWidgetActions @Inject constructor(
     private val manager: WidgetManagerGateway,
     private val store: WidgetPlacementStore,
 ) {
-    suspend fun beginReconfigure(uuid: String): WidgetBindStep.Reconfigure? =
-        beginConfigureForExisting(uuid, WidgetReconfigurePolicy::canReconfigure)
-
-    suspend fun beginWidgetSettings(uuid: String): WidgetBindStep.Reconfigure? =
-        beginConfigureForExisting(uuid, WidgetSettingsPolicy::hasSettings)
-
-    private suspend fun beginConfigureForExisting(
-        uuid: String,
-        allowed: (AppWidgetProviderInfo?) -> Boolean,
-    ): WidgetBindStep.Reconfigure? {
+    suspend fun beginReconfigure(uuid: String): WidgetBindStep.Reconfigure? {
         val placement = committedRow(uuid) ?: return null
         val appWidgetId = placement.appWidgetId ?: return null
         val info = runCatching { manager.getAppWidgetInfo(appWidgetId) }.getOrNull() ?: return null
-        if (!allowed(info)) return null
+        if (!WidgetReconfigurePolicy.canReconfigure(info)) return null
         return WidgetBindStep.Reconfigure(uuid, appWidgetId)
     }
 

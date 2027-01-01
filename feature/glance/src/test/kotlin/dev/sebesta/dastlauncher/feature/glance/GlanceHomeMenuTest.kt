@@ -24,7 +24,6 @@ internal class GlanceHomeMenuTest {
     private val events = mutableListOf<GlanceEvent>()
     private var addWidget = 0
     private var openSettings = 0
-    private var goFavourites = 0
     private var moveResize = 0
     private var moveBlock = 0
     private var dismissed = 0
@@ -47,7 +46,6 @@ internal class GlanceHomeMenuTest {
                     host = GlanceHomeMenuHost(
                         onAddWidget = { addWidget++ },
                         onOpenSettings = { openSettings++ },
-                        onGoToFavourites = { goFavourites++ },
                         onMoveResizeWidget = { moveResize++ },
                         widgetPlaced = widgetPlaced,
                         onMoveClockAndFavourites = { moveBlock++ },
@@ -121,14 +119,12 @@ internal class GlanceHomeMenuTest {
 
         compose.onNodeWithText(context.getString(R.string.glance_menu_add_widget)).performClick()
         compose.onNodeWithText(context.getString(R.string.glance_menu_move_resize_widget)).performClick()
-        compose.onNodeWithText(context.getString(R.string.glance_menu_go_to_favourites)).performClick()
         compose.onNodeWithText(context.getString(R.string.glance_menu_settings)).performClick()
 
         assertEquals(1, addWidget)
         assertEquals(1, moveResize)
-        assertEquals(1, goFavourites)
         assertEquals(1, openSettings)
-        assertEquals(4, dismissed)
+        assertEquals(3, dismissed)
     }
 
     @Test

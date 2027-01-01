@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -33,6 +34,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.DastLoadingIndicator
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.MonochromeLook
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -52,7 +55,7 @@ fun ModePreviewButton(
 ) {
     var open by remember(mode.id) { mutableStateOf(false) }
     val title = stringResource(R.string.ui_mode_preview, mode.name)
-    IconButton(onClick = { open = true }, modifier = modifier) {
+    IconButton(onClick = { open = true }, modifier = modifier.size(Sizes.MinTouchTarget)) {
         Icon(Icons.Outlined.Visibility, contentDescription = title)
     }
     if (!open) return
@@ -91,20 +94,22 @@ private fun ModePreviewContent(
     icon: @Composable (AppEntry) -> Unit,
 ) {
     val rows = remember(source, mode) { source.rows(mode) }
-    ModePreviewBackdrop(mode.background, source.dimPercent) {
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Medium),
-        ) {
-            if (rows.favourites.isNotEmpty()) {
-                item { PreviewHeading(stringResource(R.string.ui_mode_favourites)) }
-                items(rows.favourites) { app -> PreviewRow(app, source.showLabels, icon) }
-            }
-            if (rows.apps.isEmpty()) {
-                item { PreviewHeading(stringResource(R.string.ui_mode_empty)) }
-            } else {
-                item { PreviewHeading(stringResource(R.string.ui_mode_apps)) }
-                items(rows.apps) { app -> PreviewRow(app, true, icon) }
+    MonochromeLook(mode.monochrome) {
+        ModePreviewBackdrop(mode.background, source.dimPercent) {
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Medium),
+            ) {
+                if (rows.favourites.isNotEmpty()) {
+                    item { PreviewHeading(stringResource(R.string.ui_mode_favourites)) }
+                    items(rows.favourites) { app -> PreviewRow(app, source.showLabels, icon) }
+                }
+                if (rows.apps.isEmpty()) {
+                    item { PreviewHeading(stringResource(R.string.ui_mode_empty)) }
+                } else {
+                    item { PreviewHeading(stringResource(R.string.ui_mode_apps)) }
+                    items(rows.apps) { app -> PreviewRow(app, true, icon) }
+                }
             }
         }
     }

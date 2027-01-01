@@ -8,8 +8,6 @@ internal data class StackEditorState(
     val pages: List<WidgetPlacement>,
     val others: List<WidgetPlacement>,
 ) {
-    val isStack: Boolean get() = pages.size > 1
-
     val hasRoom: Boolean get() = pages.size < WidgetStackLimits.MAX_WIDGETS
 
     companion object {

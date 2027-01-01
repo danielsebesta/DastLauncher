@@ -19,14 +19,12 @@
   <string name="home_notification_shade_unavailable">Ez az eszköz nem támogatja ezt a műveletet. Húzza lefelé az ujját a képernyő tetejétől.</string>
   <string name="home_quick_settings_unavailable">Ez az eszköz nem támogatja ezt a műveletet. Húzza lefelé az ujját a képernyő tetejétől.</string>
   <string name="home_action_add_widget">Widget hozzáadása</string>
-  <string name="home_corner_actions">Gyorsműveletek</string>
   <string name="home_block_reset">Pozíció visszaállítása</string>
   <string name="home_block_handle">Óra és kedvencek áthelyezése</string>
   <string name="home_block_done">Kész</string>
   <string name="home_menu_title">Főmenü</string>
   <string name="home_menu_widgets">Widgetek</string>
-  <string name="home_menu_edit_favourites">Kedvencek átrendezése</string>
-  <string name="home_menu_edit_favourites_summary">Adjon hozzá alkalmazásokat, vagy húzza a sorokat a helyükre</string>
+  <string name="home_menu_edit_favourites">Kedvencek szerkesztése</string>
   <string name="home_menu_wallpaper">Háttérkép</string>
   <string name="home_settings_row">Beállítások</string>
   <string name="home_app_action_open">Megnyitás</string>

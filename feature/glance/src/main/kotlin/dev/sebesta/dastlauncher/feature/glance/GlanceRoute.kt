@@ -56,9 +56,7 @@ fun GlanceRoute(
 
 @Composable
 private fun GlancePermissionEffects(state: GlanceUiState, onGlanceEvent: (GlanceEvent) -> Unit) {
-    AskedPermissionEffect(CalendarAccess.PERMISSION, state.calendarPermissionToAsk) { granted, _, _ ->
-        onGlanceEvent(GlanceEvent.CalendarPermissionAnswered(granted))
-    }
+    CalendarPermissionEffect(state.calendarPermissionToAsk, onGlanceEvent)
     BluetoothPermissionEffect(state.bluetoothPermissionToAsk, onGlanceEvent)
     StepsPermissionEffect(state.stepsPermissionToAsk, onGlanceEvent)
 }

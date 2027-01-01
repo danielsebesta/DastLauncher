@@ -250,7 +250,7 @@ class HomeWithSearchTest {
     }
 
     @Test
-    fun aPartialDragShowsSearchWithoutOpeningTheKeyboardUntilCommitSettles() {
+    fun theKeyboardOpensWhenTheDragCommitsAndNotBefore() {
         showWithSearchDrag()
 
         composeRule.onNodeWithText("Preview search").performClick()
@@ -259,10 +259,12 @@ class HomeWithSearchTest {
         composeRule.onNodeWithText("Search screen").assertIsDisplayed()
         composeRule.onNodeWithText("Keyboard ready").assertDoesNotExist()
 
+        composeRule.mainClock.autoAdvance = false
         activity.get().runOnUiThread { transitionRef.release(commit = true, reducedMotion = false) }
-        composeRule.waitForIdle()
+        repeat(2) { composeRule.mainClock.advanceTimeByFrame() }
 
-        composeRule.onNodeWithText("Keyboard ready").assertIsDisplayed()
+        composeRule.onNodeWithText("Keyboard ready").assertExists()
+        assertTrue(transitionRef.progress.floatValue < 1f)
     }
 
     @Test

@@ -28,6 +28,7 @@ class LauncherModeSaverTest {
             schedule = ModeSchedule(setOf(1, 7), startMinute = 0, endMinute = 540),
             nfcTagId = "04:A1",
             followsDoNotDisturb = true,
+            monochrome = true,
         )
 
         assertEquals(mode, roundTrip(mode))

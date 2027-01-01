@@ -7,7 +7,6 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -31,6 +30,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import dev.sebesta.dastlauncher.core.ui.R as UiR
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
@@ -51,14 +51,14 @@ class AppSheetPageTest {
         val notes = top(context.getString(R.string.apppopup_heading_notifications))
         val note = top(NOTE)
         val widget = top(WIDGET)
-        val actions = top(context.getString(R.string.apppopup_heading_actions))
-        val favourite = top(context.getString(R.string.apppopup_tile_favourite))
+        val favourite = top(context.getString(R.string.apppopup_add_favourite))
+        val folder = top(context.getString(R.string.apppopup_folder))
         assertTrue(name < shortcuts)
         assertTrue(shortcuts < notes)
         assertTrue(notes < note)
         assertTrue(note < widget)
-        assertTrue(widget < actions)
-        assertTrue(actions < favourite)
+        assertTrue(widget < favourite)
+        assertTrue(favourite < folder)
     }
 
     @Test
@@ -66,7 +66,7 @@ class AppSheetPageTest {
         show(app().copy(hasWidget = false, publishesWidgets = true))
 
         val addWidget = top(context.getString(R.string.apppopup_add_widget))
-        assertTrue(top(context.getString(R.string.apppopup_tile_favourite)) < addWidget)
+        assertTrue(top(context.getString(R.string.apppopup_add_favourite)) < addWidget)
         assertTrue(addWidget < top(context.getString(R.string.apppopup_change_icon)))
         compose.onNodeWithText(context.getString(R.string.apppopup_add_widget)).performClick()
         assertEquals(listOf<AppPopupEvent>(AppPopupEvent.AddWidget), events)
@@ -91,7 +91,7 @@ class AppSheetPageTest {
         show(app())
 
         val uninstall = topDescription(context.getString(R.string.apppopup_uninstall))
-        val favourite = top(context.getString(R.string.apppopup_tile_favourite))
+        val favourite = top(context.getString(R.string.apppopup_add_favourite))
         assertTrue(uninstall < favourite)
         compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).assertExists()
     }
@@ -122,11 +122,21 @@ class AppSheetPageTest {
     }
 
     @Test
-    fun favouriteTileIsAnUncheckedToggleWhenTheEntryIsNot() {
+    fun anAppThatIsNotAFavouriteHasNoStarTile() {
         show(app())
-        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite))
-            .assertIsOff()
-            .assertHasRole(Role.Checkbox)
+
+        absent(R.string.apppopup_tile_favourite)
+        absent(R.string.apppopup_reorder_favourites)
+    }
+
+    @Test
+    fun aFavouriteStartsWithEditFavourites() {
+        show(app(isFavourite = true))
+
+        absent(R.string.apppopup_add_favourite)
+        compose.onNodeWithText(context.getString(R.string.apppopup_reorder_favourites)).performClick()
+
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.ReorderFavourites), events)
     }
 
     @Test
@@ -143,7 +153,7 @@ class AppSheetPageTest {
     fun favouriteClickReportsTheEntry() {
         show(app())
 
-        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).performClick()
+        compose.onNodeWithText(context.getString(R.string.apppopup_add_favourite)).performClick()
 
         assertEquals(listOf(AppPopupEvent.Favourite(entryId = "maps", add = true)), events)
     }
@@ -192,15 +202,15 @@ class AppSheetPageTest {
         absent(R.string.apppopup_hide)
         compose.onNodeWithContentDescription(context.getString(R.string.apppopup_uninstall)).assertDoesNotExist()
         compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).assertExists()
-        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.apppopup_add_favourite)).assertIsDisplayed()
     }
 
     @Test
     fun theAppSheetNeverShowsTheNotificationAccessPrompt() {
         show(app(notificationAccessOff = true))
 
-        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access)).assertDoesNotExist()
-        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access_allow)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(UiR.string.ui_notification_access_card)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(UiR.string.ui_notification_access_allow)).assertDoesNotExist()
     }
 
     @Test
@@ -219,7 +229,7 @@ class AppSheetPageTest {
 
         compose.onNodeWithText(context.getString(R.string.apppopup_work_paused)).assertIsDisplayed()
         compose.onNodeWithText("Navigate").assertDoesNotExist()
-        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.apppopup_add_favourite)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.apppopup_turn_on)).performClick()
         assertEquals(listOf(AppPopupEvent.TurnOnWork), events)
     }

@@ -30,6 +30,7 @@ fun DastLauncherTheme(
     reducedEffects: Boolean = false,
     hapticsEnabled: Boolean = true,
     listDensity: ListDensity = ListDensity.Normal,
+    monochrome: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = rememberDastColorScheme(
@@ -37,14 +38,27 @@ fun DastLauncherTheme(
         darkTheme = darkTheme,
         pitchBlack = pitchBlack,
         wallpaperSeed = wallpaper.colors.firstOrNull(),
+        monochrome = monochrome,
     )
     val customFontFile = CustomFontState.file
     val typography = remember(font, fontSize, customFontFile) {
         dastTypography(font, fontSize, customFontFile)
     }
     val seed = wallpaper.colors.firstOrNull()
-    val lightScheme = rememberDastColorScheme(colorSource, darkTheme = false, pitchBlack = false, wallpaperSeed = seed)
-    val darkScheme = rememberDastColorScheme(colorSource, darkTheme = true, pitchBlack = false, wallpaperSeed = seed)
+    val lightScheme = rememberDastColorScheme(
+        colorSource,
+        darkTheme = false,
+        pitchBlack = false,
+        wallpaperSeed = seed,
+        monochrome = monochrome,
+    )
+    val darkScheme = rememberDastColorScheme(
+        colorSource,
+        darkTheme = true,
+        pitchBlack = false,
+        wallpaperSeed = seed,
+        monochrome = monochrome,
+    )
     val density = LocalDensity.current.density
     val onWallpaperColors = remember(wallpaper, wallpaperDim, density, lightScheme, darkScheme) {
         resolveOnWallpaperColors(wallpaper, wallpaperDim, density)
@@ -57,6 +71,7 @@ fun DastLauncherTheme(
         LocalReducedEffects provides reducedEffects,
         LocalHapticsEnabled provides hapticsEnabled,
         LocalListDensity provides listDensity,
+        LocalMonochrome provides monochrome,
     ) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
@@ -64,7 +79,9 @@ fun DastLauncherTheme(
             shapes = DastShapes,
             typography = typography,
         ) {
-            ProvideSpringOverscroll { ProvideFocusRingIndication(content) }
+            ProvideSpringOverscroll {
+                ProvideFocusRingIndication { MonochromeContentColor(monochrome, content) }
+            }
         }
     }
 }
@@ -80,6 +97,7 @@ fun DastLauncherTheme(
     wallpaperDim: Float = 0f,
     hapticsEnabled: Boolean = true,
     listDensity: ListDensity = ListDensity.Normal,
+    monochrome: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val powerSave by rememberPowerSaveMode()
@@ -100,6 +118,7 @@ fun DastLauncherTheme(
         reducedEffects = resolved.reducedEffects,
         hapticsEnabled = hapticsEnabled,
         listDensity = listDensity,
+        monochrome = monochrome,
         content = content,
     )
 }

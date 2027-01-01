@@ -6,24 +6,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.DastBottomSheet
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SheetTitle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
@@ -67,9 +62,9 @@ internal fun DastButtonActionContent(
             .verticalScroll(rememberScrollState())
             .navigationBarsPadding()
             .padding(vertical = Spacing.Medium),
-        verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+        verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
-        Text(
+        SheetTitle(
             text = stringResource(
                 if (target == DastButtonSlot.Tap) {
                     R.string.settings_dast_picker_tap_title
@@ -77,8 +72,7 @@ internal fun DastButtonActionContent(
                     R.string.settings_dast_picker_swipe_title
                 },
             ),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = Spacing.Large).semantics { heading() },
+            modifier = Modifier.padding(horizontal = Spacing.Large),
         )
         val fixed = DastButtonAction.Fixed.map { DastButtonChoice.Fixed(it) }
         val choices = fixed + DastButtonChoice.App +
@@ -87,40 +81,22 @@ internal fun DastButtonActionContent(
                     target == DastButtonSlot.SwipeUp
                 },
             )
-        choices.forEach { choice ->
-            val action = (choice as? DastButtonChoice.Fixed)?.action
-            val look = action?.look() ?: DastButtonAction.OpenApp(placeholderApp).look()
-            val lockedOut = action == DastButtonAction.LockScreen && !lockServiceEnabled
-            DastButtonChoiceRow(
-                look = look,
-                selected = if (action == null) selected is DastButtonAction.OpenApp else action == selected,
-                description = stringResource(
-                    if (lockedOut) R.string.settings_gesture_needs_lock_service else look.description,
-                ),
-                onClick = { onSelect(choice) },
-            )
+        SettingsCardGroup(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            unindexed(choices) { choice ->
+                val action = (choice as? DastButtonChoice.Fixed)?.action
+                val look = action?.look() ?: DastButtonAction.OpenApp(placeholderApp).look()
+                val lockedOut = action == DastButtonAction.LockScreen && !lockServiceEnabled
+                val summary = if (lockedOut) R.string.settings_gesture_needs_lock_service else look.description
+                SettingsRadioRow(
+                    title = stringResource(look.title),
+                    summary = summary?.let { stringResource(it) },
+                    selected = if (action == null) selected is DastButtonAction.OpenApp else action == selected,
+                    onClick = { onSelect(choice) },
+                    leadingContent = { Icon(imageVector = look.icon, contentDescription = null) },
+                )
+            }
         }
     }
-}
-
-@Composable
-private fun DastButtonChoiceRow(
-    look: DastButtonActionLook,
-    selected: Boolean,
-    description: String,
-    onClick: () -> Unit,
-) {
-    ListItem(
-        headlineContent = { Text(stringResource(look.title)) },
-        supportingContent = { Text(description) },
-        leadingContent = { Icon(imageVector = look.icon, contentDescription = null) },
-        trailingContent = { RadioButton(selected = selected, onClick = null) },
-        modifier = Modifier.selectable(
-            selected = selected,
-            role = Role.RadioButton,
-            onClick = onClick,
-        ),
-    )
 }
 
 private val placeholderApp = GestureAction.OpenApp("", "", BoundAppProfile.Personal)

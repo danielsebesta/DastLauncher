@@ -14,6 +14,8 @@ internal object HomeTestTags {
 
     fun appRow(id: String) = "home_app_row_$id"
 
+    fun reorderRemove(id: String) = "home_reorder_remove_$id"
+
     fun reorderHandle(id: String) = "home_reorder_handle_$id"
 
     fun folderRow(id: Long) = "home_folder_row_$id"

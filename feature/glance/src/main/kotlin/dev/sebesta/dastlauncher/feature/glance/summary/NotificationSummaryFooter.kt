@@ -4,7 +4,7 @@ import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -50,11 +50,13 @@ internal fun NotificationSummaryFooter(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Button(
-                onClick = { onEvent(NotificationSummaryEvent.CloseAndScheduleNext) },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(text = stringResource(R.string.glance_summary_close_and_schedule))
+            if (nextSummaryMillis == null) {
+                FilledTonalButton(
+                    onClick = { onEvent(NotificationSummaryEvent.ScheduleRequested) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.glance_schedule_turn_on))
+                }
             }
         }
         TextButton(onClick = { onEvent(NotificationSummaryEvent.Dismissed) }, modifier = Modifier.fillMaxWidth()) {

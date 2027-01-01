@@ -23,8 +23,8 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
      - A widget can also replace the clock ("Replace clock") or fill the screen ("Fill screen").
      - It leaves a horizontal margin that keeps the Rail's touch strip clear.
      - **Post-1.0:** on expanded windows (`>= 840 dp`), it is inside the supporting pane instead. In 1.0, it stays in the home column at every width.
-   - **Row popup** (at most **one** widget per app): added from the box in an empty Row popup or with the App sheet's `"Add widget"` action. The picker offers the widgets of every app, that app's own first. The widget is shown in that app's Row popup (the popup that grows out of the row on a row swipe, [app-popup.md](app-popup.md) rule 55), above notifications and shortcuts. Its height is at most 30 % of the window height.
-   - **Folder sheet** (at most **one** widget per folder): added with the sheet's `"Add widget"` action, from the widgets of every app. It is shown above the members ([app-popup.md](app-popup.md) rule 36), also at most 30 % of the window height.
+   - **Row popup** (at most **one** widget per app): added from the box in an empty Row popup or with the App sheet's `"Add widget"` action. The picker offers the widgets of every app, that app's own first. The widget is shown in that app's Row popup (the popup that grows out of the row on a row swipe, [app-popup.md](app-popup.md) rule 55), above notifications and shortcuts. It is as wide as the "More options" button, without the padding that Android puts inside every widget, and exactly as high as its saved height. A long-press opens its options, where "Resize" works as on Home (rule 17). Its height is at most 40 % of the window height. Closing the popup saves the height.
+   - **Folder sheet** (at most **one** widget per folder): added with the sheet's `"Add widget"` action, from the widgets of every app. It is shown above the members ([app-popup.md](app-popup.md) rule 36), also at most 40 % of the window height.
 3. Every hosted widget fills the column width.
    - On Home, it has the same side margins as the rows and the player card, so it ends before the Rail with either thumb side. A stack does the same, page by page.
    - "Full width" in the widget's options removes both margins. It also moves the padding that Android puts inside every widget out past the edges, so the widget itself touches both sides of the screen. Only then may the widget reach under the Rail.
@@ -53,7 +53,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 ### 2.3 Adding, binding and configuration
 
 9. **Widget picker:**
-   - It opens from `"Widgets"` in the Home menu, `"Add custom widget"` in the header's menu, `"Add another widget"` in the widget's options, or `"Add widget"` in an App sheet, an empty Row popup or a Folder sheet (rule 2 says which widgets it offers).
+   - It opens from `"Widgets"` in the Home menu, `"Add widget"` in the Clock & header sheet, `"Add another widget"` in the widget's options, or `"Add widget"` in an App sheet, an empty Row popup or a Folder sheet (rule 2 says which widgets it offers).
    - It lists the installed widgets of the personal profile and of any active work or clone profile. Work widgets have the work badge.
    - Widgets are grouped by app. The user can search by app label or widget label.
 9a. **Picker rail:** the picker's alphabet is Home's rail ([home-and-rail.md](home-and-rail.md) section 2.3), drawn on the sheet's surface.

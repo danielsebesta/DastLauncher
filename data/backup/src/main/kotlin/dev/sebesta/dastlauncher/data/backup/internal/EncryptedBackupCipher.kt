@@ -57,7 +57,6 @@ internal fun encryptBackup(plaintext: ByteArray, password: CharArray, iterations
     }
 }
 
-@Suppress("SwallowedException")
 internal fun decryptBackup(bytes: ByteArray, password: CharArray): EncryptedBackupRead {
     if (!isEncryptedBackup(bytes)) return UnencryptedBackup(bytes)
     if (password.isEmpty()) return EncryptedBackupRefused(EncryptedBackupRefusal.DECRYPTION_FAILED)
@@ -73,7 +72,7 @@ internal fun decryptBackup(bytes: ByteArray, password: CharArray): EncryptedBack
         cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), GCMParameterSpec(GCM_TAG_BITS, nonce))
         cipher.updateAAD(header)
         DecryptedBackup(cipher.doFinal(body))
-    } catch (error: GeneralSecurityException) {
+    } catch (_: GeneralSecurityException) {
         EncryptedBackupRefused(EncryptedBackupRefusal.DECRYPTION_FAILED)
     } finally {
         key.fill(ZERO)

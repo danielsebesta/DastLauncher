@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_icon_coverage_title">Eksik simgeler</string>
-  <string name="settings_icon_coverage_summary">Pakette olmayan uygulamalar için simge seçin</string>
   <string name="settings_icon_coverage_intro">Eşleşen simgesi olmayan uygulamalar: %1$d</string>
   <string name="settings_icon_coverage_loading">Simgeler kontrol ediliyor…</string>
   <string name="settings_icon_coverage_no_pack_title">Etkin simge paketi yok</string>
   <string name="settings_icon_coverage_no_pack_body">Önce bir simge paketi seçin.</string>
   <string name="settings_icon_coverage_complete_title">Eksik simge yok</string>
-  <string name="settings_icon_coverage_complete_body">Her uygulamanın paketten veya özel bir simgesi var.</string>
   <string name="settings_icon_coverage_notice">%1$s simgesi değiştirildi</string>
   <string name="settings_icon_coverage_undo">Geri al</string>
   <string name="settings_icon_coverage_suggested">Öneriler</string>

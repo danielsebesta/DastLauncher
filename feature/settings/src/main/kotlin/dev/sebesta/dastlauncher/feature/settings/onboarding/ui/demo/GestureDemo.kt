@@ -88,7 +88,6 @@ internal fun GestureDemo(
         Popup(scene)
         Finger(scene)
         Sheet(apps.getOrNull(HERO), scene)
-        OpenedApp(apps.getOrNull(HERO), scene)
     }
 }
 
@@ -236,32 +235,10 @@ private fun BoxScope.Sheet(app: AppEntry?, scene: () -> GestureScene) {
     }
 }
 
-@Composable
-private fun BoxScope.OpenedApp(app: AppEntry?, scene: () -> GestureScene) {
-    Box(
-        modifier = Modifier
-            .matchParentSize()
-            .graphicsLayer {
-                val open = scene().window
-                alpha = (open * WINDOW_FADE).coerceAtMost(1f)
-                val scale = WINDOW_FROM + (1f - WINDOW_FROM) * open
-                scaleX = scale
-                scaleY = scale
-            }
-            .clip(MaterialTheme.shapes.extraLarge)
-            .background(MaterialTheme.colorScheme.surface),
-        contentAlignment = Alignment.Center,
-    ) {
-        SampleIcon(app, Sizes.BrandLogo)
-    }
-}
-
 private const val POPUP_FROM = 0.8f
 private const val HALF = 0.5f
 private const val POPUP_LINES = 2
 private const val SHEET_LINES = 2
-private const val WINDOW_FROM = 0.3f
-private const val WINDOW_FADE = 3f
 
 @Preview
 @Composable

@@ -3,17 +3,15 @@ package dev.sebesta.dastlauncher.data.icons.choice
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.IconsScope
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -22,8 +20,7 @@ internal class DataStorePerAppIconChoiceRepository @Inject constructor(
     @IconChoiceDataStore private val store: DataStore<Preferences>,
     @IconsScope private val scope: CoroutineScope,
 ) : PerAppIconChoiceRepository, PerAppIconChoiceSource {
-    override val choices: Flow<Map<AppEntryId, PerAppIconChoice>> = store.data
-        .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
+    override val choices: Flow<Map<AppEntryId, PerAppIconChoice>> = store.readableData()
         .map { preferences -> preferences.asChoiceMap() }
 
     override suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice): Boolean {

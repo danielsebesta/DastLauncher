@@ -48,7 +48,7 @@ internal class HomeMotionState(
 
     fun onVerticalDragEnd(velocityY: Float) {
         when (mode) {
-            DragMode.Down -> settleOverscroll()
+            DragMode.Down -> settleOverscroll(velocityY)
 
             DragMode.Up -> {
                 val commitThreshold = HomeMotionDefaults.SEARCH_COMMIT_THRESHOLD
@@ -62,7 +62,12 @@ internal class HomeMotionState(
                     flickVelocityPxPerSecond = flickVelocity,
                     flickMinProgress = HomeMotionDefaults.SEARCH_FLICK_MIN_PROGRESS,
                 )
-                searchTransition.release(commit, reducedMotion)
+                val travel = with(density) { HomeMotionDefaults.SearchDragTravel.toPx() }
+                searchTransition.release(
+                    commit = commit,
+                    reducedMotion = reducedMotion,
+                    velocity = searchReleaseVelocity(commit, velocityUp, flickVelocity) / travel,
+                )
                 if (commit) onOpenSearchRequested()
             }
 
@@ -73,7 +78,7 @@ internal class HomeMotionState(
 
     fun onVerticalDragCancel() {
         when (mode) {
-            DragMode.Down -> settleOverscroll()
+            DragMode.Down -> settleOverscroll(velocityY = 0f)
             DragMode.Up -> searchTransition.release(commit = false, reducedMotion = reducedMotion)
             DragMode.None -> Unit
         }
@@ -89,7 +94,7 @@ internal class HomeMotionState(
         overscrollPx.floatValue = 0f
     }
 
-    private fun settleOverscroll() {
+    private fun settleOverscroll(velocityY: Float) {
         val current = overscrollPx.floatValue
         if (current == 0f) return
         overscrollJob?.cancel()
@@ -97,7 +102,10 @@ internal class HomeMotionState(
             if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) {
                 overscrollPx.floatValue = 0f
             } else {
-                animate(current, 0f, animationSpec = HomeMotionDefaults.overscrollSpringSpec()) { value, _ ->
+                val maxTravel = with(density) { HomeMotionDefaults.OverscrollMaxTravel.toPx() }
+                val resistance = with(density) { HomeMotionDefaults.OverscrollResistance.toPx() }
+                val velocity = overscrollReleaseVelocity(velocityY, current, maxTravel, resistance)
+                animate(current, 0f, velocity, HomeMotionDefaults.overscrollSpringSpec()) { value, _ ->
                     overscrollPx.floatValue = value
                 }
                 overscrollPx.floatValue = 0f

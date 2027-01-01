@@ -24,7 +24,7 @@ sealed interface NotificationSummaryEvent {
 
     sealed interface Schedule : NotificationSummaryEvent
 
-    data object CloseAndScheduleNext : Schedule
+    data object ScheduleRequested : Schedule
 
     data class SchedulePicked(val schedule: SummarySchedule) : Schedule
 

@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.widgets
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -34,7 +33,6 @@ class StackEditorStateTest {
 
         assertEquals(listOf(weather), editor.pages)
         assertEquals(listOf(agenda, notes), editor.others)
-        assertFalse(editor.isStack)
         assertTrue(editor.hasRoom)
     }
 
@@ -44,7 +42,6 @@ class StackEditorStateTest {
 
         assertEquals(listOf(notes, weather), editor.pages)
         assertEquals(listOf(agenda), editor.others)
-        assertTrue(editor.isStack)
     }
 
     @Test

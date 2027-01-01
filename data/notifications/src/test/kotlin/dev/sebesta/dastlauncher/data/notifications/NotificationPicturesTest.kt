@@ -7,8 +7,8 @@ import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
-import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.ParcelFileDescriptor
@@ -17,6 +17,7 @@ import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.model.NotificationPicture
 import dev.sebesta.dastlauncher.core.model.NotificationPictureKind
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -149,6 +150,12 @@ class NotificationPicturesTest {
         override fun cancel(key: String) = Unit
 
         override fun cancelAll(keys: List<String>) = Unit
+
+        override fun fireReply(reply: IncomingReplyAction, text: String): Boolean = false
+
+        override fun conversationIcon(key: String): Drawable? = null
+
+        override fun snooze(key: String, durationMillis: Long) = Unit
     }
 
     private class RefusingProvider : ContentProvider() {

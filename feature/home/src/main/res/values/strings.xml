@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
   <string name="home_rail_name">Alphabet rail</string>
   <string name="home_rail_state">%1$s, section %2$d of %3$d</string>
   <string name="home_rail_favourites">Favorites</string>
@@ -19,14 +19,12 @@
   <string name="home_notification_shade_unavailable">Not supported on this device. Swipe down from the top instead.</string>
   <string name="home_quick_settings_unavailable">Not supported on this device. Swipe down from the top instead.</string>
   <string name="home_action_add_widget">Add widget</string>
-  <string name="home_corner_actions">Quick actions</string>
   <string name="home_block_reset">Reset position</string>
   <string name="home_block_handle">Move clock and favorites</string>
   <string name="home_block_done">Done</string>
   <string name="home_menu_title">Home menu</string>
   <string name="home_menu_widgets">Widgets</string>
-  <string name="home_menu_edit_favourites">Reorder favorites</string>
-  <string name="home_menu_edit_favourites_summary">Add apps or drag rows into place</string>
+  <string name="home_menu_edit_favourites">Edit favorites</string>
   <string name="home_menu_wallpaper">Wallpaper</string>
   <string name="home_settings_row">Settings</string>
   <string name="home_app_action_open">Open</string>
@@ -38,7 +36,7 @@
   <string name="home_app_action_move_down">Move down</string>
   <string name="home_folder_preview_title" translatable="false">%1$s · %2$s</string>
   <string name="home_folder_action_open">Open folder</string>
-  <plurals name="home_folder_item_count" tools:ignore="MissingTranslation">
+  <plurals name="home_folder_item_count">
     <item quantity="one">%1$d item</item>
     <item quantity="other">%1$d items</item>
   </plurals>
@@ -98,15 +96,15 @@
   <string name="home_add_favourites_title">Pick favorites</string>
   <string name="home_add_favourites_search">Search apps</string>
   <string name="home_add_favourites_no_match">No matching apps</string>
-  <string name="home_shortcut_state" tools:ignore="MissingTranslation">Shortcut</string>
-  <string name="home_shortcut_action_options" tools:ignore="MissingTranslation">Shortcut options</string>
-  <string name="home_shortcut_removed_from_list" tools:ignore="MissingTranslation">%1$s removed from the list</string>
-  <string name="home_shortcut_removed_from_favourites" tools:ignore="MissingTranslation">%1$s removed from favorites</string>
-  <string name="home_shortcut_still_in_list" tools:ignore="MissingTranslation">%1$s removed from favorites, still in the list</string>
-  <string name="home_shortcut_added_to_favourites" tools:ignore="MissingTranslation">%1$s added to favorites</string>
-  <string name="home_shortcut_unavailable" tools:ignore="MissingTranslation">This shortcut is no longer available</string>
-  <string name="home_shortcut_no_longer_available" tools:ignore="MissingTranslation">%1$s is no longer available</string>
-  <string name="home_shortcut_set_as_home" tools:ignore="MissingTranslation">Set DastLauncher as your home app to open shortcuts</string>
-  <string name="home_shortcut_removed_from_folder" tools:ignore="MissingTranslation">%1$s removed from the folder</string>
-  <string name="home_shortcut_paused" tools:ignore="MissingTranslation">Turn on work apps to open %1$s.</string>
+  <string name="home_shortcut_state">Shortcut</string>
+  <string name="home_shortcut_action_options">Shortcut options</string>
+  <string name="home_shortcut_removed_from_list">%1$s removed from the list</string>
+  <string name="home_shortcut_removed_from_favourites">%1$s removed from favorites</string>
+  <string name="home_shortcut_still_in_list">%1$s removed from favorites, still in the list</string>
+  <string name="home_shortcut_added_to_favourites">%1$s added to favorites</string>
+  <string name="home_shortcut_unavailable">This shortcut is no longer available</string>
+  <string name="home_shortcut_no_longer_available">%1$s is no longer available</string>
+  <string name="home_shortcut_set_as_home">Set DastLauncher as your home app to open shortcuts</string>
+  <string name="home_shortcut_removed_from_folder">%1$s removed from the folder</string>
+  <string name="home_shortcut_paused">Turn on work apps to open %1$s.</string>
 </resources>

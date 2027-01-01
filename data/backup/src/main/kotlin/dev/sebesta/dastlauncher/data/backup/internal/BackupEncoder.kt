@@ -1,18 +1,10 @@
 package dev.sebesta.dastlauncher.data.backup.internal
 
-import dev.sebesta.dastlauncher.data.backup.AppReference
-import dev.sebesta.dastlauncher.data.backup.AppRename
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupDocument
-import dev.sebesta.dastlauncher.data.backup.BackupFolder
-import dev.sebesta.dastlauncher.data.backup.Favourite
-import dev.sebesta.dastlauncher.data.backup.HiddenApp
-import dev.sebesta.dastlauncher.data.backup.IconChoice
-import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
-import dev.sebesta.dastlauncher.data.backup.UsageRecord
+import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
-import dev.sebesta.dastlauncher.data.backup.WidgetPlacement
 
 internal fun encodeBackup(document: BackupDocument): String {
     require(document.formatVersion == BackupCodec.FORMAT_VERSION) {
@@ -47,7 +39,7 @@ private fun documentNode(document: BackupDocument): JsonValue.Obj {
     return JsonValue.Obj(fields)
 }
 
-private fun settingsNode(settings: dev.sebesta.dastlauncher.data.backup.BackupSettings): JsonValue.Obj {
+private fun settingsNode(settings: BackupSettings): JsonValue.Obj {
     val fields = linkedMapOf<String, JsonValue>()
     for (definition in SettingCatalog.definitions.filter { settings.has(it) }) {
         fields[definition.key] = settingJson(definition, settings)
@@ -57,7 +49,7 @@ private fun settingsNode(settings: dev.sebesta.dastlauncher.data.backup.BackupSe
 
 private fun settingJson(
     definition: SettingDef,
-    settings: dev.sebesta.dastlauncher.data.backup.BackupSettings,
+    settings: BackupSettings,
 ): JsonValue = when (definition) {
     is FlagDef -> JsonValue.Bool(settings.flags.getValue(definition.key))
     is NumberDef -> JsonValue.Num(settings.numbers.getValue(definition.key).toString())

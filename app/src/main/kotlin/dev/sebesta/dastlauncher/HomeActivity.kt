@@ -116,8 +116,8 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner, FirstFrameGateOw
             summaryOpenRequests.requestWhenAsked(intent)
         }
         setContent {
-            BuildMarked {
-                AppTheme {
+            AppTheme {
+                BuildMarked {
                     HomeRoute()
                 }
             }

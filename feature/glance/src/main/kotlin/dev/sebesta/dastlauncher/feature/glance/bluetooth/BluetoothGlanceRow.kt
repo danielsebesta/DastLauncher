@@ -41,6 +41,7 @@ internal fun BluetoothGlanceRow(
                 val fade = fadeIn(effects) togetherWith fadeOut(effects)
                 fade.using(SizeTransform(clip = false) { _, _ -> spatial })
             },
+            contentKey = { it?.address },
             label = "glance bluetooth",
         ) { current ->
             if (current != null) {

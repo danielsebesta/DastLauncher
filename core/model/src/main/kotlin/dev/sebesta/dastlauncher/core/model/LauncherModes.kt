@@ -50,6 +50,7 @@ data class LauncherMode(
     val nfcTagId: String? = null,
     val followsDoNotDisturb: Boolean = false,
     val background: ModeBackground = ModeBackground.Wallpaper,
+    val monochrome: Boolean = false,
 ) {
     fun sanitised(): LauncherMode = copy(
         name = name.trim().take(MAX_NAME_LENGTH),
@@ -90,6 +91,8 @@ data class ActiveMode(
 )
 
 object LauncherModes {
+    const val NO_MODE: String = "no-mode"
+
     fun active(
         modes: List<LauncherMode>,
         manualModeId: String? = null,
@@ -98,6 +101,7 @@ object LauncherModes {
         minute: Int,
         doNotDisturbOn: Boolean = false,
     ): ActiveMode {
+        if (manualModeId == NO_MODE) return ActiveMode(null, ModeActivation.None)
         val usable = modes.take(LauncherMode.MAX_MODES)
         val manual = usable.firstOrNull { it.id == manualModeId }
         val nfc = tappedNfcTagId?.let { tag -> usable.firstOrNull { it.nfcTagId == tag } }
@@ -111,7 +115,4 @@ object LauncherModes {
             else -> ActiveMode(null, ModeActivation.None)
         }
     }
-
-    fun backupEligible(modes: List<LauncherMode>): List<LauncherMode> =
-        modes.take(LauncherMode.MAX_MODES).map { it.sanitised() }
 }

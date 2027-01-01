@@ -54,7 +54,7 @@ class ReducedMotionTest {
     }
 
     @Test
-    fun `animationsReduced is true when any one scale is below full speed`() {
+    fun `animationsReduced is true when any one scale is zero`() {
         animationScales.forEach { zeroScale ->
             setAllScales(ANIMATIONS_ON)
             assertFalse("all on, before zeroing $zeroScale", resolver.animationsReduced())
@@ -68,10 +68,10 @@ class ReducedMotionTest {
     }
 
     @Test
-    fun `a fractional scale counts as reduced motion`() {
-        setScale(Settings.Global.ANIMATOR_DURATION_SCALE, 0.5f)
+    fun `a fractional scale keeps motion`() {
+        setAllScales(0.5f)
 
-        assertTrue(resolver.animationsReduced())
+        assertFalse(resolver.animationsReduced())
     }
 
     @Test

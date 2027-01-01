@@ -2,11 +2,16 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.component.items
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 import dev.sebesta.dastlauncher.feature.apppopup.logic.hideChoices
@@ -24,8 +29,10 @@ internal fun HidePage(
             header = HeaderModel(title = stringResource(R.string.apppopup_hide)),
             onClose = onCancel,
         )
-        for (choice in choices) {
-            PopupRow(label = choice.label(), click = RowClick(onClick = { onHide(choice) }))
+        SegmentedCardGroup(
+            Modifier.padding(horizontal = Spacing.Large).padding(top = Spacing.Small, bottom = Spacing.Large),
+        ) {
+            items(choices) { choice -> SettingsNavigationRow(title = choice.label(), onClick = { onHide(choice) }) }
         }
     }
 }

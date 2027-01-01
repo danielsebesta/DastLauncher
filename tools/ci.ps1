@@ -36,7 +36,7 @@ $Shards = [ordered]@{
     'a'     = @(':app:testDebugUnitTest', ':feature:home:testDebugUnitTest', ':core:ui:testDebugUnitTest', ':app:assembleDebug', ':app:compileReleaseKotlin', ':benchmark:assemble', '--stacktrace')
     'b'     = @(':core:designsystem:testDebugUnitTest', ':feature:apppopup:testDebugUnitTest', ':feature:glance:testDebugUnitTest', ':feature:mediacard:testDebugUnitTest', ':feature:usagebreaker:testDebugUnitTest', ':data:media:testDebugUnitTest', ':data:notifications:testDebugUnitTest', '--stacktrace')
     'c'     = @(':feature:search:testDebugUnitTest', ':feature:settings:testDebugUnitTest', ':data:search:testDebugUnitTest', '--stacktrace')
-    'd'     = @(':core:datastore:testDebugUnitTest', ':core:gestures:test', ':core:model:test', ':data:apps:testDebugUnitTest', ':data:backup:test', ':data:icons:testDebugUnitTest', ':data:library:testDebugUnitTest', ':data:settings:testDebugUnitTest', ':data:shortcuts:testDebugUnitTest', ':data:usage:testDebugUnitTest', ':data:usagebreaker:testDebugUnitTest', ':data:widgets:test', ':feature:widgets:testDebugUnitTest', '--stacktrace')
+    'd'     = @(':core:common:testDebugUnitTest', ':core:datastore:testDebugUnitTest', ':core:gestures:test', ':core:model:test', ':data:apps:testDebugUnitTest', ':data:backup:test', ':data:icons:testDebugUnitTest', ':data:library:testDebugUnitTest', ':data:settings:testDebugUnitTest', ':data:shortcuts:testDebugUnitTest', ':data:usage:testDebugUnitTest', ':data:usagebreaker:testDebugUnitTest', ':data:widgets:test', ':feature:widgets:testDebugUnitTest', '--stacktrace')
 }
 
 if ($Shard -eq 'all') {
@@ -78,6 +78,10 @@ try {
             Write-Host '--- translation check : python tools/check-translations.py ---' -ForegroundColor Cyan
             python tools/check-translations.py
             $translationCode = $LASTEXITCODE
+            if ($translationCode -eq 0) {
+                python -m unittest discover -s tools/tests
+                $translationCode = $LASTEXITCODE
+            }
             if ($translationCode -ne 0) {
                 Write-Host "--- translation check : FAIL (exit $translationCode) ---" -ForegroundColor Red
                 $code = $translationCode

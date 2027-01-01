@@ -28,6 +28,10 @@ object DastTheme {
         @Composable @ReadOnlyComposable
         get() = LocalReducedEffects.current
 
+    val monochrome: Boolean
+        @Composable @ReadOnlyComposable
+        get() = LocalMonochrome.current
+
     val wallpaperHint: WallpaperHint
         @Composable @ReadOnlyComposable
         get() = LocalWallpaperHint.current

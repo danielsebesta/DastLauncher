@@ -33,7 +33,6 @@
   <string name="apppopup_reset_icon">Скинути значок</string>
   <string name="apppopup_change_icon">Змінити значок</string>
   <string name="apppopup_adjust_icon">Налаштувати значок</string>
-  <string name="apppopup_adjust_icon_summary">Інвертуйте кольори, змініть розмір або виберіть інший варіант значка</string>
   <string name="apppopup_adjust_source_automatic">Автоматично</string>
   <string name="apppopup_adjust_source_symbol">Лише символ</string>
   <string name="apppopup_adjust_source_whole">Увесь значок</string>
@@ -60,7 +59,7 @@
   <string name="apppopup_move_up">Перемістити вгору</string>
   <string name="apppopup_move_down">Перемістити вниз</string>
   <string name="apppopup_move_member">Перемістити %1$s</string>
-  <string name="apppopup_reorder_favourites">Змінити порядок обраного</string>
+  <string name="apppopup_reorder_favourites">Редагувати обране</string>
   <string name="apppopup_remove_member">Вилучити %1$s</string>
   <string name="apppopup_add_apps">Додати додатки</string>
   <string name="apppopup_open_app_sheet">Відкрити меню додатка: %1$s</string>
@@ -72,13 +71,10 @@
   <string name="apppopup_notice_never">Сховано скрізь. Знайти додаток можна тут: Налаштування › Головний екран › Приховані додатки</string>
   <string name="apppopup_notice_shown">Показано скрізь</string>
   <string name="apppopup_notice_removed_favourite">Вилучено з обраного</string>
-  <string name="apppopup_notice_folder_deleted">Папку видалено</string>
-  <string name="apppopup_notice_unavailable">Додаток %1$s більше недоступний</string>
   <string name="apppopup_notice_shortcut_unavailable">Цей ярлик більше недоступний</string>
   <string name="apppopup_row_popup_title">Сповіщення й ярлики для %1$s</string>
   <string name="apppopup_more_options">Більше параметрів</string>
   <string name="apppopup_nothing_to_show">Немає що показати</string>
-  <string name="apppopup_widget_invitation">Виберіть будь-який віджет, щоб показувати його тут.</string>
   <string name="apppopup_heading_silent">Без звуку</string>
   <string name="apppopup_dismiss_notification">Відхилити</string>
   <string name="apppopup_clear_all">Очистити все</string>
@@ -101,15 +97,11 @@
   <string name="apppopup_music_app">Музичний додаток</string>
   <string name="apppopup_music_app_summary">Пропонувати цей додаток після підключення навушників</string>
   <string name="apppopup_pause_before_opening">Пауза перед відкриттям</string>
-  <string name="apppopup_pause_before_opening_summary">Додає коротку паузу</string>
   <string name="apppopup_dont_suggest">Не рекомендувати цей додаток</string>
   <string name="apppopup_popup_content">Вміст меню додатка</string>
   <string name="apppopup_popup_widget">Віджет</string>
-  <string name="apppopup_popup_widget_summary">Закріплений віджет для цього додатка</string>
   <string name="apppopup_popup_notifications">Сповіщення</string>
-  <string name="apppopup_popup_notifications_summary">Активні сповіщення</string>
   <string name="apppopup_popup_shortcuts">Ярлики</string>
-  <string name="apppopup_popup_shortcuts_summary">Ярлики додатка</string>
   <string name="apppopup_popup_content_reset">Скинути до типових значень</string>
   <string name="apppopup_pin_failed">Не вдалося оновити ярлик</string>
   <plurals name="apppopup_screen_time_minutes">
@@ -127,9 +119,6 @@
   <string name="apppopup_heading_monogram">Монограма</string>
   <string name="apppopup_monogram_hint">1–2 літери</string>
   <string name="apppopup_monogram_apply">Використати монограму</string>
-  <string name="apppopup_notification_access">Увімкніть доступ до сповіщень, щоб бачити їх тут</string>
-  <string name="apppopup_notification_access_allow">Дозволити</string>
-  <string name="apppopup_notification_access_not_now">Не зараз</string>
   <string name="apppopup_notification_dismissed">Сповіщення відхилено</string>
   <string name="apppopup_cant_dismiss">Не можна відхилити</string>
   <plurals name="apppopup_member_count">

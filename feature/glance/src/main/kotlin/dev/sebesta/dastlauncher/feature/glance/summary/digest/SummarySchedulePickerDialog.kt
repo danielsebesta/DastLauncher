@@ -38,16 +38,12 @@ internal fun SummarySchedulePickerDialog(
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(R.string.glance_schedule_title)) },
+        title = { Text(text = stringResource(R.string.glance_summary_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
             ) {
-                Text(
-                    text = stringResource(R.string.glance_schedule_explanation),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
                 SummaryTimesGroup(schedule = schedule, onChange = { schedule = it })
                 if (permissionDenied) {
                     Text(

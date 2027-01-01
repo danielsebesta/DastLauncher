@@ -12,7 +12,6 @@
     <string name="settings_modes_weekend">Am Wochenende</string>
     <string name="settings_modes_every_day">Täglich</string>
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-    <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, endet am nächsten Morgen</string>
     <string name="settings_modes_nfc_bound">NFC-Tag</string>
     <string name="settings_modes_dnd">Bitte nicht stören</string>
     <string name="settings_mode_name">Name</string>
@@ -25,10 +24,6 @@
       <item quantity="other">%1$d Apps</item>
     </plurals>
     <string name="settings_mode_wallpaper">Hintergrund</string>
-    <string name="settings_mode_wallpaper_none">Keiner</string>
-    <string name="settings_mode_wallpaper_set">Wird verwendet, solange dieser Modus aktiv ist</string>
-    <string name="settings_mode_wallpaper_stays">Bleibt auch nach Ende des Modus erhalten</string>
-    <string name="settings_mode_wallpaper_clear">Entfernen</string>
     <string name="settings_mode_schedule">Zeitplan</string>
     <string name="settings_mode_schedule_start">Beginnt</string>
     <string name="settings_mode_schedule_end">Endet</string>
@@ -44,14 +39,9 @@
     <string name="settings_mode_nfc_off_text">Schalte NFC ein, um den Tag zu lesen.</string>
     <string name="settings_mode_nfc_open">NFC-Einstellungen</string>
     <string name="settings_mode_delete">Modus löschen</string>
-    <string name="settings_mode_delete_active">%1$s ist aktiv. Wenn du den Modus löschst, wechselt der Startbildschirm zurück zu „Automatisch“.</string>
+    <string name="settings_mode_delete_active">%1$s ist aktiv. Wenn du den Modus löschst, wird er beendet.</string>
     <string name="settings_mode_delete_scheduled">%1$s hat einen Zeitplan oder einen NFC-Tag. Wenn du den Modus löschst, entfernst du auch den Zeitplan und die Verknüpfung mit dem Tag.</string>
     <string name="settings_mode_save">Speichern</string>
-    <string name="home_mode_on">Modus %1$s ist aktiv</string>
-    <string name="home_mode_automatic">Modi wechseln automatisch</string>
-    <string name="home_mode_unknown_tag">Diesem Tag ist kein Modus zugeordnet</string>
-    <string name="home_mode_pinned">Modus %1$s ist angeheftet. Wähle Automatisch, um Zeitplan und NFC zu nutzen.</string>
-    <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="backup_section_modes">Modi</string>
     <string name="settings_search_synonyms_modes">modi, profile, arbeitsmodus, abend, wochenende, fokus, routinen, modes, profiles, work mode, evening, weekend, focus, routines, detox, digital detox, ablenkende apps</string>
     <string name="settings_search_synonyms_modes_automatic">automatisch, zeitplan, nfc, anheftung lösen, anheften, manuell, automatic, schedule, nfc, unpin, pin, manual</string>
@@ -67,31 +57,24 @@
         <item quantity="one">%1$d App in einem Modus ist noch nicht installiert und bleibt im Modus.</item>
         <item quantity="other">%1$d Apps in Modi sind noch nicht installiert und bleiben in ihren Modi.</item>
     </plurals>
-    <string name="settings_modes_intro">Modi ändern Favoriten, ausgeblendete Apps und den Hintergrund.</string>
     <string name="settings_mode_app_work">Arbeit</string>
-    <string name="settings_modes_scene_work">Arbeit</string>
-    <string name="settings_modes_scene_evening">Abend</string>
-    <string name="settings_modes_intro_title">Ein Startbildschirm für jede Tageszeit</string>
-    <string name="settings_modes_intro_text">Ein Modus kann Favoriten austauschen, ablenkende Apps ausblenden und einen einfarbigen Hintergrund anzeigen.</string>
-    <string name="settings_modes_card_calm">Weniger Ablenkung</string>
-    <string name="settings_modes_card_calm_text">Blende abends deine Arbeits-Apps aus und bei der Arbeit deine Spiele. Die Apps bleiben installiert.</string>
-    <string name="settings_modes_card_schedule">Nach deinem Tagesablauf</string>
-    <string name="settings_modes_card_schedule_text">Du bestimmst die Tage und Uhrzeiten. Sobald der Modus endet, siehst du wieder deine gewohnten Favoriten und alle Apps.</string>
-    <string name="settings_modes_card_tag">Oder mit einer Berührung</string>
-    <string name="settings_modes_card_tag_text">Klebe einen NFC-Tag ins Auto oder ans Bett und halte dein Smartphone daran. Halte es erneut daran, um zu „Automatisch“ zurückzukehren.</string>
-    <string name="settings_modes_intro_next">Weiter</string>
-    <string name="settings_modes_intro_position">Karte %1$d von %2$d</string>
     <string name="settings_modes_group_start">Beginne mit</string>
     <string name="settings_modes_group_current">Aktiver Modus</string>
     <string name="settings_modes_group_list">Deine Modi</string>
     <string name="settings_mode_group_home">Auf dem Startbildschirm</string>
     <string name="settings_mode_schedule_switch">Nach Zeitplan einschalten</string>
     <string name="settings_mode_dnd_switch">Bei „Bitte nicht stören“</string>
-  <string name="settings_modes_scene_detox">Detox</string>
   <string name="settings_mode_apps_distracting">Lenken oft ab</string>
   <string name="settings_mode_apps_others">Andere Apps</string>
   <plurals name="settings_modes_starter_hides">
     <item quantity="one">Blendet %1$d App aus</item>
     <item quantity="other">Blendet %1$d Apps aus</item>
   </plurals>
+    <string name="settings_modes_none">Normal</string>
+    <string name="settings_modes_none_summary">Bis der nächste Modus beginnt</string>
+    <string name="settings_modes_follow_schedule">Nach Zeitplan</string>
+    <string name="settings_modes_follow_dnd">Nach „Bitte nicht stören“</string>
+    <string name="settings_modes_scene_work">Arbeit</string>
+    <string name="settings_modes_scene_evening">Abend</string>
+  <string name="settings_modes_scene_detox">Detox</string>
 </resources>

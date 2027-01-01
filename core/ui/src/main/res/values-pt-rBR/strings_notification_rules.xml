@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">As notificações deste app sempre ficam no painel de notificações.</string>
   <string name="ui_rules_description">As regras valem para novas notificações. Chamadas, conversas e alertas urgentes ficam no painel de notificações.</string>
   <string name="ui_rules_search">Encontrar um app</string>
-  <string name="ui_rules_channels">Regras de canais personalizadas</string>
   <string name="ui_rules_clear_quiet">Limpar notificações silenciosas</string>
   <string name="ui_rules_cleared">Notificações silenciosas removidas</string>
   <string name="ui_rules_undo">Desfazer</string>

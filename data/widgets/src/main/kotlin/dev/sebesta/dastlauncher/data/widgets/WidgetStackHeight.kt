@@ -5,15 +5,5 @@ object WidgetStackHeight {
         stack: WidgetStack,
         memberHeightsDp: Map<String, Int>,
         bounds: WidgetHeightBounds,
-    ): Int {
-        val explicit = stack.explicitHeightDp
-        val raw = if (explicit != null) {
-            explicit
-        } else {
-            stack.memberKeys.maxOf { key ->
-                memberHeightsDp[key] ?: bounds.minDp
-            }
-        }
-        return bounds.clamp(raw)
-    }
+    ): Int = bounds.clamp(stack.memberKeys.maxOf { key -> memberHeightsDp[key] ?: bounds.minDp })
 }

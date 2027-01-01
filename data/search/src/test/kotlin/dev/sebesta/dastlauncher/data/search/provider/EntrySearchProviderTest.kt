@@ -4,9 +4,8 @@ import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEntry
 import dev.sebesta.dastlauncher.data.search.SearchQuery
 import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.support.testEntryProviderFactory
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
-import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
@@ -14,7 +13,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class EntrySearchProviderTest {
-    private val factory = EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined)
+    private val factory = testEntryProviderFactory()
 
     @Test
     fun `an entry a source hands over twice is found once`() = runTest {

@@ -129,6 +129,27 @@ class ModesStoreTest {
     }
 
     @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `modes saved before the monochrome look keep their colors`() = runTest {
+        val connection = AndroidSQLiteDriver().open(":memory:")
+        try {
+            LibraryDatabase.MIGRATION_3_4.migrate(connection)
+            LibraryDatabase.MIGRATION_4_5.migrate(connection)
+            LibraryDatabase.MIGRATION_5_6.migrate(connection)
+            LibraryDatabase.MIGRATION_6_7.migrate(connection)
+            connection.execSQL("INSERT INTO mode (id, name, position, background) VALUES ('d', 'Detox', 0, 'Black')")
+            LibraryDatabase.MIGRATION_7_8.migrate(connection)
+            connection.prepare("SELECT name, background, monochrome FROM mode").use { row ->
+                assertTrue(row.step())
+                assertEquals("Detox", row.getText(0))
+                assertEquals("Black", row.getText(1))
+                assertEquals(0L, row.getLong(2))
+            }
+        } finally {
+            connection.close()
+        }
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
     fun `focus migration keeps mode choices and clears the old wallpaper and device columns`() = runTest {
         val connection = AndroidSQLiteDriver().open(":memory:")
         try {

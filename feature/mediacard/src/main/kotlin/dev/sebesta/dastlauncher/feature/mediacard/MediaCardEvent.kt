@@ -13,7 +13,5 @@ sealed interface MediaCardEvent {
 
     data object OpenSession : MediaCardEvent
 
-    data object Show : MediaCardEvent
-
     data object Dismiss : MediaCardEvent
 }

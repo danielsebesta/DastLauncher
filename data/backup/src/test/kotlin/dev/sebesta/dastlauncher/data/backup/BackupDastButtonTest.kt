@@ -109,7 +109,6 @@ class BackupDastButtonTest {
             ExportRequest(
                 appVersion = "1.0.0",
                 writtenOn = LocalDate.of(YEAR, MONTH, DAY),
-                includeUsageHistory = false,
                 settings = settings,
                 webSearch = WebSearchChoice(WebSearchId.DUCKDUCKGO, emptyList()),
                 stored = StoredLauncherData(),

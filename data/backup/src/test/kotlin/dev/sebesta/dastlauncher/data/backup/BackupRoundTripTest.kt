@@ -9,7 +9,7 @@ import java.time.LocalDate
 class BackupRoundTripTest {
     @Test
     fun serialiseAndParseRoundTrip() {
-        val exported = BackupCodec.export(exportRequest(includeUsageHistory = true))
+        val exported = BackupCodec.export(exportRequest())
         val parsed = BackupCodec.parse(BackupCodec.serialise(exported).encodeToByteArray())
 
         assertTrue(parsed is BackupReady)
@@ -23,17 +23,16 @@ class BackupRoundTripTest {
 
     @Test
     fun theHomeBlockOffsetTravelsInTheFile() {
-        val json = BackupCodec.serialise(BackupCodec.export(exportRequest(includeUsageHistory = false)))
+        val json = BackupCodec.serialise(BackupCodec.export(exportRequest()))
 
         assertTrue(json.contains(""""home_block_offset_dp": 48"""))
     }
 
     @Test
-    fun exportDropsPrivateSpaceNotificationWidgetIdAndProfileId() {
-        val json = BackupCodec.serialise(BackupCodec.export(exportRequest(includeUsageHistory = false)))
+    fun exportDropsPrivateSpaceWidgetIdAndProfileId() {
+        val json = BackupCodec.serialise(BackupCodec.export(exportRequest()))
 
         assertFalse(json.contains(PRIVATE_PACKAGE))
-        assertFalse(json.contains(NOTIFICATION))
         assertFalse(json.contains(WIDGET_ID.toString()))
         assertFalse(json.contains(PROFILE_SERIAL.toString()))
         assertFalse(json.contains("appWidgetId"))
@@ -41,15 +40,6 @@ class BackupRoundTripTest {
         assertFalse(json.contains("show_private_space"))
         assertFalse(json.contains(USAGE_HISTORY_FIELD))
         assertTrue(json.contains(""""profileKind": "work""""))
-    }
-
-    @Test
-    fun usageHistoryIsWrittenOnlyWhenRequested() {
-        val json = BackupCodec.serialise(BackupCodec.export(exportRequest(includeUsageHistory = true)))
-
-        assertTrue(json.contains(USAGE_HISTORY_FIELD))
-        assertTrue(json.contains("com.example.mail/.Inbox"))
-        assertFalse(json.contains(PRIVATE_PACKAGE))
     }
 
     @Test
@@ -64,10 +54,9 @@ class BackupRoundTripTest {
     }
 }
 
-private fun exportRequest(includeUsageHistory: Boolean): ExportRequest = ExportRequest(
+private fun exportRequest(): ExportRequest = ExportRequest(
     appVersion = "1.0.0",
     writtenOn = LocalDate.of(YEAR, MONTH, DAY),
-    includeUsageHistory = includeUsageHistory,
     settings = BackupSettings(
         choices = mapOf(SettingKey.THEME to SettingKey.THEME_DARK),
         flags = mapOf("show_private_space" to true),
@@ -135,11 +124,6 @@ private fun storedData(): StoredLauncherData = StoredLauncherData(
             layout = WidgetLayout(WidgetSurface.WIDGET_PAGE, heightDp = 48, savedLabel = "Secret"),
         ),
     ),
-    usage = listOf(
-        StoredUsage(UsageKind.APP, "com.example.mail/.Inbox", StoredProfile.PERSONAL, PROFILE_SERIAL, 3, LAST_USED),
-        StoredUsage(UsageKind.APP, "$PRIVATE_PACKAGE/.Secret", StoredProfile.PRIVATE, PROFILE_SERIAL, 9, LAST_USED),
-    ),
-    excludedFromFile = listOf(NOTIFICATION, "ROLE_HOME", "crash-report-991"),
 )
 
 private const val YEAR: Int = 2026
@@ -147,9 +131,7 @@ private const val MONTH: Int = 12
 private const val DAY: Int = 12
 private const val PROFILE_SERIAL: Long = 8_675_309
 private const val WIDGET_ID: Int = 424_242
-private const val LAST_USED: Long = 1_700_000_000_000
 private const val PRIVATE_PACKAGE: String = "com.example.privatevault"
-private const val NOTIFICATION: String = "otp-441122"
 private const val QUOTED_LABEL: String = """Say "hi"
 žluťoučký"""
 private const val USAGE_HISTORY_FIELD: String = """"usageHistory""""

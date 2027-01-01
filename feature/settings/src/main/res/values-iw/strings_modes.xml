@@ -12,7 +12,6 @@
     <string name="settings_modes_weekend">שבת וראשון</string>
     <string name="settings_modes_every_day">כל יום</string>
     <string name="settings_modes_schedule">%1$s \u2066%2$s\u200E–%3$s\u2069</string>
-    <string name="settings_modes_schedule_overnight">%1$s \u2066%2$s\u200E–%3$s\u2069, מסתיים למחרת בבוקר</string>
     <string name="settings_modes_nfc_bound">תג NFC</string>
     <string name="settings_modes_dnd">נא לא להפריע</string>
     <string name="settings_mode_name">שם</string>
@@ -26,10 +25,6 @@
       <item quantity="other">%1$d אפליקציות</item>
     </plurals>
     <string name="settings_mode_wallpaper">טפט</string>
-    <string name="settings_mode_wallpaper_none">ללא</string>
-    <string name="settings_mode_wallpaper_set">הטפט שנבחר יוצג כשהמצב פעיל</string>
-    <string name="settings_mode_wallpaper_stays">נשאר גם אחרי שהמצב מסתיים</string>
-    <string name="settings_mode_wallpaper_clear">הסרה</string>
     <string name="settings_mode_schedule">לוח זמנים</string>
     <string name="settings_mode_schedule_start">התחלה</string>
     <string name="settings_mode_schedule_end">סיום</string>
@@ -45,14 +40,9 @@
     <string name="settings_mode_nfc_off_text">הפעילו NFC כדי לקרוא את התג.</string>
     <string name="settings_mode_nfc_open">הגדרות NFC</string>
     <string name="settings_mode_delete">מחיקת מצב</string>
-    <string name="settings_mode_delete_active">מצב %1$s פעיל. אם תמחקו אותו, מסך הבית יחזור למצב אוטומטי.</string>
+    <string name="settings_mode_delete_active">מצב %1$s פעיל. אם תמחקו אותו, הוא ייכבה.</string>
     <string name="settings_mode_delete_scheduled">למצב %1$s יש לוח זמנים או תג NFC. מחיקת המצב תסיר גם את לוח הזמנים ואת שיוך התג.</string>
     <string name="settings_mode_save">שמירה</string>
-    <string name="home_mode_on">מצב %1$s פעיל</string>
-    <string name="home_mode_automatic">מעבר אוטומטי בין מצבים</string>
-    <string name="home_mode_unknown_tag">אין מצב המשויך לתג הזה</string>
-    <string name="home_mode_pinned">מצב %1$s מוצמד. כדי לחזור להפעלה לפי לוח זמנים או תג NFC, בחרו ״אוטומטי״.</string>
-    <string name="home_mode_switcher">מצב: %1$s</string>
     <string name="backup_section_modes">מצבים</string>
     <string name="settings_search_synonyms_modes">מצבים, פרופילים, מצב עבודה, ערב, סוף שבוע, פוקוס, שגרות, דיטוקס, גמילה דיגיטלית, אפליקציות מסיחות דעת</string>
     <string name="settings_search_synonyms_modes_automatic">אוטומטי, לוח זמנים, nfc, ביטול הצמדה, הצמדה, ידני</string>
@@ -69,27 +59,13 @@
         <item quantity="two">שתי אפליקציות עדיין לא מותקנות. הן יישארו משויכות למצבים שלהן.</item>
         <item quantity="other">%1$d אפליקציות עדיין לא מותקנות. הן יישארו משויכות למצבים שלהן.</item>
     </plurals>
-    <string name="settings_modes_intro">מצבים משנים את המועדפים, האפליקציות המוסתרות והרקע של מסך הבית.</string>
     <string name="settings_mode_app_work">עבודה</string>
-    <string name="settings_modes_scene_work">עבודה</string>
-    <string name="settings_modes_scene_evening">ערב</string>
-    <string name="settings_modes_intro_title">מסך בית לכל שעה ביום</string>
-    <string name="settings_modes_intro_text">מצב יכול להחליף את המועדפים, להסתיר אפליקציות שמסיחות את הדעת ולהציג רקע בצבע אחיד.</string>
-    <string name="settings_modes_card_calm">פחות הסחות דעת</string>
-    <string name="settings_modes_card_calm_text">אפשר להסתיר אפליקציות עבודה בערב ומשחקים בזמן העבודה. האפליקציות המוסתרות נשארות מותקנות.</string>
-    <string name="settings_modes_card_schedule">לפי סדר היום שלכם</string>
-    <string name="settings_modes_card_schedule_text">בימים ובשעות שתבחרו. כשהמצב מסתיים, המועדפים וכל האפליקציות חוזרים.</string>
-    <string name="settings_modes_card_tag">או בנגיעה אחת</string>
-    <string name="settings_modes_card_tag_text">מדביקים תג NFC ברכב או ליד המיטה ומצמידים אליו את הטלפון. הצמדה נוספת מחזירה למצב אוטומטי.</string>
-    <string name="settings_modes_intro_next">הבא</string>
-    <string name="settings_modes_intro_position">כרטיס %1$d מתוך %2$d</string>
     <string name="settings_modes_group_start">להתחיל עם</string>
     <string name="settings_modes_group_current">המצב הפעיל</string>
     <string name="settings_modes_group_list">המצבים שלכם</string>
     <string name="settings_mode_group_home">במסך הבית</string>
     <string name="settings_mode_schedule_switch">הפעלה לפי לוח זמנים</string>
     <string name="settings_mode_dnd_switch">כשמצב ״נא לא להפריע״ פעיל</string>
-  <string name="settings_modes_scene_detox">דיטוקס</string>
   <string name="settings_mode_apps_distracting">מסיחות דעת לעיתים קרובות</string>
   <string name="settings_mode_apps_others">אפליקציות אחרות</string>
   <plurals name="settings_modes_starter_hides">
@@ -97,4 +73,11 @@
     <item quantity="two">מסתיר שתי אפליקציות</item>
     <item quantity="other">מסתיר %1$d אפליקציות</item>
   </plurals>
+    <string name="settings_modes_none">רגיל</string>
+    <string name="settings_modes_none_summary">עד שהמצב הבא יתחיל</string>
+    <string name="settings_modes_follow_schedule">לפי לוח הזמנים</string>
+    <string name="settings_modes_follow_dnd">לפי ״נא לא להפריע״</string>
+    <string name="settings_modes_scene_work">עבודה</string>
+    <string name="settings_modes_scene_evening">ערב</string>
+  <string name="settings_modes_scene_detox">דיטוקס</string>
 </resources>

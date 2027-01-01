@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -47,7 +49,6 @@ internal fun NotificationRulesRow(apps: List<NoticeOptions>, onEvent: (SettingsE
                 title = stringResource(UiR.string.ui_rules_title),
                 enabled = apps.isNotEmpty(),
                 onClick = { open = true },
-                showChevron = true,
             )
         }
     }
@@ -122,7 +123,6 @@ private fun RuleAppPicker(
                                 title = app.appName,
                                 summary = stringResource(app.appRule.ruleLabel()),
                                 onClick = { onSelect(app) },
-                                showChevron = true,
                             )
                         }
                         itemsIndexed(app.channels, key = { _, channel -> channel.key }) { index, channel ->
@@ -146,9 +146,9 @@ private fun ChannelException(
     onReset: (NoticeRuleChange) -> Unit,
 ) {
     val name = channel.name ?: stringResource(R.string.rule_channel_number, index + 1)
-    androidx.compose.foundation.layout.Row(
+    Row(
         modifier = Modifier.fillMaxWidth().padding(start = Spacing.Large, bottom = Spacing.Small),
-        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
             Text(name, style = MaterialTheme.typography.titleSmall)

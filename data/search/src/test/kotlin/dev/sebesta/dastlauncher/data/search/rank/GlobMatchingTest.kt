@@ -67,7 +67,7 @@ class GlobMatchingTest {
     @Test
     fun `a pattern full of stars cannot hang a keystroke`() {
         val pattern = GlobPattern.parse("*a*a*a*a*a*a*b", withTransliteration)!!
-        assertNull(pattern.match("a".repeat(200)))
+        assertNull(pattern.startOfMatch("a".repeat(200)))
     }
 
     @Test

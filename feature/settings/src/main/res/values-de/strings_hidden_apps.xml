@@ -3,7 +3,6 @@
   <string name="settings_hidden_apps_title">Ausgeblendete Apps</string>
   <string name="settings_hidden_apps_none">Keine ausgeblendet</string>
   <string name="settings_search_synonyms_hidden_apps">ausblenden, einblenden, unsichtbar, app anzeigen, versteckt, hide, unhide, invisible, show app, secret</string>
-  <string name="settings_hidden_apps_intro">Tippe auf eine App, um festzulegen, wo sie erscheint. Überall ausgeblendete Apps findest du nur hier.</string>
   <string name="settings_hidden_apps_level_search_only">In der App-Liste ausgeblendet, über die Suche zu finden</string>
   <string name="settings_hidden_apps_level_never">Überall ausgeblendet</string>
   <string name="settings_hidden_apps_summary_work">%1$s, Arbeitsprofil</string>

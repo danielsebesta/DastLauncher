@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.popup
 
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
@@ -92,5 +94,15 @@ class NotificationCommandsTest {
             if (performs) actions += 1
             return performs
         }
+
+        override fun snooze(key: String, duration: NoticeSnooze) = Unit
+
+        override fun changeRule(change: NoticeRuleChange) = Unit
+
+        override fun open(key: String): Boolean = false
+
+        override fun dismiss(key: String) = Unit
+
+        override fun dismissAll(keys: List<String>) = Unit
     }
 }

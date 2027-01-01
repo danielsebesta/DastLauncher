@@ -34,7 +34,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
-import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeIn
 import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeOut
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -76,41 +75,39 @@ internal fun BoxScope.ReorderControls(
 
 @Composable
 private fun BoxScope.ReorderPills(visible: Boolean, onAdd: () -> Unit, onDone: () -> Unit) {
-    ExpressiveMotion {
-        val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
-        val spatial = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-        AnimatedVisibility(
-            visible = visible,
-            enter = spatialFadeIn(effects, spatial, initialScale = HIDDEN_SCALE),
-            exit = spatialFadeOut(effects, spatial, targetScale = HIDDEN_SCALE),
-            modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding(),
-            label = "reorder controls",
+    val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+    AnimatedVisibility(
+        visible = visible,
+        enter = spatialFadeIn(effects, spatial, initialScale = HIDDEN_SCALE),
+        exit = spatialFadeOut(effects, spatial, targetScale = HIDDEN_SCALE),
+        modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding(),
+        label = "reorder controls",
+    ) {
+        FlowRow(
+            modifier = Modifier.padding(
+                start = Spacing.Large,
+                end = Spacing.Large,
+                bottom = HomeTokens.ActionButtonBottomMargin,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.Small, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(Spacing.Small),
         ) {
-            FlowRow(
-                modifier = Modifier.padding(
-                    start = Spacing.Large,
-                    end = Spacing.Large,
-                    bottom = HomeTokens.ActionButtonBottomMargin,
-                ),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.Small, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+            FilledTonalButton(
+                onClick = onAdd,
+                shape = CircleShape,
+                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                modifier = Modifier.heightIn(min = HomeTokens.ActionButtonSize).testTag(HomeTestTags.REORDER_ADD),
             ) {
-                FilledTonalButton(
-                    onClick = onAdd,
-                    shape = CircleShape,
-                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                    modifier = Modifier.heightIn(min = HomeTokens.ActionButtonSize).testTag(HomeTestTags.REORDER_ADD),
-                ) {
-                    PillContent(Icons.Filled.Add, stringResource(R.string.home_edit_favourites_add))
-                }
-                Button(
-                    onClick = onDone,
-                    shape = CircleShape,
-                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                    modifier = Modifier.heightIn(min = HomeTokens.ActionButtonSize).testTag(HomeTestTags.REORDER_DONE),
-                ) {
-                    PillContent(Icons.Filled.Check, stringResource(R.string.home_edit_favourites_done))
-                }
+                PillContent(Icons.Filled.Add, stringResource(R.string.home_edit_favourites_add))
+            }
+            Button(
+                onClick = onDone,
+                shape = CircleShape,
+                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                modifier = Modifier.heightIn(min = HomeTokens.ActionButtonSize).testTag(HomeTestTags.REORDER_DONE),
+            ) {
+                PillContent(Icons.Filled.Check, stringResource(R.string.home_edit_favourites_done))
             }
         }
     }

@@ -14,12 +14,12 @@ internal class FolderCoordinator(
     private val appSheet: AppSheetCoordinator,
     private val openFolder: () -> Long?,
     private val show: (Long?) -> Unit,
-    private val shortcutMember: (String) -> HomeShortcut? = { null },
-    private val launchShortcut: (HomeShortcut) -> Unit = {},
-    private val openShortcutSheet: (HomeShortcut, Long) -> Unit = { _, _ -> },
-    private val onDeleteFolder: ((Long) -> Unit)? = null,
-    private val onLaunchingMember: (AppEntry) -> Unit = {},
-    private val memberPopup: MemberPopupCalls = MemberPopupCalls(),
+    private val shortcutMember: (String) -> HomeShortcut?,
+    private val launchShortcut: (HomeShortcut) -> Unit,
+    private val openShortcutSheet: (HomeShortcut, Long) -> Unit,
+    private val onDeleteFolder: (Long) -> Unit,
+    private val onLaunchingMember: (AppEntry) -> Unit,
+    private val memberPopup: MemberPopupCalls,
 ) {
     fun onEvent(event: HomeFolderEvent) {
         when (event) {
@@ -66,7 +66,7 @@ internal class FolderCoordinator(
                 member(event.entryId)?.let { writes.setMember(folderId, it, event.member) }
 
             AppPopupEvent.ConfirmDeleteFolder ->
-                onDeleteFolder?.invoke(folderId) ?: writes.delete(folderId)
+                onDeleteFolder(folderId)
 
             is AppPopupEvent.OpenMember -> {
                 val shortcut = shortcutMember(event.memberId)

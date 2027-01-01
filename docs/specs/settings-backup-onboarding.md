@@ -26,7 +26,7 @@ S2. The guide shows one step per screen, with a segmented progress bar and Back 
 |---|---|---|
 | Welcome | A live demo of home and the alphabet rail; says that there is no account, no ads and no internet access | Always |
 | Origin | "Start fresh", "From another launcher", "Restore a DastLauncher backup" | After a choice |
-| Gestures | A looped demo of tap, swipe, hold and reorder; each can be chosen | Always |
+| Gestures | A looped demo of swipe, hold and reorder; each can be chosen | Always |
 | Look | The icon shape on the wallpaper's own colors; the choice is saved at once | Always |
 | Home app | Makes DastLauncher the home app, or lets the user try it first | With the home role, or after "Try it first" |
 | Access | Notifications, app usage, calendar, Bluetooth | After every one is settled |
@@ -61,7 +61,7 @@ S10. **Favorites.** The phone, messages, camera and browser apps are ticked at t
 - Search finds every other app.
 
 S11. The guide keeps its place and answers through a rotation, a restart and a visit to Settings. Ticked favorites are kept until the guide is closed from Recents. Pressing Home before the guide ends opens it again, because home would be empty.
-S12. Finishing marks the guide as done, dismisses the setup tips and opens home. Home appears finished and holds the chosen favorites. Android covers a starting home screen with a plain window and does not allow a transparent one, so on Android 12+ that window has a dark tone of the wallpaper instead of white. No further hint follows. The guide never comes back by itself; resetting settings does not bring it back.
+S12. Finishing marks the guide as done and opens home. Home appears finished and holds the chosen favorites. Android covers a starting home screen with a plain window and does not allow a transparent one, so on Android 12+ that window has a dark tone of the wallpaper instead of white. No further hint follows. The guide never comes back by itself; resetting settings does not bring it back.
 S13. "Setup guide" in the Backup and guide group of the settings root opens the guide again as a tour. The tour can be closed at any time, the home app step can be passed, and the favorites step appears only for "From another launcher".
 S14. **Moving between steps:** a step slides a quarter of the width and fades, forward toward the end edge, and the other way when going back. With reduced motion, or with the system's animations off, steps change at once and each demo is a still picture.
 
@@ -72,7 +72,7 @@ W2. The app reads a small part of Markdown: headings, list entries and bold text
 W3. The language is the app's language, then the user's next languages, then English. A version without a file, or with an empty file, shows nothing and counts as seen.
 W4. The sheet opens at the first idle moment on home after an update: home is resumed, focused and at rest, no widget is being resized, and nothing has been touched for a second and a half. The check starts only then, so a cold start does no extra work.
 W5. The title names the installed version. When versions were skipped, their notes follow under "Earlier changes", newest first.
-W6. The cross, "Got it", Back, a tap outside, a swipe down and the Home button close the sheet. The Home button only closes it and runs no Home action. Closing stores the version code, and the same version never opens the sheet again.
+W6. "Got it", Back, a tap outside, a swipe down and the Home button close the sheet. The Home button only closes it and runs no Home action. Closing stores the version code, and the same version never opens the sheet again.
 W7. A clean install stores its version code when the setup guide ends, so the guide is not followed by news. A user who installed before this feature existed sees the notes of the installed version once.
 W8. "What's new" on the About page opens the same sheet with every version that the APK contains.
 
@@ -117,8 +117,8 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 | Contacts | Runtime | Turning on Contacts in Settings > Search; the card in search | Find people by name or number as you type | The card offers "Allow" or "Turn off" (search spec). Turning the Contacts switch on in Settings asks at once; a refusal turns the switch back off, and while access is missing the switch reads off with "Needs access to contacts" |
 | Usage access | Special access, restricted since Android 15 | Setup guide; Settings > Search and Home, where a feature uses it | Suggest the most used apps and count screen time; read on the phone, never sent | Suggestions fall back to what was opened from DastLauncher; row shows "Needs access" |
 | Bluetooth | Runtime since Android 12 | Setup guide; turning on the Bluetooth line | Show the battery of connected headphones or a watch | The line asks for access or stays off (glance spec) |
-| Steps | Runtime, Android 14+ (Health Connect) | Turning on Steps in the home menu or in Settings > Clock & header | Show the steps of today next to the date | The switch stays off (glance spec) |
-| Calendar | Runtime | Setup guide; turning on Calendar in the header's menu | Show the next event | The header offers "Show next event", which asks again (glance spec) |
+| Steps | Runtime, Android 14+ (Health Connect) | Turning on Steps in the Clock & header sheet or in Settings > Clock & header | Show the steps of today next to the date | The switch stays off (glance spec) |
+| Calendar | Runtime | Setup guide; turning on Calendar in the Clock & header sheet or in Settings > Clock & header | Show the next event | The header offers "Show next event", which asks again (glance spec) |
 | Notifications | Runtime since Android 13 | Turning on the scheduled summary | Post the summary, with counts only | The summary is not posted; a dialog leads to Android's settings |
 | Accessibility service | Special access, restricted | Choosing "Lock screen" for a gesture or the Dast Button; Settings > Gestures > Lock screen service | Used only to lock the screen; reads nothing on screen. Shown as the prominent disclosure before the system page | Gesture stays bound; using it shows a snackbar (gestures spec) |
 | Widget binding | System consent per provider | Adding a widget; setting up an imported widget | System dialog only, with its "always allow" option | Widget is not added; snackbar says so (widgets spec) |
@@ -145,7 +145,7 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 24. The settings root shows, from the top, the search bar, 8 dp below the title, and the six groups of rule 25.
 25. The root lists the sections in six groups. Each group is one card without a heading. Every row has an icon and a second line of two to four words that says what is inside, never a current value.
     - **Appearance:** Theme & wallpaper (theme, pure black, wallpaper dim, icon size and spacing); Icons (icon style, icon packs, icon shape, missing icons, contrast, invert colors); Text & language (font, font size, language).
-    - **Home:** Home screen (default home app, favorite names, suggested apps, hidden apps, status bar, rotation); Alphabet rail (letter size, letter spacing, show the rail, letters on Home, thumb side, haptic feedback, sort by usage); Clock & header (clock style, clock and date taps, Bluetooth, steps, weather); Dast Button; Modes.
+    - **Home:** Home screen (default home app, favorite names, suggested apps, hidden apps, status bar, rotation); Alphabet rail (letter size, letter spacing, show the rail, letters on Home, thumb side, haptic feedback, sort by usage); Clock & header (clock style, clock and date taps, calendar, steps, Bluetooth, battery percentage, weather); Dast Button; Modes.
     - **Notifications:** Notifications (access, Do Not Disturb, scheduled summary and its times, group quiet notifications).
     - **Controls:** Gestures (actions, lock service); Search (web search engine, contacts, suggested apps, calculator).
     - **Backup:** Backup & reset; Setup guide; Profiles & privacy (Private Space), listed only where the phone supports Private Space.
@@ -167,12 +167,33 @@ A note that repeats the title is left out. A row has no values joined with dots,
 - Home reads tags only while a mode has one.
 
 25e. **What a mode changes.** "Favorites in this mode" and "Hidden in this mode" open a list of the apps with a search field; ticks go into the draft at once, favorites in the order they were ticked. Private Space apps are never offered. A mode without favorites of its own keeps those of Home, so a mode that only hides apps or changes the background never empties Home. The background is the system wallpaper, pure black, the theme surface, slate, moss or clay. Solid backgrounds are drawn only on Home, with status bar icon contrast based on the background.
-25f. **Introduction to modes**. While there is no mode, the Modes page explains them on four cards to swipe or to walk through with "Next": what a mode is, fewer distractions, the schedule, and the NFC tag (left out on a phone without NFC). Under them, "Detox" (no schedule), "Work" (weekdays 9–17) and "Evening" (every day 20–23) open the editor with a name, a schedule and hidden apps (rule 25f.3) filled in, and "Add mode" an empty one; nothing is stored before "Save". The cards and their dots move with the expressive scheme, an exception to rule 30. With the first mode saved the cards give way to the list. It is the one settings page with text longer than a line (rule 25c).
+25f. **First mode.** While there is no mode, the Modes page says in one paragraph what modes do. Under it, "Detox" (no schedule), "Work" (weekdays 9–17) and "Evening" (every day 20–23) open the editor with a name, a schedule and hidden apps (rule 25f.3) filled in, and "Add mode" an empty one; nothing is stored before "Save".
 25f.1. **Mode previews** are available from the mode list and the Home switcher. They show the visible app favorites, app list, wallpaper and dimming without changing the active mode. A preview omits Private Space, hidden apps and paused profiles. It never launches an app or sets a wallpaper.
 25f.2. **Focus timer.** The Home mode switcher pins a mode indefinitely or starts it for one or two hours. When the timer ends, automatic activation is evaluated again. A manual pin or timer takes priority over NFC, then Do Not Disturb, then a time schedule. Apps hidden by the active mode stay out of app and shortcut results. New eligible notifications from those apps go to the quiet summary. Urgent alerts, conversations and app exceptions that keep notifications in the shade retain their original delivery.
     While a mode with a known end is on, Home shows it under the date, for example "Detox until 2:00 PM" ([glance-header.md](glance-header.md) rule 3). The end is known for a timer and for a schedule that stops within a day; a later end would need a date too. A mode higher in the list ends the one below it when its own schedule starts. A pinned mode, an NFC tag and Do Not Disturb have none, so they show no line. The mode switcher also says when a timer ends, and calls only a mode without a timer pinned.
 
-    **Leaving early.** On Home, a choice that ends such a mode before its time first shows the breathing pause of the "Pause before opening" setting, for as long as that setting says. "Skip pause" and "Leave anyway" go on, "Not now", Back and Home keep the mode. If the mode ends or changes during the pause, the pause closes and the choice is dropped. There is no pause for a mode that hides no apps or has no known end, for picking the same mode again, or for "Automatic" while the schedule of the mode is running, because the mode stays on.
+    **Normal**. The first choice in the Home mode switcher and in Settings shows the normal Home with all apps.
+    - It holds against a running schedule and Do Not Disturb. It ends when the next schedule starts, or when Do Not Disturb turns on again and a mode follows it. Tapping the NFC tag of a mode also ends it and starts that mode.
+    - Saving or deleting a mode while "Normal" is chosen counts the next start again.
+    - The last choice, "Follow schedule", hands the modes back to the schedule, Do Not Disturb and NFC tags. It shows only when a mode has a schedule or follows Do Not Disturb. With Do Not Disturb alone it is called "Follow Do Not Disturb".
+    - Without such modes, "Normal" only removes the pin.
+    - The end of "Normal" and of a focus timer is checked against the clock at least once a minute while the phone is awake, so sleep does not delay it.
+
+    **Leaving a mode.** On Home and in Settings, a choice that ends a mode that hides apps first shows the breathing pause of the "Pause before opening" setting, for as long as that setting says. The pause cannot be skipped: "Leave mode" works only when it ends. "Stay in mode", Back and Home keep the mode. If the mode ends or changes during the pause, the pause closes and the choice is dropped. This includes a mode pinned without a timer. There is no pause for a mode that hides no apps, for picking the same mode again, or for "Follow schedule" while the schedule of the mode is running, because the mode stays on.
+
+    **The breathing pause** is the same before a flagged app and before leaving a mode.
+    - It lasts whole breaths of about 5 s. A breath opens for 44 % of its time, holds for 6 % and closes for 50 %.
+    - Three Material shapes (soft burst, flower, cookie) grow out of circles and turn against each other. The outer ones follow the inner one 140 ms and 280 ms later. At the end the flower springs half open.
+    - Short taps come faster and stronger with the inhale, and fade with the exhale. A confirming tap ends the pause. They follow the haptics setting and need no permission.
+    - "Open app" or "Leave mode" fills as the time passes. Until it is full it is disabled, and TalkBack reads how long is left.
+    - There is no "Skip pause". "Not now" or "Stay in mode" is always available.
+    - With reduced motion the flower stands still; the words, the taps and the button go on.
+25f.4. **Monochrome look.** A switch in the mode editor, under "Background". It is on in the "Detox" template, together with the black background, and off elsewhere.
+    - While such a mode is on, DastLauncher uses the neutral Material scheme instead of the wallpaper's colors, on Home, in Search, in every sheet and in Settings.
+    - Themed icons lose their plate and take the color of the text beside them, so they follow the brightness of the wallpaper. Other icons, shortcut icons, contact and notification pictures, album covers and widgets are drawn in gray. Nothing in the icon cache changes.
+    - The phone's wallpaper, other apps and the notification shade keep their colors, because the system draws them. A mode with its own background hides the wallpaper.
+    - Errors and "Uninstall" keep the error color.
+    - Backups include the switch. Modes saved before it existed keep their colors.
 25f.3. **Distracting apps**. Android has no category for most of these apps, so the app has its own list of package names. It works offline and is written for DastLauncher, not copied from another project.
     - The templates start with the installed ones hidden: social networks, short videos, video streaming, and open-source clients of the same services. The template says how many, for example "Hides 6 apps". Nothing is stored before "Save".
     - "Hidden in this mode" shows them first, under "Often distracting", for every mode. WhatsApp, Messenger, Telegram and Discord are there too, but no template hides them, because people need them to reach each other. A search shows one list without headings.
@@ -180,9 +201,9 @@ A note that repeats the title is left out. A row has no values joined with dots,
     - Next to saved modes, the "Detox" template stays on offer in its own group, "Start with", until a mode has that name.
     - A mode puts apps out of sight. It cannot stop a link or a notification from opening one, so no text says "blocked".
 25g. **Illustrations** are compact, decorative drawings. Each scene has one subject on a soft scalloped background. Only the NFC guide shows a phone, to explain where to hold the tag.
-    - They use the wallpaper theme's `primaryContainer`, `primary`, `tertiary` and `onTertiary` roles, including in dark and pure black themes. The 128 × 88 drawing uses a width of 112 dp in empty states, sheets and settings, and 144 dp in setup and mode guides. TalkBack skips the artwork. The background turns once a minute while at least half the picture is visible and stays still with animations disabled.
+    - They use the wallpaper theme's `primaryContainer`, `primary`, `tertiary` and `onTertiary` roles, including in dark and pure black themes. The 128 × 88 drawing uses a width of 112 dp in empty states, sheets and settings, and 144 dp in setup guides. TalkBack skips the artwork.
     - The dialog that asks for a tag (rule 25d) shows the one with the back of the phone, or only an NFC icon in a window lower than 480 dp or with a font scale of 1.5 or more, so the instructions keep their room.
-    - Others stand on the origin, home app, and access steps of the setup guide, the guide to restricted settings, What's new, Backup, the steps privacy page, the notification summary without notifications, a folder without visible apps, and a search without results. The origin, home app and access steps of the setup guide leave their picture out under the same conditions as the tag dialog, so the choices stay in reach.
+    - Others stand on the origin, home app, and access steps of the setup guide; the steps privacy page, the notification summary without notifications, a folder without visible apps, and lists without results. A page or list that has other content carries no picture. The origin, home app and access steps of the setup guide leave their picture out under the same conditions as the tag dialog, so the choices stay in reach.
     - The first step of the setup guide keeps its live demo.
 25h. **A mode and Do Not Disturb**. "When Do Not Disturb is on" in the mode editor turns the mode on with the phone's Do Not Disturb, whoever turned that on: the user, a schedule of the system or a system mode. Nothing is changed in the phone, only read, and that needs no permission; while no mode uses it, it is not read at all.
     - The order is: a mode pinned by hand, then the tag, then Do Not Disturb, then the schedule. Do Not Disturb turning on or off ends the mode of a tag, as the start or end of a schedule does.
@@ -406,12 +427,12 @@ A note that repeats the title is left out. A row has no values joined with dots,
 | Alphabet rail | Haptic feedback | Switch | On | rail |
 | Alphabet rail | Sort by usage | Switch | Off | app index rule 27a |
 | Clock & header | Clock style; Clock tap opens; Date tap opens | Style grid; app pickers | Default; Clock app; Calendar app | glance |
-| Clock & header | Bluetooth device; Steps; Weather | Switches with their options | Off, Off, Off | glance |
+| Clock & header | Calendar; Steps; Bluetooth device; Show battery percentage; Weather | Switches with their options | Off, Off, Off, Off, Off | glance |
 | Dast Button | Show Dast Button; Show Dast logo | Switches | On; Off | home |
 | Dast Button | Tap; Swipe up | Action pickers | Search; Camera | home |
 | Modes | Modes | List and editor (rules 25d to 25h) | None | this spec |
 | Notifications | Notification access; Respect Do Not Disturb; Scheduled summary; Summary times; Group quiet notifications | System page; switch; switch; time list; switch | Off; On; Off; 8:00, 13:00 and 19:00; Off | notifications |
-| Gestures | Swipe up on home, Swipe down on home, Double-tap on empty space, Touch & hold empty space, Home button on home screen | List picker each | Open search, Notification shade, Nothing, Open home menu, Open search | gestures |
+| Gestures | Swipe up on Home, Swipe down on Home, Double-tap on empty space, Touch & hold empty space, Home button on home screen | List picker each | Open search, Notification shade, Nothing, Open home menu, Open search | gestures |
 | Gestures | Swipe row right, Swipe row left | List picker each | Notifications and shortcuts | gestures |
 | Gestures | Lock screen service | Row with the disclosure (rule 19) | Off | gestures |
 | Gestures | Reset gestures | Action with confirmation | Not applicable | gestures |

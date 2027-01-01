@@ -3,12 +3,12 @@ package dev.sebesta.dastlauncher.feature.glance
 import android.app.ActivityOptions
 import android.app.AlarmManager
 import android.app.PendingIntent
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.common.tryStartActivity
 import javax.inject.Inject
 
 internal class AndroidGlanceLauncher @Inject constructor(
@@ -65,14 +65,8 @@ internal class AndroidGlanceLauncher @Inject constructor(
 
 private val KNOWN_WEATHER_PACKAGES = listOf("org.breezyweather", "com.ominous.quickweather")
 
-private fun Intent.started(context: Context): Boolean = try {
-    context.startActivity(Intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    true
-} catch (_: ActivityNotFoundException) {
-    false
-} catch (_: SecurityException) {
-    false
-}
+private fun Intent.started(context: Context): Boolean =
+    context.tryStartActivity(Intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 
 private fun PendingIntent.show(context: Context): Boolean = try {
     send(context, 0, null, null, null, null, visibleSenderOptions())

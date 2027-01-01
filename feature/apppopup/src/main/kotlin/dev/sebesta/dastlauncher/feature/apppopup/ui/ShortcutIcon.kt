@@ -3,25 +3,25 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.ui.AppIcon
+import dev.sebesta.dastlauncher.feature.apppopup.ShortcutImage
 
 @Composable
 internal fun ShortcutIcon(
     shortcutId: String,
     label: String,
-    load: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)?,
+    load: (suspend (shortcutId: String, sizePx: Int) -> ShortcutImage?)?,
     modifier: Modifier = Modifier,
 ) {
     val sizePx = with(LocalDensity.current) { Sizes.AppIcon.roundToPx() }
@@ -38,11 +38,14 @@ internal fun ShortcutIcon(
 
         LoadedIcon.Missing -> LetterIcon(label = label, profile = ProfileKind.Personal, modifier = modifier)
 
-        is LoadedIcon.Shown -> Image(
-            bitmap = shown.bitmap,
-            contentDescription = null,
-            modifier = modifier.size(Sizes.AppIcon).clip(CircleShape),
-        )
+        is LoadedIcon.Shown -> AppIcon(
+            label = label,
+            modifier = modifier,
+            shape = AppIconShape.Circle,
+            themed = shown.image.themed,
+        ) {
+            Image(bitmap = shown.image.bitmap, contentDescription = null)
+        }
     }
 }
 
@@ -51,7 +54,7 @@ private sealed interface LoadedIcon {
 
     data object Missing : LoadedIcon
 
-    data class Shown(val bitmap: ImageBitmap) : LoadedIcon
+    data class Shown(val image: ShortcutImage) : LoadedIcon
 }
 
 @Preview

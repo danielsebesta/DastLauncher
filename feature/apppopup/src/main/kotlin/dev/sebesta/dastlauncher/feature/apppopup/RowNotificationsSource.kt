@@ -5,23 +5,19 @@ import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import kotlinx.coroutines.flow.Flow
 
 interface RowNotificationsSource {
-    fun snooze(key: String, duration: NoticeSnooze) = Unit
+    fun snooze(key: String, duration: NoticeSnooze)
 
-    fun changeRule(change: NoticeRuleChange) = Unit
+    fun changeRule(change: NoticeRuleChange)
 
     fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>>
 
-    fun open(key: String): Boolean = false
+    fun open(key: String): Boolean
 
-    fun dismiss(key: String) = Unit
+    fun dismiss(key: String)
 
-    fun dismissAll(keys: List<String>) = Unit
+    fun dismissAll(keys: List<String>)
 
-    fun perform(key: String, actionId: String): Boolean = false
+    fun perform(key: String, actionId: String): Boolean
 
-    fun reply(key: String, actionId: String, text: String): Boolean = false
-
-    companion object {
-        val None: RowNotificationsSource = NoRowNotifications
-    }
+    fun reply(key: String, actionId: String, text: String): Boolean
 }

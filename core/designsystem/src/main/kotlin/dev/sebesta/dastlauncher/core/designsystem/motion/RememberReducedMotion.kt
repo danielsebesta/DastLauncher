@@ -38,5 +38,5 @@ fun rememberReducedMotion(): Boolean {
 }
 
 internal fun ContentResolver.animationsReduced(): Boolean = animationScaleNames.any { name ->
-    Settings.Global.getFloat(this, name, 1f) < 1f
+    Settings.Global.getFloat(this, name, 1f) <= 0f
 }

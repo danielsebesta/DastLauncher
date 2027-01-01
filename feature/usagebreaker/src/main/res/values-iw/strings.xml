@@ -11,4 +11,9 @@
   <string name="usagebreaker_open_anyway_waiting">זמין בעוד %1$d שנ׳</string>
   <string name="usagebreaker_skip_pause">דילוג על ההשהיה</string>
   <string name="usagebreaker_not_now">לא עכשיו</string>
+  <string name="usagebreaker_leave_title">רגע לפני יציאה ממצב %1$s</string>
+  <string name="usagebreaker_leave_finished">אפשר לצאת עכשיו ממצב %1$s</string>
+  <string name="usagebreaker_leave_message">נשמו רגע לפני היציאה מהמצב.</string>
+  <string name="usagebreaker_leave_progress">השהיה לפני יציאה ממצב %1$s</string>
+  <string name="usagebreaker_leave_anyway">לצאת בכל זאת</string>
 </resources>

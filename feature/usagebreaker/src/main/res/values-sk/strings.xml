@@ -11,4 +11,9 @@
   <string name="usagebreaker_skip_pause">Preskočiť pauzu</string>
   <string name="usagebreaker_not_now">Teraz nie</string>
     <string name="usagebreaker_finished">Teraz môžete otvoriť aplikáciu %1$s</string>
+  <string name="usagebreaker_leave_title">Chvíľka pred ukončením režimu %1$s</string>
+  <string name="usagebreaker_leave_finished">Teraz môžete ukončiť režim %1$s</string>
+  <string name="usagebreaker_leave_message">Nadýchnite sa, skôr než režim ukončíte.</string>
+  <string name="usagebreaker_leave_progress">Pauza pred ukončením režimu %1$s</string>
+  <string name="usagebreaker_leave_anyway">Napriek tomu ukončiť</string>
 </resources>

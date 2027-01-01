@@ -11,4 +11,9 @@
   <string name="usagebreaker_open_anyway_waiting">%1$d mp múlva elérhető</string>
   <string name="usagebreaker_skip_pause">Szünet kihagyása</string>
   <string name="usagebreaker_not_now">Most nem</string>
+  <string name="usagebreaker_leave_title">Egy pillanat, mielőtt kilép a(z) %1$s módból</string>
+  <string name="usagebreaker_leave_finished">Most már kiléphet a(z) %1$s módból</string>
+  <string name="usagebreaker_leave_message">Vegyen egy mély levegőt, mielőtt kilép ebből a módból.</string>
+  <string name="usagebreaker_leave_progress">Rövid szünet, mielőtt kilép a(z) %1$s módból</string>
+  <string name="usagebreaker_leave_anyway">Mégis kilépek</string>
 </resources>

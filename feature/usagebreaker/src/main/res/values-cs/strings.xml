@@ -11,4 +11,9 @@
   <string name="usagebreaker_open_anyway_waiting">K dispozici za %1$d s</string>
   <string name="usagebreaker_skip_pause">Přeskočit pauzu</string>
   <string name="usagebreaker_not_now">Teď ne</string>
+  <string name="usagebreaker_leave_title">Chvilka před ukončením režimu %1$s</string>
+  <string name="usagebreaker_leave_finished">Teď můžete ukončit režim %1$s</string>
+  <string name="usagebreaker_leave_message">Nadechněte se, než režim ukončíte.</string>
+  <string name="usagebreaker_leave_progress">Pauza před ukončením režimu %1$s</string>
+  <string name="usagebreaker_leave_anyway">Přesto ukončit</string>
 </resources>

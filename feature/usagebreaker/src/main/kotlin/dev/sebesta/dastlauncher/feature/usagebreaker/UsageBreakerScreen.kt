@@ -76,7 +76,7 @@ fun UsageBreakerScreen(
 
 @Composable
 private fun PauseHeading(state: UsageBreakerUiState) {
-    val title = if (state.canOpenAnyway) R.string.usagebreaker_finished else R.string.usagebreaker_title
+    val title = if (state.canOpenAnyway) state.reason.finished else state.reason.title
     Text(
         text = stringResource(title, state.appLabel),
         style = MaterialTheme.typography.headlineSmall,
@@ -92,7 +92,7 @@ private fun PauseHeading(state: UsageBreakerUiState) {
 private fun PauseCountdown(state: UsageBreakerUiState) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            text = stringResource(R.string.usagebreaker_message),
+            text = stringResource(state.reason.message),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -110,7 +110,7 @@ private fun PauseCountdown(state: UsageBreakerUiState) {
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        val progressDescription = stringResource(R.string.usagebreaker_progress, state.appLabel)
+        val progressDescription = stringResource(state.reason.progress, state.appLabel)
         val secondsDescription = stringResource(R.string.usagebreaker_seconds_remaining, state.remainingSeconds)
         LinearProgressIndicator(
             progress = { state.progress },
@@ -148,7 +148,7 @@ private fun PauseActions(state: UsageBreakerUiState, onEvent: (UsageBreakerEvent
                     }
                 },
         ) {
-            Text(text = stringResource(R.string.usagebreaker_open_anyway))
+            Text(text = stringResource(state.reason.goOn))
         }
         if (!state.canOpenAnyway) {
             TextButton(

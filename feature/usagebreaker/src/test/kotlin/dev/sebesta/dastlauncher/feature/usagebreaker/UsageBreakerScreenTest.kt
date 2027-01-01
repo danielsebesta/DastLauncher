@@ -76,6 +76,24 @@ class UsageBreakerScreenTest {
     }
 
     @Test
+    fun leavingAModeSpeaksAboutTheModeAndNotAboutAnApp() {
+        compose.setContent {
+            DastLauncherTheme {
+                UsageBreakerScreen(
+                    state(canOpenAnyway = true).copy(appLabel = "Detox", reason = PauseReason.LeaveMode),
+                    onEvent = { events += it },
+                )
+            }
+        }
+
+        compose.onNodeWithText("You can leave Detox mode now").assertIsDisplayed()
+        compose.onNodeWithText("Open anyway").assertDoesNotExist()
+        compose.onNodeWithText("Leave anyway").performClick()
+
+        assertEquals(listOf<UsageBreakerEvent>(UsageBreakerEvent.OpenAnyway), events)
+    }
+
+    @Test
     fun theSystemBarIconsReadOnThePageAndNotOnTheWallpaperUnderIt() {
         val bars = SystemBarIconsHost()
         var darkTheme by mutableStateOf(false)

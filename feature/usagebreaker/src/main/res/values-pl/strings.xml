@@ -11,4 +11,9 @@
   <string name="usagebreaker_open_anyway_waiting">Dostępne za %1$d s</string>
   <string name="usagebreaker_skip_pause">Pomiń przerwę</string>
   <string name="usagebreaker_not_now">Nie teraz</string>
+  <string name="usagebreaker_leave_title">Chwila przed wyjściem z trybu %1$s</string>
+  <string name="usagebreaker_leave_finished">Możesz już wyjść z trybu %1$s</string>
+  <string name="usagebreaker_leave_message">Weź oddech, zanim wyjdziesz z tego trybu.</string>
+  <string name="usagebreaker_leave_progress">Pauza przed wyjściem z trybu %1$s</string>
+  <string name="usagebreaker_leave_anyway">Wyjdź mimo to</string>
 </resources>

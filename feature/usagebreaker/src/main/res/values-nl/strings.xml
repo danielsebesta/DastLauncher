@@ -11,4 +11,9 @@
   <string name="usagebreaker_skip_pause">Pauze overslaan</string>
   <string name="usagebreaker_not_now">Niet nu</string>
     <string name="usagebreaker_finished">Je kunt %1$s nu openen</string>
+  <string name="usagebreaker_leave_title">Een momentje voordat je modus %1$s verlaat</string>
+  <string name="usagebreaker_leave_finished">Je kunt modus %1$s nu verlaten</string>
+  <string name="usagebreaker_leave_message">Haal even adem voordat je deze modus verlaat.</string>
+  <string name="usagebreaker_leave_progress">Pauze voordat je modus %1$s verlaat</string>
+  <string name="usagebreaker_leave_anyway">Toch verlaten</string>
 </resources>

@@ -11,4 +11,5 @@ data class UsageBreakerUiState(
     val canOpenAnyway: Boolean,
     val breathPhase: BreathPhase,
     val breathScale: Float,
+    val reason: PauseReason = PauseReason.OpenApp,
 )

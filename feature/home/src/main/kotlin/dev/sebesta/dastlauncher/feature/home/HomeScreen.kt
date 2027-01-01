@@ -233,6 +233,7 @@ private fun HomeReadyOverlays(
             UsageBreakerPause(
                 appLabel = pause.appLabel,
                 pauseLength = readyState.breakerPauseLength,
+                reason = pause.reason,
                 onEvent = { event ->
                     onEvent(
                         when (event) {

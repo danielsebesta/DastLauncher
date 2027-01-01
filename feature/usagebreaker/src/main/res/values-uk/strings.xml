@@ -11,4 +11,9 @@
   <string name="usagebreaker_open_anyway_waiting">Доступно через %1$d с</string>
   <string name="usagebreaker_skip_pause">Пропустити паузу</string>
   <string name="usagebreaker_not_now">Не зараз</string>
+  <string name="usagebreaker_leave_title">Мить перед виходом із режиму %1$s</string>
+  <string name="usagebreaker_leave_finished">Тепер можна вийти з режиму %1$s</string>
+  <string name="usagebreaker_leave_message">Зробіть вдих, перш ніж вийти з цього режиму.</string>
+  <string name="usagebreaker_leave_progress">Пауза перед виходом із режиму %1$s</string>
+  <string name="usagebreaker_leave_anyway">Усе одно вийти</string>
 </resources>

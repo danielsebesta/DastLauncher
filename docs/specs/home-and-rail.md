@@ -89,7 +89,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - While the column scrolls, and for 0.7 s after, the current letter shows in a bubble in the middle of the window beside the rail (not for the favorites). This way it is visible even where the rail's glyphs sit low, as in a short landscape window. The scrub bubble takes over while a finger is on the strip.
 8. Nothing swaps.
     - Selecting a section on the rail moves the column to it without an animated scroll, so the section is at the landing line (rule 15) in the first frame after touch-down.
-    - Returning to rest (rules 9 and 32) scrolls the column to its start with the expressive fast spatial spring. With reduced motion the move is immediate.
+    - Returning to rest (rules 9 and 32) scrolls the column to its start. With reduced motion the move is immediate.
 9. Home and Back:
     - Pressing Home while the column is away from rest returns it to rest.
     - Pressing Home while it is at rest runs the "Home pressed while home" binding of the [gestures spec](gestures.md) rule 13.

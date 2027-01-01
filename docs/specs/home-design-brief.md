@@ -140,7 +140,7 @@ A deliberate change by the maintainer: the first plan had no floating action but
 - Settings use M3 Expressive grouped lists. Each group is a column of `surfaceContainerHigh` items with 2 dp gaps. The
   first and last item get 20 dp outer corners; inner corners are 4 dp. A single choice in such a list is a
   `SettingsRadioRow`, with the radio button at the end of the row, in Settings and in sheets alike.
-- Motion: `MotionScheme.expressive()` everywhere (rail wave, search sheet, action button, glance slot changes);
+- Motion: the standard scheme, with `MotionScheme.expressive()` for the moments listed in AGENTS.md;
   reduced motion switches to the reduced scheme.
 
 ## 7. Typography: Allo

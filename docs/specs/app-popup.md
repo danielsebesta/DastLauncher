@@ -65,7 +65,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 
 9. Tapping the header launches the app and closes the sheet. The header is a button with the app's name as its label.
 10. The action grid sits at the bottom, nearest the thumb. Shortcuts sit between header and actions, so the sheet reads top-down and the most-used controls are in the lower half.
-11. The sheet opens with all content already laid out. Shortcuts come from an in-memory cache (rule 15), so nothing appears late after opening. If the shortcut cache misses, the sheet waits for the read for at most 150 ms. After that it opens without the shortcut block and adds the block, without animation, when the read completes.
+11. The sheet opens with all content already laid out. Shortcuts come from an in-memory cache (rule 15), so nothing appears late after opening. If the shortcut cache misses, the sheet waits for the read for at most 150 ms. After that it opens without the shortcut block, and the block fades in when the read completes.
 
 ### 2.3 Shortcuts
 

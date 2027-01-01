@@ -174,7 +174,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
       - The track offers `"Open <app>"`, `"Previous track"` (when supported) and `"Pause and hide"` as accessibility actions.
     - **Track change:**
       - It is one interruptible spring transition on the expressive motion scheme, never linear.
-      - The cover, title and artist slide gently in the skip's direction (next rightwards, previous leftwards, whether the skip came from a transport button or the player itself). They crossfade and scale together. The progress hairline springs back to the new track's position instead of jumping.
+      - The cover, title and artist slide gently in the skip's direction (next rightwards, previous leftwards, whether the skip came from a transport button or the player itself). They crossfade and scale together. The progress line starts at the new track's position.
       - Rapid skipping retargets the running transition to the last track without queueing the ones between.
       - The new cover opens over the old one as a growing circle from the side the track comes from, and settles from a slight zoom while the old one drifts away beneath it (maintainer decision, 2026-12-21).
       - The old cover, and its color, stays up to 600 ms while the next track's artwork is still loading. The same picture sent again starts no transition.

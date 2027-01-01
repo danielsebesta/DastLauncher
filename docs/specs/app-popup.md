@@ -1,6 +1,6 @@
 # App popup: App sheet, Row popup, folders and pin requests
 
-Functional spec for milestone M3, with the notification part in M5 and the widget part in M6. It follows the template and vocabulary in [README.md](README.md).
+This spec follows the template and vocabulary in [README.md](README.md).
 
 Sources:
 
@@ -12,9 +12,9 @@ Sources:
 Every app row has two second layers:
 
 - A long-press opens the **App sheet**: the app's shortcuts and everything the user can do to the app.
-- A swipe toward the thumb edge opens the **Row popup**. It grows out of the row itself and shows that app's notifications, shortcuts and widget.
+- A sideways swipe opens the **Row popup**. It grows out of the row itself and shows that app's notifications, shortcuts and widget.
 
-A home row stays one simple line. Nothing the user needs is more than one gesture or one accessibility action away. Folders open as a centered popup. When another app asks to put a shortcut on the home screen, DastLauncher asks the user and adds it to favorites.
+A home row stays one simple line. Nothing the user needs is more than one gesture or one accessibility action away. Folders open as a centered popup. When another app puts a shortcut on the home screen, DastLauncher adds it to favorites and to the app list.
 
 ## 2. Behavior
 
@@ -34,7 +34,7 @@ Words used in this spec:
    - a long-press on an app row on home (favorites, the app list), in a search result, or in a Folder sheet;
    - "More options" in the Row popup;
    - the "App options" accessibility action on any app row.
-2. Every route in rule 1 opens the same sheet with the same content in the same order. **Choice:** two surfaces, as in Niagara (decided by the maintainer, 2026-12-12):
+2. Every route in rule 1 opens the same sheet with the same content in the same order. **Choice:** two surfaces:
    - The long-press opens the App sheet, for managing the app.
    - The row swipe opens the Row popup (section 2.10), a quick look at the app's notifications and shortcuts, attached to its row.
 
@@ -56,7 +56,7 @@ Words used in this spec:
 
 | # | Block | Shows | Owner |
 |---|---|---|---|
-| 1 | Header | Icon (a tap opens "Change icon", except for Private Space; maintainer decision, 2026-12-24), shown name (a tap opens the app), the original name beneath it when the entry is renamed, profile badge and state tags (work, private, paused, suspended, archived, hidden) | This spec |
+| 1 | Header | Icon (a tap opens "Change icon", except for Private Space), shown name (a tap opens the app), the original name beneath it when the entry is renamed, profile badge and state tags (work, private, paused, suspended, archived, hidden) | This spec |
 | 2 | State line | One line that explains a state that limits the sheet, with one button (rule 30) | This spec |
 | 3 | Shortcuts | The app's shortcuts (2.3) | This spec |
 | 4 | Actions | The action grid (2.4) | This spec |
@@ -93,7 +93,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 | Folder | Opens the folder picker (rule 34) | Personal and work entries |
 | Edit | Opens the edit sheet: name field and icon (rules 22–23) | Personal and work entries except DastLauncher's own entry |
 | Hide | Opens the visibility menu (rule 24) | Personal and work entries except DastLauncher's own entry, which is never hidden |
-| Add widget | Opens the widget picker filtered to this app ([widgets.md](widgets.md) rule 9) | Apps that publish widgets |
+| Add widget | Opens the widget picker with the widgets of every app, this app's own first ([widgets.md](widgets.md) rules 2 and 9) | Every entry outside Private Space, when the phone has an app with widgets; not while work apps are paused |
 | App info | Opens the system's app details page for the entry's profile | Every entry |
 | Uninstall | Opens the system's uninstall confirmation for the entry's profile | Every app that is not part of the system image, and every system app with an update installed over it (the system then removes the updates), except DastLauncher's own entry |
 
@@ -145,51 +145,64 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 
 ### 2.7 Folders
 
-33. A folder holds apps and pinned shortcuts from the personal and work profiles. It has at least one member and no fixed maximum. Folders never contain folders or widgets. Private Space entries cannot be members. **Choice:** no nesting. Reason: the one that Niagara states: with depth, users lose track of where an app is.
+33. A folder holds apps and pinned shortcuts from the personal and work profiles. It has at least one member and no fixed maximum. Folders never contain folders. The Folder sheet can show one widget above the members (rule 36). Private Space entries cannot be members. **Choice:** no nesting. Reason: with nested folders, users lose track of where an app is.
 34. **Adding to a folder.** The App sheet's Folder button opens the folder picker: a sheet that lists every folder with a checkbox (checked where the entry is already a member) and a "New folder" row.
     - Checking or unchecking applies at once.
-    - "New folder" asks for a name (prefilled "Folder", up to 30 characters, not empty), creates the folder with this entry as its first member, and places it where [home-and-rail.md](home-and-rail.md) places new folders.
+    - "New folder" asks for a name (prefilled "Folder", up to 30 characters, not empty), creates the folder with this entry as its first member, and adds its row at the end of the favorites.
     - An entry may be in favorites and in any number of folders.
-35. **Opening.** Tapping a folder row, long-pressing it, swiping it toward the thumb side, or its "Open folder" accessibility action opens the Folder sheet. **Choice:** the Row popup's card, centered in the window and not anchored to the row (decided by the maintainer, 2026-12-15, after the Row popup's edge-flush card looked unfinished beside it). Reason: the row can be high on a tall screen, and a card in the middle of the window keeps every member within reach without a second layout. Rename and Add apps still open as bottom sheets over it.
+35. **Opening.** Tapping a folder row, long-pressing it, swiping it to either side, or its "Open folder" accessibility action opens the Folder sheet. A side whose row swipe is bound to Nothing does nothing. A folder has no Row popup and no App sheet of its own. **Choice:** the Row popup's card, centered in the window and not anchored to the row. Reason: the row can be high on a tall screen, and a card in the middle of the window keeps every member within reach without a second layout. Rename and Add apps still open as bottom sheets over it.
 36. **Folder sheet content,** from top to bottom:
     - the header (folder name and member count)
+    - the folder's widget, if the user added one, at most 30 % of the window height ([widgets.md](widgets.md) rule 2)
     - the member rows in the user's order, each like a favorite row with icon, name, badges and the newest Preview, as [notifications-and-media.md](notifications-and-media.md) rule 12 shows on favorites
-    - an action row: "Rename", "Edit apps" and "Delete folder" (error color)
+    - the actions: "Rename", "Edit apps", "Add widget" (when the phone has an app with widgets) and "Delete folder" (error color)
+
+    Every change applies at once. Rename trims the name and refuses an empty one (up to 30 characters).
 37. Tapping a member launches it and closes the Folder sheet.
     - Long-pressing a member opens that member's App sheet or Shortcut sheet on top.
-    - Its row swipe opens its Row popup (an app, while the finger moves as rule 53 says) or its Shortcut sheet (a pinned shortcut, on release) on top.
+    - Its row swipe opens its Row popup (an app) or its Shortcut sheet (a pinned shortcut) on top. Rule 61 has the details.
     - Back, or anything else that closes the popup, returns to the Folder sheet, unchanged and at its scroll position. Launching from the popup closes both.
-    - In Edit apps the swipe does nothing.
-    - An app member row has the "Notifications and shortcuts" accessibility action.
-
-    [folders.md](folders.md) rule 7 has the details.
 38. **Edit apps** turns the member rows into a list like the reorder mode of the favorites.
     - Icon and name stay where they were. Each row ends with a cross that removes the member, and a drag handle.
-    - A dragged row lifts and follows the finger. The other rows make room on the spatial spring. There is one tick on pick-up and one per place. The new order is saved once, when the finger lifts.
+    - A dragged row lifts and follows the finger. The other rows make room on the spatial spring. There is one tick on pick-up and one per place. The new order is saved once, when the finger lifts. The member goes to the place where it was dropped among the members that the sheet shows.
     - TalkBack offers "Move up" and "Move down" on the handle, and the arrow keys do the same.
-    - An "Add apps" row at the end opens the app picker of the favorites (personal and work apps, no private ones) with the current members checked.
-    - Done leaves edit mode. Changes apply at once.
-39. Removing the last member deletes the folder and shows a snackbar with Undo. "Delete folder" asks for confirmation in a dialog that says the apps stay installed and stay in the app list. It removes the folder, and pinned shortcuts that were only in that folder are unpinned.
-40. Hidden members stay in the folder and show as usual. A member that is uninstalled becomes a tombstone ([app-index-and-profiles.md](app-index-and-profiles.md) rule 13). [home-and-rail.md](home-and-rail.md) decides what a folder row shows when fewer than two members are visible.
+    - An "Add apps" row at the end opens the app picker of the favorites, with its icons, letters and search field. It lists every personal and work app, no private ones, with the current members checked.
+    - Done leaves edit mode.
+39. Removing the last member deletes the folder and closes the sheet. In Edit apps there is no Undo for it yet (section 9). "Delete folder" asks for confirmation in a dialog that says the apps stay installed. It removes the folder, and a snackbar offers Undo, which brings back the folder, its members and its place. The apps stay in the app list. Pinned shortcuts that were only in that folder are unpinned.
+40. Hidden members stay in the folder. Their rows in the sheet have the tag "Hidden". A member that is uninstalled becomes a tombstone ([app-index-and-profiles.md](app-index-and-profiles.md) rule 13). [home-and-rail.md](home-and-rail.md) decides what happens to the row when fewer than two members are left.
+
+Rules 60 and 61 have these numbers so that the other rules keep theirs.
+
+60. **The folder row** is a favorites row in the user's order, drawn like an app row ([home-and-rail.md](home-and-rail.md) rule 5), with no card and no border.
+    - In the place of the icon, a tile shows the icons of the first four members, two by two. A single member fills the tile. A pinned shortcut has its own icon there and in the sheet ([icon-packs.md](icon-packs.md) rule 35b).
+    - Under the name it says how many items are in the folder, for example "3 items". When a member app has a notification, its Preview is there instead ([notifications-and-media.md](notifications-and-media.md) rule 14).
+    - It dims and scrubs with the other favorites.
+61. **Member swipe.** A row swipe on a member in the Folder sheet has the distances and the haptics of a row swipe on home (rule 53).
+    - On an app, it opens the Row popup while the finger moves, at 32 dp from the touch. Moving back to 70 % folds the popup, and so does a gesture that the system takes over.
+    - Either side opens it, unless the row swipe for that side is bound to Nothing. Members have no other row actions, so a side bound to another action opens the popup too.
+    - The popup grows out of the member row. It folds back into it on Back, predictive back, a tap or a swipe outside, and "More options".
+    - The Folder sheet stays open under the popup. It is dimmed, so that the two never look like one, and hidden from accessibility services.
+    - On a pinned shortcut, the swipe opens the Shortcut sheet on release at 72 dp.
+    - A vertical drag scrolls the sheet. In Edit apps, the swipe does nothing.
 
 ### 2.8 Pin-shortcut requests
 
 41. While DastLauncher holds the home role, the system sends it every request that another app makes to pin a shortcut (for example a browser's "Add to home screen"). DastLauncher receives it in a dedicated, translucent confirmation activity, so the request is answered over the requesting app without bringing home to the front.
-42. A shortcut that the user already confirmed in the requesting app (a browser's "Install app" or "Add to home screen") is accepted at once and added to the end of favorites. The launcher asks for no second confirmation: the prompt stays in the browser (maintainer, 2026-12-17). Removing it from favorites later leaves the pinned shortcut itself to the system shortcut options. Only these cases show the modal bottom sheet: a duplicate, a lapsed request, a Private Space refusal and pin-widget requests. The sheet shows:
+42. A shortcut is accepted at once and added to the end of favorites and to the app list. Reason: the requesting app has normally asked already (a browser's "Install app" or "Add to home screen"), and a second question would repeat it. The system does not say whether an app asked, so this applies to every app outside Private Space. Removing it from favorites later keeps it in the app list (rule 28). Only these cases show a modal bottom sheet: a duplicate, a lapsed request, a Private Space refusal and pin-widget requests. The sheet shows:
     - the item's icon and label
     - the requesting app's name and profile badge
-    - the line "Add to favorites?" where there is still a choice to make
-    - the buttons "Add" (filled) and "Cancel" (text)
+    - for a widget, the question and the two buttons of [widgets.md](widgets.md) rule 20
+    - in the other cases, one line that says why nothing was added, and the button "Close"
 
     Back, a scrim tap and Home cancel.
-43. Accepting first checks that the request is still valid, then accepts it. If the system confirms, the shortcut is added to the end of favorites and the user stays in the requesting app. The next time home shows, the new row is highlighted once (a static tint under reduced motion).
+43. Accepting first checks that the request is still valid, then accepts it. If the system confirms, the shortcut is added to the end of favorites and the user stays in the requesting app. The new row is not highlighted on home yet (section 9).
 44. If the request is no longer valid, or the system refuses it, the sheet shows "Can't add this shortcut" with "Close", and nothing is stored.
-45. If the same shortcut (package, shortcut ID, profile) is already pinned, the sheet says "Already in favorites" and offers "Close". No duplicate is created.
+45. If the same shortcut (package, shortcut ID, profile) is already in favorites or in a folder, the sheet says "Already in favorites" and offers "Close". No duplicate is created. A shortcut that is only in the app list becomes a favorite again, without a sheet.
 46. If a new request arrives while a confirmation is open, the newer request replaces the older one, which is treated as canceled. The platform leaves this choice to the launcher.
 47. A request from a work app is added with the work badge. A request from a Private Space app is answered with "Can't add shortcuts from Private space" and "Close", and is never accepted, because nothing about private apps may be stored.
 48. Cancel stores nothing and tells the requesting app nothing; the platform sends no answer for a refusal.
 49. Pin-widget requests use the same entry point and are specified in [widgets.md](widgets.md) section 2.5.
-50. **Without the home role** the system does not send requests to DastLauncher. When apps ask whether pinning is supported, the system tells them whether the current home app supports it. Nothing shows and nothing is stored. Shortcuts that the user pinned while DastLauncher was home stay in favorites; whether they still start is checked on the device (section 6). If one cannot start, tapping it shows a snackbar "Set DastLauncher as your home app to open shortcuts" with "Set as home app".
+50. **Without the home role** the system does not send requests to DastLauncher. When apps ask whether pinning is supported, the system tells them whether the current home app supports it. Nothing shows and nothing is stored. Shortcuts that the user pinned while DastLauncher was home stay in favorites, but they do not start: DastLauncher looks a shortcut up before it starts it, and the system answers only the home app (section 6). Tapping one shows a snackbar "Set DastLauncher as your home app to open shortcuts" with "Set as home app".
 51. DastLauncher tells the system the complete set of its pinned shortcuts for a package and profile every time that set changes, because the platform call replaces the whole set. The set is the union of pinned shortcuts in favorites, folders and the alphabetical list. Leaving a listed shortcut out would unpin it on the platform while it stays in the list.
 52. Shortcuts pinned in another launcher are not imported: no public API exposes them to a different launcher.
 
@@ -197,27 +210,25 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 
 | Choice | Instead of | Why |
 |---|---|---|
-| App sheet for long-press, Row popup for the swipe | One sheet for both | Follows Niagara (decided 2026-12-12). The swipe is a quick look at the app's notifications and shortcuts beside its row; the long-press manages the app. Shortcuts are in both, and the popup leads to the sheet, so the user can continue from either one |
 | App sheet anchored to the screen bottom; Row popup anchored to its row | A bottom sheet for both | The sheet is reachable with the thumb wherever the row is. The popup stays attached to the app it describes, so a notification is read next to its app; it moves to stay in the window, and holds a widget and a reply field |
-| Actions as a fixed grid at the bottom | Niagara's long list with an "Advanced" group | Rename and icon are one tap away, not hidden behind a header tap or in a collapsed group |
+| Actions as a fixed grid at the bottom | A long list with an "Advanced" group | Rename and icon are one tap away, not hidden behind a header tap or in a collapsed group |
 | Long-press opens the sheet; reordering is in reorder mode | Long-press-and-drag to reorder | No conflict between a long-press and a drag, and no accidental moves |
 | Hiding offers both levels by name | A single "hide" | The user chooses between still searchable and invisible, in words from search |
-| Folders as one-level popups | Inline expansion; nested folders | Thumb reach and a structure that stays easy to understand |
 | Pinned shortcuts become favorites | A separate shortcut area | A list launcher has one place for things the user chose |
 
 ### 2.10 The Row popup
 
-53. **Opening.** The Row popup opens **while the finger moves**. A row swipe toward either side (1.5:1 horizontal bias) opens it at 32 dp from the touch, with one light tick, on an app row on home, in the app list and in a Folder sheet (maintainer decision, 2026-12-24; before, it was 72 dp and on release).
+53. **Opening.** The Row popup opens **while the finger moves**. A row swipe toward either side (1.5:1 horizontal bias) opens it at 32 dp from the touch, with one light tick, on an app row on home, in the app list and in a Folder sheet.
     - The row springs back to its place at that moment. Lifting the finger beyond the threshold leaves the popup open.
     - Moving the finger back to 70 % of the distance folds the popup into the row, without a tick, and lifting then leaves nothing open. The same touch can open it again. A gesture that the system takes over folds it as well.
     - The popup also opens from the "Notifications and shortcuts" accessibility action and from the context-menu key, Shift+F10 or Shift+Enter on a focused app row.
-    - Both row swipes are bound to "Open row popup" by default. A side bound to something else keeps the 72 dp swipe that is decided on release. A side bound to Nothing is not a row swipe at all ([gestures.md](gestures.md) rule 8).
+    - Both row swipes are bound to "Open row popup" by default, because for some thumbs the swipe away from the thumb side is the more natural flick. A side bound to something else keeps the 72 dp swipe that is decided on release. A side bound to Nothing is not a row swipe at all ([gestures.md](gestures.md) rule 8).
     - The popup's content and its fallback are the same whichever side opened it.
     - Search results have no row swipe and so no popup.
     - A pinned shortcut row and a folder row do not open a popup: their swipe opens the Shortcut sheet and the Folder sheet on release (rules 27 and 35). A suggested app's swipe dismisses the suggestion.
 54. **It grows out of the row.**
     - **Opening motion:** the popup starts with the row's size and position and is uncovered as a card on the expressive fast effects spec, in 100 to 130 ms and without overshoot. The card fades in over the first fifth of that motion, while its icon and name lie exactly on those of the row, also where the finger has pulled it. Only then do they move to their place in the header.
-    - **Closing motion:** it folds back into the row on the default effects spec, in about 200 ms. Folding back runs the same way in reverse, so nothing jumps between the row and the card (maintainer request, 2026-12-24).
+    - **Closing motion:** it folds back into the row on the default effects spec, in about 200 ms. Folding back runs the same way in reverse, so nothing jumps between the row and the card.
     - **Vertical position:** the card's top edge is the row's top edge and the card extends downward. When it would not fit below the row, its bottom edge is the row's bottom edge and it extends upward. In both cases it is moved only as far as needed to stay inside the window insets.
     - **Horizontal position and width:** it is centered in the window with the same margin of 24 dp on both sides, so no part of the home column shows beside it, and it is at most 360 dp wide. It keeps 16 dp clear of the system bars and the keyboard and never crosses a hinge (beside a fold it is centered on the thumb side).
     - **Shape and height:** its corners are 28 dp (`extraLarge`). It is as tall as its content, at most 60 % of the window height (or 280 dp where that is more and fits, so a landscape phone still has room). Longer content scrolls inside it while "More options" stays in view.
@@ -227,13 +238,13 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
     1. Header: the row (icon, shown name, badges). Tapping it launches the app and closes the popup.
     2. State line (rule 58).
     3. Widget: the one widget that the user added to this app ([widgets.md](widgets.md) section 2.1), at most 30 % of the window height.
-    4. Notifications: the app's cards, newest first, with actions, inline reply, dismiss and "Clear all", or the "Turn on notification access" card ([notifications-and-media.md](notifications-and-media.md) section 2.5). With no notification there is no Notifications heading and no "No notifications" line: the block is left out (decided by the maintainer, 2026-12-15).
+    4. Notifications: the app's cards, newest first, with actions, inline reply, dismiss and "Clear all", or the "Turn on notification access" card ([notifications-and-media.md](notifications-and-media.md) section 2.5). With no notification there is no Notifications heading and no "No notifications" line: the block is left out.
     5. Shortcuts: the block of rules 12 to 19, with the same rows and buttons.
     6. One tonal button across the bottom of the card, "More options", which replaces the popup with the App sheet of the same entry. It is pinned under the scrolling content.
 
-    Section headings in the popup are `labelMedium` in `onSurfaceVariant`, and the header has no close button (maintainer decision, 2026-12-23): a tap outside, Back, Escape, Home and the dismiss action of screen readers close the popup. Content that scrolls fades at the edge where it continues, instead of ending in a cut line. The arrow beside "Notifications" that hides the rest shows only when there is a widget or there are shortcuts to hide.
+    Section headings in the popup are `labelMedium` in `onSurfaceVariant`, and the header has no close button: a tap outside, Back, Escape, Home and the dismiss action of screen readers close the popup. Content that scrolls fades at the edge where it continues, instead of ending in a cut line. The arrow beside "Notifications" that hides the rest shows only when there is a widget or there are shortcuts to hide.
 
-    When the app has no shortcut to list, no notification and no widget, and no state line or home-role line explains it, the card holds one box: "Add widget" with the line "Pick any widget to show here". A tap opens the widget picker for this app's popup ([widgets.md](widgets.md) section 2.1). A row swipe never opens the App sheet (maintainer decision, 2026-12-31; it replaces opening the App sheet instead). While the shortcuts are still being read (rule 56), the box waits. An app that cannot hold a widget, such as a Private Space app, or one whose popup hides widgets, shows the line "Nothing to show" instead.
+    When the app has no shortcut to list, no notification and no widget, and no state line or home-role line explains it, the card holds one box: "Add widget" with the line "Pick any widget to show here". A tap opens the widget picker for this app's popup ([widgets.md](widgets.md) section 2.1). A row swipe never opens the App sheet. While the shortcuts are still being read (rule 56), the box waits. An app that cannot hold a widget, such as a Private Space app, or one whose popup hides widgets, shows the line "Nothing to show" instead.
 56. The popup opens with its content already laid out: the widget from the host, notifications from the in-memory store, shortcuts from the cache under the 150 ms wait of rule 11. When an inline reply field takes focus, the card is lifted above the keyboard and may grow to 85 % of the window height.
 57. **Closing.** The popup closes on:
     - Back (predictive back shrinks the card into its row)
@@ -268,7 +279,8 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 | Pinned shortcut disabled or removed by its app | Dimmed row; a tap shows the app's message | Shortcut sheet "Remove from favorites" |
 | Pin request no longer valid | "Can't add this shortcut" | "Close" |
 | Pin request from Private Space | Refusal message | "Close" |
-| Empty folder after last removal | Folder deleted, snackbar with Undo | Undo |
+| Empty folder after last removal | Folder deleted, its sheet closes | Create it again |
+| Folder deleted with "Delete folder" | Snackbar with Undo | Undo |
 
 ## 4. Settings
 
@@ -282,11 +294,11 @@ The App sheet itself has no settings. Related options are elsewhere:
 
 ## 5. Accessibility
 
-- **Without gestures.** Every app row exposes the custom action "App options", which opens the App sheet, and "Notifications and shortcuts", which opens the Row popup. A folder row exposes "Open folder"; a pinned shortcut exposes "Shortcut options". Every action inside the sheets is a standard button, so nothing in this spec needs a long-press or a swipe. Rows also expose the actions that [gestures.md](gestures.md) and [notifications-and-media.md](notifications-and-media.md) add.
+- **Without gestures.** Every app row exposes the custom action "App options", which opens the App sheet, and "Notifications and shortcuts", which opens the Row popup. A folder row is a button whose action is "Open folder" and whose state is the number of items. An app in the Folder sheet has the same "Notifications and shortcuts" action, and a pinned shortcut exposes "Shortcut options". Every action inside the sheets is a standard button, so nothing in this spec needs a long-press or a swipe. Rows also expose the actions that [gestures.md](gestures.md) and [notifications-and-media.md](notifications-and-media.md) add.
 - **TalkBack.** Opening a sheet or the popup moves focus to its header, which reads name, profile and states ("Gmail, work, paused"). Reading order follows the visual order of section 2.2 for the sheet and of rule 55 for the popup; each block has a heading ("Notifications", "Shortcuts", "Actions"). The state line is read before the blocks. Closing returns focus to the row that opened the sheet or popup. Hiding, removing and adding announce the snackbar text politely.
-- **Switch Access.** Every shortcut row, its pin button, every action, every folder member and every edit control is a focus stop of at least 48 dp. Reordering folder members uses "Move up" and "Move down". The sheet closes with Back or a drag. The pages and popups with a header button keep that button, and the Row popup closes as described in its layout.
+- **Switch Access.** Every shortcut row, its pin button, every action, every folder member and every edit control is a focus stop of at least 48 dp. Reordering folder members uses "Move up" and "Move down" on the drag handle. The sheet closes with Back or a drag. The pages and popups with a header button keep that button, and the Row popup closes as described in its layout.
 - **Large text.** At 200 % font scale, the header name wraps to two lines, shortcut labels wrap to two lines and then truncate, and the action grid becomes a list (rule 21). The sheet scrolls; no row has a fixed height.
-- **Reduced motion.** The sheet appears and disappears with a fade. The Row popup does not grow from the row but fades in at its final place. The row still follows the finger during the swipe (direct manipulation) and returns without a spring. The pinned-row highlight is a static tint for 2 s.
+- **Reduced motion.** The sheet appears and disappears with a fade. The Row popup does not grow from the row but fades in at its final place. The row still follows the finger during the swipe (direct manipulation) and returns without a spring.
 - **RTL.** Sheets mirror with the layout direction. Placement on wide windows follows the thumb side, which is physical ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 39).
 - **Keyboard.** The context-menu key, Shift+F10 and Shift+Enter open the Row popup of the focused row, and "More options" in it opens the App sheet. Tab moves between blocks, arrow keys move inside a block, Enter activates, Esc closes.
 
@@ -295,12 +307,12 @@ The App sheet itself has no settings. Related options are elsewhere:
 Checked against developer.android.com on 2026-12-12.
 
 - **Shortcut access.** `LauncherApps.getShortcuts` with a `ShortcutQuery` (API 25) whose flags combine `FLAG_MATCH_MANIFEST`, `FLAG_MATCH_DYNAMIC` and `FLAG_MATCH_PINNED`, restricted with `setPackage` and `setActivity`. `FLAG_MATCH_CACHED` (API 30) is not used. `FLAG_MATCH_PINNED_BY_ANY_LAUNCHER` is ignored for a launcher that is not the assistant, so other launchers' pins cannot be read. Every shortcut call needs `hasShortcutHostPermission()`, which is true for the current default launcher, and throws `IllegalStateException` while the profile is locked or not running. Confirmed.
-- **Shortcut fields and icons.** `ShortcutInfo` gives short and long label, rank, whether it is dynamic, declared in the manifest or pinned, whether it is enabled and its disabled message. `LauncherApps.getShortcutIconDrawable` and `getShortcutBadgedIconDrawable` draw the icon. `LauncherApps.Callback.onShortcutsChanged` reports changes. Confirmed for the methods named on the `LauncherApps` page; the `ShortcutInfo` field names are to be rechecked when building.
+- **Shortcut fields and icons.** `ShortcutInfo` gives short and long label, rank, whether it is dynamic, declared in the manifest or pinned, whether it is enabled and its disabled message. `LauncherApps.getShortcutIconDrawable` and `getShortcutBadgedIconDrawable` draw the icon. `LauncherApps.Callback.onShortcutsChanged` reports changes. Confirmed.
 - **Starting.** `LauncherApps.startShortcut` (API 25) throws `ActivityNotFoundException` when the shortcut is gone or disabled and `IllegalStateException` when the profile is locked. Confirmed.
-- **Pinning.** `LauncherApps.pinShortcuts(package, ids, user)` is not cumulative: it replaces all of this launcher's pinned shortcuts for the package (rule 51). Confirmed. The reference also says that a launcher that loses the shortcut host permission keeps its pinned shortcuts and they "still work". Whether `startShortcut` still succeeds without the home role is not confirmed (rule 50). Test on the emulator in M3.
+- **Pinning.** `LauncherApps.pinShortcuts(package, ids, user)` is not cumulative: it replaces all of this launcher's pinned shortcuts for the package (rule 51). Confirmed. The reference also says that a launcher that loses the shortcut host permission keeps its pinned shortcuts and they "still work", and the platform source starts a pinned shortcut without that permission. `getShortcuts` still needs it, so DastLauncher cannot look the shortcut up without the home role (rule 50).
 - **Pin requests.** The system sends `LauncherApps.ACTION_CONFIRM_PIN_SHORTCUT` (API 26) to the default launcher only. `getPinItemRequest(intent)` returns a `PinItemRequest`; `isValid()` says whether it can still be accepted, `accept()` returns false when the request was canceled meanwhile, and `getShortcutInfo()` gives the shortcut. A refusal needs no call and sends nothing to the requester. `ShortcutManager.requestPinShortcut` and `isRequestPinShortcutSupported` (API 26) report support of the current default launcher; the reference leaves the handling of repeated requests to the launcher (rule 46). Confirmed. The reference adds that `isRequestPinShortcutSupported` also returns false for an app that the user has put behind the platform's App Lock; there is nothing to do on our side.
 - **Shortcut-creation screens.** `LauncherApps.getShortcutConfigActivityList(package, user)` lists them. `getShortcutConfigActivityIntent(info)` returns an `IntentSender` to start one (needed for other profiles) and throws `SecurityException` without the shortcut host permission. The result in `onActivityResult` carries a `PinItemRequest`. Confirmed.
-- **Uninstall and app info.** See [app-index-and-profiles.md](app-index-and-profiles.md) section 6: `Intent.ACTION_DELETE` with `REQUEST_DELETE_PACKAGES` (normal), and `LauncherApps.startAppDetailsActivity`. Its open items (whether `ACTION_DELETE` honors a profile extra) apply here too.
+- **Uninstall and app info.** See [app-index-and-profiles.md](app-index-and-profiles.md) section 6: `Intent.ACTION_DELETE` with `REQUEST_DELETE_PACKAGES` (normal) and the profile in `Intent.EXTRA_USER`, and `LauncherApps.startAppDetailsActivity`.
 - **Notification cards in the Row popup.** When the launcher sends a card's `PendingIntent`, it opts in to passing on its foreground start privilege through `ActivityOptions.setPendingIntentBackgroundActivityStartMode` (API 33). The mode `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` is API 34 and `MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS` is API 36. Confirmed. [notifications-and-media.md](notifications-and-media.md) owns the rest.
 - **Photo picker for a custom icon.** See [customisation.md](customisation.md) section 6.
 - **Legacy install-shortcut broadcast.** Apps on Android 8 and later pin through `requestPinShortcut`; the old broadcast is not supported. Confirmed in the `ShortcutManager` reference, which names the broadcast only for versions below Android 8.
@@ -330,23 +342,25 @@ Checked against developer.android.com on 2026-12-12.
 10. A system app's sheet has no Uninstall button unless an update is installed over it; a downloaded app's Uninstall opens the system confirmation, Cancel changes nothing, and confirming removes every row of it within 1 s.
 11. A paused work app's sheet and popup show "Work apps are paused" with "Turn on"; the sheet hides shortcuts, the popup hides shortcuts, widget and notifications; both fill in after the profile resumes, without closing.
 12. A Private Space app's sheet (Android 15+ emulator) offers only header, shortcuts, App info and Uninstall, and its popup only notifications and shortcuts; locking the space while either is open closes it within 1 s; a grep of storage afterward finds nothing about the app.
-13. Folder: create it from the App sheet with "New folder", add a second app and a pinned shortcut, reorder with "Move up", remove members down to zero and see the folder deleted with Undo; a folder never offers a folder as a member.
+13. Folder: create it from the App sheet with "New folder", add a second app and a pinned shortcut, reorder with "Move up", remove members down to zero and see the folder deleted and its sheet closed; "Delete folder" offers Undo, which brings the folder back; a folder never offers a folder as a member.
 14. Tapping a folder member launches it; long-pressing it opens its App sheet over the Folder sheet, swiping it opens its Row popup, and Back returns to the Folder sheet.
-15. Pin request (a test app calls `requestPinShortcut` while DastLauncher is home): the confirmation shows over the test app; "Add" adds the shortcut to the end of favorites and the test app receives its result intent; "Cancel" adds nothing and the test app receives nothing.
-16. A request canceled before "Add" (fake `isValid` false, or `accept` false) shows "Can't add this shortcut" and stores nothing; a duplicate request shows "Already in favorites" and creates no second row; two requests in a row leave only the second on screen.
+15. Pin request (a test app calls `requestPinShortcut` while DastLauncher is home): no sheet shows, the shortcut is at the end of favorites and in the app list, and the test app receives its result intent. Removing it from favorites leaves it in the app list.
+16. A request that is no longer valid (fake `isValid` false, or `accept` false) shows "Can't add this shortcut" and stores nothing; a duplicate request shows "Already in favorites" and creates no second row; two requests that need a sheet leave only the second on screen.
 17. A pin request from a Private Space app is refused with its message and leaves no record on disk.
 18. With another launcher as home, a pin request from a test app never reaches DastLauncher: no confirmation shows and no record is created.
 19. Every control named in sections 2.1 to 2.8 is reachable with Switch Access and TalkBack without a long-press or swipe; screenshot tests of the App sheet, Row popup, Shortcut sheet and Folder sheet pass in light, dark, 200 % font scale, RTL, and with the thumb side on the left.
 20. After a scripted session with notifications open in a Row popup, no notification text is found on disk (shared check with [notifications-and-media.md](notifications-and-media.md) criterion 15).
-21. Row swipe past 32 dp: the row springs back and, with the finger still down, the popup grows from the row's bounds, with the row as its header; with the row near the bottom of the window the popup opens upward; both stay inside the window insets and on the thumb side, and under reduced motion it fades in with no growth.
+21. Row swipe past 32 dp: the row springs back and, with the finger still down, the popup grows from the row's bounds, with the row as its header; with the row near the bottom of the window the popup opens upward; both stay inside the window insets and are centered in the window, whichever the thumb side, and under reduced motion it fades in with no growth.
 22. The popup closes on Back, a tap outside and Home; a swipe of 30 dp opens nothing; "More options" replaces the popup with the same entry's App sheet; opening a second popup or sheet leaves one on screen.
 23. The popup of an app with no notifications, no shortcuts and no widget shows the "Add widget" box and "More options"; an app that cannot hold a widget shows "Nothing to show" instead of the box.
 24. DastLauncher's own entry opens settings on tap, and its sheet offers no Edit (rename), Hide or Uninstall, whatever hidden level an outdated record names for its package.
+25. A folder row shows the icons of its first members, its name and the number of items, among the favorites in the stored order. Tap, long-press and a swipe to either side each open its sheet and nothing else.
+26. Rename, reorder, add, remove and launch in the Folder sheet change the library and the sheet at once. Undo after "Delete folder" brings back the folder, its members and its place.
+27. Swiping an app in the Folder sheet opens its Row popup while the finger moves, and moving back or a cancel folds it. Closing the popup leaves the sheet open and unchanged. In Edit apps the swipe does nothing. TalkBack offers the same as an action.
 
 ## 9. Out of scope for 1.0
 
-- editing which shortcuts or blocks a sheet or popup shows, or adding other apps to an app's sheet (Grace's custom popup)
-- widgets in folders
+- editing which shortcuts or blocks a sheet or popup shows, or adding other apps to an app's sheet
 - nested folders
 - folder colors and icon styles beyond what [home-and-rail.md](home-and-rail.md) defines
 - screen-time figures (needs usage access)
@@ -357,8 +371,12 @@ Checked against developer.android.com on 2026-12-12.
 - importing shortcuts pinned in another launcher
 - app shortcuts from the legacy install-shortcut broadcast
 
+### Not built yet
+
+- Undo after the last member of a folder is removed in Edit apps (rule 39).
+- Folders in the app list.
+- A highlight on the row of a newly pinned shortcut the next time home shows (rule 43), a static tint for 2 s under reduced motion.
+
 ## 10. Open questions
 
-1. **Row swipe direction (settled).** For some thumbs, a swipe away from the thumb side is the more natural flick, so both directions open the Row popup by default (decided by the maintainer, 2026-12-14).
-2. **Shortcut count.** *Recommended:* 5, as written; raise to 6 only if testing shows common apps with 6 useful shortcuts.
-3. **Pinned shortcuts after losing the home role.** The platform text suggests that they keep working. *Recommended:* keep them on home and rely on the snackbar of rule 50 if a start fails; confirm on the emulator in M3.
+1. **Shortcut count.** *Recommended:* 5, as written; raise to 6 only if testing shows common apps with 6 useful shortcuts.

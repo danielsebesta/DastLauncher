@@ -9,49 +9,45 @@ yet. Every gesture already has a non-gesture alternative (AGENTS.md). This spec 
    - 3 dp wide, 2 dp away from the control, with a 1 dp halo in the opposite tone on both sides, so it keeps 3:1 on any
      surface or wallpaper.
    - It is drawn only while the window is in keyboard input mode, never for touch.
-   - Controls that take the theme's indication get it from `ProvideFocusRingIndication`, wallpaper rows from
-     `wallpaperRowContainer`, and the rail, the Dast Button and Material 3 buttons from `Modifier.focusRing`.
-     (`core/designsystem/.../focus`)
-2. **One key map.** `LauncherKeyMap` is the only place that names a key or a gamepad button (table below). Compose
-   handles focus movement (Tab, Shift+Tab, arrows, D-pad) and activation (Enter, Space, D-pad center).
+   - Material 3 controls, rows on the wallpaper, the rail and the Dast Button have it.
+2. **One key map.** The table below lists every key and gamepad button. The app defines them in one place, so all
+   surfaces agree. Compose handles focus movement (Tab, Shift+Tab, arrows, D-pad) and activation (Enter, Space, D-pad center).
 3. **Keys that nothing handled.** Compose delivers a key only to the focus owner and its ancestors. So with nothing
-   focused, a surface cannot see Start or Page Down. The activity forwards every launcher key that no focused element
-   handled to `LauncherKeyHost`. Handlers form a stack, and the newest answers first. Home answers while no sheet, popup
-   or prompt covers it.
+   focused, a surface cannot see Start or Page Down. A launcher key that no focused element handled therefore goes to
+   the topmost surface that can use it. Home answers while no sheet, popup or prompt covers it.
 4. **Gamepad.**
    - A is the D-pad center key (Compose does not click on A).
-   - The left stick and the hat are D-pad presses with a dead zone of 0.6 and a repeat after 400 ms, then every 120 ms
-     (`StickDirectionKeys`).
+   - The left stick and the hat are D-pad presses with a dead zone of 0.6 and a repeat after 400 ms, then every 120 ms.
    - B and Escape are Back.
    - Escape never closes home at rest; in settings it closes like Back.
 5. **Home keys.** Start, Menu and X open home's menu. Y and Select open search. L1, R1, Page Up and Page Down step one
    section (from the favorites, the next section opens the list). Home and End go to the first and last section.
-   They work whichever control on Home has focus (`Modifier.sendsSectionKeys`, and `sendsSectionKeysBeforeScrolling` on the column, which
-   would otherwise scroll by a page); a focused rail answers first (rule 7).
-6. **Long-press equivalent.** Shift+Enter, Shift+F10, Menu and gamepad X do what a long press does on the focused
-   control: a row opens its Row popup ("More options" in it opens the App sheet), the Dast Button opens its chooser, empty space opens home's menu. Both phases of the
-   key are consumed, so the Enter release does not also click.
-7. **Rail.** A focused alphabet rail (the rail on home and the one in the widget picker) moves as follows (`RailKeys`):
+   They work whichever control on Home has focus, also on the column, which would otherwise scroll by a page. A focused
+   rail answers first (rule 7).
+6. **Long-press equivalent.** Shift+Enter, Shift+F10, Menu and gamepad X open what a touch gesture opens on the focused
+   control: a row opens its Row popup ("More options" in it opens the App sheet), the Dast Button opens its chooser,
+   empty space opens home's menu. Both phases of the key are consumed, so the Enter release does not also click.
+7. **Rail.** A focused alphabet rail (the rail on home and the one in the widget picker) moves as follows:
    - Up and Down, L1 and R1: one entry;
    - Page Up and Page Down: five entries;
    - Home and End: to the ends.
 
-   It stays an adjustable control for TalkBack (`progressBarRangeInfo`, `setProgress`, custom actions).
+   It stays an adjustable control with custom actions for TalkBack ([home-and-rail.md](home-and-rail.md) section 5).
 8. **Secondary click.** A right click or trackpad secondary click on a row does what a long press does. It is consumed,
    so the row does not also launch. A primary click still launches.
-9. **Wheel.** Scrolling down with a scroll wheel or two fingers over home at rest opens the app list, as a swipe up
-   does. Once the list is open, the column scrolls itself.
+9. **Wheel.** Scrolling down with a scroll wheel or two fingers over home at rest opens the app list. Once the
+   list is open, the column scrolls itself.
 10. **Dismiss.** Escape and gamepad B close, in this order: the popup, the search field's text and then search, the app
     list, a settings page. They use the same Back route as the system button.
 11. **Overlays keep focus.** A popup that is not a window takes focus when it opens. The popup and search keep Tab and
-    the arrows inside (`Modifier.keepsFocusInside`): Tab after the last control goes back to the first one, Shift+Tab and
-    the arrows stop at the edge. Nothing behind them can be focused or opened by a key. When a row's popup
-    closes, the row has the keyboard focus again. *(planned)* The same for TalkBack without a keyboard.
+    the arrows inside: Tab after the last control goes back to the first one, Shift+Tab and the arrows stop at the edge.
+    Nothing behind them can be focused or opened by a key. When a row's popup closes, the row has the keyboard focus
+    again. *(planned)* The same for TalkBack without a keyboard.
 12. *(planned)* **Windows.** Sheets and dialogs are their own windows and bypass the activity: gamepad A and the stick
     need the same translation there.
 13. **No gesture as the only path, no timed control.**
     - Every swipe, drag and long press has a semantics action.
-    - 48 dp is the smallest target (`Sizes.MinTouchTarget`).
+    - 48 dp is the smallest target.
     - The long-press time is the system's.
     - No control disappears on a timer. The usage breaker always offers "Skip pause".
 14. **Not by color or sound alone.** Selected, paused, new and error states use text, an icon or a semantics state as

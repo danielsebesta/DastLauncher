@@ -9,9 +9,10 @@ The same text describes a release in all places: the stores, the GitHub release 
    the Fastlane file is the short one for users.
 4. Merge, then push the tag `v<versionName>`. `.github/workflows/release.yml` builds, signs and publishes the APK with
    the English changelog as its notes.
+
    The same run publishes the release to Zapstore when the `ZAPSTORE_SIGN_WITH` secret holds the key of a delegate
-   named in the app's Zapstore claim; without it Zapstore's indexer picks the release up later by itself. Run the Zapstore workflow by hand
-   to publish the latest release again.
+   named in the app's Zapstore claim. Without the secret, Zapstore's indexer picks up the release later. Run the
+   Zapstore workflow by hand to publish the latest release again.
 
 ## Format of a changelog
 

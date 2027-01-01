@@ -1,6 +1,6 @@
 # Settings, backup and onboarding
 
-Covers milestones M3 (onboarding, settings shell), M7 (settings search, lock-out detection, backup) and M9 (Play disclosures). Source: the official documentation named in section 6.
+This spec covers onboarding, settings, settings search, lock-out detection, backup and the Play disclosures. Source: the official documentation named in section 6.
 
 ## 1. Purpose
 
@@ -17,7 +17,7 @@ After that, nothing is asked until a feature needs it. Every option is in one se
 
 ### The setup guide
 
-The guide replaces the old Welcome, Ready and picker screens and the rule that onboarding never asks for access (maintainer decision, 2026-12-22). Its rules are numbered S1–S14.
+The rules of the guide are numbered S1–S14.
 
 S1. DastLauncher declares a second entry point labeled "DastLauncher" that appears in other launchers' app lists. Opening it shows the guide while the guide is unfinished, and settings afterwards. Without it, a newly installed home app has nothing to open.
 S2. The guide shows one step per screen, with a segmented progress bar and Back at the top and one filled button at the bottom. The steps are, in order:
@@ -33,9 +33,9 @@ S2. The guide shows one step per screen, with a segmented progress bar and Back 
 | Favorites | The app picker with suggestions | With at least one favorite |
 
 S3. **Demos are the real thing.** The home demo draws the real rail and bubble with the phone's own personal, visible apps, and responds to the user's finger. The look demo shows the real icons. Work, hidden and Private Space apps never appear. Each demo is one TalkBack stop with a sentence that says what it shows.
-S4. **Coming from another launcher.** The step offers a quick way to rebuild the list. The favorites step lists the default apps, already ticked, and the most used apps first, and tells the user to tick what was on their previous home screen. No text in the app names another launcher (maintainer decision, 2026-12-24).
+S4. **Coming from another launcher.** The step offers a quick way to rebuild the list. The favorites step lists the default apps, already ticked, and the most used apps first, and tells the user to tick what was on their previous home screen. No text in the app names another launcher.
 S5. **Restoring a backup** uses the import flow (rules 51–62) without leaving the guide. The report is shown as in Settings. After the report is closed, the Look and Favorites steps are left out, because the backup already decided them. If the restore is canceled, or changed nothing, the guide stays on the step.
-S6. **The home app step can be put off.** "Try it first" moves on without the home role, and the guide then ends on a home that works as rules 9 and 10 say (maintainer decision, 2026-12-31; it replaces a step that could not be skipped). The main button opens the system's home-role dialog. If the role is unavailable, or was declined twice in a row, the button opens the system's default-home-app screen, because the system may stop showing the dialog. After a decline, a card explains what to choose and where. If the role is lost before the guide ends, the user is brought back to this step, unless they chose to try first.
+S6. **The home app step can be put off.** "Try it first" moves on without the home role, and the guide then ends on a home that works as rules 9 and 10 say. The main button opens the system's home-role dialog. If the role is unavailable, or was declined twice in a row, the button opens the system's default-home-app screen, because the system may stop showing the dialog. After a decline, a card explains what to choose and where. If the role is lost before the guide ends, the user is brought back to this step, unless they chose to try first.
 S7. **Access.** Each access has a card that says what it is for and offers two answers, "Allow" and "Don't use now".
 
 - "Allow" opens the system dialog or page.
@@ -61,7 +61,7 @@ S10. **Favorites.** The phone, messages, camera and browser apps are ticked at t
 - Search finds every other app.
 
 S11. The guide keeps its place and answers through a rotation, a restart and a visit to Settings. Ticked favorites are kept until the guide is closed from Recents. Pressing Home before the guide ends opens it again, because home would be empty.
-S12. Finishing marks the guide as done, dismisses the setup tips and opens home. Home appears finished and holds the chosen favorites. Android covers a starting home screen with a plain window and does not allow a transparent one, so on Android 12+ that window has a dark tone of the wallpaper instead of white. No further hint follows: the live demo replaces the rail hint that home used to show. The guide never comes back by itself; resetting settings does not bring it back.
+S12. Finishing marks the guide as done, dismisses the setup tips and opens home. Home appears finished and holds the chosen favorites. Android covers a starting home screen with a plain window and does not allow a transparent one, so on Android 12+ that window has a dark tone of the wallpaper instead of white. No further hint follows. The guide never comes back by itself; resetting settings does not bring it back.
 S13. "Setup guide" in the Backup and guide group of the settings root opens the guide again as a tour. The tour can be closed at any time, the home app step can be passed, and the favorites step appears only for "From another launcher".
 S14. **Moving between steps:** a step slides a quarter of the width and fades, forward toward the end edge, and the other way when going back. With reduced motion, or with the system's animations off, steps change at once and each demo is a still picture.
 
@@ -84,7 +84,8 @@ W8. "What's new" on the About page opens the same sheet with every version that 
     - The shortcut search category is left out.
     - Pin requests never arrive.
     - The work Profile shows its paused or running state but no pause control.
-    - Private Space is not shown, and on Android 15+ Settings > Profiles and privacy says why.
+    - Private Space is not shown, and on Android 15+ Settings > Profiles & privacy says why.
+
     Without the role, the settings root starts with "Set as home app" and "Try DastLauncher". The second opens home in DastLauncher's own task. Back at rest then leaves DastLauncher, because it is not the screen that Home returns to.
 11. The role is checked again on every start and resume. If it is lost, the user is moved to the state of rule 10 with no dialog.
 
@@ -116,7 +117,7 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 | Contacts | Runtime | Turning on Contacts in Settings > Search; the card in search | Find people by name or number as you type | The card offers "Allow" or "Turn off" (search spec). Turning the Contacts switch on in Settings asks at once; a refusal turns the switch back off, and while access is missing the switch reads off with "Needs access to contacts" |
 | Usage access | Special access, restricted since Android 15 | Setup guide; Settings > Search and Home, where a feature uses it | Suggest the most used apps and count screen time; read on the phone, never sent | Suggestions fall back to what was opened from DastLauncher; row shows "Needs access" |
 | Bluetooth | Runtime since Android 12 | Setup guide; turning on the Bluetooth line | Show the battery of connected headphones or a watch | The line asks for access or stays off (glance spec) |
-| Steps | Runtime, Android 14+ (Health Connect) | Turning on Steps in the home menu or in Settings > Clock and header | Show the steps of today next to the date | The switch stays off (glance spec) |
+| Steps | Runtime, Android 14+ (Health Connect) | Turning on Steps in the home menu or in Settings > Clock & header | Show the steps of today next to the date | The switch stays off (glance spec) |
 | Calendar | Runtime | Setup guide; turning on Calendar in the header's menu | Show the next event | The header offers "Show next event", which asks again (glance spec) |
 | Notifications | Runtime since Android 13 | Turning on the scheduled summary | Post the summary, with counts only | The summary is not posted; a dialog leads to Android's settings |
 | Accessibility service | Special access, restricted | Choosing "Lock screen" for a gesture or the Dast Button; Settings > Gestures > Lock screen service | Used only to lock the screen; reads nothing on screen. Shown as the prominent disclosure before the system page | Gesture stays bound; using it shows a snackbar (gestures spec) |
@@ -125,7 +126,6 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 | Hidden profiles | Install-time | Never | None | Private Space handling (profiles spec) |
 | Status bar | Install-time | Never | None | Opens the notification shade and the quick settings (gestures spec) |
 | NFC | Install-time | Never | None | Reads the tag of a mode (rule 25d) |
-| Wallpaper | Install-time | Never | None | Sets the wallpaper of a mode (rule 25e) |
 
 20. DastLauncher declares no internet, all-files or all-packages permission.
 
@@ -143,7 +143,7 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 ### Settings structure
 
 24. The settings root shows, from the top, the search bar, 8 dp below the title, and the six groups of rule 25.
-25. The root lists the sections in six groups. Each group is one card without a heading. Every row has an icon and a second line of two to four words that says what is inside, never a current value (maintainer decision, 2026-12-23).
+25. The root lists the sections in six groups. Each group is one card without a heading. Every row has an icon and a second line of two to four words that says what is inside, never a current value.
     - **Appearance:** Theme & wallpaper (theme, pure black, wallpaper dim, icon size and spacing); Icons (icon style, icon packs, icon shape, missing icons, contrast, invert colors); Text & language (font, font size, language).
     - **Home:** Home screen (default home app, favorite names, suggested apps, hidden apps, status bar, rotation); Alphabet rail (letter size, letter spacing, show the rail, letters on Home, thumb side, haptic feedback, sort by usage); Clock & header (clock style, clock and date taps, Bluetooth, steps, weather); Dast Button; Modes.
     - **Notifications:** Notifications (access, Do Not Disturb, scheduled summary and its times, group quiet notifications).
@@ -152,11 +152,11 @@ W8. "What's new" on the About page opens the same sheet with every version that 
     - **About:** About DastLauncher (version, What's new, Wallpapers, Restart launcher, app info, license, source; Wallpapers opens the official gallery in the browser). The logo on top is drawn in the theme's colors, so it follows the wallpaper.
 25a. A setting is in one place only. A row that only runs an action (Setup guide on the root, What's new and Restart launcher on About) runs at once, also from settings search.
 25b. "Restart launcher" ends the launcher's process and opens home in a new one. It writes and deletes nothing and needs no confirmation. It is an orderly exit, so the crash history that opens the recovery screen does not count it.
-25c. **Wording and rhythm** (maintainer decision, 2026-12-23). Settings read like the system settings:
+25c. **Wording and rhythm**. Settings read like the system settings:
 - a title of one to four words;
 - under it, at most one line: either the value of that one setting or a short note.
 
-A note that repeats the title is left out. A row has no values joined with dots, no sentences and no sample text. `SettingsRowRhythmTest` checks in every language that no text on a settings page takes more than one line at the default font size.
+A note that repeats the title is left out. A row has no values joined with dots, no sentences and no sample text. A test checks in every language that no text on a settings page takes more than one line at the default font size.
 
 25d. **A mode's NFC tag.** "Bind tag…" in the mode editor opens a dialog that asks for the tag.
 - The phone reads tags only while this dialog is open and in front. Nothing is written to the tag.
@@ -166,25 +166,39 @@ A note that repeats the title is left out. A row has no values joined with dots,
 - Once read, the tag is ignored until it is taken away, so no other app opens for it.
 - Home reads tags only while a mode has one.
 
-25e. **What a mode changes.** "Favorites in this mode" and "Hidden in this mode" open a list of the apps with a search field; ticks go into the draft at once, favorites in the order they were ticked. Private Space apps are never offered. A mode without favorites of its own keeps those of Home, so a mode that only hides apps or changes the wallpaper never empties Home. Choose the system wallpaper, pure black, the theme surface, slate, moss or clay. Solid backgrounds are drawn only on Home, with status bar icon contrast based on the background.
-25f. **Introduction to modes** (maintainer request, 2026-12-24). While there is no mode, the Modes page explains them on four cards to swipe or to walk through with "Next": what a mode is, fewer distractions, the schedule, and the NFC tag (left out on a phone without NFC). Under them, "Detox" (no schedule), "Work" (weekdays 9–17) and "Evening" (every day 20–23) open the editor with a name, a schedule and hidden apps (rule 25f.3) filled in, and "Add mode" an empty one; nothing is stored before "Save". The cards and their dots move with the expressive scheme, an exception to rule 30 (maintainer request, 2026-12-24). With the first mode saved the cards give way to the list. It is the one settings page with text longer than a line (rule 25c).
-25f.1. **Mode previews** are available from the mode list and Home switcher. Preview the visible app favourites, app list, wallpaper and dimming without changing the active mode. A preview omits Private Space, hidden apps and paused profiles. It never launches an app or sets a wallpaper.
-25f.2. **Focus timer.** Pin a mode indefinitely or start it for one or two hours from the Home mode switcher. When the timer ends, reevaluate automatic activation. A manual pin or timer takes priority over NFC, then Do Not Disturb, then a time schedule. Apps hidden by the active mode stay out of app and shortcut results. New eligible notifications from those apps go to the quiet summary. Urgent alerts, conversations and app exceptions that keep notifications in the shade retain their original delivery.
+25e. **What a mode changes.** "Favorites in this mode" and "Hidden in this mode" open a list of the apps with a search field; ticks go into the draft at once, favorites in the order they were ticked. Private Space apps are never offered. A mode without favorites of its own keeps those of Home, so a mode that only hides apps or changes the background never empties Home. The background is the system wallpaper, pure black, the theme surface, slate, moss or clay. Solid backgrounds are drawn only on Home, with status bar icon contrast based on the background.
+25f. **Introduction to modes**. While there is no mode, the Modes page explains them on four cards to swipe or to walk through with "Next": what a mode is, fewer distractions, the schedule, and the NFC tag (left out on a phone without NFC). Under them, "Detox" (no schedule), "Work" (weekdays 9–17) and "Evening" (every day 20–23) open the editor with a name, a schedule and hidden apps (rule 25f.3) filled in, and "Add mode" an empty one; nothing is stored before "Save". The cards and their dots move with the expressive scheme, an exception to rule 30. With the first mode saved the cards give way to the list. It is the one settings page with text longer than a line (rule 25c).
+25f.1. **Mode previews** are available from the mode list and the Home switcher. They show the visible app favorites, app list, wallpaper and dimming without changing the active mode. A preview omits Private Space, hidden apps and paused profiles. It never launches an app or sets a wallpaper.
+25f.2. **Focus timer.** The Home mode switcher pins a mode indefinitely or starts it for one or two hours. When the timer ends, automatic activation is evaluated again. A manual pin or timer takes priority over NFC, then Do Not Disturb, then a time schedule. Apps hidden by the active mode stay out of app and shortcut results. New eligible notifications from those apps go to the quiet summary. Urgent alerts, conversations and app exceptions that keep notifications in the shade retain their original delivery.
     While a mode with a known end is on, Home shows it under the date, for example "Detox until 2:00 PM" ([glance-header.md](glance-header.md) rule 3). The end is known for a timer and for a schedule that stops within a day; a later end would need a date too. A mode higher in the list ends the one below it when its own schedule starts. A pinned mode, an NFC tag and Do Not Disturb have none, so they show no line. The mode switcher also says when a timer ends, and calls only a mode without a timer pinned.
 
     **Leaving early.** On Home, a choice that ends such a mode before its time first shows the breathing pause of the "Pause before opening" setting, for as long as that setting says. "Skip pause" and "Leave anyway" go on, "Not now", Back and Home keep the mode. If the mode ends or changes during the pause, the pause closes and the choice is dropped. There is no pause for a mode that hides no apps or has no known end, for picking the same mode again, or for "Automatic" while the schedule of the mode is running, because the mode stays on.
-25f.3. **Distracting apps** (maintainer decision, 2026-12-31). Android has no category for most of these apps, so the app has its own list of package names (`DistractingApps`). It works offline and is written for DastLauncher, not copied from another project.
+25f.3. **Distracting apps**. Android has no category for most of these apps, so the app has its own list of package names. It works offline and is written for DastLauncher, not copied from another project.
     - The templates start with the installed ones hidden: social networks, short videos, video streaming, and open-source clients of the same services. The template says how many, for example "Hides 6 apps". Nothing is stored before "Save".
     - "Hidden in this mode" shows them first, under "Often distracting", for every mode. WhatsApp, Messenger, Telegram and Discord are there too, but no template hides them, because people need them to reach each other. A search shows one list without headings.
     - Games are not on the list yet: Android knows their category, so they can become a choice of their own.
     - Next to saved modes, the "Detox" template stays on offer in its own group, "Start with", until a mode has that name.
     - A mode puts apps out of sight. It cannot stop a link or a notification from opening one, so no text says "blocked".
-25g. **Illustrations** are compact, decorative drawings in `:core:designsystem`. Each scene has one subject on a soft scalloped background. Only the NFC guide shows a phone, to explain where to hold the tag. Use the wallpaper theme’s `primaryContainer`, `primary`, `tertiary` and `onTertiary` roles, including in dark and pure black themes. The 128 × 88 drawing uses a width of 112 dp in empty states, sheets and settings, and 144 dp in setup and mode guides. TalkBack skips the artwork. The background turns once a minute while at least half the picture is visible and stays still with animations disabled. The dialog that asks for a tag (rule 25d) shows the one with the back of the phone, or only an NFC icon in a window lower than 480 dp or with a font scale of 1.5 or more, so the instructions keep their room. Others stand on the origin, home app, and access steps of the setup guide, the guide to restricted settings, What's new, Backup, the steps privacy page, the notification summary without notifications, a folder without visible apps, and a search without results. The origin, home app and access steps of the setup guide leave their picture out under the same conditions as the tag dialog, so the choices stay in reach. The first step of the setup guide keeps its live demo (maintainer request, 2026-12-24).
-25h. **A mode and Do Not Disturb** (maintainer request, 2026-12-25). "When Do Not Disturb is on" in the mode editor turns the mode on with the phone's Do Not Disturb, whoever turned that on: the user, a schedule of the system or a system mode. Nothing is changed in the phone, only read, and that needs no permission; while no mode uses it, it is not read at all. The order is: a mode pinned by hand, then the tag, then Do Not Disturb, then the schedule; Do Not Disturb turning on or off ends the mode of a tag, as the start or end of a schedule does. One mode at a time follows it, and the switch moves to the mode saved last. The schedule and this switch share the group "Automatic".
+25g. **Illustrations** are compact, decorative drawings. Each scene has one subject on a soft scalloped background. Only the NFC guide shows a phone, to explain where to hold the tag.
+    - They use the wallpaper theme's `primaryContainer`, `primary`, `tertiary` and `onTertiary` roles, including in dark and pure black themes. The 128 × 88 drawing uses a width of 112 dp in empty states, sheets and settings, and 144 dp in setup and mode guides. TalkBack skips the artwork. The background turns once a minute while at least half the picture is visible and stays still with animations disabled.
+    - The dialog that asks for a tag (rule 25d) shows the one with the back of the phone, or only an NFC icon in a window lower than 480 dp or with a font scale of 1.5 or more, so the instructions keep their room.
+    - Others stand on the origin, home app, and access steps of the setup guide, the guide to restricted settings, What's new, Backup, the steps privacy page, the notification summary without notifications, a folder without visible apps, and a search without results. The origin, home app and access steps of the setup guide leave their picture out under the same conditions as the tag dialog, so the choices stay in reach.
+    - The first step of the setup guide keeps its live demo.
+25h. **A mode and Do Not Disturb**. "When Do Not Disturb is on" in the mode editor turns the mode on with the phone's Do Not Disturb, whoever turned that on: the user, a schedule of the system or a system mode. Nothing is changed in the phone, only read, and that needs no permission; while no mode uses it, it is not read at all.
+    - The order is: a mode pinned by hand, then the tag, then Do Not Disturb, then the schedule. Do Not Disturb turning on or off ends the mode of a tag, as the start or end of a schedule does.
+    - One mode at a time follows it, and the switch moves to the mode saved last. The schedule and this switch share the group "Automatic".
 26. Every change takes effect immediately and is saved; there is no Save button. A value that fails to save reverts and a snackbar says so.
-27. Controls: a switch row for on/off (the whole row toggles); a slider with its value shown for ranges, where whatever the page or sheet shows of the change follows the thumb at every step and never waits for the finger to lift; a connected button group for two to four short exclusive choices; a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices; a reorderable list with drag handles and move actions for ordered choices; the app picker for app targets. Destructive actions are error-coloured text buttons with a confirmation dialog.
+27. Controls:
+    - a switch row for on/off (the whole row toggles);
+    - a slider with its value shown for ranges, where whatever the page or sheet shows of the change follows the thumb at every step and never waits for the finger to lift;
+    - a connected button group for two to four short exclusive choices;
+    - a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices;
+    - a reorderable list with drag handles and move actions for ordered choices;
+    - the app picker for app targets.
+
+    Destructive actions are error-colored text buttons with a confirmation dialog.
 28. Alphabet rail opens with a card that shows the upper part of the rail in its real size, with the letters the user has, on the chosen side. The card follows the "Letter size" and "Letter spacing" sliders while they move, and the choice is saved when the finger lifts.
-29. **Post-1.0** (1.0 settings are one pane at every width). On windows 840 dp and wider, settings use list-detail: sections on the start side, the open section beside them; neither pane spans a hinge. Narrower windows show one pane at a time. Settings follow the layout direction and are not mirrored by thumb side, because they are read, not thumbed.
+29. **Post-1.0** (1.0 settings are one pane at every width). On windows 840 dp and wider, settings use list-detail: sections on the start side, the open section beside them; neither pane spans a hinge. Narrower windows show one pane at a time. Settings follow the layout direction and are not mirrored by thumb side.
 30. Settings stay calm: standard motion only, no expressive shapes. There are two exceptions. The rail in the Alphabet rail preview spreads on the expressive spring as the rail on Home does, and at once with animations off. The cards of the introduction to modes move with the expressive scheme (rule 25f).
 
 ### Settings search
@@ -214,29 +228,35 @@ A note that repeats the title is left out. A row has no values joined with dots,
 ### Thumb side, language, reset
 
 39. The alphabet's "Position" (thumb side in these specs) is a physical edge. It is Right by default in every locale, because handedness does not change with script direction.
-    - Left mirrors the rail and what is attached to it: rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. The favorites and the list stay left-aligned, after the strip.
+    - Left moves the rail with its letter bubble, the Dast Button and, on wide windows, the App sheet. The favorites, the list and the clock keep their alignment and start after the strip ([customisation.md](customisation.md) rules 42 and 43).
     - It changes live.
     - The row swipes are named by their direction, "Swipe row right" and "Swipe row left", and keep their actions when the position changes.
-    - No setting names the thumb (maintainer decision, 2026-12-23).
-40. Text and language > Language opens the system's per-app language page on Android 13+, which offers the languages DastLauncher is translated into. On Android 10–12 the row is disabled and says that DastLauncher follows the system language.
-41. Backup and reset > "Reset all settings" restores every default in section 4. Favorites, folders, renames, hidden apps, icon choices, widgets and usage history stay; the confirmation dialog says so. A snackbar offers Undo for the rest of the session.
+    - No setting names the thumb.
+40. Text & language > Language opens the system's per-app language page on Android 13+, which offers the languages DastLauncher is translated into. On Android 10–12 the row is disabled and says that DastLauncher follows the system language.
+41. Backup & reset > "Reset all settings" restores every default in section 4. Favorites, folders, renames, hidden apps, icon choices, widgets and usage history stay; the confirmation dialog says so. A snackbar offers Undo for the rest of the session.
 42. Settings > Gestures has its own "Reset gestures" with a confirmation. A reset for every other section is not built yet (section 9).
 
 ### Export
 
 43. Backup & reset > "Export backup" opens the system's create-document picker with a suggested name made of DastLauncher, the word backup and the date. The file is written, and a snackbar names it.
 44. Included: settings, favorites and their order, folders, renames, hidden apps with their level, icon choices, widget placements by provider, size and position, listed shortcuts with their favorite, folder and rename placements, modes, and the web search choice. In detail:
-    - **Settings:** every value of section 4 that is the user's choice, among them the alphabet rail (thumb side, show the rail, letter size, letter spacing, "Show letters on Home", tick per letter), Home (labels, suggestions, sorting by use, dim, block offset, status bar, rotation), the Dast Button, gestures, the clock and header (style, the dot clock's brightness, dot size, seconds and date, taps, next event, alarm, timer, weather, battery, the Bluetooth line switch), search (Enter opens a single match, contacts, calculator, suggestions in the empty field, the web search engine), notifications (Do Not Disturb, the summary and its times), music apps, the usage breaker's apps and pause, theme, font, font size, icon shape, icon packs and the global icon adjustments.
+    - **Settings:** every value of section 4 that is the user's choice, among them:
+        - the alphabet rail (thumb side, show the rail, letter size, letter spacing, "Show letters on Home", tick per letter);
+        - Home (labels, suggestions, sorting by use, dim, block offset, status bar, rotation);
+        - the Dast Button, gestures, the clock and header (style, the dot clock's brightness, dot size, seconds and date, taps, next event, alarm, timer, weather, battery, the Bluetooth line switch);
+        - search (Enter opens a single match, contacts, calculator, suggestions in the empty field, the web search engine);
+        - notifications (Do Not Disturb, the summary and its times);
+        - music apps, the usage breaker's apps and pause;
+        - theme, font, font size, icon shape, icon packs and the global icon adjustments.
     - **Icon choices:** per app, the chosen icon (app icon, icon from a pack, symbol or letters) and its adjustments (invert, size, thickness, background, original colors), written in the icon-choice notation of rule 50c. A picture picked from the gallery is not included: it is a file on this phone.
     - **Widgets:** provider, profile kind, surface, host app, height, full width, in place of the clock, filling the screen, order, and the stacks with the order of their pages.
-    - **Modes:** name, order, favorites and hidden apps in their order, the schedule, following Do Not Disturb, and, only in a password-protected file, the NFC tag (rule 50b).
+    - **Modes:** name, order, favorites and hidden apps in their order, the background, the schedule, following Do Not Disturb, and, only in a password-protected file, the NFC tag (rule 50b).
 45. Never included:
     - notification content;
     - anything about Private Space apps (also the switch that hides it when locked);
     - permission grants and the home role;
     - widget IDs and profile IDs;
     - caches and crash data;
-    - a mode's wallpaper (a picture permission granted on this phone only);
     - a mode's NFC tag number, unless the file is password-protected (rule 50b);
     - Bluetooth device addresses with the names and icons given to them;
     - an imported font file;
@@ -267,7 +287,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 - The older rail size (`rail_size`: compact, default, large) is converted to the letter size slider as the running app does it: Compact and Large as 15 and 23 sp across the whole height, Default as the current default.
 - "Rail moves with your finger" was never in a backup.
 
-50b. **NFC tags.** A tag is a physical object and also works with a new phone, so a mode keeps it in a password-protected export (maintainer decision, 2026-12-25).
+50b. **NFC tags.** A tag is a physical object and also works with a new phone, so a mode keeps it in a password-protected export.
 - The tag number is a hardware identifier that a plain-text file would expose. So an export without a password leaves it out, and the password step says so.
 - A mode restored from such a file has no tag, and the editor shows "Bind tag…" again.
 - The copy of rule 59 stays inside the app and contains the number, so "Undo last import" brings the tags back.
@@ -282,7 +302,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 ### Import
 
 51. Entry points: Backup & reset > "Import backup", and "Restore a DastLauncher backup" in the setup guide. The system open-document picker is used.
-52. An unreadable file, a file of another format, or a file that is too large is refused with a reason before anything changes. A file whose header marks it encrypted (rule 47) asks for its password before anything is parsed. A wrong password keeps the dialog open with an error and changes nothing. An encryption version that this build cannot open is refused like any other unreadable file.
+52. An unreadable file, a file of another format, or a file that is too large is refused with a reason before anything changes. A file whose header marks it encrypted (rule 47) asks for its password before anything is parsed. A wrong password keeps the dialog open with an error and changes nothing. An encryption version that this build cannot open is refused like any other unreadable file. An encrypted Niagara backup is recognized by its header. The message says that DastLauncher cannot read it and points to "From another launcher" in the setup guide (rule S4).
 53. If the app index is empty or not yet loaded, import is refused with "Your app list hasn't loaded yet. Try again in a moment." Otherwise a temporarily empty list would wipe the layout.
 54. Otherwise an import summary lists, per section, what will change: settings values changed, favorites and folders, renames, hidden apps, icon choices, widgets, usage history, listed shortcuts.
     - It also counts references to apps that are not installed, icon packs that are not installed, work-Profile items when this phone has no work Profile, and listed shortcuts that their app no longer offers.
@@ -302,7 +322,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
     - If the process dies in the middle, the copy of rule 59 has already been written before the first change, so "Undo last import" brings back the state before the import.
     - Damaged files never reach the writing stage: a truncated or broken file, a wrong type in a section, an unknown value, a duplicate, a huge number or string, deep nesting, an empty or foreign file and a wrong password are refused or skipped before anything changes. A randomized test with a fixed seed checks this.
 59. Before writing, DastLauncher keeps a local copy of the current state.
-    - The report has "Undo", and Backup and reset shows "Undo last import" until the next import or reset, also after a restart in the middle of an import.
+    - The report has "Undo", and Backup & reset shows "Undo last import" until the next import or reset, also after a restart in the middle of an import.
     - Both open the summary of rule 54 with what would change, because the page may be opened weeks later. "Replace" brings the copy back. The state before that becomes the new copy, so the undo can be undone.
     - The copy contains what a backup contains.
     - An export and this copy wait until every store has been read, so a value that is still loading is never written as a default. They also wait for the app list, without which icons and paused apps cannot be written. If it never loads, the export fails instead of writing an incomplete file.
@@ -325,7 +345,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
     - Both present and equal: normal.
     - The no-backup ID missing while data exists, or the two IDs present and different: the data came from somewhere else.
     - The settings ID missing while the no-backup ID is present: only the settings file was lost. This follows the "Settings partly unreadable" state, and nothing else is discarded.
-68. **The discard.** Transferred data is deleted before any store is opened (the graph is built first and opens none). Every store registered with the install-reset registry is reset: the database, the settings store, picked icon images and every other file DastLauncher wrote to its data directory. Then a new install ID is created (rule 66), and the "Transferred data found" state shows the setup guide. Nothing is merged and nothing is kept "just in case", because the stored widget and Profile IDs belong to another device. The check reads two small files and needs no network, permission or user action.
+68. **The discard.** Transferred data is deleted before any store is opened (the graph is built first and opens none). Every store registered with the install-reset registry is reset: the database, the settings store, picked icon images and every other file DastLauncher wrote to its data directory. Then a new install ID is created (rule 66), and the "Transferred data found" state shows the setup guide. Nothing is merged or kept, because the stored widget and Profile IDs belong to another device. The check reads two small files and needs no network, permission or user action.
 
 ### Entry points and activities
 
@@ -358,7 +378,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 
 ## 4. Settings
 
-"Owner" names the spec that has the details; its default takes priority over the one given here. The owner specs exist: [home-and-rail.md](home-and-rail.md), [search.md](search.md), [glance-header.md](glance-header.md), [notifications-and-media.md](notifications-and-media.md), [widgets.md](widgets.md), [gestures.md](gestures.md), [customisation.md](customisation.md), [icon-packs.md](icon-packs.md) and [app-index-and-profiles.md](app-index-and-profiles.md).
+"Owner" names the spec that has the details; its default takes priority over the one given here. The owner specs are [home-and-rail.md](home-and-rail.md), [search.md](search.md), [glance-header.md](glance-header.md), [notifications-and-media.md](notifications-and-media.md), [widgets.md](widgets.md), [gestures.md](gestures.md), [customisation.md](customisation.md), [icon-packs.md](icon-packs.md) and [app-index-and-profiles.md](app-index-and-profiles.md).
 
 | Section | Setting | Control | Default | Owner |
 |---|---|---|---|---|
@@ -421,14 +441,14 @@ A note that repeats the title is left out. A row has no values joined with dots,
 
 ## 6. Platform notes
 
-- **Home role:** `RoleManager` (API 29) with `isRoleAvailable`, `isRoleHeld` and `createRequestRoleIntent` for `ROLE_HOME`; fallback `Settings.ACTION_HOME_SETTINGS`. Confirmed in the API reference.
+- **Home role:** `RoleManager` (API 29) with `isRoleAvailable`, `isRoleHeld` and `createRequestRoleIntent` for `ROLE_HOME`; fallback `Settings.ACTION_HOME_SETTINGS`. Confirmed in the API reference. In the platform source, the dialog offers "Don't ask again" after a first decline; once the user declines with it ticked, later requests end without a dialog (rule S6).
 - **Per-app language:** `Settings.ACTION_APP_LOCALE_SETTINGS` (API 33) with the package as data, and a declared locale configuration listing the app's 15 languages. Confirmed.
 - **Notification access:** `ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS` (API 30) opens our component's page; API 29 uses the general listener list. Confirmed.
 - **Locking:** an accessibility service performing `GLOBAL_ACTION_LOCK_SCREEN`, opened through `ACTION_ACCESSIBILITY_SETTINGS`. Confirmed.
 - **Restricted settings:** the Android Help page "Learn about restricted settings" documents App info > More > Allow restricted settings. The Android 15 and 17 CDDs (section 2.2.5) require it for notification listener and accessibility when the install source is a local or downloaded file. `InstallSourceInfo.getPackageSource` (API 33) reports that source. Confirmed.
 - **Runtime permissions:** `READ_CONTACTS`, `READ_CALENDAR`, `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` and `READ_MEDIA_AUDIO` (API 33), `READ_MEDIA_VISUAL_USER_SELECTED` (API 34), `READ_EXTERNAL_STORAGE` up to API 32. The media-store guide confirms that other apps' non-media files, Downloads included, need the system picker: file search can only cover photos, video and audio.
 - **Install-time:** `REQUEST_DELETE_PACKAGES` and `ACCESS_HIDDEN_PROFILES` are both normal protection level. Confirmed.
-- **Widgets:** `bindAppWidgetIdIfAllowed`, then `ACTION_APPWIDGET_BIND` if it fails; the user can allow a host always. Confirmed.
+- **Widgets:** `bindAppWidgetIdIfAllowed`, then `ACTION_APPWIDGET_BIND` if it fails; the user can allow a host always. Confirmed. The home role does not replace that consent: the platform source checks only the system permission `BIND_APPWIDGET` and the consent.
 - **Settings gear:** `Intent.ACTION_APPLICATION_PREFERENCES` (API 24) is documented as recommended. Confirmed.
 - **Files:** the create-document and open-document pickers need no permission.
 - **Backup:** `allowBackup="false"` plus `dataExtractionRules` (API 31+), which exclude everything from cloud backup and device transfer. The Android 12 behavior changes and the `<application>` reference confirm that some manufacturers do not let apps disable device transfer, hence rule 64.
@@ -440,19 +460,15 @@ A note that repeats the title is left out. A row has no values joined with dots,
     - `android:excludeFromRecents` is documented as applying to the task of which the activity is the root, so any activity that shares the home task is also kept out of Recents.
     - `android:stateNotNeeded` tells the system that the activity may be restarted without its state, which settings must not claim.
     - `android:taskAffinity` decides which task a new-task launch goes to.
-
-    The claim that these flags break the restricted-settings round trip is not in any documentation that we read; the documented problem is Recents (platform review, point 1).
 - **Not confirmed in official documentation:**
-    - whether the system stops showing the home-role dialog after repeated declines (rule S6 assumes it may);
     - whether "Allow restricted settings" appears only after a blocked attempt, as third-party reports say (rule 22 orders the steps so it works either way);
     - whether installs through the F-Droid client count as app-store installs (the CDD implies yes);
     - where Settings shows the app-preferences gear;
-    - whether the home role allows binding widgets silently;
     - any Android 17 change to restricted settings beyond the CDD text.
 
 ## 7. Data
 
-- **What's new (DataStore `whats_new`):** the last version code whose notes were closed.
+- **What's new (DataStore):** the last version code whose notes were closed.
 - **Settings (DataStore):** every value in section 4, the onboarding-finished flag, the thumb side and the second copy of the install ID. Read failures are salvaged value by value.
 - **Room (owned by other specs):** favorites, folders, renames, hidden levels, icon choices, widget placements, usage counts.
 - **No-backup storage:** the install ID file (rules 66–68) and the pre-import copy (rule 59), deleted on the next import or reset.
@@ -477,7 +493,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 14. Post-1.0 (rule 29): at 840 dp and wider, settings show two panes; at 600 dp, one. In 1.0 settings show one pane at every width.
 15. With every gesture binding set to Nothing, search opens from the Search button of the open app list.
 16. Importing a file that hides both the icons and the names of favorites turns the names on and says so in the report.
-17. Switching to Left mirrors rail, favorites, results, App sheet and Row popup; screenshot tests cover both sides, in LTR and RTL.
+17. Switching to Left moves the rail, the letter bubble and the Dast Button to the left edge. The favorites, the list and the clock keep their alignment and start after the strip, and the Row popup stays centered. Screenshot tests cover both sides, in LTR and RTL.
 18. "Reset all settings" restores section 4 defaults, keeps favorites and widgets, and Undo restores the previous values.
 19. A backup exported on one emulator and imported on a fresh one restores settings, favorites, folders, renames, hidden apps and icon choices, and widgets as "Set up" placeholders.
 20. An export never contains a Private Space record, notification text, widget ID or Profile ID, checked by a test with all four present in storage.
@@ -495,7 +511,7 @@ A note that repeats the title is left out. A row has no values joined with dots,
 
 ## 9. Out of scope
 
-The following are out of scope: scheduled or automatic exports, merging imports, an in-app language picker on Android 10–12, settings deep links, multiple home layouts, sharing theme files, downloadable theme or font catalogs, and anything else that needs a network (the app declares no `INTERNET` permission). Password-protected export is in scope (rules 47 and 52). What stays out of scope is anything beyond the optional per-file password.
+The following are out of scope: scheduled or automatic exports, merging imports, an in-app language picker on Android 10–12, settings deep links, multiple home layouts, sharing theme files, downloadable theme or font catalogs, and anything else that needs a network (the app declares no `INTERNET` permission). Password-protected export is in scope (rules 47 and 52). What stays out of scope is anything beyond the optional per-file password, such as the device key store or biometrics.
 
 ### Not built yet
 
@@ -508,6 +524,5 @@ The following are out of scope: scheduled or automatic exports, merging imports,
 ## 10. Open questions
 
 1. **Files search scope.** Open until file search is built. Without all-files access, search could reach only photos, video and audio; documents in Downloads are unreachable.
-2. **Encrypted exports.** *Resolved:* optional password protection shipped (rules 47 and 52); key-chain or biometric wrapping stays out of scope.
-3. **Missing apps on import.** Skipping and re-importing (rule 57) is simpler than keeping pending entries for apps not yet installed. *Recommended:* keep skipping for 1.0.
-4. **Play build and the lock service.** The prominent disclosure is specified here; dropping the service in the Play build is an M9 decision. *Recommended:* keep the service, with the disclosure.
+2. **Missing apps on import.** Skipping and re-importing (rule 57) is simpler than keeping pending entries for apps not yet installed. *Recommended:* keep skipping for 1.0.
+3. **Play build and the lock service.** The prominent disclosure is specified here; dropping the service in the Play build is still open. *Recommended:* keep the service, with the disclosure.

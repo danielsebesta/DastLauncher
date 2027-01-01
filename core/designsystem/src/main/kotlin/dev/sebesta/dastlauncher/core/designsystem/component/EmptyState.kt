@@ -10,7 +10,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,8 +36,6 @@ fun EmptyState(
     actionLabel: String? = null,
     onAction: () -> Unit = {},
     backdrop: Backdrop = Backdrop.Wallpaper,
-    secondaryActionLabel: String? = null,
-    onSecondaryAction: () -> Unit = {},
     announce: Boolean = false,
     illustration: Illustration? = null,
 ) {
@@ -87,33 +84,11 @@ fun EmptyState(
                 )
             }
         }
-        EmptyStateActions(actionLabel, onAction, secondaryActionLabel, onSecondaryAction)
-    }
-}
-
-@Composable
-private fun EmptyStateActions(
-    actionLabel: String?,
-    onAction: () -> Unit,
-    secondaryActionLabel: String?,
-    onSecondaryAction: () -> Unit,
-) {
-    if (actionLabel == null && secondaryActionLabel == null) return
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.Small),
-    ) {
         if (actionLabel != null) {
             FilledTonalButton(
                 onClick = onAction,
                 modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),
             ) { Text(text = actionLabel) }
-        }
-        if (secondaryActionLabel != null) {
-            TextButton(
-                onClick = onSecondaryAction,
-                modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),
-            ) { Text(text = secondaryActionLabel) }
         }
     }
 }

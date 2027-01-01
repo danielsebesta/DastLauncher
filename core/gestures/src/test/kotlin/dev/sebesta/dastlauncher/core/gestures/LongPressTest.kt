@@ -11,7 +11,7 @@ class LongPressTest {
         recognizer.onDown(40f, 200f, 0L, emptySpace())
         val feedback = recognizer.onTick(TestTimings.longPressTimeoutMs)
         assertEquals(GestureFeedback.LongPressRecognized, feedback)
-        assertEquals(GestureOutcome.None, recognizer.onUp(40f, 200f, 500L, 0f, 0f))
+        assertEquals(GestureOutcome.None, recognizer.onUp(40f, 200f, 500L, 0f))
     }
 
     @Test
@@ -25,6 +25,6 @@ class LongPressTest {
     @Test
     fun `lifting before the timeout is a tap not a long-press`() {
         recognizer.onDown(40f, 200f, 0L, emptySpace())
-        assertEquals(GestureOutcome.None, recognizer.onUp(40f, 200f, 100L, 0f, 0f))
+        assertEquals(GestureOutcome.None, recognizer.onUp(40f, 200f, 100L, 0f))
     }
 }

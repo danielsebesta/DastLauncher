@@ -26,9 +26,7 @@ class HomeGestureRecognizer(
         active.lastX = xDp
         active.lastY = yDp
         active.lastTimeMs = timeMs
-        if (active.consumed || active.longPressFired) {
-            return GestureFeedback.None
-        }
+        if (active.longPressFired) return GestureFeedback.None
         val dx = xDp - active.startX
         val dy = yDp - active.startY
         if (!active.pastSlop && hypot(dx, dy) > timings.touchSlopDp) {
@@ -47,7 +45,7 @@ class HomeGestureRecognizer(
 
     fun onTick(timeMs: Long): GestureFeedback {
         val active = pointer ?: return GestureFeedback.None
-        val waiting = !active.consumed && !active.longPressFired && !active.pastSlop &&
+        val waiting = !active.longPressFired && !active.pastSlop &&
             active.context.origin == TouchOrigin.EmptySpace
         return if (waiting) maybeFireLongPress(active, timeMs) else GestureFeedback.None
     }
@@ -56,7 +54,6 @@ class HomeGestureRecognizer(
         xDp: Float,
         yDp: Float,
         timeMs: Long,
-        velocityXDpPerS: Float,
         velocityYDpPerS: Float,
     ): GestureOutcome {
         val active = pointer
@@ -67,7 +64,7 @@ class HomeGestureRecognizer(
         active.lastX = xDp
         active.lastY = yDp
         active.lastTimeMs = timeMs
-        if (active.longPressFired || active.consumed) {
+        if (active.longPressFired) {
             pendingFirstTap = null
             return GestureOutcome.None
         }
@@ -105,10 +102,7 @@ class HomeGestureRecognizer(
         pendingFirstTap = null
         val dy = active.lastY - active.startY
         val direction = if (dy < 0f) ConfigurableGesture.SwipeUp else ConfigurableGesture.SwipeDown
-        val blocked = active.axis != GestureAxis.Vertical || scrollBlocks(active.context, direction)
-        if (blocked) {
-            return GestureOutcome.None
-        }
+        if (active.axis != GestureAxis.Vertical) return GestureOutcome.None
         val travel = abs(dy)
         return if (meetsVerticalThreshold(travel, velocityYDpPerS, active.everArmed, active.thresholdArmed)) {
             GestureOutcome.Recognized(direction)

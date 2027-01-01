@@ -14,5 +14,4 @@ internal class ActivePointer(
     var everArmed: Boolean = false,
     var armedGesture: ConfigurableGesture? = null,
     var longPressFired: Boolean = false,
-    var consumed: Boolean = false,
 )

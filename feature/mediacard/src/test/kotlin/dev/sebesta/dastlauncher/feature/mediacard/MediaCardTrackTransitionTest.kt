@@ -52,7 +52,6 @@ class MediaCardTrackTransitionTest {
     ): MediaCardState = MediaCardState(
         title = title,
         artist = artist,
-        showAlbumArt = true,
         albumArt = art,
         progress = MediaCardProgress(positionMs = positionMs, durationMs = 200_000L),
         transport = MediaCardTransport(

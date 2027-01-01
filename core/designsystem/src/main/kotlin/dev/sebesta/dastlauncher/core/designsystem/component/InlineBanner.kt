@@ -3,13 +3,11 @@ package dev.sebesta.dastlauncher.core.designsystem.component
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,7 +17,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
@@ -38,7 +35,6 @@ fun InlineBanner(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
-    icon: Painter? = null,
     backdrop: Backdrop = Backdrop.Surface,
 ) {
     val body: @Composable () -> Unit = {
@@ -49,7 +45,6 @@ fun InlineBanner(
             dismissLabel = dismissLabel,
             onDismiss = onDismiss,
             title = title,
-            icon = icon,
         )
     }
     when {
@@ -82,27 +77,21 @@ private fun InlineBannerBody(
     dismissLabel: String,
     onDismiss: () -> Unit,
     title: String?,
-    icon: Painter?,
 ) {
     val contentColor = MaterialTheme.colorScheme.onSurface
     val buttonColors = ButtonDefaults.textButtonColors()
     CompositionLocalProvider(LocalContentColor provides contentColor) {
         Column(Modifier.fillMaxWidth()) {
-            Row(
+            Column(
                 modifier = Modifier.padding(start = Spacing.Large, top = Spacing.Large, end = Spacing.Large),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
+                verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
             ) {
-                if (icon != null) {
-                    Icon(painter = icon, contentDescription = null, tint = contentColor)
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
-                    if (title != null) Text(text = title, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = message,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                if (title != null) Text(text = title, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             FlowRow(
                 modifier = Modifier.fillMaxWidth().padding(Spacing.Small),

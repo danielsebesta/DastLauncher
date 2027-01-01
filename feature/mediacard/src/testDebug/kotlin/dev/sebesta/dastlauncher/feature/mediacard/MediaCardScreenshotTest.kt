@@ -130,7 +130,6 @@ internal class MediaCardScreenshotTest(
             override fun state(artwork: ImageBitmap, rtl: Boolean): MediaCardState =
                 MediaCardPreviewData.playing.copy(
                     albumArt = null,
-                    showAlbumArt = true,
                 ).localized(rtl)
         },
         LongTitle {

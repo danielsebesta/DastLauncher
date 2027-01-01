@@ -54,7 +54,7 @@ private fun MediaCardBody(
         key = trackIdentityKey(state.sessionAppLabel, state.title, state.artist),
         title = state.title,
         artist = state.artist,
-        art = state.albumArt?.takeIf { state.showAlbumArt },
+        art = state.albumArt,
     )
     val directionTracker = remember { TrackDirectionTracker(snapshot.key) }
     val direction = directionTracker.directionFor(snapshot.key, SystemClock.uptimeMillis())

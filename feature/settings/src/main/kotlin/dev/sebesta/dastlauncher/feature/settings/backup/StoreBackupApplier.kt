@@ -41,13 +41,9 @@ import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
-import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
-import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesBackupBridge
-import dev.sebesta.dastlauncher.feature.settings.modes.ModesImportReport
-import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -57,7 +53,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
-import java.util.UUID
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
@@ -65,9 +60,7 @@ import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
 import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
 import dev.sebesta.dastlauncher.data.backup.PopupContentBlock as BackupPopupContentBlock
 import dev.sebesta.dastlauncher.data.backup.PopupContentOverride as BackupPopupContentOverride
-import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 import dev.sebesta.dastlauncher.data.backup.WidgetPlacement as BackupWidgetPlacement
-import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
 @Suppress("TooManyFunctions")
@@ -91,9 +84,6 @@ internal class StoreBackupApplier @Inject constructor(
     private val extras: SettingsExtrasBridge,
     private val icons: IconChoiceBackupBridge,
 ) : BackupApplier {
-    internal var lastModesImportReport: ModesImportReport? = null
-        private set
-
     private val listedShortcuts = ListedShortcutBackupApplier(library, ::reportPinnedSet)
 
     private val applyMutex = Mutex()
@@ -115,62 +105,30 @@ internal class StoreBackupApplier @Inject constructor(
     }
 
     private suspend fun applySectionsOf(plan: ImportPlan, attempted: MutableSet<BackupSection>) {
-        if (plan.applied.settings != null) {
-            attempted += BackupSection.SETTINGS
-            applySettings(plan)
-        }
-        if (plan.applied.favourites != null || plan.applied.folders != null) {
-            attempted += BackupSection.FAVOURITES_AND_FOLDERS
-            if (plan.applied.listedShortcuts != null) attempted += BackupSection.LISTED_SHORTCUTS
-            applyFavouritesAndFolders(
-                plan.applied.favourites.orEmpty(),
-                plan.applied.folders.orEmpty(),
-                replaceListed = plan.applied.listedShortcuts != null,
-            )
-        }
-        if (plan.applied.renames != null) {
-            attempted += BackupSection.RENAMES
-            applyRenames(plan.applied.renames.orEmpty())
-        }
-        if (plan.applied.hiddenApps != null) {
-            attempted += BackupSection.HIDDEN_APPS
-            applyHidden(plan.applied.hiddenApps.orEmpty())
-        }
-        if (plan.applied.popupContent != null) {
-            attempted += BackupSection.POPUP_CONTENT
-            applyPopupContent(plan.applied.popupContent.orEmpty())
-        }
-        if (plan.applied.iconChoices != null) {
-            attempted += BackupSection.ICON_CHOICES
-            icons.apply(plan.applied.iconChoices.orEmpty())
-        }
-        if (plan.extras.widgets != null) {
-            attempted += BackupSection.WIDGETS
-            applyWidgets(plan.extras.widgets.orEmpty())
-        }
-        if (plan.applied.listedShortcuts != null) {
-            attempted += BackupSection.LISTED_SHORTCUTS
-            listedShortcuts.apply(plan.applied.listedShortcuts.orEmpty())
-        }
-        if (plan.applied.modes != null) {
-            attempted += BackupSection.MODES
-            applyModes(plan)
+        for (section in plan.sections()) {
+            attempted += section
+            if (section == BackupSection.FAVOURITES_AND_FOLDERS && plan.applied.listedShortcuts != null) {
+                attempted += BackupSection.LISTED_SHORTCUTS
+            }
+            applySection(section, plan)
         }
     }
 
+    private fun ImportPlan.sections(): List<BackupSection> = listOfNotNull(
+        BackupSection.SETTINGS.takeIf { applied.settings != null },
+        BackupSection.FAVOURITES_AND_FOLDERS.takeIf { applied.favourites != null || applied.folders != null },
+        BackupSection.RENAMES.takeIf { applied.renames != null },
+        BackupSection.HIDDEN_APPS.takeIf { applied.hiddenApps != null },
+        BackupSection.POPUP_CONTENT.takeIf { applied.popupContent != null },
+        BackupSection.ICON_CHOICES.takeIf { applied.iconChoices != null },
+        BackupSection.WIDGETS.takeIf { extras.widgets != null },
+        BackupSection.LISTED_SHORTCUTS.takeIf { applied.listedShortcuts != null },
+        BackupSection.MODES.takeIf { applied.modes != null },
+    )
+
     private suspend fun applyModes(plan: ImportPlan) {
-        val installed = appIndex.index.value.entries.mapNotNull { entry ->
-            val profile = when (entry.profileKind) {
-                ModelProfileKind.Personal -> "personal"
-                ModelProfileKind.Work, ModelProfileKind.Clone -> "work"
-                ModelProfileKind.Private -> return@mapNotNull null
-            }
-            "${entry.id.packageName}/${entry.id.activityName}/$profile"
-        }.toSet()
-        val (modes, report) = ModesBackupBridge.importModes(plan.applied.modes.orEmpty(), installed)
-        modesStore.replaceAll(modes)
+        modesStore.replaceAll(ModesBackupBridge.importModes(plan.applied.modes.orEmpty()))
         modesOverride.setManualModeId(null)
-        lastModesImportReport = report
     }
 
     private suspend fun reportPinnedSet(key: ShortcutKey, pinnedIds: Set<String>) {

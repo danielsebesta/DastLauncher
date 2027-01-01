@@ -48,8 +48,8 @@ android {
 
     defaultConfig {
         applicationId = "dev.sebesta.dastlauncher"
-        versionCode = 14
-        versionName = "0.2.1"
+        versionCode = 15
+        versionName = "0.2.2"
     }
 
     signingConfigs {

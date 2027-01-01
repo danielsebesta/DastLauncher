@@ -1,0 +1,13 @@
+## Novinky
+- **Režim Detox** skryje aplikace, které vás rozptylují. Než ho opustíte, nadechnete se.
+- **Černobílý vzhled** pro kterýkoli režim.
+- Widget v okně aplikace nebo ve složce můžete zvětšit i zmenšit.
+
+## Vylepšení
+- Pauza před aplikací je dechové cvičení, které ucítíte.
+- Kratší nabídky a klidnější pohyb.
+- Oblíbené odeberete jedním klepnutím.
+
+## Opravy
+- Hledání se už neotevírá samo při změně režimu.
+- Časovač soustředění končí včas.

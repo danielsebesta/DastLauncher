@@ -1,0 +1,13 @@
+## New
+- **Detox mode** hides distracting apps. To leave it, you take a breath first.
+- **Monochrome look** for any mode.
+- Resize the widget in an app's popup or in a folder.
+
+## Improved
+- The pause before an app is a breathing exercise you can feel.
+- Shorter menus and calmer motion.
+- Remove favorites with one tap.
+
+## Fixed
+- Search no longer opens by itself when a mode changes.
+- Focus timers end on time.

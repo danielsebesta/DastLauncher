@@ -5,13 +5,15 @@ All notable changes to DastLauncher are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.2.2] - 2027-01-01
+
 ### Added
 - An app's quick action on Home and in folders shows a small icon of its app in the corner. TalkBack reads the app too.
 - A Detox mode that starts with your distracting apps hidden, such as Instagram, TikTok and YouTube. Work and Evening suggest the same apps.
 - The list of apps to hide in a mode puts often distracting apps first.
 - Under the date, Home shows when the current mode ends, for example "Detox until 2:00 PM". Tap it to change the mode.
 - Before you leave a mode that hides apps, DastLauncher pauses for a breath, on Home and in Settings.
-- A mode can have a monochrome look: gray colors, plain icons, and gray widgets and album covers. Detox starts with it, on a black background.
+- A mode can have a monochrome look: gray colors, plain icons and shortcuts, and gray widgets and album covers. Detox starts with it, on a black background.
 - You can resize the widget in an app's popup or in a folder. Hold it and choose Resize.
 - Settings > Clock & header has the Calendar and battery percentage switches, and settings search finds them.
 

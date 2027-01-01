@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Last updated: December 31, 2026 · Applies to DastLauncher 0.2.1*
+*Last updated: January 1, 2027 · Applies to DastLauncher 0.2.2*
 
 Hi, I'm Daniel. I make DastLauncher.
 

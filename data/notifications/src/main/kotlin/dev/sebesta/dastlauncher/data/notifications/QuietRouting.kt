@@ -30,17 +30,17 @@ internal class QuietRouting @Inject constructor(
     private val index: AppIndexRepository,
     private val source: InMemoryRowNotificationsSource,
     @NotificationsScope scope: CoroutineScope,
-    focus: ActiveFocusMode? = null,
+    focus: ActiveFocusMode,
 ) {
     private val enabled = publisher.enabled.stateIn(scope, SharingStarted.Eagerly, false)
-    private val focusMode = focus?.mode
+    private val focusMode = focus.mode
     private val arrivals = ConcurrentHashMap<String, Long>()
     private var waiting = emptyMap<String, Long>()
     private var receipt = android.os.SystemClock.elapsedRealtimeNanos()
 
     fun posted(post: StatusBarNotification, ownPackage: String) {
         if (post.packageName == ownPackage) return
-        val grouping = enabled.value || focusMode?.value?.hidden?.isNotEmpty() == true
+        val grouping = enabled.value || focusMode.value?.hidden?.isNotEmpty() == true
         if (grouping && post.canBundle() &&
             arrivals.size < QuietInbox.LIMIT
         ) {
@@ -96,7 +96,7 @@ internal class QuietRouting @Inject constructor(
         val rule = policy.apply(options).effective
         val apps = index.index.value
         val serial = record.app.profile.id.toLongOrNull() ?: return false
-        val hidden = focusMode?.value?.hidden.orEmpty()
+        val hidden = focusMode.value?.hidden.orEmpty()
         val isFocusHidden = apps.entriesOf(record.app.packageName, serial).any { it.isModeHidden(hidden) }
         return when {
             isFocusHidden && rule != NoticeRule.Normal -> record.canBundle(apps, NoticeRule.Summary)

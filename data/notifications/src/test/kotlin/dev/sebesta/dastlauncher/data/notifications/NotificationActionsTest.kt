@@ -6,8 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
-import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
-import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
@@ -18,14 +16,8 @@ import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationFlags
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationGroup
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationImportance
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationRanking
-import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationStore
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -41,14 +33,7 @@ import org.robolectric.annotation.Config
 class NotificationActionsTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val handler = RecordingHandler()
-    private val source = InMemoryRowNotificationsSource(
-        NotificationStore(OWN_PACKAGE),
-        FakeSettingsStore(),
-        FakeAppIndexRepository(),
-        NotificationPictureCache(),
-        NotificationIntentHandlerRegistration(),
-        CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
-    ).also { it.intentHandlers.register(handler) }
+    private val source = testNotificationsSource().also { it.intentHandlers.register(handler) }
 
     @Test
     fun `opening fires the content intent and drops an auto-cancel notification`() = runTest {
@@ -310,14 +295,7 @@ class NotificationActionsTest {
 
     @Test
     fun `replying without a handler fires nothing and keeps the notification`() = runTest {
-        val unhandled = InMemoryRowNotificationsSource(
-            NotificationStore(OWN_PACKAGE),
-            FakeSettingsStore(),
-            FakeAppIndexRepository(),
-            NotificationPictureCache(),
-            NotificationIntentHandlerRegistration(),
-            CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
-        )
+        val unhandled = testNotificationsSource()
         unhandled.replaceAll(
             listOf(
                 message(
@@ -447,34 +425,5 @@ class NotificationActionsTest {
         const val SENTINEL_CHOICE_A = "sentinel-choice-a-1a2b"
         const val SENTINEL_CHOICE_B = "sentinel-choice-b-3c4d"
         val CHAT = NotificationAppKey("com.example.chat", PERSONAL_SERIAL)
-    }
-}
-
-private class FakeSettingsStore : LauncherSettingsStore {
-    private val respect = MutableStateFlow(true)
-    private val systemFont = MutableStateFlow(false)
-
-    override val iconPacks: Flow<List<String>> = MutableStateFlow(emptyList())
-
-    override suspend fun setIconPacks(ordered: List<String>) = Unit
-
-    override val respectDoNotDisturb: Flow<Boolean> = respect
-
-    override suspend fun setRespectDoNotDisturb(respect: Boolean) {
-        this.respect.value = respect
-    }
-
-    override val themeMode: Flow<ThemeMode> = MutableStateFlow(ThemeMode.System)
-
-    override suspend fun setThemeMode(mode: ThemeMode) = Unit
-
-    override val iconShape: Flow<String?> = MutableStateFlow(null)
-
-    override suspend fun setIconShape(key: String) = Unit
-
-    override val useSystemFont: Flow<Boolean> = systemFont
-
-    override suspend fun setUseSystemFont(value: Boolean) {
-        this.systemFont.value = value
     }
 }

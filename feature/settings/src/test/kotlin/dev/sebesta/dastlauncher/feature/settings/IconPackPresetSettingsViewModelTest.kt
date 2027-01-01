@@ -12,11 +12,13 @@ import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationAccess
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationRules
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSearchOptionPreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsStrings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeLibraryStore
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -51,6 +53,9 @@ class IconPackPresetSettingsViewModelTest {
         glancePreferences = FakeGlancePreferences(),
         customFonts = FakeCustomFontStore(),
         savedState = SavedStateHandle(),
+        deviceSdk = DeviceSdk { 0 },
+        notificationRules = FakeNotificationRules(),
+        library = FakeLibraryStore(),
     )
 
     @Test

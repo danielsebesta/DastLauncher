@@ -19,6 +19,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.DoNotDisturbOff
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -114,7 +115,7 @@ internal class BindTagTest {
     }
 
     private fun openNewMode() {
-        val viewModel = ModesViewModel(store, FakeModesOverrideStore())
+        val viewModel = ModesViewModel(store, FakeModesOverrideStore(), DoNotDisturbOff)
         composeRule.setContent { DastLauncherTheme { ModesRoute(viewModel = viewModel, appsOf = { emptyList() }) } }
         tap("Add mode")
         composeRule.onNode(hasSetTextAction()).performTextInput("Work")

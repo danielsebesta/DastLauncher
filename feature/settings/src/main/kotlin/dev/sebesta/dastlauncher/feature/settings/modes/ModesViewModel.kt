@@ -39,7 +39,7 @@ data class ModesUiState(
 class ModesViewModel @Inject constructor(
     private val modesStore: ModesStore,
     private val overrideStore: ModesOverrideStore,
-    doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
+    doNotDisturb: DoNotDisturbSource,
 ) : ViewModel() {
     val state: StateFlow<ModesUiState> =
         combine(

@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.library.ModesStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.DoNotDisturbOff
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -38,7 +39,7 @@ class ModesViewModelLoadingTest {
 
     @Test
     fun aDraftSavedBeforeTheStoredModesLoadedKeepsThem() = runTest(dispatcher) {
-        ModesViewModel(store, FakeModesOverrideStore()).saveMode(work)
+        ModesViewModel(store, FakeModesOverrideStore(), DoNotDisturbOff).saveMode(work)
         runCurrent()
 
         stored.value = listOf(home)
@@ -51,7 +52,7 @@ class ModesViewModelLoadingTest {
     fun theLastModeSavedWithDoNotDisturbTakesItFromTheOthers() = runTest(dispatcher) {
         stored.value = listOf(home.copy(followsDoNotDisturb = true, nfcTagId = "tag-1"))
 
-        ModesViewModel(store, FakeModesOverrideStore()).saveMode(work.copy(followsDoNotDisturb = true))
+        ModesViewModel(store, FakeModesOverrideStore(), DoNotDisturbOff).saveMode(work.copy(followsDoNotDisturb = true))
         runCurrent()
 
         assertEquals(
@@ -62,7 +63,7 @@ class ModesViewModelLoadingTest {
 
     @Test
     fun aModeDeletedBeforeTheStoredModesLoadedIsTheOnlyOneGone() = runTest(dispatcher) {
-        ModesViewModel(store, FakeModesOverrideStore()).deleteMode(work.id)
+        ModesViewModel(store, FakeModesOverrideStore(), DoNotDisturbOff).deleteMode(work.id)
         runCurrent()
 
         stored.value = listOf(home, work)

@@ -32,7 +32,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -58,10 +57,10 @@ class SettingsViewModel @Inject internal constructor(
     private val strings: SettingsStrings,
     private val glancePreferences: MutableGlancePreferences,
     private val customFonts: CustomFontStore,
-    deviceSdk: DeviceSdk = DeviceSdk { 0 },
+    deviceSdk: DeviceSdk,
     private val savedState: SavedStateHandle,
-    private val notificationRules: NotificationRules = NotificationRules.Empty,
-    library: LibraryStore? = null,
+    private val notificationRules: NotificationRules,
+    library: LibraryStore,
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 
@@ -85,7 +84,7 @@ class SettingsViewModel @Inject internal constructor(
 
     private val indexedApps = combine(
         appIndex.index,
-        library?.favourites?.onStart { emit(emptyList()) } ?: flowOf(emptyList()),
+        library.favourites.onStart { emit(emptyList()) },
     ) { index, favourites -> index to index.appearanceSample(favourites) }
 
     private val iconPackPickerState = combine(

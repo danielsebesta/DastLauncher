@@ -39,7 +39,7 @@ internal fun rememberHostedWidget(placement: WidgetPlacement, session: WidgetHos
     }
     val recovery = remember(placement, info, view, providerChanges, starts) {
         val observation = session.observe(placement, info).copy(providerCrashed = info != null && view == null)
-        WidgetRecoveryDecision.of(placement.profileKind, observation).recovery
+        WidgetRecoveryDecision.of(placement.profileKind, observation)
     }
     return remember(info, view, recovery) { HostedWidget(info, view, recovery) { reloads++ } }
 }

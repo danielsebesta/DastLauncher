@@ -10,8 +10,11 @@ import dev.sebesta.dastlauncher.feature.home.FakeActiveFocusMode
 import dev.sebesta.dastlauncher.feature.home.FakeModesOverrideStore
 import dev.sebesta.dastlauncher.feature.home.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.testHomeViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -33,12 +36,7 @@ class AutomaticEndsTagModeTest {
 
     @Test
     fun `search and notifications stop following the tag mode`() = runTest(mainDispatcherRule.testDispatcher) {
-        val controller = ModeLifecycleController(
-            ApplicationProvider.getApplicationContext<Context>(),
-            modes,
-            FakeModesOverrideStore(),
-            DoNotDisturbOff,
-        )
+        val controller = controller()
         controller.onForegrounded()
         runCurrent()
         controller.onTagDiscovered("04a2")
@@ -61,8 +59,6 @@ class AutomaticEndsTagModeTest {
             focusMode = focus,
         )
         runCurrent()
-        viewModel.onEvent(HomeEvent.ModeNfcTagTapped("04a2"))
-        runCurrent()
 
         viewModel.onEvent(HomeEvent.ModeChosen("work"))
         runCurrent()
@@ -72,4 +68,37 @@ class AutomaticEndsTagModeTest {
         runCurrent()
         assertEquals(1, focus.endedTagModes)
     }
+
+    @Test
+    fun `home leaves the tag mode when it ends outside of home`() = runTest(mainDispatcherRule.testDispatcher) {
+        val controller = controller()
+        val viewModel = testHomeViewModel(
+            settings = FakeSettingsRepository(),
+            derivationDispatcher = mainDispatcherRule.testDispatcher,
+            modesStore = modes,
+            focusMode = controller,
+        )
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        controller.onForegrounded()
+        runCurrent()
+
+        controller.onTagDiscovered("04a2")
+        viewModel.onEvent(HomeEvent.ModeNfcTagTapped("04a2"))
+        runCurrent()
+        assertEquals("home", viewModel.activeModeId())
+
+        controller.endTagMode()
+        runCurrent()
+
+        assertNull(viewModel.activeModeId())
+    }
+
+    private fun HomeViewModel.activeModeId(): String? = (uiState.value as HomeUiState.Ready).modeSwitcher.activeModeId
+
+    private fun controller() = ModeLifecycleController(
+        ApplicationProvider.getApplicationContext<Context>(),
+        modes,
+        FakeModesOverrideStore(),
+        DoNotDisturbOff,
+    )
 }

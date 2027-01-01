@@ -194,7 +194,6 @@ class HomeViewModel @Inject internal constructor(
     private val stableCacheLock = Any()
 
     private val modeSnapshot = MutableStateFlow<ModeSnapshot?>(null)
-    private val nfcActiveModeId = MutableStateFlow<String?>(null)
     private val modeTick = MutableStateFlow(0)
     private val modeAnnouncements = ModeAnnouncementTracker()
 
@@ -460,11 +459,11 @@ class HomeViewModel @Inject internal constructor(
         combine(
             modesStore.modes.withDoNotDisturb(doNotDisturb.doNotDisturbOn),
             modesOverride.manualModeId,
-            nfcActiveModeId,
+            focusMode.tagModeId,
             modesOverride.timerEndsAt,
             modeTick,
-        ) { under, manualModeId, nfcId, timerEndsAt, _ ->
-            ModeInputs(under.modes, manualModeId, nfcId, under.doNotDisturbOn, timerEndsAt)
+        ) { under, manualModeId, tagModeId, timerEndsAt, _ ->
+            ModeInputs(under.modes, manualModeId, tagModeId, under.doNotDisturbOn, timerEndsAt)
         }
             .collect { inputs ->
                 val now = LocalDateTime.now()
@@ -472,7 +471,7 @@ class HomeViewModel @Inject internal constructor(
                     modes = inputs.modes.take(LauncherMode.MAX_MODES),
                     manualModeId = inputs.manualModeId,
                     tappedNfcTagId = inputs.modes
-                        .firstOrNull { it.id == inputs.nfcActiveModeId }?.nfcTagId,
+                        .firstOrNull { it.id == inputs.tagModeId }?.nfcTagId,
                     day = now.dayOfWeek.value,
                     minute = now.get(ChronoField.MINUTE_OF_DAY),
                     doNotDisturbOn = inputs.doNotDisturbOn,
@@ -532,10 +531,7 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.ModeChosen -> onModeChosen(event)
 
-            HomeEvent.ModeBoundaryReached -> {
-                nfcActiveModeId.value = null
-                modeTick.update { it + 1 }
-            }
+            HomeEvent.ModeBoundaryReached -> modeTick.update { it + 1 }
 
             is HomeEvent.ModeNfcTagTapped -> onModeNfcTap(event.tagId)
 
@@ -565,7 +561,6 @@ class HomeViewModel @Inject internal constructor(
     }
 
     private fun applyModeChoice(choice: HomeEvent.ModeChosen) {
-        nfcActiveModeId.value = null
         if (choice.modeId == null) focusMode.endTagMode()
         viewModelScope.launch {
             val duration = choice.duration
@@ -594,13 +589,11 @@ class HomeViewModel @Inject internal constructor(
             val result = ModeTriggers.onNfcTap(
                 modes = snapshot.modes,
                 manualModeId = snapshot.manualModeId,
-                nfcActiveModeId = nfcActiveModeId.value,
+                nfcActiveModeId = focusMode.tagModeId.value,
                 tappedTagId = tagId,
             )
         ) {
-            is NfcTapResult.Activate -> nfcActiveModeId.value = result.modeId
-
-            NfcTapResult.ReturnToAutomatic -> nfcActiveModeId.value = null
+            is NfcTapResult.Activate, NfcTapResult.ReturnToAutomatic -> Unit
 
             is NfcTapResult.KeptManualPin -> showMessage(
                 HomeMessage.ModeNotice(
@@ -1879,7 +1872,7 @@ class HomeViewModel @Inject internal constructor(
     private data class ModeInputs(
         val modes: List<LauncherMode>,
         val manualModeId: String?,
-        val nfcActiveModeId: String?,
+        val tagModeId: String?,
         val doNotDisturbOn: Boolean,
         val timerEndsAt: Long?,
     )

@@ -510,6 +510,8 @@ class InMemoryRowNotificationsSourceTest {
     private fun focusOn(selected: LauncherMode?) = object : ActiveFocusMode {
         override val mode = MutableStateFlow(selected)
 
+        override val tagModeId = MutableStateFlow<String?>(null)
+
         override fun endTagMode() = Unit
     }
 

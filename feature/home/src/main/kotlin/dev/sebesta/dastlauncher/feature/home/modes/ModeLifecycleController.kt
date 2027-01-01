@@ -62,6 +62,9 @@ class ModeLifecycleController @Inject constructor(
             return focus.asStateFlow()
         }
 
+    private val _tagModeId = MutableStateFlow<String?>(null)
+    override val tagModeId: StateFlow<String?> = _tagModeId.asStateFlow()
+
     private val _activeMode = MutableStateFlow(ActiveMode(null, ModeActivation.None))
 
     val activeMode: StateFlow<ActiveMode> = _activeMode.asStateFlow()
@@ -162,6 +165,7 @@ class ModeLifecycleController @Inject constructor(
             minute = now.get(ChronoField.MINUTE_OF_DAY),
         )
         state = transition.state
+        _tagModeId.value = transition.state.nfcActiveModeId
         _activeMode.value = transition.active
         focus.value = transition.active.mode
         if (transition.rescheduleAlarm) ModeBoundaryAlarm.reschedule(context, modes)

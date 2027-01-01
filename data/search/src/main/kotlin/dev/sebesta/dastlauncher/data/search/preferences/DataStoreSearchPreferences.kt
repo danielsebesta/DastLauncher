@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import dev.sebesta.dastlauncher.core.datastore.isStored
 import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.data.search.SearchScope
 import kotlinx.coroutines.CompletableDeferred
@@ -38,7 +39,7 @@ internal class DataStoreSearchPreferences @Inject constructor(
             store.readableData()
                 .collect { preferences ->
                     flags.forEach { it.readFrom(preferences) }
-                    loaded.complete(Unit)
+                    if (preferences.isStored) loaded.complete(Unit)
                 }
         }
     }

@@ -24,14 +24,12 @@ class BluetoothGlancePreferencesTest {
     }
 
     @Test
-    fun `an override added after a failed read keeps the others`() = runBlocking {
+    fun `an override added while the file is unreadable keeps the others`() = runBlocking {
         val store = StoreWithFailingReads(
             preferencesOf(overridesKey to BluetoothOverrideCodec.encode(mapOf("AA" to car))),
         )
-        val preferences = DataStoreBluetoothGlancePreferences(store)
-        preferences.awaitLoaded()
 
-        preferences.setOverride("BB", desk)
+        DataStoreBluetoothGlancePreferences(store).setOverride("BB", desk)
 
         assertEquals(mapOf("AA" to car, "BB" to desk), BluetoothOverrideCodec.decode(store.stored[overridesKey]))
     }

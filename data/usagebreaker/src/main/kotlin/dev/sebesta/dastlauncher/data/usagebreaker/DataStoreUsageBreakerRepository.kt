@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.isStored
 import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -56,7 +57,7 @@ internal class DataStoreUsageBreakerRepository internal constructor(
             dataStore.readableData().collect { preferences ->
                 flagged.value = FlaggedAppsEncoding.decode(preferences[FlaggedAppsKey] ?: emptySet())
                 pause.value = preferences.pauseLength()
-                loaded.complete(Unit)
+                if (preferences.isStored) loaded.complete(Unit)
             }
         }
     }

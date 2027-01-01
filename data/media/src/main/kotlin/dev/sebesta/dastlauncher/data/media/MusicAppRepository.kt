@@ -10,6 +10,8 @@ interface MusicAppRepository {
 
     val suggestion: StateFlow<MusicAppSuggestion?>
 
+    suspend fun awaitLoaded() = Unit
+
     suspend fun setMarked(entry: AppEntry, marked: Boolean)
 
     fun dismissSuggestion()

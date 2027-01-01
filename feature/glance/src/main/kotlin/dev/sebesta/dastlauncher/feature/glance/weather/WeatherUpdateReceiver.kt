@@ -9,7 +9,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 
 @AndroidEntryPoint
 class WeatherUpdateReceiver : BroadcastReceiver() {
@@ -28,8 +30,10 @@ class WeatherUpdateReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
             try {
-                preferences.awaitLoaded()
-                glancePreferences.awaitLoaded()
+                withTimeoutOrNull(LoadingTimeout) {
+                    preferences.awaitLoaded()
+                    glancePreferences.awaitLoaded()
+                } ?: return@launch
                 accept()?.let { preferences.cache(it.snapshot, it.providerPackage) }
             } finally {
                 pending.finish()
@@ -68,4 +72,8 @@ class WeatherUpdateReceiver : BroadcastReceiver() {
     }
 
     private fun settingsState() = preferences.state.copy(enabled = glancePreferences.weather)
+
+    private companion object {
+        val LoadingTimeout = 5.seconds
+    }
 }

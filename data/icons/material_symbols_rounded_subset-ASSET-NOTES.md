@@ -12,4 +12,4 @@ python data/icons/tools/subset_material_symbols.py /path/to/MaterialSymbolsRound
   data/icons/src/main/res/font/material_symbols_rounded_subset.ttf
 ```
 
-Substitutions applied when subsetting: `phone` → `phone_in_talk`, `directions_train` → `train`.
+Substitutions when subsetting: `phone_in_talk` replaces `phone`, and `train` replaces `directions_train`.

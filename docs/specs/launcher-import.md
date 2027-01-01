@@ -1,10 +1,8 @@
 # Importing a layout from another launcher
 
-Status: planned for **1.1**. It is deliberately not in 1.0.
+Status: planned for **1.1**, not part of 1.0.
 
-- Niagara cannot be read at all (rule 11). Instead, the setup guide offers a quick way to rebuild its list.
-- The 1.0 release ships a clean `main`. Reverse engineering other apps' formats and their edge cases would put the
-  release at risk, with no gain before the first phone test.
+Niagara cannot be read at all (rule 11). Instead, the setup guide offers a quick way to rebuild its list.
 
 Sources: [settings, backup and onboarding](settings-backup-onboarding.md),
 [icon packs](icon-packs.md).
@@ -86,7 +84,7 @@ It never takes how the home screen looks.
     phone, resolves profiles, counts what fits and reports each skip with a reason. `BackupPreviewData` and
     `BackupApplier` render the preview and write the layout. So the import shares the backup's confirmation and undo,
     and there is no second, parallel screen.
-15. Only one part is really new: a source picker and the readers themselves.
+15. The new parts are a source picker and the readers.
 
 ## 3. States
 

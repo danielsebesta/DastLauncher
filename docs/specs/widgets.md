@@ -1,13 +1,13 @@
 # Widgets
 
-Functional spec for milestone M6. It follows the template and vocabulary in [README.md](README.md). Sources: [settings-backup-onboarding.md](settings-backup-onboarding.md) and official Android documentation (section 6 and Platform references).
+This spec follows the template and vocabulary in [README.md](README.md). Sources: [settings-backup-onboarding.md](settings-backup-onboarding.md) and official Android documentation (section 6 and Platform references).
 
 ## 1. Purpose
 
 The user can host real Android app widgets on a list-first, one-handed launcher that has no 2D desktop grid. Widgets:
 
 - live inline on Home, stacked horizontally, in place of the clock, on the whole screen, or inside a Row popup;
-- can be resized cleanly in height;
+- can be resized in height;
 - use the system rounded corners on Android 12+;
 - survive process death and backup restores, because DastLauncher saves the provider, not only the widget ID that is local to the device;
 - keep a provider crash or removal isolated from the rest of the launcher.
@@ -23,7 +23,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
      - A widget can also replace the clock ("Replace clock") or fill the screen ("Fill screen").
      - It leaves a horizontal margin that keeps the Rail's touch strip clear.
      - **Post-1.0:** on expanded windows (`>= 840 dp`), it is inside the supporting pane instead. In 1.0, it stays in the home column at every width.
-   - **Row popup** (at most **one** widget per app): added from the box in an empty Row popup or with the App sheet's `"Add widget"` action. The picker offers the widgets of every app, that app's own first (maintainer decision, 2026-12-31). The widget is shown in that app's Row popup (the popup that grows out of the row on a row swipe, [app-popup.md](app-popup.md) rule 55), above notifications and shortcuts. Its height is at most 30 % of the window height.
+   - **Row popup** (at most **one** widget per app): added from the box in an empty Row popup or with the App sheet's `"Add widget"` action. The picker offers the widgets of every app, that app's own first. The widget is shown in that app's Row popup (the popup that grows out of the row on a row swipe, [app-popup.md](app-popup.md) rule 55), above notifications and shortcuts. Its height is at most 30 % of the window height.
 3. Every hosted widget fills the column width.
    - On Home, it has the same side margins as the rows and the player card, so it ends before the Rail with either thumb side. A stack does the same, page by page.
    - "Full width" in the widget's options removes both margins. It also moves the padding that Android puts inside every widget out past the edges, so the widget itself touches both sides of the screen. Only then may the widget reach under the Rail.
@@ -37,7 +37,6 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
    - The page that leaves shrinks to 92 % and fades, while the next page grows in. With reduced motion, pages only slide.
    - Under the stack, outside the height of the widgets, a 24 dp row shows one dot per page. The current page's dot is a pill that stretches from dot to dot as the page moves.
    - Tapping a dot opens its page. TalkBack also has "Next widget" and "Previous widget".
-   - (Maintainer request, 2026-12-24. This replaces the arrow buttons that took 48 dp of the widgets' height.)
 6. **Uniform height:** a stack's height is the height of its tallest member (or the stack height that the user set), limited to the viewport bounds. So paging between widgets never moves the Favorites or widgets below the stack.
 7. **Touch arbitration:**
    - A horizontal drag inside a stack pages the stack. A drag that starts inside the Rail's touch strip is the exception: it belongs to the Rail.
@@ -56,7 +55,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
    - It opens from `"Widgets"` in the Home menu, `"Add custom widget"` in the header's menu, `"Add another widget"` in the widget's options, or `"Add widget"` in an App sheet (filtered to that app).
    - It lists the installed providers from `AppWidgetManager.getInstalledProvidersForProfile` for the personal profile and any active work or clone profile. Work providers have the work badge.
    - Providers are grouped by app. The user can search by app label or widget label.
-9a. **Picker rail:** the picker's alphabet is Home's rail ([home-and-rail.md](home-and-rail.md) section 2.3), drawn on the sheet's surface (maintainer decision, 2026-12-24).
+9a. **Picker rail:** the picker's alphabet is Home's rail ([home-and-rail.md](home-and-rail.md) section 2.3), drawn on the sheet's surface.
     - It has the same letters at the same height on the screen, with the same size, spacing, bow, letter bubble and haptics, on the thumb side set for Home.
     - So the sheet always takes the whole height, and the rail runs beside its title and search field.
     - A Home letter that has no widgets is drawn at 32 %. It opens the next section that has widgets, or the last one. Keys and TalkBack skip it.
@@ -102,7 +101,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
     - Below API 31, pass the `minWidth`, `minHeight`, `maxWidth`, `maxHeight` bounds.
 17. **Resizing:**
     - Resizing starts when the user taps `"Resize"` in the widget's options.
-    - **Outline:** an outline with top and bottom drag handles is drawn around the widget. It lies over the widget and takes no space, so nothing on Home moves when resizing starts or ends. It fades in and out (maintainer request, 2026-12-24).
+    - **Outline:** an outline with top and bottom drag handles is drawn around the widget. It lies over the widget and takes no space, so nothing on Home moves when resizing starts or ends. It fades in and out.
     - **Dragging:**
       - The edges follow the finger to the pixel, with no touch slop and no snapping.
       - The edge that is not held stays where it is. Pulling the top handle moves only the top edge, over whatever is above, and the rows below do not move.
@@ -244,8 +243,8 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 3. Adding a widget with `WIDGET_FEATURE_CONFIGURATION_OPTIONAL` on API 31+ places it immediately without forcing configuration, while `"Configure"` remains available in its options.
 4. Process death simulation: start configuration, kill the DastLauncher process (`am kill`), return `RESULT_OK` from configure: the widget finishes binding and appears. Repeat and return `RESULT_CANCELED`: no slot appears and the ID is deleted. Force-stop without finishing: the cold start removes the orphan ID.
 5. Resizing updates `heightDp`, snapped to the 16 dp grid on release and clamped to `minResizeHeight` / `maxResizeHeight`, calls `updateAppWidgetSize` with `OPTION_APPWIDGET_SIZES` on API 31+, and survives configuration change and process restart.
-6. A stack holds up to 6 widgets, keeps the same height on all pages without moving the Favorites below it, lets scrollable inner `RemoteViews` scroll vertically, and becomes a single widget cleanly when reduced to 1 item.
-7. On API 31+, a widget without its own rounded background is clipped cleanly to `system_app_widget_background_radius`.
+6. A stack holds up to 6 widgets, keeps the same height on all pages without moving the Favorites below it, lets scrollable inner `RemoteViews` scroll vertically, and becomes a single widget when reduced to 1 item.
+7. On API 31+, a widget without its own rounded background is clipped to `system_app_widget_background_radius`.
 8. Sending `ACTION_CONFIRM_PIN_APPWIDGET` while DastLauncher holds `ROLE_HOME` shows the confirmation sheet with preview; accepting binds and places the widget, declining cleans up the ID.
 9. Uninstalling a placed widget's provider turns the slot into `"Widget unavailable"` (no crash, and it does not disappear without notice); updating the provider retains the slot and refreshes the view.
 10. Simulating a stale `appWidgetId` while the provider remains installed rebinds automatically and silently when allowed, or shows `"Set up"` when consent/configuration is needed.
@@ -258,7 +257,13 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 ## 9. Out of scope for 1.0
 
-Free-form 2D widget grid; horizontal resizing; custom built-in launcher widgets (Notes, Weather, Calendar); forcing launcher theme colors onto third-party widgets; widget background opacity/blur overrides; widgets inside folders; Private Space widgets.
+- free-form 2D widget grid;
+- horizontal resizing;
+- custom built-in launcher widgets (Notes, Weather, Calendar);
+- forcing launcher theme colors onto third-party widgets;
+- widget background opacity/blur overrides;
+- widgets inside folders;
+- Private Space widgets.
 
 ### Not built yet
 

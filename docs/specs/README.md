@@ -15,11 +15,11 @@ A spec draws on official Android and Material 3 documentation and on tests with 
 7. **Data**: what is stored, where (database, settings, memory only), and what is exported in a backup.
 8. **Acceptance criteria**: numbered, each one checkable by a test or a scripted scenario.
 9. **Out of scope** for 1.0.
-10. **Open questions** for the maintainer, each with a recommended answer.
+10. **Open questions**, each with a recommended answer.
 
 ## Network
 
-DastLauncher declares no `INTERNET` permission (decided by the maintainer, 2026-12-12; [AGENTS.md](../../AGENTS.md) hard rule 2). Every spec follows it: web search only passes the typed text to the browser, with no in-app web results or suggestions; weather comes only from an installed weather app, and only if a data contract exists; there are no downloadable font or theme catalogs. A spec that seems to need the network says so as out of scope, not as a dependency.
+DastLauncher declares no `INTERNET` permission ([AGENTS.md](../../AGENTS.md) hard rule 2). Every spec follows it: web search only passes the typed text to the browser, with no in-app web results or suggestions; weather comes only from an installed weather app, and only if a data contract exists; there are no downloadable font or theme catalogs. A spec that seems to need the network says so as out of scope, not as a dependency.
 
 ## Vocabulary
 

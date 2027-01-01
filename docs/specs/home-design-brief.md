@@ -1,13 +1,11 @@
 # Home design brief
 
-Status: this file is binding for all home, search, rail, popup and settings UI work. If another spec gives a different
-number than this file, this file wins and the other spec must be updated in the same PR.
+The shared visual rules for home, search, the rail, popups and settings: behavior, rhythm and one-thumb reach in a
+Material 3 Expressive look. If another spec gives a different number than this file, this file wins.
 
-Source: maintainer review of the phone build on 2026-12-12 ("it looks like Niagara from a fast train: the spacing is
-random"). The goal is the Niagara experience (behavior, rhythm, one-thumb reach) in our own Material 3 Expressive
-look. Never copy Niagara assets, code or pixel-identical visuals.
+The design is our own. Never copy assets, code or pixel-identical visuals from other launchers.
 
-## 1. Geometry: one grid, no guessed paddings
+## 1. Geometry
 
 - Every dimension is a multiple of 4 dp and comes from `HomeTokens` / design-system tokens. No literal `dp` values in
   feature code.
@@ -21,7 +19,7 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 | Hit target | full width, from the screen start edge to the rail strip; tapping right of a short label still opens the app |
 | Start padding | 24 dp |
 | Icon | 40 dp, one shared mask shape |
-| Icon → label gap | 16 dp |
+| Gap between icon and label | 16 dp |
 | Label | 1 line, ellipsis, `Medium` weight (see typography) |
 | Notification preview | 1 line under the label, 2 dp gap, smaller, `onWallpaperVariant` |
 | Row height | 56 dp; 64 dp with a preview line |
@@ -40,24 +38,24 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
   - the letter bubble is level with the finger, **11 dp** beyond the peak, so the thumb never covers it
     (home-and-rail.md rules 28 and 29);
   - haptic tick on each section change.
-- **Home at rest shows no A–Z list.** Rail glyphs at rest are visible by default (maintainer decision, 2026-12-13, which
-  reversed the earlier hidden-at-rest draft; home-and-rail.md rule 1). A setting "Show letters on Home" hides them at
+- **Home at rest shows no A–Z list.** Rail glyphs at rest are visible by default
+  (home-and-rail.md rule 1). A setting "Show letters on Home" hides them at
   rest until the list opens.
 
 ### Vertical layout of home
 
 - Header (glance):
   - starts at status-bar inset + 32 dp, on the 24 dp axis;
-  - clock → date gap at most 4 dp; date → context line (battery, alarm, calendar) at most 8 dp;
+  - at most 4 dp between clock and date, and at most 8 dp between date and context line (battery, alarm, calendar);
   - about 20 dp of free space under the header, measured as it looks: from the text of the last header line to the first
-    icon, paddings included (maintainer request, 2026-12-24; it was 32 dp before). The token is `HomeTokens.HeaderGap`,
+    icon, paddings included. The token is `HomeTokens.HeaderGap`,
     4 dp, because the header and the row bring 16 dp of their own.
 - Favorites are directly under the header, however short it is. "Move clock and favorites" moves both down into
   thumb reach.
 - At rest, home shows only: the header, the optional media card / widget, the favorites and the action button. No
   section letters, no list rows, no lone search icon in a top corner.
 
-## 2. Insets: gesture navigation first, three buttons must also work
+## 2. Insets for gesture and three-button navigation
 
 - `enableEdgeToEdge()`; on API 29+ `window.isNavigationBarContrastEnforced = false` (no gray bar over the wallpaper with
   three-button navigation). Light/dark navigation icons follow the wallpaper's dark-text hint.
@@ -74,11 +72,9 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 - System-gesture exclusion for the rail applies only when `WindowInsets.systemGestures` is non-zero on that edge
   (gesture navigation). It covers the whole strip: the home activity is exempt from the 200 dp limit (home-and-rail.md
   rule 55).
-- Every screen is checked with both gesture and three-button navigation (phone checklist).
+- Every screen is checked with both gesture and three-button navigation.
 
 ## 3. The action button (bottom corner on the thumb side)
-
-A deliberate change by the maintainer: the first plan had no floating action button.
 
 - 56 dp, `primaryContainer` / `onPrimaryContainer`, bottom corner on the thumb side, `navigationBarsPadding()` + 16 dp
   from the bottom, 20 dp from the side edge.
@@ -87,22 +83,22 @@ A deliberate change by the maintainer: the first plan had no floating action but
 - Long-press: choose the button's actions (jumps to the setting).
 - M3 Expressive shape morph: a rounded shape at rest (20 dp corners). On press it springs to a different corner radius
   with the expressive fast spatial spec.
-- In the open A–Z list (maintainer request, 2026-12-23):
+- In the open A–Z list:
   - the button is always **Search**: the glyph changes with a short expressive scale and fade;
   - a tap opens search; the swipe up and the long-press are off, because they belong to the user's own button;
   - it is there even when the button is turned off on Home, in the same corner;
   - it changes back as the list closes.
-- When the action is Search, the lone search icon in the top corner is removed.
+- When the action is Search, there is no search icon in the top corner.
 
-## 4. Gestures (muscle memory; all of them must work on home)
+## 4. Gestures on home
 
 | Gesture | Result |
 |---|---|
 | Swipe up anywhere on home | Search, keyboard up at once, field at the bottom above the keyboard |
-| Swipe down anywhere on home | notification shade (#73); never conflicts with the list scroll |
+| Swipe down anywhere on home | notification shade; never conflicts with the list scroll |
 | Swipe a row to either side | Row popup (shortcuts, notifications, widget) growing from the row |
 | Long-press a row | App sheet (rename, change icon, hide, remove from favorites, info, uninstall) |
-| Home key while on home at rest | Search after 1500 ms settle (D3, #73); closes an open sheet/list first |
+| Home key while on home at rest | Search after 1500 ms settle; closes an open sheet/list first |
 | Long-press empty space | Home menu (search, app list, widgets, settings and more) |
 | Long-press the header | Header menu (clock style, calendar, battery, weather and more) |
 | Touch and drag the rail strip | scrub the A–Z list |
@@ -119,7 +115,7 @@ A deliberate change by the maintainer: the first plan had no floating action but
    - every list is fully readable;
    - it animates out with predictive back.
 
-## 6. Material You and M3 Expressive, where it shows
+## 6. Material You and M3 Expressive
 
 - Rows stay plain on the wallpaper. Color is in the controls: action button, letter bubble, active rail glyph,
   notification dot, media card, search field, sheet containers. All of it comes from the dynamic scheme (API 31+), with
@@ -132,8 +128,8 @@ A deliberate change by the maintainer: the first plan had no floating action but
   in the header of the App sheet and the Shortcut sheet uses the same role. Compact popups that grow out of a row (Row
   popup, Folder sheet) title their header in `titleMedium`.
 - A sheet always leaves the way it came. Also when an item in it was chosen, the sheet slides down while the chosen
-  action begins, and it takes no touch on the way (maintainer request, 2026-12-24; a sheet that vanished in one frame
-  broke the visible link between every action and its result).
+  action begins, and it takes no touch on the way. Reason: a sheet that vanishes in one frame breaks
+  the visible link between an action and its result.
 - Snackbars all come from `DastSnackbarHost`: 16 dp from the edges, `large` corners, at most 560 dp wide, with the
   action on its own line from 130 % font. On home they sit above the Dast Button and the gesture bar; in search, between
   the results and the field; in a popup or sheet, at its bottom above the gesture bar.
@@ -146,8 +142,7 @@ A deliberate change by the maintainer: the first plan had no floating action but
 ## 7. Typography: Allo
 
 - Bundle the Allo variable font (built on Inter metrics, rounded axis `ROND`, SIL OFL 1.1) in
-  `core/designsystem/src/main/res/font/`, with its `OFL.txt` and a NOTICE entry. Verify the license and the source
-  URL before adding it. Latin Extended-A must cover Czech (Č Š Ž Ř Ě Ů). Cyrillic/Greek fall back to the system font.
+  `core/designsystem/src/main/res/font/`, with its `OFL.txt` and a NOTICE entry. Latin Extended-A must cover Czech (Č Š Ž Ř Ě Ů). Cyrillic/Greek fall back to the system font.
 - Use variation settings per role (`FontVariation.Settings`; minSdk 29 supports variable fonts):
 
 | Role | wght | opsz | ROND | Features |
@@ -182,15 +177,10 @@ A deliberate change by the maintainer: the first plan had no floating action but
 - A window-to-icon return morph drawn by the launcher itself needs the system recents component and is not possible for
   us. The gesture navigation contract (rule 50b) is the supported way: the system draws it with the icon that we give it.
 
-## 10. Ordering
+## 10. Checks
 
-1. Layers and insets (sections 2, 5) and the row/rail geometry (section 1), since everything else builds on them.
-2. Action button and gestures (sections 3, 4).
-3. Typography and color (sections 6, 7).
-4. Settings entry points (section 8), then launch/return animations (section 9).
-
-Each step ships with re-recorded goldens (light, dark, 200 % font, RTL, left thumb) and is checked on the phone with
-gesture and three-button navigation.
+Screenshot tests cover light, dark, 200 % font, RTL and left thumb. UI changes are also checked on a phone with gesture
+and three-button navigation.
 
 ## 11. System states
 

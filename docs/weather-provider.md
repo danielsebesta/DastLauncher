@@ -108,17 +108,17 @@ adb shell am broadcast -a "nodomain.freeyourgadget.gadgetbridge.ACTION_GENERIC_W
 
 ## Tested providers
 
-Verified on a physical device (Android 14) against current store releases:
+Tested on a phone with Android 14:
 
 - QuickWeather 2.8.7 works: enable the Gadgetbridge extension and it
   broadcasts to every discovered receiver, DastLauncher included.
-- Breezy Weather 6.2.3 works: Settings → External modules → Send Gadgetbridge
-  data → pick DastLauncher. It attaches full daily and hourly forecasts,
+- Breezy Weather 6.2.3 works: Settings > External modules > Send Gadgetbridge
+  data, then pick DastLauncher. It attaches full daily and hourly forecasts,
   which is why shared payloads get the larger 256 KiB cap.
 - Tiny Weather Forecast Germany 0.63.4 is not supported: it sends a legacy
   `de.kaffeemitkoffein.broadcast.WEATHERDATA` broadcast carrying a
   `WeatherSpec` Parcelable instead of the Gadgetbridge JSON intent.
-- OpenWeatherProvider (LineageOS) is not a broadcast sender at all: it serves
+- OpenWeatherProvider (LineageOS) does not send broadcasts: it serves
   the LineageOS/CyanogenMod system weather service through a bound Service
   guarded by a signature permission, so it only functions on ROMs that ship
   that framework.
@@ -128,7 +128,7 @@ Verified on a physical device (Android 14) against current store releases:
 Weather is off by default. The user turns it on in DastLauncher settings and
 can name one trusted provider package; updates naming a different provider
 are then dropped. Android cannot authenticate a broadcast sender, so the
-package name is a label, not proof. For real protection the user can set a
+package name does not prove who sent the update. For protection the user can set a
 shared token in DastLauncher settings and in the provider app; the provider
 sends it as the `weatherToken` extra and updates without a matching token are
 dropped. Providers should offer a token field and tell the user to set the

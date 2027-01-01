@@ -1,13 +1,13 @@
 # Customization: theme, color, icons, fonts, clock and hand side
 
-Functional spec for milestone M7. The hand side is already needed in M3. It follows the template and vocabulary in [README.md](README.md).
+This spec follows the template and vocabulary in [README.md](README.md).
 
 Sources:
 
 - the specs [settings-backup-onboarding.md](settings-backup-onboarding.md), [app-index-and-profiles.md](app-index-and-profiles.md), [glance-header.md](glance-header.md), [app-popup.md](app-popup.md) and [icon-packs.md](icon-packs.md);
 - official Android documentation (section 6 says what was confirmed).
 
-Everything here is free. There is no paid tier, no theme store and no unlock.
+Everything here is free.
 
 ## 1. Purpose
 
@@ -29,7 +29,7 @@ Words used in this spec:
    - Text & language: Font, Font size and Language ([settings-backup-onboarding.md](settings-backup-onboarding.md)).
    - Clock & header: Clock style.
    - Alphabet rail: Position (the hand side, rule 41).
-2. Rules 2 to 5 described a live sample of home above the controls. Only Wallpaper dim has a small one, with three app rows. The rest is not built yet (section 9).
+2. Only Wallpaper dim has a live sample above its control, a small one with three app rows. A sample of the whole home (rules 2 to 5) is not built yet (section 9).
 
 ### 2.2 Theme
 
@@ -45,7 +45,7 @@ Words used in this spec:
 
 ### 2.3 Accent color
 
-10. **Choice:** color always comes from the wallpaper. There is no accent setting, no preset catalog and no Themes page (maintainer decision, 2026-12-20). Reason: a launcher with one Material 3 Expressive look that follows the wallpaper looks right with no setup, and static presets did not fit well with either the wallpaper or the expressive look. The user can still choose the theme (rules 6–7), the icon shape and style, and the clock.
+10. **Choice:** color always comes from the wallpaper. There is no accent setting, no preset catalog and no Themes page. Reason: a launcher with one Material 3 Expressive look that follows the wallpaper looks right with no setup, and static presets do not fit well with either the wallpaper or the expressive look. The user can still choose the theme (rules 6–7), the icon shape and style, and the clock.
 11. **Wallpaper** colors depend on the Android version:
     - On Android 12 and later (API 31+), DastLauncher uses the platform's dynamic color scheme. So it follows the colors that the system derived, including a basic color that the user picked in the system wallpaper settings. The row says so.
     - At standard and reduced contrast, the accent container pairs (`primaryContainer`, `secondaryContainer`, `tertiaryContainer` and their `on*` roles) are rebuilt from the platform's tone 30 and tone 90 accent shades. Reason: from API 36, the platform scheme follows the 2025 color spec, whose dark containers are bright mid tones with black content, which turns every plate and the Dast Button into a filled button. At medium and high contrast, the platform's own containers stay.
@@ -66,7 +66,7 @@ Words used in this spec:
 19. The two Appearance rows are the ones defined in that spec, with its defaults.
     - Icon style or an icon pack: one choice from two lists. The default is Material You.
     - "Icon shape": a list picker with System, Circle, Squircle, Rounded square, Square and Teardrop, then the six expressive shapes: Cookie 4, Cookie 7, Clover 4, Arch, Soft burst, Pebble ([home-design-brief.md](home-design-brief.md) section 12). The default is System.
-20. **Icons are themed by default** (maintainer decisions, 2026-12-22 and 2026-12-23).
+20. **Icons are themed by default**.
     - "Icon style" offers two looks: "Material You", where every icon is a glyph in the wallpaper's colors on a plate, and "Default", where every app shows its own icon in the chosen shape.
     - With wallpaper colors, on API 33+, the glyph is the app's monochrome layer. Where an app has none, DastLauncher creates one from its icon (rule 21a). Listed shortcut rows are drawn the same way.
     - Two choices of the user stay as they are: an ordinary icon pack keeps its own art ([icon-packs.md](icon-packs.md) rule 43), and one app can be set back to its color icon in the icon picker.
@@ -94,7 +94,7 @@ Words used in this spec:
     - A lifted glyph is discarded when it covers almost nothing, or when it fills more than 82 % of its own bounding box. In the second case it is a plate or a blob, not a drawing (for example, an opaque white square with a logo).
     - A tonal version is discarded when the icon is one flat color.
 
-    Reason: a hard silhouette destroys logos made of shading, and a solid square looks like a broken icon (maintainer decision, 2026-12-20).
+    Reason: a hard silhouette destroys logos made of shading, and a solid square looks like a broken icon.
 22. **The icon picker** opens from the icon in the edit sheet ([app-popup.md](app-popup.md) rule 23), for personal and work entries and not for any private entry. It is a page of the edit sheet, with the entry's current icon at the top. From top to bottom it has:
     - "System default", which uses the chosen source ("Reset icon" does the same);
     - "Adjust icon" (rule 23a);
@@ -122,13 +122,13 @@ Words used in this spec:
     - Only "Remove font file" deletes it, after a confirmation dialog with an error-colored "Remove".
     - Nothing is downloaded: there is no font catalog and no theme catalog either.
 
-    Reason: the app has no network (the ban stays, decided 2026-12-12), and each bundled font has its license recorded in `NOTICE`.
+    Reason: the app has no network access, and each bundled font has its license recorded in `NOTICE`.
 30. "Font size" (Small, Default, Large, Larger) scales DastLauncher's own text by 0.875, 1, 1.125 or 1.25 on top of the system font scale. The system font scale is honored at every size, and so is the system's bold-text option on Android 12 and later. Layouts work at 200 %.
 31. Changing the font redraws every open screen at once, without recreating the activity.
 
 ### 2.6 Clock style
 
-32. "Clock style" is a grid of eleven styles, two per row. Each is a live sample of the real time with its name under it. It changes only the clock on the first line of the glance header ([glance-header.md](glance-header.md) rule 3). The date and the lines under it do not change. The same grid opens from the header menu and from Settings (maintainer decision, 2026-12-30; Settings had a plain list of names before). For Dot matrix it also shows that style's options.
+32. "Clock style" is a grid of eleven styles, two per row. Each is a live sample of the real time with its name under it. It changes only the clock on the first line of the glance header ([glance-header.md](glance-header.md) rule 3). The date and the lines under it do not change. The same grid opens from the header menu and from Settings. For Dot matrix it also shows that style's options.
 33. The eleven styles, in grid order. The four with a character of their own come right after Default:
     - **Default:** the device's time, one line.
     - **Dot matrix:** a grid of lit dots ([glance-header.md](glance-header.md) rule 3).
@@ -144,7 +144,7 @@ Words used in this spec:
 
     Every style uses the system's 12-hour or 24-hour format, never shows seconds, keeps its digits in left-to-right order in every locale, and uses `onWallpaper` for the main digits and a fixed share of it for the muted ones.
 34. The glance spec defines the step-down at large font scale. Every style follows it, so digits never wrap.
-35. **Choice:** no analog face and no clock designer. Every style shows the time in digits, in one ink, without a container, so each one stays readable and spoken. "Spelled out", the time in words, was retired in 0.2.0 (maintainer decision, 2026-12-30: not useful). A style that the app no longer offers, in settings or in an older backup, is read as Default. It never makes an import fail and never makes the file lose its other settings. A retired style ID is never reused.
+35. **Choice:** no analog face and no clock designer. Every style shows the time in digits, in one ink, without a container, so each one stays readable and spoken. "Spelled out", the time in words, was retired in 0.2.0. A style that the app no longer offers, in settings or in an older backup, is read as Default. It never makes an import fail and never makes the file lose its other settings. A retired style ID is never reused.
 36. The clock tap target and every other clock behavior are the same in every style.
 
 ### 2.7 Icon size and spacing
@@ -204,7 +204,7 @@ Words used in this spec:
 51. **A global hint does not describe every region.** The platform computes the wallpaper colors for the whole picture, and they are at most a primary, a secondary and a tertiary color. So a wallpaper that is dark overall can have a bright patch behind the favorites, and rules 47–48 would pick light text with no scrim. The wallpaper's pixels cannot be read to check this (from Android 14, `getDrawable` throws a `SecurityException` unless the app has all-files access, which DastLauncher never asks for).
     - So the text zones (the favorites block, the glance header and the notification previews) always keep a **minimum scrim** behind the text, even when rule 48 computes none.
     - The glance and favorites zones use a soft edge (a gradient that fades out beyond the text), so that it looks like shading and not like a box.
-    - The minimum is a theme token. It is chosen in the M2 audit on worst-case wallpapers (a near-white patch behind favorites under light text, a near-black patch under dark text). The theme computes its alpha, and a screen never sets it.
+    - The minimum is a theme token. It is chosen on worst-case wallpapers (a near-white patch behind favorites under light text, a near-black patch under dark text). The theme computes its alpha, and a screen never sets it.
     - A text shadow may be added for icons and glyphs, but it is not counted toward the 4.5:1 minimum, because contrast is measured against the background with the scrim.
     - "Wallpaper dim" (rule 46) stays the user's own way to make the wallpaper darker.
 
@@ -212,7 +212,7 @@ Words used in this spec:
 
 | Choice | Instead of | Why |
 |---|---|---|
-| Everything free | A paid tier, as Niagara has | The maintainer's decision; features matter most |
+| Everything free | A paid tier | Features matter most |
 | Theme is System, Light or Dark | A mode that follows the wallpaper | One source of truth; no switching between light and dark when a wallpaper changes |
 | Wallpaper accent uses the platform scheme on API 31+ | Our own extraction everywhere | Matches the rest of the phone; one path for seeds below 31 |
 | Typographic clock styles | A clock designer or face gallery | Out of scope in the glance spec; no new accessibility work |
@@ -323,7 +323,16 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 9. Out of scope for 1.0
 
-A theme store or catalog, whether downloaded or bundled as a feed, sharing or importing theme files; paid or locked options; downloaded fonts, more than one imported font file; analog clocks, clock faces and a clock designer; a theme that follows the wallpaper's brightness or a schedule; per-app colors or themes; wallpaper blur and a wallpaper picker; custom icon shapes and per-app shapes; scheme style pickers; sound and haptic themes.
+- a theme store or catalog, whether downloaded or bundled as a feed, sharing or importing theme files;
+- paid or locked options;
+- downloaded fonts, more than one imported font file;
+- analog clocks, clock faces and a clock designer;
+- a theme that follows the wallpaper's brightness or a schedule;
+- per-app colors or themes;
+- wallpaper blur and a wallpaper picker;
+- custom icon shapes and per-app shapes;
+- scheme style pickers;
+- sound and haptic themes.
 
 ### Not built yet
 
@@ -334,6 +343,6 @@ A theme store or catalog, whether downloaded or bundled as a feed, sharing or im
 ## 10. Open questions
 
 1. **Bundled fonts.** Settled: Allo and Plus Jakarta Sans ship with the app, with their licenses in `NOTICE`.
-2. **A theme that follows the wallpaper.** Niagara offers "device plus wallpaper". *Recommended:* not in 1.0 (rule 8). Consider it again only if testing shows that users ask for it.
-3. **Contrast setting and the dynamic palette.** The documentation gives `getContrast()` but does not say whether the platform's palette follows it. *Recommended:* promise it for seed schemes only, and test on an Android 14 and an Android 17 emulator in M7.
+2. **A theme that follows the wallpaper.** *Recommended:* not in 1.0 (rule 8). Consider it again only if testing shows that users ask for it.
+3. **Contrast setting and the dynamic palette.** The documentation gives `getContrast()` but does not say whether the platform's palette follows it. *Recommended:* promise it for seed schemes only, and test on an Android 14 and an Android 17 emulator.
 4. **Wallpaper cut-out in settings.** Open until the live sample is built: whether a transparent window region shows the real wallpaper on every phone.

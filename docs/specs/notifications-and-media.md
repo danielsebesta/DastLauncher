@@ -1,6 +1,6 @@
 # Notifications and media
 
-Functional spec for milestone M5. It follows the template and vocabulary in [README.md](README.md). Source: official Android documentation (section 6 and Platform references).
+This spec follows the template and vocabulary in [README.md](README.md). Source: official Android documentation (section 6 and Platform references).
 
 ## 1. Purpose
 
@@ -25,7 +25,7 @@ Everything stays in process memory. Nothing is written to disk, and no network a
 3. Each request starts with the explanation bottom sheet (`settings-backup-onboarding.md` rule 15). The sheet states that notification content stays in memory only and cannot leave the phone. `"Continue"` opens `ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS` for DastLauncher on Android 11+ (or `ACTION_NOTIFICATION_LISTENER_SETTINGS` on Android 10).
 4. **Restricted settings (Android 13+):** when DastLauncher was installed from a local or downloaded file, the explanation sheet shows the three-step guide (`settings-backup-onboarding.md` rules 21–23). Store installs show the normal flow with a `"Blocked by 'Restricted setting'?"` link to the same guide.
 5. **While access is off:**
-   - Previews, icon badges, Row popup notification cards, and Media controls are hidden cleanly and take no space.
+   - Previews, icon badges, Row popup notification cards, and Media controls are hidden and take no space.
    - Tapping a Favorite row launches the app normally.
    - Inside any Row popup, an inline outlined card states `"Turn on notification access to see notifications here"` with `"Allow"` and `"Not now"`.
 6. **Sync on connect:** when `onListenerConnected()` fires, DastLauncher replaces its in-memory state with a full snapshot from `getActiveNotifications()` and `currentRanking`.
@@ -56,10 +56,10 @@ When a notification arrives or updates, it passes through these rules in order:
 
 ### 2.3 Home Preview under app rows
 
-12. **Where Previews appear:** under app rows on Home, both favorites and the app list, and on folders (maintainer decision, 2026-12-19).
+12. **Where Previews appear:** under app rows on Home, both favorites and the app list, and on folders.
 13. **Newest only:** each Favorite row shows at most **one** Preview: the newest eligible notification for `(package, profile)`, ordered by `postTime` descending. Previews never cycle or stack multiple cards on Home.
 14. **Folder Previews:** a closed folder shows the newest eligible notification across its visible member apps, prefixed with that app's name (`"Signal · Alice: On my way"`).
-15. **What a Preview says** (maintainer decision, 2026-12-23): a bold first line and up to two lines of text, never one run-together sentence.
+15. **What a Preview says**: a bold first line and up to two lines of text, never one run-together sentence.
     - **Chat of two** (`MessagingStyle`): the other person's name, then the newest message. The user's own message starts with `"You: "`. The name stays that of the other person, even when the app titles the notification with the user's name after a reply.
     - **Group chat** (`EXTRA_IS_GROUP_CONVERSATION`, or a conversation title that differs from the sender): the group's name, then `"Sender: message"`.
     - **Email** (`CATEGORY_EMAIL`): the sender, then the subject.
@@ -70,7 +70,7 @@ When a notification arrives or updates, it passes through these rules in order:
     - A Preview whose notification carries a picture of the sender shows it as a 20 dp avatar before the name (rule 24a). The avatar scales with the font size. A Preview without a picture shows no placeholder.
     - The time is in the Row popup, not on Home.
     - An update of an existing notification key replaces the Preview in place, with no re-entry animation.
-17. **Tap behavior:** a tap anywhere on the row, including the Preview text, opens the app. An arrow button at the end of a row with a Preview opens the Row popup with the app's notifications (maintainer decision, 2026-12-19).
+17. **Tap behavior:** a tap anywhere on the row, including the Preview text, opens the app. An arrow button at the end of a row with a Preview opens the Row popup with the app's notifications.
 
 ### 2.4 Badges
 
@@ -107,9 +107,9 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
       - The order is: reactions, `"Reply"`, `"Mark as read"`, the app's other actions, then archive, delete and mute.
       - The order comes from the meaning the app gives an action, never from its label.
       - After them come at most two actions the system suggests (`Ranking.getSmartActions()`), such as opening a link. A suggestion with the label of an existing action is left out.
-    - **No dismiss button** (maintainer decision, 2026-12-23): a card is dismissed by a swipe, by its TalkBack action `"Dismiss"`, or with `"Clear all"`.
+    - **No dismiss button**: a card is dismissed by a swipe, by its TalkBack action `"Dismiss"`, or with `"Clear all"`.
 22. **Tap card:** fires `notification.contentIntent`. On API 34+ it uses `ActivityOptions` with `MODE_BACKGROUND_ACTIVITY_START_ALLOWED`, so that target apps launch cleanly. The system cancels an auto-cancel notification only when its own shade opens it. So DastLauncher cancels it itself and removes it from memory at once.
-23. **Inline reply** (maintainer decision, 2026-12-23): the first `Notification.Action` whose `getRemoteInputs()` takes free text gives the `"Reply"` chip. If there is none, the first action that offers choices gives only those choices.
+23. **Inline reply**: the first `Notification.Action` whose `getRemoteInputs()` takes free text gives the `"Reply"` chip. If there is none, the first action that offers choices gives only those choices.
     - **Field:**
       - The chip opens a text field under the text column, focused and with the keyboard up, and a `"Send reply"` icon button.
       - While the field is open, the action chips are folded away. The quick replies are also folded away once the user types, so the field sits right under the message.
@@ -128,7 +128,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
     - Non-clearable (`!sbn.isClearable()`) cards offer no dismiss action and spring back from a swipe. `"Can't dismiss"` stands in the card for a second and a half.
     - When the last child of a group is removed this way, or by opening it, its clearable summary is removed with it, as in the system's shade.
     - When at least one clearable card is present, a `"Clear all"` text button cancels every clearable key for that app. With one card, this button is the way to clear it without a gesture.
-24a. **Avatars** (maintainer decision, 2026-12-23):
+24a. **Avatars**:
     - The picture is, in this order: the `Person` icon of the newest message that is not the user's, or of the caller; then `getLargeIcon()`; then the icon of the conversation shortcut (`Ranking.getConversationShortcutInfo()`).
     - Without a picture, a chat or an email shows the initials of the name in a container tone picked from the name. Other notifications show no avatar, because the popup's header already carries the app's icon.
     - The avatar is always a circle, whatever icon shape is chosen.
@@ -146,14 +146,14 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
 26. **Session selection:**
     - Ignore sessions that belong to a paused work profile or locked Private Space.
     - Prefer sessions in `STATE_PLAYING` or `STATE_BUFFERING` over `STATE_PAUSED`. Among equal states, pick the session that comes first in the list that `MediaSessionManager` returns.
-    - Only the chosen session has a card. There is no player switcher. When the user hides it (rule 28), the next qualifying session takes the card (maintainer decision, 2026-12-20: stepping between players read as clutter and the 3/3 chip confused testers).
+    - Only the chosen session has a card. There is no player switcher. When the user hides it (rule 28), the next qualifying session takes the card. Reason: stepping between players reads as clutter.
 27. **Card layout and motion:**
     - **Position:** the card is an item at the head of the home column, directly above the first favorite and below the inline widget when there is one. It scrolls with the column (under the Glance header on compact/medium widths; in the supporting pane on expanded widths 840 dp+).
     - **Motion:** it uses Material 3 Expressive `MotionScheme.expressive()` when it appears, changes track state, or collapses.
     - **Controls:**
       - They sit at the trailing end of the card's single row, as 48 dp Material 3 icon buttons: `Play/Pause` (filled) and `Next`. `Stop` is added only if neither `Previous` nor `Next` is supported in `PlaybackState.actions`. Unsupported buttons are disabled or omitted according to `PlaybackState.getActions()`.
       - `Previous` is not a button. It is an accessibility action on the track, so the row stays wide enough for the title.
-      - A button press sends a light wave across the card from that button's center: on Android 13 and newer a sparkling ring drawn by a runtime shader, on Android 10–12 a soft radial gradient. The wave spreads to the far corner on the slow effects spring while it fades. It is skipped under reduced motion (maintainer decision, 2026-12-21).
+      - A button press sends a light wave across the card from that button's center: on Android 13 and newer a sparkling ring drawn by a runtime shader, on Android 10–12 a soft radial gradient. The wave spreads to the far corner on the slow effects spring while it fades. It is skipped under reduced motion.
     - **Content:**
       - Track title and artist.
       - Optional local album artwork. It is read only from `METADATA_KEY_ART`, `METADATA_KEY_ALBUM_ART`, `METADATA_KEY_DISPLAY_ICON`, or local `content://` URIs. DastLauncher never fetches `http://` or `https://` URIs, because it has no `INTERNET` permission.
@@ -165,7 +165,7 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
     - **Cover color:**
       - The color near the cover uses its hue and limited chroma in OKLab (at most 0.075), with the lightness of the container. It fades into plain `secondaryContainer` toward the controls. Black-and-white artwork leaves the container color unchanged.
       - A copy no larger than 6 px on its longest side provides the color without showing the shape of the artwork. It is generated once per artwork and theme, uses a 12 dp blur, and crossfades with the track. Android 10 and 11 and hidden artwork omit the effect.
-    - **Progress line:** a straight 2 dp hairline along the card's whole bottom edge, from side to side, which the small bottom corners leave uncut. It has no wave or thumb (maintainer decision, 2026-12-20). For seeking, see below.
+    - **Progress line:** a straight 2 dp hairline along the card's whole bottom edge, from side to side, which the small bottom corners leave uncut. It has no wave or thumb. For seeking, see below.
     - **Tap and swipe:**
       - A tap anywhere on the card except its buttons opens the playing app. First it uses `controller.sessionActivity`, sent with the options that let a visible launcher start it on Android 14+. When there is none or it was canceled, it uses `LauncherApps.startMainActivity` for `controller.packageName`. Both open from the card.
       - The ripple fills the card's own shape.
@@ -176,12 +176,12 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
       - It is one interruptible spring transition on the expressive motion scheme, never linear.
       - The cover, title and artist slide gently in the skip's direction (next rightwards, previous leftwards, whether the skip came from a transport button or the player itself). They crossfade and scale together. The progress hairline springs back to the new track's position instead of jumping.
       - Rapid skipping retargets the running transition to the last track without queueing the ones between.
-      - The new cover opens over the old one as a growing circle from the side the track comes from, and settles from a slight zoom while the old one drifts away beneath it (maintainer decision, 2026-12-21).
+      - The new cover opens over the old one as a growing circle from the side the track comes from, and settles from a slight zoom while the old one drifts away beneath it.
       - The old cover, and its color, stays up to 600 ms while the next track's artwork is still loading. The same picture sent again starts no transition.
       - A track without artwork morphs to a glyph in the same cover slot, so the card never flashes empty or changes width.
       - Under reduced motion the swap is instant with no movement.
       - TalkBack announces the new title and artist politely, and only once the track has stopped changing. So skipping through a queue reads out only the track the user lands on. The outgoing track leaves the semantics tree while it animates away.
-    - **Seeking** (maintainer request, 2026-12-28):
+    - **Seeking**:
       - It works when the player supports it (`ACTION_SEEK_TO`) and reports a duration. A tap on the progress line moves playback to that place. A horizontal drag along the line follows the finger and seeks on release.
       - The touch area is the bottom 16 dp of the card, clear of the transport buttons.
       - A drag that starts there seeks and never hides the card (rule 28).
@@ -195,12 +195,12 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
       - a pause, buffering, or a position update;
       - playing the same track on;
       - the same details sent again or later;
-      - a session that the system lists again (maintainer decision, 2026-12-24, after a dismissed YouTube video returned at once);
+      - a session that the system lists again;
       - a player that returns paused;
       - a restart of the launcher. After a restart the track is not known, so the card returns as soon as the player plays. Only the package name of a dismissed player is stored, and only when the app list shows it outside Private Space.
     - The favorites below close the gap as the card collapses.
     - With reduced motion the card still follows the finger, and the spring-back and the fly-off are instant.
-    - A horizontal swipe never skips (maintainer decision, 2026-12-20: people swiped to clear the card and changed the song instead).
+    - A horizontal swipe never skips. Reason: people who swipe to clear the card would change the song instead.
     - The card has no menu. The header toggle hides and shows it.
     - A card that takes room is never invisible. When its player brings it back while it closes, or it could not be hidden, it returns to its place.
 29. **When a session pauses or ends:**
@@ -237,14 +237,23 @@ The summary answers "what is waiting for me?" in one list, on request. Nothing i
 
 With "Scheduled summary" on, DastLauncher also posts one silent notification at the times the user chose. It contains counts only, and a tap on it opens the summary.
 
-37. **Entry:** the glance / home menu (the header's long-press sheet, [glance-header.md](glance-header.md) rule 11) has a `"Notification summary"` row in its quick actions. A tap closes the menu and opens the summary as a modal bottom sheet. The menu is reached without a gesture through the header's labelled long-press accessibility action, so the summary never depends on a gesture. Home itself gains no new control: the summary is on demand, never shown by itself.
+37. **Entry:** the glance / home menu (the header's long-press sheet, [glance-header.md](glance-header.md) rule 11) has a `"Notification summary"` row in its quick actions. A tap closes the menu and opens the summary as a modal bottom sheet. The menu is reached without a gesture through the header's labeled long-press accessibility action, so the summary never depends on a gesture. Home itself gains no new control: the summary is on demand, never shown by itself.
 38. **Access:** while notification access is off, the sheet lists nothing and shows an inline banner, `"Turn on notification access to see your summary here"`, with `"Allow"` and `"Not now"`. `"Allow"` replaces the banner with the explanation of rule 3 (and the restricted-settings guide of rule 4); `"Not now"` closes the sheet. Returning to Home re-reads the grant, so the list appears at once.
 39. **Grouping:** one row per app, keyed by `(package, profile)`, built from the Row popup's normal (non-silent) notifications after rules 8–10 — silent notifications normally stay in the Row popup. Rule 39a describes the explicit exception. Private Space notifications never appear (rule 32); a work app is its own row with the work badge and is announced as `"Work"`. An app with no launcher entry (for example the Android system) and DastLauncher itself are left out, because the summary has no name, icon or app to open for them.
-39a. **Group quiet notifications** is a separate, local opt-in under Notifications. With access and posting enabled, new standalone, clearable low or minimum importance notifications from visible personal apps can move into one silent notification with counts only. Skip calls, alarms, conversations, ongoing, app-grouped, foreground, sensitive, hidden, system, work and private notices. Android automatic grouping alone does not disqualify an individual item. A system card opens only its own set of notifications. The Home menu opens the combined list. Process only plain uncategorized, promotional and recommendation notices without actions. Fail open if ranking, the app index or delivery is unavailable. Android sends the listener an event after posting, so the original can appear briefly. Only dismiss originals once the corresponding summary is visible in the listener snapshot. Keep up to 100 compact previews and original opening intents in memory, separate from Home and popup projections. Once full, leave new items in Android. Opening or dismissing a collected row removes only its retained copy. Disconnecting or stopping the process loses this list. The option never travels in backups. Scheduled counts continue to cover ordinary unread notifications.
-39b. Long press a notification in the app popup or the summary, or use its menu, to choose a rule for the channel or the app. Settings also lists eligible apps, with customized apps first. The default follows the app rule and then automatic grouping. Keeping the whole app in the shade overrides any channel choice. Otherwise channel rules take precedence. Hide on Home removes previews, badges and progress from Home while leaving the original in Android and the app popup. A summary rule additionally admits ordinary default-importance notifications when collection is enabled, with all other safeguards in 39a. Rules do not move previously posted items. Open the corresponding Android notification settings from the same dialog. Store only personal app package names, rules and package-scoped channel fingerprints locally, outside backups.
+39a. **Group quiet notifications** is a separate, local opt-in under Notifications. With access and posting enabled, new standalone, clearable low or minimum importance notifications from visible personal apps can move into one silent notification with counts only.
+    - Skip calls, alarms, conversations, ongoing, app-grouped, foreground, sensitive, hidden, system, work and private notices. Android automatic grouping alone does not disqualify an individual item.
+    - A system card opens only its own set of notifications. The Home menu opens the combined list.
+    - Only plain uncategorized, promotional and recommendation notices without actions are processed. If ranking, the app index or delivery is unavailable, the original stays in Android. Android sends the listener an event after posting, so the original can appear briefly. Originals are dismissed only once the corresponding summary is visible in the listener snapshot.
+    - Up to 100 compact previews and original opening intents are kept in memory, separate from the Home and popup projections. Once that is full, new items stay in Android. Opening or dismissing a collected row removes only its retained copy. Disconnecting or stopping the process loses this list.
+    - The option is never part of a backup. Scheduled counts continue to cover ordinary unread notifications.
+39b. Long press a notification in the app popup or the summary, or use its menu, to choose a rule for the channel or the app. Settings also lists eligible apps, with customized apps first.
+    - The default follows the app rule and then automatic grouping. Keeping the whole app in the shade overrides any channel choice. Otherwise channel rules take precedence.
+    - Hide on Home removes previews, badges and progress from Home while leaving the original in Android and the app popup. A summary rule additionally admits ordinary default-importance notifications when collection is enabled, with all other safeguards in 39a.
+    - Rules do not move previously posted items. The same dialog opens the corresponding Android notification settings.
+    - Only personal app package names, rules and package-scoped channel fingerprints are stored, locally and outside backups.
 39c. Show a sender picture in the summary when available and space allows. Clear quiet notifications affects only the collected items displayed in the current summary, including collapsed rows. Undo restores those items until the snackbar expires, a second clear starts or the sheet closes. Preserve ordinary notifications and later arrivals.
 40. **Group header.** Each group shows the app icon, name and a count badge next to the name with the same cap as rule 18. The newest item determines group order, with ties sorted by name. Show up to five entries initially. Users can expand a longer group or collapse it again. Each entry has a title and a quieter trailing time. At large font sizes the time moves below the title.
-41. **Contents:** each line shows what the Home Preview shows for that notification: the title or the chat, and the newest text on one line (at most 240 characters), with the sender in a group, `"You: "` before an own reply and the kind of a message that is only a photo, a voice message or a file. `VISIBILITY_PRIVATE` and `VISIBILITY_SECRET` hide a notification from a locked screen; the summary opens only on request on an unlocked phone, like the Row popup, so they change nothing here. Text that the system itself hid (rule 10) stays the system's placeholder. The scheduled summary's own notification can appear on a locked screen and carries counts only. **Reason:** private is the platform default, so nearly every chat read `"Contents hidden"` and the summary said nothing (maintainer feedback, 2026-12-24).
+41. **Contents:** each line shows what the Home Preview shows for that notification: the title or the chat, and the newest text on one line (at most 240 characters), with the sender in a group, `"You: "` before an own reply and the kind of a message that is only a photo, a voice message or a file. `VISIBILITY_PRIVATE` and `VISIBILITY_SECRET` hide a notification from a locked screen; the summary opens only on request on an unlocked phone, like the Row popup, so they change nothing here. Text that the system itself hid (rule 10) stays the system's placeholder. The scheduled summary's own notification can appear on a locked screen and carries counts only. **Reason:** private is the platform default, so nearly every chat would read `"Contents hidden"` and the summary would say nothing.
 42. **Actions.** Tapping a group header opens the app. Tapping an entry opens its notification or falls back to opening the app. If both attempts fail, keep the sheet open and show the error. A clearable entry has a separate 48 dp dismiss button and a matching accessibility action. Each dismiss affects only that entry.
 43. **Empty:** with access on and nothing waiting, the sheet shows `"No notifications"` and `"You're all caught up."`.
 44. **Privacy:** the summary is computed from the in-memory snapshot each time it changes and held only in memory; nothing about it is stored, exported or logged. Its group model overrides `toString()` per rule 36, printing counts and flags only.
@@ -287,7 +296,7 @@ The rows are in **Settings > Notifications**, except the last one. Every switch 
   - Row popup notification cards group title and body in reading order and offer `"Dismiss"` as a custom action. The action chips and `"Reply"` follow.
   - Media card buttons have explicit content descriptions (`"Previous track"`, `"Play"` / `"Pause"`, `"Next track"`, `"Open Spotify"`).
 - **Switch Access:** the arrow button is a separate focus stop from the app row launch target. Every Row popup action, `"Reply"`, `"Send reply"`, `"Clear all"`, and every media button is a `>= 48 dp` focus stop with no swipe required.
-- **Large text (200 %):** Previews wrap cleanly to 2 lines without horizontal clipping. Badge shapes scale cleanly without covering row labels. Media card artwork and `ButtonGroup` stack vertically if buttons do not fit on one row.
+- **Large text (200 %):** Previews wrap to 2 lines without horizontal clipping. Badge shapes scale without covering row labels. Media card artwork and `ButtonGroup` stack vertically if buttons do not fit on one row.
 - **Reduced motion:** Preview appearances, badge updates, swipe-to-dismiss snap-backs, and media card appearance/collapse snap or crossfade without spring overshoot.
 - **RTL:** Previews, badges, relative timestamps, and Row popup actions mirror for RTL layout direction. Playback transport buttons (`Previous`, `Play/Pause`, `Next`) remain left-to-right per Android media convention.
 - **Summary:**
@@ -303,9 +312,9 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - **Listener service:** `NotificationListenerService` (`BIND_NOTIFICATION_LISTENER_SERVICE`), `onListenerConnected()`, `onListenerDisconnected()`, `getActiveNotifications()`, `getCurrentRanking()`, `cancelNotification(String key)` (API 21+), `getCurrentInterruptionFilter()` (API 21+), and static `requestRebind(ComponentName)` (API 24+). Confirmed.
 - **Settings intents:** `Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS` with `EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME` (API 30+), falling back to `ACTION_NOTIFICATION_LISTENER_SETTINGS` (API 22+) on API 29. Restricted settings on Android 13+ (API 33+) checked via `PackageManager.getInstallSourceInfo()` / `InstallSourceInfo.getPackageSource()`. Confirmed.
 - **Notification properties and styles:** `StatusBarNotification.getUser()`, `isClearable()`, `isOngoing()`, `getPostTime()`, `getGroupKey()`; `Notification.FLAG_GROUP_SUMMARY`, `FLAG_ONGOING_EVENT`, `FLAG_AUTO_CANCEL`, `VISIBILITY_SECRET`, `MessagingStyle`, `EXTRA_MESSAGES`, `EXTRA_PROGRESS`, `EXTRA_PROGRESS_MAX`, `EXTRA_PROGRESS_INDETERMINATE`, `EXTRA_MEDIA_SESSION`, `Notification.Action.getRemoteInputs()` + `RemoteInput.addResultsToIntent()`; `Ranking.getImportance()`, `Ranking.matchesInterruptionFilter()`. Android 16 (API 36) adds `Notification.ProgressStyle` and `FLAG_PROMOTED_ONGOING` for Live Updates (note: promoted Live Updates cannot carry `FLAG_GROUP_SUMMARY`). Confirmed. A `ProgressStyle` is read back with `Notification.Builder.recoverBuilder()`. `MetricStyle` and the system's AI summaries are not read.
-- **Sensitive notification redaction (Android 15+):** Android 15 introduced `RECEIVE_SENSITIVE_NOTIFICATIONS` (`signature|role`, covering `ROLE_HOME`) to stop untrusted listeners from reading OTPs and sensitive content. **Verify on API 37 emulator in M5:** whether stock Android 17 grants `RECEIVE_SENSITIVE_NOTIFICATIONS` automatically to third-party launchers holding `ROLE_HOME`, or still redacts certain notifications without a user override.
+- **Sensitive notification redaction (Android 15+):** Android 15 introduced `RECEIVE_SENSITIVE_NOTIFICATIONS` (`signature|role`, covering `ROLE_HOME`) to stop untrusted listeners from reading OTPs and sensitive content. **To verify on an API 37 emulator:** whether stock Android 17 grants `RECEIVE_SENSITIVE_NOTIFICATIONS` automatically to third-party launchers holding `ROLE_HOME`, or still redacts certain notifications without a user override.
 - **Media sessions:** `MediaSessionManager.getActiveSessions(ComponentName)` and `addOnActiveSessionsChangedListener` (API 21+) authorize non-system apps via an enabled `NotificationListenerService` component. `MediaController`, `PlaybackState`, and `MediaMetadata` expose playback state, actions, artwork bitmaps, and `sessionActivity`. Confirmed.
-- **Private Space (Android 15+):** `NotificationListenerService` receives private notifications only while the private user is unlocked, and `StatusBarNotification.getUser()` identifies the private `UserHandle` (matched via `LauncherApps.getLauncherUserInfo` / `USER_TYPE_PROFILE_PRIVATE`). **Verify on API 37 emulator in M5:** the exact delay between `ACTION_PROFILE_UNAVAILABLE` and `onNotificationRemoved` callbacks when Private Space locks, so our 1-second purge does not wait for individual removal callbacks.
+- **Private Space (Android 15+):** `NotificationListenerService` receives private notifications only while the private user is unlocked, and `StatusBarNotification.getUser()` identifies the private `UserHandle` (matched via `LauncherApps.getLauncherUserInfo` / `USER_TYPE_PROFILE_PRIVATE`). **To verify on an API 37 emulator:** the exact delay between `ACTION_PROFILE_UNAVAILABLE` and `onNotificationRemoved` callbacks when Private Space locks, so our 1-second purge does not wait for individual removal callbacks.
 
 ## 7. Data
 
@@ -347,7 +356,6 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 - Notification history persisted on disk.
 - Holding notifications back for a timed digest. The summary of §2.9 only counts what is there.
-- Notification snoozing.
 - Inline reply directly on Home rows without opening the Row popup.
 - Fetching remote album art over the network.
 - A persistent `"last played"` media card after a session ends.
@@ -371,5 +379,5 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - [MediaSessionManager (Android Developers)](https://developer.android.com/reference/android/media/session/MediaSessionManager)
 - [MediaController (Android Developers)](https://developer.android.com/reference/android/media/session/MediaController)
 - [Live Updates / Notification.ProgressStyle (Android Developers)](https://developer.android.com/develop/ui/views/notifications/live-update)
-- [Private Space — Support in launcher apps (Android Developers)](https://developer.android.com/about/versions/15/behavior-changes-all#private-space)
+- [Private Space: support in launcher apps (Android Developers)](https://developer.android.com/about/versions/15/behavior-changes-all#private-space)
 - [Restricted settings (Android Help / CDD)](https://support.google.com/android/answer/12623953)

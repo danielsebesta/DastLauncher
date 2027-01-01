@@ -1,6 +1,6 @@
 # Icon packs, themed icons and icon shape
 
-Functional spec for milestone M7. It follows the template and vocabulary in [README.md](README.md). Sources: behavior checked in reference launchers, the specs [customisation.md](customisation.md), [app-index-and-profiles.md](app-index-and-profiles.md) and [settings-backup-onboarding.md](settings-backup-onboarding.md), and official Android documentation (section 6 says what was confirmed). Everything here is free.
+This spec follows the template and vocabulary in [README.md](README.md). Sources: the specs [customisation.md](customisation.md), [app-index-and-profiles.md](app-index-and-profiles.md) and [settings-backup-onboarding.md](settings-backup-onboarding.md), and official Android documentation (section 6 says what was confirmed). Everything here is free.
 
 ## 1. Purpose
 
@@ -61,7 +61,7 @@ Words used in this spec:
 13. A mapping matches on package and activity only. The profile plays no part. A mapping that writes the activity in its short form (a leading dot) matches the same activity as the full name.
 14. A pack drawable is drawn at the icon size of the row. A vector is redrawn at that size. A bitmap is scaled, never cropped.
 15. If the drawable a pack names for an entry cannot be loaded, the pack counts as not matching that entry and the next source is used. The user sees no error.
-16. **Choice:** an app that no pack covers keeps its platform icon. DastLauncher draws no pack background, mask or recoloring behind it. Reason: most current packs ship none, a mixed list is honest, and the user can pick a drawable for any app by hand.
+16. **Choice:** an app that no pack covers keeps its platform icon. DastLauncher draws no pack background, mask or recoloring behind it. Reason: most current packs ship none, and the user can pick a drawable for any app by hand.
 17. A drawable that is itself an adaptive icon is treated as an app's adaptive icon: Icon shape (rule 31) applies to it. Every other pack drawable follows rule 34.
 18. What the chosen pack does not cover keeps the next source of rule 12, never the art of another installed pack. There is one exception: a list of several packs left by an early version or its backup still fills gaps in its old order until another source is chosen.
 
@@ -100,7 +100,7 @@ Words used in this spec:
       - The rows on screen (and the next few) go first and replace any older window that is still waiting.
       - The warmup of every listed app follows in small batches. It pauses whenever rows on screen ask, resumes where it stopped, and starts only once the shape and colors that Home draws with are known, so its icons are the ones Home asks for.
     - **First screen:** the icons of Home's first screen (at most 12 favorites, home-and-rail rule on coming back) are also held outside the size-limited cache, so they survive the image loader's own trim when Home goes to the background. They are dropped when the app is updated or forgotten, and under critical memory pressure (`TRIM_MEMORY_RUNNING_CRITICAL`, `TRIM_MEMORY_COMPLETE`).
-    - A private entry's icon is never held (app-index rule 63) (maintainer decision, 2026-12-21).
+    - A private entry's icon is never held (app-index rule 63).
 28. **Invalidation.** A pack whose version stamp (version code with last update time) has changed is read again. The old index and bitmaps are still used until the new index is ready, then both are replaced in one step. A pack that is uninstalled loses both at once. Neither case touches settings or per-app choices.
 29. **Guarantee:** a pack that is installed, updated or removed shows up on the Icons page within 1 s of the system event, or at the latest on the next return to Home. For the chosen pack, every visible icon is correct within 2 s of the event, with 300 apps and 5 000 mapped items on the reference emulator. Home never waits for a parse.
 
@@ -119,7 +119,7 @@ Words used in this spec:
     - The visible bounds are centered and scaled to fill the tile, at most 2.5×, so that a tiny drawing is not enlarged into a blur.
     - A drawing that fills its bounds (a square) is scaled to 88–100 %, so it looks as large as a round one.
 
-    As a result, icons drawn with wide margins or with no margins end up the same size (maintainer request, 2026-12-21). The plate uses `surfaceContainerHigh` ([customisation.md](customisation.md) rule 21), follows the effective theme live, and scales with the icon.
+    As a result, icons drawn with wide margins or with no margins end up the same size. The plate uses `surfaceContainerHigh` ([customisation.md](customisation.md) rule 21), follows the effective theme live, and scales with the icon.
 35a. **Web apps and pinned shortcuts**
     - A web app that the browser installs as a package (a WebAPK) is an ordinary app and needs nothing special.
     - A web app that the browser only pins is a shortcut. Its picture is read without the badge of the browser (`LauncherApps.getShortcutIconDrawable`, never the badged variant) and drawn like an app's:
@@ -127,8 +127,8 @@ Words used in this spec:
       - A plain picture stays whole on a plate (rule 35).
       - In the "Material You" look it becomes a glyph in the wallpaper's colors.
       - Contrast and inversion apply as well.
-    - A badge that a browser draws into the picture itself is not removed: nothing tells it apart from the picture, and cutting a corner would damage every other icon (maintainer decision, 2026-12-24).
-35b. **The app of a quick action** (maintainer decision, 2026-12-31). A shortcut row on Home, in the app list and in an open folder has a small icon of its app in the bottom end corner, because a picture such as a basket does not say which app it belongs to.
+    - A badge that a browser draws into the picture itself is not removed: nothing tells it apart from the picture, and cutting a corner would damage every other icon.
+35b. **The app of a quick action**. A shortcut row on Home, in the app list and in an open folder has a small icon of its app in the bottom end corner, because a picture such as a basket does not say which app it belongs to.
     - The small icon follows the same icon choice, icon style and shape as the app's own row. It is 40 % of the size of the large one, on a thin `surfaceContainerHighest` ring.
     - A web app that a browser pinned has none, because the browser says nothing about it. A shortcut is such a web app when it is only pinned (neither dynamic nor in the manifest) and its app opens any web page. An app that only the work profile has cannot be checked for that, so its pinned shortcuts count as web apps and TalkBack says only "Shortcut".
     - A work shortcut keeps the work badge in that corner.
@@ -141,15 +141,15 @@ Words used in this spec:
     - On Android 13 and later (API 33+), an entry whose adaptive icon has a monochrome layer shows that layer as a glyph on a plate. Its other layers are not drawn.
     - An entry without one, and every entry below API 33, shows a glyph lifted from its icon ([customisation.md](customisation.md) rule 21a).
     - A lifted glyph is computed once, from the icon drawn at one fixed size, and only the finished glyph is scaled.
-    - Whether an app's own monochrome layer is usable is also judged at that size. The steps depend on thresholds, so working at the shown size gave the list and the App sheet different glyphs of one icon.
-40. A themed glyph is drawn in `onSecondaryContainer` on a `secondaryContainer` plate ([customisation.md](customisation.md) rule 21), and follows the accent and the effective theme live. Every glyph source (a monochrome layer, a themed pack's glyph, a lifted or tonal glyph) is measured, centered by its own drawing and scaled to one size, with no further inset in the UI (maintainer feedback from the phone, 2026-12-20, 2026-12-21 and 2026-12-23):
+    - Whether an app's own monochrome layer is usable is also judged at that size. The steps depend on thresholds, so working at the shown size would give the list and the App sheet different glyphs of one icon.
+40. A themed glyph is drawn in `onSecondaryContainer` on a `secondaryContainer` plate ([customisation.md](customisation.md) rule 21), and follows the accent and the effective theme live. Every glyph source (a monochrome layer, a themed pack's glyph, a lifted or tonal glyph) is measured, centered by its own drawing and scaled to one size, with no further inset in the UI:
     - **What counts as the drawing:** pixels with at least a quarter of the strongest alpha, without specks. Faint leftovers of a removed plate and single stray pixels do not move the center or the size.
     - **Size:** the longer side of a thin drawing takes 58 % of the icon, and that of a dense one 53 %, so an outlined and a filled icon look the same size.
     - **Safe circle:** no pixel of the drawing reaches further from the center than 90 % of the radius that fits inside the notches of the chosen shape. A square box is not enough: the tips of an X lie in its corners. Square shapes use their own box instead.
     - The whole 108 dp layer is measured, not only the part a mask shows, so a layer drawn too large is scaled down instead of cut.
 
-    Reason: apps leave very different margins inside their monochrome layer (Google Drive's glyph covers about a third of its canvas), so a fixed inset on top of the layer drew some glyphs tiny (maintainer feedback, 2026-12-20). An entry with no monochrome layer uses a lifted glyph (rule 39). Bundled symbols and monograms use the same plate and tint as a themed glyph.
-41. Withdrawn: the themed look no longer depends on the Android version (rule 39).
+    Reason: apps leave very different margins inside their monochrome layer (Google Drive's glyph covers about a third of its canvas), so a fixed inset on top of the layer would draw some glyphs tiny. An entry with no monochrome layer uses a lifted glyph (rule 39). Bundled symbols and monograms use the same plate and tint as a themed glyph.
+41. Reserved. The themed look does not depend on the Android version (rule 39).
 42. A themed pack is a pack that declares the themed signature (section 6). Its drawables are glyphs and are drawn as in rule 40, and its row has the tag "Themed".
 43. The order is: the entry's choice, the chosen pack (a themed pack's glyph is tinted, an ordinary pack's art is used as it is), the platform's monochrome layer, then a glyph lifted from the icon. So an ordinary pack's art has priority over the monochrome layer.
 44. A drawable from a themed pack follows rule 42. A drawable from an ordinary pack is never tinted. "System default" follows the chosen source, the shape and the icon style (rule 43). "Original colors" in "Adjust icon" ([customisation.md](customisation.md) rule 23a) gives one app its color icon back.
@@ -165,7 +165,7 @@ Words used in this spec:
 46. The picker is described in [customisation.md](customisation.md) rules 22–25. It is offered for personal and work entries and never for a private one. A choice is saved at once ([customisation.md](customisation.md) rule 24). "Reset icon" and "System default" both delete the reference.
 47. A pack drawable is stored as the pack's package and the drawable's name. The pack does not have to be the chosen one. If the pack is removed, the reference is kept ([app-index-and-profiles.md](app-index-and-profiles.md) rule 37) and the entry shows its Automatic icon until the pack returns.
 48. Not built yet: a picked image as an icon (section 9).
-49. Rules 49 to 53 described search and a grid of every pack drawable in the picker. They are not built yet (section 9).
+49. Search and a grid of every pack drawable in the picker (rules 49 to 53) are not built yet (section 9).
 
 ### 2.9 Failures and edge cases
 
@@ -332,15 +332,15 @@ What is confirmed and what is not:
 ## 10. Open questions
 
 1. **Pack author.** Settled: a pack shows its label only (rule 4).
-2. **Platform icons on disk.** Rule 27 keeps them in memory only, so a cold start reads about 300 icons from the system. *Recommended:* measure in M7 on the maintainer's phone. Add a disk cache of platform icons for personal and work entries only if the cold start is slower than the label cache's.
+2. **Platform icons on disk.** Rule 27 keeps them in memory only, so a cold start reads about 300 icons from the system. *Recommended:* measure on a phone. Add a disk cache of platform icons for personal and work entries only if the cold start is slower than the label cache's.
 3. **Picker search.** Open until the search is built.
 4. **Signature set.** Seven strings are declared, each in two forms (rule 1 and section 6). *Recommended:* ship these. Add one only when a real pack fails to appear, and keep a test per string.
-5. **Badge for private and clone entries.** It is not confirmed whether `getUserBadgedIcon` badges them. *Recommended:* test on an Android 15 and an Android 16 emulator in M8. If it does not, show those entries' platform icon from `getBadgedIcon` unchanged and skip the pack for them.
+5. **Badge for private and clone entries.** It is not confirmed whether `getUserBadgedIcon` badges them. *Recommended:* test on an Android 15 and an Android 16 emulator. If it does not, show those entries' platform icon from `getBadgedIcon` unchanged and skip the pack for them.
 6. **Automatic theming of apps with no monochrome layer.** Settled: DastLauncher lifts a glyph itself (rule 39).
 
 ## 11. Pack conventions (implementation)
 
-These clauses extend section 2 for milestone M7 Wave 2. Together with the behavior above, they are the contract in `docs/specs/icon-packs.md`.
+These clauses extend section 2.
 
 1. **Manifest.** `data/icons` declares every signature in section 6, including `com.fede.launcher.THEME_ICONPACK`, each as an action and as a main intent with that category. The merged app manifest is audited with `tools/check-merged-manifest.ps1`.
 
@@ -356,6 +356,6 @@ These clauses extend section 2 for milestone M7 Wave 2. Together with the behavi
 
 7. **Built-in icon sources.** `IconSourcePreset` in `data/icons` lists the two built-in sources: `material_you` (themed glyphs, the default) and `original` (the apps' own icons, shown as "Default"). The Icons page shows them under "Icon style".
 
-## Missing icons
+## 12. Missing icons
 
 When a pack is selected, Missing icons lists visible apps without usable artwork across the configured pack order. A valid per-app choice takes precedence. Selecting an app opens the replacement picker and offers Undo after a successful change. Hidden, archived, paused and Private Space apps stay out of the list.

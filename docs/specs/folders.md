@@ -2,7 +2,7 @@
 
 This spec says what home does with folders: the folder row, and how the Folder sheet and the folder picker of the App
 sheet reach the library. It narrows [app-popup.md](app-popup.md) section 2.7 (rules 33–40) and
-[home-and-rail.md](home-and-rail.md) rule 12. Where they differ, those two win and this file is wrong.
+[home-and-rail.md](home-and-rail.md) rule 12. Where they differ, those two win.
 
 ## 1. Purpose
 
@@ -79,7 +79,7 @@ A folder groups apps into one named favorites row, so a set of related apps take
 6. Swiping an app member opens its Row popup while the finger moves. Moving back or a cancel folds it. Closing it
    leaves the sheet open and unchanged. In Edit apps the swipe does nothing. TalkBack offers the same as an action.
 
-## 5. Not yet
+## 5. Not built yet
 
 - Undo after the last member is removed or the folder is deleted (app-popup rule 39): the sheet closes without one.
 - Folders in the app list.

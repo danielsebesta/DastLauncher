@@ -1,6 +1,6 @@
 # Glance header
 
-Functional spec for milestone M5. It follows the template and vocabulary in [README.md](README.md). Source: official Android documentation (section 6 and Platform references).
+This spec follows the template and vocabulary in [README.md](README.md). Source: official Android documentation (section 6 and Platform references).
 
 ## 1. Purpose
 
@@ -38,7 +38,7 @@ Tapping the time, date or slot opens the right app at once. The header does not 
    - Lines 3 to 5 collapse to zero height when they have nothing to show.
    - **One item, one geometry:** the date, battery, steps, Do Not Disturb moon, slot, Bluetooth device and Bluetooth access are all drawn by the same `GlanceItem`.
      - An item is an optional icon and then the text, with a 4 dp gap. All icons have one size (`Sizes.GlanceIcon`, 20 dp, growing with the font). The icon is centered on the first line of the text, also when the text wraps.
-     - Items on one line are 12 dp apart and lines are 4 dp apart, so the header reads as one block (maintainer decision, 2026-12-30; before, 16 dp and 12 dp). The spacing always comes from the same item padding, so no item adds its own.
+     - Items on one line are 12 dp apart and lines are 4 dp apart, so the header reads as one block. The spacing always comes from the same item padding, so no item adds its own.
      - The visible item stays compact. Its touch area grows to 48 dp where no other item is in the way; between two lines, the nearer one gets the touch.
      - The battery icon fills in eight steps with the charge.
      - The moon is on the date line, so the slot and the Bluetooth device always start at the same edge and have the full width.
@@ -82,18 +82,18 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 
 ### 2.5 Weather integration (optional, no network)
 
-18. DastLauncher declares no `INTERNET` permission and no location permission (the ban stays, decided 2026-12-12). Weather is **Off by default** and comes only from an installed weather app that implements the local broadcast contract in [weather-provider.md](../weather-provider.md). DastLauncher never fetches weather itself and draws no forecast of its own: tapping the weather opens the weather app (rule 6).
+18. DastLauncher declares no `INTERNET` permission and no location permission. Weather is **Off by default** and comes only from an installed weather app that implements the local broadcast contract in [weather-provider.md](../weather-provider.md). DastLauncher never fetches weather itself and draws no forecast of its own: tapping the weather opens the weather app (rule 6).
 19. The exported receiver listens for `dev.sebesta.dastlauncher.action.WEATHER_UPDATE` without a sender permission, so any installed provider can reach it. Package visibility uses the existing launcher intent query. There is no per-app weather `<queries>` list, because any installed app may send the broadcast.
 20. When the user turns weather On in settings, they may pick one trusted provider app (or leave it as any app). Enabling needs no extra permission. Android cannot authenticate a broadcast sender, so the optional shared token is the real protection, and the package name is only a routing label.
 21. Weather reads: the current temperature (formatted in the chosen unit), a condition icon mapped to a local Material vector icon, and the `updatedAt` timestamp. A short place label may be shown. Location coordinates are never stored on disk.
 22. Data older than 3 hours is treated as stale. It is left out of Line 2 on Home (so Home never shows misleading old weather) and marked `"Outdated. Open the weather app."` in Settings.
 
-### 2.6 Bluetooth device line (queue item 24)
+### 2.6 Bluetooth device line
 
 - **Off by default.** The home menu sheet has a "Bluetooth device" switch. Turning it on asks for
   `BLUETOOTH_CONNECT` on Android 12+ (below that, the normal `BLUETOOTH` permission, capped at API 30,
   needs no prompt). No scanning, no location, no `INTERNET`: only devices that are already connected are named.
-  The same sheet opens from Settings > Clock and header.
+  The same sheet opens from Settings > Clock & header.
 - **Access.** The setup guide asks once and turns the switch on when access is granted. Later, while the switch is on and access is missing, line 5 reads "Allow
   Bluetooth access" and a tap asks for it. After a denial that Android no longer asks about, the tap and
   the sheet's access row open the app info instead.
@@ -152,7 +152,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 
 ### 2.7 Steps
 
-- **Off by default.** The home menu and Settings > Clock and header have a "Steps" switch with the line "Today's steps from Health
+- **Off by default.** The home menu and Settings > Clock & header have a "Steps" switch with the line "Today's steps from Health
   Connect". It is offered only where Health Connect is part of the system (Android 14 and newer). Elsewhere the switch,
   its search result and the item do not exist.
 - **Place.** The number follows the date on the same line, behind the Material Symbols "steps" shoe: "Tue, Dec 22" and "6,240 steps". When the
@@ -177,7 +177,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
   holds it does not print it. Only the switch is stored, and it is not part of a backup, because the new phone has to
   ask again.
 
-### 2.8 Inline permission handling (not a top banner)
+### 2.8 Inline permission handling
 
 23. **Fresh install:** Next event defaults to **Off**. This spec owns the default and overrides the table in `settings-backup-onboarding.md` §4, so a fresh install never shows a permission prompt on Home. Allowing the calendar in the setup guide turns it on. Alarm and Battery default to **On** and need no runtime permission.
 24. **Missing calendar permission when Next event is On** (for example, after `READ_CALENDAR` is revoked in system settings, or after importing a backup with Next event On):
@@ -272,7 +272,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 ## 10. Open questions
 
-1. **Next event default (Off vs On).** An early draft had `"Next event: On"`, but the settings spec requires no permission prompts until the user enables a feature that needs a permission. *Recommended:* default **Off** here (this spec owns the default), so the first run never shows a calendar permission card until requested.
+1. **Next event default (Off vs On).** The settings spec requires no permission prompts until the user enables a feature that needs a permission. *Recommended:* default **Off** here (this spec owns the default), so the first run never shows a calendar permission card until requested.
 2. **Weather data-sharing contract.** Settled: weather apps push the JSON broadcast in [weather-provider.md](../weather-provider.md). DastLauncher never pulls from a provider `ContentProvider` and never uses the network.
 3. **Non-clock apps that use `setAlarmClock()`.** Some reminder or automation apps use `setAlarmClock()` and show up in `AlarmManager.getNextAlarmClock()`. *Recommended:* show `getNextAlarmClock()` as it is in 1.0, and add an optional package filter only if testing shows real clutter.
 
@@ -282,5 +282,5 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - [AlarmManager (Android Developers)](https://developer.android.com/reference/android/app/AlarmManager)
 - [AlarmClock (Android Developers)](https://developer.android.com/reference/android/provider/AlarmClock)
 - [Monitor the battery level and charging state (Android Developers)](https://developer.android.com/training/monitoring-device-state/battery-monitoring)
-- [Notification (Android Developers — EXTRA_CHRONOMETER_COUNT_DOWN)](https://developer.android.com/reference/android/app/Notification#EXTRA_CHRONOMETER_COUNT_DOWN)
+- [Notification (Android Developers, EXTRA_CHRONOMETER_COUNT_DOWN)](https://developer.android.com/reference/android/app/Notification#EXTRA_CHRONOMETER_COUNT_DOWN)
 - [Material 3 MotionScheme (Android Developers)](https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme)

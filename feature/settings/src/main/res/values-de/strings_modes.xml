@@ -70,7 +70,7 @@
     <item quantity="one">Blendet %1$d App aus</item>
     <item quantity="other">Blendet %1$d Apps aus</item>
   </plurals>
-    <string name="settings_modes_none">Kein Modus</string>
+    <string name="settings_modes_none">Normal</string>
     <string name="settings_modes_none_summary">Bis der nächste Modus beginnt</string>
     <string name="settings_modes_follow_schedule">Nach Zeitplan</string>
     <string name="settings_modes_follow_dnd">Nach „Bitte nicht stören“</string>

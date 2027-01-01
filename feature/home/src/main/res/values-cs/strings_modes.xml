@@ -2,7 +2,7 @@
 <resources>
   <string name="home_mode_on">Zapnut režim %1$s</string>
   <string name="home_mode_unknown_tag">K tomuto štítku není přiřazen žádný režim</string>
-  <string name="home_mode_pinned">Režim %1$s je připnutý. Pokud chcete používat NFC štítky, zvolte „Bez režimu“.</string>
+  <string name="home_mode_pinned">Režim %1$s je připnutý. Pokud chcete používat NFC štítky, zvolte „Normální“.</string>
   <string name="home_mode_switcher">Režim: %1$s</string>
   <string name="home_mode_switcher_title">Režim</string>
   <string name="home_mode_active">Aktivní</string>
@@ -12,7 +12,7 @@
   <string name="home_mode_active_dnd">Aktivní, Nerušit</string>
   <string name="home_mode_active_schedule">Aktivní, plán</string>
   <string name="home_mode_pinned_summary">Připnuto, dokud to nezměníte</string>
-  <string name="home_mode_none">Bez režimu</string>
+  <string name="home_mode_none">Normální</string>
   <string name="home_mode_none_summary">Dokud nezačne další režim</string>
   <string name="home_mode_follow_schedule">Podle plánu</string>
   <string name="home_mode_follow_dnd">Podle režimu Nerušit</string>

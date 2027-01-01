@@ -2,7 +2,7 @@
 <resources>
     <string name="home_mode_on">Modus %1$s staat aan</string>
     <string name="home_mode_unknown_tag">Aan deze tag is geen modus gekoppeld</string>
-    <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies ‘Geen modus’ om NFC-tags te gebruiken.</string>
+    <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies ‘Normaal’ om NFC-tags te gebruiken.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="home_mode_switcher_title">Modus</string>
     <string name="home_mode_active">Actief</string>
@@ -12,7 +12,7 @@
     <string name="home_mode_active_dnd">Actief, Niet storen</string>
     <string name="home_mode_active_schedule">Actief, schema</string>
     <string name="home_mode_pinned_summary">Vastgezet tot je dit wijzigt</string>
-    <string name="home_mode_none">Geen modus</string>
+    <string name="home_mode_none">Normaal</string>
     <string name="home_mode_none_summary">Tot de volgende modus begint</string>
     <string name="home_mode_follow_schedule">Schema volgen</string>
     <string name="home_mode_follow_dnd">Niet storen volgen</string>

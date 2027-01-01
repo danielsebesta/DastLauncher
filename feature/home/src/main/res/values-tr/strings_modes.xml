@@ -2,7 +2,7 @@
 <resources>
     <string name="home_mode_on">%1$s modu açık</string>
     <string name="home_mode_unknown_tag">Bu etikete bağlı bir mod yok</string>
-    <string name="home_mode_pinned">%1$s sabitlendi. NFC etiketlerini kullanmak için Mod yok seçeneğini belirleyin.</string>
+    <string name="home_mode_pinned">%1$s sabitlendi. NFC etiketlerini kullanmak için Normal seçeneğini belirleyin.</string>
     <string name="home_mode_switcher">Mod: %1$s</string>
     <string name="home_mode_switcher_title">Mod</string>
     <string name="home_mode_active">Etkin</string>
@@ -12,7 +12,7 @@
     <string name="home_mode_active_dnd">Etkin, Rahatsız Etmeyin</string>
     <string name="home_mode_active_schedule">Etkin, zamanlama</string>
     <string name="home_mode_pinned_summary">Siz değiştirene kadar sabit kalır</string>
-    <string name="home_mode_none">Mod yok</string>
+    <string name="home_mode_none">Normal</string>
     <string name="home_mode_none_summary">Sonraki mod başlayana kadar</string>
     <string name="home_mode_follow_schedule">Zamanlamayı izle</string>
     <string name="home_mode_follow_dnd">Rahatsız Etmeyin’i izle</string>

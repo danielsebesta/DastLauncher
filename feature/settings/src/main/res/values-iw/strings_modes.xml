@@ -73,7 +73,7 @@
     <item quantity="two">מסתיר שתי אפליקציות</item>
     <item quantity="other">מסתיר %1$d אפליקציות</item>
   </plurals>
-    <string name="settings_modes_none">ללא מצב</string>
+    <string name="settings_modes_none">רגיל</string>
     <string name="settings_modes_none_summary">עד שהמצב הבא יתחיל</string>
     <string name="settings_modes_follow_schedule">לפי לוח הזמנים</string>
     <string name="settings_modes_follow_dnd">לפי ״נא לא להפריע״</string>

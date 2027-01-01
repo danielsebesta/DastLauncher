@@ -70,7 +70,7 @@
     <item quantity="one">Hides %1$d app</item>
     <item quantity="other">Hides %1$d apps</item>
   </plurals>
-    <string name="settings_modes_none">No mode</string>
+    <string name="settings_modes_none">Normal</string>
     <string name="settings_modes_none_summary">Until the next mode starts</string>
     <string name="settings_modes_follow_schedule">Follow schedule</string>
     <string name="settings_modes_follow_dnd">Follow Do Not Disturb</string>

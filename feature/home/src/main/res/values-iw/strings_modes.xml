@@ -2,7 +2,7 @@
 <resources>
     <string name="home_mode_on">מצב %1$s פעיל</string>
     <string name="home_mode_unknown_tag">אין מצב המשויך לתג הזה</string>
-    <string name="home_mode_pinned">מצב %1$s מוצמד. כדי להשתמש בתגי NFC, בחרו ״ללא מצב״.</string>
+    <string name="home_mode_pinned">מצב %1$s מוצמד. כדי להשתמש בתגי NFC, בחרו ״רגיל״.</string>
     <string name="home_mode_switcher">מצב: %1$s</string>
     <string name="home_mode_switcher_title">מצב</string>
     <string name="home_mode_active">פעיל</string>
@@ -12,7 +12,7 @@
     <string name="home_mode_active_dnd">פעיל, נא לא להפריע</string>
     <string name="home_mode_active_schedule">פעיל, לפי לוח זמנים</string>
     <string name="home_mode_pinned_summary">מוצמד עד שתשנו</string>
-    <string name="home_mode_none">ללא מצב</string>
+    <string name="home_mode_none">רגיל</string>
     <string name="home_mode_none_summary">עד שהמצב הבא יתחיל</string>
     <string name="home_mode_follow_schedule">לפי לוח הזמנים</string>
     <string name="home_mode_follow_dnd">לפי ״נא לא להפריע״</string>

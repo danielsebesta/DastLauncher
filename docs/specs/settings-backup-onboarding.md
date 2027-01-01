@@ -172,12 +172,12 @@ A note that repeats the title is left out. A row has no values joined with dots,
 25f.2. **Focus timer.** The Home mode switcher pins a mode indefinitely or starts it for one or two hours. When the timer ends, automatic activation is evaluated again. A manual pin or timer takes priority over NFC, then Do Not Disturb, then a time schedule. Apps hidden by the active mode stay out of app and shortcut results. New eligible notifications from those apps go to the quiet summary. Urgent alerts, conversations and app exceptions that keep notifications in the shade retain their original delivery.
     While a mode with a known end is on, Home shows it under the date, for example "Detox until 2:00 PM" ([glance-header.md](glance-header.md) rule 3). The end is known for a timer and for a schedule that stops within a day; a later end would need a date too. A mode higher in the list ends the one below it when its own schedule starts. A pinned mode, an NFC tag and Do Not Disturb have none, so they show no line. The mode switcher also says when a timer ends, and calls only a mode without a timer pinned.
 
-    **No mode**. The first choice in the Home mode switcher and in Settings shows the normal Home with all apps.
+    **Normal**. The first choice in the Home mode switcher and in Settings shows the normal Home with all apps.
     - It holds against a running schedule and Do Not Disturb. It ends when the next schedule starts, or when Do Not Disturb turns on again and a mode follows it. Tapping the NFC tag of a mode also ends it and starts that mode.
-    - Saving or deleting a mode while "No mode" is chosen counts the next start again.
+    - Saving or deleting a mode while "Normal" is chosen counts the next start again.
     - The last choice, "Follow schedule", hands the modes back to the schedule, Do Not Disturb and NFC tags. It shows only when a mode has a schedule or follows Do Not Disturb. With Do Not Disturb alone it is called "Follow Do Not Disturb".
-    - Without such modes, "No mode" only removes the pin.
-    - The end of "No mode" and of a focus timer is checked against the clock at least once a minute while the phone is awake, so sleep does not delay it.
+    - Without such modes, "Normal" only removes the pin.
+    - The end of "Normal" and of a focus timer is checked against the clock at least once a minute while the phone is awake, so sleep does not delay it.
 
     **Leaving a mode.** On Home and in Settings, a choice that ends a mode that hides apps first shows the breathing pause of the "Pause before opening" setting, for as long as that setting says. The pause cannot be skipped: "Leave mode" works only when it ends. "Stay in mode", Back and Home keep the mode. If the mode ends or changes during the pause, the pause closes and the choice is dropped. This includes a mode pinned without a timer. There is no pause for a mode that hides no apps, for picking the same mode again, or for "Follow schedule" while the schedule of the mode is running, because the mode stays on.
 

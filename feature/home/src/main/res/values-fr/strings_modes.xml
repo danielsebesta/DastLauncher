@@ -2,7 +2,7 @@
 <resources>
   <string name="home_mode_on">Mode %1$s activé</string>
   <string name="home_mode_unknown_tag">Aucun mode n\'est associé à ce tag</string>
-  <string name="home_mode_pinned">%1$s est épinglé. Choisissez Aucun mode pour utiliser les tags NFC.</string>
+  <string name="home_mode_pinned">%1$s est épinglé. Choisissez Normal pour utiliser les tags NFC.</string>
   <string name="home_mode_switcher">Mode\u00A0: %1$s</string>
   <string name="home_mode_switcher_title">Mode</string>
   <string name="home_mode_active">Actif</string>
@@ -12,7 +12,7 @@
   <string name="home_mode_active_dnd">Actif, Ne pas déranger</string>
   <string name="home_mode_active_schedule">Actif, planifié</string>
   <string name="home_mode_pinned_summary">Épinglé jusqu\'à ce que vous le changiez</string>
-  <string name="home_mode_none">Aucun mode</string>
+  <string name="home_mode_none">Normal</string>
   <string name="home_mode_none_summary">Jusqu\'au début du prochain mode</string>
   <string name="home_mode_follow_schedule">Suivre les horaires</string>
   <string name="home_mode_follow_dnd">Suivre Ne pas déranger</string>

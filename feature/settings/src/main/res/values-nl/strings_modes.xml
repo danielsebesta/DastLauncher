@@ -70,7 +70,7 @@
     <item quantity="one">Verbergt %1$d app</item>
     <item quantity="other">Verbergt %1$d apps</item>
   </plurals>
-    <string name="settings_modes_none">Geen modus</string>
+    <string name="settings_modes_none">Normaal</string>
     <string name="settings_modes_none_summary">Tot de volgende modus begint</string>
     <string name="settings_modes_follow_schedule">Schema volgen</string>
     <string name="settings_modes_follow_dnd">Niet storen volgen</string>

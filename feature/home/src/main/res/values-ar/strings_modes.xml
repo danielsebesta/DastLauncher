@@ -2,7 +2,7 @@
 <resources>
     <string name="home_mode_on">وضع %1$s مفعّل</string>
     <string name="home_mode_unknown_tag">لا يوجد وضع مرتبط بهذه البطاقة</string>
-    <string name="home_mode_pinned">وضع %1$s مثبّت. اختر «بلا وضع» لاستخدام بطاقات NFC.</string>
+    <string name="home_mode_pinned">وضع %1$s مثبّت. اختر «عادي» لاستخدام بطاقات NFC.</string>
     <string name="home_mode_switcher">الوضع: %1$s</string>
     <string name="home_mode_switcher_title">الوضع</string>
     <string name="home_mode_active">نشط</string>
@@ -12,7 +12,7 @@
     <string name="home_mode_active_dnd">نشط، عدم الإزعاج</string>
     <string name="home_mode_active_schedule">نشط، حسب الجدول</string>
     <string name="home_mode_pinned_summary">مثبّت حتى تغيّره</string>
-    <string name="home_mode_none">بلا وضع</string>
+    <string name="home_mode_none">عادي</string>
     <string name="home_mode_none_summary">حتى يبدأ الوضع التالي</string>
     <string name="home_mode_follow_schedule">اتباع الجدول</string>
     <string name="home_mode_follow_dnd">اتباع «عدم الإزعاج»</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="home_mode_on">A(z) %1$s mód bekapcsolva</string>
     <string name="home_mode_unknown_tag">Ehhez a címkéhez nincs mód rendelve</string>
-    <string name="home_mode_pinned">A(z) %1$s rögzítve van. Az NFC-címkék használatához válassza a Nincs mód lehetőséget.</string>
+    <string name="home_mode_pinned">A(z) %1$s rögzítve van. Az NFC-címkék használatához válassza a Normál lehetőséget.</string>
     <string name="home_mode_switcher">Mód: %1$s</string>
     <string name="home_mode_switcher_title">Mód</string>
     <string name="home_mode_active">Aktív</string>
@@ -12,7 +12,7 @@
     <string name="home_mode_active_dnd">Aktív, Ne zavarjanak</string>
     <string name="home_mode_active_schedule">Aktív, ütemezés</string>
     <string name="home_mode_pinned_summary">Rögzítve, amíg meg nem változtatja</string>
-    <string name="home_mode_none">Nincs mód</string>
+    <string name="home_mode_none">Normál</string>
     <string name="home_mode_none_summary">A következő mód kezdetéig</string>
     <string name="home_mode_follow_schedule">Ütemezés követése</string>
     <string name="home_mode_follow_dnd">A Ne zavarjanak követése</string>

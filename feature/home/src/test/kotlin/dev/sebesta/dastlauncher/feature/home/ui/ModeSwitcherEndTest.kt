@@ -43,7 +43,7 @@ class ModeSwitcherEndTest {
     fun followingIsOfferedOnlyWhenSomethingSwitchesModes() {
         show(endsAt = null)
 
-        compose.onNodeWithText("No mode").assertExists()
+        compose.onNodeWithText("Normal").assertExists()
         compose.onNodeWithText("Follow", substring = true).assertDoesNotExist()
     }
 
@@ -58,7 +58,7 @@ class ModeSwitcherEndTest {
     fun noModeStaysChosenUntilTheNextModeStarts() {
         show(endsAt = null, automation = ModeAutomation.Schedule, manual = LauncherModes.NO_MODE)
 
-        compose.onNodeWithText("No mode").assertIsSelected()
+        compose.onNodeWithText("Normal").assertIsSelected()
         compose.onNodeWithText("Until the next mode starts").assertExists()
         compose.onNodeWithText("Follow schedule").assertIsNotSelected()
     }

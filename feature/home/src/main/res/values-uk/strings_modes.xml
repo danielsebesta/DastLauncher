@@ -2,7 +2,7 @@
 <resources>
   <string name="home_mode_on">Увімкнено режим %1$s</string>
   <string name="home_mode_unknown_tag">До цієї мітки не прив\'язано жодного режиму</string>
-  <string name="home_mode_pinned">Режим %1$s закріплено. Виберіть «Без режиму», щоб користуватися мітками NFC.</string>
+  <string name="home_mode_pinned">Режим %1$s закріплено. Виберіть «Звичайний», щоб користуватися мітками NFC.</string>
   <string name="home_mode_switcher">Режим: %1$s</string>
   <string name="home_mode_switcher_title">Режим</string>
   <string name="home_mode_active">Активний</string>
@@ -12,7 +12,7 @@
   <string name="home_mode_active_dnd">Активний, Не турбувати</string>
   <string name="home_mode_active_schedule">Активний за розкладом</string>
   <string name="home_mode_pinned_summary">Закріплено, доки ви це не зміните</string>
-  <string name="home_mode_none">Без режиму</string>
+  <string name="home_mode_none">Звичайний</string>
   <string name="home_mode_none_summary">Доки не почнеться наступний режим</string>
   <string name="home_mode_follow_schedule">За розкладом</string>
   <string name="home_mode_follow_dnd">За режимом «Не турбувати»</string>

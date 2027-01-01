@@ -70,7 +70,7 @@
     <item quantity="one">%1$d uygulamayı gizler</item>
     <item quantity="other">%1$d uygulamayı gizler</item>
   </plurals>
-    <string name="settings_modes_none">Mod yok</string>
+    <string name="settings_modes_none">Normal</string>
     <string name="settings_modes_none_summary">Sonraki mod başlayana kadar</string>
     <string name="settings_modes_follow_schedule">Zamanlamayı izle</string>
     <string name="settings_modes_follow_dnd">Rahatsız Etmeyin’i izle</string>

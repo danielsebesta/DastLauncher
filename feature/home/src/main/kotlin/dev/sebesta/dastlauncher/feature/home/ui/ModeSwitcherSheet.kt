@@ -44,8 +44,10 @@ internal fun ModeSwitcherRow(
     modifier: Modifier = Modifier,
 ) {
     SettingsNavigationRow(
-        title = state.activeModeName?.let { stringResource(R.string.home_mode_switcher, it) }
-            ?: stringResource(R.string.home_mode_none),
+        title = stringResource(
+            R.string.home_mode_switcher,
+            state.activeModeName ?: stringResource(R.string.home_mode_none),
+        ),
         summary = modeSwitcherSummary(state),
         onClick = onClick,
         modifier = modifier,

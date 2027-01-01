@@ -73,7 +73,7 @@
     <item quantity="many">Masque %1$d applis</item>
     <item quantity="other">Masque %1$d applis</item>
   </plurals>
-  <string name="settings_modes_none">Aucun mode</string>
+  <string name="settings_modes_none">Normal</string>
   <string name="settings_modes_none_summary">Jusqu\'au début du prochain mode</string>
   <string name="settings_modes_follow_schedule">Suivre les horaires</string>
   <string name="settings_modes_follow_dnd">Suivre Ne pas déranger</string>

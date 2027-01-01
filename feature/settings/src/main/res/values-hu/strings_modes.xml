@@ -70,7 +70,7 @@
     <item quantity="one">%1$d alkalmazást rejt el</item>
     <item quantity="other">%1$d alkalmazást rejt el</item>
   </plurals>
-    <string name="settings_modes_none">Nincs mód</string>
+    <string name="settings_modes_none">Normál</string>
     <string name="settings_modes_none_summary">A következő mód kezdetéig</string>
     <string name="settings_modes_follow_schedule">Ütemezés követése</string>
     <string name="settings_modes_follow_dnd">A Ne zavarjanak követése</string>

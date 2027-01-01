@@ -2,7 +2,7 @@
 <resources>
   <string name="home_mode_on">Modo %1$s ativado</string>
   <string name="home_mode_unknown_tag">Nenhum modo está vinculado a esta tag</string>
-  <string name="home_mode_pinned">%1$s está fixado. Escolha Sem modo para usar tags NFC.</string>
+  <string name="home_mode_pinned">%1$s está fixado. Escolha Normal para usar tags NFC.</string>
   <string name="home_mode_switcher">Modo: %1$s</string>
   <string name="home_mode_switcher_title">Modo</string>
   <string name="home_mode_active">Ativo</string>
@@ -12,7 +12,7 @@
   <string name="home_mode_active_dnd">Ativo, Não perturbe</string>
   <string name="home_mode_active_schedule">Ativo, programado</string>
   <string name="home_mode_pinned_summary">Fixado até você mudar</string>
-  <string name="home_mode_none">Sem modo</string>
+  <string name="home_mode_none">Normal</string>
   <string name="home_mode_none_summary">Até o próximo modo começar</string>
   <string name="home_mode_follow_schedule">Seguir a programação</string>
   <string name="home_mode_follow_dnd">Seguir o Não perturbe</string>

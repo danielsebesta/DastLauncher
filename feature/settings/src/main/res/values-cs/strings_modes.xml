@@ -76,7 +76,7 @@
     <item quantity="many">Skryje %1$d aplikace</item>
     <item quantity="other">Skryje %1$d aplikací</item>
   </plurals>
-  <string name="settings_modes_none">Bez režimu</string>
+  <string name="settings_modes_none">Normální</string>
   <string name="settings_modes_none_summary">Dokud nezačne další režim</string>
   <string name="settings_modes_follow_schedule">Podle plánu</string>
   <string name="settings_modes_follow_dnd">Podle režimu Nerušit</string>

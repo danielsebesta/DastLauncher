@@ -76,7 +76,7 @@
     <item quantity="many">Ukrywa %1$d aplikacji</item>
     <item quantity="other">Ukrywa %1$d aplikacji</item>
   </plurals>
-  <string name="settings_modes_none">Bez trybu</string>
+  <string name="settings_modes_none">Normalny</string>
   <string name="settings_modes_none_summary">Do rozpoczęcia następnego trybu</string>
   <string name="settings_modes_follow_schedule">Zgodnie z harmonogramem</string>
   <string name="settings_modes_follow_dnd">Zgodnie z „Nie przeszkadzać”</string>

@@ -73,7 +73,7 @@
     <item quantity="many">Oculta %1$d apps</item>
     <item quantity="other">Oculta %1$d apps</item>
   </plurals>
-  <string name="settings_modes_none">Sem modo</string>
+  <string name="settings_modes_none">Normal</string>
   <string name="settings_modes_none_summary">Até o próximo modo começar</string>
   <string name="settings_modes_follow_schedule">Seguir a programação</string>
   <string name="settings_modes_follow_dnd">Seguir o Não perturbe</string>

@@ -76,7 +76,7 @@
     <item quantity="many">Приховує %1$d додатків</item>
     <item quantity="other">Приховує %1$d додатка</item>
   </plurals>
-  <string name="settings_modes_none">Без режиму</string>
+  <string name="settings_modes_none">Звичайний</string>
   <string name="settings_modes_none_summary">Доки не почнеться наступний режим</string>
   <string name="settings_modes_follow_schedule">За розкладом</string>
   <string name="settings_modes_follow_dnd">За режимом «Не турбувати»</string>

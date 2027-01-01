@@ -73,7 +73,7 @@
     <item quantity="many">Nasconde %1$d app</item>
     <item quantity="other">Nasconde %1$d app</item>
   </plurals>
-  <string name="settings_modes_none">Nessuna modalità</string>
+  <string name="settings_modes_none">Normale</string>
   <string name="settings_modes_none_summary">Fino all\'inizio della prossima modalità</string>
   <string name="settings_modes_follow_schedule">Segui gli orari</string>
   <string name="settings_modes_follow_dnd">Segui Non disturbare</string>

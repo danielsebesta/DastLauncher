@@ -2,7 +2,7 @@
 <resources>
   <string name="home_mode_on">Włączono tryb %1$s</string>
   <string name="home_mode_unknown_tag">Do tego tagu nie przypisano żadnego trybu</string>
-  <string name="home_mode_pinned">Tryb %1$s jest przypięty. Wybierz „Bez trybu”, żeby korzystać z tagów NFC.</string>
+  <string name="home_mode_pinned">Tryb %1$s jest przypięty. Wybierz „Normalny”, żeby korzystać z tagów NFC.</string>
   <string name="home_mode_switcher">Tryb: %1$s</string>
   <string name="home_mode_switcher_title">Tryb</string>
   <string name="home_mode_active">Aktywny</string>
@@ -12,7 +12,7 @@
   <string name="home_mode_active_dnd">Aktywny, Nie przeszkadzać</string>
   <string name="home_mode_active_schedule">Aktywny zgodnie z harmonogramem</string>
   <string name="home_mode_pinned_summary">Przypięty, dopóki tego nie zmienisz</string>
-  <string name="home_mode_none">Bez trybu</string>
+  <string name="home_mode_none">Normalny</string>
   <string name="home_mode_none_summary">Do rozpoczęcia następnego trybu</string>
   <string name="home_mode_follow_schedule">Zgodnie z harmonogramem</string>
   <string name="home_mode_follow_dnd">Zgodnie z „Nie przeszkadzać”</string>

@@ -275,9 +275,10 @@ private fun HomeOverlaySheets(
 @Composable
 private fun ModeAnnouncementLiveRegion(state: HomeUiState.Ready) {
     val announcement = state.modeAnnouncement ?: return
-    val text = announcement.modeName?.let { name ->
-        stringResource(R.string.home_mode_on, name)
-    } ?: stringResource(R.string.home_mode_none)
+    val text = stringResource(
+        R.string.home_mode_on,
+        announcement.modeName ?: stringResource(R.string.home_mode_none),
+    )
     key(announcement.sequence) {
         Box(
             Modifier

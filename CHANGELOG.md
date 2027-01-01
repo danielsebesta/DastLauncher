@@ -19,7 +19,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The pause before an app opens is a real breathing exercise: a flower opens and closes, and you feel the breath as soft taps. It can no longer be skipped.
 - An app's menu starts with "Add to favorites", or "Edit favorites" when the app is one.
 - The Home menu is shorter: mode, widgets, favorites, wallpaper and settings.
-- Modes have a "No mode" choice. It shows the normal Home until the next mode starts, even during a schedule.
+- Modes have a "Normal" choice. It shows the normal Home until the next mode starts, even during a schedule.
 - "Automatic" is now called "Follow schedule" or "Follow Do Not Disturb", and shows only when a mode uses one of them.
 - The widget in an app's popup or in a folder fills the width of the card.
 - Settings, menus and sheets have fewer captions that only repeat the title, and their rows look the same everywhere.

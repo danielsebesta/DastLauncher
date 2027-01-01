@@ -97,7 +97,6 @@ internal class SearchScreenshotTest(
         SuspendedApp(SearchPreviewData.suspendedApp),
         Command(SearchPreviewData.command),
         CommandList(SearchPreviewData.commandList),
-        CommandDialog(SearchPreviewData.commandDialog),
     }
 
     companion object {

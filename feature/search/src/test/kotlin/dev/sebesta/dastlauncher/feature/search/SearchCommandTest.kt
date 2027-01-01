@@ -42,8 +42,6 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -128,9 +126,18 @@ class SearchCommandTest {
         best: SearchResult? = null,
     ) = engine.run(text).emit(response(text, mapOf(source to results.toList()), bestMatch = best))
 
+    private fun TestScope.chosenCommands(viewModel: SearchViewModel): List<SearchCommand> {
+        val received = mutableListOf<SearchCommand>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.chosenCommands.collect { received += it }
+        }
+        return received
+    }
+
     @Test
-    fun `a command row shows and asks before it runs`() = runTest {
+    fun `tapping a command row hands it to the host and closes search`() = runTest {
         val viewModel = viewModel()
+        val received = chosenCommands(viewModel)
         viewModel.type("/settings")
         val hit = commandResult(SearchCommand.OpenSettings)
         answer("/settings", SearchSource.Commands, hit, best = hit)
@@ -138,52 +145,28 @@ class SearchCommandTest {
         val row = viewModel.rowsOf(SearchSource.Commands).single() as SearchRow.Command
         assertEquals(SearchCommand.OpenSettings, row.command)
         assertEquals(row.key, viewModel.state.bestMatchKey)
-        assertNull(viewModel.state.pendingCommand)
+        assertTrue(received.isEmpty())
 
         viewModel.onEvent(SearchEvent.CommandClicked(SearchCommand.OpenSettings))
 
-        assertEquals(SearchCommand.OpenSettings, viewModel.state.pendingCommand)
-        assertFalse(viewModel.state.closeRequested)
-
-        viewModel.onEvent(SearchEvent.CommandCancelled)
-
-        assertNull(viewModel.state.pendingCommand)
-        assertFalse(viewModel.state.closeRequested)
+        assertEquals(listOf(SearchCommand.OpenSettings), received)
+        assertTrue(viewModel.state.closeRequested)
+        assertEquals("", viewModel.state.text)
         assertEquals(0, launcherSettingsOpener.opened)
     }
 
     @Test
-    fun `Enter on a command asks for confirmation instead of opening it`() = runTest {
+    fun `Enter on a command runs it at once`() = runTest {
         val viewModel = viewModel()
+        val received = chosenCommands(viewModel)
         viewModel.type("/rail")
         val hit = commandResult(SearchCommand.ToggleRail)
         answer("/rail", SearchSource.Commands, hit, best = hit)
 
         viewModel.enter()
 
-        assertEquals(SearchCommand.ToggleRail, viewModel.state.pendingCommand)
-        assertFalse(viewModel.state.closeRequested)
-    }
-
-    @Test
-    fun `confirming a command hands it to the host and closes search`() = runTest {
-        val viewModel = viewModel()
-        val received = mutableListOf<SearchCommand>()
-        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-            viewModel.confirmedCommands.collect { received += it }
-        }
-        viewModel.type("/settings")
-        val hit = commandResult(SearchCommand.OpenSettings)
-        answer("/settings", SearchSource.Commands, hit, best = hit)
-        viewModel.enter()
-
-        viewModel.onEvent(SearchEvent.CommandConfirmed(SearchCommand.OpenSettings))
-        testScheduler.advanceUntilIdle()
-
-        assertEquals(listOf(SearchCommand.OpenSettings), received)
-        assertNull(viewModel.state.pendingCommand)
+        assertEquals(listOf(SearchCommand.ToggleRail), received)
         assertTrue(viewModel.state.closeRequested)
         assertEquals("", viewModel.state.text)
-        assertEquals(0, launcherSettingsOpener.opened)
     }
 }

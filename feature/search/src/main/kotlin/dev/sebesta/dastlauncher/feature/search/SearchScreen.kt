@@ -41,7 +41,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.ui.ActionChipsRow
-import dev.sebesta.dastlauncher.feature.search.ui.CommandConfirmDialog
 import dev.sebesta.dastlauncher.feature.search.ui.ContactPhotoLoader
 import dev.sebesta.dastlauncher.feature.search.ui.ResultEntry
 import dev.sebesta.dastlauncher.feature.search.ui.ResultsList
@@ -98,14 +97,6 @@ internal fun SearchScreen(
             engineName = searchEngineLabel(note.engineId),
             onConfirm = { onEvent(SearchEvent.PrivacyNoteConfirmed) },
             onDismiss = { onEvent(SearchEvent.PrivacyNoteDismissed) },
-        )
-    }
-    val command = state.pendingCommand
-    if (command != null) {
-        CommandConfirmDialog(
-            command = command,
-            onConfirm = { onEvent(SearchEvent.CommandConfirmed(command)) },
-            onDismiss = { onEvent(SearchEvent.CommandCancelled) },
         )
     }
     Box(modifier = modifier.fillMaxSize()) {

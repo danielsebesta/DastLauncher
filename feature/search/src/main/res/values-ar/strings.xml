@@ -107,9 +107,6 @@
   <string name="search_command_settings_desc">فتح إعدادات DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">إظهار شريط الحروف أو إخفاؤه</string>
-  <string name="search_command_dialog_title">تشغيل %1$s؟</string>
-  <string name="search_command_run">تشغيل</string>
-  <string name="search_command_cancel">إلغاء</string>
   <string name="search_date_offset_description">%1$s هو %2$s</string>
   <string name="search_date_offset_result">= %1$s</string>
   <string name="search_date_offset_value">%1$s (%2$s)</string>

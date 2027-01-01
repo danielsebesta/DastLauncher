@@ -101,9 +101,6 @@
   <string name="search_command_settings_desc">פתיחת הגדרות DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">הצגה או הסתרה של פס האלפבית</string>
-  <string name="search_command_dialog_title">להפעיל את %1$s?</string>
-  <string name="search_command_run">הפעלה</string>
-  <string name="search_command_cancel">ביטול</string>
   <string name="search_date_offset_description">%1$s הוא %2$s</string>
   <string name="search_date_offset_result">= %1$s</string>
   <string name="search_date_offset_value">%1$s (%2$s)</string>

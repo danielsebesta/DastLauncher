@@ -353,8 +353,6 @@ internal object SearchPreviewData {
         filters = listOf(SearchSource.Commands),
     )
 
-    val commandDialog = command.copy(pendingCommand = SearchCommand.OpenSettings)
-
     val commandList = SearchUiState(
         text = "/",
         body = SearchBody.Results(

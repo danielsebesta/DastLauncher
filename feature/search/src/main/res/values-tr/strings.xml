@@ -90,9 +90,6 @@
     <string name="search_command_settings_desc">DastLauncher ayarlarını aç</string>
     <string name="search_command_rail">/rail</string>
     <string name="search_command_rail_desc">Alfabe çubuğunu göster veya gizle</string>
-    <string name="search_command_dialog_title">%1$s komutu çalıştırılsın mı?</string>
-    <string name="search_command_run">Çalıştır</string>
-    <string name="search_command_cancel">İptal</string>
     <string name="search_date_offset_description">%1$s, %2$s</string>
     <string name="search_date_offset_result">= %1$s</string>
     <string name="search_date_offset_value">%1$s (%2$s)</string>

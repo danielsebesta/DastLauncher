@@ -133,7 +133,4 @@
   <string name="search_command_settings_desc">Otvoriť nastavenia DastLaunchera</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Zobraziť alebo skryť abecednú lištu</string>
-  <string name="search_command_dialog_title">Spustiť %1$s?</string>
-  <string name="search_command_run">Spustiť</string>
-  <string name="search_command_cancel">Zrušiť</string>
 </resources>

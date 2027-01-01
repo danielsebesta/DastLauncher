@@ -133,7 +133,4 @@
   <string name="search_command_settings_desc">Відкрити налаштування DastLauncher</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Показати або сховати смугу літер</string>
-  <string name="search_command_dialog_title">Запустити %1$s?</string>
-  <string name="search_command_run">Запустити</string>
-  <string name="search_command_cancel">Скасувати</string>
 </resources>

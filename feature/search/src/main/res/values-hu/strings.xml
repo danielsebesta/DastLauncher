@@ -112,7 +112,4 @@
   <string name="search_command_settings_desc">A DastLauncher beállításainak megnyitása</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">A betűsáv megjelenítése vagy elrejtése</string>
-  <string name="search_command_dialog_title">Futtatja ezt a parancsot: %1$s?</string>
-  <string name="search_command_run">Futtatás</string>
-  <string name="search_command_cancel">Mégse</string>
 </resources>

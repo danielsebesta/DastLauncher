@@ -70,8 +70,4 @@ internal sealed interface SearchEvent {
     data object PrivacyNoteDismissed : SearchEvent
 
     data class CommandClicked(val command: SearchCommand) : SearchEvent
-
-    data class CommandConfirmed(val command: SearchCommand) : SearchEvent
-
-    data object CommandCancelled : SearchEvent
 }

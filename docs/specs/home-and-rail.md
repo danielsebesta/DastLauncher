@@ -457,15 +457,15 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
     - With animator duration scale 0 or reduced motion, the settle is a direct jump and no spring runs.
 58. **Leaving the app list drops Home in from above.**
     - While the A–Z list is open, a mounted Home rest layer stays under it, so closing never detaches Home. The layer has alpha 0, semantics disabled and no touches. It registers no row bounds, launch icons or media card. Instead of a second widget host, it draws the last picture of the widget in a space of the widget's height.
-    - On every close (Back, predictive back commit, Home, the rail's favorites entry, closing the list), the A–Z layer fades out and slides down 28 dp over 180 ms.
-    - At the same time, Home starts immediately from 60 dp above, scales from 0.97 and fades in with M3E spatial spring and effects motion.
+    - On every close (Back, predictive back commit, Home, the rail's favorites entry, closing the list), the A–Z layer fades out and slides down 28 dp on the default effects spec of the standard motion scheme.
+    - At the same time, Home starts immediately from 60 dp above, scales from 0.97 and fades in, on the default spatial and effects specs of the standard motion scheme.
     - The two overlap, so no frame with bare wallpaper appears.
     - After the A–Z exit completes, the main Home column takes over on the same drop progress without a jump.
     - A touch on the rail or a jump during the close cancels it and keeps the list open.
     - On `ACTION_SCREEN_OFF` the cleanup happens silently with no animation, so Home is already settled on wake.
     - Reduced motion and animator duration scale 0 skip the drop and close directly.
 59. **Tuning and draw phase.**
-    - All motion constants live in one object, `HomeMotionDefaults` in `core:designsystem`: overscroll travel/resistance/header extra, spring damping and stiffness, Search travel/threshold/flick/shift/scale/alpha, A–Z exit duration/shift and Home drop offset/scale/alpha.
+    - All motion constants live in one object, `HomeMotionDefaults` in `core:designsystem`: overscroll travel/resistance/header extra, spring damping and stiffness of the overscroll and of Search, Search travel/threshold/flick/shift/scale/alpha, A–Z exit shift and Home drop offset/scale/alpha.
     - Every translation, scale and alpha is applied in `graphicsLayer` (draw phase) from state read in the layer, with no per-frame recomposition of Home or the list.
     - The interactions never block taps, long-presses, rail scrubbing, row swipes or Dast Button gestures.
 

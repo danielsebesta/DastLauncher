@@ -72,9 +72,3 @@ internal fun activeConnectedButtonCorners(resting: TileCorners, compact: Boolean
         bottomStart = soften(resting.bottomStart),
     )
 }
-
-fun connectedButtonShape(position: SegmentedPosition): RoundedCornerShape =
-    connectedButtonCorners(position).toShape()
-
-fun connectedButtonShape(index: Int, count: Int): RoundedCornerShape =
-    connectedButtonShape(segmentedPositionFor(index = index, count = count))

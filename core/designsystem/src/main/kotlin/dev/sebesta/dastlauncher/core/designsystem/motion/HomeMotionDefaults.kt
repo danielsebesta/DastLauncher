@@ -28,7 +28,6 @@ object HomeMotionDefaults {
     val AZ_EXIT_SHIFT = 28.dp
     val HOME_DROP_OFFSET = 60.dp
     const val HOME_DROP_SCALE_FROM = 0.97f
-    const val HOME_DROP_ALPHA_FROM = 0f
     const val HOME_DROP_ALPHA_DURATION_MS = 180
     const val HOME_DROP_SPRING_DAMPING = 0.66f
     const val HOME_DROP_SPRING_STIFFNESS = 420f

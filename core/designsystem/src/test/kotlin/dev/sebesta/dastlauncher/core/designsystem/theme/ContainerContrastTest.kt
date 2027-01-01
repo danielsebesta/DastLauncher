@@ -14,7 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ContainerContrastTest {
-    private val seeds = listOf("Default" to DefaultSeedColor) + AccentPreset.entries.map { it.name to it.seed }
+    private val seeds = listOf("Default" to DefaultSeedColor) + seedColorsAroundTheWheel
 
     @Test
     fun `seeded containers are tonal and legible in both themes`() {

@@ -11,6 +11,16 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The list of apps to hide in a mode puts often distracting apps first.
 - Under the date, Home shows when the current mode ends, for example "Detox until 2:00 PM". Tap it to change the mode.
 - Before you leave a mode that hides apps ahead of its end, DastLauncher pauses for a breath. You can skip it.
+- Settings > Clock & header has the Calendar and battery percentage switches, and settings search finds them.
+
+### Changed
+- Settings, menus and sheets have fewer captions that only repeat the title, and their rows look the same everywhere.
+- The menu you open from the clock is called "Clock & header". "Go to favorites" is gone from it, because it did nothing there.
+- A widget's options have one Configure row instead of two that opened the same screen.
+- Search commands such as /settings run at once, without a question first.
+- Search shows filter chips only when there is something to filter.
+- The pause before an app opens shows "Open anyway" only when it is over. "Skip pause" is there from the start.
+- The setup guide is shorter, and the tip cards on Home are gone.
 
 ### Fixed
 - The list of modes says when a focus timer ends. Before, it said the mode stays on until you change it.

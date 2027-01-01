@@ -123,7 +123,6 @@ private fun DotMatrixControls(draft: SavedDraft<DotMatrixClockOptions>, modifier
             item {
                 SettingsSwitchRow(
                     title = stringResource(R.string.glance_dot_matrix_seconds),
-                    summary = stringResource(R.string.glance_dot_matrix_seconds_summary),
                     checked = options.showSeconds,
                     onCheckedChange = { shown -> draft.change { it.copy(showSeconds = shown) } },
                 )
@@ -131,7 +130,6 @@ private fun DotMatrixControls(draft: SavedDraft<DotMatrixClockOptions>, modifier
             item {
                 SettingsSwitchRow(
                     title = stringResource(R.string.glance_dot_matrix_date),
-                    summary = stringResource(R.string.glance_dot_matrix_date_summary),
                     checked = options.showDate,
                     onCheckedChange = { shown -> draft.change { it.copy(showDate = shown) } },
                 )

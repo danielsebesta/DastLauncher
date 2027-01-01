@@ -9,7 +9,6 @@ data class GlanceHomeMenuHost(
     val onOpenSettings: () -> Unit = {},
     val onOpenSearch: () -> Unit = {},
     val onLockScreen: () -> Unit = {},
-    val onGoToFavourites: () -> Unit = {},
     val onMoveResizeWidget: () -> Unit = {},
     val widgetPlaced: Boolean = false,
     val onMoveClockAndFavourites: () -> Unit = {},

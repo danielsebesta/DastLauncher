@@ -174,8 +174,8 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent, searchTransition)
     val contentDirection = LocalLayoutDirection.current
     val modeEnd = state.modeSwitcher.glanceModeEnd()
-    val menuHost = remember(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd) {
-        glanceMenuHost(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd)
+    val menuHost = remember(gestures, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd) {
+        glanceMenuHost(gestures, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd)
     }
     val columns = if (state.editingFavourites) 1 else homeColumnCount(maxWidth, maxHeight)
     val scene =
@@ -320,7 +320,6 @@ private fun forwardingEvents(
 
 private fun glanceMenuHost(
     gestures: HomeGestures,
-    column: HomeColumnState,
     onEvent: (HomeEvent) -> Unit,
     sheetDirection: LayoutDirection,
     widgetPlaced: Boolean,
@@ -330,7 +329,6 @@ private fun glanceMenuHost(
     onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
     onOpenSearch = { onEvent(HomeEvent.OpenSearchRequested) },
     onLockScreen = { onEvent(HomeEvent.LockScreenRequested) },
-    onGoToFavourites = { column.returnToRest() },
     onMoveResizeWidget = {
         val slot = gestures.widgetSlot.takeIf { it.bounds != null } ?: gestures.clockWidgetSlot
         slot.onLongPress?.invoke()

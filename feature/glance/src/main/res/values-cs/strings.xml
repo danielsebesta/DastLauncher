@@ -6,12 +6,12 @@
   <string name="glance_action_open_battery">Otevřít nastavení baterie</string>
   <string name="glance_action_open_event">Otevřít událost</string>
   <string name="glance_action_allow_calendar">Povolit přístup ke kalendáři</string>
-  <string name="glance_action_open_menu">Otevřít nabídku domovské obrazovky</string>
+  <string name="glance_action_open_menu">Otevřít nabídku hodin a záhlaví</string>
   <string name="glance_action_open_search">Otevřít hledání</string>
   <string name="glance_action_lock_screen">Zamknout obrazovku</string>
   <string name="glance_action_open_app">Otevřít aplikaci</string>
 
-  <string name="glance_menu_title">Nabídka domovské obrazovky</string>
+  <string name="glance_menu_title">Hodiny a záhlaví</string>
   <string name="glance_menu_clock_style">Styl hodin</string>
   <string name="glance_menu_clock_style_default">Výchozí</string>
   <string name="glance_menu_clock_style_bold">Tučné dvouřádkové</string>
@@ -27,19 +27,16 @@
   <string name="glance_dot_matrix_brightness">Jas bodů</string>
   <string name="glance_dot_matrix_dot_size">Velikost bodů</string>
   <string name="glance_dot_matrix_seconds">Zobrazit sekundy</string>
-  <string name="glance_dot_matrix_seconds_summary">Sekundy menšími body za minutami</string>
   <string name="glance_dot_matrix_date">Datum v bodech</string>
-  <string name="glance_dot_matrix_date_summary">Datum z teček pod časem</string>
   <string name="glance_dot_matrix_percent">%1$d %%</string>
   <string name="glance_menu_calendar">Kalendář</string>
   <string name="glance_menu_calendar_summary">Zobrazit další událost v záhlaví</string>
-  <string name="glance_menu_add_widget">Přidat vlastní widget</string>
+  <string name="glance_menu_add_widget">Přidat widget</string>
   <string name="glance_menu_move_resize_widget">Přesunout / změnit velikost widgetu</string>
   <string name="glance_menu_show_media">Zobrazit přehrávač médií</string>
   <string name="glance_menu_battery_percentage">Zobrazit procenta baterie</string>
   <string name="glance_menu_battery_percentage_summary">Vždy zobrazit baterii v záhlaví</string>
   <string name="glance_menu_move_block">Přesunout hodiny a oblíbené</string>
-  <string name="glance_menu_go_to_favourites">Přejít na oblíbené</string>
   <string name="glance_menu_settings">Nastavení DastLauncheru</string>
 
   <string name="glance_slot_alarm">Budík %1$s</string>
@@ -68,7 +65,6 @@
   <string name="glance_summary_work">Pracovní</string>
   <string name="glance_summary_open_failed">Oznámení nelze otevřít</string>
   <string name="glance_summary_empty_title">Žádná oznámení</string>
-  <string name="glance_summary_empty_message">Máte vše vyřízeno.</string>
   <string name="glance_summary_access_message">Zapněte přístup k oznámením, aby se zde zobrazil jejich souhrn</string>
   <string name="glance_summary_access_allow">Povolit</string>
   <string name="glance_summary_access_not_now">Teď ne</string>
@@ -82,13 +78,10 @@
   </plurals>
   <string name="glance_summary_show_less">Zobrazit méně</string>
   <string name="glance_summary_close">Zavřít souhrn</string>
-  <string name="glance_summary_close_and_schedule">Zavřít a naplánovat další</string>
   <string name="glance_summary_next_at">Další souhrn v %1$s</string>
   <string name="glance_summary_schedule_hint">Ve zvolených časech dostanete tiché oznámení jen s počtem nepřečtených oznámení a aplikací.</string>
   <string name="glance_summary_channel_name">Souhrn oznámení</string>
   <string name="glance_summary_channel_description">Tiché upozornění na počet nepřečtených oznámení</string>
-  <string name="glance_schedule_title">Denní souhrn</string>
-  <string name="glance_schedule_explanation">V tichém oznámení uvidíte jen počet nepřečtených oznámení a aplikací, ze kterých přišla. Klepnutím otevřete souhrn.</string>
   <string name="glance_schedule_turn_on">Zapnout</string>
   <string name="glance_schedule_cancel">Zrušit</string>
   <string name="glance_schedule_permission_denied">Oznámení jsou pro DastLauncher vypnutá, souhrn proto nelze zobrazit. Povolte je v nastavení systému a zkuste to znovu.</string>
@@ -131,7 +124,6 @@
   <string name="glance_bluetooth_battery_percent">Baterie %1$d %%</string>
   <string name="glance_bluetooth_edit_title">Název a ikona</string>
   <string name="glance_bluetooth_alias">Název</string>
-  <string name="glance_bluetooth_alias_summary">Zobrazí se místo názvu zařízení</string>
   <string name="glance_bluetooth_icon">Ikona</string>
   <string name="glance_bluetooth_icon_automatic">Automaticky</string>
   <string name="glance_bluetooth_save">Uložit</string>
@@ -155,7 +147,7 @@
   <string name="glance_steps_privacy_title">Počet kroků zůstává v telefonu</string>
   <string name="glance_steps_privacy_reads">DastLauncher čte dnešní počet kroků a zobrazuje ho vedle data. Nic jiného z Health Connect nečte a nic tam nezapisuje.</string>
   <string name="glance_steps_privacy_memory">Číslo zůstává jen v paměti, dokud je otevřená domovská obrazovka. Neukládá se, nezálohuje se ani se nikam neposílá. DastLauncher nemá přístup k internetu.</string>
-  <string name="glance_steps_privacy_off">Kroky můžete vypnout v nabídce domovské obrazovky nebo přístup odebrat v Health Connect.</string>
+  <string name="glance_steps_privacy_off">Kroky můžete vypnout v Nastavení › Hodiny a záhlaví nebo přístup odebrat v Health Connect.</string>
   <string name="glance_steps_privacy_close">Rozumím</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s krok</item>
@@ -173,7 +165,7 @@
   <string name="glance_weather_storm">Bouřka</string>
   <string name="glance_weather_fog">Mlha</string>
   <string name="glance_menu_weather">Počasí</string>
-  <string name="glance_menu_weather_summary">Zobrazit počasí z podporované aplikace</string>
+  <string name="glance_menu_weather_summary">Z podporované aplikace</string>
   <string name="glance_mode_until">%1$s do %2$s</string>
   <string name="glance_action_change_mode">Změnit režim</string>
 </resources>

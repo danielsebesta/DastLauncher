@@ -128,7 +128,8 @@ class NotificationSummaryViewModel @Inject internal constructor(
 
     private fun onScheduleEvent(event: NotificationSummaryEvent.Schedule) {
         when (event) {
-            NotificationSummaryEvent.CloseAndScheduleNext -> closeAndScheduleNext()
+            NotificationSummaryEvent.ScheduleRequested ->
+                sheet.update { it.copy(pickerOpen = true, permissionDenied = false) }
 
             is NotificationSummaryEvent.SchedulePicked -> turnOn(event.schedule)
 
@@ -166,16 +167,6 @@ class NotificationSummaryViewModel @Inject internal constructor(
             group.notifications.firstOrNull { it.key == key }
         }
         if (notification?.clearable == true) notifications.dismiss(key)
-    }
-
-    private fun closeAndScheduleNext() {
-        val stored = uiState.value.schedule
-        if (stored.enabled) {
-            scheduler.arm(stored)
-            close()
-        } else {
-            sheet.update { it.copy(pickerOpen = true, permissionDenied = false) }
-        }
     }
 
     private fun turnOn(picked: SummarySchedule) {

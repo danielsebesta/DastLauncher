@@ -273,11 +273,11 @@ class NotificationSummaryViewModelTest {
     }
 
     @Test
-    fun `close and schedule next offers the picker while no schedule is set up`() {
+    fun `turning the schedule on opens the picker first`() {
         val viewModel = viewModel()
         viewModel.onEvent(NotificationSummaryEvent.Opened)
 
-        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
+        viewModel.onEvent(NotificationSummaryEvent.ScheduleRequested)
 
         assertTrue(viewModel.uiState.value.pickerOpen)
         assertNull("nothing is armed before the user chooses", alarms.armedAtMillis)
@@ -285,23 +285,10 @@ class NotificationSummaryViewModelTest {
     }
 
     @Test
-    fun `close and schedule next arms the stored schedule and closes the sheet`() {
-        settings.store(SummarySchedule(enabled = true, times = listOf(SummaryTime(8, 0))))
-        val viewModel = viewModel()
-        viewModel.onEvent(NotificationSummaryEvent.Opened)
-
-        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
-
-        assertEquals(digestClock.at.withHour(8).withMinute(0).toInstant().toEpochMilli(), alarms.armedAtMillis)
-        assertFalse(viewModel.uiState.value.open)
-        assertFalse(viewModel.uiState.value.pickerOpen)
-    }
-
-    @Test
     fun `a picked schedule is stored, armed and closes the sheet`() = runTest {
         val viewModel = viewModel()
         viewModel.onEvent(NotificationSummaryEvent.Opened)
-        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
+        viewModel.onEvent(NotificationSummaryEvent.ScheduleRequested)
 
         viewModel.onEvent(NotificationSummaryEvent.SchedulePicked(SummarySchedule(times = listOf(SummaryTime(9, 30)))))
         advanceUntilIdle()
@@ -315,7 +302,7 @@ class NotificationSummaryViewModelTest {
     @Test
     fun `a refused notification permission keeps the picker open and says why`() {
         val viewModel = viewModel()
-        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
+        viewModel.onEvent(NotificationSummaryEvent.ScheduleRequested)
 
         viewModel.onEvent(NotificationSummaryEvent.SchedulePermissionDenied)
 
@@ -328,7 +315,7 @@ class NotificationSummaryViewModelTest {
     fun `dismissing the picker keeps the sheet and forgets the refusal`() {
         val viewModel = viewModel()
         viewModel.onEvent(NotificationSummaryEvent.Opened)
-        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
+        viewModel.onEvent(NotificationSummaryEvent.ScheduleRequested)
         viewModel.onEvent(NotificationSummaryEvent.SchedulePermissionDenied)
 
         viewModel.onEvent(NotificationSummaryEvent.SchedulePickerDismissed)

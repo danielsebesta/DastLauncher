@@ -126,7 +126,7 @@ internal fun HomeColumn(
             }
         }
         favouriteItems(content.favourites, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
-        suggestionItems(content.suggestions, environment, mask, horizontalPaddingModifier, itemEffects)
+        suggestionItems(content.suggestions, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
         if (content.showList) {
             item(key = "list-gap", span = FullHomeRow, contentType = "list-gap") {
                 Spacer(Modifier.height(HomeTokens.ListGap))
@@ -239,7 +239,8 @@ private fun LazyGridScope.suggestionItems(
     environment: RowEnvironment,
     mask: ColumnMask,
     itemPadding: Modifier,
-    fadeOut: FiniteAnimationSpec<Float>?,
+    effectsSpec: FiniteAnimationSpec<Float>?,
+    placementSpec: FiniteAnimationSpec<IntOffset>?,
 ) {
     val alpha = mask.alphaLambda(rowEntry = 0)
     if (suggestions.isNotEmpty()) {
@@ -257,7 +258,13 @@ private fun LazyGridScope.suggestionItems(
         }
     }
     items(suggestions, key = { "suggestion:${rowId(it.id)}" }, contentType = { "suggestion" }) { app ->
-        Box(itemPadding.animateItem(fadeOutSpec = fadeOut)) {
+        Box(
+            itemPadding.animateItem(
+                fadeInSpec = effectsSpec,
+                placementSpec = placementSpec,
+                fadeOutSpec = effectsSpec,
+            ),
+        ) {
             AppRow(app, RowLayer.Favourites, environment, alpha, isSuggestion = true)
         }
     }

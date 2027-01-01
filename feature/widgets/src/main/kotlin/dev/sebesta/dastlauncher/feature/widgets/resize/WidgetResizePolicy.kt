@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.widgets.resize
 import android.appwidget.AppWidgetProviderInfo
 import android.os.Build
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
+import dev.sebesta.dastlauncher.data.widgets.WidgetHeightMetrics
 import dev.sebesta.dastlauncher.data.widgets.WidgetInitialHeight
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import kotlin.math.roundToInt
@@ -19,6 +20,15 @@ internal object WidgetResizePolicy {
             maxResizeHeightDp = info.maxResizeHeightOrZero().toDp(density),
         )
     }
+
+    fun popupBounds(info: AppWidgetProviderInfo, windowHeightDp: Int, density: Float): WidgetHeightBounds {
+        val own = bounds(info, windowHeightDp, density)
+        val cap = popupMaxHeightDp(windowHeightDp)
+        return WidgetHeightBounds(minDp = minOf(own.minDp, cap), maxDp = minOf(own.maxDp, cap))
+    }
+
+    fun popupMaxHeightDp(windowHeightDp: Int): Int =
+        (windowHeightDp * WidgetHeightMetrics.POPUP_MAX_WINDOW_FRACTION).toInt().coerceAtLeast(1)
 
     fun sharedBounds(
         placements: List<WidgetPlacement>,

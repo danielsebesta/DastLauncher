@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
 import android.app.Activity
+import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import androidx.lifecycle.SavedStateHandle
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
@@ -619,6 +620,37 @@ class WidgetsViewModelTest {
 
         assertEquals(owner, asked.last())
         assertTrue(viewModel.uiState.value.picker != null)
+    }
+
+    @Test
+    fun `a popup widget is resized within the popup and home changes do not stop it`() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        val info = providerInfo().apply { resizeMode = AppWidgetProviderInfo.RESIZE_VERTICAL }
+        manager.offer(info)
+        viewModel.onEvent(WidgetsEvent.PopupWidgetPickerOpened(PopupWidgetOwner.App("dev.example", 0L)))
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+        val uuid = viewModel.uiState.value.popupWidgets.single().uuid
+
+        viewModel.onEvent(WidgetsEvent.WindowSized(400, 800, 1f))
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(uuid))
+        viewModel.onEvent(WidgetsEvent.ResizeRequested)
+        assertEquals(uuid, viewModel.uiState.value.resizingUuid)
+        assertEquals(320, viewModel.uiState.value.resizeBounds?.maxDp)
+
+        viewModel.onEvent(WidgetsEvent.HeightChanged(208))
+        advanceUntilIdle()
+        assertEquals(208, store.get(uuid)?.heightDp)
+        assertEquals(uuid, viewModel.uiState.value.resizingUuid)
+
+        viewModel.onEvent(WidgetsEvent.PickerOpened)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(uuid))
+        store.resize(viewModel.uiState.value.homeWidgets.single().uuid, 96)
+        advanceUntilIdle()
+        assertEquals(uuid, viewModel.uiState.value.options?.uuid)
     }
 
     @Test

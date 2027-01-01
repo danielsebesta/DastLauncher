@@ -22,6 +22,7 @@ import android.annotation.SuppressLint
 import android.appwidget.AppWidgetHostView
 import android.content.Context
 import android.graphics.Outline
+import android.graphics.Rect
 import android.os.Build
 import android.os.SystemClock
 import android.view.MotionEvent
@@ -46,8 +47,26 @@ internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(conte
     internal fun reportSizeNow() {
         reportPending = false
         val density = resources.displayMetrics.density
-        sizeReporter(this, width / density, height / density)
+        val removed = if (fillsFrame) systemPadding() else Rect()
+        sizeReporter(
+            this,
+            (width + removed.left + removed.right) / density,
+            (height + removed.top + removed.bottom) / density,
+        )
     }
+
+    internal var fillsFrame = false
+        set(value) {
+            field = value
+            if (value) super.setPadding(0, 0, 0, 0)
+        }
+
+    override fun setPadding(left: Int, top: Int, right: Int, bottom: Int) {
+        if (fillsFrame) super.setPadding(0, 0, 0, 0) else super.setPadding(left, top, right, bottom)
+    }
+
+    private fun systemPadding(): Rect =
+        appWidgetInfo?.provider?.let { getDefaultPaddingForWidget(context, it, null) } ?: Rect()
 
     init {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) clipToSystemRadius()

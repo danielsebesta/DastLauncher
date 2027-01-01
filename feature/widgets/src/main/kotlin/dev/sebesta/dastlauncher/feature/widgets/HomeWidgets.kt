@@ -79,6 +79,8 @@ class HomeWidgets internal constructor(
             session = session,
             onEvent = onEvent,
             windowHeightDp = current.windowHeightDp,
+            resizing = current.resizingUuid == placement.uuid,
+            resizeBounds = current.resizeBounds,
         )
     }
 

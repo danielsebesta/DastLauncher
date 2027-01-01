@@ -44,6 +44,7 @@ class WidgetResizeFrameTest {
     private var savedDp by mutableIntStateOf(CURRENT_DP)
     private val heights = mutableListOf<Int>()
     private var storesHeights = true
+    private var shown by mutableStateOf(true)
     private var attached = 0
 
     @Before
@@ -52,21 +53,24 @@ class WidgetResizeFrameTest {
             DastLauncherTheme {
                 Column {
                     Spacer(Modifier.height(200.dp))
-                    WidgetResizeFrame(
-                        resizing = resizing,
-                        heightDp = savedDp,
-                        bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
-                        onHeightChange = {
-                            heights += it
-                            if (storesHeights) savedDp = it
-                        },
-                        onDone = { resizing = false },
-                    ) {
-                        DisposableEffect(Unit) {
-                            attached++
-                            onDispose {}
+                    if (shown) {
+                        WidgetResizeFrame(
+                            resizing = resizing,
+                            heightDp = savedDp,
+                            bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
+                            onHeightChange = {
+                                heights += it
+                                if (storesHeights) savedDp = it
+                            },
+                            onDone = { resizing = false },
+                            endsWhenGone = true,
+                        ) {
+                            DisposableEffect(Unit) {
+                                attached++
+                                onDispose {}
+                            }
+                            Box(Modifier.fillMaxWidth().height(savedDp.dp).testTag("widget"))
                         }
-                        Box(Modifier.fillMaxWidth().height(savedDp.dp).testTag("widget"))
                     }
                     Box(Modifier.fillMaxWidth().height(48.dp).testTag("below"))
                 }
@@ -209,6 +213,21 @@ class WidgetResizeFrameTest {
         start()
         pass(IDLE_MS * 3)
         assertEquals(true, resizing)
+    }
+
+    @Test
+    fun `closing the card while resizing saves the height and ends resizing`() {
+        start()
+        press(ResizeGrip.Bottom)
+        pull(ResizeGrip.Bottom, 32f)
+        lift(ResizeGrip.Bottom)
+
+        shown = false
+        Snapshot.sendApplyNotifications()
+        pass(FIRST_FRAMES_MS)
+
+        assertEquals(listOf(LARGER_DP), heights)
+        assertEquals(false, resizing)
     }
 
     @Test

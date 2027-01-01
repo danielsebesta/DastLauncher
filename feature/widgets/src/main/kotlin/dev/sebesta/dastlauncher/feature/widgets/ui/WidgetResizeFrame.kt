@@ -54,6 +54,7 @@ internal fun WidgetResizeFrame(
     modifier: Modifier = Modifier,
     outlinePadding: PaddingValues = PaddingValues(),
     onBoundsChange: (Rect?) -> Unit = {},
+    endsWhenGone: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val state = rememberWidgetResizeState()
@@ -63,7 +64,7 @@ internal fun WidgetResizeFrame(
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "resize outline",
     )
-    ResizeSession(state, limits != null, heightDp, onHeightChange, onDone)
+    ResizeSession(state, limits != null, heightDp, onHeightChange, onDone, endsWhenGone)
     val reportBounds by rememberUpdatedState(onBoundsChange)
     DisposableEffect(limits != null) { onDispose { reportBounds(null) } }
     val reach = with(LocalDensity.current) { (Sizes.MinTouchTarget / 2).toPx() }
@@ -109,6 +110,7 @@ private fun ResizeSession(
     heightDp: Int,
     onHeightChange: (Int) -> Unit,
     onDone: () -> Unit,
+    endsWhenGone: Boolean,
 ) {
     val savedDp by rememberUpdatedState(heightDp)
     val save by rememberUpdatedState(onHeightChange)
@@ -117,6 +119,8 @@ private fun ResizeSession(
         if (state.chosenDp != savedDp) save(state.chosenDp)
         finish()
     }
+    val open by rememberUpdatedState(resizing)
+    DisposableEffect(endsWhenGone) { onDispose { if (endsWhenGone && open) end() } }
     LaunchedEffect(resizing) { if (resizing) state.begin() }
     LaunchedEffect(resizing, heightDp) {
         if (resizing) {

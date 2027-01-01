@@ -226,7 +226,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 55. **Content,** from the top, with each block present only when it has something to show:
     1. Header: the row (icon, shown name, badges). Tapping it launches the app and closes the popup.
     2. State line (rule 58).
-    3. Widget: the one widget that the user added to this app ([widgets.md](widgets.md) section 2.1), at most 30 % of the window height.
+    3. Widget: the one widget that the user added to this app ([widgets.md](widgets.md) section 2.1), at most 40 % of the window height. A long-press opens its options with "Resize".
     4. Notifications: the app's cards, newest first, with actions, inline reply, dismiss and "Clear all", or the "Turn on notification access" card ([notifications-and-media.md](notifications-and-media.md) section 2.5). With no notification there is no Notifications heading and no "No notifications" line: the block is left out (decided by the maintainer, 2026-12-15).
     5. Shortcuts: the block of rules 12 to 19, with the same rows and buttons.
     6. One tonal button across the bottom of the card, "More options", which replaces the popup with the App sheet of the same entry. It is pinned under the scrolling content.

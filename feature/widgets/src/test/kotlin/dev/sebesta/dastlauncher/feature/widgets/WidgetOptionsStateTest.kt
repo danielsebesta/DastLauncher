@@ -110,6 +110,16 @@ class WidgetOptionsStateTest {
     }
 
     @Test
+    fun `a popup widget can be resized when its provider allows it`() {
+        val inPopup = placement(uuid = "popup").copy(hostAppKey = "dev.example")
+        val resizable = providerInfo().apply { resizeMode = AppWidgetProviderInfo.RESIZE_VERTICAL }
+        val fixed = providerInfo().apply { resizeMode = AppWidgetProviderInfo.RESIZE_NONE }
+
+        assertTrue(WidgetOptionsState.from(inPopup, listOf(inPopup), resizable).canResize)
+        assertFalse(WidgetOptionsState.from(inPopup, listOf(inPopup), fixed).canResize)
+    }
+
+    @Test
     fun `remove from stack appears only for a stacked widget`() {
         val stacked = placement(uuid = "stacked").copy(stackId = "s", stackOrder = 1)
         val plain = placement(uuid = "plain")

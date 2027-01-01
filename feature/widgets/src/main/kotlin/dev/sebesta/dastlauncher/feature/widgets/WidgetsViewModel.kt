@@ -297,11 +297,14 @@ class WidgetsViewModel @Inject internal constructor(
         val widgets = allWidgets.filterNot { it.profileKind == WidgetProfileKind.PrivateSpace }
         state.update { current ->
             val currentOptions = current.options?.let { open ->
+                if (open.popup) return@let open
                 widgets.firstOrNull { it.uuid == open.uuid }?.let { placement ->
                     WidgetOptionsState.from(placement, widgets, session.infoFor(placement))
                 }
             }
-            val currentResizing = current.resizingUuid?.takeIf { id -> widgets.any { it.uuid == id } }
+            val currentResizing = current.resizingUuid?.takeIf { id ->
+                (widgets + current.popupWidgets).any { it.uuid == id }
+            }
             current.copy(
                 homeWidgets = widgets,
                 stackEditorUuid = current.stackEditorUuid?.takeIf { id -> widgets.any { it.uuid == id } },
@@ -319,14 +322,17 @@ class WidgetsViewModel @Inject internal constructor(
         val popup = placement.hostAppKey != null
         val info = session.infoFor(placement)
         val bounds = info?.takeIf(WidgetResizePolicy::isVerticallyResizable)
-            ?.takeUnless { popup }
             ?.let {
-                WidgetResizePolicy.sharedBounds(
-                    placements = widgets.sharingHeightWith(uuid),
-                    infoFor = session::infoFor,
-                    windowHeightDp = windowHeightDp,
-                    density = windowDensity,
-                )
+                if (popup) {
+                    WidgetResizePolicy.popupBounds(it, windowHeightDp, windowDensity)
+                } else {
+                    WidgetResizePolicy.sharedBounds(
+                        placements = widgets.sharingHeightWith(uuid),
+                        infoFor = session::infoFor,
+                        windowHeightDp = windowHeightDp,
+                        density = windowDensity,
+                    )
+                }
             }
         state.update { current ->
             if (enterResize) {

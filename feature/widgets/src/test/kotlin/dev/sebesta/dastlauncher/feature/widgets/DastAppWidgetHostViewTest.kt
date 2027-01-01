@@ -103,6 +103,19 @@ class DastAppWidgetHostViewTest {
     }
 
     @Test
+    fun `a widget that fills its frame has no padding of its own`() {
+        val host = DastAppWidgetHostView(context)
+        host.setPadding(8, 8, 8, 8)
+
+        host.fillsFrame = true
+        assertEquals(listOf(0, 0, 0, 0), host.paddings())
+        host.setPadding(8, 8, 8, 8)
+        assertEquals(listOf(0, 0, 0, 0), host.paddings())
+    }
+
+    private fun View.paddings() = listOf(paddingLeft, paddingTop, paddingRight, paddingBottom)
+
+    @Test
     fun `on android 12 and later it clips to the system widget radius`() {
         val (host, _) = hostWithChild()
         val outline = Outline()

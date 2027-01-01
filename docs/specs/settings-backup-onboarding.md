@@ -125,7 +125,6 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 | Hidden profiles | Install-time | Never | None | Private Space handling (profiles spec) |
 | Status bar | Install-time | Never | None | Opens the notification shade and the quick settings (gestures spec) |
 | NFC | Install-time | Never | None | Reads the tag of a mode (rule 25d) |
-| Wallpaper | Install-time | Never | None | Sets the wallpaper of a mode (rule 25e) |
 
 20. DastLauncher declares no internet, all-files or all-packages permission.
 

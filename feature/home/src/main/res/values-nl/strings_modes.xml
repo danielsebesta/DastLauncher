@@ -15,12 +15,4 @@
     <string name="home_mode_active_dnd">Actief, Niet storen</string>
     <string name="home_mode_active_schedule">Actief, schema</string>
     <string name="home_mode_pinned_summary">Vastgezet tot je Automatisch kiest</string>
-    <string name="mode_lifecycle_on">Modus %1$s staat aan</string>
-    <string name="mode_lifecycle_on_pinned">Modus %1$s staat aan, door jou vastgezet</string>
-    <string name="mode_lifecycle_on_nfc">Modus %1$s staat aan, NFC-tag</string>
-    <string name="mode_lifecycle_on_dnd">Modus %1$s staat aan, Niet storen</string>
-    <string name="mode_lifecycle_on_schedule">Modus %1$s staat aan, schema</string>
-    <string name="mode_lifecycle_automatic">Modi wisselen automatisch</string>
-    <string name="mode_lifecycle_kept_pinned">Modus %1$s is vastgezet. Kies ‘Automatisch’ om het schema en NFC te gebruiken.</string>
-    <string name="mode_lifecycle_unknown_tag">Aan deze tag is geen modus gekoppeld</string>
 </resources>

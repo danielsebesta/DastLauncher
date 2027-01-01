@@ -30,7 +30,7 @@ import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryViewMo
 import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
-import dev.sebesta.dastlauncher.feature.home.modes.ModeLifecycleEffect
+import dev.sebesta.dastlauncher.feature.home.modes.ModeTriggersEffect
 import dev.sebesta.dastlauncher.feature.home.returning.ClosingApp
 import dev.sebesta.dastlauncher.feature.home.returning.ClosingAppReader
 
@@ -58,10 +58,9 @@ fun HomeRoute(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) viewModel.onEvent(HomeEvent.Stopped)
     }
-    ModeLifecycleEffect(
+    ModeTriggersEffect(
         onTagDiscover = { tagId -> viewModel.onEvent(HomeEvent.ModeNfcTagTapped(tagId)) },
         onScheduleReevaluate = { viewModel.onEvent(HomeEvent.ModeBoundaryReached) },
-        renderAnnouncements = false,
     )
     LaunchedEffect(covered) { viewModel.onEvent(HomeEvent.SearchCoveredChanged(covered)) }
     ScreenOffEffect { viewModel.onEvent(HomeEvent.ScreenTurnedOff) }

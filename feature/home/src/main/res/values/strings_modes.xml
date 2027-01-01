@@ -15,12 +15,4 @@
     <string name="home_mode_active_dnd">Active, Do Not Disturb</string>
     <string name="home_mode_active_schedule">Active, on schedule</string>
     <string name="home_mode_pinned_summary">Pinned until you choose Automatic</string>
-<string name="mode_lifecycle_on">%1$s mode on</string>
-    <string name="mode_lifecycle_on_pinned">%1$s mode on, pinned by you</string>
-    <string name="mode_lifecycle_on_nfc">%1$s mode on, NFC tag</string>
-    <string name="mode_lifecycle_on_dnd">%1$s mode on, Do Not Disturb</string>
-    <string name="mode_lifecycle_on_schedule">%1$s mode on, as scheduled</string>
-    <string name="mode_lifecycle_automatic">Automatic mode switching is on</string>
-    <string name="mode_lifecycle_kept_pinned">%1$s is pinned. Choose Automatic to use schedules and NFC tags.</string>
-    <string name="mode_lifecycle_unknown_tag">No mode is linked to this tag</string>
 </resources>

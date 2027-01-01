@@ -15,12 +15,4 @@
     <string name="home_mode_active_dnd">Aktiv, Bitte nicht stören</string>
     <string name="home_mode_active_schedule">Aktiv, Zeitplan</string>
     <string name="home_mode_pinned_summary">Angeheftet, bis du Automatisch wählst</string>
-    <string name="mode_lifecycle_on">Modus %1$s ist aktiv</string>
-    <string name="mode_lifecycle_on_pinned">Modus %1$s ist aktiv, von dir angeheftet</string>
-    <string name="mode_lifecycle_on_nfc">Modus %1$s ist aktiv, NFC-Tag</string>
-    <string name="mode_lifecycle_on_dnd">Modus %1$s ist aktiv, Bitte nicht stören</string>
-    <string name="mode_lifecycle_on_schedule">Modus %1$s ist aktiv, Zeitplan</string>
-    <string name="mode_lifecycle_automatic">Modi wechseln automatisch</string>
-    <string name="mode_lifecycle_kept_pinned">Modus %1$s ist angeheftet. Wähle Automatisch, um Zeitplan und NFC zu nutzen.</string>
-    <string name="mode_lifecycle_unknown_tag">Diesem Tag ist kein Modus zugeordnet</string>
 </resources>

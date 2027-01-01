@@ -15,12 +15,4 @@
     <string name="home_mode_active_dnd">Etkin, Rahatsız Etmeyin</string>
     <string name="home_mode_active_schedule">Etkin, zamanlama</string>
     <string name="home_mode_pinned_summary">Otomatik seçeneğini belirleyene kadar sabit kalır</string>
-    <string name="mode_lifecycle_on">%1$s modu açık</string>
-    <string name="mode_lifecycle_on_pinned">%1$s modu açık, siz sabitlediniz</string>
-    <string name="mode_lifecycle_on_nfc">%1$s modu açık, NFC etiketi</string>
-    <string name="mode_lifecycle_on_dnd">%1$s modu açık, Rahatsız Etmeyin</string>
-    <string name="mode_lifecycle_on_schedule">%1$s modu açık, zamanlama</string>
-    <string name="mode_lifecycle_automatic">Otomatik mod geçişi</string>
-    <string name="mode_lifecycle_kept_pinned">%1$s sabitlendi. Zamanlamayı ve NFC’yi kullanmak için Otomatik seçeneğini belirleyin.</string>
-    <string name="mode_lifecycle_unknown_tag">Bu etikete bağlı bir mod yok</string>
 </resources>

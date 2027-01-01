@@ -91,7 +91,7 @@ class ModeTagReaderTest {
 
     private fun showHome() {
         val viewModel = ModeLifecycleViewModel(controller)
-        composeRule.setContent { ModeLifecycleEffect(viewModel = viewModel) }
+        composeRule.setContent { ModeTriggersEffect(viewModel = viewModel) }
         composeRule.waitForIdle()
     }
 

@@ -15,12 +15,4 @@
   <string name="home_mode_active_dnd">Aktívny, Nerušiť</string>
   <string name="home_mode_active_schedule">Aktívny, plán</string>
   <string name="home_mode_pinned_summary">Pripnutý, kým nezvolíte Automaticky</string>
-  <string name="mode_lifecycle_on">Zapnutý režim %1$s</string>
-  <string name="mode_lifecycle_on_pinned">Režim %1$s je zapnutý a ručne pripnutý</string>
-  <string name="mode_lifecycle_on_nfc">Zapnutý režim %1$s, NFC štítok</string>
-  <string name="mode_lifecycle_on_dnd">Zapnutý režim %1$s, Nerušiť</string>
-  <string name="mode_lifecycle_on_schedule">Zapnutý režim %1$s, plán</string>
-  <string name="mode_lifecycle_automatic">Automatické prepínanie režimov</string>
-  <string name="mode_lifecycle_kept_pinned">Režim %1$s je pripnutý. Ak chcete režimy prepínať podľa plánu alebo cez NFC, vyberte „Automaticky“.</string>
-  <string name="mode_lifecycle_unknown_tag">K tomuto štítku nie je priradený žiadny režim</string>
 </resources>

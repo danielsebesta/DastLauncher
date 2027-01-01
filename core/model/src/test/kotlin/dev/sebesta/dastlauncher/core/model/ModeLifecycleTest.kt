@@ -12,14 +12,8 @@ class ModeLifecycleTest {
         name = "Work",
         schedule = ModeSchedule(days = setOf(1, 2, 3, 4, 5), startMinute = 9 * 60, endMinute = 17 * 60),
         nfcTagId = "tag-work",
-        wallpaperRef = "content://wallpaper/work",
     )
-    private val evening = LauncherMode(
-        id = "evening",
-        name = "Evening",
-        nfcTagId = "tag-evening",
-        wallpaperRef = "content://wallpaper/evening",
-    )
+    private val evening = LauncherMode(id = "evening", name = "Evening", nfcTagId = "tag-evening")
     private val plain = LauncherMode(id = "plain", name = "Plain")
     private val modes = listOf(work, evening, plain)
 
@@ -27,31 +21,26 @@ class ModeLifecycleTest {
         state: ModeLifecycleState,
         event: ModeLifecycleEvent,
         manualModeId: String? = null,
-        day: Int = 1,
         minute: Int = 8 * 60,
         modeList: List<LauncherMode> = modes,
-    ): ModeLifecycleTransition = ModeLifecycle.transition(state, event, modeList, manualModeId, day, minute)
+    ): ModeLifecycleTransition = ModeLifecycle.transition(state, event, modeList, manualModeId, day = 1, minute)
 
-    private fun foregrounded(manualModeId: String? = null, minute: Int = 8 * 60): ModeLifecycleState =
-        step(ModeLifecycleState(), ModeLifecycleEvent.Foregrounded, manualModeId, minute = minute).state
+    private fun foregrounded(): ModeLifecycleState =
+        step(ModeLifecycleState(), ModeLifecycleEvent.Foregrounded).state
 
     @Test
-    fun `reader runs only in the foreground and a background tag is ignored`() {
+    fun `returning home reschedules the alarm and a background tag is ignored`() {
         val started = step(ModeLifecycleState(), ModeLifecycleEvent.Foregrounded)
-        assertTrue(ModeLifecycleEffect.StartReader in started.effects)
-        assertTrue(ModeLifecycleEffect.RescheduleBoundaryAlarm in started.effects)
-        assertFalse(started.effects.any { it is ModeLifecycleEffect.Announce })
-        assertFalse(started.effects.any { it is ModeLifecycleEffect.CommitUndo })
+        assertTrue(started.rescheduleAlarm)
 
         val stopped = step(started.state, ModeLifecycleEvent.Backgrounded)
-        assertEquals(listOf(ModeLifecycleEffect.StopReader), stopped.effects)
+        assertFalse(stopped.rescheduleAlarm)
 
         val ignored = step(
             stopped.state,
             ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000),
         )
-        assertTrue(ignored.effects.isEmpty())
-        assertNull(ignored.state.nfcActiveModeId)
+        assertEquals(stopped.state, ignored.state)
         assertNull(ignored.active.mode)
     }
 
@@ -61,23 +50,18 @@ class ModeLifecycleTest {
         val tap = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000))
         assertEquals("work", tap.active.mode?.id)
         assertEquals(ModeActivation.Nfc, tap.active.activation)
+        assertFalse(tap.rescheduleAlarm)
         state = tap.state
 
         for (atMs in listOf(10_400L, 11_000L, 11_499L)) {
             val held = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs))
-            assertTrue("held at $atMs", held.effects.isEmpty())
+            assertEquals("held at $atMs", state, held.state)
             assertEquals("work", held.active.mode?.id)
         }
 
         val second = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 11_500))
         assertNull(second.active.mode)
         assertNull(second.state.nfcActiveModeId)
-        assertTrue(
-            ModeLifecycleEffect.Announce(ModeAnnouncement.Automatic) in second.effects,
-        )
-        assertTrue(
-            ModeLifecycleEffect.CommitUndo("work", null) in second.effects,
-        )
     }
 
     @Test
@@ -90,15 +74,11 @@ class ModeLifecycleTest {
     }
 
     @Test
-    fun `unknown tag announces once and held repeats stay quiet`() {
-        val state = foregrounded()
-        val unknown = step(state, ModeLifecycleEvent.TagDiscovered("tag-other", atMs = 10_000))
-        assertEquals(
-            listOf(ModeLifecycleEffect.Announce(ModeAnnouncement.UnknownTag)),
-            unknown.effects,
-        )
+    fun `an unknown tag and its held repeats change no mode`() {
+        val unknown = step(foregrounded(), ModeLifecycleEvent.TagDiscovered("tag-other", atMs = 10_000))
+        assertNull(unknown.active.mode)
         val held = step(unknown.state, ModeLifecycleEvent.TagDiscovered("tag-other", atMs = 10_800))
-        assertTrue(held.effects.isEmpty())
+        assertEquals(unknown.state, held.state)
         assertNull(held.active.mode)
     }
 
@@ -117,10 +97,6 @@ class ModeLifecycleTest {
             ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 20_000),
             manualModeId = "plain",
         )
-        assertEquals(
-            listOf(ModeLifecycleEffect.Announce(ModeAnnouncement.KeptManualPin("Plain"))),
-            tap.effects,
-        )
         assertEquals("plain", tap.active.mode?.id)
 
         val unpinned = step(tap.state, ModeLifecycleEvent.ModesOrPinChanged, manualModeId = null)
@@ -130,37 +106,22 @@ class ModeLifecycleTest {
 
     @Test
     fun `process restart and reboot never resurrect an nfc pin`() {
-        var state = foregrounded()
-        state = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000)).state
-        assertEquals("work", state.activeModeId)
+        val tapped = step(foregrounded(), ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000))
+        assertEquals("work", tapped.active.mode?.id)
 
-        val restarted = step(
-            ModeLifecycleState(),
-            ModeLifecycleEvent.ProcessRestarted,
-        )
+        val restarted = step(ModeLifecycleState(), ModeLifecycleEvent.Foregrounded)
         assertNull(restarted.state.nfcActiveModeId)
         assertNull(restarted.active.mode)
-        val back = step(restarted.state, ModeLifecycleEvent.Foregrounded)
-        assertNull(back.active.mode)
-        assertFalse(back.effects.any { it is ModeLifecycleEffect.Announce })
 
-        val pinSurvives = step(
-            ModeLifecycleState(),
-            ModeLifecycleEvent.ProcessRestarted,
-            manualModeId = "plain",
-        )
+        val pinSurvives = step(ModeLifecycleState(), ModeLifecycleEvent.Foregrounded, manualModeId = "plain")
         assertEquals("plain", pinSurvives.active.mode?.id)
-        val scheduleSurvives = step(
-            ModeLifecycleState(),
-            ModeLifecycleEvent.ProcessRestarted,
-            minute = 10 * 60,
-        )
+        val scheduleSurvives = step(ModeLifecycleState(), ModeLifecycleEvent.Foregrounded, minute = 10 * 60)
         assertEquals("work", scheduleSurvives.active.mode?.id)
         assertEquals(ModeActivation.Schedule, scheduleSurvives.active.activation)
     }
 
     @Test
-    fun `boundary ends nfc activation, reschedules and holds the announcement until return`() {
+    fun `boundary ends nfc activation and reschedules`() {
         var state = foregrounded()
         state = step(state, ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 10_000)).state
         state = step(state, ModeLifecycleEvent.Backgrounded).state
@@ -168,76 +129,10 @@ class ModeLifecycleTest {
         val boundary = step(state, ModeLifecycleEvent.BoundaryFired, minute = 17 * 60)
         assertNull(boundary.active.mode)
         assertNull(boundary.state.nfcActiveModeId)
-        assertTrue(ModeLifecycleEffect.RescheduleBoundaryAlarm in boundary.effects)
-        assertFalse(boundary.effects.any { it is ModeLifecycleEffect.Announce })
-        assertEquals(ModeAnnouncement.Automatic, boundary.state.pendingAnnouncement)
+        assertTrue(boundary.rescheduleAlarm)
 
         val back = step(boundary.state, ModeLifecycleEvent.Foregrounded, minute = 17 * 60)
-        assertTrue(ModeLifecycleEffect.StartReader in back.effects)
-        assertTrue(
-            ModeLifecycleEffect.Announce(ModeAnnouncement.Automatic) in back.effects,
-        )
-        assertNull(back.state.pendingAnnouncement)
-    }
-
-    @Test
-    fun `wallpaper captures once, keeps the capture across modes and restores on exit`() {
-        var state = foregrounded()
-        val enter = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000))
-        assertTrue(
-            ModeLifecycleEffect.ApplyWallpaper("work", "content://wallpaper/work", captureFirst = true) in
-                enter.effects,
-        )
-        state = step(
-            enter.state,
-            ModeLifecycleEvent.WallpaperApplied("work", captureHeld = true),
-        ).state
-        assertTrue(state.wallpaperCaptureHeld)
-
-        val across = step(state, ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 20_000))
-        assertTrue(
-            ModeLifecycleEffect.ApplyWallpaper(
-                "evening",
-                "content://wallpaper/evening",
-                captureFirst = false,
-            ) in across.effects,
-        )
-        state = step(
-            across.state,
-            ModeLifecycleEvent.WallpaperApplied("evening", captureHeld = true),
-        ).state
-
-        val leave = step(state, ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 30_000))
-        assertNull(leave.active.mode)
-        assertTrue(ModeLifecycleEffect.RestoreWallpaper in leave.effects)
-        assertNull(leave.state.appliedWallpaperModeId)
-        assertFalse(leave.state.wallpaperCaptureHeld)
-    }
-
-    @Test
-    fun `without a capture nothing is restored and a failed apply is retried later`() {
-        var state = foregrounded()
-        val enter = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000))
-        state = step(
-            enter.state,
-            ModeLifecycleEvent.WallpaperApplied("work", captureHeld = false),
-        ).state
-        val leave = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 20_000))
-        assertFalse(ModeLifecycleEffect.RestoreWallpaper in leave.effects)
-
-        var retryState = foregrounded()
-        val failedEnter = step(retryState, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000))
-        retryState = step(
-            failedEnter.state,
-            ModeLifecycleEvent.WallpaperApplyFailed("work", captureHeld = true),
-        ).state
-        assertNull(retryState.appliedWallpaperModeId)
-        val retry = step(retryState, ModeLifecycleEvent.ModesOrPinChanged)
-        assertTrue(
-            retry.effects.any {
-                it is ModeLifecycleEffect.ApplyWallpaper && it.modeId == "work" && !it.captureFirst
-            },
-        )
+        assertNull(back.active.mode)
     }
 
     @Test
@@ -269,24 +164,20 @@ class ModeLifecycleTest {
         assertEquals("work", jumped.active.mode?.id)
         assertEquals(ModeActivation.Schedule, jumped.active.activation)
         assertNull(jumped.state.nfcActiveModeId)
-        assertTrue(ModeLifecycleEffect.RescheduleBoundaryAlarm in jumped.effects)
+        assertTrue(jumped.rescheduleAlarm)
     }
 
     @Test
-    fun `same mode by schedule then nfc announces the reason without committing undo`() {
-        val state = foregrounded(minute = 10 * 60)
-        assertEquals("work", state.activeModeId)
+    fun `a tag on the scheduled mode changes only the activation`() {
+        val scheduled = step(ModeLifecycleState(), ModeLifecycleEvent.Foregrounded, minute = 10 * 60)
+        assertEquals("work", scheduled.active.mode?.id)
         val tap = step(
-            state,
+            scheduled.state,
             ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000),
             minute = 10 * 60,
         )
+        assertEquals("work", tap.active.mode?.id)
         assertEquals(ModeActivation.Nfc, tap.active.activation)
-        assertTrue(
-            ModeLifecycleEffect.Announce(ModeAnnouncement.ModeOn("Work", ModeActivation.Nfc)) in
-                tap.effects,
-        )
-        assertFalse(tap.effects.any { it is ModeLifecycleEffect.CommitUndo })
 
         val second = step(
             tap.state,
@@ -295,16 +186,11 @@ class ModeLifecycleTest {
         )
         assertEquals("work", second.active.mode?.id)
         assertEquals(ModeActivation.Schedule, second.active.activation)
-        assertTrue(
-            ModeLifecycleEffect.Announce(ModeAnnouncement.ModeOn("Work", ModeActivation.Schedule)) in
-                second.effects,
-        )
     }
 
     @Test
     fun `state toString never contains the tag id`() {
-        var state = foregrounded()
-        state = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000)).state
+        val state = step(foregrounded(), ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000)).state
         assertFalse(state.toString().contains("tag-work"))
     }
 
@@ -316,19 +202,16 @@ class ModeLifecycleTest {
         assertEquals("work", tapped.active.mode?.id)
 
         val on = step(tapped.state, ModeLifecycleEvent.DoNotDisturbChanged(on = true), modeList = all)
+        assertEquals("quiet", on.active.mode?.id)
         assertEquals(ModeActivation.DoNotDisturb, on.active.activation)
         assertNull(on.state.nfcActiveModeId)
-        assertTrue(
-            ModeLifecycleEffect.Announce(ModeAnnouncement.ModeOn("Quiet", ModeActivation.DoNotDisturb)) in on.effects,
-        )
 
         val off = step(on.state, ModeLifecycleEvent.DoNotDisturbChanged(on = false), modeList = all)
         assertNull(off.active.mode)
-        assertTrue(ModeLifecycleEffect.Announce(ModeAnnouncement.Automatic) in off.effects)
     }
 
     @Test
-    fun `do not disturb that was on before the start is not announced and survives a restart`() {
+    fun `do not disturb that was on before the start turns its mode on`() {
         val quiet = LauncherMode(id = "quiet", name = "Quiet", followsDoNotDisturb = true)
         val first = step(
             ModeLifecycleState(),
@@ -336,9 +219,5 @@ class ModeLifecycleTest {
             modeList = listOf(quiet),
         )
         assertEquals("quiet", first.active.mode?.id)
-        assertFalse(first.effects.any { it is ModeLifecycleEffect.Announce })
-
-        val restarted = step(first.state, ModeLifecycleEvent.ProcessRestarted, modeList = listOf(quiet))
-        assertEquals("quiet", restarted.active.mode?.id)
     }
 }

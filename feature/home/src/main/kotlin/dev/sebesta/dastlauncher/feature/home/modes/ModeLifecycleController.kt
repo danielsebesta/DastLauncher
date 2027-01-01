@@ -7,9 +7,7 @@ import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeActivation
-import dev.sebesta.dastlauncher.core.model.ModeAnnouncement
 import dev.sebesta.dastlauncher.core.model.ModeLifecycle
-import dev.sebesta.dastlauncher.core.model.ModeLifecycleEffect
 import dev.sebesta.dastlauncher.core.model.ModeLifecycleEvent
 import dev.sebesta.dastlauncher.core.model.ModeLifecycleState
 import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
@@ -70,14 +68,6 @@ class ModeLifecycleController @Inject constructor(
     private val _waitsForTags = MutableStateFlow(false)
 
     val waitsForTags: StateFlow<Boolean> = _waitsForTags.asStateFlow()
-
-    private val _announcements = MutableSharedFlow<ModeAnnouncement>(extraBufferCapacity = 4)
-
-    val announcements: SharedFlow<ModeAnnouncement> = _announcements.asSharedFlow()
-
-    private val _modeIdChanges = MutableSharedFlow<Pair<String?, String?>>(extraBufferCapacity = 4)
-
-    val modeIdChanges: SharedFlow<Pair<String?, String?>> = _modeIdChanges.asSharedFlow()
 
     private val _boundaryFired = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
@@ -169,23 +159,7 @@ class ModeLifecycleController @Inject constructor(
         state = transition.state
         _activeMode.value = transition.active
         focus.value = transition.active.mode
-        transition.effects.forEach { effect -> execute(effect) }
-    }
-
-    private fun execute(effect: ModeLifecycleEffect) {
-        when (effect) {
-            ModeLifecycleEffect.StartReader, ModeLifecycleEffect.StopReader -> Unit
-
-            ModeLifecycleEffect.RescheduleBoundaryAlarm ->
-                ModeBoundaryAlarm.reschedule(context, modes)
-
-            is ModeLifecycleEffect.ApplyWallpaper, ModeLifecycleEffect.RestoreWallpaper -> Unit
-
-            is ModeLifecycleEffect.Announce -> _announcements.tryEmit(effect.announcement)
-
-            is ModeLifecycleEffect.CommitUndo ->
-                _modeIdChanges.tryEmit(effect.previousModeId to effect.newModeId)
-        }
+        if (transition.rescheduleAlarm) ModeBoundaryAlarm.reschedule(context, modes)
     }
 
     private companion object {

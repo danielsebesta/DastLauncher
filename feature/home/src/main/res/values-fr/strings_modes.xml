@@ -15,12 +15,4 @@
   <string name="home_mode_active_dnd">Actif, Ne pas déranger</string>
   <string name="home_mode_active_schedule">Actif, planifié</string>
   <string name="home_mode_pinned_summary">Épinglé jusqu\'à ce que vous choisissiez Automatique</string>
-  <string name="mode_lifecycle_on">Mode %1$s activé</string>
-  <string name="mode_lifecycle_on_pinned">Mode %1$s activé, épinglé manuellement</string>
-  <string name="mode_lifecycle_on_nfc">Mode %1$s activé, tag NFC</string>
-  <string name="mode_lifecycle_on_dnd">Mode %1$s activé, Ne pas déranger</string>
-  <string name="mode_lifecycle_on_schedule">Mode %1$s activé, planifié</string>
-  <string name="mode_lifecycle_automatic">Modes automatiques</string>
-  <string name="mode_lifecycle_kept_pinned">%1$s est épinglé. Choisissez Automatique pour utiliser les horaires et les tags NFC.</string>
-  <string name="mode_lifecycle_unknown_tag">Aucun mode n\'est associé à ce tag</string>
 </resources>

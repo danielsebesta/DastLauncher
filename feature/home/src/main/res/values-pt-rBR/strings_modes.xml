@@ -15,12 +15,4 @@
   <string name="home_mode_active_dnd">Ativo, Não perturbe</string>
   <string name="home_mode_active_schedule">Ativo, programado</string>
   <string name="home_mode_pinned_summary">Fixado até você escolher Automático</string>
-  <string name="mode_lifecycle_on">Modo %1$s ativado</string>
-  <string name="mode_lifecycle_on_pinned">Modo %1$s ativado, fixado por você</string>
-  <string name="mode_lifecycle_on_nfc">Modo %1$s ativado, tag NFC</string>
-  <string name="mode_lifecycle_on_dnd">Modo %1$s ativado, Não perturbe</string>
-  <string name="mode_lifecycle_on_schedule">Modo %1$s ativado, programado</string>
-  <string name="mode_lifecycle_automatic">Modos automáticos</string>
-  <string name="mode_lifecycle_kept_pinned">%1$s está fixado. Escolha Automático para usar a programação e o NFC.</string>
-  <string name="mode_lifecycle_unknown_tag">Nenhum modo está vinculado a esta tag</string>
 </resources>

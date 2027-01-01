@@ -15,12 +15,4 @@
     <string name="home_mode_active_dnd">نشط، عدم الإزعاج</string>
     <string name="home_mode_active_schedule">نشط، حسب الجدول</string>
     <string name="home_mode_pinned_summary">مثبّت حتى تختار «تلقائي»</string>
-    <string name="mode_lifecycle_on">وضع %1$s مفعّل</string>
-    <string name="mode_lifecycle_on_pinned">وضع %1$s مفعّل، مثبّت يدويًا</string>
-    <string name="mode_lifecycle_on_nfc">وضع %1$s مفعّل، بطاقة NFC</string>
-    <string name="mode_lifecycle_on_dnd">وضع %1$s مفعّل، عدم الإزعاج</string>
-    <string name="mode_lifecycle_on_schedule">وضع %1$s مفعّل، حسب الجدول</string>
-    <string name="mode_lifecycle_automatic">الأوضاع تلقائية</string>
-    <string name="mode_lifecycle_kept_pinned">وضع %1$s مثبّت. اختر «تلقائي» لاستخدام الجدول وبطاقة NFC.</string>
-    <string name="mode_lifecycle_unknown_tag">لا يوجد وضع مرتبط بهذه البطاقة</string>
 </resources>

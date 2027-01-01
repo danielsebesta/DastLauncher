@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">Un instant avant %1$s</string>
-  <string name="usagebreaker_message">Prenez le temps de respirer avant d\'ouvrir l\'appli.</string>
   <string name="usagebreaker_breathe_in">Inspirez</string>
   <string name="usagebreaker_breathe_out">Expirez</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>
   <string name="usagebreaker_progress">Pause avant %1$s</string>
   <string name="usagebreaker_open_anyway">Ouvrir quand même</string>
-  <string name="usagebreaker_open_anyway_waiting">Disponible dans %1$d\u00A0s</string>
   <string name="usagebreaker_skip_pause">Ignorer la pause</string>
   <string name="usagebreaker_not_now">Plus tard</string>
     <string name="usagebreaker_finished">Vous pouvez maintenant ouvrir %1$s</string>
   <string name="usagebreaker_leave_title">Un instant avant de quitter le mode %1$s</string>
   <string name="usagebreaker_leave_finished">Vous pouvez maintenant quitter le mode %1$s</string>
-  <string name="usagebreaker_leave_message">Respirez avant de quitter ce mode.</string>
   <string name="usagebreaker_leave_progress">Pause avant de quitter le mode %1$s</string>
   <string name="usagebreaker_leave_anyway">Quitter quand même</string>
 </resources>

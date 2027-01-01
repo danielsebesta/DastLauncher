@@ -14,7 +14,6 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -70,7 +69,6 @@ class UsageBreakerScreenTest {
         show(canOpenAnyway = false)
 
         compose.onNodeWithText(context.getString(R.string.usagebreaker_title, "News")).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_message)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_in)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_seconds_remaining, 3)).assertIsDisplayed()
     }
@@ -113,10 +111,10 @@ class UsageBreakerScreenTest {
     }
 
     @Test
-    fun openAnywayStaysDisabledUntilTheCountdownFinishes() {
+    fun openAnywayAppearsOnlyWhenTheCountdownFinishes() {
         show(canOpenAnyway = false)
 
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsNotEnabled()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_not_now)).assertIsEnabled()
     }
 
@@ -187,7 +185,6 @@ class UsageBreakerScreenTest {
         val message = context.getString(R.string.usagebreaker_finished, "News")
         compose.onAllNodes(polite).assertCountEquals(1)
         compose.onNode(polite and hasText(message)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.usagebreaker_message)).assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_in)).assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_breathe_out)).assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_progress, "News")).assertDoesNotExist()
@@ -242,17 +239,6 @@ class UsageBreakerScreenTest {
 
         compose.onNodeWithText(context.getString(R.string.usagebreaker_skip_pause)).assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsEnabled()
-    }
-
-    @Test
-    fun disabledOpenAnywaySaysHowLongIsLeft() {
-        show(canOpenAnyway = false)
-
-        val openAnyway = compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway))
-            .assertIsNotEnabled()
-            .fetchSemanticsNode()
-        val waiting = context.getString(R.string.usagebreaker_open_anyway_waiting, 3)
-        assertEquals(waiting, openAnyway.config[SemanticsProperties.StateDescription])
     }
 
     @Test

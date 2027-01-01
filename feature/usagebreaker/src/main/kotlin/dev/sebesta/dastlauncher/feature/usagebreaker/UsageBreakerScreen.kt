@@ -91,13 +91,6 @@ private fun PauseHeading(state: UsageBreakerUiState) {
 @Composable
 private fun PauseCountdown(state: UsageBreakerUiState) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = stringResource(state.reason.message),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = Spacing.Small),
-        )
         BreathCircle(state)
         Text(
             text = stringResource(
@@ -123,40 +116,23 @@ private fun PauseCountdown(state: UsageBreakerUiState) {
                     progressBarRangeInfo = ProgressBarRangeInfo(state.progress, 0f..1f)
                 },
         )
-        Text(
-            text = progressDescription,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = Spacing.Small),
-        )
     }
 }
 
 @Composable
 private fun PauseActions(state: UsageBreakerUiState, onEvent: (UsageBreakerEvent) -> Unit) {
-    val waitingDescription = stringResource(R.string.usagebreaker_open_anyway_waiting, state.remainingSeconds)
     Column {
-        Button(
-            onClick = { onEvent(UsageBreakerEvent.OpenAnyway) },
-            enabled = state.canOpenAnyway,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = Sizes.MinTouchTarget)
-                .semantics {
-                    if (!state.canOpenAnyway) {
-                        stateDescription = waitingDescription
-                    }
-                },
-        ) {
-            Text(text = stringResource(state.reason.goOn))
-        }
-        if (!state.canOpenAnyway) {
+        if (state.canOpenAnyway) {
+            Button(
+                onClick = { onEvent(UsageBreakerEvent.OpenAnyway) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.MinTouchTarget),
+            ) {
+                Text(text = stringResource(state.reason.goOn))
+            }
+        } else {
             TextButton(
                 onClick = { onEvent(UsageBreakerEvent.OpenAnyway) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = Sizes.MinTouchTarget)
-                    .padding(top = Spacing.Small),
+                modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.MinTouchTarget),
             ) {
                 Text(text = stringResource(R.string.usagebreaker_skip_pause))
             }

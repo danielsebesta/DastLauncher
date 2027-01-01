@@ -2,18 +2,15 @@
 <resources>
   <string name="usagebreaker_title">A moment before %1$s</string>
   <string name="usagebreaker_finished">You can open %1$s now</string>
-  <string name="usagebreaker_message">Take a breath before opening.</string>
   <string name="usagebreaker_breathe_in">Breathe in</string>
   <string name="usagebreaker_breathe_out">Breathe out</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>
   <string name="usagebreaker_progress">Pausing before %1$s</string>
   <string name="usagebreaker_open_anyway">Open anyway</string>
-  <string name="usagebreaker_open_anyway_waiting">Available in %1$ds</string>
   <string name="usagebreaker_skip_pause">Skip pause</string>
   <string name="usagebreaker_not_now">Not now</string>
   <string name="usagebreaker_leave_title">A moment before leaving %1$s mode</string>
   <string name="usagebreaker_leave_finished">You can leave %1$s mode now</string>
-  <string name="usagebreaker_leave_message">Take a breath before you leave this mode.</string>
   <string name="usagebreaker_leave_progress">Pausing before leaving %1$s mode</string>
   <string name="usagebreaker_leave_anyway">Leave anyway</string>
 </resources>

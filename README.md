@@ -3,8 +3,8 @@
 </h1>
 
 <p align="center">
-  <strong>Yet another minimal list-based Android launcher.</strong><br>
-  Favorites on Home, all apps in one list with an alphabet rail.
+  <strong>A one-handed, list-first Android launcher in Material 3.</strong><br>
+  Favorites on Home, all apps on an alphabet rail, focus modes, and no internet permission.
 </p>
 
 <p align="center">
@@ -57,6 +57,9 @@
   </tr>
 </table>
 
+<details>
+<summary>More screenshots</summary>
+
 <table>
   <tr>
     <td width="33%" valign="top"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_dast_button.png" alt="Dast Button actions"></td>
@@ -70,6 +73,8 @@
   </tr>
 </table>
 
+</details>
+
 ## Why
 
 I wanted a fast, offline, one-handed list launcher in Material 3 without paywalls, so I built one for my own phone.
@@ -79,13 +84,13 @@ It's pre-1.0: defaults change and things occasionally break. Bug reports with lo
 ## Features
 
 - Favorites, folders and the A–Z app list in one column, or two on unfolded foldables and tablets, with the alphabet rail on the right or left
+- Focus modes (Detox, Work, Evening, or custom) triggered by schedule, Do Not Disturb, Focus timer, or NFC tags, with an optional Monochrome look and a breathing pause before opening distracting apps or leaving a mode
 - Dast Button with configurable tap and swipe actions
 - Eleven clock styles, with the next event, alarm, battery and Health Connect steps below the clock
 - Notification previews, quick replies and media controls
 - Search for apps, contacts, shortcuts and device settings, with a calculator, unit and time zone conversion, and `/commands`
 - Resizable widgets, widget stacks, clock replacement, full-screen widgets
 - Wallpaper colors, light, dark and pure black themes, icon shapes, icon packs, custom fonts
-- Modes that change Home by schedule, Do Not Disturb or NFC tag, with a Detox mode, a monochrome look and a breathing pause
 - Work profile and Private Space
 - Local backups, encrypted with AES-256-GCM when you set a password
 - TalkBack, text up to 200%, right-to-left layouts, and a tap alternative for every gesture

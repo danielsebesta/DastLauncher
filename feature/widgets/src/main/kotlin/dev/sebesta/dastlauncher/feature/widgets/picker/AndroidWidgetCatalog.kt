@@ -95,9 +95,7 @@ internal class AndroidWidgetCatalog @Inject constructor(
         .flatMap { profile ->
             runCatching { manager.getInstalledProvidersForProfile(profile) }
                 .getOrDefault(emptyList())
-                .mapNotNull { info ->
-                    runCatching { info.provider.packageName to profile }.getOrNull()
-                }
+                .map { info -> info.provider.packageName to profile }
         }
         .mapNotNull { (packageName, profile) ->
             profiles.serialOf(profile)?.let { PopupWidgetOwner.App(packageName, it).key }

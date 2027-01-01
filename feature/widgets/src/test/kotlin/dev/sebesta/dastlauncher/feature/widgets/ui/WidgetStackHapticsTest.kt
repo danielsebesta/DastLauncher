@@ -152,7 +152,12 @@ class WidgetStackHapticsTest {
 
     private fun emptySession(): WidgetHostSession {
         val manager = FakeWidgetManagerGateway()
-        return widgetSession(FakeWidgetHostGateway { DastAppWidgetHostView(ApplicationProvider.getApplicationContext<Context>()) }, manager)
+        return widgetSession(
+            FakeWidgetHostGateway {
+                DastAppWidgetHostView(ApplicationProvider.getApplicationContext<Context>())
+            },
+            manager,
+        )
     }
 
     private companion object {

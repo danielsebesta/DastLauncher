@@ -106,9 +106,12 @@ class WidgetRecoverySlotTest {
 
     private fun text(id: Int) = context.getString(id)
 
-    private fun sessionFor(view: AppWidgetHostView): WidgetHostSession {
-        return widgetSession(FakeWidgetHostGateway(providerChanges) { view }, manager)
-    }
+    private fun sessionFor(view: AppWidgetHostView): WidgetHostSession = widgetSession(
+        FakeWidgetHostGateway(providerChanges) {
+            view
+        },
+        manager,
+    )
 
     private companion object {
         const val SLOT_TAG = "slot"

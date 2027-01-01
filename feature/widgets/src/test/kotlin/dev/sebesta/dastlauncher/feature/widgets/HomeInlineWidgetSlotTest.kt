@@ -273,7 +273,6 @@ class HomeInlineWidgetSlotTest {
         compose.onNodeWithText(context.getString(R.string.widgets_unavailable)).assertExists()
     }
 
-    private fun sessionFor(view: AppWidgetHostView, manager: FakeWidgetManagerGateway): WidgetHostSession {
-        return widgetSession(FakeWidgetHostGateway(providerChanges) { view }, manager)
-    }
+    private fun sessionFor(view: AppWidgetHostView, manager: FakeWidgetManagerGateway): WidgetHostSession =
+        widgetSession(FakeWidgetHostGateway(providerChanges) { view }, manager)
 }

@@ -212,11 +212,11 @@ internal class LibraryPinFavouritesTest {
         override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
 
         override suspend fun restoreFolder(
-        folderId: Long,
-        name: String,
-        members: List<LibraryTarget>,
-        favouriteIndex: Int?,
-    ): Boolean =
+            folderId: Long,
+            name: String,
+            members: List<LibraryTarget>,
+            favouriteIndex: Int?,
+        ): Boolean =
             false
     }
 }

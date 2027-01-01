@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">Le notifiche di questa app restano sempre nel pannello notifiche.</string>
   <string name="ui_rules_description">Le regole si applicano alle nuove notifiche. Chiamate, conversazioni e avvisi urgenti restano nel pannello notifiche.</string>
   <string name="ui_rules_search">Cerca un\'app</string>
-  <string name="ui_rules_channels">Regole dei canali personalizzate</string>
   <string name="ui_rules_clear_quiet">Cancella notifiche silenziose</string>
   <string name="ui_rules_cleared">Notifiche silenziose cancellate</string>
   <string name="ui_rules_undo">Annulla</string>

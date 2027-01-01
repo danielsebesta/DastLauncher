@@ -7,5 +7,4 @@
   <string name="ui_mode_apps">Alkalmazások</string>
   <string name="ui_mode_empty">Nincs látható alkalmazás</string>
   <string name="ui_mode_loading">Alkalmazások betöltése</string>
-  <string name="ui_mode_wallpaper_missing">A háttérkép nem érhető el</string>
 </resources>

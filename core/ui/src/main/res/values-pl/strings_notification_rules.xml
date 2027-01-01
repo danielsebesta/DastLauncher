@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">Powiadomienia z tej aplikacji zawsze pozostają w panelu powiadomień.</string>
   <string name="ui_rules_description">Reguły dotyczą nowych powiadomień. Połączenia, rozmowy i pilne alerty pozostają w panelu powiadomień.</string>
   <string name="ui_rules_search">Znajdź aplikację</string>
-  <string name="ui_rules_channels">Własne reguły kanałów</string>
   <string name="ui_rules_clear_quiet">Wyczyść ciche powiadomienia</string>
   <string name="ui_rules_cleared">Wyczyszczono ciche powiadomienia</string>
   <string name="ui_rules_undo">Cofnij</string>

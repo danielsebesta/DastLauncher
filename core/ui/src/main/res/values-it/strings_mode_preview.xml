@@ -7,5 +7,4 @@
   <string name="ui_mode_apps">App</string>
   <string name="ui_mode_empty">Nessuna app visibile</string>
   <string name="ui_mode_loading">Caricamento delle app</string>
-  <string name="ui_mode_wallpaper_missing">Sfondo non disponibile</string>
 </resources>

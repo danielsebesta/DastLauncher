@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">Oznámení této aplikace vždy zůstávají v panelu oznámení.</string>
   <string name="ui_rules_description">Pravidla platí pro nová oznámení. Hovory, konverzace a naléhavá upozornění zůstávají v panelu oznámení.</string>
   <string name="ui_rules_search">Najít aplikaci</string>
-  <string name="ui_rules_channels">Vlastní pravidla kanálů</string>
   <string name="ui_rules_clear_quiet">Vymazat tichá oznámení</string>
   <string name="ui_rules_cleared">Tichá oznámení byla vymazána</string>
   <string name="ui_rules_undo">Vrátit zpět</string>

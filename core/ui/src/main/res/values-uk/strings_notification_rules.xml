@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">Сповіщення цього додатка завжди залишаються на панелі сповіщень.</string>
   <string name="ui_rules_description">Правила діють для нових сповіщень. Виклики, розмови й термінові сповіщення залишаються на панелі сповіщень.</string>
   <string name="ui_rules_search">Знайти додаток</string>
-  <string name="ui_rules_channels">Власні правила каналів</string>
   <string name="ui_rules_clear_quiet">Очистити тихі сповіщення</string>
   <string name="ui_rules_cleared">Тихі сповіщення очищено</string>
   <string name="ui_rules_undo">Повернути</string>

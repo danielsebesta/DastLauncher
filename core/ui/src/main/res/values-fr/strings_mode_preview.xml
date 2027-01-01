@@ -7,5 +7,4 @@
   <string name="ui_mode_apps">Applications</string>
   <string name="ui_mode_empty">Aucune application visible</string>
   <string name="ui_mode_loading">Chargement des applications</string>
-  <string name="ui_mode_wallpaper_missing">Fond d’écran indisponible</string>
 </resources>

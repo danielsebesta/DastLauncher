@@ -7,5 +7,4 @@
   <string name="ui_mode_apps">التطبيقات</string>
   <string name="ui_mode_empty">لا توجد تطبيقات ظاهرة</string>
   <string name="ui_mode_loading">جارٍ تحميل التطبيقات</string>
-  <string name="ui_mode_wallpaper_missing">الخلفية غير متاحة</string>
 </resources>

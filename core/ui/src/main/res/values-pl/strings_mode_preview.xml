@@ -7,5 +7,4 @@
   <string name="ui_mode_apps">Aplikacje</string>
   <string name="ui_mode_empty">Brak widocznych aplikacji</string>
   <string name="ui_mode_loading">Wczytywanie aplikacji</string>
-  <string name="ui_mode_wallpaper_missing">Tapeta jest niedostępna</string>
 </resources>

@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">ההתראות מהאפליקציה הזו תמיד נשארות בלוח ההתראות.</string>
   <string name="ui_rules_description">הכללים חלים על התראות חדשות. שיחות טלפון, התכתבויות והתראות דחופות נשארות בלוח ההתראות.</string>
   <string name="ui_rules_search">חיפוש אפליקציה</string>
-  <string name="ui_rules_channels">כללי ערוצים מותאמים אישית</string>
   <string name="ui_rules_clear_quiet">ניקוי ההתראות השקטות</string>
   <string name="ui_rules_cleared">ההתראות השקטות נוקו</string>
   <string name="ui_rules_undo">ביטול</string>

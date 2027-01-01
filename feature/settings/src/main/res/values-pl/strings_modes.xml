@@ -12,7 +12,6 @@
   <string name="settings_modes_weekend">Weekend</string>
   <string name="settings_modes_every_day">Codziennie</string>
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-  <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, do następnego ranka</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
   <string name="settings_modes_dnd">Nie przeszkadzać</string>
   <string name="settings_mode_name">Nazwa</string>
@@ -27,10 +26,6 @@
     <item quantity="other">%1$d aplikacji</item>
   </plurals>
   <string name="settings_mode_wallpaper">Tapeta</string>
-  <string name="settings_mode_wallpaper_none">Brak</string>
-  <string name="settings_mode_wallpaper_set">Widoczna, gdy tryb jest włączony</string>
-  <string name="settings_mode_wallpaper_stays">Pozostaje po wyłączeniu trybu</string>
-  <string name="settings_mode_wallpaper_clear">Usuń</string>
   <string name="settings_mode_schedule">Harmonogram</string>
   <string name="settings_mode_schedule_start">Początek</string>
   <string name="settings_mode_schedule_end">Koniec</string>

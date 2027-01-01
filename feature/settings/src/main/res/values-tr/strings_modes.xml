@@ -12,7 +12,6 @@
     <string name="settings_modes_weekend">Hafta sonu</string>
     <string name="settings_modes_every_day">Her gün</string>
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-    <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, ertesi sabah biter</string>
     <string name="settings_modes_nfc_bound">NFC etiketi</string>
     <string name="settings_modes_dnd">Rahatsız Etmeyin</string>
     <string name="settings_mode_name">Ad</string>
@@ -25,10 +24,6 @@
       <item quantity="other">%1$d uygulama</item>
     </plurals>
     <string name="settings_mode_wallpaper">Duvar kâğıdı</string>
-    <string name="settings_mode_wallpaper_none">Yok</string>
-    <string name="settings_mode_wallpaper_set">Seçildi, bu mod etkinken uygulanır</string>
-    <string name="settings_mode_wallpaper_stays">Mod sona erdiğinde de kalır</string>
-    <string name="settings_mode_wallpaper_clear">Kaldır</string>
     <string name="settings_mode_schedule">Zamanlama</string>
     <string name="settings_mode_schedule_start">Başlangıç</string>
     <string name="settings_mode_schedule_end">Bitiş</string>

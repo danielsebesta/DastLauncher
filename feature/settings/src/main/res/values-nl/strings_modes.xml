@@ -12,7 +12,6 @@
     <string name="settings_modes_weekend">Weekend</string>
     <string name="settings_modes_every_day">Elke dag</string>
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-    <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, tot de volgende ochtend</string>
     <string name="settings_modes_nfc_bound">NFC-tag</string>
     <string name="settings_modes_dnd">Niet storen</string>
     <string name="settings_mode_name">Naam</string>
@@ -25,10 +24,6 @@
       <item quantity="other">%1$d apps</item>
     </plurals>
     <string name="settings_mode_wallpaper">Achtergrond</string>
-    <string name="settings_mode_wallpaper_none">Geen</string>
-    <string name="settings_mode_wallpaper_set">Wordt gebruikt zolang deze modus actief is</string>
-    <string name="settings_mode_wallpaper_stays">Blijft ook staan als de modus eindigt</string>
-    <string name="settings_mode_wallpaper_clear">Verwijderen</string>
     <string name="settings_mode_schedule">Schema</string>
     <string name="settings_mode_schedule_start">Begint</string>
     <string name="settings_mode_schedule_end">Eindigt</string>

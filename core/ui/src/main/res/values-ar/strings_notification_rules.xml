@@ -13,7 +13,6 @@
   <string name="ui_rules_protected">تبقى إشعارات هذا التطبيق دائمًا في لوحة الإشعارات.</string>
   <string name="ui_rules_description">تنطبق القواعد على الإشعارات الجديدة. تبقى المكالمات والمحادثات والتنبيهات العاجلة في لوحة الإشعارات.</string>
   <string name="ui_rules_search">البحث عن تطبيق</string>
-  <string name="ui_rules_channels">قواعد القنوات المخصّصة</string>
   <string name="ui_rules_clear_quiet">محو الإشعارات الصامتة</string>
   <string name="ui_rules_cleared">تم محو الإشعارات الصامتة</string>
   <string name="ui_rules_undo">تراجع</string>

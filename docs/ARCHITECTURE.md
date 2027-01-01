@@ -2,7 +2,7 @@
 
 ## Decisions
 
-These choices are settled. Changing one needs the maintainer's agreement first.
+These choices are settled. To propose a change, open an issue first.
 
 | Area | Choice |
 |---|---|
@@ -70,7 +70,7 @@ feature/
   usagebreaker/ the pause screen before a flagged app opens
   widgets/      widget hosting, picker, placement, stacks and resizing
 docs/
-  proposals/    features that are planned but not built
+  proposals/    planned features that do not exist yet
   specs/        functional specs, one per area
 ```
 

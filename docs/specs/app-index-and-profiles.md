@@ -251,7 +251,7 @@ Android 15's launcher requirements are confirmed on the behavior changes page: a
 
 **Uninstalling.** The documentation names `REQUEST_DELETE_PACKAGES` only for the deprecated action and for `PackageInstaller.uninstall`. In the platform source, one activity handles both actions: it requires the permission from target SDK 28 and reads the profile from `Intent.EXTRA_USER`, for the user's own profiles only.
 
-**Not confirmed in official documentation** (to be verified on an emulator):
+**Not confirmed in official documentation** (to check on an emulator):
 
 - That `LauncherApps` is visibility-filtered, and that the launcher-intent query also reveals archived apps.
 - What the system shows when a paused work app is launched (rule 46).

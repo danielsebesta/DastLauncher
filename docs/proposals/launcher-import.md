@@ -39,8 +39,7 @@ It never takes how the home screen looks.
 4. Before anything is written, the preview states the result: "Found 8 favorites, 3 folders, 14 hidden apps and one
    icon pack. Import?" It has the same section toggles that the backup restore uses.
 5. Apps that are not installed are listed as skipped, with their label and package. They are never written.
-6. An icon pack that is not installed is skipped, with one line about it. An installed one becomes the
-   chosen icon pack.
+6. An icon pack that is not installed is skipped, with one line about it. An installed one becomes the chosen icon pack.
 7. The import replaces the sections it covers and does not change the rest of the current layout. If the user already
    has favorites, the preview says so and offers to keep the current ones instead.
 8. Every failure has its own sentence: unreadable archive, no layout found, a newer format version, and a file over
@@ -66,8 +65,8 @@ It never takes how the home screen looks.
     Only Niagara has the key. So there is no reader, and none may be written that needs a key taken from another app.
     The app already recognizes the header and says so in one sentence, both in the backup import and in the setup guide.
     The guide offers the default and most used apps to tick instead
-    ([settings, backup and onboarding](../specs/settings-backup-onboarding.md) rules 52 and S4). If Niagara ever offers an open export,
-    this is the rule to change.
+    ([settings, backup and onboarding](../specs/settings-backup-onboarding.md) rules 52 and S4).
+    If Niagara ever offers an open export, this is the rule to change.
 12. **Small open-source launchers (Kvaesitso, KISS, Olauncher)**: their formats can be read in their repositories, so
     each reader is a small module for favorites, hidden apps, and tags or folders. Kvaesitso documents its backup and
     setup files. Use the documented format, not an internal one.

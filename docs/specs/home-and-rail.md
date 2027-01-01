@@ -64,7 +64,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - There is no divider and no heading for the favorites.
     - With no favorites, the list starts at the top line, after the line of text from the state table, because an empty home would give no way to the apps.
 5. A row is 56 dp tall (the row pitch; taller when the label wraps).
-    - It shows the icon (40 dp, circle) at its start and the label 16 dp after it.
+    - It shows the icon (40 dp by default, in the shape that the user chose) at its start and the label 16 dp after it.
     - The label uses the title-medium style (15 sp in the bundled faces, 16 sp in the system font), never a display size.
     - The names of favorites can be switched off in settings ("Show favorite names"). Icons always show.
     - A long label wraps onto a second line. Only a label that needs more than two lines ends with an ellipsis. From a font scale of 150 %, a label takes as many lines as it needs.
@@ -265,7 +265,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     With the setting off, moving inward does nothing to the selection. It only caps the wave and makes the bubble dodge (rule 28).
 35. **Cancel:** the system may take the gesture away (a back gesture, a notification shade, a phone call). Then the rail returns to its rest state, the bubble dodge resets, and the column returns to the position it had before the touch began. No app is opened.
 36. The rail has no double-tap action. A double-tap that locks the screen belongs to empty space (gestures spec), and the rail never waits to see whether a second tap comes.
-37. While an overlay (App sheet, Row popup, search) is open, the rail fades out, 16 dp toward its edge. It fades back in the same way. It does not take touches while it is faded.
+37. While an overlay (a sheet, the Row popup, a menu or search) is open, the rail fades out, 16 dp toward its edge. It fades back in the same way. It does not take touches while it is faded.
 
 ### 2.4 Mirroring
 
@@ -474,7 +474,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
     - Releasing commits at progress 0.42 (about 80 dp), or on a flick of at least 900 dp/s with progress at least 0.30. Committing springs to full; canceling springs to zero.
     - The software keyboard opens only after a committed Search settles (never during the drag).
     - A column that can still scroll up scrolls instead.
-    - With the binding set to anything else, Home does not lift and the old release-on-threshold action runs unchanged.
+    - With the binding set to anything else, Home does not lift, and the action runs on release as the gestures spec says (rule 5 there).
     - With animator duration scale 0 or reduced motion, the settle is a direct jump and no spring runs.
 58. **Leaving the app list drops Home in from above.**
     - While the A–Z list is open, a mounted Home rest layer stays under it, so closing never detaches Home. The layer has alpha 0, semantics disabled and no touches. It registers no row bounds, launch icons or media card. Instead of a second widget host, it draws the last picture of the widget in a space of the widget's height.
@@ -491,7 +491,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
 
 ### 2.10 The Dast Button
 
-This spec calls it the action button. Settings calls it "Dast Button".
+"Dast Button" is its name in Settings. Other rules of this spec also call it the action button.
 
 60. **Place.** The button is 56 dp wide and tall. It floats in the bottom corner on the thumb side, 16 dp above the bottom inset and 20 dp from the side. It also keeps clear of a navigation bar or a display cutout at the side.
 61. **Look.** It is `primaryContainer` with an `onPrimaryContainer` glyph, from the light or the dark scheme, whichever fits the wallpaper.
@@ -505,7 +505,7 @@ This spec calls it the action button. Settings calls it "Dast Button".
 63. **Long-press** opens the sheet "Button action", where both actions can be changed. Its last row leads to the button's page in Settings. TalkBack offers the same as "Choose button action".
 64. **In the open app list** the button is always Search.
     - The glyph changes with a short expressive scale and fade, and changes back as the list closes.
-    - The swipe up and the long-press are off, because they belong to the user's own button.
+    - The swipe up and the long-press are off, because they belong to the actions that the user chose for Home.
     - The button is there, in the same corner, also when "Show Dast Button" is off. During the scrub that opens the list it then waits until the finger lifts.
 
 ## 3. States

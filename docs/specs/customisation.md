@@ -119,12 +119,13 @@ Words used in this spec:
 
     | Text | Weight | Allo optical size | Allo roundness | Digits |
     |---|---|---|---|---|
-    | Display styles and larger headlines, such as the clock | 600 | 32 | 90 | Same width |
+    | Display styles, large and medium headlines and every emphasized headline, such as the clock | 600 | 32 | 90 | Same width |
     | The heavy clock styles | 800 | 32 | 90 | Same width |
+    | Small headlines | 500 | 14 | 50 | Same width |
     | Titles and labels, such as app names | 500 | 14 | 50 | As drawn |
     | Body text, such as previews and descriptions | 400 | 14 | 50 | As drawn |
 
-    Plus Jakarta Sans has only the weight axis. An emphasized style has the same weight as the plain one. With "System font", the Material 3 type scale is used as it is, and the system takes the nearest weight that the font has.
+    Plus Jakarta Sans has only the weight axis. Other emphasized styles have the same weight as the plain ones. With "System font", the Material 3 type scale is used as it is, and the system takes the nearest weight that the font has.
 29. **Choice:** bundled fonts, the system font, and one font file that the user picks from the phone with "Add font file".
     - A file that is not a usable font is refused before it is stored.
     - Picking another font keeps the stored file in the list, so the user can compare and come back to it.

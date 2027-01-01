@@ -72,7 +72,7 @@ Every item opens exactly one target of its own and vibrates lightly when it does
 13a. **Adaptive slot priority (Line 4):** evaluates the enabled items in a fixed priority order and shows the highest-priority item that currently qualifies:
     1. **Next alarm within 12 hours** (`AlarmManager.getNextAlarmClock()`): shows the alarm icon and trigger time (`"Alarm 07:00"`). Alarms more than 12 hours ahead are left out, so daily alarms do not occupy the slot all the time.
     2. **Battery / charging status** (when Battery is On and the mode is Smart): shows when charging or full on power (`"Charging 68%"`), when the battery is `<= 20%` (`"Low battery 15%"`), or when Battery Saver is active (`"Battery saver 34%"`). With `"Show battery percentage"` on (mode Always), the percentage always shows.
-14. **Motion:** transitions on Lines 3 to 5 (empty <-> item, or switching between items) use the expressive motion scheme. This is one of the moments with expressive motion. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
+14. **Motion:** transitions on Lines 3 to 5 (an item appears, disappears or replaces another) use the expressive motion scheme. This is one of the moments with expressive motion. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
 
 ### 2.4 Calendar source
 

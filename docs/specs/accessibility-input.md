@@ -10,8 +10,8 @@ yet. Every gesture already has a non-gesture alternative (AGENTS.md). This spec 
      surface or wallpaper.
    - It is drawn only while the window is in keyboard input mode, never for touch.
    - Material 3 controls, rows on the wallpaper, the rail and the Dast Button have it.
-2. **One key map.** The table below is the only list of keys and gamepad buttons, in the app too. Compose handles focus
-   movement (Tab, Shift+Tab, arrows, D-pad) and activation (Enter, Space, D-pad center).
+2. **One key map.** The table below lists every key and gamepad button. The app defines them in one place, so all
+   surfaces agree. Compose handles focus movement (Tab, Shift+Tab, arrows, D-pad) and activation (Enter, Space, D-pad center).
 3. **Keys that nothing handled.** Compose delivers a key only to the focus owner and its ancestors. So with nothing
    focused, a surface cannot see Start or Page Down. A launcher key that no focused element handled therefore goes to
    the topmost surface that can use it. Home answers while no sheet, popup or prompt covers it.
@@ -24,7 +24,7 @@ yet. Every gesture already has a non-gesture alternative (AGENTS.md). This spec 
    section (from the favorites, the next section opens the list). Home and End go to the first and last section.
    They work whichever control on Home has focus, also on the column, which would otherwise scroll by a page. A focused
    rail answers first (rule 7).
-6. **Long-press equivalent.** Shift+Enter, Shift+F10, Menu and gamepad X do what a long press does on the focused
+6. **Long-press equivalent.** Shift+Enter, Shift+F10, Menu and gamepad X open what a touch gesture opens on the focused
    control: a row opens its Row popup ("More options" in it opens the App sheet), the Dast Button opens its chooser,
    empty space opens home's menu. Both phases of the key are consumed, so the Enter release does not also click.
 7. **Rail.** A focused alphabet rail (the rail on home and the one in the widget picker) moves as follows:

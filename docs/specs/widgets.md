@@ -6,7 +6,7 @@ This spec follows the template and vocabulary in [README.md](README.md). Sources
 
 The user can host real Android app widgets on a list-first, one-handed launcher that has no 2D desktop grid. Widgets:
 
-- live inline on Home, stacked horizontally, in place of the clock, on the whole screen, or inside a Row popup;
+- live inline on Home, stacked horizontally, in place of the clock, on the whole screen, or inside a Row popup or a Folder sheet;
 - can be resized in height;
 - use the system rounded corners on Android 12+;
 - survive process death and backup restores, because DastLauncher saves the provider, not only the widget ID that is local to the device;
@@ -24,6 +24,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
      - It leaves a horizontal margin that keeps the Rail's touch strip clear.
      - **Post-1.0:** on expanded windows (`>= 840 dp`), it is inside the supporting pane instead. In 1.0, it stays in the home column at every width.
    - **Row popup** (at most **one** widget per app): added from the box in an empty Row popup or with the App sheet's `"Add widget"` action. The picker offers the widgets of every app, that app's own first. The widget is shown in that app's Row popup (the popup that grows out of the row on a row swipe, [app-popup.md](app-popup.md) rule 55), above notifications and shortcuts. Its height is at most 30 % of the window height.
+   - **Folder sheet** (at most **one** widget per folder): added with the sheet's `"Add widget"` action, from the widgets of every app. It is shown above the members ([app-popup.md](app-popup.md) rule 36), also at most 30 % of the window height.
 3. Every hosted widget fills the column width.
    - On Home, it has the same side margins as the rows and the player card, so it ends before the Rail with either thumb side. A stack does the same, page by page.
    - "Full width" in the widget's options removes both margins. It also moves the padding that Android puts inside every widget out past the edges, so the widget itself touches both sides of the screen. Only then may the widget reach under the Rail.
@@ -32,7 +33,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 
 ### 2.2 Widget stacks
 
-4. Widget stacks are supported on Home. A stack holds **2 to 6** widgets. Row popup widgets do not stack.
+4. Widget stacks are supported on Home. A stack holds **2 to 6** widgets. Widgets in a Row popup or a Folder sheet do not stack.
 5. A stack is paged sideways.
    - The page that leaves shrinks to 92 % and fades, while the next page grows in. With reduced motion, pages only slide.
    - Under the stack, outside the height of the widgets, a 24 dp row shows one dot per page. The current page's dot is a pill that stretches from dot to dot as the page moves.
@@ -52,7 +53,7 @@ The user can host real Android app widgets on a list-first, one-handed launcher 
 ### 2.3 Adding, binding and configuration
 
 9. **Widget picker:**
-   - It opens from `"Widgets"` in the Home menu, `"Add custom widget"` in the header's menu, `"Add another widget"` in the widget's options, or `"Add widget"` in an App sheet (filtered to that app).
+   - It opens from `"Widgets"` in the Home menu, `"Add custom widget"` in the header's menu, `"Add another widget"` in the widget's options, or `"Add widget"` in an App sheet, an empty Row popup or a Folder sheet (rule 2 says which widgets it offers).
    - It lists the installed widgets of the personal profile and of any active work or clone profile. Work widgets have the work badge.
    - Widgets are grouped by app. The user can search by app label or widget label.
 9a. **Picker rail:** the picker's alphabet is Home's rail ([home-and-rail.md](home-and-rail.md) section 2.3), drawn on the sheet's surface.
@@ -232,7 +233,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - **Database:** one record per widget, with:
   - its own stable ID, and Android's widget ID when there is one;
   - the provider, the profile kind (personal or work) and the serial number of the profile;
-  - the place (Home or a Row popup), and for a Row popup the app it belongs to;
+  - the place (Home, or a popup), and for a popup the app or the folder it belongs to;
   - the order, the stack and the page in it, the height, full width, and whether it replaces the clock or fills the screen;
   - the saved label, and whether its configuration is pending.
 - **Memory only:** the widget views, the preview pictures of the picker, and the crash or update status of each slot.
@@ -265,7 +266,6 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - custom built-in launcher widgets (Notes, Weather, Calendar);
 - forcing launcher theme colors onto third-party widgets;
 - widget background opacity/blur overrides;
-- widgets inside folders;
 - Private Space widgets.
 
 ### Not built yet

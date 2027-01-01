@@ -33,7 +33,6 @@
   <string name="apppopup_reset_icon">איפוס סמל</string>
   <string name="apppopup_change_icon">שינוי סמל</string>
   <string name="apppopup_adjust_icon">התאמת הסמל</string>
-  <string name="apppopup_adjust_icon_summary">היפוך צבעים, שינוי גודל או בחירת גרסה אחרת של הסמל</string>
   <string name="apppopup_adjust_source_automatic">אוטומטי</string>
   <string name="apppopup_adjust_source_symbol">הסימן בלבד</string>
   <string name="apppopup_adjust_source_whole">הסמל המלא</string>
@@ -76,7 +75,6 @@
   <string name="apppopup_row_popup_title">התראות וקיצורי דרך של %1$s</string>
   <string name="apppopup_more_options">אפשרויות נוספות</string>
   <string name="apppopup_nothing_to_show">אין מה להציג</string>
-  <string name="apppopup_widget_invitation">אפשר לבחור כל וידג׳ט שיוצג כאן.</string>
   <string name="apppopup_heading_silent">שקטות</string>
   <string name="apppopup_dismiss_notification">הסרה</string>
   <string name="apppopup_clear_all">מחיקת הכל</string>
@@ -99,15 +97,11 @@
   <string name="apppopup_music_app">אפליקציית מוזיקה</string>
   <string name="apppopup_music_app_summary">הצעת האפליקציה כשמחברים אוזניות</string>
   <string name="apppopup_pause_before_opening">השהיה לפני פתיחה</string>
-  <string name="apppopup_pause_before_opening_summary">המתנה קצרה לפני שהאפליקציה נפתחת</string>
   <string name="apppopup_dont_suggest">לא להציע את האפליקציה הזו</string>
   <string name="apppopup_popup_content">פריטי תפריט האפליקציה</string>
   <string name="apppopup_popup_widget">וידג׳ט</string>
-  <string name="apppopup_popup_widget_summary">וידג׳ט מוצמד לאפליקציה הזו</string>
   <string name="apppopup_popup_notifications">התראות</string>
-  <string name="apppopup_popup_notifications_summary">התראות פעילות</string>
   <string name="apppopup_popup_shortcuts">קיצורי דרך</string>
-  <string name="apppopup_popup_shortcuts_summary">קיצורי דרך של אפליקציות</string>
   <string name="apppopup_popup_content_reset">איפוס לברירת מחדל</string>
   <string name="apppopup_pin_failed">לא ניתן לעדכן את קיצור הדרך</string>
   <plurals name="apppopup_screen_time_minutes">
@@ -124,9 +118,6 @@
   <string name="apppopup_heading_monogram">מונוגרמה</string>
   <string name="apppopup_monogram_hint">אות אחת או שתיים</string>
   <string name="apppopup_monogram_apply">שימוש במונוגרמה</string>
-  <string name="apppopup_notification_access">כדי לראות כאן התראות, אפשרו גישה להתראות</string>
-  <string name="apppopup_notification_access_allow">לאפשר</string>
-  <string name="apppopup_notification_access_not_now">לא עכשיו</string>
   <string name="apppopup_notification_dismissed">ההתראה הוסרה</string>
   <string name="apppopup_cant_dismiss">לא ניתן להסיר</string>
   <plurals name="apppopup_member_count">

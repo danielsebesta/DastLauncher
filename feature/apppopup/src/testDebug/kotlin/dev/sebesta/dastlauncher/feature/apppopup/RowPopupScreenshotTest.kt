@@ -126,7 +126,12 @@ internal class RowPopupScreenshotTest(private val case: Case) {
                 ScreenshotVariant.SeedColour,
                 ScreenshotVariant.ReducedMotion,
             ).forEach { add(arrayOf(Case(RowPopupScene.Full, it))) }
-            val quietScenes = listOf(RowPopupScene.ShortcutsOnly, RowPopupScene.Empty, RowPopupScene.WidgetInvitation)
+            val quietScenes = listOf(
+                RowPopupScene.ShortcutsOnly,
+                RowPopupScene.Empty,
+                RowPopupScene.WidgetInvitation,
+                RowPopupScene.AccessPrompt,
+            )
             quietScenes.forEach { scene ->
                 listOf(
                     ScreenshotVariant.Light,

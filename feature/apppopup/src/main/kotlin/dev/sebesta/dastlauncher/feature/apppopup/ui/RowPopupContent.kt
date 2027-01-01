@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessCard
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
@@ -151,9 +152,9 @@ private fun RowPopupAccessPrompt(
         exit = fadeOut(effects) + shrinkVertically(spatial),
         label = "row popup access prompt",
     ) {
-        NotificationAccessPrompt(
+        NotificationAccessCard(
             onAllow = { onEvent(AppPopupEvent.AllowNotificationAccess) },
-            onDismiss = { onEvent(AppPopupEvent.DismissNotificationAccess) },
+            onNotNow = { onEvent(AppPopupEvent.DismissNotificationAccess) },
             modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
         )
     }

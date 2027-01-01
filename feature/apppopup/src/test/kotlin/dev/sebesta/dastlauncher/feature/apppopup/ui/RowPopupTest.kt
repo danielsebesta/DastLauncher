@@ -171,9 +171,9 @@ class RowPopupTest {
     fun theAccessPromptOffersAllowAndNotNow() {
         show(state(content = content().copy(notificationAccessOff = true), notifications = emptyList()))
 
-        compose.onNodeWithText(string(R.string.apppopup_notification_access)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.apppopup_notification_access_allow)).performClick()
-        compose.onNodeWithText(string(R.string.apppopup_notification_access_not_now)).performClick()
+        compose.onNodeWithText(string(UiR.string.ui_notification_access_card)).assertIsDisplayed()
+        compose.onNodeWithText(string(UiR.string.ui_notification_access_allow)).performClick()
+        compose.onNodeWithText(string(UiR.string.ui_notification_access_not_now)).performClick()
 
         assertEquals(listOf(AppPopupEvent.AllowNotificationAccess, AppPopupEvent.DismissNotificationAccess), events)
     }

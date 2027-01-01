@@ -70,6 +70,12 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
             anchor = RowAnchor(left = 0, top = 400, right = 720, bottom = 520),
         ),
     ),
+    AccessPrompt(
+        RowPopupUiState(
+            content = content().copy(notificationAccessOff = true),
+            anchor = RowAnchor(left = 0, top = 400, right = 720, bottom = 520),
+        ),
+    ),
     WorkPaused(
         RowPopupUiState(
             content = content(profile = ProfileKind.Work, workPaused = true),

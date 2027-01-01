@@ -33,7 +33,6 @@
   <string name="apppopup_reset_icon">Redefinir ícone</string>
   <string name="apppopup_change_icon">Mudar ícone</string>
   <string name="apppopup_adjust_icon">Ajustar ícone</string>
-  <string name="apppopup_adjust_icon_summary">Inverta as cores, mude o tamanho do ícone ou escolha outra versão</string>
   <string name="apppopup_adjust_source_automatic">Automático</string>
   <string name="apppopup_adjust_source_symbol">Só o símbolo</string>
   <string name="apppopup_adjust_source_whole">Ícone inteiro</string>
@@ -76,7 +75,6 @@
   <string name="apppopup_row_popup_title">Notificações e atalhos de %1$s</string>
   <string name="apppopup_more_options">Mais opções</string>
   <string name="apppopup_nothing_to_show">Nada para mostrar</string>
-  <string name="apppopup_widget_invitation">Escolha qualquer widget para mostrar aqui.</string>
   <string name="apppopup_heading_silent">Silenciosas</string>
   <string name="apppopup_dismiss_notification">Dispensar</string>
   <string name="apppopup_clear_all">Limpar todas</string>
@@ -99,15 +97,11 @@
   <string name="apppopup_music_app">App de música</string>
   <string name="apppopup_music_app_summary">Sugerir ao conectar fones de ouvido</string>
   <string name="apppopup_pause_before_opening">Pausar antes de abrir</string>
-  <string name="apppopup_pause_before_opening_summary">Faz uma breve pausa antes de abrir o app</string>
   <string name="apppopup_dont_suggest">Não sugerir este app</string>
   <string name="apppopup_popup_content">Itens do menu do app</string>
   <string name="apppopup_popup_widget">Widget</string>
-  <string name="apppopup_popup_widget_summary">Widget fixado para este app</string>
   <string name="apppopup_popup_notifications">Notificações</string>
-  <string name="apppopup_popup_notifications_summary">Notificações ativas</string>
   <string name="apppopup_popup_shortcuts">Atalhos</string>
-  <string name="apppopup_popup_shortcuts_summary">Atalhos do app</string>
   <string name="apppopup_popup_content_reset">Redefinir para o padrão</string>
   <string name="apppopup_pin_failed">Não foi possível atualizar o atalho</string>
   <plurals name="apppopup_screen_time_minutes">
@@ -124,9 +118,6 @@
   <string name="apppopup_heading_monogram">Monograma</string>
   <string name="apppopup_monogram_hint">1–2 letras</string>
   <string name="apppopup_monogram_apply">Usar monograma</string>
-  <string name="apppopup_notification_access">Ative o acesso às notificações para vê-las aqui</string>
-  <string name="apppopup_notification_access_allow">Permitir</string>
-  <string name="apppopup_notification_access_not_now">Agora não</string>
   <string name="apppopup_notification_dismissed">Notificação dispensada</string>
   <string name="apppopup_cant_dismiss">Não é possível dispensar</string>
   <plurals name="apppopup_member_count">

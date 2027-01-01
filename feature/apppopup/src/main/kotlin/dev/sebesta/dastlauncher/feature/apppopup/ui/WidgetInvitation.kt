@@ -49,12 +49,6 @@ internal fun WidgetInvitation(onClick: () -> Unit, modifier: Modifier = Modifier
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
             )
-            Text(
-                text = stringResource(R.string.apppopup_widget_invitation),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
         }
     }
 }

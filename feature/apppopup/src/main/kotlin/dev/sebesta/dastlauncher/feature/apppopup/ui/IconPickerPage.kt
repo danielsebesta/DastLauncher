@@ -6,38 +6,34 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.viewinterop.AndroidView
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
+import dev.sebesta.dastlauncher.core.designsystem.component.items
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -71,31 +67,23 @@ internal fun IconPickerPage(
                 { Box(Modifier.size(AppSheetTokens.HeaderIcon), contentAlignment = Alignment.Center) { appIcon() } }
             },
         )
-        ChoiceRow(
-            label = stringResource(R.string.apppopup_icon_system),
-            supporting = stringResource(R.string.apppopup_icon_system_summary),
-            selected = model.selection is IconSelection.System,
-            onClick = { onChoose(IconChoice.System) },
-        )
-        onAdjust?.let { AdjustRow(it) }
+        SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small)) {
+            item {
+                SettingsRadioRow(
+                    title = stringResource(R.string.apppopup_icon_system),
+                    summary = stringResource(R.string.apppopup_icon_system_summary),
+                    selected = model.selection is IconSelection.System,
+                    onClick = { onChoose(IconChoice.System) },
+                )
+            }
+            if (onAdjust != null) item { AdjustRow(onAdjust) }
+        }
         if (model.packs.isNotEmpty()) {
             BlockHeading(text = stringResource(R.string.apppopup_heading_icon_packs))
-            for (pack in model.packs) {
-                ChoiceRow(
-                    label = pack.label,
-                    supporting = if (pack.themed) stringResource(R.string.apppopup_icon_themed) else null,
-                    selected = (model.selection as? IconSelection.Pack)?.packageName == pack.packageName,
-                    onClick = {
-                        onChoose(
-                            IconChoice.Pack(
-                                packageName = pack.packageName,
-                                drawableName = pack.drawableName,
-                                themed = pack.themed,
-                            ),
-                        )
-                    },
-                    leading = { PackGlyph(packageName = pack.packageName, loadPreview = loadPreview) },
-                )
+            SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
+                items(model.packs) { pack ->
+                    PackRow(pack = pack, selection = model.selection, onChoose = onChoose, loadPreview = loadPreview)
+                }
             }
         }
         BlockHeading(text = stringResource(R.string.apppopup_heading_monogram))
@@ -112,46 +100,33 @@ internal fun IconPickerPage(
 private fun AdjustRow(onAdjust: () -> Unit) {
     SettingsNavigationRow(
         title = stringResource(R.string.apppopup_adjust_icon),
-        summary = stringResource(R.string.apppopup_adjust_icon_summary),
         onClick = onAdjust,
         icon = rememberVectorPainter(Icons.Outlined.Tune),
     )
 }
 
 @Composable
-private fun ChoiceRow(
-    label: String,
-    supporting: String?,
-    selected: Boolean,
-    onClick: () -> Unit,
-    leading: @Composable () -> Unit = {},
+private fun PackRow(
+    pack: IconPickerModel.Pack,
+    selection: IconSelection,
+    onChoose: (IconChoice) -> Unit,
+    loadPreview: (suspend (String) -> Drawable?)?,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = Sizes.MinTouchTarget)
-            .clip(MaterialTheme.shapes.large)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Small),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        leading()
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = Spacing.Medium),
-        ) {
-            Text(text = label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
-            if (!supporting.isNullOrBlank()) {
-                Text(
-                    text = supporting,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        RadioButton(selected = selected, onClick = null)
-    }
+    SettingsRadioRow(
+        title = pack.label,
+        summary = if (pack.themed) stringResource(R.string.apppopup_icon_themed) else null,
+        selected = (selection as? IconSelection.Pack)?.packageName == pack.packageName,
+        onClick = {
+            onChoose(
+                IconChoice.Pack(
+                    packageName = pack.packageName,
+                    drawableName = pack.drawableName,
+                    themed = pack.themed,
+                ),
+            )
+        },
+        leadingContent = { PackGlyph(packageName = pack.packageName, loadPreview = loadPreview) },
+    )
 }
 
 @Suppress("TooGenericExceptionCaught")
@@ -178,7 +153,7 @@ private fun PackGlyph(
             Box(
                 modifier = Modifier
                     .size(Sizes.AppIconSmall)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.small),
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.shapes.small),
             )
         } else {
             AndroidView(
@@ -216,12 +191,18 @@ private fun MonogramChoice(
             ),
             keyboardActions = KeyboardActions(onDone = { apply() }),
         )
-        ChoiceRow(
-            label = stringResource(R.string.apppopup_monogram_apply),
-            supporting = draft.asMonogram(),
-            selected = selected,
-            onClick = apply,
-        )
+        SegmentedCardGroup(
+            Modifier.padding(horizontal = Spacing.Large).padding(top = Spacing.Small, bottom = Spacing.Large),
+        ) {
+            item {
+                SettingsRadioRow(
+                    title = stringResource(R.string.apppopup_monogram_apply),
+                    summary = draft.asMonogram(),
+                    selected = selected,
+                    onClick = apply,
+                )
+            }
+        }
     }
 }
 

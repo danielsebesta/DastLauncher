@@ -33,7 +33,6 @@
   <string name="apppopup_reset_icon">Pictogram herstellen</string>
   <string name="apppopup_change_icon">Pictogram wijzigen</string>
   <string name="apppopup_adjust_icon">Pictogram aanpassen</string>
-  <string name="apppopup_adjust_icon_summary">Keer de kleuren om, pas de grootte aan of kies een andere versie van het pictogram</string>
   <string name="apppopup_adjust_source_automatic">Automatisch</string>
   <string name="apppopup_adjust_source_symbol">Alleen symbool</string>
   <string name="apppopup_adjust_source_whole">Volledig pictogram</string>
@@ -76,7 +75,6 @@
   <string name="apppopup_row_popup_title">Meldingen en snelkoppelingen van %1$s</string>
   <string name="apppopup_more_options">Meer opties</string>
   <string name="apppopup_nothing_to_show">Niets te tonen</string>
-  <string name="apppopup_widget_invitation">Kies een widget om hier te tonen.</string>
   <string name="apppopup_heading_silent">Stil</string>
   <string name="apppopup_dismiss_notification">Wissen</string>
   <string name="apppopup_clear_all">Alles wissen</string>
@@ -99,15 +97,11 @@
   <string name="apppopup_music_app">Muziek-app</string>
   <string name="apppopup_music_app_summary">Voorstellen als je een koptelefoon aansluit</string>
   <string name="apppopup_pause_before_opening">Pauze voor het openen</string>
-  <string name="apppopup_pause_before_opening_summary">Voegt een korte wachttijd toe</string>
   <string name="apppopup_dont_suggest">Deze app niet voorstellen</string>
   <string name="apppopup_popup_content">Onderdelen van het app-menu</string>
   <string name="apppopup_popup_widget">Widget</string>
-  <string name="apppopup_popup_widget_summary">Vastgezette widget voor deze app</string>
   <string name="apppopup_popup_notifications">Meldingen</string>
-  <string name="apppopup_popup_notifications_summary">Actieve meldingen</string>
   <string name="apppopup_popup_shortcuts">Snelkoppelingen</string>
-  <string name="apppopup_popup_shortcuts_summary">De snelkoppelingen van de app</string>
   <string name="apppopup_popup_content_reset">Terug naar standaard</string>
   <string name="apppopup_pin_failed">Kon de snelkoppeling niet bijwerken</string>
   <plurals name="apppopup_screen_time_minutes">
@@ -123,9 +117,6 @@
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">Een of twee letters</string>
   <string name="apppopup_monogram_apply">Monogram gebruiken</string>
-  <string name="apppopup_notification_access">Zet toegang tot meldingen aan om ze hier te zien</string>
-  <string name="apppopup_notification_access_allow">Toestaan</string>
-  <string name="apppopup_notification_access_not_now">Niet nu</string>
   <string name="apppopup_notification_dismissed">Melding gewist</string>
   <string name="apppopup_cant_dismiss">Kan niet worden gewist</string>
   <plurals name="apppopup_member_count">

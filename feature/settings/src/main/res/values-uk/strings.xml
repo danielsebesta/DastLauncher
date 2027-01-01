@@ -314,8 +314,6 @@
   <string name="settings_dast_action_camera">Камера</string>
   <string name="settings_dast_action_notification_summary">Підсумок сповіщень</string>
   <string name="settings_dast_action_notification_summary_summary">Непрочитані сповіщення за додатками</string>
-  <string name="settings_dast_action_quick_actions">Швидкі дії</string>
-  <string name="settings_dast_action_quick_actions_summary">Меню з пошуком, списком додатків, віджетами й налаштуваннями</string>
   <string name="settings_dast_action_lock_screen">Заблокувати екран</string>
   <string name="settings_dast_action_notification_shade">Панель сповіщень</string>
   <string name="settings_dast_action_add_widget">Додати віджет</string>
@@ -414,7 +412,6 @@
   <string name="whats_new_title">Що нового</string>
   <string name="whats_new_in">Що нового в %1$s</string>
   <string name="whats_new_done">Зрозуміло</string>
-  <string name="whats_new_close">Закрити</string>
   <string name="whats_new_empty">Для цієї версії немає опису змін.</string>
   <string name="whats_new_earlier">Попередні зміни</string>
   <string name="settings_section_theme">Тема й шпалери</string>

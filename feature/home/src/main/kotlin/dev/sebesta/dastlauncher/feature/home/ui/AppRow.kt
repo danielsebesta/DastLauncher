@@ -101,7 +101,9 @@ internal fun AppRow(
             .testTag(HomeTestTags.appRow(id))
             .reorderPlate(reorderable, lifted = environment.drag.isDragged(id)),
         preview = preview?.let { shown -> { AppRowPreview(shown) } },
-        trailing = rowTrailing(reorderable, id, openRowPopup.takeIf { preview != null }),
+        trailing = rowTrailing(reorderable, id, openRowPopup.takeIf { preview != null }) {
+            environment.onRemoveFavourite(app)
+        },
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
         statusTags = states.tags,

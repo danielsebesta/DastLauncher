@@ -309,6 +309,7 @@ Every touch has one owner from the moment it lands until the last finger lifts. 
 - There is one tick on pick-up and one per swapped place.
 - Near the top or bottom edge, the column scrolls along.
 - Every drop is saved at once.
+- Apps and shortcuts have a remove button before the handle. One tap takes them off the favorites, with Undo. A folder has none, because removing it deletes it.
 - Taps open nothing. Search, the rail and the home gestures are off.
 - "Add apps" at the bottom, beside "Done", opens a sheet with every app of the list except Private Space, with a search field and a checkbox on each row:
     - ticking an app puts it at the end of the favorites at once;
@@ -470,7 +471,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
     - A drag from anywhere on Home (header included) then drives one shared `progress` value from 0 (Home) to 1 (Search) over 190 dp of travel, clamped to 0–1.
     - Home lifts up to 90 dp, scales to 0.96 and fades to 0. On the same value, Search enters from 64 dp below and fades in.
     - Dragging back cancels all of it smoothly, with no flash.
-    - Releasing commits at progress 0.42 (about 80 dp), or on a flick of at least 900 dp/s with progress at least 0.30. Committing springs to full; canceling springs to zero.
+    - Releasing commits at progress 0.42 (about 80 dp), or on a flick of at least 900 dp/s with progress at least 0.30. Committing and canceling settle on the default spatial spec of the standard motion scheme, without a bounce.
     - The software keyboard opens when the swipe is released and Search opens, never during the drag.
     - A column that can still scroll up scrolls instead.
     - With the binding set to anything else, Home does not lift, and the action runs on release as the gestures spec says (rule 5 there).
@@ -497,7 +498,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
     - It has the icon shape that the user chose, and shrinks to 90 % while it is pressed. With the System shape it is a rounded square whose corners go from 20 dp to 12 dp. Both use the expressive fast spatial spring.
     - It shows the glyph of its tap action, or the app's icon when the action opens an app. "Show Dast logo" shows the logo instead.
 62. **Actions.** A tap runs one action and a swipe up that starts on the button runs another. The defaults are Search and Camera.
-    - Each can be Search, Flashlight, Camera, Notification summary, Quick actions, Lock screen, Notification shade, Add widget, DastLauncher settings, Calculator, Alarms, Calendar, Voice assistant or an app. Only the swipe can also be Nothing.
+    - Each can be Search, Flashlight, Camera, Notification summary, Open home menu, Lock screen, Notification shade, Add widget, DastLauncher settings, Calculator, Alarms, Calendar, Voice assistant or an app. Only the swipe can also be Nothing.
     - An action that the phone does not support is not offered on Home. If a stored action cannot run, for example because its app is gone, the tap opens search and the swipe does nothing.
     - The swipe counts from 42 dp, or from half of that at 600 dp/s. The glyph rises by up to 10 dp under the finger, and one haptic marks the distance.
     - TalkBack offers the swipe as the action "Swipe up: {action}".

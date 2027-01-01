@@ -40,6 +40,8 @@ internal data class RowEnvironment(
     val reducedMotion: Boolean = false,
     val onReorderFavourite: (Int, Int) -> Unit = { _, _ -> },
     val onDismissSuggestion: (AppEntry) -> Unit = {},
+    val onRemoveFavourite: (AppEntry) -> Unit = {},
+    val onRemoveFavouriteShortcut: (HomeShortcut) -> Unit = {},
     val onShortcutLaunch: (HomeShortcut, SourceBounds?) -> Unit = { _, _ -> },
     val onShortcutOptions: (HomeShortcut, ShortcutSheetOriginState) -> Unit = { _, _ -> },
     val loadShortcutIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
@@ -60,6 +62,8 @@ private data class RowEventHandlers(
     val onFolder: (Long) -> Unit,
     val onRowPopup: (AppEntry, SourceBounds) -> Unit,
     val onDismissSuggestion: (AppEntry) -> Unit,
+    val onRemoveFavourite: (AppEntry) -> Unit,
+    val onRemoveFavouriteShortcut: (HomeShortcut) -> Unit,
     val onShortcutLaunch: (HomeShortcut, SourceBounds?) -> Unit,
     val onShortcutOptions: (HomeShortcut, ShortcutSheetOriginState) -> Unit,
 )
@@ -107,6 +111,8 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
             reducedMotion = scene.column.reducedMotion,
             onReorderFavourite = gestures::reorder,
             onDismissSuggestion = handlers.onDismissSuggestion,
+            onRemoveFavourite = handlers.onRemoveFavourite,
+            onRemoveFavouriteShortcut = handlers.onRemoveFavouriteShortcut,
             onShortcutLaunch = if (reorderMode) { _, _ -> } else handlers.onShortcutLaunch,
             onShortcutOptions = handlers.onShortcutOptions,
             loadShortcutIcon = scene.loadShortcutRowIcon,
@@ -129,6 +135,10 @@ private fun rememberRowEventHandlers(onEvent: (HomeEvent) -> Unit): RowEventHand
             onFolder = { folderId -> currentOnEvent(HomeFolderEvent.Opened(folderId)) },
             onRowPopup = { app, source -> currentOnEvent(HomeEvent.RowPopupRequested(app, source)) },
             onDismissSuggestion = { app -> currentOnEvent(HomeEvent.SuggestionDismissed(app)) },
+            onRemoveFavourite = { app -> currentOnEvent(HomeEvent.RemoveFavourite(app)) },
+            onRemoveFavouriteShortcut = { shortcut ->
+                currentOnEvent(HomeEvent.RemoveFavouriteShortcut(shortcut.key))
+            },
             onShortcutLaunch = { shortcut, source ->
                 currentOnEvent(HomeEvent.ShortcutRowLaunchRequested(shortcut, source))
             },

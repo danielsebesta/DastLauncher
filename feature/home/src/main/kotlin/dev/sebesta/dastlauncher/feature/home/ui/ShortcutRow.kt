@@ -71,7 +71,7 @@ internal fun ShortcutRow(
             .testTag("home-shortcut-row:$id")
             .reorderPlate(reorderable, lifted = environment.drag.isDragged(id)),
         preview = null,
-        trailing = reorderHandle(reorderable, id),
+        trailing = reorderHandle(reorderable, id) { environment.onRemoveFavouriteShortcut(shortcut) },
         notificationCount = 0,
         profileLabel = if (shortcut.isFromWork) stringResource(R.string.home_profile_work) else null,
         spokenStates = shortcut.spokenStates(),

@@ -38,7 +38,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.SettingsCardGroup
 @Composable
 internal fun WhatsNewContent(state: WhatsNewState, onClose: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth().navigationBarsPadding()) {
-        WhatsNewHeader(state.versionName, onClose)
+        WhatsNewHeader(state.versionName)
         Column(
             modifier = Modifier
                 .weight(1f, fill = false)
@@ -46,10 +46,6 @@ internal fun WhatsNewContent(state: WhatsNewState, onClose: () -> Unit, modifier
                 .padding(vertical = Spacing.Small),
             verticalArrangement = Arrangement.spacedBy(Spacing.Large),
         ) {
-            IllustrationImage(
-                Illustration.WhatsNew,
-                Modifier.align(Alignment.CenterHorizontally),
-            )
             if (state.latest.isEmpty()) EmptyNotes()
             Sections(state.latest)
             if (state.earlier.isNotEmpty()) {
@@ -72,21 +68,12 @@ internal fun WhatsNewContent(state: WhatsNewState, onClose: () -> Unit, modifier
 }
 
 @Composable
-private fun WhatsNewHeader(versionName: String, onClose: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(start = Spacing.Large, end = Spacing.ExtraSmall),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.whats_new_in, versionName),
-            modifier = Modifier.weight(1f).semantics { heading() },
-            style = MaterialTheme.typography.headlineSmall,
-        )
-        IconButton(onClick = onClose) {
-            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.whats_new_close))
-        }
-    }
+private fun WhatsNewHeader(versionName: String) {
+    Text(
+        text = stringResource(R.string.whats_new_in, versionName),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large).semantics { heading() },
+        style = MaterialTheme.typography.headlineSmall,
+    )
 }
 
 @Composable

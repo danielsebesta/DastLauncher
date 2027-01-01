@@ -7,7 +7,10 @@ import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ModeSchedule
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ModesStore
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.DoNotDisturbOff
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeActiveFocusMode
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FixedPauseSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,13 +41,7 @@ class LeavingModeInSettingsTest {
 
         override suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode> = next.also { modes.value = it }
     }
-    private val override = object : ModesOverrideStore {
-        override val manualModeId = MutableStateFlow<String?>(null)
-
-        override suspend fun setManualModeId(modeId: String?) {
-            manualModeId.value = modeId
-        }
-    }
+    private val override = FakeModesOverrideStore()
 
     @Before
     fun setUp() = Dispatchers.setMain(dispatcher)
@@ -73,7 +70,7 @@ class LeavingModeInSettingsTest {
     private fun whilePaused(
         check: suspend TestScope.(ModesViewModel) -> Unit,
     ) = runTest(dispatcher) {
-        val viewModel = ModesViewModel(store, override)
+        val viewModel = ModesViewModel(store, override, FakeActiveFocusMode(), DoNotDisturbOff, FixedPauseSettings)
         viewModel.leavingMode.test {
             assertNull(awaitItem())
             viewModel.chooseMode(LauncherModes.NO_MODE)

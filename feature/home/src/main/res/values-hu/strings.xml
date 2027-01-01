@@ -19,7 +19,6 @@
   <string name="home_notification_shade_unavailable">Ez az eszköz nem támogatja ezt a műveletet. Húzza lefelé az ujját a képernyő tetejétől.</string>
   <string name="home_quick_settings_unavailable">Ez az eszköz nem támogatja ezt a műveletet. Húzza lefelé az ujját a képernyő tetejétől.</string>
   <string name="home_action_add_widget">Widget hozzáadása</string>
-  <string name="home_corner_actions">Gyorsműveletek</string>
   <string name="home_block_reset">Pozíció visszaállítása</string>
   <string name="home_block_handle">Óra és kedvencek áthelyezése</string>
   <string name="home_block_done">Kész</string>

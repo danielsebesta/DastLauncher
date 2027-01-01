@@ -300,8 +300,6 @@
   <string name="settings_dast_action_camera">Camera</string>
   <string name="settings_dast_action_notification_summary">Meldingsoverzicht</string>
   <string name="settings_dast_action_notification_summary_summary">Ongelezen meldingen per app</string>
-  <string name="settings_dast_action_quick_actions">Snelle acties</string>
-  <string name="settings_dast_action_quick_actions_summary">Een menu met zoeken, de app-lijst, widgets en instellingen</string>
   <string name="settings_dast_action_lock_screen">Scherm vergrendelen</string>
   <string name="settings_dast_action_notification_shade">Meldingenpaneel</string>
   <string name="settings_dast_action_add_widget">Widget toevoegen</string>
@@ -398,7 +396,6 @@
   <string name="whats_new_title">Wat is er nieuw</string>
   <string name="whats_new_in">Wat is er nieuw in %1$s</string>
   <string name="whats_new_done">Begrepen</string>
-  <string name="whats_new_close">Sluiten</string>
   <string name="whats_new_empty">Er zijn geen releaseopmerkingen voor deze versie.</string>
   <string name="whats_new_earlier">Eerdere wijzigingen</string>
   <string name="settings_section_theme">Thema en achtergrond</string>

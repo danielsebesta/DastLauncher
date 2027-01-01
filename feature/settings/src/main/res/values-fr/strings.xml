@@ -300,8 +300,6 @@
   <string name="settings_dast_action_camera">Appareil photo</string>
   <string name="settings_dast_action_notification_summary">Résumé des notifications</string>
   <string name="settings_dast_action_notification_summary_summary">Notifications non lues, groupées par appli</string>
-  <string name="settings_dast_action_quick_actions">Actions rapides</string>
-  <string name="settings_dast_action_quick_actions_summary">Accès à la recherche, à la liste des applis, aux widgets et aux paramètres</string>
   <string name="settings_dast_action_lock_screen">Verrouiller l\'écran</string>
   <string name="settings_dast_action_notification_shade">Panneau de notifications</string>
   <string name="settings_dast_action_add_widget">Ajouter un widget</string>
@@ -406,7 +404,6 @@
   <string name="whats_new_title">Nouveautés</string>
   <string name="whats_new_in">Nouveautés de %1$s</string>
   <string name="whats_new_done">Compris</string>
-  <string name="whats_new_close">Fermer</string>
   <string name="whats_new_empty">Aucune note de mise à jour pour cette version.</string>
   <string name="whats_new_earlier">Changements précédents</string>
   <string name="settings_section_theme">Thème et fond d\'écran</string>

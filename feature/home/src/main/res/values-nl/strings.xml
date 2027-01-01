@@ -19,7 +19,6 @@
   <string name="home_notification_shade_unavailable">Op dit apparaat kun je het meldingenpaneel zo niet openen. Veeg vanaf de bovenkant van het scherm omlaag.</string>
   <string name="home_quick_settings_unavailable">Op dit apparaat kun je de snelle instellingen zo niet openen. Veeg vanaf de bovenkant van het scherm omlaag.</string>
   <string name="home_action_add_widget">Widget toevoegen</string>
-  <string name="home_corner_actions">Snelle acties</string>
   <string name="home_block_reset">Positie herstellen</string>
   <string name="home_block_handle">Klok en favorieten verplaatsen</string>
   <string name="home_block_done">Klaar</string>

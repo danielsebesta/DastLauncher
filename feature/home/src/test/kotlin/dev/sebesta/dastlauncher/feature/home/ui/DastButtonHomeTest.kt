@@ -67,13 +67,7 @@ class DastButtonHomeTest {
             event is HomeEvent.AppListOpenChanged
         if (!settleSignal) events += event
         when (event) {
-            HomeEvent.CornerActionsRequested -> state = state.copy(cornerActionsOpen = true)
-
             HomeEvent.DastButtonChooserRequested -> state = state.copy(dastChooserOpen = true)
-
-            HomeEvent.CornerActionsDismissed, HomeEvent.OpenAppListRequested ->
-                state = state.copy(cornerActionsOpen = false)
-
             else -> Unit
         }
     }
@@ -108,15 +102,12 @@ class DastButtonHomeTest {
     }
 
     @Test
-    fun aQuickActionsTapOpensTheSheetAndTheSheetShowsItsActions() {
+    fun aTapSetToTheHomeMenuAsksForIt() {
         show(DastButtonState(tap = DastButtonAction.QuickActions))
 
         button().assertIsDisplayed().performClick()
 
-        assertEquals(listOf(HomeEvent.CornerActionsRequested), events)
-        assertTrue(state.cornerActionsOpen)
-        compose.onNodeWithText(string(R.string.home_corner_actions)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_action_search)).assertIsDisplayed()
+        assertEquals(listOf(HomeEvent.HomeMenuRequested), events)
     }
 
     @Test

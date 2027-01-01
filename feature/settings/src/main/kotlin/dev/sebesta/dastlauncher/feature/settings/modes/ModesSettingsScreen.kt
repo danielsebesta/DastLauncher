@@ -5,10 +5,12 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -20,6 +22,7 @@ import androidx.compose.ui.semantics.contentDescription
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
@@ -32,9 +35,6 @@ import dev.sebesta.dastlauncher.core.model.summaryTokens
 import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewButton
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.settings.R
-import dev.sebesta.dastlauncher.feature.settings.modes.intro.IntroCard
-import dev.sebesta.dastlauncher.feature.settings.modes.intro.ModeStarter
-import dev.sebesta.dastlauncher.feature.settings.modes.intro.ModesIntro
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsCardGroup
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsGroup
@@ -64,7 +64,12 @@ fun ModesSettingsContent(
         val detoxName = stringResource(ModeStarter.Detox.title)
         val offersDetox = !state.showsIntro && state.canAddMode && state.modes.none { it.name == detoxName }
         if (state.showsIntro) {
-            ModesIntro(IntroCard.shown(withTag = state.nfcAvailable))
+            Text(
+                text = stringResource(R.string.settings_modes_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = Spacing.Large),
+            )
         }
         if (state.modes.isNotEmpty()) {
             SettingsGroup(stringResource(R.string.settings_modes_group_current)) {

@@ -60,25 +60,12 @@
     <item quantity="other">%1$d apps ainda não estão instalados. Eles continuam nos respectivos modos.</item>
   </plurals>
   <string name="settings_mode_app_work">Trabalho</string>
-  <string name="settings_modes_scene_work">Trabalho</string>
-  <string name="settings_modes_scene_evening">Noite</string>
-  <string name="settings_modes_intro_title">Uma tela inicial para cada momento do dia</string>
-  <string name="settings_modes_intro_text">Um modo pode trocar seus favoritos, ocultar apps que distraem e usar um fundo de cor sólida.</string>
-  <string name="settings_modes_card_calm">Menos distrações</string>
-  <string name="settings_modes_card_calm_text">Oculte os apps de trabalho à noite e os jogos durante o expediente. Os apps ocultos continuam instalados.</string>
-  <string name="settings_modes_card_schedule">No seu horário</string>
-  <string name="settings_modes_card_schedule_text">Escolha os dias e horários em que o modo é ativado. Quando ele termina, seus favoritos e todos os apps voltam.</string>
-  <string name="settings_modes_card_tag">Ou com um toque</string>
-  <string name="settings_modes_card_tag_text">Cole uma tag NFC no carro ou ao lado da cama e aproxime o celular. Aproxime de novo para desativar o modo.</string>
-  <string name="settings_modes_intro_next">Avançar</string>
-  <string name="settings_modes_intro_position">Cartão %1$d de %2$d</string>
   <string name="settings_modes_group_start">Comece com</string>
   <string name="settings_modes_group_current">Modo em uso</string>
   <string name="settings_modes_group_list">Seus modos</string>
   <string name="settings_mode_group_home">Na tela inicial</string>
   <string name="settings_mode_schedule_switch">Ativar por programação</string>
   <string name="settings_mode_dnd_switch">Com o Não perturbe ativado</string>
-  <string name="settings_modes_scene_detox">Detox</string>
   <string name="settings_mode_apps_distracting">Costumam distrair</string>
   <string name="settings_mode_apps_others">Outros apps</string>
   <plurals name="settings_modes_starter_hides">
@@ -90,4 +77,7 @@
   <string name="settings_modes_none_summary">Até o próximo modo começar</string>
   <string name="settings_modes_follow_schedule">Seguir a programação</string>
   <string name="settings_modes_follow_dnd">Seguir o Não perturbe</string>
+  <string name="settings_modes_scene_work">Trabalho</string>
+  <string name="settings_modes_scene_evening">Noite</string>
+  <string name="settings_modes_scene_detox">Detox</string>
 </resources>

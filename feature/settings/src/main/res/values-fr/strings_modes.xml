@@ -60,25 +60,12 @@
     <item quantity="other">%1$d applis ne sont pas encore installées. Elles restent associées à leurs modes.</item>
   </plurals>
   <string name="settings_mode_app_work">Travail</string>
-  <string name="settings_modes_scene_work">Travail</string>
-  <string name="settings_modes_scene_evening">Soirée</string>
-  <string name="settings_modes_intro_title">Un écran d’accueil pour chaque moment de la journée</string>
-  <string name="settings_modes_intro_text">Un mode peut changer vos favoris, masquer les applis gênantes et afficher un arrière-plan uni.</string>
-  <string name="settings_modes_card_calm">Moins de distractions</string>
-  <string name="settings_modes_card_calm_text">Pas d\'applis de travail le soir, pas de jeux au travail. Les applis masquées restent installées.</string>
-  <string name="settings_modes_card_schedule">Selon vos horaires</string>
-  <string name="settings_modes_card_schedule_text">Choisissez les jours et les heures d’activation. À la fin du mode, vous retrouvez vos favoris et toutes vos applis.</string>
-  <string name="settings_modes_card_tag">Ou d’un simple contact</string>
-  <string name="settings_modes_card_tag_text">Collez un tag NFC dans la voiture ou près du lit et approchez-en votre téléphone. Répétez le geste pour désactiver le mode.</string>
-  <string name="settings_modes_intro_next">Suivant</string>
-  <string name="settings_modes_intro_position">Carte %1$d sur %2$d</string>
   <string name="settings_modes_group_start">Commencer avec</string>
   <string name="settings_modes_group_current">Mode utilisé</string>
   <string name="settings_modes_group_list">Vos modes</string>
   <string name="settings_mode_group_home">Sur l\'écran d\'accueil</string>
   <string name="settings_mode_schedule_switch">Activer aux heures choisies</string>
   <string name="settings_mode_dnd_switch">Quand le mode Ne pas déranger est activé</string>
-  <string name="settings_modes_scene_detox">Détox</string>
   <string name="settings_mode_apps_distracting">Souvent distrayantes</string>
   <string name="settings_mode_apps_others">Autres applis</string>
   <plurals name="settings_modes_starter_hides">
@@ -90,4 +77,7 @@
   <string name="settings_modes_none_summary">Jusqu\'au début du prochain mode</string>
   <string name="settings_modes_follow_schedule">Suivre les horaires</string>
   <string name="settings_modes_follow_dnd">Suivre Ne pas déranger</string>
+  <string name="settings_modes_scene_work">Travail</string>
+  <string name="settings_modes_scene_evening">Soirée</string>
+  <string name="settings_modes_scene_detox">Détox</string>
 </resources>

@@ -153,7 +153,6 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
     - **Controls:**
       - They sit at the trailing end of the card's single row, as 48 dp Material 3 icon buttons: `Play/Pause` (filled) and `Next`. `Stop` is added only if neither `Previous` nor `Next` is supported in `PlaybackState.actions`. Unsupported buttons are disabled or omitted according to `PlaybackState.getActions()`.
       - `Previous` is not a button. It is an accessibility action on the track, so the row stays wide enough for the title.
-      - A button press sends a light wave across the card from that button's center: on Android 13 and newer a sparkling ring drawn by a runtime shader, on Android 10–12 a soft radial gradient. The wave spreads to the far corner on the slow effects spring while it fades. It is skipped under reduced motion.
     - **Content:**
       - Track title and artist.
       - Optional local album artwork. It is read only from `METADATA_KEY_ART`, `METADATA_KEY_ALBUM_ART`, `METADATA_KEY_DISPLAY_ICON`, or local `content://` URIs. DastLauncher never fetches `http://` or `https://` URIs, because it has no `INTERNET` permission.

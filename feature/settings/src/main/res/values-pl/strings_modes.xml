@@ -62,25 +62,12 @@
     <item quantity="other">Nie zainstalowano jeszcze %1$d aplikacji. Pozostaną przypisane do swoich trybów.</item>
   </plurals>
   <string name="settings_mode_app_work">Służbowy</string>
-  <string name="settings_modes_scene_work">Praca</string>
-  <string name="settings_modes_scene_evening">Wieczór</string>
-  <string name="settings_modes_intro_title">Jak działają tryby</string>
-  <string name="settings_modes_intro_text">Tryb może zmienić ulubione, ukryć rozpraszające aplikacje i wyświetlić jednolite tło.</string>
-  <string name="settings_modes_card_calm">Mniej rozpraszaczy</string>
-  <string name="settings_modes_card_calm_text">Ukryj aplikacje służbowe wieczorem, a gry w pracy. Ukryte aplikacje pozostają zainstalowane.</string>
-  <string name="settings_modes_card_schedule">Ustaw harmonogram</string>
-  <string name="settings_modes_card_schedule_text">Wybierz dni i godziny. Po wyłączeniu trybu wrócą Twoje zwykłe ulubione i lista aplikacji.</string>
-  <string name="settings_modes_card_tag">Albo zbliż telefon</string>
-  <string name="settings_modes_card_tag_text">Naklej tag NFC w samochodzie lub przy łóżku. Zbliż telefon do tagu, żeby przełączyć tryb. Zbliż go ponownie, żeby wyłączyć tryb.</string>
-  <string name="settings_modes_intro_next">Dalej</string>
-  <string name="settings_modes_intro_position">Karta %1$d z %2$d</string>
   <string name="settings_modes_group_start">Zacznij od</string>
   <string name="settings_modes_group_current">Używany tryb</string>
   <string name="settings_modes_group_list">Twoje tryby</string>
   <string name="settings_mode_group_home">Na ekranie głównym</string>
   <string name="settings_mode_schedule_switch">Włączaj według harmonogramu</string>
   <string name="settings_mode_dnd_switch">Gdy działa tryb „Nie przeszkadzać”</string>
-  <string name="settings_modes_scene_detox">Detoks</string>
   <string name="settings_mode_apps_distracting">Często rozpraszają</string>
   <string name="settings_mode_apps_others">Inne aplikacje</string>
   <plurals name="settings_modes_starter_hides">
@@ -93,4 +80,7 @@
   <string name="settings_modes_none_summary">Do rozpoczęcia następnego trybu</string>
   <string name="settings_modes_follow_schedule">Zgodnie z harmonogramem</string>
   <string name="settings_modes_follow_dnd">Zgodnie z „Nie przeszkadzać”</string>
+  <string name="settings_modes_scene_work">Praca</string>
+  <string name="settings_modes_scene_evening">Wieczór</string>
+  <string name="settings_modes_scene_detox">Detoks</string>
 </resources>

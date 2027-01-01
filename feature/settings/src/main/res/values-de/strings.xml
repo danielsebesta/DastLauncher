@@ -300,8 +300,6 @@
   <string name="settings_dast_action_camera">Kamera</string>
   <string name="settings_dast_action_notification_summary">Benachrichtigungsübersicht</string>
   <string name="settings_dast_action_notification_summary_summary">Ungelesene Benachrichtigungen nach App</string>
-  <string name="settings_dast_action_quick_actions">Schnellaktionen</string>
-  <string name="settings_dast_action_quick_actions_summary">Kleines Menü mit Suche, App-Liste, Widgets und Einstellungen</string>
   <string name="settings_dast_action_lock_screen">Bildschirm sperren</string>
   <string name="settings_dast_action_notification_shade">Benachrichtigungsleiste</string>
   <string name="settings_dast_action_add_widget">Widget hinzufügen</string>
@@ -398,7 +396,6 @@
   <string name="whats_new_title">Neuerungen</string>
   <string name="whats_new_in">Neuerungen in %1$s</string>
   <string name="whats_new_done">Verstanden</string>
-  <string name="whats_new_close">Schließen</string>
   <string name="whats_new_empty">Für diese Version gibt es keine Versionshinweise.</string>
   <string name="whats_new_earlier">Frühere Änderungen</string>
   <string name="settings_section_theme">Design und Hintergrund</string>

@@ -300,8 +300,6 @@
   <string name="settings_dast_action_camera">מצלמה</string>
   <string name="settings_dast_action_notification_summary">סיכום התראות</string>
   <string name="settings_dast_action_notification_summary_summary">התראות שלא נקראו לפי אפליקציה</string>
-  <string name="settings_dast_action_quick_actions">פעולות מהירות</string>
-  <string name="settings_dast_action_quick_actions_summary">תפריט לחיפוש, רשימת אפליקציות, וידג׳טים והגדרות</string>
   <string name="settings_dast_action_lock_screen">נעילת המסך</string>
   <string name="settings_dast_action_notification_shade">לוח ההתראות</string>
   <string name="settings_dast_action_add_widget">הוספת וידג׳ט</string>
@@ -406,7 +404,6 @@
   <string name="whats_new_title">מה חדש</string>
   <string name="whats_new_in">מה חדש ב-%1$s</string>
   <string name="whats_new_done">הבנתי</string>
-  <string name="whats_new_close">סגירה</string>
   <string name="whats_new_empty">אין הערות לגרסה הזו.</string>
   <string name="whats_new_earlier">שינויים קודמים</string>
   <string name="settings_section_theme">עיצוב וטפט</string>

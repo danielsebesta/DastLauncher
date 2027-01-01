@@ -19,7 +19,6 @@
   <string name="home_notification_shade_unavailable">Funzione non supportata su questo dispositivo. Scorri verso il basso dal bordo superiore dello schermo.</string>
   <string name="home_quick_settings_unavailable">Funzione non supportata su questo dispositivo. Scorri verso il basso dal bordo superiore dello schermo.</string>
   <string name="home_action_add_widget">Aggiungi widget</string>
-  <string name="home_corner_actions">Azioni rapide</string>
   <string name="home_block_reset">Ripristina posizione</string>
   <string name="home_block_handle">Sposta orologio e preferiti</string>
   <string name="home_block_done">Termina lo spostamento</string>

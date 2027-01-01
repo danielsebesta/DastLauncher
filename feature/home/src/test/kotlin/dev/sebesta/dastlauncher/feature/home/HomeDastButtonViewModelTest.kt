@@ -166,28 +166,4 @@ class HomeDastButtonViewModelTest {
             assertFalse(awaitReady().dastChooserOpen)
         }
     }
-
-    @Test
-    fun theQuickActionsSheetOpensAndCloses() = runTest {
-        val viewModel = viewModel(DastButtonSettings(tap = DastButtonAction.QuickActions))
-        viewModel.uiState.test {
-            awaitReady()
-
-            viewModel.onEvent(HomeEvent.CornerActionsRequested)
-            val open = awaitReady()
-            assertTrue(open.cornerActionsOpen)
-            assertTrue(open.sheetOpen)
-
-            viewModel.onEvent(HomeEvent.Stopped)
-            assertFalse(awaitReady().cornerActionsOpen)
-
-            viewModel.onEvent(HomeEvent.CornerActionsRequested)
-            assertTrue(awaitReady().cornerActionsOpen)
-
-            viewModel.onEvent(HomeEvent.CornerActionsDismissed)
-            val closed = awaitReady()
-            assertFalse(closed.cornerActionsOpen)
-            assertFalse(closed.sheetOpen)
-        }
-    }
 }

@@ -42,17 +42,10 @@ fun RestrictedSettingsGuide(
     onOpenAppInfo: () -> Unit,
     modifier: Modifier = Modifier,
     accessGranted: Boolean = false,
-    pictured: Boolean = true,
 ) {
     var openedAccess by rememberSaveable { mutableStateOf(false) }
     var openedAppInfo by rememberSaveable { mutableStateOf(false) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-        if (pictured) {
-            IllustrationImage(
-                Illustration.RestrictedSettings,
-                Modifier.align(Alignment.CenterHorizontally),
-            )
-        }
         Text(
             text = stringResource(R.string.ui_notification_access_restricted_title),
             style = MaterialTheme.typography.titleMedium,

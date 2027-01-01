@@ -53,6 +53,7 @@ class NoModeTest {
 
     private class RecordingStore : ModesOverrideStore {
         override val manualModeId = MutableStateFlow<String?>(null)
+        override val timerEndsAt = MutableStateFlow<Long?>(null)
         var length: Duration? = null
 
         override suspend fun setManualModeId(modeId: String?) {

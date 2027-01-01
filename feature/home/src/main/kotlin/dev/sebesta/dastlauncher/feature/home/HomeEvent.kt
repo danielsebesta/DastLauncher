@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSlot
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
@@ -75,10 +76,6 @@ sealed interface HomeEvent {
 
     data object HomeMenuDismissed : HomeEvent
 
-    data object CornerActionsRequested : HomeEvent
-
-    data object CornerActionsDismissed : HomeEvent
-
     data object AddWidgetRequested : HomeEvent
 
     data object OpenAppListRequested : HomeEvent
@@ -146,6 +143,8 @@ sealed interface HomeEvent {
     data class AddFavourite(val app: AppEntry) : HomeEvent
 
     data class RemoveFavourite(val app: AppEntry) : HomeEvent
+
+    data class RemoveFavouriteShortcut(val key: ShortcutKey) : HomeEvent
 
     data class UntickFavourite(val app: AppEntry) : HomeEvent
 

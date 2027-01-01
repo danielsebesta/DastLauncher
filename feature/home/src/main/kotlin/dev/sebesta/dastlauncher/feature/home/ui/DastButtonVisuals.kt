@@ -68,7 +68,7 @@ private val NAMES: Map<DastButtonAction, Int> = mapOf(
     DastButtonAction.Search to R.string.home_action_search,
     DastButtonAction.Camera to R.string.home_action_camera,
     DastButtonAction.NotificationSummary to R.string.home_dast_notification_summary,
-    DastButtonAction.QuickActions to R.string.home_corner_actions,
+    DastButtonAction.QuickActions to R.string.home_menu_title,
     DastButtonAction.LockScreen to R.string.home_action_lock_screen,
     DastButtonAction.NotificationShade to R.string.home_dast_notification_shade,
     DastButtonAction.AddWidget to R.string.home_action_add_widget,

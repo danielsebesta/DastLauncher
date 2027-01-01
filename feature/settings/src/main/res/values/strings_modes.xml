@@ -58,25 +58,12 @@
         <item quantity="other">%1$d apps in modes are not installed yet. They stay in their modes.</item>
     </plurals>
     <string name="settings_mode_app_work">Work</string>
-    <string name="settings_modes_scene_work">Work</string>
-    <string name="settings_modes_scene_evening">Evening</string>
-    <string name="settings_modes_intro_title">How modes work</string>
-    <string name="settings_modes_intro_text">A mode can swap your favorites, hide distracting apps, and give Home a solid background.</string>
-    <string name="settings_modes_card_calm">Fewer distractions</string>
-    <string name="settings_modes_card_calm_text">Hide work apps in the evening or games during work hours. They stay installed.</string>
-    <string name="settings_modes_card_schedule">Set a schedule</string>
-    <string name="settings_modes_card_schedule_text">Choose when the mode starts and ends. Afterward, you\'ll see your usual favorites and app list.</string>
-    <string name="settings_modes_card_tag">Or with a tap</string>
-    <string name="settings_modes_card_tag_text">Put an NFC tag in your car or by your bed. Tap it with your phone to switch modes. Tap again to turn it off.</string>
-    <string name="settings_modes_intro_next">Next</string>
-    <string name="settings_modes_intro_position">Card %1$d of %2$d</string>
     <string name="settings_modes_group_start">Start with</string>
     <string name="settings_modes_group_current">Mode in use</string>
     <string name="settings_modes_group_list">Your modes</string>
     <string name="settings_mode_group_home">On Home</string>
     <string name="settings_mode_schedule_switch">Use a schedule</string>
     <string name="settings_mode_dnd_switch">When Do Not Disturb is on</string>
-  <string name="settings_modes_scene_detox">Detox</string>
   <string name="settings_mode_apps_distracting">Often distracting</string>
   <string name="settings_mode_apps_others">Other apps</string>
   <plurals name="settings_modes_starter_hides">
@@ -87,4 +74,7 @@
     <string name="settings_modes_none_summary">Until the next mode starts</string>
     <string name="settings_modes_follow_schedule">Follow schedule</string>
     <string name="settings_modes_follow_dnd">Follow Do Not Disturb</string>
+    <string name="settings_modes_scene_work">Work</string>
+    <string name="settings_modes_scene_evening">Evening</string>
+  <string name="settings_modes_scene_detox">Detox</string>
 </resources>

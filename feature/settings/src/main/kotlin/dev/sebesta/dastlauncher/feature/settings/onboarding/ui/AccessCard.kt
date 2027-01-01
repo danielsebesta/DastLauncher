@@ -146,7 +146,7 @@ private fun RestrictedHelp(state: AccessState, onAllow: () -> Unit, onOpenAppInf
     if (!open) {
         TextButton(onClick = { open = true }) { Text(stringResource(R.string.wizard_access_blocked)) }
     } else if (state.kind == AccessKind.Notifications) {
-        RestrictedSettingsGuide(onOpenAccess = onAllow, onOpenAppInfo = onOpenAppInfo, pictured = false)
+        RestrictedSettingsGuide(onOpenAccess = onAllow, onOpenAppInfo = onOpenAppInfo)
     } else {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
             Text(

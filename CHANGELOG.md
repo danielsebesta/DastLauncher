@@ -26,6 +26,9 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - A widget's options have one Configure row instead of two that opened the same screen.
 - Search commands such as /settings run at once, without a question first.
 - Search shows filter chips only when there is something to filter.
+- While you edit favorites, one tap removes an app or a shortcut.
+- The Dast Button's "Quick actions" opens the Home menu. Its own smaller menu is gone.
+- Gone: the gesture practice in Settings, the light wave on the music card, the introduction cards on the Modes page, and pictures on pages that have other content.
 - The setup guide is shorter, and the tip cards on Home are gone.
 - Calmer motion: numbers in the header change in place, pictures stand still, and mode settings fade like the other pages.
 - The keyboard comes up together with Search, and Search keeps the speed of your swipe.

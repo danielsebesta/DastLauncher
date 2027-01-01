@@ -43,7 +43,6 @@ sealed interface HomeUiState {
         val optionsFor: AppOptions? = null,
         val shortcutSheet: ShortcutSheetState? = null,
         val homeMenuOpen: Boolean = false,
-        val cornerActionsOpen: Boolean = false,
         val dastButton: DastButtonState? = DastButtonState(),
         val dastChooserOpen: Boolean = false,
         val movingBlock: Boolean = false,
@@ -74,7 +73,6 @@ sealed interface HomeUiState {
                 folderSheet != null ||
                 rowPopup != null ||
                 homeMenuOpen ||
-                cornerActionsOpen ||
                 dastChooserOpen ||
                 modeSwitcher.open
 

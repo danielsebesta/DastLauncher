@@ -62,25 +62,12 @@
     <item quantity="other">%1$d додатка в режимах ще не встановлено. Вони залишаться в режимах.</item>
   </plurals>
   <string name="settings_mode_app_work">Робочий</string>
-  <string name="settings_modes_scene_work">Робота</string>
-  <string name="settings_modes_scene_evening">Вечір</string>
-  <string name="settings_modes_intro_title">Як працюють режими</string>
-  <string name="settings_modes_intro_text">Режим може змінити обране, приховати додатки, що відволікають, і показати однотонний фон.</string>
-  <string name="settings_modes_card_calm">Менше приводів відволікатися</string>
-  <string name="settings_modes_card_calm_text">Сховайте робочі додатки ввечері, а ігри — на роботі. Приховані додатки залишаються встановленими.</string>
-  <string name="settings_modes_card_schedule">Налаштуйте розклад</string>
-  <string name="settings_modes_card_schedule_text">Виберіть дні й години. Коли режим вимкнеться, ви знову побачите звичне обране та список додатків.</string>
-  <string name="settings_modes_card_tag">Або одним дотиком</string>
-  <string name="settings_modes_card_tag_text">Наклейте мітку NFC в авто чи біля ліжка. Піднесіть до неї телефон, щоб перемкнути режим. Повторіть дію, щоб вимкнути режим.</string>
-  <string name="settings_modes_intro_next">Далі</string>
-  <string name="settings_modes_intro_position">Картка %1$d з %2$d</string>
   <string name="settings_modes_group_start">Почніть із</string>
   <string name="settings_modes_group_current">Поточний режим</string>
   <string name="settings_modes_group_list">Ваші режими</string>
   <string name="settings_mode_group_home">На головному екрані</string>
   <string name="settings_mode_schedule_switch">Вмикати за розкладом</string>
   <string name="settings_mode_dnd_switch">У режимі «Не турбувати»</string>
-  <string name="settings_modes_scene_detox">Детокс</string>
   <string name="settings_mode_apps_distracting">Часто відволікають</string>
   <string name="settings_mode_apps_others">Інші додатки</string>
   <plurals name="settings_modes_starter_hides">
@@ -93,4 +80,7 @@
   <string name="settings_modes_none_summary">Доки не почнеться наступний режим</string>
   <string name="settings_modes_follow_schedule">За розкладом</string>
   <string name="settings_modes_follow_dnd">За режимом «Не турбувати»</string>
+  <string name="settings_modes_scene_work">Робота</string>
+  <string name="settings_modes_scene_evening">Вечір</string>
+  <string name="settings_modes_scene_detox">Детокс</string>
 </resources>

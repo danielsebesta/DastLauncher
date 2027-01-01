@@ -19,7 +19,6 @@
   <string name="home_notification_shade_unavailable">Toto zariadenie to nepodporuje. Potiahnite prstom nadol od horného okraja.</string>
   <string name="home_quick_settings_unavailable">Toto zariadenie to nepodporuje. Potiahnite prstom nadol od horného okraja.</string>
   <string name="home_action_add_widget">Pridať widget</string>
-  <string name="home_corner_actions">Rýchle akcie</string>
   <string name="home_block_reset">Obnoviť polohu</string>
   <string name="home_block_handle">Presunúť hodiny a obľúbené</string>
   <string name="home_block_done">Hotovo</string>

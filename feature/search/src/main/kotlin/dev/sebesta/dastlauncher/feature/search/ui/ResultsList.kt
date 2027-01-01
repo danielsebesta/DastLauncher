@@ -30,7 +30,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
-import dev.sebesta.dastlauncher.core.designsystem.illustration.Illustration
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -291,7 +290,6 @@ private fun NoResultsMessage(item: ResultItem.NoResults) {
         message = if (item.showWebHint) stringResource(R.string.search_no_results_hint) else null,
         backdrop = Backdrop.Surface,
         announce = true,
-        illustration = Illustration.NothingFound,
     )
 }
 

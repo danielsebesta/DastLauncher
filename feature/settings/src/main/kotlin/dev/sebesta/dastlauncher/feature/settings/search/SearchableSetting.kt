@@ -222,7 +222,6 @@ enum class SearchableSetting(
         listOf(R.string.settings_dast_button_group),
         R.string.settings_search_synonyms_dast_button,
     ),
-    DastButtonDemo(SettingsPage.DastButton, R.string.settings_dast_demo_sample),
     DastButtonLogo(
         SettingsPage.DastButton,
         R.string.settings_dast_button_logo_title,
@@ -238,7 +237,7 @@ enum class SearchableSetting(
             R.string.settings_dast_action_flashlight,
             R.string.settings_dast_action_camera,
             R.string.settings_dast_action_notification_summary,
-            R.string.settings_dast_action_quick_actions,
+            R.string.settings_action_open_home_menu,
             R.string.settings_dast_action_lock_screen,
             R.string.settings_dast_action_calculator,
             R.string.settings_dast_action_alarms,
@@ -371,7 +370,6 @@ enum class SearchableSetting(
         R.string.settings_summary_times_title,
         synonyms = R.string.settings_search_synonyms_notification_summary_times,
     ),
-    GestureDemo(SettingsPage.Gestures, R.string.settings_gesture_demo_title),
     SwipeUp(SettingsPage.Gestures, R.string.settings_gesture_swipe_up),
     SwipeDown(
         SettingsPage.Gestures,

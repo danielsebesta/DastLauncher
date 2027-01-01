@@ -69,15 +69,3 @@ internal fun IllustrationScope.permissions() {
     }
     checked()
 }
-
-internal fun IllustrationScope.restrictedSettings() {
-    turned(-9f, Offset(56f, 44f)) {
-        box(Rect(29f, 24f, 83f, 64f), 11f, colors.strong)
-        box(Rect(37f, 35f, 75f, 39f), 2f, colors.soft)
-        box(Rect(37f, 49f, 75f, 53f), 2f, colors.soft)
-        circle(62f, 37f, 6f, colors.soft)
-        circle(47f, 51f, 6f, colors.soft)
-    }
-    badge()
-    lock(85f, 57f, open = true)
-}

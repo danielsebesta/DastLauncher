@@ -58,25 +58,12 @@
         <item quantity="other">A módokhoz tartozó alkalmazások közül %1$d még nincs telepítve, de a beállított módokban maradnak.</item>
     </plurals>
     <string name="settings_mode_app_work">Munkahelyi</string>
-    <string name="settings_modes_scene_work">Munka</string>
-    <string name="settings_modes_scene_evening">Este</string>
-    <string name="settings_modes_intro_title">Kezdőképernyő a nap minden szakaszára</string>
-    <string name="settings_modes_intro_text">Egy mód megváltoztathatja a kedvenceket, elrejtheti a zavaró alkalmazásokat és egyszínű hátteret adhat a kezdőképernyőnek.</string>
-    <string name="settings_modes_card_calm">Kevesebb zavaró tényező</string>
-    <string name="settings_modes_card_calm_text">Este elrejtheti a munkahelyi alkalmazásokat, munka közben pedig a játékokat. A rejtett alkalmazások telepítve maradnak.</string>
-    <string name="settings_modes_card_schedule">A napirendjéhez igazodik</string>
-    <string name="settings_modes_card_schedule_text">A mód a kiválasztott napokon és időpontokban kapcsol be. Amikor kikapcsol, újra látja a saját kedvenceit és az összes alkalmazást.</string>
-    <string name="settings_modes_card_tag">Vagy egy érintéssel</string>
-    <string name="settings_modes_card_tag_text">Ragasszon NFC-címkét az autóba vagy az ágy mellé, és érintse hozzá a telefont. Újabb érintésre a mód kikapcsol.</string>
-    <string name="settings_modes_intro_next">Tovább</string>
-    <string name="settings_modes_intro_position">%1$d. kártya, összesen %2$d</string>
     <string name="settings_modes_group_start">Kezdje ezzel</string>
     <string name="settings_modes_group_current">Aktív mód</string>
     <string name="settings_modes_group_list">Módjai</string>
     <string name="settings_mode_group_home">A kezdőképernyőn</string>
     <string name="settings_mode_schedule_switch">Bekapcsolás ütemezés szerint</string>
     <string name="settings_mode_dnd_switch">Ne zavarjanak módban</string>
-  <string name="settings_modes_scene_detox">Detox</string>
   <string name="settings_mode_apps_distracting">Gyakran elvonják a figyelmet</string>
   <string name="settings_mode_apps_others">Többi alkalmazás</string>
   <plurals name="settings_modes_starter_hides">
@@ -87,4 +74,7 @@
     <string name="settings_modes_none_summary">A következő mód kezdetéig</string>
     <string name="settings_modes_follow_schedule">Ütemezés követése</string>
     <string name="settings_modes_follow_dnd">A Ne zavarjanak követése</string>
+    <string name="settings_modes_scene_work">Munka</string>
+    <string name="settings_modes_scene_evening">Este</string>
+  <string name="settings_modes_scene_detox">Detox</string>
 </resources>

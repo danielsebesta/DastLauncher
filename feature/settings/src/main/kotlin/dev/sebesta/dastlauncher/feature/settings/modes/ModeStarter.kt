@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.feature.settings.modes.intro
+package dev.sebesta.dastlauncher.feature.settings.modes
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons

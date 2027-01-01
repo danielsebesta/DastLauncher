@@ -19,7 +19,6 @@
   <string name="home_notification_shade_unavailable">הפעולה לא נתמכת במכשיר הזה. החליקו מטה מהקצה העליון של המסך.</string>
   <string name="home_quick_settings_unavailable">הפעולה לא נתמכת במכשיר הזה. החליקו מטה מהקצה העליון של המסך.</string>
   <string name="home_action_add_widget">הוספת וידג׳ט</string>
-  <string name="home_corner_actions">פעולות מהירות</string>
   <string name="home_block_reset">איפוס המיקום</string>
   <string name="home_block_handle">הזזת השעון והמועדפים</string>
   <string name="home_block_done">סיום</string>

@@ -51,11 +51,8 @@ private val LOOKS: Map<DastButtonAction, DastButtonActionLook> = mapOf(
         Icons.Outlined.Notifications,
         R.string.settings_dast_action_notification_summary_summary,
     ),
-    DastButtonAction.QuickActions to DastButtonActionLook(
-        R.string.settings_dast_action_quick_actions,
-        Icons.Outlined.GridView,
-        R.string.settings_dast_action_quick_actions_summary,
-    ),
+    DastButtonAction.QuickActions to
+        DastButtonActionLook(R.string.settings_action_open_home_menu, Icons.Outlined.GridView),
     DastButtonAction.LockScreen to DastButtonActionLook(R.string.settings_dast_action_lock_screen, Icons.Outlined.Lock),
     DastButtonAction.NotificationShade to
         DastButtonActionLook(R.string.settings_dast_action_notification_shade, Icons.Outlined.SwipeDown),

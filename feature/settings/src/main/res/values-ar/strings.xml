@@ -318,8 +318,6 @@
   <string name="settings_dast_action_camera">الكاميرا</string>
   <string name="settings_dast_action_notification_summary">ملخص الإشعارات</string>
   <string name="settings_dast_action_notification_summary_summary">الإشعارات غير المقروءة حسب التطبيق</string>
-  <string name="settings_dast_action_quick_actions">إجراءات سريعة</string>
-  <string name="settings_dast_action_quick_actions_summary">قائمة تتيح الوصول إلى البحث والتطبيقات والأدوات والإعدادات</string>
   <string name="settings_dast_action_lock_screen">قفل الشاشة</string>
   <string name="settings_dast_action_notification_shade">لوحة الإشعارات</string>
   <string name="settings_dast_action_add_widget">إضافة أداة</string>
@@ -430,7 +428,6 @@
   <string name="whats_new_title">ما الجديد</string>
   <string name="whats_new_in">ما الجديد في %1$s</string>
   <string name="whats_new_done">حسنًا</string>
-  <string name="whats_new_close">إغلاق</string>
   <string name="whats_new_empty">لا تتوفر ملاحظات لهذا الإصدار.</string>
   <string name="whats_new_earlier">تغييرات سابقة</string>
   <string name="settings_section_theme">المظهر والخلفية</string>

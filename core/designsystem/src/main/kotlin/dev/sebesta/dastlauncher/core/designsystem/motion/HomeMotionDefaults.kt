@@ -22,8 +22,6 @@ object HomeMotionDefaults {
     const val SEARCH_HOME_ALPHA = 0f
     val SearchEnterOffset = 64.dp
     const val SEARCH_ENTER_ALPHA_FROM = 0f
-    const val SEARCH_SPRING_DAMPING = 0.68f
-    const val SEARCH_SPRING_STIFFNESS = 460f
 
     val AZ_EXIT_SHIFT = 28.dp
     val HOME_DROP_OFFSET = 60.dp
@@ -34,10 +32,7 @@ object HomeMotionDefaults {
         stiffness = OVERSCROLL_SPRING_STIFFNESS,
     )
 
-    fun searchSettleSpec(): SpringSpec<Float> = spring(
-        dampingRatio = SEARCH_SPRING_DAMPING,
-        stiffness = SEARCH_SPRING_STIFFNESS,
-    )
+    fun searchSettleSpec(): FiniteAnimationSpec<Float> = MotionScheme.standard().defaultSpatialSpec()
 
     fun homeDropSpatialSpec(): FiniteAnimationSpec<Float> = MotionScheme.standard().defaultSpatialSpec()
 

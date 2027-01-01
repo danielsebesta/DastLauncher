@@ -314,8 +314,6 @@
   <string name="settings_dast_action_camera">Fotoaparát</string>
   <string name="settings_dast_action_notification_summary">Souhrn oznámení</string>
   <string name="settings_dast_action_notification_summary_summary">Nepřečtená oznámení podle aplikací</string>
-  <string name="settings_dast_action_quick_actions">Rychlé akce</string>
-  <string name="settings_dast_action_quick_actions_summary">Nabídka hledání, aplikací, widgetů a nastavení</string>
   <string name="settings_dast_action_lock_screen">Zamknout obrazovku</string>
   <string name="settings_dast_action_notification_shade">Panel oznámení</string>
   <string name="settings_dast_action_add_widget">Přidat widget</string>
@@ -414,7 +412,6 @@
   <string name="whats_new_title">Co je nového</string>
   <string name="whats_new_in">Co je nového ve verzi %1$s</string>
   <string name="whats_new_done">Rozumím</string>
-  <string name="whats_new_close">Zavřít</string>
   <string name="whats_new_empty">Pro tuto verzi nejsou k dispozici poznámky k vydání.</string>
   <string name="whats_new_earlier">Předchozí změny</string>
   <string name="settings_section_theme">Motiv a tapeta</string>

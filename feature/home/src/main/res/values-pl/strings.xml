@@ -19,7 +19,6 @@
   <string name="home_notification_shade_unavailable">To urządzenie nie obsługuje tej funkcji. Przesuń palcem w dół od górnej krawędzi.</string>
   <string name="home_quick_settings_unavailable">To urządzenie nie obsługuje tej funkcji. Przesuń palcem w dół od górnej krawędzi.</string>
   <string name="home_action_add_widget">Dodaj widget</string>
-  <string name="home_corner_actions">Szybkie działania</string>
   <string name="home_block_reset">Resetuj pozycję</string>
   <string name="home_block_handle">Przesuń zegar i ulubione</string>
   <string name="home_block_done">Gotowe</string>

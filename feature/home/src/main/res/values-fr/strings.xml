@@ -19,7 +19,6 @@
   <string name="home_notification_shade_unavailable">Action indisponible sur cet appareil. Balayez vers le bas depuis le haut de l\'écran.</string>
   <string name="home_quick_settings_unavailable">Action indisponible sur cet appareil. Balayez vers le bas depuis le haut de l\'écran.</string>
   <string name="home_action_add_widget">Ajouter un widget</string>
-  <string name="home_corner_actions">Actions rapides</string>
   <string name="home_block_reset">Réinitialiser la position</string>
   <string name="home_block_handle">Déplacer l\'horloge et les favoris</string>
   <string name="home_block_done">Terminé</string>

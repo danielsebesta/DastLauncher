@@ -19,7 +19,6 @@
   <string name="home_notification_shade_unavailable">Auf diesem Gerät lässt sich die Benachrichtigungsleiste so nicht öffnen. Wische vom oberen Rand nach unten.</string>
   <string name="home_quick_settings_unavailable">Auf diesem Gerät lassen sich die Schnelleinstellungen so nicht öffnen. Wische vom oberen Rand nach unten.</string>
   <string name="home_action_add_widget">Widget hinzufügen</string>
-  <string name="home_corner_actions">Schnellaktionen</string>
   <string name="home_block_reset">Position zurücksetzen</string>
   <string name="home_block_handle">Uhr und Favoriten verschieben</string>
   <string name="home_block_done">Verschieben beenden</string>

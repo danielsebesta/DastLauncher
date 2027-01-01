@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.DoNotDisturbOff
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeActiveFocusMode
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FixedPauseSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -79,14 +80,20 @@ class ModesViewModelLoadingTest {
     fun choosingAutomaticEndsTheTagModeEvenWhenNoModeIsPinned() = runTest(dispatcher) {
         focus.tagModeId.value = home.id
 
-        modesViewModel().setManualMode(work.id)
+        modesViewModel().chooseMode(work.id)
         runCurrent()
         assertEquals(home.id, focus.tagModeId.value)
 
-        modesViewModel().setManualMode(null)
+        modesViewModel().chooseMode(null)
         runCurrent()
         assertNull(focus.tagModeId.value)
     }
 
-    private fun modesViewModel() = ModesViewModel(store, FakeModesOverrideStore(), focus, DoNotDisturbOff)
+    private fun modesViewModel() = ModesViewModel(
+        store,
+        FakeModesOverrideStore(),
+        focus,
+        DoNotDisturbOff,
+        FixedPauseSettings,
+    )
 }

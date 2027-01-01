@@ -300,8 +300,6 @@
   <string name="settings_dast_action_camera">Camera</string>
   <string name="settings_dast_action_notification_summary">Notification summary</string>
   <string name="settings_dast_action_notification_summary_summary">Unread notifications by app</string>
-  <string name="settings_dast_action_quick_actions">Quick actions</string>
-  <string name="settings_dast_action_quick_actions_summary">Menu for search, app list, widgets, and settings</string>
   <string name="settings_dast_action_lock_screen">Lock screen</string>
   <string name="settings_dast_action_notification_shade">Notification shade</string>
   <string name="settings_dast_action_add_widget">Add widget</string>
@@ -398,7 +396,6 @@
   <string name="whats_new_title">What\'s new</string>
   <string name="whats_new_in">What\'s new in %1$s</string>
   <string name="whats_new_done">Got it</string>
-  <string name="whats_new_close">Close</string>
   <string name="whats_new_empty">There are no release notes for this version.</string>
   <string name="whats_new_earlier">Earlier changes</string>
   <string name="settings_section_theme">Theme &amp; wallpaper</string>

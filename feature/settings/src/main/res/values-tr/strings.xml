@@ -294,8 +294,6 @@
     <string name="settings_dast_action_camera">Kamera</string>
     <string name="settings_dast_action_notification_summary">Bildirim özeti</string>
     <string name="settings_dast_action_notification_summary_summary">Uygulamaya göre okunmamış bildirimler</string>
-    <string name="settings_dast_action_quick_actions">Hızlı işlemler</string>
-    <string name="settings_dast_action_quick_actions_summary">Arama, uygulama listesi, widget’lar ve ayarlar menüsü</string>
     <string name="settings_dast_action_lock_screen">Ekranı kilitle</string>
     <string name="settings_dast_action_notification_shade">Bildirim paneli</string>
     <string name="settings_dast_action_add_widget">Widget ekle</string>
@@ -398,7 +396,6 @@
   <string name="whats_new_title">Yenilikler</string>
   <string name="whats_new_in">%1$s sürümündeki yenilikler</string>
   <string name="whats_new_done">Anladım</string>
-  <string name="whats_new_close">Kapat</string>
   <string name="whats_new_empty">Bu sürüm için sürüm notu yok.</string>
   <string name="whats_new_earlier">Önceki değişiklikler</string>
   <string name="settings_section_theme">Tema ve duvar kâğıdı</string>

@@ -300,8 +300,6 @@
   <string name="settings_dast_action_camera">Cámara</string>
   <string name="settings_dast_action_notification_summary">Resumen de notificaciones</string>
   <string name="settings_dast_action_notification_summary_summary">Notificaciones no leídas por app</string>
-  <string name="settings_dast_action_quick_actions">Acciones rápidas</string>
-  <string name="settings_dast_action_quick_actions_summary">Menú con búsqueda, lista de apps, widgets y ajustes</string>
   <string name="settings_dast_action_lock_screen">Bloquear la pantalla</string>
   <string name="settings_dast_action_notification_shade">Panel de notificaciones</string>
   <string name="settings_dast_action_add_widget">Añadir widget</string>
@@ -406,7 +404,6 @@
   <string name="whats_new_title">Novedades</string>
   <string name="whats_new_in">Novedades de %1$s</string>
   <string name="whats_new_done">Entendido</string>
-  <string name="whats_new_close">Cerrar</string>
   <string name="whats_new_empty">No hay notas de esta versión.</string>
   <string name="whats_new_earlier">Cambios anteriores</string>
   <string name="settings_section_theme">Tema y fondo de pantalla</string>

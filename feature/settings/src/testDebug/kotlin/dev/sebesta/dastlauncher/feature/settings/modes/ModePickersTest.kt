@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.DoNotDisturbOff
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeActiveFocusMode
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FixedPauseSettings
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -83,7 +84,13 @@ internal class ModePickersTest {
     }
 
     private fun openNewMode() {
-        val viewModel = ModesViewModel(store, FakeModesOverrideStore(), FakeActiveFocusMode(), DoNotDisturbOff)
+        val viewModel = ModesViewModel(
+            store,
+            FakeModesOverrideStore(),
+            FakeActiveFocusMode(),
+            DoNotDisturbOff,
+            FixedPauseSettings,
+        )
         composeRule.setContent {
             DastLauncherTheme { ModesRoute(viewModel = viewModel, appsOf = { ModeAppsPreviewData }) }
         }

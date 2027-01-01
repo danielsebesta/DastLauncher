@@ -37,7 +37,7 @@ Words used in this spec:
 | Swipe up | Home at rest, anywhere the column cannot scroll up | Open search | Yes | The Dast Button (tap); "Search" accessibility action; typing on a hardware keyboard |
 | Swipe down | Home at rest, anywhere the column cannot scroll down | Notification shade | Yes | The system's own swipe from the top edge; "Notifications" accessibility action |
 | Double-tap | Empty space on home at rest | Nothing | Yes | Per action (section 2.8) |
-| Long-press | Empty space on home at rest | Open home menu | Yes | "Home menu" accessibility action; context-menu key, or Start on a gamepad; the Dast Button action "Quick actions" offers the main entries |
+| Long-press | Empty space on home at rest | Open home menu | Yes | "Home menu" accessibility action; context-menu key, or Start on a gamepad; the Dast Button action "Open home menu" |
 | Row swipe toward the thumb side | An app or pinned-shortcut row on home, a folder member row, an app list row | Open row popup (a pinned shortcut row opens its Shortcut sheet, a folder row its Folder sheet) | Yes | "Notifications and shortcuts" accessibility action; long-press on the row for the App sheet ([app-popup.md](app-popup.md) rule 53) |
 | Row swipe toward the other side | The same rows | Open row popup, as above | Yes | As above |
 | Home pressed while already home | The Home button or gesture, when home is settled (rule 13) | Open search | Yes | Per action |
@@ -152,8 +152,6 @@ Words used in this spec:
 
 ### 2.6 Settings > Gestures
 
-"Try a gesture" and "Try the Dast Button" show the current binding without running it. The practice area supports the actual gestures, their accessibility actions and a separate control for Home while already on Home. Changing a binding updates the next practice result.
-
 26. The section has three groups:
     - **Home:** "Swipe up on Home", "Swipe down on Home", "Double-tap on empty space", "Touch & hold empty space", and "Home button on home screen" (Home pressed while home in this spec).
     - **App rows:** Swipe row right, Swipe row left.
@@ -195,7 +193,7 @@ Rule 56 belongs here. It has this number so that the other rules keep theirs.
 | Open search | The Dast Button (tap); the Search button of the open app list; typing on a hardware keyboard; the "Search" accessibility action |
 | Open app list | The rail; the "Open app list" accessibility action |
 | Open widget page (the widget picker) | "Widgets" in the home menu; the "Add widget" accessibility action |
-| Open home menu | The "Home menu" accessibility action; the context-menu key, or Start on a gamepad; "Quick actions" on the Dast Button for the main entries |
+| Open home menu | The "Home menu" accessibility action; the context-menu key, or Start on a gamepad; "Open home menu" on the Dast Button |
 | Notification shade, Quick settings | The system's own swipe from the top edge; while a gesture is bound to it, the matching accessibility action |
 | Lock screen | The phone's power button; the "Lock screen" accessibility action |
 | Open settings | The row at the end of the app list; "Settings" in the home menu; search; the entry in other launchers |

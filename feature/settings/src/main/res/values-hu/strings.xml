@@ -300,8 +300,6 @@
   <string name="settings_dast_action_camera">Kamera</string>
   <string name="settings_dast_action_notification_summary">Értesítési összefoglaló</string>
   <string name="settings_dast_action_notification_summary_summary">Olvasatlan értesítések alkalmazásonként</string>
-  <string name="settings_dast_action_quick_actions">Gyorsműveletek</string>
-  <string name="settings_dast_action_quick_actions_summary">Menü a kereséshez, alkalmazáslistához, widgetekhez és beállításokhoz</string>
   <string name="settings_dast_action_lock_screen">Képernyő lezárása</string>
   <string name="settings_dast_action_notification_shade">Értesítési panel</string>
   <string name="settings_dast_action_add_widget">Widget hozzáadása</string>
@@ -398,7 +396,6 @@
   <string name="whats_new_title">Újdonságok</string>
   <string name="whats_new_in">Újdonságok: %1$s</string>
   <string name="whats_new_done">Értem</string>
-  <string name="whats_new_close">Bezárás</string>
   <string name="whats_new_empty">Ehhez a verzióhoz nincsenek kiadási megjegyzések.</string>
   <string name="whats_new_earlier">Korábbi változások</string>
   <string name="settings_section_theme">Téma és háttérkép</string>

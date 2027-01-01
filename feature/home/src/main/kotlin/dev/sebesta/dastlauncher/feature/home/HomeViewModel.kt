@@ -703,7 +703,6 @@ class HomeViewModel @Inject internal constructor(
                 local.update {
                     it.copy(
                         homeMenuOpen = false,
-                        cornerActionsOpen = false,
                         folderSheet = null,
                         shortcutSheet = null,
                         modeSwitcherOpen = false,
@@ -1128,6 +1127,8 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.RemoveFavourite -> removeFavouriteWithUndo(event.app)
 
+            is HomeEvent.RemoveFavouriteShortcut -> removeShortcut(event.key, Removal.FromFavourites)
+
             is HomeEvent.UntickFavourite -> libraryWrites.removeFavourite(event.app)
 
             is HomeEvent.Hide -> sheet.hide(event.app, event.level)
@@ -1220,10 +1221,6 @@ class HomeViewModel @Inject internal constructor(
             HomeEvent.ModeBoundaryReached,
             is HomeEvent.ModeNfcTagTapped,
             -> onModeEvent(event)
-
-            HomeEvent.CornerActionsRequested,
-            HomeEvent.CornerActionsDismissed,
-            -> onCornerActionsEvent(event)
 
             is HomeEvent.AppInfoRequested -> {
                 sheet.close()
@@ -1447,25 +1444,6 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    private fun onCornerActionsEvent(event: HomeEvent) {
-        when (event) {
-            HomeEvent.CornerActionsRequested -> {
-                rowPopups.close()
-                sheet.close()
-                local.update {
-                    it.copy(cornerActionsOpen = true, homeMenuOpen = false, folderSheet = null, shortcutSheet = null)
-                }
-            }
-
-            HomeEvent.CornerActionsDismissed -> {
-                homePress.onUnsettled()
-                local.update { it.copy(cornerActionsOpen = false) }
-            }
-
-            else -> Unit
-        }
-    }
-
     private fun onBlockEvent(event: HomeBlockEvent) {
         when (event) {
             HomeBlockEvent.MoveRequested -> {
@@ -1612,7 +1590,6 @@ class HomeViewModel @Inject internal constructor(
                 }
             },
             homeMenuOpen = local.homeMenuOpen,
-            cornerActionsOpen = local.cornerActionsOpen,
             dastButton = dastButtonOf(stable.entries, preferences, local),
             dastChooserOpen = local.dast.chooserOpen && preferences.dastButton.enabled,
             movingBlock = local.movingBlock,
@@ -1982,7 +1959,6 @@ class HomeViewModel @Inject internal constructor(
                     it.copy(
                         sheet = SheetState(),
                         homeMenuOpen = false,
-                        cornerActionsOpen = false,
                         dast = it.dast.closed(),
                         folderSheet = null,
                         pausedPrompt = null,
@@ -2026,7 +2002,6 @@ class HomeViewModel @Inject internal constructor(
     private data class LocalState(
         val sheet: SheetState = SheetState(),
         val homeMenuOpen: Boolean = false,
-        val cornerActionsOpen: Boolean = false,
         val dast: DastLocal = DastLocal(),
         val movingBlock: Boolean = false,
         val editingFavourites: Boolean = false,
@@ -2050,7 +2025,6 @@ class HomeViewModel @Inject internal constructor(
         val coversHome: Boolean
             get() = sheet.entry != null ||
                 homeMenuOpen ||
-                cornerActionsOpen ||
                 dast.coversHome ||
                 movingBlock ||
                 editingFavourites ||

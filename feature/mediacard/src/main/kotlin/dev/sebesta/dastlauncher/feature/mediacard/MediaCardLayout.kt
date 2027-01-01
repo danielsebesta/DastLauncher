@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -36,7 +35,6 @@ internal fun BoxScope.MediaCardLayout(
     MediaCoverGlow(art = cover.art, modifier = Modifier.matchParentSize())
     val open = { onEvent(MediaCardEvent.OpenSession) }
     Box(Modifier.matchParentSize().clearAndSetSemantics { }.clickable(onClick = open))
-    val wave = remember { MediaLightWave() }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -61,10 +59,9 @@ internal fun BoxScope.MediaCardLayout(
                 .semantics { customActions = actions },
         )
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            TransportRow(transport = state.transport, onEvent = onEvent, wave = wave)
+            TransportRow(transport = state.transport, onEvent = onEvent)
         }
     }
-    MediaLightWaveOverlay(wave = wave, modifier = Modifier.matchParentSize())
     state.progress?.let { progress ->
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             MediaProgressHairline(

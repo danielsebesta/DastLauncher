@@ -62,25 +62,12 @@
     <item quantity="other">%1$d aplikácií v režimoch zatiaľ nie je nainštalovaných. Zostanú v režimoch.</item>
   </plurals>
   <string name="settings_mode_app_work">Pracovné</string>
-  <string name="settings_modes_scene_work">Práca</string>
-  <string name="settings_modes_scene_evening">Večer</string>
-  <string name="settings_modes_intro_title">Plocha pre každú časť dňa</string>
-  <string name="settings_modes_intro_text">Režim môže zmeniť obľúbené aplikácie, skryť tie rušivé a nastaviť jednofarebné pozadie plochy.</string>
-  <string name="settings_modes_card_calm">Menej rozptyľovania</string>
-  <string name="settings_modes_card_calm_text">Večer bez práce, v práci bez hier. Skryté aplikácie zostávajú nainštalované.</string>
-  <string name="settings_modes_card_schedule">Podľa plánu</string>
-  <string name="settings_modes_card_schedule_text">Vyberte dni a časy, keď má byť režim aktívny. Po jeho skončení sa vrátia pôvodné obľúbené a aplikácie skryté režimom sa znova zobrazia.</string>
-  <string name="settings_modes_card_tag">Alebo jedným priložením</string>
-  <string name="settings_modes_card_tag_text">Nalepte NFC štítok do auta alebo k posteli a priložte k nemu telefón. Ďalším priložením režim vypnete.</string>
-  <string name="settings_modes_intro_next">Ďalej</string>
-  <string name="settings_modes_intro_position">Karta %1$d z %2$d</string>
   <string name="settings_modes_group_start">Vyberte si prvý režim</string>
   <string name="settings_modes_group_current">Aktuálny režim</string>
   <string name="settings_modes_group_list">Vaše režimy</string>
   <string name="settings_mode_group_home">Na domovskej obrazovke</string>
   <string name="settings_mode_schedule_switch">Zapínať podľa plánu</string>
   <string name="settings_mode_dnd_switch">Keď je zapnuté Nerušiť</string>
-  <string name="settings_modes_scene_detox">Detox</string>
   <string name="settings_mode_apps_distracting">Často rozptyľujú</string>
   <string name="settings_mode_apps_others">Ostatné aplikácie</string>
   <plurals name="settings_modes_starter_hides">
@@ -93,4 +80,7 @@
   <string name="settings_modes_none_summary">Kým sa nezačne ďalší režim</string>
   <string name="settings_modes_follow_schedule">Podľa plánu</string>
   <string name="settings_modes_follow_dnd">Podľa režimu Nerušiť</string>
+  <string name="settings_modes_scene_work">Práca</string>
+  <string name="settings_modes_scene_evening">Večer</string>
+  <string name="settings_modes_scene_detox">Detox</string>
 </resources>

@@ -58,25 +58,12 @@
         <item quantity="other">%1$d Apps in Modi sind noch nicht installiert und bleiben in ihren Modi.</item>
     </plurals>
     <string name="settings_mode_app_work">Arbeit</string>
-    <string name="settings_modes_scene_work">Arbeit</string>
-    <string name="settings_modes_scene_evening">Abend</string>
-    <string name="settings_modes_intro_title">Ein Startbildschirm für jede Tageszeit</string>
-    <string name="settings_modes_intro_text">Ein Modus kann Favoriten austauschen, ablenkende Apps ausblenden und einen einfarbigen Hintergrund anzeigen.</string>
-    <string name="settings_modes_card_calm">Weniger Ablenkung</string>
-    <string name="settings_modes_card_calm_text">Blende abends deine Arbeits-Apps aus und bei der Arbeit deine Spiele. Die Apps bleiben installiert.</string>
-    <string name="settings_modes_card_schedule">Nach deinem Tagesablauf</string>
-    <string name="settings_modes_card_schedule_text">Du bestimmst die Tage und Uhrzeiten. Sobald der Modus endet, siehst du wieder deine gewohnten Favoriten und alle Apps.</string>
-    <string name="settings_modes_card_tag">Oder mit einer Berührung</string>
-    <string name="settings_modes_card_tag_text">Klebe einen NFC-Tag ins Auto oder ans Bett und halte dein Smartphone daran. Halte es erneut daran, um den Modus zu beenden.</string>
-    <string name="settings_modes_intro_next">Weiter</string>
-    <string name="settings_modes_intro_position">Karte %1$d von %2$d</string>
     <string name="settings_modes_group_start">Beginne mit</string>
     <string name="settings_modes_group_current">Aktiver Modus</string>
     <string name="settings_modes_group_list">Deine Modi</string>
     <string name="settings_mode_group_home">Auf dem Startbildschirm</string>
     <string name="settings_mode_schedule_switch">Nach Zeitplan einschalten</string>
     <string name="settings_mode_dnd_switch">Bei „Bitte nicht stören“</string>
-  <string name="settings_modes_scene_detox">Detox</string>
   <string name="settings_mode_apps_distracting">Lenken oft ab</string>
   <string name="settings_mode_apps_others">Andere Apps</string>
   <plurals name="settings_modes_starter_hides">
@@ -87,4 +74,7 @@
     <string name="settings_modes_none_summary">Bis der nächste Modus beginnt</string>
     <string name="settings_modes_follow_schedule">Nach Zeitplan</string>
     <string name="settings_modes_follow_dnd">Nach „Bitte nicht stören“</string>
+    <string name="settings_modes_scene_work">Arbeit</string>
+    <string name="settings_modes_scene_evening">Abend</string>
+  <string name="settings_modes_scene_detox">Detox</string>
 </resources>

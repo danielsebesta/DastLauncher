@@ -265,14 +265,6 @@ private fun HomeOverlaySheets(
             )
         }
     }
-    RetainedSheet(visible = state.cornerActionsOpen) {
-        CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
-            CornerActionsSheet(
-                onEvent = onEvent,
-                onDismiss = { onEvent(HomeEvent.CornerActionsDismissed) },
-            )
-        }
-    }
     RetainedSheet(state.dastButton.takeIf { state.dastChooserOpen }) { button ->
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
             DastButtonChooserSheet(state = button, onEvent = onEvent)

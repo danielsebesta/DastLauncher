@@ -319,7 +319,7 @@ class WidgetsViewModelTest {
     }
 
     @Test
-    fun `widget settings opens the configure screen and backing out keeps the widget`() = runTest(dispatcher) {
+    fun `reconfigure opens the configure screen and backing out keeps the widget`() = runTest(dispatcher) {
         val info = providerInfo(
             configure = configure,
             features = android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL,
@@ -332,8 +332,8 @@ class WidgetsViewModelTest {
         val placedId = viewModel.uiState.value.homeInline?.appWidgetId
 
         viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
-        assertEquals(true, viewModel.uiState.value.options?.canOpenSettings)
-        viewModel.onEvent(WidgetsEvent.SettingsRequested)
+        assertEquals(true, viewModel.uiState.value.options?.canReconfigure)
+        viewModel.onEvent(WidgetsEvent.ReconfigureRequested)
         advanceUntilIdle()
 
         val effect = viewModel.effects.first() as WidgetsEffect.OpenConfigure

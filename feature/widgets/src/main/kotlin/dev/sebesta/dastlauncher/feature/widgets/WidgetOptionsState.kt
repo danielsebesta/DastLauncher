@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.widgets
 
 import android.appwidget.AppWidgetProviderInfo
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetReconfigurePolicy
-import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetSettingsPolicy
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
 
@@ -11,7 +10,6 @@ internal data class WidgetOptionsState(
     val label: String,
     val canResize: Boolean = false,
     val canReconfigure: Boolean = false,
-    val canOpenSettings: Boolean = false,
     val fullWidth: Boolean = false,
     val fillsScreen: Boolean = false,
     val replacesClock: Boolean = false,
@@ -42,7 +40,6 @@ internal data class WidgetOptionsState(
                 label = placement.savedLabel,
                 canResize = !popup && !placement.fillsScreen && WidgetResizePolicy.isVerticallyResizable(info),
                 canReconfigure = WidgetReconfigurePolicy.canReconfigure(info),
-                canOpenSettings = WidgetSettingsPolicy.hasSettings(info),
                 fullWidth = !popup && placement.fullWidth,
                 fillsScreen = !popup && placement.fillsScreen,
                 replacesClock = !popup && placement.replacesClock,

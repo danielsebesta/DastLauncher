@@ -7,7 +7,7 @@ internal interface WidgetsPlacementTarget {
     fun startResize()
     fun resizeHeight(heightDp: Int)
     fun finishResize()
-    fun openWidgetConfigure(isSettings: Boolean)
+    fun openWidgetConfigure()
 
     fun setReplacesClock(uuid: String?, replacesClock: Boolean)
     fun setFillsScreen(uuid: String?, fillsScreen: Boolean)

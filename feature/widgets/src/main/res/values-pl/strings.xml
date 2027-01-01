@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Wybierz widget</string>
-  <string name="widgets_picker_subtitle">Dotknij widgetu, żeby go dodać</string>
   <string name="widgets_picker_suggestions">Sugestie</string>
   <string name="widgets_picker_expanded">Rozwinięty</string>
   <string name="widgets_picker_collapsed">Zwinięty</string>
@@ -26,15 +25,11 @@
   <string name="widgets_picker_rail_action_last">Ostatnia sekcja</string>
   <string name="widgets_not_added">Widget nie został dodany</string>
   <string name="widgets_options">Opcje widgetu</string>
-  <string name="widgets_action_settings">Ustawienia widgetu</string>
   <string name="widgets_action_replace_clock">Zastąp zegar</string>
-  <string name="widgets_action_replace_clock_summary">Pokaż ten widget zamiast zegara</string>
   <string name="widgets_action_show_clock">Pokaż zegar</string>
   <string name="widgets_action_fill_screen">Wypełnij ekran</string>
-  <string name="widgets_action_fill_screen_summary">Rozwiń na cały ekran</string>
   <string name="widgets_fill_screen_close">Zamknij</string>
   <string name="widgets_action_full_width">Pełna szerokość</string>
-  <string name="widgets_action_full_width_summary">Usuń boczne marginesy</string>
   <string name="widgets_action_move">Przesuń</string>
   <string name="widgets_action_move_up">Przesuń w górę</string>
   <string name="widgets_action_move_down">Przesuń w dół</string>

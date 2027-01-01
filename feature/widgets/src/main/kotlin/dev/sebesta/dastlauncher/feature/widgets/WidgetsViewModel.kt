@@ -103,13 +103,10 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun finishResize() = state.update { it.copy(resizingUuid = null, resizeBounds = null) }
 
-        override fun openWidgetConfigure(isSettings: Boolean) {
+        override fun openWidgetConfigure() {
             val uuid = state.value.options?.uuid ?: state.value.homeInline?.uuid ?: return
             state.update { it.copy(options = null) }
-            viewModelScope.launch {
-                val step = if (isSettings) actions.beginWidgetSettings(uuid) else actions.beginReconfigure(uuid)
-                step?.let { handle(it) }
-            }
+            viewModelScope.launch { actions.beginReconfigure(uuid)?.let { handle(it) } }
         }
 
         override fun setReplacesClock(uuid: String?, replacesClock: Boolean) {

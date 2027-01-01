@@ -34,8 +34,6 @@ internal sealed interface WidgetsEvent {
 
     data object OptionsClosed : WidgetsEvent
 
-    data object SettingsRequested : WidgetsEvent
-
     data class ReplacesClockChanged(val replacesClock: Boolean) : WidgetsEvent
 
     data class WidgetReplacesClockRequested(val uuid: String, val replacesClock: Boolean) : WidgetsEvent

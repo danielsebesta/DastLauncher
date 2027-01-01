@@ -96,8 +96,7 @@ private fun dispatchPlacedEvent(
         WidgetsEvent.ResizeRequested -> target.startResize()
         is WidgetsEvent.HeightChanged -> target.resizeHeight(event.heightDp)
         WidgetsEvent.ResizeFinished -> target.finishResize()
-        WidgetsEvent.SettingsRequested -> target.openWidgetConfigure(isSettings = true)
-        WidgetsEvent.ReconfigureRequested -> target.openWidgetConfigure(isSettings = false)
+        WidgetsEvent.ReconfigureRequested -> target.openWidgetConfigure()
         else -> dispatchLayoutOrRemoveEvent(event, activeUuid, target)
     }
 }

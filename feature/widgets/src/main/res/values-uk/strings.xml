@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Виберіть віджет</string>
-  <string name="widgets_picker_subtitle">Торкніться віджета, щоб додати його</string>
   <string name="widgets_picker_suggestions">Рекомендовані</string>
   <string name="widgets_picker_expanded">Розгорнуто</string>
   <string name="widgets_picker_collapsed">Згорнуто</string>
@@ -26,15 +25,11 @@
   <string name="widgets_picker_rail_action_last">Останній розділ</string>
   <string name="widgets_not_added">Віджет не додано</string>
   <string name="widgets_options">Параметри віджета</string>
-  <string name="widgets_action_settings">Налаштування віджета</string>
   <string name="widgets_action_replace_clock">Замінити годинник</string>
-  <string name="widgets_action_replace_clock_summary">Показати цей віджет замість годинника</string>
   <string name="widgets_action_show_clock">Показати годинник</string>
   <string name="widgets_action_fill_screen">Заповнити екран</string>
-  <string name="widgets_action_fill_screen_summary">Розгорнути на весь екран</string>
   <string name="widgets_fill_screen_close">Закрити</string>
   <string name="widgets_action_full_width">На всю ширину</string>
-  <string name="widgets_action_full_width_summary">Прибрати бічні відступи</string>
   <string name="widgets_action_move">Перемістити</string>
   <string name="widgets_action_move_up">Перемістити вгору</string>
   <string name="widgets_action_move_down">Перемістити вниз</string>

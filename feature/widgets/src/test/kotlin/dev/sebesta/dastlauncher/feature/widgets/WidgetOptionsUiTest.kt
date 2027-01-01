@@ -29,7 +29,7 @@ class WidgetOptionsUiTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun `options offer settings, full width, move, resize, reconfigure, add another, replace and remove`() {
+    fun `options offer full width, move, resize, reconfigure, add another, replace and remove`() {
         val events = mutableListOf<WidgetsEvent>()
         compose.setContent {
             DastLauncherTheme {
@@ -39,7 +39,6 @@ class WidgetOptionsUiTest {
                         label = "Weather",
                         canResize = true,
                         canReconfigure = true,
-                        canOpenSettings = true,
                         fullWidth = false,
                         canMoveUp = true,
                         canMoveDown = true,
@@ -49,7 +48,6 @@ class WidgetOptionsUiTest {
             }
         }
 
-        compose.onNodeWithText("Widget settings").assertIsDisplayed().performClick()
         compose.onNodeWithText("Replace clock").assertIsDisplayed().performClick()
         compose.onNodeWithText("Fill screen").assertIsDisplayed().assertIsOff().performClick()
         compose.onNodeWithText("Full width").assertIsDisplayed().assertIsOff().performClick()
@@ -64,7 +62,6 @@ class WidgetOptionsUiTest {
 
         assertEquals(
             listOf(
-                WidgetsEvent.SettingsRequested,
                 WidgetsEvent.ReplacesClockChanged(true),
                 WidgetsEvent.FillsScreenChanged(true),
                 WidgetsEvent.FullWidthChanged(true),
@@ -81,7 +78,7 @@ class WidgetOptionsUiTest {
     }
 
     @Test
-    fun `options hide settings, reconfigure and move when unsupported or single`() {
+    fun `options hide reconfigure and move when unsupported or single`() {
         compose.setContent {
             DastLauncherTheme {
                 WidgetOptionsContent(
@@ -90,7 +87,6 @@ class WidgetOptionsUiTest {
                         label = "Clock",
                         canResize = false,
                         canReconfigure = false,
-                        canOpenSettings = false,
                         fullWidth = true,
                         fillsScreen = true,
                         canMoveUp = false,
@@ -105,7 +101,6 @@ class WidgetOptionsUiTest {
         compose.onNodeWithText("Replace clock").assertIsDisplayed()
         compose.onNodeWithText("Fill screen").assertIsDisplayed().assertIsOn()
         compose.onNodeWithText("Full width").assertIsDisplayed().assertIsOn()
-        compose.onNodeWithText("Widget settings").assertDoesNotExist()
         compose.onNodeWithText("Move").assertDoesNotExist()
         compose.onNodeWithText("Resize").assertDoesNotExist()
         compose.onNodeWithText("Configure").assertDoesNotExist()

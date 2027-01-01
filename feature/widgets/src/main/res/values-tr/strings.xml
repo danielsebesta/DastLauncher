@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="widgets_picker_title">Widget seç</string>
-    <string name="widgets_picker_subtitle">Eklemek için bir widget’a dokunun</string>
     <string name="widgets_picker_suggestions">Öneriler</string>
     <string name="widgets_picker_expanded">Genişletildi</string>
     <string name="widgets_picker_collapsed">Daraltıldı</string>
@@ -24,15 +23,11 @@
     <string name="widgets_picker_rail_action_last">Son bölüm</string>
     <string name="widgets_not_added">Widget eklenemedi</string>
     <string name="widgets_options">Widget seçenekleri</string>
-    <string name="widgets_action_settings">Widget ayarları</string>
     <string name="widgets_action_replace_clock">Saati değiştir</string>
-    <string name="widgets_action_replace_clock_summary">Saat yerine bu widget’ı göster</string>
     <string name="widgets_action_show_clock">Saati göster</string>
     <string name="widgets_action_fill_screen">Ekranı kapla</string>
-    <string name="widgets_action_fill_screen_summary">Tam ekrana genişlet</string>
     <string name="widgets_fill_screen_close">Kapat</string>
     <string name="widgets_action_full_width">Tam genişlik</string>
-    <string name="widgets_action_full_width_summary">Yan boşlukları kaldır</string>
     <string name="widgets_action_move">Taşı</string>
     <string name="widgets_action_move_up">Yukarı taşı</string>
     <string name="widgets_action_move_down">Aşağı taşı</string>

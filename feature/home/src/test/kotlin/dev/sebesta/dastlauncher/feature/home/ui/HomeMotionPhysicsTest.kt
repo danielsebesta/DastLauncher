@@ -71,4 +71,28 @@ class HomeMotionPhysicsTest {
         assertEquals(1f, searchHomeAlpha(0f, 0f), 0f)
         assertEquals(0f, searchHomeAlpha(1f, 0f), 0f)
     }
+
+    @Test
+    fun theOverscrollKeepsTheSpeedItHadUnderTheFinger() {
+        val step = 0.01f
+        val travel = 60f
+        val offset = overscrollOffsetPx(travel, 96f, 110f)
+        val slope = (overscrollOffsetPx(travel + step, 96f, 110f) - offset) / step
+
+        assertEquals(300f * slope, overscrollReleaseVelocity(300f, offset, 96f, 110f), 1f)
+        assertEquals(0f, overscrollReleaseVelocity(Float.NaN, offset, 96f, 110f), 0f)
+    }
+
+    @Test
+    fun aHardThrowOnlyKicksTheOverscrollALittle() {
+        assertEquals(768f, overscrollReleaseVelocity(20_000f, 0f, 96f, 110f), 0f)
+    }
+
+    @Test
+    fun aReleaseKeepsItsSpeedTowardTheTargetAndLimitsItAwayFromIt() {
+        assertEquals(4_000f, searchReleaseVelocity(commit = true, 4_000f, 900f), 0f)
+        assertEquals(-900f, searchReleaseVelocity(commit = true, -4_000f, 900f), 0f)
+        assertEquals(-4_000f, searchReleaseVelocity(commit = false, -4_000f, 900f), 0f)
+        assertEquals(900f, searchReleaseVelocity(commit = false, 4_000f, 900f), 0f)
+    }
 }

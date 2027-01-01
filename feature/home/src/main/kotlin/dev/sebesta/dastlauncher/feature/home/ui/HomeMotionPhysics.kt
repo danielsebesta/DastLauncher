@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import dev.sebesta.dastlauncher.core.designsystem.motion.rubberBandKick
 import kotlin.math.exp
 
 internal fun overscrollOffsetPx(dragPx: Float, maxTravelPx: Float, resistancePx: Float): Float {
@@ -7,6 +8,13 @@ internal fun overscrollOffsetPx(dragPx: Float, maxTravelPx: Float, resistancePx:
     if (dragPx <= 0f || maxTravelPx <= 0f || resistancePx <= 0f) return 0f
     return maxTravelPx * (1f - exp(-dragPx / resistancePx))
 }
+
+internal fun overscrollReleaseVelocity(
+    velocityPxPerSecond: Float,
+    offsetPx: Float,
+    maxTravelPx: Float,
+    resistancePx: Float,
+): Float = rubberBandKick(velocityPxPerSecond * (maxTravelPx - offsetPx) / resistancePx, maxTravelPx)
 
 internal fun overscrollHeaderExtraPx(offsetPx: Float, maxTravelPx: Float, maxExtraPx: Float): Float {
     if (!offsetPx.isFinite() || !maxTravelPx.isFinite() || !maxExtraPx.isFinite()) return 0f
@@ -30,6 +38,16 @@ internal fun shouldCommitSearch(
     if (safeProgress >= commitThreshold) return true
     val velocity = if (velocityUpPxPerSecond.isFinite()) velocityUpPxPerSecond else 0f
     return velocity >= flickVelocityPxPerSecond && safeProgress >= flickMinProgress
+}
+
+internal fun searchReleaseVelocity(
+    commit: Boolean,
+    velocityUpPxPerSecond: Float,
+    flickVelocityPxPerSecond: Float,
+): Float = if (commit) {
+    velocityUpPxPerSecond.coerceAtLeast(-flickVelocityPxPerSecond)
+} else {
+    velocityUpPxPerSecond.coerceAtMost(flickVelocityPxPerSecond)
 }
 
 internal fun searchHomeTranslationPx(progress: Float, liftPx: Float): Float =

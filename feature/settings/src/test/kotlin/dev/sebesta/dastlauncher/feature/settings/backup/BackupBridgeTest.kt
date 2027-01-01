@@ -40,6 +40,7 @@ import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FailingSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallIdGuard
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutResolver
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeIconPackCatalog
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import kotlinx.coroutines.flow.first
@@ -175,7 +176,7 @@ class BackupBridgeTest {
             reader = fixture.reader(),
             appIndex = FakeAppIndexRepository(AppIndex.Loading),
             launcherSettings = fixture.launcher,
-            context = context,
+            iconPacks = FakeIconPackCatalog(),
             shortcutResolver = FakeShortcutResolver(),
         )
 

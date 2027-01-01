@@ -58,6 +58,7 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreakerPa
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryBackupLibraryStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryWidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeIconPackCatalog
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
@@ -310,11 +311,11 @@ internal class BridgeFixture(
     fun exportSource(): StoreExportRequestSource =
         StoreExportRequestSource(reader(), FakeAppVersionSource("0.9.0"))
 
-    fun importSource(): StoreImportRequestSource = StoreImportRequestSource(
+    fun importSource(iconPacks: List<String> = emptyList()): StoreImportRequestSource = StoreImportRequestSource(
         reader = reader(),
         appIndex = appIndex,
         launcherSettings = launcher,
-        context = context,
+        iconPacks = FakeIconPackCatalog(iconPacks),
         shortcutResolver = FakeShortcutResolver(),
     )
 

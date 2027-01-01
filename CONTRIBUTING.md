@@ -1,63 +1,60 @@
-# Contributing
+# Contributing to DastLauncher
 
-Thanks for helping with DastLauncher. Bug reports, ideas, translations and code are all welcome.
+Bug reports, ideas, translations and code are welcome.
 
 ## Before you start
 
-- **Bugs and ideas:** open an issue with the matching template. For a larger change, agree on the behavior in an issue before you write code.
-- **Licenses:** submit only code you wrote, or code under a license compatible with Apache-2.0 (Apache-2.0, MIT, BSD) with its copyright header kept and an entry in [NOTICE](NOTICE). GPL and proprietary code, assets and strings are never accepted.
-- **Specs:** the behavior of each area is described in [`docs/specs/`](docs/specs). Build what the spec says, or propose a change to it in the same pull request.
-- **Conventions:** [AGENTS.md](AGENTS.md) holds the code style, the Material 3 rules and the Git conventions. It applies to humans and coding agents alike.
+- **Bugs and ideas:** open an issue and pick a template. Please discuss larger changes there before you write code.
+- **Specs:** [`docs/specs`](docs/specs) describes how each part of the app behaves. If your change affects that behavior, update the spec in the same pull request.
+- **Code style:** [AGENTS.md](AGENTS.md) has the rules for code, Material 3 and Git.
+- **Licenses:** send only code you wrote, or code under Apache-2.0, MIT or BSD. Keep its copyright header and add it to [NOTICE](NOTICE). GPL and proprietary code, assets and strings can't be accepted.
 
 ## Setup
 
-1. Install the Android SDK and JDK 17 or newer. Gradle downloads the JDK 21 toolchain that compiles the code.
-2. Point Gradle at the SDK with `ANDROID_HOME`, or create a git-ignored `local.properties` with `sdk.dir=/path/to/Android/Sdk`. On Windows, escape it as `sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk`.
-3. Run `./gradlew check assembleDebug`. It runs the unit and screenshot tests, detekt, Spotless and Lint, and builds the debug APK.
+1. Install the Android SDK and JDK 17 or newer. Gradle downloads JDK 21, which compiles the code.
+2. Set `ANDROID_HOME`, or create a `local.properties` file with `sdk.dir=/path/to/Android/Sdk`. On Windows, write the path as `C\:\\Users\\you\\AppData\\Local\\Android\\Sdk`.
+3. Run `./gradlew check assembleDebug`. It runs all tests and checks and builds the debug APK.
 
 Useful commands:
 
 | Command | What it does |
 |---|---|
-| `./gradlew test` | Unit tests only |
-| `./gradlew spotlessApply` | Formats the code; run it before you commit |
+| `./gradlew test` | Unit and screenshot tests |
+| `./gradlew spotlessApply` | Formats the code |
 | `./gradlew detekt` | Static analysis |
 | `./gradlew :app:installDebug` | Installs the debug build on a device or emulator |
-| `CI=true ./gradlew lint` | Lint as CI runs it, with warnings as errors |
+| `CI=true ./gradlew lint` | Android Lint with warnings as errors, as on CI |
 
-## Workflow
+## Pull requests
 
-1. Branch from `main`: `feat/rail-wave`, `fix/search-accents`.
-2. Commit with [Conventional Commits](https://www.conventionalcommits.org/): `feat(rail): select letter on touch-down`. Types and scopes are listed in [AGENTS.md](AGENTS.md#git). Do not add co-author or tool attribution trailers.
-3. Keep a pull request to one logical change and fill in the template honestly: say what you checked and what you did not.
-4. Pull requests are squash-merged, and the title becomes the commit message, so it must follow the convention.
+1. Create a branch from `main`, for example `feat/rail-wave` or `fix/search-accents`.
+2. Keep the pull request to one change.
+3. Write the title as a [Conventional Commit](https://www.conventionalcommits.org/), for example `feat(rail): select letter on touch-down`. Pull requests are squashed, so the title becomes the commit message. [AGENTS.md](AGENTS.md#git) lists the types and scopes.
+4. Fill in the template and mark only what you checked.
 
-## A good change
+Before you ask for a review, check that your change:
 
-- It does what the spec says and nothing more.
-- It has tests: unit tests for logic, a screenshot test for new UI.
-- It works with TalkBack, 200 % font scale, dark theme and right-to-left layouts.
-- It adds no permission and no dependency without a stated reason. The app never gets the `INTERNET` permission.
-- Use descriptive names. Code has no comments apart from the license headers of reused code.
+- has unit tests for logic and a screenshot test for new UI
+- works with TalkBack, text at 200%, the dark theme and right-to-left layouts
+- adds no permission or dependency without a reason in the description, and never the `INTERNET` permission
+- has no code comments, apart from license headers of reused code
 
 ## Screenshot tests
 
-Components and screens have golden screenshots under each module's `src/test/screenshots`. `./gradlew test` compares against them and fails on any pixel that differs by more than rasterization noise between Windows and Linux (`screenshotOptions()` in `core/testing`); the diff images land in the module's `build/outputs/roborazzi`, and CI uploads them when a test fails. The goldens rendered on Linux CI are canonical.
+Reference screenshots are in `src/test/screenshots` of each module. `./gradlew test` compares the UI with them and allows only small rendering differences between Windows and Linux. Images of failed comparisons are in `build/outputs/roborazzi`, and CI attaches them to the failed run. The screenshots rendered on CI are the reference.
 
-After an intended visual change, run `./gradlew :<module>:recordRoborazziDebug`, open every changed PNG and look at it, then commit them. Never commit a blank or visibly broken render.
+After a planned visual change, run `./gradlew :<module>:recordRoborazziDebug` and look at every changed image before you commit it.
 
 ## Translations
 
-User-visible text lives in `res/values*/strings*.xml` of each module; English in `res/values` is the source. To fix a text, edit the matching `values-<locale>` file and run `python tools/check-translations.py`, which checks placeholders, plurals and missing texts. A pull request that corrects a single sentence is welcome.
+App texts are in `res/values*/strings*.xml` of each module. English in `res/values` is the source. To fix a translation, edit the file for your language and run `python tools/check-translations.py`, which finds missing texts, plurals and placeholders. Fixing a single sentence is fine.
 
-- Write what a native speaker would say, not a word-for-word translation, and keep the form of address the language already uses.
-- Use Android's own words for system screens and permissions, and one word for one thing across the app.
-- Keep it short: a button is a verb, a title fits a 360 dp screen.
-- Leave `DastLauncher` and placeholders such as `%1$s` as they are, and fill every plural form the language has.
+- Write what a native speaker would say, and keep the formal or informal tone the language already uses.
+- Use the names Android uses for system screens and permissions, and keep terms the same across the app.
+- Keep it short. A title has to fit a 360 dp wide screen.
+- Do not translate `DastLauncher` or placeholders such as `%1$s`. Fill in every plural form.
 - Store texts and release notes are in `fastlane/metadata/android/<locale>`.
-
-The files keep this layout if the translations move to Weblate later, so translations sent now are not lost.
 
 ## License
 
-By contributing you agree that your contribution is licensed under the [Apache License 2.0](LICENSE), and you confirm you have the right to submit it. AI-assisted contributions are welcome under the same terms: you are responsible for what you submit.
+By contributing, you agree to license your work under the [Apache License 2.0](LICENSE) and confirm that you have the right to do so. AI-assisted contributions are welcome under the same terms, and you are responsible for what you submit.

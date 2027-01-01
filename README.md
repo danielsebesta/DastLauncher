@@ -17,9 +17,12 @@
 
 <p align="center">
   <a href="https://github.com/danielsebesta/DastLauncher/releases/latest"><img src="https://img.shields.io/github/v/release/danielsebesta/DastLauncher?label=release" alt="Latest release"></a>
+  <a href="https://github.com/danielsebesta/DastLauncher/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/danielsebesta/DastLauncher/ci.yml?branch=main&label=CI" alt="CI status"></a>
+  <a href="https://github.com/danielsebesta/DastLauncher/releases"><img src="https://img.shields.io/github/downloads/danielsebesta/DastLauncher/total" alt="GitHub downloads"></a>
+  <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white" alt="Android 10 or newer">
+  <a href="CONTRIBUTING.md#translations"><img src="https://img.shields.io/badge/languages-15-blue" alt="15 languages"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/danielsebesta/DastLauncher"><img src="https://api.scorecard.dev/projects/github.com/danielsebesta/DastLauncher/badge" alt="OpenSSF Scorecard"></a>
-  <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white" alt="Android 10+">
 </p>
 
 <p align="center">
@@ -64,34 +67,40 @@ It's pre-1.0: defaults change and things occasionally break. Bug reports with lo
 
 - Favorites, folders and the A–Z app list in one column, or two on unfolded foldables and tablets, with the alphabet rail on the right or left
 - Dast Button with configurable tap and swipe actions
-- Eleven clock styles; next event, alarm, battery and steps from Health Connect in the header
-- Notification previews, quick replies and a media card
-- Search over apps, contacts, shortcuts and device settings; calculator, unit and time zone conversion, `/commands`
+- Eleven clock styles, with the next event, alarm, battery and Health Connect steps below the clock
+- Notification previews, quick replies and media controls
+- Search for apps, contacts, shortcuts and device settings, with a calculator, unit and time zone conversion, and `/commands`
 - Resizable widgets, widget stacks, clock replacement, full-screen widgets
 - Wallpaper colors, light, dark and pure black themes, icon shapes, icon packs, custom fonts
 - Work profile and Private Space
-- Local backups encrypted with AES-256-GCM
-- TalkBack, 200% text, RTL, and a tap alternative for every gesture
+- Local backups, encrypted with AES-256-GCM when you set a password
+- TalkBack, text up to 200%, right-to-left layouts, and a tap alternative for every gesture
 - 15 languages ([translations](CONTRIBUTING.md#translations))
 
-There is no icon grid, no account, no analytics, no ads and no paid tier. The app has no internet permission, so it can't fetch weather or feeds itself.
+The app has no ads, accounts, analytics or paid tier. It also has no internet permission, so weather comes from a [weather app that sends it](docs/weather-provider.md).
 
 ## Install
 
-- **Obtainium** updates DastLauncher from GitHub Releases. With Obtainium installed, [add DastLauncher in one tap](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher), or add `https://github.com/danielsebesta/DastLauncher` as a new app.
-- **[Zapstore](https://zapstore.dev/apps/dev.sebesta.dastlauncher)** gets each new release.
-- **Manually:** download the APK from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) and install it.
+DastLauncher needs Android 10 or newer.
 
-Pick DastLauncher when Android asks for a home app, or open its settings from your current launcher's app drawer. Android 10 or newer.
+- **[Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/danielsebesta/DastLauncher):** installs and updates the app from GitHub Releases. You can also add `https://github.com/danielsebesta/DastLauncher` by hand.
+- **[Zapstore](https://zapstore.dev/apps/dev.sebesta.dastlauncher):** gets every release.
+- **APK:** download it from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest).
 
-Not ready to switch? Tap "Try it first" and look around while your current launcher stays the default.
+To look around first, open DastLauncher from your current launcher and tap "Try it first". Your default home app stays the same until you change it.
 
 <details>
 <summary>Verify what you downloaded</summary>
 
-Download `DastLauncher-vX.Y.Z.apk` and `SHA256SUMS` from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) into the same folder, check the APK with `sha256sum -c SHA256SUMS`, then install it. From 0.1.10, `gh attestation verify DastLauncher-vX.Y.Z.apk --repo danielsebesta/DastLauncher` also proves that GitHub Actions built the file from this repository.
+Download `DastLauncher-vX.Y.Z.apk` and `SHA256SUMS` from the [latest release](https://github.com/danielsebesta/DastLauncher/releases/latest) into the same folder, then run:
 
-Release APKs are signed with this certificate. Compare it with the output of `apksigner verify --print-certs DastLauncher-vX.Y.Z.apk`:
+```sh
+sha256sum -c SHA256SUMS
+gh attestation verify DastLauncher-vX.Y.Z.apk --repo danielsebesta/DastLauncher
+apksigner verify --print-certs DastLauncher-vX.Y.Z.apk
+```
+
+The second command shows that GitHub Actions built the file from this repository (version 0.1.10 and later). The third one prints the signing certificate, which must be:
 
 ```
 SHA-256: 9b09716513c6a5b1893cd80c769c30f1f2e9b383e9baeefcf8c96dbf6a738917
@@ -104,7 +113,7 @@ SHA-256: 9b09716513c6a5b1893cd80c769c30f1f2e9b383e9baeefcf8c96dbf6a738917
 <details>
 <summary>Build it from source</summary>
 
-You need the Android SDK (the platform named by `androidCompileSdk` in [`gradle/libs.versions.toml`](gradle/libs.versions.toml)) and JDK 17 or newer; Gradle fetches the JDK 21 toolchain on its own. Point Gradle at the SDK with `ANDROID_HOME` or a git-ignored `local.properties`:
+You need JDK 17 or newer and the Android SDK platform set as `androidCompileSdk` in [`gradle/libs.versions.toml`](gradle/libs.versions.toml). Gradle downloads JDK 21 for the build itself. Set `ANDROID_HOME`, or create a `local.properties` file:
 
 ```properties
 sdk.dir=/path/to/Android/Sdk
@@ -117,21 +126,27 @@ sdk.dir=/path/to/Android/Sdk
 | `./gradlew spotlessApply` | Formats Kotlin sources and Gradle scripts |
 | `./gradlew :app:installDebug` | Installs the debug build on a connected device |
 
-Built with Kotlin, Jetpack Compose and Material 3 Expressive; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the decisions and the module map.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) lists the main technical choices and the modules. The behavior of each screen is described in [docs/specs](docs/specs).
 
 </details>
 
 ## Privacy
 
-No internet permission. [docs/privacy.md](docs/privacy.md) lists what is stored on the device and why.
+Your data stays on the phone unless you save a backup somewhere else. The [privacy policy](docs/privacy.md) lists what the app stores and why.
 
-## Credits
+## Listed in
 
-Inspired by Niagara Launcher, Kvaesitso, Pixel Launcher and ARK Launcher; not affiliated with any of them. Reused code is credited in [NOTICE](NOTICE).
+- [Open Source Android Apps](https://github.com/pcqpcq/open-source-android-apps/blob/master/categories/personalization.md)
+- [Awesome Android Root](https://github.com/awesome-android-root/awesome-android-root/blob/main/docs/apps-and-modules/customization.md)
+- [Xingshu's list of free and open-source software](https://github.com/xszn/xszn.github.io/blob/main/src/software/system.md)
 
 ## Contributing
 
-Pull requests and bug reports are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Security issues go privately through the [security policy](SECURITY.md).
+Bug reports, translations and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start. Please report security problems in private, as described in [SECURITY.md](SECURITY.md).
+
+## Credits
+
+DastLauncher takes ideas from Niagara Launcher, Kvaesitso, Pixel Launcher and ARK Launcher. It is not affiliated with any of them. [NOTICE](NOTICE) lists the code and fonts it reuses.
 
 ## License
 

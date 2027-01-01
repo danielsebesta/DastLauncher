@@ -1,147 +1,145 @@
 DastLauncher
 Copyright 2026 The DastLauncher Authors
 
-This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Licensed under the Apache License, Version 2.0. See LICENSE.
 
-Third-party code that is copied into this repository keeps its original
-copyright and license headers and is listed below with its source.
+DastLauncher includes or adapts the third-party work below. Adapted source
+files keep their original copyright notice and describe what was changed.
 
-Material Symbols Rounded (subset, material_symbols_rounded_subset.ttf in data/icons)
-  Licence: Apache-2.0
-  Source:  https://github.com/google/material-design-icons — variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf (master, fetched 2026-12-13)
-  Copyright Google LLC
-  Used in: data/icons (bundled launcher symbol glyphs; see data/icons/material_symbols_rounded_subset-ASSET-NOTES.md)
 
-Material Symbols "steps" (rounded, 24 px, glance_ic_steps.xml in feature/glance)
-  Licence: Apache-2.0
-  Source:  https://github.com/google/material-design-icons, commit e54a066555906f84d99d244319d01af52f9f9d2e,
-           symbols/android/steps/materialsymbolsrounded/steps_24px.xml
-  Copyright Google LLC
-  Used in: feature/glance (today's steps in the header, the home menu and the access explanation)
-
-Material Symbols "battery_android_0" to "battery_android_6" and "battery_android_full" (rounded, 24 px,
-  glance_ic_battery_*.xml in feature/glance)
-  Licence: Apache-2.0
-  Source:  https://github.com/google/material-design-icons, commit 10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7,
-           symbols/android/battery_android_<level>/materialsymbolsrounded/battery_android_<level>_24px.xml
-  Copyright Google LLC
-  Used in: feature/glance (battery in the header)
-
-Allo (variable font, AlloVariable.ttf bundled as allo.ttf in core/designsystem)
-  Licence: SIL Open Font License 1.1 (see core/designsystem/licenses/allo-OFL.txt)
-  Source:  https://allo.joshpuckett.me/downloads/Allo-1.2.4.zip and https://github.com/joshpuckett/allo
-  Copyright 2026 Josh Puckett (https://joshpuckett.me); portions adapted from Inter,
-  Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter), also under the SIL OFL 1.1.
-  Used in: core/designsystem (res/font/allo.ttf), with its variable axes wght, opsz and ROND pinned per type role.
-
-Plus Jakarta Sans (variable font, PlusJakartaSans[wght].ttf subset and bundled as plus_jakarta_sans.ttf
-in core/designsystem)
-  Licence: SIL Open Font License 1.1 (see core/designsystem/licenses/plus-jakarta-sans-OFL.txt)
-  Source:  https://github.com/tokotype/PlusJakartaSans, tag 2.7.1
-           (commit 489ca9f6588fcf460c8c2fe1ec70c3d610363c98), fonts/variable/PlusJakartaSans[wght].ttf
-  Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
-  Bundled file: res/font/plus_jakarta_sans.ttf, 89 128 bytes,
-           SHA-256 6135819dac46d1271218752512bd4e255197e41ca49d285490274749db2b40a9
-           Subset with fontTools pyftsubset 4.68.0 to U+0020-007E, U+00A0-024F, U+2000-206F, U+20AC,
-           U+2122 and U+2190-2193 with every layout feature kept, then its wght axis limited to 400-800
-           with fontTools varLib.instancer. The upstream OFL declares no Reserved Font Name, so the
-           subset keeps the family name; the retained glyphs are untouched. Czech letters and capitals
-           were verified present in the subset.
-  Licence file: core/designsystem/licenses/plus-jakarta-sans-OFL.txt, 4 402 bytes,
-           SHA-256 995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99
-  Used in: core/designsystem (res/font/plus_jakarta_sans.ttf), the alternative bundled family; its wght
-           axis is pinned per type role, like Allo's.
+Code under the Apache License 2.0
+=================================
 
 ARK-Launcher
-  Licence: Apache-2.0
-  Source:  https://github.com/jrs8205/ARK-launcher, commit 178a0876f348a15648d8f8188872cd382bcfc84f
   Copyright 2026 ARK-Launcher contributors
-  Used in: data/apps (AppPlatform.kt, AndroidAppPlatform.kt and PlatformProfile.kt are adapted from
-           core/data/.../ProfileSystem.kt, AndroidProfileSystem.kt and LauncherAppsSource.kt: the profile typing,
-           the profile broadcast list and the LauncherApps callback handling) and data/icons (AndroidIconPackPlatform.kt,
-           AppFilterParser.kt and DrawableListParser.kt are adapted from core/data/.../IconPack.kt: pack discovery,
-           the Resources cache, the appfilter parse loop and the drawable lookup). Each adapted file keeps the
-           Apache-2.0 header and says what was changed. Rewritten in DastLauncher's packages around serial numbers,
-           a single event queue and a fake for tests.
-   Also used in: feature/home (gesture/LockAccessibilityService.kt is adapted from ARK lock-only
-           accessibility service: it holds one running instance and does nothing but
-           performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)) and app (res/xml/lock_accessibility_service.xml,
-           adapted from ARK config: no event types, no window content). ARK HomeSwipeTarget precedence
-           (a touch starting on an app or folder takes priority over the drawer swipe; the launcher never
-           handles the system gesture zone) was consulted for the settings picker row-swipe exclusions.
-  ARK-Launcher's own NOTICE credits the Android Open Source Project's Launcher3 (Apache-2.0) for patterns in code
-  that DastLauncher did not take; nothing from Launcher3 itself is included here.
-
-mu-launcher (Finn Glas original, Josia Pietsch modifications)
-  Licence: MIT
-  Source:  https://github.com/jrpie/launcher, commit c244d45bf9cd745dbff7d2a3949756bcc5f7eb66
-  Copyright (c) 2020 Finn Glas (https://github.com/finnmglas/Launcher)
-  Modifications Copyright (c) 2025 Josia Pietsch
-  Used in: feature/settings (ui/GesturesSettingsPage.kt: the gesture-as-data table behind the picker - each
-           gesture row names the actions it may run, as mu-launcher actions/Gesture.kt does) and
-           feature/home (gesture/AndroidScreenLocker.kt: one lock interface, enabled-check then lock,
-           in the shape of mu-launcher actions/lock/*). Adapted to the sealed binding model and Compose;
-           no Views code was taken. The MIT license text is in the mu-launcher repository LICENSE file.
-Vulcan Launcher
-  Licence: MIT
-  Source:  https://github.com/krishnanunnir/vulcan-launcher, commit 736ab7b49f239843ddc3b1b418d6d67392a14413
-  Copyright (c) 2026 Krishnanunni R
-  Used in: feature/widgets (WidgetBindCoordinator: the order of allocate, bind, configure and place, deleting the
-           widget id when the user backs out, and finishing an add after the process died while the other app's screen
-           was open). Rewritten around Room placements; the file header names the source and the change. The MIT
-           license text is in the Vulcan Launcher repository's LICENSE file.
-
-Lumen
-  Licence: Apache-2.0
-  Source:  https://github.com/faizhussain7/Lumen, commit 9ee1839dd90e6736eed11bb0317ec87f8d38a4c7
-  Copyright 2026 Mohammed Faiz Hussain
-  Used in: data/notifications (IncomingReplyAction.kt: the capture of a notification action's first free-form
-           RemoteInput together with its intent, adapted from the NoticeAction mapping in Media.kt). The adapted
-           file keeps the Apache-2.0 header and says what was changed. Lumen's bundled font (SIL OFL 1.1) and
-           its Open-Meteo weather data (CC BY 4.0) are not taken.
+  https://github.com/jrs8205/ARK-launcher
+  Commit 178a0876f348a15648d8f8188872cd382bcfc84f
+  Adapted in:
+    app                     lock_accessibility_service.xml
+    data/apps               AppPlatform.kt, AndroidAppPlatform.kt, PlatformProfile.kt,
+                            PlatformAppIndexRepository.kt, PrivateSpacePrivacyTest.kt
+    data/icons              AndroidIconPackPlatform.kt, AppFilterParser.kt, DrawableListParser.kt
+    feature/home            LockAccessibilityService.kt
+    feature/settings        ResolverBackupDocuments.kt, BackupViewModel.kt, RestoreConfirmDialog.kt
 
 Android Open Source Project, Launcher3
-  Licence: Apache-2.0
-  Source:  https://android.googlesource.com/platform/packages/apps/Launcher3, commit 2663cf0a414bd603d6a833cb691cea76eb1897b7
   Copyright (C) The Android Open Source Project
-  Used in: feature/widgets (DastAppWidgetHost and DastAppWidgetHostView: the host that creates its own host view, the
-           rounded-corner clip and the size report, after LauncherWidgetHolder and LauncherAppWidgetHostView). Each
-           adapted file keeps the Apache-2.0 header and says what was changed.
+  https://android.googlesource.com/platform/packages/apps/Launcher3
+  Commit 2663cf0a414bd603d6a833cb691cea76eb1897b7
+  Adapted in:
+    feature/widgets         DastAppWidgetHost.kt, DastAppWidgetHostView.kt
+
+Lumen
+  Copyright 2026 Mohammed Faiz Hussain
+  https://github.com/faizhussain7/Lumen
+  Commit 9ee1839dd90e6736eed11bb0317ec87f8d38a4c7
+  Adapted in:
+    data/notifications      IncomingReplyAction.kt
+
+
+Code under the MIT License
+==========================
+
+The license text is at the end of this file.
+
+mu-launcher
+  Copyright (c) 2020 Finn Glas (https://github.com/finnmglas/Launcher)
+  Modifications Copyright (c) 2025 Josia Pietsch
+  https://github.com/jrpie/launcher
+  Commit c244d45bf9cd745dbff7d2a3949756bcc5f7eb66
+  Adapted in:
+    feature/home            AndroidScreenLocker.kt, LockAccessibilityService.kt
+    feature/settings        GesturesSettingsPage.kt
+
+Vulcan Launcher
+  Copyright (c) 2026 Krishnanunni R
+  https://github.com/krishnanunnir/vulcan-launcher
+  Commit 736ab7b49f239843ddc3b1b418d6d67392a14413
+  Adapted in:
+    feature/widgets         WidgetBindCoordinator.kt
 
 Index Launcher
-  Licence: MIT
-  Source:  https://github.com/idan/indexlauncher, commit fbac7e4cbdb5e06b65bb6355d251953e3dba7b73
   Copyright (c) 2026 Idan Gazit
-  Used in: feature/home (FavouriteDragMachine: the dragged row's center crossing its siblings' centers to
-           pick the target slot, the local preview order that only a completed drop writes through, and
-           hold-without-drag lifting as a plain long-press, after ui/FavoriteReorderState.kt). The adapted
-           file keeps the MIT header and says what was changed; the edge auto-scroll is not taken.
+  https://github.com/idan/indexlauncher
+  Commit fbac7e4cbdb5e06b65bb6355d251953e3dba7b73
+  Adapted in:
+    feature/home            FavouriteDragMachine.kt
 
-Slate (slate-braniik)
-  Licence: MIT
-  Source:  https://github.com/braniik/Slate, commit 5bc40982b984ea6bca79dc179f552d693ad4775e
+Slate (braniik)
   Copyright (c) 2026 Branislav Matula
-  Used in: feature/home (FavouriteDragMachine: the center-crossing swap with the drag offset kept
-           continuous across a swap, after ui/drawer/list/HomeList.kt). The adapted file keeps the MIT
-           header and says what was changed.
+  https://github.com/braniik/Slate
+  Commit 5bc40982b984ea6bca79dc179f552d693ad4775e
+  Adapted in:
+    feature/home            FavouriteDragMachine.kt
 
-ARK-Launcher (Private Space no-trace patterns)
-  Licence: Apache-2.0
-  Source:  https://github.com/jrs8205/ARK-launcher, commit 178a0876f348a15648d8f8188872cd382bcfc84f
-  Copyright 2026 ARK-Launcher contributors
-  Used in: data/apps (PrivateSpacePrivacyTest.kt adapts the no-trace and icons-forgotten test patterns of
-           core/data/.../PrivateSpaceNoTraceTest.kt and PrivateIconsForgottenTest.kt to this module's fakes,
-           and PlatformAppIndexRepository.kt forgets the private profile's icons on the publish transition
-           out of the unlocked state). Rewritten; no code copied verbatim.
-ARK-Launcher (backup flow)
-  Licence: Apache-2.0
-  Source:  https://github.com/jrs8205/ARK-launcher, commit 178a0876f348a15648d8f8188872cd382bcfc84f
-  Copyright 2026 ARK-Launcher contributors
-  Used in: feature/settings/backup (ResolverBackupDocuments.kt is adapted from feature/backup's DocumentExport.kt
-           and DocumentWrite.kt: the "wt" truncating write with its plain-write fallback for providers that refuse the
-           mode, and the read cut at one byte over the format's ceiling instead of buffering a whole file;
-           BackupViewModel.kt maps provider and codec failures to page states the way BackupImport.kt maps its events
-           to texts, and RestoreConfirmDialog.kt follows RestoreConfirm.kt's confirmation-then-apply flow, with the
-           codec's own messages held as English constants the way ExportTexts.kt holds its texts). Rewritten around
-           DastLauncher's BackupCodec, injectable document and store seams, and the resource strings of the backup
-           package; no donor file is copied whole and no donor screen is reused.
+Slate Launcher (roufsyed)
+  Copyright (c) 2026 roufsyed
+  https://github.com/roufsyed/Slate-Minimal-Launcher
+  Adapted in:
+    data/notifications      DastNotificationListenerService.kt
+
+Minimo Launcher
+  Copyright (c) 2024 Vaibhav Lakhera
+  https://github.com/VaibhavLakhera/minimo-launcher
+  Adapted in:
+    data/notifications      DastNotificationListenerService.kt
+
+
+Icons under the Apache License 2.0
+==================================
+
+Material Symbols
+  Copyright Google LLC
+  https://github.com/google/material-design-icons
+  Included in:
+    data/icons              material_symbols_rounded_subset.ttf, a subset of
+                            MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf,
+                            fetched on 2026-12-13
+    feature/glance          glance_ic_steps.xml, from
+                            commit e54a066555906f84d99d244319d01af52f9f9d2e
+                            glance_ic_battery_*.xml, from
+                            commit 10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7
+
+
+Fonts under the SIL Open Font License 1.1
+=========================================
+
+Allo 1.2.4
+  Copyright 2026 Josh Puckett (https://joshpuckett.me)
+  Portions adapted from Inter, Copyright (c) 2016 The Inter Project Authors
+  (https://github.com/rsms/inter)
+  https://github.com/joshpuckett/allo
+  Included in:
+    core/designsystem       res/font/allo.ttf
+  License: core/designsystem/licenses/allo-OFL.txt
+
+Plus Jakarta Sans 2.7.1
+  Copyright 2020 The Plus Jakarta Sans Project Authors
+  (https://github.com/tokotype/PlusJakartaSans)
+  Commit 489ca9f6588fcf460c8c2fe1ec70c3d610363c98
+  Included in:
+    core/designsystem       res/font/plus_jakarta_sans.ttf, a subset with Latin
+                            letters, punctuation and weights 400 to 800
+  License: core/designsystem/licenses/plus-jakarta-sans-OFL.txt
+
+
+MIT License
+===========
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

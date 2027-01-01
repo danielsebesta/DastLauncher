@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d %%</string>
   <string name="settings_themes_apply">Toepassen</string>
   <string name="settings_system_font_title">Systeemlettertype</string>
-  <string name="settings_system_font_summary">Het standaardlettertype van je apparaat gebruiken</string>
   <string name="settings_font_title">Lettertype</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Standaardlettertype van de launcher</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Breder, geometrisch lettertype</string>
   <string name="settings_font_custom_fallback">Aangepast lettertype</string>
   <string name="settings_font_add_file">Lettertypebestand toevoegen</string>
   <string name="settings_font_remove_file">Lettertypebestand verwijderen</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">Sorteren op gebruik</string>
   <string name="settings_web_engine_title">Zoekmachine op internet</string>
   <string name="settings_web_engine_none">Geen</string>
-  <string name="settings_web_engine_none_summary">Zoeken op internet uitzetten</string>
   <string name="settings_web_engine_system">Systeemzoekmachine</string>
   <string name="settings_notifications_access_title">Toegang tot meldingen</string>
   <string name="settings_notifications_access_on">Aan</string>
@@ -412,7 +409,6 @@
   <string name="settings_icon_look_heading">Vorm en kleur</string>
   <string name="settings_about_title">Over DastLauncher</string>
   <string name="settings_restart_title">Launcher opnieuw starten</string>
-  <string name="settings_restart_summary">Al geprobeerd uit en weer aan te zetten?</string>
   <string name="settings_search_synonyms_restart">herladen vernieuwen herstarten restart reload</string>
   <string name="settings_root_theme">Donker thema, dimmen</string>
   <string name="settings_root_icons">Pictogrampakket, vorm</string>
@@ -449,7 +445,7 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">Wachten op de weer-app</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (aanbevolen)</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
   <string name="settings_weather_breezy_setup">Open de externe modules in de instellingen van Breezy Weather. Selecteer DastLauncher bij het delen van gegevens via Gadgetbridge en vernieuw daarna de voorspelling.\n\nKies hier ‘%1$s’ als weerapp en laat het gedeelde token leeg.</string>
   <string name="settings_weather_fresh">Gegevens zijn actueel</string>
   <string name="settings_weather_outdated">Verouderd, open de weer-app</string>

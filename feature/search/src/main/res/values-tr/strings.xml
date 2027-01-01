@@ -79,7 +79,6 @@
     <string name="search_menu_calculator">Hesap makinesi</string>
     <string name="search_menu_swipe_up">Aramak için yukarı kaydır</string>
     <string name="search_engine_none">Yok</string>
-    <string name="search_engine_none_summary">Web araması kapalı</string>
     <string name="search_engine_system">Sistem web araması</string>
     <string name="search_menu_engine_note">Aramalar tarayıcınızda açılır.</string>
     <string name="search_privacy_title">İnternette ara</string>

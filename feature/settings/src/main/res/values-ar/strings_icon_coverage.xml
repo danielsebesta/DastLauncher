@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_icon_coverage_title">الأيقونات الناقصة</string>
-  <string name="settings_icon_coverage_summary">اختر أيقونات للتطبيقات غير المضمّنة في الحزمة</string>
   <string name="settings_icon_coverage_intro">التطبيقات بلا أيقونة مطابقة: %1$d</string>
   <string name="settings_icon_coverage_loading">جارٍ فحص الأيقونات…</string>
   <string name="settings_icon_coverage_no_pack_title">لا توجد حزمة نشطة</string>
   <string name="settings_icon_coverage_no_pack_body">اختر حزمة أيقونات أولًا.</string>
   <string name="settings_icon_coverage_complete_title">لا توجد أيقونات ناقصة</string>
-  <string name="settings_icon_coverage_complete_body">لكل تطبيق أيقونة من الحزمة أو أيقونة مخصّصة.</string>
   <string name="settings_icon_coverage_notice">تم تغيير أيقونة %1$s</string>
   <string name="settings_icon_coverage_undo">تراجع</string>
   <string name="settings_icon_coverage_suggested">اقتراحات</string>

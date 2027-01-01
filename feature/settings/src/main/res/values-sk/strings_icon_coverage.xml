@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_icon_coverage_title">Chýbajúce ikony</string>
-  <string name="settings_icon_coverage_summary">Vyberte náhrady pre aplikácie, ktoré v balíku chýbajú</string>
   <string name="settings_icon_coverage_intro">Aplikácie bez zodpovedajúcej ikony: %1$d</string>
   <string name="settings_icon_coverage_loading">Kontrola ikon…</string>
   <string name="settings_icon_coverage_no_pack_title">Žiadny aktívny balík</string>
   <string name="settings_icon_coverage_no_pack_body">Najprv vyberte balík ikon.</string>
   <string name="settings_icon_coverage_complete_title">Žiadna ikona nechýba</string>
-  <string name="settings_icon_coverage_complete_body">Všetky aplikácie majú ikonu z balíka alebo vlastnú ikonu.</string>
   <string name="settings_icon_coverage_notice">Ikona pre %1$s sa zmenila</string>
   <string name="settings_icon_coverage_undo">Späť</string>
   <string name="settings_icon_coverage_suggested">Návrhy</string>

@@ -71,7 +71,6 @@ internal fun IconCoverageScreen(
 
             state.apps.isEmpty() -> CoverageMessage(
                 title = stringResource(R.string.settings_icon_coverage_complete_title),
-                message = stringResource(R.string.settings_icon_coverage_complete_body),
                 icon = Icons.Outlined.CheckCircle,
             )
 
@@ -114,7 +113,7 @@ private fun UncoveredAppsList(apps: List<UncoveredApp>, onChoose: (UncoveredApp)
 }
 
 @Composable
-private fun CoverageMessage(title: String, message: String, icon: ImageVector) {
+private fun CoverageMessage(title: String, icon: ImageVector, message: String? = null) {
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.Center,

@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d%%</string>
   <string name="settings_themes_apply">Zastosuj</string>
   <string name="settings_system_font_title">Czcionka systemowa</string>
-  <string name="settings_system_font_summary">Użyj domyślnej czcionki urządzenia</string>
   <string name="settings_font_title">Czcionka</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Domyślna czcionka DastLaunchera</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Szersza czcionka o geometrycznych kształtach</string>
   <string name="settings_font_custom_fallback">Własna czcionka</string>
   <string name="settings_font_add_file">Dodaj plik czcionki</string>
   <string name="settings_font_remove_file">Usuń plik czcionki</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">Sortuj według użycia</string>
   <string name="settings_web_engine_title">Wyszukiwarka internetowa</string>
   <string name="settings_web_engine_none">Brak</string>
-  <string name="settings_web_engine_none_summary">Wyłącz wyszukiwanie w internecie</string>
   <string name="settings_web_engine_system">Systemowa wyszukiwarka internetowa</string>
   <string name="settings_notifications_access_title">Dostęp do powiadomień</string>
   <string name="settings_notifications_access_on">Włączony</string>
@@ -474,7 +471,6 @@
   <string name="settings_icon_look_heading">Kształt i kolor</string>
   <string name="settings_about_title">O DastLauncherze</string>
   <string name="settings_restart_title">Uruchom launcher ponownie</string>
-  <string name="settings_restart_summary">A może wyłączyć i włączyć ponownie?</string>
   <string name="settings_search_synonyms_restart">przeładuj odśwież restart reload</string>
   <string name="settings_root_theme">Ciemny motyw, przyciemnienie</string>
   <string name="settings_root_icons">Pakiet ikon, kształt</string>
@@ -511,7 +507,7 @@
   <string name="settings_weather_unit_celsius">Celsjusza</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheita</string>
   <string name="settings_weather_waiting">Czekanie na aplikację pogodową</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (zalecana)</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
   <string name="settings_weather_breezy_setup">W ustawieniach Breezy Weather otwórz moduły zewnętrzne. Wybierz DastLauncher w ustawieniach udostępniania danych przez Gadgetbridge, a potem odśwież prognozę.\n\nTutaj jako aplikację pogodową wybierz „%1$s” i zostaw pusty token udostępniania.</string>
   <string name="settings_weather_fresh">Dane są aktualne</string>
   <string name="settings_weather_outdated">Nieaktualne, otwórz aplikację</string>

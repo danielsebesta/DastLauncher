@@ -81,7 +81,6 @@
   <string name="search_menu_calculator">Calculadora</string>
   <string name="search_menu_swipe_up">Deslizar para cima para pesquisar</string>
   <string name="search_engine_none">Nenhum</string>
-  <string name="search_engine_none_summary">Pesquisa na web desativada</string>
   <string name="search_engine_system">Pesquisa na web do sistema</string>
   <string name="search_menu_engine_note">As pesquisas abrem no navegador.</string>
   <string name="search_privacy_title">Pesquisar na web</string>

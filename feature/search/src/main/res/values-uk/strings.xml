@@ -121,7 +121,6 @@
   <string name="search_menu_calculator">Калькулятор</string>
   <string name="search_menu_swipe_up">Проведення вгору відкриває пошук</string>
   <string name="search_engine_none">Немає</string>
-  <string name="search_engine_none_summary">Пошук в інтернеті вимкнено</string>
   <string name="search_engine_system">Системний пошук в інтернеті</string>
   <string name="search_menu_engine_note">Пошук відкривається у вашому браузері.</string>
   <string name="search_privacy_title">Пошук в інтернеті</string>

@@ -9,12 +9,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -27,7 +25,6 @@ import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeActivation
@@ -70,13 +67,6 @@ fun ModesSettingsContent(
         val offersDetox = !state.showsIntro && state.canAddMode && state.modes.none { it.name == detoxName }
         if (state.showsIntro) {
             ModesIntro(IntroCard.shown(withTag = state.nfcAvailable))
-        } else {
-            Text(
-                text = stringResource(R.string.settings_modes_intro),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = Spacing.Large),
-            )
         }
         if (state.modes.isNotEmpty()) {
             SettingsGroup(stringResource(R.string.settings_modes_group_current)) {

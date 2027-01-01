@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d%%</string>
   <string name="settings_themes_apply">Aplicar</string>
   <string name="settings_system_font_title">Fuente del sistema</string>
-  <string name="settings_system_font_summary">Usa la fuente predeterminada del dispositivo</string>
   <string name="settings_font_title">Fuente</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Fuente predeterminada de DastLauncher</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Fuente geométrica más ancha</string>
   <string name="settings_font_custom_fallback">Fuente personalizada</string>
   <string name="settings_font_add_file">Añadir archivo de fuente</string>
   <string name="settings_font_remove_file">Quitar archivo de fuente</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">Ordenar por uso</string>
   <string name="settings_web_engine_title">Buscador web</string>
   <string name="settings_web_engine_none">Ninguno</string>
-  <string name="settings_web_engine_none_summary">Desactivar búsqueda web</string>
   <string name="settings_web_engine_system">Búsqueda web del sistema</string>
   <string name="settings_notifications_access_title">Acceso a notificaciones</string>
   <string name="settings_notifications_access_on">Activado</string>
@@ -420,7 +417,6 @@
   <string name="settings_icon_look_heading">Forma y color</string>
   <string name="settings_about_title">Acerca de DastLauncher</string>
   <string name="settings_restart_title">Reiniciar el launcher</string>
-  <string name="settings_restart_summary">¿Has probado a apagar y encender?</string>
   <string name="settings_search_synonyms_restart">recargar actualizar reinicio restart reload</string>
   <string name="settings_root_theme">Tema oscuro, atenuación</string>
   <string name="settings_root_icons">Paquete de iconos, forma</string>
@@ -457,7 +453,7 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">Esperando a la app del tiempo</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (recomendado)</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
   <string name="settings_weather_breezy_setup">En los ajustes de Breezy Weather, abre los módulos externos. En el envío de datos a Gadgetbridge, selecciona DastLauncher y actualiza la previsión.\n\nAquí, selecciona «%1$s» como aplicación del tiempo y deja el token compartido sin configurar.</string>
   <string name="settings_weather_fresh">Datos al día</string>
   <string name="settings_weather_outdated">Datos antiguos. Abre la app</string>

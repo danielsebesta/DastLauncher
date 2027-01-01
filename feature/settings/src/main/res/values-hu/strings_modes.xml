@@ -42,11 +42,6 @@
     <string name="settings_mode_delete_active">A(z) %1$s aktív. Törléskor a kezdőképernyő visszaáll Automatikusra.</string>
     <string name="settings_mode_delete_scheduled">A(z) %1$s ütemezéssel vagy NFC-címkével rendelkezik. Törléskor mindkettő megszűnik.</string>
     <string name="settings_mode_save">Mentés</string>
-    <string name="home_mode_on">A(z) %1$s mód bekapcsolva</string>
-    <string name="home_mode_automatic">Automatikus módok</string>
-    <string name="home_mode_unknown_tag">Ehhez a címkéhez nincs mód rendelve</string>
-    <string name="home_mode_pinned">A(z) %1$s rögzítve van. Az ütemezés és az NFC használatához válassza az Automatikus lehetőséget.</string>
-    <string name="home_mode_switcher">Mód: %1$s</string>
     <string name="backup_section_modes">Módok</string>
     <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, módok, profilok, munkahelyi mód, este, hétvége, fókusz, rutinok, detox, digitális detox, figyelemelterelő alkalmazások</string>
     <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatikus, ütemezés, nfc, rögzítés feloldása, rögzítés, kézi</string>
@@ -62,7 +57,6 @@
         <item quantity="one">A módhoz tartozó alkalmazások közül %1$d még nincs telepítve, de a módban marad.</item>
         <item quantity="other">A módokhoz tartozó alkalmazások közül %1$d még nincs telepítve, de a beállított módokban maradnak.</item>
     </plurals>
-    <string name="settings_modes_intro">A módok a kedvenceket, a rejtett alkalmazásokat és a kezdőképernyő hátterét módosítják.</string>
     <string name="settings_mode_app_work">Munkahelyi</string>
     <string name="settings_modes_scene_work">Munka</string>
     <string name="settings_modes_scene_evening">Este</string>

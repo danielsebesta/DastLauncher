@@ -42,11 +42,6 @@
     <string name="settings_mode_delete_active">%1$s is actief. Als je deze modus verwijdert, schakelt het startscherm terug naar ‘Automatisch’.</string>
     <string name="settings_mode_delete_scheduled">%1$s heeft een schema of een NFC-tag. Als je de modus verwijdert, vervallen ook het schema en de koppeling met de tag.</string>
     <string name="settings_mode_save">Opslaan</string>
-    <string name="home_mode_on">Modus %1$s staat aan</string>
-    <string name="home_mode_automatic">Modi wisselen automatisch</string>
-    <string name="home_mode_unknown_tag">Aan deze tag is geen modus gekoppeld</string>
-    <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies ‘Automatisch’ om het schema en NFC te gebruiken.</string>
-    <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="backup_section_modes">Modi</string>
     <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, modi, profielen, werkmodus, avond, weekend, focus, routines, detox, digitale detox, afleidende apps</string>
     <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatisch, schema, nfc, loszetten, vastzetten, handmatig</string>
@@ -62,7 +57,6 @@
         <item quantity="one">%1$d app in een modus is nog niet geïnstalleerd. De app blijft in de modus.</item>
         <item quantity="other">%1$d apps in modi zijn nog niet geïnstalleerd. Ze blijven in hun modus.</item>
     </plurals>
-    <string name="settings_modes_intro">Modi wijzigen je favorieten, verborgen apps en de achtergrond van je startscherm.</string>
     <string name="settings_mode_app_work">Werk</string>
     <string name="settings_modes_scene_work">Werk</string>
     <string name="settings_modes_scene_evening">Avond</string>

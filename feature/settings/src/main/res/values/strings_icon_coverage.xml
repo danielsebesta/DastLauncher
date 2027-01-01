@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_icon_coverage_title">Missing icons</string>
-  <string name="settings_icon_coverage_summary">Choose replacements for apps the pack misses</string>
   <string name="settings_icon_coverage_intro">Apps without a matching icon: %1$d</string>
   <string name="settings_icon_coverage_loading">Checking icons…</string>
   <string name="settings_icon_coverage_no_pack_title">No active icon pack</string>
   <string name="settings_icon_coverage_no_pack_body">Choose an icon pack first.</string>
   <string name="settings_icon_coverage_complete_title">All icons covered</string>
-  <string name="settings_icon_coverage_complete_body">Every app has a matching or custom icon.</string>
   <string name="settings_icon_coverage_notice">Icon changed for %1$s</string>
   <string name="settings_icon_coverage_undo">Undo</string>
   <string name="settings_icon_coverage_suggested">Suggestions</string>

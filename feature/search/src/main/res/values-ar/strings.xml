@@ -95,7 +95,6 @@
   <string name="search_menu_calculator">الآلة الحاسبة</string>
   <string name="search_menu_swipe_up">السحب لأعلى للبحث</string>
   <string name="search_engine_none">بدون</string>
-  <string name="search_engine_none_summary">البحث على الويب متوقف</string>
   <string name="search_engine_system">محرك بحث النظام</string>
   <string name="search_menu_engine_note">تُفتح عمليات البحث في متصفحك.</string>
   <string name="search_privacy_title">البحث على الويب</string>

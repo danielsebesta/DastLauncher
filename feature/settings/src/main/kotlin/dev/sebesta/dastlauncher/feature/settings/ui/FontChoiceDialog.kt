@@ -128,9 +128,7 @@ private fun fontChoiceLabel(option: FontChoice, appearance: AppearanceSettings):
 @StringRes
 private fun fontChoiceSummary(option: FontChoice): Int? = when (option) {
     FontChoice.Allo -> R.string.settings_font_bundled_summary
-    FontChoice.PlusJakartaSans -> R.string.settings_font_plus_jakarta_sans_summary
-    FontChoice.System -> R.string.settings_system_font_summary
-    FontChoice.Custom -> null
+    FontChoice.PlusJakartaSans, FontChoice.System, FontChoice.Custom -> null
 }
 
 @Composable

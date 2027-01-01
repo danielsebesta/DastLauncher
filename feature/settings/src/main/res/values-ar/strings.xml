@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">\u2066%1$d%%\u2069</string>
   <string name="settings_themes_apply">تطبيق</string>
   <string name="settings_system_font_title">خط النظام</string>
-  <string name="settings_system_font_summary">استخدام خط الجهاز الافتراضي</string>
   <string name="settings_font_title">الخط</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">خط المشغّل الافتراضي</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">خط هندسي أعرض</string>
   <string name="settings_font_custom_fallback">خط مخصص</string>
   <string name="settings_font_add_file">إضافة ملف خط</string>
   <string name="settings_font_remove_file">إزالة ملف الخط</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">الترتيب حسب الاستخدام</string>
   <string name="settings_web_engine_title">محرك البحث على الويب</string>
   <string name="settings_web_engine_none">بدون</string>
-  <string name="settings_web_engine_none_summary">إيقاف البحث على الويب</string>
   <string name="settings_web_engine_system">محرك بحث النظام</string>
   <string name="settings_notifications_access_title">الوصول إلى الإشعارات</string>
   <string name="settings_notifications_access_on">مفعّل</string>
@@ -444,7 +441,6 @@
   <string name="settings_icon_look_heading">الشكل واللون</string>
   <string name="settings_about_title">حول DastLauncher</string>
   <string name="settings_restart_title">إعادة تشغيل المشغّل</string>
-  <string name="settings_restart_summary">هل جربت إيقافه وتشغيله من جديد؟</string>
   <string name="settings_search_synonyms_restart">إعادة تحميل تحديث إعادة تشغيل restart reload</string>
   <string name="settings_root_theme">المظهر الداكن والتعتيم</string>
   <string name="settings_root_icons">حزمة الأيقونات والشكل</string>
@@ -481,7 +477,7 @@
   <string name="settings_weather_unit_celsius">مئوية</string>
   <string name="settings_weather_unit_fahrenheit">فهرنهايت</string>
   <string name="settings_weather_waiting">في انتظار تطبيق الطقس</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (موصى به)</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
   <string name="settings_weather_breezy_setup">افتح الوحدات الخارجية في إعدادات Breezy Weather. اختر DastLauncher عند مشاركة البيانات عبر Gadgetbridge، ثم حدّث توقعات الطقس.\n\nهنا، اضبط تطبيق الطقس على «%1$s» واترك رمز المشاركة فارغًا.</string>
   <string name="settings_weather_fresh">البيانات محدّثة</string>
   <string name="settings_weather_outdated">بيانات الطقس قديمة. افتح تطبيق الطقس.</string>

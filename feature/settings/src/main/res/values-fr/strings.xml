@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d\u00A0%%</string>
   <string name="settings_themes_apply">Appliquer</string>
   <string name="settings_system_font_title">Police du système</string>
-  <string name="settings_system_font_summary">Utiliser la police par défaut de l\'appareil</string>
   <string name="settings_font_title">Police</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Police par défaut de DastLauncher</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Police géométrique plus large</string>
   <string name="settings_font_custom_fallback">Police personnalisée</string>
   <string name="settings_font_add_file">Ajouter un fichier de police</string>
   <string name="settings_font_remove_file">Retirer le fichier de police</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">Trier par utilisation</string>
   <string name="settings_web_engine_title">Moteur de recherche Web</string>
   <string name="settings_web_engine_none">Aucun</string>
-  <string name="settings_web_engine_none_summary">Désactiver la recherche Web</string>
   <string name="settings_web_engine_system">Recherche Web du système</string>
   <string name="settings_notifications_access_title">Accès aux notifications</string>
   <string name="settings_notifications_access_on">Activé</string>
@@ -420,7 +417,6 @@
   <string name="settings_icon_look_heading">Forme et couleur</string>
   <string name="settings_about_title">À propos de DastLauncher</string>
   <string name="settings_restart_title">Redémarrer DastLauncher</string>
-  <string name="settings_restart_summary">Avez-vous essayé de redémarrer ?</string>
   <string name="settings_search_synonyms_restart">recharger actualiser relancer restart reload</string>
   <string name="settings_root_theme">Thème sombre, assombrissement</string>
   <string name="settings_root_icons">Pack d’icônes, forme</string>
@@ -457,7 +453,7 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">En attente de l’appli météo</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (recommandé)</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
   <string name="settings_weather_breezy_setup">Dans les paramètres de Breezy Weather, ouvrez les modules externes. Dans le partage des données Gadgetbridge, sélectionnez DastLauncher, puis actualisez les prévisions.\n\nIci, choisissez « %1$s » comme application météo et laissez le jeton partagé vide.</string>
   <string name="settings_weather_fresh">Données à jour</string>
   <string name="settings_weather_outdated">Données périmées. Ouvrez l’appli</string>

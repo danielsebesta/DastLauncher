@@ -42,11 +42,6 @@
     <string name="settings_mode_delete_active">%1$s is active. Deleting it switches you back to Automatic.</string>
     <string name="settings_mode_delete_scheduled">Deleting %1$s also removes any schedule and NFC tag linked to it.</string>
     <string name="settings_mode_save">Save</string>
-    <string name="home_mode_on">%1$s mode on</string>
-    <string name="home_mode_automatic">Automatic mode switching is on</string>
-    <string name="home_mode_unknown_tag">No mode is linked to this tag</string>
-    <string name="home_mode_pinned">%1$s is pinned. Choose Automatic to use schedules and NFC tags.</string>
-    <string name="home_mode_switcher">Mode: %1$s</string>
     <string name="backup_section_modes">Modes</string>
     <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, detox, distracting apps, routines</string>
     <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual</string>
@@ -62,7 +57,6 @@
         <item quantity="one">%1$d app in a mode is not installed yet. It stays in the mode.</item>
         <item quantity="other">%1$d apps in modes are not installed yet. They stay in their modes.</item>
     </plurals>
-    <string name="settings_modes_intro">Modes change your favorites, hidden apps, and Home background.</string>
     <string name="settings_mode_app_work">Work</string>
     <string name="settings_modes_scene_work">Work</string>
     <string name="settings_modes_scene_evening">Evening</string>

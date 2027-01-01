@@ -5,15 +5,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -82,14 +79,6 @@ private fun HiddenAppsList(
         contentPadding = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Small),
         verticalArrangement = Arrangement.spacedBy(Spacing.SegmentedGap),
     ) {
-        item(key = INTRO_KEY) {
-            Text(
-                text = stringResource(R.string.settings_hidden_apps_intro),
-                modifier = Modifier.padding(start = Spacing.Large, end = Spacing.Large, bottom = Spacing.Medium),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
         settingsCardItems(apps, key = { it.key }) { item ->
             HiddenAppRow(item = item, onChoose = { onChoose(item) }, onUnhide = { onUnhide(item) })
         }
@@ -138,8 +127,6 @@ private fun noticeMessage(notice: HiddenAppsNotice): String = stringResource(
     },
     notice.item.label,
 )
-
-private const val INTRO_KEY = "intro"
 
 @PreviewSettingsConditions
 @Composable

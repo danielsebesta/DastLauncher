@@ -44,11 +44,6 @@
   <string name="settings_mode_delete_active">Режим %1$s активний. Після його видалення режими знову перемикатимуться автоматично.</string>
   <string name="settings_mode_delete_scheduled">Разом із режимом %1$s буде видалено його розклад або зв\'язок із міткою NFC, якщо їх налаштовано.</string>
   <string name="settings_mode_save">Зберегти</string>
-  <string name="home_mode_on">Увімкнено режим %1$s</string>
-  <string name="home_mode_automatic">Увімкнено автоматичне перемикання режимів</string>
-  <string name="home_mode_unknown_tag">До цієї мітки не прив\'язано жодного режиму</string>
-  <string name="home_mode_pinned">Режим %1$s закріплено. Виберіть «Автоматично», щоб використовувати розклади й мітки NFC.</string>
-  <string name="home_mode_switcher">Режим: %1$s</string>
   <string name="backup_section_modes">Режими</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, режими, профілі, робочий режим, вечір, вихідні, зосередження, звички, детокс, detox, відволікаючі додатки</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, автоматично, розклад, відкріпити, закріпити, вручну</string>
@@ -66,7 +61,6 @@
     <item quantity="many">%1$d додатків у режимах ще не встановлено. Вони залишаться в режимах.</item>
     <item quantity="other">%1$d додатка в режимах ще не встановлено. Вони залишаться в режимах.</item>
   </plurals>
-  <string name="settings_modes_intro">Режими змінюють обране, приховані додатки та фон головного екрана.</string>
   <string name="settings_mode_app_work">Робочий</string>
   <string name="settings_modes_scene_work">Робота</string>
   <string name="settings_modes_scene_evening">Вечір</string>

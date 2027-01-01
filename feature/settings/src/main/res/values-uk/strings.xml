@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d%%</string>
   <string name="settings_themes_apply">Застосувати</string>
   <string name="settings_system_font_title">Системний шрифт</string>
-  <string name="settings_system_font_summary">Використовувати стандартний шрифт пристрою</string>
   <string name="settings_font_title">Шрифт</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Стандартний шрифт DastLauncher</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Ширший шрифт із геометричними формами</string>
   <string name="settings_font_custom_fallback">Власний шрифт</string>
   <string name="settings_font_add_file">Додати файл шрифту</string>
   <string name="settings_font_remove_file">Вилучити файл шрифту</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">Сортувати за використанням</string>
   <string name="settings_web_engine_title">Пошукова система</string>
   <string name="settings_web_engine_none">Немає</string>
-  <string name="settings_web_engine_none_summary">Вимкнути пошук в інтернеті</string>
   <string name="settings_web_engine_system">Системний пошук в інтернеті</string>
   <string name="settings_notifications_access_title">Доступ до сповіщень</string>
   <string name="settings_notifications_access_on">Увімкнено</string>
@@ -428,7 +425,6 @@
   <string name="settings_icon_look_heading">Форма й колір</string>
   <string name="settings_about_title">Про DastLauncher</string>
   <string name="settings_restart_title">Перезапустити DastLauncher</string>
-  <string name="settings_restart_summary">Пробували вимкнути й увімкнути?</string>
   <string name="settings_search_synonyms_restart">перезавантажити оновити перезапуск restart reload</string>
   <string name="settings_root_theme">Темна тема, затемнення</string>
   <string name="settings_root_icons">Пакет значків, форма</string>
@@ -465,7 +461,7 @@
   <string name="settings_weather_unit_celsius">Цельсія</string>
   <string name="settings_weather_unit_fahrenheit">Фаренгейта</string>
   <string name="settings_weather_waiting">Очікування додатка погоди</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (рекомендовано)</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
   <string name="settings_weather_breezy_setup">У налаштуваннях Breezy Weather відкрийте зовнішні модулі. У налаштуваннях надсилання даних через Gadgetbridge виберіть DastLauncher, а потім оновіть прогноз.\n\nТут виберіть «%1$s» як застосунок погоди, а спільний токен залиште порожнім.</string>
   <string name="settings_weather_fresh">Дані актуальні</string>
   <string name="settings_weather_outdated">Дані застаріли. Відкрийте додаток</string>

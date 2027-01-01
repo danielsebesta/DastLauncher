@@ -46,11 +46,6 @@
     <string name="settings_mode_delete_active">وضع %1$s نشط. عند حذفه، ستعود الشاشة الرئيسية إلى «تلقائي».</string>
     <string name="settings_mode_delete_scheduled">يرتبط وضع %1$s بجدول أو بطاقة NFC. سيؤدي حذفه إلى إزالة الجدول وإلغاء ربط البطاقة.</string>
     <string name="settings_mode_save">حفظ</string>
-    <string name="home_mode_on">وضع %1$s مفعّل</string>
-    <string name="home_mode_automatic">الأوضاع تلقائية</string>
-    <string name="home_mode_unknown_tag">لا يوجد وضع مرتبط بهذه البطاقة</string>
-    <string name="home_mode_pinned">وضع %1$s مثبّت. اختر «تلقائي» لاستخدام الجدول وبطاقة NFC.</string>
-    <string name="home_mode_switcher">الوضع: %1$s</string>
     <string name="backup_section_modes">الأوضاع</string>
     <string name="settings_search_synonyms_modes">أوضاع، ملفات تعريف، وضع العمل، المساء، عطلة نهاية الأسبوع، تركيز، روتين، ديتوكس، تطبيقات مشتتة للانتباه</string>
     <string name="settings_search_synonyms_modes_automatic">تلقائي، جدول، nfc، إلغاء التثبيت، تثبيت، يدوي</string>
@@ -70,7 +65,6 @@
         <item quantity="many">لم يُثبّت %1$d تطبيقًا بعد. ستبقى هذه التطبيقات ضمن الأوضاع المرتبطة بها.</item>
         <item quantity="other">لم يُثبّت %1$d تطبيق بعد. ستبقى هذه التطبيقات ضمن الأوضاع المرتبطة بها.</item>
     </plurals>
-    <string name="settings_modes_intro">تغيّر الأوضاع المفضّلة والتطبيقات المخفية وخلفية الشاشة الرئيسية.</string>
     <string name="settings_mode_app_work">العمل</string>
     <string name="settings_modes_scene_work">العمل</string>
     <string name="settings_modes_scene_evening">المساء</string>

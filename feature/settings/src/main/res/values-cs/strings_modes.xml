@@ -44,11 +44,6 @@
   <string name="settings_mode_delete_active">Režim %1$s je aktivní. Když ho smažete, režimy se zase budou přepínat automaticky.</string>
   <string name="settings_mode_delete_scheduled">Smazáním režimu %1$s zrušíte i jeho plán a přiřazení NFC štítku, pokud jsou nastavené.</string>
   <string name="settings_mode_save">Uložit</string>
-  <string name="home_mode_on">Zapnut režim %1$s</string>
-  <string name="home_mode_automatic">Automatické přepínání režimů</string>
-  <string name="home_mode_unknown_tag">K tomuto štítku není přiřazen žádný režim</string>
-  <string name="home_mode_pinned">Režim %1$s je připnutý. Pokud chcete režimy přepínat podle plánu nebo přes NFC, zvolte „Automaticky“.</string>
-  <string name="home_mode_switcher">Režim: %1$s</string>
   <string name="backup_section_modes">Režimy</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, režimy, profily, pracovní režim, večer, víkend, soustředění, rutiny, detox, rušivé aplikace</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automaticky, plán, odepnout, připnout, ručně</string>
@@ -66,7 +61,6 @@
     <item quantity="many">%1$d aplikace v režimech zatím není nainstalovaná. Zůstane v režimech.</item>
     <item quantity="other">%1$d aplikací v režimech zatím není nainstalovaných. Zůstanou v režimech.</item>
   </plurals>
-  <string name="settings_modes_intro">Režimy mění oblíbené, skryté aplikace a pozadí plochy.</string>
   <string name="settings_mode_app_work">Pracovní</string>
   <string name="settings_modes_scene_work">Práce</string>
   <string name="settings_modes_scene_evening">Večer</string>

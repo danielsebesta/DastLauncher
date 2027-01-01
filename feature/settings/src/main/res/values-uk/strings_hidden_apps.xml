@@ -3,7 +3,6 @@
   <string name="settings_hidden_apps_title">Приховані додатки</string>
   <string name="settings_hidden_apps_none">Немає прихованих</string>
   <string name="settings_search_synonyms_hidden_apps">приховати, сховати, показати додаток, невидимі, таємні, hide, unhide, invisible, show app, secret</string>
-  <string name="settings_hidden_apps_intro">Торкніться додатка, щоб вибрати, де його показувати. Додатки, сховані скрізь, можна знайти лише тут.</string>
   <string name="settings_hidden_apps_level_search_only">У списку не видно, але можна знайти через пошук</string>
   <string name="settings_hidden_apps_level_never">Сховано скрізь</string>
   <string name="settings_hidden_apps_summary_work">%1$s, робочий профіль</string>

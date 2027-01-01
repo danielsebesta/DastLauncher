@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="home_mode_on">Modo %1$s ativado</string>
-  <string name="home_mode_automatic">Modos automáticos</string>
-  <string name="home_mode_unknown_tag">Nenhum modo está vinculado a esta tag</string>
-  <string name="home_mode_pinned">%1$s está fixado. Escolha Automático para usar a programação e o NFC.</string>
-  <string name="home_mode_switcher">Modo: %1$s</string>
   <string name="settings_modes_title">Modos</string>
   <string name="settings_modes_summary_active">%1$s ativo</string>
   <string name="settings_modes_add">Adicionar modo</string>
@@ -64,7 +59,6 @@
     <item quantity="many">%1$d apps ainda não estão instalados. Eles continuam nos respectivos modos.</item>
     <item quantity="other">%1$d apps ainda não estão instalados. Eles continuam nos respectivos modos.</item>
   </plurals>
-  <string name="settings_modes_intro">Os modos mudam os favoritos, os apps ocultos e o fundo da tela inicial.</string>
   <string name="settings_mode_app_work">Trabalho</string>
   <string name="settings_modes_scene_work">Trabalho</string>
   <string name="settings_modes_scene_evening">Noite</string>

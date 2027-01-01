@@ -43,11 +43,6 @@
     <string name="settings_mode_delete_active">מצב %1$s פעיל. אם תמחקו אותו, מסך הבית יחזור למצב אוטומטי.</string>
     <string name="settings_mode_delete_scheduled">למצב %1$s יש לוח זמנים או תג NFC. מחיקת המצב תסיר גם את לוח הזמנים ואת שיוך התג.</string>
     <string name="settings_mode_save">שמירה</string>
-    <string name="home_mode_on">מצב %1$s פעיל</string>
-    <string name="home_mode_automatic">מעבר אוטומטי בין מצבים</string>
-    <string name="home_mode_unknown_tag">אין מצב המשויך לתג הזה</string>
-    <string name="home_mode_pinned">מצב %1$s מוצמד. כדי לחזור להפעלה לפי לוח זמנים או תג NFC, בחרו ״אוטומטי״.</string>
-    <string name="home_mode_switcher">מצב: %1$s</string>
     <string name="backup_section_modes">מצבים</string>
     <string name="settings_search_synonyms_modes">מצבים, פרופילים, מצב עבודה, ערב, סוף שבוע, פוקוס, שגרות, דיטוקס, גמילה דיגיטלית, אפליקציות מסיחות דעת</string>
     <string name="settings_search_synonyms_modes_automatic">אוטומטי, לוח זמנים, nfc, ביטול הצמדה, הצמדה, ידני</string>
@@ -64,7 +59,6 @@
         <item quantity="two">שתי אפליקציות עדיין לא מותקנות. הן יישארו משויכות למצבים שלהן.</item>
         <item quantity="other">%1$d אפליקציות עדיין לא מותקנות. הן יישארו משויכות למצבים שלהן.</item>
     </plurals>
-    <string name="settings_modes_intro">מצבים משנים את המועדפים, האפליקציות המוסתרות והרקע של מסך הבית.</string>
     <string name="settings_mode_app_work">עבודה</string>
     <string name="settings_modes_scene_work">עבודה</string>
     <string name="settings_modes_scene_evening">ערב</string>

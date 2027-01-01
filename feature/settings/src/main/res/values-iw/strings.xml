@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d%%</string>
   <string name="settings_themes_apply">החלה</string>
   <string name="settings_system_font_title">גופן המערכת</string>
-  <string name="settings_system_font_summary">שימוש בגופן ברירת המחדל של המכשיר</string>
   <string name="settings_font_title">גופן</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">גופן ברירת המחדל של DastLauncher</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">גופן גאומטרי רחב יותר</string>
   <string name="settings_font_custom_fallback">גופן מותאם</string>
   <string name="settings_font_add_file">הוספת קובץ גופן</string>
   <string name="settings_font_remove_file">הסרת קובץ גופן</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">מיון לפי שימוש</string>
   <string name="settings_web_engine_title">מנוע חיפוש באינטרנט</string>
   <string name="settings_web_engine_none">ללא</string>
-  <string name="settings_web_engine_none_summary">כיבוי החיפוש באינטרנט</string>
   <string name="settings_web_engine_system">חיפוש באינטרנט דרך המערכת</string>
   <string name="settings_notifications_access_title">גישה להתראות</string>
   <string name="settings_notifications_access_on">פועל</string>
@@ -420,7 +417,6 @@
   <string name="settings_icon_look_heading">צורה וצבע</string>
   <string name="settings_about_title">מידע על DastLauncher</string>
   <string name="settings_restart_title">הפעלת DastLauncher מחדש</string>
-  <string name="settings_restart_summary">ניסיתם לכבות ולהדליק שוב?</string>
   <string name="settings_search_synonyms_restart">טעינה מחדש רענון אתחול restart reload</string>
   <string name="settings_root_theme">מצב כהה, עמעום</string>
   <string name="settings_root_icons">חבילת סמלים, צורה</string>
@@ -457,7 +453,7 @@
   <string name="settings_weather_unit_celsius">צלזיוס</string>
   <string name="settings_weather_unit_fahrenheit">פרנהייט</string>
   <string name="settings_weather_waiting">בהמתנה לאפליקציית מזג האוויר</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (מומלץ)</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
   <string name="settings_weather_breezy_setup">בהגדרות של Breezy Weather, פתחו את המודולים החיצוניים. בחרו ב‑DastLauncher בשיתוף נתונים דרך Gadgetbridge, ואז רעננו את התחזית.\n\nכאן בחרו באפשרות ״%1$s״ ליישום מזג האוויר והשאירו את אסימון השיתוף ריק.</string>
   <string name="settings_weather_fresh">הנתונים עדכניים</string>
   <string name="settings_weather_outdated">לא עדכני, פתחו את האפליקציה</string>

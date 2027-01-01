@@ -89,7 +89,6 @@
   <string name="search_menu_calculator">מחשבון</string>
   <string name="search_menu_swipe_up">החלקה למעלה לחיפוש</string>
   <string name="search_engine_none">ללא</string>
-  <string name="search_engine_none_summary">חיפוש באינטרנט כבוי</string>
   <string name="search_engine_system">חיפוש באינטרנט דרך המערכת</string>
   <string name="search_menu_engine_note">החיפושים נפתחים בדפדפן.</string>
   <string name="search_privacy_title">חיפוש באינטרנט</string>

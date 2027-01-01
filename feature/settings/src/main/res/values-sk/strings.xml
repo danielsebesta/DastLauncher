@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d %%</string>
   <string name="settings_themes_apply">Použiť</string>
   <string name="settings_system_font_title">Systémové písmo</string>
-  <string name="settings_system_font_summary">Použiť predvolené písmo zariadenia</string>
   <string name="settings_font_title">Písmo</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Predvolené písmo DastLaunchera</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Širšie geometrické písmo</string>
   <string name="settings_font_custom_fallback">Vlastné písmo</string>
   <string name="settings_font_add_file">Pridať súbor písma</string>
   <string name="settings_font_remove_file">Odobrať súbor písma</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">Zoradiť podľa používania</string>
   <string name="settings_web_engine_title">Webový vyhľadávač</string>
   <string name="settings_web_engine_none">Žiadny</string>
-  <string name="settings_web_engine_none_summary">Vypnúť vyhľadávanie na webe</string>
   <string name="settings_web_engine_system">Systémové vyhľadávanie na webe</string>
   <string name="settings_notifications_access_title">Prístup k oznámeniam</string>
   <string name="settings_notifications_access_on">Zapnuté</string>
@@ -428,7 +425,6 @@
   <string name="settings_icon_look_heading">Tvar a farba</string>
   <string name="settings_about_title">O DastLauncheri</string>
   <string name="settings_restart_title">Reštartovať launcher</string>
-  <string name="settings_restart_summary">Skúsili ste to vypnúť a zapnúť?</string>
   <string name="settings_search_synonyms_restart">znova načítať obnoviť spustiť znova reštart reload</string>
   <string name="settings_root_theme">Tmavý motív, stmavenie</string>
   <string name="settings_root_icons">Balík ikon, tvar</string>
@@ -465,7 +461,7 @@
   <string name="settings_weather_unit_celsius">Stupne Celzia</string>
   <string name="settings_weather_unit_fahrenheit">Stupne Fahrenheita</string>
   <string name="settings_weather_waiting">Čaká sa na aplikáciu počasia</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (odporúčané)</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
   <string name="settings_weather_breezy_setup">V nastaveniach Breezy Weather otvorte externé moduly, vyberte zdieľanie údajov cez Gadgetbridge a začiarknite DastLauncher. Potom obnovte predpoveď.\n\nTu nastavte aplikáciu počasia na „%1$s“ a zdieľaný token nechajte prázdny.</string>
   <string name="settings_weather_fresh">Aktuálne údaje</string>
   <string name="settings_weather_outdated">Zastarané, otvorte aplikáciu</string>

@@ -44,11 +44,6 @@
   <string name="settings_mode_delete_active">Tryb %1$s jest aktywny. Po jego usunięciu tryby znów będą się przełączać automatycznie.</string>
   <string name="settings_mode_delete_scheduled">Razem z trybem %1$s usuniesz też jego harmonogram lub powiązanie z tagiem NFC, jeśli je ustawiono.</string>
   <string name="settings_mode_save">Zapisz</string>
-  <string name="home_mode_on">Włączono tryb %1$s</string>
-  <string name="home_mode_automatic">Włączono automatyczne przełączanie trybów</string>
-  <string name="home_mode_unknown_tag">Do tego tagu nie przypisano żadnego trybu</string>
-  <string name="home_mode_pinned">Tryb %1$s jest przypięty. Wybierz „Automatycznie”, żeby korzystać z harmonogramów i tagów NFC.</string>
-  <string name="home_mode_switcher">Tryb: %1$s</string>
   <string name="backup_section_modes">Tryby</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, tryby, profile, tryb służbowy, wieczór, skupienie, rutyny, detoks, detox, rozpraszające aplikacje</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatycznie, harmonogram, odepnij, przypnij, ręcznie</string>
@@ -66,7 +61,6 @@
     <item quantity="many">Nie zainstalowano jeszcze %1$d aplikacji. Pozostaną przypisane do swoich trybów.</item>
     <item quantity="other">Nie zainstalowano jeszcze %1$d aplikacji. Pozostaną przypisane do swoich trybów.</item>
   </plurals>
-  <string name="settings_modes_intro">Tryby zmieniają ulubione i ukryte aplikacje oraz tło ekranu głównego.</string>
   <string name="settings_mode_app_work">Służbowy</string>
   <string name="settings_modes_scene_work">Praca</string>
   <string name="settings_modes_scene_evening">Wieczór</string>

@@ -49,7 +49,6 @@ internal fun NotificationRulesRow(apps: List<NoticeOptions>, onEvent: (SettingsE
                 title = stringResource(UiR.string.ui_rules_title),
                 enabled = apps.isNotEmpty(),
                 onClick = { open = true },
-                showChevron = true,
             )
         }
     }
@@ -124,7 +123,6 @@ private fun RuleAppPicker(
                                 title = app.appName,
                                 summary = stringResource(app.appRule.ruleLabel()),
                                 onClick = { onSelect(app) },
-                                showChevron = true,
                             )
                         }
                         itemsIndexed(app.channels, key = { _, channel -> channel.key }) { index, channel ->

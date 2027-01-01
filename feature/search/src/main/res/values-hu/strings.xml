@@ -101,7 +101,6 @@
   <string name="search_menu_calculator">Számológép</string>
   <string name="search_menu_swipe_up">Felfelé húzás a kereséshez</string>
   <string name="search_engine_none">Egyik sem</string>
-  <string name="search_engine_none_summary">Webes keresés kikapcsolva</string>
   <string name="search_engine_system">A rendszer webes keresése</string>
   <string name="search_menu_engine_note">A keresések a böngészőben nyílnak meg.</string>
   <string name="search_privacy_title">Webes keresés</string>

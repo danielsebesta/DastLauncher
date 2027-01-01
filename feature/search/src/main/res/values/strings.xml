@@ -115,7 +115,6 @@
   <string name="search_menu_calculator">Calculator</string>
   <string name="search_menu_swipe_up">Swipe up to search</string>
   <string name="search_engine_none">None</string>
-  <string name="search_engine_none_summary">Web search off</string>
   <string name="search_engine_system">System web search</string>
   <string name="search_menu_engine_note">Searches open in your browser.</string>
   <string name="search_privacy_title">Search the web</string>

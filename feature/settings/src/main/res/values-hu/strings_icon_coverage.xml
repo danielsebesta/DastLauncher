@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_icon_coverage_title">Hiányzó ikonok</string>
-  <string name="settings_icon_coverage_summary">Válasszon ikont a csomagból hiányzó alkalmazásokhoz</string>
   <string name="settings_icon_coverage_intro">Megfelelő ikon nélküli alkalmazások: %1$d</string>
   <string name="settings_icon_coverage_loading">Ikonok ellenőrzése…</string>
   <string name="settings_icon_coverage_no_pack_title">Nincs aktív ikoncsomag</string>
   <string name="settings_icon_coverage_no_pack_body">Először válasszon ikoncsomagot.</string>
   <string name="settings_icon_coverage_complete_title">Minden ikon megvan</string>
-  <string name="settings_icon_coverage_complete_body">Minden alkalmazásnak van megfelelő vagy egyéni ikonja.</string>
   <string name="settings_icon_coverage_notice">%1$s ikonja megváltozott</string>
   <string name="settings_icon_coverage_undo">Visszavonás</string>
   <string name="settings_icon_coverage_suggested">Javaslatok</string>

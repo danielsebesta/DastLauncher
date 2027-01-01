@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d%%</string>
   <string name="settings_themes_apply">Apply</string>
   <string name="settings_system_font_title">System font</string>
-  <string name="settings_system_font_summary">Use your phone\'s default font</string>
   <string name="settings_font_title">Font</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Default launcher font</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Wider geometric font</string>
   <string name="settings_font_custom_fallback">Custom font</string>
   <string name="settings_font_add_file">Add font file</string>
   <string name="settings_font_remove_file">Remove font file</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">Sort by usage</string>
   <string name="settings_web_engine_title">Web search engine</string>
   <string name="settings_web_engine_none">None</string>
-  <string name="settings_web_engine_none_summary">Turn off web search</string>
   <string name="settings_web_engine_system">System web search</string>
   <string name="settings_notifications_access_title">Notification access</string>
   <string name="settings_notifications_access_on">On</string>
@@ -118,8 +115,8 @@
   </plurals>
   <string name="settings_gesture_group_home">Home</string>
   <string name="settings_gesture_group_rows">App rows</string>
-  <string name="settings_gesture_swipe_up">Swipe up on home</string>
-  <string name="settings_gesture_swipe_down">Swipe down on home</string>
+  <string name="settings_gesture_swipe_up">Swipe up on Home</string>
+  <string name="settings_gesture_swipe_down">Swipe down on Home</string>
   <string name="settings_gesture_double_tap">Double-tap on empty space</string>
   <string name="settings_gesture_long_press">Touch &amp; hold empty space</string>
   <string name="settings_gesture_home_while_home">Home button on home screen</string>
@@ -412,7 +409,6 @@
   <string name="settings_icon_look_heading">Shape and color</string>
   <string name="settings_about_title">About DastLauncher</string>
   <string name="settings_restart_title">Restart launcher</string>
-  <string name="settings_restart_summary">Have you tried turning it off and on again?</string>
   <string name="settings_search_synonyms_restart">reload refresh relaunch</string>
   <string name="settings_root_theme">Dark theme, dimming</string>
   <string name="settings_root_icons">Icon pack, shape</string>
@@ -427,7 +423,7 @@
   <string name="settings_root_search">Web search, contacts, calculator</string>
   <string name="settings_root_backup">Export, import, reset</string>
   <string name="settings_root_guide">Tour and permissions</string>
-  <string name="settings_root_about">Version, what’s new, restart</string>
+  <string name="settings_root_about">Version, what\'s new, restart</string>
   <string name="settings_icon_packs_heading">Icon packs</string>
   <string name="settings_gesture_row_swipe_right">Swipe row right</string>
   <string name="settings_gesture_row_swipe_left">Swipe row left</string>
@@ -449,8 +445,8 @@
   <string name="settings_weather_unit_celsius">Celsius</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheit</string>
   <string name="settings_weather_waiting">Waiting for the weather app</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (recommended)</string>
-  <string name="settings_weather_breezy_setup">In Breezy Weather, go to Settings → External modules → Send Gadgetbridge data. Select DastLauncher, then refresh the forecast.\n\nHere, set Weather app to “%1$s” and leave the shared token unset.</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
+  <string name="settings_weather_breezy_setup">In Breezy Weather, go to Settings › External modules › Send Gadgetbridge data. Select DastLauncher, then refresh the forecast.\n\nHere, set Weather app to “%1$s” and leave the shared token unset.</string>
   <string name="settings_weather_fresh">Up to date</string>
   <string name="settings_weather_outdated">Outdated. Open the weather app.</string>
   <string name="settings_search_synonyms_weather">forecast, temperature, rain, glance, provider</string>

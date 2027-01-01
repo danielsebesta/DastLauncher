@@ -109,7 +109,6 @@
   <string name="search_menu_calculator">Rechner</string>
   <string name="search_menu_swipe_up">Zum Suchen nach oben wischen</string>
   <string name="search_engine_none">Keine</string>
-  <string name="search_engine_none_summary">Websuche deaktiviert</string>
   <string name="search_engine_system">System-Websuche</string>
   <string name="search_menu_engine_note">Dein Browser sendet den Text an diese Suchmaschine – nicht DastLauncher.</string>
   <string name="search_privacy_title">Im Web suchen</string>

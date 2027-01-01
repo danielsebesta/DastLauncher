@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SwapVert
+import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
@@ -101,6 +102,7 @@ private fun SegmentedCardGroupScope.homeMenuRows(
             )
         }
     }
+    menuRow(R.string.home_menu_widgets, Icons.Outlined.Widgets) { onChoose(HomeEvent.AddWidgetRequested) }
     menuRow(R.string.home_menu_edit_favourites, Icons.Outlined.SwapVert) {
         onChoose(HomeEvent.EditFavouritesRequested)
     }

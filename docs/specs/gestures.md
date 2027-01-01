@@ -118,11 +118,12 @@ Words used in this spec:
 
 17. This spec owns the home menu. It is a modal bottom sheet of one-line list items. The items appear in this order, and each is shown only when it applies:
     - the mode switcher, which names the current mode (when a mode exists)
+    - "Widgets" (opens the widget picker, [widgets.md](widgets.md) rule 9)
     - "Edit favorites" (starts reorder mode, [home-and-rail.md](home-and-rail.md) rule 43a)
     - "Wallpaper"
     - "Settings"
 
-    The menu holds only what has no other place on Home (maintainer decision, 2027-01-01). It has no visible title; TalkBack reads "Home menu" when it opens. Search, the app list, widgets and bound actions are not in it.
+    The menu stays this short (maintainer decision, 2027-01-01). "Widgets" is in it because people look for widgets under a long-press on Home. It has no visible title; TalkBack reads "Home menu" when it opens. Search, the app list and bound actions are not in it.
 18. "Wallpaper" opens the system's wallpaper chooser. If no app handles it, the item is left out.
 19. Every action that a gesture can run also has a route that needs no gesture (rule 36). The menu itself can be opened with the "Home menu" accessibility action, and with the context-menu key, Shift+F10 or Start on a gamepad on home.
 20. The sheet closes on Back, a tap on the scrim, Home, and when any item is chosen.
@@ -190,7 +191,7 @@ Words used in this spec:
 |---|---|
 | Open search | The Dast Button (tap); the Search button of the open app list; typing on a hardware keyboard; the "Search" accessibility action |
 | Open app list | The rail; the "Open app list" accessibility action |
-| Open widget page (the widget picker) | "Add custom widget" in the clock's menu; the "Add widget" accessibility action |
+| Open widget page (the widget picker) | "Widgets" in the home menu; the "Add widget" accessibility action |
 | Open home menu | The "Home menu" accessibility action; the context-menu key, or Start on a gamepad; "Quick actions" on the Dast Button for the main entries |
 | Notification shade, Quick settings | The system's own swipe from the top edge; while a gesture is bound to it, the matching accessibility action |
 | Lock screen | The phone's power button; the "Lock screen" accessibility action |
@@ -355,7 +356,7 @@ Checked against developer.android.com on 2026-12-12 unless a row says otherwise.
    - from another app, shows home and runs nothing
    - a second time within 1500 ms of any earlier press, of resuming, of closing a sheet or of lifting a finger on home, runs nothing
 10. Back closes a sheet or popup, then search, then returns a scrolled column to its start; on home at rest it does nothing; it never runs a binding.
-11. The home menu lists, in order, the mode switcher (when a mode exists), Edit favorites, Wallpaper and Settings. Binding a gesture adds nothing to it.
+11. The home menu lists, in order, the mode switcher (when a mode exists), Widgets, Edit favorites, Wallpaper and Settings. Binding a gesture adds nothing to it.
 12. Every action in section 2.5 has the route named in rule 36, and a test with all gestures disabled in the test harness reaches search, the app list, settings and the home menu with taps only.
 13. Binding Lock screen without the service opens the disclosure sheet; "Not now" keeps the binding; the next use shows the snackbar of rule 39. After the service is enabled in the test environment, the binding locks the screen with no sheet.
 14. With the service enabled but disconnected, using Lock screen shows the snackbar of rule 39.

@@ -53,7 +53,7 @@ class HomeMenuContentTest {
         compose.onNodeWithText(string(R.string.home_menu_edit_favourites)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_menu_wallpaper)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_settings_row)).assertIsDisplayed()
-        compose.onAllNodes(hasClickAction()).assertCountEquals(3)
+        compose.onAllNodes(hasClickAction()).assertCountEquals(4)
     }
 
     @Test
@@ -64,13 +64,17 @@ class HomeMenuContentTest {
     }
 
     @Test
-    fun settingsAndFavouritesEmitTheirEvents() {
+    fun everyRowEmitsItsEvent() {
         show()
 
+        compose.onNodeWithText(string(R.string.home_menu_widgets)).performClick()
         compose.onNodeWithText(string(R.string.home_menu_edit_favourites)).performClick()
         compose.onNodeWithText(string(R.string.home_settings_row)).performClick()
 
-        assertEquals(listOf(HomeEvent.EditFavouritesRequested, HomeEvent.OpenSettingsRequested), events)
-        assertEquals(2, dismissed)
+        assertEquals(
+            listOf(HomeEvent.AddWidgetRequested, HomeEvent.EditFavouritesRequested, HomeEvent.OpenSettingsRequested),
+            events,
+        )
+        assertEquals(3, dismissed)
     }
 }

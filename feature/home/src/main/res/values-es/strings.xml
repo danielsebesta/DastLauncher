@@ -23,6 +23,7 @@
   <string name="home_block_handle">Mover el reloj y los favoritos</string>
   <string name="home_block_done">Listo</string>
   <string name="home_menu_title">Menú de inicio</string>
+  <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Editar favoritos</string>
   <string name="home_menu_wallpaper">Fondo de pantalla</string>
   <string name="home_settings_row">Ajustes</string>

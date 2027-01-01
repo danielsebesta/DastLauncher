@@ -24,6 +24,7 @@
   <string name="home_block_handle">Move clock and favorites</string>
   <string name="home_block_done">Done</string>
   <string name="home_menu_title">Home menu</string>
+  <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Edit favorites</string>
   <string name="home_menu_wallpaper">Wallpaper</string>
   <string name="home_settings_row">Settings</string>

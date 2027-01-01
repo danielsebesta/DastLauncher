@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
 import dev.sebesta.dastlauncher.core.model.automation
+import dev.sebesta.dastlauncher.core.model.isLeftBy
 import dev.sebesta.dastlauncher.core.model.selectedManualModeId
 import dev.sebesta.dastlauncher.core.model.toModeEntryOrNull
 import dev.sebesta.dastlauncher.core.model.undoRefusalOrNull
@@ -104,7 +105,6 @@ import dev.sebesta.dastlauncher.feature.home.gesture.dispatchHomeBoundGesture
 import dev.sebesta.dastlauncher.feature.home.modes.ModeAnnouncementTracker
 import dev.sebesta.dastlauncher.feature.home.modes.endsAt
 import dev.sebesta.dastlauncher.feature.home.modes.isHeldModeTagRediscovery
-import dev.sebesta.dastlauncher.feature.home.modes.isLeftBy
 import dev.sebesta.dastlauncher.feature.home.modes.modeChangeForgetsReturnPosition
 import dev.sebesta.dastlauncher.feature.home.modes.modeFavouriteEntries
 import dev.sebesta.dastlauncher.feature.home.modes.modeHiddenExtra

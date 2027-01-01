@@ -8,12 +8,15 @@ import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeEditorRules
+import dev.sebesta.dastlauncher.core.model.isLeftBy
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.withManualOverride
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.chooseNoMode
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -23,11 +26,13 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
 import javax.inject.Inject
+import kotlin.time.Duration
 
 data class ModesUiState(
     val modes: List<LauncherMode> = emptyList(),
     val manualModeId: String? = null,
     val active: ActiveMode = ActiveMode(null, dev.sebesta.dastlauncher.core.model.ModeActivation.None),
+    val doNotDisturbOn: Boolean = false,
     val nfcAvailable: Boolean = false,
     val isLoaded: Boolean = true,
 ) {
@@ -41,7 +46,10 @@ class ModesViewModel @Inject constructor(
     private val modesStore: ModesStore,
     private val overrideStore: ModesOverrideStore,
     doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
+    pauseSettings: UsageBreakerPauseSettings = DefaultPauseSettings,
 ) : ViewModel() {
+    private val pendingChoice = MutableStateFlow<PendingChoice?>(null)
+
     val state: StateFlow<ModesUiState> =
         combine(
             modesStore.modes.withManualOverride(overrideStore.manualModeId),
@@ -52,6 +60,7 @@ class ModesViewModel @Inject constructor(
             ModesUiState(
                 modes = restored.modes,
                 manualModeId = restored.manualModeId,
+                doNotDisturbOn = doNotDisturbOn,
                 active = LauncherModes.active(
                     modes = restored.modes,
                     manualModeId = restored.manualModeId,
@@ -62,6 +71,11 @@ class ModesViewModel @Inject constructor(
                 ),
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ModesUiState(isLoaded = false))
+
+    internal val leavingMode: StateFlow<LeavingMode?> =
+        combine(pendingChoice, state, pauseSettings.pauseLength) { choice, current, length ->
+            current.active.mode?.takeIf { it.id == choice?.from }?.let { LeavingMode(it.name, length) }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), null)
 
     fun saveMode(mode: LauncherMode) {
         if (!ModeEditorRules.isSaveableName(mode.name)) return
@@ -88,13 +102,29 @@ class ModesViewModel @Inject constructor(
         }
     }
 
-    fun setManualMode(modeId: String?) {
+    fun chooseMode(modeId: String?) {
         viewModelScope.launch {
-            if (modeId == LauncherModes.NO_MODE) {
-                overrideStore.chooseNoMode(loadedState().modes)
-            } else {
-                overrideStore.setManualModeId(modeId)
-            }
+            val current = loadedState()
+            val leaves = current.active.isLeftBy(modeId, current.modes, LocalDateTime.now(), current.doNotDisturbOn)
+            if (leaves) pendingChoice.value = PendingChoice(current.active.mode?.id, modeId) else applyMode(modeId)
+        }
+    }
+
+    fun leaveMode() {
+        val choice = pendingChoice.value ?: return
+        pendingChoice.value = null
+        viewModelScope.launch { applyMode(choice.to) }
+    }
+
+    fun stayInMode() {
+        pendingChoice.value = null
+    }
+
+    private suspend fun applyMode(modeId: String?) {
+        if (modeId == LauncherModes.NO_MODE) {
+            overrideStore.chooseNoMode(loadedState().modes)
+        } else {
+            overrideStore.setManualModeId(modeId)
         }
     }
 
@@ -111,11 +141,21 @@ class ModesViewModel @Inject constructor(
         }
     }
 
+    private data class PendingChoice(val from: String?, val to: String?)
+
     private companion object {
         const val MINUTE_MS: Long = 60_000L
         const val MINUTES_PER_HOUR: Int = 60
         const val STOP_TIMEOUT_MS: Long = 5_000L
     }
+}
+
+internal data class LeavingMode(val name: String, val pauseLength: Duration)
+
+private object DefaultPauseSettings : UsageBreakerPauseSettings {
+    override val pauseLength: StateFlow<Duration> = MutableStateFlow(UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH)
+
+    override suspend fun setPauseLength(length: Duration) = Unit
 }
 
 private fun LauncherMode.withoutTriggersOf(other: LauncherMode): LauncherMode =

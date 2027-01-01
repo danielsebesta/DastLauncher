@@ -30,6 +30,7 @@ dependencies {
     implementation(project(":data:usagebreaker"))
     implementation(project(":data:widgets"))
     implementation(project(":feature:glance"))
+    implementation(project(":feature:usagebreaker"))
     implementation(project(":feature:widgets"))
 
     implementation(libs.androidx.activity.compose)

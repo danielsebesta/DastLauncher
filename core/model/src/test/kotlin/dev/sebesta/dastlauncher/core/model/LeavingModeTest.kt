@@ -1,12 +1,5 @@
-package dev.sebesta.dastlauncher.feature.home.modes
+package dev.sebesta.dastlauncher.core.model
 
-import dev.sebesta.dastlauncher.core.model.ActiveMode
-import dev.sebesta.dastlauncher.core.model.LauncherMode
-import dev.sebesta.dastlauncher.core.model.LauncherModes
-import dev.sebesta.dastlauncher.core.model.ModeActivation
-import dev.sebesta.dastlauncher.core.model.ModeEntry
-import dev.sebesta.dastlauncher.core.model.ModeSchedule
-import dev.sebesta.dastlauncher.core.model.ProfileKind
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

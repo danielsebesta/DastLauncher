@@ -1,11 +1,8 @@
-package dev.sebesta.dastlauncher.feature.home.modes
+package dev.sebesta.dastlauncher.core.model
 
-import dev.sebesta.dastlauncher.core.model.ActiveMode
-import dev.sebesta.dastlauncher.core.model.LauncherMode
-import dev.sebesta.dastlauncher.core.model.LauncherModes
 import java.time.LocalDateTime
 
-internal fun ActiveMode.isLeftBy(
+fun ActiveMode.isLeftBy(
     chosenModeId: String?,
     modes: List<LauncherMode>,
     now: LocalDateTime,

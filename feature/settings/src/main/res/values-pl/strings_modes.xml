@@ -55,7 +55,7 @@
   <string name="home_mode_pinned">Tryb %1$s jest przypięty. Wybierz „Automatycznie”, żeby korzystać z harmonogramów i tagów NFC.</string>
   <string name="home_mode_switcher">Tryb: %1$s</string>
   <string name="backup_section_modes">Tryby</string>
-  <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, tryby, profile, tryb służbowy, wieczór, skupienie, rutyny</string>
+  <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, tryby, profile, tryb służbowy, wieczór, skupienie, rutyny, detoks, detox, rozpraszające aplikacje</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatycznie, harmonogram, odepnij, przypnij, ręcznie</string>
   <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode, dodaj tryb, nowy tryb, utwórz tryb</string>
   <string name="settings_search_synonyms_mode_name">mode name, rename mode, nazwa trybu, zmień nazwę trybu</string>

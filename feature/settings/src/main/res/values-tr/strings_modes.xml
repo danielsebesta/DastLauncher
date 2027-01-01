@@ -53,7 +53,7 @@
     <string name="home_mode_pinned">%1$s sabitlendi. Zamanlamayı ve NFC’yi kullanmak için Otomatik seçeneğini belirleyin.</string>
     <string name="home_mode_switcher">Mod: %1$s</string>
     <string name="backup_section_modes">Modlar</string>
-    <string name="settings_search_synonyms_modes">modlar, profiller, iş modu, akşam, hafta sonu, odak, rutinler</string>
+    <string name="settings_search_synonyms_modes">modlar, profiller, iş modu, akşam, hafta sonu, odak, rutinler, detoks, detox, dikkat dağıtan uygulamalar</string>
     <string name="settings_search_synonyms_modes_automatic">otomatik, zamanlama, nfc, sabitlemeyi kaldır, sabitle, elle</string>
     <string name="settings_search_synonyms_mode_add">mod ekle, yeni mod, mod oluştur</string>
     <string name="settings_search_synonyms_mode_name">mod adı, modu yeniden adlandır</string>

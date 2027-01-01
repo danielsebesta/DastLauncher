@@ -55,7 +55,7 @@
   <string name="home_mode_pinned">Режим %1$s закріплено. Виберіть «Автоматично», щоб використовувати розклади й мітки NFC.</string>
   <string name="home_mode_switcher">Режим: %1$s</string>
   <string name="backup_section_modes">Режими</string>
-  <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, режими, профілі, робочий режим, вечір, вихідні, зосередження, звички</string>
+  <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, режими, профілі, робочий режим, вечір, вихідні, зосередження, звички, детокс, detox, відволікаючі додатки</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, автоматично, розклад, відкріпити, закріпити, вручну</string>
   <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode, додати режим, новий режим, створити режим</string>
   <string name="settings_search_synonyms_mode_name">mode name, rename mode, назва режиму, перейменувати режим</string>

@@ -54,7 +54,7 @@
   <string name="settings_mode_delete_scheduled">Se elimini la modalità %1$s, rimuovi anche gli eventuali orari e l’associazione al tag NFC.</string>
   <string name="settings_mode_save">Salva</string>
   <string name="backup_section_modes">Modalità</string>
-  <string name="settings_search_synonyms_modes">modalità, profili, modalità lavoro, sera, fine settimana, concentrazione, routine</string>
+  <string name="settings_search_synonyms_modes">modalità, profili, modalità lavoro, sera, fine settimana, concentrazione, routine, detox, disintossicazione digitale, app che distraggono</string>
   <string name="settings_search_synonyms_modes_automatic">automatica, pianificazione, nfc, rimuovi fissaggio, fissa, manuale</string>
   <string name="settings_search_synonyms_mode_add">aggiungi modalità, nuova modalità, crea modalità</string>
   <string name="settings_search_synonyms_mode_name">nome modalità, rinomina modalità</string>

@@ -21,11 +21,19 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Search shows filter chips only when there is something to filter.
 - The pause before an app opens shows "Open anyway" only when it is over. "Skip pause" is there from the start.
 - The setup guide is shorter, and the tip cards on Home are gone.
+- Calmer motion: numbers in the header change in place, pictures stand still, and mode settings fade like the other pages.
+- The keyboard comes up together with Search, and Search keeps the speed of your swipe.
+- Taps on the clock, the lines under it and notification rules no longer vibrate.
+- With animations set to half speed in the developer options, DastLauncher keeps its motion. Only 0 turns it off.
 
 ### Fixed
 - The list of modes says when a focus timer ends. Before, it said the mode stays on until you change it.
 - Quick actions and web apps in a folder show their own icon, not a letter.
 - The Home button closes the pause before opening an app, like any other window on Home.
+- The keyboard stays open while you type the name of a mode.
+- While you reorder favorites, the other rows glide out of the way and the row you drop settles in its place.
+- The music card and the headphones card open smoothly instead of pushing your favorites down at once.
+- Sheets slide away when you tap a button in them, not only when you swipe them down.
 
 ## [0.2.1] - 2026-12-31
 

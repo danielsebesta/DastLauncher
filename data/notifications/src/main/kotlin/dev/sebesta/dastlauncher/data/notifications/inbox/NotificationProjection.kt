@@ -24,10 +24,8 @@ internal fun projectNotifications(view: NotificationView): InboxSnapshot {
         homePreviews = homePreviews(onHome, view.settings, view.interruptionFilter),
         badges = badges(onHome, view.settings, view.interruptionFilter),
         sheets = sheets(home),
-        progress = progress(onHome),
         privateSpaceBadges = badges(privateSpace, view.settings, view.interruptionFilter),
         privateSpaceSheets = sheets(privateSpace),
-        privateSpaceProgress = progress(privateSpace),
     )
 }
 
@@ -99,12 +97,6 @@ private fun sheets(records: List<SequencedNotification>): List<AppSheet> = recor
     .filter { it.primary.isNotEmpty() || it.silent.isNotEmpty() }
     .sortedWith(compareBy({ it.packageName }, { it.profile.id }))
 
-private fun progress(records: List<SequencedNotification>): List<AppProgress> = records
-    .filter { it.notification.content.progress?.isPresent() == true }
-    .groupBy { it.notification.app.packageName to it.notification.app.profile.id }
-    .map { (_, group) -> group.maxWith(byRecency).toProgress() }
-    .sortedWith(compareBy({ it.packageName }, { it.profile.id }))
-
 private fun SequencedNotification.toHomePreview(preview: PreviewText): HomePreview = HomePreview(
     key = notification.key,
     packageName = notification.app.packageName,
@@ -118,18 +110,6 @@ private fun SequencedNotification.toHomePreview(preview: PreviewText): HomePrevi
     attachment = preview.attachment,
     sender = preview.sender,
 )
-
-private fun SequencedNotification.toProgress(): AppProgress {
-    val report = notification.content.progress
-    return AppProgress(
-        packageName = notification.app.packageName,
-        profile = notification.app.profile,
-        notificationKey = notification.key,
-        fraction = report?.determinateFraction(),
-        indeterminate = report?.indeterminate == true,
-        progressStyle = report?.progressStyle == true,
-    )
-}
 
 private fun SequencedNotification.groupIdentity(): GroupIdentity? {
     val key = notification.flags.group?.key ?: return null

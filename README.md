@@ -132,7 +132,7 @@ sdk.dir=/path/to/Android/Sdk
 
 ## Privacy
 
-Your data stays on the phone unless you save a backup somewhere else. The [privacy policy](docs/privacy.md) lists what the app stores and why.
+DastLauncher keeps your data on the phone. What you send to another app, such as a web search or a reply to a message, is handled by that app. A backup goes where you save it. The [privacy policy](docs/privacy.md) lists what the app stores and why.
 
 ## Listed in
 

@@ -7,7 +7,7 @@ Bug reports, ideas, translations and code are welcome.
 - **Bugs and ideas:** open an issue and pick a template. Please discuss larger changes there before you write code.
 - **Specs:** [`docs/specs`](docs/specs) describes how each part of the app behaves. If your change affects that behavior, update the spec in the same pull request.
 - **Code style:** [AGENTS.md](AGENTS.md) has the rules for code, Material 3 and Git.
-- **Licenses:** send only code you wrote, or code under Apache-2.0, MIT or BSD. Keep its copyright header and add it to [NOTICE](NOTICE). GPL and proprietary code, assets and strings can't be accepted.
+- **Licenses:** send only code you wrote, or code under Apache-2.0, MIT or the 2- or 3-clause BSD license. Keep its copyright header and add it to [NOTICE](NOTICE). GPL and proprietary code, assets and strings can't be accepted.
 
 ## Setup
 

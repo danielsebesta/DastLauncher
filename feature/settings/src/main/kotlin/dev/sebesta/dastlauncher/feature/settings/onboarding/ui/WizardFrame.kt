@@ -8,7 +8,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardState
 import dev.sebesta.dastlauncher.feature.settings.onboarding.wizard.WizardStep
@@ -21,17 +20,15 @@ internal fun WizardFrame(
     modifier: Modifier = Modifier,
     content: @Composable (WizardStep) -> Unit,
 ) {
-    ExpressiveMotion {
-        Surface(modifier.fillMaxSize()) {
-            Column(Modifier.safeDrawingPadding()) {
-                WizardTopBar(
-                    position = state.position,
-                    count = state.steps.size,
-                    onBack = onBack.takeIf { state.position > 0 },
-                    onClose = onClose,
-                )
-                WizardStepTransition(state.step, Modifier.weight(1f), content)
-            }
+    Surface(modifier.fillMaxSize()) {
+        Column(Modifier.safeDrawingPadding()) {
+            WizardTopBar(
+                position = state.position,
+                count = state.steps.size,
+                onBack = onBack.takeIf { state.position > 0 },
+                onClose = onClose,
+            )
+            WizardStepTransition(state.step, Modifier.weight(1f), content)
         }
     }
 }

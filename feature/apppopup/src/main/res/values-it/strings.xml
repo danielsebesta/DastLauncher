@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Nascosta ovunque. La trovi in Impostazioni › Schermata Home › App nascoste</string>
   <string name="apppopup_notice_shown">Mostrata ovunque</string>
   <string name="apppopup_notice_removed_favourite">Rimossa dai preferiti</string>
-  <string name="apppopup_notice_folder_deleted">Cartella eliminata</string>
-  <string name="apppopup_notice_unavailable">%1$s non è più disponibile</string>
   <string name="apppopup_notice_shortcut_unavailable">Questa scorciatoia non è più disponibile</string>
   <string name="apppopup_row_popup_title">Notifiche e scorciatoie di %1$s</string>
   <string name="apppopup_more_options">Altre opzioni</string>

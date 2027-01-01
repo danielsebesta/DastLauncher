@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -928,8 +927,6 @@ class HomeViewModel @Inject internal constructor(
                 onPrivateSpaceEvent(event)
 
             HomeEvent.RetryRequested -> appIndex.refresh()
-
-            HomeEvent.HomePressed -> onHomePressed()
 
             else -> onRoutedEvent(event)
         }
@@ -1992,7 +1989,7 @@ class HomeViewModel @Inject internal constructor(
             else -> HomePressSituation.HomeAtRestAlreadyInFront
         }
         when (val decision = homePress.onHomePressed(situation, currentGestures.value)) {
-            HomePressDecision.CloseSettings, HomePressDecision.CloseOverlays -> {
+            HomePressDecision.CloseOverlays -> {
                 rowPopups.close()
                 sheet.cancelOpening()
                 local.update {

@@ -190,7 +190,6 @@
     <string name="backup_error_app_list_not_loaded">Uygulama listesi henüz yüklenmedi. Birazdan yeniden deneyin.</string>
     <string name="backup_error_other_install">Bu telefondaki veriler başka bir kurulumdan kalmış. Verilerin temizlenmesi için DastLauncher’ı yeniden başlatın, ardından dosyayı tekrar içe aktarın.</string>
     <string name="backup_error_read_failed">Dosya okunamadı.</string>
-    <string name="backup_error_write_failed">Dosya kaydedilemedi.</string>
     <string name="backup_error_restore_failed">Geri yükleme başarısız oldu. Hiçbir şey değiştirilmedi.</string>
     <string name="backup_error_encryption_unsupported">DastLauncher’ın bu sürümü, yedekte kullanılan şifreleme yöntemini desteklemiyor.</string>
     <string name="backup_password_export_title">Bu yedek parolayla korunsun mu?</string>

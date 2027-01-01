@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Overal verborgen. Je vindt de app via Instellingen › Startscherm › Verborgen apps</string>
   <string name="apppopup_notice_shown">Overal getoond</string>
   <string name="apppopup_notice_removed_favourite">Verwijderd uit favorieten</string>
-  <string name="apppopup_notice_folder_deleted">Map verwijderd</string>
-  <string name="apppopup_notice_unavailable">%1$s is niet meer beschikbaar</string>
   <string name="apppopup_notice_shortcut_unavailable">Deze snelkoppeling is niet meer beschikbaar</string>
   <string name="apppopup_row_popup_title">Meldingen en snelkoppelingen van %1$s</string>
   <string name="apppopup_more_options">Meer opties</string>

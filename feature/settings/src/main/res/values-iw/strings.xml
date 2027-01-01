@@ -191,7 +191,6 @@
   <string name="backup_error_app_list_not_loaded">רשימת האפליקציות עדיין נטענת. נסו שוב בעוד רגע.</string>
   <string name="backup_error_other_install">הנתונים בטלפון הזה הגיעו מהתקנה אחרת. הפעילו מחדש את DastLauncher כדי לנקות אותם, ואז ייבאו את הקובץ שוב.</string>
   <string name="backup_error_read_failed">לא ניתן היה לקרוא את הקובץ.</string>
-  <string name="backup_error_write_failed">לא ניתן היה לכתוב את הקובץ.</string>
   <string name="backup_error_restore_failed">השחזור נכשל. שום דבר לא השתנה.</string>
   <string name="backup_error_encryption_unsupported">הגרסה הזו של DastLauncher לא תומכת בשיטת ההצפנה של הגיבוי.</string>
   <string name="backup_password_export_title">להגן על הגיבוי הזה בסיסמה?</string>

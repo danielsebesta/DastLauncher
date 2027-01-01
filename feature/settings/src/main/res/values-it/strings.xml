@@ -191,7 +191,6 @@
   <string name="backup_error_app_list_not_loaded">L’elenco delle app si sta ancora caricando. Riprova tra poco.</string>
   <string name="backup_error_other_install">I dati di DastLauncher su questo telefono provengono da un’altra installazione. Riavvia DastLauncher per cancellarli, poi importa di nuovo il file.</string>
   <string name="backup_error_read_failed">Impossibile leggere il file.</string>
-  <string name="backup_error_write_failed">Impossibile scrivere il file.</string>
   <string name="backup_error_restore_failed">Ripristino non riuscito. Nessuna modifica effettuata.</string>
   <string name="backup_error_encryption_unsupported">Questa versione di DastLauncher non supporta la crittografia di questo backup.</string>
   <string name="backup_password_export_title">Proteggere il backup con una password?</string>

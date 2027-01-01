@@ -72,8 +72,6 @@
     <string name="apppopup_notice_never">Her yerde gizli. Ayarlar › Ana ekran › Gizli uygulamalar bölümünde bulabilirsiniz</string>
     <string name="apppopup_notice_shown">Her yerde gösteriliyor</string>
     <string name="apppopup_notice_removed_favourite">Favorilerden çıkarıldı</string>
-    <string name="apppopup_notice_folder_deleted">Klasör silindi</string>
-    <string name="apppopup_notice_unavailable">%1$s artık kullanılamıyor</string>
     <string name="apppopup_notice_shortcut_unavailable">Bu kısayol artık kullanılamıyor</string>
     <string name="apppopup_row_popup_title">%1$s için bildirimler ve kısayollar</string>
     <string name="apppopup_more_options">Diğer seçenekler</string>

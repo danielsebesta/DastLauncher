@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">التطبيق مخفي في كل مكان. ستجده في الإعدادات › الشاشة الرئيسية › التطبيقات المخفية</string>
   <string name="apppopup_notice_shown">يظهر في كل مكان</string>
   <string name="apppopup_notice_removed_favourite">تمت الإزالة من المفضلة</string>
-  <string name="apppopup_notice_folder_deleted">تم حذف المجلد</string>
-  <string name="apppopup_notice_unavailable">لم يعد %1$s متاحًا</string>
   <string name="apppopup_notice_shortcut_unavailable">لم يعد هذا الاختصار متاحًا</string>
   <string name="apppopup_row_popup_title">إشعارات واختصارات %1$s</string>
   <string name="apppopup_more_options">خيارات إضافية</string>

@@ -190,7 +190,6 @@
   <string name="backup_error_app_list_not_loaded">Az alkalmazáslista még nem töltődött be. Próbálja újra egy pillanat múlva.</string>
   <string name="backup_error_other_install">Az eszközön lévő adatok egy másik telepítésből származnak. Indítsa újra a DastLaunchert, hogy törlődjenek, majd importálja újra a fájlt.</string>
   <string name="backup_error_read_failed">Nem sikerült beolvasni a fájlt.</string>
-  <string name="backup_error_write_failed">Nem sikerült menteni a fájlt.</string>
   <string name="backup_error_restore_failed">A visszaállítás nem sikerült. Semmi sem változott.</string>
   <string name="backup_error_encryption_unsupported">A DastLauncher ezen verziója nem támogatja a mentéshez használt titkosítási módot.</string>
   <string name="backup_password_export_title">Jelszóval védi ezt a biztonsági mentést?</string>

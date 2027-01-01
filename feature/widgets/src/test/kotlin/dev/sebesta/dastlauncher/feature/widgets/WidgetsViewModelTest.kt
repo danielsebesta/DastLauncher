@@ -216,7 +216,7 @@ class WidgetsViewModelTest {
         val viewModel = viewModel()
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened("missing"))
 
         assertNull(viewModel.uiState.value.options)
     }
@@ -236,7 +236,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
 
         assertTrue(viewModel.uiState.value.canResize)
         assertTrue(viewModel.uiState.value.canReconfigure)
@@ -252,7 +252,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
         viewModel.onEvent(WidgetsEvent.ResizeRequested)
 
         assertEquals(false, viewModel.uiState.value.canResize)
@@ -274,7 +274,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
         viewModel.onEvent(WidgetsEvent.ResizeRequested)
         assertTrue(viewModel.uiState.value.resizing)
 
@@ -303,7 +303,7 @@ class WidgetsViewModelTest {
         advanceUntilIdle()
         val placedId = viewModel.uiState.value.homeInline?.appWidgetId
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
         viewModel.onEvent(WidgetsEvent.ReconfigureRequested)
         advanceUntilIdle()
 
@@ -342,7 +342,7 @@ class WidgetsViewModelTest {
         advanceUntilIdle()
         val placedId = viewModel.uiState.value.homeInline?.appWidgetId
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
         assertEquals(true, viewModel.uiState.value.options?.canOpenSettings)
         viewModel.onEvent(WidgetsEvent.SettingsRequested)
         advanceUntilIdle()
@@ -364,7 +364,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
         advanceUntilIdle()
 
-        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(viewModel.uiState.value.homeWidgets.first().uuid))
         assertEquals(false, viewModel.uiState.value.options?.fullWidth)
 
         viewModel.onEvent(WidgetsEvent.FullWidthChanged(true))

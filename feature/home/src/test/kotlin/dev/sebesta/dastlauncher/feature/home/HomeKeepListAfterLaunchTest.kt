@@ -147,7 +147,7 @@ class HomeKeepListAfterLaunchTest {
         elapsed += 500
         viewModel.returnWithTheHomeGesture()
 
-        viewModel.onEvent(HomeEvent.HomePressed)
+        viewModel.onHomePressed()
 
         assertComesToRest(viewModel)
     }

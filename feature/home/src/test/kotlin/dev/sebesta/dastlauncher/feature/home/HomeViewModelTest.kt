@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
@@ -27,7 +26,6 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
-import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
@@ -267,7 +265,7 @@ class HomeViewModelTest {
         viewModel.uiState.test {
             assertEquals(0, awaitReady().restRequests)
 
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
             assertEquals(1, awaitReady().restRequests)
 
             viewModel.onEvent(HomeEvent.Stopped)
@@ -284,7 +282,7 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.AppListOpenChanged(open = true))
             Thread.sleep(PAST_SETTLE_MS)
 
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
 
             val ready = awaitReady()
             assertEquals(1, ready.restRequests)
@@ -301,7 +299,7 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.AppListOpenChanged(open = false))
             Thread.sleep(PAST_SETTLE_MS)
 
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
 
             val ready = awaitReady()
             assertEquals(0, ready.restRequests)
@@ -320,7 +318,7 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.Started)
             Thread.sleep(PAST_SETTLE_MS)
 
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
 
             assertEquals(maps.label, awaitReady().breakerPause?.appLabel)
             assertTrue(launcher.launched.isEmpty())
@@ -348,7 +346,7 @@ class HomeViewModelTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitReady()
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
             awaitReady()
             viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
             assertEquals(maps, awaitReady().optionsFor?.app)

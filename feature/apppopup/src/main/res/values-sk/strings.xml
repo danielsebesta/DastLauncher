@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Skryté všade. Nájdete ju v Nastaveniach › Domovská obrazovka › Skryté aplikácie</string>
   <string name="apppopup_notice_shown">Zobrazené všade</string>
   <string name="apppopup_notice_removed_favourite">Odobrané z obľúbených</string>
-  <string name="apppopup_notice_folder_deleted">Priečinok odstránený</string>
-  <string name="apppopup_notice_unavailable">%1$s už nie je k dispozícii</string>
   <string name="apppopup_notice_shortcut_unavailable">Táto skratka už nie je k dispozícii</string>
   <string name="apppopup_row_popup_title">Oznámenia a skratky pre %1$s</string>
   <string name="apppopup_more_options">Ďalšie možnosti</string>

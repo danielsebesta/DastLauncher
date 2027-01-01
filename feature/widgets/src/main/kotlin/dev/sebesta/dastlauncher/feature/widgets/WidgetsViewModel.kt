@@ -78,9 +78,7 @@ class WidgetsViewModel @Inject internal constructor(
 
     @Suppress("TooManyFunctions")
     private val placementTarget = object : WidgetsPlacementTarget {
-        override fun openOptions(uuid: String?) {
-            if (uuid != null) applyCapabilities(uuid, enterResize = false)
-        }
+        override fun openOptions(uuid: String) = applyCapabilities(uuid, enterResize = false)
 
         override fun closeOptions() = state.update { it.copy(options = null) }
 

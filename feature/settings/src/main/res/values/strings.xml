@@ -190,7 +190,6 @@
   <string name="backup_error_app_list_not_loaded">Your app list hasn\'t loaded yet. Try again in a moment.</string>
   <string name="backup_error_other_install">The data on this phone came from another install. Restart DastLauncher so it can be cleared, then import the file again.</string>
   <string name="backup_error_read_failed">Couldn\'t read the file.</string>
-  <string name="backup_error_write_failed">Couldn\'t write the file.</string>
   <string name="backup_error_restore_failed">Couldn\'t restore the backup. Nothing was changed.</string>
   <string name="backup_error_encryption_unsupported">This version of DastLauncher doesn\'t support this backup\'s encryption.</string>
   <string name="backup_password_export_title">Protect this backup with a password?</string>

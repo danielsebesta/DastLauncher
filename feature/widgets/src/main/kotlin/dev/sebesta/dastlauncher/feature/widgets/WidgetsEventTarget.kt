@@ -96,7 +96,6 @@ private fun dispatchPlacedEvent(
 ) {
     val activeUuid = state.options?.uuid ?: state.homeInline?.uuid
     when (event) {
-        WidgetsEvent.OptionsOpened -> target.openOptions(state.homeInline?.uuid)
         is WidgetsEvent.WidgetOptionsOpened -> target.openOptions(event.uuid)
         WidgetsEvent.OptionsClosed -> target.closeOptions()
         WidgetsEvent.ResizeRequested -> target.startResize()

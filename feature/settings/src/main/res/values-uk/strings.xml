@@ -192,7 +192,6 @@
   <string name="backup_error_app_list_not_loaded">Список додатків ще не завантажено. Спробуйте за мить.</string>
   <string name="backup_error_other_install">Ці дані залишилися від іншої інсталяції. Перезапустіть DastLauncher, щоб очистити їх, а потім знову імпортуйте файл.</string>
   <string name="backup_error_read_failed">Не вдалося прочитати файл.</string>
-  <string name="backup_error_write_failed">Не вдалося записати файл.</string>
   <string name="backup_error_restore_failed">Відновлення не вдалося. Нічого не змінено.</string>
   <string name="backup_error_encryption_unsupported">Ця версія DastLauncher не підтримує спосіб шифрування цієї резервної копії.</string>
   <string name="backup_password_export_title">Захистити цю копію паролем?</string>

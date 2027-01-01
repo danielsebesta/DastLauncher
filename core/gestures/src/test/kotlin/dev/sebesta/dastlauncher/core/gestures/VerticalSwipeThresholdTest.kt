@@ -61,18 +61,6 @@ class VerticalSwipeThresholdTest {
     }
 
     @Test
-    fun `rail strip widget drag and system region never recognise a swipe`() {
-        listOf(TouchOrigin.RailStrip, TouchOrigin.WidgetDrag, TouchOrigin.SystemGestureRegion).forEach { origin ->
-            val local = HomeGestureRecognizer(TestTimings)
-            val outcome = local.swipeUp(
-                80f,
-                context = GestureTouchContext(origin = origin),
-            )
-            assertEquals("origin $origin", GestureOutcome.None, outcome)
-        }
-    }
-
-    @Test
     fun `sideways travel on empty space is not a binding`() {
         recognizer.onDown(40f, 200f, 0L, emptySpace())
         recognizer.onMove(40f + 80f, 200f, 50L)

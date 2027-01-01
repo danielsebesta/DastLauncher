@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Masquée partout. Retrouvez-la dans Paramètres › Écran d\'accueil › Applis masquées</string>
   <string name="apppopup_notice_shown">Affichée partout</string>
   <string name="apppopup_notice_removed_favourite">Retiré des favoris</string>
-  <string name="apppopup_notice_folder_deleted">Dossier supprimé</string>
-  <string name="apppopup_notice_unavailable">%1$s n\'est plus disponible</string>
   <string name="apppopup_notice_shortcut_unavailable">Ce raccourci n\'est plus disponible</string>
   <string name="apppopup_row_popup_title">Notifications et raccourcis pour %1$s</string>
   <string name="apppopup_more_options">Plus d\'options</string>

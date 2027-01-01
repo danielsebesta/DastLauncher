@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Oculta en todas partes. Está en Ajustes &gt; Pantalla principal &gt; Apps ocultas</string>
   <string name="apppopup_notice_shown">Visible en todas partes</string>
   <string name="apppopup_notice_removed_favourite">Ya no está en favoritos</string>
-  <string name="apppopup_notice_folder_deleted">Carpeta eliminada</string>
-  <string name="apppopup_notice_unavailable">%1$s ya no está disponible</string>
   <string name="apppopup_notice_shortcut_unavailable">Este atajo ya no está disponible</string>
   <string name="apppopup_row_popup_title">Notificaciones y atajos de %1$s</string>
   <string name="apppopup_more_options">Más opciones</string>

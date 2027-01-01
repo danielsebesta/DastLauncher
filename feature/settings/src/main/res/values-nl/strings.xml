@@ -190,7 +190,6 @@
   <string name="backup_error_app_list_not_loaded">Je app-lijst is nog niet geladen. Probeer het zo meteen opnieuw.</string>
   <string name="backup_error_other_install">De gegevens op deze telefoon komen uit een andere installatie. Start DastLauncher opnieuw zodat ze gewist kunnen worden, en importeer het bestand daarna opnieuw.</string>
   <string name="backup_error_read_failed">Het bestand kon niet worden gelezen.</string>
-  <string name="backup_error_write_failed">Het bestand kon niet worden opgeslagen.</string>
   <string name="backup_error_restore_failed">Het terugzetten is mislukt. Er is niets gewijzigd.</string>
   <string name="backup_error_encryption_unsupported">Deze versie van DastLauncher ondersteunt de versleuteling van deze back-up niet.</string>
   <string name="backup_password_export_title">Deze back-up met een wachtwoord beveiligen?</string>

@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Hidden everywhere. Find it in Settings › Home screen › Hidden apps</string>
   <string name="apppopup_notice_shown">Shown everywhere</string>
   <string name="apppopup_notice_removed_favourite">Removed from favorites</string>
-  <string name="apppopup_notice_folder_deleted">Folder deleted</string>
-  <string name="apppopup_notice_unavailable">%1$s is no longer available</string>
   <string name="apppopup_notice_shortcut_unavailable">This shortcut is no longer available</string>
   <string name="apppopup_row_popup_title">Notifications and shortcuts for %1$s</string>
   <string name="apppopup_more_options">More options</string>

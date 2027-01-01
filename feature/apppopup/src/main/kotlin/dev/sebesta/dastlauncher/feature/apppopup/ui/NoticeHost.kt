@@ -47,12 +47,10 @@ internal fun PopupNoticeHost(
 }
 
 private fun PopupNotice.isFailure(): Boolean = when (this) {
-    is PopupNotice.Unavailable, is PopupNotice.Failed, is PopupNotice.ShortcutDisabled,
-    PopupNotice.ActionFailed, PopupNotice.PinFailed,
+    is PopupNotice.Failed, is PopupNotice.ShortcutDisabled, PopupNotice.ActionFailed, PopupNotice.PinFailed,
     -> true
 
-    is PopupNotice.VisibilityChanged, PopupNotice.RemovedFromFavourites, PopupNotice.FolderDeleted,
-    PopupNotice.ReplyFailed,
+    is PopupNotice.VisibilityChanged, PopupNotice.RemovedFromFavourites, PopupNotice.ReplyFailed,
     -> false
 }
 
@@ -65,10 +63,6 @@ private fun PopupNotice.text(): String = when (this) {
     }
 
     PopupNotice.RemovedFromFavourites -> stringResource(R.string.apppopup_notice_removed_favourite)
-
-    PopupNotice.FolderDeleted -> stringResource(R.string.apppopup_notice_folder_deleted)
-
-    is PopupNotice.Unavailable -> stringResource(R.string.apppopup_notice_unavailable, name)
 
     is PopupNotice.Failed -> message
 

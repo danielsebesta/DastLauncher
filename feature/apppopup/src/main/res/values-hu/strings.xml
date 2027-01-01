@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Mindenhol elrejtve. Itt találja: Beállítások › Kezdőképernyő › Rejtett alkalmazások</string>
   <string name="apppopup_notice_shown">Mindenhol látható</string>
   <string name="apppopup_notice_removed_favourite">Eltávolítva a kedvencek közül</string>
-  <string name="apppopup_notice_folder_deleted">Mappa törölve</string>
-  <string name="apppopup_notice_unavailable">%1$s már nem elérhető</string>
   <string name="apppopup_notice_shortcut_unavailable">Ez a parancsikon már nem érhető el</string>
   <string name="apppopup_row_popup_title">Értesítések és parancsikonok: %1$s</string>
   <string name="apppopup_more_options">További lehetőségek</string>

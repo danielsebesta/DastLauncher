@@ -181,7 +181,7 @@ class FolderViewModelTest {
         assertNull(viewModel.ready().folderSheet)
 
         viewModel.onEvent(HomeFolderEvent.Opened(id))
-        viewModel.onEvent(HomeEvent.HomePressed)
+        viewModel.onHomePressed()
         assertNull(viewModel.ready().folderSheet)
     }
 

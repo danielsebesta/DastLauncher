@@ -26,7 +26,7 @@ class HomeGestureRecognizer(
         active.lastX = xDp
         active.lastY = yDp
         active.lastTimeMs = timeMs
-        if (active.consumed || active.longPressFired || active.context.origin.blocksHomeGestures()) {
+        if (active.consumed || active.longPressFired) {
             return GestureFeedback.None
         }
         val dx = xDp - active.startX
@@ -41,7 +41,6 @@ class HomeGestureRecognizer(
             when (active.context.origin) {
                 TouchOrigin.EmptySpace -> SwipeArming.trackVertical(active, dy)
                 TouchOrigin.AppRow -> SwipeArming.trackRow(active, dx)
-                else -> GestureFeedback.None
             }
         }
     }
@@ -68,19 +67,13 @@ class HomeGestureRecognizer(
         active.lastX = xDp
         active.lastY = yDp
         active.lastTimeMs = timeMs
-        if (active.longPressFired || active.consumed || active.context.origin.blocksHomeGestures()) {
+        if (active.longPressFired || active.consumed) {
             pendingFirstTap = null
             return GestureOutcome.None
         }
         return when (active.context.origin) {
             TouchOrigin.EmptySpace -> resolveEmptySpaceUp(active, timeMs, velocityYDpPerS)
-
             TouchOrigin.AppRow -> resolveRowUp(active)
-
-            else -> {
-                pendingFirstTap = null
-                GestureOutcome.None
-            }
         }
     }
 

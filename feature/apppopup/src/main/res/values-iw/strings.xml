@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">מוסתרת בכל מקום. אפשר למצוא אותה בהגדרות › מסך הבית › אפליקציות מוסתרות</string>
   <string name="apppopup_notice_shown">מוצגת בכל מקום</string>
   <string name="apppopup_notice_removed_favourite">הוסר מהמועדפים</string>
-  <string name="apppopup_notice_folder_deleted">התיקייה נמחקה</string>
-  <string name="apppopup_notice_unavailable">%1$s כבר לא זמינה</string>
   <string name="apppopup_notice_shortcut_unavailable">קיצור הדרך הזה כבר לא זמין</string>
   <string name="apppopup_row_popup_title">התראות וקיצורי דרך של %1$s</string>
   <string name="apppopup_more_options">אפשרויות נוספות</string>

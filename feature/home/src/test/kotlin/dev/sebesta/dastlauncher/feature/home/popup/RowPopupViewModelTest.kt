@@ -2,13 +2,11 @@ package dev.sebesta.dastlauncher.feature.home.popup
 
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
-import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
@@ -18,7 +16,6 @@ import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
-import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
@@ -189,11 +186,16 @@ class RowPopupViewModelTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitItem()
-            for (closing in listOf(HomeEvent.RowPopupDismissed, HomeEvent.Stopped, HomeEvent.HomePressed)) {
+            val closings = listOf<() -> Unit>(
+                { viewModel.onEvent(HomeEvent.RowPopupDismissed) },
+                { viewModel.onEvent(HomeEvent.Stopped) },
+                { viewModel.onHomePressed() },
+            )
+            for (close in closings) {
                 viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
                 assertNotNull(expectMostRecentItem().popup())
 
-                viewModel.onEvent(closing)
+                close()
                 assertNull(expectMostRecentItem().popup())
             }
         }

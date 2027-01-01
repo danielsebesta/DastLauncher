@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Oculto em todos os lugares. Está em Configurações &gt; Tela inicial &gt; Apps ocultos</string>
   <string name="apppopup_notice_shown">Visível em todos os lugares</string>
   <string name="apppopup_notice_removed_favourite">Removido dos favoritos</string>
-  <string name="apppopup_notice_folder_deleted">Pasta excluída</string>
-  <string name="apppopup_notice_unavailable">%1$s não está mais disponível</string>
   <string name="apppopup_notice_shortcut_unavailable">Este atalho não está mais disponível</string>
   <string name="apppopup_row_popup_title">Notificações e atalhos de %1$s</string>
   <string name="apppopup_more_options">Mais opções</string>

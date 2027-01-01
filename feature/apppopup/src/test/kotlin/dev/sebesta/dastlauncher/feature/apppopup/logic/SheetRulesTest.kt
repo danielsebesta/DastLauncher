@@ -370,8 +370,6 @@ class SheetRulesTest {
     fun undoIsOfferedForReversibleNoticesOnly() {
         assertTrue(PopupNotice.VisibilityChanged(Visibility.SearchOnly).offersUndo())
         assertTrue(PopupNotice.RemovedFromFavourites.offersUndo())
-        assertTrue(PopupNotice.FolderDeleted.offersUndo())
-        assertFalse(PopupNotice.Unavailable("Maps").offersUndo())
         assertFalse(PopupNotice.Failed("Missing").offersUndo())
     }
 

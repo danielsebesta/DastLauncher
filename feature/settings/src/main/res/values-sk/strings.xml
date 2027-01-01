@@ -192,7 +192,6 @@
   <string name="backup_error_app_list_not_loaded">Zoznam aplikácií sa ešte nenačítal. Skúste to o chvíľu znova.</string>
   <string name="backup_error_other_install">V telefóne zostali údaje z inej inštalácie DastLaunchera. Reštartujte DastLauncher, aby ich vymazal, a potom súbor znova importujte.</string>
   <string name="backup_error_read_failed">Súbor sa nepodarilo prečítať.</string>
-  <string name="backup_error_write_failed">Súbor sa nepodarilo zapísať.</string>
   <string name="backup_error_restore_failed">Zálohu sa nepodarilo obnoviť. Nič sa nezmenilo.</string>
   <string name="backup_error_encryption_unsupported">Táto verzia DastLaunchera nepodporuje šifrovanie použité v zálohe.</string>
   <string name="backup_password_export_title">Chrániť túto zálohu heslom?</string>

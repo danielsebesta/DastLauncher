@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Überall ausgeblendet. Du findest die App unter Einstellungen › Startbildschirm › Ausgeblendete Apps</string>
   <string name="apppopup_notice_shown">Überall angezeigt</string>
   <string name="apppopup_notice_removed_favourite">Aus Favoriten entfernt</string>
-  <string name="apppopup_notice_folder_deleted">Ordner gelöscht</string>
-  <string name="apppopup_notice_unavailable">%1$s ist nicht mehr verfügbar</string>
   <string name="apppopup_notice_shortcut_unavailable">Diese Verknüpfung ist nicht mehr verfügbar</string>
   <string name="apppopup_row_popup_title">Benachrichtigungen und Verknüpfungen für %1$s</string>
   <string name="apppopup_more_options">Weitere Optionen</string>

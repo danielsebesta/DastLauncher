@@ -72,8 +72,6 @@
   <string name="apppopup_notice_never">Skryto všude. Najdete ji v Nastavení &gt; Domovská obrazovka &gt; Skryté aplikace</string>
   <string name="apppopup_notice_shown">Zobrazeno všude</string>
   <string name="apppopup_notice_removed_favourite">Odebráno z oblíbených</string>
-  <string name="apppopup_notice_folder_deleted">Složka smazána</string>
-  <string name="apppopup_notice_unavailable">%1$s už není k dispozici</string>
   <string name="apppopup_notice_shortcut_unavailable">Tato zkratka už není k dispozici</string>
   <string name="apppopup_row_popup_title">Oznámení a zkratky pro %1$s</string>
   <string name="apppopup_more_options">Další možnosti</string>

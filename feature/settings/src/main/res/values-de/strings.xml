@@ -190,7 +190,6 @@
   <string name="backup_error_app_list_not_loaded">Deine App-Liste wurde noch nicht geladen. Versuche es gleich noch einmal.</string>
   <string name="backup_error_other_install">Die Daten auf diesem Smartphone stammen aus einer anderen Installation. Starte DastLauncher neu, damit sie gelöscht werden, und importiere die Datei erneut.</string>
   <string name="backup_error_read_failed">Die Datei konnte nicht gelesen werden.</string>
-  <string name="backup_error_write_failed">Die Datei konnte nicht geschrieben werden.</string>
   <string name="backup_error_restore_failed">Wiederherstellung fehlgeschlagen. Es wurde nichts geändert.</string>
   <string name="backup_error_encryption_unsupported">Diese Version von DastLauncher unterstützt die Verschlüsselung dieser Sicherung nicht.</string>
   <string name="backup_password_export_title">Diese Sicherung mit einem Passwort schützen?</string>

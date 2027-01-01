@@ -14,8 +14,6 @@ import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
 
 sealed interface HomeEvent {
-    data object HomePressed : HomeEvent
-
     data object OpenSearchRequested : HomeEvent
 
     data object CameraRequested : HomeEvent

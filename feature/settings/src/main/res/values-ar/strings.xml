@@ -194,7 +194,6 @@
   <string name="backup_error_app_list_not_loaded">لم يكتمل تحميل قائمة التطبيقات بعد. حاول مجددًا بعد قليل.</string>
   <string name="backup_error_other_install">البيانات على هذا الهاتف من تثبيت آخر. أعِد تشغيل DastLauncher لمسحها، ثم استورد الملف مجددًا.</string>
   <string name="backup_error_read_failed">تعذّرت قراءة الملف.</string>
-  <string name="backup_error_write_failed">تعذّر حفظ الملف.</string>
   <string name="backup_error_restore_failed">تعذّرت استعادة النسخة الاحتياطية. لم يتغير شيء.</string>
   <string name="backup_error_encryption_unsupported">لا يدعم هذا الإصدار من DastLauncher طريقة تشفير هذه النسخة الاحتياطية.</string>
   <string name="backup_password_export_title">حماية هذه النسخة بكلمة مرور؟</string>

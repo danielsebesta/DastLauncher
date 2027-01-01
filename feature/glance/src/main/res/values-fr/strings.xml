@@ -34,7 +34,7 @@
   <string name="glance_menu_add_widget">Ajouter un widget</string>
   <string name="glance_menu_move_resize_widget">Déplacer ou redimensionner le widget</string>
   <string name="glance_menu_show_media">Afficher le lecteur multimédia</string>
-  <string name="glance_menu_battery_percentage">Afficher le pourcentage de batterie</string>
+  <string name="glance_menu_battery_percentage">Pourcentage de batterie</string>
   <string name="glance_menu_battery_percentage_summary">Toujours afficher le pourcentage de batterie dans l\'en-tête</string>
   <string name="glance_menu_move_block">Déplacer l\'horloge et les favoris</string>
   <string name="glance_menu_settings">Paramètres de DastLauncher</string>

@@ -29,11 +29,11 @@
   <string name="glance_dot_matrix_date">Dátum megjelenítése pontokkal</string>
   <string name="glance_dot_matrix_percent">%1$d %%</string>
   <string name="glance_menu_calendar">Naptár</string>
-  <string name="glance_menu_calendar_summary">A következő esemény megjelenítése</string>
+  <string name="glance_menu_calendar_summary">Következő esemény mutatása</string>
   <string name="glance_menu_add_widget">Widget hozzáadása</string>
   <string name="glance_menu_move_resize_widget">Widget áthelyezése / átméretezése</string>
   <string name="glance_menu_show_media">Médialejátszó megjelenítése</string>
-  <string name="glance_menu_battery_percentage">Töltöttség megjelenítése százalékban</string>
+  <string name="glance_menu_battery_percentage">Töltöttségi százalék</string>
   <string name="glance_menu_battery_percentage_summary">A töltöttség mindig látható a fejlécben</string>
   <string name="glance_menu_move_block">Óra és kedvencek áthelyezése</string>
   <string name="glance_menu_settings">A DastLauncher beállításai</string>

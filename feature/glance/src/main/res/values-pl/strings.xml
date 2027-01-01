@@ -30,11 +30,11 @@
   <string name="glance_dot_matrix_date">Pokaż datę złożoną z punktów</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <string name="glance_menu_calendar">Kalendarz</string>
-  <string name="glance_menu_calendar_summary">Pokazuj następne wydarzenie w nagłówku</string>
+  <string name="glance_menu_calendar_summary">Pokazuj następne wydarzenie</string>
   <string name="glance_menu_add_widget">Dodaj widget</string>
   <string name="glance_menu_move_resize_widget">Przesuń widget lub zmień jego rozmiar</string>
   <string name="glance_menu_show_media">Pokaż odtwarzacz</string>
-  <string name="glance_menu_battery_percentage">Pokaż poziom baterii w procentach</string>
+  <string name="glance_menu_battery_percentage">Procent baterii</string>
   <string name="glance_menu_battery_percentage_summary">Zawsze pokazuj poziom baterii w nagłówku</string>
   <string name="glance_menu_move_block">Przesuń zegar i ulubione</string>
   <string name="glance_menu_settings">Ustawienia DastLaunchera</string>

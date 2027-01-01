@@ -108,6 +108,15 @@ private fun SettingsCardGroupScope.headerExtras(
     bluetooth: BluetoothSheetState,
     onEvent: (SettingsEvent) -> Unit,
 ) {
+    setting(SearchableSetting.NextEvent) {
+        SettingsSwitchRow(
+            title = stringResource(GlanceR.string.glance_menu_calendar),
+            summary = stringResource(GlanceR.string.glance_menu_calendar_summary),
+            checked = state.nextEvent,
+            onCheckedChange = { onEvent(SettingsEvent.NextEventChanged(it)) },
+            enabled = !state.isLoading,
+        )
+    }
     if (state.steps.available) {
         setting(SearchableSetting.Steps) {
             SettingsSwitchRow(
@@ -123,6 +132,14 @@ private fun SettingsCardGroupScope.headerExtras(
             title = stringResource(GlanceR.string.glance_menu_bluetooth),
             summary = bluetooth.summary(),
             onClick = { onEvent(SettingsEvent.BluetoothDeviceRequested) },
+            enabled = !state.isLoading,
+        )
+    }
+    setting(SearchableSetting.BatteryPercentage) {
+        SettingsSwitchRow(
+            title = stringResource(GlanceR.string.glance_menu_battery_percentage),
+            checked = state.batteryPercentage,
+            onCheckedChange = { onEvent(SettingsEvent.BatteryPercentageChanged(it)) },
             enabled = !state.isLoading,
         )
     }

@@ -26,7 +26,7 @@ S2. The guide shows one step per screen, with a segmented progress bar and Back 
 |---|---|---|
 | Welcome | A live demo of home and the alphabet rail; says that there is no account, no ads and no internet access | Always |
 | Origin | "Start fresh", "From another launcher", "Restore a DastLauncher backup" | After a choice |
-| Gestures | A looped demo of tap, swipe, hold and reorder; each can be chosen | Always |
+| Gestures | A looped demo of swipe, hold and reorder; each can be chosen | Always |
 | Look | The icon shape on the wallpaper's own colors; the choice is saved at once | Always |
 | Home app | Makes DastLauncher the home app, or lets the user try it first | With the home role, or after "Try it first" |
 | Access | Notifications, app usage, calendar, Bluetooth | After every one is settled |
@@ -61,7 +61,7 @@ S10. **Favorites.** The phone, messages, camera and browser apps are ticked at t
 - Search finds every other app.
 
 S11. The guide keeps its place and answers through a rotation, a restart and a visit to Settings. Ticked favorites are kept until the guide is closed from Recents. Pressing Home before the guide ends opens it again, because home would be empty.
-S12. Finishing marks the guide as done, dismisses the setup tips and opens home. Home appears finished and holds the chosen favorites. Android covers a starting home screen with a plain window and does not allow a transparent one, so on Android 12+ that window has a dark tone of the wallpaper instead of white. No further hint follows: the live demo replaces the rail hint that home used to show. The guide never comes back by itself; resetting settings does not bring it back.
+S12. Finishing marks the guide as done and opens home. Home appears finished and holds the chosen favorites. Android covers a starting home screen with a plain window and does not allow a transparent one, so on Android 12+ that window has a dark tone of the wallpaper instead of white. No further hint follows: the live demo replaces the rail hint that home used to show. The guide never comes back by itself; resetting settings does not bring it back.
 S13. "Setup guide" in the Backup and guide group of the settings root opens the guide again as a tour. The tour can be closed at any time, the home app step can be passed, and the favorites step appears only for "From another launcher".
 S14. **Moving between steps:** a step slides a quarter of the width and fades, forward toward the end edge, and the other way when going back. With reduced motion, or with the system's animations off, steps change at once and each demo is a still picture.
 
@@ -116,8 +116,8 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 | Contacts | Runtime | Turning on Contacts in Settings > Search; the card in search | Find people by name or number as you type | The card offers "Allow" or "Turn off" (search spec). Turning the Contacts switch on in Settings asks at once; a refusal turns the switch back off, and while access is missing the switch reads off with "Needs access to contacts" |
 | Usage access | Special access, restricted since Android 15 | Setup guide; Settings > Search and Home, where a feature uses it | Suggest the most used apps and count screen time; read on the phone, never sent | Suggestions fall back to what was opened from DastLauncher; row shows "Needs access" |
 | Bluetooth | Runtime since Android 12 | Setup guide; turning on the Bluetooth line | Show the battery of connected headphones or a watch | The line asks for access or stays off (glance spec) |
-| Steps | Runtime, Android 14+ (Health Connect) | Turning on Steps in the home menu or in Settings > Clock and header | Show the steps of today next to the date | The switch stays off (glance spec) |
-| Calendar | Runtime | Setup guide; turning on Calendar in the header's menu | Show the next event | The header offers "Show next event", which asks again (glance spec) |
+| Steps | Runtime, Android 14+ (Health Connect) | Turning on Steps in the Clock & header sheet or in Settings > Clock & header | Show the steps of today next to the date | The switch stays off (glance spec) |
+| Calendar | Runtime | Setup guide; turning on Calendar in the Clock & header sheet or in Settings > Clock & header | Show the next event | The header offers "Show next event", which asks again (glance spec) |
 | Notifications | Runtime since Android 13 | Turning on the scheduled summary | Post the summary, with counts only | The summary is not posted; a dialog leads to Android's settings |
 | Accessibility service | Special access, restricted | Choosing "Lock screen" for a gesture or the Dast Button; Settings > Gestures > Lock screen service | Used only to lock the screen; reads nothing on screen. Shown as the prominent disclosure before the system page | Gesture stays bound; using it shows a snackbar (gestures spec) |
 | Widget binding | System consent per provider | Adding a widget; setting up an imported widget | System dialog only, with its "always allow" option | Widget is not added; snackbar says so (widgets spec) |
@@ -144,7 +144,7 @@ W8. "What's new" on the About page opens the same sheet with every version that 
 24. The settings root shows, from the top, the search bar, 8 dp below the title, and the six groups of rule 25.
 25. The root lists the sections in six groups. Each group is one card without a heading. Every row has an icon and a second line of two to four words that says what is inside, never a current value (maintainer decision, 2026-12-23).
     - **Appearance:** Theme & wallpaper (theme, pure black, wallpaper dim, icon size and spacing); Icons (icon style, icon packs, icon shape, missing icons, contrast, invert colors); Text & language (font, font size, language).
-    - **Home:** Home screen (default home app, favorite names, suggested apps, hidden apps, status bar, rotation); Alphabet rail (letter size, letter spacing, show the rail, letters on Home, thumb side, haptic feedback, sort by usage); Clock & header (clock style, clock and date taps, Bluetooth, steps, weather); Dast Button; Modes.
+    - **Home:** Home screen (default home app, favorite names, suggested apps, hidden apps, status bar, rotation); Alphabet rail (letter size, letter spacing, show the rail, letters on Home, thumb side, haptic feedback, sort by usage); Clock & header (clock style, clock and date taps, calendar, steps, Bluetooth, battery percentage, weather); Dast Button; Modes.
     - **Notifications:** Notifications (access, Do Not Disturb, scheduled summary and its times, group quiet notifications).
     - **Controls:** Gestures (actions, lock service); Search (web search engine, contacts, suggested apps, calculator).
     - **Backup:** Backup & reset; Setup guide; Profiles & privacy (Private Space), listed only where the phone supports Private Space.
@@ -385,12 +385,12 @@ A note that repeats the title is left out. A row has no values joined with dots,
 | Alphabet rail | Haptic feedback | Switch | On | rail |
 | Alphabet rail | Sort by usage | Switch | Off | app index rule 27a |
 | Clock & header | Clock style; Clock tap opens; Date tap opens | Style grid; app pickers | Default; Clock app; Calendar app | glance |
-| Clock & header | Bluetooth device; Steps; Weather | Switches with their options | Off, Off, Off | glance |
+| Clock & header | Calendar; Steps; Bluetooth device; Show battery percentage; Weather | Switches with their options | Off, Off, Off, Off, Off | glance |
 | Dast Button | Show Dast Button; Show Dast logo | Switches | On; Off | home |
 | Dast Button | Tap; Swipe up | Action pickers | Search; Camera | home |
 | Modes | Modes | List and editor (rules 25d to 25h) | None | this spec |
 | Notifications | Notification access; Respect Do Not Disturb; Scheduled summary; Summary times; Group quiet notifications | System page; switch; switch; time list; switch | Off; On; Off; 8:00, 13:00 and 19:00; Off | notifications |
-| Gestures | Swipe up on home, Swipe down on home, Double-tap on empty space, Touch & hold empty space, Home button on home screen | List picker each | Open search, Notification shade, Nothing, Open home menu, Open search | gestures |
+| Gestures | Swipe up on Home, Swipe down on Home, Double-tap on empty space, Touch & hold empty space, Home button on home screen | List picker each | Open search, Notification shade, Nothing, Open home menu, Open search | gestures |
 | Gestures | Swipe row right, Swipe row left | List picker each | Notifications and shortcuts | gestures |
 | Gestures | Lock screen service | Row with the disclosure (rule 19) | Off | gestures |
 | Gestures | Reset gestures | Action with confirmation | Not applicable | gestures |

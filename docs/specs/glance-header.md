@@ -209,8 +209,8 @@ The settings are in **Settings > Clock & header** and in the header's long-press
 | Bluetooth device | Both | Switch and device picker | Off |
 | Steps | Both, only where Health Connect is part of the system | Switch | Off |
 | Weather | Both; the app, the shared token and the unit are in Settings | Switch | Off |
-| Calendar (the next event) | Menu | Switch | Off |
-| Show battery percentage | Menu | Switch: off shows the battery only when charging, low or in Battery Saver | Off |
+| Calendar (the next event) | Both | Switch | Off |
+| Show battery percentage | Both | Switch: off shows the battery only when charging, low or in Battery Saver | Off |
 
 ## 5. Accessibility
 

@@ -161,6 +161,15 @@ enum class SearchableSetting(
         SettingsPage.Glance,
         GlanceR.string.glance_menu_bluetooth,
     ),
+    NextEvent(
+        SettingsPage.Glance,
+        GlanceR.string.glance_menu_calendar,
+        listOf(GlanceR.string.glance_menu_calendar_summary),
+    ),
+    BatteryPercentage(
+        SettingsPage.Glance,
+        GlanceR.string.glance_menu_battery_percentage,
+    ),
     Steps(
         SettingsPage.Glance,
         GlanceR.string.glance_menu_steps,

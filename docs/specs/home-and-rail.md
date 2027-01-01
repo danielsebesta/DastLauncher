@@ -451,7 +451,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
     - Home lifts up to 90 dp, scales to 0.96 and fades to 0. On the same value, Search enters from 64 dp below and fades in.
     - Dragging back cancels all of it smoothly, with no flash.
     - Releasing commits at progress 0.42 (about 80 dp), or on a flick of at least 900 dp/s with progress at least 0.30. Committing springs to full; canceling springs to zero.
-    - The software keyboard opens only after a committed Search settles (never during the drag).
+    - The software keyboard opens when the swipe is released and Search opens, never during the drag.
     - A column that can still scroll up scrolls instead.
     - With the binding set to anything else, Home does not lift and the old release-on-threshold action runs unchanged.
     - With animator duration scale 0 or reduced motion, the settle is a direct jump and no spring runs.
@@ -644,7 +644,7 @@ Scripted scenarios on a phone or emulator (maintainer checks, not automated in t
 32. On a phone: with the column scrolled deep into the list, Home and Back each return it to rest. With it at rest they do not. A launched app does not make the column jump before the launch animation ends.
 33. Live Home motion: the overscroll curve is monotonic, soft and saturates at 96 dp, rejects negative and non-finite input, and the header moves up to 8 dp less. Search progress clamps to 0–1 and commits at the 0.42 threshold, or on a 900 dp/s flick past 0.30. Home lifts, scales and fades while Search enters from below. The state resets cleanly on cancel and close.
 34. Compose motion: dragging down on Home moves it clearly below rest, and releasing returns it to zero. A partial upward drag lifts Home, and returning the finger lowers it again. Leaving the app list keeps the Home rest layer mounted with semantics hidden, starts the drop from a negative `translationY` and settles at rest. Reduced motion skips the drop immediately.
-35. Search keyboard timing: while a drag preview is mounted, the Search screen is visible with keyboard input disabled. The keyboard is enabled only after the commit settles.
+35. Search keyboard timing: while a drag preview is mounted, the Search screen is visible with keyboard input disabled. The keyboard is enabled when the swipe is released and Search commits.
 36. On `ACTION_SCREEN_OFF` while the app list is open, the column closes to rest without starting the drop animation. On wake Home is already settled, and `onResume` does not replay the drop.
 
 ## 9. Out of scope for 1.0

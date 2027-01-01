@@ -61,14 +61,13 @@ class HomeSearchTransition(private val scope: CoroutineScope) {
         dragging = false
         committed = commit
         dragCommit = commit
+        keyboardEnabled = commit
         animateTo(
             target = if (commit) 1f else 0f,
             reducedMotion = reducedMotion,
             spec = spec,
         ) {
-            if (commit) {
-                keyboardEnabled = true
-            } else {
+            if (!commit) {
                 mounted = false
                 committed = false
                 progress.floatValue = 0f
@@ -84,10 +83,8 @@ class HomeSearchTransition(private val scope: CoroutineScope) {
         dragging = false
         committed = true
         dragCommit = false
-        keyboardEnabled = false
-        animateTo(target = 1f, reducedMotion = reducedMotion, spec = spec) {
-            keyboardEnabled = true
-        }
+        keyboardEnabled = true
+        animateTo(target = 1f, reducedMotion = reducedMotion, spec = spec) {}
     }
 
     fun close(

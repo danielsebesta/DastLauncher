@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.data.search.SearchQuery
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.match.FieldMatch
 import dev.sebesta.dastlauncher.data.search.match.FieldRole
-import dev.sebesta.dastlauncher.data.search.match.MatchRange
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
 import org.junit.Assert.assertEquals
@@ -101,30 +100,13 @@ class MatchTierTest {
         val fields = listOf(SearchField("Signal", FieldRole.Other))
         val result = match("signal", "Chat", fields = fields)
         assertEquals(MatchTier.Exact, result?.tier)
-        assertEquals(1, result?.fieldIndex)
-        assertEquals(0, match("chat", "Chat", fields = fields)?.fieldIndex)
+        assertEquals(FieldRole.Other, result?.role)
+        assertEquals(FieldRole.Shown, match("chat", "Chat", fields = fields)?.role)
     }
 
     @Test
-    fun `highlight ranges lie in the text as written`() {
-        assertEquals(listOf(MatchRange(0, 3)), match("chr", "Chrome")?.ranges)
-        assertEquals(listOf(MatchRange(7, 11)), match("maps", "Google Maps")?.ranges)
-        assertEquals(listOf(MatchRange(0, 1), MatchRange(7, 8)), match("gm", "Google Maps")?.ranges)
-        assertEquals(listOf(MatchRange(0, 1), MatchRange(2, 3)), match("cmr", "Camera")?.ranges?.take(2))
-        assertEquals(listOf(MatchRange(4, 8)), match("book", "Facebook")?.ranges)
-    }
-
-    @Test
-    fun `highlighting survives accents and separators in the name`() {
-        assertEquals(listOf(MatchRange(0, 5)), match("sachy", "Šachy")?.ranges)
-        assertEquals(listOf(MatchRange(0, 9)), match("googlema", "Google-Maps")?.ranges)
-    }
-
-    @Test
-    fun `a match on a transliteration has nothing to highlight`() {
-        val result = match("telegram", "Телеграм")
-        assertEquals(MatchTier.Exact, result?.tier)
-        assertEquals(emptyList<MatchRange>(), result?.ranges)
+    fun `a transliteration matches exactly`() {
+        assertEquals(MatchTier.Exact, match("telegram", "Телеграм")?.tier)
     }
 
     @Test

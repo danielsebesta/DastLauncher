@@ -16,33 +16,29 @@ internal object NameMatcher {
         val tier: MatchTier,
         val word: Int,
         val character: Int,
-        val spans: List<IntRange>,
         val distance: Int = 0,
     )
 
-    fun match(query: IndexedName, name: IndexedName, role: FieldRole, fieldIndex: Int, isApp: Boolean): FieldMatch? {
+    fun match(query: IndexedName, name: IndexedName, role: FieldRole, isApp: Boolean): FieldMatch? {
         var best: FieldMatch? = null
         for (queryForm in query.forms) {
             val text = queryForm.compact
             if (text.isEmpty()) continue
-            for ((formIndex, form) in name.forms.withIndex()) {
+            for (form in name.forms) {
                 val hit = if (role == FieldRole.Package) packageName(text, form) else bestTier(text, form, isApp)
                 if (hit == null) continue
-                val ranges = if (formIndex == 0) form.rangesOf(hit.spans) else emptyList()
-                val found = FieldMatch(hit.tier, role, fieldIndex, hit.word, hit.character, ranges, hit.distance)
+                val found = FieldMatch(hit.tier, role, hit.word, hit.character, hit.distance)
                 if (best == null || found.isBetterThan(best)) best = found
             }
         }
         return best
     }
 
-    fun matchGlob(glob: GlobPattern, name: IndexedName, role: FieldRole, fieldIndex: Int): FieldMatch? {
+    fun matchGlob(glob: GlobPattern, name: IndexedName, role: FieldRole): FieldMatch? {
         var best: FieldMatch? = null
-        for ((formIndex, form) in name.forms.withIndex()) {
-            val spans = glob.match(form.compact) ?: continue
-            val ranges = if (formIndex == 0) form.rangesOf(spans) else emptyList()
-            val first = spans.firstOrNull()?.first ?: 0
-            val found = FieldMatch(MatchTier.Glob, role, fieldIndex, form.wordIndexAt(first), first, ranges)
+        for (form in name.forms) {
+            val start = glob.startOfMatch(form.compact) ?: continue
+            val found = FieldMatch(MatchTier.Glob, role, form.wordIndexAt(start), start)
             if (best == null || found.isBetterThan(best)) best = found
         }
         return best
@@ -50,7 +46,7 @@ internal object NameMatcher {
 
     private fun packageName(text: String, form: NameForm): Hit? =
         if (text.length >= MIN_WEAK_LENGTH && form.compact.startsWith(text)) {
-            Hit(MatchTier.PackageName, 0, 0, emptyList())
+            Hit(MatchTier.PackageName, 0, 0)
         } else {
             null
         }
@@ -58,9 +54,9 @@ internal object NameMatcher {
     private fun bestTier(text: String, form: NameForm, isApp: Boolean): Hit? {
         val name = form.compact
         return when {
-            name == text -> Hit(MatchTier.Exact, 0, 0, listOf(name.indices))
+            name == text -> Hit(MatchTier.Exact, 0, 0)
 
-            name.startsWith(text) -> Hit(MatchTier.Prefix, 0, 0, listOf(text.indices))
+            name.startsWith(text) -> Hit(MatchTier.Prefix, 0, 0)
 
             else ->
                 wordStart(text, form)
@@ -84,7 +80,7 @@ internal object NameMatcher {
         var best: Hit? = null
         if (name.length - text.length in -tolerance..tolerance) {
             val distance = editDistance(0, name.length)
-            if (distance <= tolerance) best = Hit(MatchTier.Typo, 0, 0, listOf(name.indices), distance)
+            if (distance <= tolerance) best = Hit(MatchTier.Typo, 0, 0, distance)
         }
         for (word in 0 until form.wordCount) {
             val start = form.wordStartAt(word)
@@ -92,7 +88,7 @@ internal object NameMatcher {
             val length = minOf(end - start, text.length + tolerance)
             val distance = if (length <= 0) tolerance + 1 else editDistance(start, length)
             if (distance <= tolerance && (best == null || distance < best.distance)) {
-                best = Hit(MatchTier.Typo, word, start, listOf(start until start + length), distance)
+                best = Hit(MatchTier.Typo, word, start, distance)
             }
         }
         return best
@@ -102,7 +98,7 @@ internal object NameMatcher {
         for (word in 1 until form.wordCount) {
             val start = form.wordStartAt(word)
             if (form.compact.startsWith(text, start)) {
-                return Hit(MatchTier.WordStart, word, start, listOf(start until start + text.length))
+                return Hit(MatchTier.WordStart, word, start)
             }
         }
         return null
@@ -111,52 +107,37 @@ internal object NameMatcher {
     private fun initials(text: String, form: NameForm): Hit? {
         if (text.length < MIN_INITIALS_LENGTH) return null
         for (first in 0 until form.wordCount) {
-            val spans = ArrayList<IntRange>()
-            if (consumeInitials(text, form, first, 0, spans)) {
-                return Hit(MatchTier.Initials, first, form.wordStartAt(first), spans)
+            if (consumeInitials(text, form, first, 0)) {
+                return Hit(MatchTier.Initials, first, form.wordStartAt(first))
             }
         }
         return null
     }
 
-    private fun consumeInitials(
-        text: String,
-        form: NameForm,
-        word: Int,
-        from: Int,
-        spans: MutableList<IntRange>,
-    ): Boolean {
+    private fun consumeInitials(text: String, form: NameForm, word: Int, from: Int): Boolean {
         if (from == text.length) return true
         if (word >= form.wordCount) return false
-        val start = form.wordStartAt(word)
-        for (option in form.initialsAt(word)) {
-            if (!text.startsWith(option, from)) continue
-            spans += start until start + option.length
-            if (consumeInitials(text, form, word + 1, from + option.length, spans)) return true
-            spans.removeAt(spans.lastIndex)
+        return form.initialsAt(word).any { option ->
+            text.startsWith(option, from) && consumeInitials(text, form, word + 1, from + option.length)
         }
-        return false
     }
 
     private fun substring(text: String, form: NameForm): Hit? {
         if (text.length < MIN_WEAK_LENGTH) return null
         val at = form.compact.indexOf(text)
         if (at < 0) return null
-        return Hit(MatchTier.Substring, form.wordIndexAt(at), at, listOf(at until at + text.length))
+        return Hit(MatchTier.Substring, form.wordIndexAt(at), at)
     }
 
     private fun lettersInOrder(text: String, form: NameForm): Hit? {
         val name = form.compact
         if (text.length < MIN_WEAK_LENGTH || name.isEmpty() || name[0] != text[0]) return null
-        val spans = ArrayList<IntRange>(text.length)
-        spans += 0..0
         var last = 0
         for (i in 1 until text.length) {
             last = name.indexOf(text[i], last + 1)
             if (last < 0) return null
-            spans += last..last
         }
         if (last + 1 > LETTERS_IN_ORDER_SPAN_FACTOR * text.length) return null
-        return Hit(MatchTier.LettersInOrder, 0, 0, spans)
+        return Hit(MatchTier.LettersInOrder, 0, 0)
     }
 }

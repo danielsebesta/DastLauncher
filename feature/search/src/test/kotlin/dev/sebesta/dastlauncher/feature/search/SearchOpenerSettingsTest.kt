@@ -55,7 +55,7 @@ class SearchOpenerSettingsTest {
             subtitle = "Settings",
             usageKey = usageKey,
         ),
-        FieldMatch(MatchTier.Exact, FieldRole.Shown, 0, 0, 0, emptyList()),
+        FieldMatch(MatchTier.Exact, FieldRole.Shown, 0, 0),
         usage = 0.0,
     )
 

@@ -92,13 +92,6 @@ class ScriptMarksTest {
     }
 
     @Test
-    fun `highlighting maps kept marks back to the text`() {
-        val form = withTransliteration.index("हिन्दी").forms.first()
-        assertEquals(0, form.sourceStartAt(0))
-        assertEquals("हिन्दी".length, form.sourceEndAt(form.compact.length - 1))
-    }
-
-    @Test
     fun `without transliteration a non latin name is still found as written`() {
         assertEquals("हिन्दी", compact("हिन्दी", withoutTransliteration))
         assertEquals("ガ", compact("ガ", withoutTransliteration))

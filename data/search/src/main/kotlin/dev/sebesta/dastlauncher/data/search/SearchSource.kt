@@ -2,15 +2,15 @@ package dev.sebesta.dastlauncher.data.search
 
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 
-enum class SearchSource(val minTextLength: Int, val blockCap: Int?, val isStreaming: Boolean = false) {
+enum class SearchSource(val minTextLength: Int, val blockCap: Int?) {
     Commands(minTextLength = 1, blockCap = SearchCommand.entries.size),
     Apps(minTextLength = 1, blockCap = 6),
     Tools(minTextLength = 1, blockCap = 4),
     Shortcuts(minTextLength = 2, blockCap = 3),
     Settings(minTextLength = 2, blockCap = 2),
-    Contacts(minTextLength = 2, blockCap = 3, isStreaming = true),
-    Calendar(minTextLength = 2, blockCap = 3, isStreaming = true),
-    Files(minTextLength = 3, blockCap = 3, isStreaming = true),
+    Contacts(minTextLength = 2, blockCap = 3),
+    Calendar(minTextLength = 2, blockCap = 3),
+    Files(minTextLength = 3, blockCap = 3),
     TypedValues(minTextLength = 1, blockCap = null),
     Web(minTextLength = 1, blockCap = null),
     ;

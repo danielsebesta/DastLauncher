@@ -22,12 +22,12 @@ class TextNormalizer(private val transliterator: LatinTransliterator? = null) {
     }
 
     fun index(text: String): IndexedName {
-        val written = buildForm(text, trackSource = true)
+        val written = buildForm(text)
         val forms = ArrayList<NameForm>(2)
         forms += written
         val latin = if (transliterator != null && hasNonLatinLetter(text)) transliterate(text) else null
         if (latin != null) {
-            val form = buildForm(latin, trackSource = false)
+            val form = buildForm(latin)
             if (form.compact.isNotEmpty() && form.compact != written.compact) forms += form
         }
         return IndexedName(text, forms)
@@ -39,10 +39,8 @@ class TextNormalizer(private val transliterator: LatinTransliterator? = null) {
         null
     }
 
-    private fun buildForm(text: String, trackSource: Boolean): NameForm {
+    private fun buildForm(text: String): NameForm {
         val compact = StringBuilder(text.length)
-        val sourceStarts = if (trackSource) IntList() else null
-        val sourceEnds = if (trackSource) IntList() else null
         val wordStarts = IntList()
         var previous = CharClass.Separator
         var i = 0
@@ -50,13 +48,12 @@ class TextNormalizer(private val transliterator: LatinTransliterator? = null) {
             val cp = text.codePointAt(i)
             val length = Character.charCount(cp)
             if (isMark(cp)) {
-                sourceEnds?.setLast(i + length)
                 i += length
                 continue
             }
             val end = if (keepsMarksOf(cp)) endOfCluster(text, i + length) else i + length
             val start = compact.length
-            val current = append(compact, text, i, end, sourceStarts, sourceEnds)
+            val current = append(compact, text, i, end)
             val first = start == 0
             if (current != CharClass.Separator && startsWord(previous, current, nextClass(text, end), first)) {
                 wordStarts.add(start)
@@ -66,23 +63,10 @@ class TextNormalizer(private val transliterator: LatinTransliterator? = null) {
         }
         val value = compact.toString()
         val starts = wordStarts.toArray()
-        return NameForm(
-            compact = value,
-            wordStarts = starts,
-            initials = initialsOf(value, starts),
-            sourceStarts = sourceStarts?.toArray() ?: IntArray(0),
-            sourceEnds = sourceEnds?.toArray() ?: IntArray(0),
-        )
+        return NameForm(compact = value, wordStarts = starts, initials = initialsOf(value, starts))
     }
 
-    private fun append(
-        compact: StringBuilder,
-        text: String,
-        from: Int,
-        to: Int,
-        sourceStarts: IntList?,
-        sourceEnds: IntList?,
-    ): CharClass {
+    private fun append(compact: StringBuilder, text: String, from: Int, to: Int): CharClass {
         val cp = text.codePointAt(from)
         val reading = if (keepsMarksOf(cp)) composition(text, from, to) else fold(cp)
         var j = 0
@@ -90,8 +74,6 @@ class TextNormalizer(private val transliterator: LatinTransliterator? = null) {
             val part = reading.codePointAt(j)
             if (Character.isLetterOrDigit(part) || isMark(part)) {
                 compact.appendCodePoint(Character.toLowerCase(part))
-                sourceStarts?.add(from)
-                sourceEnds?.add(to)
             }
             j += Character.charCount(part)
         }

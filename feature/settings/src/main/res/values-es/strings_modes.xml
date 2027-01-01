@@ -54,7 +54,7 @@
   <string name="settings_mode_delete_scheduled">Si eliminas el modo %1$s, también se borrará su programación y se desvinculará cualquier etiqueta NFC asociada.</string>
   <string name="settings_mode_save">Guardar</string>
   <string name="backup_section_modes">Modos</string>
-  <string name="settings_search_synonyms_modes">modos, perfiles, modo trabajo, noche, fin de semana, concentración, rutinas</string>
+  <string name="settings_search_synonyms_modes">modos, perfiles, modo trabajo, noche, fin de semana, concentración, rutinas, detox, desintoxicación digital, apps que distraen</string>
   <string name="settings_search_synonyms_modes_automatic">automático, programación, nfc, desfijar, fijar, manual</string>
   <string name="settings_search_synonyms_mode_add">añadir modo, nuevo modo, crear modo</string>
   <string name="settings_search_synonyms_mode_name">nombre del modo, renombrar modo</string>

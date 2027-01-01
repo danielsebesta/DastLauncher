@@ -55,7 +55,7 @@
   <string name="home_mode_pinned">Režim %1$s je připnutý. Pokud chcete režimy přepínat podle plánu nebo přes NFC, zvolte „Automaticky“.</string>
   <string name="home_mode_switcher">Režim: %1$s</string>
   <string name="backup_section_modes">Režimy</string>
-  <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, režimy, profily, pracovní režim, večer, víkend, soustředění, rutiny</string>
+  <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, režimy, profily, pracovní režim, večer, víkend, soustředění, rutiny, detox, rušivé aplikace</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automaticky, plán, odepnout, připnout, ručně</string>
   <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode, přidat režim, nový režim, vytvořit režim</string>
   <string name="settings_search_synonyms_mode_name">mode name, rename mode, název režimu, přejmenovat režim</string>

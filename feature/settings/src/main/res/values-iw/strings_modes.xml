@@ -54,7 +54,7 @@
     <string name="home_mode_pinned">מצב %1$s מוצמד. כדי לחזור להפעלה לפי לוח זמנים או תג NFC, בחרו ״אוטומטי״.</string>
     <string name="home_mode_switcher">מצב: %1$s</string>
     <string name="backup_section_modes">מצבים</string>
-    <string name="settings_search_synonyms_modes">מצבים, פרופילים, מצב עבודה, ערב, סוף שבוע, פוקוס, שגרות</string>
+    <string name="settings_search_synonyms_modes">מצבים, פרופילים, מצב עבודה, ערב, סוף שבוע, פוקוס, שגרות, דיטוקס, גמילה דיגיטלית, אפליקציות מסיחות דעת</string>
     <string name="settings_search_synonyms_modes_automatic">אוטומטי, לוח זמנים, nfc, ביטול הצמדה, הצמדה, ידני</string>
     <string name="settings_search_synonyms_mode_add">הוספת מצב, מצב חדש, יצירת מצב</string>
     <string name="settings_search_synonyms_mode_name">שם מצב, שינוי שם מצב</string>

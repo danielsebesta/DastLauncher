@@ -53,7 +53,7 @@
     <string name="home_mode_pinned">A(z) %1$s rögzítve van. Az ütemezés és az NFC használatához válassza az Automatikus lehetőséget.</string>
     <string name="home_mode_switcher">Mód: %1$s</string>
     <string name="backup_section_modes">Módok</string>
-    <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, módok, profilok, munkahelyi mód, este, hétvége, fókusz, rutinok</string>
+    <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, módok, profilok, munkahelyi mód, este, hétvége, fókusz, rutinok, detox, digitális detox, figyelemelterelő alkalmazások</string>
     <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatikus, ütemezés, nfc, rögzítés feloldása, rögzítés, kézi</string>
     <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode, mód hozzáadása, új mód, mód létrehozása</string>
     <string name="settings_search_synonyms_mode_name">mode name, rename mode, mód neve, mód átnevezése</string>

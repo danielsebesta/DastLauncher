@@ -52,6 +52,18 @@ internal class SettingsSearchTest {
     }
 
     @Test
+    @Config(qualifiers = "cs")
+    fun distractingAppsFindTheModesInCzech() {
+        assertEquals(listOf(SearchableSetting.Modes), search("rušivé aplikace"))
+    }
+
+    @Test
+    @Config(qualifiers = "ar")
+    fun distractingAppsFindTheModesInArabic() {
+        assertEquals(listOf(SearchableSetting.Modes), search("تطبيقات مشتتة"))
+    }
+
+    @Test
     fun aTitleMatchComesBeforeAMatchElsewhere() {
         assertEquals(SearchableSetting.IconContrast, search("contrast").first())
         assertTrue(SearchableSetting.PitchBlack in search("dark"))

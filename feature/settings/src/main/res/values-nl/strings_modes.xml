@@ -53,7 +53,7 @@
     <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies ‘Automatisch’ om het schema en NFC te gebruiken.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="backup_section_modes">Modi</string>
-    <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, modi, profielen, werkmodus, avond, weekend, focus, routines</string>
+    <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, modi, profielen, werkmodus, avond, weekend, focus, routines, detox, digitale detox, afleidende apps</string>
     <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatisch, schema, nfc, loszetten, vastzetten, handmatig</string>
     <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode, modus toevoegen, nieuwe modus, modus maken</string>
     <string name="settings_search_synonyms_mode_name">mode name, rename mode, modusnaam, modus hernoemen</string>

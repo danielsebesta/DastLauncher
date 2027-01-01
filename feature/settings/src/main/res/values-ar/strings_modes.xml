@@ -57,7 +57,7 @@
     <string name="home_mode_pinned">وضع %1$s مثبّت. اختر «تلقائي» لاستخدام الجدول وبطاقة NFC.</string>
     <string name="home_mode_switcher">الوضع: %1$s</string>
     <string name="backup_section_modes">الأوضاع</string>
-    <string name="settings_search_synonyms_modes">أوضاع، ملفات تعريف، وضع العمل، المساء، عطلة نهاية الأسبوع، تركيز، روتين</string>
+    <string name="settings_search_synonyms_modes">أوضاع، ملفات تعريف، وضع العمل، المساء، عطلة نهاية الأسبوع، تركيز، روتين، ديتوكس، تطبيقات مشتتة للانتباه</string>
     <string name="settings_search_synonyms_modes_automatic">تلقائي، جدول، nfc، إلغاء التثبيت، تثبيت، يدوي</string>
     <string name="settings_search_synonyms_mode_add">إضافة وضع، وضع جديد، إنشاء وضع</string>
     <string name="settings_search_synonyms_mode_name">اسم الوضع، إعادة تسمية الوضع</string>

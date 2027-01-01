@@ -179,7 +179,15 @@ A note that repeats the title is left out. A row has no values joined with dots,
     - Without such modes, "No mode" only removes the pin.
     - The end of "No mode" and of a focus timer is checked against the clock at least once a minute while the phone is awake, so sleep does not delay it.
 
-    **Leaving a mode.** On Home and in Settings, a choice that ends a mode that hides apps first shows the breathing pause of the "Pause before opening" setting, for as long as that setting says. "Skip pause" and "Leave anyway" go on, "Not now", Back and Home keep the mode. If the mode ends or changes during the pause, the pause closes and the choice is dropped. This includes a mode pinned without a timer (maintainer decision, 2027-01-01). There is no pause for a mode that hides no apps, for picking the same mode again, or for "Follow schedule" while the schedule of the mode is running, because the mode stays on.
+    **Leaving a mode.** On Home and in Settings, a choice that ends a mode that hides apps first shows the breathing pause of the "Pause before opening" setting, for as long as that setting says. The pause cannot be skipped: "Leave mode" works only when it ends. "Stay in mode", Back and Home keep the mode. If the mode ends or changes during the pause, the pause closes and the choice is dropped. This includes a mode pinned without a timer (maintainer decision, 2027-01-01). There is no pause for a mode that hides no apps, for picking the same mode again, or for "Follow schedule" while the schedule of the mode is running, because the mode stays on.
+
+    **The breathing pause** (maintainer decision, 2027-01-01) is the same before a flagged app and before leaving a mode.
+    - It lasts whole breaths of about 5 s. A breath opens for 44 % of its time, holds for 6 % and closes for 50 %.
+    - Three Material shapes (soft burst, flower, cookie) grow out of circles and turn against each other. The outer ones follow the inner one 140 ms and 280 ms later. At the end the flower springs half open.
+    - Short taps come faster and stronger with the inhale, and fade with the exhale. A confirming tap ends the pause. They follow the haptics setting and need no permission.
+    - "Open app" or "Leave mode" fills as the time passes. Until it is full it is disabled, and TalkBack reads how long is left.
+    - There is no "Skip pause". "Not now" or "Stay in mode" is always available.
+    - With reduced motion the flower stands still; the words, the taps and the button go on.
 25f.3. **Distracting apps** (maintainer decision, 2026-12-31). Android has no category for most of these apps, so the app has its own list of package names (`DistractingApps`). It works offline and is written for DastLauncher, not copied from another project.
     - The templates start with the installed ones hidden: social networks, short videos, video streaming, and open-source clients of the same services. The template says how many, for example "Hides 6 apps". Nothing is stored before "Save".
     - "Hidden in this mode" shows them first, under "Often distracting", for every mode. WhatsApp, Messenger, Telegram and Discord are there too, but no template hides them, because people need them to reach each other. A search shows one list without headings.

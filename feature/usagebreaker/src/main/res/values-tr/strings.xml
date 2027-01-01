@@ -2,18 +2,13 @@
 <resources>
     <string name="usagebreaker_title">%1$s öncesinde kısa bir mola</string>
     <string name="usagebreaker_finished">Artık %1$s uygulamasını açabilirsiniz</string>
-    <string name="usagebreaker_message">Açmadan önce bir nefes alın.</string>
     <string name="usagebreaker_breathe_in">Nefes alın</string>
     <string name="usagebreaker_breathe_out">Nefes verin</string>
-    <string name="usagebreaker_seconds_remaining">%1$d</string>
-    <string name="usagebreaker_progress">%1$s açılmadan önce kısa bir bekleme</string>
-    <string name="usagebreaker_open_anyway">Yine de aç</string>
-    <string name="usagebreaker_open_anyway_waiting">%1$d sn sonra kullanılabilir</string>
-    <string name="usagebreaker_skip_pause">Beklemeyi atla</string>
+    <string name="usagebreaker_open">Uygulamayı aç</string>
+    <string name="usagebreaker_waiting">%1$d sn sonra kullanılabilir</string>
     <string name="usagebreaker_not_now">Şimdi değil</string>
   <string name="usagebreaker_leave_title">%1$s modundan çıkmadan önce kısa bir mola</string>
   <string name="usagebreaker_leave_finished">Artık %1$s modundan çıkabilirsiniz</string>
-  <string name="usagebreaker_leave_message">Bu moddan çıkmadan önce bir nefes alın.</string>
-  <string name="usagebreaker_leave_progress">%1$s modundan çıkmadan önce kısa bir bekleme</string>
-  <string name="usagebreaker_leave_anyway">Yine de çık</string>
+  <string name="usagebreaker_leave">Moddan çık</string>
+  <string name="usagebreaker_stay">Modda kal</string>
 </resources>

@@ -2,18 +2,13 @@
 <resources>
   <string name="usagebreaker_title">רגע לפני %1$s</string>
   <string name="usagebreaker_finished">עכשיו אפשר לפתוח את %1$s</string>
-  <string name="usagebreaker_message">קחו נשימה לפני פתיחת האפליקציה.</string>
   <string name="usagebreaker_breathe_in">שאיפה</string>
   <string name="usagebreaker_breathe_out">נשיפה</string>
-  <string name="usagebreaker_seconds_remaining">%1$d</string>
-  <string name="usagebreaker_progress">השהיה לפני %1$s</string>
-  <string name="usagebreaker_open_anyway">פתיחה בכל זאת</string>
-  <string name="usagebreaker_open_anyway_waiting">זמין בעוד %1$d שנ׳</string>
-  <string name="usagebreaker_skip_pause">דילוג על ההשהיה</string>
+  <string name="usagebreaker_open">פתיחת האפליקציה</string>
+  <string name="usagebreaker_waiting">זמין בעוד %1$d שנ׳</string>
   <string name="usagebreaker_not_now">לא עכשיו</string>
   <string name="usagebreaker_leave_title">רגע לפני יציאה ממצב %1$s</string>
   <string name="usagebreaker_leave_finished">אפשר לצאת עכשיו ממצב %1$s</string>
-  <string name="usagebreaker_leave_message">נשמו רגע לפני היציאה מהמצב.</string>
-  <string name="usagebreaker_leave_progress">השהיה לפני יציאה ממצב %1$s</string>
-  <string name="usagebreaker_leave_anyway">לצאת בכל זאת</string>
+  <string name="usagebreaker_leave">יציאה מהמצב</string>
+  <string name="usagebreaker_stay">להישאר במצב</string>
 </resources>

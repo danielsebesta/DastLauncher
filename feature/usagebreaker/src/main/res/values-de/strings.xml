@@ -2,18 +2,13 @@
 <resources>
   <string name="usagebreaker_title">Kurz innehalten vor %1$s</string>
   <string name="usagebreaker_finished">Du kannst %1$s jetzt öffnen</string>
-  <string name="usagebreaker_message">Atme einmal tief durch, bevor du die App öffnest.</string>
   <string name="usagebreaker_breathe_in">Einatmen</string>
   <string name="usagebreaker_breathe_out">Ausatmen</string>
-  <string name="usagebreaker_seconds_remaining">%1$d</string>
-  <string name="usagebreaker_progress">Pause vor %1$s</string>
-  <string name="usagebreaker_open_anyway">Trotzdem öffnen</string>
-  <string name="usagebreaker_open_anyway_waiting">In %1$d Sek. verfügbar</string>
-  <string name="usagebreaker_skip_pause">Pause überspringen</string>
+  <string name="usagebreaker_open">App öffnen</string>
+  <string name="usagebreaker_waiting">In %1$d Sek. verfügbar</string>
   <string name="usagebreaker_not_now">Jetzt nicht</string>
   <string name="usagebreaker_leave_title">Kurz innehalten vor dem Beenden des Modus %1$s</string>
   <string name="usagebreaker_leave_finished">Du kannst den Modus %1$s jetzt beenden</string>
-  <string name="usagebreaker_leave_message">Atme durch, bevor du den Modus beendest.</string>
-  <string name="usagebreaker_leave_progress">Pause vor dem Beenden des Modus %1$s</string>
-  <string name="usagebreaker_leave_anyway">Trotzdem beenden</string>
+  <string name="usagebreaker_leave">Modus beenden</string>
+  <string name="usagebreaker_stay">Im Modus bleiben</string>
 </resources>

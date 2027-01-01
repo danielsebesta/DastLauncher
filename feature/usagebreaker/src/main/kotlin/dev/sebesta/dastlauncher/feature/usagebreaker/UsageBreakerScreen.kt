@@ -1,23 +1,20 @@
 package dev.sebesta.dastlauncher.feature.usagebreaker
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,23 +22,17 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreathPhase
 
@@ -50,6 +41,7 @@ fun UsageBreakerScreen(
     state: UsageBreakerUiState,
     onEvent: (UsageBreakerEvent) -> Unit,
     modifier: Modifier = Modifier,
+    motion: BreathMotion = BreathMotion.Still(openness = 0f),
 ) {
     BackHandler { onEvent(UsageBreakerEvent.NotNow) }
     ExpressiveMotion {
@@ -59,158 +51,93 @@ fun UsageBreakerScreen(
                     .fillMaxSize()
                     .statusBarsPadding()
                     .navigationBarsPadding()
-                    .padding(Spacing.ExtraLarge)
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(rememberScrollState())
+                    .padding(Spacing.ExtraLarge),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                if (state.canOpenAnyway) Spacer(modifier = Modifier.weight(1f))
-                PauseHeading(state)
-                if (!state.canOpenAnyway) PauseCountdown(state)
-                Spacer(modifier = Modifier.weight(1f))
-                Spacer(modifier = Modifier.height(Spacing.ExtraLarge))
-                PauseActions(state, onEvent)
+                PauseTitle(state)
+                Spacer(Modifier.weight(1f))
+                BreathBloom(
+                    motion = motion,
+                    finished = state.isFinished,
+                    modifier = Modifier
+                        .padding(vertical = Spacing.Large)
+                        .widthIn(max = UsageBreakerTokens.BloomMaxSize)
+                        .fillMaxWidth()
+                        .aspectRatio(1f)
+                        .testTag(UsageBreakerTestTags.BLOOM),
+                )
+                BreathGuide(state)
+                Spacer(Modifier.weight(1f))
+                PauseActions(state, motion, onEvent)
             }
         }
     }
 }
 
 @Composable
-private fun PauseHeading(state: UsageBreakerUiState) {
-    val title = if (state.canOpenAnyway) state.reason.finished else state.reason.title
-    Text(
-        text = stringResource(title, state.appLabel),
-        style = MaterialTheme.typography.headlineSmall,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.semantics {
-            heading()
-            if (state.canOpenAnyway) liveRegion = LiveRegionMode.Polite
-        },
-    )
-}
-
-@Composable
-private fun PauseCountdown(state: UsageBreakerUiState) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+private fun PauseTitle(state: UsageBreakerUiState) {
+    Crossfade(
+        targetState = state.isFinished,
+        animationSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
+        label = "pause title",
+    ) { finished ->
         Text(
-            text = stringResource(state.reason.message),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            text = stringResource(if (finished) state.reason.finished else state.reason.title, state.appLabel),
+            style = MaterialTheme.typography.headlineMediumEmphasized.copy(lineBreak = LineBreak.Heading),
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = Spacing.Small),
-        )
-        BreathCircle(state)
-        Text(
-            text = stringResource(
-                if (state.breathPhase == BreathPhase.Inhale) {
-                    R.string.usagebreaker_breathe_in
-                } else {
-                    R.string.usagebreaker_breathe_out
-                },
-            ),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        val progressDescription = stringResource(state.reason.progress, state.appLabel)
-        val secondsDescription = stringResource(R.string.usagebreaker_seconds_remaining, state.remainingSeconds)
-        LinearProgressIndicator(
-            progress = { state.progress },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = Spacing.Large)
-                .semantics {
-                    contentDescription = progressDescription
-                    stateDescription = secondsDescription
-                    progressBarRangeInfo = ProgressBarRangeInfo(state.progress, 0f..1f)
-                },
-        )
-        Text(
-            text = progressDescription,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = Spacing.Small),
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.Large).semantics {
+                heading()
+                if (finished) liveRegion = LiveRegionMode.Polite
+            },
         )
     }
 }
 
 @Composable
-private fun PauseActions(state: UsageBreakerUiState, onEvent: (UsageBreakerEvent) -> Unit) {
-    val waitingDescription = stringResource(R.string.usagebreaker_open_anyway_waiting, state.remainingSeconds)
-    Column {
-        Button(
+private fun BreathGuide(state: UsageBreakerUiState) {
+    Crossfade(
+        targetState = state.breathPhase.takeUnless { state.isFinished },
+        animationSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
+        modifier = Modifier.padding(vertical = Spacing.Large),
+        label = "breath guide",
+    ) { phase ->
+        Text(
+            text = when (phase) {
+                BreathPhase.Inhale -> stringResource(R.string.usagebreaker_breathe_in)
+                BreathPhase.Exhale -> stringResource(R.string.usagebreaker_breathe_out)
+                null -> ""
+            },
+            style = MaterialTheme.typography.headlineSmallEmphasized,
+            color = MaterialTheme.colorScheme.primary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().semantics {
+                if (phase != null) liveRegion = LiveRegionMode.Polite
+            },
+        )
+    }
+}
+
+@Composable
+private fun PauseActions(state: UsageBreakerUiState, motion: BreathMotion, onEvent: (UsageBreakerEvent) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+        WaitingButton(
+            text = stringResource(state.reason.goOn),
+            remainingSeconds = state.remainingSeconds,
+            enabled = state.isFinished,
+            progress = motion::progress,
             onClick = { onEvent(UsageBreakerEvent.OpenAnyway) },
-            enabled = state.canOpenAnyway,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = Sizes.MinTouchTarget)
-                .semantics {
-                    if (!state.canOpenAnyway) {
-                        stateDescription = waitingDescription
-                    }
-                },
-        ) {
-            Text(text = stringResource(state.reason.goOn))
-        }
-        if (!state.canOpenAnyway) {
-            TextButton(
-                onClick = { onEvent(UsageBreakerEvent.OpenAnyway) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = Sizes.MinTouchTarget)
-                    .padding(top = Spacing.Small),
-            ) {
-                Text(text = stringResource(R.string.usagebreaker_skip_pause))
-            }
-        }
+        )
         TextButton(
             onClick = { onEvent(UsageBreakerEvent.NotNow) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = Sizes.MinTouchTarget)
-                .padding(top = Spacing.Small),
-        ) {
-            Text(text = stringResource(R.string.usagebreaker_not_now))
-        }
-    }
-}
-
-@Composable
-private fun BreathCircle(state: UsageBreakerUiState) {
-    Box(
-        modifier = Modifier
-            .padding(vertical = Spacing.ExtraExtraLarge)
-            .heightIn(min = UsageBreakerTokens.BreathCircleMinHeight)
-            .fillMaxWidth(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            modifier = Modifier
-                .testTag(UsageBreakerTestTags.BREATH_CIRCLE)
-                .sizeIn(minWidth = UsageBreakerTokens.BreathCircle, minHeight = UsageBreakerTokens.BreathCircle)
-                .squareAtLeast()
-                .graphicsLayer {
-                    scaleX = state.breathScale
-                    scaleY = state.breathScale
-                }
-                .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
-            contentAlignment = Alignment.Center,
+            modifier = Modifier.fillMaxWidth().heightIn(min = UsageBreakerTokens.ActionHeight),
         ) {
             Text(
-                text = stringResource(R.string.usagebreaker_seconds_remaining, state.remainingSeconds),
-                style = MaterialTheme.typography.displayMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier
-                    .padding(Spacing.Large)
-                    .semantics { liveRegion = LiveRegionMode.Polite },
+                text = stringResource(state.reason.stay),
+                style = MaterialTheme.typography.titleMediumEmphasized,
             )
         }
     }
-}
-
-private fun Modifier.squareAtLeast(): Modifier = layout { measurable, constraints ->
-    val natural = measurable.measure(constraints)
-    val side = maxOf(natural.width, natural.height).coerceAtMost(minOf(constraints.maxWidth, constraints.maxHeight))
-    val placeable = measurable.measure(constraints.copy(minWidth = side, minHeight = side))
-    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
 
 @Preview(widthDp = 360, heightDp = 720)
@@ -221,12 +148,11 @@ private fun UsageBreakerScreenPreview() {
             state = UsageBreakerUiState(
                 appLabel = "News",
                 remainingSeconds = 3,
-                progress = 0.4f,
-                canOpenAnyway = false,
+                isFinished = false,
                 breathPhase = BreathPhase.Inhale,
-                breathScale = 1.05f,
             ),
             onEvent = {},
+            motion = BreathMotion.Still(openness = 1f, progress = 0.4f),
         )
     }
 }

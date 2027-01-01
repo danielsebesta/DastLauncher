@@ -13,6 +13,8 @@ enum class DastHaptic {
 
     Snap,
 
+    Breath,
+
     Success,
 
     Error,
@@ -38,6 +40,7 @@ internal fun DastHaptic.toFeedbackType(): HapticFeedbackType = when (this) {
     DastHaptic.GestureThreshold -> HapticFeedbackType.GestureThresholdActivate
     DastHaptic.LongPress -> HapticFeedbackType.LongPress
     DastHaptic.Snap -> HapticFeedbackType.SegmentTick
+    DastHaptic.Breath -> HapticFeedbackType.SegmentFrequentTick
     DastHaptic.Success -> HapticFeedbackType.Confirm
     DastHaptic.Error -> HapticFeedbackType.Reject
 }

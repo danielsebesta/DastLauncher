@@ -10,10 +10,11 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - A Detox mode that starts with your distracting apps hidden, such as Instagram, TikTok and YouTube. Work and Evening suggest the same apps.
 - The list of apps to hide in a mode puts often distracting apps first.
 - Under the date, Home shows when the current mode ends, for example "Detox until 2:00 PM". Tap it to change the mode.
-- Before you leave a mode that hides apps, DastLauncher pauses for a breath. You can skip it.
+- Before you leave a mode that hides apps, DastLauncher pauses for a breath, on Home and in Settings.
 - You can resize the widget in an app's popup or in a folder. Hold it and choose Resize.
 
 ### Changed
+- The pause before an app opens is a real breathing exercise: a flower opens and closes, and you feel the breath as soft taps. It can no longer be skipped.
 - Modes have a "No mode" choice. It shows the normal Home until the next mode starts, even during a schedule.
 - "Automatic" is now called "Follow schedule" or "Follow Do Not Disturb", and shows only when a mode uses one of them.
 - The widget in an app's popup or in a folder fills the width of the card.

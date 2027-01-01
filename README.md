@@ -46,6 +46,19 @@
 
 <table>
   <tr>
+    <td width="33%" valign="top"><img src="docs/assets/readme/home.webp" alt="Home with a wallpaper, music and favorites"></td>
+    <td width="33%" valign="top"><img src="docs/assets/readme/detox.webp" alt="The same Home in Detox mode, black and gray"></td>
+    <td width="33%" valign="top"><img src="docs/assets/readme/breathing.webp" alt="A flower that opens and closes with your breath before you leave Detox mode"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Home</sub></td>
+    <td align="center"><sub>Detox mode</sub></td>
+    <td align="center"><sub>A breath before you leave it</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td width="33%" valign="top"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_dast_button.png" alt="Dast Button actions"></td>
     <td width="33%" valign="top"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_app_sheet.png" alt="App sheet"></td>
     <td width="33%" valign="top"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_appearance.png" alt="Themed icons in the Soft burst shape, colored from the wallpaper"></td>
@@ -72,6 +85,7 @@ It's pre-1.0: defaults change and things occasionally break. Bug reports with lo
 - Search for apps, contacts, shortcuts and device settings, with a calculator, unit and time zone conversion, and `/commands`
 - Resizable widgets, widget stacks, clock replacement, full-screen widgets
 - Wallpaper colors, light, dark and pure black themes, icon shapes, icon packs, custom fonts
+- Modes that change Home by schedule, Do Not Disturb or NFC tag, with a Detox mode, a monochrome look and a breathing pause
 - Work profile and Private Space
 - Local backups, encrypted with AES-256-GCM when you set a password
 - TalkBack, text up to 200%, right-to-left layouts, and a tap alternative for every gesture

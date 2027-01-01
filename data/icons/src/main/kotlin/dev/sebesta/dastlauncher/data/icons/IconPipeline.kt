@@ -445,7 +445,6 @@ internal class IconPipeline @Inject constructor(
                 else -> RenderStep.Done(renderPlatform(request, monochromeLayer = false))
             }
 
-        @Suppress("CyclomaticComplexMethod")
         private fun renderPlatform(request: IconRequest, monochromeLayer: Boolean): RenderedIcon? {
             val conversion = stored.conversion
             val drawable = platformDrawable()

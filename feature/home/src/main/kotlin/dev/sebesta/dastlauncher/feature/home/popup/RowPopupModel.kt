@@ -20,7 +20,6 @@ import kotlin.time.Duration.Companion.milliseconds
 
 private val ShortcutReadWait = 150.milliseconds
 
-@Suppress("TooManyFunctions")
 internal class RowPopupModel(
     private val data: RowPopupData,
     private val scope: CoroutineScope,

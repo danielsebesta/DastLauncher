@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Kies de apps voor je startscherm. Sommige standaardapps zijn misschien al aangevinkt. Je kunt je keuze altijd wijzigen.</string>
   <string name="onboarding_picker_suggestions">Voorgesteld</string>
   <string name="onboarding_picker_search">Apps zoeken</string>
-  <string name="onboarding_setup_card_customisation_title">Maak het je eigen</string>
-  <string name="onboarding_setup_card_customisation_message">Wijzig het thema en de pictogramvorm in Instellingen.</string>
-  <string name="onboarding_setup_card_features_title">Functies aanzetten</string>
-  <string name="onboarding_setup_card_features_message">In de instellingen kun je de zoekfunctie, widgets, gebaren en de bovenbalk aanpassen.</string>
-  <string name="onboarding_setup_card_accessibility_title">Toegankelijkheidsdienst</string>
-  <string name="onboarding_setup_card_accessibility_message">Deze dienst is alleen nodig om je scherm met een gebaar te vergrendelen. De dienst leest je scherm niet en staat standaard uit.</string>
-  <string name="onboarding_setup_card_open_settings">Instellingen openen</string>
-  <string name="onboarding_setup_card_dismiss">Sluiten</string>
   <string name="onboarding_picker_loading">Apps laden…</string>
   <string name="onboarding_picker_no_match">Geen apps gevonden</string>
   <plurals name="onboarding_picker_selected">

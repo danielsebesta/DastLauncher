@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Scegli le app per la schermata Home. Alcune potrebbero essere già selezionate. Puoi cambiare idea quando vuoi.</string>
   <string name="onboarding_picker_suggestions">Suggerite</string>
   <string name="onboarding_picker_search">Cerca app</string>
-  <string name="onboarding_setup_card_customisation_title">Personalizzalo</string>
-  <string name="onboarding_setup_card_customisation_message">Cambia tema e forma delle icone in Impostazioni.</string>
-  <string name="onboarding_setup_card_features_title">Attiva le funzioni</string>
-  <string name="onboarding_setup_card_features_message">Personalizza ricerca, widget, gesti e intestazione nelle Impostazioni.</string>
-  <string name="onboarding_setup_card_accessibility_title">Servizio di accessibilità</string>
-  <string name="onboarding_setup_card_accessibility_message">Serve solo per il gesto «Blocca schermo». Non legge mai il contenuto dello schermo ed è disattivato per impostazione predefinita.</string>
-  <string name="onboarding_setup_card_open_settings">Apri impostazioni</string>
-  <string name="onboarding_setup_card_dismiss">Ignora</string>
   <string name="onboarding_picker_loading">Caricamento app…</string>
   <string name="onboarding_picker_no_match">Nessuna app corrispondente</string>
   <plurals name="onboarding_picker_selected">

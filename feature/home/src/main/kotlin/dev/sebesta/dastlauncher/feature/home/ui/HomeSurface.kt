@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -50,15 +47,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
-import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.motion.HomeMotionDefaults
 import dev.sebesta.dastlauncher.core.designsystem.motion.rememberExpressiveOverscrollEffect
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
-import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.input.currentLauncherKeyHost
 import dev.sebesta.dastlauncher.core.ui.input.sendsSectionKeysBeforeScrolling
@@ -82,7 +75,6 @@ internal fun HomeSurface(
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
-    setupCards: (@Composable () -> Unit)? = null,
     contentDirection: LayoutDirection = LayoutDirection.Ltr,
 ) {
     val viewConfiguration = LocalViewConfiguration.current
@@ -157,7 +149,7 @@ internal fun HomeSurface(
                 onSwipeCancel = { motion?.onVerticalDragCancel() },
             ),
     ) {
-        HomeBody(scene, environment, onEvent, header, onHeaderHeight, widget, setupCards, contentDirection, pull)
+        HomeBody(scene, environment, onEvent, header, onHeaderHeight, widget, contentDirection, pull)
         ScrimPanes(scene, backIsIdle, onEvent)
         ReorderControls(scene.state, contentDirection, onEvent)
     }
@@ -171,7 +163,6 @@ private fun BoxScope.HomeBody(
     header: @Composable () -> Unit,
     onHeaderHeight: (Int) -> Unit,
     widget: (@Composable (WidgetSlotState) -> Unit)?,
-    setupCards: (@Composable () -> Unit)?,
     contentDirection: LayoutDirection,
     pull: OverscrollEffect?,
 ) {
@@ -192,7 +183,6 @@ private fun BoxScope.HomeBody(
                     scene = scene,
                     environment = environment,
                     onEvent = onEvent,
-                    setupCards = setupCards,
                     hasWidget = widget != null,
                     contentDirection = contentDirection,
                     modifier = if (listTransition.active) {
@@ -212,7 +202,7 @@ private fun BoxScope.HomeBody(
                 AzClosePhase.Dropping -> Modifier.homeDropLayer(listTransition, dropOffsetPx)
                 AzClosePhase.Idle -> Modifier
             }
-            ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection, pull, layer)
+            ColumnPane(scene, environment, onEvent, widget, contentDirection, pull, layer)
         }
         InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
     }
@@ -263,7 +253,6 @@ private fun ColumnPane(
     environment: RowEnvironment,
     onEvent: (HomeEvent) -> Unit,
     widget: (@Composable (WidgetSlotState) -> Unit)?,
-    setupCards: (@Composable () -> Unit)?,
     contentDirection: LayoutDirection,
     pull: OverscrollEffect?,
     modifier: Modifier = Modifier,
@@ -286,7 +275,7 @@ private fun ColumnPane(
                 sections = state.sections,
                 onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
                 profileRows = rememberProfileRows(state, onEvent),
-                card = leadingCard(state, scene.gestures, onEvent, setupCards),
+                card = leadingCard(state, scene.gestures, onEvent),
                 showList = column.listOpen,
                 widget = widget?.let { slot ->
                     { ColumnWidget(horizontalPadding, scene.gestures.widgetPicture) { slot(widgetSlot) } }
@@ -331,7 +320,6 @@ private fun HomeRestPane(
     scene: HomeScene,
     environment: RowEnvironment,
     onEvent: (HomeEvent) -> Unit,
-    setupCards: (@Composable () -> Unit)?,
     hasWidget: Boolean,
     contentDirection: LayoutDirection,
     modifier: Modifier = Modifier,
@@ -356,7 +344,7 @@ private fun HomeRestPane(
                 sections = state.sections,
                 onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
                 profileRows = profileRows,
-                card = leadingCard(state, scene.gestures, onEvent, setupCards, tracked = false),
+                card = leadingCard(state, scene.gestures, onEvent, tracked = false),
                 showList = false,
                 widget = if (hasWidget) {
                     { WidgetStandIn(with(density) { widgetHeight.toDp() }, scene.gestures.widgetPicture) }
@@ -421,13 +409,11 @@ private fun leadingCard(
     state: HomeUiState.Ready,
     gestures: HomeGestures,
     onEvent: (HomeEvent) -> Unit,
-    setupCards: (@Composable () -> Unit)?,
     tracked: Boolean = true,
 ): (@Composable () -> Unit)? {
     val media = state.mediaCard
     val suggestion = state.musicSuggestion
-    val hasLeadingState = media != null || suggestion != null || state.showNotHomeCard
-    if (!hasLeadingState && setupCards == null) return null
+    if (media == null && suggestion == null && !state.showNotHomeCard) return null
     return {
         Column {
             media?.let { card ->
@@ -455,9 +441,6 @@ private fun leadingCard(
                     onSetAsHome = { onEvent(HomeEvent.SetAsHomeRequested) },
                     onDismiss = { onEvent(HomeEvent.NotHomeCardDismissed) },
                 )
-            }
-            setupCards?.let { cards ->
-                Box(Modifier.verticalPaddingWhenShown(Spacing.Small)) { cards() }
             }
         }
     }

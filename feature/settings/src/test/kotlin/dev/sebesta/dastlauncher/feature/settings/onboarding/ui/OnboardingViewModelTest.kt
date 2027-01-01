@@ -109,7 +109,7 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun finishingEndsTheFirstRunWithoutShowingSettingsAndLeavesNoTips() = runTest {
+    fun finishingEndsTheFirstRunWithoutShowingSettings() = runTest {
         val preferences = FakeOnboardingPreferences()
         val viewModel = viewModel(preferences)
 
@@ -117,7 +117,6 @@ class OnboardingViewModelTest {
         advanceUntilIdle()
 
         assertTrue(preferences.isFinishedNow)
-        assertEquals(SetupCard.entries.toSet(), preferences.dismissedSetupCards.first())
         assertTrue(viewModel.uiState.value is OnboardingUiState.Wizard)
         assertEquals(WizardProgress(), progress.saved)
         assertEquals("a clean install has no news", 6, seenChangelog.version)

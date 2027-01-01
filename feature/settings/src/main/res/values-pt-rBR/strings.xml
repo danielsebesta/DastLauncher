@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Escolha os apps da tela inicial. Alguns já podem estar marcados. Você pode mudar a seleção a qualquer momento.</string>
   <string name="onboarding_picker_suggestions">Sugeridos</string>
   <string name="onboarding_picker_search">Pesquisar apps</string>
-  <string name="onboarding_setup_card_customisation_title">Deixe do seu jeito</string>
-  <string name="onboarding_setup_card_customisation_message">Mude o tema e o formato dos ícones nas Configurações.</string>
-  <string name="onboarding_setup_card_features_title">Ativar recursos</string>
-  <string name="onboarding_setup_card_features_message">Personalize pesquisa, widgets, gestos e cabeçalho nas Configurações.</string>
-  <string name="onboarding_setup_card_accessibility_title">Serviço de acessibilidade</string>
-  <string name="onboarding_setup_card_accessibility_message">Usado só para o gesto opcional de bloquear a tela. Nunca lê sua tela e vem desativado.</string>
-  <string name="onboarding_setup_card_open_settings">Abrir configurações</string>
-  <string name="onboarding_setup_card_dismiss">Dispensar</string>
   <string name="onboarding_picker_loading">Carregando apps…</string>
   <string name="onboarding_picker_no_match">Nenhum app encontrado</string>
   <plurals name="onboarding_picker_selected">

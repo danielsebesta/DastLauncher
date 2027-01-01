@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Ana ekranınız için favorilerinizi seçin. Bazı temel uygulamalar önceden seçilmiş olabilir. Listeyi istediğiniz zaman değiştirebilirsiniz.</string>
     <string name="onboarding_picker_suggestions">Önerilenler</string>
     <string name="onboarding_picker_search">Uygulama ara</string>
-    <string name="onboarding_setup_card_customisation_title">Kişiselleştirin</string>
-    <string name="onboarding_setup_card_customisation_message">Tema ve simge şeklini Ayarlar’dan değiştirin.</string>
-    <string name="onboarding_setup_card_features_title">Özellikleri açın</string>
-    <string name="onboarding_setup_card_features_message">Aramayı, widget’ları, hareketleri ve başlığı Ayarlar’dan özelleştirebilirsiniz.</string>
-    <string name="onboarding_setup_card_accessibility_title">Erişilebilirlik hizmeti</string>
-    <string name="onboarding_setup_card_accessibility_message">Yalnızca ekranı bir hareketle kilitlemek isterseniz gerekir. Varsayılan olarak kapalıdır ve ekrandaki içeriği hiçbir zaman okumaz.</string>
-    <string name="onboarding_setup_card_open_settings">Ayarları aç</string>
-    <string name="onboarding_setup_card_dismiss">Kapat</string>
     <string name="onboarding_picker_loading">Uygulamalar yükleniyor…</string>
     <string name="onboarding_picker_no_match">Eşleşen uygulama yok</string>
     <plurals name="onboarding_picker_selected">

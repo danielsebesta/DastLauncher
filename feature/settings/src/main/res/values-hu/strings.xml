@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Válasszon kedvenceket a kezdőképernyőre. Néhány alapalkalmazás már be lehet jelölve. A listát bármikor módosíthatja.</string>
   <string name="onboarding_picker_suggestions">Javasolt</string>
   <string name="onboarding_picker_search">Alkalmazások keresése</string>
-  <string name="onboarding_setup_card_customisation_title">Szabja személyre</string>
-  <string name="onboarding_setup_card_customisation_message">A témát és az ikonok formáját a Beállításokban módosíthatja.</string>
-  <string name="onboarding_setup_card_features_title">Funkciók bekapcsolása</string>
-  <string name="onboarding_setup_card_features_message">Szabja testre a keresést, a widgeteket, a kézmozdulatokat és a fejlécet a Beállításokban.</string>
-  <string name="onboarding_setup_card_accessibility_title">Kisegítő szolgáltatás</string>
-  <string name="onboarding_setup_card_accessibility_message">Csak akkor kell, ha kézmozdulattal szeretné lezárni a képernyőt. Alapértelmezés szerint ki van kapcsolva, és soha nem olvassa a képernyő tartalmát.</string>
-  <string name="onboarding_setup_card_open_settings">Beállítások megnyitása</string>
-  <string name="onboarding_setup_card_dismiss">Elvetés</string>
   <string name="onboarding_picker_loading">Alkalmazások betöltése…</string>
   <string name="onboarding_picker_no_match">Nincs egyező alkalmazás</string>
   <plurals name="onboarding_picker_selected">

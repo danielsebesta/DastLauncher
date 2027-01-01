@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">اختر تطبيقات لشاشتك الرئيسية. قد تجد بعض التطبيقات الأساسية محدّدة مسبقًا. يمكنك تغيير اختيارك في أي وقت.</string>
   <string name="onboarding_picker_suggestions">المقترحة</string>
   <string name="onboarding_picker_search">البحث في التطبيقات</string>
-  <string name="onboarding_setup_card_customisation_title">خصّصه ليناسبك</string>
-  <string name="onboarding_setup_card_customisation_message">غيّر المظهر وشكل الأيقونة في الإعدادات.</string>
-  <string name="onboarding_setup_card_features_title">تفعيل الميزات</string>
-  <string name="onboarding_setup_card_features_message">خصّص البحث والأدوات والإيماءات وما يظهر أعلى الشاشة الرئيسية من الإعدادات.</string>
-  <string name="onboarding_setup_card_accessibility_title">خدمة إمكانية الوصول</string>
-  <string name="onboarding_setup_card_accessibility_message">هذه الخدمة متوقفة افتراضيًا. إذا فعّلتها، فلن تُستخدم إلا لقفل الشاشة بإيماءة. لا تطّلع أبدًا على محتوى الشاشة.</string>
-  <string name="onboarding_setup_card_open_settings">فتح الإعدادات</string>
-  <string name="onboarding_setup_card_dismiss">تجاهل</string>
   <string name="onboarding_picker_loading">جارٍ تحميل التطبيقات…</string>
   <string name="onboarding_picker_no_match">لا توجد تطبيقات مطابقة</string>
   <plurals name="onboarding_picker_selected">

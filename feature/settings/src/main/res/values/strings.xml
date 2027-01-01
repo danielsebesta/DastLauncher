@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Choose apps for your home screen. Some may already be selected. You can change your picks anytime.</string>
   <string name="onboarding_picker_suggestions">Suggested</string>
   <string name="onboarding_picker_search">Search apps</string>
-  <string name="onboarding_setup_card_customisation_title">Make it yours</string>
-  <string name="onboarding_setup_card_customisation_message">Change the theme and icon shape in Settings.</string>
-  <string name="onboarding_setup_card_features_title">Turn features on</string>
-  <string name="onboarding_setup_card_features_message">Customize search, widgets, gestures, and the header in Settings.</string>
-  <string name="onboarding_setup_card_accessibility_title">Accessibility service</string>
-  <string name="onboarding_setup_card_accessibility_message">The accessibility service only locks the screen with a gesture. It\'s off by default and never reads your screen.</string>
-  <string name="onboarding_setup_card_open_settings">Open settings</string>
-  <string name="onboarding_setup_card_dismiss">Dismiss</string>
   <string name="onboarding_picker_loading">Loading apps…</string>
   <string name="onboarding_picker_no_match">No matching apps</string>
   <plurals name="onboarding_picker_selected">

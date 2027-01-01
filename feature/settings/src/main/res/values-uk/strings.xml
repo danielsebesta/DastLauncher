@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Виберіть додатки для головного екрана. Деякі основні додатки вже можуть бути позначені. Вибір можна змінити будь-коли.</string>
   <string name="onboarding_picker_suggestions">Рекомендовані</string>
   <string name="onboarding_picker_search">Пошук додатків</string>
-  <string name="onboarding_setup_card_customisation_title">Налаштуйте вигляд</string>
-  <string name="onboarding_setup_card_customisation_message">Тему й форму значків можна змінити в налаштуваннях.</string>
-  <string name="onboarding_setup_card_features_title">Увімкніть функції</string>
-  <string name="onboarding_setup_card_features_message">У налаштуваннях можна змінити параметри пошуку, віджетів, жестів і заголовка.</string>
-  <string name="onboarding_setup_card_accessibility_title">Служба спеціальних можливостей</string>
-  <string name="onboarding_setup_card_accessibility_message">Потрібна лише для блокування екрана жестом. Не зчитує вміст екрана й за замовчуванням вимкнена.</string>
-  <string name="onboarding_setup_card_open_settings">Відкрити налаштування</string>
-  <string name="onboarding_setup_card_dismiss">Відхилити</string>
   <string name="onboarding_picker_loading">Завантаження додатків…</string>
   <string name="onboarding_picker_no_match">Немає відповідних додатків</string>
   <plurals name="onboarding_picker_selected">

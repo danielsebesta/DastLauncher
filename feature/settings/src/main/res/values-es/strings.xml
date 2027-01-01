@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Elige las apps de tu pantalla principal. Puede que algunas ya estén marcadas. Puedes cambiar la selección cuando quieras.</string>
   <string name="onboarding_picker_suggestions">Sugeridas</string>
   <string name="onboarding_picker_search">Buscar apps</string>
-  <string name="onboarding_setup_card_customisation_title">Hazlo tuyo</string>
-  <string name="onboarding_setup_card_customisation_message">Cambia el tema y la forma de los iconos en Ajustes.</string>
-  <string name="onboarding_setup_card_features_title">Activa funciones</string>
-  <string name="onboarding_setup_card_features_message">Configura la búsqueda, los widgets, los gestos y el encabezado en Ajustes.</string>
-  <string name="onboarding_setup_card_accessibility_title">Servicio de accesibilidad</string>
-  <string name="onboarding_setup_card_accessibility_message">Solo se usa para el gesto opcional de bloquear la pantalla. Nunca lee la pantalla y está desactivado de forma predeterminada.</string>
-  <string name="onboarding_setup_card_open_settings">Abrir ajustes</string>
-  <string name="onboarding_setup_card_dismiss">Descartar</string>
   <string name="onboarding_picker_loading">Cargando apps…</string>
   <string name="onboarding_picker_no_match">Ninguna app coincide</string>
   <plurals name="onboarding_picker_selected">

@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Wybierz aplikacje na ekran główny. Niektóre podstawowe aplikacje mogą już być zaznaczone. Wybór możesz zmienić w każdej chwili.</string>
   <string name="onboarding_picker_suggestions">Sugerowane</string>
   <string name="onboarding_picker_search">Szukaj aplikacji</string>
-  <string name="onboarding_setup_card_customisation_title">Dostosuj wygląd</string>
-  <string name="onboarding_setup_card_customisation_message">Motyw i kształt ikon zmienisz w Ustawieniach.</string>
-  <string name="onboarding_setup_card_features_title">Włącz funkcje</string>
-  <string name="onboarding_setup_card_features_message">W ustawieniach możesz dostosować wyszukiwanie, widgety, gesty i nagłówek.</string>
-  <string name="onboarding_setup_card_accessibility_title">Usługa ułatwień dostępu</string>
-  <string name="onboarding_setup_card_accessibility_message">Służy tylko do blokowania ekranu gestem. Nie odczytuje zawartości ekranu i jest domyślnie wyłączona.</string>
-  <string name="onboarding_setup_card_open_settings">Otwórz ustawienia</string>
-  <string name="onboarding_setup_card_dismiss">Odrzuć</string>
   <string name="onboarding_picker_loading">Wczytywanie aplikacji…</string>
   <string name="onboarding_picker_no_match">Brak pasujących aplikacji</string>
   <plurals name="onboarding_picker_selected">

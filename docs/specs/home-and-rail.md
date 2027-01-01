@@ -46,7 +46,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 3. The column's **top line** is where its first item starts at rest.
     - It is 4 dp under the header's measured bottom, whatever the header holds (a one-line or two-line clock, the date, the slot, any font scale). Home therefore stacks from the header down with no reserved gap (maintainer decision, 2026-12-14, replacing the fixed line a third of the way down).
     - The last header line has 2 dp under it, the header 4 dp, and a row has 8 dp of space above its icon. With the line height of the text, the visible free space between the last header line and the first icon is about 28 dp, the lower end of the design brief's 28–40 dp.
-    - An empty slot above the favorites (setup cards, media card, widget) takes no height and no padding.
+    - An empty slot above the favorites (media card, widget) takes no height and no padding.
     - **Reason for the choice:** with 32 dp under the measured bottom, plus setup-card padding drawn with no card, the visible gap measured 69 dp on a phone (polish audit, 2026-12-15).
     - The header starts 112 dp under the status-bar inset: a 32 dp margin (design brief section 1) and the default offset of 80 dp, which brings the clock closer to the thumb (maintainer decision, 2026-12-30). In a window shorter than 480 dp the margin is 8 dp and the default offset is 0. It is left-aligned with the rows (rule 6) and, like the column, is the same for both thumb sides. It is a reserved slot that the glance header fills ([glance-header.md](glance-header.md)).
     - Everything above the header is bare wallpaper: no title, no bar and nothing in the status-bar inset.
@@ -413,10 +413,9 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
 - When home comes back because the screen turned on (unlocking, or waking with no lock), it is drawn settled, with nothing replayed.
 - The first start of Home, and a recreation after a rotation, are drawn settled.
 - On a cold start, the system splash screen stays until:
-    - Home has its stored state;
-    - the setup cards know which ones were dismissed; and
+    - Home has its stored state; and
     - the icons for the favorites and suggested apps on the first screen (at most 12) are ready in the shape and colors they are shown in.
-- It stays at most 1 s, and then leaves without its exit animation. So the first frame drawn is the finished Home: no loading spinner, no letter standing in for a favorite's icon, and no setup card that was already dismissed (maintainer request, 2026-12-21).
+- It stays at most 1 s, and then leaves without its exit animation. So the first frame drawn is the finished Home: no loading spinner, and no letter standing in for a favorite's icon (maintainer request, 2026-12-21).
 - Reason: fading in from nothing looked like a blink on every return and every unlock (maintainer feedback, 2026-12-20).
 
 ### 2.7 App sheet and Row popup requests

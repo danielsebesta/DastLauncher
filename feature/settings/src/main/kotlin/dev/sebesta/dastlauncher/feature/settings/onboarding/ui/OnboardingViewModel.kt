@@ -98,7 +98,6 @@ class OnboardingViewModel @Inject internal constructor(
         val state = wizard.value ?: return
         if (!state.revisit) {
             leaving.value = true
-            SetupCard.entries.forEach(preferences::dismissSetupCard)
             preferences.markFinished()
             viewModelScope.launch { seenChangelog.markSeen(version.versionCode()) }
             progressStore.clear()

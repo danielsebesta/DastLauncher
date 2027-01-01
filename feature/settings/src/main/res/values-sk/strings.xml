@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Najbežnejšie aplikácie sú už vybrané v časti Navrhované. Výber si upravte, kedykoľvek ho môžete zmeniť.</string>
   <string name="onboarding_picker_suggestions">Navrhované</string>
   <string name="onboarding_picker_search">Hľadať aplikácie</string>
-  <string name="onboarding_setup_card_customisation_title">Prispôsobte si vzhľad</string>
-  <string name="onboarding_setup_card_customisation_message">Motív a tvar ikon zmeníte v Nastaveniach.</string>
-  <string name="onboarding_setup_card_features_title">Zapnite funkcie</string>
-  <string name="onboarding_setup_card_features_message">Vyhľadávanie, widgety, gestá a hlavičku si môžete upraviť v Nastaveniach.</string>
-  <string name="onboarding_setup_card_accessibility_title">Služba zjednodušenia ovládania</string>
-  <string name="onboarding_setup_card_accessibility_message">Služba zjednodušenia ovládania slúži len na zamknutie obrazovky gestom. Obsah obrazovky nečíta. Predvolene je vypnutá.</string>
-  <string name="onboarding_setup_card_open_settings">Otvoriť nastavenia</string>
-  <string name="onboarding_setup_card_dismiss">Zavrieť</string>
   <string name="onboarding_picker_loading">Načítavajú sa aplikácie…</string>
   <string name="onboarding_picker_no_match">Nenašli sa žiadne aplikácie</string>
   <plurals name="onboarding_picker_selected">

@@ -44,7 +44,6 @@ fun HomeRoute(
     header: @Composable () -> Unit = {},
     onAddWidget: (() -> Unit)? = null,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
-    setupCards: (@Composable () -> Unit)? = null,
     popupWidgets: PopupWidgets? = null,
     summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
 ) {
@@ -77,7 +76,6 @@ fun HomeRoute(
         modifier = modifier,
         header = header,
         widget = widget,
-        setupCards = setupCards,
         popupWidgets = popupWidgets,
         loadIconPackPreview = viewModel::loadIconPackPreview,
         loadShortcutIcon = viewModel::loadShortcutIcon,

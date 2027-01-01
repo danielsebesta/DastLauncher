@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -21,20 +21,14 @@ internal class SharedPreferencesOnboardingPreferencesTest {
     }
 
     @Test
-    fun aDismissedCardStaysDismissedInANewInstance() = runTest {
-        val first = SharedPreferencesOnboardingPreferences(context)
+    fun aFinishedGuideStaysFinishedInANewInstance() = runTest {
+        SharedPreferencesOnboardingPreferences(context).markFinished()
 
-        first.dismissSetupCard(SetupCard.Features)
-
-        assertEquals(setOf(SetupCard.Features), first.dismissedSetupCards.first())
-        assertEquals(
-            setOf(SetupCard.Features),
-            SharedPreferencesOnboardingPreferences(context).dismissedSetupCards.first(),
-        )
+        assertTrue(SharedPreferencesOnboardingPreferences(context).isFinished.first())
     }
 
     @Test
-    fun nothingIsDismissedOnAFreshInstall() = runTest {
-        assertTrue(SharedPreferencesOnboardingPreferences(context).dismissedSetupCards.first().isEmpty())
+    fun theGuideIsNotFinishedOnAFreshInstall() = runTest {
+        assertFalse(SharedPreferencesOnboardingPreferences(context).isFinished.first())
     }
 }

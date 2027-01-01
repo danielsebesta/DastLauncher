@@ -111,14 +111,6 @@
   <string name="onboarding_picker_message">Choisissez vos favoris. Certaines applis de base peuvent déjà être cochées. Vous pourrez modifier votre choix à tout moment.</string>
   <string name="onboarding_picker_suggestions">Suggérées</string>
   <string name="onboarding_picker_search">Rechercher des applis</string>
-  <string name="onboarding_setup_card_customisation_title">À votre image</string>
-  <string name="onboarding_setup_card_customisation_message">Modifiez le thème et la forme des icônes dans les paramètres.</string>
-  <string name="onboarding_setup_card_features_title">Choisissez les fonctions à activer</string>
-  <string name="onboarding_setup_card_features_message">Personnalisez la recherche, les widgets, les gestes et l\'en-tête dans les paramètres.</string>
-  <string name="onboarding_setup_card_accessibility_title">Service d\'accessibilité</string>
-  <string name="onboarding_setup_card_accessibility_message">Ce service sert uniquement à verrouiller l\'écran d\'un geste. Il ne lit jamais le contenu de l\'écran et reste désactivé par défaut.</string>
-  <string name="onboarding_setup_card_open_settings">Ouvrir les paramètres</string>
-  <string name="onboarding_setup_card_dismiss">Ignorer</string>
   <string name="onboarding_picker_loading">Chargement des applis…</string>
   <string name="onboarding_picker_no_match">Aucune appli correspondante</string>
   <plurals name="onboarding_picker_selected">

@@ -8,6 +8,9 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.DoNotDisturbOn
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,6 +36,7 @@ import dev.sebesta.dastlauncher.core.model.ScheduleDaysKind
 import dev.sebesta.dastlauncher.core.model.automation
 import dev.sebesta.dastlauncher.core.model.summaryTokens
 import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewButton
+import dev.sebesta.dastlauncher.core.ui.modes.ModeRowIcon
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
@@ -149,6 +153,7 @@ private fun ModeInUseCards(
                 selected = state.manualModeId == LauncherModes.NO_MODE ||
                     (automation == ModeAutomation.None && state.manualModeId == null),
                 highlighted = highlight == SearchableSetting.ModesAutomatic || highlight == SearchableSetting.Modes,
+                leadingContent = { ModeRowIcon(Icons.Outlined.Home) },
                 onClick = { onPinMode(LauncherModes.NO_MODE) },
             )
         }
@@ -176,6 +181,15 @@ private fun ModeInUseCards(
                     ),
                     summary = automaticSummary,
                     selected = state.manualModeId == null,
+                    leadingContent = {
+                        ModeRowIcon(
+                            if (automation == ModeAutomation.DoNotDisturb) {
+                                Icons.Outlined.DoNotDisturbOn
+                            } else {
+                                Icons.Outlined.Schedule
+                            },
+                        )
+                    },
                     onClick = onAutomatic,
                 )
             }

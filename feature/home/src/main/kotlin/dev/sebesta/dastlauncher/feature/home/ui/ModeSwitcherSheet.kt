@@ -9,12 +9,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DoNotDisturbOn
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,6 +34,7 @@ import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ModeAutomation
 import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewButton
+import dev.sebesta.dastlauncher.core.ui.modes.ModeRowIcon
 import dev.sebesta.dastlauncher.core.ui.rememberClockTime
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.ModeOption
@@ -150,6 +155,7 @@ internal fun ModeSwitcherContent(
                     SettingsRadioRow(
                         title = stringResource(state.automation.followLabel()),
                         selected = state.manualModeId == null,
+                        leadingContent = { ModeRowIcon(state.automation.followIcon()) },
                         onClick = { onChoose(null) },
                     )
                 }
@@ -164,8 +170,14 @@ private fun NoModeRow(state: ModeSwitcherState, automatic: Boolean, onChoose: (S
         title = stringResource(R.string.home_mode_none),
         summary = stringResource(R.string.home_mode_none_summary).takeIf { automatic },
         selected = state.manualModeId == LauncherModes.NO_MODE || (!automatic && state.activeModeId == null),
+        leadingContent = { ModeRowIcon(Icons.Outlined.Home) },
         onClick = { onChoose(LauncherModes.NO_MODE) },
     )
+}
+
+private fun ModeAutomation.followIcon(): ImageVector = when (this) {
+    ModeAutomation.DoNotDisturb -> Icons.Outlined.DoNotDisturbOn
+    else -> Icons.Outlined.Schedule
 }
 
 private fun ModeAutomation.followLabel(): Int = when (this) {

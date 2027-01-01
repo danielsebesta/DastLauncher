@@ -2,12 +2,8 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -21,7 +17,6 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -211,19 +206,11 @@ fun ModesAnimatedContent(
     list: @Composable () -> Unit,
     editor: @Composable (LauncherMode) -> Unit,
 ) {
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    val reducedMotion = DastTheme.reducedMotion
     AnimatedContent(
         targetState = editing,
-        transitionSpec = {
-            if (reducedMotion) {
-                EnterTransition.None togetherWith ExitTransition.None
-            } else {
-                (fadeIn(effects) + slideInVertically(spatial) { it / SLIDE_DIVISOR }) togetherWith
-                    (fadeOut(effects) + slideOutVertically(spatial) { it / SLIDE_DIVISOR })
-            }
-        },
+        transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+        contentKey = { it?.id },
         label = "modesListEditor",
     ) { target ->
         if (target == null) list() else editor(target)
@@ -237,4 +224,3 @@ internal fun localeDayOrder(): List<DayOfWeek> {
 
 internal const val MINUTES_PER_HOUR: Int = 60
 private const val DAYS_PER_WEEK: Int = 7
-private const val SLIDE_DIVISOR: Int = 8

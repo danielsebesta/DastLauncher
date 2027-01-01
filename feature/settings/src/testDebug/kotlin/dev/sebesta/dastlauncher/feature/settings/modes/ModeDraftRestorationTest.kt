@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.LauncherMode
@@ -73,6 +75,19 @@ internal class ModeDraftRestorationTest {
         restoration.emulateSavedInstanceStateRestore()
 
         row("Maps").assertIsOn()
+    }
+
+    @Test
+    fun theNameKeepsTheFocusWhileTyping() {
+        val name = composeRule.onNode(hasSetTextAction())
+        name.performTextClearance()
+        name.performTextInput("W")
+        composeRule.waitForIdle()
+        name.assertIsFocused()
+
+        name.performTextInput("ork")
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Work").assertIsFocused()
     }
 
     private fun row(label: String) = composeRule.onNode(hasText(label) and isToggleable())

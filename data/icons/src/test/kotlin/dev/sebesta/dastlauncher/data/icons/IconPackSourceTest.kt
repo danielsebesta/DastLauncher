@@ -14,7 +14,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [36])
 class IconPackSourceTest {
     private val platform = FakeIconPackPlatform()
-    private val source = IconPackSource(platform, Dispatchers.Unconfined)
+    private val source = IconPackSource(platform, Dispatchers.Unconfined, unwritableFilterCache())
     private val high = InstalledIconPack("pack.high", versionCode = 1, lastUpdateTime = 10, themed = false)
     private val themed = InstalledIconPack("pack.themed", versionCode = 3, lastUpdateTime = 30, themed = true)
 

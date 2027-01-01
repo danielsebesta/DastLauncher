@@ -46,7 +46,7 @@ class AppIconPreloaderTest {
         }
         val guard = PrivateProfileGuard(platform)
         val diskCache = IconDiskCache(dir, isPrivateProfile = guard::isPrivate)
-        val packSource = IconPackSource(FakeIconPackPlatform(), Dispatchers.Unconfined)
+        val packSource = IconPackSource(FakeIconPackPlatform(), Dispatchers.Unconfined, unwritableFilterCache())
         val pipeline = IconPipeline(
             platform = platform,
             packSource = packSource,

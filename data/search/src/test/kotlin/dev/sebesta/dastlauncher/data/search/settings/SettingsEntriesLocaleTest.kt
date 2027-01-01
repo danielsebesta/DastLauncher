@@ -8,10 +8,8 @@ import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchProvider
 import dev.sebesta.dastlauncher.data.search.SearchQuery
 import dev.sebesta.dastlauncher.data.search.SearchSource
-import dev.sebesta.dastlauncher.data.search.provider.EntryProviderFactory
+import dev.sebesta.dastlauncher.data.search.support.testEntryProviderFactory
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
-import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -39,7 +37,7 @@ internal class SettingsEntriesLocaleTest {
 
     @Test
     fun `the entries change language when the app language changes`() = runTest {
-        val provider = EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined)
+        val provider = testEntryProviderFactory()
             .create(SearchSource.Settings, context.settingsEntriesFlow())
 
         RuntimeEnvironment.setQualifiers("de")

@@ -274,7 +274,7 @@ private fun platformLoader(
     settingsRepository: FakeSettingsRepository = FakeSettingsRepository(),
 ): PlatformAppIconLoader {
     val context = ApplicationProvider.getApplicationContext<Application>()
-    val packSource = IconPackSource(packPlatform, Dispatchers.Unconfined)
+    val packSource = IconPackSource(packPlatform, Dispatchers.Unconfined, unwritableFilterCache())
     val pipeline = IconPipeline(platform, packSource)
     return PlatformAppIconLoader(
         context = context,

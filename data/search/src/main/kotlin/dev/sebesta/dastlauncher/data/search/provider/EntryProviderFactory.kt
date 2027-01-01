@@ -9,14 +9,13 @@ import dev.sebesta.dastlauncher.data.search.rank.EntryIndexer
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
-import java.util.Locale
 import javax.inject.Inject
 
 internal class EntryProviderFactory @Inject constructor(
     private val usage: UsageStore,
     private val normalizer: TextNormalizer,
     @DefaultDispatcher private val dispatcher: CoroutineDispatcher,
-    private val collation: CurrentCollation = CurrentCollation.of(Locale.getDefault()),
+    private val collation: CurrentCollation,
 ) {
     fun create(
         source: SearchSource,

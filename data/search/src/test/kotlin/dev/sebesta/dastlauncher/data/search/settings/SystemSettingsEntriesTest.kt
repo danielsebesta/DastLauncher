@@ -10,11 +10,9 @@ import dev.sebesta.dastlauncher.data.search.SearchEntry
 import dev.sebesta.dastlauncher.data.search.SearchQuery
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
-import dev.sebesta.dastlauncher.data.search.provider.EntryProviderFactory
+import dev.sebesta.dastlauncher.data.search.support.testEntryProviderFactory
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
-import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageKind
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
@@ -112,7 +110,7 @@ internal class SystemSettingsEntriesTest {
     }
 
     private suspend fun found(context: Context, text: String): List<EntryResult> =
-        EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined)
+        testEntryProviderFactory()
             .create(SearchSource.Settings, flowOf(context.entries()))
             .search(SearchQuery(text, withTransliteration))
             .first()

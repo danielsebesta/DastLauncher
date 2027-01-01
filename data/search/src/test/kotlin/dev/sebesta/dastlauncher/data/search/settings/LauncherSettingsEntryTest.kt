@@ -6,11 +6,9 @@ import dev.sebesta.dastlauncher.data.search.SearchEntry
 import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
-import dev.sebesta.dastlauncher.data.search.provider.EntryProviderFactory
+import dev.sebesta.dastlauncher.data.search.support.testEntryProviderFactory
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
-import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageKind
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
@@ -23,7 +21,7 @@ class LauncherSettingsEntryTest {
     private val czechEntry = LauncherSettingsEntry.entry("Nastavení DastLauncheru", "DastLauncher settings")
 
     private fun provider(entry: SearchEntry) =
-        EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined)
+        testEntryProviderFactory()
             .create(SearchSource.Settings, flowOf(listOf(entry)))
 
     private fun engine(entry: SearchEntry) = DefaultSearchEngine(listOf(provider(entry)), withTransliteration)

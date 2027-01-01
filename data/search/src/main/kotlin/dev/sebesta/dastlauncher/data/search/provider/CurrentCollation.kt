@@ -4,7 +4,6 @@ import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.search.settings.LocaleKeyed
 import java.text.Collator
-import java.util.Locale
 import javax.inject.Inject
 
 internal class CurrentCollation(private val collator: () -> Collator) : Comparator<String> {
@@ -14,11 +13,4 @@ internal class CurrentCollation(private val collator: () -> Collator) : Comparat
     )
 
     override fun compare(a: String, b: String): Int = collator().compare(a, b)
-
-    companion object {
-        fun of(locale: Locale): CurrentCollation {
-            val collator = Collator.getInstance(locale)
-            return CurrentCollation { collator }
-        }
-    }
 }

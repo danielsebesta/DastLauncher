@@ -12,9 +12,8 @@ import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchQuery
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutRecord
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
+import dev.sebesta.dastlauncher.data.search.support.testEntryProviderFactory
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
-import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -51,7 +50,7 @@ class ModeHiddenShortcutsTest {
     private fun TestScope.provider() = ShortcutsProvider(
         index,
         shortcuts,
-        EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined),
+        testEntryProviderFactory(),
         backgroundScope,
         activeMode,
     )

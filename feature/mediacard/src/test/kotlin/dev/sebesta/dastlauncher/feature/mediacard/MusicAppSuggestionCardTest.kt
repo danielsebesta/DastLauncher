@@ -48,11 +48,10 @@ class MusicAppSuggestionCardTest {
     }
 
     @Test
-    fun wiredSuggestionShowsTitleMessageAndBothActions() {
+    fun wiredSuggestionShowsTitleAndBothActions() {
         show(MusicAppSuggestionPreviewData.wired)
 
         compose.onNodeWithText(string(R.string.music_suggestion_title_wired)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.music_suggestion_message, "Music")).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.music_suggestion_open, "Music")).assertIsDisplayed()
         compose.onNodeWithContentDescription(string(R.string.music_suggestion_dismiss_icon)).assertIsDisplayed()
     }
@@ -62,7 +61,6 @@ class MusicAppSuggestionCardTest {
         show(MusicAppSuggestionPreviewData.bluetooth)
 
         compose.onNodeWithText(string(R.string.music_suggestion_title_bluetooth)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.music_suggestion_message, "Player")).assertIsDisplayed()
     }
 
     @Test

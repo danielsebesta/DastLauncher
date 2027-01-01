@@ -144,23 +144,16 @@ private fun HeadphonesMark() {
 
 @Composable
 private fun SuggestionText(suggestion: MusicAppSuggestion, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        Text(
-            text = stringResource(
-                when (suggestion.connection.kind) {
-                    HeadphoneKind.Wired -> R.string.music_suggestion_title_wired
-                    HeadphoneKind.Bluetooth -> R.string.music_suggestion_title_bluetooth
-                },
-            ),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            text = stringResource(R.string.music_suggestion_message, suggestion.appLabel),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
-        )
-    }
+    Text(
+        text = stringResource(
+            when (suggestion.connection.kind) {
+                HeadphoneKind.Wired -> R.string.music_suggestion_title_wired
+                HeadphoneKind.Bluetooth -> R.string.music_suggestion_title_bluetooth
+            },
+        ),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = modifier.semantics { heading() },
+    )
 }
 
 @Composable

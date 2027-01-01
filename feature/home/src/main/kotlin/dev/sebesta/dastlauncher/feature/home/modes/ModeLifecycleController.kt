@@ -6,6 +6,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ModeAnnouncement
 import dev.sebesta.dastlauncher.core.model.ModeLifecycle
@@ -40,7 +41,7 @@ import javax.inject.Singleton
 class ModeLifecycleController @Inject constructor(
     @ApplicationContext private val context: Context,
     modesStore: ModesStore,
-    overrideStore: ModesOverrideStore,
+    private val overrideStore: ModesOverrideStore,
     doNotDisturb: DoNotDisturbSource,
 ) : ActiveFocusMode {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -104,10 +105,8 @@ class ModeLifecycleController @Inject constructor(
 
     suspend fun handleBoundaryFired() {
         start()
-        if (!snapshotLoaded) {
-            val (under, manual) = triggers.first()
-            onTriggersChanged(under, manual)
-        }
+        val (under, manual) = triggers.first()
+        onTriggersChanged(under, manual)
         dispatch(ModeLifecycleEvent.BoundaryFired)
         _boundaryFired.tryEmit(Unit)
     }
@@ -120,10 +119,14 @@ class ModeLifecycleController @Inject constructor(
         if (under.doNotDisturbOn == state.doNotDisturbOn) {
             dispatch(ModeLifecycleEvent.ModesOrPinChanged, under.modes, manual)
         } else {
+            if (snapshotLoaded && under.startsModeOver(manual)) overrideStore.setManualModeId(null)
             dispatch(ModeLifecycleEvent.DoNotDisturbChanged(under.doNotDisturbOn), under.modes, manual)
             _boundaryFired.tryEmit(Unit)
         }
     }
+
+    private fun ModesUnderDoNotDisturb.startsModeOver(manual: String?): Boolean =
+        doNotDisturbOn && manual == LauncherModes.NO_MODE && modes.any { it.followsDoNotDisturb }
 
     private suspend fun dispatch(
         event: ModeLifecycleEvent,

@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.core.model.ModeEditorRules
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.withManualOverride
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
+import dev.sebesta.dastlauncher.data.settings.chooseNoMode
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -72,20 +73,33 @@ class ModesViewModel @Inject constructor(
                 current + mode
             }
             modesStore.replaceAll(next)
+            restartNoMode(next)
         }
     }
 
     fun deleteMode(modeId: String) {
         viewModelScope.launch {
             val current = loadedState()
-            modesStore.replaceAll(current.modes.filterNot { it.id == modeId })
+            val next = current.modes.filterNot { it.id == modeId }
+            modesStore.replaceAll(next)
+            restartNoMode(next)
             val override = ModeEditorRules.overrideAfterDelete(current.manualModeId, modeId)
             if (override != current.manualModeId) overrideStore.setManualModeId(override)
         }
     }
 
     fun setManualMode(modeId: String?) {
-        viewModelScope.launch { overrideStore.setManualModeId(modeId) }
+        viewModelScope.launch {
+            if (modeId == LauncherModes.NO_MODE) {
+                overrideStore.chooseNoMode(loadedState().modes)
+            } else {
+                overrideStore.setManualModeId(modeId)
+            }
+        }
+    }
+
+    private suspend fun restartNoMode(modes: List<LauncherMode>) {
+        if (overrideStore.manualModeId.first() == LauncherModes.NO_MODE) overrideStore.chooseNoMode(modes)
     }
 
     private suspend fun loadedState(): ModesUiState = state.first { it.isLoaded }

@@ -46,14 +46,9 @@
   <string name="settings_mode_nfc_off_text">Zapněte NFC, aby šel štítek přečíst.</string>
   <string name="settings_mode_nfc_open">Nastavení NFC</string>
   <string name="settings_mode_delete">Smazat režim</string>
-  <string name="settings_mode_delete_active">Režim %1$s je aktivní. Když ho smažete, režimy se zase budou přepínat automaticky.</string>
+  <string name="settings_mode_delete_active">Režim %1$s je aktivní. Smazáním ho vypnete.</string>
   <string name="settings_mode_delete_scheduled">Smazáním režimu %1$s zrušíte i jeho plán a přiřazení NFC štítku, pokud jsou nastavené.</string>
   <string name="settings_mode_save">Uložit</string>
-  <string name="home_mode_on">Zapnut režim %1$s</string>
-  <string name="home_mode_automatic">Automatické přepínání režimů</string>
-  <string name="home_mode_unknown_tag">K tomuto štítku není přiřazen žádný režim</string>
-  <string name="home_mode_pinned">Režim %1$s je připnutý. Pokud chcete režimy přepínat podle plánu nebo přes NFC, zvolte „Automaticky“.</string>
-  <string name="home_mode_switcher">Režim: %1$s</string>
   <string name="backup_section_modes">Režimy</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, režimy, profily, pracovní režim, večer, víkend, soustředění, rutiny, detox, rušivé aplikace</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automaticky, plán, odepnout, připnout, ručně</string>
@@ -82,7 +77,7 @@
   <string name="settings_modes_card_schedule">Podle plánu</string>
   <string name="settings_modes_card_schedule_text">Vyberte dny a časy, kdy má režim platit. Po jeho skončení se vrátí původní oblíbené a aplikace skryté režimem se znovu zobrazí.</string>
   <string name="settings_modes_card_tag">Nebo jedním přiložením</string>
-  <string name="settings_modes_card_tag_text">Nalepte NFC štítek do auta nebo k posteli a přiložte k němu telefon. Dalším přiložením znovu zapnete automatické přepínání režimů.</string>
+  <string name="settings_modes_card_tag_text">Nalepte NFC štítek do auta nebo k posteli a přiložte k němu telefon. Dalším přiložením režim vypnete.</string>
   <string name="settings_modes_intro_next">Další</string>
   <string name="settings_modes_intro_position">Karta %1$d z %2$d</string>
   <string name="settings_modes_group_start">Vyberte si první režim</string>
@@ -100,4 +95,8 @@
     <item quantity="many">Skryje %1$d aplikace</item>
     <item quantity="other">Skryje %1$d aplikací</item>
   </plurals>
+  <string name="settings_modes_none">Bez režimu</string>
+  <string name="settings_modes_none_summary">Dokud nezačne další režim</string>
+  <string name="settings_modes_follow_schedule">Podle plánu</string>
+  <string name="settings_modes_follow_dnd">Podle režimu Nerušit</string>
 </resources>

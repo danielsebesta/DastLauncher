@@ -99,9 +99,6 @@ class ModeAnnouncementTracker {
     }
 }
 
-fun selectedSwitcherModeId(modes: List<LauncherMode>, manualModeId: String?): String? =
-    manualModeId?.takeIf { id -> modes.any { it.id == id } }
-
 fun modeChangeForgetsReturnPosition(previous: ActiveMode?, next: ActiveMode): Boolean =
     previous != null && previous.mode?.id != next.mode?.id
 

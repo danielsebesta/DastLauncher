@@ -44,14 +44,9 @@
     <string name="settings_mode_nfc_off_text">Schalte NFC ein, um den Tag zu lesen.</string>
     <string name="settings_mode_nfc_open">NFC-Einstellungen</string>
     <string name="settings_mode_delete">Modus löschen</string>
-    <string name="settings_mode_delete_active">%1$s ist aktiv. Wenn du den Modus löschst, wechselt der Startbildschirm zurück zu „Automatisch“.</string>
+    <string name="settings_mode_delete_active">%1$s ist aktiv. Wenn du den Modus löschst, wird er beendet.</string>
     <string name="settings_mode_delete_scheduled">%1$s hat einen Zeitplan oder einen NFC-Tag. Wenn du den Modus löschst, entfernst du auch den Zeitplan und die Verknüpfung mit dem Tag.</string>
     <string name="settings_mode_save">Speichern</string>
-    <string name="home_mode_on">Modus %1$s ist aktiv</string>
-    <string name="home_mode_automatic">Modi wechseln automatisch</string>
-    <string name="home_mode_unknown_tag">Diesem Tag ist kein Modus zugeordnet</string>
-    <string name="home_mode_pinned">Modus %1$s ist angeheftet. Wähle Automatisch, um Zeitplan und NFC zu nutzen.</string>
-    <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="backup_section_modes">Modi</string>
     <string name="settings_search_synonyms_modes">modi, profile, arbeitsmodus, abend, wochenende, fokus, routinen, modes, profiles, work mode, evening, weekend, focus, routines, detox, digital detox, ablenkende apps</string>
     <string name="settings_search_synonyms_modes_automatic">automatisch, zeitplan, nfc, anheftung lösen, anheften, manuell, automatic, schedule, nfc, unpin, pin, manual</string>
@@ -78,7 +73,7 @@
     <string name="settings_modes_card_schedule">Nach deinem Tagesablauf</string>
     <string name="settings_modes_card_schedule_text">Du bestimmst die Tage und Uhrzeiten. Sobald der Modus endet, siehst du wieder deine gewohnten Favoriten und alle Apps.</string>
     <string name="settings_modes_card_tag">Oder mit einer Berührung</string>
-    <string name="settings_modes_card_tag_text">Klebe einen NFC-Tag ins Auto oder ans Bett und halte dein Smartphone daran. Halte es erneut daran, um zu „Automatisch“ zurückzukehren.</string>
+    <string name="settings_modes_card_tag_text">Klebe einen NFC-Tag ins Auto oder ans Bett und halte dein Smartphone daran. Halte es erneut daran, um den Modus zu beenden.</string>
     <string name="settings_modes_intro_next">Weiter</string>
     <string name="settings_modes_intro_position">Karte %1$d von %2$d</string>
     <string name="settings_modes_group_start">Beginne mit</string>
@@ -94,4 +89,8 @@
     <item quantity="one">Blendet %1$d App aus</item>
     <item quantity="other">Blendet %1$d Apps aus</item>
   </plurals>
+    <string name="settings_modes_none">Kein Modus</string>
+    <string name="settings_modes_none_summary">Bis der nächste Modus beginnt</string>
+    <string name="settings_modes_follow_schedule">Nach Zeitplan</string>
+    <string name="settings_modes_follow_dnd">Nach „Bitte nicht stören“</string>
 </resources>

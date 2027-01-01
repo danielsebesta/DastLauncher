@@ -14,9 +14,13 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - You can resize the widget in an app's popup or in a folder. Hold it and choose Resize.
 
 ### Changed
+- Modes have a "No mode" choice. It shows the normal Home until the next mode starts, even during a schedule.
+- "Automatic" is now called "Follow schedule" or "Follow Do Not Disturb", and shows only when a mode uses one of them.
 - The widget in an app's popup or in a folder fills the width of the card.
 
 ### Fixed
+- Search no longer opens by itself when a mode with its own background starts or ends.
+- A focus timer ends on time after the phone was asleep.
 - The list of modes says when a focus timer ends. Before, it said the mode stays on until you change it.
 - Quick actions and web apps in a folder show their own icon, not a letter.
 - The Home button closes the pause before opening an app, like any other window on Home.

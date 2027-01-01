@@ -5,9 +5,11 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.model.selectedManualModeId
 import dev.sebesta.dastlauncher.core.model.toModeEntryOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -185,8 +187,9 @@ class HomeModeOverlayTest {
     @Test
     fun `switcher radio is the pin, dangling pin reads automatic`() {
         val modes = listOf(LauncherMode("work", "Work"))
-        assertEquals("work", selectedSwitcherModeId(modes, "work"))
-        assertNull(selectedSwitcherModeId(modes, "deleted"))
-        assertNull(selectedSwitcherModeId(modes, null))
+        assertEquals("work", selectedManualModeId(modes, "work"))
+        assertNull(selectedManualModeId(modes, "deleted"))
+        assertNull(selectedManualModeId(modes, null))
+        assertEquals(LauncherModes.NO_MODE, selectedManualModeId(modes, LauncherModes.NO_MODE))
     }
 }

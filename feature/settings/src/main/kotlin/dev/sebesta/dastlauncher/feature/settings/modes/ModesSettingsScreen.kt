@@ -30,9 +30,12 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeActivation
+import dev.sebesta.dastlauncher.core.model.ModeAutomation
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ScheduleDaysKind
+import dev.sebesta.dastlauncher.core.model.automation
 import dev.sebesta.dastlauncher.core.model.summaryTokens
 import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewButton
 import dev.sebesta.dastlauncher.data.icons.AppIcon
@@ -145,14 +148,17 @@ private fun ModeInUseCards(
     val automaticSummary = state.active.mode
         ?.takeIf { state.manualModeId == null }
         ?.let { stringResource(R.string.settings_modes_summary_active, it.name) }
+    val automation = state.modes.automation()
     SettingsCardGroup {
         unindexed {
             SettingsRadioRow(
-                title = stringResource(R.string.settings_modes_automatic),
-                summary = automaticSummary,
-                selected = state.manualModeId == null,
+                title = stringResource(R.string.settings_modes_none),
+                summary = stringResource(R.string.settings_modes_none_summary)
+                    .takeIf { automation != ModeAutomation.None },
+                selected = state.manualModeId == LauncherModes.NO_MODE ||
+                    (automation == ModeAutomation.None && state.manualModeId == null),
                 highlighted = highlight == SearchableSetting.ModesAutomatic || highlight == SearchableSetting.Modes,
-                onClick = onAutomatic,
+                onClick = { onPinMode(LauncherModes.NO_MODE) },
             )
         }
         unindexed(state.modes) { mode ->
@@ -166,6 +172,22 @@ private fun ModeInUseCards(
                 },
                 onClick = { onPinMode(mode.id) },
             )
+        }
+        if (automation != ModeAutomation.None) {
+            unindexed {
+                SettingsRadioRow(
+                    title = stringResource(
+                        if (automation == ModeAutomation.DoNotDisturb) {
+                            R.string.settings_modes_follow_dnd
+                        } else {
+                            R.string.settings_modes_follow_schedule
+                        },
+                    ),
+                    summary = automaticSummary,
+                    selected = state.manualModeId == null,
+                    onClick = onAutomatic,
+                )
+            }
         }
     }
 }

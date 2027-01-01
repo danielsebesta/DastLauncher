@@ -257,8 +257,14 @@ enum class SearchableSetting(
     ),
     ModesAutomatic(
         SettingsPage.Modes,
-        R.string.settings_modes_automatic,
-        listOf(R.string.settings_modes_active, R.string.settings_modes_manual_only),
+        R.string.settings_modes_none,
+        listOf(
+            R.string.settings_modes_follow_schedule,
+            R.string.settings_modes_follow_dnd,
+            R.string.settings_modes_automatic,
+            R.string.settings_modes_active,
+            R.string.settings_modes_manual_only,
+        ),
         R.string.settings_search_synonyms_modes_automatic,
     ),
     ModeAdd(

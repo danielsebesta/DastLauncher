@@ -28,6 +28,8 @@ import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
+import dev.sebesta.dastlauncher.core.model.automation
+import dev.sebesta.dastlauncher.core.model.selectedManualModeId
 import dev.sebesta.dastlauncher.core.model.toModeEntryOrNull
 import dev.sebesta.dastlauncher.core.model.undoRefusalOrNull
 import dev.sebesta.dastlauncher.core.ui.modes.ModePreviewSource
@@ -67,6 +69,7 @@ import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.settings.chooseNoMode
 import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.data.usage.ScreenTime
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
@@ -105,7 +108,6 @@ import dev.sebesta.dastlauncher.feature.home.modes.isLeftBy
 import dev.sebesta.dastlauncher.feature.home.modes.modeChangeForgetsReturnPosition
 import dev.sebesta.dastlauncher.feature.home.modes.modeFavouriteEntries
 import dev.sebesta.dastlauncher.feature.home.modes.modeHiddenExtra
-import dev.sebesta.dastlauncher.feature.home.modes.selectedSwitcherModeId
 import dev.sebesta.dastlauncher.feature.home.modes.spliceModeFavourites
 import dev.sebesta.dastlauncher.feature.home.modes.withoutModeHidden
 import dev.sebesta.dastlauncher.feature.home.popup.NotificationCommands
@@ -558,7 +560,7 @@ class HomeViewModel @Inject internal constructor(
     private fun onModeChosen(choice: HomeEvent.ModeChosen) {
         val snapshot = modeSnapshot.value
         val modes = snapshot?.modes.orEmpty()
-        if (choice.modeId != null && modes.none { it.id == choice.modeId }) return
+        if (choice.modeId != selectedManualModeId(modes, choice.modeId)) return
         val leaves = snapshot?.active?.isLeftBy(
             chosenModeId = choice.modeId,
             modes = modes,
@@ -582,6 +584,8 @@ class HomeViewModel @Inject internal constructor(
             val modeId = choice.modeId
             if (duration != null && modeId != null) {
                 modesOverride.startTimer(modeId, duration)
+            } else if (modeId == LauncherModes.NO_MODE) {
+                modesOverride.chooseNoMode(modeSnapshot.value?.modes.orEmpty())
             } else {
                 modesOverride.setManualModeId(modeId)
             }
@@ -608,7 +612,12 @@ class HomeViewModel @Inject internal constructor(
                 tappedTagId = tagId,
             )
         ) {
-            is NfcTapResult.Activate -> nfcActiveModeId.value = result.modeId
+            is NfcTapResult.Activate -> {
+                nfcActiveModeId.value = result.modeId
+                if (snapshot.manualModeId == LauncherModes.NO_MODE) {
+                    viewModelScope.launch { modesOverride.setManualModeId(null) }
+                }
+            }
 
             NfcTapResult.ReturnToAutomatic -> nfcActiveModeId.value = null
 
@@ -1655,7 +1664,8 @@ class HomeViewModel @Inject internal constructor(
                     ModeOption(mode.id, mode.name, mode.takeIf { local.modeSwitcherOpen })
                 },
                 previewSource = stable.previewSource(local.modeSwitcherOpen, preferences),
-                manualModeId = selectedSwitcherModeId(snapshot.modes, snapshot.manualModeId),
+                automation = snapshot.modes.automation(),
+                manualModeId = selectedManualModeId(snapshot.modes, snapshot.manualModeId),
                 background = activeMode.backgroundOrWallpaper(),
                 activeModeId = activeMode?.id,
                 activeModeName = activeMode?.name,

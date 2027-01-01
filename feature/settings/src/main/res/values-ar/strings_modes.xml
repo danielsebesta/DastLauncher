@@ -48,14 +48,9 @@
     <string name="settings_mode_nfc_off_text">شغّل NFC لقراءة البطاقة.</string>
     <string name="settings_mode_nfc_open">إعدادات NFC</string>
     <string name="settings_mode_delete">حذف الوضع</string>
-    <string name="settings_mode_delete_active">وضع %1$s نشط. عند حذفه، ستعود الشاشة الرئيسية إلى «تلقائي».</string>
+    <string name="settings_mode_delete_active">وضع %1$s نشط. عند حذفه، سيتوقف.</string>
     <string name="settings_mode_delete_scheduled">يرتبط وضع %1$s بجدول أو بطاقة NFC. سيؤدي حذفه إلى إزالة الجدول وإلغاء ربط البطاقة.</string>
     <string name="settings_mode_save">حفظ</string>
-    <string name="home_mode_on">وضع %1$s مفعّل</string>
-    <string name="home_mode_automatic">الأوضاع تلقائية</string>
-    <string name="home_mode_unknown_tag">لا يوجد وضع مرتبط بهذه البطاقة</string>
-    <string name="home_mode_pinned">وضع %1$s مثبّت. اختر «تلقائي» لاستخدام الجدول وبطاقة NFC.</string>
-    <string name="home_mode_switcher">الوضع: %1$s</string>
     <string name="backup_section_modes">الأوضاع</string>
     <string name="settings_search_synonyms_modes">أوضاع، ملفات تعريف، وضع العمل، المساء، عطلة نهاية الأسبوع، تركيز، روتين، ديتوكس، تطبيقات مشتتة للانتباه</string>
     <string name="settings_search_synonyms_modes_automatic">تلقائي، جدول، nfc، إلغاء التثبيت، تثبيت، يدوي</string>
@@ -86,7 +81,7 @@
     <string name="settings_modes_card_schedule">حسب جدولك</string>
     <string name="settings_modes_card_schedule_text">يعمل الوضع في الأيام والساعات التي تختارها. وعند انتهائه، تعود قائمة المفضلة وتظهر كل التطبيقات من جديد.</string>
     <string name="settings_modes_card_tag">أو بلمسة واحدة</string>
-    <string name="settings_modes_card_tag_text">ألصق بطاقة NFC في السيارة أو بجانب السرير وقرّب هاتفك منها. قرّبه مرة أخرى للعودة إلى «تلقائي».</string>
+    <string name="settings_modes_card_tag_text">ألصق بطاقة NFC في السيارة أو بجانب السرير وقرّب هاتفك منها. قرّبه مرة أخرى لإيقاف الوضع.</string>
     <string name="settings_modes_intro_next">التالي</string>
     <string name="settings_modes_intro_position">البطاقة %1$d من %2$d</string>
     <string name="settings_modes_group_start">اختر وضعًا للبدء</string>
@@ -106,4 +101,8 @@
     <item quantity="many">يخفي %1$d تطبيقًا</item>
     <item quantity="other">يخفي %1$d تطبيق</item>
   </plurals>
+    <string name="settings_modes_none">بلا وضع</string>
+    <string name="settings_modes_none_summary">حتى يبدأ الوضع التالي</string>
+    <string name="settings_modes_follow_schedule">اتباع الجدول</string>
+    <string name="settings_modes_follow_dnd">اتباع «عدم الإزعاج»</string>
 </resources>

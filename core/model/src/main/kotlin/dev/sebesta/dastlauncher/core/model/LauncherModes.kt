@@ -90,6 +90,8 @@ data class ActiveMode(
 )
 
 object LauncherModes {
+    const val NO_MODE: String = "no-mode"
+
     fun active(
         modes: List<LauncherMode>,
         manualModeId: String? = null,
@@ -98,6 +100,7 @@ object LauncherModes {
         minute: Int,
         doNotDisturbOn: Boolean = false,
     ): ActiveMode {
+        if (manualModeId == NO_MODE) return ActiveMode(null, ModeActivation.None)
         val usable = modes.take(LauncherMode.MAX_MODES)
         val manual = usable.firstOrNull { it.id == manualModeId }
         val nfc = tappedNfcTagId?.let { tag -> usable.firstOrNull { it.nfcTagId == tag } }

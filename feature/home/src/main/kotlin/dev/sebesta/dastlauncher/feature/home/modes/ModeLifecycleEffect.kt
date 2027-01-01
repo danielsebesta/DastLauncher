@@ -132,7 +132,7 @@ private fun announcementText(announcement: ModeAnnouncement): String = when (ann
         announcement.modeName,
     )
 
-    ModeAnnouncement.Automatic -> stringResource(R.string.mode_lifecycle_automatic)
+    ModeAnnouncement.Automatic -> stringResource(R.string.home_mode_none)
 
     is ModeAnnouncement.KeptManualPin ->
         stringResource(R.string.mode_lifecycle_kept_pinned, announcement.modeName)

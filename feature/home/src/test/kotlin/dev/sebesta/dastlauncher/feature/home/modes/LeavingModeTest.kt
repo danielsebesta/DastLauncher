@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.modes
 
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ModeSchedule
@@ -27,6 +28,12 @@ class LeavingModeTest {
     @Test
     fun `picking another mode during a schedule is leaving it`() {
         assertTrue(ActiveMode(work, ModeActivation.Schedule).isLeftBy("detox", thursdayNoon))
+    }
+
+    @Test
+    fun `no mode leaves a mode even while its schedule is running`() {
+        assertTrue(ActiveMode(work, ModeActivation.Schedule).isLeftBy(LauncherModes.NO_MODE, thursdayNoon))
+        assertTrue(manual(work).isLeftBy(LauncherModes.NO_MODE, thursdayNoon))
     }
 
     @Test

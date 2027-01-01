@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.backup.AppReference
@@ -38,6 +39,7 @@ import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.settings.chooseNoMode
 import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
@@ -428,7 +430,11 @@ internal class StoreBackupApplier @Inject constructor(
                 when (section) {
                     BackupSection.MODES -> {
                         modesStore.replaceAll(before.modes)
-                        modesOverride.setManualModeId(before.manualModeId)
+                        if (before.manualModeId == LauncherModes.NO_MODE) {
+                            modesOverride.chooseNoMode(before.modes)
+                        } else {
+                            modesOverride.setManualModeId(before.manualModeId)
+                        }
                     }
 
                     BackupSection.ICON_CHOICES -> icons.restore(before.icons)

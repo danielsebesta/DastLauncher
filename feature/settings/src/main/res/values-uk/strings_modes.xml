@@ -46,14 +46,9 @@
   <string name="settings_mode_nfc_off_text">Увімкніть NFC, щоб зчитати мітку.</string>
   <string name="settings_mode_nfc_open">Налаштування NFC</string>
   <string name="settings_mode_delete">Видалити режим</string>
-  <string name="settings_mode_delete_active">Режим %1$s активний. Після його видалення режими знову перемикатимуться автоматично.</string>
+  <string name="settings_mode_delete_active">Режим %1$s активний. Після видалення він вимкнеться.</string>
   <string name="settings_mode_delete_scheduled">Разом із режимом %1$s буде видалено його розклад або зв\'язок із міткою NFC, якщо їх налаштовано.</string>
   <string name="settings_mode_save">Зберегти</string>
-  <string name="home_mode_on">Увімкнено режим %1$s</string>
-  <string name="home_mode_automatic">Увімкнено автоматичне перемикання режимів</string>
-  <string name="home_mode_unknown_tag">До цієї мітки не прив\'язано жодного режиму</string>
-  <string name="home_mode_pinned">Режим %1$s закріплено. Виберіть «Автоматично», щоб використовувати розклади й мітки NFC.</string>
-  <string name="home_mode_switcher">Режим: %1$s</string>
   <string name="backup_section_modes">Режими</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, режими, профілі, робочий режим, вечір, вихідні, зосередження, звички, детокс, detox, відволікаючі додатки</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, автоматично, розклад, відкріпити, закріпити, вручну</string>
@@ -82,7 +77,7 @@
   <string name="settings_modes_card_schedule">Налаштуйте розклад</string>
   <string name="settings_modes_card_schedule_text">Виберіть дні й години. Коли режим вимкнеться, ви знову побачите звичне обране та список додатків.</string>
   <string name="settings_modes_card_tag">Або одним дотиком</string>
-  <string name="settings_modes_card_tag_text">Наклейте мітку NFC в авто чи біля ліжка. Піднесіть до неї телефон, щоб перемкнути режим. Повторіть дію, щоб повернутися до налаштування «Автоматично».</string>
+  <string name="settings_modes_card_tag_text">Наклейте мітку NFC в авто чи біля ліжка. Піднесіть до неї телефон, щоб перемкнути режим. Повторіть дію, щоб вимкнути режим.</string>
   <string name="settings_modes_intro_next">Далі</string>
   <string name="settings_modes_intro_position">Картка %1$d з %2$d</string>
   <string name="settings_modes_group_start">Почніть із</string>
@@ -100,4 +95,8 @@
     <item quantity="many">Приховує %1$d додатків</item>
     <item quantity="other">Приховує %1$d додатка</item>
   </plurals>
+  <string name="settings_modes_none">Без режиму</string>
+  <string name="settings_modes_none_summary">Доки не почнеться наступний режим</string>
+  <string name="settings_modes_follow_schedule">За розкладом</string>
+  <string name="settings_modes_follow_dnd">За режимом «Не турбувати»</string>
 </resources>

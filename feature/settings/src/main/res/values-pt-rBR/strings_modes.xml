@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="home_mode_on">Modo %1$s ativado</string>
-  <string name="home_mode_automatic">Modos automáticos</string>
-  <string name="home_mode_unknown_tag">Nenhum modo está vinculado a esta tag</string>
-  <string name="home_mode_pinned">%1$s está fixado. Escolha Automático para usar a programação e o NFC.</string>
-  <string name="home_mode_switcher">Modo: %1$s</string>
   <string name="settings_modes_title">Modos</string>
   <string name="settings_modes_summary_active">%1$s ativo</string>
   <string name="settings_modes_add">Adicionar modo</string>
@@ -50,7 +45,7 @@
   <string name="settings_mode_nfc_off_text">Ative o NFC para ler a tag.</string>
   <string name="settings_mode_nfc_open">Configurações de NFC</string>
   <string name="settings_mode_delete">Excluir modo</string>
-  <string name="settings_mode_delete_active">O modo %1$s está ativo. Se você o excluir, a tela inicial voltará para Automático.</string>
+  <string name="settings_mode_delete_active">O modo %1$s está ativo. Se você o excluir, ele será desativado.</string>
   <string name="settings_mode_delete_scheduled">Se você excluir o modo %1$s, a programação dele será apagada e qualquer tag NFC associada será desvinculada.</string>
   <string name="settings_mode_save">Salvar</string>
   <string name="backup_section_modes">Modos</string>
@@ -80,7 +75,7 @@
   <string name="settings_modes_card_schedule">No seu horário</string>
   <string name="settings_modes_card_schedule_text">Escolha os dias e horários em que o modo é ativado. Quando ele termina, seus favoritos e todos os apps voltam.</string>
   <string name="settings_modes_card_tag">Ou com um toque</string>
-  <string name="settings_modes_card_tag_text">Cole uma tag NFC no carro ou ao lado da cama e aproxime o celular. Aproxime de novo para voltar ao Automático.</string>
+  <string name="settings_modes_card_tag_text">Cole uma tag NFC no carro ou ao lado da cama e aproxime o celular. Aproxime de novo para desativar o modo.</string>
   <string name="settings_modes_intro_next">Avançar</string>
   <string name="settings_modes_intro_position">Cartão %1$d de %2$d</string>
   <string name="settings_modes_group_start">Comece com</string>
@@ -97,4 +92,8 @@
     <item quantity="many">Oculta %1$d apps</item>
     <item quantity="other">Oculta %1$d apps</item>
   </plurals>
+  <string name="settings_modes_none">Sem modo</string>
+  <string name="settings_modes_none_summary">Até o próximo modo começar</string>
+  <string name="settings_modes_follow_schedule">Seguir a programação</string>
+  <string name="settings_modes_follow_dnd">Seguir o Não perturbe</string>
 </resources>

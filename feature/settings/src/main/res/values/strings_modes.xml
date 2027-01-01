@@ -44,14 +44,9 @@
     <string name="settings_mode_nfc_off_text" tools:ignore="MissingTranslation">Turn on NFC to read the tag.</string>
     <string name="settings_mode_nfc_open" tools:ignore="MissingTranslation">NFC settings</string>
     <string name="settings_mode_delete" tools:ignore="MissingTranslation">Delete mode</string>
-    <string name="settings_mode_delete_active" tools:ignore="MissingTranslation">%1$s is active. Deleting it switches you back to Automatic.</string>
+    <string name="settings_mode_delete_active" tools:ignore="MissingTranslation">%1$s is active. Deleting it turns it off.</string>
     <string name="settings_mode_delete_scheduled" tools:ignore="MissingTranslation">Deleting %1$s also removes any schedule and NFC tag linked to it.</string>
     <string name="settings_mode_save" tools:ignore="MissingTranslation">Save</string>
-    <string name="home_mode_on" tools:ignore="MissingTranslation">%1$s mode on</string>
-    <string name="home_mode_automatic" tools:ignore="MissingTranslation">Automatic mode switching is on</string>
-    <string name="home_mode_unknown_tag" tools:ignore="MissingTranslation">No mode is linked to this tag</string>
-    <string name="home_mode_pinned" tools:ignore="MissingTranslation">%1$s is pinned. Choose Automatic to use schedules and NFC tags.</string>
-    <string name="home_mode_switcher" tools:ignore="MissingTranslation">Mode: %1$s</string>
     <string name="backup_section_modes" tools:ignore="MissingTranslation">Modes</string>
     <string name="settings_search_synonyms_modes" tools:ignore="MissingTranslation">modes, profiles, work mode, evening, weekend, focus, detox, distracting apps, routines</string>
     <string name="settings_search_synonyms_modes_automatic" tools:ignore="MissingTranslation">automatic, schedule, nfc, unpin, pin, manual</string>
@@ -78,7 +73,7 @@
     <string name="settings_modes_card_schedule" tools:ignore="MissingTranslation">Set a schedule</string>
     <string name="settings_modes_card_schedule_text" tools:ignore="MissingTranslation">Choose when the mode starts and ends. Afterward, you\'ll see your usual favorites and app list.</string>
     <string name="settings_modes_card_tag" tools:ignore="MissingTranslation">Or with a tap</string>
-    <string name="settings_modes_card_tag_text" tools:ignore="MissingTranslation">Put an NFC tag in your car or by your bed. Tap it with your phone to switch modes. Tap again to go back to Automatic.</string>
+    <string name="settings_modes_card_tag_text" tools:ignore="MissingTranslation">Put an NFC tag in your car or by your bed. Tap it with your phone to switch modes. Tap again to turn it off.</string>
     <string name="settings_modes_intro_next" tools:ignore="MissingTranslation">Next</string>
     <string name="settings_modes_intro_position" tools:ignore="MissingTranslation">Card %1$d of %2$d</string>
     <string name="settings_modes_group_start" tools:ignore="MissingTranslation">Start with</string>
@@ -94,4 +89,8 @@
     <item quantity="one">Hides %1$d app</item>
     <item quantity="other">Hides %1$d apps</item>
   </plurals>
+    <string name="settings_modes_none" tools:ignore="MissingTranslation">No mode</string>
+    <string name="settings_modes_none_summary" tools:ignore="MissingTranslation">Until the next mode starts</string>
+    <string name="settings_modes_follow_schedule" tools:ignore="MissingTranslation">Follow schedule</string>
+    <string name="settings_modes_follow_dnd" tools:ignore="MissingTranslation">Follow Do Not Disturb</string>
 </resources>

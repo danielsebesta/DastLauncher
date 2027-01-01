@@ -46,14 +46,9 @@
   <string name="settings_mode_nfc_off_text">Włącz NFC, aby odczytać tag.</string>
   <string name="settings_mode_nfc_open">Ustawienia NFC</string>
   <string name="settings_mode_delete">Usuń tryb</string>
-  <string name="settings_mode_delete_active">Tryb %1$s jest aktywny. Po jego usunięciu tryby znów będą się przełączać automatycznie.</string>
+  <string name="settings_mode_delete_active">Tryb %1$s jest aktywny. Po usunięciu zostanie wyłączony.</string>
   <string name="settings_mode_delete_scheduled">Razem z trybem %1$s usuniesz też jego harmonogram lub powiązanie z tagiem NFC, jeśli je ustawiono.</string>
   <string name="settings_mode_save">Zapisz</string>
-  <string name="home_mode_on">Włączono tryb %1$s</string>
-  <string name="home_mode_automatic">Włączono automatyczne przełączanie trybów</string>
-  <string name="home_mode_unknown_tag">Do tego tagu nie przypisano żadnego trybu</string>
-  <string name="home_mode_pinned">Tryb %1$s jest przypięty. Wybierz „Automatycznie”, żeby korzystać z harmonogramów i tagów NFC.</string>
-  <string name="home_mode_switcher">Tryb: %1$s</string>
   <string name="backup_section_modes">Tryby</string>
   <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, tryby, profile, tryb służbowy, wieczór, skupienie, rutyny, detoks, detox, rozpraszające aplikacje</string>
   <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatycznie, harmonogram, odepnij, przypnij, ręcznie</string>
@@ -82,7 +77,7 @@
   <string name="settings_modes_card_schedule">Ustaw harmonogram</string>
   <string name="settings_modes_card_schedule_text">Wybierz dni i godziny. Po wyłączeniu trybu wrócą Twoje zwykłe ulubione i lista aplikacji.</string>
   <string name="settings_modes_card_tag">Albo zbliż telefon</string>
-  <string name="settings_modes_card_tag_text">Naklej tag NFC w samochodzie lub przy łóżku. Zbliż telefon do tagu, żeby przełączyć tryb. Zbliż go ponownie, żeby wrócić do ustawienia „Automatycznie”.</string>
+  <string name="settings_modes_card_tag_text">Naklej tag NFC w samochodzie lub przy łóżku. Zbliż telefon do tagu, żeby przełączyć tryb. Zbliż go ponownie, żeby wyłączyć tryb.</string>
   <string name="settings_modes_intro_next">Dalej</string>
   <string name="settings_modes_intro_position">Karta %1$d z %2$d</string>
   <string name="settings_modes_group_start">Zacznij od</string>
@@ -100,4 +95,8 @@
     <item quantity="many">Ukrywa %1$d aplikacji</item>
     <item quantity="other">Ukrywa %1$d aplikacji</item>
   </plurals>
+  <string name="settings_modes_none">Bez trybu</string>
+  <string name="settings_modes_none_summary">Do rozpoczęcia następnego trybu</string>
+  <string name="settings_modes_follow_schedule">Zgodnie z harmonogramem</string>
+  <string name="settings_modes_follow_dnd">Zgodnie z „Nie przeszkadzać”</string>
 </resources>

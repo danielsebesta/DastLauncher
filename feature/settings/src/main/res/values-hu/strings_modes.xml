@@ -44,14 +44,9 @@
     <string name="settings_mode_nfc_off_text">Kapcsolja be az NFC-t a címke olvasásához.</string>
     <string name="settings_mode_nfc_open">NFC-beállítások</string>
     <string name="settings_mode_delete">Mód törlése</string>
-    <string name="settings_mode_delete_active">A(z) %1$s aktív. Törléskor a kezdőképernyő visszaáll Automatikusra.</string>
+    <string name="settings_mode_delete_active">A(z) %1$s aktív. Törléskor kikapcsol.</string>
     <string name="settings_mode_delete_scheduled">A(z) %1$s ütemezéssel vagy NFC-címkével rendelkezik. Törléskor mindkettő megszűnik.</string>
     <string name="settings_mode_save">Mentés</string>
-    <string name="home_mode_on">A(z) %1$s mód bekapcsolva</string>
-    <string name="home_mode_automatic">Automatikus módok</string>
-    <string name="home_mode_unknown_tag">Ehhez a címkéhez nincs mód rendelve</string>
-    <string name="home_mode_pinned">A(z) %1$s rögzítve van. Az ütemezés és az NFC használatához válassza az Automatikus lehetőséget.</string>
-    <string name="home_mode_switcher">Mód: %1$s</string>
     <string name="backup_section_modes">Módok</string>
     <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, routines, módok, profilok, munkahelyi mód, este, hétvége, fókusz, rutinok, detox, digitális detox, figyelemelterelő alkalmazások</string>
     <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual, automatikus, ütemezés, nfc, rögzítés feloldása, rögzítés, kézi</string>
@@ -78,7 +73,7 @@
     <string name="settings_modes_card_schedule">A napirendjéhez igazodik</string>
     <string name="settings_modes_card_schedule_text">A mód a kiválasztott napokon és időpontokban kapcsol be. Amikor kikapcsol, újra látja a saját kedvenceit és az összes alkalmazást.</string>
     <string name="settings_modes_card_tag">Vagy egy érintéssel</string>
-    <string name="settings_modes_card_tag_text">Ragasszon NFC-címkét az autóba vagy az ágy mellé, és érintse hozzá a telefont. Újabb érintésre visszaáll az Automatikus módra.</string>
+    <string name="settings_modes_card_tag_text">Ragasszon NFC-címkét az autóba vagy az ágy mellé, és érintse hozzá a telefont. Újabb érintésre a mód kikapcsol.</string>
     <string name="settings_modes_intro_next">Tovább</string>
     <string name="settings_modes_intro_position">%1$d. kártya, összesen %2$d</string>
     <string name="settings_modes_group_start">Kezdje ezzel</string>
@@ -94,4 +89,8 @@
     <item quantity="one">%1$d alkalmazást rejt el</item>
     <item quantity="other">%1$d alkalmazást rejt el</item>
   </plurals>
+    <string name="settings_modes_none">Nincs mód</string>
+    <string name="settings_modes_none_summary">A következő mód kezdetéig</string>
+    <string name="settings_modes_follow_schedule">Ütemezés követése</string>
+    <string name="settings_modes_follow_dnd">A Ne zavarjanak követése</string>
 </resources>

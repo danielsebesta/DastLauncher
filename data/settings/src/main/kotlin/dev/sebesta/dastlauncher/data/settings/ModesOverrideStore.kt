@@ -45,12 +45,17 @@ internal class DataStoreModesOverrideStore @Inject constructor(
         .transformLatest { preferences ->
             val mode = preferences[StoredKeys.ModesManualId]?.takeIf { it.isNotBlank() }
             val until = preferences[StoredKeys.ModesExpiresAt]
-            val remaining = until?.minus(System.currentTimeMillis())
-            emit(mode?.takeIf { remaining == null || remaining > 0 })
-            if (mode != null && remaining != null && remaining > 0) {
-                delay(remaining)
-                emit(null)
+            if (mode == null || until == null) {
+                emit(mode)
+                return@transformLatest
             }
+            var remaining = until - System.currentTimeMillis()
+            if (remaining > 0) emit(mode)
+            while (remaining > 0) {
+                delay(minOf(remaining, CLOCK_CHECK_MS))
+                remaining = until - System.currentTimeMillis()
+            }
+            emit(null)
         }
 
     override suspend fun startTimer(modeId: String, duration: Duration) {
@@ -71,3 +76,5 @@ internal class DataStoreModesOverrideStore @Inject constructor(
         }
     }
 }
+
+private const val CLOCK_CHECK_MS = 60_000L

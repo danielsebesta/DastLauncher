@@ -4,13 +4,14 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
+import dev.sebesta.dastlauncher.feature.home.FakeModesOverrideStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -54,14 +55,27 @@ class ModeDoNotDisturbTest {
         assertEquals(2, heard)
     }
 
-    private fun controller() = ModeLifecycleController(
+    @Test
+    fun `do not disturb ends no mode when it turns on again`() = runTest(dispatcher) {
+        phone.value = true
+        val chosen = FakeModesOverrideStore(LauncherModes.NO_MODE)
+        val controller = controller(chosen)
+        controller.start()
+        assertNull(controller.activeMode.value.mode)
+        assertEquals(LauncherModes.NO_MODE, chosen.manualModeId.value)
+
+        phone.value = false
+        assertEquals(LauncherModes.NO_MODE, chosen.manualModeId.value)
+
+        phone.value = true
+        assertNull(chosen.manualModeId.value)
+        assertEquals("quiet", controller.activeMode.value.mode?.id)
+    }
+
+    private fun controller(overrideStore: ModesOverrideStore = FakeModesOverrideStore()) = ModeLifecycleController(
         context = ApplicationProvider.getApplicationContext<Context>(),
         modesStore = InMemoryModesStore(listOf(quiet)),
-        overrideStore = object : ModesOverrideStore {
-            override val manualModeId = flowOf<String?>(null)
-
-            override suspend fun setManualModeId(modeId: String?) = Unit
-        },
+        overrideStore = overrideStore,
         doNotDisturb = object : DoNotDisturbSource {
             override val doNotDisturbOn = phone
         },

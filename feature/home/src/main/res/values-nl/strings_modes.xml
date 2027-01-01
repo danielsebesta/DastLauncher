@@ -1,12 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="home_mode_on">Modus %1$s staat aan</string>
-    <string name="home_mode_automatic">Modi wisselen automatisch</string>
     <string name="home_mode_unknown_tag">Aan deze tag is geen modus gekoppeld</string>
-    <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies ‘Automatisch’ om het schema en NFC te gebruiken.</string>
+    <string name="home_mode_pinned">Modus %1$s is vastgezet. Kies ‘Geen modus’ om NFC-tags te gebruiken.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="home_mode_switcher_title">Modus</string>
-    <string name="home_mode_automatic_option">Automatisch</string>
     <string name="home_mode_automatic_summary">Modi wisselen vanzelf</string>
     <string name="home_mode_active">Actief</string>
     <string name="home_mode_active_manual">Actief, door jou vastgezet</string>
@@ -14,13 +12,16 @@
     <string name="home_mode_active_nfc">Actief, NFC-tag</string>
     <string name="home_mode_active_dnd">Actief, Niet storen</string>
     <string name="home_mode_active_schedule">Actief, schema</string>
-    <string name="home_mode_pinned_summary">Vastgezet tot je Automatisch kiest</string>
+    <string name="home_mode_pinned_summary">Vastgezet tot je dit wijzigt</string>
     <string name="mode_lifecycle_on">Modus %1$s staat aan</string>
     <string name="mode_lifecycle_on_pinned">Modus %1$s staat aan, door jou vastgezet</string>
     <string name="mode_lifecycle_on_nfc">Modus %1$s staat aan, NFC-tag</string>
     <string name="mode_lifecycle_on_dnd">Modus %1$s staat aan, Niet storen</string>
     <string name="mode_lifecycle_on_schedule">Modus %1$s staat aan, schema</string>
-    <string name="mode_lifecycle_automatic">Modi wisselen automatisch</string>
-    <string name="mode_lifecycle_kept_pinned">Modus %1$s is vastgezet. Kies ‘Automatisch’ om het schema en NFC te gebruiken.</string>
+    <string name="mode_lifecycle_kept_pinned">Modus %1$s is vastgezet. Kies ‘Geen modus’ om NFC-tags te gebruiken.</string>
     <string name="mode_lifecycle_unknown_tag">Aan deze tag is geen modus gekoppeld</string>
+    <string name="home_mode_none">Geen modus</string>
+    <string name="home_mode_none_summary">Tot de volgende modus begint</string>
+    <string name="home_mode_follow_schedule">Schema volgen</string>
+    <string name="home_mode_follow_dnd">Niet storen volgen</string>
 </resources>

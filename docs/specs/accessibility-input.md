@@ -49,7 +49,7 @@ yet. Every gesture already has a non-gesture alternative (AGENTS.md). This spec 
     - Every swipe, drag and long press has a semantics action.
     - 48 dp is the smallest target.
     - The long-press time is the system's.
-    - No control disappears on a timer. The breathing pause cannot be skipped (maintainer decision, 2027-01-01), but "Not now" or "Stay in mode", Back and Home always close it.
+    - No control disappears on a timer. The breathing pause cannot be skipped, but "Not now" or "Stay in mode", Back and Home always close it.
 14. **Not by color or sound alone.** Selected, paused, new and error states use text, an icon or a semantics state as
     well as color. Haptics are optional and never the only feedback. Nothing is communicated by sound.
 

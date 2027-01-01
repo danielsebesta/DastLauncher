@@ -24,6 +24,7 @@
   <string name="home_block_handle">Uhr und Favoriten verschieben</string>
   <string name="home_block_done">Verschieben beenden</string>
   <string name="home_menu_title">Startmenü</string>
+  <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Favoriten bearbeiten</string>
   <string name="home_menu_wallpaper">Hintergrund</string>
   <string name="home_settings_row">Einstellungen</string>

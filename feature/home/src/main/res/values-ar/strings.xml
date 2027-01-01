@@ -24,6 +24,7 @@
   <string name="home_block_handle">نقل الساعة والمفضلة</string>
   <string name="home_block_done">تم</string>
   <string name="home_menu_title">قائمة الشاشة الرئيسية</string>
+  <string name="home_menu_widgets">الأدوات</string>
   <string name="home_menu_edit_favourites">تعديل المفضلة</string>
   <string name="home_menu_wallpaper">الخلفية</string>
   <string name="home_settings_row">الإعدادات</string>

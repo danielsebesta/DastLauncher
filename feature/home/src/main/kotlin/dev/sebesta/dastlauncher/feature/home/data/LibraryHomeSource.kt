@@ -4,7 +4,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.libraryKey
-import dev.sebesta.dastlauncher.data.apps.storedLevel
 import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
@@ -19,7 +18,6 @@ import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 @Suppress("TooManyFunctions")
@@ -42,7 +40,7 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
         store.moveFavourite(moved, anchor)
 
     override suspend fun setHiddenLevel(app: AppEntry, level: HiddenLevel): Boolean =
-        app.libraryAppKey()?.let { store.setHiddenLevel(it, level.storedLevel()) } ?: false
+        app.libraryAppKey()?.let { store.setHiddenLevel(it, level) } ?: false
 
     override suspend fun setPopupContent(app: AppEntry, hidden: Set<PopupContentBlock>): Boolean =
         app.libraryAppKey()?.let { store.setPopupContent(it, hidden) } ?: false
@@ -96,7 +94,7 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
             store.restoreFolder(folderId, name, members, favouriteIndex)
         }
 
-    override suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean =
+    override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean =
         if (key.profile == StoredProfileKind.Private) false else store.setHiddenLevel(key, level)
 
     override suspend fun starredShortcutIds(app: AppEntry): Set<String> =

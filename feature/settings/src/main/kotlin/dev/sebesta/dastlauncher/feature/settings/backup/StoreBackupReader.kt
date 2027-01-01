@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.AppRename
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
@@ -25,7 +26,6 @@ import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
-import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget

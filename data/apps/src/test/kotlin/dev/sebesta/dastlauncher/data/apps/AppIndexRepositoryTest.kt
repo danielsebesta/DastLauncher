@@ -36,7 +36,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
 import java.util.concurrent.TimeUnit
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as LibraryHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -107,7 +106,7 @@ class AppIndexRepositoryTest {
         customisation.value = customisationOf(
             labels = emptyList(),
             hidden = listOf(
-                HiddenApp(AppKey("mail", "mail.Main", LibraryProfileKind.Personal), LibraryHiddenLevel.Never),
+                HiddenApp(AppKey("mail", "mail.Main", LibraryProfileKind.Personal), HiddenLevel.Never),
             ),
         )
         advanceUntilIdle()

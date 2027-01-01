@@ -34,7 +34,7 @@ internal fun customisationOf(labels: List<CustomLabel>, hidden: List<HiddenApp>)
         hidden = hidden
             .filterNot { it.key.profile == StoredProfileKind.Private }
             .associate { app ->
-                EntryKey(app.key.packageName, app.key.activityClass, app.key.profile) to app.level.modelLevel()
+                EntryKey(app.key.packageName, app.key.activityClass, app.key.profile) to app.level
             },
     )
 

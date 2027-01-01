@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.data.library
 
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
+
 internal suspend fun LibraryDatabase.rename(target: LibraryTarget, text: String): Boolean {
     val identity = target.identity() ?: return false
     if (target is LibraryTarget.Shortcut && !isShortcutPinned(identity)) return false

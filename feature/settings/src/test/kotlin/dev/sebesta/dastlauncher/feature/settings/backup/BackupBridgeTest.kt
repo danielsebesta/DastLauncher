@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupDocument
@@ -23,12 +24,10 @@ import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.HiddenApp
-import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
-import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.SummaryTime
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
@@ -38,7 +37,6 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import dev.sebesta.dastlauncher.feature.glance.weather.WeatherUnit
-import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FailingSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallIdGuard
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutResolver

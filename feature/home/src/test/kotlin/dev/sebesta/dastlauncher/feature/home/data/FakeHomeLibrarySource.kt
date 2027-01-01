@@ -16,14 +16,13 @@ import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 
 internal class FakeHomeLibrarySource : HomeLibrarySource {
     val rows = MutableStateFlow<List<FavouriteItem>>(emptyList())
     val added = mutableListOf<AppEntry>()
     val removed = mutableListOf<AppEntry>()
     val hidden = mutableListOf<Pair<AppEntry, HiddenLevel>>()
-    val restoredLevels = mutableListOf<Pair<AppKey, StoredHiddenLevel>>()
+    val restoredLevels = mutableListOf<Pair<AppKey, HiddenLevel>>()
     val renamed = mutableListOf<Pair<AppEntry, String>>()
     val moves = mutableListOf<Pair<FavouriteItem, FavouriteItem>>()
     val shortcutPins = mutableListOf<Triple<AppEntry, String, Boolean>>()
@@ -60,7 +59,7 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
         return true
     }
 
-    override suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean {
+    override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean {
         restoredLevels += key to level
         return true
     }

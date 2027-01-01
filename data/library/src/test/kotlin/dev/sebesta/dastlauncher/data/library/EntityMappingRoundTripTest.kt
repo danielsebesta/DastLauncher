@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.library
 
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test

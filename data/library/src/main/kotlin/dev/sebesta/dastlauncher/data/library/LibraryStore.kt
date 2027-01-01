@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.library
 
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import kotlinx.coroutines.flow.Flow
 
 @Suppress("TooManyFunctions")

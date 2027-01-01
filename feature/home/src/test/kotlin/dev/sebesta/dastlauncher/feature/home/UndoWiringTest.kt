@@ -26,7 +26,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 class UndoWiringTest {
@@ -153,7 +152,7 @@ class UndoWiringTest {
             return true
         }
 
-        override suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean {
+        override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean {
             calls += "setHiddenLevel:$level"
             return true
         }

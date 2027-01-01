@@ -15,7 +15,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 internal class HiddenAppsViewModelTest {
@@ -61,13 +60,13 @@ internal class HiddenAppsViewModelTest {
 
             val notice = awaitItem().notice
             assertEquals(HiddenAppsNotice(item, HiddenLevel.Shown), notice)
-            assertEquals(listOf(bankingKey to StoredHiddenLevel.Shown), library.writes)
+            assertEquals(listOf(bankingKey to HiddenLevel.Shown), library.writes)
 
             viewModel.onEvent(HiddenAppsEvent.UndoRequested(checkNotNull(notice)))
             viewModel.onEvent(HiddenAppsEvent.NoticeShown)
 
             assertNull(awaitItem().notice)
-            assertEquals(bankingKey to StoredHiddenLevel.Never, library.writes.last())
+            assertEquals(bankingKey to HiddenLevel.Never, library.writes.last())
         }
     }
 
@@ -80,14 +79,14 @@ internal class HiddenAppsViewModelTest {
             viewModel.onEvent(HiddenAppsEvent.LevelChosen(item, HiddenLevel.Never))
 
             expectNoEvents()
-            assertEquals(emptyList<Pair<AppKey, StoredHiddenLevel>>(), library.writes)
+            assertEquals(emptyList<Pair<AppKey, HiddenLevel>>(), library.writes)
         }
     }
 
     private class RecordingLibraryStore(base: LibraryStore = FakeLibraryStore()) : LibraryStore by base {
-        val writes = mutableListOf<Pair<AppKey, StoredHiddenLevel>>()
+        val writes = mutableListOf<Pair<AppKey, HiddenLevel>>()
 
-        override suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean {
+        override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean {
             writes += key to level
             return true
         }

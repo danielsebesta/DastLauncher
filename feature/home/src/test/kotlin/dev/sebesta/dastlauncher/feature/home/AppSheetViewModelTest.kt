@@ -61,7 +61,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import kotlin.time.Duration.Companion.minutes
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 @RunWith(RobolectricTestRunner::class)
@@ -554,7 +553,7 @@ class AppSheetViewModelTest {
 
         viewModel.onEvent(HomeEvent.OptionsUndone)
 
-        assertEquals(maps.libraryKey() to StoredHiddenLevel.Shown, library.restoredLevels.last())
+        assertEquals(maps.libraryKey() to HiddenLevel.Shown, library.restoredLevels.last())
         assertNull(viewModel.options()!!.notice)
     }
 

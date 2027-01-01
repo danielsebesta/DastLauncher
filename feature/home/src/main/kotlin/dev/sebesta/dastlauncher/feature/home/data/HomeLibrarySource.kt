@@ -10,7 +10,6 @@ import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock as StoredPopupContentBlock
 
 @Suppress("TooManyFunctions")
@@ -68,5 +67,5 @@ interface HomeLibrarySource {
         favouriteIndex: Int?,
     ): Boolean
 
-    suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean
+    suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean
 }

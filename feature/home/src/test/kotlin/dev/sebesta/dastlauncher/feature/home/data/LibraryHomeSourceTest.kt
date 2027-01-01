@@ -17,7 +17,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 
 @RunWith(RobolectricTestRunner::class)
 class LibraryHomeSourceTest {
@@ -66,7 +65,7 @@ class LibraryHomeSourceTest {
         assertEquals(emptyList<String>(), store.customLabels.first().map { it.label })
 
         assertTrue(source.setHiddenLevel(mail, HiddenLevel.SearchOnly))
-        assertEquals(listOf(StoredHiddenLevel.SearchOnly), store.hiddenApps.first().map { it.level })
+        assertEquals(listOf(HiddenLevel.SearchOnly), store.hiddenApps.first().map { it.level })
         assertTrue(source.setHiddenLevel(mail, HiddenLevel.Shown))
         assertEquals(emptyList<HiddenApp>(), store.hiddenApps.first())
     }

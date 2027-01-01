@@ -6,7 +6,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
-import dev.sebesta.dastlauncher.data.apps.storedLevel
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -46,7 +45,7 @@ internal class HiddenAppsViewModel @Inject constructor(
     private fun change(item: HiddenAppItem, level: HiddenLevel, announce: Boolean) {
         if (item.level == level) return
         viewModelScope.launch {
-            val written = library.setHiddenLevel(item.libraryKey(), level.storedLevel())
+            val written = library.setHiddenLevel(item.libraryKey(), level)
             if (written && announce) notice.value = HiddenAppsNotice(item, level)
         }
     }

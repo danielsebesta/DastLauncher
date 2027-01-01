@@ -21,31 +21,47 @@ class LeavingModeTest {
 
     @Test
     fun `turning a timed mode off is leaving it early`() {
-        assertTrue(timed(detox).isLeftEarlyBy(null, modes, END, thursdayEvening))
+        assertTrue(timed(detox).isLeftBy(null, thursdayEvening))
     }
 
     @Test
     fun `picking another mode during a schedule is leaving it early`() {
-        assertTrue(ActiveMode(work, ModeActivation.Schedule).isLeftEarlyBy("detox", modes, END, thursdayNoon))
+        assertTrue(ActiveMode(work, ModeActivation.Schedule).isLeftBy("detox", thursdayNoon))
     }
 
     @Test
     fun `automatic keeps the mode whose schedule is running`() {
-        assertFalse(ActiveMode(work, ModeActivation.Schedule).isLeftEarlyBy(null, modes, END, thursdayNoon))
-        assertFalse(timed(work).isLeftEarlyBy(null, modes, END, thursdayNoon))
+        assertFalse(ActiveMode(work, ModeActivation.Schedule).isLeftBy(null, thursdayNoon))
+        assertFalse(timed(work).isLeftBy(null, thursdayNoon))
+    }
+
+    @Test
+    fun `automatic leaves the mode when do not disturb turns another one on`() {
+        val all = modes + LauncherMode("quiet", "Quiet", followsDoNotDisturb = true)
+
+        assertTrue(timed(work).isLeftBy(null, thursdayNoon, all = all, doNotDisturbOn = true))
+        assertFalse(timed(work).isLeftBy(null, thursdayNoon, all = all))
     }
 
     @Test
     fun `picking the same mode again does not leave it`() {
-        assertFalse(timed(detox).isLeftEarlyBy("detox", modes, END, thursdayEvening))
+        assertFalse(timed(detox).isLeftBy("detox", thursdayEvening))
     }
 
     @Test
     fun `a mode without an end or without hidden apps is left at once`() {
-        assertFalse(timed(detox).isLeftEarlyBy(null, modes, null, thursdayEvening))
-        assertFalse(timed(detox.copy(hidden = emptyList())).isLeftEarlyBy(null, modes, END, thursdayEvening))
-        assertFalse(ActiveMode(null, ModeActivation.None).isLeftEarlyBy("detox", modes, null, thursdayEvening))
+        assertFalse(timed(detox).isLeftBy(null, thursdayEvening, endsAt = null))
+        assertFalse(timed(detox.copy(hidden = emptyList())).isLeftBy(null, thursdayEvening))
+        assertFalse(ActiveMode(null, ModeActivation.None).isLeftBy("detox", thursdayEvening, endsAt = null))
     }
+
+    private fun ActiveMode.isLeftBy(
+        chosenModeId: String?,
+        now: LocalDateTime,
+        all: List<LauncherMode> = modes,
+        endsAt: Long? = END,
+        doNotDisturbOn: Boolean = false,
+    ) = isLeftEarlyBy(chosenModeId, all, endsAt, now, doNotDisturbOn)
 
     private fun timed(mode: LauncherMode) = ActiveMode(mode, ModeActivation.Manual)
 

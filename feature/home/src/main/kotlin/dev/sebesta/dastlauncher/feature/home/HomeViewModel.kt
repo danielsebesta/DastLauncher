@@ -498,12 +498,14 @@ class HomeViewModel @Inject internal constructor(
                         if (it.message is HomeMessage.Undoable) it.copy(message = null) else it
                     }
                 }
+                if (previous?.active != active) local.update { it.copy(pendingModeChoice = null) }
                 modeSnapshot.value =
                     ModeSnapshot(
                         inputs.modes,
                         inputs.manualModeId,
                         active,
                         active.endsAt(inputs.modes, now, inputs.timerEndsAt),
+                        inputs.doNotDisturbOn,
                     )
                 pendingModeTagId?.let { tagId ->
                     pendingModeTagId = null
@@ -557,7 +559,13 @@ class HomeViewModel @Inject internal constructor(
         val snapshot = modeSnapshot.value
         val modes = snapshot?.modes.orEmpty()
         if (choice.modeId != null && modes.none { it.id == choice.modeId }) return
-        val leaves = snapshot?.active?.isLeftEarlyBy(choice.modeId, modes, snapshot.endsAt, LocalDateTime.now()) == true
+        val leaves = snapshot?.active?.isLeftEarlyBy(
+            chosenModeId = choice.modeId,
+            modes = modes,
+            endsAt = snapshot.endsAt,
+            now = LocalDateTime.now(),
+            doNotDisturbOn = snapshot.doNotDisturbOn,
+        ) == true
         local.update {
             it.copy(
                 modeSwitcherOpen = false,
@@ -1879,6 +1887,7 @@ class HomeViewModel @Inject internal constructor(
         val manualModeId: String?,
         val active: ActiveMode,
         val endsAt: Long?,
+        val doNotDisturbOn: Boolean,
     )
 
     private data class ModeInputs(
@@ -1998,6 +2007,8 @@ class HomeViewModel @Inject internal constructor(
                         editingFavourites = false,
                         shortcutSheet = null,
                         modeSwitcherOpen = false,
+                        breakerPause = null,
+                        pendingModeChoice = null,
                         restRequests = it.restRequests + 1,
                     )
                 }

@@ -10,6 +10,7 @@ internal fun ActiveMode.isLeftEarlyBy(
     modes: List<LauncherMode>,
     endsAt: Long?,
     now: LocalDateTime,
+    doNotDisturbOn: Boolean,
 ): Boolean {
     val current = mode ?: return false
     if (endsAt == null || current.hidden.isEmpty()) return false
@@ -18,6 +19,7 @@ internal fun ActiveMode.isLeftEarlyBy(
         manualModeId = chosenModeId,
         day = now.dayOfWeek.value,
         minute = now.hour * MINUTES_PER_HOUR + now.minute,
+        doNotDisturbOn = doNotDisturbOn,
     )
     return next.mode?.id != current.id
 }

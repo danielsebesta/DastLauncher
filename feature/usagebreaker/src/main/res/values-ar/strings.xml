@@ -8,7 +8,7 @@
   <string name="usagebreaker_seconds_remaining">%1$d</string>
   <string name="usagebreaker_progress">التوقف قبل فتح %1$s</string>
   <string name="usagebreaker_open_anyway">فتح على أي حال</string>
-  <string name="usagebreaker_open_anyway_waiting">يمكنك الفتح بعد %1$d ث</string>
+  <string name="usagebreaker_open_anyway_waiting">متاح بعد %1$d ث</string>
   <string name="usagebreaker_skip_pause">تخطي التوقف</string>
   <string name="usagebreaker_not_now">ليس الآن</string>
   <string name="usagebreaker_leave_title">لحظة قبل مغادرة وضع %1$s</string>

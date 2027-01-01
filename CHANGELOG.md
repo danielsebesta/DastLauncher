@@ -15,6 +15,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 ### Fixed
 - The list of modes says when a focus timer ends. Before, it said the mode stays on until you change it.
 - Quick actions and web apps in a folder show their own icon, not a letter.
+- The Home button closes the pause before opening an app, like any other window on Home.
 
 ## [0.2.1] - 2026-12-31
 

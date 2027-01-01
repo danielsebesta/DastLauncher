@@ -2,11 +2,14 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.data.apps.PrivateSpaceActions
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
+import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
+import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonDevice
@@ -45,6 +48,8 @@ internal fun testHomeViewModel(
         elapsedClock = { System.nanoTime() / NANOS_PER_MILLI },
         wallClock = System::currentTimeMillis,
     ),
+    modesStore: ModesStore = InMemoryModesStore(),
+    modesOverride: ModesOverrideStore = FakeModesOverrideStore(),
 ): HomeViewModel = HomeViewModel(
     appIndex = appIndex,
     library = library,
@@ -73,6 +78,8 @@ internal fun testHomeViewModel(
     dastButtonDevice = dastButtonDevice,
     derivationDispatcher = derivationDispatcher,
     returnPolicy = returnPolicy,
+    modesStore = modesStore,
+    modesOverride = modesOverride,
 )
 
 private const val NANOS_PER_MILLI = 1_000_000L

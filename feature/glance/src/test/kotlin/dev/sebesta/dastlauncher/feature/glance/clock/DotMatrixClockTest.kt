@@ -34,7 +34,7 @@ internal class DotMatrixClockTest {
         assertEquals(patterns.size, patterns.toSet().size)
         patterns.forEach { pattern ->
             assertEquals(DotMatrixGlyphs.ROWS, pattern.size)
-            assertTrue(pattern.all { row -> row.size == DotMatrixGlyphs.DIGIT_COLUMNS })
+            assertTrue(pattern.all { row -> row.size == 5 })
             assertTrue(pattern.any { row -> row.any { it } })
         }
     }

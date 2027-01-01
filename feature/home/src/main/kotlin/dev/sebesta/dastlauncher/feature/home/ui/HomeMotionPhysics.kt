@@ -41,11 +41,5 @@ internal fun searchHomeScale(progress: Float, scaleFrom: Float): Float =
 internal fun searchHomeAlpha(progress: Float, alphaTo: Float): Float =
     1f + (alphaTo - 1f) * safeProgress(progress)
 
-internal fun searchEnterTranslationPx(progress: Float, offsetPx: Float): Float =
-    offsetPx * (1f - safeProgress(progress))
-
-internal fun searchEnterAlpha(progress: Float, alphaFrom: Float): Float =
-    alphaFrom + (1f - alphaFrom) * safeProgress(progress)
-
 private fun safeProgress(progress: Float): Float =
     if (progress.isFinite()) progress.coerceIn(0f, 1f) else 0f

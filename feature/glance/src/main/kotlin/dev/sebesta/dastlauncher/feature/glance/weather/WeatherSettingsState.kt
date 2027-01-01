@@ -15,9 +15,6 @@ data class WeatherSettingsState(
     fun shownSnapshot(nowEpochMs: Long): WeatherSnapshot? =
         snapshot?.takeIf { enabled && it.isFresh(nowEpochMs) }
 
-    fun isStale(nowEpochMs: Long): Boolean =
-        enabled && snapshot != null && snapshot.isFresh(nowEpochMs).not()
-
     override fun toString(): String =
         "WeatherSettingsState(enabled=$enabled, providerPackage=$providerPackage, " +
             "hasToken=$hasToken, unit=$unit, snapshot=${snapshot != null}, lastProvider=$lastProvider)"

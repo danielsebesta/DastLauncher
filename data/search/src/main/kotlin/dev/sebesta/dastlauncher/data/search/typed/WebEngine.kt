@@ -11,10 +11,6 @@ data class WebEngine(val id: String, val name: String, val address: String?) {
     companion object {
         const val PLACEHOLDER = "{query}"
 
-        fun isValidAddress(address: String): Boolean =
-            (address.startsWith("http://") || address.startsWith("https://")) &&
-                address.split(PLACEHOLDER).size == 2
-
         val Default: WebEngine get() = Defaults.first()
 
         val None = WebEngine("none", "None", null)

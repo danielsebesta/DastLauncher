@@ -42,7 +42,6 @@ import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostLifecycle
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetOrphanSweeper
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineSlotActions
-import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetSlot
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetsSlot
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
@@ -81,13 +80,11 @@ class HomeInlineWidgetSlotTest {
         compose.setContent {
             DastLauncherTheme {
                 Column(Modifier.width(360.dp)) {
-                    HomeInlineWidgetSlot(
-                        placement = placement(appWidgetId = 7).copy(heightDp = 0, fullWidth = false),
+                    HomeInlineWidgetsSlot(
+                        placements = listOf(placement(appWidgetId = 7).copy(heightDp = 0, fullWidth = false)),
                         session = session,
                         slot = WidgetSlotState(),
-                        onOptions = {},
-                        onReplace = {},
-                        onRemove = {},
+                        actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                         windowHeightDp = 720,
                     )
                     Text(
@@ -115,13 +112,11 @@ class HomeInlineWidgetSlotTest {
         compose.setContent {
             DastLauncherTheme {
                 CompositionLocalProvider(LocalWidgetColumnPadding provides PaddingValues(start = 24.dp, end = 48.dp)) {
-                    HomeInlineWidgetSlot(
-                        placement = placement(appWidgetId = 7).copy(heightDp = 120, fullWidth = fullWidth),
+                    HomeInlineWidgetsSlot(
+                        placements = listOf(placement(appWidgetId = 7).copy(heightDp = 120, fullWidth = fullWidth)),
                         session = session,
                         slot = slot,
-                        onOptions = {},
-                        onReplace = {},
-                        onRemove = {},
+                        actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                         windowHeightDp = 720,
                     )
                 }
@@ -150,13 +145,11 @@ class HomeInlineWidgetSlotTest {
         compose.setContent {
             DastLauncherTheme {
                 Box(Modifier.width(360.dp)) {
-                    HomeInlineWidgetSlot(
-                        placement = placement(appWidgetId = 7).copy(heightDp = 120, fullWidth = true),
+                    HomeInlineWidgetsSlot(
+                        placements = listOf(placement(appWidgetId = 7).copy(heightDp = 120, fullWidth = true)),
                         session = session,
                         slot = WidgetSlotState(),
-                        onOptions = {},
-                        onReplace = {},
-                        onRemove = {},
+                        actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                         windowHeightDp = 720,
                     )
                 }
@@ -197,13 +190,11 @@ class HomeInlineWidgetSlotTest {
             CompositionLocalProvider(LocalDensity provides Density(baseDensity, fontScale = 2f)) {
                 DastLauncherTheme {
                     Box(Modifier.fillMaxWidth().testTag("slot")) {
-                        HomeInlineWidgetSlot(
-                            placement = placement(appWidgetId = 7).copy(heightDp = 64),
+                        HomeInlineWidgetsSlot(
+                            placements = listOf(placement(appWidgetId = 7).copy(heightDp = 64)),
                             session = session,
                             slot = WidgetSlotState(),
-                            onOptions = {},
-                            onReplace = {},
-                            onRemove = {},
+                            actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                             windowHeightDp = 720,
                         )
                     }
@@ -272,13 +263,11 @@ class HomeInlineWidgetSlotTest {
         val session = sessionFor(DastAppWidgetHostView(context), manager)
         compose.setContent {
             DastLauncherTheme {
-                HomeInlineWidgetSlot(
-                    placement = placement(appWidgetId = 7).copy(heightDp = 120),
+                HomeInlineWidgetsSlot(
+                    placements = listOf(placement(appWidgetId = 7).copy(heightDp = 120)),
                     session = session,
                     slot = WidgetSlotState(),
-                    onOptions = {},
-                    onReplace = {},
-                    onRemove = {},
+                    actions = HomeInlineSlotActions(onOptions = {}, onReplace = {}, onRemove = {}),
                     windowHeightDp = 720,
                 )
             }

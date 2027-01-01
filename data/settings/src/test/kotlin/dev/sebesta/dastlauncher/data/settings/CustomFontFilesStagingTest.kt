@@ -121,18 +121,6 @@ class CustomFontFilesStagingTest {
     }
 
     @Test
-    fun `deleteAll removes stored and staged files and the directory`() {
-        val (directory, store) = files()
-        val staged = stageBytes(store, byteArrayOf(1)) as CustomFontFiles.StageResult.Staged
-        store.install(staged.file, null)
-        stageBytes(store, byteArrayOf(2))
-
-        store.deleteAll()
-
-        assertFalse(directory.exists())
-    }
-
-    @Test
     fun `staging does not close the caller's stream`() {
         val (_, store) = files()
         var closed = false

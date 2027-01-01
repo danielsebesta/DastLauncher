@@ -82,28 +82,9 @@ class MusicAppSuggestionRepositoryTest {
                 setOf("com.example.music"),
                 withTimeout(STORE_TIMEOUT) { repository.markedPackages.first { it.isNotEmpty() } },
             )
-            assertTrue(repository.isMarked(musicId))
-            assertFalse(repository.isMarked(newsId))
 
             repository.setMarked(entry(), marked = false)
             assertTrue(withTimeout(STORE_TIMEOUT) { repository.markedPackages.first { it.isEmpty() } }.isEmpty())
-        } finally {
-            scope.cancel()
-        }
-    }
-
-    @Test
-    fun toggleMarkedFlipsAndReturnsTheNewState() = runBlocking {
-        val file = File(temporaryFolder.root, "music_apps.preferences_pb")
-        val scope = scope()
-        try {
-            val repository = repository(scope, file)
-            assertTrue(repository.toggleMarked(entry()))
-            assertEquals(
-                setOf("com.example.music"),
-                withTimeout(STORE_TIMEOUT) { repository.markedPackages.first { it.isNotEmpty() } },
-            )
-            assertFalse(repository.toggleMarked(entry()))
         } finally {
             scope.cancel()
         }

@@ -218,7 +218,7 @@ class WidgetsViewModelTest {
 
         viewModel.onEvent(WidgetsEvent.OptionsOpened)
 
-        assertEquals(false, viewModel.uiState.value.optionsOpen)
+        assertNull(viewModel.uiState.value.options)
     }
 
     @Test

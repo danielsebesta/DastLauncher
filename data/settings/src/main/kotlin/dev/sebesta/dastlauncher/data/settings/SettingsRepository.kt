@@ -26,18 +26,6 @@ interface SettingsRepository {
 
     suspend fun setTheme(theme: ThemeMode)
 
-    suspend fun setAppearance(next: AppearanceSettings) {
-        setTheme(next.theme)
-        setWallpaperDim(next.homeDimPercent)
-        setIconShape(next.iconShape)
-        setFont(next.font)
-        setFontSize(next.fontSize)
-        setListDensity(next.listDensity)
-        setIconTweaks(next.iconTweaks)
-        setOriginalIcons(next.originalIcons)
-        next.customFont?.let { setCustomFont(it) }
-    }
-
     suspend fun setSummarySchedule(schedule: SummarySchedule) = Unit
 
     suspend fun setPitchBlack(on: Boolean)

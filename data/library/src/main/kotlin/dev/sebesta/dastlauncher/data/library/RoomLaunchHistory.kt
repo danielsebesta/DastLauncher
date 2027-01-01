@@ -22,14 +22,6 @@ internal class RoomLaunchHistory(
             rows.map { row -> row.toEntry().decayedTo(now) }.sortedWith(ENTRY_ORDER)
         }
 
-    override fun scoreOf(app: AppKey): Flow<Double> {
-        val identity = app.identity() ?: return flowOf(0.0)
-        return database.launchHistoryDao().observe().map { rows ->
-            val now = clock()
-            rows.firstOrNull { it.identity == identity }?.toEntry()?.decayedTo(now)?.score ?: 0.0
-        }
-    }
-
     override suspend fun recordLaunch(app: AppKey): Boolean {
         if (app.packageName == ownPackageName) return false
         val identity = app.identity() ?: return false
@@ -48,11 +40,6 @@ internal class RoomLaunchHistory(
             ),
         )
         return true
-    }
-
-    override suspend fun forgetApp(app: AppKey) {
-        val identity = app.identity() ?: return
-        database.launchHistoryDao().delete(identity)
     }
 
     override suspend fun forgetPackage(packageName: String, profile: ProfileKind) {

@@ -37,8 +37,6 @@ internal object DastButtonActionCodec {
         return DastButtonAction.Shortcut(app, parts.last())
     }
 
-    fun nameOf(action: DastButtonAction): String? = NAMES[action]
-
     fun fixed(name: String?): DastButtonAction? = BY_NAME[name]
 
     private val NAMES: Map<DastButtonAction, String> = mapOf(

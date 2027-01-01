@@ -24,10 +24,6 @@ internal class CustomFontFiles(
         return candidate.takeIf { it.canonicalFile.parentFile == directory.canonicalFile }
     }
 
-    fun deleteAll() {
-        directory.deleteRecursively()
-    }
-
     fun stage(input: InputStream): StageResult {
         directory.mkdirs()
         val staged = File(directory, ".staging-${UUID.randomUUID()}")

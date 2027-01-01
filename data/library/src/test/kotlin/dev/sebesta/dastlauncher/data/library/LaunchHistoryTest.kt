@@ -23,13 +23,13 @@ class LaunchHistoryTest {
         val mail = app("org.mail")
         repeat(4) { assertTrue(recordLaunch(mail)) }
 
-        assertEquals(4.0, scoreOf(mail).first(), DELTA)
+        assertEquals(4.0, scoreOf(mail), DELTA)
         now += HALF_LIFE_MILLIS
-        assertEquals(2.0, scoreOf(mail).first(), DELTA)
+        assertEquals(2.0, scoreOf(mail), DELTA)
         now += HALF_LIFE_MILLIS
-        assertEquals(1.0, scoreOf(mail).first(), DELTA)
+        assertEquals(1.0, scoreOf(mail), DELTA)
         now += HALF_LIFE_MILLIS * 2
-        assertEquals(0.25, scoreOf(mail).first(), DELTA)
+        assertEquals(0.25, scoreOf(mail), DELTA)
     }
 
     @Test(timeout = TEST_TIMEOUT_MILLIS)
@@ -39,7 +39,7 @@ class LaunchHistoryTest {
         now += HALF_LIFE_MILLIS
         assertTrue(recordLaunch(mail))
 
-        assertEquals(1.5, scoreOf(mail).first(), DELTA)
+        assertEquals(1.5, scoreOf(mail), DELTA)
         val entry = topApps(10).first().single()
         assertEquals(mail, entry.key)
         assertEquals(HALF_LIFE_MILLIS, entry.lastLaunchedMillis)
@@ -58,7 +58,7 @@ class LaunchHistoryTest {
         assertFalse(recordLaunch(blank))
         repeat(5) { assertFalse(recordLaunch(secret)) }
 
-        assertEquals(0.0, scoreOf(secret).first(), DELTA)
+        assertEquals(0.0, scoreOf(secret), DELTA)
         assertEquals(listOf(kept), topApps(10).first().map { it.key })
     }
 
@@ -94,7 +94,7 @@ class LaunchHistoryTest {
     }
 
     @Test(timeout = TEST_TIMEOUT_MILLIS)
-    fun `forgetting an app and a package removes only that profile`() = runHistory {
+    fun `forgetting a package removes only that profile`() = runHistory {
         val personal = app("org.mail", ProfileKind.Personal)
         val work = app("org.mail", ProfileKind.Work)
         val other = app("org.other", ProfileKind.Personal)
@@ -103,11 +103,10 @@ class LaunchHistoryTest {
         recordLaunch(other)
 
         forgetPackage("org.mail", ProfileKind.Personal)
-        assertEquals(0.0, scoreOf(personal).first(), DELTA)
-        assertEquals(1.0, scoreOf(work).first(), DELTA)
+        assertEquals(0.0, scoreOf(personal), DELTA)
+        assertEquals(1.0, scoreOf(work), DELTA)
 
-        forgetApp(other)
-        assertEquals(listOf(work), topApps(10).first().map { it.key })
+        assertEquals(setOf(work, other), ranked().first().map { it.key }.toSet())
     }
 
     @Test(timeout = TEST_TIMEOUT_MILLIS)
@@ -122,7 +121,7 @@ class LaunchHistoryTest {
         pruneTo(listOf(kept))
 
         assertEquals(listOf(kept), topApps(10).first().map { it.key })
-        assertEquals(0.0, scoreOf(gone).first(), DELTA)
+        assertEquals(0.0, scoreOf(gone), DELTA)
     }
 
     @Test(timeout = TEST_TIMEOUT_MILLIS)
@@ -131,7 +130,7 @@ class LaunchHistoryTest {
         recordLaunch(mail)
         clear()
 
-        assertEquals(0.0, scoreOf(mail).first(), DELTA)
+        assertEquals(0.0, scoreOf(mail), DELTA)
         assertEquals(emptyList<LaunchHistoryEntry>(), topApps(10).first())
     }
 
@@ -171,7 +170,7 @@ class LaunchHistoryTest {
                 .build()
             try {
                 val reopened: LaunchHistory = RoomLaunchHistory(second, OWN_PACKAGE, clock = { now })
-                assertEquals(2.0, reopened.scoreOf(app("org.mail")).first(), DELTA)
+                assertEquals(2.0, reopened.scoreOf(app("org.mail")), DELTA)
             } finally {
                 second.close()
             }
@@ -179,6 +178,9 @@ class LaunchHistoryTest {
             file.delete()
         }
     }
+
+    private suspend fun LaunchHistory.scoreOf(app: AppKey): Double =
+        ranked().first().firstOrNull { it.key == app }?.score ?: 0.0
 
     private fun app(
         packageName: String,

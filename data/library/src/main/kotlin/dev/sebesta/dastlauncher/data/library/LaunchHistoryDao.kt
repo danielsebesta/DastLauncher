@@ -19,9 +19,6 @@ internal interface LaunchHistoryDao {
     @Upsert
     suspend fun upsert(entry: LaunchHistoryEntity)
 
-    @Query("DELETE FROM launch_history WHERE identity = :identity")
-    suspend fun delete(identity: String)
-
     @Query("DELETE FROM launch_history WHERE packageName = :packageName AND profile = :profile")
     suspend fun deletePackage(packageName: String, profile: String)
 

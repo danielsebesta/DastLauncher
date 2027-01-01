@@ -16,15 +16,6 @@ data class WidgetStack(
 
     val size: Int get() = memberKeys.size
 
-    val isFull: Boolean get() = memberKeys.size >= WidgetStackLimits.MAX_WIDGETS
-
-    fun withAdded(memberKey: String): WidgetStack? =
-        if (isFull) {
-            null
-        } else {
-            copy(memberKeys = memberKeys + memberKey)
-        }
-
     fun without(memberKey: String): WidgetStack? {
         val remaining = memberKeys.filterNot { it == memberKey }
         return if (remaining.isEmpty()) {

@@ -10,7 +10,6 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
@@ -92,14 +91,6 @@ internal class DataStoreMusicAppRepository internal constructor(
             preferences[MusicAppPackagesKey] = packages.filterTo(HashSet()) { it in installed }
         }
     }
-
-    override suspend fun toggleMarked(entry: AppEntry): Boolean {
-        val nowMarked = entry.id.packageName !in markedPackages.value
-        setMarked(entry, nowMarked)
-        return nowMarked
-    }
-
-    override fun isMarked(id: AppEntryId): Boolean = id.packageName in markedPackages.value
 
     override fun dismissSuggestion() {
         val current = connectionFlow.value ?: return

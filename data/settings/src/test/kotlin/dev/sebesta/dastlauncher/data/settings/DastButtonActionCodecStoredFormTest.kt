@@ -33,7 +33,6 @@ class DastButtonActionCodecStoredFormTest {
         for ((action, wire) in fixed) {
             assertEquals(wire, DastButtonActionCodec.encode(action))
             assertEquals(action, DastButtonActionCodec.decode(wire, fallback))
-            assertEquals(wire, DastButtonActionCodec.nameOf(action))
             assertEquals(action, DastButtonActionCodec.fixed(wire))
         }
     }
@@ -66,7 +65,6 @@ class DastButtonActionCodecStoredFormTest {
 
         assertEquals("open_app|example.app|example.Main|Work", DastButtonActionCodec.encode(action))
         assertEquals(action, DastButtonActionCodec.decode("open_app|example.app|example.Main|Work", fallback))
-        assertNull(DastButtonActionCodec.nameOf(action))
     }
 
     @Test
@@ -75,7 +73,6 @@ class DastButtonActionCodecStoredFormTest {
 
         assertEquals("shortcut|example.app|example.Main|Work|new|tab", DastButtonActionCodec.encode(action))
         assertEquals(action, DastButtonActionCodec.decode("shortcut|example.app|example.Main|Work|new|tab", fallback))
-        assertNull(DastButtonActionCodec.nameOf(action))
     }
 
     @Test

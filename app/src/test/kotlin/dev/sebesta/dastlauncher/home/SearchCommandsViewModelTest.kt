@@ -32,7 +32,6 @@ class SearchCommandsViewModelTest {
 
         assertEquals(1, opened)
         assertEquals(emptyList<Boolean>(), settings.showRailWrites)
-        assertEquals(emptyList<AppearanceSettings>(), settings.appearanceWrites)
     }
 
     @Test
@@ -55,7 +54,6 @@ class SearchCommandsViewModelTest {
         override val gestures: Flow<GestureBindings> = MutableStateFlow(GestureBindings.Defaults)
 
         val showRailWrites = mutableListOf<Boolean>()
-        val appearanceWrites = mutableListOf<AppearanceSettings>()
 
         override suspend fun setTheme(theme: ThemeMode) = Unit
 
@@ -81,9 +79,5 @@ class SearchCommandsViewModelTest {
             Unit
 
         override suspend fun setGestures(bindings: GestureBindings) = Unit
-
-        override suspend fun setAppearance(next: AppearanceSettings) {
-            appearanceWrites += next
-        }
     }
 }

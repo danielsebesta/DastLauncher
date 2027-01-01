@@ -415,9 +415,6 @@ internal class FakeLaunchHistory(entries: List<LaunchHistoryEntry> = emptyList()
     override fun topApps(n: Int): Flow<List<LaunchHistoryEntry>> =
         entriesState.map { list -> list.sortedByDescending { it.score }.take(n) }
 
-    override fun scoreOf(app: AppKey): Flow<Double> =
-        entriesState.map { list -> list.firstOrNull { it.key == app }?.score ?: 0.0 }
-
     override suspend fun recordLaunch(app: AppKey): Boolean {
         if (app.profile == ProfileKind.Private) return false
         entriesState.update { list ->
@@ -426,10 +423,6 @@ internal class FakeLaunchHistory(entries: List<LaunchHistoryEntry> = emptyList()
             list.filterNot { it.key == app } + updated
         }
         return true
-    }
-
-    override suspend fun forgetApp(app: AppKey) {
-        entriesState.update { list -> list.filterNot { it.key == app } }
     }
 
     override suspend fun forgetPackage(packageName: String, profile: ProfileKind) {
@@ -464,14 +457,6 @@ internal class FakeMusicAppStore : MusicAppRepository, MusicAppPackageWriter {
             this.marked.value - entry.id.packageName
         }
     }
-
-    override suspend fun toggleMarked(entry: AppEntry): Boolean {
-        val nowMarked = entry.id.packageName !in marked.value
-        setMarked(entry, nowMarked)
-        return nowMarked
-    }
-
-    override fun isMarked(id: AppEntryId): Boolean = id.packageName in marked.value
 
     override fun dismissSuggestion() {
         suggestionFlow.value = null

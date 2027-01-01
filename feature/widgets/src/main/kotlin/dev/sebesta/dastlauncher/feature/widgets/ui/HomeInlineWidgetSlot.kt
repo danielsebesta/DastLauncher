@@ -36,39 +36,6 @@ import kotlin.math.max
 import kotlin.math.min
 
 @Composable
-internal fun HomeInlineWidgetSlot(
-    placement: WidgetPlacement?,
-    session: WidgetHostSession,
-    slot: WidgetSlotState,
-    onOptions: () -> Unit,
-    onReplace: () -> Unit,
-    onRemove: () -> Unit,
-    modifier: Modifier = Modifier,
-    resizing: Boolean = false,
-    resizeBounds: WidgetHeightBounds? = null,
-    onResizeHeight: (Int) -> Unit = {},
-    onResizeEnd: () -> Unit = {},
-    windowHeightDp: Int? = null,
-) {
-    HomeInlineWidgetsSlot(
-        placements = listOfNotNull(placement),
-        session = session,
-        slot = slot,
-        actions = HomeInlineSlotActions(
-            onOptions = { onOptions() },
-            onReplace = { onReplace() },
-            onRemove = { onRemove() },
-            resizingUuid = placement?.uuid?.takeIf { resizing },
-            resizeBounds = resizeBounds,
-            onResizeHeight = onResizeHeight,
-            onResizeEnd = onResizeEnd,
-        ),
-        modifier = modifier,
-        windowHeightDp = windowHeightDp,
-    )
-}
-
-@Composable
 internal fun HomeInlineWidgetsSlot(
     placements: List<WidgetPlacement>,
     session: WidgetHostSession,

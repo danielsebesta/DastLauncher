@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.media.HeadphoneConnection
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
@@ -28,14 +27,6 @@ internal class FakeMusicAppRepository : MusicAppRepository {
             this.marked.value - entry.id.packageName
         }
     }
-
-    override suspend fun toggleMarked(entry: AppEntry): Boolean {
-        val now = entry.id.packageName !in marked.value
-        setMarked(entry, now)
-        return now
-    }
-
-    override fun isMarked(id: AppEntryId): Boolean = id.packageName in marked.value
 
     override fun dismissSuggestion() {
         dismissals++

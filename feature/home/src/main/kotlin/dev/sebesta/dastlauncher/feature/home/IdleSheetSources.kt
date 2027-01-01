@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.content.Intent
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.media.HeadphoneConnection
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
@@ -18,10 +17,6 @@ internal object IdleMusicApps : MusicAppRepository {
     override val suggestion: StateFlow<MusicAppSuggestion?> = MutableStateFlow(null)
 
     override suspend fun setMarked(entry: AppEntry, marked: Boolean) = Unit
-
-    override suspend fun toggleMarked(entry: AppEntry): Boolean = false
-
-    override fun isMarked(id: AppEntryId): Boolean = false
 
     override fun dismissSuggestion() = Unit
 }

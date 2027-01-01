@@ -62,7 +62,7 @@ class HomeMotionPhysicsTest {
     }
 
     @Test
-    fun homeSearchLayersMoveInOppositeDirectionsAndFadeTogether() {
+    fun homeMovesUpShrinksAndFadesWhileSearchOpens() {
         assertEquals(0f, searchHomeTranslationPx(0f, 270f), 0f)
         assertEquals(-270f, searchHomeTranslationPx(1f, 270f), 0f)
         assertEquals(-135f, searchHomeTranslationPx(0.5f, 270f), 0f)
@@ -70,12 +70,5 @@ class HomeMotionPhysicsTest {
         assertEquals(HomeMotionDefaults.SEARCH_HOME_SCALE, searchHomeScale(1f, 0.96f), 0f)
         assertEquals(1f, searchHomeAlpha(0f, 0f), 0f)
         assertEquals(0f, searchHomeAlpha(1f, 0f), 0f)
-
-        assertEquals(192f, searchEnterTranslationPx(0f, 192f), 0f)
-        assertEquals(0f, searchEnterTranslationPx(1f, 192f), 0f)
-        assertEquals(0f, searchEnterAlpha(0f, 0f), 0f)
-        assertEquals(1f, searchEnterAlpha(1f, 0f), 0f)
-        assertEquals(0.5f, searchEnterAlpha(0.5f, 0f), 0f)
-        assertEquals(0f, searchEnterTranslationPx(2f, 192f), 0f)
     }
 }

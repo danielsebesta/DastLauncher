@@ -87,8 +87,6 @@ internal class IconPackSource @Inject constructor(
         scheduleRefresh()
     }
 
-    fun refreshNow() = doRefresh()
-
     @Suppress("TooGenericExceptionCaught")
     fun drawable(packPackage: String, drawableName: String, densityDpi: Int): Drawable? = try {
         platform.loadDrawable(packPackage, drawableName, densityDpi)

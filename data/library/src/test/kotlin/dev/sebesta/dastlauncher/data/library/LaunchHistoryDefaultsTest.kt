@@ -26,11 +26,7 @@ class LaunchHistoryDefaultsTest {
             return flowOf(emptyList())
         }
 
-        override fun scoreOf(app: AppKey): Flow<Double> = flowOf(0.0)
-
         override suspend fun recordLaunch(app: AppKey): Boolean = false
-
-        override suspend fun forgetApp(app: AppKey) = Unit
 
         override suspend fun forgetPackage(packageName: String, profile: ProfileKind) = Unit
 

@@ -111,7 +111,4 @@ object LauncherModes {
             else -> ActiveMode(null, ModeActivation.None)
         }
     }
-
-    fun backupEligible(modes: List<LauncherMode>): List<LauncherMode> =
-        modes.take(LauncherMode.MAX_MODES).map { it.sanitised() }
 }

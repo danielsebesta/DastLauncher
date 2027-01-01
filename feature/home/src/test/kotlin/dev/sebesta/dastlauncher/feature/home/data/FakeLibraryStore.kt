@@ -80,4 +80,16 @@ internal class FakeLibraryStore(initial: List<FavouriteItem> = emptyList()) : Li
     override suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? = null
 
     override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean = false
+
+    override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean =
+        false
 }

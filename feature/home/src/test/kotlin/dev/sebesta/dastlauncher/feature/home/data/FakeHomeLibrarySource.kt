@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
@@ -174,4 +175,16 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
 
     private fun shortcutKey(app: AppEntry, shortcutId: String) =
         ShortcutKey(app.id.packageName, shortcutId, app.profileKind.storedProfile())
+
+    override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean =
+        false
 }

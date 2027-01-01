@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import android.app.Notification
+import android.graphics.drawable.Drawable
 import android.os.Process
 import android.service.notification.StatusBarNotification
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -20,6 +21,7 @@ import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationContent
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationFlags
@@ -298,6 +300,12 @@ class InMemoryRowNotificationsSourceTest {
                 override fun snooze(key: String, durationMillis: Long) {
                     requests += key to durationMillis
                 }
+
+                override fun fireReply(reply: IncomingReplyAction, text: String): Boolean = false
+
+                override fun active(key: String): Notification? = null
+
+                override fun conversationIcon(key: String): Drawable? = null
             },
         )
         val active = message("a")

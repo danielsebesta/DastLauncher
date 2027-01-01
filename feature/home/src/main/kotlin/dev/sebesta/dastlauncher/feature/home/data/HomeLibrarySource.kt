@@ -57,16 +57,16 @@ interface HomeLibrarySource {
 
     suspend fun pinnedShortcutIds(key: ShortcutKey): Set<String>
 
-    suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+    suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean
 
-    suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+    suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean
 
     suspend fun restoreFolder(
         folderId: Long,
         name: String,
         members: List<LibraryTarget>,
         favouriteIndex: Int?,
-    ): Boolean = false
+    ): Boolean
 
-    suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean = false
+    suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean
 }

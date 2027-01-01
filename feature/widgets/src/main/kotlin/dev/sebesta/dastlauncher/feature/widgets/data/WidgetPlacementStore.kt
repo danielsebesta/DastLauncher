@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets.data
 
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 @Suppress("TooManyFunctions")
@@ -10,7 +9,7 @@ interface WidgetPlacementStore {
 
     fun observeHomeInlineList(): Flow<List<WidgetPlacement>> = observeHomeInline().map { listOfNotNull(it) }
 
-    fun observePopupWidgets(): Flow<List<WidgetPlacement>> = flowOf(emptyList())
+    fun observePopupWidgets(): Flow<List<WidgetPlacement>>
 
     suspend fun list(): List<WidgetPlacement>
 
@@ -28,27 +27,27 @@ interface WidgetPlacementStore {
         get(uuid)?.let { save(it.copy(appWidgetId = appWidgetId)) }
     }
 
-    suspend fun setFullWidth(uuid: String, fullWidth: Boolean) = Unit
+    suspend fun setFullWidth(uuid: String, fullWidth: Boolean)
 
-    suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean) = Unit
+    suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean)
 
-    suspend fun setReplacesClock(uuid: String, replacesClock: Boolean) = Unit
+    suspend fun setReplacesClock(uuid: String, replacesClock: Boolean)
 
-    suspend fun moveOrder(uuid: String, delta: Int) = Unit
+    suspend fun moveOrder(uuid: String, delta: Int)
 
-    fun observeStacks(): Flow<List<WidgetStackRecord>> = flowOf(emptyList())
+    fun observeStacks(): Flow<List<WidgetStackRecord>>
 
-    suspend fun stacks(): List<WidgetStackRecord> = emptyList()
+    suspend fun stacks(): List<WidgetStackRecord>
 
-    suspend fun stackTogether(anchorUuid: String, uuid: String): Boolean = false
+    suspend fun stackTogether(anchorUuid: String, uuid: String): Boolean
 
-    suspend fun moveInStack(uuid: String, delta: Int): Boolean = false
+    suspend fun moveInStack(uuid: String, delta: Int): Boolean
 
-    suspend fun removeFromStack(uuid: String): Boolean = false
+    suspend fun removeFromStack(uuid: String): Boolean
 
-    suspend fun selectStackPage(stackId: String, page: Int) = Unit
+    suspend fun selectStackPage(stackId: String, page: Int)
 
-    suspend fun createStack(memberUuids: List<String>, activeIndex: Int = 0): String? = null
+    suspend fun createStack(memberUuids: List<String>, activeIndex: Int = 0): String?
 
     suspend fun delete(uuid: String)
 }

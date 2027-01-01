@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -73,6 +74,22 @@ class IconsViewModelTest {
         override suspend fun setRespectDoNotDisturb(respect: Boolean) = Unit
 
         override suspend fun setThemeMode(mode: ThemeMode) = Unit
+
+        override val originalIcons: Flow<Boolean> = flowOf(false)
+
+        override suspend fun setOriginalIcons(on: Boolean) = Unit
+
+        override val notificationRules: Flow<Set<String>> = flowOf(emptySet())
+
+        override suspend fun updateNotificationRules(transform: (Set<String>) -> Set<String>) = Unit
+
+        override val pitchBlack: Flow<Boolean> = flowOf(false)
+
+        override suspend fun setPitchBlack(on: Boolean) = Unit
+
+        override val homeBlockOffsetDp: Flow<Int> = flowOf(LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
+
+        override suspend fun setHomeBlockOffsetDp(offsetDp: Int) = Unit
     }
 
     private class RecordingLoader(private val delegate: AppIconLoader) : AppIconLoader by delegate {

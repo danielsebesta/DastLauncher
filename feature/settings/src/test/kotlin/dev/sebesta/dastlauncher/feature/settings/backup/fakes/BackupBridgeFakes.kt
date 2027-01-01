@@ -48,6 +48,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import java.io.IOException
@@ -260,6 +261,18 @@ internal class InMemoryBackupLibraryStore(
             }
         }
     }
+
+    override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+
+    override suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean =
+        false
 }
 
 private fun LibraryTarget.toFavouriteItem(): FavouriteItem? = when (this) {
@@ -364,6 +377,24 @@ internal class InMemoryWidgetPlacementStore(
             }
         }
     }
+
+    override fun observePopupWidgets(): Flow<List<WidgetPlacement>> = flowOf(emptyList())
+
+    override suspend fun setFullWidth(uuid: String, fullWidth: Boolean) = Unit
+
+    override suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean) = Unit
+
+    override suspend fun setReplacesClock(uuid: String, replacesClock: Boolean) = Unit
+
+    override suspend fun moveOrder(uuid: String, delta: Int) = Unit
+
+    override suspend fun stackTogether(anchorUuid: String, uuid: String): Boolean = false
+
+    override suspend fun moveInStack(uuid: String, delta: Int): Boolean = false
+
+    override suspend fun removeFromStack(uuid: String): Boolean = false
+
+    override suspend fun selectStackPage(stackId: String, page: Int) = Unit
 }
 
 private const val MIN_STACK_SIZE: Int = 2
@@ -397,6 +428,22 @@ internal class FakeLauncherSettingsStore(
     override suspend fun setIconShape(key: String) = Unit
 
     override suspend fun setUseSystemFont(value: Boolean) = Unit
+
+    override val originalIcons: Flow<Boolean> = flowOf(false)
+
+    override suspend fun setOriginalIcons(on: Boolean) = Unit
+
+    override val notificationRules: Flow<Set<String>> = flowOf(emptySet())
+
+    override suspend fun updateNotificationRules(transform: (Set<String>) -> Set<String>) = Unit
+
+    override val pitchBlack: Flow<Boolean> = flowOf(false)
+
+    override suspend fun setPitchBlack(on: Boolean) = Unit
+
+    override val homeBlockOffsetDp: Flow<Int> = flowOf(LauncherSettingsStore.DEFAULT_HOME_BLOCK_OFFSET_DP)
+
+    override suspend fun setHomeBlockOffsetDp(offsetDp: Int) = Unit
 }
 
 internal class FakeSearchPreferences(autoLaunch: Boolean = false) : SearchPreferences {

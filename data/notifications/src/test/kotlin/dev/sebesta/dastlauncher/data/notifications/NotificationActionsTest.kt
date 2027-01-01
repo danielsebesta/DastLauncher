@@ -1,9 +1,11 @@
 package dev.sebesta.dastlauncher.data.notifications
 
+import android.app.Notification
 import android.app.PendingIntent
 import android.app.RemoteInput
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
@@ -415,6 +417,12 @@ class NotificationActionsTest {
         override fun cancelAll(keys: List<String>) {
             cancelledAll += keys
         }
+
+        override fun active(key: String): Notification? = null
+
+        override fun conversationIcon(key: String): Drawable? = null
+
+        override fun snooze(key: String, durationMillis: Long) = Unit
     }
 
     private companion object {

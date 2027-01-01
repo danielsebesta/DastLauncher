@@ -9,7 +9,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 import java.time.Duration
@@ -19,11 +18,11 @@ import javax.inject.Singleton
 interface ModesOverrideStore {
     val manualModeId: Flow<String?>
 
-    val timerEndsAt: Flow<Long?> get() = flowOf(null)
+    val timerEndsAt: Flow<Long?>
 
     suspend fun setManualModeId(modeId: String?)
 
-    suspend fun startTimer(modeId: String, duration: Duration) = setManualModeId(modeId)
+    suspend fun startTimer(modeId: String, duration: Duration)
 }
 
 @Singleton

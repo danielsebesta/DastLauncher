@@ -6,6 +6,8 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
@@ -174,6 +176,10 @@ class AppSheetViewModelTest {
             calls += "reply:$key:$actionId:${text.length}"
             return replyResult
         }
+
+        override fun snooze(key: String, duration: NoticeSnooze) = Unit
+
+        override fun changeRule(change: NoticeRuleChange) = Unit
     }
 
     private fun withOwnEntry() {

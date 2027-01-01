@@ -206,5 +206,17 @@ internal class LibraryPinFavouritesTest {
         override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean = false
 
         override suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean = false
+
+        override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+
+        override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+
+        override suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean =
+            false
     }
 }

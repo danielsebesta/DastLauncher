@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import dev.sebesta.dastlauncher.data.apps.PrivateSpaceActions
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
@@ -124,6 +126,24 @@ internal class FixedRowNotifications(
     override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = flowOf(emptyMap()),
 ) : RowNotificationsSource {
     override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
+
+    override fun snooze(key: String, duration: NoticeSnooze) = Unit
+
+    override fun changeRule(change: NoticeRuleChange) = Unit
+
+    override fun clearCollected(keys: Set<String>) = Unit
+
+    override fun markSummaryRead(key: String) = Unit
+
+    override fun open(key: String): Boolean = false
+
+    override fun dismiss(key: String) = Unit
+
+    override fun dismissAll(keys: List<String>) = Unit
+
+    override fun perform(key: String, actionId: String): Boolean = false
+
+    override fun reply(key: String, actionId: String, text: String): Boolean = false
 }
 
 internal class FixedNotificationAccess(override val granted: Flow<Boolean>) : NotificationAccess {

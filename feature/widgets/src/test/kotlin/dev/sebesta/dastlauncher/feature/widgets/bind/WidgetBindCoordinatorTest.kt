@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetCommit
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -157,5 +158,29 @@ class WidgetBindCoordinatorTest {
         override suspend fun delete(uuid: String) {
             rows.remove(uuid)
         }
+
+        override fun observePopupWidgets(): Flow<List<WidgetPlacement>> = flowOf(emptyList())
+
+        override suspend fun setFullWidth(uuid: String, fullWidth: Boolean) = Unit
+
+        override suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean) = Unit
+
+        override suspend fun setReplacesClock(uuid: String, replacesClock: Boolean) = Unit
+
+        override suspend fun moveOrder(uuid: String, delta: Int) = Unit
+
+        override fun observeStacks(): Flow<List<WidgetStackRecord>> = flowOf(emptyList())
+
+        override suspend fun stacks(): List<WidgetStackRecord> = emptyList()
+
+        override suspend fun stackTogether(anchorUuid: String, uuid: String): Boolean = false
+
+        override suspend fun moveInStack(uuid: String, delta: Int): Boolean = false
+
+        override suspend fun removeFromStack(uuid: String): Boolean = false
+
+        override suspend fun selectStackPage(stackId: String, page: Int) = Unit
+
+        override suspend fun createStack(memberUuids: List<String>, activeIndex: Int): String? = null
     }
 }

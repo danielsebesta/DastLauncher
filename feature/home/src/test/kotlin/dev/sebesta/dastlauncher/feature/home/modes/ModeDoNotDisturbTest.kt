@@ -6,11 +6,10 @@ import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
+import dev.sebesta.dastlauncher.feature.home.FakeModesOverrideStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -57,11 +56,7 @@ class ModeDoNotDisturbTest {
     private fun controller() = ModeLifecycleController(
         context = ApplicationProvider.getApplicationContext<Context>(),
         modesStore = InMemoryModesStore(listOf(quiet)),
-        overrideStore = object : ModesOverrideStore {
-            override val manualModeId = flowOf<String?>(null)
-
-            override suspend fun setManualModeId(modeId: String?) = Unit
-        },
+        overrideStore = FakeModesOverrideStore(),
         doNotDisturb = object : DoNotDisturbSource {
             override val doNotDisturbOn = phone
         },

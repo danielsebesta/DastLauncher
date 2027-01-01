@@ -182,7 +182,7 @@
   <string name="backup_error_app_list_not_loaded">רשימת האפליקציות עדיין נטענת. נסו שוב בעוד רגע.</string>
   <string name="backup_error_other_install">הנתונים בטלפון הזה הגיעו מהתקנה אחרת. הפעילו מחדש את DastLauncher כדי לנקות אותם, ואז ייבאו את הקובץ שוב.</string>
   <string name="backup_error_read_failed">לא ניתן היה לקרוא את הקובץ.</string>
-  <string name="backup_error_restore_failed">השחזור נכשל. שום דבר לא השתנה.</string>
+  <string name="backup_error_restore_failed">השחזור נכשל.</string>
   <string name="backup_error_encryption_unsupported">הגרסה הזו של DastLauncher לא תומכת בשיטת ההצפנה של הגיבוי.</string>
   <string name="backup_password_export_title">להגן על הגיבוי הזה בסיסמה?</string>
   <string name="backup_password_export_body">אם תשאירו את שני השדות ריקים, כל אחד יוכל לקרוא את הגיבוי. אם תגדירו סיסמה, רק מי שיודע אותה יוכל לשחזר אותו. מספרי תגי ה-NFC של המצבים ייכללו בגיבוי רק אם תגדירו סיסמה.</string>
@@ -197,8 +197,6 @@
   <string name="backup_password_import_confirm">המשך</string>
   <string name="backup_confirm_title">להחליף את המקטעים שנבחרו?</string>
   <string name="backup_confirm_written">נשמר %1$s · DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">ערכת נושא: %1$s</string>
-  <string name="backup_confirm_dim">עמעום הטפט: %1$d%%</string>
   <string name="backup_confirm_sections">מקטעים</string>
   <string name="backup_confirm_invalid">לא שוחזר: %1$s</string>
   <string name="backup_confirm_replace">החלפה</string>
@@ -231,7 +229,7 @@
   </plurals>
   <string name="backup_note_newer_version">חלק מההגדרות מגרסה חדשה יותר לא ישוחזרו</string>
   <string name="backup_note_apps_may_be_installing">ייתכן שחלק מהאפליקציות עדיין בתהליך התקנה. אפשר לייבא שוב את הקובץ מאוחר יותר בלי חשש.</string>
-  <string name="backup_note_search_button_repaired">כפתור החיפוש הופעל כדי שההגדרות יישארו נגישות</string>
+  <string name="backup_note_search_button_repaired">החלקה למעלה פותחת שוב את החיפוש</string>
   <string name="backup_note_labels_repaired">הצגת שמות האפליקציות הופעלה כדי שלכל אפליקציה יהיה שם</string>
   <string name="backup_report_title">שוחזר</string>
   <string name="backup_report_nothing">לא בוצעו שינויים. כל המקטעים שנבחרו כבר תואמים לקובץ</string>
@@ -250,9 +248,6 @@
   <string name="backup_section_icons">הסמלים שנבחרו</string>
   <string name="backup_section_widgets">וידג׳טים</string>
   <string name="backup_section_usage">היסטוריית שימוש</string>
-  <string name="backup_theme_system">מערכת</string>
-  <string name="backup_theme_light">בהיר</string>
-  <string name="backup_theme_dark">כהה</string>
   <string name="settings_icon_pack_preset_material_you_summary">צבעים מהטפט</string>
   <string name="settings_icon_pack_picker_heading">סגנון סמלים</string>
   <string name="settings_search_hint">חיפוש בהגדרות</string>

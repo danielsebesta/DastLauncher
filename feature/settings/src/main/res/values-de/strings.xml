@@ -181,7 +181,7 @@
   <string name="backup_error_app_list_not_loaded">Deine App-Liste wurde noch nicht geladen. Versuche es gleich noch einmal.</string>
   <string name="backup_error_other_install">Die Daten auf diesem Smartphone stammen aus einer anderen Installation. Starte DastLauncher neu, damit sie gelöscht werden, und importiere die Datei erneut.</string>
   <string name="backup_error_read_failed">Die Datei konnte nicht gelesen werden.</string>
-  <string name="backup_error_restore_failed">Wiederherstellung fehlgeschlagen. Es wurde nichts geändert.</string>
+  <string name="backup_error_restore_failed">Wiederherstellung fehlgeschlagen.</string>
   <string name="backup_error_encryption_unsupported">Diese Version von DastLauncher unterstützt die Verschlüsselung dieser Sicherung nicht.</string>
   <string name="backup_password_export_title">Diese Sicherung mit einem Passwort schützen?</string>
   <string name="backup_password_export_body">Mit einem Passwort verschlüsselst du die Sicherung und sicherst auch die NFC-Tags deiner Modi. Zum Wiederherstellen brauchst du das Passwort. Lässt du beide Felder leer, ist die Datei für alle lesbar und enthält keine NFC-Tags.</string>
@@ -196,8 +196,6 @@
   <string name="backup_password_import_confirm">Weiter</string>
   <string name="backup_confirm_title">Ausgewählte Bereiche ersetzen?</string>
   <string name="backup_confirm_written">Gespeichert am %1$s mit DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">Design: %1$s</string>
-  <string name="backup_confirm_dim">Hintergrund abdunkeln: %1$d %%</string>
   <string name="backup_confirm_sections">Bereiche</string>
   <string name="backup_confirm_invalid">Nicht wiederhergestellt: %1$s</string>
   <string name="backup_confirm_replace">Ersetzen</string>
@@ -229,7 +227,7 @@
   </plurals>
   <string name="backup_note_newer_version">Einige Einstellungen aus einer neueren Version werden übersprungen</string>
   <string name="backup_note_apps_may_be_installing">Einige Apps werden möglicherweise noch installiert. Du kannst die Datei später problemlos erneut importieren.</string>
-  <string name="backup_note_search_button_repaired">Die Suchschaltfläche wurde aktiviert, damit du die Einstellungen weiterhin öffnen kannst</string>
+  <string name="backup_note_search_button_repaired">Wischen nach oben öffnet wieder die Suche</string>
   <string name="backup_note_labels_repaired">Die App-Namen wurden eingeblendet, damit alle Apps einen Namen haben</string>
   <string name="backup_report_title">Wiederhergestellt</string>
   <string name="backup_report_nothing">Nichts geändert: Alle ausgewählten Bereiche stimmen bereits mit der Datei überein</string>
@@ -250,9 +248,6 @@
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Nutzungsverlauf</string>
   <string name="backup_section_listed_shortcuts">Verknüpfungen in der Liste</string>
-  <string name="backup_theme_system">Systemstandard</string>
-  <string name="backup_theme_light">Hell</string>
-  <string name="backup_theme_dark">Dunkel</string>
   <string name="settings_icon_pack_preset_material_you_summary">Farben deines Hintergrunds</string>
   <string name="settings_icon_pack_picker_heading">Symbolstil</string>
   <string name="settings_search_hint">Einstellungen suchen</string>

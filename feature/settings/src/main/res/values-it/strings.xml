@@ -182,7 +182,7 @@
   <string name="backup_error_app_list_not_loaded">L’elenco delle app si sta ancora caricando. Riprova tra poco.</string>
   <string name="backup_error_other_install">I dati di DastLauncher su questo telefono provengono da un’altra installazione. Riavvia DastLauncher per cancellarli, poi importa di nuovo il file.</string>
   <string name="backup_error_read_failed">Impossibile leggere il file.</string>
-  <string name="backup_error_restore_failed">Ripristino non riuscito. Nessuna modifica effettuata.</string>
+  <string name="backup_error_restore_failed">Ripristino non riuscito.</string>
   <string name="backup_error_encryption_unsupported">Questa versione di DastLauncher non supporta la crittografia di questo backup.</string>
   <string name="backup_password_export_title">Proteggere il backup con una password?</string>
   <string name="backup_password_export_body">La password è facoltativa. Se lasci vuoti entrambi i campi, chiunque potrà leggere il file. Se imposti una password, solo chi la conosce potrà ripristinare il backup. Solo i backup protetti includono i tag NFC delle modalità.</string>
@@ -197,8 +197,6 @@
   <string name="backup_password_import_confirm">Continua</string>
   <string name="backup_confirm_title">Sostituire le sezioni selezionate?</string>
   <string name="backup_confirm_written">Salvato %1$s · DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">Tema: %1$s</string>
-  <string name="backup_confirm_dim">Oscuramento dello sfondo: %1$d%%</string>
   <string name="backup_confirm_sections">Sezioni</string>
   <string name="backup_confirm_invalid">Sezioni non ripristinate: %1$s</string>
   <string name="backup_confirm_replace">Sostituisci</string>
@@ -231,7 +229,7 @@
   </plurals>
   <string name="backup_note_newer_version">Alcune impostazioni di una versione più recente verranno ignorate</string>
   <string name="backup_note_apps_may_be_installing">Alcune app potrebbero essere ancora in fase di installazione. Puoi importare di nuovo il file più tardi.</string>
-  <string name="backup_note_search_button_repaired">Il pulsante di ricerca è stato riattivato per consentirti di aprire le impostazioni</string>
+  <string name="backup_note_search_button_repaired">Lo scorrimento verso l’alto apre di nuovo la ricerca</string>
   <string name="backup_note_labels_repaired">I nomi delle app sono di nuovo visibili per aiutarti a riconoscerle</string>
   <string name="backup_report_title">Ripristinato</string>
   <string name="backup_report_nothing">Nessuna modifica: tutte le sezioni selezionate corrispondevano già al file.</string>
@@ -250,9 +248,6 @@
   <string name="backup_section_icons">Icone</string>
   <string name="backup_section_widgets">Widget</string>
   <string name="backup_section_usage">Cronologia di utilizzo</string>
-  <string name="backup_theme_system">Sistema</string>
-  <string name="backup_theme_light">Chiaro</string>
-  <string name="backup_theme_dark">Scuro</string>
   <string name="settings_icon_pack_preset_material_you_summary">Colori del tuo sfondo</string>
   <string name="settings_icon_pack_picker_heading">Stile delle icone</string>
   <string name="settings_search_hint">Cerca nelle impostazioni</string>

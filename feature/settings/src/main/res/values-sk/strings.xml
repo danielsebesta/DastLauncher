@@ -183,7 +183,7 @@
   <string name="backup_error_app_list_not_loaded">Zoznam aplikácií sa ešte nenačítal. Skúste to o chvíľu znova.</string>
   <string name="backup_error_other_install">V telefóne zostali údaje z inej inštalácie DastLaunchera. Reštartujte DastLauncher, aby ich vymazal, a potom súbor znova importujte.</string>
   <string name="backup_error_read_failed">Súbor sa nepodarilo prečítať.</string>
-  <string name="backup_error_restore_failed">Zálohu sa nepodarilo obnoviť. Nič sa nezmenilo.</string>
+  <string name="backup_error_restore_failed">Zálohu sa nepodarilo obnoviť.</string>
   <string name="backup_error_encryption_unsupported">Táto verzia DastLaunchera nepodporuje šifrovanie použité v zálohe.</string>
   <string name="backup_password_export_title">Chrániť túto zálohu heslom?</string>
   <string name="backup_password_export_body">Ak necháte obe polia prázdne, zálohu si môže prečítať ktokoľvek. Ak nastavíte heslo, budete ho potrebovať na obnovenie zálohy. Čísla NFC štítkov priradených k režimom sa uložia len do zálohy s heslom.</string>
@@ -198,8 +198,6 @@
   <string name="backup_password_import_confirm">Pokračovať</string>
   <string name="backup_confirm_title">Nahradiť vybrané časti?</string>
   <string name="backup_confirm_written">Vytvorené %1$s v DastLauncheri %2$s</string>
-  <string name="backup_confirm_theme">Motív: %1$s</string>
-  <string name="backup_confirm_dim">Stmavenie tapety: %1$d %%</string>
   <string name="backup_confirm_sections">Časti</string>
   <string name="backup_confirm_invalid">Neobnoví sa: %1$s</string>
   <string name="backup_confirm_replace">Nahradiť</string>
@@ -243,7 +241,7 @@
   </plurals>
   <string name="backup_note_newer_version">Niektoré nastavenia z novšej verzie sa preskočia</string>
   <string name="backup_note_apps_may_be_installing">Niektoré aplikácie sa možno ešte inštalujú. Súbor môžete neskôr bez obáv importovať znova.</string>
-  <string name="backup_note_search_button_repaired">Aby boli nastavenia naďalej dostupné, DastLauncher zapol tlačidlo vyhľadávania</string>
+  <string name="backup_note_search_button_repaired">Potiahnutie nahor znova otvára vyhľadávanie</string>
   <string name="backup_note_labels_repaired">DastLauncher znova zapol zobrazenie názvov, aby ste aplikácie rozoznali</string>
   <string name="backup_report_title">Obnovené</string>
   <string name="backup_report_nothing">Nič sa nezmenilo: označené časti už zodpovedali súboru</string>
@@ -264,9 +262,6 @@
   <string name="backup_section_widgets">Widgety</string>
   <string name="backup_section_usage">História používania</string>
   <string name="backup_section_listed_shortcuts">Skratky v zozname</string>
-  <string name="backup_theme_system">Systémový</string>
-  <string name="backup_theme_light">Svetlý</string>
-  <string name="backup_theme_dark">Tmavý</string>
   <string name="settings_icon_pack_preset_material_you_summary">Farby podľa tapety</string>
   <string name="settings_icon_pack_picker_heading">Štýl ikon</string>
   <string name="settings_search_hint">Hľadať v nastaveniach</string>

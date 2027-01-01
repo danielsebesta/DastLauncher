@@ -183,7 +183,7 @@
   <string name="backup_error_app_list_not_loaded">Список додатків ще не завантажено. Спробуйте за мить.</string>
   <string name="backup_error_other_install">Ці дані залишилися від іншої інсталяції. Перезапустіть DastLauncher, щоб очистити їх, а потім знову імпортуйте файл.</string>
   <string name="backup_error_read_failed">Не вдалося прочитати файл.</string>
-  <string name="backup_error_restore_failed">Відновлення не вдалося. Нічого не змінено.</string>
+  <string name="backup_error_restore_failed">Відновлення не вдалося.</string>
   <string name="backup_error_encryption_unsupported">Ця версія DastLauncher не підтримує спосіб шифрування цієї резервної копії.</string>
   <string name="backup_password_export_title">Захистити цю копію паролем?</string>
   <string name="backup_password_export_body">Пароль необов\'язковий. Задайте його, щоб зашифрувати копію й додати мітки NFC для ваших режимів. Для відновлення копії знадобиться пароль. Якщо залишити обидва поля порожніми, файл зможе прочитати будь-хто, а міток NFC в ньому не буде.</string>
@@ -198,8 +198,6 @@
   <string name="backup_password_import_confirm">Продовжити</string>
   <string name="backup_confirm_title">Замінити вибрані розділи?</string>
   <string name="backup_confirm_written">Створено %1$s у DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">Тема: %1$s</string>
-  <string name="backup_confirm_dim">Затемнення шпалер: %1$d%%</string>
   <string name="backup_confirm_sections">Розділи</string>
   <string name="backup_confirm_invalid">Не буде відновлено: %1$s</string>
   <string name="backup_confirm_replace">Замінити</string>
@@ -243,7 +241,7 @@
   </plurals>
   <string name="backup_note_newer_version">Деякі налаштування з новішої версії буде пропущено</string>
   <string name="backup_note_apps_may_be_installing">Деякі додатки ще можуть установлюватися. Пізніше можна безпечно імпортувати файл ще раз.</string>
-  <string name="backup_note_search_button_repaired">Кнопку пошуку в заголовку ввімкнено, щоб налаштування залишалися доступними</string>
+  <string name="backup_note_search_button_repaired">Проведення вгору знову відкриває пошук</string>
   <string name="backup_note_labels_repaired">Увімкнено показ назв усіх додатків</string>
   <string name="backup_report_title">Відновлено</string>
   <string name="backup_report_nothing">Нічого не змінено. Усі вибрані розділи вже збігалися з резервною копією.</string>
@@ -264,9 +262,6 @@
   <string name="backup_section_widgets">Віджети</string>
   <string name="backup_section_usage">Історія використання</string>
   <string name="backup_section_listed_shortcuts">Ярлики в списку</string>
-  <string name="backup_theme_system">Системна</string>
-  <string name="backup_theme_light">Світла</string>
-  <string name="backup_theme_dark">Темна</string>
   <string name="settings_icon_pack_preset_material_you_summary">Кольори шпалер</string>
   <string name="settings_icon_pack_picker_heading">Стиль значків</string>
   <string name="settings_search_hint">Пошук у налаштуваннях</string>

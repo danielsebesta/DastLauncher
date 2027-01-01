@@ -183,7 +183,7 @@
   <string name="backup_error_app_list_not_loaded">Lista aplikacji nie została jeszcze wczytana. Spróbuj za chwilę.</string>
   <string name="backup_error_other_install">Dane na tym telefonie pochodzą z innej instalacji. Uruchom DastLauncher ponownie, żeby je wyczyścić, a potem jeszcze raz zaimportuj plik.</string>
   <string name="backup_error_read_failed">Nie udało się odczytać pliku.</string>
-  <string name="backup_error_restore_failed">Przywracanie nie powiodło się. Nic się nie zmieniło.</string>
+  <string name="backup_error_restore_failed">Przywracanie nie powiodło się.</string>
   <string name="backup_error_encryption_unsupported">Ta wersja DastLaunchera nie obsługuje szyfrowania użytego w tej kopii zapasowej.</string>
   <string name="backup_password_export_title">Zabezpieczyć tę kopię hasłem?</string>
   <string name="backup_password_export_body">Hasło jest opcjonalne. Zabezpieczona nim kopia jest zaszyfrowana i zawiera tagi NFC przypisane do trybów. Do jej przywrócenia potrzebujesz hasła. Jeśli zostawisz oba pola puste, każdy będzie mógł odczytać plik, a tagi NFC nie trafią do kopii.</string>
@@ -198,8 +198,6 @@
   <string name="backup_password_import_confirm">Kontynuuj</string>
   <string name="backup_confirm_title">Zastąpić wybrane sekcje?</string>
   <string name="backup_confirm_written">Utworzono %1$s w aplikacji DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">Motyw: %1$s</string>
-  <string name="backup_confirm_dim">Przyciemnienie tapety: %1$d%%</string>
   <string name="backup_confirm_sections">Sekcje</string>
   <string name="backup_confirm_invalid">Nie zostanie przywrócone: %1$s</string>
   <string name="backup_confirm_replace">Zastąp</string>
@@ -243,7 +241,7 @@
   </plurals>
   <string name="backup_note_newer_version">Niektóre ustawienia z nowszej wersji zostaną pominięte</string>
   <string name="backup_note_apps_may_be_installing">Niektóre aplikacje mogą być jeszcze instalowane. Możesz później bezpiecznie zaimportować ten plik ponownie.</string>
-  <string name="backup_note_search_button_repaired">Włączono przycisk wyszukiwania, żeby nadal można było otworzyć ustawienia.</string>
+  <string name="backup_note_search_button_repaired">Przesunięcie w górę znów otwiera wyszukiwanie</string>
   <string name="backup_note_labels_repaired">Włączono wyświetlanie nazw wszystkich aplikacji</string>
   <string name="backup_report_title">Przywrócono</string>
   <string name="backup_report_nothing">Niczego nie zmieniono. Wszystkie wybrane sekcje były już zgodne z kopią zapasową.</string>
@@ -264,9 +262,6 @@
   <string name="backup_section_widgets">Widgety</string>
   <string name="backup_section_usage">Historia użycia</string>
   <string name="backup_section_listed_shortcuts">Skróty na liście</string>
-  <string name="backup_theme_system">Systemowy</string>
-  <string name="backup_theme_light">Jasny</string>
-  <string name="backup_theme_dark">Ciemny</string>
   <string name="settings_icon_pack_preset_material_you_summary">Kolory z tapety</string>
   <string name="settings_icon_pack_picker_heading">Styl ikon</string>
   <string name="settings_search_hint">Szukaj w ustawieniach</string>

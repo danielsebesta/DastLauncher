@@ -181,7 +181,7 @@
   <string name="backup_error_app_list_not_loaded">Je app-lijst is nog niet geladen. Probeer het zo meteen opnieuw.</string>
   <string name="backup_error_other_install">De gegevens op deze telefoon komen uit een andere installatie. Start DastLauncher opnieuw zodat ze gewist kunnen worden, en importeer het bestand daarna opnieuw.</string>
   <string name="backup_error_read_failed">Het bestand kon niet worden gelezen.</string>
-  <string name="backup_error_restore_failed">Het terugzetten is mislukt. Er is niets gewijzigd.</string>
+  <string name="backup_error_restore_failed">Het terugzetten is mislukt.</string>
   <string name="backup_error_encryption_unsupported">Deze versie van DastLauncher ondersteunt de versleuteling van deze back-up niet.</string>
   <string name="backup_password_export_title">Deze back-up met een wachtwoord beveiligen?</string>
   <string name="backup_password_export_body">Met een wachtwoord versleutel je de back-up en sla je ook de NFC-tags van je modi op. Je hebt het wachtwoord nodig om de back-up terug te zetten. Laat je beide velden leeg, dan kan iedereen het bestand lezen en worden de NFC-tags niet opgeslagen.</string>
@@ -196,8 +196,6 @@
   <string name="backup_password_import_confirm">Doorgaan</string>
   <string name="backup_confirm_title">De geselecteerde onderdelen vervangen?</string>
   <string name="backup_confirm_written">Opgeslagen %1$s · DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">Thema: %1$s</string>
-  <string name="backup_confirm_dim">Achtergrond dimmen: %1$d %%</string>
   <string name="backup_confirm_sections">Onderdelen</string>
   <string name="backup_confirm_invalid">Niet teruggezet: %1$s</string>
   <string name="backup_confirm_replace">Vervangen</string>
@@ -229,7 +227,7 @@
   </plurals>
   <string name="backup_note_newer_version">Sommige instellingen uit een nieuwere versie worden overgeslagen</string>
   <string name="backup_note_apps_may_be_installing">Misschien worden er nog apps geïnstalleerd. Je kunt het bestand later gerust opnieuw importeren.</string>
-  <string name="backup_note_search_button_repaired">De zoekknop is aangezet zodat je de instellingen nog steeds kunt openen</string>
+  <string name="backup_note_search_button_repaired">Omhoog vegen opent weer de zoekfunctie</string>
   <string name="backup_note_labels_repaired">Appnamen zijn weer zichtbaar zodat je bij elke app een naam ziet</string>
   <string name="backup_report_title">Teruggezet</string>
   <string name="backup_report_nothing">Er is niets gewijzigd. Alle gekozen onderdelen kwamen al overeen met het bestand.</string>
@@ -250,9 +248,6 @@
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Gebruiksgeschiedenis</string>
   <string name="backup_section_listed_shortcuts">Snelkoppelingen in de lijst</string>
-  <string name="backup_theme_system">Systeem</string>
-  <string name="backup_theme_light">Licht</string>
-  <string name="backup_theme_dark">Donker</string>
   <string name="settings_icon_pack_preset_material_you_summary">Kleuren van je achtergrond</string>
   <string name="settings_icon_pack_picker_heading">Pictogramstijl</string>
   <string name="settings_search_hint">Instellingen zoeken</string>

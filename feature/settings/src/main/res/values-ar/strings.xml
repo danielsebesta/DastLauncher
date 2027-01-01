@@ -185,7 +185,7 @@
   <string name="backup_error_app_list_not_loaded">لم يكتمل تحميل قائمة التطبيقات بعد. حاول مجددًا بعد قليل.</string>
   <string name="backup_error_other_install">البيانات على هذا الهاتف من تثبيت آخر. أعِد تشغيل DastLauncher لمسحها، ثم استورد الملف مجددًا.</string>
   <string name="backup_error_read_failed">تعذّرت قراءة الملف.</string>
-  <string name="backup_error_restore_failed">تعذّرت استعادة النسخة الاحتياطية. لم يتغير شيء.</string>
+  <string name="backup_error_restore_failed">تعذّرت استعادة النسخة الاحتياطية.</string>
   <string name="backup_error_encryption_unsupported">لا يدعم هذا الإصدار من DastLauncher طريقة تشفير هذه النسخة الاحتياطية.</string>
   <string name="backup_password_export_title">حماية هذه النسخة بكلمة مرور؟</string>
   <string name="backup_password_export_body">كلمة المرور اختيارية. إذا تركت الحقلين فارغين، فسيُحفظ الملف دون تشفير وسيتمكن أي شخص من قراءته. إذا عيّنت كلمة مرور، فلن يتمكن من استعادته إلا من يعرفها. لا تُحفظ بيانات بطاقات NFC المرتبطة بالأوضاع إلا عند تعيين كلمة مرور.</string>
@@ -200,8 +200,6 @@
   <string name="backup_password_import_confirm">متابعة</string>
   <string name="backup_confirm_title">استبدال الأقسام المحددة؟</string>
   <string name="backup_confirm_written">حُفظت في %1$s بواسطة DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">المظهر: %1$s</string>
-  <string name="backup_confirm_dim">تعتيم الخلفية: \u2066%1$d%%\u2069</string>
   <string name="backup_confirm_sections">الأقسام</string>
   <string name="backup_confirm_invalid">لن يُستعاد: %1$s</string>
   <string name="backup_confirm_replace">استبدال</string>
@@ -249,7 +247,7 @@
   </plurals>
   <string name="backup_note_newer_version">سيتم تخطي بعض الإعدادات الواردة من إصدار أحدث</string>
   <string name="backup_note_apps_may_be_installing">قد تكون بعض التطبيقات ما زالت تُثبّت. يمكنك استيراد هذا الملف مجددًا لاحقًا بأمان.</string>
-  <string name="backup_note_search_button_repaired">تم تفعيل زر البحث لتتمكن من الوصول إلى الإعدادات</string>
+  <string name="backup_note_search_button_repaired">السحب لأعلى يفتح البحث مجددًا</string>
   <string name="backup_note_labels_repaired">تم تفعيل عرض الأسماء ليظهر اسم كل تطبيق</string>
   <string name="backup_report_title">تمت الاستعادة</string>
   <string name="backup_report_nothing">لم يتغير شيء لأن جميع الأقسام المحدّدة تطابق ما في الملف.</string>
@@ -268,9 +266,6 @@
   <string name="backup_section_icons">خيارات الأيقونات</string>
   <string name="backup_section_widgets">الأدوات</string>
   <string name="backup_section_usage">سجل الاستخدام</string>
-  <string name="backup_theme_system">حسب النظام</string>
-  <string name="backup_theme_light">فاتح</string>
-  <string name="backup_theme_dark">داكن</string>
   <string name="settings_icon_pack_preset_material_you_summary">ألوان من خلفيتك</string>
   <string name="settings_icon_pack_picker_heading">نمط الأيقونات</string>
   <string name="settings_search_hint">البحث في الإعدادات</string>

@@ -183,7 +183,7 @@
   <string name="backup_error_app_list_not_loaded">Seznam aplikací se ještě nenačetl. Zkuste to za chvíli znovu.</string>
   <string name="backup_error_other_install">V telefonu zůstala data z jiné instalace DastLauncheru. Restartujte DastLauncher, aby je vymazal, a pak soubor znovu importujte.</string>
   <string name="backup_error_read_failed">Soubor se nepodařilo přečíst.</string>
-  <string name="backup_error_restore_failed">Zálohu se nepodařilo obnovit. Nic se nezměnilo.</string>
+  <string name="backup_error_restore_failed">Zálohu se nepodařilo obnovit.</string>
   <string name="backup_error_encryption_unsupported">Tato verze DastLauncheru nepodporuje šifrování použité v záloze.</string>
   <string name="backup_password_export_title">Chránit tuto zálohu heslem?</string>
   <string name="backup_password_export_body">Když necháte obě pole prázdná, zálohu si může přečíst kdokoli. Pokud nastavíte heslo, k obnovení zálohy ho budete potřebovat. Čísla NFC štítků přiřazených k režimům se uloží jen do zálohy s heslem.</string>
@@ -198,8 +198,6 @@
   <string name="backup_password_import_confirm">Pokračovat</string>
   <string name="backup_confirm_title">Nahradit vybrané části?</string>
   <string name="backup_confirm_written">Vytvořeno %1$s v DastLauncheru %2$s</string>
-  <string name="backup_confirm_theme">Motiv: %1$s</string>
-  <string name="backup_confirm_dim">Ztmavení tapety: %1$d %%</string>
   <string name="backup_confirm_sections">Části</string>
   <string name="backup_confirm_invalid">Neobnoví se: %1$s</string>
   <string name="backup_confirm_replace">Nahradit</string>
@@ -243,7 +241,7 @@
   </plurals>
   <string name="backup_note_newer_version">Některá nastavení z novější verze se přeskočí</string>
   <string name="backup_note_apps_may_be_installing">Některé aplikace se možná ještě instalují. Soubor můžete později bezpečně importovat znovu.</string>
-  <string name="backup_note_search_button_repaired">Aby bylo nastavení dál dostupné, DastLauncher zapnul tlačítko hledání</string>
+  <string name="backup_note_search_button_repaired">Přejetí nahoru znovu otevírá hledání</string>
   <string name="backup_note_labels_repaired">DastLauncher znovu zapnul zobrazení názvů, abyste aplikace rozeznali</string>
   <string name="backup_report_title">Obnoveno</string>
   <string name="backup_report_nothing">Nic se nezměnilo: zaškrtnuté části už odpovídaly souboru</string>
@@ -264,9 +262,6 @@
   <string name="backup_section_widgets">Widgety</string>
   <string name="backup_section_usage">Historie používání</string>
   <string name="backup_section_listed_shortcuts">Zkratky v seznamu</string>
-  <string name="backup_theme_system">Systémový</string>
-  <string name="backup_theme_light">Světlý</string>
-  <string name="backup_theme_dark">Tmavý</string>
   <string name="settings_icon_pack_preset_material_you_summary">Barvy podle tapety</string>
   <string name="settings_icon_pack_picker_heading">Styl ikon</string>
   <string name="settings_search_hint">Hledat v nastavení</string>

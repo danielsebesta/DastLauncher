@@ -181,7 +181,7 @@
   <string name="backup_error_app_list_not_loaded">Your app list hasn\'t loaded yet. Try again in a moment.</string>
   <string name="backup_error_other_install">The data on this phone came from another install. Restart DastLauncher so it can be cleared, then import the file again.</string>
   <string name="backup_error_read_failed">Couldn\'t read the file.</string>
-  <string name="backup_error_restore_failed">Couldn\'t restore the backup. Nothing was changed.</string>
+  <string name="backup_error_restore_failed">Couldn\'t restore the backup.</string>
   <string name="backup_error_encryption_unsupported">This version of DastLauncher doesn\'t support this backup\'s encryption.</string>
   <string name="backup_password_export_title">Protect this backup with a password?</string>
   <string name="backup_password_export_body">Set a password to encrypt the backup and include your modes\' NFC tags. You\'ll need the password to restore it. Leave both fields blank for a backup anyone can read. It won\'t include NFC tags.</string>
@@ -196,8 +196,6 @@
   <string name="backup_password_import_confirm">Continue</string>
   <string name="backup_confirm_title">Replace the selected sections?</string>
   <string name="backup_confirm_written">Created on %1$s with DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">Theme: %1$s</string>
-  <string name="backup_confirm_dim">Wallpaper dim: %1$d%%</string>
   <string name="backup_confirm_sections">Sections</string>
   <string name="backup_confirm_invalid">Not restored: %1$s</string>
   <string name="backup_confirm_replace">Replace</string>
@@ -229,7 +227,7 @@
   </plurals>
   <string name="backup_note_newer_version">Some settings from a newer version will be skipped</string>
   <string name="backup_note_apps_may_be_installing">Some apps may still be installing. Importing this file again later is safe.</string>
-  <string name="backup_note_search_button_repaired">The search button was turned on so settings stay reachable</string>
+  <string name="backup_note_search_button_repaired">Swipe up opens search again</string>
   <string name="backup_note_labels_repaired">App labels were turned on so every app has a name</string>
   <string name="backup_report_title">Restored</string>
   <string name="backup_report_nothing">Nothing changed. All selected sections already matched the backup.</string>
@@ -250,9 +248,6 @@
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Usage history</string>
   <string name="backup_section_listed_shortcuts">Listed shortcuts</string>
-  <string name="backup_theme_system">System</string>
-  <string name="backup_theme_light">Light</string>
-  <string name="backup_theme_dark">Dark</string>
   <string name="settings_icon_pack_preset_material_you_summary">Colors from your wallpaper</string>
   <string name="settings_icon_pack_picker_heading">Icon style</string>
   <string name="settings_search_hint">Search settings</string>

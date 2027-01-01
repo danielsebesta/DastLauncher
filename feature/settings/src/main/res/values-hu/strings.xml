@@ -181,7 +181,7 @@
   <string name="backup_error_app_list_not_loaded">Az alkalmazáslista még nem töltődött be. Próbálja újra egy pillanat múlva.</string>
   <string name="backup_error_other_install">Az eszközön lévő adatok egy másik telepítésből származnak. Indítsa újra a DastLaunchert, hogy törlődjenek, majd importálja újra a fájlt.</string>
   <string name="backup_error_read_failed">Nem sikerült beolvasni a fájlt.</string>
-  <string name="backup_error_restore_failed">A visszaállítás nem sikerült. Semmi sem változott.</string>
+  <string name="backup_error_restore_failed">A visszaállítás nem sikerült.</string>
   <string name="backup_error_encryption_unsupported">A DastLauncher ezen verziója nem támogatja a mentéshez használt titkosítási módot.</string>
   <string name="backup_password_export_title">Jelszóval védi ezt a biztonsági mentést?</string>
   <string name="backup_password_export_body">A jelszó megadása nem kötelező. Ha mindkét mezőt üresen hagyja, bárki elolvashatja a fájlt. Ha beállít jelszót, csak az állíthatja vissza a mentést, aki ismeri a jelszót. A módok NFC-címkéi csak a jelszóval védett mentésekbe kerülnek bele.</string>
@@ -196,8 +196,6 @@
   <string name="backup_password_import_confirm">Folytatás</string>
   <string name="backup_confirm_title">Lecseréli a kiválasztott szakaszokat?</string>
   <string name="backup_confirm_written">Mentve: %1$s · DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">Téma: %1$s</string>
-  <string name="backup_confirm_dim">Háttérkép sötétítése: %1$d %%</string>
   <string name="backup_confirm_sections">Szakaszok</string>
   <string name="backup_confirm_invalid">Nem lett visszaállítva: %1$s</string>
   <string name="backup_confirm_replace">Csere</string>
@@ -229,7 +227,7 @@
   </plurals>
   <string name="backup_note_newer_version">Az újabb verzió egyes beállításai kimaradnak</string>
   <string name="backup_note_apps_may_be_installing">Előfordulhat, hogy néhány alkalmazás még telepítés alatt van. A fájlt később bármikor újra importálhatja.</string>
-  <string name="backup_note_search_button_repaired">A keresőgombot bekapcsoltuk, hogy a Beállítások elérhetők maradjanak</string>
+  <string name="backup_note_search_button_repaired">A felfelé húzás újra megnyitja a keresést</string>
   <string name="backup_note_labels_repaired">Az alkalmazásnevek megjelenítése bekapcsolva, így minden alkalmazás neve látható</string>
   <string name="backup_report_title">Visszaállítva</string>
   <string name="backup_report_nothing">Semmi sem változott. A kiválasztott szakaszok már megegyeztek a fájl tartalmával.</string>
@@ -250,9 +248,6 @@
   <string name="backup_section_widgets">Widgetek</string>
   <string name="backup_section_usage">Használati előzmények</string>
   <string name="backup_section_listed_shortcuts">A listán szereplő parancsikonok</string>
-  <string name="backup_theme_system">Rendszer</string>
-  <string name="backup_theme_light">Világos</string>
-  <string name="backup_theme_dark">Sötét</string>
   <string name="settings_icon_pack_preset_material_you_summary">A háttérkép színei</string>
   <string name="settings_icon_pack_picker_heading">Ikonstílus</string>
   <string name="settings_search_hint">Keresés a beállításokban</string>

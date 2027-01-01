@@ -177,12 +177,15 @@ Words used in this spec:
 33. Turning the row on opens the explanation sheet ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 15) as the prominent disclosure, titled "Allow DastLauncher to lock the screen?": "DastLauncher uses Android's accessibility service only to lock the screen with a gesture. It never reads your screen, typing, or apps, and you can turn it off anytime." Buttons: "Continue" (filled) and "Not now". "Continue" opens the system accessibility settings.
 34. When the user returns from the system page, DastLauncher reads the state again and updates the row in place. It never asks again on its own.
 35. The service is the only way DastLauncher's lock action works. With the service on, Lock screen runs at once. Turning the service off in system settings returns the row to Off and keeps the bindings.
+
+Rule 56 belongs here. It has this number so that the other rules keep theirs.
+
 56. **No Device Admin fallback.** Locking through `DevicePolicyManager.lockNow()` is deliberately not offered.
     - Its reference says the call "secures the device in response to an urgent situation, such as a lost or stolen device" and that afterward the device "must be unlocked using strong authentication (PIN, pattern, or password)". So a biometric unlock stops working until the user has typed the code.
     - It also needs a device-admin component with the force-lock policy.
     - On a device with no screen lock, it only puts the screen to sleep.
 
-    A launcher gesture that stops the fingerprint unlock every time is worse than the snackbar of rule 39. (This rule has this number so that the other rules keep their numbers; it belongs with rules 31–35.)
+    A launcher gesture that stops the fingerprint unlock every time is worse than the snackbar of rule 39.
 
 ### 2.8 Non-gesture alternatives
 

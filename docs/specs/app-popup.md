@@ -148,29 +148,41 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 33. A folder holds apps and pinned shortcuts from the personal and work profiles. It has at least one member and no fixed maximum. Folders never contain folders or widgets. Private Space entries cannot be members. **Choice:** no nesting. Reason: with nested folders, users lose track of where an app is.
 34. **Adding to a folder.** The App sheet's Folder button opens the folder picker: a sheet that lists every folder with a checkbox (checked where the entry is already a member) and a "New folder" row.
     - Checking or unchecking applies at once.
-    - "New folder" asks for a name (prefilled "Folder", up to 30 characters, not empty), creates the folder with this entry as its first member, and places it where [home-and-rail.md](home-and-rail.md) places new folders.
+    - "New folder" asks for a name (prefilled "Folder", up to 30 characters, not empty), creates the folder with this entry as its first member, and adds its row at the end of the favorites.
     - An entry may be in favorites and in any number of folders.
-35. **Opening.** Tapping a folder row, long-pressing it, swiping it to either side, or its "Open folder" accessibility action opens the Folder sheet. **Choice:** the Row popup's card, centered in the window and not anchored to the row. Reason: the row can be high on a tall screen, and a card in the middle of the window keeps every member within reach without a second layout. Rename and Add apps still open as bottom sheets over it.
+35. **Opening.** Tapping a folder row, long-pressing it, swiping it to either side, or its "Open folder" accessibility action opens the Folder sheet. A side whose row swipe is bound to Nothing does nothing. A folder has no Row popup and no App sheet of its own. **Choice:** the Row popup's card, centered in the window and not anchored to the row. Reason: the row can be high on a tall screen, and a card in the middle of the window keeps every member within reach without a second layout. Rename and Add apps still open as bottom sheets over it.
 36. **Folder sheet content,** from top to bottom:
     - the header (folder name and member count)
     - the member rows in the user's order, each like a favorite row with icon, name, badges and the newest Preview, as [notifications-and-media.md](notifications-and-media.md) rule 12 shows on favorites
     - an action row: "Rename", "Edit apps" and "Delete folder" (error color)
+
+    Every change applies at once. Rename trims the name and refuses an empty one (up to 30 characters).
 37. Tapping a member launches it and closes the Folder sheet.
     - Long-pressing a member opens that member's App sheet or Shortcut sheet on top.
-    - Its row swipe opens its Row popup (an app, while the finger moves as rule 53 says) or its Shortcut sheet (a pinned shortcut, on release) on top.
+    - Its row swipe opens its Row popup (an app) or its Shortcut sheet (a pinned shortcut) on top. Rule 61 has the details.
     - Back, or anything else that closes the popup, returns to the Folder sheet, unchanged and at its scroll position. Launching from the popup closes both.
-    - In Edit apps the swipe does nothing.
-    - An app member row has the "Notifications and shortcuts" accessibility action.
-
-    [folders.md](folders.md) rule 7 has the details.
 38. **Edit apps** turns the member rows into a list like the reorder mode of the favorites.
     - Icon and name stay where they were. Each row ends with a cross that removes the member, and a drag handle.
-    - A dragged row lifts and follows the finger. The other rows make room on the spatial spring. There is one tick on pick-up and one per place. The new order is saved once, when the finger lifts.
+    - A dragged row lifts and follows the finger. The other rows make room on the spatial spring. There is one tick on pick-up and one per place. The new order is saved once, when the finger lifts. The member goes to the place where it was dropped among the members that the sheet shows.
     - TalkBack offers "Move up" and "Move down" on the handle, and the arrow keys do the same.
-    - An "Add apps" row at the end opens the app picker of the favorites (personal and work apps, no private ones) with the current members checked.
-    - Done leaves edit mode. Changes apply at once.
-39. Removing the last member deletes the folder and closes the sheet. In Edit apps there is no Undo for it yet ([folders.md](folders.md) section 5). "Delete folder" asks for confirmation in a dialog that says the apps stay installed. It removes the folder, and a snackbar offers Undo. Pinned shortcuts that were only in that folder are unpinned.
-40. Hidden members stay in the folder and show as usual. A member that is uninstalled becomes a tombstone ([app-index-and-profiles.md](app-index-and-profiles.md) rule 13). [home-and-rail.md](home-and-rail.md) decides what a folder row shows when fewer than two members are visible.
+    - An "Add apps" row at the end opens the app picker of the favorites, with its icons, letters and search field. It lists every personal and work app, no private ones, with the current members checked.
+    - Done leaves edit mode.
+39. Removing the last member deletes the folder and closes the sheet. In Edit apps there is no Undo for it yet (section 9). "Delete folder" asks for confirmation in a dialog that says the apps stay installed. It removes the folder, and a snackbar offers Undo, which brings back the folder, its members and its place. The apps stay in the app list. Pinned shortcuts that were only in that folder are unpinned.
+40. Hidden members stay in the folder. Their rows in the sheet have the tag "Hidden". A member that is uninstalled becomes a tombstone ([app-index-and-profiles.md](app-index-and-profiles.md) rule 13). [home-and-rail.md](home-and-rail.md) decides what happens to the row when fewer than two members are left.
+
+Rules 60 and 61 have these numbers so that the other rules keep theirs.
+
+60. **The folder row** is a favorites row in the user's order, drawn like an app row ([home-and-rail.md](home-and-rail.md) rule 5), with no card and no border.
+    - In the place of the icon, a tile shows the icons of the first four members, two by two. A single member fills the tile. A pinned shortcut has its own icon there and in the sheet ([icon-packs.md](icon-packs.md) rule 35b).
+    - Under the name it says how many items are in the folder, for example "3 items". When a member app has a notification, its Preview is there instead ([notifications-and-media.md](notifications-and-media.md) rule 14).
+    - It dims and scrubs with the other favorites.
+61. **Member swipe.** A row swipe on a member in the Folder sheet has the distances and the haptics of a row swipe on home (rule 53).
+    - On an app, it opens the Row popup while the finger moves, at 32 dp from the touch. Moving back to 70 % folds the popup, and so does a gesture that the system takes over.
+    - Either side opens it, unless the row swipe for that side is bound to Nothing. Members have no other row actions, so a side bound to another action opens the popup too.
+    - The popup grows out of the member row. It folds back into it on Back, predictive back, a tap or a swipe outside, and "More options".
+    - The Folder sheet stays open under the popup. It is dimmed, so that the two never look like one, and hidden from accessibility services.
+    - On a pinned shortcut, the swipe opens the Shortcut sheet on release at 72 dp.
+    - A vertical drag scrolls the sheet. In Edit apps, the swipe does nothing.
 
 ### 2.8 Pin-shortcut requests
 
@@ -281,9 +293,9 @@ The App sheet itself has no settings. Related options are elsewhere:
 
 ## 5. Accessibility
 
-- **Without gestures.** Every app row exposes the custom action "App options", which opens the App sheet, and "Notifications and shortcuts", which opens the Row popup. A folder row exposes "Open folder"; a pinned shortcut exposes "Shortcut options". Every action inside the sheets is a standard button, so nothing in this spec needs a long-press or a swipe. Rows also expose the actions that [gestures.md](gestures.md) and [notifications-and-media.md](notifications-and-media.md) add.
+- **Without gestures.** Every app row exposes the custom action "App options", which opens the App sheet, and "Notifications and shortcuts", which opens the Row popup. A folder row is a button whose action is "Open folder" and whose state is the number of items. An app in the Folder sheet has the same "Notifications and shortcuts" action, and a pinned shortcut exposes "Shortcut options". Every action inside the sheets is a standard button, so nothing in this spec needs a long-press or a swipe. Rows also expose the actions that [gestures.md](gestures.md) and [notifications-and-media.md](notifications-and-media.md) add.
 - **TalkBack.** Opening a sheet or the popup moves focus to its header, which reads name, profile and states ("Gmail, work, paused"). Reading order follows the visual order of section 2.2 for the sheet and of rule 55 for the popup; each block has a heading ("Notifications", "Shortcuts", "Actions"). The state line is read before the blocks. Closing returns focus to the row that opened the sheet or popup. Hiding, removing and adding announce the snackbar text politely.
-- **Switch Access.** Every shortcut row, its pin button, every action, every folder member and every edit control is a focus stop of at least 48 dp. Reordering folder members uses "Move up" and "Move down". The sheet closes with Back or a drag. The pages and popups with a header button keep that button, and the Row popup closes as described in its layout.
+- **Switch Access.** Every shortcut row, its pin button, every action, every folder member and every edit control is a focus stop of at least 48 dp. Reordering folder members uses "Move up" and "Move down" on the drag handle. The sheet closes with Back or a drag. The pages and popups with a header button keep that button, and the Row popup closes as described in its layout.
 - **Large text.** At 200 % font scale, the header name wraps to two lines, shortcut labels wrap to two lines and then truncate, and the action grid becomes a list (rule 21). The sheet scrolls; no row has a fixed height.
 - **Reduced motion.** The sheet appears and disappears with a fade. The Row popup does not grow from the row but fades in at its final place. The row still follows the finger during the swipe (direct manipulation) and returns without a spring. The pinned-row highlight is a static tint for 2 s.
 - **RTL.** Sheets mirror with the layout direction. Placement on wide windows follows the thumb side, which is physical ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 39).
@@ -341,6 +353,9 @@ Checked against developer.android.com on 2026-12-12.
 22. The popup closes on Back, a tap outside and Home; a swipe of 30 dp opens nothing; "More options" replaces the popup with the same entry's App sheet; opening a second popup or sheet leaves one on screen.
 23. The popup of an app with no notifications, no shortcuts and no widget shows the "Add widget" box and "More options"; an app that cannot hold a widget shows "Nothing to show" instead of the box.
 24. DastLauncher's own entry opens settings on tap, and its sheet offers no Edit (rename), Hide or Uninstall, whatever hidden level an outdated record names for its package.
+25. A folder row shows the icons of its first members, its name and the number of items, among the favorites in the stored order. Tap, long-press and a swipe to either side each open its sheet and nothing else.
+26. Rename, reorder, add, remove and launch in the Folder sheet change the library and the sheet at once. Undo after "Delete folder" brings back the folder, its members and its place.
+27. Swiping an app in the Folder sheet opens its Row popup while the finger moves, and moving back or a cancel folds it. Closing the popup leaves the sheet open and unchanged. In Edit apps the swipe does nothing. TalkBack offers the same as an action.
 
 ## 9. Out of scope for 1.0
 
@@ -355,6 +370,11 @@ Checked against developer.android.com on 2026-12-12.
 - pinning shortcuts from Private Space
 - importing shortcuts pinned in another launcher
 - app shortcuts from the legacy install-shortcut broadcast
+
+### Not built yet
+
+- Undo after the last member of a folder is removed in Edit apps (rule 39).
+- Folders in the app list.
 
 ## 10. Open questions
 

@@ -110,9 +110,9 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 11. After an app is launched from anywhere in the column, the column stays where it is while the launch animation runs and, by rule 10, when the user comes back. This prevents a jump behind the launch animation.
 12. **Choice:** a folder is a favorites row. It opens the **Folder sheet** ([app-popup.md](app-popup.md) rule 35) instead of expanding inline in the column: one folder at a time, closing after a launch.
     - Reason: a sheet keeps every member within thumb reach wherever the row is, and folder behavior stays in one spec.
-    - A folder with no visible member is not shown (it stays stored).
-    - A folder with exactly one visible member is still shown as a folder, so the user's arrangement never changes silently. This answers rule 19 of the app index spec.
-    - [folders.md](folders.md) says what home draws and does.
+    - A folder with no member that is still installed is not shown (it stays stored). A hidden app still counts as a member.
+    - A folder with exactly one member is still shown as a folder, so the user's arrangement never changes silently. This answers rule 19 of the app index spec.
+    - [app-popup.md](app-popup.md) section 2.7 describes the folder row (rule 60), the Folder sheet and how folders change.
 
 12a. **Two columns.** In a window at least 600 dp wide and 480 dp tall, the column shows favorites, suggestions and app rows side by side in pairs. Any smaller window has one column.
     - The pairs run in reading order. A section with an odd number of apps leaves its last place empty, and the next header starts a new line.

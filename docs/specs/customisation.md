@@ -223,7 +223,7 @@ These rules apply on every surface of DastLauncher.
 52. **Edge to edge.** Pages and sheets run to the bottom edge of the screen. Scrolling content passes under the gesture bar, and only the end of the content stays above it. A page or a sheet is never cut off in a line above the bar. Only the keyboard shortens it.
 53. **Sheets** use `surfaceContainer` and 28 dp top corners.
     - The title is `titleLarge` and a heading. It is 16 dp from the sides and 12 dp below the drag handle, and the content starts 16 dp under it. A subtitle or a search field that belongs to the title sits closer.
-    - The name in the header of the App sheet and the Shortcut sheet has the same style. The header of the Row popup and the Folder sheet uses `titleMedium`.
+    - The name in the header of the App sheet has the same style. The headers of the Shortcut sheet, the Row popup and the Folder sheet use `titleMedium`.
     - A sheet always leaves the way it came, also when an item in it was chosen: it slides down while the chosen action begins, and takes no touch on the way. Reason: a sheet that vanishes in one frame breaks the visible link between an action and its result.
 54. **Grouped lists**, in Settings and in sheets, are columns of `surfaceContainerHigh` items with 2 dp between them. The first and the last item have 20 dp outer corners, and the inner corners are 4 dp. A single choice in such a list is a row with the radio button at its end.
 55. **Snackbars** are 16 dp from the edges, at most 560 dp wide and have `large` corners. From 130 % font scale, the action is on its own line.

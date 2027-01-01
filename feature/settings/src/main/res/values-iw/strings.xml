@@ -108,7 +108,6 @@
   <string name="settings_choice_cancel">ביטול</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">בחירת מועדפים</string>
-  <string name="onboarding_picker_message">בחרו אפליקציות למסך הבית. ייתכן שכמה אפליקציות בסיסיות כבר מסומנות. אפשר לשנות את הבחירה בכל עת.</string>
   <string name="onboarding_picker_suggestions">מוצעות</string>
   <string name="onboarding_picker_search">חיפוש אפליקציות</string>
   <string name="onboarding_picker_loading">טוען אפליקציות…</string>
@@ -370,25 +369,22 @@
   <string name="wizard_welcome_offline">עובד לגמרי בלי אינטרנט. בלי חשבון, בלי פרסומות ובלי גישה לרשת.</string>
   <string name="wizard_welcome_demo">הדגמה: אצבע מחליקה לאורך פס האותיות והרשימה קופצת לאות שנבחרה</string>
   <string name="wizard_origin_title">איך תרצו להתחיל?</string>
-  <string name="wizard_origin_text">בחרו איך להגדיר את מסך הבית החדש שלכם.</string>
   <string name="wizard_origin_fresh">התחלה מאפס</string>
-  <string name="wizard_origin_fresh_text">בחרו כמה מועדפים וצאו לדרך</string>
+  <string name="wizard_origin_fresh_text">בחירת מועדפים</string>
   <string name="wizard_origin_other">מאפליקציית בית אחרת</string>
   <string name="wizard_origin_other_text">סידור הרשימה מחדש תוך דקה</string>
   <string name="wizard_origin_other_details">אם אישרתם גישה לנתוני השימוש, נציע את האפליקציות שבהן אתם משתמשים הכי הרבה. אתם בוחרים מה להוסיף למועדפים.</string>
   <string name="wizard_origin_backup">שחזור גיבוי של DastLauncher</string>
   <string name="wizard_origin_backup_text">אפשר לראות מה יש בגיבוי לפני שמבצעים שינויים</string>
   <string name="wizard_origin_nothing_restored">שום דבר לא שוחזר. אפשר לעשות את זה גם מאוחר יותר בהגדרות › גיבוי ואיפוס.</string>
-  <string name="wizard_gestures_title">נוח לשימוש ביד אחת</string>
-  <string name="wizard_gesture_tap">הקשה</string>
-  <string name="wizard_gesture_tap_text">הקישו על אפליקציה כדי לפתוח אותה.</string>
+  <string name="wizard_gestures_title">מחוות</string>
   <string name="wizard_gesture_swipe">החלקה</string>
   <string name="wizard_gesture_swipe_text">החליקו על אפליקציה כדי לראות קיצורי דרך והתראות.</string>
   <string name="wizard_gesture_hold">לחיצה ארוכה</string>
   <string name="wizard_gesture_hold_text">לחצו לחיצה ארוכה על אפליקציה כדי לראות את כל האפשרויות שלה.</string>
   <string name="wizard_gesture_reorder">סידור</string>
   <string name="wizard_gesture_reorder_text">בחרו ״שינוי סדר המועדפים״ וגררו את השורות. כך הסדר לא ישתנה בטעות.</string>
-  <string name="wizard_look_title">התאמה אישית</string>
+  <string name="wizard_look_title">צורת סמלים</string>
   <string name="wizard_look_text">הצבעים מתאימים לטפט שלכם. בחרו צורה לסמלים.</string>
   <string name="wizard_look_demo">הדגמה: סמלי האפליקציות שלכם בצורה שבחרתם ובצבעי הטפט</string>
   <string name="wizard_home_title">הגדרה כמסך הבית</string>
@@ -396,8 +392,7 @@
   <string name="wizard_home_set">הגדרה כאפליקציית הבית</string>
   <string name="wizard_home_try">לנסות קודם</string>
   <string name="wizard_home_settings">פתיחת הגדרות המערכת</string>
-  <string name="wizard_home_done_title">הגעתם הביתה</string>
-  <string name="wizard_home_done_text">DastLauncher הוא עכשיו מסך הבית שלכם.</string>
+  <string name="wizard_home_done_text">DastLauncher הוא עכשיו מסך הבית שלכם</string>
   <string name="wizard_home_help_title">עוד לא הוגדר</string>
   <string name="wizard_home_help_text">בחרו את DastLauncher ברשימה ואשרו. אם Android לא מציג רשימה, פתחו בהגדרות המערכת אפליקציות ברירת מחדל › אפליקציית הבית.</string>
   <string name="wizard_access_title">אילו הרשאות תרצו לתת ל-DastLauncher?</string>
@@ -425,7 +420,7 @@
     <item quantity="two">נותרו שתי החלטות</item>
     <item quantity="other">נותרו %1$d החלטות</item>
   </plurals>
-  <string name="wizard_favourites_other">סמנו את האפליקציות שהיו במסך הבית הקודם. ייתכן שחלקן כבר מסומנות. אם אישרתם גישה לנתוני השימוש, האפליקציות שבשימוש תכוף יופיעו למעלה.</string>
+  <string name="wizard_favourites_other">סמנו את האפליקציות שהיו במסך הבית הקודם. אם אישרתם גישה לנתוני השימוש, האפליקציות שבשימוש תכוף יופיעו למעלה.</string>
   <string name="settings_guide_title">מדריך ההתחלה</string>
   <string name="settings_search_synonyms_guide">הגדרה מדריך סיור היכרות ייבוא launcher הרשאות onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_other_launcher">זהו גיבוי מוצפן של אפליקציית בית אחרת, ולכן אי אפשר לקרוא אותו כאן. במדריך ההתחלה בחרו ״מאפליקציית בית אחרת״ כדי לבנות את הרשימה מחדש במהירות.</string>

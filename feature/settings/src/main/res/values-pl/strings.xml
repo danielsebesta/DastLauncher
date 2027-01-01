@@ -108,7 +108,6 @@
   <string name="settings_choice_cancel">Anuluj</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Wybierz ulubione</string>
-  <string name="onboarding_picker_message">Wybierz aplikacje na ekran główny. Niektóre podstawowe aplikacje mogą już być zaznaczone. Wybór możesz zmienić w każdej chwili.</string>
   <string name="onboarding_picker_suggestions">Sugerowane</string>
   <string name="onboarding_picker_search">Szukaj aplikacji</string>
   <string name="onboarding_picker_loading">Wczytywanie aplikacji…</string>
@@ -423,25 +422,22 @@
   <string name="wizard_welcome_offline">Działa w pełni offline. Bez konta, reklam i dostępu do internetu.</string>
   <string name="wizard_welcome_demo">Pokaz działania: lista przewija się do litery, której dotyka palec</string>
   <string name="wizard_origin_title">Skonfiguruj ekran główny</string>
-  <string name="wizard_origin_text">Wybierz, od czego chcesz zacząć.</string>
   <string name="wizard_origin_fresh">Zacznij od zera</string>
-  <string name="wizard_origin_fresh_text">Wybierz kilka ulubionych aplikacji i gotowe</string>
+  <string name="wizard_origin_fresh_text">Wybierz ulubione</string>
   <string name="wizard_origin_other">Z innego launchera</string>
   <string name="wizard_origin_other_text">Odtwórz listę ulubionych</string>
   <string name="wizard_origin_other_details">Jeśli podczas konfiguracji zezwolisz na dostęp do danych o użyciu, DastLauncher podpowie Ci najczęściej używane aplikacje.</string>
   <string name="wizard_origin_backup">Przywróć kopię zapasową DastLaunchera</string>
   <string name="wizard_origin_backup_text">Sprawdź zawartość kopii przed przywróceniem</string>
   <string name="wizard_origin_nothing_restored">Niczego nie przywrócono. Możesz to zrobić później w sekcji Ustawienia › Kopia zapasowa i resetowanie.</string>
-  <string name="wizard_gestures_title">Wygodnie jedną ręką</string>
-  <string name="wizard_gesture_tap">Dotknij</string>
-  <string name="wizard_gesture_tap_text">Dotknij aplikacji, aby ją otworzyć.</string>
+  <string name="wizard_gestures_title">Gesty</string>
   <string name="wizard_gesture_swipe">Przesuń</string>
   <string name="wizard_gesture_swipe_text">Przesuń palcem po aplikacji, żeby zobaczyć jej skróty i powiadomienia.</string>
   <string name="wizard_gesture_hold">Przytrzymaj</string>
   <string name="wizard_gesture_hold_text">Przytrzymaj aplikację, aby zobaczyć wszystkie jej opcje.</string>
   <string name="wizard_gesture_reorder">Zmień kolejność</string>
   <string name="wizard_gesture_reorder_text">Wybierz „Zmień kolejność ulubionych” i przeciągnij aplikacje na wybrane miejsca.</string>
-  <string name="wizard_look_title">Dostosuj wygląd</string>
+  <string name="wizard_look_title">Kształt ikon</string>
   <string name="wizard_look_text">Kolory pochodzą z tapety. Wybierz kształt ikon.</string>
   <string name="wizard_look_demo">Demo: ikony Twoich aplikacji w wybranym kształcie i kolory tapety</string>
   <string name="wizard_home_title">Ustaw DastLauncher jako ekran główny</string>
@@ -449,8 +445,7 @@
   <string name="wizard_home_set">Ustaw jako ekran główny</string>
   <string name="wizard_home_try">Najpierw wypróbuj</string>
   <string name="wizard_home_settings">Otwórz ustawienia systemowe</string>
-  <string name="wizard_home_done_title">Jesteś u siebie</string>
-  <string name="wizard_home_done_text">DastLauncher jest teraz Twoim ekranem głównym.</string>
+  <string name="wizard_home_done_text">DastLauncher jest teraz Twoim ekranem głównym</string>
   <string name="wizard_home_help_title">Jeszcze nie ustawiono</string>
   <string name="wizard_home_help_text">Wybierz DastLauncher z listy i potwierdź. Jeśli lista się nie pojawi, w ustawieniach systemu otwórz „Aplikacje domyślne” › „Aplikacja ekranu głównego”.</string>
   <string name="wizard_access_title">Wybierz, na co zezwolić</string>
@@ -479,7 +474,7 @@
     <item quantity="many">Zostało %1$d decyzji</item>
     <item quantity="other">Zostało %1$d decyzji</item>
   </plurals>
-  <string name="wizard_favourites_other">Wybierz aplikacje z poprzedniego ekranu głównego. Niektóre mogą już być zaznaczone. Jeśli zezwolisz na dostęp do danych o użyciu, najczęściej używane aplikacje znajdziesz u góry listy.</string>
+  <string name="wizard_favourites_other">Wybierz aplikacje z poprzedniego ekranu głównego. Jeśli zezwolisz na dostęp do danych o użyciu, najczęściej używane aplikacje znajdziesz u góry listy.</string>
   <string name="settings_guide_title">Przewodnik po konfiguracji</string>
   <string name="settings_search_synonyms_guide">onboarding kreator samouczek wprowadzenie import launcher uprawnienia</string>
   <string name="backup_error_other_launcher">DastLauncher nie może odczytać zaszyfrowanej kopii innego launchera. W przewodniku po konfiguracji wybierz „Z innego launchera”, żeby szybko odtworzyć listę.</string>

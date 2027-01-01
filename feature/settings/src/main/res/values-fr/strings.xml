@@ -108,7 +108,6 @@
   <string name="settings_choice_cancel">Annuler</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Choisir les favoris</string>
-  <string name="onboarding_picker_message">Choisissez vos favoris. Certaines applis de base peuvent déjà être cochées. Vous pourrez modifier votre choix à tout moment.</string>
   <string name="onboarding_picker_suggestions">Suggérées</string>
   <string name="onboarding_picker_search">Rechercher des applis</string>
   <string name="onboarding_picker_loading">Chargement des applis…</string>
@@ -370,25 +369,22 @@
   <string name="wizard_welcome_offline">Fonctionne entièrement hors ligne. Sans compte, sans pub et sans accès à Internet.</string>
   <string name="wizard_welcome_demo">Démo : un doigt glisse sur l\'alphabet et la liste défile d\'une lettre à l\'autre</string>
   <string name="wizard_origin_title">Par où commencer ?</string>
-  <string name="wizard_origin_text">Choisissez comment configurer votre écran d\'accueil.</string>
   <string name="wizard_origin_fresh">Partir de zéro</string>
-  <string name="wizard_origin_fresh_text">Choisissez quelques favoris et c\'est parti</string>
+  <string name="wizard_origin_fresh_text">Choisir les favoris</string>
   <string name="wizard_origin_other">Depuis une autre appli d\'accueil</string>
   <string name="wizard_origin_other_text">Recréez votre liste en une minute</string>
   <string name="wizard_origin_other_details">Avec votre accord, DastLauncher suggère les applis que vous utilisez le plus. Vous choisissez vos favoris.</string>
   <string name="wizard_origin_backup">Restaurer une sauvegarde DastLauncher</string>
   <string name="wizard_origin_backup_text">Vérifiez son contenu avant de la restaurer</string>
   <string name="wizard_origin_nothing_restored">Rien n\'a été restauré. Vous pouvez aussi le faire plus tard dans Paramètres › Sauvegarde et réinitialisation.</string>
-  <string name="wizard_gestures_title">Pensé pour une seule main</string>
-  <string name="wizard_gesture_tap">Toucher</string>
-  <string name="wizard_gesture_tap_text">Touchez une appli pour l\'ouvrir.</string>
+  <string name="wizard_gestures_title">Gestes</string>
   <string name="wizard_gesture_swipe">Balayer</string>
   <string name="wizard_gesture_swipe_text">Balayez la ligne d\'une appli pour voir ses raccourcis et ses notifications.</string>
   <string name="wizard_gesture_hold">Appui long</string>
   <string name="wizard_gesture_hold_text">Maintenez le doigt sur une appli pour voir toutes ses options.</string>
   <string name="wizard_gesture_reorder">Réorganiser</string>
   <string name="wizard_gesture_reorder_text">Choisissez « Réorganiser les favoris », puis faites-les glisser. Vous évitez ainsi de les déplacer par erreur.</string>
-  <string name="wizard_look_title">À votre image</string>
+  <string name="wizard_look_title">Forme des icônes</string>
   <string name="wizard_look_text">Les couleurs viennent de votre fond d\'écran. Choisissez une forme pour vos icônes.</string>
   <string name="wizard_look_demo">Démo : les icônes de vos applis dans la forme choisie et les couleurs de votre fond d\'écran</string>
   <string name="wizard_home_title">Faites-en votre écran d\'accueil</string>
@@ -396,8 +392,7 @@
   <string name="wizard_home_set">Définir comme appli d\'accueil</string>
   <string name="wizard_home_try">Essayer d\'abord</string>
   <string name="wizard_home_settings">Ouvrir les paramètres système</string>
-  <string name="wizard_home_done_title">Vous y êtes</string>
-  <string name="wizard_home_done_text">DastLauncher est maintenant votre écran d\'accueil.</string>
+  <string name="wizard_home_done_text">DastLauncher est maintenant votre écran d\'accueil</string>
   <string name="wizard_home_help_title">Pas encore défini</string>
   <string name="wizard_home_help_text">Choisissez DastLauncher dans la liste et confirmez. Si Android n\'affiche aucune liste, ouvrez Paramètres › Applications par défaut › Application d\'accueil.</string>
   <string name="wizard_access_title">Quels accès autoriser ?</string>
@@ -425,7 +420,7 @@
     <item quantity="many">Encore %1$d choix à faire</item>
     <item quantity="other">Encore %1$d choix à faire</item>
   </plurals>
-  <string name="wizard_favourites_other">Cochez les applis de votre ancien écran d\'accueil. Certaines sont peut-être déjà cochées. Avec votre accord, les plus utilisées figurent en haut de la liste.</string>
+  <string name="wizard_favourites_other">Cochez les applis de votre ancien écran d\'accueil. Avec votre accord, les plus utilisées figurent en haut de la liste.</string>
   <string name="settings_guide_title">Guide de configuration</string>
   <string name="settings_search_synonyms_guide">configuration guide visite présentation import launcher autorisations onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_other_launcher">DastLauncher ne peut pas lire la sauvegarde chiffrée d\'une autre appli d\'accueil. Pour recréer votre liste rapidement, choisissez «\u00a0Depuis une autre appli d\'accueil\u00a0» dans le guide de configuration.</string>

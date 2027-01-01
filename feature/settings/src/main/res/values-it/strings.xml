@@ -108,7 +108,6 @@
   <string name="settings_choice_cancel">Annulla</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Scegli i preferiti</string>
-  <string name="onboarding_picker_message">Scegli le app per la schermata Home. Alcune potrebbero essere già selezionate. Puoi cambiare idea quando vuoi.</string>
   <string name="onboarding_picker_suggestions">Suggerite</string>
   <string name="onboarding_picker_search">Cerca app</string>
   <string name="onboarding_picker_loading">Caricamento app…</string>
@@ -370,25 +369,22 @@
   <string name="wizard_welcome_offline">Funziona interamente offline. Nessun account, nessuna pubblicità, nessun accesso a Internet.</string>
   <string name="wizard_welcome_demo">Demo: un dito scorre sulle lettere e l’elenco si sposta alla lettera selezionata</string>
   <string name="wizard_origin_title">Da dove vuoi iniziare?</string>
-  <string name="wizard_origin_text">Scegli come configurare la tua nuova schermata Home.</string>
   <string name="wizard_origin_fresh">Parti da zero</string>
-  <string name="wizard_origin_fresh_text">Scegli le tue app preferite per iniziare</string>
+  <string name="wizard_origin_fresh_text">Scegli i preferiti</string>
   <string name="wizard_origin_other">Da un altro launcher</string>
   <string name="wizard_origin_other_text">Ricostruisci l’elenco in un minuto</string>
   <string name="wizard_origin_other_details">Con il tuo permesso, ti suggeriamo le app che usi di più. Scegli tu quali aggiungere ai preferiti.</string>
   <string name="wizard_origin_backup">Ripristina un backup di DastLauncher</string>
   <string name="wizard_origin_backup_text">Controlla cosa contiene prima di confermare le modifiche</string>
   <string name="wizard_origin_nothing_restored">Non è stato ripristinato nulla. Puoi farlo anche più tardi in Impostazioni › Backup e ripristino.</string>
-  <string name="wizard_gestures_title">Tutto con una mano</string>
-  <string name="wizard_gesture_tap">Tocca</string>
-  <string name="wizard_gesture_tap_text">Tocca un’app per aprirla.</string>
+  <string name="wizard_gestures_title">Gesti</string>
   <string name="wizard_gesture_swipe">Scorri</string>
   <string name="wizard_gesture_swipe_text">Scorri di lato su un’app per vedere scorciatoie e notifiche.</string>
   <string name="wizard_gesture_hold">Tieni premuto</string>
   <string name="wizard_gesture_hold_text">Tieni premuta un’app per vedere tutte le sue opzioni.</string>
   <string name="wizard_gesture_reorder">Riordina</string>
   <string name="wizard_gesture_reorder_text">Scegli «Riordina preferiti» e trascina le righe. Così non le sposti per sbaglio.</string>
-  <string name="wizard_look_title">Personalizzalo</string>
+  <string name="wizard_look_title">Forma delle icone</string>
   <string name="wizard_look_text">I colori riprendono quelli dello sfondo. Scegli la forma delle icone.</string>
   <string name="wizard_look_demo">Demo: le icone delle tue app con la forma scelta e i colori dello sfondo</string>
   <string name="wizard_home_title">Imposta DastLauncher come app Home</string>
@@ -396,8 +392,7 @@
   <string name="wizard_home_set">Imposta come app Home</string>
   <string name="wizard_home_try">Prova prima</string>
   <string name="wizard_home_settings">Apri le impostazioni di sistema</string>
-  <string name="wizard_home_done_title">Schermata Home impostata</string>
-  <string name="wizard_home_done_text">Ora DastLauncher è la tua schermata Home.</string>
+  <string name="wizard_home_done_text">Ora DastLauncher è la tua schermata Home</string>
   <string name="wizard_home_help_title">Non ancora impostata</string>
   <string name="wizard_home_help_text">Scegli DastLauncher nell’elenco e conferma. Se l’elenco non compare, vai in App predefinite › Schermata home nelle impostazioni di sistema.</string>
   <string name="wizard_access_title">Quali accessi vuoi consentire?</string>
@@ -425,7 +420,7 @@
     <item quantity="many">Restano %1$d scelte da fare</item>
     <item quantity="other">Restano %1$d scelte da fare</item>
   </plurals>
-  <string name="wizard_favourites_other">Scegli le app della Home precedente. Alcune potrebbero essere già selezionate. Con l’accesso ai dati di utilizzo, vedi in alto anche le app più usate.</string>
+  <string name="wizard_favourites_other">Scegli le app della Home precedente. Con l’accesso ai dati di utilizzo, vedi in alto anche le app più usate.</string>
   <string name="settings_guide_title">Guida alla configurazione</string>
   <string name="settings_search_synonyms_guide">configurazione guida tour presentazione import launcher permessi onboarding wizard setup guide introduction permissions</string>
   <string name="backup_error_other_launcher">DastLauncher non può leggere i backup crittografati di altri launcher. Per ricreare rapidamente l’elenco, scegli «Da un altro launcher» nella guida alla configurazione.</string>

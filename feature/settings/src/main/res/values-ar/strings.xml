@@ -108,7 +108,6 @@
   <string name="settings_choice_cancel">إلغاء</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">اختيار المفضلة</string>
-  <string name="onboarding_picker_message">اختر تطبيقات لشاشتك الرئيسية. قد تجد بعض التطبيقات الأساسية محدّدة مسبقًا. يمكنك تغيير اختيارك في أي وقت.</string>
   <string name="onboarding_picker_suggestions">المقترحة</string>
   <string name="onboarding_picker_search">البحث في التطبيقات</string>
   <string name="onboarding_picker_loading">جارٍ تحميل التطبيقات…</string>
@@ -391,25 +390,22 @@
   <string name="wizard_welcome_offline">يعمل دون اتصال ولا يملك إذن الوصول إلى الإنترنت. لا حاجة إلى حساب ولا توجد إعلانات.</string>
   <string name="wizard_welcome_demo">عرض توضيحي: إصبع يمرّ على الحروف والقائمة تنتقل إلى كل حرف</string>
   <string name="wizard_origin_title">كيف تريد أن تبدأ؟</string>
-  <string name="wizard_origin_text">اختر طريقة إعداد شاشتك الرئيسية الجديدة.</string>
   <string name="wizard_origin_fresh">البدء من الصفر</string>
-  <string name="wizard_origin_fresh_text">اختر تطبيقاتك المفضلة وابدأ</string>
+  <string name="wizard_origin_fresh_text">اختيار المفضلة</string>
   <string name="wizard_origin_other">من مشغّل آخر</string>
   <string name="wizard_origin_other_text">أنشئ قائمتك من جديد في دقيقة</string>
   <string name="wizard_origin_other_details">إذا سمحت بالوصول إلى بيانات الاستخدام، نقترح تطبيقاتك الأكثر استخدامًا لتختار منها ما تفضّله.</string>
   <string name="wizard_origin_backup">استعادة نسخة احتياطية من DastLauncher</string>
   <string name="wizard_origin_backup_text">يمكنك مراجعة محتوياتها قبل إجراء أي تغيير</string>
   <string name="wizard_origin_nothing_restored">لم تتم استعادة أي شيء. يمكنك استعادة النسخة لاحقًا من الإعدادات › النسخ الاحتياطي وإعادة التعيين.</string>
-  <string name="wizard_gestures_title">مصمّم للاستخدام بيد واحدة</string>
-  <string name="wizard_gesture_tap">نقرة</string>
-  <string name="wizard_gesture_tap_text">انقر على تطبيق لفتحه.</string>
+  <string name="wizard_gestures_title">الإيماءات</string>
   <string name="wizard_gesture_swipe">سحب</string>
   <string name="wizard_gesture_swipe_text">اسحب على تطبيق لعرض اختصاراته وإشعاراته.</string>
   <string name="wizard_gesture_hold">ضغط مطوّل</string>
   <string name="wizard_gesture_hold_text">اضغط مطولًا على تطبيق لعرض كل خياراته.</string>
   <string name="wizard_gesture_reorder">إعادة الترتيب</string>
   <string name="wizard_gesture_reorder_text">اختر «إعادة ترتيب المفضلة»، ثم اسحب العناصر لترتيبها. هكذا لن يتغيّر ترتيبها بالخطأ.</string>
-  <string name="wizard_look_title">خصّصه ليناسبك</string>
+  <string name="wizard_look_title">شكل الأيقونة</string>
   <string name="wizard_look_text">تتناسق الألوان مع خلفيتك. اختر شكل الأيقونات.</string>
   <string name="wizard_look_demo">عرض توضيحي: أيقونات تطبيقاتك بالشكل المختار وألوان خلفيتك</string>
   <string name="wizard_home_title">اجعله شاشتك الرئيسية</string>
@@ -417,8 +413,7 @@
   <string name="wizard_home_set">تعيين كتطبيق الشاشة الرئيسية</string>
   <string name="wizard_home_try">جرّبه أولًا</string>
   <string name="wizard_home_settings">فتح إعدادات النظام</string>
-  <string name="wizard_home_done_title">شاشتك الرئيسية جاهزة</string>
-  <string name="wizard_home_done_text">أصبح DastLauncher شاشتك الرئيسية.</string>
+  <string name="wizard_home_done_text">أصبح DastLauncher شاشتك الرئيسية</string>
   <string name="wizard_home_help_title">لم يُعيّن بعد</string>
   <string name="wizard_home_help_text">اختر DastLauncher في القائمة وأكّد. إذا لم يعرض Android أي قائمة، فافتح التطبيقات الافتراضية › تطبيق الشاشة الرئيسية في إعدادات النظام.</string>
   <string name="wizard_access_title">ما الأذونات التي تريد منحها لـ DastLauncher؟</string>
@@ -449,7 +444,7 @@
     <item quantity="many">بقي %1$d قرارًا</item>
     <item quantity="other">بقي %1$d قرار</item>
   </plurals>
-  <string name="wizard_favourites_other">اختر تطبيقات شاشتك الرئيسية السابقة. قد تكون بعض التطبيقات الأساسية محدّدة مسبقًا. إذا سمحت بالوصول إلى بيانات الاستخدام، فستجد تطبيقاتك الأكثر استخدامًا في أعلى القائمة.</string>
+  <string name="wizard_favourites_other">اختر تطبيقات شاشتك الرئيسية السابقة. إذا سمحت بالوصول إلى بيانات الاستخدام، فستجد تطبيقاتك الأكثر استخدامًا في أعلى القائمة.</string>
   <string name="settings_guide_title">دليل الإعداد</string>
   <string name="settings_search_synonyms_guide">الإعداد دليل جولة تقديم استيراد launcher أذونات إذن onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_other_launcher">لا يمكن قراءة هذه النسخة الاحتياطية لأنها مشفّرة ومن مشغّل آخر. اختر «من مشغّل آخر» في دليل الإعداد لإنشاء قائمتك من جديد بسرعة.</string>

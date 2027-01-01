@@ -108,7 +108,6 @@
   <string name="settings_choice_cancel">Cancelar</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Elegir favoritos</string>
-  <string name="onboarding_picker_message">Elige las apps de tu pantalla principal. Puede que algunas ya estén marcadas. Puedes cambiar la selección cuando quieras.</string>
   <string name="onboarding_picker_suggestions">Sugeridas</string>
   <string name="onboarding_picker_search">Buscar apps</string>
   <string name="onboarding_picker_loading">Cargando apps…</string>
@@ -370,25 +369,22 @@
   <string name="wizard_welcome_offline">Funciona totalmente sin conexión. Sin cuenta, sin anuncios y sin acceso a internet.</string>
   <string name="wizard_welcome_demo">Demostración: un dedo se desliza por el alfabeto y la lista salta a cada letra</string>
   <string name="wizard_origin_title">¿Cómo quieres empezar?</string>
-  <string name="wizard_origin_text">Elige cómo configurar tu nueva pantalla principal.</string>
   <string name="wizard_origin_fresh">Empezar de cero</string>
-  <string name="wizard_origin_fresh_text">Elige unos favoritos y listo</string>
+  <string name="wizard_origin_fresh_text">Elegir favoritos</string>
   <string name="wizard_origin_other">Desde otro launcher</string>
   <string name="wizard_origin_other_text">Vuelve a crear tu lista de favoritos</string>
   <string name="wizard_origin_other_details">Si permites el acceso a los datos de uso durante la configuración, verás sugerencias basadas en las apps que más usas.</string>
   <string name="wizard_origin_backup">Restaurar una copia de DastLauncher</string>
   <string name="wizard_origin_backup_text">Ves lo que contiene antes de que cambie nada</string>
   <string name="wizard_origin_nothing_restored">No se ha restaurado nada. También puedes hacerlo más tarde en Ajustes › Copia y restablecimiento.</string>
-  <string name="wizard_gestures_title">Pensado para usarlo con una mano</string>
-  <string name="wizard_gesture_tap">Tocar</string>
-  <string name="wizard_gesture_tap_text">Toca una app para abrirla.</string>
+  <string name="wizard_gestures_title">Gestos</string>
   <string name="wizard_gesture_swipe">Deslizar</string>
   <string name="wizard_gesture_swipe_text">Desliza el dedo sobre una app para ver sus atajos y notificaciones.</string>
   <string name="wizard_gesture_hold">Mantener</string>
   <string name="wizard_gesture_hold_text">Mantén pulsada una app para ver todas sus opciones.</string>
   <string name="wizard_gesture_reorder">Reordenar</string>
   <string name="wizard_gesture_reorder_text">Elige «Reordenar favoritos» y arrastra las filas. Así no se moverán por accidente.</string>
-  <string name="wizard_look_title">Hazlo tuyo</string>
+  <string name="wizard_look_title">Forma del icono</string>
   <string name="wizard_look_text">Los colores se adaptan a tu fondo de pantalla. Elige la forma de los iconos.</string>
   <string name="wizard_look_demo">Demostración: los iconos de tus apps con la forma elegida y los colores de tu fondo de pantalla</string>
   <string name="wizard_home_title">Conviértelo en tu pantalla principal</string>
@@ -396,8 +392,7 @@
   <string name="wizard_home_set">Establecer como app de inicio</string>
   <string name="wizard_home_try">Probar primero</string>
   <string name="wizard_home_settings">Abrir ajustes del sistema</string>
-  <string name="wizard_home_done_title">Todo listo</string>
-  <string name="wizard_home_done_text">DastLauncher ya es tu pantalla principal.</string>
+  <string name="wizard_home_done_text">DastLauncher ya es tu pantalla principal</string>
   <string name="wizard_home_help_title">Aún no está establecida</string>
   <string name="wizard_home_help_text">Elige DastLauncher en la lista y confirma. Si Android no muestra la lista, abre Apps predeterminadas › App de inicio en los ajustes del sistema.</string>
   <string name="wizard_access_title">¿Qué puede usar DastLauncher?</string>
@@ -425,7 +420,7 @@
     <item quantity="many">Quedan %1$d decisiones</item>
     <item quantity="other">Quedan %1$d decisiones</item>
   </plurals>
-  <string name="wizard_favourites_other">Marca las apps de tu pantalla principal anterior. Algunas apps básicas pueden estar ya marcadas. Con acceso a los datos de uso, las que más usas aparecen al principio.</string>
+  <string name="wizard_favourites_other">Marca las apps de tu pantalla principal anterior. Con acceso a los datos de uso, las que más usas aparecen al principio.</string>
   <string name="settings_guide_title">Guía de configuración</string>
   <string name="settings_search_synonyms_guide">configuración guía tutorial presentación importar launcher permisos asistente onboarding wizard setup guide tour permissions</string>
   <string name="backup_error_other_launcher">Esta es una copia cifrada de otro launcher, así que no se puede leer aquí. En la guía de configuración elige «Desde otro launcher» para rehacer tu lista rápidamente.</string>

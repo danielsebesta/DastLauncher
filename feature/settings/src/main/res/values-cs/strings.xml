@@ -108,7 +108,6 @@
   <string name="settings_choice_cancel">Zrušit</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Vybrat oblíbené</string>
-  <string name="onboarding_picker_message">Základní aplikace už jsou vybrané v části Navrhované. Výběr si upravte, kdykoli ho můžete změnit.</string>
   <string name="onboarding_picker_suggestions">Navrhované</string>
   <string name="onboarding_picker_search">Hledat aplikace</string>
   <string name="onboarding_picker_loading">Načítání aplikací…</string>
@@ -377,25 +376,22 @@
   <string name="wizard_welcome_offline">Funguje zcela offline. Bez účtu, bez reklam a bez přístupu k internetu.</string>
   <string name="wizard_welcome_demo">Ukázka pohybu prstu po abecedě. Seznam se posouvá podle vybraného písmene.</string>
   <string name="wizard_origin_title">Jak chcete začít?</string>
-  <string name="wizard_origin_text">Zvolte, jak si nastavíte domovskou obrazovku.</string>
   <string name="wizard_origin_fresh">Začít od nuly</string>
-  <string name="wizard_origin_fresh_text">Vyberete pár oblíbených a je hotovo</string>
+  <string name="wizard_origin_fresh_text">Vybrat oblíbené</string>
   <string name="wizard_origin_other">Z jiného launcheru</string>
   <string name="wizard_origin_other_text">Sestavte si znovu seznam oblíbených</string>
   <string name="wizard_origin_other_details">Když povolíte přístup k údajům o používání, uvidíte mezi návrhy i nejpoužívanější aplikace.</string>
   <string name="wizard_origin_backup">Obnovit zálohu DastLauncheru</string>
   <string name="wizard_origin_backup_text">Než se cokoli změní, uvidíte, co obsahuje</string>
   <string name="wizard_origin_nothing_restored">Nic se neobnovilo. Můžete to udělat i později v Nastavení › Záloha a reset.</string>
-  <string name="wizard_gestures_title">Stačí jedna ruka</string>
-  <string name="wizard_gesture_tap">Klepnout</string>
-  <string name="wizard_gesture_tap_text">Klepnutím aplikaci otevřete.</string>
+  <string name="wizard_gestures_title">Gesta</string>
   <string name="wizard_gesture_swipe">Přejet</string>
   <string name="wizard_gesture_swipe_text">Přejetím do strany po aplikaci zobrazíte její zkratky a oznámení.</string>
   <string name="wizard_gesture_hold">Podržet</string>
   <string name="wizard_gesture_hold_text">Podržením aplikace zobrazíte všechny její možnosti.</string>
   <string name="wizard_gesture_reorder">Upravit pořadí</string>
   <string name="wizard_gesture_reorder_text">Pořadí změníte jen po volbě „Upravit pořadí oblíbených“. Pak aplikace přetáhněte na požadované místo.</string>
-  <string name="wizard_look_title">Přizpůsobte si vzhled</string>
+  <string name="wizard_look_title">Tvar ikon</string>
   <string name="wizard_look_text">Barvy vycházejí z vaší tapety. Vyberte tvar ikon.</string>
   <string name="wizard_look_demo">Ukázka: ikony vašich aplikací ve zvoleném tvaru a barvy vaší tapety</string>
   <string name="wizard_home_title">Nastavte si domovskou obrazovku</string>
@@ -403,8 +399,7 @@
   <string name="wizard_home_set">Nastavit jako domovskou aplikaci</string>
   <string name="wizard_home_try">Nejdřív vyzkoušet</string>
   <string name="wizard_home_settings">Otevřít nastavení systému</string>
-  <string name="wizard_home_done_title">Jste doma</string>
-  <string name="wizard_home_done_text">DastLauncher je teď vaše domovská obrazovka.</string>
+  <string name="wizard_home_done_text">DastLauncher je teď vaše domovská obrazovka</string>
   <string name="wizard_home_help_title">Zatím není nastaveno</string>
   <string name="wizard_home_help_text">Vyberte v seznamu DastLauncher a potvrďte. Pokud Android seznam nezobrazí, otevřete v nastavení systému Výchozí aplikace › Domovská aplikace.</string>
   <string name="wizard_access_title">Co smí DastLauncher používat?</string>
@@ -433,7 +428,7 @@
     <item quantity="many">Zbývá %1$d rozhodnutí</item>
     <item quantity="other">Zbývá %1$d rozhodnutí</item>
   </plurals>
-  <string name="wizard_favourites_other">Vyberte aplikace z původní plochy. Některé už mohou být zaškrtnuté. S přístupem k údajům o používání se nahoře objeví i nejpoužívanější aplikace.</string>
+  <string name="wizard_favourites_other">Vyberte aplikace z původní plochy. S přístupem k údajům o používání se nahoře objeví i nejpoužívanější aplikace.</string>
   <string name="settings_guide_title">Průvodce nastavením</string>
   <string name="settings_search_synonyms_guide">onboarding průvodce úvod prohlídka ukázka import launcher oprávnění</string>
   <string name="backup_error_other_launcher">Zašifrovanou zálohu jiného launcheru tady nelze otevřít. V průvodci nastavením zvolte „Z jiného launcheru“ a sestavte si seznam znovu.</string>

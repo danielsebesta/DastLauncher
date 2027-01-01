@@ -108,7 +108,6 @@
   <string name="settings_choice_cancel">Cancel</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Pick favorites</string>
-  <string name="onboarding_picker_message">Choose apps for your home screen. Some may already be selected. You can change your picks anytime.</string>
   <string name="onboarding_picker_suggestions">Suggested</string>
   <string name="onboarding_picker_search">Search apps</string>
   <string name="onboarding_picker_loading">Loading apps…</string>
@@ -362,25 +361,22 @@
   <string name="wizard_welcome_offline">Works offline. No ads, no account, and no internet access.</string>
   <string name="wizard_welcome_demo">Demo: a finger slides along the alphabet and the list jumps to each letter</string>
   <string name="wizard_origin_title">Set up your home screen</string>
-  <string name="wizard_origin_text">Choose how you\'d like to get started.</string>
   <string name="wizard_origin_fresh">Start fresh</string>
-  <string name="wizard_origin_fresh_text">Pick a few favorites and go</string>
+  <string name="wizard_origin_fresh_text">Pick favorites</string>
   <string name="wizard_origin_other">From another launcher</string>
   <string name="wizard_origin_other_text">Rebuild your list of favorites</string>
   <string name="wizard_origin_other_details">With usage access, DastLauncher can suggest your most-used apps. You pick your favorites.</string>
   <string name="wizard_origin_backup">Restore a DastLauncher backup</string>
   <string name="wizard_origin_backup_text">Review the backup before restoring it</string>
   <string name="wizard_origin_nothing_restored">Nothing was restored. You can try again later in Settings › Backup &amp; reset.</string>
-  <string name="wizard_gestures_title">Made for one hand</string>
-  <string name="wizard_gesture_tap">Tap</string>
-  <string name="wizard_gesture_tap_text">Tap an app to open it.</string>
+  <string name="wizard_gestures_title">Gestures</string>
   <string name="wizard_gesture_swipe">Swipe</string>
   <string name="wizard_gesture_swipe_text">Swipe an app for its shortcuts and notifications.</string>
   <string name="wizard_gesture_hold">Hold</string>
   <string name="wizard_gesture_hold_text">Touch &amp; hold an app for all its options.</string>
   <string name="wizard_gesture_reorder">Reorder</string>
   <string name="wizard_gesture_reorder_text">Choose Reorder favorites, then drag apps into place.</string>
-  <string name="wizard_look_title">Make it yours</string>
+  <string name="wizard_look_title">Icon shape</string>
   <string name="wizard_look_text">Colors come from your wallpaper. Pick a shape for your icons.</string>
   <string name="wizard_look_demo">Demo: your app icons in the chosen shape and the colors of your wallpaper</string>
   <string name="wizard_home_title">Make it your home screen</string>
@@ -388,8 +384,7 @@
   <string name="wizard_home_set">Set as home app</string>
   <string name="wizard_home_try">Try it first</string>
   <string name="wizard_home_settings">Open system settings</string>
-  <string name="wizard_home_done_title">You\'re home</string>
-  <string name="wizard_home_done_text">DastLauncher is now your home screen.</string>
+  <string name="wizard_home_done_text">DastLauncher is now your home screen</string>
   <string name="wizard_home_help_title">Not set yet</string>
   <string name="wizard_home_help_text">Choose DastLauncher in the list and confirm. If Android shows no list, open Default apps › Home app in system settings.</string>
   <string name="wizard_access_title">Choose what to allow</string>
@@ -416,7 +411,7 @@
     <item quantity="one">%1$d decision left</item>
     <item quantity="other">%1$d decisions left</item>
   </plurals>
-  <string name="wizard_favourites_other">Choose the apps from your old home screen. Some may already be selected. With usage access, your most-used apps appear near the top.</string>
+  <string name="wizard_favourites_other">Choose the apps from your old home screen. With usage access, your most-used apps appear near the top.</string>
   <string name="settings_guide_title">Setup guide</string>
   <string name="settings_search_synonyms_guide">onboarding wizard tour introduction import launcher permissions</string>
   <string name="backup_error_other_launcher">DastLauncher can\'t read this encrypted backup from another launcher. Choose “From another launcher” in the setup guide to rebuild your list.</string>

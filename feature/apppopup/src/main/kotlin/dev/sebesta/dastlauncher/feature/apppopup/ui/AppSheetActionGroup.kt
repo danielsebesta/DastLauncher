@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Folder
@@ -66,8 +65,6 @@ private fun SheetAction.tileIcon(selected: Boolean): ImageVector? = when (this) 
         if (selected) Icons.Filled.Star else Icons.Outlined.StarBorder
 
     SheetAction.Folder, SheetAction.RemoveFromFolder -> Icons.Outlined.Folder
-
-    SheetAction.ReorderFavourites -> Icons.Filled.Reorder
 
     SheetAction.Edit -> Icons.Outlined.Edit
 

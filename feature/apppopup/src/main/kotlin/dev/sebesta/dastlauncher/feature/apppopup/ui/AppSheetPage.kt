@@ -5,6 +5,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -127,13 +129,28 @@ private fun AppSheetManagementSection(
     onOverlay: (AppOverlay) -> Unit,
 ) {
     if (management.isEmpty()) return
-    BlockHeading(text = stringResource(R.string.apppopup_heading_actions))
-    AppSheetActionGroup(
-        actions = management,
-        favouriteSelected = content.isFavourite,
-        onAction = { onAppAction(it, content, onEvent, onOverlay) },
-        modifier = Modifier.padding(horizontal = Spacing.Large),
-    )
+    val first = management.firstOrNull { it == SheetAction.Favourite || it == SheetAction.ReorderFavourites }
+    Column(
+        Modifier.padding(horizontal = Spacing.Large).padding(top = Spacing.Small),
+        verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+    ) {
+        if (first != null) {
+            SegmentedCardGroup {
+                item {
+                    SheetOptionRow(
+                        label = first.asItem().label,
+                        icon = first.asItem().icon,
+                        onClick = { onAppAction(first, content, onEvent, onOverlay) },
+                    )
+                }
+            }
+        }
+        AppSheetActionGroup(
+            actions = management - setOfNotNull(first),
+            favouriteSelected = content.isFavourite,
+            onAction = { onAppAction(it, content, onEvent, onOverlay) },
+        )
+    }
 }
 
 @Composable

@@ -24,9 +24,7 @@
   <string name="home_block_handle">Przesuń zegar i ulubione</string>
   <string name="home_block_done">Gotowe</string>
   <string name="home_menu_title">Menu ekranu głównego</string>
-  <string name="home_menu_widgets">Widgety</string>
-  <string name="home_menu_edit_favourites">Zmień kolejność ulubionych</string>
-  <string name="home_menu_edit_favourites_summary">Dodaj aplikacje lub przeciągnij je w wybrane miejsce</string>
+  <string name="home_menu_edit_favourites">Edytuj ulubione</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Ustawienia</string>
   <string name="home_app_action_open">Otwórz</string>

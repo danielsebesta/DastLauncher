@@ -39,7 +39,7 @@ Words used in this spec:
    - The row swipe opens the Row popup (section 2.10), a quick look at the app's notifications and shortcuts, attached to its row.
 
    Shortcuts are in both, and the popup's "More options" button leads to the sheet, so the user can continue from either one.
-3. A long-press opens the sheet when the system's long-press time passes, with one long-press haptic. The row does not lift and does not start a drag. Favorites are reordered in reorder mode ([home-and-rail.md](home-and-rail.md) rule 43a), which the sheet of a favorite opens with "Reorder favorites".
+3. A long-press opens the sheet when the system's long-press time passes, with one long-press haptic. The row does not lift and does not start a drag. Favorites are reordered in reorder mode ([home-and-rail.md](home-and-rail.md) rule 43a), which the sheet of a favorite opens with "Edit favorites".
 4. The sheet is a Material 3 modal bottom sheet in `surfaceContainer` with a drag handle. It is as tall as its content, at most 85 % of the window height; longer content scrolls inside it. On windows 600 dp and wider it is at most 640 dp wide and sits on the thumb side. It never crosses a hinge.
 5. Home behind the sheet is dimmed with the standard scrim and does not respond to input. The sheet uses standard motion, not expressive motion.
 6. The sheet closes on:
@@ -85,6 +85,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 
 ### 2.4 Actions
 
+19a. Above the action grid, one full-width row is the main action (maintainer decision, 2027-01-01): "Add to favorites" for an app that is not a favorite, "Edit favorites" for a favorite. "Edit favorites" closes the sheet and starts reorder mode. Only a favorite has the star in the grid, which removes it.
 20. The action grid holds labeled icon buttons in this fixed order. A button that does not apply is left out, never shown disabled:
 
 | Button | Does | Shown for |

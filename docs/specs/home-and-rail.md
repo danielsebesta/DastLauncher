@@ -284,7 +284,7 @@ Every touch has one owner from the moment it lands until the last finger lifts. 
 
 43a. **Reorder mode:** a long-press or a vertical drag on Home never moves a favorite. Reordering is a separate mode (maintainer decision, 2026-12-21).
 
-- It is opened with "Reorder favorites" in a favorite's App sheet or in the home menu.
+- It is opened with "Edit favorites" in a favorite's App sheet or in the home menu.
 - Home stays in place, the rail and the action button slide away, and every favorite (app, shortcut or folder) gets a plate and a drag handle at its end.
 - A drag on the row or its handle starts at once. The row lifts to 1.03 and the others make room on the spatial spring.
 - There is one tick on pick-up and one per swapped place.

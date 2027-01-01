@@ -1,13 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -18,7 +12,7 @@ import dev.sebesta.dastlauncher.feature.home.entries
 import dev.sebesta.dastlauncher.feature.home.gesture.findBoundApp
 import dev.sebesta.dastlauncher.feature.home.gesture.toHomeEvent
 
-internal class BoundHomeAction(val label: String, val icon: ImageVector, val event: HomeEvent)
+internal class BoundHomeAction(val label: String, val event: HomeEvent)
 
 @Composable
 internal fun boundHomeActions(state: HomeUiState.Ready): List<BoundHomeAction> {
@@ -26,16 +20,16 @@ internal fun boundHomeActions(state: HomeUiState.Ready): List<BoundHomeAction> {
     return events.mapNotNull { event ->
         when (event) {
             HomeEvent.NotificationShadeRequested ->
-                BoundHomeAction(stringResource(R.string.home_action_notifications), Icons.Outlined.Notifications, event)
+                BoundHomeAction(stringResource(R.string.home_action_notifications), event)
 
             HomeEvent.QuickSettingsRequested ->
-                BoundHomeAction(stringResource(R.string.home_action_quick_settings), Icons.Outlined.Tune, event)
+                BoundHomeAction(stringResource(R.string.home_action_quick_settings), event)
 
             HomeEvent.LockScreenRequested ->
-                BoundHomeAction(stringResource(R.string.home_action_lock_screen), Icons.Outlined.Lock, event)
+                BoundHomeAction(stringResource(R.string.home_action_lock_screen), event)
 
             is HomeEvent.BoundAppRequested ->
-                BoundHomeAction(boundAppLabel(state, event.action), Icons.Outlined.Apps, event)
+                BoundHomeAction(boundAppLabel(state, event.action), event)
 
             else -> null
         }

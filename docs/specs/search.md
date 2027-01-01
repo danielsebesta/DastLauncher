@@ -31,7 +31,6 @@ Words used in this spec:
     - the home gesture bound to "Open search" (default: swipe up on home; the gestures spec owns the binding);
     - Home pressed while home on a settled home (the gestures spec's "Home pressed while home" binding, default Open search);
     - the Dast Button (by default with a tap), and the Search button of the open app list;
-    - "Search" in the home menu;
     - a hardware keyboard: any printable key pressed on home opens search with that character typed, and the Search key or Ctrl+F opens it empty;
     - the "Search" accessibility action on home.
 2. When search opens, the field has focus, the on-screen keyboard is requested and the empty-text view shows. Keys pressed during the opening transition are not lost.

@@ -6,17 +6,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.gestures.GestureAction
-import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -88,38 +87,21 @@ class HomeMenuTest {
     }
 
     @Test
-    fun theOpenMenuShowsTitleAndWidgets() {
+    fun theOpenMenuSaysItsNameWithoutShowingIt() {
         show(open = true)
 
-        compose.onNodeWithText(string(R.string.home_menu_title)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_menu_widgets)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_action_add_widget)).assertDoesNotExist()
+        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, string(R.string.home_menu_title)))
+            .assertIsDisplayed()
     }
 
     @Test
-    fun theMenuOffersQuickSettingsOnceWhenSeveralGesturesUseIt() {
-        state = state.copy(
-            gestures = GestureBindings.AllNothing.copy(
-                swipeDown = GestureAction.QuickSettings,
-                homeWhileHome = GestureAction.QuickSettings,
-            ),
-        )
+    fun choosingSettingsFromTheOpenMenuOpensThem() {
         show(open = true)
 
-        compose.onNodeWithText(string(R.string.home_action_notifications)).assertDoesNotExist()
-        compose.onNodeWithText(string(R.string.home_action_quick_settings)).performScrollTo().performClick()
-
-        assertEquals(listOf(HomeEvent.HomeMenuDismissed, HomeEvent.QuickSettingsRequested), events)
-    }
-
-    @Test
-    fun choosingWidgetsFromTheOpenMenuRequestsThePicker() {
-        show(open = true)
-
-        compose.onNodeWithText(string(R.string.home_menu_widgets)).performClick()
+        compose.onNodeWithText(string(R.string.home_settings_row)).performClick()
 
         assertEquals(
-            listOf(HomeEvent.HomeMenuDismissed, HomeEvent.AddWidgetRequested),
+            listOf(HomeEvent.HomeMenuDismissed, HomeEvent.OpenSettingsRequested),
             events,
         )
         assertTrue(!state.homeMenuOpen)

@@ -24,9 +24,7 @@
   <string name="home_block_handle">Перемістити годинник і обране</string>
   <string name="home_block_done">Готово</string>
   <string name="home_menu_title">Меню головного екрана</string>
-  <string name="home_menu_widgets">Віджети</string>
-  <string name="home_menu_edit_favourites">Змінити порядок обраного</string>
-  <string name="home_menu_edit_favourites_summary">Додайте додатки або перетягніть рядки в потрібне місце</string>
+  <string name="home_menu_edit_favourites">Редагувати обране</string>
   <string name="home_menu_wallpaper">Шпалери</string>
   <string name="home_settings_row">Налаштування</string>
   <string name="home_app_action_open">Відкрити</string>

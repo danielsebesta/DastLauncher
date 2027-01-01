@@ -254,10 +254,8 @@ private fun HomeOverlaySheets(
     RetainedSheet(visible = state.homeMenuOpen) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
             HomeMenuSheet(
-                showWidgetsRow = true,
                 onEvent = onEvent,
                 onDismiss = { onEvent(HomeEvent.HomeMenuDismissed) },
-                boundActions = boundHomeActions(state),
                 modeSwitcher = state.modeSwitcher,
             )
         }

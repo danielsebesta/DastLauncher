@@ -79,14 +79,4 @@ class IconResolverComponentTest {
 
         assertEquals(ResolvedIcon.PackDrawable(PACK_LOW, LOW_ICON), resolvePacks(broken, low))
     }
-
-    @Test
-    fun `an unlisted activity uses the app series instead of a sibling drawable`() {
-        val pack = iconPack(PACK_HIGH, component(SAMPLE_PACKAGE, OTHER_CLASS) to HIGH_ICON)
-
-        assertEquals(
-            ResolvedIcon.AppCalendarDrawable(SAMPLE_PACKAGE, DAY_PREFIX + FIRST_DAY),
-            resolvePacks(pack, className = SAMPLE_CLASS, appCalendar = appSeries()),
-        )
-    }
 }

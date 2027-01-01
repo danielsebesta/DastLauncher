@@ -29,7 +29,6 @@ import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.feature.widgets.bind.BackgroundActivityOptions
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
-import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
@@ -104,10 +103,6 @@ class HomeWidgets internal constructor(
 @Composable
 fun rememberHomeWidgets(
     viewModel: WidgetsViewModel = hiltViewModel(),
-    onReplaceClock: (uuid: String, replacesClock: Boolean) -> Unit = { _, _ -> },
-    onFillScreen: (uuid: String, fillsScreen: Boolean) -> Unit = { _, _ -> },
-    onAddAnother: () -> Unit = {},
-    onRemove: (uuid: String) -> Unit = {},
     railSetup: RailSetup? = null,
 ): HomeWidgets {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -122,15 +117,9 @@ fun rememberHomeWidgets(
     LaunchedEffect(widthDp, heightDp, density.density) {
         viewModel.onEvent(WidgetsEvent.WindowSized(widthDp, heightDp, density.density))
     }
-    val hooks = remember(onReplaceClock, onFillScreen, onAddAnother, onRemove) {
-        HostHooks(onReplaceClock, onFillScreen, onAddAnother, onRemove)
-    }
     LaunchedEffect(viewModel, activity) {
         val host = activity ?: return@LaunchedEffect
         viewModel.effects.collect { open(host, viewModel, it) }
-    }
-    LaunchedEffect(viewModel, hooks) {
-        viewModel.hostSignals.collect { deliverHostSignal(it, hooks) }
     }
 
     WidgetSheets(state, viewModel.session, viewModel::onEvent, viewModel::preview, railSetup)
@@ -204,30 +193,6 @@ private fun rememberPopupWidgetSignals(viewModel: WidgetsViewModel): PopupWidget
             .stateIn(viewModel.viewModelScope, SharingStarted.Eagerly, emptySet<String>())
     }
     return remember(keys, owners) { PopupWidgetSignals(keys, owners) }
-}
-
-private class HostHooks(
-    val onReplaceClock: (String, Boolean) -> Unit,
-    val onFillScreen: (String, Boolean) -> Unit,
-    val onAddAnother: () -> Unit,
-    val onRemove: (String) -> Unit,
-)
-
-private fun deliverHostSignal(
-    signal: WidgetHostSignal,
-    hooks: HostHooks,
-) {
-    when (signal) {
-        is WidgetHostSignal.ReplaceClock -> {
-            hooks.onReplaceClock(signal.uuid, signal.replacesClock)
-        }
-
-        is WidgetHostSignal.FillScreen -> hooks.onFillScreen(signal.uuid, signal.fillsScreen)
-
-        is WidgetHostSignal.AddAnother -> hooks.onAddAnother()
-
-        is WidgetHostSignal.Remove -> hooks.onRemove(signal.uuid)
-    }
 }
 
 @Composable

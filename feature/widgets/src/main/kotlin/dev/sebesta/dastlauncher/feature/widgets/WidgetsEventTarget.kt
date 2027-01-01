@@ -15,7 +15,6 @@ internal interface WidgetsEventTarget {
     fun togglePickerGroup(groupKey: String)
     fun addWidget(selection: ProviderSelection)
     fun setUpWidget(uuid: String)
-    fun noteAddAnother()
     fun clearMessage()
 }
 
@@ -59,12 +58,8 @@ private fun dispatchPickerEvent(
     target: WidgetsEventTarget,
 ) {
     when (event) {
-        WidgetsEvent.PickerOpened -> target.openPicker(WidgetPlacementMode.Append)
-
-        WidgetsEvent.AddAnotherRequested -> {
-            target.noteAddAnother()
+        WidgetsEvent.PickerOpened, WidgetsEvent.AddAnotherRequested ->
             target.openPicker(WidgetPlacementMode.Append)
-        }
 
         WidgetsEvent.ReplaceRequested -> {
             val replaceId = state.options?.uuid ?: state.homeInline?.uuid

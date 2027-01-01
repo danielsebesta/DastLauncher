@@ -27,11 +27,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -58,9 +55,6 @@ class WidgetsViewModel @Inject internal constructor(
 
     private val effectChannel = Channel<WidgetsEffect>(Channel.BUFFERED)
     internal val effects: Flow<WidgetsEffect> = effectChannel.receiveAsFlow()
-
-    private val hostSignalFlow = MutableSharedFlow<WidgetHostSignal>(extraBufferCapacity = HOST_SIGNAL_BUFFER)
-    internal val hostSignals: SharedFlow<WidgetHostSignal> = hostSignalFlow.asSharedFlow()
 
     private var windowWidthDp = DEFAULT_WIDTH_DP
     private var windowHeightDp = DEFAULT_HEIGHT_DP
@@ -109,21 +103,13 @@ class WidgetsViewModel @Inject internal constructor(
         override fun setReplacesClock(uuid: String?, replacesClock: Boolean) {
             if (uuid == null) return
             if (replacesClock) state.update { it.copy(options = null) }
-            viewModelScope.launch {
-                if (actions.setReplacesClock(uuid, replacesClock)) {
-                    signal(WidgetHostSignal.ReplaceClock(uuid, replacesClock))
-                }
-            }
+            viewModelScope.launch { actions.setReplacesClock(uuid, replacesClock) }
         }
 
         override fun setFillsScreen(uuid: String?, fillsScreen: Boolean) {
             if (uuid == null) return
             if (fillsScreen) state.update { it.copy(options = null) }
-            viewModelScope.launch {
-                if (actions.setFillsScreen(uuid, fillsScreen)) {
-                    signal(WidgetHostSignal.FillScreen(uuid, fillsScreen))
-                }
-            }
+            viewModelScope.launch { actions.setFillsScreen(uuid, fillsScreen) }
         }
 
         override fun setFullWidth(fullWidth: Boolean) {
@@ -163,7 +149,6 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun removeWidget(uuid: String?) {
             if (uuid == null) return
-            signal(WidgetHostSignal.Remove(uuid))
             state.update { current ->
                 val clearResize = current.resizingUuid == uuid
                 current.copy(
@@ -228,10 +213,6 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun setUpWidget(uuid: String) = setUp(uuid)
 
-        override fun noteAddAnother() {
-            signal(WidgetHostSignal.AddAnother(state.value.options?.uuid))
-        }
-
         override fun clearMessage() = state.update { it.copy(message = null) }
     }
 
@@ -281,10 +262,6 @@ class WidgetsViewModel @Inject internal constructor(
         stackEditor?.pages?.firstOrNull { it.uuid != uuid }?.uuid
     } else {
         stackEditorUuid
-    }
-
-    private fun signal(hostSignal: WidgetHostSignal) {
-        hostSignalFlow.tryEmit(hostSignal)
     }
 
     internal suspend fun preview(selection: ProviderSelection): WidgetPreview = withContext(dispatcher) {
@@ -539,6 +516,5 @@ class WidgetsViewModel @Inject internal constructor(
         const val DEFAULT_HEIGHT_DP = 640
         const val DEFAULT_DENSITY = 1f
         private const val DEFAULT_INSET_HORIZONTAL_DP = 32
-        private const val HOST_SIGNAL_BUFFER = 16
     }
 }

@@ -45,13 +45,7 @@ fun HomeRoute(
 ) {
     val openSettings = rememberOpenSettings()
     ProvideLauncherIcons {
-        val widgets = rememberHomeWidgets(
-            onReplaceClock = { _, _ -> },
-            onFillScreen = { _, _ -> },
-            onAddAnother = {},
-            onRemove = {},
-            railSetup = rememberHomeRailSetup(homeViewModel),
-        )
+        val widgets = rememberHomeWidgets(railSetup = rememberHomeRailSetup(homeViewModel))
         val popupWidgets = rememberPopupWidgets(widgets)
         val fillingWidget = widgets.fillingWidget()
         var newsShown by remember { mutableStateOf(false) }

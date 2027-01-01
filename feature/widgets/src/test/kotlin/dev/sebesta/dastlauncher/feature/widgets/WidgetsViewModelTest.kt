@@ -22,7 +22,6 @@ import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -482,12 +481,10 @@ class WidgetsViewModelTest {
         }
 
     @Test
-    fun `fill screen is exclusive and replace clock add and remove notify the host`() = runTest(dispatcher) {
+    fun `fill screen and replace clock are exclusive and remove deletes the widget`() = runTest(dispatcher) {
         val firstInfo = providerInfo(ComponentName("dev.example", "dev.example.First"))
         val secondInfo = providerInfo(ComponentName("dev.example", "dev.example.Second"))
         val viewModel = viewModel()
-        val signals = mutableListOf<WidgetHostSignal>()
-        backgroundScope.launch { viewModel.hostSignals.collect { signals += it } }
         advanceUntilIdle()
         manager.offer(firstInfo)
         manager.offer(secondInfo)
@@ -533,19 +530,7 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.RemoveWidgetRequested(secondUuid))
         advanceUntilIdle()
 
-        assertTrue(signals.any { it is WidgetHostSignal.AddAnother })
-        assertTrue(signals.any { it is WidgetHostSignal.FillScreen && it.fillsScreen && it.uuid == secondUuid })
-        assertTrue(
-            signals.any {
-                it is WidgetHostSignal.ReplaceClock && it.uuid == secondUuid && it.replacesClock
-            },
-        )
-        assertTrue(
-            signals.any {
-                it is WidgetHostSignal.ReplaceClock && it.uuid == firstUuid && !it.replacesClock
-            },
-        )
-        assertTrue(signals.any { it is WidgetHostSignal.Remove && it.uuid == secondUuid })
+        assertNull(store.get(secondUuid))
     }
 
     @Test

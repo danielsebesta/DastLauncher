@@ -70,6 +70,7 @@ feature/
   usagebreaker/ the pause screen before a flagged app opens
   widgets/      widget hosting, picker, placement, stacks and resizing
 docs/
+  proposals/    features that are planned but not built
   specs/        functional specs, one per area
 ```
 

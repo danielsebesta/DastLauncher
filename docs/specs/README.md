@@ -1,6 +1,8 @@
 # Specs
 
-Functional specs for DastLauncher, one file per area. A spec says what the user sees and does and how we know it works. It contains no code.
+Functional specs for DastLauncher, one file per area. A spec says what the user sees and does and how we know it works. It contains no code. It names a platform API only where the API explains a limit or a choice.
+
+Features that are planned and not built at all are in [docs/proposals](../proposals/).
 
 A spec draws on official Android and Material 3 documentation and on tests with other launchers.
 

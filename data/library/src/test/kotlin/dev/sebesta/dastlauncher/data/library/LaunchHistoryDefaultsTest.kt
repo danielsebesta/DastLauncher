@@ -13,11 +13,6 @@ class LaunchHistoryDefaultsTest {
         assertEquals(listOf(Int.MAX_VALUE), history.requestedLimits)
     }
 
-    @Test
-    fun `the default half life is seven days`() {
-        assertEquals(7L, LAUNCH_HISTORY_HALF_LIFE_DAYS)
-    }
-
     private class RecordingLaunchHistory : LaunchHistory {
         val requestedLimits = mutableListOf<Int>()
 

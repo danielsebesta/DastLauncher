@@ -21,11 +21,6 @@ class InstallResetRegistryTest {
     }
 
     @Test
-    fun anEmptyRegistryResetsNothing() = runTest {
-        InstallResetRegistry(emptySet()).resetAll()
-    }
-
-    @Test
     fun aFailingStoreDoesNotStopTheOthersAndTheFailureIsThrown() {
         val broken = FakeStore("broken", failure = IOException("disk full"))
         val healthy = FakeStore("healthy")

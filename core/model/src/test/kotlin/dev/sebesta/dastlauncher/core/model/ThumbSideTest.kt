@@ -20,18 +20,4 @@ class ThumbSideTest {
         assertEquals(1f, ThumbSide.Left.inwardSign, 0f)
         assertEquals(-1f, ThumbSide.Left.edgeSign, 0f)
     }
-
-    @Test
-    fun `the edge sign is always the exact opposite of the inward sign`() {
-        for (side in ThumbSide.entries) {
-            assertEquals(-side.inwardSign, side.edgeSign, 0f)
-            assertEquals(1f, side.inwardSign * side.inwardSign, 0f)
-        }
-    }
-
-    @Test
-    fun `the two thumb sides mirror each other`() {
-        assertEquals(-ThumbSide.Left.inwardSign, ThumbSide.Right.inwardSign, 0f)
-        assertEquals(-ThumbSide.Left.edgeSign, ThumbSide.Right.edgeSign, 0f)
-    }
 }

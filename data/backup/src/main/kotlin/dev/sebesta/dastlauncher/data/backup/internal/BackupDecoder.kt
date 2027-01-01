@@ -27,8 +27,8 @@ private fun decodeText(text: String): BackupRead {
     var failure: BackupRead? = null
     val root = try {
         parseJson(text)
-    } catch (error: JsonSyntax) {
-        failure = refused(error)
+    } catch (_: JsonSyntax) {
+        failure = BackupRefused(ReadRefusal.UNREADABLE)
         null
     }
     val obj = root as? JsonValue.Obj
@@ -194,11 +194,5 @@ private sealed interface HeaderResult {
 }
 
 private data class UsageSection(val valid: Boolean, val values: List<dev.sebesta.dastlauncher.data.backup.UsageRecord>?)
-
-@Suppress("SwallowedException")
-private fun refused(error: JsonSyntax): BackupRead {
-    val unused = error.message
-    return if (unused == null) BackupRefused(ReadRefusal.UNREADABLE) else BackupRefused(ReadRefusal.UNREADABLE)
-}
 
 private const val OLDEST_FORMAT_VERSION: Int = 1

@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.data.settings
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -75,7 +74,7 @@ class CustomFontFilesTest {
     }
 
     @Test
-    fun deleteRemovesOnlyTheNamedFileAndDeleteAllClearsTheDirectory() {
+    fun deleteRemovesTheNamedFile() {
         val files = files()
         val font = files.install(
             (files.stage(ByteArrayInputStream(byteArrayOf(1))) as CustomFontFiles.StageResult.Staged).file,
@@ -86,7 +85,5 @@ class CustomFontFilesTest {
         files.delete(font)
 
         assertNull(files.file(font))
-        files.deleteAll()
-        assertFalse(File(temporaryFolder.root, "fonts").exists())
     }
 }

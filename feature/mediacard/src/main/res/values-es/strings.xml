@@ -11,7 +11,6 @@
   <string name="media_card_progress_position">%1$s de %2$s</string>
   <string name="music_suggestion_title_wired">Auriculares conectados</string>
   <string name="music_suggestion_title_bluetooth">Auriculares Bluetooth conectados</string>
-  <string name="music_suggestion_message">¿Empezar a escuchar en %1$s?</string>
   <string name="music_suggestion_open">Abrir %1$s</string>
   <string name="music_suggestion_dismiss_icon">Descartar sugerencia</string>
 </resources>

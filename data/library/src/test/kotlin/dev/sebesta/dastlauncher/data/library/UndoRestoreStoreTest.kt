@@ -1,11 +1,6 @@
 package dev.sebesta.dastlauncher.data.library
 
-import android.content.Context
-import androidx.room3.Room
-import androidx.test.core.app.ApplicationProvider
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -106,26 +101,5 @@ class UndoRestoreStoreTest {
 }
 
 private const val TEST_TIMEOUT_MILLIS = 20_000L
-
-private fun runStore(body: suspend LibraryStore.() -> Unit) = runTest {
-    val context = ApplicationProvider.getApplicationContext<Context>()
-    val database = Room.inMemoryDatabaseBuilder<LibraryDatabase>(context)
-        .setQueryCoroutineContext(Dispatchers.Unconfined)
-        .build()
-    try {
-        val store: LibraryStore = RoomLibraryStore(database, "dev.sebesta.dastlauncher")
-        store.body()
-    } finally {
-        database.close()
-    }
-}
-
-private fun app(activityClass: String, profile: ProfileKind = ProfileKind.Personal) = LibraryTarget.App(
-    AppKey(packageName = "dev.example", activityClass = activityClass, profile = profile),
-)
-
-private fun shortcut(shortcutId: String, profile: ProfileKind = ProfileKind.Personal) = LibraryTarget.Shortcut(
-    ShortcutKey(packageName = "dev.example", shortcutId = shortcutId, profile = profile),
-)
 
 private fun LibraryTarget.App.asApp() = FavouriteItem.App(key)

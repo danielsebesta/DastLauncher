@@ -7,5 +7,4 @@
   <string name="ui_mode_apps">Aplikácie</string>
   <string name="ui_mode_empty">Žiadne viditeľné aplikácie</string>
   <string name="ui_mode_loading">Načítavajú sa aplikácie</string>
-  <string name="ui_mode_wallpaper_missing">Tapeta nie je dostupná</string>
 </resources>

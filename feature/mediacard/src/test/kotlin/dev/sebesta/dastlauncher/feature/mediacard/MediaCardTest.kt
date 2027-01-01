@@ -149,7 +149,6 @@ class MediaCardTest {
         show(
             MediaCardPreviewData.playing.copy(
                 albumArt = null,
-                showAlbumArt = true,
             ),
         )
         compose.onAllNodesWithContentDescription("").assertCountEquals(0)

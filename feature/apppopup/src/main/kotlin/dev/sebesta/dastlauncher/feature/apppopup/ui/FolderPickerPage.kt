@@ -1,26 +1,26 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.component.items
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSummary
 import dev.sebesta.dastlauncher.feature.apppopup.R
@@ -38,14 +38,20 @@ internal fun FolderPickerPage(
             header = HeaderModel(title = stringResource(R.string.apppopup_folder)),
             onClose = onCancel,
         )
-        for (folder in folders) {
-            FolderChoice(folder = folder, onMembership = { member -> onMembership(folder.id, member) })
+        SegmentedCardGroup(
+            Modifier.padding(horizontal = Spacing.Large).padding(top = Spacing.Small, bottom = Spacing.Large),
+        ) {
+            items(folders) { folder ->
+                FolderChoice(folder = folder, onMembership = { member -> onMembership(folder.id, member) })
+            }
+            item {
+                SettingsNavigationRow(
+                    title = stringResource(R.string.apppopup_new_folder),
+                    onClick = onNewFolder,
+                    icon = rememberVectorPainter(Icons.Filled.Add),
+                )
+            }
         }
-        PopupRow(
-            label = stringResource(R.string.apppopup_new_folder),
-            click = RowClick(onClick = onNewFolder),
-            leading = { Icon(Icons.Filled.Add, contentDescription = null) },
-        )
     }
 }
 
@@ -55,21 +61,16 @@ private fun FolderChoice(
     onMembership: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = Sizes.MinTouchTarget)
-            .clip(MaterialTheme.shapes.large)
-            .toggleable(value = folder.containsTarget, role = Role.Checkbox, onValueChange = onMembership)
-            .padding(horizontal = Spacing.Large),
-        verticalAlignment = Alignment.CenterVertically,
+    ListItem(
+        modifier = modifier.toggleable(
+            value = folder.containsTarget,
+            role = Role.Checkbox,
+            onValueChange = onMembership,
+        ),
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        trailingContent = { Checkbox(checked = folder.containsTarget, onCheckedChange = null) },
     ) {
-        Text(
-            text = folder.name,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyLarge,
-        )
-        Checkbox(checked = folder.containsTarget, onCheckedChange = null)
+        Text(text = folder.name)
     }
 }
 

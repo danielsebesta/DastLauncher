@@ -2,54 +2,37 @@ package dev.sebesta.dastlauncher.feature.home.popup
 
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
-import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.apps.storedProfile
-import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
-import dev.sebesta.dastlauncher.data.notifications.AppNotifications
-import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
-import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
-import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
-import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.ReplyStatus
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource
-import dev.sebesta.dastlauncher.feature.home.FakeMediaPlaybackRepository
 import dev.sebesta.dastlauncher.feature.home.FakeSettingsRepository
-import dev.sebesta.dastlauncher.feature.home.FakeUsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeMessage
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
-import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.RecordingAppLauncher
 import dev.sebesta.dastlauncher.feature.home.ShortcutPins
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
-import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
-import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
-import dev.sebesta.dastlauncher.feature.home.data.FakeLaunchHistory
-import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository.Companion.shortcut
-import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
+import dev.sebesta.dastlauncher.feature.home.testHomeViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -60,7 +43,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource as StoreNotifications
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class RowPopupViewModelTest {
@@ -78,38 +60,16 @@ class RowPopupViewModelTest {
     private val maps = PreviewData.apps.first { it.label == "Maps" }
     private val teams = PreviewData.apps.first { it.label == "Teams" }
 
-    private fun viewModel(pins: ShortcutPins? = null) = HomeViewModel(
-        appIndex = index,
-        library = library,
-        homeFolders = FakeHomeFolderSource(library),
-        preferencesSource = object : HomePreferencesSource {
-            override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
-        },
-        homeRoleRepository = object : HomeRoleRepository {
-            override val isHomeApp: StateFlow<Boolean> = homeRole
-
-            override fun refresh() = Unit
-        },
-        appLauncher = launcher,
-        rowNotifications = object : StoreNotifications {
-            override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = flowOf(emptyMap())
-
-            override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
-        },
-        notificationAccess = object : NotificationAccess {
-            override val granted: Flow<Boolean> = flowOf(true)
-
-            override fun refresh() = Unit
-
-            override fun rebind() = Unit
-        },
-        usageBreakerRepository = FakeUsageBreakerRepository(),
-        appShortcuts = FakeAppShortcuts(),
-        rowPopupData = RowPopupData(shortcuts, notifications, pins),
-        mediaPlayback = FakeMediaPlaybackRepository(),
-        suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
+    private fun viewModel(pins: ShortcutPins = ShortcutPins(library, FakeShortcutRepository())) = testHomeViewModel(
         settings = FakeSettingsRepository(),
+        launcher = launcher,
+        appIndex = index,
         derivationDispatcher = mainDispatcherRule.testDispatcher,
+        library = library,
+        homeRole = homeRole,
+        shortcuts = shortcuts,
+        popupNotifications = notifications,
+        pins = pins,
     )
 
     private fun HomeUiState.popup() = (this as HomeUiState.Ready).rowPopup
@@ -189,11 +149,16 @@ class RowPopupViewModelTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitItem()
-            for (closing in listOf(HomeEvent.RowPopupDismissed, HomeEvent.Stopped, HomeEvent.HomePressed)) {
+            val closings = listOf<() -> Unit>(
+                { viewModel.onEvent(HomeEvent.RowPopupDismissed) },
+                { viewModel.onEvent(HomeEvent.Stopped) },
+                { viewModel.onHomePressed() },
+            )
+            for (close in closings) {
                 viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
                 assertNotNull(expectMostRecentItem().popup())
 
-                viewModel.onEvent(closing)
+                close()
                 assertNull(expectMostRecentItem().popup())
             }
         }
@@ -324,22 +289,6 @@ class RowPopupViewModelTest {
             assertEquals(PopupNotice.PinFailed, popup.ui.notice)
             assertFalse(popup.ui.content.shortcuts.single().pinned)
             assertTrue(library.shortcutPins.isEmpty())
-        }
-    }
-
-    @Test
-    fun aPinWithoutAPinWriterShowsTheFailureNotice() = runTest {
-        shortcuts.cache = listOf(shortcut("navigate"))
-        val viewModel = viewModel()
-        viewModel.uiState.test {
-            awaitItem()
-            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
-            expectMostRecentItem().popup()
-
-            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.PinShortcut("navigate", pinned = true)))
-            runCurrent()
-
-            assertEquals(PopupNotice.PinFailed, expectMostRecentItem().popup()!!.ui.notice)
         }
     }
 
@@ -613,5 +562,11 @@ class RowPopupViewModelTest {
             calls += "reply:$key:$actionId:${text.length}"
             return replyResult
         }
+
+        override fun snooze(key: String, duration: NoticeSnooze) = Unit
+
+        override fun changeRule(change: NoticeRuleChange) = Unit
+
+        override fun dismissAll(keys: List<String>) = Unit
     }
 }

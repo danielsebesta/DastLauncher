@@ -1,12 +1,16 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
+import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
@@ -20,7 +24,11 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.CustomFont
+import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
+import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.glance.GlanceClock
@@ -83,6 +91,16 @@ internal class FakeRowNotificationsSource : RowNotificationsSource {
     fun show(vararg sheets: AppSheet) {
         sheetState.value = sheets.associateBy { NotificationAppKey(it.packageName, it.profile.id.toLong()) }
     }
+
+    override fun snooze(key: String, duration: NoticeSnooze) = Unit
+
+    override fun markSummaryRead(key: String) = Unit
+
+    override fun dismissAll(keys: List<String>) = Unit
+
+    override fun perform(key: String, actionId: String): Boolean = false
+
+    override fun reply(key: String, actionId: String, text: String): Boolean = false
 }
 
 internal class FakeAppIndexRepository(initial: AppIndex) : AppIndexRepository {
@@ -186,6 +204,32 @@ internal class FakeSettingsRepository : SettingsRepository {
     private companion object {
         const val NOT_USED: String = "Not used in this test"
     }
+
+    override suspend fun setFontSize(size: FontSize) = Unit
+
+    override suspend fun setListDensity(density: ListDensity) = Unit
+
+    override suspend fun setCustomFont(font: CustomFont?) = Unit
+
+    override suspend fun setCustomFontActive(active: Boolean) = Unit
+
+    override suspend fun setIconTweaks(tweaks: IconTweaks) = Unit
+
+    override suspend fun setOriginalIcons(on: Boolean) = Unit
+
+    override suspend fun setHomeBlockOffset(offsetDp: Int) = Unit
+
+    override suspend fun setHideStatusBar(on: Boolean) = Unit
+
+    override suspend fun setHomeRotation(rotation: HomeRotation) = Unit
+
+    override suspend fun setDastButton(button: DastButtonSettings) = Unit
+
+    override suspend fun setPrivateSpaceHideWhenLocked(on: Boolean) = Unit
+
+    override suspend fun setRailLook(look: RailLook) = Unit
+
+    override suspend fun setShowRailLettersOnHome(on: Boolean) = Unit
 }
 
 internal class FakeSummaryAlarms : SummaryAlarms {

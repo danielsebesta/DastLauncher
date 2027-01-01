@@ -18,8 +18,6 @@ class HomePressDecider(
         val result = resolver.onHomePressed(situation, clock())
         settle.reset()
         return when (result) {
-            HomePressResult.ReturnToHomeClosingSettings -> HomePressDecision.CloseSettings
-
             HomePressResult.CloseOverlaysToHome -> HomePressDecision.CloseOverlays
 
             HomePressResult.ShowHomeAtRest, HomePressResult.IgnoredWithinDebounce ->

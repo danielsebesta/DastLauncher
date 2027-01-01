@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.data.apps.LabelSections
-import dev.sebesta.dastlauncher.data.apps.WithinSectionSortMode
 import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.apps.sortWithinSection
 import dev.sebesta.dastlauncher.data.library.AppKey
@@ -24,10 +23,6 @@ internal fun AppIndex.homeSections(
     if (visible.isEmpty()) null else section.copy(entries = visible)
 }
 
-internal fun AppSection.toHomeSection(): HomeSection = HomeSection(label, entries.map(HomeListRow::App))
-
-internal fun List<AppSection>.toHomeSections(): List<HomeSection> = map { it.toHomeSection() }
-
 internal fun AppIndex.homeSections(sortByUsage: Boolean, scores: Map<AppKey, Double>): List<AppSection> {
     val visible = homeSections()
     return if (sortByUsage) visible.sortedWithinSectionsByUsage(scores) else visible
@@ -36,7 +31,7 @@ internal fun AppIndex.homeSections(sortByUsage: Boolean, scores: Map<AppKey, Dou
 internal fun List<AppSection>.sortedWithinSectionsByUsage(scores: Map<AppKey, Double>): List<AppSection> {
     val scoreOf = { entry: AppEntry -> scores[entry.libraryKey()] ?: 0.0 }
     return map { section ->
-        section.copy(entries = sortWithinSection(section.entries, WithinSectionSortMode.Usage, scoreOf = scoreOf))
+        section.copy(entries = sortWithinSection(section.entries, scoreOf = scoreOf))
     }
 }
 
@@ -65,9 +60,7 @@ internal fun AppIndex.homeListSections(
     }
     val sections = rowsBySection.entries
         .map { (label, rows) ->
-            val orderedRows = if (sortByUsage ||
-                rows.any { it is HomeListRow.Shortcut }
-            ) {
+            val orderedRows = if (sortByUsage || rows.any { it is HomeListRow.Shortcut }) {
                 rows.sortedWith(order)
             } else {
                 rows

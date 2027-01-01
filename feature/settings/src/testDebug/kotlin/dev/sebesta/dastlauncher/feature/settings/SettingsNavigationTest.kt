@@ -28,10 +28,12 @@ import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationAccess
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationRules
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSearchOptionPreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeLibraryStore
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import dev.sebesta.dastlauncher.feature.settings.search.ResourceSettingsStrings
 import org.junit.Assert.assertEquals
@@ -70,6 +72,9 @@ internal class SettingsNavigationTest {
             glancePreferences = FakeGlancePreferences(),
             customFonts = FakeCustomFontStore(),
             savedState = SavedStateHandle(),
+            deviceSdk = DeviceSdk { 0 },
+            notificationRules = FakeNotificationRules(),
+            library = FakeLibraryStore(),
         )
         composeRule.setContent {
             val state by viewModel.uiState.collectAsState()

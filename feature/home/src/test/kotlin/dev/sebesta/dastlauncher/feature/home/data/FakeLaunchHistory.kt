@@ -17,17 +17,10 @@ internal class FakeLaunchHistory : LaunchHistory {
     override fun ranked(): Flow<List<LaunchHistoryEntry>> =
         entries.map { rows -> rows.sortedByDescending { it.score } }
 
-    override fun scoreOf(app: AppKey): Flow<Double> =
-        entries.map { rows -> rows.firstOrNull { it.key == app }?.score ?: 0.0 }
-
     override suspend fun recordLaunch(app: AppKey): Boolean {
         entries.value = entries.value.filterNot { it.key == app } +
             LaunchHistoryEntry(app, (entries.value.firstOrNull { it.key == app }?.score ?: 0.0) + 1, 0L)
         return true
-    }
-
-    override suspend fun forgetApp(app: AppKey) {
-        entries.value = entries.value.filterNot { it.key == app }
     }
 
     override suspend fun forgetPackage(packageName: String, profile: ProfileKind) {

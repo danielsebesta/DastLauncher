@@ -13,11 +13,6 @@ internal sealed interface ResolvedIcon {
 
     data object PlatformMonochrome : ResolvedIcon
 
-    data class AppCalendarDrawable(
-        val packageName: String,
-        val drawableName: String,
-    ) : ResolvedIcon
-
     data object PlatformIcon : ResolvedIcon
 
     data class BundledSymbol(

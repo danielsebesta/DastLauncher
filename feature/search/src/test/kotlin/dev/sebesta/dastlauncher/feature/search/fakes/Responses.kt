@@ -51,7 +51,7 @@ internal fun indexOf(vararg apps: AppEntry) = AppIndex(
 
 internal fun appResult(app: AppEntry, tier: MatchTier = MatchTier.Prefix) = EntryResult(
     SearchEntry(SearchSource.Apps, app.id.toSearchId(), app.label),
-    FieldMatch(tier, FieldRole.Shown, 0, 0, 0, emptyList()),
+    FieldMatch(tier, FieldRole.Shown, 0, 0),
     usage = 0.0,
 )
 
@@ -63,7 +63,7 @@ internal fun contactResult(name: String, number: String? = null, key: String = "
         subtitle = number,
         usageKey = UsageKey(UsageKind.Contact, key),
     ),
-    FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
+    FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0),
     usage = 0.0,
 )
 
@@ -75,7 +75,7 @@ internal fun shortcutResult(label: String, appLabel: String, id: String = "0|com
         subtitle = appLabel,
         usageKey = UsageKey(UsageKind.Shortcut, id),
     ),
-    FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
+    FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0),
     usage = 0.0,
 )
 
@@ -83,13 +83,13 @@ internal fun commandResult(command: SearchCommand = SearchCommand.OpenSettings) 
 
 internal fun privateSpaceResult(id: String = PrivateSpaceSearchEntry.ID_UNLOCK) = EntryResult(
     PrivateSpaceSearchEntry.entry(id, "Private space", "Soukromý prostor"),
-    FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
+    FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0),
     usage = 0.0,
 )
 
 internal fun settingsResult(title: String = "DastLauncher settings") = EntryResult(
     LauncherSettingsEntry.entry(title, "Nastavení DastLauncheru"),
-    FieldMatch(MatchTier.WordStart, FieldRole.Shown, 0, 1, 12, emptyList()),
+    FieldMatch(MatchTier.WordStart, FieldRole.Shown, 1, 12),
     usage = 0.0,
 )
 

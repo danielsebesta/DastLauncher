@@ -4,13 +4,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
+import dev.sebesta.dastlauncher.core.common.StopSharingAfterLastSubscriber
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
-import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEngine
@@ -18,9 +17,7 @@ import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
-import dev.sebesta.dastlauncher.data.search.apps.activeModeForSearch
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import dev.sebesta.dastlauncher.feature.search.data.AppActivitySource
 import dev.sebesta.dastlauncher.feature.search.data.AppSettingsOpener
@@ -41,15 +38,11 @@ import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
-
-private val StopSharingAfterLastSubscriber = 5.seconds
 
 @HiltViewModel
 class SearchViewModel @Inject internal constructor(
@@ -64,12 +57,9 @@ class SearchViewModel @Inject internal constructor(
     private val privateSpaceOpener: PrivateSpaceSearchOpener,
     private val appSettingsOpener: AppSettingsOpener,
     private val savedState: SavedStateHandle,
-    internal val contactPhotoLoader: ContactPhotoLoader = ContactPhotoLoader.NoOp,
-    private val modesStore: ModesStore = IdleModesStore,
-    private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
-    private val doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
-    private val focusMode: ActiveFocusMode? = null,
-    activitySource: AppActivitySource = AppActivitySource.None,
+    internal val contactPhotoLoader: ContactPhotoLoader,
+    private val focusMode: ActiveFocusMode,
+    activitySource: AppActivitySource,
 ) : ViewModel() {
     private val local = MutableStateFlow(
         LocalState(
@@ -83,7 +73,7 @@ class SearchViewModel @Inject internal constructor(
     private val mappers = MapperCache()
 
     private val commandRequests = MutableSharedFlow<SearchCommand>(extraBufferCapacity = 1)
-    internal val confirmedCommands: SharedFlow<SearchCommand> = commandRequests
+    internal val chosenCommands: SharedFlow<SearchCommand> = commandRequests
     private val emptySearchApps = EmptySearchApps(usage)
     private val activity = HeldAppActivity(activitySource)
 
@@ -127,14 +117,7 @@ class SearchViewModel @Inject internal constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber), SearchUiState())
 
     init {
-        viewModelScope.launch {
-            val mode = focusMode?.mode ?: activeModeForSearch(
-                modesStore.modes,
-                modesOverride.manualModeId,
-                doNotDisturb.doNotDisturbOn,
-            )
-            mode.collect { activeMode.value = it }
-        }
+        viewModelScope.launch { focusMode.mode.collect { activeMode.value = it } }
         viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch { isOpen.collectLatest { open -> if (open) engine.warmUp() } }
         viewModelScope.launch { activity.followWhileClosed(isOpen) }
@@ -178,19 +161,8 @@ class SearchViewModel @Inject internal constructor(
 
     private fun onCommandEvent(event: SearchEvent): Boolean = when (event) {
         is SearchEvent.CommandClicked -> {
-            local.update { it.copy(pendingCommand = event.command) }
-            true
-        }
-
-        is SearchEvent.CommandConfirmed -> {
-            local.update { it.copy(pendingCommand = null) }
             viewModelScope.launch { commandRequests.emit(event.command) }
             close(discardText = true)
-            true
-        }
-
-        SearchEvent.CommandCancelled -> {
-            local.update { it.copy(pendingCommand = null) }
             true
         }
 
@@ -256,7 +228,6 @@ class SearchViewModel @Inject internal constructor(
                 closeRequested = local.closeRequested,
                 menu = options,
                 privacyNote = local.privacyNote,
-                pendingCommand = local.pendingCommand,
             )
         }
         val mapped = mappers.of(index).map(answered, banners, local.selectedFilter)
@@ -276,7 +247,6 @@ class SearchViewModel @Inject internal constructor(
             closeRequested = local.closeRequested,
             menu = options,
             privacyNote = local.privacyNote,
-            pendingCommand = local.pendingCommand,
         )
     }
 
@@ -303,7 +273,6 @@ class SearchViewModel @Inject internal constructor(
                 selectedFilter = it.selectedFilter.takeIf { restored.isNotEmpty() },
                 openings = it.openings + 1,
                 fieldText = FieldTextRequest(text, selectAll = restored.isNotEmpty()),
-                pendingCommand = null,
             )
         }
     }
@@ -335,7 +304,7 @@ class SearchViewModel @Inject internal constructor(
         if (best == null) return
         val text = current.text.trim()
         if (best is CommandResult) {
-            local.update { it.copy(pendingCommand = best.command) }
+            onEvent(SearchEvent.CommandClicked(best.command))
         } else if (best is WebResult) {
             handOff.openResult(best.engine.id, text, best.url) { actor.openBest(best, text) }
         } else {
@@ -389,7 +358,6 @@ class SearchViewModel @Inject internal constructor(
                 closeRequested = requestClose,
                 fieldText = null,
                 privacyNote = null,
-                pendingCommand = null,
             )
         }
     }
@@ -426,21 +394,8 @@ class SearchViewModel @Inject internal constructor(
         val fieldText: FieldTextRequest? = null,
         val opening: String? = null,
         val privacyNote: WebPrivacyPrompt? = null,
-        val pendingCommand: SearchCommand? = null,
         val openings: Int = 0,
     ) {
         val searchKey: Pair<String, Int> get() = text to openings
     }
-}
-
-private object IdleModesStore : ModesStore {
-    override val modes = flowOf(emptyList<LauncherMode>())
-
-    override suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode> = next
-}
-
-private object IdleModesOverrideStore : ModesOverrideStore {
-    override val manualModeId = flowOf<String?>(null)
-
-    override suspend fun setManualModeId(modeId: String?) = Unit
 }

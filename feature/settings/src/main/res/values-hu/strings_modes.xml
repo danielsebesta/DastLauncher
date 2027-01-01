@@ -12,7 +12,6 @@
     <string name="settings_modes_weekend">Hétvége</string>
     <string name="settings_modes_every_day">Minden nap</string>
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-    <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, másnap reggel ér véget</string>
     <string name="settings_modes_nfc_bound">NFC-címke</string>
     <string name="settings_modes_dnd">Ne zavarjanak</string>
     <string name="settings_mode_name">Név</string>
@@ -25,10 +24,6 @@
       <item quantity="other">%1$d alkalmazás</item>
     </plurals>
     <string name="settings_mode_wallpaper">Háttérkép</string>
-    <string name="settings_mode_wallpaper_none">Nincs</string>
-    <string name="settings_mode_wallpaper_set">Kiválasztva. Amíg ez a mód aktív, ez lesz a háttérkép.</string>
-    <string name="settings_mode_wallpaper_stays">A mód kikapcsolása után is megmarad</string>
-    <string name="settings_mode_wallpaper_clear">Eltávolítás</string>
     <string name="settings_mode_schedule">Ütemezés</string>
     <string name="settings_mode_schedule_start">Kezdés</string>
     <string name="settings_mode_schedule_end">Vége</string>
@@ -62,7 +57,6 @@
         <item quantity="one">A módhoz tartozó alkalmazások közül %1$d még nincs telepítve, de a módban marad.</item>
         <item quantity="other">A módokhoz tartozó alkalmazások közül %1$d még nincs telepítve, de a beállított módokban maradnak.</item>
     </plurals>
-    <string name="settings_modes_intro">A módok a kedvenceket, a rejtett alkalmazásokat és a kezdőképernyő hátterét módosítják.</string>
     <string name="settings_mode_app_work">Munkahelyi</string>
     <string name="settings_modes_scene_work">Munka</string>
     <string name="settings_modes_scene_evening">Este</string>

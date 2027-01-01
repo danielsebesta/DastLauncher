@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.popup
 
+import dev.sebesta.dastlauncher.core.model.NoticeRuleChange
+import dev.sebesta.dastlauncher.core.model.NoticeSnooze
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
@@ -122,6 +124,14 @@ class SheetNotificationsTest {
             calls += "reply:$key:$actionId:${text.length}"
             return replyResult
         }
+
+        override fun snooze(key: String, duration: NoticeSnooze) = Unit
+
+        override fun changeRule(change: NoticeRuleChange) = Unit
+
+        override fun clearCollected(keys: Set<String>) = Unit
+
+        override fun markSummaryRead(key: String) = Unit
     }
 
     private companion object {

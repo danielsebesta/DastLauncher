@@ -5,11 +5,13 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.common.StopSharingAfterLastSubscriber
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.NoticeOptions
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.notifications.InstallSource
@@ -32,14 +34,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
-
-private val StopSharingAfterLastSubscriber = 5.seconds
 
 @Suppress("TooManyFunctions")
 @HiltViewModel
@@ -58,10 +56,10 @@ class SettingsViewModel @Inject internal constructor(
     private val strings: SettingsStrings,
     private val glancePreferences: MutableGlancePreferences,
     private val customFonts: CustomFontStore,
-    deviceSdk: DeviceSdk = DeviceSdk { 0 },
+    deviceSdk: DeviceSdk,
     private val savedState: SavedStateHandle,
-    private val notificationRules: NotificationRules = NotificationRules.Empty,
-    library: LibraryStore? = null,
+    private val notificationRules: NotificationRules,
+    library: LibraryStore,
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 
@@ -85,7 +83,7 @@ class SettingsViewModel @Inject internal constructor(
 
     private val indexedApps = combine(
         appIndex.index,
-        library?.favourites?.onStart { emit(emptyList()) } ?: flowOf(emptyList()),
+        library.favourites.onStart { emit(emptyList()) },
     ) { index, favourites -> index to index.appearanceSample(favourites) }
 
     private val iconPackPickerState = combine(
@@ -490,7 +488,7 @@ private data class SearchState(
 
 private data class IconPackPickerState(
     val selected: List<String>,
-    val installed: List<dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption>,
+    val installed: List<InstalledIconPackOption>,
 )
 
 private const val PAGE_KEY = "settings.page"

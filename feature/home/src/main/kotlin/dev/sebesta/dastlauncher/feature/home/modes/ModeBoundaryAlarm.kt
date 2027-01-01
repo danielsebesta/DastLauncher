@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeTriggers
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.temporal.ChronoField
 
 object ModeBoundaryAlarm {
     const val ACTION: String = "dev.sebesta.dastlauncher.action.MODE_BOUNDARY"
@@ -18,7 +19,7 @@ object ModeBoundaryAlarm {
         val minutes = ModeTriggers.minutesUntilNextBoundary(
             modes = modes,
             day = now.dayOfWeek.value,
-            minute = now.hour * MINUTES_PER_HOUR + now.minute,
+            minute = now.get(ChronoField.MINUTE_OF_DAY),
         )
         if (minutes == null) {
             alarmManager.cancel(pending)
@@ -44,5 +45,4 @@ object ModeBoundaryAlarm {
     }
 
     private const val REQUEST_CODE: Int = 0x4D4F44
-    private const val MINUTES_PER_HOUR: Int = 60
 }

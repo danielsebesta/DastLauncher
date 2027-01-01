@@ -35,6 +35,7 @@ import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.ModeOption
 import dev.sebesta.dastlauncher.feature.home.ModeSwitcherState
 import dev.sebesta.dastlauncher.feature.home.R
+import java.time.Duration
 
 @Composable
 internal fun ModeSwitcherRow(
@@ -49,18 +50,15 @@ internal fun ModeSwitcherRow(
         onClick = onClick,
         modifier = modifier,
         icon = rememberVectorPainter(Icons.Outlined.Layers),
-        showChevron = true,
     )
 }
 
 @Composable
 internal fun modeSwitcherSummary(state: ModeSwitcherState): String? = when {
-    state.activeModeId == null && state.automation == ModeAutomation.None -> null
-
     state.activeModeId == null && state.manualModeId == LauncherModes.NO_MODE ->
         stringResource(R.string.home_mode_none_summary)
 
-    state.activeModeId == null -> stringResource(R.string.home_mode_automatic_summary)
+    state.activeModeId == null -> null
 
     state.activeActivation == ModeActivation.Manual ->
         state.activeEndsAt?.let { stringResource(R.string.home_mode_active_until, rememberClockTime(it)) }
@@ -84,7 +82,7 @@ internal fun ModeSwitcherSheet(
     state: ModeSwitcherState,
     onChoose: (String?) -> Unit,
     onDismiss: () -> Unit,
-    onTimer: (String, java.time.Duration) -> Unit,
+    onTimer: (String, Duration) -> Unit,
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -103,7 +101,7 @@ internal fun ModeSwitcherContent(
     state: ModeSwitcherState,
     onChoose: (String?) -> Unit,
     modifier: Modifier = Modifier,
-    onTimer: ((String, java.time.Duration) -> Unit)? = null,
+    onTimer: ((String, Duration) -> Unit)? = null,
 ) {
     val automatic = state.automation != ModeAutomation.None
     val pinnedSummary = stringResource(R.string.home_mode_pinned_summary)
@@ -121,13 +119,11 @@ internal fun ModeSwitcherContent(
         SegmentedCardGroup(Modifier.selectableGroup()) {
             item { NoModeRow(state, automatic, onChoose) }
             state.modes.forEach { mode ->
+                val pinned = state.manualModeId == mode.id && state.activeEndsAt == null
                 item {
                     SettingsRadioRow(
                         title = mode.name,
-                        summary = modeRowDetail(
-                            activeSummary.takeIf { state.activeModeId == mode.id },
-                            pinnedSummary.takeIf { state.manualModeId == mode.id && state.activeEndsAt == null },
-                        ),
+                        summary = if (pinned) pinnedSummary else activeSummary.takeIf { state.activeModeId == mode.id },
                         selected = state.manualModeId == mode.id || (!automatic && state.activeModeId == mode.id),
                         leadingContent = {
                             mode.previewMode?.let { preview ->
@@ -151,7 +147,6 @@ internal fun ModeSwitcherContent(
                 item {
                     SettingsRadioRow(
                         title = stringResource(state.automation.followLabel()),
-                        summary = stringResource(R.string.home_mode_automatic_summary),
                         selected = state.manualModeId == null,
                         onClick = { onChoose(null) },
                     )
@@ -175,9 +170,6 @@ private fun ModeAutomation.followLabel(): Int = when (this) {
     ModeAutomation.DoNotDisturb -> R.string.home_mode_follow_dnd
     else -> R.string.home_mode_follow_schedule
 }
-
-private fun modeRowDetail(active: String?, summary: String?): String? =
-    listOfNotNull(active, summary).joinToString(" · ").ifEmpty { null }
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable

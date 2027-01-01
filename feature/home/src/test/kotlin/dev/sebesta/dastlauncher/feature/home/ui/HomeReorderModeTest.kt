@@ -209,6 +209,38 @@ class HomeReorderModeTest {
     }
 
     @Test
+    fun theOtherRowsGlideAndTheDroppedRowSettles() {
+        show(ready().copy(editingFavourites = true))
+        val phoneAtRest = rowTop("Phone")
+        val messagesAtRest = rowTop("Messages")
+        val rowHeight = messagesAtRest - phoneAtRest
+        compose.mainClock.autoAdvance = false
+        val row = compose.onNodeWithTag(HomeTestTags.appRow(rowId(phone.id)))
+
+        row.performTouchInput {
+            down(center)
+            moveBy(Offset(0f, viewConfiguration.touchSlop + 1f))
+        }
+        advanceFrames(3)
+        row.performTouchInput { moveBy(Offset(0f, rowHeight * 1.2f)) }
+        advanceFrames(3)
+
+        val gliding = rowTop("Messages")
+        assertTrue("$gliding is not between", gliding < messagesAtRest - 1f && gliding > phoneAtRest + 1f)
+
+        row.performTouchInput { up() }
+        advanceFrames(2)
+        assertTrue(rowTop("Phone") > messagesAtRest + 1f)
+
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertEquals(phoneAtRest, rowTop("Messages"), 1f)
+        assertEquals(messagesAtRest, rowTop("Phone"), 1f)
+    }
+
+    private fun advanceFrames(count: Int) = repeat(count) { compose.mainClock.advanceTimeByFrame() }
+
+    @Test
     fun backLeavesReorderModeAndRestoresTheRail() {
         show(ready().copy(editingFavourites = true))
 

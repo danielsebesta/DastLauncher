@@ -142,18 +142,7 @@ private fun SearchEngineRows(selectedId: String, onSelect: (String) -> Unit) {
 @Composable
 private fun EngineRow(engine: WebEngine, selected: Boolean, onSelect: () -> Unit) {
     DropdownMenuItem(
-        text = {
-            Column {
-                Text(text = searchEngineLabel(engine.id))
-                if (engine == WebEngine.None) {
-                    Text(
-                        text = stringResource(R.string.search_engine_none_summary),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        },
+        text = { Text(text = searchEngineLabel(engine.id)) },
         onClick = onSelect,
         trailingIcon = { RadioButton(selected = selected, onClick = null) },
         modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),

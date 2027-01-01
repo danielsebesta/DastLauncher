@@ -22,10 +22,6 @@ internal class FolderController(
         scope.launch { source.renameFolder(folderId, name) }
     }
 
-    fun delete(folderId: Long) {
-        scope.launch { deleteNow(folderId) }
-    }
-
     suspend fun deleteNow(folderId: Long): Boolean {
         val deleted = source.deleteFolder(folderId)
         onGone(folderId)

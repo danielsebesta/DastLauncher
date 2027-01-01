@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.backup.AppReference
@@ -30,14 +31,12 @@ import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.HiddenApp
-import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
@@ -53,12 +52,15 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchOptions
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchPreferences
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutResolver
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeStoredDataCheck
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUndoCopyStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreaker
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryBackupLibraryStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryWidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeIconPackCatalog
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
@@ -256,6 +258,7 @@ internal class BridgeFixture(
     val weatherPreferences = FakeBackupWeatherPreferences()
     val usageBreaker = FakeUsageBreaker()
     val iconChoices = FakeIconChoices()
+    val storedData = FakeStoredDataCheck()
 
     fun extras(using: SettingsRepository = settingsRepo): SettingsExtrasBridge = SettingsExtrasBridge(
         settings = using,
@@ -305,16 +308,17 @@ internal class BridgeFixture(
         modesStore = modesStore,
         extras = extras(using),
         icons = icons(),
+        storedData = storedData,
     )
 
     fun exportSource(): StoreExportRequestSource =
         StoreExportRequestSource(reader(), FakeAppVersionSource("0.9.0"))
 
-    fun importSource(): StoreImportRequestSource = StoreImportRequestSource(
+    fun importSource(iconPacks: List<String> = emptyList()): StoreImportRequestSource = StoreImportRequestSource(
         reader = reader(),
         appIndex = appIndex,
         launcherSettings = launcher,
-        context = context,
+        iconPacks = FakeIconPackCatalog(iconPacks),
         shortcutResolver = FakeShortcutResolver(),
     )
 
@@ -351,15 +355,5 @@ class FakeModesStore : ModesStore {
     override suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode> {
         state.value = next
         return next
-    }
-}
-
-class FakeModesOverrideStore : ModesOverrideStore {
-    private val pin = MutableStateFlow<String?>(null)
-
-    override val manualModeId: Flow<String?> = pin
-
-    override suspend fun setManualModeId(modeId: String?) {
-        pin.value = modeId
     }
 }

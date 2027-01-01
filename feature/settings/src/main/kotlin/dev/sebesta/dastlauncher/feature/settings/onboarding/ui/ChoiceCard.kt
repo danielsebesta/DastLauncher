@@ -2,8 +2,13 @@ package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -67,17 +73,26 @@ internal fun ChoiceCard(
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 Text(text, style = MaterialTheme.typography.bodyMedium)
-                if (details != null) {
-                    AnimatedVisibility(visible = selected) {
-                        Text(
-                            details,
-                            modifier = Modifier.padding(top = Spacing.Small),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
-                }
+                if (details != null) ChoiceDetails(details, shown = selected)
             }
         }
+    }
+}
+
+@Composable
+private fun ColumnScope.ChoiceDetails(details: String, shown: Boolean) {
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
+    AnimatedVisibility(
+        visible = shown,
+        enter = fadeIn(effects) + expandVertically(spatial),
+        exit = fadeOut(effects) + shrinkVertically(spatial),
+    ) {
+        Text(
+            details,
+            modifier = Modifier.padding(top = Spacing.Small),
+            style = MaterialTheme.typography.bodyMedium,
+        )
     }
 }
 

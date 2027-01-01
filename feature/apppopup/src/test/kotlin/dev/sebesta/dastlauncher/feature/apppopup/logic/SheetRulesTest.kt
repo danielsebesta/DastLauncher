@@ -167,7 +167,7 @@ class SheetRulesTest {
     }
 
     @Test
-    fun headerTagsFollowTheSpecOrder() {
+    fun headerTagsLeaveTheStatesOfTheStateLineOut() {
         val tags = app(
             workPaused = true,
             suspended = true,
@@ -175,10 +175,7 @@ class SheetRulesTest {
             hidden = true,
         ).headerTags(OWN_PACKAGE)
 
-        assertEquals(
-            listOf(HeaderTag.Paused, HeaderTag.Suspended, HeaderTag.Archived, HeaderTag.Hidden),
-            tags,
-        )
+        assertEquals(listOf(HeaderTag.Hidden), tags)
     }
 
     @Test
@@ -370,8 +367,6 @@ class SheetRulesTest {
     fun undoIsOfferedForReversibleNoticesOnly() {
         assertTrue(PopupNotice.VisibilityChanged(Visibility.SearchOnly).offersUndo())
         assertTrue(PopupNotice.RemovedFromFavourites.offersUndo())
-        assertTrue(PopupNotice.FolderDeleted.offersUndo())
-        assertFalse(PopupNotice.Unavailable("Maps").offersUndo())
         assertFalse(PopupNotice.Failed("Missing").offersUndo())
     }
 

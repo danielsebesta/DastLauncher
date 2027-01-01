@@ -2,9 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.data.backup.BackupDocument
 import dev.sebesta.dastlauncher.data.backup.BackupSection
-import dev.sebesta.dastlauncher.data.backup.BackupTheme
 import dev.sebesta.dastlauncher.data.backup.ImportPlan
-import dev.sebesta.dastlauncher.data.backup.SettingKey
 
 internal fun restoreSummary(
     document: BackupDocument,
@@ -20,9 +18,6 @@ internal fun restoreSummary(
             isSelected = section in selected,
         )
     },
-    theme = RestoreTheme.of(BackupTheme.choice(document.settings)),
-    pureBlack = BackupTheme.blackBackground(document.settings),
-    dimPercent = document.settings.numbers[SettingKey.HOME_DIM_PERCENT] ?: 0,
     invalidSections = plan.notRestored(),
     warnings = backupNotes(plan.warnings),
     missing = plan.counts,

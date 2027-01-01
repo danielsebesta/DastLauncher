@@ -20,8 +20,6 @@ internal enum class BackupRefusal(@StringRes val message: Int) {
 
     READ_FAILED(R.string.backup_error_read_failed),
 
-    WRITE_FAILED(R.string.backup_error_write_failed),
-
     ENCRYPTION_UNSUPPORTED(R.string.backup_error_encryption_unsupported),
 
     RESTORE_FAILED(R.string.backup_error_restore_failed),

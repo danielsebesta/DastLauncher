@@ -1,12 +1,12 @@
 package dev.sebesta.dastlauncher.feature.search.data
 
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.os.Build
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.common.tryStartActivity
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 import javax.inject.Inject
 
@@ -20,14 +20,8 @@ internal class MarketStoreSearch @Inject constructor(
         return StoreApp(apps.singleOrNull()?.loadLabel(context.packageManager)?.toString())
     }
 
-    override fun open(query: String): Boolean = try {
-        context.startActivity(marketSearchIntent(query).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        true
-    } catch (_: ActivityNotFoundException) {
-        false
-    } catch (_: SecurityException) {
-        false
-    }
+    override fun open(query: String): Boolean =
+        context.tryStartActivity(marketSearchIntent(query).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 
     private fun handlersOf(intent: Intent): List<ResolveInfo> =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -66,7 +65,6 @@ internal fun HomeContent(
     modifier: Modifier = Modifier,
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
-    setupCards: (@Composable () -> Unit)? = null,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
     covered: Boolean = false,
     returnLayer: () -> ReturnLayer = { ReturnLayer.Home },
@@ -77,10 +75,10 @@ internal fun HomeContent(
     val scope = rememberCoroutineScope()
     val transition = searchTransition ?: remember(scope) { HomeSearchTransition(scope) }
     val entries = remember(state.sections) { railEntries(state.sections) }
-    val itemIndexes = rememberHomeItemIndexes(state, widget != null, setupCards != null)
+    val itemIndexes = rememberHomeItemIndexes(state, widget != null)
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)
     val privateHeader = privateSpaceHeaderIndex(
-        leadingItems = (if (state.hasLeadingCard(setupCards != null)) 1 else 0) +
+        leadingItems = LEADING_CARD_ITEMS +
             (if (widget != null) 1 else 0),
         favouriteCount = state.favouriteItems.size,
         sections = state.sections,
@@ -124,7 +122,6 @@ internal fun HomeContent(
             reducedMotion = reducedMotion,
             header = header,
             widget = widget,
-            setupCards = setupCards,
             searchTransition = transition,
             covered = covered,
             returnLayer = returnLayer,
@@ -150,7 +147,6 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     reducedMotion: Boolean,
     header: @Composable () -> Unit,
     widget: (@Composable (WidgetSlotState) -> Unit)?,
-    setupCards: (@Composable () -> Unit)?,
     searchTransition: HomeSearchTransition,
     covered: Boolean,
     returnLayer: () -> ReturnLayer,
@@ -174,8 +170,8 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent, searchTransition)
     val contentDirection = LocalLayoutDirection.current
     val modeEnd = state.modeSwitcher.glanceModeEnd()
-    val menuHost = remember(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd) {
-        glanceMenuHost(gestures, column, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd)
+    val menuHost = remember(gestures, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd) {
+        glanceMenuHost(gestures, forwardEvent, contentDirection, gestures.hasPlacedWidget, modeEnd)
     }
     val columns = if (state.editingFavourites) 1 else homeColumnCount(maxWidth, maxHeight)
     val scene =
@@ -191,7 +187,6 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                     scene = scene,
                     header = header,
                     widget = widget,
-                    setupCards = setupCards,
                     contentDirection = contentDirection,
                     onHeaderHeight = onHeaderHeight,
                     onEvent = forwardEvent,
@@ -319,7 +314,6 @@ private fun forwardingEvents(
 
 private fun glanceMenuHost(
     gestures: HomeGestures,
-    column: HomeColumnState,
     onEvent: (HomeEvent) -> Unit,
     sheetDirection: LayoutDirection,
     widgetPlaced: Boolean,
@@ -329,7 +323,6 @@ private fun glanceMenuHost(
     onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
     onOpenSearch = { onEvent(HomeEvent.OpenSearchRequested) },
     onLockScreen = { onEvent(HomeEvent.LockScreenRequested) },
-    onGoToFavourites = { column.returnToRest() },
     onMoveResizeWidget = {
         val slot = gestures.widgetSlot.takeIf { it.bounds != null } ?: gestures.clockWidgetSlot
         slot.onLongPress?.invoke()
@@ -346,15 +339,12 @@ private fun glanceMenuHost(
 private fun rememberHomeItemIndexes(
     state: HomeUiState.Ready,
     hasWidget: Boolean,
-    hasSetupCards: Boolean,
 ): List<Int> {
-    val hasLeadingCard = state.hasLeadingCard(hasSetupCards)
     val privateItems = state.privateSpace?.let { space ->
         1 + if (state.privateSection.expanded) space.entries.size else 0
     } ?: 0
     val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) + privateItems
     return remember(
-        hasLeadingCard,
         hasWidget,
         state.favouriteItems.size,
         state.suggestedApps.size,
@@ -362,7 +352,7 @@ private fun rememberHomeItemIndexes(
         trailingBeforeSettings,
     ) {
         entryItemIndexes(
-            leadingItems = (if (hasLeadingCard) 1 else 0) + (if (hasWidget) 1 else 0),
+            leadingItems = LEADING_CARD_ITEMS + (if (hasWidget) 1 else 0),
             state.favouriteItems.size,
             state.sections,
             suggestionCount = state.suggestedApps.size,
@@ -371,6 +361,4 @@ private fun rememberHomeItemIndexes(
     }
 }
 
-private fun HomeUiState.Ready.hasLeadingCard(hasSetupCards: Boolean): Boolean =
-    showNotHomeCard || mediaCard != null ||
-        musicSuggestion != null || hasSetupCards
+private const val LEADING_CARD_ITEMS = 1

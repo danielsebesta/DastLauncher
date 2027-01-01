@@ -7,6 +7,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
@@ -63,7 +64,7 @@ private fun DastButtonDialogs(
     fun choose(target: DastButtonSlot, action: DastButtonAction) {
         onEvent(SettingsEvent.DastButtonChanged(button.with(target, action)))
     }
-    choosing?.let { target ->
+    RetainedSheet(choosing) { target ->
         DastButtonActionSheet(
             target = target,
             selected = button[target],
@@ -97,7 +98,7 @@ private fun DastButtonDialogs(
             onDismiss = { pickingAppFor = null },
         )
     }
-    if (explainingLock) {
+    RetainedSheet(visible = explainingLock) {
         LockDisclosureSheet(
             onContinue = {
                 explainingLock = false

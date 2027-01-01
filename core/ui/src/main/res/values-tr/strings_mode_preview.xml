@@ -7,5 +7,4 @@
   <string name="ui_mode_apps">Uygulamalar</string>
   <string name="ui_mode_empty">Görünür uygulama yok</string>
   <string name="ui_mode_loading">Uygulamalar yükleniyor</string>
-  <string name="ui_mode_wallpaper_missing">Duvar kâğıdı kullanılamıyor</string>
 </resources>

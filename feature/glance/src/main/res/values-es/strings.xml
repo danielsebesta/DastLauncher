@@ -6,12 +6,12 @@
   <string name="glance_action_open_battery">Abrir los ajustes de batería</string>
   <string name="glance_action_open_event">Abrir el evento</string>
   <string name="glance_action_allow_calendar">Permitir acceso al calendario</string>
-  <string name="glance_action_open_menu">Abrir el menú de inicio</string>
+  <string name="glance_action_open_menu">Abrir el menú del reloj y el encabezado</string>
   <string name="glance_action_open_search">Abrir la búsqueda</string>
   <string name="glance_action_lock_screen">Bloquear la pantalla</string>
   <string name="glance_action_open_app">Abrir la app</string>
 
-  <string name="glance_menu_title">Menú de inicio</string>
+  <string name="glance_menu_title">Reloj y encabezado</string>
   <string name="glance_menu_clock_style">Estilo del reloj</string>
   <string name="glance_menu_clock_style_default">Predeterminado</string>
   <string name="glance_menu_clock_style_bold">Dos líneas en negrita</string>
@@ -27,19 +27,16 @@
   <string name="glance_dot_matrix_brightness">Brillo de los puntos</string>
   <string name="glance_dot_matrix_dot_size">Tamaño de los puntos</string>
   <string name="glance_dot_matrix_seconds">Mostrar segundos</string>
-  <string name="glance_dot_matrix_seconds_summary">Segundos en puntos más pequeños después de los minutos</string>
   <string name="glance_dot_matrix_date">Mostrar fecha en puntos</string>
-  <string name="glance_dot_matrix_date_summary">La fecha aparece debajo de la hora, con puntos en vez de texto</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <string name="glance_menu_calendar">Calendario</string>
   <string name="glance_menu_calendar_summary">Mostrar el próximo evento</string>
-  <string name="glance_menu_add_widget">Añadir widget personalizado</string>
+  <string name="glance_menu_add_widget">Añadir widget</string>
   <string name="glance_menu_move_resize_widget">Mover o redimensionar widget</string>
   <string name="glance_menu_show_media">Mostrar reproductor multimedia</string>
   <string name="glance_menu_battery_percentage">Mostrar porcentaje de batería</string>
   <string name="glance_menu_battery_percentage_summary">Mostrar siempre la batería en el encabezado</string>
   <string name="glance_menu_move_block">Mover el reloj y los favoritos</string>
-  <string name="glance_menu_go_to_favourites">Ir a favoritos</string>
   <string name="glance_menu_settings">Ajustes de DastLauncher</string>
 
   <string name="glance_slot_alarm">Alarma %1$s</string>
@@ -67,7 +64,6 @@
   <string name="glance_summary_work">Trabajo</string>
   <string name="glance_summary_open_failed">No se puede abrir la notificación</string>
   <string name="glance_summary_empty_title">No hay notificaciones</string>
-  <string name="glance_summary_empty_message">Estás al día.</string>
   <string name="glance_summary_access_message">Activa el acceso a notificaciones para ver tu resumen aquí</string>
   <string name="glance_summary_access_allow">Permitir</string>
   <string name="glance_summary_access_not_now">Ahora no</string>
@@ -80,13 +76,10 @@
   </plurals>
   <string name="glance_summary_show_less">Mostrar menos</string>
   <string name="glance_summary_close">Cerrar el resumen</string>
-  <string name="glance_summary_close_and_schedule">Cerrar y programar el siguiente</string>
   <string name="glance_summary_next_at">Próximo resumen a las %1$s</string>
   <string name="glance_summary_schedule_hint">A las horas que elijas, recibirás un aviso silencioso con el número de notificaciones sin leer.</string>
   <string name="glance_summary_channel_name">Resumen de notificaciones</string>
   <string name="glance_summary_channel_description">Aviso silencioso con el número de notificaciones sin leer</string>
-  <string name="glance_schedule_title">Resumen diario</string>
-  <string name="glance_schedule_explanation">Un aviso silencioso muestra solo cuántas notificaciones tienes sin leer. Tócalo para abrir el resumen.</string>
   <string name="glance_schedule_turn_on">Activar</string>
   <string name="glance_schedule_cancel">Cancelar</string>
   <string name="glance_schedule_permission_denied">Las notificaciones de DastLauncher están desactivadas. Actívalas en Ajustes para usar los resúmenes.</string>
@@ -127,7 +120,6 @@
   <string name="glance_bluetooth_battery_percent">Batería %1$d%%</string>
   <string name="glance_bluetooth_edit_title">Nombre e icono</string>
   <string name="glance_bluetooth_alias">Nombre</string>
-  <string name="glance_bluetooth_alias_summary">Se muestra en lugar del nombre del dispositivo</string>
   <string name="glance_bluetooth_icon">Icono</string>
   <string name="glance_bluetooth_icon_automatic">Automático</string>
   <string name="glance_bluetooth_save">Guardar</string>
@@ -151,7 +143,7 @@
   <string name="glance_steps_privacy_title">Tus pasos se quedan en este teléfono</string>
   <string name="glance_steps_privacy_reads">DastLauncher lee el número de pasos de hoy y lo muestra junto a la fecha. No lee ningún otro dato de Health\u00a0Connect ni guarda nada en esa app.</string>
   <string name="glance_steps_privacy_memory">El número permanece solo en memoria mientras la pantalla principal está abierta. No se guarda, no se incluye en las copias de seguridad ni se envía a ningún sitio. DastLauncher no tiene acceso a internet.</string>
-  <string name="glance_steps_privacy_off">Puedes desactivar los pasos en el menú de inicio o revocar el acceso en Health\u00a0Connect.</string>
+  <string name="glance_steps_privacy_off">Puedes desactivar los pasos en Ajustes › Reloj y encabezado o revocar el acceso en Health\u00a0Connect.</string>
   <string name="glance_steps_privacy_close">Entendido</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s paso</item>
@@ -168,7 +160,7 @@
   <string name="glance_weather_storm">Tormenta</string>
   <string name="glance_weather_fog">Niebla</string>
   <string name="glance_menu_weather">Tiempo</string>
-  <string name="glance_menu_weather_summary">Mostrar el tiempo de una app compatible</string>
+  <string name="glance_menu_weather_summary">De una app del tiempo compatible</string>
   <string name="glance_mode_until">%1$s, fin: %2$s</string>
   <string name="glance_action_change_mode">Cambiar de modo</string>
 </resources>

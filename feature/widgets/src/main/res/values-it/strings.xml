@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
   <string name="widgets_picker_title">Seleziona un widget</string>
-  <string name="widgets_picker_subtitle">Tocca un widget per aggiungerlo</string>
   <string name="widgets_picker_suggestions">Suggerimenti</string>
   <string name="widgets_picker_expanded">Espanso</string>
   <string name="widgets_picker_collapsed">Compresso</string>
@@ -25,15 +24,11 @@
   <string name="widgets_picker_rail_action_last">Ultima sezione</string>
   <string name="widgets_not_added">Widget non aggiunto</string>
   <string name="widgets_options">Opzioni widget</string>
-  <string name="widgets_action_settings">Impostazioni widget</string>
   <string name="widgets_action_replace_clock">Sostituisci orologio</string>
-  <string name="widgets_action_replace_clock_summary">Mostra il widget al posto dell’orologio</string>
   <string name="widgets_action_show_clock">Mostra orologio</string>
   <string name="widgets_action_fill_screen">Riempi lo schermo</string>
-  <string name="widgets_action_fill_screen_summary">Espandi a schermo intero</string>
   <string name="widgets_fill_screen_close">Chiudi</string>
   <string name="widgets_action_full_width">A tutta larghezza</string>
-  <string name="widgets_action_full_width_summary">Rimuovi i margini laterali</string>
   <string name="widgets_action_move">Sposta</string>
   <string name="widgets_action_move_up">Sposta su</string>
   <string name="widgets_action_move_down">Sposta giù</string>

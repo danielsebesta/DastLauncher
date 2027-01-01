@@ -16,12 +16,10 @@
   <string name="settings_wallpaper_dim_value">%1$d%%</string>
   <string name="settings_themes_apply">Zastosuj</string>
   <string name="settings_system_font_title">Czcionka systemowa</string>
-  <string name="settings_system_font_summary">Użyj domyślnej czcionki urządzenia</string>
   <string name="settings_font_title">Czcionka</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Domyślna czcionka DastLaunchera</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Szersza czcionka o geometrycznych kształtach</string>
   <string name="settings_font_custom_fallback">Własna czcionka</string>
   <string name="settings_font_add_file">Dodaj plik czcionki</string>
   <string name="settings_font_remove_file">Usuń plik czcionki</string>
@@ -80,7 +78,6 @@
   <string name="settings_sort_by_usage_title">Sortuj według użycia</string>
   <string name="settings_web_engine_title">Wyszukiwarka internetowa</string>
   <string name="settings_web_engine_none">Brak</string>
-  <string name="settings_web_engine_none_summary">Wyłącz wyszukiwanie w internecie</string>
   <string name="settings_web_engine_system">Systemowa wyszukiwarka internetowa</string>
   <string name="settings_notifications_access_title">Dostęp do powiadomień</string>
   <string name="settings_notifications_access_on">Włączony</string>
@@ -108,17 +105,8 @@
   <string name="settings_choice_cancel">Anuluj</string>
   <string name="onboarding_welcome_name">DastLauncher</string>
   <string name="onboarding_picker_title">Wybierz ulubione</string>
-  <string name="onboarding_picker_message">Wybierz aplikacje na ekran główny. Niektóre podstawowe aplikacje mogą już być zaznaczone. Wybór możesz zmienić w każdej chwili.</string>
   <string name="onboarding_picker_suggestions">Sugerowane</string>
   <string name="onboarding_picker_search">Szukaj aplikacji</string>
-  <string name="onboarding_setup_card_customisation_title">Dostosuj wygląd</string>
-  <string name="onboarding_setup_card_customisation_message">Motyw i kształt ikon zmienisz w Ustawieniach.</string>
-  <string name="onboarding_setup_card_features_title">Włącz funkcje</string>
-  <string name="onboarding_setup_card_features_message">W ustawieniach możesz dostosować wyszukiwanie, widgety, gesty i nagłówek.</string>
-  <string name="onboarding_setup_card_accessibility_title">Usługa ułatwień dostępu</string>
-  <string name="onboarding_setup_card_accessibility_message">Służy tylko do blokowania ekranu gestem. Nie odczytuje zawartości ekranu i jest domyślnie wyłączona.</string>
-  <string name="onboarding_setup_card_open_settings">Otwórz ustawienia</string>
-  <string name="onboarding_setup_card_dismiss">Odrzuć</string>
   <string name="onboarding_picker_loading">Wczytywanie aplikacji…</string>
   <string name="onboarding_picker_no_match">Brak pasujących aplikacji</string>
   <plurals name="onboarding_picker_selected">
@@ -192,8 +180,7 @@
   <string name="backup_error_app_list_not_loaded">Lista aplikacji nie została jeszcze wczytana. Spróbuj za chwilę.</string>
   <string name="backup_error_other_install">Dane na tym telefonie pochodzą z innej instalacji. Uruchom DastLauncher ponownie, żeby je wyczyścić, a potem jeszcze raz zaimportuj plik.</string>
   <string name="backup_error_read_failed">Nie udało się odczytać pliku.</string>
-  <string name="backup_error_write_failed">Nie udało się zapisać pliku.</string>
-  <string name="backup_error_restore_failed">Przywracanie nie powiodło się. Nic się nie zmieniło.</string>
+  <string name="backup_error_restore_failed">Przywracanie nie powiodło się.</string>
   <string name="backup_error_encryption_unsupported">Ta wersja DastLaunchera nie obsługuje szyfrowania użytego w tej kopii zapasowej.</string>
   <string name="backup_password_export_title">Zabezpieczyć tę kopię hasłem?</string>
   <string name="backup_password_export_body">Hasło jest opcjonalne. Zabezpieczona nim kopia jest zaszyfrowana i zawiera tagi NFC przypisane do trybów. Do jej przywrócenia potrzebujesz hasła. Jeśli zostawisz oba pola puste, każdy będzie mógł odczytać plik, a tagi NFC nie trafią do kopii.</string>
@@ -208,8 +195,6 @@
   <string name="backup_password_import_confirm">Kontynuuj</string>
   <string name="backup_confirm_title">Zastąpić wybrane sekcje?</string>
   <string name="backup_confirm_written">Utworzono %1$s w aplikacji DastLauncher %2$s</string>
-  <string name="backup_confirm_theme">Motyw: %1$s</string>
-  <string name="backup_confirm_dim">Przyciemnienie tapety: %1$d%%</string>
   <string name="backup_confirm_sections">Sekcje</string>
   <string name="backup_confirm_invalid">Nie zostanie przywrócone: %1$s</string>
   <string name="backup_confirm_replace">Zastąp</string>
@@ -253,7 +238,7 @@
   </plurals>
   <string name="backup_note_newer_version">Niektóre ustawienia z nowszej wersji zostaną pominięte</string>
   <string name="backup_note_apps_may_be_installing">Niektóre aplikacje mogą być jeszcze instalowane. Możesz później bezpiecznie zaimportować ten plik ponownie.</string>
-  <string name="backup_note_search_button_repaired">Włączono przycisk wyszukiwania, żeby nadal można było otworzyć ustawienia.</string>
+  <string name="backup_note_search_button_repaired">Przesunięcie w górę znów otwiera wyszukiwanie</string>
   <string name="backup_note_labels_repaired">Włączono wyświetlanie nazw wszystkich aplikacji</string>
   <string name="backup_report_title">Przywrócono</string>
   <string name="backup_report_nothing">Niczego nie zmieniono. Wszystkie wybrane sekcje były już zgodne z kopią zapasową.</string>
@@ -274,9 +259,6 @@
   <string name="backup_section_widgets">Widgety</string>
   <string name="backup_section_usage">Historia użycia</string>
   <string name="backup_section_listed_shortcuts">Skróty na liście</string>
-  <string name="backup_theme_system">Systemowy</string>
-  <string name="backup_theme_light">Jasny</string>
-  <string name="backup_theme_dark">Ciemny</string>
   <string name="settings_icon_pack_preset_material_you_summary">Kolory z tapety</string>
   <string name="settings_icon_pack_picker_heading">Styl ikon</string>
   <string name="settings_search_hint">Szukaj w ustawieniach</string>
@@ -370,33 +352,21 @@
   <string name="settings_dast_picker_tap_title">Działanie po dotknięciu</string>
   <string name="settings_dast_picker_swipe_title">Działanie po przesunięciu w górę</string>
   <string name="settings_dast_action_search">Szukaj</string>
-  <string name="settings_dast_action_search_summary">Wyszukuje aplikacje, kontakty i nie tylko</string>
   <string name="settings_dast_action_flashlight">Latarka</string>
-  <string name="settings_dast_action_flashlight_summary">Włącza lub wyłącza latarkę</string>
   <string name="settings_dast_action_camera">Aparat</string>
-  <string name="settings_dast_action_camera_summary">Otwiera aparat</string>
   <string name="settings_dast_action_notification_summary">Podsumowanie powiadomień</string>
   <string name="settings_dast_action_notification_summary_summary">Nieprzeczytane powiadomienia według aplikacji</string>
   <string name="settings_dast_action_quick_actions">Szybkie działania</string>
   <string name="settings_dast_action_quick_actions_summary">Menu wyszukiwania, listy aplikacji, widgetów i ustawień</string>
   <string name="settings_dast_action_lock_screen">Zablokuj ekran</string>
-  <string name="settings_dast_action_lock_screen_summary">Blokuje ekran</string>
   <string name="settings_dast_action_notification_shade">Panel powiadomień</string>
-  <string name="settings_dast_action_notification_shade_summary">Otwiera panel powiadomień</string>
   <string name="settings_dast_action_add_widget">Dodaj widget</string>
-  <string name="settings_dast_action_add_widget_summary">Otwiera listę widgetów</string>
   <string name="settings_dast_action_settings">Ustawienia DastLaunchera</string>
-  <string name="settings_dast_action_settings_summary">Otwiera ustawienia DastLaunchera</string>
   <string name="settings_dast_action_calculator">Kalkulator</string>
-  <string name="settings_dast_action_calculator_summary">Otwiera kalkulator</string>
   <string name="settings_dast_action_alarms">Alarmy</string>
-  <string name="settings_dast_action_alarms_summary">Otwiera alarmy w aplikacji zegara</string>
   <string name="settings_dast_action_calendar">Kalendarz</string>
-  <string name="settings_dast_action_calendar_summary">Otwiera kalendarz</string>
   <string name="settings_dast_action_app">Aplikacja</string>
-  <string name="settings_dast_action_app_summary">Otwiera wybraną aplikację</string>
   <string name="settings_dast_action_nothing">Nic</string>
-  <string name="settings_dast_action_nothing_summary">Nic nie robi</string>
   <string name="settings_search_synonyms_dast_button_logo">dast, logo, mark, icon, brand, corner button, znak, ikona, marka, przycisk w rogu</string>
 
   <string name="settings_search_synonyms_dast_button">dast, corner button, action button, fab, quick actions, search button, one-handed, przycisk w rogu, przycisk akcji, szybkie działania, przycisk wyszukiwania, jedną ręką, obsługa jedną ręką</string>
@@ -406,7 +376,6 @@
   <string name="settings_search_synonyms_dast_button_swipe">dast, button swipe, swipe up, camera, secondary action, przesunięcie z przycisku, przesunięcie w górę, aparat, drugie działanie</string>
 
   <string name="settings_dast_action_voice_assistant">Asystent głosowy</string>
-  <string name="settings_dast_action_voice_assistant_summary">Uruchamia asystenta głosowego</string>
   <string name="settings_dast_action_shortcut">Skrót aplikacji</string>
   <string name="settings_dast_action_shortcut_of">Skrót aplikacji %1$s</string>
   <string name="settings_language_title">Język</string>
@@ -432,25 +401,22 @@
   <string name="wizard_welcome_offline">Działa w pełni offline. Bez konta, reklam i dostępu do internetu.</string>
   <string name="wizard_welcome_demo">Pokaz działania: lista przewija się do litery, której dotyka palec</string>
   <string name="wizard_origin_title">Skonfiguruj ekran główny</string>
-  <string name="wizard_origin_text">Wybierz, od czego chcesz zacząć.</string>
   <string name="wizard_origin_fresh">Zacznij od zera</string>
-  <string name="wizard_origin_fresh_text">Wybierz kilka ulubionych aplikacji i gotowe</string>
+  <string name="wizard_origin_fresh_text">Wybierz ulubione</string>
   <string name="wizard_origin_other">Z innego launchera</string>
   <string name="wizard_origin_other_text">Odtwórz listę ulubionych</string>
   <string name="wizard_origin_other_details">Jeśli podczas konfiguracji zezwolisz na dostęp do danych o użyciu, DastLauncher podpowie Ci najczęściej używane aplikacje.</string>
   <string name="wizard_origin_backup">Przywróć kopię zapasową DastLaunchera</string>
   <string name="wizard_origin_backup_text">Sprawdź zawartość kopii przed przywróceniem</string>
   <string name="wizard_origin_nothing_restored">Niczego nie przywrócono. Możesz to zrobić później w sekcji Ustawienia › Kopia zapasowa i resetowanie.</string>
-  <string name="wizard_gestures_title">Wygodnie jedną ręką</string>
-  <string name="wizard_gesture_tap">Dotknij</string>
-  <string name="wizard_gesture_tap_text">Dotknij aplikacji, aby ją otworzyć.</string>
+  <string name="wizard_gestures_title">Gesty</string>
   <string name="wizard_gesture_swipe">Przesuń</string>
   <string name="wizard_gesture_swipe_text">Przesuń palcem po aplikacji, żeby zobaczyć jej skróty i powiadomienia.</string>
   <string name="wizard_gesture_hold">Przytrzymaj</string>
   <string name="wizard_gesture_hold_text">Przytrzymaj aplikację, aby zobaczyć wszystkie jej opcje.</string>
   <string name="wizard_gesture_reorder">Zmień kolejność</string>
   <string name="wizard_gesture_reorder_text">Wybierz „Zmień kolejność ulubionych” i przeciągnij aplikacje na wybrane miejsca.</string>
-  <string name="wizard_look_title">Dostosuj wygląd</string>
+  <string name="wizard_look_title">Kształt ikon</string>
   <string name="wizard_look_text">Kolory pochodzą z tapety. Wybierz kształt ikon.</string>
   <string name="wizard_look_demo">Demo: ikony Twoich aplikacji w wybranym kształcie i kolory tapety</string>
   <string name="wizard_home_title">Ustaw DastLauncher jako ekran główny</string>
@@ -458,8 +424,7 @@
   <string name="wizard_home_set">Ustaw jako ekran główny</string>
   <string name="wizard_home_try">Najpierw wypróbuj</string>
   <string name="wizard_home_settings">Otwórz ustawienia systemowe</string>
-  <string name="wizard_home_done_title">Jesteś u siebie</string>
-  <string name="wizard_home_done_text">DastLauncher jest teraz Twoim ekranem głównym.</string>
+  <string name="wizard_home_done_text">DastLauncher jest teraz Twoim ekranem głównym</string>
   <string name="wizard_home_help_title">Jeszcze nie ustawiono</string>
   <string name="wizard_home_help_text">Wybierz DastLauncher z listy i potwierdź. Jeśli lista się nie pojawi, w ustawieniach systemu otwórz „Aplikacje domyślne” › „Aplikacja ekranu głównego”.</string>
   <string name="wizard_access_title">Wybierz, na co zezwolić</string>
@@ -488,7 +453,7 @@
     <item quantity="many">Zostało %1$d decyzji</item>
     <item quantity="other">Zostało %1$d decyzji</item>
   </plurals>
-  <string name="wizard_favourites_other">Wybierz aplikacje z poprzedniego ekranu głównego. Niektóre mogą już być zaznaczone. Jeśli zezwolisz na dostęp do danych o użyciu, najczęściej używane aplikacje znajdziesz u góry listy.</string>
+  <string name="wizard_favourites_other">Wybierz aplikacje z poprzedniego ekranu głównego. Jeśli zezwolisz na dostęp do danych o użyciu, najczęściej używane aplikacje znajdziesz u góry listy.</string>
   <string name="settings_guide_title">Przewodnik po konfiguracji</string>
   <string name="settings_search_synonyms_guide">onboarding kreator samouczek wprowadzenie import launcher uprawnienia</string>
   <string name="backup_error_other_launcher">DastLauncher nie może odczytać zaszyfrowanej kopii innego launchera. W przewodniku po konfiguracji wybierz „Z innego launchera”, żeby szybko odtworzyć listę.</string>
@@ -506,7 +471,6 @@
   <string name="settings_icon_look_heading">Kształt i kolor</string>
   <string name="settings_about_title">O DastLauncherze</string>
   <string name="settings_restart_title">Uruchom launcher ponownie</string>
-  <string name="settings_restart_summary">A może wyłączyć i włączyć ponownie?</string>
   <string name="settings_search_synonyms_restart">przeładuj odśwież restart reload</string>
   <string name="settings_root_theme">Ciemny motyw, przyciemnienie</string>
   <string name="settings_root_icons">Pakiet ikon, kształt</string>
@@ -543,7 +507,7 @@
   <string name="settings_weather_unit_celsius">Celsjusza</string>
   <string name="settings_weather_unit_fahrenheit">Fahrenheita</string>
   <string name="settings_weather_waiting">Czekanie na aplikację pogodową</string>
-  <string name="settings_weather_breezy_title">Breezy Weather (zalecana)</string>
+  <string name="settings_weather_breezy_title">Breezy Weather</string>
   <string name="settings_weather_breezy_setup">W ustawieniach Breezy Weather otwórz moduły zewnętrzne. Wybierz DastLauncher w ustawieniach udostępniania danych przez Gadgetbridge, a potem odśwież prognozę.\n\nTutaj jako aplikację pogodową wybierz „%1$s” i zostaw pusty token udostępniania.</string>
   <string name="settings_weather_fresh">Dane są aktualne</string>
   <string name="settings_weather_outdated">Nieaktualne, otwórz aplikację</string>

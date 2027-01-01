@@ -23,10 +23,7 @@ class PinRequestActivity : ComponentActivity() {
         setContent {
             AppTheme {
                 val state by viewModel.uiState.collectAsStateWithLifecycle()
-                when {
-                    state.isDone -> LaunchedEffect(Unit) { finish() }
-                    state.sheet != null -> PinRequestSheet(state = state, onEvent = viewModel::onEvent)
-                }
+                PinRequestFlow(state = state, onEvent = viewModel::onEvent, onFinish = ::finish)
                 val configureAppWidgetId = state.configureAppWidgetId
                 if (configureAppWidgetId != null) {
                     LaunchedEffect(configureAppWidgetId) { viewModel.startConfigure(this@PinRequestActivity) }

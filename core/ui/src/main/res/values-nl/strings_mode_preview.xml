@@ -7,5 +7,4 @@
   <string name="ui_mode_apps">Apps</string>
   <string name="ui_mode_empty">Geen zichtbare apps</string>
   <string name="ui_mode_loading">Apps laden</string>
-  <string name="ui_mode_wallpaper_missing">Achtergrond niet beschikbaar</string>
 </resources>

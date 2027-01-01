@@ -1,12 +1,12 @@
 package dev.sebesta.dastlauncher.data.shortcuts
 
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.HiddenApp
-import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
@@ -206,5 +206,17 @@ internal class LibraryPinFavouritesTest {
         override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean = false
 
         override suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean = false
+
+        override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+
+        override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+
+        override suspend fun restoreFolder(
+            folderId: Long,
+            name: String,
+            members: List<LibraryTarget>,
+            favouriteIndex: Int?,
+        ): Boolean =
+            false
     }
 }

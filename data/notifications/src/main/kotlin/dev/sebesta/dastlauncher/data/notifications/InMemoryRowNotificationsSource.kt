@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import java.time.ZonedDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -34,7 +35,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     private val pictures: NotificationPictureCache,
     internal val intentHandlers: NotificationIntentHandlerRegistration,
     @NotificationsScope private val scope: CoroutineScope,
-    private val rules: StoredNotificationRules? = null,
+    private val rules: StoredNotificationRules,
 ) : RowNotificationsSource {
     private val lock = Any()
     private val summaries = GroupSummaries()
@@ -49,7 +50,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
 
     override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = sheetsState.asStateFlow()
 
-    private val policies = MutableStateFlow(if (rules == null) NoticePolicy.Default else null)
+    private val policies = MutableStateFlow<NoticePolicy?>(null)
     internal val policy get() = policies.value
 
     override val summarySheets = combine(sheets, quiet.sheets, policies) { active, saved, policy ->
@@ -71,11 +72,11 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
             if (!entry.flags.clearable || entry.flags.ongoingEvent || entry.flags.group?.summary == true) return
             intentHandlers.current() ?: return
         }
-        handler.snooze(key, duration.delay(java.time.ZonedDateTime.now()).toMillis())
+        handler.snooze(key, duration.delay(ZonedDateTime.now()).toMillis())
     }
 
     override fun changeRule(change: NoticeRuleChange) {
-        scope.launch { rules?.change(change) }
+        scope.launch { rules.change(change) }
     }
 
     override fun clearCollected(keys: Set<String>) = quiet.dismissAll(keys)
@@ -133,7 +134,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     }
 
     init {
-        scope.launch { rules?.policy?.collect(::applyPolicy) }
+        scope.launch { rules.policy.collect(::applyPolicy) }
         scope.launch { settingsStore.respectDoNotDisturb.collect(::setRespectDoNotDisturb) }
         scope.launch { appIndex.index.collect(::applyIndex) }
     }
@@ -210,7 +211,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
         store.revokeAccess()
         summaries.clear()
         quiet.clear()
-        rules?.forgetChannels()
+        rules.forgetChannels()
         storedKeys = emptySet()
         publish()
     }
@@ -219,7 +220,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
         pictures.retain(storedKeys)
         val snapshot = store.snapshot()
         policy?.let { active ->
-            rules?.observeChannels(
+            rules.observeChannels(
                 active,
                 snapshot.sheets.asSequence().flatMap { it.primary.asSequence() + it.silent.asSequence() }
                     .mapNotNull { it.options },

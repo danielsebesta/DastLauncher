@@ -7,14 +7,6 @@ class HomePressResolverTest {
     private val resolver = HomePressResolver()
 
     @Test
-    fun `settings open returns to home and closes settings`() {
-        assertEquals(
-            HomePressResult.ReturnToHomeClosingSettings,
-            resolver.onHomePressed(HomePressSituation.SettingsOrOnboardingOpen, 0L),
-        )
-    }
-
-    @Test
     fun `overlay open closes overlays and runs no binding`() {
         assertEquals(
             HomePressResult.CloseOverlaysToHome,

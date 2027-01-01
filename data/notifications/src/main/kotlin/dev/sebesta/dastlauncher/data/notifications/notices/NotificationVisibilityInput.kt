@@ -12,7 +12,6 @@ internal data class NotificationVisibilityInput(
     val hasMediaSession: Boolean = false,
     val importance: Int = NoticeImportance.DEFAULT,
     val isOngoing: Boolean = false,
-    val hasActiveProgress: Boolean = false,
     val isSecretVisibility: Boolean = false,
     val isSystemRedacted: Boolean = false,
     val isSuppressedByDnd: Boolean = false,

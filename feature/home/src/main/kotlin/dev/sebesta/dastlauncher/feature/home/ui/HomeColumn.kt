@@ -38,6 +38,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -125,7 +126,7 @@ internal fun HomeColumn(
             }
         }
         favouriteItems(content.favourites, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
-        suggestionItems(content.suggestions, environment, mask, horizontalPaddingModifier, itemEffects)
+        suggestionItems(content.suggestions, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
         if (content.showList) {
             item(key = "list-gap", span = FullHomeRow, contentType = "list-gap") {
                 Spacer(Modifier.height(HomeTokens.ListGap))
@@ -195,16 +196,19 @@ private fun LazyGridScope.favouriteItems(
         },
     ) { index, favourite ->
         PinnedInList()
-        val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placementSpec) else Modifier
         val lifted = drag.isDragged(favouriteRowKey(favourite))
-        Box(itemPadding.zIndex(if (lifted) 1f else 0f)) {
+        val makesRoom = if (drag.rowsMove && !lifted) {
+            Modifier.animateItem(fadeInSpec = null, placementSpec = placementSpec, fadeOutSpec = null)
+        } else {
+            Modifier
+        }
+        Box(itemPadding.then(makesRoom).zIndex(if (lifted) 1f else 0f)) {
             when (favourite) {
                 is HomeFavourite.App -> AppRow(
                     favourite.entry,
                     RowLayer.Favourites,
                     environment,
                     alpha,
-                    modifier = rowModifier,
                     favouriteIndex = index,
                     favouriteCount = favourites.size,
                 )
@@ -214,7 +218,6 @@ private fun LazyGridScope.favouriteItems(
                     RowLayer.Favourites,
                     environment,
                     alpha,
-                    modifier = rowModifier,
                     favouriteIndex = index,
                     favouriteCount = favourites.size,
                 )
@@ -223,7 +226,6 @@ private fun LazyGridScope.favouriteItems(
                     favourite,
                     environment,
                     alpha,
-                    rowModifier,
                     favouriteIndex = index,
                     favouriteCount = favourites.size,
                 )
@@ -237,7 +239,8 @@ private fun LazyGridScope.suggestionItems(
     environment: RowEnvironment,
     mask: ColumnMask,
     itemPadding: Modifier,
-    fadeOut: androidx.compose.animation.core.FiniteAnimationSpec<Float>?,
+    effectsSpec: FiniteAnimationSpec<Float>?,
+    placementSpec: FiniteAnimationSpec<IntOffset>?,
 ) {
     val alpha = mask.alphaLambda(rowEntry = 0)
     if (suggestions.isNotEmpty()) {
@@ -255,7 +258,13 @@ private fun LazyGridScope.suggestionItems(
         }
     }
     items(suggestions, key = { "suggestion:${rowId(it.id)}" }, contentType = { "suggestion" }) { app ->
-        Box(itemPadding.animateItem(fadeOutSpec = fadeOut)) {
+        Box(
+            itemPadding.animateItem(
+                fadeInSpec = effectsSpec,
+                placementSpec = placementSpec,
+                fadeOutSpec = effectsSpec,
+            ),
+        ) {
             AppRow(app, RowLayer.Favourites, environment, alpha, isSuggestion = true)
         }
     }
@@ -280,7 +289,7 @@ private fun LazyGridScope.sectionItems(
     sections.forEachIndexed { index, section ->
         val alpha = mask.alphaLambda(rowEntry = index + 1)
         item(key = "section:${section.label}", span = FullHomeRow, contentType = "section-header") {
-            val description = if (section.label == dev.sebesta.dastlauncher.core.model.AppSection.OTHER) {
+            val description = if (section.label == AppSection.OTHER) {
                 stringResource(R.string.home_rail_symbols)
             } else {
                 stringResource(R.string.home_section_heading, section.label)

@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_icon_coverage_title">Icônes manquantes</string>
-  <string name="settings_icon_coverage_summary">Choisissez des icônes pour les applis absentes du pack</string>
   <string name="settings_icon_coverage_intro">Applis sans icône correspondante : %1$d</string>
   <string name="settings_icon_coverage_loading">Vérification des icônes…</string>
   <string name="settings_icon_coverage_no_pack_title">Aucun pack actif</string>
   <string name="settings_icon_coverage_no_pack_body">Choisissez d’abord un pack d’icônes.</string>
   <string name="settings_icon_coverage_complete_title">Aucune icône manquante</string>
-  <string name="settings_icon_coverage_complete_body">Chaque appli a une icône du pack ou une icône personnalisée.</string>
   <string name="settings_icon_coverage_notice">Icône de %1$s modifiée</string>
   <string name="settings_icon_coverage_undo">Annuler</string>
   <string name="settings_icon_coverage_suggested">Suggestions</string>

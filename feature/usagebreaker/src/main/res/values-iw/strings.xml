@@ -4,11 +4,11 @@
   <string name="usagebreaker_finished">עכשיו אפשר לפתוח את %1$s</string>
   <string name="usagebreaker_breathe_in">שאיפה</string>
   <string name="usagebreaker_breathe_out">נשיפה</string>
-  <string name="usagebreaker_open">פתיחת האפליקציה</string>
-  <string name="usagebreaker_waiting">זמין בעוד %1$d שנ׳</string>
   <string name="usagebreaker_not_now">לא עכשיו</string>
   <string name="usagebreaker_leave_title">רגע לפני יציאה ממצב %1$s</string>
   <string name="usagebreaker_leave_finished">אפשר לצאת עכשיו ממצב %1$s</string>
+  <string name="usagebreaker_open">פתיחת האפליקציה</string>
+  <string name="usagebreaker_waiting">זמין בעוד %1$d שנ׳</string>
   <string name="usagebreaker_leave">יציאה מהמצב</string>
   <string name="usagebreaker_stay">להישאר במצב</string>
 </resources>

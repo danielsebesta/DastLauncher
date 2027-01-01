@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModeStorage
-import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ModeEntryList
 import dev.sebesta.dastlauncher.core.model.ModeEntryRecord
 import dev.sebesta.dastlauncher.core.model.ModeRecord
@@ -10,11 +9,6 @@ import dev.sebesta.dastlauncher.core.model.StoredModes
 import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.BackupMode
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
-
-data class ModesImportReport(
-    val modesImported: Int,
-    val entriesKeptForMissingApps: Int,
-)
 
 object ModesBackupBridge {
     fun exportModes(modes: List<LauncherMode>): List<BackupMode> {
@@ -35,10 +29,7 @@ object ModesBackupBridge {
         }
     }
 
-    fun importModes(
-        backupModes: List<BackupMode>,
-        installed: Set<String>,
-    ): Pair<List<LauncherMode>, ModesImportReport> {
+    fun importModes(backupModes: List<BackupMode>): List<LauncherMode> {
         val stored = StoredModes(
             modes = backupModes.mapIndexed { index, mode ->
                 ModeRecord(
@@ -60,18 +51,8 @@ object ModesBackupBridge {
             },
             manualModeId = null,
         )
-        val restored = LauncherModeStorage.unflatten(stored).modes
-        val missing = restored.sumOf { mode ->
-            (mode.favourites + mode.hidden).count { entry -> installedKey(entry) !in installed }
-        }
-        return restored to ModesImportReport(
-            modesImported = restored.size,
-            entriesKeptForMissingApps = missing,
-        )
+        return LauncherModeStorage.unflatten(stored).modes
     }
-
-    fun installedKey(entry: ModeEntry): String =
-        "${entry.packageName}/${entry.activityName}/${entry.profileKind.name.lowercase()}"
 
     private fun List<ModeEntryRecord>.refsFor(modeId: String, list: ModeEntryList): List<AppReference> =
         filter { it.modeId == modeId && it.list == list }

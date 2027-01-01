@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -101,39 +100,13 @@ class UsageBreakerPauseLengthTest {
     }
 
     @Test
-    fun toggleFlaggedFlipsAndIsFlaggedReadsSynchronously() = runBlocking {
-        val file = File(temporaryFolder.root, "usage_breaker.preferences_pb")
-        val scope = scope()
-        try {
-            val repository = repository(scope, file)
-            assertFalse(repository.isFlagged(entryId))
-
-            assertTrue(repository.toggleFlagged(entry()))
-            assertEquals(
-                setOf(entryId),
-                withTimeout(STORE_TIMEOUT) {
-                    repository.flaggedApps.first { it.isNotEmpty() }
-                },
-            )
-            assertTrue(repository.isFlagged(entryId))
-
-            assertFalse(repository.toggleFlagged(entry()))
-            assertTrue(withTimeout(STORE_TIMEOUT) { repository.flaggedApps.first { it.isEmpty() } }.isEmpty())
-            assertFalse(repository.isFlagged(entryId))
-        } finally {
-            scope.cancel()
-        }
-    }
-
-    @Test
-    fun toggleOnAPrivateEntryChangesNothing() = runBlocking {
+    fun flaggingAPrivateEntryChangesNothing() = runBlocking {
         val file = File(temporaryFolder.root, "usage_breaker.preferences_pb")
         val scope = scope()
         try {
             val repository = repository(scope, file)
             val private = entry(profile = ProfileKind.Private)
-            repository.toggleFlagged(private)
-            assertFalse(repository.isFlagged(entryId))
+            repository.setFlagged(private, flagged = true)
             assertTrue(withTimeout(STORE_TIMEOUT) { repository.flaggedApps.first { it.isEmpty() } }.isEmpty())
         } finally {
             scope.cancel()

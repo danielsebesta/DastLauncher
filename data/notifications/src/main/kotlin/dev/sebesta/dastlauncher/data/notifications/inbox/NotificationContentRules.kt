@@ -11,9 +11,6 @@ internal fun NotificationContent.hasVisibleContent(): Boolean =
 
 internal fun ProgressReport.isPresent(): Boolean = max > 0 || indeterminate || progressStyle
 
-internal fun ProgressReport.determinateFraction(): Float? =
-    if (max > 0 && current in 0..max) current.toFloat() / max.toFloat() else null
-
 private fun IncomingNotification.blocked(
     ownPackageName: String,
     unavailableProfileIds: Set<String>,

@@ -16,7 +16,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,11 +61,12 @@ internal fun WidgetResizeFrame(
 ) {
     val state = rememberWidgetResizeState()
     val limits = bounds.takeIf { resizing }
-    val presence by animateFloatAsState(
+    val presence = animateFloatAsState(
         targetValue = if (limits != null) 1f else 0f,
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "resize outline",
     )
+    val outlined by remember { derivedStateOf { presence.value > 0f } }
     ResizeSession(state, limits != null, heightDp, onHeightChange, onDone, endsWhenGone)
     val reportBounds by rememberUpdatedState(onBoundsChange)
     DisposableEffect(limits != null) { onDispose { reportBounds(null) } }
@@ -83,11 +86,11 @@ internal fun WidgetResizeFrame(
         propagateMinConstraints = true,
     ) {
         content()
-        if (presence > 0f || limits != null) {
+        if (outlined || limits != null) {
             Box(
                 Modifier.matchParentSize().padding(outlinePadding).graphicsLayer {
                     compositingStrategy = CompositingStrategy.ModulateAlpha
-                    alpha = presence
+                    alpha = presence.value
                 },
             ) {
                 Box(

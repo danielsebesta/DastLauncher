@@ -12,7 +12,6 @@
     <string name="settings_modes_weekend">عطلة نهاية الأسبوع</string>
     <string name="settings_modes_every_day">كل يوم</string>
     <string name="settings_modes_schedule">%1$s من %2$s إلى %3$s</string>
-    <string name="settings_modes_schedule_overnight">%1$s من %2$s إلى %3$s، ينتهي صباح اليوم التالي</string>
     <string name="settings_modes_nfc_bound">بطاقة NFC</string>
     <string name="settings_modes_dnd">عدم الإزعاج</string>
     <string name="settings_mode_name">الاسم</string>
@@ -29,10 +28,6 @@
       <item quantity="other">%1$d تطبيق</item>
     </plurals>
     <string name="settings_mode_wallpaper">الخلفية</string>
-    <string name="settings_mode_wallpaper_none">لا شيء</string>
-    <string name="settings_mode_wallpaper_set">ستظهر الخلفية المختارة عند تفعيل الوضع</string>
-    <string name="settings_mode_wallpaper_stays">تبقى بعد انتهاء الوضع</string>
-    <string name="settings_mode_wallpaper_clear">إزالة</string>
     <string name="settings_mode_schedule">الجدول</string>
     <string name="settings_mode_schedule_start">يبدأ</string>
     <string name="settings_mode_schedule_end">ينتهي</string>
@@ -70,7 +65,6 @@
         <item quantity="many">لم يُثبّت %1$d تطبيقًا بعد. ستبقى هذه التطبيقات ضمن الأوضاع المرتبطة بها.</item>
         <item quantity="other">لم يُثبّت %1$d تطبيق بعد. ستبقى هذه التطبيقات ضمن الأوضاع المرتبطة بها.</item>
     </plurals>
-    <string name="settings_modes_intro">تغيّر الأوضاع المفضّلة والتطبيقات المخفية وخلفية الشاشة الرئيسية.</string>
     <string name="settings_mode_app_work">العمل</string>
     <string name="settings_modes_scene_work">العمل</string>
     <string name="settings_modes_scene_evening">المساء</string>

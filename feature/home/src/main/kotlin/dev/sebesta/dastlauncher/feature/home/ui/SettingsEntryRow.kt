@@ -4,7 +4,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.material3.MaterialTheme
@@ -17,7 +19,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
-import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -73,17 +74,8 @@ internal fun LazyGridScope.settingsSection(
 ) {
     val settingsEntry = sectionCount + 1
     val alpha = mask.alphaLambda(rowEntry = settingsEntry)
-    item(key = "section:$SETTINGS_RAIL_KEY", span = FullHomeRow, contentType = "section-header") {
-        val label = stringResource(R.string.home_settings_row)
-        Box(Modifier.padding(horizontalPadding)) {
-            SectionHeader(
-                text = label,
-                modifier = Modifier.fadesWith(alpha),
-                contentDescription = label,
-                contentPadding = PaddingValues(),
-                minHeight = HomeTokens.SectionHeaderHeight,
-            )
-        }
+    item(key = "section:$SETTINGS_RAIL_KEY", span = FullHomeRow, contentType = "section-gap") {
+        Spacer(Modifier.height(HomeTokens.ListGap))
     }
     item(key = SETTINGS_RAIL_KEY, span = FullHomeRow, contentType = "settings-row") {
         Box(Modifier.padding(horizontalPadding)) {

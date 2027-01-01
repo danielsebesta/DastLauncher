@@ -52,15 +52,7 @@ internal fun SearchSettingsPage(
         SettingsChoiceDialog(
             title = stringResource(R.string.settings_web_engine_title),
             choices = (listOf(WebEngine.None) + WebEngine.Defaults.filterNot { it == WebEngine.None }).map {
-                SettingsChoice(
-                    value = it,
-                    label = it.displayName(),
-                    summary = if (it == WebEngine.None) {
-                        stringResource(R.string.settings_web_engine_none_summary)
-                    } else {
-                        null
-                    },
-                )
+                SettingsChoice(value = it, label = it.displayName())
             },
             selected = engine,
             onSelect = {

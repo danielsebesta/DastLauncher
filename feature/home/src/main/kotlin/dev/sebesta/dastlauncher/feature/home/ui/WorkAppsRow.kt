@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.wallpaperRowContainer
@@ -77,7 +78,7 @@ private fun WorkAppsText(canPause: Boolean, modifier: Modifier = Modifier) {
             textAlign = textAlign,
         )
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-        val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntSize>()
+        val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
         AnimatedVisibility(
             visible = !canPause,
             enter = fadeIn(effects) + expandVertically(spatial),

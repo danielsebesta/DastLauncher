@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.library
 
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 
 @Entity(tableName = "hidden_level")
 internal data class HiddenLevelEntity(

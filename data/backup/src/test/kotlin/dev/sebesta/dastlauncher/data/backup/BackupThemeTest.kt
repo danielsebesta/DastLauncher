@@ -69,7 +69,6 @@ class BackupThemeTest {
             ExportRequest(
                 appVersion = "1",
                 writtenOn = LocalDate.of(YEAR, MONTH, DAY),
-                includeUsageHistory = false,
                 settings = settings,
                 webSearch = standardWebSearch(),
                 stored = StoredLauncherData(),

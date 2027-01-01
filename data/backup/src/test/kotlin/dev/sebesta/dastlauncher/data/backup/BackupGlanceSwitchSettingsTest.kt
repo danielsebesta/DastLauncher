@@ -53,7 +53,6 @@ class BackupGlanceSwitchSettingsTest {
     private fun request(settings: BackupSettings): ExportRequest = ExportRequest(
         appVersion = "1.0.0",
         writtenOn = LocalDate.of(2026, 12, 15),
-        includeUsageHistory = false,
         settings = settings,
         webSearch = WebSearchChoice(defaultEngineId = WebSearchId.DUCKDUCKGO, engines = emptyList()),
         stored = StoredLauncherData(),

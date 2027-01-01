@@ -2,13 +2,14 @@ package dev.sebesta.dastlauncher.data.library
 
 import androidx.room3.ColumnInfo
 import androidx.room3.Entity
+import androidx.room3.PrimaryKey
 import dev.sebesta.dastlauncher.core.model.ModeEntryList
 import dev.sebesta.dastlauncher.core.model.ModeEntryRecord
 import dev.sebesta.dastlauncher.core.model.ModeRecord
 
 @Entity(tableName = "mode")
 internal data class ModeEntity(
-    @androidx.room3.PrimaryKey val id: String,
+    @PrimaryKey val id: String,
     val name: String,
     val position: Int,
     val wallpaperRef: String?,

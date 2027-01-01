@@ -155,11 +155,11 @@ Words used in this spec:
 "Try a gesture" and "Try the Dast Button" show the current binding without running it. The practice area supports the actual gestures, their accessibility actions and a separate control for Home while already on Home. Changing a binding updates the next practice result.
 
 26. The section has three groups:
-    - **Home:** "Swipe up on home", "Swipe down on home", "Double-tap on empty space", "Touch & hold empty space", and "Home button on home screen" (Home pressed while home in this spec).
+    - **Home:** "Swipe up on Home", "Swipe down on Home", "Double-tap on empty space", "Touch & hold empty space", and "Home button on home screen" (Home pressed while home in this spec).
     - **App rows:** Swipe row right, Swipe row left.
     - **Other:** the status row of the lock screen service (section 2.7) and "Reset gestures". "Reset gestures" is an error-colored row that asks for confirmation before every binding returns to its default.
 
-27. Each binding row shows the gesture in words ("Swipe up on home") as its title and the current action as its value.
+27. Each binding row shows the gesture in words ("Swipe up on Home") as its title and the current action as its value.
     - It opens a list picker of the actions in section 2.5. A choice applies on tap ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 27).
     - "Open an app" then opens the app picker, and the row's value shows the app's name.
     - An action that needs something that is not yet in place has a short tag in the picker ("Needs Lock screen service"). It can still be chosen.
@@ -264,8 +264,8 @@ All rows are in Settings > Gestures. The defaults here take priority over [setti
 
 | Setting | Control | Default |
 |---|---|---|
-| Swipe up on home | List picker (section 2.5) | Open search |
-| Swipe down on home | List picker | Notification shade |
+| Swipe up on Home | List picker (section 2.5) | Open search |
+| Swipe down on Home | List picker | Notification shade |
 | Double-tap on empty space | List picker | Nothing |
 | Touch & hold empty space | List picker | Open home menu |
 | Home button on home screen | List picker | Open search |

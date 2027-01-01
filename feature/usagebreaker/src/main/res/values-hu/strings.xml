@@ -4,11 +4,11 @@
   <string name="usagebreaker_finished">Most már megnyithatja a következő alkalmazást: %1$s</string>
   <string name="usagebreaker_breathe_in">Belégzés</string>
   <string name="usagebreaker_breathe_out">Kilégzés</string>
-  <string name="usagebreaker_open">Alkalmazás megnyitása</string>
-  <string name="usagebreaker_waiting">%1$d mp múlva elérhető</string>
   <string name="usagebreaker_not_now">Most nem</string>
   <string name="usagebreaker_leave_title">Egy pillanat, mielőtt kilép a(z) %1$s módból</string>
   <string name="usagebreaker_leave_finished">Most már kiléphet a(z) %1$s módból</string>
+  <string name="usagebreaker_open">Alkalmazás megnyitása</string>
+  <string name="usagebreaker_waiting">%1$d mp múlva elérhető</string>
   <string name="usagebreaker_leave">Kilépés a módból</string>
   <string name="usagebreaker_stay">Maradok a módban</string>
 </resources>

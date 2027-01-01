@@ -28,12 +28,11 @@ class AppIndexBuilderTest {
         isHomeApp: Boolean = true,
         ownPackageName: String = OWN_PACKAGE,
         supportsPrivateSpace: Boolean = false,
-        hideWhenLocked: Boolean = false,
     ) = AppIndexBuilder(
         LabelCollation(listOf(Locale.ENGLISH)),
         ownPackageName,
         supportsPrivateSpace,
-    ).build(profiles, activities, isHomeApp, hideWhenLocked = hideWhenLocked)
+    ).build(profiles, activities, isHomeApp)
 
     @Test
     fun `the private entry is available on a supporting device with the home role, even with no space`() {
@@ -171,7 +170,7 @@ class AppIndexBuilderTest {
     }
 
     @Test
-    fun `android 15 uses the launcher hide setting when the system reports none`() {
+    fun `a locked private space stays visible when the system reports no hide flag`() {
         val shown = build(
             listOf(personal, private.copy(isQuietModeEnabled = true)),
             mapOf(0L to listOf(activity("p", "Alpha")), 11L to listOf(activity("s", "Secret"))),
@@ -179,27 +178,7 @@ class AppIndexBuilderTest {
         )
         assertEquals(false, shown.privateSpace?.isHiddenWhenLocked)
         assertTrue(shown.privateSpace?.entries?.isEmpty() == true)
-
-        val hidden = build(
-            listOf(personal, private.copy(isQuietModeEnabled = true)),
-            mapOf(0L to listOf(activity("p", "Alpha")), 11L to listOf(activity("s", "Secret"))),
-            supportsPrivateSpace = true,
-            hideWhenLocked = true,
-        )
-        assertEquals(true, hidden.privateSpace?.isHiddenWhenLocked)
-        assertFalse(hidden.toString().contains("Secret"))
-    }
-
-    @Test
-    fun `the system hide flag wins over the launcher setting`() {
-        val index = build(
-            listOf(personal, private.copy(isQuietModeEnabled = true, isHiddenWhenLocked = false)),
-            mapOf(0L to listOf(activity("p", "Alpha"))),
-            supportsPrivateSpace = true,
-            hideWhenLocked = true,
-        )
-
-        assertEquals(false, index.privateSpace?.isHiddenWhenLocked)
+        assertFalse(shown.toString().contains("Secret"))
     }
 
     @Test

@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -191,7 +192,7 @@ private fun GestureDialogHost(
             onDismiss = { onPickingAppFor(null) },
         )
     }
-    if (showDisclosure) {
+    RetainedSheet(visible = showDisclosure) {
         LockDisclosureSheet(
             onContinue = {
                 onShowDisclosure(false)

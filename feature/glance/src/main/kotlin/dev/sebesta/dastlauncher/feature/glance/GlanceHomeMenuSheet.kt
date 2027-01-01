@@ -10,7 +10,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.OpenWith
@@ -275,16 +274,6 @@ private fun QuickActionsGroup(
                     onOpenNotificationSummary()
                 },
                 icon = menuIcon(Icons.Outlined.Notifications),
-            )
-        }
-        item {
-            SettingsNavigationRow(
-                title = stringResource(R.string.glance_menu_go_to_favourites),
-                onClick = {
-                    onDismiss()
-                    host.onGoToFavourites()
-                },
-                icon = menuIcon(Icons.Outlined.FavoriteBorder),
             )
         }
         item {

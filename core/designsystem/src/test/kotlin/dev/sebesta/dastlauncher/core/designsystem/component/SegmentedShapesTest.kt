@@ -60,10 +60,10 @@ class SegmentedShapesTest {
         val outer = CornerRadius.SegmentedOuter.value
         val inner = CornerRadius.SegmentedInner.value
 
-        assertCorners(connectedButtonShape(index = 0, count = 1), outer, outer, outer, outer)
-        assertCorners(connectedButtonShape(index = 0, count = 3), outer, inner, inner, outer)
-        assertCorners(connectedButtonShape(index = 1, count = 3), inner, inner, inner, inner)
-        assertCorners(connectedButtonShape(index = 2, count = 3), inner, outer, outer, inner)
+        assertCorners(connectedShape(index = 0, count = 1), outer, outer, outer, outer)
+        assertCorners(connectedShape(index = 0, count = 3), outer, inner, inner, outer)
+        assertCorners(connectedShape(index = 1, count = 3), inner, inner, inner, inner)
+        assertCorners(connectedShape(index = 2, count = 3), inner, outer, outer, inner)
     }
 
     @Test
@@ -71,6 +71,9 @@ class SegmentedShapesTest {
         assertEquals(2.dp, Spacing.SegmentedGap)
         assertTrue(Sizes.ConnectedButtonMinHeight in 56.dp..64.dp)
     }
+
+    private fun connectedShape(index: Int, count: Int): RoundedCornerShape =
+        connectedButtonCorners(segmentedPositionFor(index = index, count = count)).toShape()
 
     private fun assertCorners(
         shape: RoundedCornerShape,

@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings_icon_coverage_title">Ícones ausentes</string>
-  <string name="settings_icon_coverage_summary">Escolha ícones para os apps que não estão no pacote</string>
   <string name="settings_icon_coverage_intro">Apps sem ícone correspondente: %1$d</string>
   <string name="settings_icon_coverage_loading">Verificando ícones…</string>
   <string name="settings_icon_coverage_no_pack_title">Nenhum pacote ativo</string>
   <string name="settings_icon_coverage_no_pack_body">Escolha um pacote de ícones primeiro.</string>
   <string name="settings_icon_coverage_complete_title">Todos os ícones disponíveis</string>
-  <string name="settings_icon_coverage_complete_body">Cada app tem um ícone do pacote ou um ícone personalizado.</string>
   <string name="settings_icon_coverage_notice">Ícone de %1$s alterado</string>
   <string name="settings_icon_coverage_undo">Desfazer</string>
   <string name="settings_icon_coverage_suggested">Sugestões</string>

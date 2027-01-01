@@ -56,7 +56,7 @@ Words used in this spec:
 
 | # | Block | Shows | Owner |
 |---|---|---|---|
-| 1 | Header | Icon (a tap opens "Change icon", except for Private Space), shown name (a tap opens the app), the original name beneath it when the entry is renamed, profile badge and state tags (work, private, paused, suspended, archived, hidden) | This spec |
+| 1 | Header | Icon (a tap opens "Change icon", except for Private Space), shown name (a tap opens the app), the original name beneath it when the entry is renamed, profile badge and tags (work, private, hidden). Paused, suspended and archived are in the state line | This spec |
 | 2 | State line | One line that explains a state that limits the sheet, with one button (rule 30) | This spec |
 | 3 | Shortcuts | The app's shortcuts (2.3) | This spec |
 | 4 | Actions | The action grid (2.4) | This spec |
@@ -65,7 +65,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 
 9. Tapping the header launches the app and closes the sheet. The header is a button with the app's name as its label.
 10. The action grid sits at the bottom, nearest the thumb. Shortcuts sit between header and actions, so the sheet reads top-down and the most-used controls are in the lower half.
-11. The sheet opens with all content already laid out. Shortcuts come from an in-memory cache (rule 15), so nothing appears late after opening. If the shortcut cache misses, the sheet waits for the read for at most 150 ms. After that it opens without the shortcut block and adds the block, without animation, when the read completes.
+11. The sheet opens with all content already laid out. Shortcuts come from an in-memory cache (rule 15), so nothing appears late after opening. If the shortcut cache misses, the sheet waits for the read for at most 150 ms. After that it opens without the shortcut block, and the block fades in when the read completes.
 
 ### 2.3 Shortcuts
 
@@ -233,7 +233,7 @@ Rules 60 and 61 have these numbers so that the other rules keep theirs.
     - **Vertical position:** the card's top edge is the row's top edge and the card extends downward. When it would not fit below the row, its bottom edge is the row's bottom edge and it extends upward. In both cases it is moved only as far as needed to stay inside the window insets.
     - **Horizontal position and width:** it is centered in the window with the same margin of 24 dp on both sides, so no part of the home column shows beside it, and it is at most 360 dp wide. It keeps 16 dp clear of the system bars and the keyboard and never crosses a hinge (beside a fold it is centered on the thumb side).
     - **Shape and height:** its corners are 28 dp (`extraLarge`). It is as tall as its content, at most 60 % of the window height (or 280 dp where that is more and fits, so a landscape phone still has room). Longer content scrolls inside it while "More options" stays in view.
-    - **Folder sheet:** it is the same card, centered vertically in the window and at most 85 % of its height. It grows from its own center with the expressive fast spatial spring over the standard scrim.
+    - **Folder sheet:** it is the same card, centered vertically in the window and at most 85 % of its height. It grows from its own center with the expressive fast spatial spring over the standard scrim. It closes on the default effects spec, like the Row popup.
     - **Surface and background:** the surface is `surfaceContainerHigh`. Home behind the Row popup keeps its brightness and nothing on it moves; a soft shadow (6 dp) lifts the card off it. Home does not respond to input meanwhile, except that the row itself is drawn at the top of the card, as its header.
 55. **Content,** from the top, with each block present only when it has something to show:
     1. Header: the row (icon, shown name, badges). Tapping it launches the app and closes the popup.
@@ -245,7 +245,7 @@ Rules 60 and 61 have these numbers so that the other rules keep theirs.
 
     Section headings in the popup are `labelMedium` in `onSurfaceVariant`, and the header has no close button: a tap outside, Back, Escape, Home and the dismiss action of screen readers close the popup. Content that scrolls fades at the edge where it continues, instead of ending in a cut line. The arrow beside "Notifications" that hides the rest shows only when there is a widget or there are shortcuts to hide.
 
-    When the app has no shortcut to list, no notification and no widget, and no state line or home-role line explains it, the card holds one box: "Add widget" with the line "Pick any widget to show here". A tap opens the widget picker for this app's popup ([widgets.md](widgets.md) section 2.1). A row swipe never opens the App sheet. While the shortcuts are still being read (rule 56), the box waits. An app that cannot hold a widget, such as a Private Space app, or one whose popup hides widgets, shows the line "Nothing to show" instead.
+    When the app has no shortcut to list, no notification and no widget, and no state line or home-role line explains it, the card holds one box: "Add widget". A tap opens the widget picker for this app's popup ([widgets.md](widgets.md) section 2.1). A row swipe never opens the App sheet. While the shortcuts are still being read (rule 56), the box waits. An app that cannot hold a widget, such as a Private Space app, or one whose popup hides widgets, shows the line "Nothing to show" instead.
 56. The popup opens with its content already laid out: the widget from the host, notifications from the in-memory store, shortcuts from the cache under the 150 ms wait of rule 11. When an inline reply field takes focus, the card is lifted above the keyboard and may grow to 85 % of the window height.
 57. **Closing.** The popup closes on:
     - Back (predictive back shrinks the card into its row)
@@ -296,7 +296,7 @@ The App sheet itself has no settings. Related options are elsewhere:
 ## 5. Accessibility
 
 - **Without gestures.** Every app row exposes the custom action "App options", which opens the App sheet, and "Notifications and shortcuts", which opens the Row popup. A folder row is a button whose action is "Open folder" and whose state is the number of items. An app in the Folder sheet has the same "Notifications and shortcuts" action, and a pinned shortcut exposes "Shortcut options". Every action inside the sheets is a standard button, so nothing in this spec needs a long-press or a swipe. Rows also expose the actions that [gestures.md](gestures.md) and [notifications-and-media.md](notifications-and-media.md) add.
-- **TalkBack.** Opening a sheet or the popup moves focus to its header, which reads name, profile and states ("Gmail, work, paused"). Reading order follows the visual order of section 2.2 for the sheet and of rule 55 for the popup; each block has a heading ("Notifications", "Shortcuts", "Actions"). The state line is read before the blocks. Closing returns focus to the row that opened the sheet or popup. Hiding, removing and adding announce the snackbar text politely.
+- **TalkBack.** Opening a sheet or the popup moves focus to its header, which reads name, profile and tags ("Gmail, work"). Reading order follows the visual order of section 2.2 for the sheet and of rule 55 for the popup; each block has a heading ("Notifications", "Shortcuts", "Actions"). The state line is read before the blocks. Closing returns focus to the row that opened the sheet or popup. Hiding, removing and adding announce the snackbar text politely.
 - **Switch Access.** Every shortcut row, its pin button, every action, every folder member and every edit control is a focus stop of at least 48 dp. Reordering folder members uses "Move up" and "Move down" on the drag handle. The sheet closes with Back or a drag. The pages and popups with a header button keep that button, and the Row popup closes as described in its layout.
 - **Large text.** At 200 % font scale, the header name wraps to two lines, shortcut labels wrap to two lines and then truncate, and the action grid becomes a list (rule 21). The sheet scrolls; no row has a fixed height.
 - **Reduced motion.** The sheet appears and disappears with a fade. The Row popup does not grow from the row but fades in at its final place. The row still follows the finger during the swipe (direct manipulation) and returns without a spring.

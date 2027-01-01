@@ -59,7 +59,7 @@ fun entryResult(
     id: String = title,
 ): EntryResult = EntryResult(
     SearchEntry(source, id, title),
-    FieldMatch(tier, FieldRole.Shown, 0, 0, 0, emptyList()),
+    FieldMatch(tier, FieldRole.Shown, 0, 0),
     usage = 0.0,
 )
 

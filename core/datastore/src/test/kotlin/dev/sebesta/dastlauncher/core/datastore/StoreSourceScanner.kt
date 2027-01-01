@@ -13,7 +13,7 @@ internal class StoreScan(val sites: List<StoreSite>, val registered: Set<String>
 
             site.name !in registered ->
                 "${site.file}: store '${site.name}' (${site.creation}) is not registered. " +
-                    "Contribute a ResettableStore to the set; see the ResettableStore KDoc."
+                    "Contribute a ResettableStore to the set; see AGENTS.md."
 
             else -> null
         }

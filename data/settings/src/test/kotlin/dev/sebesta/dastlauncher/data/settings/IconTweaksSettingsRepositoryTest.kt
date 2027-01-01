@@ -4,19 +4,10 @@ import android.net.Uri
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
-import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
-import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
-import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -25,7 +16,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
-import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
 class IconTweaksSettingsRepositoryTest {
     @get:Rule
@@ -73,60 +63,6 @@ class IconTweaksSettingsRepositoryTest {
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         scopes += scope
         return PreferenceDataStoreFactory.create(scope = scope) { File(temporaryFolder.root, FILE_NAME) }
-    }
-
-    private class FakeHomeSettingsStore(
-        initial: StoredHomeSettings = StoredHomeSettings(),
-    ) : HomeSettingsStore {
-        private val stored = MutableStateFlow(initial)
-
-        override val settings: Flow<StoredHomeSettings> = stored
-
-        override suspend fun setShowAlphabetOnHome(show: Boolean) {
-            stored.value = stored.value.copy(showAlphabetOnHome = show)
-        }
-
-        override suspend fun setHomeDimPercent(percent: Int) {
-            stored.value = stored.value.copy(homeDimPercent = percent)
-        }
-
-        override suspend fun setActionButtonActions(tap: ActionButtonAction, swipeUp: ActionButtonAction) {
-            stored.value = stored.value.copy(actionButtonTap = tap, actionButtonSwipeUp = swipeUp)
-        }
-    }
-
-    private class FakeLauncherSettingsStore : LauncherSettingsStore {
-        private val theme = MutableStateFlow(ThemeMode.System)
-        private val packs = MutableStateFlow<List<String>>(emptyList())
-        private val respectDnd = MutableStateFlow(true)
-        private val shape = MutableStateFlow<String?>(null)
-        private val systemFont = MutableStateFlow(false)
-
-        override val iconPacks: Flow<List<String>> = packs
-        override val respectDoNotDisturb: Flow<Boolean> = respectDnd
-        override val themeMode: StateFlow<ThemeMode> = theme
-        override val iconShape: Flow<String?> = shape
-        override val useSystemFont: Flow<Boolean> = systemFont
-
-        override suspend fun setIconPacks(ordered: List<String>) {
-            packs.value = ordered
-        }
-
-        override suspend fun setRespectDoNotDisturb(respect: Boolean) {
-            respectDnd.value = respect
-        }
-
-        override suspend fun setThemeMode(mode: ThemeMode) {
-            theme.value = mode
-        }
-
-        override suspend fun setIconShape(key: String) {
-            shape.value = key
-        }
-
-        override suspend fun setUseSystemFont(value: Boolean) {
-            systemFont.value = value
-        }
     }
 
     private class NoCustomFonts : CustomFontStore {

@@ -30,8 +30,8 @@ internal fun HomeAppStep(
 ) {
     val refused = !state.isHomeApp && state.homeDeclines > 0
     WizardPage(
-        title = stringResource(if (state.isHomeApp) R.string.wizard_home_done_title else R.string.wizard_home_title),
-        text = stringResource(if (state.isHomeApp) R.string.wizard_home_done_text else R.string.wizard_home_text),
+        title = stringResource(if (state.isHomeApp) R.string.wizard_home_done_text else R.string.wizard_home_title),
+        text = if (state.isHomeApp) null else stringResource(R.string.wizard_home_text),
         modifier = modifier,
         picture = if (state.isHomeApp) Illustration.HomeAppDone else Illustration.HomeApp,
         centerContent = true,

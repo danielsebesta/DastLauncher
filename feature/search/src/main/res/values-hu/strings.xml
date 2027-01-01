@@ -101,7 +101,6 @@
   <string name="search_menu_calculator">Számológép</string>
   <string name="search_menu_swipe_up">Felfelé húzás a kereséshez</string>
   <string name="search_engine_none">Egyik sem</string>
-  <string name="search_engine_none_summary">Webes keresés kikapcsolva</string>
   <string name="search_engine_system">A rendszer webes keresése</string>
   <string name="search_menu_engine_note">A keresések a böngészőben nyílnak meg.</string>
   <string name="search_privacy_title">Webes keresés</string>
@@ -112,7 +111,4 @@
   <string name="search_command_settings_desc">A DastLauncher beállításainak megnyitása</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">A betűsáv megjelenítése vagy elrejtése</string>
-  <string name="search_command_dialog_title">Futtatja ezt a parancsot: %1$s?</string>
-  <string name="search_command_run">Futtatás</string>
-  <string name="search_command_cancel">Mégse</string>
 </resources>

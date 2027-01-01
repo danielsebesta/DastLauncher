@@ -61,7 +61,7 @@ internal class HomeAzTransition(private val scope: CoroutineScope) {
                     phase = AzClosePhase.Dropping
                 }
                 launch {
-                    animate(0f, 1f, animationSpec = HomeMotionDefaults.homeDropSpringSpec()) { value, _ ->
+                    animate(0f, 1f, animationSpec = HomeMotionDefaults.homeDropSpatialSpec()) { value, _ ->
                         homeDrop.floatValue = value
                     }
                     homeDrop.floatValue = 1f

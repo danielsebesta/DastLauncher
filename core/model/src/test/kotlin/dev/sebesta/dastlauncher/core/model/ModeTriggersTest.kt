@@ -103,18 +103,16 @@ class ModeTriggersTest {
     }
 
     @Test
-    fun `summary tokens classify days and overnight honestly`() {
+    fun `summary tokens classify days and mark the active mode`() {
         val active = ActiveMode(work, ModeActivation.Schedule)
         val tokens = work.summaryTokens(active)
         assertEquals(ScheduleDaysKind.Weekdays, tokens.daysKind)
-        assertFalse(tokens.overnight)
         assertTrue(tokens.hasNfcTag)
         assertTrue(tokens.isActive)
         assertEquals(ModeActivation.Schedule, tokens.activation)
         val nightTokens = night.summaryTokens(active)
         assertEquals(ScheduleDaysKind.Custom, nightTokens.daysKind)
         assertEquals(listOf(5), nightTokens.customDays)
-        assertTrue(nightTokens.overnight)
         assertFalse(nightTokens.isActive)
     }
 }

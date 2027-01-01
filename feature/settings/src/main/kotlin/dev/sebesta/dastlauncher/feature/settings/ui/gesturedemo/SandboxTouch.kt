@@ -50,15 +50,14 @@ internal class SandboxTouch(
 
     fun lifted(change: PointerInputChange) {
         velocity.addPosition(change.uptimeMillis, change.position)
-        val speed = velocity.calculateVelocity()
+        val speedY = velocity.calculateVelocity().y
         onTravel(0f)
         change.consume()
         val outcome = recognizer.onUp(
             dp(change.position.x),
             dp(change.position.y),
             change.uptimeMillis,
-            dp(speed.x),
-            dp(speed.y),
+            dp(speedY),
         )
         if (outcome is GestureOutcome.Recognized) onGesture(outcome.gesture)
     }

@@ -6,12 +6,12 @@
   <string name="glance_action_open_battery">פתיחת הגדרות הסוללה</string>
   <string name="glance_action_open_event">פתיחת האירוע</string>
   <string name="glance_action_allow_calendar">מתן גישה ליומן</string>
-  <string name="glance_action_open_menu">פתיחת תפריט הבית</string>
+  <string name="glance_action_open_menu">פתיחת תפריט השעון והכותרת</string>
   <string name="glance_action_open_search">פתיחת חיפוש</string>
   <string name="glance_action_lock_screen">נעילת המסך</string>
   <string name="glance_action_open_app">פתיחת האפליקציה</string>
 
-  <string name="glance_menu_title">תפריט הבית</string>
+  <string name="glance_menu_title">שעון וכותרת</string>
   <string name="glance_menu_clock_style">סגנון שעון</string>
   <string name="glance_menu_clock_style_default">ברירת מחדל</string>
   <string name="glance_menu_clock_style_bold">שתי שורות מודגשות</string>
@@ -25,13 +25,12 @@
   <string name="glance_clock_style_divider">עם מפריד</string>
   <string name="glance_menu_calendar">יומן</string>
   <string name="glance_menu_calendar_summary">הצגת האירוע הבא</string>
-  <string name="glance_menu_add_widget">הוספת וידג׳ט מותאם</string>
+  <string name="glance_menu_add_widget">הוספת וידג׳ט</string>
   <string name="glance_menu_move_resize_widget">הזזה / שינוי גודל של וידג׳ט</string>
   <string name="glance_menu_show_media">הצגת נגן מדיה</string>
   <string name="glance_menu_battery_percentage">הצגת אחוז הטעינה</string>
   <string name="glance_menu_battery_percentage_summary">הצגת הסוללה תמיד בכותרת</string>
   <string name="glance_menu_move_block">הזזת השעון והמועדפים</string>
-  <string name="glance_menu_go_to_favourites">מעבר למועדפים</string>
   <string name="glance_menu_settings">הגדרות DastLauncher</string>
 
   <string name="glance_slot_alarm">שעון מעורר %1$s</string>
@@ -59,7 +58,6 @@
   <string name="glance_summary_work">עבודה</string>
   <string name="glance_summary_open_failed">לא ניתן לפתוח את ההתראה</string>
   <string name="glance_summary_empty_title">אין התראות</string>
-  <string name="glance_summary_empty_message">אין עוד התראות שלא נקראו.</string>
   <string name="glance_summary_access_message">כדי לראות כאן את הסיכום, אפשרו גישה להתראות</string>
   <string name="glance_summary_access_allow">לאפשר</string>
   <string name="glance_summary_access_not_now">לא עכשיו</string>
@@ -72,13 +70,10 @@
   </plurals>
   <string name="glance_summary_show_less">הצגת פחות</string>
   <string name="glance_summary_close">סגירת הסיכום</string>
-  <string name="glance_summary_close_and_schedule">סגירה ותזמון הסיכום הבא</string>
   <string name="glance_summary_next_at">הסיכום הבא בשעה %1$s</string>
   <string name="glance_summary_schedule_hint">בשעות שתבחרו תקבלו התראה שקטה אחת עם מספר ההתראות שלא נקראו.</string>
   <string name="glance_summary_channel_name">סיכום התראות</string>
   <string name="glance_summary_channel_description">התראה שקטה עם מספר ההתראות שלא נקראו</string>
-  <string name="glance_schedule_title">סיכום יומי</string>
-  <string name="glance_schedule_explanation">תקבלו התראה שקטה אחת שתציג רק את מספר ההתראות שלא נקראו. הקישו עליה כדי לפתוח את הסיכום.</string>
   <string name="glance_schedule_turn_on">הפעלה</string>
   <string name="glance_schedule_cancel">ביטול</string>
   <string name="glance_schedule_permission_denied">ההתראות של DastLauncher כבויות. כדי לקבל סיכומים, הפעילו אותן בהגדרות.</string>
@@ -100,9 +95,7 @@
   <string name="glance_dot_matrix_brightness">בהירות הנקודות</string>
   <string name="glance_dot_matrix_dot_size">גודל נקודה</string>
   <string name="glance_dot_matrix_seconds">הצגת שניות</string>
-  <string name="glance_dot_matrix_seconds_summary">שניות בנקודות קטנות יותר אחרי הדקות</string>
   <string name="glance_dot_matrix_date">הצגת התאריך בנקודות</string>
-  <string name="glance_dot_matrix_date_summary">הצגת התאריך מתחת לשעה בנקודות במקום בטקסט</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
   <string name="glance_action_open_bluetooth">פתיחת הגדרות ה-Bluetooth</string>
   <string name="glance_action_open_do_not_disturb">פתיחת ההגדרות של מצב ״נא לא להפריע״</string>
@@ -127,7 +120,6 @@
   <string name="glance_bluetooth_battery_percent">סוללה %1$d%%</string>
   <string name="glance_bluetooth_edit_title">שם וסמל</string>
   <string name="glance_bluetooth_alias">שם</string>
-  <string name="glance_bluetooth_alias_summary">מוצג במקום שם המכשיר</string>
   <string name="glance_bluetooth_icon">סמל</string>
   <string name="glance_bluetooth_icon_automatic">אוטומטי</string>
   <string name="glance_bluetooth_save">שמירה</string>
@@ -151,7 +143,7 @@
   <string name="glance_steps_privacy_title">נתוני הצעדים שלכם נשארים בטלפון הזה</string>
   <string name="glance_steps_privacy_reads">DastLauncher קורא מ-Health Connect רק את מספר הצעדים של היום ומציג אותו ליד התאריך. הוא לא כותב נתונים ב-Health Connect.</string>
   <string name="glance_steps_privacy_memory">המספר נשאר בזיכרון בלבד כל עוד מסך הבית פתוח. הוא לא נשמר, לא נכלל בגיבוי ולא נשלח לשום מקום. ל-DastLauncher אין גישה לאינטרנט.</string>
-  <string name="glance_steps_privacy_off">אפשר לכבות את הצגת הצעדים בתפריט הבית או לבטל את הגישה ב-Health Connect.</string>
+  <string name="glance_steps_privacy_off">אפשר לכבות את הצעדים בהגדרות › שעון וכותרת או לבטל את הגישה ב-Health Connect.</string>
   <string name="glance_steps_privacy_close">הבנתי</string>
   <plurals name="glance_steps">
     <item quantity="one">צעד אחד</item>
@@ -168,7 +160,7 @@
   <string name="glance_weather_storm">סופה</string>
   <string name="glance_weather_fog">ערפל</string>
   <string name="glance_menu_weather">מזג אוויר</string>
-  <string name="glance_menu_weather_summary">הצגת מזג האוויר מאפליקציה נתמכת שמותקנת במכשיר</string>
+  <string name="glance_menu_weather_summary">מאפליקציית מזג אוויר</string>
   <string name="glance_mode_until">%1$s עד %2$s</string>
   <string name="glance_action_change_mode">שינוי מצב</string>
 </resources>

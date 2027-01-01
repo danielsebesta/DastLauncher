@@ -1,11 +1,13 @@
 package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.AppReference
+import dev.sebesta.dastlauncher.data.backup.AppRename
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.BackupMode
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.Favourite
+import dev.sebesta.dastlauncher.data.backup.HiddenApp
 import dev.sebesta.dastlauncher.data.backup.IconChoice
 import dev.sebesta.dastlauncher.data.backup.InstalledApp
 import dev.sebesta.dastlauncher.data.backup.ListedShortcut
@@ -20,8 +22,8 @@ import dev.sebesta.dastlauncher.data.backup.WidgetPlacement
 internal data class PlannedLists(
     val favourites: List<Favourite>?,
     val folders: List<BackupFolder>?,
-    val renames: List<dev.sebesta.dastlauncher.data.backup.AppRename>?,
-    val hidden: List<dev.sebesta.dastlauncher.data.backup.HiddenApp>?,
+    val renames: List<AppRename>?,
+    val hidden: List<HiddenApp>?,
     val popupContent: List<PopupContentOverride>?,
     val icons: List<IconChoice>?,
     val widgets: List<WidgetPlacement>?,

@@ -16,7 +16,7 @@ class WidgetOptionsStateTest {
     private val configure = ComponentName("dev.example", "dev.example.Configure")
 
     @Test
-    fun `settings and reconfigure appear only when configure activity is declared`() {
+    fun `reconfigure appears only when configure activity is declared`() {
         val withConfigure = providerInfo(configure = configure)
         val withoutConfigure = providerInfo(configure = null)
         val widget = placement(uuid = "w1")
@@ -25,11 +25,8 @@ class WidgetOptionsStateTest {
         val absent = WidgetOptionsState.from(widget, listOf(widget), withoutConfigure)
         val nullInfo = WidgetOptionsState.from(widget, listOf(widget), null)
 
-        assertTrue(present.canOpenSettings)
         assertTrue(present.canReconfigure)
-        assertFalse(absent.canOpenSettings)
         assertFalse(absent.canReconfigure)
-        assertFalse(nullInfo.canOpenSettings)
         assertFalse(nullInfo.canReconfigure)
     }
 

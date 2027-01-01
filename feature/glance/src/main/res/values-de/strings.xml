@@ -6,12 +6,12 @@
   <string name="glance_action_open_battery">Akku-Einstellungen öffnen</string>
   <string name="glance_action_open_event">Termin öffnen</string>
   <string name="glance_action_allow_calendar">Kalenderzugriff erlauben</string>
-  <string name="glance_action_open_menu">Startmenü öffnen</string>
+  <string name="glance_action_open_menu">Menü für Uhr und Überblicksleiste öffnen</string>
   <string name="glance_action_open_search">Suche öffnen</string>
   <string name="glance_action_lock_screen">Bildschirm sperren</string>
   <string name="glance_action_open_app">App öffnen</string>
 
-  <string name="glance_menu_title">Startmenü</string>
+  <string name="glance_menu_title">Uhr und Überblicksleiste</string>
   <string name="glance_menu_clock_style">Uhrstil</string>
   <string name="glance_menu_clock_style_default">Standard</string>
   <string name="glance_menu_clock_style_bold">Fett, zweizeilig</string>
@@ -27,9 +27,7 @@
   <string name="glance_dot_matrix_brightness">Helligkeit der Punkte</string>
   <string name="glance_dot_matrix_dot_size">Punktgröße</string>
   <string name="glance_dot_matrix_seconds">Sekunden anzeigen</string>
-  <string name="glance_dot_matrix_seconds_summary">Sekunden in kleineren Punkten nach den Minuten</string>
   <string name="glance_dot_matrix_date">Datum in Punkten anzeigen</string>
-  <string name="glance_dot_matrix_date_summary">Das Datum unter der Uhrzeit als Punktmuster statt als Text anzeigen</string>
   <string name="glance_dot_matrix_percent">%1$d %%</string>
   <string name="glance_menu_calendar">Kalender</string>
   <string name="glance_menu_calendar_summary">Nächsten Termin anzeigen</string>
@@ -39,7 +37,6 @@
   <string name="glance_menu_battery_percentage">Akkustand in Prozent anzeigen</string>
   <string name="glance_menu_battery_percentage_summary">Akkustand immer in der Überblicksleiste anzeigen</string>
   <string name="glance_menu_move_block">Uhr und Favoriten verschieben</string>
-  <string name="glance_menu_go_to_favourites">Zu Favoriten wechseln</string>
   <string name="glance_menu_settings">DastLauncher-Einstellungen</string>
 
   <string name="glance_slot_alarm">Wecker: %1$s</string>
@@ -66,7 +63,6 @@
   <string name="glance_summary_work">Arbeit</string>
   <string name="glance_summary_open_failed">Benachrichtigung kann nicht geöffnet werden</string>
   <string name="glance_summary_empty_title">Keine Benachrichtigungen</string>
-  <string name="glance_summary_empty_message">Du bist auf dem Laufenden.</string>
   <string name="glance_summary_access_message">Aktiviere den Benachrichtigungszugriff, um hier eine Übersicht zu sehen</string>
   <string name="glance_summary_access_allow">Zulassen</string>
   <string name="glance_summary_access_not_now">Jetzt nicht</string>
@@ -78,13 +74,10 @@
 </plurals>
   <string name="glance_summary_show_less">Weniger anzeigen</string>
   <string name="glance_summary_close">Übersicht schließen</string>
-  <string name="glance_summary_close_and_schedule">Schließen und nächste Übersicht planen</string>
   <string name="glance_summary_next_at">Nächste Übersicht um %1$s</string>
   <string name="glance_summary_schedule_hint">Zu den gewählten Zeiten bekommst du eine lautlose Benachrichtigung mit der Anzahl ungelesener Meldungen.</string>
   <string name="glance_summary_channel_name">Benachrichtigungsübersicht</string>
   <string name="glance_summary_channel_description">Lautlose Benachrichtigung mit der Anzahl ungelesener Meldungen</string>
-  <string name="glance_schedule_title">Tägliche Übersicht</string>
-  <string name="glance_schedule_explanation">Die lautlose Benachrichtigung zeigt nur, wie viele ungelesene Meldungen du hast und aus wie vielen Apps sie stammen. Tippe darauf, um die vollständige Übersicht zu öffnen.</string>
   <string name="glance_schedule_turn_on">Aktivieren</string>
   <string name="glance_schedule_cancel">Abbrechen</string>
   <string name="glance_schedule_permission_denied">Benachrichtigungen für DastLauncher sind deaktiviert. Aktiviere sie in den Einstellungen, um geplante Übersichten zu erhalten.</string>
@@ -123,7 +116,6 @@
   <string name="glance_bluetooth_battery_percent">Akku %1$d %%</string>
   <string name="glance_bluetooth_edit_title">Name und Symbol</string>
   <string name="glance_bluetooth_alias">Name</string>
-  <string name="glance_bluetooth_alias_summary">Wird statt des Gerätenamens angezeigt</string>
   <string name="glance_bluetooth_icon">Symbol</string>
   <string name="glance_bluetooth_icon_automatic">Automatisch</string>
   <string name="glance_bluetooth_save">Speichern</string>
@@ -147,7 +139,7 @@
   <string name="glance_steps_privacy_title">Deine Schritte bleiben auf diesem Smartphone</string>
   <string name="glance_steps_privacy_reads">DastLauncher liest aus Health Connect nur deine heutige Schrittzahl und zeigt sie neben dem Datum an. Die App schreibt keine Daten in Health Connect.</string>
   <string name="glance_steps_privacy_memory">Die Schrittzahl bleibt nur im Arbeitsspeicher, solange der Startbildschirm geöffnet ist. Sie wird weder gespeichert noch gesichert oder übertragen. DastLauncher hat keinen Internetzugriff.</string>
-  <string name="glance_steps_privacy_off">Du kannst die Schrittzahl im Startmenü ausblenden oder den Zugriff in Health Connect entziehen.</string>
+  <string name="glance_steps_privacy_off">Du kannst die Schritte unter Einstellungen › Uhr und Überblicksleiste ausschalten oder den Zugriff in Health Connect entziehen.</string>
   <string name="glance_steps_privacy_close">Verstanden</string>
   <plurals name="glance_steps">
     <item quantity="one">%1$s Schritt</item>
@@ -163,7 +155,7 @@
   <string name="glance_weather_storm">Gewitter</string>
   <string name="glance_weather_fog">Nebel</string>
   <string name="glance_menu_weather">Wetter</string>
-  <string name="glance_menu_weather_summary">Wetter aus einer unterstützten Wetter-App anzeigen</string>
+  <string name="glance_menu_weather_summary">Aus einer Wetter-App</string>
   <string name="glance_mode_until">%1$s bis %2$s</string>
   <string name="glance_action_change_mode">Modus wechseln</string>
 </resources>

@@ -18,17 +18,12 @@ import dev.sebesta.dastlauncher.data.backup.ListedShortcutFolder
 import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.StoredEntry
-import dev.sebesta.dastlauncher.data.backup.StoredIdentity
 import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
-import dev.sebesta.dastlauncher.data.backup.StoredProfile
-import dev.sebesta.dastlauncher.data.backup.StoredUsage
 import dev.sebesta.dastlauncher.data.backup.StoredWidget
-import dev.sebesta.dastlauncher.data.backup.UsageRecord
 import dev.sebesta.dastlauncher.data.backup.WidgetPlacement
 
 internal fun exportBackup(request: ExportRequest): BackupDocument {
     require(request.appVersion.isNotBlank()) { "appVersion" }
-    val usage = if (request.includeUsageHistory) usageFrom(request.stored.usage) else null
     return BackupDocument(
         formatVersion = BackupCodec.FORMAT_VERSION,
         appVersion = request.appVersion,
@@ -36,7 +31,7 @@ internal fun exportBackup(request: ExportRequest): BackupDocument {
         settings = request.settings.resolved(),
         webSearch = request.webSearch.sanitised(),
         layout = layoutFrom(request.stored, request.includeNfcTags),
-        usageHistory = usage,
+        usageHistory = null,
     )
 }
 
@@ -167,15 +162,6 @@ private fun widgetsFrom(widgets: List<StoredWidget>): List<WidgetPlacement> = wi
         null
     } else {
         WidgetPlacement(widget.providerPackage, widget.providerClass, kind, widget.layout)
-    }
-}
-
-private fun usageFrom(usage: List<StoredUsage>): List<UsageRecord> = usage.mapNotNull { record ->
-    val kind = record.profile.publicKind()
-    if (kind == null || record.key.isBlank()) {
-        null
-    } else {
-        UsageRecord(record.kind, record.key, kind, record.score, record.lastUsedEpochMillis)
     }
 }
 

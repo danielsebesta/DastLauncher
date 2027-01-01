@@ -11,6 +11,8 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.isStored
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -19,7 +21,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -46,9 +47,9 @@ internal class DataStoreGlancePreferences internal constructor(
 
     init {
         scope.launch {
-            store.data.map(::decode).collect {
-                snapshot.value = it
-                loaded.complete(Unit)
+            store.readableData().collect { preferences ->
+                snapshot.value = decode(preferences)
+                if (preferences.isStored) loaded.complete(Unit)
             }
         }
     }

@@ -19,8 +19,8 @@ internal fun interface PopupContentSource {
 internal class RowPopupData(
     val shortcuts: ShortcutRepository,
     val notifications: RowNotificationsSource,
-    val pins: ShortcutPins? = null,
-    val popupContent: PopupContentSource? = null,
+    val pins: ShortcutPins,
+    val popupContent: PopupContentSource,
 ) {
     @Inject
     constructor(

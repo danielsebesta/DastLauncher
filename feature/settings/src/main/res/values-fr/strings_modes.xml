@@ -12,7 +12,6 @@
   <string name="settings_modes_weekend">Week-end</string>
   <string name="settings_modes_every_day">Tous les jours</string>
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-  <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, se termine le lendemain matin</string>
   <string name="settings_modes_nfc_bound">Tag NFC</string>
   <string name="settings_modes_dnd">Ne pas déranger</string>
   <string name="settings_mode_name">Nom</string>
@@ -26,10 +25,6 @@
     <item quantity="other">%1$d applis</item>
   </plurals>
   <string name="settings_mode_wallpaper">Fond d\'écran</string>
-  <string name="settings_mode_wallpaper_none">Aucun</string>
-  <string name="settings_mode_wallpaper_set">Appliqué quand ce mode est actif</string>
-  <string name="settings_mode_wallpaper_stays">Reste en place à la fin du mode</string>
-  <string name="settings_mode_wallpaper_clear">Retirer</string>
   <string name="settings_mode_schedule">Horaires</string>
   <string name="settings_mode_schedule_start">Début</string>
   <string name="settings_mode_schedule_end">Fin</string>
@@ -64,7 +59,6 @@
     <item quantity="many">%1$d applis ne sont pas encore installées. Elles restent associées à leurs modes.</item>
     <item quantity="other">%1$d applis ne sont pas encore installées. Elles restent associées à leurs modes.</item>
   </plurals>
-  <string name="settings_modes_intro">Les modes changent les favoris, les applis masquées et l’arrière-plan de l’accueil.</string>
   <string name="settings_mode_app_work">Travail</string>
   <string name="settings_modes_scene_work">Travail</string>
   <string name="settings_modes_scene_evening">Soirée</string>

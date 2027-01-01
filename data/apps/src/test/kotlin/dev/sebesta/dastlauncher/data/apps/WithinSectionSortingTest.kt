@@ -31,7 +31,7 @@ class WithinSectionSortingTest {
     fun `alphabetical order follows the given collator not code points`() {
         val entries = listOf(entry("Četa"), entry("Cesta"), entry("Chata"), entry("Hora"))
 
-        val sorted = sortWithinSection(entries, WithinSectionSortMode.Alphabetical, labelComparator = czech)
+        val sorted = sortWithinSection(entries, labelComparator = czech)
 
         assertEquals(listOf("Cesta", "Četa", "Hora", "Chata"), labels(sorted))
     }
@@ -47,7 +47,6 @@ class WithinSectionSortingTest {
 
         val sorted = sortWithinSection(
             listOf(work, clone, personalLaterSerial, personal, personalSameSerial, personalSamePackage),
-            WithinSectionSortMode.Alphabetical,
             labelComparator = czech,
         )
 
@@ -66,21 +65,11 @@ class WithinSectionSortingTest {
 
         val sorted = sortWithinSection(
             listOf(bravo, alpha, charlie),
-            WithinSectionSortMode.Usage,
             scoreOf = { scores.getValue(it.label) },
             labelComparator = czech,
         )
 
         assertEquals(listOf("Charlie", "Alpha", "Bravo"), labels(sorted))
-    }
-
-    @Test
-    fun `usage order with no scores is the alphabetical order`() {
-        val entries = listOf(entry("Charlie"), entry("Alpha"), entry("Bravo"))
-
-        val sorted = sortWithinSection(entries, WithinSectionSortMode.Usage, labelComparator = czech)
-
-        assertEquals(listOf("Alpha", "Bravo", "Charlie"), labels(sorted))
     }
 
     @Test
@@ -90,7 +79,6 @@ class WithinSectionSortingTest {
 
         val sorted = sortWithinSection(
             listOf(scored, unscored),
-            WithinSectionSortMode.Usage,
             scoreOf = { if (it.label == "Alpha") -1.0 else 0.0 },
             labelComparator = czech,
         )
@@ -102,13 +90,13 @@ class WithinSectionSortingTest {
     fun `the input list is never mutated and empty stays empty`() {
         val entries = mutableListOf(entry("Bravo"), entry("Alpha"))
 
-        val sorted = sortWithinSection(entries, WithinSectionSortMode.Alphabetical, labelComparator = czech)
+        val sorted = sortWithinSection(entries, labelComparator = czech)
 
         assertNotSame(entries, sorted)
         assertEquals(listOf("Bravo", "Alpha"), labels(entries))
         assertEquals(
             emptyList<AppEntry>(),
-            sortWithinSection(emptyList(), WithinSectionSortMode.Usage, labelComparator = czech),
+            sortWithinSection(emptyList(), labelComparator = czech),
         )
     }
 }

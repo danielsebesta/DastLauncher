@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicBoolean
@@ -37,7 +36,6 @@ internal class PlatformAppIndexRepository(
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
     private val launchHistory: LaunchHistory,
-    private val hideWhenLocked: Flow<Boolean> = flowOf(false),
     private val snapshotStore: AppCatalogSnapshotStore = AppCatalogSnapshotStore.NoOp,
 ) : AppIndexRepository {
     @Inject
@@ -49,7 +47,6 @@ internal class PlatformAppIndexRepository(
         @AppsScope scope: CoroutineScope,
         @IoDispatcher io: CoroutineDispatcher,
         launchHistory: LaunchHistory,
-        hidePreference: PrivateSpaceHidePreference,
         snapshotStore: AppCatalogSnapshotStore,
     ) : this(
         platform,
@@ -59,7 +56,6 @@ internal class PlatformAppIndexRepository(
         scope,
         io,
         launchHistory,
-        hidePreference.hideWhenLocked,
         snapshotStore,
     )
 
@@ -80,8 +76,6 @@ internal class PlatformAppIndexRepository(
 
         data class Customisation(val value: AppCustomisation) : Command
 
-        data object Publish : Command
-
         data object ColdStartTimedOut : Command
     }
 
@@ -97,8 +91,6 @@ internal class PlatformAppIndexRepository(
     private var isLoaded = false
     private var privateUnlockedSerial: Long? = null
 
-    @Volatile
-    private var hidePrivateWhenLocked: Boolean = false
     private var coldStartTimedOut = false
     private var collation: LabelCollation? = null
     private var cachedIndex: AppIndex? = null
@@ -114,12 +106,6 @@ internal class PlatformAppIndexRepository(
         scope.launch { platform.events().collect(::onPlatformEvent) }
         scope.launch { homeApp.distinctUntilChanged().collect { commands.send(Command.HomeApp(it)) } }
         scope.launch { customisations.collect { commands.send(Command.Customisation(it)) } }
-        scope.launch {
-            hideWhenLocked.collect {
-                hidePrivateWhenLocked = it
-                commands.send(Command.Publish)
-            }
-        }
         scope.launch {
             delay(COLD_START_TIMEOUT_MS)
             commands.send(Command.ColdStartTimedOut)
@@ -200,8 +186,6 @@ internal class PlatformAppIndexRepository(
                 customisation = command.value
                 publish()
             }
-
-            Command.Publish -> publish()
 
             Command.ColdStartTimedOut -> {
                 coldStartTimedOut = true
@@ -321,7 +305,7 @@ internal class PlatformAppIndexRepository(
                 collation,
                 platform.ownPackageName,
                 platform.supportsPrivateSpace,
-            ).build(known.profiles, known.activities, isHomeApp, customisation, hidePrivateWhenLocked)
+            ).build(known.profiles, known.activities, isHomeApp, customisation)
         }
         val unlockedSerial = index.privateSpace?.takeUnless { it.isLocked }?.serial
         val forgottenSerial = privateUnlockedSerial

@@ -33,7 +33,7 @@ class VerticalSwipeThresholdTest {
         recognizer.onDown(40f, 200f, 0L, emptySpace())
         recognizer.onMove(40f, 200f - 80f, 40L)
         recognizer.onMove(40f, 200f - 40f, 80L)
-        val outcome = recognizer.onUp(40f, 200f - 40f, 100L, 0f, -1200f)
+        val outcome = recognizer.onUp(40f, 200f - 40f, 100L, -1200f)
         assertEquals(GestureOutcome.None, outcome)
     }
 
@@ -61,22 +61,10 @@ class VerticalSwipeThresholdTest {
     }
 
     @Test
-    fun `rail strip widget drag and system region never recognise a swipe`() {
-        listOf(TouchOrigin.RailStrip, TouchOrigin.WidgetDrag, TouchOrigin.SystemGestureRegion).forEach { origin ->
-            val local = HomeGestureRecognizer(TestTimings)
-            val outcome = local.swipeUp(
-                80f,
-                context = GestureTouchContext(origin = origin),
-            )
-            assertEquals("origin $origin", GestureOutcome.None, outcome)
-        }
-    }
-
-    @Test
     fun `sideways travel on empty space is not a binding`() {
         recognizer.onDown(40f, 200f, 0L, emptySpace())
         recognizer.onMove(40f + 80f, 200f, 50L)
-        val outcome = recognizer.onUp(40f + 80f, 200f, 100L, 1200f, 0f)
+        val outcome = recognizer.onUp(40f + 80f, 200f, 100L, 0f)
         assertEquals(GestureOutcome.None, outcome)
     }
 
@@ -84,7 +72,7 @@ class VerticalSwipeThresholdTest {
     fun `axis must be vertical by more than twice the horizontal travel`() {
         recognizer.onDown(40f, 200f, 0L, emptySpace())
         recognizer.onMove(40f + 50f, 200f - 80f, 50L)
-        val outcome = recognizer.onUp(40f + 50f, 200f - 80f, 100L, 0f, -500f)
+        val outcome = recognizer.onUp(40f + 50f, 200f - 80f, 100L, -500f)
         assertEquals(GestureOutcome.None, outcome)
         assertTrue(80f <= 50f * GestureThresholds.AXIS_DOMINANCE_RATIO)
     }

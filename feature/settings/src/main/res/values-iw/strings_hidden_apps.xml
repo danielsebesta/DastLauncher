@@ -3,7 +3,6 @@
   <string name="settings_hidden_apps_title">אפליקציות מוסתרות</string>
   <string name="settings_hidden_apps_none">אין אפליקציות מוסתרות</string>
   <string name="settings_search_synonyms_hidden_apps">hide, unhide, invisible, show app, secret, הסתרה, הצגה, בלתי נראה, סודי</string>
-  <string name="settings_hidden_apps_intro">הקישו על אפליקציה כדי לבחור איפה היא תופיע. אפליקציות שהוסתרו בכל מקום נמצאות רק כאן.</string>
   <string name="settings_hidden_apps_level_search_only">מוסתרת ברשימה, מופיעה בחיפוש</string>
   <string name="settings_hidden_apps_level_never">מוסתרת בכל מקום</string>
   <string name="settings_hidden_apps_summary_work">%1$s, פרופיל עבודה</string>

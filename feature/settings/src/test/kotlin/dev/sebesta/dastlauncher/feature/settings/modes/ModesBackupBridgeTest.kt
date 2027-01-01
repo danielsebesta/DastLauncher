@@ -34,19 +34,13 @@ class ModesBackupBridgeTest {
     }
 
     @Test
-    fun `import restores the tag but not the wallpaper and counts missing apps kept`() {
+    fun `import restores the tag but not the wallpaper and keeps missing apps`() {
         val exported = ModesBackupBridge.exportModes(listOf(work))
-        val installed = setOf(
-            ModesBackupBridge.installedKey(ModeEntry("com.example.mail", ".Main", ProfileKind.Personal)),
-        )
-        val (restored, report) = ModesBackupBridge.importModes(exported, installed)
-        val mode = restored.single()
+        val mode = ModesBackupBridge.importModes(exported).single()
         assertNull(mode.wallpaperRef)
         assertEquals(work.nfcTagId, mode.nfcTagId)
         assertEquals(work.schedule, mode.schedule)
         assertTrue(mode.followsDoNotDisturb)
-        assertEquals(1, report.modesImported)
-        assertEquals(2, report.entriesKeptForMissingApps)
         assertTrue(mode.favourites.any { it.packageName == "com.example.chat" })
     }
 }

@@ -2,13 +2,10 @@ package dev.sebesta.dastlauncher.feature.search
 
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.data.search.SearchSource
-import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
-import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
-import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 
 @Immutable
@@ -29,5 +26,4 @@ internal data class SearchUiState(
     val closeRequested: Boolean = false,
     val menu: SearchMenuState = SearchMenuState(),
     val privacyNote: WebPrivacyPrompt? = null,
-    val pendingCommand: SearchCommand? = null,
 )

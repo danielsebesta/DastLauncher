@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.media
 
+import android.graphics.Bitmap
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import java.time.Instant
 
@@ -15,7 +16,7 @@ internal data class SessionState(
     val artist: String,
     val durationMs: Long,
     val positionMs: Long,
-    val artwork: android.graphics.Bitmap?,
+    val artwork: Bitmap?,
     val pausedAt: Instant?,
     val hiding: CardHiding = CardHiding.Shown,
 ) {

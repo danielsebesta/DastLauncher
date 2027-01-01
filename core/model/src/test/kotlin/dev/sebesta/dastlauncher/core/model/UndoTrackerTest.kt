@@ -100,14 +100,13 @@ class UndoTrackerTest {
     fun `the last millisecond of the window still undoes and the next commits`() {
         val tracker = pendingUndoTracker(windowMs = 10_000)
         tracker.offerAccepted(appHidden(), nowElapsedMs = 1_000)
-        assertNull(tracker.expire(nowElapsedMs = 11_000))
         assertTrue(tracker.undo(nowElapsedMs = 11_000) is UndoResult.Restored)
 
         val late = pendingUndoTracker(windowMs = 10_000)
         val action = appHidden()
         late.offerAccepted(action, nowElapsedMs = 1_000)
-        assertEquals(action, late.expire(nowElapsedMs = 11_001))
         assertNull(late.pendingAt(nowElapsedMs = 11_001))
+        assertEquals(UndoResult.Expired(action), late.undo(nowElapsedMs = 11_001))
         assertEquals(UndoResult.NothingPending, late.undo(nowElapsedMs = 11_001))
     }
 
@@ -157,9 +156,8 @@ class UndoTrackerTest {
         tracker.offerAccepted(action, nowElapsedMs = 1_000)
         assertEquals(action, tracker.pendingAt(nowElapsedMs = 4_000)?.action)
         assertEquals(7_000L, tracker.pendingAt(nowElapsedMs = 4_000)?.remainingMs(nowElapsedMs = 4_000))
-        assertEquals(11_000L, tracker.pendingAt(nowElapsedMs = 4_000)?.expiresAtElapsedMs)
         assertNull(tracker.pendingAt(nowElapsedMs = 11_001))
-        assertEquals(action, tracker.expire(nowElapsedMs = 11_001))
+        assertEquals(UndoResult.Expired(action), tracker.undo(nowElapsedMs = 11_001))
     }
 
     @Test
@@ -314,14 +312,12 @@ class UndoTrackerTest {
         val action = appHidden()
         val accepted = tracker.offerAccepted(action, nowElapsedMs = 1_000, windowMs = 30_000)
         assertEquals(30_000L, accepted.pending.windowMs)
-        assertEquals(31_000L, accepted.pending.expiresAtElapsedMs)
-        assertNull(tracker.expire(nowElapsedMs = 11_001))
         assertEquals(6_000L, tracker.pendingAt(nowElapsedMs = 25_000)?.remainingMs(nowElapsedMs = 25_000))
         assertTrue(tracker.undo(nowElapsedMs = 31_000) is UndoResult.Restored)
 
         val late = pendingUndoTracker()
         late.offerAccepted(action, nowElapsedMs = 1_000, windowMs = 30_000)
-        assertEquals(action, late.expire(nowElapsedMs = 31_001))
+        assertEquals(UndoResult.Expired(action), late.undo(nowElapsedMs = 31_001))
     }
 
     @Test
@@ -329,7 +325,7 @@ class UndoTrackerTest {
         val tracker = pendingUndoTracker()
         val action = appHidden()
         tracker.offerAccepted(action, nowElapsedMs = 1_000, windowMs = 2_000)
-        assertEquals(action, tracker.expire(nowElapsedMs = 3_001))
+        assertEquals(UndoResult.Expired(action), tracker.undo(nowElapsedMs = 3_001))
 
         val next = tracker.offerAccepted(folderDeleted(), nowElapsedMs = 4_000)
         assertEquals(UndoTracker.DEFAULT_WINDOW_MS, next.pending.windowMs)
@@ -342,8 +338,6 @@ class UndoTrackerTest {
         tracker.offerAccepted(first, nowElapsedMs = 1_000, windowMs = 30_000)
         val accepted = tracker.offerAccepted(folderDeleted(), nowElapsedMs = 25_000, windowMs = 10_000)
         assertEquals(first, accepted.committedPrevious)
-        assertEquals(35_000L, accepted.pending.expiresAtElapsedMs)
-        assertNull(tracker.expire(nowElapsedMs = 31_001))
         assertTrue(tracker.undo(nowElapsedMs = 35_000) is UndoResult.Restored)
         assertEquals(UndoResult.NothingPending, tracker.undo(nowElapsedMs = 35_000))
     }
@@ -385,4 +379,7 @@ class UndoTrackerTest {
             appHidden(previousLevel = HiddenLevel.Never, newLevel = HiddenLevel.Never).undoRefusalOrNull(),
         )
     }
+
+    private fun pendingUndoTracker(windowMs: Long = UndoTracker.DEFAULT_WINDOW_MS): UndoTracker<PendingUndoAction> =
+        UndoTracker(windowMs = windowMs, refusal = { it.undoRefusalOrNull() })
 }

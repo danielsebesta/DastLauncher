@@ -1,43 +1,28 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.foundation.Image
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.zIndex
-import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.core.ui.input.onContextMenuKey
 import dev.sebesta.dastlauncher.core.ui.input.onSecondaryClick
-import dev.sebesta.dastlauncher.core.ui.launch.IconPlace
-import dev.sebesta.dastlauncher.core.ui.launch.launchIcon
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.R
-import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.ShortcutSheetOriginState
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
-import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
-import dev.sebesta.dastlauncher.data.icons.AppIcon as LoadedAppIcon
 import dev.sebesta.dastlauncher.feature.apppopup.R as PopupR
 
 @Composable
@@ -136,7 +121,7 @@ private fun Modifier.rowMenuKeys(enabled: Boolean, label: String, onMenu: () -> 
 @Composable
 private fun ShortcutRowPreview() {
     DastLauncherTheme {
-        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        val scope = rememberCoroutineScope()
         ShortcutRow(
             shortcut = PreviewData.previewShortcut,
             layer = RowLayer.AppList,
@@ -150,7 +135,7 @@ private fun ShortcutRowPreview() {
 @Composable
 private fun ShortcutRowLargeFontPreview() {
     DastLauncherTheme {
-        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        val scope = rememberCoroutineScope()
         ShortcutRow(
             shortcut = PreviewData.previewShortcut.copy(label = "A very long progressive web app name"),
             layer = RowLayer.Favourites,

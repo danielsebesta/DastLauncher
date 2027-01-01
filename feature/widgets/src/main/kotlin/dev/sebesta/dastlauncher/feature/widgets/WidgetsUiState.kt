@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
-import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
@@ -22,7 +21,6 @@ internal data class WidgetsUiState(
     val homeInline: WidgetPlacement? get() = homeWidgets.firstOrNull()
     val stackEditor: StackEditorState?
         get() = stackEditorUuid?.let { StackEditorState.of(it, homeWidgets, homeStacks) }
-    val optionsOpen: Boolean get() = options != null
     val canResize: Boolean get() = options?.canResize == true
     val canReconfigure: Boolean get() = options?.canReconfigure == true
     val resizing: Boolean get() = resizingUuid != null

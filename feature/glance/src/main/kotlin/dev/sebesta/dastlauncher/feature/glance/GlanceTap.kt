@@ -13,8 +13,6 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
-import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
 internal class GlanceTap(
@@ -32,20 +30,14 @@ internal fun glanceTap(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     moreActions: List<CustomAccessibilityAction> = emptyList(),
-): GlanceTap {
-    val haptics = rememberDastHaptics()
-    return GlanceTap(
-        label = label,
-        onClick = {
-            if (label != null) haptics.perform(DastHaptic.Snap)
-            onClick()
-        },
-        onLongClick = onLongClick,
-        actions = moreActions + menuActions(stringResource(R.string.glance_action_open_menu), onLongClick),
-        shape = MaterialTheme.shapes.medium,
-        indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
-    )
-}
+): GlanceTap = GlanceTap(
+    label = label,
+    onClick = onClick,
+    onLongClick = onLongClick,
+    actions = moreActions + menuActions(stringResource(R.string.glance_action_open_menu), onLongClick),
+    shape = MaterialTheme.shapes.medium,
+    indication = ripple(color = DastTheme.onWallpaperColors.onWallpaper),
+)
 
 internal fun Modifier.opens(tap: GlanceTap): Modifier = this
     .clip(tap.shape)

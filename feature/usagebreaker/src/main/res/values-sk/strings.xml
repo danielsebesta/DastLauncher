@@ -3,12 +3,12 @@
   <string name="usagebreaker_title">Chvíľka pred otvorením: %1$s</string>
   <string name="usagebreaker_breathe_in">Nádych</string>
   <string name="usagebreaker_breathe_out">Výdych</string>
-  <string name="usagebreaker_open">Otvoriť aplikáciu</string>
-  <string name="usagebreaker_waiting">K dispozícii za %1$d s</string>
   <string name="usagebreaker_not_now">Teraz nie</string>
     <string name="usagebreaker_finished">Teraz môžete otvoriť aplikáciu %1$s</string>
   <string name="usagebreaker_leave_title">Chvíľka pred ukončením režimu %1$s</string>
   <string name="usagebreaker_leave_finished">Teraz môžete ukončiť režim %1$s</string>
+  <string name="usagebreaker_open">Otvoriť aplikáciu</string>
+  <string name="usagebreaker_waiting">K dispozícii za %1$d s</string>
   <string name="usagebreaker_leave">Ukončiť režim</string>
   <string name="usagebreaker_stay">Zostať v režime</string>
 </resources>

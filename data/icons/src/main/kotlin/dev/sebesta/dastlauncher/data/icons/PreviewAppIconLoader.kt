@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons
 
 import android.content.Context
+import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -95,6 +96,6 @@ private class PreviewIconPlatform : IconPlatform {
         val centre = PREVIEW_SIZE_PX / 2f
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
         Canvas(bitmap).drawCircle(centre, centre, centre * SAFE_ZONE_FRACTION, paint)
-        return bitmap.toDrawable(android.content.res.Resources.getSystem())
+        return bitmap.toDrawable(Resources.getSystem())
     }
 }

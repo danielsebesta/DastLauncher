@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
   <string name="home_undo_action">Undo</string>
   <string name="home_undo_folder_deleted">Folder %1$s deleted</string>
   <string name="home_undo_app_hidden">%1$s hidden</string>
@@ -10,5 +10,5 @@
   <string name="home_undo_suggestion_restored">%1$s can be suggested again</string>
   <string name="home_undo_favourite_restored">%1$s is back in favorites</string>
   <string name="home_undo_restore_failed">Couldn\'t undo. Nothing was restored.</string>
-  <string name="home_undo_shortcut_restored" tools:ignore="MissingTranslation">%1$s is back</string>
+  <string name="home_undo_shortcut_restored">%1$s is back</string>
 </resources>

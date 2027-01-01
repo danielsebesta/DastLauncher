@@ -3,12 +3,12 @@
   <string name="usagebreaker_title">Een momentje voordat %1$s opent</string>
   <string name="usagebreaker_breathe_in">Adem in</string>
   <string name="usagebreaker_breathe_out">Adem uit</string>
-  <string name="usagebreaker_open">App openen</string>
-  <string name="usagebreaker_waiting">Beschikbaar over %1$d s</string>
   <string name="usagebreaker_not_now">Niet nu</string>
     <string name="usagebreaker_finished">Je kunt %1$s nu openen</string>
   <string name="usagebreaker_leave_title">Een momentje voordat je modus %1$s verlaat</string>
   <string name="usagebreaker_leave_finished">Je kunt modus %1$s nu verlaten</string>
+  <string name="usagebreaker_open">App openen</string>
+  <string name="usagebreaker_waiting">Beschikbaar over %1$d s</string>
   <string name="usagebreaker_leave">Modus verlaten</string>
   <string name="usagebreaker_stay">In modus blijven</string>
 </resources>

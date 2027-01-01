@@ -76,22 +76,6 @@ class IconPickerSearchTest {
     }
 
     @Test
-    fun `category terms boost but never filter`() {
-        val plain = IconPickerSearch.search(symbols, "note")
-        val boosted = IconPickerSearch.search(
-            symbols,
-            "note",
-            preferredTerms = MaterialSymbolSynonyms.categoryTerms(
-                android.content.pm.ApplicationInfo.CATEGORY_AUDIO,
-            ),
-        )
-        assertEquals(names(plain).toSet(), names(boosted).toSet())
-        assertTrue(
-            names(boosted).indexOf("sym:music_note") <= names(plain).indexOf("sym:music_note"),
-        )
-    }
-
-    @Test
     fun `no match is an empty list the empty state can act on`() {
         assertTrue(IconPickerSearch.search(symbols, "banana").isEmpty())
         assertTrue(IconPickerSearch.search(pack, "banana").isEmpty())

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Widget kiválasztása</string>
-  <string name="widgets_picker_subtitle">Koppintson egy widgetre a hozzáadásához</string>
   <string name="widgets_picker_suggestions">Javaslatok</string>
   <string name="widgets_picker_expanded">Kinyitva</string>
   <string name="widgets_picker_collapsed">Összecsukva</string>
@@ -24,15 +23,11 @@
   <string name="widgets_picker_rail_action_last">Utolsó szakasz</string>
   <string name="widgets_not_added">A widget nem lett hozzáadva</string>
   <string name="widgets_options">Widgetműveletek</string>
-  <string name="widgets_action_settings">Widgetbeállítások</string>
   <string name="widgets_action_replace_clock">Óra cseréje</string>
-  <string name="widgets_action_replace_clock_summary">Megjelenítés az óra helyett</string>
   <string name="widgets_action_show_clock">Óra megjelenítése</string>
   <string name="widgets_action_fill_screen">Képernyő kitöltése</string>
-  <string name="widgets_action_fill_screen_summary">Kibontás teljes képernyőre</string>
   <string name="widgets_fill_screen_close">Bezárás</string>
   <string name="widgets_action_full_width">Teljes szélességben</string>
-  <string name="widgets_action_full_width_summary">Oldalsó margók eltávolítása</string>
   <string name="widgets_action_move">Áthelyezés</string>
   <string name="widgets_action_move_up">Mozgatás felfelé</string>
   <string name="widgets_action_move_down">Mozgatás lefelé</string>

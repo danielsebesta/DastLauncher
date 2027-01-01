@@ -2,12 +2,12 @@ package dev.sebesta.dastlauncher.feature.search.fakes
 
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
+import dev.sebesta.dastlauncher.data.apps.LauncherSettingsOpener
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.search.ShortcutLauncher
 import dev.sebesta.dastlauncher.feature.search.data.AppSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
 import dev.sebesta.dastlauncher.feature.search.data.ContactOpener
-import dev.sebesta.dastlauncher.feature.search.data.LauncherSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource

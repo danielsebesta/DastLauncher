@@ -119,14 +119,4 @@ class LauncherModesTest {
         assertTrue(mode.hidden.isEmpty())
         assertFalse(mode.toString().contains("com.a"))
     }
-
-    @Test
-    fun `backup eligible modes are sanitised and capped`() {
-        val modes = (1..20).map {
-            LauncherMode(id = "m$it", name = "M$it", favourites = listOf(entry("com.secret", ProfileKind.Private)))
-        }
-        val eligible = LauncherModes.backupEligible(modes)
-        assertEquals(LauncherMode.MAX_MODES, eligible.size)
-        assertTrue(eligible.all { it.favourites.isEmpty() })
-    }
 }

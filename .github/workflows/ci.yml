@@ -31,6 +31,9 @@ jobs:
       - name: Translation completeness check
         run: python tools/check-translations.py
 
+      - name: Translation checker tests
+        run: python -m unittest discover -s tools/tests
+
       - name: Upload the reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -78,6 +81,7 @@ jobs:
           - shard: d
             description: Remaining module tests
             tasks: >-
+              :core:common:testDebugUnitTest
               :core:datastore:testDebugUnitTest
               :core:gestures:test
               :core:model:test

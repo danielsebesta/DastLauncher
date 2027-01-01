@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 
 import android.content.ContentResolver
 import android.content.Context
-import android.content.ContextWrapper
 import android.net.Uri
 import android.provider.DocumentsContract
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -17,18 +16,9 @@ import java.io.InputStream
 import java.io.OutputStream
 import javax.inject.Inject
 
-internal class ResolverBackupDocuments @Inject constructor(
-    @ApplicationContext context: Context,
-) : BackupDocuments {
-    private val resolver: ContentResolver = context.contentResolver
-
-    internal constructor(resolver: ContentResolver) : this(ResolverContext(resolver))
-
-    private class ResolverContext(resolver: ContentResolver) : ContextWrapper(null) {
-        private val contentResolver: ContentResolver = resolver
-
-        override fun getContentResolver(): ContentResolver = contentResolver
-    }
+internal class ResolverBackupDocuments(private val resolver: ContentResolver) : BackupDocuments {
+    @Inject
+    constructor(@ApplicationContext context: Context) : this(context.contentResolver)
 
     @Suppress("TooGenericExceptionCaught")
     override suspend fun read(uri: Uri): ByteArray = withContext(Dispatchers.IO) {

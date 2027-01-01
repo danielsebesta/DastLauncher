@@ -68,7 +68,7 @@ class HomeEditFavouritesViewModelTest {
             awaitReady()
             viewModel.onEvent(HomeEvent.EditFavouritesRequested)
             assertTrue(awaitReady().editingFavourites)
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
             assertFalse(awaitReady().editingFavourites)
         }
     }

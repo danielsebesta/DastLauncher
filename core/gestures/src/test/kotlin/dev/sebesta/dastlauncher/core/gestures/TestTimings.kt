@@ -7,14 +7,7 @@ internal val TestTimings = PlatformTimings(
     doubleTapSlopDp = 20f,
 )
 
-internal fun emptySpace(
-    canScrollUp: Boolean = false,
-    canScrollDown: Boolean = false,
-): GestureTouchContext = GestureTouchContext(
-    origin = TouchOrigin.EmptySpace,
-    canScrollUp = canScrollUp,
-    canScrollDown = canScrollDown,
-)
+internal fun emptySpace(): GestureTouchContext = GestureTouchContext(origin = TouchOrigin.EmptySpace)
 
 internal fun HomeGestureRecognizer.swipeUp(
     distanceDp: Float,
@@ -28,7 +21,6 @@ internal fun HomeGestureRecognizer.swipeUp(
         xDp = 40f,
         yDp = startY - distanceDp,
         timeMs = 100L,
-        velocityXDpPerS = 0f,
         velocityYDpPerS = -releaseSpeedDpPerS,
     )
 }
@@ -45,7 +37,6 @@ internal fun HomeGestureRecognizer.swipeDown(
         xDp = 40f,
         yDp = startY + distanceDp,
         timeMs = 100L,
-        velocityXDpPerS = 0f,
         velocityYDpPerS = releaseSpeedDpPerS,
     )
 }

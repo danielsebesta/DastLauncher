@@ -14,7 +14,4 @@
     <item quantity="other">יותר מ-%1$s התראות</item>
   </plurals>
   <string name="designsystem_notification_count_capped">\u2066%1$s+\u2069</string>
-  <string name="designsystem_state_expanded">מורחב</string>
-  <string name="designsystem_state_collapsed">מכווץ</string>
-  <string name="designsystem_refreshing">מרענן</string>
 </resources>

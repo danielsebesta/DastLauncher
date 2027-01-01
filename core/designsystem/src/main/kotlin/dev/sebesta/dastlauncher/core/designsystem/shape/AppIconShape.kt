@@ -1,18 +1,18 @@
 package dev.sebesta.dastlauncher.core.designsystem.shape
 
-enum class AppIconShape(val key: String, val isExpressive: Boolean = false) {
+enum class AppIconShape(val key: String) {
     System("system"),
     Circle("circle"),
     Squircle("squircle"),
     RoundedSquare("rounded_square"),
     Square("square"),
     Teardrop("teardrop"),
-    Cookie4("cookie4", isExpressive = true),
-    Cookie7("cookie7", isExpressive = true),
-    Clover4("clover4", isExpressive = true),
-    Arch("arch", isExpressive = true),
-    SoftBurst("soft_burst", isExpressive = true),
-    Pebble("pebble", isExpressive = true),
+    Cookie4("cookie4"),
+    Cookie7("cookie7"),
+    Clover4("clover4"),
+    Arch("arch"),
+    SoftBurst("soft_burst"),
+    Pebble("pebble"),
     ;
 
     companion object {

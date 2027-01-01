@@ -30,6 +30,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import dev.sebesta.dastlauncher.core.ui.R as UiR
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
@@ -208,8 +209,8 @@ class AppSheetPageTest {
     fun theAppSheetNeverShowsTheNotificationAccessPrompt() {
         show(app(notificationAccessOff = true))
 
-        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access)).assertDoesNotExist()
-        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access_allow)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(UiR.string.ui_notification_access_card)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(UiR.string.ui_notification_access_allow)).assertDoesNotExist()
     }
 
     @Test

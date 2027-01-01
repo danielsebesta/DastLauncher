@@ -117,21 +117,19 @@ class AppIndexBuilderPrivateSpaceTest {
     }
 
     @Test
-    fun `the system hide when locked flag wins over the stored preference`() {
+    fun `the system hide when locked flag is passed on`() {
         val systemHidden = privateLocked.copy(isHiddenWhenLocked = true)
         val systemShown = privateLocked.copy(isHiddenWhenLocked = false)
 
-        fun hiddenOf(profile: PlatformProfile, preference: Boolean) = builder().build(
+        fun hiddenOf(profile: PlatformProfile) = builder().build(
             profiles = listOf(personal, profile),
             activities = activities(),
             isHomeApp = true,
-            hideWhenLocked = preference,
         ).privateSpace?.isHiddenWhenLocked
 
-        assertEquals(true, hiddenOf(systemHidden, preference = false))
-        assertEquals(false, hiddenOf(systemShown, preference = true))
-        assertEquals(true, hiddenOf(privateLocked, preference = true))
-        assertEquals(false, hiddenOf(privateLocked, preference = false))
+        assertEquals(true, hiddenOf(systemHidden))
+        assertEquals(false, hiddenOf(systemShown))
+        assertEquals(false, hiddenOf(privateLocked))
     }
 
     @Test

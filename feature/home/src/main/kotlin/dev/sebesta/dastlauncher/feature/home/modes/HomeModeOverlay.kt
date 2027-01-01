@@ -1,5 +1,3 @@
-@file:Suppress("TooManyFunctions")
-
 package dev.sebesta.dastlauncher.feature.home.modes
 
 import dev.sebesta.dastlauncher.core.model.ActiveMode

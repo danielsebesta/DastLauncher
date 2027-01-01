@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.minutesUntilScheduleLeaves
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.temporal.ChronoField
 import java.time.temporal.ChronoUnit
 
 internal fun ActiveMode.endsAt(
@@ -25,11 +26,9 @@ internal fun ActiveMode.endsAt(
 }
 
 private val LocalDateTime.minuteOfDay: Int
-    get() = hour * MINUTES_PER_HOUR + minute
+    get() = get(ChronoField.MINUTE_OF_DAY)
 
 private fun LocalDateTime.firstMomentIn(zone: ZoneId): Long {
     val skipped = zone.rules.getTransition(this)?.takeIf { it.isGap }
     return (skipped?.instant ?: atZone(zone).toInstant()).toEpochMilli()
 }
-
-private const val MINUTES_PER_HOUR = 60

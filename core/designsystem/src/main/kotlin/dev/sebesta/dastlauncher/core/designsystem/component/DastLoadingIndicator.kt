@@ -10,11 +10,9 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
@@ -25,26 +23,25 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 fun DastLoadingIndicator(
     contentDescription: String,
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.primary,
-    size: Dp = DefaultSize,
 ) {
+    val color = MaterialTheme.colorScheme.primary
     val semantics = Modifier.semantics { this.contentDescription = contentDescription }
     if (DastTheme.reducedMotion) {
         Box(
             modifier
                 .then(semantics)
-                .size(size)
+                .size(IndicatorSize)
                 .background(color, AppIconShape.Cookie7.toShape()),
         )
     } else {
         LoadingIndicator(
-            modifier = modifier.then(semantics).size(size),
+            modifier = modifier.then(semantics).size(IndicatorSize),
             color = color,
         )
     }
 }
 
-private val DefaultSize = 48.dp
+private val IndicatorSize = 48.dp
 
 @Preview
 @Composable

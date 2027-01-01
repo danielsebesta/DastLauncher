@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -61,8 +62,7 @@ internal fun ShortcutSheetHost(
             onOverlay = { overlay = it },
         )
     }
-    val activeOverlay = overlay
-    if (activeOverlay != null) {
+    RetainedSheet(overlay) { activeOverlay ->
         ShortcutOverlaySheet(
             overlay = activeOverlay,
             content = content,
@@ -94,7 +94,7 @@ internal fun ShortcutSheetHost(
             onNewFolder = { namingFolder = true },
         )
     }
-    if (namingFolder) {
+    RetainedSheet(visible = namingFolder) {
         NewFolderSheet(
             environment = environment,
             onEvent = onEvent,

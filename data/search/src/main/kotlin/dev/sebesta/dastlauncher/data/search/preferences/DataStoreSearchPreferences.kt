@@ -4,16 +4,15 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
+import dev.sebesta.dastlauncher.core.datastore.isStored
+import dev.sebesta.dastlauncher.core.datastore.readableData
 import dev.sebesta.dastlauncher.data.search.SearchScope
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
-import java.io.IOException
 import javax.inject.Inject
 
 internal class DataStoreSearchPreferences @Inject constructor(
@@ -37,11 +36,10 @@ internal class DataStoreSearchPreferences @Inject constructor(
     init {
         val flags = listOf(autoLaunchFlag, contactsFlag, calculatorFlag, suggestionsFlag)
         scope.launch {
-            store.data
-                .catch { cause -> if (cause is IOException) emit(emptyPreferences()) else throw cause }
+            store.readableData()
                 .collect { preferences ->
                     flags.forEach { it.readFrom(preferences) }
-                    loaded.complete(Unit)
+                    if (preferences.isStored) loaded.complete(Unit)
                 }
         }
     }

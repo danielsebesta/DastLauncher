@@ -13,7 +13,6 @@ import javax.inject.Singleton
 @Singleton
 internal class EnabledListenerAccess @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val listener: ListenerComponentProvider,
 ) : NotificationAccess {
     private val enabled = MutableStateFlow(isEnabled())
 
@@ -24,7 +23,7 @@ internal class EnabledListenerAccess @Inject constructor(
     }
 
     override fun rebind() {
-        NotificationListenerService.requestRebind(listener.component)
+        NotificationListenerService.requestRebind(NotificationAccessPages.component(context))
     }
 
     private fun isEnabled(): Boolean =

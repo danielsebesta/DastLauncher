@@ -12,6 +12,7 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Under the date, Home shows when the current mode ends, for example "Detox until 2:00 PM". Tap it to change the mode.
 - Before you leave a mode that hides apps, DastLauncher pauses for a breath, on Home and in Settings.
 - You can resize the widget in an app's popup or in a folder. Hold it and choose Resize.
+- Settings > Clock & header has the Calendar and battery percentage switches, and settings search finds them.
 
 ### Changed
 - The pause before an app opens is a real breathing exercise: a flower opens and closes, and you feel the breath as soft taps. It can no longer be skipped.
@@ -20,6 +21,16 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - Modes have a "No mode" choice. It shows the normal Home until the next mode starts, even during a schedule.
 - "Automatic" is now called "Follow schedule" or "Follow Do Not Disturb", and shows only when a mode uses one of them.
 - The widget in an app's popup or in a folder fills the width of the card.
+- Settings, menus and sheets have fewer captions that only repeat the title, and their rows look the same everywhere.
+- The menu you open from the clock is called "Clock & header". "Go to favorites" is gone from it, because it did nothing there.
+- A widget's options have one Configure row instead of two that opened the same screen.
+- Search commands such as /settings run at once, without a question first.
+- Search shows filter chips only when there is something to filter.
+- The setup guide is shorter, and the tip cards on Home are gone.
+- Calmer motion: numbers in the header change in place, pictures stand still, and mode settings fade like the other pages.
+- The keyboard comes up together with Search, and Search keeps the speed of your swipe.
+- Taps on the clock, the lines under it and notification rules no longer vibrate.
+- With animations set to half speed in the developer options, DastLauncher keeps its motion. Only 0 turns it off.
 
 ### Fixed
 - Search no longer opens by itself when a mode with its own background starts or ends.
@@ -27,6 +38,10 @@ All notable changes to DastLauncher are documented in this file. The format foll
 - The list of modes says when a focus timer ends. Before, it said the mode stays on until you change it.
 - Quick actions and web apps in a folder show their own icon, not a letter.
 - The Home button closes the pause before opening an app, like any other window on Home.
+- The keyboard stays open while you type the name of a mode.
+- While you reorder favorites, the other rows glide out of the way and the row you drop settles in its place.
+- The music card and the headphones card open smoothly instead of pushing your favorites down at once.
+- Sheets slide away when you tap a button in them, not only when you swipe them down.
 
 ## [0.2.1] - 2026-12-31
 

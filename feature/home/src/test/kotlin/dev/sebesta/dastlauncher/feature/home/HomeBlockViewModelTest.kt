@@ -36,7 +36,7 @@ class HomeBlockViewModelTest {
             assertFalse(awaitReady().movingBlock)
             viewModel.onEvent(HomeBlockEvent.MoveRequested)
             assertTrue(awaitReady().movingBlock)
-            viewModel.onEvent(HomeEvent.HomePressed)
+            viewModel.onHomePressed()
             assertFalse(awaitReady().movingBlock)
         }
     }

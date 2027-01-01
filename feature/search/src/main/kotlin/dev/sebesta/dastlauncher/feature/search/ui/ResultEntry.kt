@@ -17,7 +17,7 @@ internal fun SearchUiState.resultEntries(reverse: Boolean): List<ResultEntry> {
         val heading = entries.firstOrNull()?.takeIf { it.item.isHeading() }
         if (reverse && heading != null) entries.drop(1) + heading else entries
     }
-    val filters = if (body !is SearchBody.Idle && filters.isNotEmpty()) {
+    val filters = if (body !is SearchBody.Idle && (filters.size > 1 || selectedFilter != null)) {
         listOf(ResultItem.Filters(filters, selectedFilter))
     } else {
         emptyList()

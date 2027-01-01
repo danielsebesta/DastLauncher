@@ -4,11 +4,11 @@
   <string name="usagebreaker_finished">Możesz już otworzyć aplikację %1$s</string>
   <string name="usagebreaker_breathe_in">Wdech</string>
   <string name="usagebreaker_breathe_out">Wydech</string>
-  <string name="usagebreaker_open">Otwórz aplikację</string>
-  <string name="usagebreaker_waiting">Dostępne za %1$d s</string>
   <string name="usagebreaker_not_now">Nie teraz</string>
   <string name="usagebreaker_leave_title">Chwila przed wyjściem z trybu %1$s</string>
   <string name="usagebreaker_leave_finished">Możesz już wyjść z trybu %1$s</string>
+  <string name="usagebreaker_open">Otwórz aplikację</string>
+  <string name="usagebreaker_waiting">Dostępne za %1$d s</string>
   <string name="usagebreaker_leave">Wyjdź z trybu</string>
   <string name="usagebreaker_stay">Zostań w trybie</string>
 </resources>

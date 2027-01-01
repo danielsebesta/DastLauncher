@@ -27,7 +27,7 @@ internal fun GestureDemoRow(entry: SearchableSetting, content: @Composable () ->
     val title = stringResource(entry.title)
     SettingsCardGroup {
         setting(entry) {
-            SettingsNavigationRow(title = title, onClick = { open = true }, showChevron = true)
+            SettingsNavigationRow(title = title, onClick = { open = true })
         }
     }
     if (open) {

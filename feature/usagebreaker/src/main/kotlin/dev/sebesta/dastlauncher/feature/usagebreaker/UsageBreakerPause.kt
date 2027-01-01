@@ -11,10 +11,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
-import dev.sebesta.dastlauncher.core.designsystem.motion.rememberReducedMotion
 import dev.sebesta.dastlauncher.core.designsystem.systembars.RequestSystemBarBackdrop
 import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarBackdrop
 import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarLayer
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreakerCountdown
 import dev.sebesta.dastlauncher.feature.usagebreaker.logic.TapStrength
 import kotlin.time.Duration
@@ -28,7 +28,7 @@ fun UsageBreakerPause(
     pauseLength: Duration = BreakerCountdown.DEFAULT_DURATION,
     reason: PauseReason = PauseReason.OpenApp,
 ) {
-    val reducedMotion = rememberReducedMotion()
+    val reducedMotion = DastTheme.reducedMotion
     val countdown = remember(appLabel, pauseLength, reason) { BreakerCountdown(duration = pauseLength) }
     val motion = remember(countdown, reducedMotion) { CountdownMotion(countdown, reducedMotion) }
     val haptics by rememberUpdatedState(rememberDastHaptics())

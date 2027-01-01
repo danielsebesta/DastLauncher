@@ -8,10 +8,6 @@ internal object SwipeArming {
             return GestureFeedback.None
         }
         val direction = if (dy < 0f) ConfigurableGesture.SwipeUp else ConfigurableGesture.SwipeDown
-        if (scrollBlocks(pointer.context, direction)) {
-            pointer.consumed = true
-            return GestureFeedback.None
-        }
         return updateArming(pointer, abs(dy), GestureThresholds.VERTICAL_DISTANCE_DP, direction)
     }
 

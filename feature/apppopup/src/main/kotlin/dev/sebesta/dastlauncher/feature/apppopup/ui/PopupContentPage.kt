@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -7,6 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -26,32 +30,43 @@ internal fun PopupContentPage(
             header = HeaderModel(title = stringResource(R.string.apppopup_popup_content)),
             onClose = onCancel,
         )
-        Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.Large)) {
-            SettingsSwitchRow(
-                title = stringResource(R.string.apppopup_popup_widget),
-                summary = stringResource(R.string.apppopup_popup_widget_summary),
-                checked = choice.shows(PopupContentBlock.Widget),
-                onCheckedChange = { onChoice(choice.withVisible(PopupContentBlock.Widget, it).hidden) },
-            )
-            SettingsSwitchRow(
-                title = stringResource(R.string.apppopup_popup_notifications),
-                summary = stringResource(R.string.apppopup_popup_notifications_summary),
-                checked = choice.shows(PopupContentBlock.Notifications),
-                onCheckedChange = { onChoice(choice.withVisible(PopupContentBlock.Notifications, it).hidden) },
-            )
-            SettingsSwitchRow(
-                title = stringResource(R.string.apppopup_popup_shortcuts),
-                summary = stringResource(R.string.apppopup_popup_shortcuts_summary),
-                checked = choice.shows(PopupContentBlock.Shortcuts),
-                onCheckedChange = { onChoice(choice.withVisible(PopupContentBlock.Shortcuts, it).hidden) },
-            )
+        Column(
+            modifier = Modifier.padding(
+                horizontal = Spacing.Large,
+            ).padding(top = Spacing.Small, bottom = Spacing.Large),
+            verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+        ) {
+            SegmentedCardGroup {
+                blockSwitch(R.string.apppopup_popup_widget, PopupContentBlock.Widget, choice, onChoice)
+                blockSwitch(R.string.apppopup_popup_notifications, PopupContentBlock.Notifications, choice, onChoice)
+                blockSwitch(R.string.apppopup_popup_shortcuts, PopupContentBlock.Shortcuts, choice, onChoice)
+            }
+            if (!choice.isDefault) {
+                SegmentedCardGroup {
+                    item {
+                        SettingsNavigationRow(
+                            title = stringResource(R.string.apppopup_popup_content_reset),
+                            onClick = { onChoice(emptySet()) },
+                        )
+                    }
+                }
+            }
         }
-        if (!choice.isDefault) {
-            PopupRow(
-                label = stringResource(R.string.apppopup_popup_content_reset),
-                click = RowClick(onClick = { onChoice(emptySet()) }),
-            )
-        }
+    }
+}
+
+private fun SegmentedCardGroupScope.blockSwitch(
+    titleRes: Int,
+    block: PopupContentBlock,
+    choice: PopupContentChoice,
+    onChoice: (Set<PopupContentBlock>) -> Unit,
+) {
+    item {
+        SettingsSwitchRow(
+            title = stringResource(titleRes),
+            checked = choice.shows(block),
+            onCheckedChange = { onChoice(choice.withVisible(block, it).hidden) },
+        )
     }
 }
 

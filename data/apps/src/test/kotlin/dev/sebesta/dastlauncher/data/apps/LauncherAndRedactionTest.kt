@@ -2,8 +2,6 @@ package dev.sebesta.dastlauncher.data.apps
 
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -94,12 +92,6 @@ class LauncherAndRedactionTest {
         } catch (expected: CancellationException) {
             assertEquals("cancelled", expected.message)
         }
-    }
-
-    @Test
-    fun `the private space defaults offer and do nothing`() = runTest {
-        assertFalse(PrivateSpaceActions.None.offersSettings)
-        assertFalse(DefaultPrivateSpaceHidePreference().hideWhenLocked.first())
     }
 
     @Test

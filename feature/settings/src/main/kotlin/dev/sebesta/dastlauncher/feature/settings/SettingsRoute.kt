@@ -14,7 +14,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.feature.glance.CalendarPermissionEffect
 import dev.sebesta.dastlauncher.feature.glance.GlanceEvent
+import dev.sebesta.dastlauncher.feature.glance.GlanceUiState
 import dev.sebesta.dastlauncher.feature.glance.GlanceViewModel
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.GlanceBluetoothSettings
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.GlanceClockStylePicker
@@ -56,7 +58,7 @@ fun SettingsRoute(
     val currentOnRestart by rememberUpdatedState(onRestart)
     var choosingClockStyle by rememberSaveable { mutableStateOf(false) }
     SettingsScreen(
-        state = uiState.withSteps(glanceState.steps),
+        state = uiState.withHeader(glanceState),
         onEvent = { event ->
             when (event) {
                 is SettingsEvent.HomeAppEvent -> event.open(currentOnOpenHomeSettings, currentOnTryHome)
@@ -102,9 +104,15 @@ fun SettingsRoute(
         onEvent = glanceViewModel::onEvent,
         onDismiss = { choosingClockStyle = false },
     )
+    CalendarPermissionEffect(glanceState.calendarPermissionToAsk, glanceViewModel::onEvent)
     StepsPermissionEffect(glanceState.stepsPermissionToAsk, glanceViewModel::onEvent)
     whatsNew?.let { WhatsNewSheet(it, onClose = whatsNewViewModel::close) }
 }
+
+private fun SettingsUiState.withHeader(glance: GlanceUiState): SettingsUiState = withSteps(glance.steps).copy(
+    nextEvent = glance.nextEvent,
+    batteryPercentage = glance.batteryPercentage,
+)
 
 private fun SettingsEvent.HomeAppEvent.open(settings: () -> Unit, trial: () -> Unit) = when (this) {
     SettingsEvent.OpenHomeSettingsRequested -> settings()
@@ -113,6 +121,8 @@ private fun SettingsEvent.HomeAppEvent.open(settings: () -> Unit, trial: () -> U
 
 private fun SettingsEvent.glanceEvent(): GlanceEvent? = when (this) {
     SettingsEvent.BluetoothDeviceRequested -> GlanceEvent.BluetoothSheetOpened
+    is SettingsEvent.NextEventChanged -> GlanceEvent.NextEventChanged(on)
+    is SettingsEvent.BatteryPercentageChanged -> GlanceEvent.BatteryPercentageChanged(on)
     is SettingsEvent.StepsChanged -> GlanceEvent.StepsEnabledChanged(on)
     is SettingsEvent.WeatherEnabledChanged -> GlanceEvent.WeatherEnabledChanged(on)
     is SettingsEvent.WeatherProviderSelected -> GlanceEvent.WeatherProviderChanged(packageName)

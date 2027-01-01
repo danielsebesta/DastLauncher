@@ -33,7 +33,6 @@
   <string name="apppopup_reset_icon">Reset icon</string>
   <string name="apppopup_change_icon">Change icon</string>
   <string name="apppopup_adjust_icon">Adjust icon</string>
-  <string name="apppopup_adjust_icon_summary">Invert the colors, resize the icon, or choose another version</string>
   <string name="apppopup_adjust_source_automatic">Automatic</string>
   <string name="apppopup_adjust_source_symbol">Symbol only</string>
   <string name="apppopup_adjust_source_whole">Whole icon</string>
@@ -72,13 +71,10 @@
   <string name="apppopup_notice_never">Hidden everywhere. Find it in Settings › Home screen › Hidden apps</string>
   <string name="apppopup_notice_shown">Shown everywhere</string>
   <string name="apppopup_notice_removed_favourite">Removed from favorites</string>
-  <string name="apppopup_notice_folder_deleted">Folder deleted</string>
-  <string name="apppopup_notice_unavailable">%1$s is no longer available</string>
   <string name="apppopup_notice_shortcut_unavailable">This shortcut is no longer available</string>
   <string name="apppopup_row_popup_title">Notifications and shortcuts for %1$s</string>
   <string name="apppopup_more_options">More options</string>
   <string name="apppopup_nothing_to_show">Nothing to show</string>
-  <string name="apppopup_widget_invitation">Pick any widget to show here.</string>
   <string name="apppopup_heading_silent">Silent</string>
   <string name="apppopup_dismiss_notification">Dismiss</string>
   <string name="apppopup_clear_all">Clear all</string>
@@ -101,15 +97,11 @@
   <string name="apppopup_music_app">Music app</string>
   <string name="apppopup_music_app_summary">Suggest this app when headphones connect</string>
   <string name="apppopup_pause_before_opening">Pause before opening</string>
-  <string name="apppopup_pause_before_opening_summary">Adds a short delay</string>
   <string name="apppopup_dont_suggest">Don\'t suggest this app</string>
   <string name="apppopup_popup_content">App menu items</string>
   <string name="apppopup_popup_widget">Widget</string>
-  <string name="apppopup_popup_widget_summary">Pinned widget for this app</string>
   <string name="apppopup_popup_notifications">Notifications</string>
-  <string name="apppopup_popup_notifications_summary">Active notifications</string>
   <string name="apppopup_popup_shortcuts">Shortcuts</string>
-  <string name="apppopup_popup_shortcuts_summary">App shortcuts</string>
   <string name="apppopup_popup_content_reset">Reset to default</string>
   <string name="apppopup_pin_failed">Couldn\'t update shortcut</string>
   <plurals name="apppopup_screen_time_minutes">
@@ -125,9 +117,6 @@
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">1–2 letters</string>
   <string name="apppopup_monogram_apply">Use monogram</string>
-  <string name="apppopup_notification_access">Turn on notification access to see notifications here</string>
-  <string name="apppopup_notification_access_allow">Allow</string>
-  <string name="apppopup_notification_access_not_now">Not now</string>
   <string name="apppopup_notification_dismissed">Notification dismissed</string>
   <string name="apppopup_cant_dismiss">Can\'t dismiss</string>
   <plurals name="apppopup_member_count">

@@ -9,9 +9,5 @@ internal class IntList(capacity: Int = 16) {
         values[size++] = value
     }
 
-    fun setLast(value: Int) {
-        if (size > 0) values[size - 1] = value
-    }
-
     fun toArray(): IntArray = values.copyOf(size)
 }

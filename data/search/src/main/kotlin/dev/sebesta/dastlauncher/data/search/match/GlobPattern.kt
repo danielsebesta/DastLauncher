@@ -9,19 +9,16 @@ internal class GlobPattern private constructor(
 ) {
     private val isWholeName = anchoredStart && anchoredEnd && segments.size == 1
 
-    fun match(name: String): List<IntRange>? =
-        if (segments.isEmpty()) emptyList<IntRange>().takeIf { name.isEmpty() } else matchSegments(name)
-
-    private fun matchSegments(name: String): List<IntRange>? {
+    fun startOfMatch(name: String): Int? {
         if (isWholeName && name.length != segments[0].length) return null
-        val spans = ArrayList<IntRange>(segments.size)
+        var start = 0
         var from = 0
         for ((index, segment) in segments.withIndex()) {
             val at = locate(name, segment, index, from) ?: return null
-            if (segment.isNotEmpty()) spans += at until at + segment.length
+            if (index == 0) start = at
             from = at + segment.length
         }
-        return spans
+        return start
     }
 
     private fun locate(name: String, segment: String, index: Int, from: Int): Int? = when {

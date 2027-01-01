@@ -38,7 +38,7 @@ internal fun AppSheetActionGroup(
             selected = if (favouriteSelected) SheetAction.RemoveFavourite else SheetAction.AppInfo,
             onSelect = onAction,
             kind = { action -> action.tileKind() },
-            label = { it.tileLabel(appName) },
+            label = { it.tileLabel() },
             modifier = modifier.semantics {
                 customActions = spoken.map { (action, label) ->
                     CustomAccessibilityAction(label) {

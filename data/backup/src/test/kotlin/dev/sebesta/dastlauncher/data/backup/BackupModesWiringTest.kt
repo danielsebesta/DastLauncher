@@ -109,7 +109,6 @@ class BackupModesWiringTest {
     private fun request(stored: StoredLauncherData): ExportRequest = ExportRequest(
         appVersion = "1.0.0",
         writtenOn = LocalDate.of(2026, 12, 18),
-        includeUsageHistory = false,
         settings = BackupSettings(),
         webSearch = document().webSearch,
         stored = stored,

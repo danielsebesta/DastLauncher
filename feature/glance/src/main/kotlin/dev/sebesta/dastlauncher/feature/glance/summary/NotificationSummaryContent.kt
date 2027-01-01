@@ -68,7 +68,6 @@ internal fun NotificationSummaryContent(
 
                 state.groups.isEmpty() -> EmptyState(
                     title = stringResource(R.string.glance_summary_empty_title),
-                    message = stringResource(R.string.glance_summary_empty_message),
                     backdrop = Backdrop.Surface,
                     illustration = Illustration.NoNotifications,
                 )

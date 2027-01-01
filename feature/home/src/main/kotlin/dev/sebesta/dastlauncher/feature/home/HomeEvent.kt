@@ -12,10 +12,9 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
+import java.time.Duration
 
 sealed interface HomeEvent {
-    data object HomePressed : HomeEvent
-
     data object OpenSearchRequested : HomeEvent
 
     data object CameraRequested : HomeEvent
@@ -66,7 +65,7 @@ sealed interface HomeEvent {
 
     data object ModeSwitcherDismissed : HomeEvent
 
-    data class ModeChosen(val modeId: String?, val duration: java.time.Duration? = null) : HomeEvent
+    data class ModeChosen(val modeId: String?, val duration: Duration? = null) : HomeEvent
 
     data object ModeBoundaryReached : HomeEvent
 

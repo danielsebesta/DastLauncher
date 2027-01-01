@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.data.search.typed
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -34,7 +33,12 @@ class WebEngineTest {
             ),
             WebEngine.Defaults.map { it.name },
         )
-        assertTrue(WebEngine.Defaults.filter { it.address != null }.all { WebEngine.isValidAddress(it.address!!) })
+        assertTrue(
+            WebEngine.Defaults.filter { it.address != null }.all {
+                it.address!!.split(WebEngine.PLACEHOLDER).size ==
+                    2
+            },
+        )
     }
 
     @Test
@@ -65,15 +69,5 @@ class WebEngineTest {
     @Test
     fun `the system web search takes the text itself`() {
         assertNull(WebEngine.byId("system")!!.urlFor("kočka"))
-    }
-
-    @Test
-    fun `a custom engine needs http or https and the placeholder exactly once`() {
-        assertTrue(WebEngine.isValidAddress("https://example.com/?q={query}"))
-        assertTrue(WebEngine.isValidAddress("http://example.com/{query}"))
-        assertFalse(WebEngine.isValidAddress("https://example.com/"))
-        assertFalse(WebEngine.isValidAddress("https://example.com/{query}/{query}"))
-        assertFalse(WebEngine.isValidAddress("ftp://example.com/{query}"))
-        assertFalse(WebEngine.isValidAddress("example.com/{query}"))
     }
 }

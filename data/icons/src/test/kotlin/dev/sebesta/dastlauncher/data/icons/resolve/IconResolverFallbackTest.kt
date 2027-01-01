@@ -28,17 +28,4 @@ class IconResolverFallbackTest {
 
         assertEquals(ResolvedIcon.PackDrawable(PACK_LOW, LOW_ICON), resolvePacks(high, low))
     }
-
-    @Test
-    fun `a missing static drawable does not hide the app calendar series`() {
-        val high = IconPackCatalog(
-            packageName = PACK_HIGH,
-            items = listOf(IconPackCatalog.Item(component(SAMPLE_PACKAGE, SAMPLE_CLASS), GONE_DRAWABLE)),
-        )
-
-        assertEquals(
-            ResolvedIcon.AppCalendarDrawable(SAMPLE_PACKAGE, DAY_PREFIX + FIRST_DAY),
-            resolvePacks(high, appCalendar = appSeries()),
-        )
-    }
 }

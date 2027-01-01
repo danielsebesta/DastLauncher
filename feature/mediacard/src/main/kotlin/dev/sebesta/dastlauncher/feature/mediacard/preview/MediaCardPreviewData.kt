@@ -21,7 +21,6 @@ internal object MediaCardPreviewData {
         MediaCardState(
             title = "Midnight City",
             artist = "M83",
-            showAlbumArt = true,
             albumArt = null,
             progress = MediaCardProgress(positionMs = 95_000, durationMs = 240_000),
             transport = transport,

@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -131,6 +132,23 @@ class HomeInteractiveMotionTest {
         compose.waitForIdle()
         assertEquals(restTop, rowTop("Phone"), 1f)
         compose.onNodeWithTag(HomeTestTags.HOME_REST_LAYER).assertDoesNotExist()
+    }
+
+    @Test
+    fun homeSlowsDownBeforeItArrivesFromAbove() {
+        show()
+        openListAt(3f)
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+
+        val tops = mutableListOf<Float>()
+        while (compose.onAllNodesWithTag(HomeTestTags.HOME_REST_LAYER).fetchSemanticsNodes().isNotEmpty()) {
+            tops += compose.onNodeWithTag(HomeTestTags.HOME_REST_LAYER).fetchSemanticsNode().boundsInRoot.top
+            compose.mainClock.advanceTimeByFrame()
+        }
+        val steps = tops.zipWithNext { before, after -> after - before }
+
+        assertTrue(steps.toString(), steps.last() < steps.max() / 3)
     }
 
     @Test

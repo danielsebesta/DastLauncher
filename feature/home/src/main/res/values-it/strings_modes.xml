@@ -5,7 +5,6 @@
   <string name="home_mode_pinned">Hai fissato la modalità %1$s. Scegli «Nessuna modalità» per usare i tag NFC.</string>
   <string name="home_mode_switcher">Modalità: %1$s</string>
   <string name="home_mode_switcher_title">Modalità</string>
-  <string name="home_mode_automatic_summary">Le modalità cambiano automaticamente</string>
   <string name="home_mode_active">Attiva</string>
   <string name="home_mode_active_manual">Attiva, impostata manualmente</string>
   <string name="home_mode_active_until">Attiva fino alle ore %1$s</string>
@@ -13,13 +12,6 @@
   <string name="home_mode_active_dnd">Attiva, Non disturbare</string>
   <string name="home_mode_active_schedule">Attiva, pianificata</string>
   <string name="home_mode_pinned_summary">Resta attiva finché non la cambi</string>
-  <string name="mode_lifecycle_on">Modalità %1$s attiva</string>
-  <string name="mode_lifecycle_on_pinned">Modalità %1$s attiva, impostata manualmente</string>
-  <string name="mode_lifecycle_on_nfc">Modalità %1$s attiva, tag NFC</string>
-  <string name="mode_lifecycle_on_dnd">Modalità %1$s attiva, Non disturbare</string>
-  <string name="mode_lifecycle_on_schedule">Modalità %1$s attiva, pianificata</string>
-  <string name="mode_lifecycle_kept_pinned">Hai fissato la modalità %1$s. Scegli «Nessuna modalità» per usare i tag NFC.</string>
-  <string name="mode_lifecycle_unknown_tag">Nessuna modalità è associata a questo tag</string>
   <string name="home_mode_none">Nessuna modalità</string>
   <string name="home_mode_none_summary">Fino all\'inizio della prossima modalità</string>
   <string name="home_mode_follow_schedule">Segui gli orari</string>

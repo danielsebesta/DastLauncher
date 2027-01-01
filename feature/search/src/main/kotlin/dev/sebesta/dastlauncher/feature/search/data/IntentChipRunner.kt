@@ -1,13 +1,13 @@
 package dev.sebesta.dastlauncher.feature.search.data
 
 import android.app.SearchManager
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.ContactsContract
 import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.common.tryStartActivity
 import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
@@ -19,14 +19,8 @@ internal class IntentChipRunner @Inject constructor(
 ) : ChipRunner {
     override fun run(chip: ActionChip): Boolean = start(intentFor(chip)) || fallbackFor(chip)?.let(::start) == true
 
-    private fun start(intent: Intent): Boolean = try {
-        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        true
-    } catch (_: ActivityNotFoundException) {
-        false
-    } catch (_: SecurityException) {
-        false
-    }
+    private fun start(intent: Intent): Boolean =
+        context.tryStartActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 
     private fun fallbackFor(chip: ActionChip): Intent? =
         (chip as? ActionChip.Web)?.takeIf { it.url == null }?.let {

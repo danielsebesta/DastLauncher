@@ -8,6 +8,5 @@ internal data class IconResolveRequest(
     val apiLevel: Int,
     val platformHasMonochrome: Boolean = false,
     val packs: List<IconPackCatalog> = emptyList(),
-    val appCalendar: AppCalendarSeries? = null,
     val dayOfMonth: Int,
 )

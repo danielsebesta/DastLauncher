@@ -19,7 +19,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -37,7 +36,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
 import java.util.concurrent.TimeUnit
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as LibraryHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -62,7 +60,6 @@ class AppIndexRepositoryTest {
     private fun TestScope.repository(
         icons: AppIconLoader = RecordingAppIconLoader(),
         history: FakeLaunchHistory = FakeLaunchHistory(),
-        hideWhenLocked: Flow<Boolean> = MutableStateFlow(false),
     ): PlatformAppIndexRepository {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
@@ -75,7 +72,6 @@ class AppIndexRepositoryTest {
             scope,
             dispatcher,
             history,
-            hideWhenLocked,
         )
     }
 
@@ -110,7 +106,7 @@ class AppIndexRepositoryTest {
         customisation.value = customisationOf(
             labels = emptyList(),
             hidden = listOf(
-                HiddenApp(AppKey("mail", "mail.Main", LibraryProfileKind.Personal), LibraryHiddenLevel.Never),
+                HiddenApp(AppKey("mail", "mail.Main", LibraryProfileKind.Personal), HiddenLevel.Never),
             ),
         )
         advanceUntilIdle()
@@ -679,7 +675,6 @@ class AppIndexRepositoryTest {
             scope,
             dispatcher,
             FakeLaunchHistory(),
-            MutableStateFlow(false),
             failingStore,
         )
         advanceUntilIdle()

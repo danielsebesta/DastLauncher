@@ -7,8 +7,6 @@ internal class GestureScene(private val lesson: GestureLesson, private val time:
 
     val press: Float
         get() = when (lesson) {
-            GestureLesson.Tap -> span(0.18f, 0.24f) * (1f - span(0.3f, 0.36f))
-
             GestureLesson.Hold -> span(0.16f, 0.46f) * (1f - span(0.56f, 0.62f))
 
             GestureLesson.Swipe, GestureLesson.Reorder -> span(0.12f, 0.18f) *
@@ -17,9 +15,6 @@ internal class GestureScene(private val lesson: GestureLesson, private val time:
 
     val swipe: Float
         get() = if (lesson == GestureLesson.Swipe) span(0.2f, 0.42f) * (1f - span(0.46f, 0.56f)) else 0f
-
-    val window: Float
-        get() = if (lesson == GestureLesson.Tap) span(0.34f, 0.52f) * (1f - span(0.86f, 0.98f)) else 0f
 
     val popup: Float
         get() = if (lesson == GestureLesson.Swipe) span(0.4f, 0.54f) * (1f - span(0.9f, 0.98f)) else 0f
@@ -34,7 +29,6 @@ internal class GestureScene(private val lesson: GestureLesson, private val time:
 
     private val fingerLeaves: Float
         get() = when (lesson) {
-            GestureLesson.Tap -> 0.34f
             GestureLesson.Swipe -> 0.46f
             GestureLesson.Hold -> 0.58f
             GestureLesson.Reorder -> 0.7f

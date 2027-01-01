@@ -25,9 +25,13 @@ internal class FavouriteDragState {
 
     private var settling by mutableStateOf<Settling?>(null)
 
+    val landing = RowLanding()
+
     val armed: Boolean get() = draggedKey != null
 
     val dragging: Boolean get() = draggingState
+
+    val rowsMove: Boolean get() = dragging || landing.row != null
 
     fun order(keys: List<String>): List<String> = previewKeys ?: settling?.takeIf { it.from == keys }?.to ?: keys
 
@@ -45,6 +49,7 @@ internal class FavouriteDragState {
         baseKeys = stateKeys
         draggedKey = key
         previewKeys = keys
+        landing.end()
         translationY = 0f
         return true
     }
@@ -58,25 +63,34 @@ internal class FavouriteDragState {
         return abs(target - previousTarget)
     }
 
-    fun translationOf(key: String): Float = if (key == draggedKey && dragging) translationY else 0f
+    fun translationOf(key: String): Float =
+        if (key == draggedKey && dragging) translationY else landing.offsetOf(key)
 
-    fun isDragged(key: String): Boolean = key == draggedKey && dragging
+    fun liftOf(key: String): Float = when {
+        !isDragged(key) -> 0f
+        dragging -> 1f
+        else -> landing.lift
+    }
+
+    fun isDragged(key: String): Boolean = key == if (dragging) draggedKey else landing.row?.key
 
     fun commit(): Pair<String, String>? {
         val move = machine?.commit()?.let { (from, to) ->
             settling = Settling(baseKeys, previewOf(to))
             originalKeys[from] to originalKeys[to]
         }
-        clear()
+        release(landingDistance = translationY)
         return move
     }
 
     fun cancel() {
+        val displacement = machine?.displacementY ?: 0f
         machine?.cancel()
-        clear()
+        release(landingDistance = displacement)
     }
 
-    private fun clear() {
+    private fun release(landingDistance: Float) {
+        draggedKey?.let { landing.begin(it, landingDistance) }
         machine = null
         draggingState = false
         draggedKey = null

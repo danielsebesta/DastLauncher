@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
-import androidx.compose.material3.Text
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -64,7 +63,6 @@ class HomeHeaderTouchTest {
                             onEvent = { events += it },
                         )
                     },
-                    setupCards = { Text("Setup card") },
                 )
             }
         }
@@ -114,7 +112,9 @@ class HomeHeaderTouchTest {
         show(clockStyle)
 
         val headerBottom = slot().fetchSemanticsNode().boundsInRoot.bottom
-        val firstRow = compose.onNodeWithText("Setup card").fetchSemanticsNode().boundsInRoot.top
+        val firstRow = compose.onNodeWithText(
+            context.getString(R.string.home_not_home_message),
+        ).fetchSemanticsNode().boundsInRoot.top
 
         assertTrue("header ends at $headerBottom, the column starts at $firstRow", headerBottom <= firstRow)
     }

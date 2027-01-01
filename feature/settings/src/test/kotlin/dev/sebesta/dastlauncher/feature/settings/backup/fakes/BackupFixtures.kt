@@ -66,7 +66,6 @@ internal object BackupFixtures {
     fun exportRequest(writtenOn: LocalDate): ExportRequest = ExportRequest(
         appVersion = APP_VERSION,
         writtenOn = writtenOn,
-        includeUsageHistory = false,
         settings = settings,
         webSearch = webSearch,
         stored = StoredLauncherData(modes = listOf(BackupMode("car", "Car", nfcTagId = NFC_TAG_ID))),

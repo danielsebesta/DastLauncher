@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -70,7 +71,7 @@ internal fun PrivacySettingsPage(
             }
         }
     }
-    if (showPrivateSpaceExplanation) {
+    RetainedSheet(visible = showPrivateSpaceExplanation) {
         ExplanationSheet(onDismiss = { showPrivateSpaceExplanation = false }) {
             PrivateSpaceExplanation(
                 isHomeApp = state.isHomeApp,

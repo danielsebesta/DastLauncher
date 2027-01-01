@@ -170,31 +170,13 @@ class ClassifyNotificationVisibilityTest {
     }
 
     @Test
-    fun ongoingProgressWithoutShowOnHomeIsAppSheetOnlyButKeepsTheRing() {
+    fun ongoingProgressWithoutShowOnHomeIsAppSheetOnly() {
         val input = NotificationVisibilityInput(
             importance = NoticeImportance.DEFAULT,
             isOngoing = true,
-            hasActiveProgress = true,
             showOngoingOnHome = false,
         )
         assertEquals(NotificationVisibility.AppSheetOnly, classifyNotificationVisibility(input))
-        assertEquals(true, notificationShowsProgressRing(input))
-    }
-
-    @Test
-    fun progressOnADroppedOrMediaNoticeDoesNotDrawARing() {
-        assertEquals(
-            false,
-            notificationShowsProgressRing(
-                NotificationVisibilityInput(isBlankContent = true, hasActiveProgress = true),
-            ),
-        )
-        assertEquals(
-            false,
-            notificationShowsProgressRing(
-                NotificationVisibilityInput(hasMediaSession = true, hasActiveProgress = true),
-            ),
-        )
     }
 
     @Test
@@ -205,7 +187,6 @@ class ClassifyNotificationVisibilityTest {
                 NotificationVisibilityInput(
                     importance = NoticeImportance.DEFAULT,
                     isOngoing = true,
-                    hasActiveProgress = true,
                     showOngoingOnHome = true,
                 ),
             ),

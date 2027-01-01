@@ -52,7 +52,7 @@ class WidgetInvitationTest {
         compose.waitForIdle()
     }
 
-    private fun invitation() = compose.onNodeWithText(context.getString(R.string.apppopup_widget_invitation))
+    private fun invitation() = compose.onNodeWithText(context.getString(R.string.apppopup_add_widget))
 
     private fun nothing() = compose.onNodeWithText(context.getString(R.string.apppopup_nothing_to_show))
 

@@ -14,8 +14,6 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 interface UndoRestorePort {
     suspend fun restore(action: PendingUndoAction): Boolean
-
-    suspend fun committed(action: PendingUndoAction) = Unit
 }
 
 interface ShortcutUndoPort {
@@ -45,11 +43,6 @@ sealed interface HomePendingUndo {
         override fun toString(): String =
             "HomePendingUndo.Shortcut(profile=${key.profile}, removal=$removal, folders=${snapshot.folders.size})"
     }
-}
-
-enum class HomePendingUndoKind {
-    Model,
-    Shortcut,
 }
 
 sealed interface UndoOfferOutcome {
@@ -88,13 +81,6 @@ class UndoCoordinator(
     val label: String? get() = pendingLabel
 
     val plan: UndoSnackbarPlan? get() = pendingPlan
-
-    val pendingKind: HomePendingUndoKind?
-        get() = when (tracker.pendingAt(clockMs())?.action) {
-            is HomePendingUndo.Model -> HomePendingUndoKind.Model
-            is HomePendingUndo.Shortcut -> HomePendingUndoKind.Shortcut
-            null -> null
-        }
 
     fun remainingMs(): Long {
         val now = clockMs()
@@ -152,13 +138,6 @@ class UndoCoordinator(
         }
     }
 
-    suspend fun expire() {
-        tracker.expire(clockMs())?.let { committed ->
-            clearPending()
-            commit(committed)
-        }
-    }
-
     suspend fun dismiss() {
         tracker.dismiss()?.let { committed ->
             clearPending()
@@ -189,10 +168,7 @@ class UndoCoordinator(
     }
 
     private suspend fun commit(pending: HomePendingUndo) {
-        when (pending) {
-            is HomePendingUndo.Model -> port.committed(pending.action)
-            is HomePendingUndo.Shortcut -> shortcutPort.committed(pending.key, pending.snapshot)
-        }
+        if (pending is HomePendingUndo.Shortcut) shortcutPort.committed(pending.key, pending.snapshot)
     }
 
     private val HomePendingUndo.announcementKind: UndoAnnouncementKind

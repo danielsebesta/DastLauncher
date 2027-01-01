@@ -12,7 +12,6 @@
     <string name="settings_modes_weekend">Am Wochenende</string>
     <string name="settings_modes_every_day">Täglich</string>
     <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-    <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, endet am nächsten Morgen</string>
     <string name="settings_modes_nfc_bound">NFC-Tag</string>
     <string name="settings_modes_dnd">Bitte nicht stören</string>
     <string name="settings_mode_name">Name</string>
@@ -25,10 +24,6 @@
       <item quantity="other">%1$d Apps</item>
     </plurals>
     <string name="settings_mode_wallpaper">Hintergrund</string>
-    <string name="settings_mode_wallpaper_none">Keiner</string>
-    <string name="settings_mode_wallpaper_set">Wird verwendet, solange dieser Modus aktiv ist</string>
-    <string name="settings_mode_wallpaper_stays">Bleibt auch nach Ende des Modus erhalten</string>
-    <string name="settings_mode_wallpaper_clear">Entfernen</string>
     <string name="settings_mode_schedule">Zeitplan</string>
     <string name="settings_mode_schedule_start">Beginnt</string>
     <string name="settings_mode_schedule_end">Endet</string>
@@ -62,7 +57,6 @@
         <item quantity="one">%1$d App in einem Modus ist noch nicht installiert und bleibt im Modus.</item>
         <item quantity="other">%1$d Apps in Modi sind noch nicht installiert und bleiben in ihren Modi.</item>
     </plurals>
-    <string name="settings_modes_intro">Modi ändern Favoriten, ausgeblendete Apps und den Hintergrund.</string>
     <string name="settings_mode_app_work">Arbeit</string>
     <string name="settings_modes_scene_work">Arbeit</string>
     <string name="settings_modes_scene_evening">Abend</string>

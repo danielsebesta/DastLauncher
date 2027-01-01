@@ -33,7 +33,6 @@
   <string name="apppopup_reset_icon">Symbol zurücksetzen</string>
   <string name="apppopup_change_icon">Symbol ändern</string>
   <string name="apppopup_adjust_icon">Symbol anpassen</string>
-  <string name="apppopup_adjust_icon_summary">Farben umkehren, Größe ändern oder eine andere Symbolvariante wählen</string>
   <string name="apppopup_adjust_source_automatic">Automatisch</string>
   <string name="apppopup_adjust_source_symbol">Nur Zeichen</string>
   <string name="apppopup_adjust_source_whole">Ganzes Symbol</string>
@@ -72,13 +71,10 @@
   <string name="apppopup_notice_never">Überall ausgeblendet. Du findest die App unter Einstellungen › Startbildschirm › Ausgeblendete Apps</string>
   <string name="apppopup_notice_shown">Überall angezeigt</string>
   <string name="apppopup_notice_removed_favourite">Aus Favoriten entfernt</string>
-  <string name="apppopup_notice_folder_deleted">Ordner gelöscht</string>
-  <string name="apppopup_notice_unavailable">%1$s ist nicht mehr verfügbar</string>
   <string name="apppopup_notice_shortcut_unavailable">Diese Verknüpfung ist nicht mehr verfügbar</string>
   <string name="apppopup_row_popup_title">Benachrichtigungen und Verknüpfungen für %1$s</string>
   <string name="apppopup_more_options">Weitere Optionen</string>
   <string name="apppopup_nothing_to_show">Keine Inhalte für diese App</string>
-  <string name="apppopup_widget_invitation">Wähle ein beliebiges Widget, das hier erscheinen soll.</string>
   <string name="apppopup_heading_silent">Lautlos</string>
   <string name="apppopup_dismiss_notification">Verwerfen</string>
   <string name="apppopup_clear_all">Alle löschen</string>
@@ -101,15 +97,11 @@
   <string name="apppopup_music_app">Musik-App</string>
   <string name="apppopup_music_app_summary">Vorschlagen, wenn du Kopfhörer verbindest</string>
   <string name="apppopup_pause_before_opening">Vor dem Öffnen pausieren</string>
-  <string name="apppopup_pause_before_opening_summary">Fügt eine kurze Wartezeit hinzu</string>
   <string name="apppopup_dont_suggest">Diese App nicht vorschlagen</string>
   <string name="apppopup_popup_content">Inhalt des App-Menüs</string>
   <string name="apppopup_popup_widget">Widget</string>
-  <string name="apppopup_popup_widget_summary">Angeheftetes Widget dieser App</string>
   <string name="apppopup_popup_notifications">Benachrichtigungen</string>
-  <string name="apppopup_popup_notifications_summary">Aktive Benachrichtigungen</string>
   <string name="apppopup_popup_shortcuts">Verknüpfungen</string>
-  <string name="apppopup_popup_shortcuts_summary">Verknüpfungen der App</string>
   <string name="apppopup_popup_content_reset">Auf Standard zurücksetzen</string>
   <string name="apppopup_pin_failed">Verknüpfung konnte nicht aktualisiert werden</string>
   <plurals name="apppopup_screen_time_minutes">
@@ -125,9 +117,6 @@
   <string name="apppopup_heading_monogram">Monogramm</string>
   <string name="apppopup_monogram_hint">Ein oder zwei Buchstaben</string>
   <string name="apppopup_monogram_apply">Monogramm verwenden</string>
-  <string name="apppopup_notification_access">Aktiviere den Benachrichtigungszugriff, um Benachrichtigungen hier zu sehen</string>
-  <string name="apppopup_notification_access_allow">Zulassen</string>
-  <string name="apppopup_notification_access_not_now">Jetzt nicht</string>
   <string name="apppopup_notification_dismissed">Benachrichtigung verworfen</string>
   <string name="apppopup_cant_dismiss">Kann nicht verworfen werden</string>
   <plurals name="apppopup_member_count">

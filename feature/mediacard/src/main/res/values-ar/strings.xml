@@ -11,7 +11,6 @@
   <string name="media_card_progress_position">%1$s من %2$s</string>
   <string name="music_suggestion_title_wired">سماعات الرأس متصلة</string>
   <string name="music_suggestion_title_bluetooth">سماعات بلوتوث متصلة</string>
-  <string name="music_suggestion_message">هل تريد الاستماع في %1$s؟</string>
   <string name="music_suggestion_open">فتح %1$s</string>
   <string name="music_suggestion_dismiss_icon">تجاهل الاقتراح</string>
 </resources>

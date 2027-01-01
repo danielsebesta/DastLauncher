@@ -27,11 +27,13 @@ import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationAccess
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationRules
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSearchOptionPreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsStrings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeLibraryStore
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.entry
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.readyIndex
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -80,6 +82,8 @@ class SettingsViewModelTest {
         customFonts = FakeCustomFontStore(),
         deviceSdk = DeviceSdk { sdk },
         savedState = savedState,
+        notificationRules = FakeNotificationRules(),
+        library = FakeLibraryStore(),
     )
 
     @Test

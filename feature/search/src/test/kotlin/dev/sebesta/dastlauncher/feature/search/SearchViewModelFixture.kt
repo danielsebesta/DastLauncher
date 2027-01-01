@@ -1,29 +1,20 @@
 package dev.sebesta.dastlauncher.feature.search
 
 import androidx.lifecycle.SavedStateHandle
-import dev.sebesta.dastlauncher.core.model.AppIndex
-import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
-import dev.sebesta.dastlauncher.data.search.Availability
-import dev.sebesta.dastlauncher.data.search.ContactsPermission
 import dev.sebesta.dastlauncher.data.search.SearchResult
 import dev.sebesta.dastlauncher.data.search.SearchSource
-import dev.sebesta.dastlauncher.data.search.apps.usageKey
-import dev.sebesta.dastlauncher.data.search.match.MatchTier
-import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
-import dev.sebesta.dastlauncher.data.search.typed.TypedAction
-import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
-import dev.sebesta.dastlauncher.data.usage.UsageKey
-import dev.sebesta.dastlauncher.data.usage.UsageKind
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeActiveFocusMode
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactPhotoLoader
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeLauncherSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeMenuEngines
 import dev.sebesta.dastlauncher.feature.search.fakes.FakePrivateSpaceSettingsOpener
@@ -37,40 +28,17 @@ import dev.sebesta.dastlauncher.feature.search.fakes.FakeSwipeUpSearch
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSystemSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeWebPrivacy
 import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
-import dev.sebesta.dastlauncher.feature.search.fakes.WORK_SERIAL
 import dev.sebesta.dastlauncher.feature.search.fakes.app
-import dev.sebesta.dastlauncher.feature.search.fakes.appResult
-import dev.sebesta.dastlauncher.feature.search.fakes.booleanCalculation
-import dev.sebesta.dastlauncher.feature.search.fakes.calculation
-import dev.sebesta.dastlauncher.feature.search.fakes.contactResult
-import dev.sebesta.dastlauncher.feature.search.fakes.conversion
-import dev.sebesta.dastlauncher.feature.search.fakes.duckDuckGo
-import dev.sebesta.dastlauncher.feature.search.fakes.failedCalculation
 import dev.sebesta.dastlauncher.feature.search.fakes.indexOf
 import dev.sebesta.dastlauncher.feature.search.fakes.response
-import dev.sebesta.dastlauncher.feature.search.fakes.settingsResult
-import dev.sebesta.dastlauncher.feature.search.fakes.shortcutResult
-import dev.sebesta.dastlauncher.feature.search.fakes.typedValue
-import dev.sebesta.dastlauncher.feature.search.fakes.webResult
-import dev.sebesta.dastlauncher.feature.search.model.ActionChip
-import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
-import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
-import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
-import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
-import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 abstract class SearchViewModelFixture {
@@ -131,7 +99,9 @@ abstract class SearchViewModelFixture {
             PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
             appSettingsOpener,
             savedState,
-            activitySource = { activity },
+            FakeContactPhotoLoader,
+            FakeActiveFocusMode(),
+            { activity },
         )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel

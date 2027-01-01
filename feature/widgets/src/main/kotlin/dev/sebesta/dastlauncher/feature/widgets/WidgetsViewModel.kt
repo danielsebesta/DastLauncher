@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
+import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -27,14 +28,14 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,11 +57,16 @@ class WidgetsViewModel @Inject internal constructor(
     private val state = MutableStateFlow(WidgetsUiState())
     internal val uiState: StateFlow<WidgetsUiState> = state.asStateFlow()
 
+    internal val popupWidgetKeys: StateFlow<Set<String>> = state
+        .map { current -> current.popupWidgets.mapNotNullTo(HashSet<String>()) { it.hostAppKey } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+
+    internal val providerOwnerKeys: StateFlow<Set<String>> = state
+        .map { it.providerOwners }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+
     private val effectChannel = Channel<WidgetsEffect>(Channel.BUFFERED)
     internal val effects: Flow<WidgetsEffect> = effectChannel.receiveAsFlow()
-
-    private val hostSignalFlow = MutableSharedFlow<WidgetHostSignal>(extraBufferCapacity = HOST_SIGNAL_BUFFER)
-    internal val hostSignals: SharedFlow<WidgetHostSignal> = hostSignalFlow.asSharedFlow()
 
     private var windowWidthDp = DEFAULT_WIDTH_DP
     private var windowHeightDp = DEFAULT_HEIGHT_DP
@@ -78,9 +84,7 @@ class WidgetsViewModel @Inject internal constructor(
 
     @Suppress("TooManyFunctions")
     private val placementTarget = object : WidgetsPlacementTarget {
-        override fun openOptions(uuid: String?) {
-            if (uuid != null) applyCapabilities(uuid, enterResize = false)
-        }
+        override fun openOptions(uuid: String) = applyCapabilities(uuid, enterResize = false)
 
         override fun closeOptions() = state.update { it.copy(options = null) }
 
@@ -99,33 +103,22 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun finishResize() = state.update { it.copy(resizingUuid = null, resizeBounds = null) }
 
-        override fun openWidgetConfigure(isSettings: Boolean) {
+        override fun openWidgetConfigure() {
             val uuid = state.value.options?.uuid ?: state.value.homeInline?.uuid ?: return
             state.update { it.copy(options = null) }
-            viewModelScope.launch {
-                val step = if (isSettings) actions.beginWidgetSettings(uuid) else actions.beginReconfigure(uuid)
-                step?.let { handle(it) }
-            }
+            viewModelScope.launch { actions.beginReconfigure(uuid)?.let { handle(it) } }
         }
 
         override fun setReplacesClock(uuid: String?, replacesClock: Boolean) {
             if (uuid == null) return
             if (replacesClock) state.update { it.copy(options = null) }
-            viewModelScope.launch {
-                if (actions.setReplacesClock(uuid, replacesClock)) {
-                    signal(WidgetHostSignal.ReplaceClock(uuid, replacesClock))
-                }
-            }
+            viewModelScope.launch { actions.setReplacesClock(uuid, replacesClock) }
         }
 
         override fun setFillsScreen(uuid: String?, fillsScreen: Boolean) {
             if (uuid == null) return
             if (fillsScreen) state.update { it.copy(options = null) }
-            viewModelScope.launch {
-                if (actions.setFillsScreen(uuid, fillsScreen)) {
-                    signal(WidgetHostSignal.FillScreen(uuid, fillsScreen))
-                }
-            }
+            viewModelScope.launch { actions.setFillsScreen(uuid, fillsScreen) }
         }
 
         override fun setFullWidth(fullWidth: Boolean) {
@@ -165,7 +158,6 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun removeWidget(uuid: String?) {
             if (uuid == null) return
-            signal(WidgetHostSignal.Remove(uuid))
             state.update { current ->
                 val clearResize = current.resizingUuid == uuid
                 current.copy(
@@ -230,10 +222,6 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun setUpWidget(uuid: String) = setUp(uuid)
 
-        override fun noteAddAnother() {
-            signal(WidgetHostSignal.AddAnother(state.value.options?.uuid))
-        }
-
         override fun clearMessage() = state.update { it.copy(message = null) }
     }
 
@@ -259,16 +247,13 @@ class WidgetsViewModel @Inject internal constructor(
             }
         }
         viewModelScope.launch {
-            try {
+            attempt("Widget sweep") {
                 store.list()
                     .filter { it.profileKind == WidgetProfileKind.PrivateSpace }
                     .forEach { coordinator.remove(it.uuid) }
                 val resuming = pendingState.hasActiveResult() || results.pending.value != null
                 if (!resuming) coordinator.sweepAbandoned()
                 session.sweepOrphans(store.list())
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: RuntimeException) {
             }
             swept = true
             rebindStale()
@@ -283,10 +268,6 @@ class WidgetsViewModel @Inject internal constructor(
         stackEditor?.pages?.firstOrNull { it.uuid != uuid }?.uuid
     } else {
         stackEditorUuid
-    }
-
-    private fun signal(hostSignal: WidgetHostSignal) {
-        hostSignalFlow.tryEmit(hostSignal)
     }
 
     internal suspend fun preview(selection: ProviderSelection): WidgetPreview = withContext(dispatcher) {
@@ -361,14 +342,7 @@ class WidgetsViewModel @Inject internal constructor(
         state.update { it.copy(picker = null) }
         val widthDp = (windowWidthDp - DEFAULT_INSET_HORIZONTAL_DP).coerceAtLeast(1)
         viewModelScope.launch {
-            try {
-                handle(coordinator.begin(selection, widthDp, mode, owner))
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: RuntimeException) {
-                addInFlight = false
-                state.update { it.copy(message = WidgetsMessage.NotAdded) }
-            }
+            attempt("Adding a widget") { handle(coordinator.begin(selection, widthDp, mode, owner)) } ?: notAdded()
         }
     }
 
@@ -381,15 +355,13 @@ class WidgetsViewModel @Inject internal constructor(
         pendingState.saveMode(mode)
         val widthDp = (windowWidthDp - DEFAULT_INSET_HORIZONTAL_DP).coerceAtLeast(1)
         viewModelScope.launch {
-            try {
-                handle(coordinator.beginSetUp(target, provider, widthDp))
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: RuntimeException) {
-                addInFlight = false
-                state.update { it.copy(message = WidgetsMessage.NotAdded) }
-            }
+            attempt("Setting up a widget") { handle(coordinator.beginSetUp(target, provider, widthDp)) } ?: notAdded()
         }
+    }
+
+    private fun notAdded() {
+        addInFlight = false
+        state.update { it.copy(message = WidgetsMessage.NotAdded) }
     }
 
     private fun rebindStale() {
@@ -402,10 +374,7 @@ class WidgetsViewModel @Inject internal constructor(
                 rebinding += stale.uuid
                 viewModelScope.launch {
                     try {
-                        coordinator.rebindStale(stale, provider, widthDp)
-                    } catch (error: CancellationException) {
-                        throw error
-                    } catch (_: RuntimeException) {
+                        attempt("Widget rebind") { coordinator.rebindStale(stale, provider, widthDp) }
                     } finally {
                         rebinding -= stale.uuid
                     }
@@ -425,7 +394,7 @@ class WidgetsViewModel @Inject internal constructor(
         val generation = pickerGeneration
         viewModelScope.launch {
             val owner = pickerOwner
-            val groups = try {
+            val groups = attempt("Widget catalog") {
                 withContext(dispatcher) {
                     if (owner == null) {
                         catalog.groups(windowHeightDp, query)
@@ -433,11 +402,7 @@ class WidgetsViewModel @Inject internal constructor(
                         catalog.popupGroups(owner, windowHeightDp, query)
                     }
                 }
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: RuntimeException) {
-                emptyList()
-            }
+            }.orEmpty()
             if (generation != pickerGeneration) return@launch
             state.update { current ->
                 current.picker?.takeIf { it.query == query }?.let { current.copy(picker = it.copy(groups = groups)) }
@@ -448,13 +413,8 @@ class WidgetsViewModel @Inject internal constructor(
 
     private fun refreshProviderOwners() {
         viewModelScope.launch {
-            val owners = try {
-                withContext(dispatcher) { catalog.publishingOwnerKeys() }
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: RuntimeException) {
-                return@launch
-            }
+            val owners = attempt("Widget owners") { withContext(dispatcher) { catalog.publishingOwnerKeys() } }
+                ?: return@launch
             state.update { it.copy(providerOwners = owners) }
         }
     }
@@ -530,14 +490,8 @@ class WidgetsViewModel @Inject internal constructor(
 
     private suspend fun cancelPendingAdd(uuid: String) {
         if (pendingState.pendingUuid() == uuid) pendingState.clearPending()
-        addInFlight = false
-        try {
-            coordinator.cancelPending(uuid)
-        } catch (error: CancellationException) {
-            throw error
-        } catch (_: RuntimeException) {
-        }
-        state.update { it.copy(message = WidgetsMessage.NotAdded) }
+        attempt("Cancelling a widget") { coordinator.cancelPending(uuid) }
+        notAdded()
     }
 
     internal companion object {
@@ -547,6 +501,15 @@ class WidgetsViewModel @Inject internal constructor(
         const val DEFAULT_HEIGHT_DP = 640
         const val DEFAULT_DENSITY = 1f
         private const val DEFAULT_INSET_HORIZONTAL_DP = 32
-        private const val HOST_SIGNAL_BUFFER = 16
     }
+}
+
+@Suppress("TooGenericExceptionCaught")
+private inline fun <T : Any> attempt(action: String, block: () -> T): T? = try {
+    block()
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (failure: RuntimeException) {
+    Log.w("WidgetsViewModel", "$action failed: ${failure.javaClass.name}")
+    null
 }

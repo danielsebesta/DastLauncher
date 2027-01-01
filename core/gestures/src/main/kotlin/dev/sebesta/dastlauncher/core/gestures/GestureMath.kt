@@ -4,17 +4,6 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlin.math.abs
 import kotlin.math.sqrt
 
-internal fun TouchOrigin.blocksHomeGestures(): Boolean = when (this) {
-    TouchOrigin.RailStrip, TouchOrigin.WidgetDrag, TouchOrigin.SystemGestureRegion -> true
-    TouchOrigin.EmptySpace, TouchOrigin.AppRow -> false
-}
-
-internal fun scrollBlocks(context: GestureTouchContext, direction: ConfigurableGesture): Boolean = when (direction) {
-    ConfigurableGesture.SwipeUp -> context.canScrollUp
-    ConfigurableGesture.SwipeDown -> context.canScrollDown
-    else -> false
-}
-
 internal fun classifyAxis(dx: Float, dy: Float, origin: TouchOrigin): GestureAxis {
     val absX = abs(dx)
     val absY = abs(dy)

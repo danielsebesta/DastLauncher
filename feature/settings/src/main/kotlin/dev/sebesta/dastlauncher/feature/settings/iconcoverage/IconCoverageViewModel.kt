@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
+import dev.sebesta.dastlauncher.core.common.StopSharingAfterLastSubscriber
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -65,7 +67,7 @@ internal class IconCoverageViewModel @Inject constructor(
             notice = shownNotice?.takeIf { it.app in apps },
             picker = openPicker?.takeIf { it.app in apps && it.app.id in coverage.uncovered },
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), IconCoverageUiState())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber), IconCoverageUiState())
 
     fun onEvent(event: IconCoverageEvent) {
         when (event) {
@@ -138,9 +140,5 @@ internal class IconCoverageViewModel @Inject constructor(
                 else -> iconChoices.setChoice(undone.app.id, undone.previous)
             }
         }
-    }
-
-    private companion object {
-        const val STOP_TIMEOUT_MS: Long = 5_000L
     }
 }

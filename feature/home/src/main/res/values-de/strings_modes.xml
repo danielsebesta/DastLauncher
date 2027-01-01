@@ -5,7 +5,6 @@
     <string name="home_mode_pinned">Modus %1$s ist angeheftet. Wähle „Kein Modus“, um NFC-Tags zu nutzen.</string>
     <string name="home_mode_switcher">Modus: %1$s</string>
     <string name="home_mode_switcher_title">Modus</string>
-    <string name="home_mode_automatic_summary">Modi wechseln von selbst</string>
     <string name="home_mode_active">Aktiv</string>
     <string name="home_mode_active_manual">Aktiv, von dir angeheftet</string>
     <string name="home_mode_active_until">Aktiv bis %1$s</string>
@@ -13,13 +12,6 @@
     <string name="home_mode_active_dnd">Aktiv, Bitte nicht stören</string>
     <string name="home_mode_active_schedule">Aktiv, Zeitplan</string>
     <string name="home_mode_pinned_summary">Angeheftet, bis du es änderst</string>
-    <string name="mode_lifecycle_on">Modus %1$s ist aktiv</string>
-    <string name="mode_lifecycle_on_pinned">Modus %1$s ist aktiv, von dir angeheftet</string>
-    <string name="mode_lifecycle_on_nfc">Modus %1$s ist aktiv, NFC-Tag</string>
-    <string name="mode_lifecycle_on_dnd">Modus %1$s ist aktiv, Bitte nicht stören</string>
-    <string name="mode_lifecycle_on_schedule">Modus %1$s ist aktiv, Zeitplan</string>
-    <string name="mode_lifecycle_kept_pinned">Modus %1$s ist angeheftet. Wähle „Kein Modus“, um NFC-Tags zu nutzen.</string>
-    <string name="mode_lifecycle_unknown_tag">Diesem Tag ist kein Modus zugeordnet</string>
     <string name="home_mode_none">Kein Modus</string>
     <string name="home_mode_none_summary">Bis der nächste Modus beginnt</string>
     <string name="home_mode_follow_schedule">Nach Zeitplan</string>

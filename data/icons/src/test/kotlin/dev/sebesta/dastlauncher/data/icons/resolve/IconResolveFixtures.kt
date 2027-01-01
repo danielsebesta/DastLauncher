@@ -52,21 +52,16 @@ internal fun calendarNames(prefix: String, missingDays: Set<Int> = emptySet()): 
         .map { day -> prefix + day }
         .toSet()
 
-internal fun appSeries(prefix: String = DAY_PREFIX, missingDays: Set<Int> = emptySet()): AppCalendarSeries =
-    AppCalendarSeries(prefix = prefix, drawableNames = calendarNames(prefix, missingDays))
-
 internal fun resolvePacks(
     vararg packs: IconPackCatalog,
     className: String = SAMPLE_CLASS,
     dayOfMonth: Int = FIRST_DAY,
-    appCalendar: AppCalendarSeries? = null,
 ): ResolvedIcon = IconResolver.resolve(
     IconResolveRequest(
         packageName = SAMPLE_PACKAGE,
         className = className,
         apiLevel = API_29,
         packs = packs.toList(),
-        appCalendar = appCalendar,
         dayOfMonth = dayOfMonth,
     ),
 )

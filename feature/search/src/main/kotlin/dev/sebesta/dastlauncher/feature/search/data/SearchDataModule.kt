@@ -37,9 +37,6 @@ internal interface SearchDataModule {
     fun bannerSource(source: ContactsBannerSource): SearchBannerSource
 
     @Binds
-    fun launcherSettingsOpener(opener: IntentLauncherSettingsOpener): LauncherSettingsOpener
-
-    @Binds
     fun privateSpaceSettingsOpener(opener: AndroidPrivateSpaceSettingsOpener): PrivateSpaceSettingsOpener
 
     @Binds

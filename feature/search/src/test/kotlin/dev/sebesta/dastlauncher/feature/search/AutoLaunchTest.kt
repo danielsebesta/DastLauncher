@@ -20,7 +20,7 @@ class AutoLaunchTest {
         availability: Availability = Availability.Available,
     ) = EntryResult(
         SearchEntry(SearchSource.Apps, "$title/.Main", title, hidden = hidden, availability = availability),
-        FieldMatch(tier, FieldRole.Shown, 0, 0, 0, emptyList()),
+        FieldMatch(tier, FieldRole.Shown, 0, 0),
         usage = 0.0,
     )
 

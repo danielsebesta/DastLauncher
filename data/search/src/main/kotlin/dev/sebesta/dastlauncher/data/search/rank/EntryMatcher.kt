@@ -12,9 +12,9 @@ internal object EntryMatcher {
     fun match(query: SearchQuery, entry: IndexedEntry): FieldMatch? {
         val glob = query.glob
         if (glob != null) {
-            var best = NameMatcher.matchGlob(glob, entry.title, FieldRole.Shown, fieldIndex = 0)
-            for ((index, field) in entry.fields.withIndex()) {
-                val found = NameMatcher.matchGlob(glob, field.name, field.role, index + 1) ?: continue
+            var best = NameMatcher.matchGlob(glob, entry.title, FieldRole.Shown)
+            for (field in entry.fields) {
+                val found = NameMatcher.matchGlob(glob, field.name, field.role) ?: continue
                 if (best == null || found.isBetterThan(best)) best = found
             }
             return best
@@ -24,10 +24,10 @@ internal object EntryMatcher {
 
     fun match(query: IndexedName, entry: IndexedEntry): FieldMatch? {
         val isApp = entry.entry.source == SearchSource.Apps
-        var best = NameMatcher.match(query, entry.title, FieldRole.Shown, fieldIndex = 0, isApp = isApp)
+        var best = NameMatcher.match(query, entry.title, FieldRole.Shown, isApp = isApp)
         if (best?.tier == MatchTier.Exact) return best
-        for ((index, field) in entry.fields.withIndex()) {
-            val found = NameMatcher.match(query, field.name, field.role, index + 1, isApp) ?: continue
+        for (field in entry.fields) {
+            val found = NameMatcher.match(query, field.name, field.role, isApp) ?: continue
             if (best == null || found.isBetterThan(best)) best = found
         }
         return best

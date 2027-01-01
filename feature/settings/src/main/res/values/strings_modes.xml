@@ -1,87 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="settings_modes_title" tools:ignore="MissingTranslation">Modes</string>
-    <string name="settings_modes_summary_active" tools:ignore="MissingTranslation">%1$s active</string>
-    <string name="settings_modes_add" tools:ignore="MissingTranslation">Add mode</string>
-    <string name="settings_modes_limit" tools:ignore="MissingTranslation">You can have up to 16 modes</string>
-    <string name="settings_modes_empty" tools:ignore="MissingTranslation">No modes yet. Choose which apps to show or hide, then switch modes manually, on a schedule, with an NFC tag, or with Do Not Disturb.</string>
-    <string name="settings_modes_automatic" tools:ignore="MissingTranslation">Automatic</string>
-    <string name="settings_modes_active" tools:ignore="MissingTranslation">Active</string>
-    <string name="settings_modes_manual_only" tools:ignore="MissingTranslation">Manual only</string>
-    <string name="settings_modes_weekdays" tools:ignore="MissingTranslation">Weekdays</string>
-    <string name="settings_modes_weekend" tools:ignore="MissingTranslation">Weekend</string>
-    <string name="settings_modes_every_day" tools:ignore="MissingTranslation">Every day</string>
-    <string name="settings_modes_schedule" tools:ignore="MissingTranslation">%1$s %2$s–%3$s</string>
-    <string name="settings_modes_schedule_overnight" tools:ignore="MissingTranslation">%1$s %2$s–%3$s, ends next morning</string>
-    <string name="settings_modes_nfc_bound" tools:ignore="MissingTranslation">NFC tag</string>
-    <string name="settings_modes_dnd" tools:ignore="MissingTranslation">Do Not Disturb</string>
-    <string name="settings_mode_name" tools:ignore="MissingTranslation">Name</string>
-    <string name="settings_mode_name_counter" tools:ignore="MissingTranslation">%1$d of %2$d</string>
-    <string name="settings_mode_favourites" tools:ignore="MissingTranslation">Favorites in this mode</string>
-    <string name="settings_mode_hidden" tools:ignore="MissingTranslation">Hidden in this mode</string>
-    <string name="settings_mode_favourites_same" tools:ignore="MissingTranslation">Same as on Home</string>
+<resources>
+    <string name="settings_modes_title">Modes</string>
+    <string name="settings_modes_summary_active">%1$s active</string>
+    <string name="settings_modes_add">Add mode</string>
+    <string name="settings_modes_limit">You can have up to 16 modes</string>
+    <string name="settings_modes_empty">No modes yet. Choose which apps to show or hide, then switch modes manually, on a schedule, with an NFC tag, or with Do Not Disturb.</string>
+    <string name="settings_modes_automatic">Automatic</string>
+    <string name="settings_modes_active">Active</string>
+    <string name="settings_modes_manual_only">Manual only</string>
+    <string name="settings_modes_weekdays">Weekdays</string>
+    <string name="settings_modes_weekend">Weekend</string>
+    <string name="settings_modes_every_day">Every day</string>
+    <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
+    <string name="settings_modes_nfc_bound">NFC tag</string>
+    <string name="settings_modes_dnd">Do Not Disturb</string>
+    <string name="settings_mode_name">Name</string>
+    <string name="settings_mode_name_counter">%1$d of %2$d</string>
+    <string name="settings_mode_favourites">Favorites in this mode</string>
+    <string name="settings_mode_hidden">Hidden in this mode</string>
+    <string name="settings_mode_favourites_same">Same as on Home</string>
     <plurals name="settings_mode_apps_count">
       <item quantity="one">%1$d app</item>
       <item quantity="other">%1$d apps</item>
     </plurals>
-    <string name="settings_mode_wallpaper" tools:ignore="MissingTranslation">Wallpaper</string>
-    <string name="settings_mode_wallpaper_none" tools:ignore="MissingTranslation">None</string>
-    <string name="settings_mode_wallpaper_set" tools:ignore="MissingTranslation">Shown while this mode is on</string>
-    <string name="settings_mode_wallpaper_stays" tools:ignore="MissingTranslation">Stays after the mode ends</string>
-    <string name="settings_mode_wallpaper_clear" tools:ignore="MissingTranslation">Remove</string>
-    <string name="settings_mode_schedule" tools:ignore="MissingTranslation">Schedule</string>
-    <string name="settings_mode_schedule_start" tools:ignore="MissingTranslation">Starts</string>
-    <string name="settings_mode_schedule_end" tools:ignore="MissingTranslation">Ends</string>
-    <string name="settings_mode_nfc" tools:ignore="MissingTranslation">NFC tag</string>
-    <string name="settings_mode_nfc_bind" tools:ignore="MissingTranslation">Bind tag…</string>
-    <string name="settings_mode_nfc_bound" tools:ignore="MissingTranslation">Tag bound</string>
-    <string name="settings_mode_nfc_replace" tools:ignore="MissingTranslation">Replace tag…</string>
-    <string name="settings_mode_nfc_unbind" tools:ignore="MissingTranslation">Unbind</string>
-    <string name="settings_mode_nfc_hold_title" tools:ignore="MissingTranslation">Hold the tag to your phone</string>
-    <string name="settings_mode_nfc_hold_text" tools:ignore="MissingTranslation">Hold an NFC tag against the back of your phone. DastLauncher won\'t write to it.</string>
-    <string name="settings_mode_nfc_changing_text" tools:ignore="MissingTranslation">This tag changes its number each time, so DastLauncher can\'t recognize it. Try a different tag.</string>
-    <string name="settings_mode_nfc_off_title" tools:ignore="MissingTranslation">NFC is off</string>
-    <string name="settings_mode_nfc_off_text" tools:ignore="MissingTranslation">Turn on NFC to read the tag.</string>
-    <string name="settings_mode_nfc_open" tools:ignore="MissingTranslation">NFC settings</string>
-    <string name="settings_mode_delete" tools:ignore="MissingTranslation">Delete mode</string>
-    <string name="settings_mode_delete_active" tools:ignore="MissingTranslation">%1$s is active. Deleting it turns it off.</string>
-    <string name="settings_mode_delete_scheduled" tools:ignore="MissingTranslation">Deleting %1$s also removes any schedule and NFC tag linked to it.</string>
-    <string name="settings_mode_save" tools:ignore="MissingTranslation">Save</string>
-    <string name="backup_section_modes" tools:ignore="MissingTranslation">Modes</string>
-    <string name="settings_search_synonyms_modes" tools:ignore="MissingTranslation">modes, profiles, work mode, evening, weekend, focus, detox, distracting apps, routines</string>
-    <string name="settings_search_synonyms_modes_automatic" tools:ignore="MissingTranslation">automatic, schedule, nfc, unpin, pin, manual</string>
-    <string name="settings_search_synonyms_mode_add" tools:ignore="MissingTranslation">add mode, new mode, create mode</string>
-    <string name="settings_search_synonyms_mode_name" tools:ignore="MissingTranslation">mode name, rename mode</string>
-    <string name="settings_search_synonyms_mode_favourites" tools:ignore="MissingTranslation">mode favorites, mode favourites, favorites in mode</string>
-    <string name="settings_search_synonyms_mode_hidden" tools:ignore="MissingTranslation">hide apps in mode, hidden apps, mode hidden</string>
-    <string name="settings_search_synonyms_mode_wallpaper" tools:ignore="MissingTranslation">mode wallpaper, wallpaper per mode, background</string>
-    <string name="settings_search_synonyms_mode_schedule" tools:ignore="MissingTranslation">mode schedule, weekdays, weekend, work hours, timer, automatic switch</string>
-    <string name="settings_search_synonyms_mode_nfc" tools:ignore="MissingTranslation">nfc tag, tap tag, bind tag, mode tag</string>
-    <string name="settings_search_synonyms_mode_delete" tools:ignore="MissingTranslation">delete mode, remove mode</string>
-    <plurals name="backup_mode_entries_kept" tools:ignore="MissingTranslation">
+    <string name="settings_mode_wallpaper">Wallpaper</string>
+    <string name="settings_mode_schedule">Schedule</string>
+    <string name="settings_mode_schedule_start">Starts</string>
+    <string name="settings_mode_schedule_end">Ends</string>
+    <string name="settings_mode_nfc">NFC tag</string>
+    <string name="settings_mode_nfc_bind">Bind tag…</string>
+    <string name="settings_mode_nfc_bound">Tag bound</string>
+    <string name="settings_mode_nfc_replace">Replace tag…</string>
+    <string name="settings_mode_nfc_unbind">Unbind</string>
+    <string name="settings_mode_nfc_hold_title">Hold the tag to your phone</string>
+    <string name="settings_mode_nfc_hold_text">Hold an NFC tag against the back of your phone. DastLauncher won\'t write to it.</string>
+    <string name="settings_mode_nfc_changing_text">This tag changes its number each time, so DastLauncher can\'t recognize it. Try a different tag.</string>
+    <string name="settings_mode_nfc_off_title">NFC is off</string>
+    <string name="settings_mode_nfc_off_text">Turn on NFC to read the tag.</string>
+    <string name="settings_mode_nfc_open">NFC settings</string>
+    <string name="settings_mode_delete">Delete mode</string>
+    <string name="settings_mode_delete_active">%1$s is active. Deleting it turns it off.</string>
+    <string name="settings_mode_delete_scheduled">Deleting %1$s also removes any schedule and NFC tag linked to it.</string>
+    <string name="settings_mode_save">Save</string>
+    <string name="backup_section_modes">Modes</string>
+    <string name="settings_search_synonyms_modes">modes, profiles, work mode, evening, weekend, focus, detox, distracting apps, routines</string>
+    <string name="settings_search_synonyms_modes_automatic">automatic, schedule, nfc, unpin, pin, manual</string>
+    <string name="settings_search_synonyms_mode_add">add mode, new mode, create mode</string>
+    <string name="settings_search_synonyms_mode_name">mode name, rename mode</string>
+    <string name="settings_search_synonyms_mode_favourites">mode favorites, mode favourites, favorites in mode</string>
+    <string name="settings_search_synonyms_mode_hidden">hide apps in mode, hidden apps, mode hidden</string>
+    <string name="settings_search_synonyms_mode_wallpaper">mode wallpaper, wallpaper per mode, background</string>
+    <string name="settings_search_synonyms_mode_schedule">mode schedule, weekdays, weekend, work hours, timer, automatic switch</string>
+    <string name="settings_search_synonyms_mode_nfc">nfc tag, tap tag, bind tag, mode tag</string>
+    <string name="settings_search_synonyms_mode_delete">delete mode, remove mode</string>
+    <plurals name="backup_mode_entries_kept">
         <item quantity="one">%1$d app in a mode is not installed yet. It stays in the mode.</item>
         <item quantity="other">%1$d apps in modes are not installed yet. They stay in their modes.</item>
     </plurals>
-    <string name="settings_modes_intro" tools:ignore="MissingTranslation">Modes change your favorites, hidden apps, and Home background.</string>
-    <string name="settings_mode_app_work" tools:ignore="MissingTranslation">Work</string>
-    <string name="settings_modes_scene_work" tools:ignore="MissingTranslation">Work</string>
-    <string name="settings_modes_scene_evening" tools:ignore="MissingTranslation">Evening</string>
-    <string name="settings_modes_intro_title" tools:ignore="MissingTranslation">How modes work</string>
-    <string name="settings_modes_intro_text" tools:ignore="MissingTranslation">A mode can swap your favorites, hide distracting apps, and give Home a solid background.</string>
-    <string name="settings_modes_card_calm" tools:ignore="MissingTranslation">Fewer distractions</string>
-    <string name="settings_modes_card_calm_text" tools:ignore="MissingTranslation">Hide work apps in the evening or games during work hours. They stay installed.</string>
-    <string name="settings_modes_card_schedule" tools:ignore="MissingTranslation">Set a schedule</string>
-    <string name="settings_modes_card_schedule_text" tools:ignore="MissingTranslation">Choose when the mode starts and ends. Afterward, you\'ll see your usual favorites and app list.</string>
-    <string name="settings_modes_card_tag" tools:ignore="MissingTranslation">Or with a tap</string>
-    <string name="settings_modes_card_tag_text" tools:ignore="MissingTranslation">Put an NFC tag in your car or by your bed. Tap it with your phone to switch modes. Tap again to turn it off.</string>
-    <string name="settings_modes_intro_next" tools:ignore="MissingTranslation">Next</string>
-    <string name="settings_modes_intro_position" tools:ignore="MissingTranslation">Card %1$d of %2$d</string>
-    <string name="settings_modes_group_start" tools:ignore="MissingTranslation">Start with</string>
-    <string name="settings_modes_group_current" tools:ignore="MissingTranslation">Mode in use</string>
-    <string name="settings_modes_group_list" tools:ignore="MissingTranslation">Your modes</string>
-    <string name="settings_mode_group_home" tools:ignore="MissingTranslation">On Home</string>
-    <string name="settings_mode_schedule_switch" tools:ignore="MissingTranslation">Use a schedule</string>
-    <string name="settings_mode_dnd_switch" tools:ignore="MissingTranslation">When Do Not Disturb is on</string>
+    <string name="settings_mode_app_work">Work</string>
+    <string name="settings_modes_scene_work">Work</string>
+    <string name="settings_modes_scene_evening">Evening</string>
+    <string name="settings_modes_intro_title">How modes work</string>
+    <string name="settings_modes_intro_text">A mode can swap your favorites, hide distracting apps, and give Home a solid background.</string>
+    <string name="settings_modes_card_calm">Fewer distractions</string>
+    <string name="settings_modes_card_calm_text">Hide work apps in the evening or games during work hours. They stay installed.</string>
+    <string name="settings_modes_card_schedule">Set a schedule</string>
+    <string name="settings_modes_card_schedule_text">Choose when the mode starts and ends. Afterward, you\'ll see your usual favorites and app list.</string>
+    <string name="settings_modes_card_tag">Or with a tap</string>
+    <string name="settings_modes_card_tag_text">Put an NFC tag in your car or by your bed. Tap it with your phone to switch modes. Tap again to turn it off.</string>
+    <string name="settings_modes_intro_next">Next</string>
+    <string name="settings_modes_intro_position">Card %1$d of %2$d</string>
+    <string name="settings_modes_group_start">Start with</string>
+    <string name="settings_modes_group_current">Mode in use</string>
+    <string name="settings_modes_group_list">Your modes</string>
+    <string name="settings_mode_group_home">On Home</string>
+    <string name="settings_mode_schedule_switch">Use a schedule</string>
+    <string name="settings_mode_dnd_switch">When Do Not Disturb is on</string>
   <string name="settings_modes_scene_detox">Detox</string>
   <string name="settings_mode_apps_distracting">Often distracting</string>
   <string name="settings_mode_apps_others">Other apps</string>
@@ -89,8 +83,8 @@
     <item quantity="one">Hides %1$d app</item>
     <item quantity="other">Hides %1$d apps</item>
   </plurals>
-    <string name="settings_modes_none" tools:ignore="MissingTranslation">No mode</string>
-    <string name="settings_modes_none_summary" tools:ignore="MissingTranslation">Until the next mode starts</string>
-    <string name="settings_modes_follow_schedule" tools:ignore="MissingTranslation">Follow schedule</string>
-    <string name="settings_modes_follow_dnd" tools:ignore="MissingTranslation">Follow Do Not Disturb</string>
+    <string name="settings_modes_none">No mode</string>
+    <string name="settings_modes_none_summary">Until the next mode starts</string>
+    <string name="settings_modes_follow_schedule">Follow schedule</string>
+    <string name="settings_modes_follow_dnd">Follow Do Not Disturb</string>
 </resources>

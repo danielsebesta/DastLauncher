@@ -6,27 +6,23 @@ import java.nio.charset.CodingErrorAction
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
 
-@Suppress("SwallowedException")
 internal fun decodeUtf8(bytes: ByteArray): String? {
     val decoder = Charsets.UTF_8.newDecoder()
         .onMalformedInput(CodingErrorAction.REPORT)
         .onUnmappableCharacter(CodingErrorAction.REPORT)
     return try {
         decoder.decode(ByteBuffer.wrap(bytes)).toString()
-    } catch (error: CharacterCodingException) {
-        val unused = error.message
-        if (unused == null) null else null
+    } catch (_: CharacterCodingException) {
+        null
     }
 }
 
-@Suppress("SwallowedException")
 internal fun parseDate(raw: String?): LocalDate? {
     if (raw == null) return null
     return try {
         LocalDate.parse(raw)
-    } catch (error: DateTimeParseException) {
-        val unused = error.message
-        if (unused == null) null else null
+    } catch (_: DateTimeParseException) {
+        null
     }
 }
 

@@ -12,12 +12,4 @@ interface UsageBreakerRepository {
     suspend fun setFlagged(entry: AppEntry, flagged: Boolean)
 
     suspend fun replaceFlagged(ids: Set<AppEntryId>) = Unit
-
-    suspend fun toggleFlagged(entry: AppEntry): Boolean {
-        val nowFlagged = entry.id !in flaggedApps.value
-        setFlagged(entry, nowFlagged)
-        return nowFlagged
-    }
-
-    fun isFlagged(id: AppEntryId): Boolean = id in flaggedApps.value
 }

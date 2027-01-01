@@ -1,9 +1,12 @@
 package dev.sebesta.dastlauncher.data.notifications
 
+import android.app.Notification
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.pm.PackageInstaller
+import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationImportance
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 import org.junit.Assert.assertEquals
@@ -58,6 +61,14 @@ class NotificationIntentHandlerRegistrationTest {
         override fun fire(intent: PendingIntent): Boolean = true
         override fun cancel(key: String) = Unit
         override fun cancelAll(keys: List<String>) = Unit
+
+        override fun fireReply(reply: IncomingReplyAction, text: String): Boolean = false
+
+        override fun active(key: String): Notification? = null
+
+        override fun conversationIcon(key: String): Drawable? = null
+
+        override fun snooze(key: String, durationMillis: Long) = Unit
     }
 
     @Test

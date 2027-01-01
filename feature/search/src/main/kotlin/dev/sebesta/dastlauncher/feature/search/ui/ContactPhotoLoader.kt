@@ -33,18 +33,6 @@ internal interface ContactPhotoLoader {
     ): ImageRequest?
 
     companion object {
-        val NoOp: ContactPhotoLoader = object : ContactPhotoLoader {
-            override val imageLoader: ImageLoader? = null
-
-            override fun imageRequest(
-                context: Context,
-                lookupUri: String,
-                photoUri: String,
-                photoId: String?,
-                sizePx: Int,
-            ): ImageRequest? = null
-        }
-
         fun create(
             context: Context,
             photoOpener: ContactPhotoOpener,

@@ -4,6 +4,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.KeyEvent as ComposeKeyEvent
 
 fun Modifier.onContextMenuKey(onKey: () -> Unit): Modifier = onPreviewKeyEvent { event ->
     if (LauncherKeyMap.actionFor(event) != LauncherKeyAction.ContextMenu) return@onPreviewKeyEvent false
@@ -11,5 +12,5 @@ fun Modifier.onContextMenuKey(onKey: () -> Unit): Modifier = onPreviewKeyEvent {
     true
 }
 
-private fun androidx.compose.ui.input.key.KeyEvent.isFirstPress(): Boolean =
+private fun ComposeKeyEvent.isFirstPress(): Boolean =
     nativeKeyEvent.repeatCount == 0

@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.mediacard
 
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -10,9 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Modifier
@@ -26,8 +29,7 @@ fun MediaCard(
     modifier: Modifier = Modifier,
 ) {
     ExpressiveMotion {
-        val motion = state.motion
-        val showCard = motion != MediaCardMotion.Collapsing
+        val visibility = rememberCardVisibility(state.motion)
         val enter =
             fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()) +
                 expandVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec())
@@ -35,7 +37,7 @@ fun MediaCard(
             fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()) +
                 shrinkVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec())
         AnimatedVisibility(
-            visible = showCard,
+            visibleState = visibility,
             enter = enter,
             exit = exit,
             modifier = modifier,
@@ -43,6 +45,15 @@ fun MediaCard(
             MediaCardBody(state = state, onEvent = onEvent)
         }
     }
+}
+
+@Composable
+private fun rememberCardVisibility(motion: MediaCardMotion): MutableTransitionState<Boolean> {
+    var opened by rememberSaveable { mutableStateOf(motion != MediaCardMotion.Appearing) }
+    val visibility = remember { MutableTransitionState(opened) }
+    visibility.targetState = motion != MediaCardMotion.Collapsing
+    SideEffect { opened = true }
+    return visibility
 }
 
 @Composable
@@ -54,7 +65,7 @@ private fun MediaCardBody(
         key = trackIdentityKey(state.sessionAppLabel, state.title, state.artist),
         title = state.title,
         artist = state.artist,
-        art = state.albumArt?.takeIf { state.showAlbumArt },
+        art = state.albumArt,
     )
     val directionTracker = remember { TrackDirectionTracker(snapshot.key) }
     val direction = directionTracker.directionFor(snapshot.key, SystemClock.uptimeMillis())

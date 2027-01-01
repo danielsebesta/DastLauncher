@@ -21,7 +21,7 @@ import org.robolectric.annotation.GraphicsMode
 class IconPipelinePackTest {
     private val platform = FakeIconPlatform()
     private val packPlatform = FakeIconPackPlatform()
-    private val packSource = IconPackSource(packPlatform, Dispatchers.Unconfined)
+    private val packSource = IconPackSource(packPlatform, Dispatchers.Unconfined, unwritableFilterCache())
     private val pipeline = IconPipeline(platform, packSource)
     private val entry = AppEntryId("com.example.mail", "com.example.mail.Main", 0)
 

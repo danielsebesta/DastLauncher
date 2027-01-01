@@ -12,7 +12,6 @@
   <string name="settings_modes_weekend">Víkend</string>
   <string name="settings_modes_every_day">Každý den</string>
   <string name="settings_modes_schedule">%1$s %2$s–%3$s</string>
-  <string name="settings_modes_schedule_overnight">%1$s %2$s–%3$s, do následujícího rána</string>
   <string name="settings_modes_nfc_bound">NFC štítek</string>
   <string name="settings_modes_dnd">Nerušit</string>
   <string name="settings_mode_name">Název</string>
@@ -27,10 +26,6 @@
     <item quantity="other">%1$d aplikací</item>
   </plurals>
   <string name="settings_mode_wallpaper">Tapeta</string>
-  <string name="settings_mode_wallpaper_none">Žádná</string>
-  <string name="settings_mode_wallpaper_set">Vybrána, použije se, když je režim aktivní</string>
-  <string name="settings_mode_wallpaper_stays">Zůstane i po konci režimu</string>
-  <string name="settings_mode_wallpaper_clear">Odebrat</string>
   <string name="settings_mode_schedule">Plán</string>
   <string name="settings_mode_schedule_start">Začátek</string>
   <string name="settings_mode_schedule_end">Konec</string>
@@ -66,7 +61,6 @@
     <item quantity="many">%1$d aplikace v režimech zatím není nainstalovaná. Zůstane v režimech.</item>
     <item quantity="other">%1$d aplikací v režimech zatím není nainstalovaných. Zůstanou v režimech.</item>
   </plurals>
-  <string name="settings_modes_intro">Režimy mění oblíbené, skryté aplikace a pozadí plochy.</string>
   <string name="settings_mode_app_work">Pracovní</string>
   <string name="settings_modes_scene_work">Práce</string>
   <string name="settings_modes_scene_evening">Večer</string>

@@ -30,13 +30,9 @@ internal sealed interface WidgetsEvent {
 
     data class ProviderSelected(val selection: ProviderSelection) : WidgetsEvent
 
-    data object OptionsOpened : WidgetsEvent
-
     data class WidgetOptionsOpened(val uuid: String) : WidgetsEvent
 
     data object OptionsClosed : WidgetsEvent
-
-    data object SettingsRequested : WidgetsEvent
 
     data class ReplacesClockChanged(val replacesClock: Boolean) : WidgetsEvent
 

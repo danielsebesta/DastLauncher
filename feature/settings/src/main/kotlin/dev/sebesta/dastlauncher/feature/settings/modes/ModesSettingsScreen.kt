@@ -2,19 +2,13 @@ package dev.sebesta.dastlauncher.feature.settings.modes
 
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -23,11 +17,9 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
@@ -52,6 +44,7 @@ import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
+import java.time.temporal.WeekFields
 import java.util.Locale
 import java.util.UUID
 
@@ -72,13 +65,6 @@ fun ModesSettingsContent(
         val offersDetox = !state.showsIntro && state.canAddMode && state.modes.none { it.name == detoxName }
         if (state.showsIntro) {
             ModesIntro(IntroCard.shown(withTag = state.nfcAvailable))
-        } else {
-            Text(
-                text = stringResource(R.string.settings_modes_intro),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = Spacing.Large),
-            )
         }
         if (state.modes.isNotEmpty()) {
             SettingsGroup(stringResource(R.string.settings_modes_group_current)) {
@@ -242,19 +228,11 @@ fun ModesAnimatedContent(
     list: @Composable () -> Unit,
     editor: @Composable (LauncherMode) -> Unit,
 ) {
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    val reducedMotion = DastTheme.reducedMotion
     AnimatedContent(
         targetState = editing,
-        transitionSpec = {
-            if (reducedMotion) {
-                EnterTransition.None togetherWith ExitTransition.None
-            } else {
-                (fadeIn(effects) + slideInVertically(spatial) { it / SLIDE_DIVISOR }) togetherWith
-                    (fadeOut(effects) + slideOutVertically(spatial) { it / SLIDE_DIVISOR })
-            }
-        },
+        transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+        contentKey = { it?.id },
         label = "modesListEditor",
     ) { target ->
         if (target == null) list() else editor(target)
@@ -262,10 +240,9 @@ fun ModesAnimatedContent(
 }
 
 internal fun localeDayOrder(): List<DayOfWeek> {
-    val first = java.time.temporal.WeekFields.of(Locale.getDefault()).firstDayOfWeek
+    val first = WeekFields.of(Locale.getDefault()).firstDayOfWeek
     return (0 until DAYS_PER_WEEK).map { first.plus(it.toLong()) }
 }
 
 internal const val MINUTES_PER_HOUR: Int = 60
 private const val DAYS_PER_WEEK: Int = 7
-private const val SLIDE_DIVISOR: Int = 8

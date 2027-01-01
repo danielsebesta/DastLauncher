@@ -23,36 +23,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.coroutines.EmptyCoroutineContext
-import kotlin.time.Duration.Companion.milliseconds
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class MotionScaleTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
-
-    @Test
-    fun `scaledMotionDuration maps 0 to instant, 0_5 to half, and 1 to full`() {
-        val base = 400.milliseconds
-
-        assertEquals(0.milliseconds, scaledMotionDuration(base, scaleFactor = 0f))
-        assertEquals(200.milliseconds, scaledMotionDuration(base, scaleFactor = 0.5f))
-        assertEquals(400.milliseconds, scaledMotionDuration(base, scaleFactor = 1f))
-    }
-
-    @Test
-    fun `scaledMotionDurationMillis maps 0 to instant, 0_5 to half, and 1 to full`() {
-        assertEquals(0, scaledMotionDurationMillis(400, scaleFactor = 0f))
-        assertEquals(200, scaledMotionDurationMillis(400, scaleFactor = 0.5f))
-        assertEquals(400, scaledMotionDurationMillis(400, scaleFactor = 1f))
-        assertEquals(0, scaledMotionDurationMillis(400, scaleFactor = -1f))
-    }
-
-    @Test
-    fun `reducedMotion forces instant duration even at full scale`() {
-        assertEquals(0.milliseconds, scaledMotionDuration(400.milliseconds, scaleFactor = 1f, reducedMotion = true))
-        assertEquals(0, scaledMotionDurationMillis(400, scaleFactor = 1f, reducedMotion = true))
-    }
 
     @Test
     fun `motionDurationScale reads scale from coroutine context and defaults to 1`() {

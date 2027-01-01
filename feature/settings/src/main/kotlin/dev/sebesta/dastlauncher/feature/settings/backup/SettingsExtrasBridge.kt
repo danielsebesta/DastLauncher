@@ -32,10 +32,10 @@ internal class SettingsExtrasBridge @Inject constructor(
         bluetooth.awaitLoaded()
         usageBreaker.awaitLoaded()
         weather.awaitLoaded()
-        appIndex.loadedProfiles()
     }
 
     suspend fun addTo(base: BackupSettings): BackupSettings {
+        appIndex.loadedProfiles()
         val home = settings.home.first()
         val dots = glance.dotMatrix
         return base.copy(

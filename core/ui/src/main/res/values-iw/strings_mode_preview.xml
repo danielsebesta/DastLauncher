@@ -7,5 +7,4 @@
   <string name="ui_mode_apps">אפליקציות</string>
   <string name="ui_mode_empty">אין אפליקציות גלויות</string>
   <string name="ui_mode_loading">האפליקציות נטענות</string>
-  <string name="ui_mode_wallpaper_missing">הטפט לא זמין</string>
 </resources>

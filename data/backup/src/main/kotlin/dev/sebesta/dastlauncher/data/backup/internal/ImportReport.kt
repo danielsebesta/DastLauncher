@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.backup.internal
 
+import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupDocument
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
@@ -94,7 +95,7 @@ private fun mentionsIn(document: BackupDocument): Set<Pair<String, ProfileKind>>
 
 private fun addApps(
     mentions: MutableSet<Pair<String, ProfileKind>>,
-    apps: List<dev.sebesta.dastlauncher.data.backup.AppReference>,
+    apps: List<AppReference>,
 ) {
     apps.forEach { mentions += it.packageName to it.profileKind }
 }

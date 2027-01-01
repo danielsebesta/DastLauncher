@@ -20,7 +20,6 @@ dependencies {
     implementation(project(":core:datastore"))
     implementation(project(":data:apps"))
     implementation(project(":data:library"))
-    implementation(project(":data:settings"))
     api(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.datastore.preferences)
@@ -29,5 +28,4 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
-    testImplementation(libs.turbine)
 }

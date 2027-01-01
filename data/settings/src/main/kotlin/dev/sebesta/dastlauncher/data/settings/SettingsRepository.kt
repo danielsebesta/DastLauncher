@@ -12,7 +12,6 @@ import dev.sebesta.dastlauncher.core.model.RailLook
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 
 @Suppress("TooManyFunctions")
 interface SettingsRepository {
@@ -22,23 +21,11 @@ interface SettingsRepository {
 
     val gestures: Flow<GestureBindings>
 
-    val summarySchedule: Flow<SummarySchedule> get() = flowOf(SummarySchedule())
+    val summarySchedule: Flow<SummarySchedule>
 
     suspend fun setTheme(theme: ThemeMode)
 
-    suspend fun setAppearance(next: AppearanceSettings) {
-        setTheme(next.theme)
-        setWallpaperDim(next.homeDimPercent)
-        setIconShape(next.iconShape)
-        setFont(next.font)
-        setFontSize(next.fontSize)
-        setListDensity(next.listDensity)
-        setIconTweaks(next.iconTweaks)
-        setOriginalIcons(next.originalIcons)
-        next.customFont?.let { setCustomFont(it) }
-    }
-
-    suspend fun setSummarySchedule(schedule: SummarySchedule) = Unit
+    suspend fun setSummarySchedule(schedule: SummarySchedule)
 
     suspend fun setPitchBlack(on: Boolean)
 
@@ -48,37 +35,37 @@ interface SettingsRepository {
 
     suspend fun setFont(font: LauncherFont)
 
-    suspend fun setFontSize(size: FontSize) = Unit
+    suspend fun setFontSize(size: FontSize)
 
-    suspend fun setListDensity(density: ListDensity) = Unit
+    suspend fun setListDensity(density: ListDensity)
 
-    suspend fun setCustomFont(font: CustomFont?) = Unit
+    suspend fun setCustomFont(font: CustomFont?)
 
-    suspend fun setCustomFontActive(active: Boolean) = Unit
+    suspend fun setCustomFontActive(active: Boolean)
 
-    suspend fun setIconTweaks(tweaks: IconTweaks) = Unit
+    suspend fun setIconTweaks(tweaks: IconTweaks)
 
-    suspend fun setOriginalIcons(on: Boolean) = Unit
+    suspend fun setOriginalIcons(on: Boolean)
 
     suspend fun setThumbSide(side: ThumbSide)
 
-    suspend fun setHomeBlockOffset(offsetDp: Int) = Unit
+    suspend fun setHomeBlockOffset(offsetDp: Int)
 
-    suspend fun setHideStatusBar(on: Boolean) = Unit
+    suspend fun setHideStatusBar(on: Boolean)
 
-    suspend fun setHomeRotation(rotation: HomeRotation) = Unit
+    suspend fun setHomeRotation(rotation: HomeRotation)
 
-    suspend fun setDastButton(button: DastButtonSettings) = Unit
+    suspend fun setDastButton(button: DastButtonSettings)
 
-    suspend fun setPrivateSpaceHideWhenLocked(on: Boolean) = Unit
+    suspend fun setPrivateSpaceHideWhenLocked(on: Boolean)
 
     suspend fun setShowFavouriteLabels(on: Boolean)
 
     suspend fun setShowRail(on: Boolean)
 
-    suspend fun setRailLook(look: RailLook) = Unit
+    suspend fun setRailLook(look: RailLook)
 
-    suspend fun setShowRailLettersOnHome(on: Boolean) = Unit
+    suspend fun setShowRailLettersOnHome(on: Boolean)
 
     suspend fun setTickPerLetter(on: Boolean)
 

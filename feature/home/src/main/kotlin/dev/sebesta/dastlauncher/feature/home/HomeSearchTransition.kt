@@ -1,7 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import androidx.compose.animation.core.AnimationState
 import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.animateTo
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -32,6 +33,8 @@ class HomeSearchTransition(private val scope: CoroutineScope) {
 
     private var job: Job? = null
 
+    private var settling = AnimationState(initialValue = 0f)
+
     private var dragCommit = false
 
     fun shownProgress(): Float = progress.floatValue.coerceIn(0f, 1f)
@@ -55,24 +58,16 @@ class HomeSearchTransition(private val scope: CoroutineScope) {
     fun release(
         commit: Boolean,
         reducedMotion: Boolean,
+        velocity: Float = 0f,
         spec: FiniteAnimationSpec<Float> = HomeMotionDefaults.searchSettleSpec(),
     ) {
         if (!dragging) return
         dragging = false
         committed = commit
         dragCommit = commit
-        animateTo(
-            target = if (commit) 1f else 0f,
-            reducedMotion = reducedMotion,
-            spec = spec,
-        ) {
-            if (commit) {
-                keyboardEnabled = true
-            } else {
-                mounted = false
-                committed = false
-                progress.floatValue = 0f
-            }
+        keyboardEnabled = commit
+        animateTo(target = if (commit) 1f else 0f, reducedMotion = reducedMotion, velocity = velocity, spec = spec) {
+            if (!commit) mounted = false
         }
     }
 
@@ -84,10 +79,8 @@ class HomeSearchTransition(private val scope: CoroutineScope) {
         dragging = false
         committed = true
         dragCommit = false
-        keyboardEnabled = false
-        animateTo(target = 1f, reducedMotion = reducedMotion, spec = spec) {
-            keyboardEnabled = true
-        }
+        keyboardEnabled = true
+        animateTo(target = 1f, reducedMotion = reducedMotion, velocity = currentVelocity(), spec = spec)
     }
 
     fun close(
@@ -97,10 +90,9 @@ class HomeSearchTransition(private val scope: CoroutineScope) {
         dragging = false
         dragCommit = false
         keyboardEnabled = false
-        animateTo(target = 0f, reducedMotion = reducedMotion, spec = spec) {
+        animateTo(target = 0f, reducedMotion = reducedMotion, velocity = currentVelocity(), spec = spec) {
             mounted = false
             committed = false
-            progress.floatValue = 0f
         }
     }
 
@@ -121,24 +113,29 @@ class HomeSearchTransition(private val scope: CoroutineScope) {
         return value
     }
 
+    private fun currentVelocity(): Float = if (job?.isActive == true) settling.velocity else 0f
+
     private fun animateTo(
         target: Float,
         reducedMotion: Boolean,
+        velocity: Float,
         spec: FiniteAnimationSpec<Float>,
-        onFinished: () -> Unit,
+        onFinished: () -> Unit = {},
     ) {
         job?.cancel()
         job = scope.launch(start = CoroutineStart.UNDISPATCHED) {
-            if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) {
-                progress.floatValue = target
-                onFinished()
-            } else {
-                animate(progress.floatValue, target, animationSpec = spec) { value, _ ->
-                    progress.floatValue = value
-                }
-                progress.floatValue = target
-                onFinished()
-            }
+            if (!reducedMotion && coroutineContext.motionDurationScale() > 0f) settle(target, velocity, spec)
+            progress.floatValue = target
+            onFinished()
+        }
+    }
+
+    private suspend fun settle(target: Float, velocity: Float, spec: FiniteAnimationSpec<Float>) {
+        settling = AnimationState(progress.floatValue, velocity)
+        settling.animateTo(target, spec) {
+            progress.floatValue = value
+            val arrived = if (target > 0f) value >= target else value <= target
+            if (arrived) cancelAnimation()
         }
     }
 }

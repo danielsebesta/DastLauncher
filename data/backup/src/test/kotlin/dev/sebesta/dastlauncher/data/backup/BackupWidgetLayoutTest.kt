@@ -222,7 +222,6 @@ class BackupWidgetLayoutTest {
             ExportRequest(
                 appVersion = "1",
                 writtenOn = LocalDate.of(2026, 12, 12),
-                includeUsageHistory = false,
                 settings = settings,
                 webSearch = standardWebSearch(),
                 stored = StoredLauncherData(widgets = widgets),

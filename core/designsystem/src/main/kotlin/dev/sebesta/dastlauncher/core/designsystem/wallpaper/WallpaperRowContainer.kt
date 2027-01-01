@@ -86,9 +86,7 @@ private fun TrackOutstandingPress(interactionSource: MutableInteractionSource, o
             if (interaction is PressInteraction.Press) {
                 outstanding.press = interaction
             } else {
-                outstanding.settle(
-                    interaction,
-                )
+                outstanding.settle(interaction)
             }
         }
     }

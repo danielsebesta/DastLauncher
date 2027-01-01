@@ -4,11 +4,11 @@
   <string name="usagebreaker_finished">Ya puedes abrir %1$s</string>
   <string name="usagebreaker_breathe_in">Inhala</string>
   <string name="usagebreaker_breathe_out">Exhala</string>
-  <string name="usagebreaker_open">Abrir app</string>
-  <string name="usagebreaker_waiting">Disponible en %1$d s</string>
   <string name="usagebreaker_not_now">Ahora no</string>
   <string name="usagebreaker_leave_title">Un momento antes de salir del modo %1$s</string>
   <string name="usagebreaker_leave_finished">Ya puedes salir del modo %1$s</string>
+  <string name="usagebreaker_open">Abrir app</string>
+  <string name="usagebreaker_waiting">Disponible en %1$d s</string>
   <string name="usagebreaker_leave">Salir del modo</string>
   <string name="usagebreaker_stay">Seguir en el modo</string>
 </resources>

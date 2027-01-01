@@ -13,11 +13,6 @@ class LaunchHistoryDefaultsTest {
         assertEquals(listOf(Int.MAX_VALUE), history.requestedLimits)
     }
 
-    @Test
-    fun `the default half life is seven days`() {
-        assertEquals(7L, LAUNCH_HISTORY_HALF_LIFE_DAYS)
-    }
-
     private class RecordingLaunchHistory : LaunchHistory {
         val requestedLimits = mutableListOf<Int>()
 
@@ -26,11 +21,7 @@ class LaunchHistoryDefaultsTest {
             return flowOf(emptyList())
         }
 
-        override fun scoreOf(app: AppKey): Flow<Double> = flowOf(0.0)
-
         override suspend fun recordLaunch(app: AppKey): Boolean = false
-
-        override suspend fun forgetApp(app: AppKey) = Unit
 
         override suspend fun forgetPackage(packageName: String, profile: ProfileKind) = Unit
 

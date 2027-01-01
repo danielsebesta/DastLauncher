@@ -72,7 +72,6 @@ internal fun BluetoothOverrideEditor(
             value = alias,
             onValueChange = { alias = it.take(MAX_ALIAS_INPUT) },
             label = { Text(stringResource(R.string.glance_bluetooth_alias)) },
-            supportingText = { Text(stringResource(R.string.glance_bluetooth_alias_summary)) },
             trailingIcon = if (alias.isEmpty()) {
                 null
             } else {

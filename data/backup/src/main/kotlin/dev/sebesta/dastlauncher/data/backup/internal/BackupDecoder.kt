@@ -5,12 +5,15 @@ package dev.sebesta.dastlauncher.data.backup.internal
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupDocument
 import dev.sebesta.dastlauncher.data.backup.BackupLayout
+import dev.sebesta.dastlauncher.data.backup.BackupMode
 import dev.sebesta.dastlauncher.data.backup.BackupRead
 import dev.sebesta.dastlauncher.data.backup.BackupReady
 import dev.sebesta.dastlauncher.data.backup.BackupRefused
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
+import dev.sebesta.dastlauncher.data.backup.ListedShortcut
 import dev.sebesta.dastlauncher.data.backup.ReadRefusal
+import dev.sebesta.dastlauncher.data.backup.UsageRecord
 import java.time.LocalDate
 
 internal fun decodeBackup(bytes: ByteArray): BackupRead {
@@ -27,8 +30,8 @@ private fun decodeText(text: String): BackupRead {
     var failure: BackupRead? = null
     val root = try {
         parseJson(text)
-    } catch (error: JsonSyntax) {
-        failure = refused(error)
+    } catch (_: JsonSyntax) {
+        failure = BackupRefused(ReadRefusal.UNREADABLE)
         null
     }
     val obj = root as? JsonValue.Obj
@@ -155,12 +158,12 @@ private fun readModesSection(obj: JsonValue.Obj): ModesSection {
 
 private data class ModesSection(
     val valid: Boolean,
-    val values: List<dev.sebesta.dastlauncher.data.backup.BackupMode>?,
+    val values: List<BackupMode>?,
 )
 
 private data class ListedSection(
     val valid: Boolean,
-    val values: List<dev.sebesta.dastlauncher.data.backup.ListedShortcut>?,
+    val values: List<ListedShortcut>?,
 )
 
 private fun readHeader(obj: JsonValue.Obj): HeaderResult {
@@ -193,12 +196,6 @@ private sealed interface HeaderResult {
     data object Unreadable : HeaderResult
 }
 
-private data class UsageSection(val valid: Boolean, val values: List<dev.sebesta.dastlauncher.data.backup.UsageRecord>?)
-
-@Suppress("SwallowedException")
-private fun refused(error: JsonSyntax): BackupRead {
-    val unused = error.message
-    return if (unused == null) BackupRefused(ReadRefusal.UNREADABLE) else BackupRefused(ReadRefusal.UNREADABLE)
-}
+private data class UsageSection(val valid: Boolean, val values: List<UsageRecord>?)
 
 private const val OLDEST_FORMAT_VERSION: Int = 1

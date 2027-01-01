@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.PendingUndoAction
 import dev.sebesta.dastlauncher.core.model.ProfileKind
-import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
@@ -27,7 +26,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 class UndoWiringTest {
@@ -120,17 +118,6 @@ class UndoWiringTest {
         )
     }
 
-    @Test
-    fun idleAccessibilitySeamIsThePlainWindowAndAFakeCanExtendIt() {
-        assertEquals(10_000L, IdleUndoAccessibility.plan().windowMs)
-        assertFalse(IdleUndoAccessibility.plan().extendedForAccessibility)
-        val extended = UndoAccessibility {
-            UndoSnackbarPolicy.plan(accessibilityEnabled = true, touchExplorationEnabled = false)
-        }
-        assertEquals(30_000L, extended.plan().windowMs)
-        assertEquals(UndoSnackbarDismissal.OwnTimer, extended.plan().dismissal)
-    }
-
     private class FakeHomeLibrarySource(
         private val insertFavouriteResult: Boolean = true,
     ) : HomeLibrarySource {
@@ -165,7 +152,7 @@ class UndoWiringTest {
             return true
         }
 
-        override suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean {
+        override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean {
             calls += "setHiddenLevel:$level"
             return true
         }

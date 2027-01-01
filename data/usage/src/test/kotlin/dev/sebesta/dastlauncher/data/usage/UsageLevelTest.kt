@@ -24,9 +24,4 @@ class UsageLevelTest {
         assertEquals(0, UsageLevel.fromScore(-1.0))
         assertEquals(0, UsageLevel.fromScore(Double.NaN))
     }
-
-    @Test
-    fun `the maximum level is five`() {
-        assertEquals(5, UsageLevel.MAX)
-    }
 }

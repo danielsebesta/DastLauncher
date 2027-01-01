@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Widget auswählen</string>
-  <string name="widgets_picker_subtitle">Tippe auf ein Widget, um es hinzuzufügen</string>
   <string name="widgets_picker_suggestions">Vorschläge</string>
   <string name="widgets_picker_expanded">Ausgeklappt</string>
   <string name="widgets_picker_collapsed">Eingeklappt</string>
@@ -24,15 +23,11 @@
   <string name="widgets_picker_rail_action_last">Letzter Abschnitt</string>
   <string name="widgets_not_added">Widget wurde nicht hinzugefügt</string>
   <string name="widgets_options">Widget-Optionen</string>
-  <string name="widgets_action_settings">Widget-Einstellungen</string>
   <string name="widgets_action_replace_clock">Uhr ersetzen</string>
-  <string name="widgets_action_replace_clock_summary">Dieses Widget statt der Uhr anzeigen</string>
   <string name="widgets_action_show_clock">Uhr anzeigen</string>
   <string name="widgets_action_fill_screen">Bildschirm füllen</string>
-  <string name="widgets_action_fill_screen_summary">Im Vollbildmodus anzeigen</string>
   <string name="widgets_fill_screen_close">Schließen</string>
   <string name="widgets_action_full_width">Volle Breite</string>
-  <string name="widgets_action_full_width_summary">Seitliche Abstände entfernen</string>
   <string name="widgets_action_move">Verschieben</string>
   <string name="widgets_action_move_up">Nach oben</string>
   <string name="widgets_action_move_down">Nach unten</string>

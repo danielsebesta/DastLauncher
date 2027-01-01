@@ -58,7 +58,7 @@ fun SearchRoute(
 
     val latestOnCommand by rememberUpdatedState(onCommand)
     LaunchedEffect(Unit) {
-        viewModel.confirmedCommands.collect { latestOnCommand(it) }
+        viewModel.chosenCommands.collect { latestOnCommand(it) }
     }
 
     val activity = LocalActivity.current

@@ -2,13 +2,13 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
+import dev.sebesta.dastlauncher.core.common.StopSharingAfterLastSubscriber
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
@@ -17,7 +17,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
-import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
 import dev.sebesta.dastlauncher.core.model.ModeBackground
@@ -39,8 +38,6 @@ import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import dev.sebesta.dastlauncher.data.apps.LabelSections
 import dev.sebesta.dastlauncher.data.apps.PrivateSpaceActions
-import dev.sebesta.dastlauncher.data.apps.ResolvedShortcut
-import dev.sebesta.dastlauncher.data.apps.ShortcutIconSource
 import dev.sebesta.dastlauncher.data.apps.ShortcutResolver
 import dev.sebesta.dastlauncher.data.apps.ShortcutStartResult
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
@@ -50,6 +47,7 @@ import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.ShortcutPicture
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
+import dev.sebesta.dastlauncher.data.library.ActiveFocusMode
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
@@ -71,7 +69,6 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.settings.chooseNoMode
-import dev.sebesta.dastlauncher.data.usage.ResumedApps
 import dev.sebesta.dastlauncher.data.usage.ScreenTime
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
@@ -81,7 +78,6 @@ import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonCoordinator
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonDevice
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastLocal
-import dev.sebesta.dastlauncher.feature.home.dastbutton.IdleDastButtonDevice
 import dev.sebesta.dastlauncher.feature.home.dastbutton.resolveDastButton
 import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
@@ -127,14 +123,12 @@ import dev.sebesta.dastlauncher.feature.home.ui.favouriteRowKey
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
 import dev.sebesta.dastlauncher.feature.usagebreaker.PauseReason
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -146,13 +140,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.text.Normalizer
 import java.time.LocalDateTime
+import java.time.temporal.ChronoField
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
-
-private val StopSharingAfterLastSubscriber = 5.seconds
 
 @HiltViewModel
 @Suppress("TooManyFunctions", "LargeClass")
@@ -166,31 +157,28 @@ class HomeViewModel @Inject internal constructor(
     private val rowNotifications: RowNotificationsSource,
     private val notificationAccess: NotificationAccess,
     private val usageBreakerRepository: UsageBreakerRepository,
-    pauseSettings: UsageBreakerPauseSettings = IdlePauseSettings,
-    private val musicApps: MusicAppRepository = IdleMusicApps,
-    private val screenTime: ScreenTime = IdleScreenTime,
+    pauseSettings: UsageBreakerPauseSettings,
+    private val musicApps: MusicAppRepository,
+    private val screenTime: ScreenTime,
     appShortcuts: AppShortcuts,
     private val rowPopupData: RowPopupData,
-    private val shortcutPins: ShortcutPins? = null,
+    private val shortcutPins: ShortcutPins,
     private val mediaPlayback: MediaPlaybackRepository,
     private val suggestedAppsHolder: SuggestedAppsHolder,
     private val settings: SettingsRepository,
-    private val iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
-    private val iconPacks: InstalledIconPackCatalog = IdleIconPacks,
-    private val privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
-    private val dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
-    private val shortcutResolver: ShortcutResolver = IdleShortcutResolver,
-    private val labelSections: LabelSections = IdleLabelSections,
+    private val iconChoices: PerAppIconChoiceRepository,
+    private val iconPacks: InstalledIconPackCatalog,
+    private val privateSpaceActions: PrivateSpaceActions,
+    private val dastButtonDevice: DastButtonDevice,
+    private val shortcutResolver: ShortcutResolver,
+    private val labelSections: LabelSections,
     @DefaultDispatcher private val derivationDispatcher: CoroutineDispatcher,
-    private val undoAccessibility: UndoAccessibility = IdleUndoAccessibility,
-    private val modesStore: ModesStore = IdleModesStore,
-    private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
-    private val doNotDisturb: DoNotDisturbSource = DoNotDisturbSource.AlwaysOff,
-    private val returnPolicy: LaunchReturnPolicy = LaunchReturnPolicy(
-        resumedApps = ResumedApps.None,
-        elapsedClock = ::monotonicMs,
-        wallClock = System::currentTimeMillis,
-    ),
+    private val undoAccessibility: UndoAccessibility,
+    private val modesStore: ModesStore,
+    private val modesOverride: ModesOverrideStore,
+    private val doNotDisturb: DoNotDisturbSource,
+    private val focusMode: ActiveFocusMode,
+    private val returnPolicy: LaunchReturnPolicy,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
@@ -208,7 +196,6 @@ class HomeViewModel @Inject internal constructor(
     private val stableCacheLock = Any()
 
     private val modeSnapshot = MutableStateFlow<ModeSnapshot?>(null)
-    private val nfcActiveModeId = MutableStateFlow<String?>(null)
     private val modeTick = MutableStateFlow(0)
     private val modeAnnouncements = ModeAnnouncementTracker()
 
@@ -474,11 +461,11 @@ class HomeViewModel @Inject internal constructor(
         combine(
             modesStore.modes.withDoNotDisturb(doNotDisturb.doNotDisturbOn),
             modesOverride.manualModeId,
-            nfcActiveModeId,
+            focusMode.tagModeId,
             modesOverride.timerEndsAt,
             modeTick,
-        ) { under, manualModeId, nfcId, timerEndsAt, _ ->
-            ModeInputs(under.modes, manualModeId, nfcId, under.doNotDisturbOn, timerEndsAt)
+        ) { under, manualModeId, tagModeId, timerEndsAt, _ ->
+            ModeInputs(under.modes, manualModeId, tagModeId, under.doNotDisturbOn, timerEndsAt)
         }
             .collect { inputs ->
                 val now = LocalDateTime.now()
@@ -486,9 +473,9 @@ class HomeViewModel @Inject internal constructor(
                     modes = inputs.modes.take(LauncherMode.MAX_MODES),
                     manualModeId = inputs.manualModeId,
                     tappedNfcTagId = inputs.modes
-                        .firstOrNull { it.id == inputs.nfcActiveModeId }?.nfcTagId,
+                        .firstOrNull { it.id == inputs.tagModeId }?.nfcTagId,
                     day = now.dayOfWeek.value,
-                    minute = now.hour * MINUTES_PER_HOUR + now.minute,
+                    minute = now.get(ChronoField.MINUTE_OF_DAY),
                     doNotDisturbOn = inputs.doNotDisturbOn,
                 )
                 val previous = modeSnapshot.value
@@ -546,10 +533,7 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.ModeChosen -> onModeChosen(event)
 
-            HomeEvent.ModeBoundaryReached -> {
-                nfcActiveModeId.value = null
-                modeTick.update { it + 1 }
-            }
+            HomeEvent.ModeBoundaryReached -> modeTick.update { it + 1 }
 
             is HomeEvent.ModeNfcTagTapped -> onModeNfcTap(event.tagId)
 
@@ -578,7 +562,7 @@ class HomeViewModel @Inject internal constructor(
     }
 
     private fun applyModeChoice(choice: HomeEvent.ModeChosen) {
-        nfcActiveModeId.value = null
+        if (choice.modeId == null || choice.modeId == LauncherModes.NO_MODE) focusMode.endTagMode()
         viewModelScope.launch {
             val duration = choice.duration
             val modeId = choice.modeId
@@ -608,18 +592,11 @@ class HomeViewModel @Inject internal constructor(
             val result = ModeTriggers.onNfcTap(
                 modes = snapshot.modes,
                 manualModeId = snapshot.manualModeId,
-                nfcActiveModeId = nfcActiveModeId.value,
+                nfcActiveModeId = focusMode.tagModeId.value,
                 tappedTagId = tagId,
             )
         ) {
-            is NfcTapResult.Activate -> {
-                nfcActiveModeId.value = result.modeId
-                if (snapshot.manualModeId == LauncherModes.NO_MODE) {
-                    viewModelScope.launch { modesOverride.setManualModeId(null) }
-                }
-            }
-
-            NfcTapResult.ReturnToAutomatic -> nfcActiveModeId.value = null
+            is NfcTapResult.Activate, NfcTapResult.ReturnToAutomatic -> Unit
 
             is NfcTapResult.KeptManualPin -> showMessage(
                 HomeMessage.ModeNotice(
@@ -936,8 +913,6 @@ class HomeViewModel @Inject internal constructor(
                 onPrivateSpaceEvent(event)
 
             HomeEvent.RetryRequested -> appIndex.refresh()
-
-            HomeEvent.HomePressed -> onHomePressed()
 
             else -> onRoutedEvent(event)
         }
@@ -1415,13 +1390,12 @@ class HomeViewModel @Inject internal constructor(
     }
 
     private suspend fun reportShortcutPinned(key: ShortcutKey) {
-        val pins = shortcutPins ?: return
         val profileKind = currentShortcut(key)?.profileKind
             ?: appIndex.index.value.profiles.firstOrNull { profile ->
                 profile.kind.storedProfile() == key.profile
             }?.kind
             ?: return
-        pins.reportPinnedSet(key, profileKind, appIndex.index.value.profiles)
+        shortcutPins.reportPinnedSet(key, profileKind, appIndex.index.value.profiles)
     }
 
     private fun currentShortcut(key: ShortcutKey): HomeShortcut? {
@@ -1902,7 +1876,7 @@ class HomeViewModel @Inject internal constructor(
     private data class ModeInputs(
         val modes: List<LauncherMode>,
         val manualModeId: String?,
-        val nfcActiveModeId: String?,
+        val tagModeId: String?,
         val doNotDisturbOn: Boolean,
         val timerEndsAt: Long?,
     )
@@ -2001,7 +1975,7 @@ class HomeViewModel @Inject internal constructor(
             else -> HomePressSituation.HomeAtRestAlreadyInFront
         }
         when (val decision = homePress.onHomePressed(situation, currentGestures.value)) {
-            HomePressDecision.CloseSettings, HomePressDecision.CloseOverlays -> {
+            HomePressDecision.CloseOverlays -> {
                 rowPopups.close()
                 sheet.cancelOpening()
                 local.update {
@@ -2118,76 +2092,10 @@ private fun PrivateSpace.hiddenWhenLocked(ownSetting: Boolean): Boolean =
 
 private fun LauncherMode?.backgroundOrWallpaper() = this?.background ?: ModeBackground.Wallpaper
 
-private const val NANOS_PER_MS = 1_000_000L
-
-private fun monotonicMs(): Long = System.nanoTime() / NANOS_PER_MS
-
 private data class OpenShortcutSheet(
     val key: ShortcutKey,
     val origin: ShortcutSheetOriginState,
 )
-
-private object IdleShortcutResolver : ShortcutResolver {
-    override val changes: Flow<String> = emptyFlow()
-
-    override suspend fun resolve(
-        keys: Collection<ShortcutKey>,
-        profiles: List<AppProfile>,
-    ): Map<ShortcutKey, ResolvedShortcut> = keys.associateWith { key ->
-        ResolvedShortcut(
-            key = key,
-            label = key.packageName,
-            ownerLabel = null,
-            activityName = null,
-            profileKind = ProfileKind.Personal,
-            profileSerial = null,
-            state = ResolvedShortcut.State.Unavailable,
-        )
-    }
-
-    override suspend fun icon(
-        key: ShortcutKey,
-        profiles: List<AppProfile>,
-        densityDpi: Int,
-    ): ShortcutIconSource? = null
-
-    override suspend fun start(
-        key: ShortcutKey,
-        profiles: List<AppProfile>,
-        sourceBounds: SourceBounds?,
-    ): ShortcutStartResult = ShortcutStartResult.Refused
-
-    override fun invalidateAll() = Unit
-}
-
-private object IdleLabelSections : LabelSections {
-    override fun sectionOf(label: String): String {
-        val firstLetter = label.firstOrNull()?.takeIf(Char::isLetter) ?: return "#"
-        val decomposed = Normalizer.normalize(firstLetter.toString(), Normalizer.Form.NFD)
-        return decomposed.firstOrNull(Char::isLetter)?.uppercaseChar()?.toString() ?: "#"
-    }
-
-    override fun compare(first: String, second: String): Int {
-        val bySection = sectionOrder(sectionOf(first)).compareTo(sectionOrder(sectionOf(second)))
-        return if (bySection != 0) bySection else first.compareTo(second, ignoreCase = true)
-    }
-
-    private fun sectionOrder(section: String): Int = if (section == "#") Int.MAX_VALUE else section.first().code
-}
-
-private const val MINUTES_PER_HOUR = 60
-
-private object IdleModesStore : ModesStore {
-    override val modes: Flow<List<LauncherMode>> = flowOf(emptyList())
-
-    override suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode> = next
-}
-
-private object IdleModesOverrideStore : ModesOverrideStore {
-    override val manualModeId: Flow<String?> = flowOf(null)
-
-    override suspend fun setManualModeId(modeId: String?) = Unit
-}
 
 private const val DENSITY_DPI_PER_ROW_ICON = 4f
 

@@ -4,11 +4,11 @@
   <string name="usagebreaker_finished">Тепер можна відкрити додаток %1$s</string>
   <string name="usagebreaker_breathe_in">Вдих</string>
   <string name="usagebreaker_breathe_out">Видих</string>
-  <string name="usagebreaker_open">Відкрити додаток</string>
-  <string name="usagebreaker_waiting">Доступно через %1$d с</string>
   <string name="usagebreaker_not_now">Не зараз</string>
   <string name="usagebreaker_leave_title">Мить перед виходом із режиму %1$s</string>
   <string name="usagebreaker_leave_finished">Тепер можна вийти з режиму %1$s</string>
+  <string name="usagebreaker_open">Відкрити додаток</string>
+  <string name="usagebreaker_waiting">Доступно через %1$d с</string>
   <string name="usagebreaker_leave">Вийти з режиму</string>
   <string name="usagebreaker_stay">Залишитися в режимі</string>
 </resources>

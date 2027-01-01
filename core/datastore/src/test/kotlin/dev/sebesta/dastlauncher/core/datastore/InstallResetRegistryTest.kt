@@ -1,6 +1,10 @@
 package dev.sebesta.dastlauncher.core.datastore
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import dev.sebesta.dastlauncher.core.datastore.internal.InstallResetRegistry
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -18,11 +22,6 @@ class InstallResetRegistryTest {
         InstallResetRegistry(setOf(first, second)).resetAll()
 
         assertEquals(listOf(1, 1), listOf(first.resets, second.resets))
-    }
-
-    @Test
-    fun anEmptyRegistryResetsNothing() = runTest {
-        InstallResetRegistry(emptySet()).resetAll()
     }
 
     @Test
@@ -60,5 +59,18 @@ class InstallResetRegistryTest {
 
         assertEquals(1, settings.resets)
         assertEquals(0, library.resets)
+    }
+
+    @Test
+    fun oneUnreadableStoreFailsTheCheck() {
+        val unreadable = object : DataStore<Preferences> {
+            override val data: Flow<Preferences> = flow { throw IOException("unreadable") }
+
+            override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
+                throw IOException("unreadable")
+        }
+        val stores = setOf(FakeStore("healthy"), ResettableStores.dataStore("unreadable", unreadable))
+
+        assertThrows(IOException::class.java) { runBlocking { InstallResetRegistry(stores).requireReadable() } }
     }
 }

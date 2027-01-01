@@ -11,7 +11,6 @@
   <string name="media_card_progress_position">%1$s van %2$s</string>
   <string name="music_suggestion_title_wired">Koptelefoon aangesloten</string>
   <string name="music_suggestion_title_bluetooth">Bluetooth-koptelefoon aangesloten</string>
-  <string name="music_suggestion_message">Luisteren via %1$s?</string>
   <string name="music_suggestion_open">%1$s openen</string>
   <string name="music_suggestion_dismiss_icon">Suggestie afwijzen</string>
 </resources>

@@ -110,14 +110,6 @@ class HomePressDeciderTest {
     }
 
     @Test
-    fun settingsOpenReturnsToHomeClosingSettings() {
-        assertEquals(
-            HomePressDecision.CloseSettings,
-            decider.onHomePressed(HomePressSituation.SettingsOrOnboardingOpen, GestureBindings.Defaults),
-        )
-    }
-
-    @Test
     fun eachHomeBindingProducesTheSameEventAsTheGestureDispatcher() {
         val app = GestureAction.OpenApp("preview.maps", "Main", BoundAppProfile.Personal)
         val cases = mapOf(

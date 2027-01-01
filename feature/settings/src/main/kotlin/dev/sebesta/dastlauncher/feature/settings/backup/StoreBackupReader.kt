@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.datastore.StoredDataCheck
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.AppRename
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
@@ -17,16 +19,15 @@ import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
 import dev.sebesta.dastlauncher.data.backup.StoredListedShortcut
 import dev.sebesta.dastlauncher.data.backup.StoredListedShortcutFolder
 import dev.sebesta.dastlauncher.data.backup.StoredProfile
-import dev.sebesta.dastlauncher.data.backup.StoredUsage
 import dev.sebesta.dastlauncher.data.backup.UsageKind
 import dev.sebesta.dastlauncher.data.backup.UsageRecord
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
 import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
-import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
@@ -43,8 +44,11 @@ import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesBackupBridge
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import java.io.IOException
 import javax.inject.Inject
 import kotlin.math.roundToLong
+import kotlin.time.Duration.Companion.seconds
 import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
 import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
 import dev.sebesta.dastlauncher.data.backup.PopupContentBlock as BackupPopupContentBlock
@@ -66,11 +70,17 @@ internal class StoreBackupReader @Inject constructor(
     private val modesStore: ModesStore,
     private val extras: SettingsExtrasBridge,
     private val icons: IconChoiceBackupBridge,
+    private val storedData: StoredDataCheck,
 ) {
-    suspend fun backupSettings(): BackupSettings {
-        extras.awaitLoaded()
-        return extras.addTo(liveSettings())
+    suspend fun requireLoaded() {
+        storedData.requireReadable()
+        withTimeoutOrNull(LoadingTimeout) {
+            musicApps.awaitLoaded()
+            extras.awaitLoaded()
+        } ?: throw IOException(STILL_UNREAD)
     }
+
+    suspend fun backupSettings(): BackupSettings = extras.addTo(liveSettings())
 
     private suspend fun liveSettings(): BackupSettings = BackupSettingsMapping.fromLive(
         appearance = settings.appearance.first(),
@@ -197,18 +207,6 @@ internal class StoreBackupReader @Inject constructor(
                 key.toStoredListedShortcut(favourites, folders, labels)
             },
             modes = ModesBackupBridge.exportModes(modesStore.modes.first()),
-            usage = storedUsage(),
-        )
-    }
-
-    private suspend fun storedUsage(): List<StoredUsage> = usage().map { record ->
-        StoredUsage(
-            kind = record.kind,
-            key = record.key,
-            profile = record.profileKind.toStoredProfile(),
-            profileSerial = UNKNOWN_PROFILE_SERIAL,
-            score = record.score,
-            lastUsedEpochMillis = record.lastUsedEpochMillis,
         )
     }
 }
@@ -224,7 +222,7 @@ private class ListedPlacements(
 private fun ShortcutKey.placements(
     favourites: List<FavouriteItem>,
     folders: List<Folder>,
-    labels: List<dev.sebesta.dastlauncher.data.library.CustomLabel>,
+    labels: List<CustomLabel>,
 ): ListedPlacements {
     val folder = folders.firstOrNull { candidate ->
         candidate.members.any { it is FolderMember.Shortcut && it.key == this }
@@ -244,7 +242,7 @@ private fun ShortcutKey.placements(
 private fun ShortcutKey.toListedShortcut(
     favourites: List<FavouriteItem>,
     folders: List<Folder>,
-    labels: List<dev.sebesta.dastlauncher.data.library.CustomLabel>,
+    labels: List<CustomLabel>,
 ): ListedShortcut? {
     val kind = profile.toBackupKind() ?: return null
     val placements = placements(favourites, folders, labels)
@@ -267,7 +265,7 @@ private fun ShortcutKey.toListedShortcut(
 private fun ShortcutKey.toStoredListedShortcut(
     favourites: List<FavouriteItem>,
     folders: List<Folder>,
-    labels: List<dev.sebesta.dastlauncher.data.library.CustomLabel>,
+    labels: List<CustomLabel>,
 ): StoredListedShortcut? {
     val storedProfile = profile.toStoredProfile() ?: return null
     val placements = placements(favourites, folders, labels)
@@ -308,6 +306,10 @@ private class EntryBuilder(
 
 private const val UNKNOWN_PROFILE_SERIAL: Long = 0L
 
+private const val STILL_UNREAD: String = "A settings store has not been read yet"
+
+private val LoadingTimeout = 5.seconds
+
 private fun folderOrderIn(favourites: List<FavouriteItem>, folder: Folder, folderIndex: Int): Int {
     val rowIndex = favourites.indexOfFirst { item -> item is FavouriteItem.Folder && item.id == folder.id }
     return if (rowIndex >= 0) rowIndex else folderIndex
@@ -328,11 +330,6 @@ private fun LibraryProfileKind.toBackupKind(): BackupProfileKind? = when (this) 
     LibraryProfileKind.Personal -> BackupProfileKind.PERSONAL
     LibraryProfileKind.Work -> BackupProfileKind.WORK
     LibraryProfileKind.Private -> null
-}
-
-private fun BackupProfileKind.toStoredProfile(): StoredProfile = when (this) {
-    BackupProfileKind.PERSONAL -> StoredProfile.PERSONAL
-    BackupProfileKind.WORK -> StoredProfile.WORK
 }
 
 private fun LibraryProfileKind.toStoredProfile(): StoredProfile? = when (this) {

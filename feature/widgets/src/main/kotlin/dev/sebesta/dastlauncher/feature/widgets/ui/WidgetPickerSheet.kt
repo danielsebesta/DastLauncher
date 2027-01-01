@@ -202,12 +202,6 @@ private fun PickerHeading(query: String, onQueryChange: (String) -> Unit, modifi
             text = stringResource(R.string.widgets_picker_title),
             modifier = Modifier.padding(bottom = Spacing.Small),
         )
-        Text(
-            text = stringResource(R.string.widgets_picker_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = Spacing.Small),
-        )
         TextField(
             value = query,
             onValueChange = onQueryChange,

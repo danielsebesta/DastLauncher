@@ -109,7 +109,6 @@
   <string name="search_menu_calculator">Rechner</string>
   <string name="search_menu_swipe_up">Zum Suchen nach oben wischen</string>
   <string name="search_engine_none">Keine</string>
-  <string name="search_engine_none_summary">Websuche deaktiviert</string>
   <string name="search_engine_system">System-Websuche</string>
   <string name="search_menu_engine_note">Dein Browser sendet den Text an diese Suchmaschine – nicht DastLauncher.</string>
   <string name="search_privacy_title">Im Web suchen</string>
@@ -121,7 +120,4 @@
   <string name="search_command_settings_desc">DastLauncher-Einstellungen öffnen</string>
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Buchstabenleiste ein- oder ausblenden</string>
-  <string name="search_command_dialog_title">%1$s ausführen?</string>
-  <string name="search_command_run">Ausführen</string>
-  <string name="search_command_cancel">Abbrechen</string>
 </resources>

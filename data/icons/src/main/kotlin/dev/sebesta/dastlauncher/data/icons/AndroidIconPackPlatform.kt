@@ -23,6 +23,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.pm.ResolveInfo
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.drawable.Drawable
@@ -30,7 +31,6 @@ import android.os.Build
 import android.util.Xml
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppDisplayName
-import org.xmlpull.v1.XmlPullParser
 import java.io.FileNotFoundException
 import java.io.InputStream
 import javax.inject.Inject
@@ -111,7 +111,7 @@ internal class AndroidIconPackPlatform @Inject constructor(
             .flatMap(::query)
             .map { it.activityInfo.packageName }
 
-    private fun query(intent: Intent): List<android.content.pm.ResolveInfo> =
+    private fun query(intent: Intent): List<ResolveInfo> =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             packageManager.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0))
         } else {

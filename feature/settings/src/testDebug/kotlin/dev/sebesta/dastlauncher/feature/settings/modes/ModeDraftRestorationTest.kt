@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -10,14 +11,16 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ModeBackground
 import dev.sebesta.dastlauncher.data.library.InMemoryModesStore
-import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.DoNotDisturbOff
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeActiveFocusMode
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeModesOverrideStore
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -36,7 +39,7 @@ internal class ModeDraftRestorationTest {
 
     @Before
     fun openANewMode() {
-        val viewModel = ModesViewModel(store, NoManualMode)
+        val viewModel = ModesViewModel(store, FakeModesOverrideStore(), FakeActiveFocusMode(), DoNotDisturbOff)
         restoration.setContent {
             DastLauncherTheme { ModesRoute(viewModel = viewModel, appsOf = { ModeAppsPreviewData }) }
         }
@@ -74,6 +77,19 @@ internal class ModeDraftRestorationTest {
         row("Maps").assertIsOn()
     }
 
+    @Test
+    fun theNameKeepsTheFocusWhileTyping() {
+        val name = composeRule.onNode(hasSetTextAction())
+        name.performTextClearance()
+        name.performTextInput("W")
+        composeRule.waitForIdle()
+        name.assertIsFocused()
+
+        name.performTextInput("ork")
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Work").assertIsFocused()
+    }
+
     private fun row(label: String) = composeRule.onNode(hasText(label) and isToggleable())
 
     private fun tap(text: String) {
@@ -82,10 +98,4 @@ internal class ModeDraftRestorationTest {
     }
 
     private fun saved(): LauncherMode = runBlocking { store.modes.first() }.single()
-
-    private object NoManualMode : ModesOverrideStore {
-        override val manualModeId = flowOf<String?>(null)
-
-        override suspend fun setManualModeId(modeId: String?) = Unit
-    }
 }

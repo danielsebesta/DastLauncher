@@ -44,9 +44,9 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 @Composable
 internal fun WizardPage(
     title: String,
-    text: String,
     actions: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
+    text: String? = null,
     demo: (@Composable () -> Unit)? = null,
     picture: Illustration? = null,
     textLines: Int = 1,
@@ -127,7 +127,7 @@ private fun ScrollingPage(
 }
 
 @Composable
-private fun WizardHeading(title: String, text: String, textLines: Int, centered: Boolean) {
+private fun WizardHeading(title: String, text: String?, textLines: Int, centered: Boolean) {
     val alignment = if (centered) TextAlign.Center else TextAlign.Start
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -140,13 +140,15 @@ private fun WizardHeading(title: String, text: String, textLines: Int, centered:
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineMedium,
         )
-        Text(
-            text = text,
-            minLines = textLines,
-            textAlign = alignment,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (text != null) {
+            Text(
+                text = text,
+                minLines = textLines,
+                textAlign = alignment,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

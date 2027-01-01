@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import dev.sebesta.dastlauncher.core.designsystem.component.RetainedSheet
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
@@ -41,20 +42,22 @@ internal fun AppSheetHost(
             loadShortcutIcon = environment.loadShortcutIcon,
         )
     }
-    AppSheetOverlay(
-        overlay = overlay,
-        content = content,
-        environment = environment,
-        namingFolder = namingFolder,
-        iconOpenedFromEdit = iconOpenedFromEdit,
-        onEvent = onEvent,
-        onOverlay = { overlay = it },
-        onNamingFolder = { namingFolder = it },
-        onIconFromEdit = { iconOpenedFromEdit = it },
-        loadIconPackPreview = loadIconPackPreview,
-        icon = icon,
-    )
-    if (namingFolder) {
+    RetainedSheet(overlay) { shown ->
+        AppSheetOverlay(
+            overlay = shown,
+            content = content,
+            environment = environment,
+            namingFolder = namingFolder,
+            iconOpenedFromEdit = iconOpenedFromEdit,
+            onEvent = onEvent,
+            onOverlay = { overlay = it },
+            onNamingFolder = { namingFolder = it },
+            onIconFromEdit = { iconOpenedFromEdit = it },
+            loadIconPackPreview = loadIconPackPreview,
+            icon = icon,
+        )
+    }
+    RetainedSheet(visible = namingFolder) {
         PopupSheet(environment = environment, onDismiss = { namingFolder = false }, onEvent = onEvent) {
             NewFolderPage(
                 onCreate = { name ->
@@ -69,7 +72,7 @@ internal fun AppSheetHost(
 
 @Composable
 private fun AppSheetOverlay(
-    overlay: AppOverlay?,
+    overlay: AppOverlay,
     content: AppSheetContent,
     environment: SheetEnvironment,
     namingFolder: Boolean,
@@ -81,7 +84,6 @@ private fun AppSheetOverlay(
     loadIconPackPreview: (suspend (String) -> Drawable?)?,
     icon: (@Composable () -> Unit)?,
 ) {
-    if (overlay == null) return
     val overlayNotice = environment.notice.takeIf { !namingFolder }
     PopupSheet(
         environment = environment.copy(notice = overlayNotice),

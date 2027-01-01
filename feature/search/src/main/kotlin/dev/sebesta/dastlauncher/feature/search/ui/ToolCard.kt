@@ -158,7 +158,7 @@ private fun LineMark(confirmed: Boolean, isBestMatch: Boolean) {
         targetState = confirmed,
         transitionSpec = {
             (fadeIn(effects) + scaleIn(spatial, initialScale = MARK_START_SCALE)) togetherWith
-                fadeOut(effects) + scaleOut(spatial)
+                (fadeOut(effects) + scaleOut(spatial, targetScale = MARK_START_SCALE))
         },
         label = "copied mark",
     ) { showsCheck ->

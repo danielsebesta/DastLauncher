@@ -47,7 +47,7 @@ Tapping the time, date or slot opens the right app at once. The header does not 
 
 ### 2.2 Tap targets and quick settings
 
-Every item opens exactly one target of its own and vibrates lightly when it does. A failed start (`ActivityNotFoundException`, `SecurityException`) moves on to the next target in the list.
+Every item opens exactly one target of its own. A failed start (`ActivityNotFoundException`, `SecurityException`) moves on to the next target in the list.
 
 4. **Clock tap:** launches the target chosen in `"Clock tap opens"`. Default: the system Clock app via `AlarmClock.ACTION_SHOW_ALARMS`, then `AlarmClock.ACTION_SHOW_TIMERS`.
 5. **Date tap:** launches the target chosen in `"Date tap opens"`. Default: today in the Calendar app via `CalendarContract.CONTENT_URI/time/<now>`, then any Calendar app via `Intent.makeMainSelectorActivity(ACTION_MAIN, CATEGORY_APP_CALENDAR)`.

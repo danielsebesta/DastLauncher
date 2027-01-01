@@ -111,15 +111,15 @@ Words used in this spec:
     - A foreground that is itself a plate covering the tile is left as it is.
 
     "Icon shape" applies to icons that DastLauncher draws from layers: platform adaptive icons, legacy icons on a plate, and the letter tile (rule 58). It does not change a pack's own art (rule 34).
-31. Options: System (default), then the classic outlines Circle, Squircle, Rounded square, Square and Teardrop, then the six expressive shapes Cookie 4, Cookie 7, Clover 4, Arch, Soft burst and Pebble ([home-design-brief.md](home-design-brief.md) section 12). Every outline is a token in the design-system module, not a value in feature code. The expressive ones wrap `MaterialShapes` (`graphics-shapes`). The layers are scaled so that the part the mask shows fills the icon box.
+31. Options: System (default), then the classic outlines Circle, Squircle, Rounded square, Square and Teardrop, then the six expressive shapes Cookie 4, Cookie 7, Clover 4, Arch, Soft burst and Pebble. Every outline is a token in the design-system module, not a value in feature code. The expressive ones wrap `MaterialShapes` (`graphics-shapes`). The layers are scaled so that the part the mask shows fills the icon box. In the shape dialog and the setup guide, the sample morphs from one shape to the next; with reduced motion it changes at once.
 32. System uses the device's own mask, so icons match the rest of the phone. If the mask cannot be read, Rounded square is used.
 33. None of the shapes clips the 66 dp safe zone of the 108 dp layers. Circle may clip an icon whose art goes outside the safe zone, as on the system launcher.
 34. **A pack's own bitmap gets no plate and no mask.** It is drawn as the pack drew it, filling the icon box, with transparent corners left transparent. Reason: a pack draws its own shape and background. Masking it again clips art, and a plate shows through where the pack wanted none.
-35. **Legacy icons.** A legacy icon is scaled to fit inside the safe zone, centered on a plate, and masked. Before that it is fitted by its own drawing, not its canvas:
+35. **Legacy icons.** A legacy icon is scaled to fit inside the safe zone, centered on a plate, and masked. With the System shape it has no plate and no mask. Before that it is fitted by its own drawing, not its canvas:
     - The visible bounds are centered and scaled to fill the tile, at most 2.5×, so that a tiny drawing is not enlarged into a blur.
     - A drawing that fills its bounds (a square) is scaled to 88–100 %, so it looks as large as a round one.
 
-    As a result, icons drawn with wide margins or with no margins end up the same size. The plate uses `surfaceContainerHigh` ([customisation.md](customisation.md) rule 21), follows the effective theme live, and scales with the icon.
+    As a result, icons drawn with wide margins or with no margins end up the same size. The plate uses `surfaceContainerHighest` ([customisation.md](customisation.md) rule 21), follows the effective theme live, and scales with the icon.
 35a. **Web apps and pinned shortcuts**
     - A web app that the browser installs as a package (a WebAPK) is an ordinary app and needs nothing special.
     - A web app that the browser only pins is a shortcut. Its picture is read without the badge of the browser (`LauncherApps.getShortcutIconDrawable`, never the badged variant) and drawn like an app's:
@@ -173,7 +173,7 @@ Words used in this spec:
 55. **Pack update breaks the mapping.** If the new mapping cannot be read, the old index is discarded and its entries use the next source. The read is retried after 1, 3 and 10 s, then on each return to Home. If the mapping can be read but an item's drawable is gone, only that entry uses the next source (rule 15).
 56. **Picked drawable gone from its pack.** The entry shows its Automatic icon and keeps the reference, so the icon returns if a later update restores the drawable. The picker shows the entry as Automatic.
 57. Not built yet: a picked image as an icon (section 9).
-58. **Entry with no icon at all.** If the system gives no usable icon, the entry shows a letter tile: the first letter of its shown name in `onSurface` on a `surfaceContainerHigh` plate, shaped like other icons. It is never blank.
+58. **Entry with no icon at all.** If the system gives no usable icon, the entry shows a letter tile: the first letter of its shown name in `onSecondaryContainer` on a `secondaryContainer` plate, shaped like other icons. It is never blank.
 59. **Out of memory or a corrupt drawable.** The failing source is skipped and the chain continues. The same entry does not retry until the next cache change or return to Home.
 60. **Cache cannot be written** (disk full, process killed during a write): icons are still drawn from memory, the write is skipped, and no half-written pack index or bitmap is read back.
 
@@ -293,7 +293,7 @@ What is confirmed and what is not:
 5. A pack whose named drawable is missing for one app: that app uses the next source; the other apps keep the pack icons; no message is shown.
 6. A work copy of a mapped app shows the same pack drawable with the system's work badge on top, not clipped. Giving only the work copy a custom icon leaves the personal copy unchanged.
 7. A calendar-mapped app shows the drawable for today. When the clock is moved past midnight, every visible calendar icon changes within 1 s. With a pack that does not have that day, the plain drawable shows.
-8. Shape: every shape of rule 31, System included, redraws Home in one frame. A legacy icon sits on a `surfaceContainerHigh` plate, and an adaptive icon has no plate.
+8. Shape: every shape of rule 31, System included, redraws Home in one frame. A legacy icon sits on a `surfaceContainerHighest` plate, except with System, and an adaptive icon has no plate.
 9. API 33: an app with a monochrome layer shows it as `onSecondaryContainer` on `secondaryContainer`. An app without one shows a lifted glyph in the same colors. Changing the accent recolors both live.
 10. API 29–32 with no themed pack: every app shows a lifted glyph. With a themed pack chosen, its glyphs are tinted.
 11. With an ordinary pack chosen, an app that the pack covers shows the pack art untinted, and an app that it does not cover shows its themed glyph.

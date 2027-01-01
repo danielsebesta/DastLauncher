@@ -33,7 +33,7 @@ Words used in this spec:
 
 ### 2.2 Theme
 
-6. "Theme" is a connected button group: System (default), Light, Dark. System follows the platform's night mode and changes within 1 s of the system switching. At 200 % font scale, the group becomes a list picker.
+6. "Theme" is a connected button group: System (default), Light, Dark. System follows the platform's night mode and changes within 1 s of the system switching. Battery Saver also makes it dark. At 200 % font scale, the group becomes a list picker.
 7. "Pure black" is a separate switch next to the theme, independent of it. Its default is Off.
    - It has an effect only while the effective theme is dark. Its supporting line says "For dark theme", and it is inactive while the theme is Light.
    - An earlier version had it as a fourth theme. That stored value is read as Dark with the switch on.
@@ -65,13 +65,13 @@ Words used in this spec:
 
 19. The two Appearance rows are the ones defined in that spec, with its defaults.
     - Icon style or an icon pack: one choice from two lists. The default is Material You.
-    - "Icon shape": a list picker with System, Circle, Squircle, Rounded square, Square and Teardrop, then the six expressive shapes: Cookie 4, Cookie 7, Clover 4, Arch, Soft burst, Pebble ([home-design-brief.md](home-design-brief.md) section 12). The default is System.
+    - "Icon shape": a list picker with System, Circle, Squircle, Rounded square, Square and Teardrop, then the six expressive shapes: Cookie 4, Cookie 7, Clover 4, Arch, Soft burst, Pebble. The default is System.
 20. **Icons are themed by default**.
     - "Icon style" offers two looks: "Material You", where every icon is a glyph in the wallpaper's colors on a plate, and "Default", where every app shows its own icon in the chosen shape.
     - With wallpaper colors, on API 33+, the glyph is the app's monochrome layer. Where an app has none, DastLauncher creates one from its icon (rule 21a). Listed shortcut rows are drawn the same way.
     - Two choices of the user stay as they are: an ordinary icon pack keeps its own art ([icon-packs.md](icon-packs.md) rule 43), and one app can be set back to its color icon in the icon picker.
 21. Plate color:
-    - A plate behind a single-layer icon uses `surfaceContainerHigh`.
+    - A plate behind a single-layer icon uses `surfaceContainerHighest`.
     - A plate behind a themed glyph uses `secondaryContainer`, with the glyph in `onSecondaryContainer`. This is the least prominent accent container, so themed icons look like a light tint, not like filled buttons.
     - Every container pair is tonal: tone 30 under tone 90 content in the dark theme, tone 90 under tone 30 in the light theme, also with wallpaper color (rule 11).
     - [icon-packs.md](icon-packs.md) rule 34 decides whether a pack's own bitmap gets a plate.
@@ -114,8 +114,17 @@ Words used in this spec:
 ### 2.5 Fonts
 
 26. "Font" is a list picker that shows each option in its own typeface, with a name and summary: **Allo** (bundled, default), **Plus Jakarta Sans** (bundled), **System font** and, after one was added, the user's own font file.
-27. The font applies to all of DastLauncher's own text: home, sheets, search and settings. Hosted widgets are drawn by their own apps and are not changed. A glyph that the chosen font does not have is drawn from the system font, per character, so app names in any script stay readable.
-28. Only the weight axis of a bundled variable font is used. The emphasized styles use heavier weights from the same family. With "System font", the same roles ask the family for those weights and take the nearest one the family has.
+27. The font applies to all of DastLauncher's own text: home, sheets, search and settings. Hosted widgets are drawn by their own apps and are not changed. A glyph that the chosen font does not have is drawn from the system font, per character, so app names in any script stay readable. Allo has Latin letters, Czech included, and Cyrillic, but no Greek. Plus Jakarta Sans has Latin letters only.
+28. The bundled fonts are variable fonts. Every text style takes one of these settings:
+
+    | Text | Weight | Allo optical size | Allo roundness | Digits |
+    |---|---|---|---|---|
+    | Display styles and larger headlines, such as the clock | 600 | 32 | 90 | Same width |
+    | The heavy clock styles | 800 | 32 | 90 | Same width |
+    | Titles and labels, such as app names | 500 | 14 | 50 | As drawn |
+    | Body text, such as previews and descriptions | 400 | 14 | 50 | As drawn |
+
+    Plus Jakarta Sans has only the weight axis. An emphasized style has the same weight as the plain one. With "System font", the Material 3 type scale is used as it is, and the system takes the nearest weight that the font has.
 29. **Choice:** bundled fonts, the system font, and one font file that the user picks from the phone with "Add font file".
     - A file that is not a usable font is refused before it is stored.
     - Picking another font keeps the stored file in the list, so the user can compare and come back to it.
@@ -206,6 +215,21 @@ Words used in this spec:
     - The minimum is a theme token. It is chosen on worst-case wallpapers (a near-white patch behind favorites under light text, a near-black patch under dark text). The theme computes its alpha, and a screen never sets it.
     - A text shadow may be added for icons and glyphs, but it is not counted toward the 4.5:1 minimum, because contrast is measured against the background with the scrim.
     - "Wallpaper dim" (rule 46) stays the user's own way to make the wallpaper darker.
+
+### 2.10 Pages, sheets, lists and snackbars
+
+These rules apply on every surface of DastLauncher.
+
+52. **Edge to edge.** Pages and sheets run to the bottom edge of the screen. Scrolling content passes under the gesture bar, and only the end of the content stays above it. A page or a sheet is never cut off in a line above the bar. Only the keyboard shortens it.
+53. **Sheets** use `surfaceContainer` and 28 dp top corners.
+    - The title is `titleLarge` and a heading. It is 16 dp from the sides and 12 dp below the drag handle, and the content starts 16 dp under it. A subtitle or a search field that belongs to the title sits closer.
+    - The name in the header of the App sheet and the Shortcut sheet has the same style. The header of the Row popup and the Folder sheet uses `titleMedium`.
+    - A sheet always leaves the way it came, also when an item in it was chosen: it slides down while the chosen action begins, and takes no touch on the way. Reason: a sheet that vanishes in one frame breaks the visible link between an action and its result.
+54. **Grouped lists**, in Settings and in sheets, are columns of `surfaceContainerHigh` items with 2 dp between them. The first and the last item have 20 dp outer corners, and the inner corners are 4 dp. A single choice in such a list is a row with the radio button at its end.
+55. **Snackbars** are 16 dp from the edges, at most 560 dp wide and have `large` corners. From 130 % font scale, the action is on its own line.
+    - On Home, they sit above the Dast Button and the gesture bar.
+    - In search, they sit between the results and the field.
+    - In a sheet, they sit at its bottom, above the gesture bar. With the Row popup or the Folder sheet open, they sit at the bottom of the screen.
 
 ## 3. States
 

@@ -30,7 +30,7 @@ Every surface (favorites, the app list, the rail, search and the app sheet) read
 | DastLauncher's own entry | Yes, in the personal profile | Icon and label | Opens DastLauncher settings (rule 2) |
 | App the system lists as an "app info" entry (it requests permissions, but its launcher activity is turned off) | Yes | Like an ordinary app | The system opens the app's info page |
 | Disabled app | No | Not shown | Returns when it is enabled again (rule 14) |
-| Suspended app (app timer, focus mode, device policy) | Yes | Desaturated; TalkBack reads "paused" (rule 39) | Asks the system to open it; the system shows its own explanation |
+| Suspended app (app timer, focus mode, Extreme Battery Saver, device policy) | Yes | Desaturated; TalkBack reads "paused" (rule 39) | Asks the system to open it; the system shows its own explanation |
 | Archived app (Android 15+) | Yes | Dimmed, with the system's cloud overlay and an "Archived" tag | The system confirms and restores it; an "n %" tag shows the progress until it is installed |
 | App still loading after an incremental install (Android 12+) | Yes | A "n %" tag | Opens; the system handles the wait |
 | App being installed for the first time | No | Not shown | Appears once it is installed (rule 9) |
@@ -146,7 +146,7 @@ Examples. Within each language, the rows are in the expected order. "Key" is the
 ### State tags on rows
 
 38. **Choice:** rows have no "New" tag. Reason: the person who installed the app already knows it is new, and search's "Recently installed" section ([search.md](search.md) rule 8) finds it again.
-39. A row shows a text tag only for a state that changes what a tap does and that the icon does not already show: "Archived" and the loading "n %". A suspended app is desaturated and an app in a paused profile is dimmed, with no tag. TalkBack still reads "paused" after the label. Search rows follow the same rule.
+39. A row shows a text tag only for a state that changes what a tap does and that the icon does not already show: "Archived" and the loading "n %". A suspended app has a gray icon at 60 % opacity and its label in the muted tone (`onWallpaperVariant` on Home). An app in a paused profile is dimmed. Neither has a tag. TalkBack still reads "paused" after the label. Search rows follow the same rule.
 40. The app sheet keeps its state tags and state line ([app-popup.md](app-popup.md) rows 1 and 2), because that is where the user goes for an app's details.
 
 ### Work profile

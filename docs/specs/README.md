@@ -45,6 +45,7 @@ Use these words the same way in every spec.
 
 ## Conventions
 
+- **Checks.** Screenshot tests cover light, dark, 200 % font scale, RTL and the left thumb side. A change to the interface is also checked on a phone with gesture navigation and with three-button navigation.
 - **Post-1.0 layouts.** Wherever a spec describes expanded width (840 dp and up), a supporting pane, list-detail settings or hinge avoidance, that behavior is post-1.0. 1.0 adds only the two-column rows of Home ([home-and-rail.md](home-and-rail.md) rule 12a). The rules stay in the specs so the layouts can be added later; they are not 1.0 acceptance criteria.
 - **Not built yet.** Behavior that a spec planned and the app does not have is listed in one line each under "Not built yet". The rule number stays reserved and points there.
 - **Rule numbers are stable.** A new rule goes at the end of its section with the next free number, even when it belongs next to an older rule; say so in the rule.

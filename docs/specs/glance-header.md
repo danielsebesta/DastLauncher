@@ -41,7 +41,7 @@ Tapping the time, date or slot opens the right app at once. The header does not 
      - Items on one line are 12 dp apart and lines are 4 dp apart, so the header reads as one block. The spacing always comes from the same item padding, so no item adds its own.
      - The visible item stays compact. Its touch area grows to 48 dp where no other item is in the way; between two lines, the nearer one gets the touch.
      - The battery icon fills in eight steps with the charge.
-     - The moon is on the date line, so the slot and the Bluetooth device always start at the same edge and have the full width.
+     - The moon shows while Do Not Disturb is on, in any of its modes. Reading that needs no permission. It is on the date line, so the slot and the Bluetooth device always start at the same edge and have the full width.
      - A text has at most two lines. A long event or device name is shortened, while the time or the percentage after it stays whole and keeps its dot with it.
      - A line that does not fit wraps a whole item. An icon is never separated from its text.
 

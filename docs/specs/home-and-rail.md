@@ -34,7 +34,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - The header zone holds the glance header, which sits directly above the first favorite.
     - The column is one vertical scrolling list. It holds the favorites first and then the whole app list, in a single scrolling surface.
     - The column is **at rest** when it is scrolled to its start, with the first favorite at the **top line** (rule 3).
-    - At rest, only the header, the favorites and the action button are on screen. The app list is not part of the column until it opens behind the solid scrim, from the rail strip or a jump (design brief sections 1 and 5).
+    - At rest, only the header, the favorites and the action button are on screen. No section letter and no row of the app list shows. The app list is not part of the column until it opens over the overlay of rule 31, from the rail strip or a jump.
     - The rail is drawn over the column. Its glyphs show at rest by default.
     - With "Show letters on Home" off (Settings > Alphabet rail), the glyphs are hidden at rest until the strip is touched or the list opens. The strip keeps its place, its touch and its TalkBack node, because it is what opens the list. With the list open, the rail is the same as always.
 2. **Choice:** favorites and the app list are one continuous column instead of two layers.
@@ -46,7 +46,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - The last header line has 2 dp under it, the header 4 dp, and a row has 8 dp of space above its icon. With the 4 dp gap and the room under the baseline of the text, about 23 dp are free between the baseline of the last header line and the first icon.
     - An empty slot above the favorites (setup cards, media card, widget) takes no height and no padding.
     - **Reason:** with a larger gap, the favorites look detached from the header.
-    - The header starts 112 dp under the status-bar inset: a 32 dp margin (design brief section 1) and the default offset of 80 dp, which brings the clock closer to the thumb. In a window shorter than 480 dp the margin is 8 dp and the default offset is 0. It lines up with the rows (rule 6) and, like the column, is the same for both thumb sides. It is a reserved slot that the glance header fills ([glance-header.md](glance-header.md)).
+    - The header starts 112 dp under the status-bar inset: a 32 dp margin and the default offset of 80 dp, which brings the clock closer to the thumb. In a window shorter than 480 dp the margin is 8 dp and the default offset is 0. It lines up with the rows (rule 6) and, like the column, is the same for both thumb sides. It is a reserved slot that the glance header fills ([glance-header.md](glance-header.md)).
     - Everything above the header is bare wallpaper: no title, no bar and nothing in the status-bar inset.
     - The header scrolls away with the column (it is a layer above the first favorite, moved by the column's scroll). It is hidden while the rail scrubs (rule 31).
 
@@ -64,12 +64,12 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - There is no divider and no heading for the favorites.
     - With no favorites, the list starts at the top line, after the line of text from the state table, because an empty home would give no way to the apps.
 5. A row is 56 dp tall (the row pitch; taller when the label wraps).
-    - It shows the icon (40 dp, circle) at its start and the label after it.
+    - It shows the icon (40 dp, circle) at its start and the label 16 dp after it.
     - The label uses the title-medium style (15 sp in the bundled faces, 16 sp in the system font), never a display size.
     - The names of favorites can be switched off in settings ("Show favorite names"). Icons always show.
     - A long label wraps onto a second line. Only a label that needs more than two lines ends with an ellipsis. From a font scale of 150 %, a label takes as many lines as it needs.
     - Rows on home have no cards, no dividers and no elevation.
-    - Tapping anywhere on the row opens the app.
+    - Tapping anywhere on the row opens the app, also in the empty space after a short label.
 6. **Choice:** rows, section headers, the header slot and the "No favorites" line are aligned to the side where the language starts, for both thumb sides: left in a left-to-right language, right in a right-to-left one.
     - The thumb side moves only the rail and the action button.
     - The start margin is 24 dp. Where the rail is on the start side, it is the strip width plus 8 dp. Where the rail is on the end side, the rows end at the strip.
@@ -145,7 +145,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - No frame shows bare wallpaper. During a predictive back, the rows follow the scrim.
     - Closing the list (Back, Home, the favorites entry on the rail) overlaps the A–Z exit with Home's drop-in (rule 58). Home stays mounted under the list and bare wallpaper never flashes.
     - A touch on the rail or a jump in the meantime keeps the list.
-14. In the open list the action button is Search ([home-design-brief.md](home-design-brief.md) section 3). The column fills the window from the status-bar inset to the bottom inset plus the action button's zone. Its content starts at the top line. Rows and headers follow rule 6. The strip width is kept free on the thumb side.
+14. In the open list the action button is Search (rule 64). The column fills the window from the status-bar inset to the bottom inset plus the action button's zone. Its content starts at the top line. Rows and headers follow rule 6. The strip width is kept free on the thumb side.
 15. **Landing line:** when a section is selected, its header is placed with its top edge at the column's top line (rule 3), which is the place of the first favorite at rest. Spare space is added after the last row so that the last section can also reach the landing line. The landing line is a layout constant in 1.0, not a setting.
 16. Rows in the app list open the app with the same source-bounds launch as favorites (rule 50). Favorites and list rows have the same long-press and swipe, both under the touch rules in 2.5.
 17. A section with no visible entries is absent from the list and the rail (app index spec rule 36). For this rule, a listed shortcut counts as an entry of its section.
@@ -177,7 +177,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 
 21. The rail is a column of equal slots, and **every letter has one resting height that never changes**: at rest, on touch-down, in the open list, in the widget picker, and during a scrub while the finger is level with the rail. Reason: the hand cannot learn a rail that opens or moves under the finger.
     - The rail on Home and in the open list leaves that height only when the finger goes past one of its ends (rule 29). It comes back on lift or cancel.
-    - The last slot always ends just above the action button.
+    - The last slot always ends just above the action button: 88 dp above the bottom inset, which is the height of the button with 16 dp above and below it.
     - "Letter spacing" (Settings > Alphabet rail, 0–100 % in steps of 5 %, 15 % by default) sets the slot height ("pitch"). At 0 % the letters stand as close as their size allows without touching, 14 dp at least. At 100 % they fill the whole height, from 16 dp under the status bar (the status bar itself in a window under 480 dp tall) to the button, 48 dp at most. Between the two the pitch grows evenly. Only the upper end moves with the setting, so the lower letters stay near the thumb.
     - When the letters need more height than there is, the pitch is that height divided by the entry count, whatever the setting.
     - Upgrade: the former switch "Rail moves with your finger", if it was on, becomes 0 % spacing.
@@ -246,7 +246,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
 
     **One overlay**
 
-    - The scrub, the open list and search share one layer over the wallpaper: the theme's `surface` at 77 % in light and 77.8 % in dark.
+    - The scrub, the open list and search share one layer over the wallpaper: the theme's `surface` at 77 % in light and 77.8 % in dark. The wallpaper still shows through, and text on it keeps 4.5:1 on any wallpaper.
     - It fades in once, when the first of them opens, and stays as it is while one follows another. The wallpaper dim under it does not change either.
     - No layer is blurred, because blur was available for search alone and made it look different.
     - Text takes the colors of the overlay as soon as the list opens.
@@ -372,7 +372,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
 
     **Press feedback**
 
-    - The row responds to the finger, not to the lift: 16 ms after touch-down, so that a scroll lights nothing, its plate appears on the fast effects spring and its icon shrinks to 92 %.
+    - The row responds to the finger, not to the lift: 16 ms after touch-down, so that a scroll lights nothing, its plate (20 dp corners) appears on the fast effects spring and its icon shrinks to 92 %.
     - Both stay for 150 ms after a tap.
     - A touch that becomes a scroll, a swipe or a scrub removes them at once.
     - With reduced motion only the plate shows.
@@ -391,7 +391,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
 - Reduced motion, or an animator duration scale of 0, turns both off.
 - Settling can be interrupted, for example when the home gesture and resuming request it right after each other. It then continues to full size: home never rests smaller than the window.
 
-50b. **Landing in the icon.** Some system gesture navigation offers this (AOSP and Pixel, the `gesture_nav_contract_v1` extra of the home intent). There, DastLauncher answers with the screen bounds of that app's icon, so the closing window shrinks into it. It also gives the system a surface with the picture of that icon.
+50b. **Landing in the icon.** Some system gesture navigation offers this (AOSP and Pixel, the `gesture_nav_contract_v1` extra of the home intent). There, DastLauncher answers with the screen bounds of that app's icon, so the closing window shrinks into it. It also gives the system a surface with the picture of that icon. An animation that the launcher draws itself would need the system's Recents component, so this contract is the only way.
 
 *Animation*
 
@@ -429,6 +429,7 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
 
 **Coming back:** rules 50a and 50b cover home's own motion after an app. Home is fully opaque from the first frame.
 
+- The first frame after a return never waits for the app index. It shows the index in memory, and a new snapshot changes only what differs (app index spec rules 6 to 8).
 - When home comes back because the screen turned on (unlocking, or waking with no lock), it is drawn settled, with nothing replayed.
 - The first start of Home, and a recreation after a rotation, are drawn settled.
 - On a cold start, the system splash screen stays until:
@@ -489,6 +490,25 @@ The rest of the strip, and the whole strip at rest, responds at touch-down.
     - Every translation, scale and alpha is applied in `graphicsLayer` (draw phase) from state read in the layer, with no per-frame recomposition of Home or the list.
     - The interactions never block taps, long-presses, rail scrubbing, row swipes or Dast Button gestures.
 
+### 2.10 The Dast Button
+
+This spec calls it the action button. Settings calls it "Dast Button".
+
+60. **Place.** The button is 56 dp wide and tall. It floats in the bottom corner on the thumb side, 16 dp above the bottom inset and 20 dp from the side. It also keeps clear of a navigation bar or a display cutout at the side.
+61. **Look.** It is `primaryContainer` with an `onPrimaryContainer` glyph, from the light or the dark scheme, whichever fits the wallpaper.
+    - It has the icon shape that the user chose, and shrinks to 90 % while it is pressed. With the System shape it is a rounded square whose corners go from 20 dp to 12 dp. Both use the expressive fast spatial spring.
+    - It shows the glyph of its tap action, or the app's icon when the action opens an app. "Show Dast logo" shows the logo instead.
+62. **Actions.** A tap runs one action and a swipe up that starts on the button runs another. The defaults are Search and Camera.
+    - Each can be Search, Flashlight, Camera, Notification summary, Quick actions, Lock screen, Notification shade, Add widget, DastLauncher settings, Calculator, Alarms, Calendar, Voice assistant or an app. Only the swipe can also be Nothing.
+    - An action that the phone does not support is not offered on Home. If a stored action cannot run, for example because its app is gone, the tap opens search and the swipe does nothing.
+    - The swipe counts from 42 dp, or from half of that at 600 dp/s. The glyph rises by up to 10 dp under the finger, and one haptic marks the distance.
+    - TalkBack offers the swipe as the action "Swipe up: {action}".
+63. **Long-press** opens the sheet "Button action", where both actions can be changed. Its last row leads to the button's page in Settings. TalkBack offers the same as "Choose button action".
+64. **In the open app list** the button is always Search.
+    - The glyph changes with a short expressive scale and fade, and changes back as the list closes.
+    - The swipe up and the long-press are off, because they belong to the user's own button.
+    - The button is there, in the same corner, also when "Show Dast Button" is off. During the scrub that opens the list it then waits until the finger lifts.
+
 ## 3. States
 
 | State | What shows | Way out |
@@ -518,6 +538,9 @@ The settings spec owns each setting's screen. The default here wins over any dra
 | Letter spacing | Settings > Alphabet rail | 15 % (0–100 %) |
 | Haptic feedback (one tick for each letter) | Settings > Alphabet rail | On |
 | Show favorite names | Settings > Home screen | On |
+| Show Dast Button | Settings > Dast Button | On |
+| Show Dast logo | Settings > Dast Button | Off |
+| Tap, Swipe up | Settings > Dast Button | Search, Camera |
 
 In 1.0 there is no setting for the landing line or the size of the wave: these are tuned once.
 
@@ -579,7 +602,8 @@ In 1.0 there is no setting for the landing line or the size of the wave: these a
 - **Decision:** the rail registers one exclusion rectangle for its whole strip. It registers none while Back has something to close (rule 54), while the rail is hidden, or while the system-gesture inset on the thumb side is zero (three-button navigation). The exemption was confirmed on a phone with Android 14: Back did not take a pull from the upper half of the rail across the whole screen. Where the limit applies, the system drops the excess from the top, and the arbiter handles a lost touch as a cancel (rule 44).
 - Exclusion rectangles are registered only for the strip on the thumb side, never for the other edge. No rectangle is registered while the rail is faded out (rule 37).
 - The bottom of the rail stays above the bottom system-gesture inset, because exclusion cannot protect that area.
-- Gesture and three-button navigation are both supported. With three-button navigation the rectangles do nothing.
+- Gesture and three-button navigation are both supported. With three-button navigation the rectangles do nothing. `Window.setNavigationBarContrastEnforced` (API 29) is off, so the system draws no gray bar over the wallpaper.
+- Home never keeps the screen on, so the phone's screen saver can start while it charges.
 
 **Not confirmed in official documentation** (to check on a phone with gesture navigation and on the Android 17 emulator):
 

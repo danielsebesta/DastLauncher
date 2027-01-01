@@ -60,9 +60,7 @@ internal fun AppIndex.homeListSections(
     }
     val sections = rowsBySection.entries
         .map { (label, rows) ->
-            val orderedRows = if (sortByUsage ||
-                rows.any { it is HomeListRow.Shortcut }
-            ) {
+            val orderedRows = if (sortByUsage || rows.any { it is HomeListRow.Shortcut }) {
                 rows.sortedWith(order)
             } else {
                 rows

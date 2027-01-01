@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
+import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.ModeEditorRules
 import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.withManualOverride
@@ -26,7 +27,7 @@ import javax.inject.Inject
 data class ModesUiState(
     val modes: List<LauncherMode> = emptyList(),
     val manualModeId: String? = null,
-    val active: ActiveMode = ActiveMode(null, dev.sebesta.dastlauncher.core.model.ModeActivation.None),
+    val active: ActiveMode = ActiveMode(null, ModeActivation.None),
     val nfcAvailable: Boolean = false,
     val isLoaded: Boolean = true,
 ) {

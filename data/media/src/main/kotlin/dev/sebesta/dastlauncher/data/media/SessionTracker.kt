@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.data.media
 
+import android.media.MediaMetadata
 import android.media.session.MediaController
+import android.media.session.PlaybackState
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import java.time.Duration
 import java.time.Instant
@@ -85,10 +87,10 @@ internal class SessionTracker(
     fun values(): Collection<SessionState> = sessions.values
 
     private fun sessionCallback(key: String) = object : MediaController.Callback() {
-        override fun onPlaybackStateChanged(state: android.media.session.PlaybackState?) =
+        override fun onPlaybackStateChanged(state: PlaybackState?) =
             changed(key, TrackDetails::kept)
 
-        override fun onMetadataChanged(metadata: android.media.MediaMetadata?) =
+        override fun onMetadataChanged(metadata: MediaMetadata?) =
             changed(key) { TrackDetails.from(it.controller.metadata()) }
     }
 }

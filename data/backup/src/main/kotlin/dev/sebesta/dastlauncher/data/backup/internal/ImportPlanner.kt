@@ -2,13 +2,16 @@
 
 package dev.sebesta.dastlauncher.data.backup.internal
 
+import dev.sebesta.dastlauncher.data.backup.AppRename
 import dev.sebesta.dastlauncher.data.backup.AppliedBackup
 import dev.sebesta.dastlauncher.data.backup.AppliedExtras
 import dev.sebesta.dastlauncher.data.backup.BackupDocument
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
+import dev.sebesta.dastlauncher.data.backup.BackupMode
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.DeviceSnapshot
 import dev.sebesta.dastlauncher.data.backup.Favourite
+import dev.sebesta.dastlauncher.data.backup.HiddenApp
 import dev.sebesta.dastlauncher.data.backup.IconChoice
 import dev.sebesta.dastlauncher.data.backup.ImportCounts
 import dev.sebesta.dastlauncher.data.backup.ImportOutcome
@@ -134,7 +137,7 @@ private fun appliedRenames(
     device: DeviceSnapshot,
     index: InstalledIndex,
     draft: ImportDraft,
-): List<dev.sebesta.dastlauncher.data.backup.AppRename>? {
+): List<AppRename>? {
     if (!sectionOpen(BackupSection.RENAMES, selected, invalid)) return null
     return document.layout.renames.distinctBy { it.app }.filter { rename ->
         keepApp(rename.app, BackupSection.RENAMES, device, index, draft, packageOnly = false)
@@ -148,7 +151,7 @@ private fun appliedHidden(
     device: DeviceSnapshot,
     index: InstalledIndex,
     draft: ImportDraft,
-): List<dev.sebesta.dastlauncher.data.backup.HiddenApp>? {
+): List<HiddenApp>? {
     if (!sectionOpen(BackupSection.HIDDEN_APPS, selected, invalid)) return null
     return document.layout.hiddenApps.distinctBy { it.app }.filter { hidden ->
         keepApp(hidden.app, BackupSection.HIDDEN_APPS, device, index, draft, packageOnly = false)
@@ -225,7 +228,7 @@ private fun appliedModes(
     selected: Set<BackupSection>,
     index: InstalledIndex,
     draft: ImportDraft,
-): List<dev.sebesta.dastlauncher.data.backup.BackupMode>? {
+): List<BackupMode>? {
     val records = document.layout.modes
     val open = sectionOpen(BackupSection.MODES, selected, invalid)
     if (records == null || !open) return null

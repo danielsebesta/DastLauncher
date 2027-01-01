@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import java.time.ZonedDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -71,7 +72,7 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
             if (!entry.flags.clearable || entry.flags.ongoingEvent || entry.flags.group?.summary == true) return
             intentHandlers.current() ?: return
         }
-        handler.snooze(key, duration.delay(java.time.ZonedDateTime.now()).toMillis())
+        handler.snooze(key, duration.delay(ZonedDateTime.now()).toMillis())
     }
 
     override fun changeRule(change: NoticeRuleChange) {

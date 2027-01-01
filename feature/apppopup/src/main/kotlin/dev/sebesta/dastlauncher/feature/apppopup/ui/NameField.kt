@@ -19,6 +19,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 
 @Composable
 internal fun NameField(
@@ -61,7 +62,7 @@ private fun NameFieldPreview() {
             value = TextFieldValue("Maps", TextRange(0, "Maps".length)),
             onValueChange = {},
             placeholder = "Maps",
-            maxLength = dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics.MAX_NAME_LENGTH,
+            maxLength = PopupMetrics.MAX_NAME_LENGTH,
             onDone = {},
         )
     }

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.media
 
+import android.Manifest
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
@@ -31,7 +32,7 @@ internal class AndroidNotificationListenerProvider @Inject constructor(
             context.packageManager.getPackageInfo(context.packageName, flags)
         }
         val service = info.services?.firstOrNull {
-            it.permission == android.Manifest.permission.BIND_NOTIFICATION_LISTENER_SERVICE
+            it.permission == Manifest.permission.BIND_NOTIFICATION_LISTENER_SERVICE
         } ?: return null
         return ComponentName(context.packageName, service.name)
     }

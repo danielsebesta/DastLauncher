@@ -59,9 +59,7 @@ private val AccessKind.permission: String?
     get() = when (this) {
         AccessKind.Calendar -> Manifest.permission.READ_CALENDAR
 
-        AccessKind.Bluetooth -> if (Build.VERSION.SDK_INT >=
-            Build.VERSION_CODES.S
-        ) {
+        AccessKind.Bluetooth -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             Manifest.permission.BLUETOOTH_CONNECT
         } else {
             null

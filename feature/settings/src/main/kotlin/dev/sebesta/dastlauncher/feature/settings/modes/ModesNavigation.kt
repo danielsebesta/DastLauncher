@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.modes
 
 import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
@@ -40,7 +41,7 @@ internal object ModesNavigation {
         nfcTagId = draft.nfcTagId?.takeIf { it.isNotBlank() },
     )
 
-    private fun List<dev.sebesta.dastlauncher.core.model.ModeEntry>.cleanEntries() =
+    private fun List<ModeEntry>.cleanEntries() =
         filter { it.profileKind != ProfileKind.Private }
             .filter { it.packageName.isNotBlank() && it.activityName.isNotBlank() }
             .distinct()

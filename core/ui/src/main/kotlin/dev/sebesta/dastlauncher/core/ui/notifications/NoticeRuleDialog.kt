@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsRadioRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
@@ -88,7 +89,7 @@ fun NoticeRuleDialog(
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(target.appName, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+        title = { Text(target.appName, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 if (onSnooze != null) {

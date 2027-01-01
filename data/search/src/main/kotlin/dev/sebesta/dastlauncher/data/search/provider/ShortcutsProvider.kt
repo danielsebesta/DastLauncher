@@ -88,9 +88,7 @@ internal class ShortcutsProvider(
             (label.target as? LibraryTarget.Shortcut)?.let { it.key to label.label }
         }.toMap()
         return listed.distinct().mapNotNull { key ->
-            if (key.profile == StoredProfileKind.Private || key.packageName.isBlank() ||
-                key.shortcutId.isBlank()
-            ) {
+            if (key.profile == StoredProfileKind.Private || key.packageName.isBlank() || key.shortcutId.isBlank()) {
                 return@mapNotNull null
             }
             candidates(key, index.profiles).firstNotNullOfOrNull { profile ->

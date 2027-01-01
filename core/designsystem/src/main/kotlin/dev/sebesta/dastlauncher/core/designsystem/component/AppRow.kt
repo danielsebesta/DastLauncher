@@ -79,9 +79,7 @@ fun AppRow(
                 click = RowClickActions(onClick, onClickLabel, onLongClick, onLongClickLabel),
             )
             .then(
-                if (backdrop ==
-                    Backdrop.Wallpaper
-                ) {
+                if (backdrop == Backdrop.Wallpaper) {
                     Modifier.wallpaperRowContainer(interactionSource, active, touch = touch)
                 } else {
                     Modifier
@@ -155,9 +153,7 @@ private fun AppRowTitle(
             Text(
                 text = label,
                 style = style,
-                maxLines = if (backdrop == Backdrop.Wallpaper &&
-                    LocalDensity.current.fontScale >= LARGE_LABEL_SCALE
-                ) {
+                maxLines = if (backdrop == Backdrop.Wallpaper && LocalDensity.current.fontScale >= LARGE_LABEL_SCALE) {
                     Int.MAX_VALUE
                 } else {
                     2

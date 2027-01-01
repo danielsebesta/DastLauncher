@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.NoticeOptions
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.notifications.InstallSource
@@ -489,7 +490,7 @@ private data class SearchState(
 
 private data class IconPackPickerState(
     val selected: List<String>,
-    val installed: List<dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption>,
+    val installed: List<InstalledIconPackOption>,
 )
 
 private const val PAGE_KEY = "settings.page"

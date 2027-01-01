@@ -267,7 +267,7 @@ private fun SearchResults(
 }
 
 @Composable
-private fun HideKeyboardWhenListIsDragged(listState: androidx.compose.foundation.lazy.LazyListState) {
+private fun HideKeyboardWhenListIsDragged(listState: LazyListState) {
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(listState, keyboard) {
         listState.interactionSource.interactions.filterIsInstance<DragInteraction.Start>().collect { keyboard?.hide() }

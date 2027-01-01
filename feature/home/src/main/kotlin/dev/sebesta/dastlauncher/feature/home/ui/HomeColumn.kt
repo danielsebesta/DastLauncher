@@ -38,6 +38,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -237,7 +238,7 @@ private fun LazyGridScope.suggestionItems(
     environment: RowEnvironment,
     mask: ColumnMask,
     itemPadding: Modifier,
-    fadeOut: androidx.compose.animation.core.FiniteAnimationSpec<Float>?,
+    fadeOut: FiniteAnimationSpec<Float>?,
 ) {
     val alpha = mask.alphaLambda(rowEntry = 0)
     if (suggestions.isNotEmpty()) {
@@ -280,7 +281,7 @@ private fun LazyGridScope.sectionItems(
     sections.forEachIndexed { index, section ->
         val alpha = mask.alphaLambda(rowEntry = index + 1)
         item(key = "section:${section.label}", span = FullHomeRow, contentType = "section-header") {
-            val description = if (section.label == dev.sebesta.dastlauncher.core.model.AppSection.OTHER) {
+            val description = if (section.label == AppSection.OTHER) {
                 stringResource(R.string.home_rail_symbols)
             } else {
                 stringResource(R.string.home_section_heading, section.label)

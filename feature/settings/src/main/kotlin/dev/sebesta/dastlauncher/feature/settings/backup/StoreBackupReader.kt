@@ -23,6 +23,7 @@ import dev.sebesta.dastlauncher.data.backup.UsageRecord
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
 import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
@@ -211,7 +212,7 @@ private class ListedPlacements(
 private fun ShortcutKey.placements(
     favourites: List<FavouriteItem>,
     folders: List<Folder>,
-    labels: List<dev.sebesta.dastlauncher.data.library.CustomLabel>,
+    labels: List<CustomLabel>,
 ): ListedPlacements {
     val folder = folders.firstOrNull { candidate ->
         candidate.members.any { it is FolderMember.Shortcut && it.key == this }
@@ -231,7 +232,7 @@ private fun ShortcutKey.placements(
 private fun ShortcutKey.toListedShortcut(
     favourites: List<FavouriteItem>,
     folders: List<Folder>,
-    labels: List<dev.sebesta.dastlauncher.data.library.CustomLabel>,
+    labels: List<CustomLabel>,
 ): ListedShortcut? {
     val kind = profile.toBackupKind() ?: return null
     val placements = placements(favourites, folders, labels)
@@ -254,7 +255,7 @@ private fun ShortcutKey.toListedShortcut(
 private fun ShortcutKey.toStoredListedShortcut(
     favourites: List<FavouriteItem>,
     folders: List<Folder>,
-    labels: List<dev.sebesta.dastlauncher.data.library.CustomLabel>,
+    labels: List<CustomLabel>,
 ): StoredListedShortcut? {
     val storedProfile = profile.toStoredProfile() ?: return null
     val placements = placements(favourites, folders, labels)

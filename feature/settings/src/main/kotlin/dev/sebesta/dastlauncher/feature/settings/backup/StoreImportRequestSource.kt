@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.pm.ResolveInfo
 import android.os.Build
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
@@ -94,7 +95,7 @@ internal class StoreImportRequestSource @Inject constructor(
 
     @SuppressLint("QueryPermissionsNeeded")
     @Suppress("TooGenericExceptionCaught", "SwallowedException")
-    private fun query(intent: Intent, packageManager: PackageManager): List<android.content.pm.ResolveInfo> = try {
+    private fun query(intent: Intent, packageManager: PackageManager): List<ResolveInfo> = try {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             packageManager.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0))
         } else {

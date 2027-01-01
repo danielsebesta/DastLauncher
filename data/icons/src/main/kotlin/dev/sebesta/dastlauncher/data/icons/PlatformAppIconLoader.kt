@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
+import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.CancellationException
@@ -98,7 +99,7 @@ internal class PlatformAppIconLoader @Inject constructor(
             }
         }
         scope.launch {
-            var previous: Map<AppEntryId, dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice>? = null
+            var previous: Map<AppEntryId, PerAppIconChoice>? = null
             iconChoices.choices.collect { choices ->
                 val before = previous
                 previous = choices
@@ -286,10 +287,7 @@ internal class PlatformAppIconLoader @Inject constructor(
         )
         val key = MemoryCache.Key(iconRequest.cacheKey(), mapOf(REVISION_KEY to currentRevision.toString()))
         imageLoader.memoryCache?.get(key)?.let { cached ->
-            return (cached.image as? BitmapImage)?.bitmap?.let {
-                key to
-                    it
-            }
+            return (cached.image as? BitmapImage)?.bitmap?.let { key to it }
         }
         val imageRequest = iconImageRequest(
             context = context,

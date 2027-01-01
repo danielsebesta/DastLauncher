@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.notifications
 
 import android.app.Notification
 import android.os.Process
+import android.os.SystemClock
 import android.service.notification.StatusBarNotification
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppIndex
@@ -36,14 +37,12 @@ internal class QuietRouting @Inject constructor(
     private val focusMode = focus.mode
     private val arrivals = ConcurrentHashMap<String, Long>()
     private var waiting = emptyMap<String, Long>()
-    private var receipt = android.os.SystemClock.elapsedRealtimeNanos()
+    private var receipt = SystemClock.elapsedRealtimeNanos()
 
     fun posted(post: StatusBarNotification, ownPackage: String) {
         if (post.packageName == ownPackage) return
         val grouping = enabled.value || focusMode.value?.hidden?.isNotEmpty() == true
-        if (grouping && post.canBundle() &&
-            arrivals.size < QuietInbox.LIMIT
-        ) {
+        if (grouping && post.canBundle() && arrivals.size < QuietInbox.LIMIT) {
             arrivals[post.key] = post.postTime
         } else {
             arrivals.remove(post.key)

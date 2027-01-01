@@ -49,6 +49,7 @@ import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
+import java.time.temporal.WeekFields
 import java.util.Locale
 import java.util.UUID
 
@@ -240,7 +241,7 @@ fun ModesAnimatedContent(
 }
 
 internal fun localeDayOrder(): List<DayOfWeek> {
-    val first = java.time.temporal.WeekFields.of(Locale.getDefault()).firstDayOfWeek
+    val first = WeekFields.of(Locale.getDefault()).firstDayOfWeek
     return (0 until DAYS_PER_WEEK).map { first.plus(it.toLong()) }
 }
 

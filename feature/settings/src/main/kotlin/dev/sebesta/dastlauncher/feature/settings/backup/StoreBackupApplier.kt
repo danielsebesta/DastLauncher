@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.backup.AppReference
+import dev.sebesta.dastlauncher.data.backup.AppRename
 import dev.sebesta.dastlauncher.data.backup.AppliedBackup
 import dev.sebesta.dastlauncher.data.backup.AppliedExtras
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
@@ -26,6 +27,7 @@ import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
@@ -234,7 +236,7 @@ internal class StoreBackupApplier @Inject constructor(
         }
     }
 
-    private suspend fun applyRenames(renames: List<dev.sebesta.dastlauncher.data.backup.AppRename>) {
+    private suspend fun applyRenames(renames: List<AppRename>) {
         for (label in library.customLabels.first()) {
             val target = label.target
             if (target is LibraryTarget.App && target.key.inBackupScope()) {
@@ -338,13 +340,13 @@ internal class StoreBackupApplier @Inject constructor(
     private suspend fun currentFavouriteTargets(listed: Set<ShortcutKey>): List<LibraryTarget> =
         library.favourites.first().mapNotNull { item ->
             when (item) {
-                is dev.sebesta.dastlauncher.data.library.FavouriteItem.App ->
+                is FavouriteItem.App ->
                     if (item.key.inBackupScope()) LibraryTarget.App(item.key) else null
 
-                is dev.sebesta.dastlauncher.data.library.FavouriteItem.Shortcut ->
+                is FavouriteItem.Shortcut ->
                     if (item.key in listed) LibraryTarget.Shortcut(item.key) else null
 
-                is dev.sebesta.dastlauncher.data.library.FavouriteItem.Folder -> null
+                is FavouriteItem.Folder -> null
             }
         }
 

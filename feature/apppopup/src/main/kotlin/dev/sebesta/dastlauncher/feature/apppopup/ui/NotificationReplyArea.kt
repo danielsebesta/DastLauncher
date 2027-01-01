@@ -98,9 +98,7 @@ internal fun NotificationReplyArea(
             QuickReplies(
                 choices = reply.choices,
                 onChoice = { choice ->
-                    if (reply.editChoices &&
-                        reply.freeForm
-                    ) {
+                    if (reply.editChoices && reply.freeForm) {
                         draft.start(choice)
                     } else {
                         onSend(choice)

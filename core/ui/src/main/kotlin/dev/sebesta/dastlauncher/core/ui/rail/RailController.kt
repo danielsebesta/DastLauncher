@@ -150,9 +150,7 @@ class RailController(
     private fun handle(effect: RailEffect) {
         when (effect) {
             is RailEffect.Selected -> {
-                if (hasBubble.value &&
-                    selectedEntry.intValue != effect.index
-                ) {
+                if (hasBubble.value && selectedEntry.intValue != effect.index) {
                     bubble.popOnce(followSpec.takeUnless { reducedMotion })
                 }
                 selectedEntry.intValue = effect.index

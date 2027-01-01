@@ -33,6 +33,7 @@ import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.ModeOption
 import dev.sebesta.dastlauncher.feature.home.ModeSwitcherState
 import dev.sebesta.dastlauncher.feature.home.R
+import java.time.Duration
 
 @Composable
 internal fun ModeSwitcherRow(
@@ -78,7 +79,7 @@ internal fun ModeSwitcherSheet(
     state: ModeSwitcherState,
     onChoose: (String?) -> Unit,
     onDismiss: () -> Unit,
-    onTimer: (String, java.time.Duration) -> Unit,
+    onTimer: (String, Duration) -> Unit,
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -97,7 +98,7 @@ internal fun ModeSwitcherContent(
     state: ModeSwitcherState,
     onChoose: (String?) -> Unit,
     modifier: Modifier = Modifier,
-    onTimer: ((String, java.time.Duration) -> Unit)? = null,
+    onTimer: ((String, Duration) -> Unit)? = null,
 ) {
     val automaticActive = stringResource(R.string.home_mode_active).takeIf { state.activeModeId == null }
     val automaticSummary = stringResource(R.string.home_mode_automatic_summary)

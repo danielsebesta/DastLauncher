@@ -165,7 +165,7 @@ Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, sw
     - The settings row has the icon shape the user chose, and it is the only Settings row.
     - Home shows no recently installed apps, neither as a card nor as a section at the end of the list. They are in the empty search view (search rule 8).
     - Scrubbing or tapping the gear jumps to the last section of the column, Settings. Lifting leaves the column there, as for every other section.
-    - The Settings section is assembled only in home. It is a plain "Settings" / "Nastavení" heading (Niagara-style; not the no-heading precedent of the favorites) and one row that looks like a normal app row (gear icon tile + the same short label).
+    - The Settings section is assembled only in home. It has no heading, only a gap above it, and is one row that looks like a normal app row (gear icon tile + the same short label).
     - It is not an app-index entry. It is not in search, backup or favorites, cannot be dragged or dismissed, and is not counted in the favorites cap.
     - The short home label stays "Settings" / "Nastavení". Search keeps the longer "DastLauncher settings" name so that hits stay distinct.
 

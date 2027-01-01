@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
 import java.time.LocalDateTime
+import java.time.temporal.ChronoField
 
 internal fun ActiveMode.isLeftEarlyBy(
     chosenModeId: String?,
@@ -18,10 +19,8 @@ internal fun ActiveMode.isLeftEarlyBy(
         modes = modes,
         manualModeId = chosenModeId,
         day = now.dayOfWeek.value,
-        minute = now.hour * MINUTES_PER_HOUR + now.minute,
+        minute = now.get(ChronoField.MINUTE_OF_DAY),
         doNotDisturbOn = doNotDisturbOn,
     )
     return next.mode?.id != current.id
 }
-
-private const val MINUTES_PER_HOUR = 60

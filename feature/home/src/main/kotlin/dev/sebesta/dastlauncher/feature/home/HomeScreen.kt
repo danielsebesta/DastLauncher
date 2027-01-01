@@ -17,7 +17,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -28,7 +27,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.DastLoadingIndicator
@@ -329,7 +327,7 @@ private fun MessageHost(
     LaunchedEffect(message) {
         if (text == null) return@LaunchedEffect
         if (message is HomeMessage.Undoable) {
-            val remainingMs = (message.deadlineElapsedMs - System.nanoTime() / NANOS_PER_MS)
+            val remainingMs = (message.deadlineElapsedMs - monotonicMs())
                 .coerceAtLeast(0)
             if (remainingMs == 0L) {
                 currentOnDismiss()
@@ -431,8 +429,6 @@ private fun undoRestoredText(kind: UndoAnnouncementKind, label: String): String 
     UndoAnnouncementKind.ShortcutRemoved,
     -> undoOfferText(kind, label, shortcutRemoval = null)
 }
-
-private const val NANOS_PER_MS = 1_000_000L
 
 @Composable
 private fun LoadingContent() {

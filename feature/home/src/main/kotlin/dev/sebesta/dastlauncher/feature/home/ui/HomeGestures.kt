@@ -21,7 +21,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalViewConfiguration
-import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.compactLetterBubbleDiameter
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
 import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptics
@@ -41,7 +40,6 @@ import dev.sebesta.dastlauncher.core.ui.rail.bubblePath
 import dev.sebesta.dastlauncher.core.ui.rail.rememberRailHaptics
 import dev.sebesta.dastlauncher.core.ui.rail.rememberWaveShape
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
-import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
@@ -53,6 +51,7 @@ import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.gesture.toHomeEvent
+import dev.sebesta.dastlauncher.feature.home.monotonicMs
 import dev.sebesta.dastlauncher.feature.home.popup.HeldRowPopup
 import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapConfig
 
@@ -65,7 +64,7 @@ internal class HomeGestures(
     private val touchHaptics: DastHaptics,
     private val column: HomeColumnState,
     val drag: FavouriteDragState = FavouriteDragState(),
-    private val clock: () -> Long = { System.nanoTime() / NANOS_PER_MS },
+    private val clock: () -> Long = ::monotonicMs,
 ) {
     val widgetSlot = WidgetSlotState()
 
@@ -572,5 +571,3 @@ private fun touchTargetAt(
 
 private fun rowSwipeEvent(action: GestureAction, app: AppEntry): HomeEvent? =
     if (action == GestureAction.OpenAppInfo) HomeEvent.AppInfoRequested(app) else action.toHomeEvent()
-
-private const val NANOS_PER_MS = 1_000_000L

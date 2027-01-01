@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
+import dev.sebesta.dastlauncher.core.common.StopSharingAfterLastSubscriber
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
@@ -137,11 +138,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDateTime
+import java.time.temporal.ChronoField
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
-
-private val StopSharingAfterLastSubscriber = 5.seconds
 
 @HiltViewModel
 @Suppress("TooManyFunctions", "LargeClass")
@@ -473,7 +472,7 @@ class HomeViewModel @Inject internal constructor(
                     tappedNfcTagId = inputs.modes
                         .firstOrNull { it.id == inputs.nfcActiveModeId }?.nfcTagId,
                     day = now.dayOfWeek.value,
-                    minute = now.hour * MINUTES_PER_HOUR + now.minute,
+                    minute = now.get(ChronoField.MINUTE_OF_DAY),
                     doNotDisturbOn = inputs.doNotDisturbOn,
                 )
                 val previous = modeSnapshot.value
@@ -2093,16 +2092,10 @@ private fun PrivateSpace.hiddenWhenLocked(ownSetting: Boolean): Boolean =
 
 private fun LauncherMode?.backgroundOrWallpaper() = this?.background ?: ModeBackground.Wallpaper
 
-private const val NANOS_PER_MS = 1_000_000L
-
-private fun monotonicMs(): Long = System.nanoTime() / NANOS_PER_MS
-
 private data class OpenShortcutSheet(
     val key: ShortcutKey,
     val origin: ShortcutSheetOriginState,
 )
-
-private const val MINUTES_PER_HOUR = 60
 
 private const val DENSITY_DPI_PER_ROW_ICON = 4f
 

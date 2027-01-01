@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDateTime
+import java.time.temporal.ChronoField
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -154,15 +155,11 @@ class ModeLifecycleController @Inject constructor(
             modes = modes,
             manualModeId = manualModeId,
             day = now.dayOfWeek.value,
-            minute = now.hour * MINUTES_PER_HOUR + now.minute,
+            minute = now.get(ChronoField.MINUTE_OF_DAY),
         )
         state = transition.state
         _activeMode.value = transition.active
         focus.value = transition.active.mode
         if (transition.rescheduleAlarm) ModeBoundaryAlarm.reschedule(context, modes)
-    }
-
-    private companion object {
-        const val MINUTES_PER_HOUR: Int = 60
     }
 }

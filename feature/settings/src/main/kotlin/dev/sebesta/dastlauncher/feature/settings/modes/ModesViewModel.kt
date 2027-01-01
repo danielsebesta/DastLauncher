@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DoNotDisturbSource
+import dev.sebesta.dastlauncher.core.common.StopSharingAfterLastSubscriber
 import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.LauncherModes
@@ -16,12 +17,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
+import java.time.temporal.ChronoField
 import javax.inject.Inject
 
 data class ModesUiState(
@@ -57,11 +60,15 @@ class ModesViewModel @Inject constructor(
                     manualModeId = restored.manualModeId,
                     tappedNfcTagId = null,
                     day = now.dayOfWeek.value,
-                    minute = now.hour * MINUTES_PER_HOUR + now.minute,
+                    minute = now.get(ChronoField.MINUTE_OF_DAY),
                     doNotDisturbOn = doNotDisturbOn,
                 ),
             )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ModesUiState(isLoaded = false))
+        }.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
+            ModesUiState(isLoaded = false),
+        )
 
     fun saveMode(mode: LauncherMode) {
         if (!ModeEditorRules.isSaveableName(mode.name)) return
@@ -100,8 +107,6 @@ class ModesViewModel @Inject constructor(
 
     private companion object {
         const val MINUTE_MS: Long = 60_000L
-        const val MINUTES_PER_HOUR: Int = 60
-        const val STOP_TIMEOUT_MS: Long = 5_000L
     }
 }
 
